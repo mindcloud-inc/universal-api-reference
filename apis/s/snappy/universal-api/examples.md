@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Snappy connection described in [aut
 Retrieves API keys from Snappy.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/snappy/latest/actions/get-api-keys?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snappy/actions/get-api-keys/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/snappy/latest/actions/get-api-keys?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/snappy/actions/get-api-keys/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,31 +67,35 @@ See the full [Get API Keys action reference](actions/get-api-keys.md), or [try i
 Claims an existing gift in Snappy.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/snappy/latest/actions/claim-gift" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snappy/actions/claim-gift/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": "string",
-  "giftId": "string",
-  "orderRecipient": {},
-  "variantId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "string",
+    "giftId": "string",
+    "orderRecipient": {},
+    "variantId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/snappy/latest/actions/claim-gift', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/snappy/actions/claim-gift/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "companyId": "string",
-    "giftId": "string",
-    "orderRecipient": {},
-    "variantId": "string"
+    arguments: {
+      "companyId": "string",
+      "giftId": "string",
+      "orderRecipient": {},
+      "variantId": "string"
+    }
   })
 });
 

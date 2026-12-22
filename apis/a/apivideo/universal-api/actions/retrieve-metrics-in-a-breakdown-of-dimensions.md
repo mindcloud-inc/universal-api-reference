@@ -3,29 +3,40 @@
 Retrieves analytics metrics by dimension from api.video.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/apivideo/latest/actions/retrieve-metrics-in-a-breakdown-of-dimensions
+POST https://connect.mindcloud.co/v2/universal/apps/apivideo/actions/retrieve-metrics-in-a-breakdown-of-dimensions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a api.video `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a api.video `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/apivideo/latest/actions/retrieve-metrics-in-a-breakdown-of-dimensions?connectionId=$CONNECTION_ID&breakdown=string&metric=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apivideo/actions/retrieve-metrics-in-a-breakdown-of-dimensions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "breakdown": "string",
+    "metric": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "breakdown": "string",
-  "metric": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/apivideo/latest/actions/retrieve-metrics-in-a-breakdown-of-dimensions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apivideo/actions/retrieve-metrics-in-a-breakdown-of-dimensions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "breakdown": "string",
+      "metric": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

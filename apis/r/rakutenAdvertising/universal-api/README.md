@@ -11,161 +11,168 @@ Get your API access token in Rakuten by opening Applications, clicking Generate 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List advertisers](actions/list-advertisers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rakutenAdvertising/latest/actions/list-advertisers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rakutenAdvertising/actions/list-advertisers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (35)
 
 ### Advanced Report Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run advanced report](actions/run-advanced-report.md) | GET | Retrieves an advanced report from Rakuten Advertising. |
-| [Run advertiser advanced report](actions/run-advertiser-advanced-report.md) | GET | Retrieves an advertiser advanced report from Rakuten Advertising. |
-| [Run localized advanced report](actions/run-localized-advanced-report.md) | GET | Retrieves a localized advanced report from Rakuten Advertising. |
-| [Run network advanced report](actions/run-network-advanced-report.md) | GET | Retrieves a network advanced report from Rakuten Advertising. |
+| [Run advanced report](actions/run-advanced-report.md) | read | Retrieves an advanced report from Rakuten Advertising. |
+| [Run advertiser advanced report](actions/run-advertiser-advanced-report.md) | read | Retrieves an advertiser advanced report from Rakuten Advertising. |
+| [Run localized advanced report](actions/run-localized-advanced-report.md) | read | Retrieves a localized advanced report from Rakuten Advertising. |
+| [Run network advanced report](actions/run-network-advanced-report.md) | read | Retrieves a network advanced report from Rakuten Advertising. |
 
 ### Advertiser
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get advertiser](actions/get-advertiser.md) | GET | Retrieves an advertiser from Rakuten Advertising. |
-| [List advertisers](actions/list-advertisers.md) | GET | Retrieves advertisers from Rakuten Advertising. |
+| [Get advertiser](actions/get-advertiser.md) | read | Retrieves an advertiser from Rakuten Advertising. |
+| [List advertisers](actions/list-advertisers.md) | read | Retrieves advertisers from Rakuten Advertising. |
 
 ### Advertiser Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search advertisers](actions/search-advertisers.md) | GET | Finds advertisers in Rakuten Advertising by search criteria. |
+| [Search advertisers](actions/search-advertisers.md) | read | Finds advertisers in Rakuten Advertising by search criteria. |
 
 ### Banner Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get banner links](actions/get-banner-links.md) | GET | Retrieves banner links from Rakuten Advertising. |
+| [Get banner links](actions/get-banner-links.md) | read | Retrieves banner links from Rakuten Advertising. |
 
 ### Commissioning List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get commissioning list](actions/get-commissioning-list.md) | GET | Retrieves a commissioning list from Rakuten Advertising. |
-| [List commissioning lists](actions/list-commissioning-lists.md) | GET | Retrieves commissioning lists from Rakuten Advertising. |
+| [Get commissioning list](actions/get-commissioning-list.md) | read | Retrieves a commissioning list from Rakuten Advertising. |
+| [List commissioning lists](actions/list-commissioning-lists.md) | read | Retrieves commissioning lists from Rakuten Advertising. |
 
 ### Contributed Conversion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List contributed conversions](actions/list-contributed-conversions.md) | GET | Retrieves contributed conversions from Rakuten Advertising. |
+| [List contributed conversions](actions/list-contributed-conversions.md) | read | Retrieves contributed conversions from Rakuten Advertising. |
 
 ### Coupon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List coupons](actions/list-coupons.md) | GET | Retrieves coupons from Rakuten Advertising. |
+| [List coupons](actions/list-coupons.md) | read | Retrieves coupons from Rakuten Advertising. |
 
 ### Coupon Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List coupon metadata](actions/list-coupon-metadata.md) | GET | Retrieves coupon metadata from Rakuten Advertising. |
+| [List coupon metadata](actions/list-coupon-metadata.md) | read | Retrieves coupon metadata from Rakuten Advertising. |
 
 ### Creative Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get creative categories](actions/get-creative-categories.md) | GET | Retrieves creative categories from Rakuten Advertising. |
+| [Get creative categories](actions/get-creative-categories.md) | read | Retrieves creative categories from Rakuten Advertising. |
 
 ### Deep Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create deep link](actions/create-deep-link.md) | POST | Creates a deep link in Rakuten Advertising. |
+| [Create deep link](actions/create-deep-link.md) | create | Creates a deep link in Rakuten Advertising. |
 
 ### Drm Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get DRM links](actions/get-drm-links.md) | GET | Retrieves DRM links from Rakuten Advertising. |
+| [Get DRM links](actions/get-drm-links.md) | read | Retrieves DRM links from Rakuten Advertising. |
 
 ### Invoice Item Report Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get invoice item report](actions/get-invoice-item-report.md) | GET | Retrieves an invoice item report from Rakuten Advertising. |
+| [Get invoice item report](actions/get-invoice-item-report.md) | read | Retrieves an invoice item report from Rakuten Advertising. |
 
 ### Invoice Report Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get invoice report](actions/get-invoice-report.md) | GET | Retrieves an invoice report from Rakuten Advertising. |
+| [Get invoice report](actions/get-invoice-report.md) | read | Retrieves an invoice report from Rakuten Advertising. |
 
 ### Merchant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get merchant by ID](actions/get-merchant-by-id.md) | GET | Retrieves a merchant from Rakuten Advertising by advertiser ID. |
-| [Get merchants by application status](actions/get-merchants-by-application-status.md) | GET | Retrieves merchants from Rakuten Advertising by application status. |
-| [Get merchants by category](actions/get-merchants-by-category.md) | GET | Retrieves merchants from Rakuten Advertising by category. |
-| [Get merchants by name](actions/get-merchants-by-name.md) | GET | Finds merchants in Rakuten Advertising by name. |
+| [Get merchant by ID](actions/get-merchant-by-id.md) | read | Retrieves a merchant from Rakuten Advertising by advertiser ID. |
+| [Get merchants by application status](actions/get-merchants-by-application-status.md) | read | Retrieves merchants from Rakuten Advertising by application status. |
+| [Get merchants by category](actions/get-merchants-by-category.md) | read | Retrieves merchants from Rakuten Advertising by category. |
+| [Get merchants by name](actions/get-merchants-by-name.md) | read | Finds merchants in Rakuten Advertising by name. |
 
 ### Offer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get offer](actions/get-offer.md) | GET | Retrieves an offer from Rakuten Advertising. |
-| [List offers](actions/list-offers.md) | GET | Retrieves offers from Rakuten Advertising. |
+| [Get offer](actions/get-offer.md) | read | Retrieves an offer from Rakuten Advertising. |
+| [List offers](actions/list-offers.md) | read | Retrieves offers from Rakuten Advertising. |
 
 ### Partnership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get partnership](actions/get-partnership.md) | GET | Retrieves a partnership from Rakuten Advertising. |
-| [List partnerships](actions/list-partnerships.md) | GET | Retrieves partnerships from Rakuten Advertising. |
+| [Get partnership](actions/get-partnership.md) | read | Retrieves a partnership from Rakuten Advertising. |
+| [List partnerships](actions/list-partnerships.md) | read | Retrieves partnerships from Rakuten Advertising. |
 
 ### Payment Report Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get payment report](actions/get-payment-report.md) | GET | Retrieves a payment report from Rakuten Advertising. |
+| [Get payment report](actions/get-payment-report.md) | read | Retrieves a payment report from Rakuten Advertising. |
 
 ### Postback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create postback](actions/create-postback.md) | POST | Creates a new postback in Rakuten Advertising. |
-| [Delete postback](actions/delete-postback.md) | DELETE | Deletes an existing postback from Rakuten Advertising. |
-| [Get postback](actions/get-postback.md) | GET | Retrieves a postback from Rakuten Advertising. |
-| [Update postback](actions/update-postback.md) | PUT | Updates an existing postback in Rakuten Advertising. |
+| [Create postback](actions/create-postback.md) | create | Creates a new postback in Rakuten Advertising. |
+| [Delete postback](actions/delete-postback.md) | delete | Deletes an existing postback from Rakuten Advertising. |
+| [Get postback](actions/get-postback.md) | read | Retrieves a postback from Rakuten Advertising. |
+| [Update postback](actions/update-postback.md) | update | Updates an existing postback in Rakuten Advertising. |
 
 ### Product Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search products](actions/search-products.md) | GET | Finds products in Rakuten Advertising by search criteria. |
+| [Search products](actions/search-products.md) | read | Finds products in Rakuten Advertising by search criteria. |
 
 ### Signature Orders Payment Report Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get signature orders payment report](actions/get-signature-orders-payment-report.md) | GET | Retrieves a signature orders payment report from Rakuten Advertising. |
+| [Get signature orders payment report](actions/get-signature-orders-payment-report.md) | read | Retrieves a signature orders payment report from Rakuten Advertising. |
 
 ### Text Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get text links](actions/get-text-links.md) | GET | Retrieves text links from Rakuten Advertising. |
+| [Get text links](actions/get-text-links.md) | read | Retrieves text links from Rakuten Advertising. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List transactions](actions/list-transactions.md) | GET | Retrieves transactions from Rakuten Advertising. |
+| [List transactions](actions/list-transactions.md) | read | Retrieves transactions from Rakuten Advertising. |
 

@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/intruder/latest/actions/snooze-issue-occurrence
+POST https://connect.mindcloud.co/v2/universal/apps/intruder/actions/snooze-issue-occurrence/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Intruder `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Intruder `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/intruder/latest/actions/snooze-issue-occurrence" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intruder/actions/snooze-issue-occurrence/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "issueId": "string",
-  "id": "string",
-  "reason": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "issueId": "string",
+    "id": "string",
+    "reason": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/intruder/latest/actions/snooze-issue-occurrence', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intruder/actions/snooze-issue-occurrence/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "issueId": "string",
-    "id": "string",
-    "reason": "string"
+    arguments: {
+      "issueId": "string",
+      "id": "string",
+      "reason": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

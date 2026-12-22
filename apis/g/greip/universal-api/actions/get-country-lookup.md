@@ -3,28 +3,38 @@
 Retrieves country lookup data from Greip.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/greip/latest/actions/get-country-lookup
+POST https://connect.mindcloud.co/v2/universal/apps/greip/actions/get-country-lookup/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Greip - Fraud Prevention `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Greip - Fraud Prevention `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/greip/latest/actions/get-country-lookup?connectionId=$CONNECTION_ID&countryCode=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/greip/actions/get-country-lookup/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "countryCode": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "countryCode": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/greip/latest/actions/get-country-lookup?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/greip/actions/get-country-lookup/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "countryCode": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

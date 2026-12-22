@@ -3,29 +3,40 @@
 Get details for a specific membership in a Mode collection.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/mode/latest/actions/get-collection-membership
+POST https://connect.mindcloud.co/v2/universal/apps/mode/actions/get-collection-membership/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mode/latest/actions/get-collection-membership?connectionId=$CONNECTION_ID&space=string&spaceMembership=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mode/actions/get-collection-membership/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "space": "string",
+    "spaceMembership": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "space": "string",
-  "spaceMembership": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mode/latest/actions/get-collection-membership?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mode/actions/get-collection-membership/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "space": "string",
+      "spaceMembership": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

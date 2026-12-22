@@ -7,19 +7,26 @@ These examples use the MindCloud API key and VisionFly connection described in [
 Retrieves authentication details from VisionFly.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/visionFly/latest/actions/test-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/visionFly/actions/test-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/visionFly/latest/actions/test-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/visionFly/actions/test-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [Test API Key action reference](actions/test-api-key.md), or [try i
 Uploads an image to the VisionFly CDN.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/visionFly/latest/actions/upload-image-to-cdn" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/visionFly/actions/upload-image-to-cdn/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/visionFly/latest/actions/upload-image-to-cdn', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/visionFly/actions/upload-image-to-cdn/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/visionFl
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string"
+    arguments: {
+      "file": "string"
+    }
   })
 });
 

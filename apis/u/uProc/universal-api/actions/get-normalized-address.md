@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/uProc/latest/actions/get-normalized-address
+POST https://connect.mindcloud.co/v2/universal/apps/uProc/actions/get-normalized-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UProc `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UProc `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uProc/latest/actions/get-normalized-address?connectionId=$CONNECTION_ID&address=Compte%20Mallorca%2C%20120%2C%20Barcelona%20Spain" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uProc/actions/get-normalized-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "Compte Mallorca, 120, Barcelona Spain"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "address": "Compte Mallorca, 120, Barcelona Spain"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uProc/latest/actions/get-normalized-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uProc/actions/get-normalized-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "address": "Compte Mallorca, 120, Barcelona Spain"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

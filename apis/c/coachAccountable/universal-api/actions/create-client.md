@@ -3,27 +3,29 @@
 Creates a client in CoachAccountable.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/create-client
+POST https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/create-client/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CoachAccountable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CoachAccountable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/coachAcc
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "email": "ava@example.com"
+    arguments: {
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "email": "ava@example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

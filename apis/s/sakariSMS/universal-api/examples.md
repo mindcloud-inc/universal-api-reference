@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Sakari SMS connection described in 
 Retrieves account messages from Sakari SMS.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sakariSMS/latest/actions/list-messages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sakariSMS/actions/list-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sakariSMS/latest/actions/list-messages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sakariSMS/actions/list-messages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -145,25 +152,29 @@ See the full [List Messages action reference](actions/list-messages.md), or [try
 Activates an existing lead form in Sakari SMS.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sakariSMS/latest/actions/activate-existing-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sakariSMS/actions/activate-existing-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sakariSMS/latest/actions/activate-existing-form', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sakariSMS/actions/activate-existing-form/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string"
+    arguments: {
+      "formId": "string"
+    }
   })
 });
 

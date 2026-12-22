@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Postmaster+ connection described in
 Retrieves available domains from the Postmaster+ API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/postmaster/latest/actions/retrieve-domains?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postmaster/actions/retrieve-domains/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/postmaster/latest/actions/retrieve-domains?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postmaster/actions/retrieve-domains/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,17 +61,19 @@ See the full [Retrieve Domains action reference](actions/retrieve-domains.md), o
 Scans a single email in Postmaster+.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postmaster/latest/actions/scan-single-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postmaster/actions/scan-single-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postmaster/latest/actions/scan-single-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postmaster/actions/scan-single-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,7 +81,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/postmast
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com"
+    arguments: {
+      "email": "ava@example.com"
+    }
   })
 });
 

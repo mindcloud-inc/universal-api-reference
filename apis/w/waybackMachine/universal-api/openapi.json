@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/waybackMachine/latest/actions/check-url-availability": {
-      "get": {
+    "/v2/universal/apps/waybackMachine/actions/check-url-availability/run": {
+      "post": {
         "operationId": "waybackMachine.check-url-availability",
         "summary": "Check URL Availability",
         "description": "Retrieves archived snapshot availability for a URL in Wayback Machine.",
@@ -33,49 +33,50 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "url",
-            "in": "query",
-            "required": true,
-            "description": "The live URL to check in the Wayback Machine archive.",
-            "schema": {
-              "type": "string",
-              "description": "The live URL to check in the Wayback Machine archive.",
-              "example": "https://example.com"
-            }
-          },
-          {
-            "name": "timestamp",
-            "in": "query",
-            "required": false,
-            "description": "Optional Wayback timestamp to search near, using 1 to 14 digits in YYYYMMDDhhmmss order.",
-            "schema": {
-              "type": "string",
-              "description": "Optional Wayback timestamp to search near, using 1 to 14 digits in YYYYMMDDhhmmss order.",
-              "example": "20060101",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "url"
+                    ],
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "The live URL to check in the Wayback Machine archive.",
+                        "example": "https://example.com"
+                      },
+                      "timestamp": {
+                        "type": "string",
+                        "description": "Optional Wayback timestamp to search near, using 1 to 14 digits in YYYYMMDDhhmmss order.",
+                        "example": "20060101",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -85,8 +86,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -122,122 +122,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/waybackMachine/latest/actions/get-cdx-page-count": {
-      "get": {
+    "/v2/universal/apps/waybackMachine/actions/get-cdx-page-count/run": {
+      "post": {
         "operationId": "waybackMachine.get-cdx-page-count",
         "summary": "Get CDX Page Count",
         "description": "Retrieves the CDX result page count for a Wayback query.",
@@ -249,48 +161,49 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "url",
-            "in": "query",
-            "required": true,
-            "description": "URL, host, prefix, or domain to estimate CDX result pages for.",
-            "schema": {
-              "type": "string",
-              "description": "URL, host, prefix, or domain to estimate CDX result pages for.",
-              "example": "example.com"
-            }
-          },
-          {
-            "name": "pageSize",
-            "in": "query",
-            "required": false,
-            "description": "Optional CDX page size block count for page-count estimation.",
-            "schema": {
-              "type": "number",
-              "description": "Optional CDX page size block count for page-count estimation.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "url"
+                    ],
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "URL, host, prefix, or domain to estimate CDX result pages for.",
+                        "example": "example.com"
+                      },
+                      "pageSize": {
+                        "type": "number",
+                        "description": "Optional CDX page size block count for page-count estimation.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -300,8 +213,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -332,122 +244,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/waybackMachine/latest/actions/get-closest-capture-by-timestamp": {
-      "get": {
+    "/v2/universal/apps/waybackMachine/actions/get-closest-capture-by-timestamp/run": {
+      "post": {
         "operationId": "waybackMachine.get-closest-capture-by-timestamp",
         "summary": "Get Closest Capture By Timestamp",
         "description": "Retrieves the closest archived capture to a timestamp in Wayback Machine.",
@@ -459,48 +283,50 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "url",
-            "in": "query",
-            "required": true,
-            "description": "The live URL to search for in the Wayback Machine archive.",
-            "schema": {
-              "type": "string",
-              "description": "The live URL to search for in the Wayback Machine archive.",
-              "example": "https://example.com"
-            }
-          },
-          {
-            "name": "timestamp",
-            "in": "query",
-            "required": true,
-            "description": "Wayback timestamp to search near, using 1 to 14 digits in YYYYMMDDhhmmss order.",
-            "schema": {
-              "type": "string",
-              "description": "Wayback timestamp to search near, using 1 to 14 digits in YYYYMMDDhhmmss order.",
-              "example": "20060101"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "url",
+                      "timestamp"
+                    ],
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "The live URL to search for in the Wayback Machine archive.",
+                        "example": "https://example.com"
+                      },
+                      "timestamp": {
+                        "type": "string",
+                        "description": "Wayback timestamp to search near, using 1 to 14 digits in YYYYMMDDhhmmss order.",
+                        "example": "20060101"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -510,8 +336,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -547,122 +372,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/waybackMachine/latest/actions/get-latest-cdx-capture": {
-      "get": {
+    "/v2/universal/apps/waybackMachine/actions/get-latest-cdx-capture/run": {
+      "post": {
         "operationId": "waybackMachine.get-latest-cdx-capture",
         "summary": "Get Latest CDX Capture",
         "description": "Retrieves the latest archived capture from the Wayback Machine CDX index.",
@@ -674,37 +411,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "url",
-            "in": "query",
-            "required": true,
-            "description": "URL to find the latest public CDX capture for.",
-            "schema": {
-              "type": "string",
-              "description": "URL to find the latest public CDX capture for.",
-              "example": "example.com"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "url"
+                    ],
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "URL to find the latest public CDX capture for.",
+                        "example": "example.com"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -714,8 +458,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -747,122 +490,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/waybackMachine/latest/actions/get-oldest-cdx-capture": {
-      "get": {
+    "/v2/universal/apps/waybackMachine/actions/get-oldest-cdx-capture/run": {
+      "post": {
         "operationId": "waybackMachine.get-oldest-cdx-capture",
         "summary": "Get Oldest CDX Capture",
         "description": "Retrieves the oldest archived capture from the Wayback Machine CDX index.",
@@ -874,37 +529,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "url",
-            "in": "query",
-            "required": true,
-            "description": "URL to find the oldest public CDX capture for.",
-            "schema": {
-              "type": "string",
-              "description": "URL to find the oldest public CDX capture for.",
-              "example": "example.com"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "url"
+                    ],
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "URL to find the oldest public CDX capture for.",
+                        "example": "example.com"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -914,8 +576,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -947,122 +608,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/waybackMachine/latest/actions/search-cdx-captures": {
-      "get": {
+    "/v2/universal/apps/waybackMachine/actions/search-cdx-captures/run": {
+      "post": {
         "operationId": "waybackMachine.search-cdx-captures",
         "summary": "Search CDX Captures",
         "description": "Finds archived captures in the Wayback Machine CDX index.",
@@ -1074,90 +647,73 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "url",
-            "in": "query",
-            "required": true,
-            "description": "URL, host, prefix, or domain to search in the CDX capture index.",
-            "schema": {
-              "type": "string",
-              "description": "URL, host, prefix, or domain to search in the CDX capture index.",
-              "example": "example.com"
-            }
-          },
-          {
-            "name": "matchType",
-            "in": "query",
-            "required": false,
-            "description": "Optional URL match scope: exact, prefix, host, or domain.",
-            "schema": {
-              "type": "string",
-              "description": "Optional URL match scope: exact, prefix, host, or domain.",
-              "enum": [
-                "0",
-                "1",
-                "2",
-                "3"
-              ],
-              "example": "exact",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "from",
-            "in": "query",
-            "required": false,
-            "description": "Optional inclusive start timestamp, using 1 to 14 digits in yyyyMMddhhmmss order.",
-            "schema": {
-              "type": "string",
-              "description": "Optional inclusive start timestamp, using 1 to 14 digits in yyyyMMddhhmmss order.",
-              "example": "2010",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "to",
-            "in": "query",
-            "required": false,
-            "description": "Optional inclusive end timestamp, using 1 to 14 digits in yyyyMMddhhmmss order.",
-            "schema": {
-              "type": "string",
-              "description": "Optional inclusive end timestamp, using 1 to 14 digits in yyyyMMddhhmmss order.",
-              "example": "2011",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of CDX rows to return.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum number of CDX rows to return.",
-              "default": 100
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "url"
+                    ],
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "URL, host, prefix, or domain to search in the CDX capture index.",
+                        "example": "example.com"
+                      },
+                      "matchType": {
+                        "type": "string",
+                        "description": "Optional URL match scope: exact, prefix, host, or domain.",
+                        "enum": [
+                          "0",
+                          "1",
+                          "2",
+                          "3"
+                        ],
+                        "example": "exact",
+                        "x-mindcloud-advanced": true
+                      },
+                      "from": {
+                        "type": "string",
+                        "description": "Optional inclusive start timestamp, using 1 to 14 digits in yyyyMMddhhmmss order.",
+                        "example": "2010",
+                        "x-mindcloud-advanced": true
+                      },
+                      "to": {
+                        "type": "string",
+                        "description": "Optional inclusive end timestamp, using 1 to 14 digits in yyyyMMddhhmmss order.",
+                        "example": "2011",
+                        "x-mindcloud-advanced": true
+                      },
+                      "limit": {
+                        "type": "number",
+                        "description": "Maximum number of CDX rows to return.",
+                        "default": 100
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1167,8 +723,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1200,122 +755,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

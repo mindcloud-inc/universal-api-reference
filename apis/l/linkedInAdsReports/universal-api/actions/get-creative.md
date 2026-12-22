@@ -3,29 +3,40 @@
 Retrieves a creative from LinkedIn Ads Reports.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/linkedInAdsReports/latest/actions/get-creative
+POST https://connect.mindcloud.co/v2/universal/apps/linkedInAdsReports/actions/get-creative/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LinkedIn Ads Reports `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LinkedIn Ads Reports `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkedInAdsReports/latest/actions/get-creative?connectionId=$CONNECTION_ID&adAccountId=123456&creativeId=urn%253Ali%253AsponsoredCreative%253A123456" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkedInAdsReports/actions/get-creative/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "adAccountId": "123456",
+    "creativeId": "urn%3Ali%3AsponsoredCreative%3A123456"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "adAccountId": "123456",
-  "creativeId": "urn%3Ali%3AsponsoredCreative%3A123456"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/linkedInAdsReports/latest/actions/get-creative?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkedInAdsReports/actions/get-creative/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "adAccountId": "123456",
+      "creativeId": "urn%3Ali%3AsponsoredCreative%3A123456"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

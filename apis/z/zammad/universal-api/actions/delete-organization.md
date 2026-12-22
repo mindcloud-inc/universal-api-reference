@@ -3,28 +3,38 @@
 Deletes an existing organization from Zammad.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/zammad/latest/actions/delete-organization
+POST https://connect.mindcloud.co/v2/universal/apps/zammad/actions/delete-organization/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zammad `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zammad `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/zammad/latest/actions/delete-organization?connectionId=$CONNECTION_ID&id=4" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zammad/actions/delete-organization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "4"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "4"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zammad/latest/actions/delete-organization?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zammad/actions/delete-organization/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "4"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

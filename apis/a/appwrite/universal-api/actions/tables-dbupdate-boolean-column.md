@@ -3,41 +3,45 @@
 Updates the boolean column in your Appwrite project.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/tables-dbupdate-boolean-column
+POST https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/tables-dbupdate-boolean-column/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Appwrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Appwrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/tables-dbupdate-boolean-column" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/tables-dbupdate-boolean-column/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "databaseId": "string",
-  "tableId": "string",
-  "key": "string",
-  "required": true,
-  "default": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "databaseId": "string",
+    "tableId": "string",
+    "key": "string",
+    "required": true,
+    "default": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/tables-dbupdate-boolean-column', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/tables-dbupdate-boolean-column/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "databaseId": "string",
-    "tableId": "string",
-    "key": "string",
-    "required": true,
-    "default": true
+    arguments: {
+      "databaseId": "string",
+      "tableId": "string",
+      "key": "string",
+      "required": true,
+      "default": true
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

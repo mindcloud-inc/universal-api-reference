@@ -3,37 +3,41 @@
 Extends an AI lease in OnceOnly.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/onceOnly/latest/actions/extend-lease
+POST https://connect.mindcloud.co/v2/universal/apps/onceOnly/actions/extend-lease/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OnceOnly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OnceOnly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/onceOnly/latest/actions/extend-lease" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onceOnly/actions/extend-lease/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "key": "string",
-  "leaseId": "string",
-  "ttl": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "key": "string",
+    "leaseId": "string",
+    "ttl": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/onceOnly/latest/actions/extend-lease', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onceOnly/actions/extend-lease/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "key": "string",
-    "leaseId": "string",
-    "ttl": 1
+    arguments: {
+      "key": "string",
+      "leaseId": "string",
+      "ttl": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

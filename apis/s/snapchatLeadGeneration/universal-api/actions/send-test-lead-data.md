@@ -3,25 +3,27 @@
 Sends test lead data in Snapchat Lead Generation.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/snapchatLeadGeneration/latest/actions/send-test-lead-data
+POST https://connect.mindcloud.co/v2/universal/apps/snapchatLeadGeneration/actions/send-test-lead-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Snapchat Lead Generation `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Snapchat Lead Generation `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/snapchatLeadGeneration/latest/actions/send-test-lead-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snapchatLeadGeneration/actions/send-test-lead-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "integrationId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "integrationId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/snapchatLeadGeneration/latest/actions/send-test-lead-data', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/snapchatLeadGeneration/actions/send-test-lead-data/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/snapchat
   },
   body: JSON.stringify({
     connectionId,
-    "integrationId": "string"
+    arguments: {
+      "integrationId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

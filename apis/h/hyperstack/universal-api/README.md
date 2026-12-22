@@ -11,57 +11,62 @@ Manage Hyperstack credentials, groups, recipients, and webhook subscriptions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Authenticate](actions/authenticate.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/authenticate?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/authenticate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate](actions/authenticate.md) | GET |  |
+| [Authenticate](actions/authenticate.md) | read |  |
 
 ### Credential
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Credential Draft](actions/generate-credential-draft.md) | POST |  |
-| [Issue Credential](actions/issue-credential.md) | POST |  |
-| [List All Credentials](actions/list-all-credentials.md) | GET |  |
-| [Publish Credential](actions/publish-credential.md) | PUT |  |
-| [Search Credentials](actions/search-credentials.md) | GET |  |
-| [Update Credential](actions/update-credential.md) | PUT |  |
-| [View Credential](actions/view-credential.md) | GET |  |
+| [Generate Credential Draft](actions/generate-credential-draft.md) | create |  |
+| [Issue Credential](actions/issue-credential.md) | create |  |
+| [List All Credentials](actions/list-all-credentials.md) | read |  |
+| [Publish Credential](actions/publish-credential.md) | update |  |
+| [Search Credentials](actions/search-credentials.md) | read |  |
+| [Update Credential](actions/update-credential.md) | update |  |
+| [View Credential](actions/view-credential.md) | read |  |
 
 ### Credential Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Credential Group](actions/create-credential-group.md) | POST |  |
-| [List All Groups](actions/list-all-groups.md) | GET |  |
-| [Search Groups](actions/search-groups.md) | GET |  |
-| [Update Credential Group](actions/update-credential-group.md) | PUT |  |
-| [View Credential Group](actions/view-credential-group.md) | GET |  |
+| [Create Credential Group](actions/create-credential-group.md) | create |  |
+| [List All Groups](actions/list-all-groups.md) | read |  |
+| [Search Groups](actions/search-groups.md) | read |  |
+| [Update Credential Group](actions/update-credential-group.md) | update |  |
+| [View Credential Group](actions/view-credential-group.md) | read |  |
 
 ### Recipient
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Recipient](actions/update-recipient.md) | PUT |  |
+| [Update Recipient](actions/update-recipient.md) | update |  |
 
 ### Webhook Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Subscribe to Webhook](actions/subscribe-to-webhook.md) | POST |  |
-| [Unsubscribe from Webhook](actions/unsubscribe-from-webhook.md) | DELETE |  |
+| [Subscribe to Webhook](actions/subscribe-to-webhook.md) | create |  |
+| [Unsubscribe from Webhook](actions/unsubscribe-from-webhook.md) | delete |  |
 

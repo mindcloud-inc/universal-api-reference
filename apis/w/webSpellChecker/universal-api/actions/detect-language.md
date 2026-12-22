@@ -3,28 +3,38 @@
 Finds likely languages for text in WebSpellChecker.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/webSpellChecker/latest/actions/detect-language
+POST https://connect.mindcloud.co/v2/universal/apps/webSpellChecker/actions/detect-language/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WebSpellChecker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WebSpellChecker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webSpellChecker/latest/actions/detect-language?connectionId=$CONNECTION_ID&text=Paste%20the%20text%20whose%20language%20you%20want%20to%20detect." \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webSpellChecker/actions/detect-language/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "Paste the text whose language you want to detect."
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "Paste the text whose language you want to detect."
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/webSpellChecker/latest/actions/detect-language?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webSpellChecker/actions/detect-language/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "Paste the text whose language you want to detect."
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

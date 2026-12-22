@@ -11,121 +11,128 @@ Manage bookings, availability, products, and guest payments in Xola
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Experiences](actions/list-experiences.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xola/latest/actions/list-experiences?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xola/actions/list-experiences/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (30)
 
 ### Affiliate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Affiliate](actions/create-affiliate.md) | POST | Creates a new affiliate for a seller in Xola. |
-| [Update Affiliate](actions/update-affiliate.md) | PUT | Updates an existing affiliate in Xola. |
+| [Create Affiliate](actions/create-affiliate.md) | create | Creates a new affiliate for a seller in Xola. |
+| [Update Affiliate](actions/update-affiliate.md) | update | Updates an existing affiliate in Xola. |
 
 ### Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Batch Availability](actions/get-batch-availability.md) | GET | Retrieves batch availability from Xola. |
-| [Get Experience Availability](actions/get-experience-availability.md) | GET | Retrieves availability for an experience from Xola. |
+| [Get Batch Availability](actions/get-batch-availability.md) | read | Retrieves batch availability from Xola. |
+| [Get Experience Availability](actions/get-experience-availability.md) | read | Retrieves availability for an experience from Xola. |
 
 ### Button
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Button](actions/create-button.md) | POST | Creates a new button in Xola. |
-| [List Buttons](actions/list-buttons.md) | GET | Finds buttons in Xola. |
-| [Retrieve Button](actions/retrieve-button.md) | GET | Retrieves a button from Xola by ID. |
+| [Create Button](actions/create-button.md) | create | Creates a new button in Xola. |
+| [List Buttons](actions/list-buttons.md) | read | Finds buttons in Xola. |
+| [Retrieve Button](actions/retrieve-button.md) | read | Retrieves a button from Xola by ID. |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Finds categories in Xola. |
+| [List Categories](actions/list-categories.md) | read | Finds categories in Xola. |
 
 ### Coupon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Coupon](actions/create-coupon.md) | POST | Creates a new coupon in Xola. |
-| [List Coupons](actions/list-coupons.md) | GET | Finds coupons in Xola. |
-| [Retrieve Coupon](actions/retrieve-coupon.md) | GET | Retrieves a coupon from Xola by ID. |
+| [Create Coupon](actions/create-coupon.md) | create | Creates a new coupon in Xola. |
+| [List Coupons](actions/list-coupons.md) | read | Finds coupons in Xola. |
+| [Retrieve Coupon](actions/retrieve-coupon.md) | read | Retrieves a coupon from Xola by ID. |
 
 ### Demographic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Demographics](actions/list-demographics.md) | GET | Finds demographics in Xola. |
-| [Retrieve Demographic](actions/retrieve-demographic.md) | GET | Retrieves a demographic from Xola by ID. |
+| [List Demographics](actions/list-demographics.md) | read | Finds demographics in Xola. |
+| [Retrieve Demographic](actions/retrieve-demographic.md) | read | Retrieves a demographic from Xola by ID. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in Xola. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in Xola. |
 
 ### Experience
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Experience](actions/create-experience.md) | POST | Creates a new experience in Xola. |
-| [List Experiences](actions/list-experiences.md) | GET | Finds experiences in Xola. |
+| [Create Experience](actions/create-experience.md) | create | Creates a new experience in Xola. |
+| [List Experiences](actions/list-experiences.md) | read | Finds experiences in Xola. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Form](actions/create-form.md) | POST | Creates a new form in Xola. |
-| [List Forms](actions/list-forms.md) | GET | Finds forms in Xola. |
-| [Retrieve Form](actions/retrieve-form.md) | GET | Retrieves a form from Xola by ID. |
+| [Create Form](actions/create-form.md) | create | Creates a new form in Xola. |
+| [List Forms](actions/list-forms.md) | read | Finds forms in Xola. |
+| [Retrieve Form](actions/retrieve-form.md) | read | Retrieves a form from Xola by ID. |
 
 ### Gift
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Gift](actions/create-gift.md) | POST | Creates a new gift in Xola. |
-| [List Gifts](actions/list-gifts.md) | GET | Finds gifts in Xola. |
+| [Create Gift](actions/create-gift.md) | create | Creates a new gift in Xola. |
+| [List Gifts](actions/list-gifts.md) | read | Finds gifts in Xola. |
 
 ### Guide
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Guide](actions/create-guide.md) | POST | Creates a new guide for a seller in Xola. |
-| [List Guides](actions/list-guides.md) | GET | Finds guides for a seller in Xola. |
+| [Create Guide](actions/create-guide.md) | create | Creates a new guide for a seller in Xola. |
+| [List Guides](actions/list-guides.md) | read | Finds guides for a seller in Xola. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Order](actions/retrieve-order.md) | GET | Retrieves an order from Xola by ID. |
+| [Retrieve Order](actions/retrieve-order.md) | read | Retrieves an order from Xola by ID. |
 
 ### Order Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Order Form](actions/retrieve-order-form.md) | GET | Retrieves the form for an order in Xola. |
+| [Retrieve Order Form](actions/retrieve-order-form.md) | read | Retrieves the form for an order in Xola. |
 
 ### Package
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Package](actions/create-package.md) | POST | Creates a new package in Xola. |
-| [List Packages](actions/list-packages.md) | GET | Finds packages in Xola. |
-| [Update Package](actions/update-package.md) | PUT | Updates an existing package in Xola. |
+| [Create Package](actions/create-package.md) | create | Creates a new package in Xola. |
+| [List Packages](actions/list-packages.md) | read | Finds packages in Xola. |
+| [Update Package](actions/update-package.md) | update | Updates an existing package in Xola. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transactions](actions/list-transactions.md) | GET | Finds transactions in Xola. |
-| [Retrieve Transaction](actions/retrieve-transaction.md) | GET | Retrieves a transaction from Xola by ID. |
+| [List Transactions](actions/list-transactions.md) | read | Finds transactions in Xola. |
+| [Retrieve Transaction](actions/retrieve-transaction.md) | read | Retrieves a transaction from Xola by ID. |
 

@@ -3,25 +3,27 @@
 Starts a SearchScraper search job in ScrapeGraphAI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/start-searchscraper
+POST https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/start-searchscraper/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ScrapeGraphAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ScrapeGraphAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/start-searchscraper" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/start-searchscraper/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userPrompt": "What is ScrapeGraphAI and what does it do?"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userPrompt": "What is ScrapeGraphAI and what does it do?"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/start-searchscraper', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/start-searchscraper/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeGr
   },
   body: JSON.stringify({
     connectionId,
-    "userPrompt": "What is ScrapeGraphAI and what does it do?"
+    arguments: {
+      "userPrompt": "What is ScrapeGraphAI and what does it do?"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/shopify/latest/actions/get-inventory-bulk-export-status
+POST https://connect.mindcloud.co/v2/universal/apps/shopify/actions/get-inventory-bulk-export-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shopify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shopify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shopify/latest/actions/get-inventory-bulk-export-status?connectionId=$CONNECTION_ID&variables.id=gid%3A%2F%2Fshopify%2FBulkOperation%2F%E2%80%A6" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shopify/actions/get-inventory-bulk-export-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.id": "gid://shopify/BulkOperation/…"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "variables.id": "gid://shopify/BulkOperation/…"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shopify/latest/actions/get-inventory-bulk-export-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shopify/actions/get-inventory-bulk-export-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "variables.id": "gid://shopify/BulkOperation/…"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/raindrop/latest/actions/merge-collections
+POST https://connect.mindcloud.co/v2/universal/apps/raindrop/actions/merge-collections/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Raindrop `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Raindrop `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/raindrop/latest/actions/merge-collections" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/raindrop/actions/merge-collections/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ids[]": [
-    1
-  ],
-  "to": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ids[]": [
+      1
+    ],
+    "to": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/raindrop/latest/actions/merge-collections', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/raindrop/actions/merge-collections/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "ids[]": [1],
-    "to": 1
+    arguments: {
+      "ids[]": [1],
+      "to": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

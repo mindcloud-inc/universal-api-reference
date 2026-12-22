@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/plasmic/latest/actions/count-draft-items": {
-      "get": {
+    "/v2/universal/apps/plasmic/actions/count-draft-items/run": {
+      "post": {
         "operationId": "plasmic.count-draft-items",
         "summary": "Count Draft Items",
         "description": "Counts draft items in Plasmic CMS.",
@@ -33,56 +33,51 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "modelId",
-            "in": "query",
-            "required": true,
-            "description": "The Plasmic CMS model identifier to count in draft mode.",
-            "schema": {
-              "type": "string",
-              "description": "The Plasmic CMS model identifier to count in draft mode."
-            }
-          },
-          {
-            "name": "q",
-            "in": "query",
-            "required": false,
-            "description": "A JSON-encoded Plasmic query object used to constrain the draft count.",
-            "schema": {
-              "type": "string",
-              "description": "A JSON-encoded Plasmic query object used to constrain the draft count."
-            }
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "Optional locale tag such as ar-JO.",
-            "schema": {
-              "type": "string",
-              "description": "Optional locale tag such as ar-JO."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "modelId"
+                    ],
+                    "properties": {
+                      "modelId": {
+                        "type": "string",
+                        "description": "The Plasmic CMS model identifier to count in draft mode."
+                      },
+                      "q": {
+                        "type": "string",
+                        "description": "A JSON-encoded Plasmic query object used to constrain the draft count."
+                      },
+                      "locale": {
+                        "type": "string",
+                        "description": "Optional locale tag such as ar-JO."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -92,8 +87,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -124,122 +118,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/plasmic/latest/actions/count-items": {
-      "get": {
+    "/v2/universal/apps/plasmic/actions/count-items/run": {
+      "post": {
         "operationId": "plasmic.count-items",
         "summary": "Count Items",
         "description": "Counts items in Plasmic CMS.",
@@ -251,56 +157,51 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "modelId",
-            "in": "query",
-            "required": true,
-            "description": "The Plasmic CMS model identifier to count.",
-            "schema": {
-              "type": "string",
-              "description": "The Plasmic CMS model identifier to count."
-            }
-          },
-          {
-            "name": "q",
-            "in": "query",
-            "required": false,
-            "description": "A JSON-encoded Plasmic query object used to constrain the count.",
-            "schema": {
-              "type": "string",
-              "description": "A JSON-encoded Plasmic query object used to constrain the count."
-            }
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "Optional locale tag such as ar-JO.",
-            "schema": {
-              "type": "string",
-              "description": "Optional locale tag such as ar-JO."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "modelId"
+                    ],
+                    "properties": {
+                      "modelId": {
+                        "type": "string",
+                        "description": "The Plasmic CMS model identifier to count."
+                      },
+                      "q": {
+                        "type": "string",
+                        "description": "A JSON-encoded Plasmic query object used to constrain the count."
+                      },
+                      "locale": {
+                        "type": "string",
+                        "description": "Optional locale tag such as ar-JO."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -310,8 +211,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -342,121 +242,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/plasmic/latest/actions/create-items": {
+    "/v2/universal/apps/plasmic/actions/create-items/run": {
       "post": {
         "operationId": "plasmic.create-items",
         "summary": "Create Items",
@@ -476,30 +288,38 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "modelId",
-                  "rows[]"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "modelId": {
-                    "type": "string",
-                    "description": "The Plasmic CMS model identifier to create rows in."
-                  },
-                  "rows[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "modelId",
+                      "rows[]"
+                    ],
+                    "properties": {
+                      "modelId": {
+                        "type": "string",
+                        "description": "The Plasmic CMS model identifier to create rows in."
+                      },
+                      "rows[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "An array of row payloads to create, wrapped as { rows: [...] }."
+                      },
+                      "publish": {
+                        "type": "string",
+                        "description": "Pass 1 to automatically publish the created rows."
+                      }
                     },
-                    "description": "An array of row payloads to create, wrapped as { rows: [...] }."
-                  },
-                  "publish": {
-                    "type": "string",
-                    "description": "Pass 1 to automatically publish the created rows."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -516,8 +336,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -552,122 +371,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/plasmic/latest/actions/delete-item": {
-      "delete": {
+    "/v2/universal/apps/plasmic/actions/delete-item/run": {
+      "post": {
         "operationId": "plasmic.delete-item",
         "summary": "Delete Item",
         "description": "Deletes an item from Plasmic CMS.",
@@ -679,27 +410,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "rowId",
-            "in": "query",
-            "required": true,
-            "description": "The Plasmic row identifier to delete.",
-            "schema": {
-              "type": "string",
-              "description": "The Plasmic row identifier to delete."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "rowId"
+                    ],
+                    "properties": {
+                      "rowId": {
+                        "type": "string",
+                        "description": "The Plasmic row identifier to delete."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -709,8 +452,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -745,122 +487,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/plasmic/latest/actions/publish-item": {
-      "put": {
+    "/v2/universal/apps/plasmic/actions/publish-item/run": {
+      "post": {
         "operationId": "plasmic.publish-item",
         "summary": "Publish Item",
         "description": "Publishes an item in Plasmic CMS.",
@@ -879,17 +533,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "rowId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "rowId": {
-                    "type": "string",
-                    "description": "The Plasmic row identifier to publish."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "rowId"
+                    ],
+                    "properties": {
+                      "rowId": {
+                        "type": "string",
+                        "description": "The Plasmic row identifier to publish."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -906,8 +568,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -966,122 +627,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/plasmic/latest/actions/query-draft-items": {
-      "get": {
+    "/v2/universal/apps/plasmic/actions/query-draft-items/run": {
+      "post": {
         "operationId": "plasmic.query-draft-items",
         "summary": "Query Draft Items",
         "description": "Retrieves draft items from Plasmic CMS.",
@@ -1093,56 +666,51 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "modelId",
-            "in": "query",
-            "required": true,
-            "description": "The Plasmic CMS model identifier to query in draft mode.",
-            "schema": {
-              "type": "string",
-              "description": "The Plasmic CMS model identifier to query in draft mode."
-            }
-          },
-          {
-            "name": "q",
-            "in": "query",
-            "required": false,
-            "description": "A JSON-encoded Plasmic query object used to constrain draft rows.",
-            "schema": {
-              "type": "string",
-              "description": "A JSON-encoded Plasmic query object used to constrain draft rows."
-            }
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "Optional locale tag such as ar-JO.",
-            "schema": {
-              "type": "string",
-              "description": "Optional locale tag such as ar-JO."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "modelId"
+                    ],
+                    "properties": {
+                      "modelId": {
+                        "type": "string",
+                        "description": "The Plasmic CMS model identifier to query in draft mode."
+                      },
+                      "q": {
+                        "type": "string",
+                        "description": "A JSON-encoded Plasmic query object used to constrain draft rows."
+                      },
+                      "locale": {
+                        "type": "string",
+                        "description": "Optional locale tag such as ar-JO."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1152,8 +720,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1188,122 +755,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/plasmic/latest/actions/query-items": {
-      "get": {
+    "/v2/universal/apps/plasmic/actions/query-items/run": {
+      "post": {
         "operationId": "plasmic.query-items",
         "summary": "Query Items",
         "description": "Retrieves items from Plasmic CMS.",
@@ -1315,56 +794,51 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "modelId",
-            "in": "query",
-            "required": true,
-            "description": "The Plasmic CMS model identifier to query.",
-            "schema": {
-              "type": "string",
-              "description": "The Plasmic CMS model identifier to query."
-            }
-          },
-          {
-            "name": "q",
-            "in": "query",
-            "required": false,
-            "description": "A JSON-encoded Plasmic query object, for example {\"where\":{\"slug\":\"my-item\"},\"limit\":1}.",
-            "schema": {
-              "type": "string",
-              "description": "A JSON-encoded Plasmic query object, for example {\"where\":{\"slug\":\"my-item\"},\"limit\":1}."
-            }
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "Optional locale tag such as ar-JO.",
-            "schema": {
-              "type": "string",
-              "description": "Optional locale tag such as ar-JO."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "modelId"
+                    ],
+                    "properties": {
+                      "modelId": {
+                        "type": "string",
+                        "description": "The Plasmic CMS model identifier to query."
+                      },
+                      "q": {
+                        "type": "string",
+                        "description": "A JSON-encoded Plasmic query object, for example {\"where\":{\"slug\":\"my-item\"},\"limit\":1}."
+                      },
+                      "locale": {
+                        "type": "string",
+                        "description": "Optional locale tag such as ar-JO."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1374,8 +848,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1410,122 +883,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/plasmic/latest/actions/update-item": {
-      "put": {
+    "/v2/universal/apps/plasmic/actions/update-item/run": {
+      "post": {
         "operationId": "plasmic.update-item",
         "summary": "Update Item",
         "description": "Updates an item in Plasmic CMS.",
@@ -1544,30 +929,38 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "rowId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "rowId": {
-                    "type": "string",
-                    "description": "The Plasmic row identifier to update."
-                  },
-                  "identifier": {
-                    "type": "string",
-                    "description": "Optional row identifier value."
-                  },
-                  "data": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Partial row data object. Null clears a field and omitted fields are unchanged."
-                  },
-                  "publish": {
-                    "type": "string",
-                    "description": "Pass 1 to automatically publish the updated row."
+                    "required": [
+                      "rowId"
+                    ],
+                    "properties": {
+                      "rowId": {
+                        "type": "string",
+                        "description": "The Plasmic row identifier to update."
+                      },
+                      "identifier": {
+                        "type": "string",
+                        "description": "Optional row identifier value."
+                      },
+                      "data": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Partial row data object. Null clears a field and omitted fields are unchanged."
+                      },
+                      "publish": {
+                        "type": "string",
+                        "description": "Pass 1 to automatically publish the updated row."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1584,8 +977,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1644,122 +1036,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

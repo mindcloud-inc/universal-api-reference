@@ -3,41 +3,20 @@
 Updates an existing leave type in Leave Dates.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/leaveDates/latest/actions/update-leave-type
+POST https://connect.mindcloud.co/v2/universal/apps/leaveDates/actions/update-leave-type/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leave Dates `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leave Dates `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/leaveDates/latest/actions/update-leave-type" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leaveDates/actions/update-leave-type/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "companyId": "string",
-  "allowanceTypeId": "string",
-  "name": "Ava Chen",
-  "displayCode": "string",
-  "displayIcon": "string",
-  "colour": "string",
-  "approval": true,
-  "isHoliday": true,
-  "onlyAdmin": true
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leaveDates/latest/actions/update-leave-type', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "id": "string",
     "companyId": "string",
     "allowanceTypeId": "string",
@@ -48,6 +27,31 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leaveDat
     "approval": true,
     "isHoliday": true,
     "onlyAdmin": true
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leaveDates/actions/update-leave-type/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string",
+      "companyId": "string",
+      "allowanceTypeId": "string",
+      "name": "Ava Chen",
+      "displayCode": "string",
+      "displayIcon": "string",
+      "colour": "string",
+      "approval": true,
+      "isHoliday": true,
+      "onlyAdmin": true
+    }
   })
 });
 
@@ -56,7 +60,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

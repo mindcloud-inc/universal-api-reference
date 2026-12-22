@@ -3,28 +3,38 @@
 Deletes a PDF render from Placid.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/placid/latest/actions/delete-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/placid/actions/delete-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Placid `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Placid `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/placid/latest/actions/delete-pdf?connectionId=$CONNECTION_ID&pdfId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placid/actions/delete-pdf/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pdfId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "pdfId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/placid/latest/actions/delete-pdf?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/placid/actions/delete-pdf/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "pdfId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

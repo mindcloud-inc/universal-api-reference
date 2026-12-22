@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Logfire connection described in [au
 Runs a query against Logfire data.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/logfire/latest/actions/run-query?connectionId=$CONNECTION_ID&sql=SELECT%20start_timestamp%2C%20message%20FROM%20records%20LIMIT%2010" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logfire/actions/run-query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sql": "SELECT start_timestamp, message FROM records LIMIT 10"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sql": "SELECT start_timestamp, message FROM records LIMIT 10"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/logfire/latest/actions/run-query?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/logfire/actions/run-query/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sql": "SELECT start_timestamp, message FROM records LIMIT 10"
+    }
+  })
 });
 
 const { success, data } = await response.json();

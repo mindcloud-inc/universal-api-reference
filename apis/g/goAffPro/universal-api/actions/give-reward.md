@@ -3,27 +3,29 @@
 Creates a reward for an affiliate in GoAffPro.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/goAffPro/latest/actions/give-reward
+POST https://connect.mindcloud.co/v2/universal/apps/goAffPro/actions/give-reward/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GoAffPro `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GoAffPro `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goAffPro/latest/actions/give-reward" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goAffPro/actions/give-reward/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "rewards[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "rewards[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goAffPro/latest/actions/give-reward', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goAffPro/actions/give-reward/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goAffPro
   },
   body: JSON.stringify({
     connectionId,
-    "rewards[]": [{}]
+    arguments: {
+      "rewards[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

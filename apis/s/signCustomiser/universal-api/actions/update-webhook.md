@@ -3,37 +3,41 @@
 Updates an existing webhook subscription in Sign Customiser.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/signCustomiser/latest/actions/update-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/signCustomiser/actions/update-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sign Customiser `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sign Customiser `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/signCustomiser/latest/actions/update-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signCustomiser/actions/update-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "webhookId": 1,
-  "topic": "form:submitted",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhookId": 1,
+    "topic": "form:submitted",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signCustomiser/latest/actions/update-webhook', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signCustomiser/actions/update-webhook/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "webhookId": 1,
-    "topic": "form:submitted",
-    "url": "https://example.com"
+    arguments: {
+      "webhookId": 1,
+      "topic": "form:submitted",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

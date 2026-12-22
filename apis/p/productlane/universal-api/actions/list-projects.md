@@ -3,28 +3,38 @@
 Retrieves projects from a Productlane portal.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/productlane/latest/actions/list-projects
+POST https://connect.mindcloud.co/v2/universal/apps/productlane/actions/list-projects/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Productlane `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Productlane `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/productlane/latest/actions/list-projects?connectionId=$CONNECTION_ID&workspaceId=ba9bf7e6-fc19-40d3-9174-275a63e5fa74" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productlane/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "ba9bf7e6-fc19-40d3-9174-275a63e5fa74"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workspaceId": "ba9bf7e6-fc19-40d3-9174-275a63e5fa74"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/productlane/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/productlane/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceId": "ba9bf7e6-fc19-40d3-9174-275a63e5fa74"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,121 +11,126 @@ Enterprise AI gateway and LLM collaboration platform for routing, observability,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Models](actions/list-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/orqai/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orqai/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agent](actions/create-agent.md) | POST | Creates a new agent in Orq.ai. |
-| [Delete Agent](actions/delete-agent.md) | DELETE | Deletes an existing agent from Orq.ai. |
-| [List Agents](actions/list-agents.md) | GET | Retrieves a list of agents from Orq.ai. |
-| [Retrieve Agent](actions/retrieve-agent.md) | GET | Retrieves an agent from Orq.ai. |
-| [Update Agent](actions/update-agent.md) | PUT | Updates an existing agent in Orq.ai. |
+| [Create Agent](actions/create-agent.md) | create | Creates a new agent in Orq.ai. |
+| [Delete Agent](actions/delete-agent.md) | delete | Deletes an existing agent from Orq.ai. |
+| [List Agents](actions/list-agents.md) | read | Retrieves a list of agents from Orq.ai. |
+| [Retrieve Agent](actions/retrieve-agent.md) | read | Retrieves an agent from Orq.ai. |
+| [Update Agent](actions/update-agent.md) | update | Updates an existing agent in Orq.ai. |
 
 ### Agent Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agent Response](actions/create-agent-response.md) | POST | Creates an agent response in Orq.ai. |
-| [Get Agent Response](actions/get-agent-response.md) | GET | Retrieves an agent response from Orq.ai. |
+| [Create Agent Response](actions/create-agent-response.md) | create | Creates an agent response in Orq.ai. |
+| [Get Agent Response](actions/get-agent-response.md) | read | Retrieves an agent response from Orq.ai. |
 
 ### Agent Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Execute Agent Task](actions/execute-agent-task.md) | POST | Executes an agent task in Orq.ai. |
-| [Run Agent With Configuration](actions/run-agent-with-configuration.md) | POST | Runs an agent with custom configuration in Orq.ai. |
-| [Run Agent With Streaming Response](actions/run-agent-with-streaming-response.md) | POST | Runs an agent with streaming responses in Orq.ai. |
+| [Execute Agent Task](actions/execute-agent-task.md) | create | Executes an agent task in Orq.ai. |
+| [Run Agent With Configuration](actions/run-agent-with-configuration.md) | create | Runs an agent with custom configuration in Orq.ai. |
+| [Run Agent With Streaming Response](actions/run-agent-with-streaming-response.md) | create | Runs an agent with streaming responses in Orq.ai. |
 
 ### Chat Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Chat Completion](actions/create-chat-completion.md) | GET | Creates a chat completion in Orq.ai. |
+| [Create Chat Completion](actions/create-chat-completion.md) | read | Creates a chat completion in Orq.ai. |
 
 ### Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Completion](actions/create-completion.md) | GET | Creates a text completion in Orq.ai. |
+| [Create Completion](actions/create-completion.md) | read | Creates a text completion in Orq.ai. |
 
 ### Embedding
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Embeddings](actions/create-embeddings.md) | GET | Creates embeddings from input text in Orq.ai. |
+| [Create Embeddings](actions/create-embeddings.md) | read | Creates embeddings from input text in Orq.ai. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create File](actions/create-file.md) | POST | Uploads a file to Orq.ai. |
-| [Delete File](actions/delete-file.md) | DELETE | Deletes an existing file from Orq.ai. |
-| [Download File Content](actions/download-file-content.md) | GET | Retrieves a presigned file download URL from Orq.ai. |
-| [List Files](actions/list-files.md) | GET | Retrieves a list of files from Orq.ai. |
-| [Retrieve File](actions/retrieve-file.md) | GET | Retrieves a file from Orq.ai. |
-| [Update File](actions/update-file.md) | PUT | Updates an existing file in Orq.ai. |
+| [Create File](actions/create-file.md) | create | Uploads a file to Orq.ai. |
+| [Delete File](actions/delete-file.md) | delete | Deletes an existing file from Orq.ai. |
+| [Download File Content](actions/download-file-content.md) | read | Retrieves a presigned file download URL from Orq.ai. |
+| [List Files](actions/list-files.md) | read | Retrieves a list of files from Orq.ai. |
+| [Retrieve File](actions/retrieve-file.md) | read | Retrieves a file from Orq.ai. |
+| [Update File](actions/update-file.md) | update | Updates an existing file in Orq.ai. |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Image](actions/create-image.md) | GET | Creates an image in Orq.ai. |
-| [Create Image Edit](actions/create-image-edit.md) | GET | Creates an image edit in Orq.ai. |
-| [Create Image Variation](actions/create-image-variation.md) | GET | Creates an image variation in Orq.ai. |
+| [Create Image](actions/create-image.md) | read | Creates an image in Orq.ai. |
+| [Create Image Edit](actions/create-image-edit.md) | read | Creates an image edit in Orq.ai. |
+| [Create Image Variation](actions/create-image-variation.md) | read | Creates an image variation in Orq.ai. |
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Models](actions/list-models.md) | GET | Retrieves a list of available models from Orq.ai. |
+| [List Models](actions/list-models.md) | read | Retrieves a list of available models from Orq.ai. |
 
 ### Moderation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Moderation](actions/create-moderation.md) | GET | Creates a moderation result in Orq.ai. |
+| [Create Moderation](actions/create-moderation.md) | read | Creates a moderation result in Orq.ai. |
 
 ### Rerank
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Rerank](actions/create-rerank.md) | GET | Creates reranked search results in Orq.ai. |
+| [Create Rerank](actions/create-rerank.md) | read | Creates reranked search results in Orq.ai. |
 
 ### Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Response](actions/create-response.md) | POST | Creates a response in Orq.ai. |
-| [Retrieve Response](actions/retrieve-response.md) | GET | Retrieves a response from Orq.ai. |
+| [Create Response](actions/create-response.md) | create | Creates a response in Orq.ai. |
+| [Retrieve Response](actions/retrieve-response.md) | read | Retrieves a response from Orq.ai. |
 
 ### Speech
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Speech](actions/create-speech.md) | GET | Creates speech audio from text in Orq.ai. |
+| [Create Speech](actions/create-speech.md) | read | Creates speech audio from text in Orq.ai. |
 
 ### Transcription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transcription](actions/create-transcription.md) | GET | Creates an audio transcription in Orq.ai. |
+| [Create Transcription](actions/create-transcription.md) | read | Creates an audio transcription in Orq.ai. |
 
 ### Translation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Translation](actions/create-translation.md) | GET | Creates an English audio translation in Orq.ai. |
+| [Create Translation](actions/create-translation.md) | read | Creates an English audio translation in Orq.ai. |
 

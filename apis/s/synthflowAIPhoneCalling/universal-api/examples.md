@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Synthflow AI Phone Calling connecti
 Retrieves all contacts from your Synthflow workspace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/synthflowAIPhoneCalling/latest/actions/list-contacts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/synthflowAIPhoneCalling/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/synthflowAIPhoneCalling/latest/actions/list-contacts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/synthflowAIPhoneCalling/actions/list-contacts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,19 +58,21 @@ See the full [List Contacts action reference](actions/list-contacts.md), or [try
 Creates a new voice agent in Synthflow.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/synthflowAIPhoneCalling/latest/actions/create-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/synthflowAIPhoneCalling/actions/create-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agent": {},
-  "name": "Ava Chen",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agent": {},
+    "name": "Ava Chen",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/synthflowAIPhoneCalling/latest/actions/create-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/synthflowAIPhoneCalling/actions/create-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,9 +80,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/synthflo
   },
   body: JSON.stringify({
     connectionId,
-    "agent": {},
-    "name": "Ava Chen",
-    "type": "string"
+    arguments: {
+      "agent": {},
+      "name": "Ava Chen",
+      "type": "string"
+    }
   })
 });
 

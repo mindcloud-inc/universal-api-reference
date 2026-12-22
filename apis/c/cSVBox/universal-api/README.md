@@ -11,29 +11,34 @@ Import CSV and spreadsheet data into your app with embeddable CSVBox importers a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Connection](actions/verify-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cSVBox/latest/actions/verify-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cSVBox/actions/verify-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Connected User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Connection](actions/verify-connection.md) | GET |  |
+| [Verify Connection](actions/verify-connection.md) | read |  |
 
 ### Import Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Submit File From Public URL](actions/submit-file-from-public-url.md) | POST |  |
-| [Upload File](actions/upload-file.md) | POST |  |
+| [Submit File From Public URL](actions/submit-file-from-public-url.md) | create |  |
+| [Upload File](actions/upload-file.md) | create |  |
 

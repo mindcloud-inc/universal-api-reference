@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/column/latest/actions/create-account-number
+POST https://connect.mindcloud.co/v2/universal/apps/column/actions/create-account-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Column `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Column `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/column/latest/actions/create-account-number" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/column/actions/create-account-number/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bankAccountId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bankAccountId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/column/latest/actions/create-account-number', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/column/actions/create-account-number/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/column/l
   },
   body: JSON.stringify({
     connectionId,
-    "bankAccountId": "string"
+    arguments: {
+      "bankAccountId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

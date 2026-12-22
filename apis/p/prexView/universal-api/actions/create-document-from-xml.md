@@ -3,27 +3,29 @@
 Creates a document in PrexView from XML data.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/prexView/latest/actions/create-document-from-xml
+POST https://connect.mindcloud.co/v2/universal/apps/prexView/actions/create-document-from-xml/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PrexView `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PrexView `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/prexView/latest/actions/create-document-from-xml" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prexView/actions/create-document-from-xml/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "xml": "<hello>World</hello>",
-  "template": "invoice-customer-{{Data._customer}}",
-  "output": "pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "xml": "<hello>World</hello>",
+    "template": "invoice-customer-{{Data._customer}}",
+    "output": "pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/prexView/latest/actions/create-document-from-xml', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prexView/actions/create-document-from-xml/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/prexView
   },
   body: JSON.stringify({
     connectionId,
-    "xml": "<hello>World</hello>",
-    "template": "invoice-customer-{{Data._customer}}",
-    "output": "pdf"
+    arguments: {
+      "xml": "<hello>World</hello>",
+      "template": "invoice-customer-{{Data._customer}}",
+      "output": "pdf"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

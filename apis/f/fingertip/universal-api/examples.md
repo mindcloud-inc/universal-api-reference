@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Fingertip connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fingertip/latest/actions/get-health-check?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fingertip/actions/get-health-check/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fingertip/latest/actions/get-health-check?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fingertip/actions/get-health-check/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,20 +53,22 @@ See the full [Get Health Check action reference](actions/get-health-check.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fingertip/latest/actions/create-block" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fingertip/actions/create-block/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "pageId": "string",
-  "name": "Ava Chen",
-  "kind": "string",
-  "componentBlockId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pageId": "string",
+    "name": "Ava Chen",
+    "kind": "string",
+    "componentBlockId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fingertip/latest/actions/create-block', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fingertip/actions/create-block/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,10 +76,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fingerti
   },
   body: JSON.stringify({
     connectionId,
-    "pageId": "string",
-    "name": "Ava Chen",
-    "kind": "string",
-    "componentBlockId": "string"
+    arguments: {
+      "pageId": "string",
+      "name": "Ava Chen",
+      "kind": "string",
+      "componentBlockId": "string"
+    }
   })
 });
 

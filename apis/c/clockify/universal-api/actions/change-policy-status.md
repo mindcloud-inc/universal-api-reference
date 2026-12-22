@@ -3,37 +3,41 @@
 Updates a policy status in Clockify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/clockify/latest/actions/change-policy-status
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/change-policy-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/change-policy-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/change-policy-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": "string",
-  "id": "string",
-  "status": "ACTIVE"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string",
+    "id": "string",
+    "status": "ACTIVE"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clockify/latest/actions/change-policy-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/change-policy-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": "string",
-    "id": "string",
-    "status": "ACTIVE"
+    arguments: {
+      "workspaceId": "string",
+      "id": "string",
+      "status": "ACTIVE"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

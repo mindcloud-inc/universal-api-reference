@@ -3,27 +3,29 @@
 Publishes a Wisewand entity to WordPress.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wisewand/latest/actions/publish-entity-to-wordpress
+POST https://connect.mindcloud.co/v2/universal/apps/wisewand/actions/publish-entity-to-wordpress/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wisewand `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wisewand `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wisewand/latest/actions/publish-entity-to-wordpress" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wisewand/actions/publish-entity-to-wordpress/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entity_id": "test-id",
-  "connection_id": "test-id",
-  "status": "draft"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entity_id": "test-id",
+    "connection_id": "test-id",
+    "status": "draft"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wisewand/latest/actions/publish-entity-to-wordpress', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wisewand/actions/publish-entity-to-wordpress/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wisewand
   },
   body: JSON.stringify({
     connectionId,
-    "entity_id": "test-id",
-    "connection_id": "test-id",
-    "status": "draft"
+    arguments: {
+      "entity_id": "test-id",
+      "connection_id": "test-id",
+      "status": "draft"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

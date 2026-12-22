@@ -3,25 +3,27 @@
 Unsubscribes a domain from your GMass account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gMass/latest/actions/add-unsubscribed-domain
+POST https://connect.mindcloud.co/v2/universal/apps/gMass/actions/add-unsubscribed-domain/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GMass `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GMass `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gMass/latest/actions/add-unsubscribed-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gMass/actions/add-unsubscribed-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "codex-stage3.invalid"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "codex-stage3.invalid"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gMass/latest/actions/add-unsubscribed-domain', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gMass/actions/add-unsubscribed-domain/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gMass/la
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "codex-stage3.invalid"
+    arguments: {
+      "domain": "codex-stage3.invalid"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

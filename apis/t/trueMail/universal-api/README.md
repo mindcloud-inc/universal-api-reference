@@ -11,41 +11,46 @@ Verify email addresses, inspect usage, and manage MailCop filters from TrueMail.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Usage](actions/check-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trueMail/latest/actions/check-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trueMail/actions/check-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email](actions/verify-email.md) | GET | Validates an email address in TrueMail. |
-| [Verify Email MX](actions/verify-email-mx.md) | GET | Validates an email address with MX checks in TrueMail. |
-| [Verify Email SMTP](actions/verify-email-smtp.md) | GET | Validates an email address with SMTP checks in TrueMail. |
+| [Verify Email](actions/verify-email.md) | read | Validates an email address in TrueMail. |
+| [Verify Email MX](actions/verify-email-mx.md) | read | Validates an email address with MX checks in TrueMail. |
+| [Verify Email SMTP](actions/verify-email-smtp.md) | read | Validates an email address with SMTP checks in TrueMail. |
 
 ### Policies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Filter](actions/create-filter.md) | POST | Creates a new blocklist filter in TrueMail. |
-| [Delete Filter](actions/delete-filter.md) | DELETE | Deletes an existing blocklist filter from TrueMail. |
-| [List Domain Filters](actions/list-domain-filters.md) | GET | Retrieves saved domain filters from TrueMail. |
-| [List Email Filters](actions/list-email-filters.md) | GET | Retrieves saved email filters from TrueMail. |
-| [List Filters](actions/list-filters.md) | GET | Retrieves saved blocklist filters from TrueMail. |
-| [List IP Filters](actions/list-ip-filters.md) | GET | Retrieves saved IP address filters from TrueMail. |
+| [Create Filter](actions/create-filter.md) | create | Creates a new blocklist filter in TrueMail. |
+| [Delete Filter](actions/delete-filter.md) | delete | Deletes an existing blocklist filter from TrueMail. |
+| [List Domain Filters](actions/list-domain-filters.md) | read | Retrieves saved domain filters from TrueMail. |
+| [List Email Filters](actions/list-email-filters.md) | read | Retrieves saved email filters from TrueMail. |
+| [List Filters](actions/list-filters.md) | read | Retrieves saved blocklist filters from TrueMail. |
+| [List IP Filters](actions/list-ip-filters.md) | read | Retrieves saved IP address filters from TrueMail. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Usage](actions/check-usage.md) | GET | Retrieves account usage details from TrueMail. |
+| [Check Usage](actions/check-usage.md) | read | Retrieves account usage details from TrueMail. |
 

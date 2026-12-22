@@ -7,27 +7,44 @@ These examples use the MindCloud API key and Veteran Confirmation connection des
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/veteranConfirmation/latest/actions/confirm-veteran-status?connectionId=$CONNECTION_ID&firstName=Alfredo&lastName=Armstrong&birthDate=1993-06-08&streetAddressLine1=17020%20Tortoise%20St&city=Round%20Rock&state=TX&zipCode=78664&country=USA" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veteranConfirmation/actions/confirm-veteran-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Alfredo",
+    "lastName": "Armstrong",
+    "birthDate": "1993-06-08",
+    "streetAddressLine1": "17020 Tortoise St",
+    "city": "Round Rock",
+    "state": "TX",
+    "zipCode": "78664",
+    "country": "USA"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "firstName": "Alfredo",
-  "lastName": "Armstrong",
-  "birthDate": "1993-06-08",
-  "streetAddressLine1": "17020 Tortoise St",
-  "city": "Round Rock",
-  "state": "TX",
-  "zipCode": "78664",
-  "country": "USA"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/veteranConfirmation/latest/actions/confirm-veteran-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veteranConfirmation/actions/confirm-veteran-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "firstName": "Alfredo",
+      "lastName": "Armstrong",
+      "birthDate": "1993-06-08",
+      "streetAddressLine1": "17020 Tortoise St",
+      "city": "Round Rock",
+      "state": "TX",
+      "zipCode": "78664",
+      "country": "USA"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -11,50 +11,55 @@ SMS reminder platform for managing reminder campaigns, contacts, one-time messag
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Campaigns](actions/list-campaigns.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/remindlo/latest/actions/list-campaigns?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/remindlo/actions/list-campaigns/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Campaign Enrollment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enroll Contact In Campaign](actions/enroll-contact-in-campaign.md) | POST |  |
+| [Enroll Contact In Campaign](actions/enroll-contact-in-campaign.md) | create |  |
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaigns](actions/list-campaigns.md) | GET |  |
+| [List Campaigns](actions/list-campaigns.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Upsert Contact](actions/upsert-contact.md) | POST |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Upsert Contact](actions/upsert-contact.md) | create |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Message](actions/send-message.md) | POST |  |
+| [Send Message](actions/send-message.md) | create |  |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 

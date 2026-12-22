@@ -3,29 +3,40 @@
 Finds payment intents in Fiserv by filter criteria.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/fiserv/latest/actions/search-payment-intents
+POST https://connect.mindcloud.co/v2/universal/apps/fiserv/actions/search-payment-intents/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fiserv `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fiserv `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fiserv/latest/actions/search-payment-intents?connectionId=$CONNECTION_ID&xAccountId=string&requestBody=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fiserv/actions/search-payment-intents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "xAccountId": "string",
+    "requestBody": {}
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "xAccountId": "string",
-  "requestBody": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fiserv/latest/actions/search-payment-intents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fiserv/actions/search-payment-intents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "xAccountId": "string",
+      "requestBody": {}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

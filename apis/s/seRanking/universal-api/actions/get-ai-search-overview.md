@@ -3,31 +3,44 @@
 Retrieves AI search overview data from SE Ranking Data.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/get-ai-search-overview
+POST https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/get-ai-search-overview/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SE Ranking Data `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SE Ranking Data `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/get-ai-search-overview?connectionId=$CONNECTION_ID&engine=chatgpt&scope=base_domain&source=us&target=seranking.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/get-ai-search-overview/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engine": "chatgpt",
+    "scope": "base_domain",
+    "source": "us",
+    "target": "seranking.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "engine": "chatgpt",
-  "scope": "base_domain",
-  "source": "us",
-  "target": "seranking.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/get-ai-search-overview?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/get-ai-search-overview/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "engine": "chatgpt",
+      "scope": "base_domain",
+      "source": "us",
+      "target": "seranking.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

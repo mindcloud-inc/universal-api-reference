@@ -3,29 +3,31 @@
 Creates row merges in Firebolt.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/merge-rows
+POST https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/merge-rows/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Firebolt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Firebolt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/merge-rows" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/merge-rows/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
-  "targetTableName": "mc_fb_act_20260422_table",
-  "sourceClause": "(SELECT 4 AS id, '\''fresh'\'' AS status, CURRENT_TIMESTAMP AS updated_at, '\''merged-four'\'' AS value) AS src",
-  "joinCondition": "mc_fb_act_20260422_table.id = src.id",
-  "whenClauses": "WHEN MATCHED THEN UPDATE SET status = src.status, updated_at = src.updated_at, value = src.value WHEN NOT MATCHED THEN INSERT (id, status, updated_at, value) VALUES (src.id, src.status, src.updated_at, src.value)"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+    "targetTableName": "mc_fb_act_20260422_table",
+    "sourceClause": "(SELECT 4 AS id, '\''fresh'\'' AS status, CURRENT_TIMESTAMP AS updated_at, '\''merged-four'\'' AS value) AS src",
+    "joinCondition": "mc_fb_act_20260422_table.id = src.id",
+    "whenClauses": "WHEN MATCHED THEN UPDATE SET status = src.status, updated_at = src.updated_at, value = src.value WHEN NOT MATCHED THEN INSERT (id, status, updated_at, value) VALUES (src.id, src.status, src.updated_at, src.value)"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/merge-rows', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/merge-rows/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt
   },
   body: JSON.stringify({
     connectionId,
-    "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
-    "targetTableName": "mc_fb_act_20260422_table",
-    "sourceClause": "(SELECT 4 AS id, 'fresh' AS status, CURRENT_TIMESTAMP AS updated_at, 'merged-four' AS value) AS src",
-    "joinCondition": "mc_fb_act_20260422_table.id = src.id",
-    "whenClauses": "WHEN MATCHED THEN UPDATE SET status = src.status, updated_at = src.updated_at, value = src.value WHEN NOT MATCHED THEN INSERT (id, status, updated_at, value) VALUES (src.id, src.status, src.updated_at, src.value)"
+    arguments: {
+      "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+      "targetTableName": "mc_fb_act_20260422_table",
+      "sourceClause": "(SELECT 4 AS id, 'fresh' AS status, CURRENT_TIMESTAMP AS updated_at, 'merged-four' AS value) AS src",
+      "joinCondition": "mc_fb_act_20260422_table.id = src.id",
+      "whenClauses": "WHEN MATCHED THEN UPDATE SET status = src.status, updated_at = src.updated_at, value = src.value WHEN NOT MATCHED THEN INSERT (id, status, updated_at, value) VALUES (src.id, src.status, src.updated_at, src.value)"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,30 +3,32 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/listrakEmail/latest/actions/send-transactional-email
+POST https://connect.mindcloud.co/v2/universal/apps/listrakEmail/actions/send-transactional-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Listrak Email `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Listrak Email `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/listrakEmail/latest/actions/send-transactional-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/listrakEmail/actions/send-transactional-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listId": 1,
-  "transactionalMessageId": 1,
-  "emailAddress": "customer@example.com",
-  "segmentationFieldValues[]": "[object Object]",
-  "segmentationFieldValues[].segmentationFieldId": 1,
-  "segmentationFieldValues[].value": "1004827"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": 1,
+    "transactionalMessageId": 1,
+    "emailAddress": "customer@example.com",
+    "segmentationFieldValues[]": "[object Object]",
+    "segmentationFieldValues[].segmentationFieldId": 1,
+    "segmentationFieldValues[].value": "1004827"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/listrakEmail/latest/actions/send-transactional-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/listrakEmail/actions/send-transactional-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/listrakE
   },
   body: JSON.stringify({
     connectionId,
-    "listId": 1,
-    "transactionalMessageId": 1,
-    "emailAddress": "customer@example.com",
-    "segmentationFieldValues[]": "[object Object]",
-    "segmentationFieldValues[].segmentationFieldId": 1,
-    "segmentationFieldValues[].value": "1004827"
+    arguments: {
+      "listId": 1,
+      "transactionalMessageId": 1,
+      "emailAddress": "customer@example.com",
+      "segmentationFieldValues[]": "[object Object]",
+      "segmentationFieldValues[].segmentationFieldId": 1,
+      "segmentationFieldValues[].value": "1004827"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

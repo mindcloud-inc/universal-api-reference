@@ -3,31 +3,33 @@
 Creates a new live product feed in Bluebarry.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bluebarry/latest/actions/create-live-product-feed
+POST https://connect.mindcloud.co/v2/universal/apps/bluebarry/actions/create-live-product-feed/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bluebarry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bluebarry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bluebarry/latest/actions/create-live-product-feed" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bluebarry/actions/create-live-product-feed/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bluebarry/latest/actions/create-live-product-feed', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bluebarry/actions/create-live-product-feed/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

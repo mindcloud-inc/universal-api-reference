@@ -3,46 +3,20 @@
 Updates an existing broadcast in Kit.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/kit/latest/actions/update-broadcast
+POST https://connect.mindcloud.co/v2/universal/apps/kit/actions/update-broadcast/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/kit/latest/actions/update-broadcast" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kit/actions/update-broadcast/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1,
-  "subject": "string",
-  "preview_text": "string",
-  "content": "string",
-  "description": "string",
-  "public": true,
-  "published_at": "2026-05-07T12:00:00.000Z",
-  "send_at": "2026-05-07T12:00:00.000Z",
-  "thumbnail_url": "https://example.com",
-  "thumbnail_alt": "string",
-  "email_template_id": 1,
-  "email_address": "ava@example.com",
-  "subscriber_filter[]": [
-    {}
-  ]
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kit/latest/actions/update-broadcast', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "id": 1,
     "subject": "string",
     "preview_text": "string",
@@ -55,7 +29,37 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kit/late
     "thumbnail_alt": "string",
     "email_template_id": 1,
     "email_address": "ava@example.com",
-    "subscriber_filter[]": [{}]
+    "subscriber_filter[]": [
+      {}
+    ]
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kit/actions/update-broadcast/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1,
+      "subject": "string",
+      "preview_text": "string",
+      "content": "string",
+      "description": "string",
+      "public": true,
+      "published_at": "2026-05-07T12:00:00.000Z",
+      "send_at": "2026-05-07T12:00:00.000Z",
+      "thumbnail_url": "https://example.com",
+      "thumbnail_alt": "string",
+      "email_template_id": 1,
+      "email_address": "ava@example.com",
+      "subscriber_filter[]": [{}]
+    }
   })
 });
 
@@ -64,7 +68,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Shopify connection described in [au
 Retrieves products from Shopify with GraphQL.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shopify/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shopify/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shopify/latest/actions/list-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shopify/actions/list-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -119,18 +128,20 @@ See the full [List Products action reference](actions/list-products.md), or [try
 Activates an inventory item in Shopify.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shopify/latest/actions/activate-inventory-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shopify/actions/activate-inventory-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.inventoryItemId": "string",
-  "variables.locationId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.inventoryItemId": "string",
+    "variables.locationId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shopify/latest/actions/activate-inventory-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shopify/actions/activate-inventory-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -138,8 +149,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/shopify/
   },
   body: JSON.stringify({
     connectionId,
-    "variables.inventoryItemId": "string",
-    "variables.locationId": "string"
+    arguments: {
+      "variables.inventoryItemId": "string",
+      "variables.locationId": "string"
+    }
   })
 });
 

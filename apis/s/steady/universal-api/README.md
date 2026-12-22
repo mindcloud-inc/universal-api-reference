@@ -11,52 +11,57 @@ Use Steady OAuth2 for member-scoped endpoints like /users/me and /subscriptions/
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Publication](actions/get-publication.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/steady/latest/actions/get-publication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/steady/actions/get-publication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Audio Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Audio Post](actions/create-audio-post.md) | POST | Creates a new audio post in Steady. |
-| [Delete Audio Post](actions/delete-audio-post.md) | DELETE | Deletes an existing audio post from Steady. |
-| [Update Audio Post](actions/update-audio-post.md) | PUT | Updates an existing audio post in Steady. |
+| [Create Audio Post](actions/create-audio-post.md) | create | Creates a new audio post in Steady. |
+| [Delete Audio Post](actions/delete-audio-post.md) | delete | Deletes an existing audio post from Steady. |
+| [Update Audio Post](actions/update-audio-post.md) | update | Updates an existing audio post in Steady. |
 
 ### Newsletter Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Newsletter Subscribers](actions/list-newsletter-subscribers.md) | GET | Retrieves newsletter subscribers for a Steady publication. |
-| [Send Double Opt-In Email](actions/send-double-opt-in-email.md) | POST | Sends a double opt-in email from Steady. |
+| [List Newsletter Subscribers](actions/list-newsletter-subscribers.md) | read | Retrieves newsletter subscribers for a Steady publication. |
+| [Send Double Opt-In Email](actions/send-double-opt-in-email.md) | create | Sends a double opt-in email from Steady. |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Plans](actions/list-plans.md) | GET | Retrieves membership plans for a Steady publication. |
-| [List Plans for Access Control](actions/list-plans-for-access-control.md) | GET | Retrieves plans for post access control in Steady. |
+| [List Plans](actions/list-plans.md) | read | Retrieves membership plans for a Steady publication. |
+| [List Plans for Access Control](actions/list-plans-for-access-control.md) | read | Retrieves plans for post access control in Steady. |
 
 ### Publication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Publication](actions/get-publication.md) | GET | Retrieves publication details for a Steady publication. |
+| [Get Publication](actions/get-publication.md) | read | Retrieves publication details for a Steady publication. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Subscription](actions/cancel-subscription.md) | PUT | Cancels a Steady subscription at the current term's end. |
-| [List Active Subscriptions](actions/list-active-subscriptions.md) | GET | Retrieves active subscriptions for a Steady publication. |
-| [List Inactive Subscriptions](actions/list-inactive-subscriptions.md) | GET | Retrieves inactive subscriptions for a Steady publication. |
+| [Cancel Subscription](actions/cancel-subscription.md) | update | Cancels a Steady subscription at the current term's end. |
+| [List Active Subscriptions](actions/list-active-subscriptions.md) | read | Retrieves active subscriptions for a Steady publication. |
+| [List Inactive Subscriptions](actions/list-inactive-subscriptions.md) | read | Retrieves inactive subscriptions for a Steady publication. |
 

@@ -3,29 +3,40 @@
 Purges a sub-image from the imgix cache.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/imgix/latest/actions/purge-sub-image
+POST https://connect.mindcloud.co/v2/universal/apps/imgix/actions/purge-sub-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a imgix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a imgix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/imgix/latest/actions/purge-sub-image?connectionId=$CONNECTION_ID&sourceId=69de49d580720625c04f9162&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imgix/actions/purge-sub-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceId": "69de49d580720625c04f9162",
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sourceId": "69de49d580720625c04f9162",
-  "url": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/imgix/latest/actions/purge-sub-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/imgix/actions/purge-sub-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sourceId": "69de49d580720625c04f9162",
+      "url": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

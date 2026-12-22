@@ -11,70 +11,75 @@ Manage email campaigns, mailing lists, templates, and senders
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Information](actions/get-account-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/get-account-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/get-account-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign](actions/create-campaign.md) | POST | Creates a new campaign in SendPulse. |
-| [Get Campaign Information](actions/get-campaign-information.md) | GET | Retrieves a campaign from SendPulse by ID. |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves a list of campaigns from SendPulse. |
-| [List Campaigns For Mailing List](actions/list-campaigns-for-mailing-list.md) | GET | Retrieves campaigns for a SendPulse mailing list. |
-| [Update Scheduled Campaign](actions/update-scheduled-campaign.md) | PUT | Updates a scheduled campaign in SendPulse. |
+| [Create Campaign](actions/create-campaign.md) | create | Creates a new campaign in SendPulse. |
+| [Get Campaign Information](actions/get-campaign-information.md) | read | Retrieves a campaign from SendPulse by ID. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves a list of campaigns from SendPulse. |
+| [List Campaigns For Mailing List](actions/list-campaigns-for-mailing-list.md) | read | Retrieves campaigns for a SendPulse mailing list. |
+| [Update Scheduled Campaign](actions/update-scheduled-campaign.md) | update | Updates a scheduled campaign in SendPulse. |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Sender](actions/add-sender.md) | POST | Creates a sender address in SendPulse. |
-| [List Senders](actions/list-senders.md) | GET | Retrieves a list of senders from SendPulse. |
+| [Add Sender](actions/add-sender.md) | create | Creates a sender address in SendPulse. |
+| [List Senders](actions/list-senders.md) | read | Retrieves a list of senders from SendPulse. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Mailing List](actions/create-mailing-list.md) | POST | Creates a new mailing list in SendPulse. |
-| [Get Mailing List Campaign Cost](actions/get-mailing-list-campaign-cost.md) | GET | Retrieves campaign cost for a SendPulse mailing list. |
-| [Get Mailing List Information](actions/get-mailing-list-information.md) | GET | Retrieves a mailing list from SendPulse by ID. |
-| [List Mailing List Variables](actions/list-mailing-list-variables.md) | GET | Retrieves variables for a SendPulse mailing list. |
-| [List Mailing Lists](actions/list-mailing-lists.md) | GET | Retrieves a list of mailing lists from SendPulse. |
-| [Update Mailing List](actions/update-mailing-list.md) | PUT | Updates an existing mailing list in SendPulse. |
+| [Create Mailing List](actions/create-mailing-list.md) | create | Creates a new mailing list in SendPulse. |
+| [Get Mailing List Campaign Cost](actions/get-mailing-list-campaign-cost.md) | read | Retrieves campaign cost for a SendPulse mailing list. |
+| [Get Mailing List Information](actions/get-mailing-list-information.md) | read | Retrieves a mailing list from SendPulse by ID. |
+| [List Mailing List Variables](actions/list-mailing-list-variables.md) | read | Retrieves variables for a SendPulse mailing list. |
+| [List Mailing Lists](actions/list-mailing-lists.md) | read | Retrieves a list of mailing lists from SendPulse. |
+| [Update Mailing List](actions/update-mailing-list.md) | update | Updates an existing mailing list in SendPulse. |
 
 ### Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Emails to Mailing List](actions/add-emails-to-mailing-list.md) | POST | Creates subscribers in a SendPulse mailing list. |
-| [Delete Emails From Mailing List](actions/delete-emails-from-mailing-list.md) | DELETE | Deletes subscribers from a SendPulse mailing list. |
-| [Get Mailing List Contact Count](actions/get-mailing-list-contact-count.md) | GET | Retrieves the contact count for a SendPulse mailing list. |
-| [List Mailing List Emails](actions/list-mailing-list-emails.md) | GET | Retrieves emails from a SendPulse mailing list. |
+| [Add Emails to Mailing List](actions/add-emails-to-mailing-list.md) | create | Creates subscribers in a SendPulse mailing list. |
+| [Delete Emails From Mailing List](actions/delete-emails-from-mailing-list.md) | delete | Deletes subscribers from a SendPulse mailing list. |
+| [Get Mailing List Contact Count](actions/get-mailing-list-contact-count.md) | read | Retrieves the contact count for a SendPulse mailing list. |
+| [List Mailing List Emails](actions/list-mailing-list-emails.md) | read | Retrieves emails from a SendPulse mailing list. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST | Creates a new template in SendPulse. |
-| [Get Template Information](actions/get-template-information.md) | GET | Retrieves a template from SendPulse by ID. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves a list of templates from SendPulse. |
-| [Update Template](actions/update-template.md) | PUT | Updates an existing template in SendPulse. |
+| [Create Template](actions/create-template.md) | create | Creates a new template in SendPulse. |
+| [Get Template Information](actions/get-template-information.md) | read | Retrieves a template from SendPulse by ID. |
+| [List Templates](actions/list-templates.md) | read | Retrieves a list of templates from SendPulse. |
+| [Update Template](actions/update-template.md) | update | Updates an existing template in SendPulse. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Information](actions/get-account-information.md) | GET | Retrieves account profile information from SendPulse. |
-| [Get Balance Information](actions/get-balance-information.md) | GET | Retrieves account balance information from SendPulse. |
-| [Get Detailed Balance Information](actions/get-detailed-balance-information.md) | GET | Retrieves detailed account balance information from SendPulse. |
+| [Get Account Information](actions/get-account-information.md) | read | Retrieves account profile information from SendPulse. |
+| [Get Balance Information](actions/get-balance-information.md) | read | Retrieves account balance information from SendPulse. |
+| [Get Detailed Balance Information](actions/get-detailed-balance-information.md) | read | Retrieves detailed account balance information from SendPulse. |
 

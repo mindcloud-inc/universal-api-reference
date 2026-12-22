@@ -3,28 +3,38 @@
 Deletes an email campaign from Constant Contact.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/constantContact/latest/actions/delete-email-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/constantContact/actions/delete-email-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Constant Contact `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Constant Contact `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/constantContact/latest/actions/delete-email-campaign?connectionId=$CONNECTION_ID&campaignId=91569d46-00e4-4a4d-9a4c-d17d98740d04" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/constantContact/actions/delete-email-campaign/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "91569d46-00e4-4a4d-9a4c-d17d98740d04"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "campaignId": "91569d46-00e4-4a4d-9a4c-d17d98740d04"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/constantContact/latest/actions/delete-email-campaign?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/constantContact/actions/delete-email-campaign/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "campaignId": "91569d46-00e4-4a4d-9a4c-d17d98740d04"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

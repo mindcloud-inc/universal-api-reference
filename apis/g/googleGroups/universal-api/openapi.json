@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/googleGroups/latest/actions/add-group-member": {
+    "/v2/universal/apps/googleGroups/actions/add-group-member/run": {
       "post": {
         "operationId": "googleGroups.add-group-member",
         "summary": "Add Group Member",
@@ -40,30 +40,38 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "groupKey",
-                  "email"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "groupKey": {
-                    "type": "string",
-                    "description": "The group email address, group alias, or unique group ID."
-                  },
-                  "email": {
-                    "type": "string",
-                    "description": "The member's email address. This field is required when adding a member."
-                  },
-                  "role": {
-                    "type": "string",
-                    "description": "The member's role in the group, such as MEMBER, MANAGER, or OWNER."
-                  },
-                  "deliverySettings": {
-                    "type": "string",
-                    "description": "Email delivery preference for the member, such as ALL_MAIL, DAILY, DIGEST, DISABLED, or NONE."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey",
+                      "email"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "The member's email address. This field is required when adding a member."
+                      },
+                      "role": {
+                        "type": "string",
+                        "description": "The member's role in the group, such as MEMBER, MANAGER, or OWNER."
+                      },
+                      "deliverySettings": {
+                        "type": "string",
+                        "description": "Email delivery preference for the member, such as ALL_MAIL, DAILY, DIGEST, DISABLED, or NONE."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -80,8 +88,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -132,122 +139,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/check-group-membership": {
-      "get": {
+    "/v2/universal/apps/googleGroups/actions/check-group-membership/run": {
+      "post": {
         "operationId": "googleGroups.check-group-membership",
         "summary": "Check Group Membership",
         "description": "Checks whether a member belongs to a group in Google Groups.",
@@ -259,46 +178,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "groupKey",
-            "in": "query",
-            "required": true,
-            "description": "The group email address, group alias, or unique group ID.",
-            "schema": {
-              "type": "string",
-              "description": "The group email address, group alias, or unique group ID."
-            }
-          },
-          {
-            "name": "memberKey",
-            "in": "query",
-            "required": true,
-            "description": "The member email address or unique member ID.",
-            "schema": {
-              "type": "string",
-              "description": "The member email address or unique member ID."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey",
+                      "memberKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      },
+                      "memberKey": {
+                        "type": "string",
+                        "description": "The member email address or unique member ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -308,8 +229,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -340,121 +260,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/create-group": {
+    "/v2/universal/apps/googleGroups/actions/create-group/run": {
       "post": {
         "operationId": "googleGroups.create-group",
         "summary": "Create Group",
@@ -474,25 +306,33 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "email"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "email": {
-                    "type": "string",
-                    "description": "The group's primary email address. This field is required when creating a group."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "The group's display name."
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "An optional description for the group."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "email"
+                    ],
+                    "properties": {
+                      "email": {
+                        "type": "string",
+                        "description": "The group's primary email address. This field is required when creating a group."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "The group's display name."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "An optional description for the group."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -509,8 +349,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -558,121 +397,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/create-group-alias": {
+    "/v2/universal/apps/googleGroups/actions/create-group-alias/run": {
       "post": {
         "operationId": "googleGroups.create-group-alias",
         "summary": "Create Group Alias",
@@ -692,22 +443,30 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "groupKey",
-                  "alias"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "groupKey": {
-                    "type": "string",
-                    "description": "The group email address, group alias, or unique group ID."
-                  },
-                  "alias": {
-                    "type": "string",
-                    "description": "The editable alias email address to add to the group."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey",
+                      "alias"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      },
+                      "alias": {
+                        "type": "string",
+                        "description": "The editable alias email address to add to the group."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -724,8 +483,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -764,122 +522,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/delete-group": {
-      "delete": {
+    "/v2/universal/apps/googleGroups/actions/delete-group/run": {
+      "post": {
         "operationId": "googleGroups.delete-group",
         "summary": "Delete Group",
         "description": "Deletes an existing group from Google Groups.",
@@ -891,27 +561,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "groupKey",
-            "in": "query",
-            "required": true,
-            "description": "The group email address, group alias, or unique group ID.",
-            "schema": {
-              "type": "string",
-              "description": "The group email address, group alias, or unique group ID."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -921,8 +603,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -947,122 +628,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/delete-group-alias": {
-      "delete": {
+    "/v2/universal/apps/googleGroups/actions/delete-group-alias/run": {
+      "post": {
         "operationId": "googleGroups.delete-group-alias",
         "summary": "Delete Group Alias",
         "description": "Deletes a group alias from Google Groups.",
@@ -1074,37 +667,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "groupKey",
-            "in": "query",
-            "required": true,
-            "description": "The group email address, group alias, or unique group ID.",
-            "schema": {
-              "type": "string",
-              "description": "The group email address, group alias, or unique group ID."
-            }
-          },
-          {
-            "name": "alias",
-            "in": "query",
-            "required": true,
-            "description": "The alias email address to delete from the group.",
-            "schema": {
-              "type": "string",
-              "description": "The alias email address to delete from the group."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey",
+                      "alias"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      },
+                      "alias": {
+                        "type": "string",
+                        "description": "The alias email address to delete from the group."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1114,8 +714,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1140,122 +739,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/delete-group-member": {
-      "delete": {
+    "/v2/universal/apps/googleGroups/actions/delete-group-member/run": {
+      "post": {
         "operationId": "googleGroups.delete-group-member",
         "summary": "Delete Group Member",
         "description": "Deletes an existing group member from Google Groups.",
@@ -1267,37 +778,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "groupKey",
-            "in": "query",
-            "required": true,
-            "description": "The group email address, group alias, or unique group ID.",
-            "schema": {
-              "type": "string",
-              "description": "The group email address, group alias, or unique group ID."
-            }
-          },
-          {
-            "name": "memberKey",
-            "in": "query",
-            "required": true,
-            "description": "The member email address or unique member ID.",
-            "schema": {
-              "type": "string",
-              "description": "The member email address or unique member ID."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey",
+                      "memberKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      },
+                      "memberKey": {
+                        "type": "string",
+                        "description": "The member email address or unique member ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1307,8 +825,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1333,122 +850,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/get-group": {
-      "get": {
+    "/v2/universal/apps/googleGroups/actions/get-group/run": {
+      "post": {
         "operationId": "googleGroups.get-group",
         "summary": "Get Group",
         "description": "Retrieves a Google Group by key.",
@@ -1460,36 +889,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "groupKey",
-            "in": "query",
-            "required": true,
-            "description": "The group email address, group alias, or unique group ID.",
-            "schema": {
-              "type": "string",
-              "description": "The group email address, group alias, or unique group ID."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1499,8 +935,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1551,122 +986,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/get-group-member": {
-      "get": {
+    "/v2/universal/apps/googleGroups/actions/get-group-member/run": {
+      "post": {
         "operationId": "googleGroups.get-group-member",
         "summary": "Get Group Member",
         "description": "Retrieves a group member from Google Groups.",
@@ -1678,46 +1025,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "groupKey",
-            "in": "query",
-            "required": true,
-            "description": "The group email address, group alias, or unique group ID.",
-            "schema": {
-              "type": "string",
-              "description": "The group email address, group alias, or unique group ID."
-            }
-          },
-          {
-            "name": "memberKey",
-            "in": "query",
-            "required": true,
-            "description": "The member email address or unique member ID.",
-            "schema": {
-              "type": "string",
-              "description": "The member email address or unique member ID."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey",
+                      "memberKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      },
+                      "memberKey": {
+                        "type": "string",
+                        "description": "The member email address or unique member ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1727,8 +1076,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1779,122 +1127,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/get-group-settings": {
-      "get": {
+    "/v2/universal/apps/googleGroups/actions/get-group-settings/run": {
+      "post": {
         "operationId": "googleGroups.get-group-settings",
         "summary": "Get Group Settings",
         "description": "Retrieves settings for a group in Google Groups.",
@@ -1906,36 +1166,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "groupUniqueId",
-            "in": "query",
-            "required": true,
-            "description": "The group email address used by the Groups Settings API.",
-            "schema": {
-              "type": "string",
-              "description": "The group email address used by the Groups Settings API."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupUniqueId"
+                    ],
+                    "properties": {
+                      "groupUniqueId": {
+                        "type": "string",
+                        "description": "The group email address used by the Groups Settings API."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1945,8 +1212,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2049,122 +1315,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/list-group-aliases": {
-      "get": {
+    "/v2/universal/apps/googleGroups/actions/list-group-aliases/run": {
+      "post": {
         "operationId": "googleGroups.list-group-aliases",
         "summary": "List Group Aliases",
         "description": "Retrieves aliases for a group from Google Groups.",
@@ -2176,36 +1354,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "groupKey",
-            "in": "query",
-            "required": true,
-            "description": "The group email address, group alias, or unique group ID.",
-            "schema": {
-              "type": "string",
-              "description": "The group email address, group alias, or unique group ID."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2215,8 +1400,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2263,122 +1447,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/list-group-members": {
-      "get": {
+    "/v2/universal/apps/googleGroups/actions/list-group-members/run": {
+      "post": {
         "operationId": "googleGroups.list-group-members",
         "summary": "List Group Members",
         "description": "Retrieves members of a group from Google Groups.",
@@ -2390,36 +1486,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "groupKey",
-            "in": "query",
-            "required": true,
-            "description": "The group email address, group alias, or unique group ID.",
-            "schema": {
-              "type": "string",
-              "description": "The group email address, group alias, or unique group ID."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2429,8 +1532,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2478,122 +1580,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/list-groups": {
-      "get": {
+    "/v2/universal/apps/googleGroups/actions/list-groups/run": {
+      "post": {
         "operationId": "googleGroups.list-groups",
         "summary": "List Groups",
         "description": "Retrieves groups from Google Groups for a domain or user.",
@@ -2605,107 +1619,72 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "query",
-            "in": "query",
-            "required": false,
-            "description": "Search expression for Google Groups.",
-            "schema": {
-              "type": "string",
-              "description": "Search expression for Google Groups."
-            }
-          },
-          {
-            "name": "maxResults",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of groups to return per page.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum number of groups to return per page.",
-              "default": 100
-            }
-          },
-          {
-            "name": "orderBy",
-            "in": "query",
-            "required": false,
-            "description": "Field to sort by.",
-            "schema": {
-              "type": "string",
-              "description": "Field to sort by.",
-              "enum": [
-                "0"
-              ]
-            }
-          },
-          {
-            "name": "sortOrder",
-            "in": "query",
-            "required": false,
-            "description": "Sort direction when orderBy is provided.",
-            "schema": {
-              "type": "string",
-              "description": "Sort direction when orderBy is provided.",
-              "enum": [
-                "0",
-                "1"
-              ]
-            }
-          },
-          {
-            "name": "domain",
-            "in": "query",
-            "required": false,
-            "description": "Limit results to a single domain instead of the full customer.",
-            "schema": {
-              "type": "string",
-              "description": "Limit results to a single domain instead of the full customer.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "userKey",
-            "in": "query",
-            "required": false,
-            "description": "List only groups that the specified user belongs to.",
-            "schema": {
-              "type": "string",
-              "description": "List only groups that the specified user belongs to.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "pageToken",
-            "in": "query",
-            "required": false,
-            "description": "Token for the next page of results.",
-            "schema": {
-              "type": "string",
-              "description": "Token for the next page of results.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "Search expression for Google Groups."
+                      },
+                      "maxResults": {
+                        "type": "number",
+                        "description": "Maximum number of groups to return per page.",
+                        "default": 100
+                      },
+                      "orderBy": {
+                        "type": "string",
+                        "description": "Field to sort by.",
+                        "enum": [
+                          "0"
+                        ]
+                      },
+                      "sortOrder": {
+                        "type": "string",
+                        "description": "Sort direction when orderBy is provided.",
+                        "enum": [
+                          "0",
+                          "1"
+                        ]
+                      },
+                      "domain": {
+                        "type": "string",
+                        "description": "Limit results to a single domain instead of the full customer.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "userKey": {
+                        "type": "string",
+                        "description": "List only groups that the specified user belongs to.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "pageToken": {
+                        "type": "string",
+                        "description": "Token for the next page of results.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2715,8 +1694,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2782,122 +1760,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/patch-group": {
-      "put": {
+    "/v2/universal/apps/googleGroups/actions/patch-group/run": {
+      "post": {
         "operationId": "googleGroups.patch-group",
         "summary": "Patch Group",
         "description": "Updates an existing group in Google Groups.",
@@ -2916,29 +1806,37 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "groupKey"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "groupKey": {
-                    "type": "string",
-                    "description": "The group email address, group alias, or unique group ID."
-                  },
-                  "email": {
-                    "type": "string",
-                    "description": "The group's primary email address."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "The group's display name."
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "An optional description for the group."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "The group's primary email address."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "The group's display name."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "An optional description for the group."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2955,8 +1853,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3004,122 +1901,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/patch-group-member": {
-      "put": {
+    "/v2/universal/apps/googleGroups/actions/patch-group-member/run": {
+      "post": {
         "operationId": "googleGroups.patch-group-member",
         "summary": "Patch Group Member",
         "description": "Updates an existing group member in Google Groups.",
@@ -3138,30 +1947,38 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "groupKey",
-                  "memberKey"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "groupKey": {
-                    "type": "string",
-                    "description": "The group email address, group alias, or unique group ID."
-                  },
-                  "memberKey": {
-                    "type": "string",
-                    "description": "The member email address or unique member ID."
-                  },
-                  "role": {
-                    "type": "string",
-                    "description": "The member's role in the group, such as MEMBER, MANAGER, or OWNER."
-                  },
-                  "deliverySettings": {
-                    "type": "string",
-                    "description": "Email delivery preference for the member, such as ALL_MAIL, DAILY, DIGEST, DISABLED, or NONE."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey",
+                      "memberKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      },
+                      "memberKey": {
+                        "type": "string",
+                        "description": "The member email address or unique member ID."
+                      },
+                      "role": {
+                        "type": "string",
+                        "description": "The member's role in the group, such as MEMBER, MANAGER, or OWNER."
+                      },
+                      "deliverySettings": {
+                        "type": "string",
+                        "description": "Email delivery preference for the member, such as ALL_MAIL, DAILY, DIGEST, DISABLED, or NONE."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3178,8 +1995,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3230,122 +2046,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/patch-group-settings": {
-      "put": {
+    "/v2/universal/apps/googleGroups/actions/patch-group-settings/run": {
+      "post": {
         "operationId": "googleGroups.patch-group-settings",
         "summary": "Patch Group Settings",
         "description": "Updates group settings in Google Groups.",
@@ -3364,85 +2092,93 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "groupUniqueId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "groupUniqueId": {
-                    "type": "string",
-                    "description": "The group email address used by the Groups Settings API."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "The group's display name in Google Groups settings."
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "The group's description in Google Groups settings."
-                  },
-                  "whoCanJoin": {
-                    "type": "string",
-                    "description": "Who can join the group."
-                  },
-                  "whoCanViewMembership": {
-                    "type": "string",
-                    "description": "Who can view the group's membership list."
-                  },
-                  "whoCanViewGroup": {
-                    "type": "string",
-                    "description": "Who can view the group's messages."
-                  },
-                  "allowExternalMembers": {
-                    "type": "string",
-                    "description": "Whether external members are allowed in the group."
-                  },
-                  "whoCanPostMessage": {
-                    "type": "string",
-                    "description": "Who can post messages to the group."
-                  },
-                  "allowWebPosting": {
-                    "type": "string",
-                    "description": "Whether posting from the web UI is allowed."
-                  },
-                  "primaryLanguage": {
-                    "type": "string",
-                    "description": "The group's primary language tag."
-                  },
-                  "isArchived": {
-                    "type": "string",
-                    "description": "Whether group messages are archived."
-                  },
-                  "messageModerationLevel": {
-                    "type": "string",
-                    "description": "How new messages are moderated."
-                  },
-                  "whoCanModerateMembers": {
-                    "type": "string",
-                    "description": "Who can manage group members."
-                  },
-                  "whoCanModerateContent": {
-                    "type": "string",
-                    "description": "Who can moderate group content."
-                  },
-                  "enableCollaborativeInbox": {
-                    "type": "string",
-                    "description": "Whether collaborative inbox is enabled for the group."
-                  },
-                  "showInGroupDirectory": {
-                    "type": "string",
-                    "description": "Whether the group appears in the group directory."
-                  },
-                  "whoCanDiscoverGroup": {
-                    "type": "string",
-                    "description": "Who can discover the group."
-                  },
-                  "defaultSender": {
-                    "type": "string",
-                    "description": "The default sender identity for members who can post as the group."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupUniqueId"
+                    ],
+                    "properties": {
+                      "groupUniqueId": {
+                        "type": "string",
+                        "description": "The group email address used by the Groups Settings API."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "The group's display name in Google Groups settings."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "The group's description in Google Groups settings."
+                      },
+                      "whoCanJoin": {
+                        "type": "string",
+                        "description": "Who can join the group."
+                      },
+                      "whoCanViewMembership": {
+                        "type": "string",
+                        "description": "Who can view the group's membership list."
+                      },
+                      "whoCanViewGroup": {
+                        "type": "string",
+                        "description": "Who can view the group's messages."
+                      },
+                      "allowExternalMembers": {
+                        "type": "string",
+                        "description": "Whether external members are allowed in the group."
+                      },
+                      "whoCanPostMessage": {
+                        "type": "string",
+                        "description": "Who can post messages to the group."
+                      },
+                      "allowWebPosting": {
+                        "type": "string",
+                        "description": "Whether posting from the web UI is allowed."
+                      },
+                      "primaryLanguage": {
+                        "type": "string",
+                        "description": "The group's primary language tag."
+                      },
+                      "isArchived": {
+                        "type": "string",
+                        "description": "Whether group messages are archived."
+                      },
+                      "messageModerationLevel": {
+                        "type": "string",
+                        "description": "How new messages are moderated."
+                      },
+                      "whoCanModerateMembers": {
+                        "type": "string",
+                        "description": "Who can manage group members."
+                      },
+                      "whoCanModerateContent": {
+                        "type": "string",
+                        "description": "Who can moderate group content."
+                      },
+                      "enableCollaborativeInbox": {
+                        "type": "string",
+                        "description": "Whether collaborative inbox is enabled for the group."
+                      },
+                      "showInGroupDirectory": {
+                        "type": "string",
+                        "description": "Whether the group appears in the group directory."
+                      },
+                      "whoCanDiscoverGroup": {
+                        "type": "string",
+                        "description": "Who can discover the group."
+                      },
+                      "defaultSender": {
+                        "type": "string",
+                        "description": "The default sender identity for members who can post as the group."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3459,8 +2195,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3563,122 +2298,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/update-group": {
-      "put": {
+    "/v2/universal/apps/googleGroups/actions/update-group/run": {
+      "post": {
         "operationId": "googleGroups.update-group",
         "summary": "Update Group",
         "description": "Replaces an existing group in Google Groups.",
@@ -3697,29 +2344,37 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "groupKey"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "groupKey": {
-                    "type": "string",
-                    "description": "The group email address, group alias, or unique group ID."
-                  },
-                  "email": {
-                    "type": "string",
-                    "description": "The group's primary email address."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "The group's display name."
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "An optional description for the group."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "The group's primary email address."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "The group's display name."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "An optional description for the group."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3736,8 +2391,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3785,122 +2439,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/update-group-member": {
-      "put": {
+    "/v2/universal/apps/googleGroups/actions/update-group-member/run": {
+      "post": {
         "operationId": "googleGroups.update-group-member",
         "summary": "Update Group Member",
         "description": "Replaces an existing group member in Google Groups.",
@@ -3919,30 +2485,38 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "groupKey",
-                  "memberKey"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "groupKey": {
-                    "type": "string",
-                    "description": "The group email address, group alias, or unique group ID."
-                  },
-                  "memberKey": {
-                    "type": "string",
-                    "description": "The member email address or unique member ID."
-                  },
-                  "role": {
-                    "type": "string",
-                    "description": "The member's role in the group, such as MEMBER, MANAGER, or OWNER."
-                  },
-                  "deliverySettings": {
-                    "type": "string",
-                    "description": "Email delivery preference for the member, such as ALL_MAIL, DAILY, DIGEST, DISABLED, or NONE."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupKey",
+                      "memberKey"
+                    ],
+                    "properties": {
+                      "groupKey": {
+                        "type": "string",
+                        "description": "The group email address, group alias, or unique group ID."
+                      },
+                      "memberKey": {
+                        "type": "string",
+                        "description": "The member email address or unique member ID."
+                      },
+                      "role": {
+                        "type": "string",
+                        "description": "The member's role in the group, such as MEMBER, MANAGER, or OWNER."
+                      },
+                      "deliverySettings": {
+                        "type": "string",
+                        "description": "Email delivery preference for the member, such as ALL_MAIL, DAILY, DIGEST, DISABLED, or NONE."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3959,8 +2533,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4011,122 +2584,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleGroups/latest/actions/update-group-settings": {
-      "put": {
+    "/v2/universal/apps/googleGroups/actions/update-group-settings/run": {
+      "post": {
         "operationId": "googleGroups.update-group-settings",
         "summary": "Update Group Settings",
         "description": "Replaces group settings in Google Groups.",
@@ -4145,85 +2630,93 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "groupUniqueId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "groupUniqueId": {
-                    "type": "string",
-                    "description": "The group email address used by the Groups Settings API."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "The group's display name in Google Groups settings."
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "The group's description in Google Groups settings."
-                  },
-                  "whoCanJoin": {
-                    "type": "string",
-                    "description": "Who can join the group."
-                  },
-                  "whoCanViewMembership": {
-                    "type": "string",
-                    "description": "Who can view the group's membership list."
-                  },
-                  "whoCanViewGroup": {
-                    "type": "string",
-                    "description": "Who can view the group's messages."
-                  },
-                  "allowExternalMembers": {
-                    "type": "string",
-                    "description": "Whether external members are allowed in the group."
-                  },
-                  "whoCanPostMessage": {
-                    "type": "string",
-                    "description": "Who can post messages to the group."
-                  },
-                  "allowWebPosting": {
-                    "type": "string",
-                    "description": "Whether posting from the web UI is allowed."
-                  },
-                  "primaryLanguage": {
-                    "type": "string",
-                    "description": "The group's primary language tag."
-                  },
-                  "isArchived": {
-                    "type": "string",
-                    "description": "Whether group messages are archived."
-                  },
-                  "messageModerationLevel": {
-                    "type": "string",
-                    "description": "How new messages are moderated."
-                  },
-                  "whoCanModerateMembers": {
-                    "type": "string",
-                    "description": "Who can manage group members."
-                  },
-                  "whoCanModerateContent": {
-                    "type": "string",
-                    "description": "Who can moderate group content."
-                  },
-                  "enableCollaborativeInbox": {
-                    "type": "string",
-                    "description": "Whether collaborative inbox is enabled for the group."
-                  },
-                  "showInGroupDirectory": {
-                    "type": "string",
-                    "description": "Whether the group appears in the group directory."
-                  },
-                  "whoCanDiscoverGroup": {
-                    "type": "string",
-                    "description": "Who can discover the group."
-                  },
-                  "defaultSender": {
-                    "type": "string",
-                    "description": "The default sender identity for members who can post as the group."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupUniqueId"
+                    ],
+                    "properties": {
+                      "groupUniqueId": {
+                        "type": "string",
+                        "description": "The group email address used by the Groups Settings API."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "The group's display name in Google Groups settings."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "The group's description in Google Groups settings."
+                      },
+                      "whoCanJoin": {
+                        "type": "string",
+                        "description": "Who can join the group."
+                      },
+                      "whoCanViewMembership": {
+                        "type": "string",
+                        "description": "Who can view the group's membership list."
+                      },
+                      "whoCanViewGroup": {
+                        "type": "string",
+                        "description": "Who can view the group's messages."
+                      },
+                      "allowExternalMembers": {
+                        "type": "string",
+                        "description": "Whether external members are allowed in the group."
+                      },
+                      "whoCanPostMessage": {
+                        "type": "string",
+                        "description": "Who can post messages to the group."
+                      },
+                      "allowWebPosting": {
+                        "type": "string",
+                        "description": "Whether posting from the web UI is allowed."
+                      },
+                      "primaryLanguage": {
+                        "type": "string",
+                        "description": "The group's primary language tag."
+                      },
+                      "isArchived": {
+                        "type": "string",
+                        "description": "Whether group messages are archived."
+                      },
+                      "messageModerationLevel": {
+                        "type": "string",
+                        "description": "How new messages are moderated."
+                      },
+                      "whoCanModerateMembers": {
+                        "type": "string",
+                        "description": "Who can manage group members."
+                      },
+                      "whoCanModerateContent": {
+                        "type": "string",
+                        "description": "Who can moderate group content."
+                      },
+                      "enableCollaborativeInbox": {
+                        "type": "string",
+                        "description": "Whether collaborative inbox is enabled for the group."
+                      },
+                      "showInGroupDirectory": {
+                        "type": "string",
+                        "description": "Whether the group appears in the group directory."
+                      },
+                      "whoCanDiscoverGroup": {
+                        "type": "string",
+                        "description": "Who can discover the group."
+                      },
+                      "defaultSender": {
+                        "type": "string",
+                        "description": "The default sender identity for members who can post as the group."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4240,8 +2733,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4344,122 +2836,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

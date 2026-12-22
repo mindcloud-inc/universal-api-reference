@@ -11,49 +11,54 @@ Access DataForms.io templates, fields, forms, entries, and current-user data thr
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataFormsio/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataFormsio/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Data Form](actions/create-data-form.md) | POST | Creates a new data form in DataForms.io. |
-| [Delete Data Form](actions/delete-data-form.md) | DELETE | Deletes an existing data form from DataForms.io. |
-| [Get Data Form](actions/get-data-form.md) | GET | Retrieves a data form from DataForms.io. |
-| [List Data Forms](actions/list-data-forms.md) | GET | Retrieves data forms from DataForms.io. |
-| [Update Data Form](actions/update-data-form.md) | PUT | Updates an existing data form in DataForms.io. |
+| [Create Data Form](actions/create-data-form.md) | create | Creates a new data form in DataForms.io. |
+| [Delete Data Form](actions/delete-data-form.md) | delete | Deletes an existing data form from DataForms.io. |
+| [Get Data Form](actions/get-data-form.md) | read | Retrieves a data form from DataForms.io. |
+| [List Data Forms](actions/list-data-forms.md) | read | Retrieves data forms from DataForms.io. |
+| [Update Data Form](actions/update-data-form.md) | update | Updates an existing data form in DataForms.io. |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET | Retrieves a template from DataForms.io. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from DataForms.io. |
-| [Update Template](actions/update-template.md) | PUT | Updates an existing template in DataForms.io. |
+| [Get Template](actions/get-template.md) | read | Retrieves a template from DataForms.io. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from DataForms.io. |
+| [Update Template](actions/update-template.md) | update | Updates an existing template in DataForms.io. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Entry](actions/get-entry.md) | GET | Retrieves an entry from DataForms.io. |
-| [Get Field](actions/get-field.md) | GET | Retrieves a field from DataForms.io. |
-| [List Entries](actions/list-entries.md) | GET | Retrieves entries from DataForms.io. |
-| [List Fields](actions/list-fields.md) | GET | Retrieves fields from DataForms.io. |
+| [Get Entry](actions/get-entry.md) | read | Retrieves an entry from DataForms.io. |
+| [Get Field](actions/get-field.md) | read | Retrieves a field from DataForms.io. |
+| [List Entries](actions/list-entries.md) | read | Retrieves entries from DataForms.io. |
+| [List Fields](actions/list-fields.md) | read | Retrieves fields from DataForms.io. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from DataForms.io. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from DataForms.io. |
 

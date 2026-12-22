@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docuWriterai/latest/actions/create-space-document
+POST https://connect.mindcloud.co/v2/universal/apps/docuWriterai/actions/create-space-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DocuWriter.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DocuWriter.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docuWriterai/latest/actions/create-space-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docuWriterai/actions/create-space-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "string",
-  "space": 1,
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "string",
+    "space": 1,
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docuWriterai/latest/actions/create-space-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docuWriterai/actions/create-space-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docuWrit
   },
   body: JSON.stringify({
     connectionId,
-    "content": "string",
-    "space": 1,
-    "title": "string"
+    arguments: {
+      "content": "string",
+      "space": 1,
+      "title": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

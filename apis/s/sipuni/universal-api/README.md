@@ -11,42 +11,47 @@ Sipuni exposes telephony statistics exports and recording retrieval for Sipuni c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Operators](actions/list-operators.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sipuni/latest/actions/list-operators?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sipuni/actions/list-operators/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Attachments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CRM Recording](actions/get-crm-recording.md) | GET |  |
-| [Get Recording](actions/get-recording.md) | GET | Retrieves a call recording audio file from Sipuni. |
+| [Get CRM Recording](actions/get-crm-recording.md) | read |  |
+| [Get Recording](actions/get-recording.md) | read | Retrieves a call recording audio file from Sipuni. |
 
 ### Calls
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Call Number](actions/call-number.md) | POST |  |
+| [Call Number](actions/call-number.md) | create |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export All Statistics](actions/export-all-statistics.md) | GET | Exports all call recording entries from Sipuni. |
-| [Export Statistics](actions/export-statistics.md) | GET | Exports filtered call statistics from Sipuni. |
+| [Export All Statistics](actions/export-all-statistics.md) | read | Exports all call recording entries from Sipuni. |
+| [Export Statistics](actions/export-statistics.md) | read | Exports filtered call statistics from Sipuni. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Operators](actions/list-operators.md) | GET | Retrieves operators and presence statuses from Sipuni. |
+| [List Operators](actions/list-operators.md) | read | Retrieves operators and presence statuses from Sipuni. |
 

@@ -3,30 +3,32 @@
 Creates a new event in Airmeet.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/airmeet/latest/actions/create-airmeet
+POST https://connect.mindcloud.co/v2/universal/apps/airmeet/actions/create-airmeet/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Airmeet `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Airmeet `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/airmeet/latest/actions/create-airmeet" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airmeet/actions/create-airmeet/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventName": "Ava Chen",
-  "hostEmail": "ava@example.com",
-  "shortDesc": "string",
-  "timing.endTime": 1,
-  "timing.startTime": 1,
-  "timing.timezone": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventName": "Ava Chen",
+    "hostEmail": "ava@example.com",
+    "shortDesc": "string",
+    "timing.endTime": 1,
+    "timing.startTime": 1,
+    "timing.timezone": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/airmeet/latest/actions/create-airmeet', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airmeet/actions/create-airmeet/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/airmeet/
   },
   body: JSON.stringify({
     connectionId,
-    "eventName": "Ava Chen",
-    "hostEmail": "ava@example.com",
-    "shortDesc": "string",
-    "timing.endTime": 1,
-    "timing.startTime": 1,
-    "timing.timezone": "string"
+    arguments: {
+      "eventName": "Ava Chen",
+      "hostEmail": "ava@example.com",
+      "shortDesc": "string",
+      "timing.endTime": 1,
+      "timing.startTime": 1,
+      "timing.timezone": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

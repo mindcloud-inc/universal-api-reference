@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/abstractVATValidator/latest/actions/calculate-vat": {
-      "get": {
+    "/v2/universal/apps/abstractVATValidator/actions/calculate-vat/run": {
+      "post": {
         "operationId": "abstractVATValidator.calculate-vat",
         "summary": "Calculate VAT",
         "description": "Calculates VAT-compliant pricing for a country in Abstract VAT Validator.",
@@ -33,71 +33,61 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "amount",
-            "in": "query",
-            "required": true,
-            "description": "The amount to calculate VAT for or from.",
-            "schema": {
-              "type": "number",
-              "description": "The amount to calculate VAT for or from.",
-              "example": 175
-            }
-          },
-          {
-            "name": "country_code",
-            "in": "query",
-            "required": true,
-            "description": "Two-letter ISO 3166-1 alpha-2 country code for the transaction.",
-            "schema": {
-              "type": "string",
-              "description": "Two-letter ISO 3166-1 alpha-2 country code for the transaction.",
-              "example": "DE"
-            }
-          },
-          {
-            "name": "is_vat_incl",
-            "in": "query",
-            "required": false,
-            "description": "Set true when the amount already includes VAT and the API should split VAT out.",
-            "schema": {
-              "type": "boolean",
-              "description": "Set true when the amount already includes VAT and the API should split VAT out.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "vat_category",
-            "in": "query",
-            "required": false,
-            "description": "Optional reduced-rate goods category to apply when supported for the country.",
-            "schema": {
-              "type": "string",
-              "description": "Optional reduced-rate goods category to apply when supported for the country.",
-              "example": "standard",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "amount",
+                      "country_code"
+                    ],
+                    "properties": {
+                      "amount": {
+                        "type": "number",
+                        "description": "The amount to calculate VAT for or from.",
+                        "example": 175
+                      },
+                      "country_code": {
+                        "type": "string",
+                        "description": "Two-letter ISO 3166-1 alpha-2 country code for the transaction.",
+                        "example": "DE"
+                      },
+                      "is_vat_incl": {
+                        "type": "boolean",
+                        "description": "Set true when the amount already includes VAT and the API should split VAT out.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "vat_category": {
+                        "type": "string",
+                        "description": "Optional reduced-rate goods category to apply when supported for the country.",
+                        "example": "standard",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -107,8 +97,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -169,122 +158,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/abstractVATValidator/latest/actions/get-vat-categories": {
-      "get": {
+    "/v2/universal/apps/abstractVATValidator/actions/get-vat-categories/run": {
+      "post": {
         "operationId": "abstractVATValidator.get-vat-categories",
         "summary": "Get VAT Categories",
         "description": "Retrieves VAT rate categories for a country from Abstract VAT Validator.",
@@ -296,37 +197,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "country_code",
-            "in": "query",
-            "required": true,
-            "description": "Two-letter ISO 3166-1 alpha-2 country code to retrieve VAT categories for.",
-            "schema": {
-              "type": "string",
-              "description": "Two-letter ISO 3166-1 alpha-2 country code to retrieve VAT categories for.",
-              "example": "DE"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "country_code"
+                    ],
+                    "properties": {
+                      "country_code": {
+                        "type": "string",
+                        "description": "Two-letter ISO 3166-1 alpha-2 country code to retrieve VAT categories for.",
+                        "example": "DE"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -336,8 +244,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -380,122 +287,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/abstractVATValidator/latest/actions/validate-vat-number": {
-      "get": {
+    "/v2/universal/apps/abstractVATValidator/actions/validate-vat-number/run": {
+      "post": {
         "operationId": "abstractVATValidator.validate-vat-number",
         "summary": "Validate VAT Number",
         "description": "Validates a VAT number and returns company details from Abstract VAT Validator.",
@@ -507,37 +326,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "vat_number",
-            "in": "query",
-            "required": true,
-            "description": "The VAT number to validate.",
-            "schema": {
-              "type": "string",
-              "description": "The VAT number to validate.",
-              "example": "SE556656688001"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "vat_number"
+                    ],
+                    "properties": {
+                      "vat_number": {
+                        "type": "string",
+                        "description": "The VAT number to validate.",
+                        "example": "SE556656688001"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -547,8 +373,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -611,122 +436,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

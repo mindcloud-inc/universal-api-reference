@@ -3,28 +3,38 @@
 Finds recording videos in ClassDo by search criteria.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/classDo/latest/actions/search-recording-videos
+POST https://connect.mindcloud.co/v2/universal/apps/classDo/actions/search-recording-videos/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ClassDo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ClassDo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/classDo/latest/actions/search-recording-videos?connectionId=$CONNECTION_ID&query=query%20SearchRecordingVideos%20%7B%20viewer%20%7B%20searchRecordingVideos(input%3A%20%7B%20where%3A%20%7B%20roomId%3A%20%22ROOM_ID%22%20%7D%20%7D)%20%7B%20totalCount%20edges%20%7B%20node%20%7B%20id%20%7D%20%7D%20%7D%20%7D%20%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/classDo/actions/search-recording-videos/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query SearchRecordingVideos { viewer { searchRecordingVideos(input: { where: { roomId: \"ROOM_ID\" } }) { totalCount edges { node { id } } } } }"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query SearchRecordingVideos { viewer { searchRecordingVideos(input: { where: { roomId: \"ROOM_ID\" } }) { totalCount edges { node { id } } } } }"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/classDo/latest/actions/search-recording-videos?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/classDo/actions/search-recording-videos/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query SearchRecordingVideos { viewer { searchRecordingVideos(input: { where: { roomId: \"ROOM_ID\" } }) { totalCount edges { node { id } } } } }"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,37 +11,42 @@ Search and enrich people and company data with LeadIQ
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadIQ/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadIQ/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET |  |
+| [Get Account](actions/get-account.md) | read |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Grouped Advanced Search](actions/grouped-advanced-search.md) | GET |  |
-| [Search Company](actions/search-company.md) | GET |  |
+| [Grouped Advanced Search](actions/grouped-advanced-search.md) | read |  |
+| [Search Company](actions/search-company.md) | read |  |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Flat Advanced Search](actions/flat-advanced-search.md) | GET |  |
-| [Search People](actions/search-people.md) | GET |  |
-| [Submit Person Feedback](actions/submit-person-feedback.md) | PUT |  |
+| [Flat Advanced Search](actions/flat-advanced-search.md) | read |  |
+| [Search People](actions/search-people.md) | read |  |
+| [Submit Person Feedback](actions/submit-person-feedback.md) | update |  |
 

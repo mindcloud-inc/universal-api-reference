@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Everbill connection described in [a
 Retrieves articles from Everbill.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/everbill/latest/actions/list-articles?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/everbill/actions/list-articles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/everbill/latest/actions/list-articles?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/everbill/actions/list-articles/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,17 +53,19 @@ See the full [List Articles action reference](actions/list-articles.md), or [try
 Creates a new bill item in Everbill.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/everbill/latest/actions/add-bill-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/everbill/actions/add-bill-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/everbill/latest/actions/add-bill-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/everbill/actions/add-bill-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/everbill
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

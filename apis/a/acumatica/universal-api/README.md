@@ -11,222 +11,229 @@ An intuitive Cloud ERP system to power your whole business.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Acumatica Endpoints](actions/get-acumatica-erp-endpoints.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/get-acumatica-erp-endpoints?connectionId=$CONNECTION_ID&unusedParam=endpoints" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/get-acumatica-erp-endpoints/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "unusedParam": "endpoints"
+  }
+}'
 ```
 
 ## Actions (71)
 
 ### Bill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bill](actions/get-bill.md) | GET |  |
-| [List Bills](actions/list-bills.md) | GET |  |
-| [Reverse Bill](actions/reverse-bill.md) | PUT |  |
+| [Get Bill](actions/get-bill.md) | read |  |
+| [List Bills](actions/list-bills.md) | read |  |
+| [Reverse Bill](actions/reverse-bill.md) | update |  |
 
 ### Case
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cases](actions/list-cases.md) | GET |  |
+| [List Cases](actions/list-cases.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Contact](actions/create-or-update-contact.md) | PUT |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
+| [Create or Update Contact](actions/create-or-update-contact.md) | update |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Customer](actions/create-or-update-customer.md) | PUT |  |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
+| [Create or Update Customer](actions/create-or-update-customer.md) | update |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
 
 ### Datasets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Generic Inquiries](actions/list-generic-inquiries.md) | GET | Lists Generic Inquiries exposed through OData in the connected Acumatica tenant. |
-| [List Generic Inquiry Schemas](actions/list-generic-inquiry-schemas.md) | GET | Lists fields, types, keys and parameters for exposed Acumatica Generic Inquiries. |
+| [List Generic Inquiries](actions/list-generic-inquiries.md) | read | Lists Generic Inquiries exposed through OData in the connected Acumatica tenant. |
+| [List Generic Inquiry Schemas](actions/list-generic-inquiry-schemas.md) | read | Lists fields, types, keys and parameters for exposed Acumatica Generic Inquiries. |
 
 ### Employee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employees](actions/list-employees.md) | GET |  |
+| [List Employees](actions/list-employees.md) | read |  |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Employee](actions/create-employee.md) | POST |  |
+| [Create Employee](actions/create-employee.md) | create |  |
 
 ### Endpoints & Erp Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Acumatica Endpoints](actions/get-acumatica-erp-endpoints.md) | GET | Retrieve the Acumatica ERP Endpoints and the build version. |
+| [List Acumatica Endpoints](actions/get-acumatica-erp-endpoints.md) | read | Retrieve the Acumatica ERP Endpoints and the build version. |
 
 ### Inventories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Inventory Adjustment](actions/inventory-adjustment.md) | PUT |  |
-| [List Stock Items](actions/retrieve-stock-item.md) | GET |  |
+| [Inventory Adjustment](actions/inventory-adjustment.md) | update |  |
+| [List Stock Items](actions/retrieve-stock-item.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Leads](actions/list-leads.md) | GET |  |
+| [List Leads](actions/list-leads.md) | read |  |
 
 ### Opportunity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Opportunity](actions/create-or-update-opportunity.md) | PUT |  |
-| [Get Opportunity](actions/get-opportunity.md) | GET |  |
-| [Invoke Opportunity Action](actions/invoke-opportunity-action.md) | PUT |  |
-| [List Opportunities](actions/list-opportunities.md) | GET |  |
+| [Create or Update Opportunity](actions/create-or-update-opportunity.md) | update |  |
+| [Get Opportunity](actions/get-opportunity.md) | read |  |
+| [Invoke Opportunity Action](actions/invoke-opportunity-action.md) | update |  |
+| [List Opportunities](actions/list-opportunities.md) | read |  |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment](actions/create-payment.md) | POST |  |
-| [Get Payment](actions/list-payment-by-id.md) | GET |  |
-| [List Payments](actions/list-payments.md) | GET |  |
-| [Release Payment](actions/release-payment.md) | PUT |  |
-| [Void Payment](actions/void-payment.md) | PUT |  |
+| [Create Payment](actions/create-payment.md) | create |  |
+| [Get Payment](actions/list-payment-by-id.md) | read |  |
+| [List Payments](actions/list-payments.md) | read |  |
+| [Release Payment](actions/release-payment.md) | update |  |
+| [Void Payment](actions/void-payment.md) | update |  |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment Link](actions/create-payment-link.md) | POST | Creates a Payment Link for an Sales Order |
+| [Create Payment Link](actions/create-payment-link.md) | create | Creates a Payment Link for an Sales Order |
 
 ### Project Budget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Budgets](actions/list-project-budgets.md) | GET |  |
-| [Project Budget](actions/project-budget.md) | PUT | Create or update a project budget line, including account group, cost code, type, description, original budgeted quantity, UOM, original… |
+| [List Project Budgets](actions/list-project-budgets.md) | read |  |
+| [Project Budget](actions/project-budget.md) | update | Create or update a project budget line, including account group, cost code, type, description, original budgeted quantity, UOM, original… |
 
 ### Project Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Task](actions/get-project-task.md) | GET |  |
-| [List Project Tasks](actions/list-project-tasks.md) | GET |  |
+| [Get Project Task](actions/get-project-task.md) | read |  |
+| [List Project Tasks](actions/list-project-tasks.md) | read |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Activate Project](actions/activate-project.md) | PUT | Make an existing Acumatica project active by setting Hold to false. |
-| [Create Project](actions/create-project.md) | POST |  |
-| [Create Revenue Budget](actions/create-revenue-budget.md) | POST | Create an Income project budget line with account group, cost code, description, original budgeted quantity, UOM, and original budgeted… |
-| [Get File](actions/get-file.md) | GET | Retrieve a base64 encoded file content using Acumatica the '/files/{id}' Endpoint. |
-| [Get Project Balance](actions/get-project-balance.md) | GET |  |
-| [Get Project by ID](actions/get-project-by-id.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
-| [Search By Entity](actions/search-by-entity.md) | GET | Search the 'Default' Acumatica Endpoint for a Specific Entity |
-| [Search By Generic Inquiry](actions/search-by-generic-inquiry.md) | GET | Retrieves results from an Acumatica Generic Inquiry exposed through OData. |
+| [Activate Project](actions/activate-project.md) | update | Make an existing Acumatica project active by setting Hold to false. |
+| [Create Project](actions/create-project.md) | create |  |
+| [Create Revenue Budget](actions/create-revenue-budget.md) | create | Create an Income project budget line with account group, cost code, description, original budgeted quantity, UOM, and original budgeted… |
+| [Get File](actions/get-file.md) | read | Retrieve a base64 encoded file content using Acumatica the '/files/{id}' Endpoint. |
+| [Get Project Balance](actions/get-project-balance.md) | read |  |
+| [Get Project by ID](actions/get-project-by-id.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
+| [Search By Entity](actions/search-by-entity.md) | read | Search the 'Default' Acumatica Endpoint for a Specific Entity |
+| [Search By Generic Inquiry](actions/search-by-generic-inquiry.md) | read | Retrieves results from an Acumatica Generic Inquiry exposed through OData. |
 
 ### Purchase Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Purchase Order](actions/get-purchase-order.md) | GET |  |
-| [List Purchase Orders](actions/get-purchase-orders-list.md) | GET |  |
+| [Get Purchase Order](actions/get-purchase-order.md) | read |  |
+| [List Purchase Orders](actions/get-purchase-orders-list.md) | read |  |
 
 ### Purchase Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create/Update Shipment](actions/create-update-shipment.md) | PUT |  |
-| [Purchase Receipt](actions/purchase-receipt.md) | PUT |  |
-| [Release Purchase Receipt](actions/release-purchase-receipt.md) | PUT |  |
+| [Create/Update Shipment](actions/create-update-shipment.md) | update |  |
+| [Purchase Receipt](actions/purchase-receipt.md) | update |  |
+| [Release Purchase Receipt](actions/release-purchase-receipt.md) | update |  |
 
 ### Purchase Receipt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Purchase Receipt](actions/get-purchase-receipt.md) | GET |  |
-| [List Purchase Receipts](actions/list-purchase-receipts.md) | GET |  |
+| [Get Purchase Receipt](actions/get-purchase-receipt.md) | read |  |
+| [List Purchase Receipts](actions/list-purchase-receipts.md) | read |  |
 
 ### Sales Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Sales Order](actions/cancel-sales-order.md) | PUT |  |
-| [Create or Update Sales Order](actions/create-or-update-sales-order.md) | PUT |  |
-| [Delete Sales Order](actions/delete-sales-order.md) | DELETE |  |
-| [Reopen Sales Order](actions/reopen-sales-order.md) | PUT |  |
+| [Cancel Sales Order](actions/cancel-sales-order.md) | update |  |
+| [Create or Update Sales Order](actions/create-or-update-sales-order.md) | update |  |
+| [Delete Sales Order](actions/delete-sales-order.md) | delete |  |
+| [Reopen Sales Order](actions/reopen-sales-order.md) | update |  |
 
 ### Sales Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inventory Quantity Available](actions/get-inventory-quantity-available.md) | PUT |  |
-| [Get Sales Order](actions/get-sales-order.md) | GET |  |
-| [List Sales Orders](actions/list-sales-orders.md) | GET |  |
-| [Send Inventory Quantity(to Custom Field)](actions/send-inventory-quantityto-custom-field.md) | PUT |  |
-| [Update Sales Order](actions/update-sales-order.md) | PUT |  |
+| [Get Inventory Quantity Available](actions/get-inventory-quantity-available.md) | update |  |
+| [Get Sales Order](actions/get-sales-order.md) | read |  |
+| [List Sales Orders](actions/list-sales-orders.md) | read |  |
+| [Send Inventory Quantity(to Custom Field)](actions/send-inventory-quantityto-custom-field.md) | update |  |
+| [Update Sales Order](actions/update-sales-order.md) | update |  |
 
 ### Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Entity Schema](actions/entity-schema.md) | GET | Get a specific Entity schema from the 'Default' Acumatica Endpoint. |
+| [Get Entity Schema](actions/entity-schema.md) | read | Get a specific Entity schema from the 'Default' Acumatica Endpoint. |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Confirm Shipment](actions/confirm-shipment.md) | PUT |  |
-| [Correct Shipment](actions/correct-shipment.md) | PUT |  |
-| [Get Shipment](actions/get-shipment.md) | GET |  |
-| [List Shipments](actions/list-shipments.md) | GET |  |
-| [Prepare Invoice from Shipment](actions/prepare-invoice-from-shipment.md) | POST |  |
-| [Update Shipment Inventory](actions/update-shipment-inventory.md) | PUT |  |
+| [Confirm Shipment](actions/confirm-shipment.md) | update |  |
+| [Correct Shipment](actions/correct-shipment.md) | update |  |
+| [Get Shipment](actions/get-shipment.md) | read |  |
+| [List Shipments](actions/list-shipments.md) | read |  |
+| [Prepare Invoice from Shipment](actions/prepare-invoice-from-shipment.md) | create |  |
+| [Update Shipment Inventory](actions/update-shipment-inventory.md) | update |  |
 
 ### Stock Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stock Item](actions/get-stock-item.md) | GET |  |
-| [Update Stock Item Standard Cost](actions/update-stock-item-standard-cost.md) | PUT |  |
+| [Get Stock Item](actions/get-stock-item.md) | read |  |
+| [Update Stock Item Standard Cost](actions/update-stock-item-standard-cost.md) | update |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project Task](actions/create-project-task.md) | POST |  |
+| [Create Project Task](actions/create-project-task.md) | create |  |
 
 ### Vendor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vendor](actions/get-vendor.md) | GET |  |
-| [List Vendors](actions/list-vendors.md) | GET |  |
+| [Get Vendor](actions/get-vendor.md) | read |  |
+| [List Vendors](actions/list-vendors.md) | read |  |
 

@@ -11,97 +11,104 @@ LinkedCamp is a LinkedIn and email outreach automation platform for creating and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account API Token](actions/get-account-api-token.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkedCamp/latest/actions/get-account-api-token?connectionId=$CONNECTION_ID&accountEmail=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkedCamp/actions/get-account-api-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountEmail": "ava@example.com"
+  }
+}'
 ```
 
 ## Actions (31)
 
 ### Api Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account API Token](actions/get-account-api-token.md) | GET |  |
-| [Get User Token](actions/get-user-token.md) | GET |  |
+| [Get Account API Token](actions/get-account-api-token.md) | read |  |
+| [Get User Token](actions/get-user-token.md) | read |  |
 
 ### Blacklist Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Blacklist Entry](actions/add-blacklist-entry.md) | POST |  |
-| [List Blacklist Entries](actions/list-blacklist-entries.md) | GET |  |
+| [Add Blacklist Entry](actions/add-blacklist-entry.md) | create |  |
+| [List Blacklist Entries](actions/list-blacklist-entries.md) | read |  |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign](actions/create-campaign.md) | POST |  |
-| [Create Connect Campaign](actions/create-connect-campaign.md) | POST |  |
-| [Create Email Campaign](actions/create-email-campaign.md) | POST |  |
-| [Create InMail Campaign](actions/create-inmail-campaign.md) | POST |  |
-| [Create Message Campaign](actions/create-message-campaign.md) | POST |  |
-| [Get Campaign](actions/get-campaign.md) | GET |  |
-| [List Campaigns](actions/list-campaigns.md) | GET |  |
-| [Update Campaign Status](actions/update-campaign-status.md) | PUT |  |
+| [Create Campaign](actions/create-campaign.md) | create |  |
+| [Create Connect Campaign](actions/create-connect-campaign.md) | create |  |
+| [Create Email Campaign](actions/create-email-campaign.md) | create |  |
+| [Create InMail Campaign](actions/create-inmail-campaign.md) | create |  |
+| [Create Message Campaign](actions/create-message-campaign.md) | create |  |
+| [Get Campaign](actions/get-campaign.md) | read |  |
+| [List Campaigns](actions/list-campaigns.md) | read |  |
+| [Update Campaign Status](actions/update-campaign-status.md) | update |  |
 
 ### Campaign Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Stats](actions/get-campaign-stats.md) | GET |  |
+| [Get Campaign Stats](actions/get-campaign-stats.md) | read |  |
 
 ### Conversation Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Conversation Messages](actions/get-conversation-messages.md) | GET |  |
-| [Send Conversation Message](actions/send-conversation-message.md) | POST |  |
+| [Get Conversation Messages](actions/get-conversation-messages.md) | read |  |
+| [Send Conversation Message](actions/send-conversation-message.md) | create |  |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Leads To Campaign](actions/add-leads-to-campaign.md) | POST |  |
-| [Get Lead](actions/get-lead.md) | GET |  |
-| [List Campaign Leads](actions/list-campaign-leads.md) | GET |  |
-| [Update Lead](actions/update-lead.md) | PUT |  |
-| [Update Lead Campaign Status](actions/update-lead-campaign-status.md) | PUT |  |
+| [Add Leads To Campaign](actions/add-leads-to-campaign.md) | create |  |
+| [Get Lead](actions/get-lead.md) | read |  |
+| [List Campaign Leads](actions/list-campaign-leads.md) | read |  |
+| [Update Lead](actions/update-lead.md) | update |  |
+| [Update Lead Campaign Status](actions/update-lead-campaign-status.md) | update |  |
 
 ### Sub-account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Sub-Account](actions/cancel-sub-account.md) | DELETE |  |
-| [Pause Sub-Account](actions/pause-sub-account.md) | PUT |  |
-| [Register Sub-Account](actions/register-sub-account.md) | POST |  |
-| [Resume Sub-Account](actions/resume-sub-account.md) | PUT |  |
+| [Cancel Sub-Account](actions/cancel-sub-account.md) | delete |  |
+| [Pause Sub-Account](actions/pause-sub-account.md) | update |  |
+| [Register Sub-Account](actions/register-sub-account.md) | create |  |
+| [Resume Sub-Account](actions/resume-sub-account.md) | update |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST |  |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [Create Tag](actions/create-tag.md) | create |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 

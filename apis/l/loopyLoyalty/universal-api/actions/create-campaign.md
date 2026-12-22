@@ -3,44 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/loopyLoyalty/latest/actions/create-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/loopyLoyalty/actions/create-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Loopy Loyalty `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Loopy Loyalty `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/loopyLoyalty/latest/actions/create-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loopyLoyalty/actions/create-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignName": "Spring Coffee Rewards",
-  "description": "Collect stamps for every purchase.",
-  "organisationName": "MindCloud Coffee",
-  "businessAddressLine1": "113 Concord Road",
-  "businessCity": "Wayland",
-  "businessCountry": "US",
-  "businessEmail": "rewards@example.com",
-  "businessStateProvinceRegion": "MA",
-  "businessWebsite": "https://mindcloud.co",
-  "collectValue": "Buy one coffee to get 1 stamp.",
-  "rewardName": "Free Coffee",
-  "rewardText": "Get a free coffee after collecting 10 stamps.",
-  "stampsRequired": "10"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/loopyLoyalty/latest/actions/create-campaign', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "campaignName": "Spring Coffee Rewards",
     "description": "Collect stamps for every purchase.",
     "organisationName": "MindCloud Coffee",
@@ -54,6 +30,34 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/loopyLoy
     "rewardName": "Free Coffee",
     "rewardText": "Get a free coffee after collecting 10 stamps.",
     "stampsRequired": "10"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loopyLoyalty/actions/create-campaign/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "campaignName": "Spring Coffee Rewards",
+      "description": "Collect stamps for every purchase.",
+      "organisationName": "MindCloud Coffee",
+      "businessAddressLine1": "113 Concord Road",
+      "businessCity": "Wayland",
+      "businessCountry": "US",
+      "businessEmail": "rewards@example.com",
+      "businessStateProvinceRegion": "MA",
+      "businessWebsite": "https://mindcloud.co",
+      "collectValue": "Buy one coffee to get 1 stamp.",
+      "rewardName": "Free Coffee",
+      "rewardText": "Get a free coffee after collecting 10 stamps.",
+      "stampsRequired": "10"
+    }
   })
 });
 
@@ -62,7 +66,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

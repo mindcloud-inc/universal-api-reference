@@ -9,64 +9,71 @@ D&D 5e through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Class](actions/get-classe.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dD5e/latest/actions/get-classe?connectionId=$CONNECTION_ID&index=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dD5e/actions/get-classe/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "index": "string"
+  }
+}'
 ```
 
 ## Actions (13)
 
 ### Classe
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Class](actions/get-classe.md) | GET |  |
-| [List Classes](actions/list-classes.md) | GET |  |
+| [Get Class](actions/get-classe.md) | read |  |
+| [List Classes](actions/list-classes.md) | read |  |
 
 ### Condition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Condition](actions/get-condition.md) | GET |  |
-| [List Conditions](actions/list-conditions.md) | GET |  |
+| [Get Condition](actions/get-condition.md) | read |  |
+| [List Conditions](actions/list-conditions.md) | read |  |
 
 ### Equipmen
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Equipment](actions/get-equipmen.md) | GET |  |
-| [List Equipment](actions/list-equipment.md) | GET |  |
+| [Get Equipment](actions/get-equipmen.md) | read |  |
+| [List Equipment](actions/list-equipment.md) | read |  |
 
 ### Monster
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Monster](actions/get-monster.md) | GET |  |
-| [List Monsters](actions/list-monsters.md) | GET |  |
+| [Get Monster](actions/get-monster.md) | read |  |
+| [List Monsters](actions/list-monsters.md) | read |  |
 
 ### Race
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Race](actions/get-race.md) | GET |  |
-| [List Races](actions/list-races.md) | GET |  |
+| [Get Race](actions/get-race.md) | read |  |
+| [List Races](actions/list-races.md) | read |  |
 
 ### Resource Index
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Resource Index](actions/get-resource-index.md) | GET |  |
+| [Get Resource Index](actions/get-resource-index.md) | read |  |
 
 ### Spell
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Spell](actions/get-spell.md) | GET |  |
-| [List Spells](actions/list-spells.md) | GET |  |
+| [Get Spell](actions/get-spell.md) | read |  |
+| [List Spells](actions/list-spells.md) | read |  |
 

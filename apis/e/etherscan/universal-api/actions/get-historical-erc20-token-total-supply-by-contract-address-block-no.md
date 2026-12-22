@@ -3,29 +3,40 @@
 Retrieves historical ERC20 token total supply by block.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/etherscan/latest/actions/get-historical-erc20-token-total-supply-by-contract-address-block-no
+POST https://connect.mindcloud.co/v2/universal/apps/etherscan/actions/get-historical-erc20-token-total-supply-by-contract-address-block-no/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Etherscan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Etherscan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/etherscan/latest/actions/get-historical-erc20-token-total-supply-by-contract-address-block-no?connectionId=$CONNECTION_ID&contractAddress=string&blockNumber=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/etherscan/actions/get-historical-erc20-token-total-supply-by-contract-address-block-no/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contractAddress": "string",
+    "blockNumber": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "contractAddress": "string",
-  "blockNumber": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/etherscan/latest/actions/get-historical-erc20-token-total-supply-by-contract-address-block-no?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/etherscan/actions/get-historical-erc20-token-total-supply-by-contract-address-block-no/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "contractAddress": "string",
+      "blockNumber": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

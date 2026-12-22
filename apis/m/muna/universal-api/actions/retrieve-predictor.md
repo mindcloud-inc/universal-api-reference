@@ -3,28 +3,38 @@
 Retrieves a predictor from Muna by tag.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/muna/latest/actions/retrieve-predictor
+POST https://connect.mindcloud.co/v2/universal/apps/muna/actions/retrieve-predictor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Muna `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Muna `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/muna/latest/actions/retrieve-predictor?connectionId=$CONNECTION_ID&tag=my-predictor" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/muna/actions/retrieve-predictor/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tag": "my-predictor"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "tag": "my-predictor"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/muna/latest/actions/retrieve-predictor?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/muna/actions/retrieve-predictor/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "tag": "my-predictor"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

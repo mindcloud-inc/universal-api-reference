@@ -3,37 +3,41 @@
 Replaces text placeholders with images in a file.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/file-replace-text-with-image
+POST https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/file-replace-text-with-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian - General `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian - General `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/file-replace-text-with-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/file-replace-text-with-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageFilename": "Ava Chen",
-  "SearchText": "string",
-  "imageFileContent": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageFilename": "Ava Chen",
+    "SearchText": "string",
+    "imageFileContent": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/file-replace-text-with-image', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/file-replace-text-with-image/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "imageFilename": "Ava Chen",
-    "SearchText": "string",
-    "imageFileContent": "string"
+    arguments: {
+      "imageFilename": "Ava Chen",
+      "SearchText": "string",
+      "imageFileContent": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

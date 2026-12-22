@@ -11,28 +11,33 @@ Chat, collaborate, and share updates with your team
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Space Members](actions/list-space-members.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/noor/latest/actions/list-space-members?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/noor/actions/list-space-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Message](actions/send-message.md) | POST | Creates a message in a Noor thread. |
+| [Send Message](actions/send-message.md) | create | Creates a message in a Noor thread. |
 
 ### Space Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Space Members](actions/list-space-members.md) | GET | Retrieves members for a Noor space. |
+| [List Space Members](actions/list-space-members.md) | read | Retrieves members for a Noor space. |
 

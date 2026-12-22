@@ -11,33 +11,38 @@ Password.link API wrapper for encrypted one-time secrets and secret requests.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Secrets](actions/list-secrets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/passwordlink/latest/actions/list-secrets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passwordlink/actions/list-secrets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Secret
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Secret](actions/create-secret.md) | POST |  |
-| [Delete Secret](actions/delete-secret.md) | DELETE |  |
-| [List Secrets](actions/list-secrets.md) | GET |  |
-| [View Secret](actions/view-secret.md) | GET |  |
+| [Create Secret](actions/create-secret.md) | create |  |
+| [Delete Secret](actions/delete-secret.md) | delete |  |
+| [List Secrets](actions/list-secrets.md) | read |  |
+| [View Secret](actions/view-secret.md) | read |  |
 
 ### Secret Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Secret Request](actions/create-secret-request.md) | POST |  |
-| [Delete Secret Request](actions/delete-secret-request.md) | DELETE |  |
-| [List Secret Requests](actions/list-secret-requests.md) | GET |  |
+| [Create Secret Request](actions/create-secret-request.md) | create |  |
+| [Delete Secret Request](actions/delete-secret-request.md) | delete |  |
+| [List Secret Requests](actions/list-secret-requests.md) | read |  |
 

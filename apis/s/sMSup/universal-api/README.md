@@ -11,97 +11,102 @@ Send SMS, verify numbers, manage balances, and run 2FA flows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Balance](actions/get-account-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSup/latest/actions/get-account-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSup/actions/get-account-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Account Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Balance](actions/get-account-balance.md) | GET |  |
+| [Get Account Balance](actions/get-account-balance.md) | read |  |
 
 ### Country Pricing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Country Pricing](actions/get-country-pricing.md) | GET |  |
+| [Get Country Pricing](actions/get-country-pricing.md) | read |  |
 
 ### Hlr Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request HLR Lookup](actions/request-hlr-lookup.md) | GET |  |
+| [Request HLR Lookup](actions/request-hlr-lookup.md) | read |  |
 
 ### Pin Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request PIN](actions/request-pin.md) | POST |  |
+| [Request PIN](actions/request-pin.md) | create |  |
 
 ### Pin Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify PIN](actions/verify-pin.md) | GET |  |
+| [Verify PIN](actions/verify-pin.md) | read |  |
 
 ### Prefix Pricing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Prefix Pricing](actions/get-prefix-pricing.md) | GET |  |
+| [Get Prefix Pricing](actions/get-prefix-pricing.md) | read |  |
 
 ### Sms Landing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send SMS Landing](actions/send-sms-landing.md) | POST |  |
+| [Send SMS Landing](actions/send-sms-landing.md) | create |  |
 
 ### Sms Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send SMS Link](actions/send-sms-link.md) | POST |  |
+| [Send SMS Link](actions/send-sms-link.md) | create |  |
 
 ### Sms Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send SMS](actions/send-sms.md) | POST |  |
+| [Send SMS](actions/send-sms.md) | create |  |
 
 ### Sms Survey
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send SMS Survey](actions/send-sms-survey.md) | POST |  |
+| [Send SMS Survey](actions/send-sms-survey.md) | create |  |
 
 ### Subaccount
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subaccount](actions/create-subaccount.md) | POST |  |
-| [Delete Subaccount](actions/delete-subaccount.md) | DELETE |  |
+| [Create Subaccount](actions/create-subaccount.md) | create |  |
+| [Delete Subaccount](actions/delete-subaccount.md) | delete |  |
 
 ### Subaccount Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Subaccount Balance](actions/add-subaccount-balance.md) | PUT |  |
-| [Deduct Subaccount Balance](actions/deduct-subaccount-balance.md) | PUT |  |
-| [Get Subaccount Balance](actions/get-subaccount-balance.md) | GET |  |
+| [Add Subaccount Balance](actions/add-subaccount-balance.md) | update |  |
+| [Deduct Subaccount Balance](actions/deduct-subaccount-balance.md) | update |  |
+| [Get Subaccount Balance](actions/get-subaccount-balance.md) | read |  |
 
 ### Subaccount Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subaccount Info](actions/get-subaccount-info.md) | GET |  |
+| [Get Subaccount Info](actions/get-subaccount-info.md) | read |  |
 

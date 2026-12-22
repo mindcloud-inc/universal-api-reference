@@ -3,31 +3,44 @@
 Retrieves AI article recommendations from Dappier for a specified domain.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dappier/latest/actions/get-domain-constrained-recommendations
+POST https://connect.mindcloud.co/v2/universal/apps/dappier/actions/get-domain-constrained-recommendations/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dappier `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dappier `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dappier/latest/actions/get-domain-constrained-recommendations?connectionId=$CONNECTION_ID&dataModelId=dm_01j1sz8t3qe6v9g8ad102kvmqn&query=dog%20care%20tips&ref=iheartdogs.com&numArticlesRef=3" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dappier/actions/get-domain-constrained-recommendations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataModelId": "dm_01j1sz8t3qe6v9g8ad102kvmqn",
+    "query": "dog care tips",
+    "ref": "iheartdogs.com",
+    "numArticlesRef": "3"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "dataModelId": "dm_01j1sz8t3qe6v9g8ad102kvmqn",
-  "query": "dog care tips",
-  "ref": "iheartdogs.com",
-  "numArticlesRef": "3"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dappier/latest/actions/get-domain-constrained-recommendations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dappier/actions/get-domain-constrained-recommendations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "dataModelId": "dm_01j1sz8t3qe6v9g8ad102kvmqn",
+      "query": "dog care tips",
+      "ref": "iheartdogs.com",
+      "numArticlesRef": "3"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

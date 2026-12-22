@@ -3,29 +3,31 @@
 Sends a voice call with SMS fallback through Authkey.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/authkey/latest/actions/send-voice-with-sms-fallback
+POST https://connect.mindcloud.co/v2/universal/apps/authkey/actions/send-voice-with-sms-fallback/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Authkey `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Authkey `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/authkey/latest/actions/send-voice-with-sms-fallback" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/authkey/actions/send-voice-with-sms-fallback/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mobile": "9999999999",
-  "countryCode": "91",
-  "voice": "Hello, your OTP is 1234",
-  "sender": "SENDERID",
-  "fallbackSms": "Hello, your OTP is 1234"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mobile": "9999999999",
+    "countryCode": "91",
+    "voice": "Hello, your OTP is 1234",
+    "sender": "SENDERID",
+    "fallbackSms": "Hello, your OTP is 1234"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/authkey/latest/actions/send-voice-with-sms-fallback', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/authkey/actions/send-voice-with-sms-fallback/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/authkey/
   },
   body: JSON.stringify({
     connectionId,
-    "mobile": "9999999999",
-    "countryCode": "91",
-    "voice": "Hello, your OTP is 1234",
-    "sender": "SENDERID",
-    "fallbackSms": "Hello, your OTP is 1234"
+    arguments: {
+      "mobile": "9999999999",
+      "countryCode": "91",
+      "voice": "Hello, your OTP is 1234",
+      "sender": "SENDERID",
+      "fallbackSms": "Hello, your OTP is 1234"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

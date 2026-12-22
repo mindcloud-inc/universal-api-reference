@@ -7,20 +7,30 @@ These examples use the MindCloud API key and eGestor connection described in [au
 Retrieves the status of a Pix charge from eGestor.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eGestor/latest/actions/check-pix-status?connectionId=$CONNECTION_ID&codigo=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eGestor/actions/check-pix-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "codigo": "1"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "codigo": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eGestor/latest/actions/check-pix-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eGestor/actions/check-pix-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "codigo": "1"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,18 +53,20 @@ See the full [Check Pix Status action reference](actions/check-pix-status.md), o
 Creates a new contact in eGestor.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eGestor/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eGestor/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "nome": "Kaya Labadie",
-  "tipo[]": "cliente"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "nome": "Kaya Labadie",
+    "tipo[]": "cliente"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eGestor/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eGestor/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eGestor/
   },
   body: JSON.stringify({
     connectionId,
-    "nome": "Kaya Labadie",
-    "tipo[]": "cliente"
+    arguments: {
+      "nome": "Kaya Labadie",
+      "tipo[]": "cliente"
+    }
   })
 });
 

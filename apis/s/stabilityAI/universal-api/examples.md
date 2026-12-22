@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Stability AI connection described i
 Retrieves an asynchronous generation result from Stability AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stabilityAI/latest/actions/fetch-async-generation-result?connectionId=$CONNECTION_ID&id=generation-result-id" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stabilityAI/actions/fetch-async-generation-result/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "generation-result-id"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "generation-result-id"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/stabilityAI/latest/actions/fetch-async-generation-result?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stabilityAI/actions/fetch-async-generation-result/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "generation-result-id"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +61,20 @@ See the full [Fetch Async Generation Result action reference](actions/fetch-asyn
 Upscales an image in Stability AI with conservative mode.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stabilityAI/latest/actions/conservative-upscale-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stabilityAI/actions/conservative-upscale-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "image": "string",
-  "prompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "image": "string",
+    "prompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stabilityAI/latest/actions/conservative-upscale-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stabilityAI/actions/conservative-upscale-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stabilit
   },
   body: JSON.stringify({
     connectionId,
-    "image": "string",
-    "prompt": "string"
+    arguments: {
+      "image": "string",
+      "prompt": "string"
+    }
   })
 });
 

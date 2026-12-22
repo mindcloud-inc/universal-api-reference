@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/ubiqodBySkiply/latest/actions/update-badge-list
+POST https://connect.mindcloud.co/v2/universal/apps/ubiqodBySkiply/actions/update-badge-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ubiqod by Skiply `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ubiqod by Skiply `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ubiqodBySkiply/latest/actions/update-badge-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ubiqodBySkiply/actions/update-badge-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "badgeListId": "string",
-  "label": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "badgeListId": "string",
+    "label": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ubiqodBySkiply/latest/actions/update-badge-list', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ubiqodBySkiply/actions/update-badge-list/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "badgeListId": "string",
-    "label": "string"
+    arguments: {
+      "badgeListId": "string",
+      "label": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

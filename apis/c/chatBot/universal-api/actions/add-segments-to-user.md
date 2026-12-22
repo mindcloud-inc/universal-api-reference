@@ -3,35 +3,39 @@
 Adds segments to an existing ChatBot user.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/chatBot/latest/actions/add-segments-to-user
+POST https://connect.mindcloud.co/v2/universal/apps/chatBot/actions/add-segments-to-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChatBot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChatBot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/chatBot/latest/actions/add-segments-to-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatBot/actions/add-segments-to-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "69baf2590ee62a000879d09c",
-  "segmentIds[]": "69baf25884fd9e0007485fcf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "69baf2590ee62a000879d09c",
+    "segmentIds[]": "69baf25884fd9e0007485fcf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatBot/latest/actions/add-segments-to-user', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatBot/actions/add-segments-to-user/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "69baf2590ee62a000879d09c",
-    "segmentIds[]": "69baf25884fd9e0007485fcf"
+    arguments: {
+      "id": "69baf2590ee62a000879d09c",
+      "segmentIds[]": "69baf25884fd9e0007485fcf"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

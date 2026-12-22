@@ -7,21 +7,30 @@ These examples use the MindCloud API key and CallScaler connection described in 
 Retrieves calls from CallScaler.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/callScaler/latest/actions/list-calls?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callScaler/actions/list-calls/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/callScaler/latest/actions/list-calls?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callScaler/actions/list-calls/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -76,25 +85,29 @@ See the full [List Calls action reference](actions/list-calls.md), or [try it in
 Updates a number group in CallScaler by adding members.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/callScaler/latest/actions/add-number-group-members" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callScaler/actions/add-number-group-members/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/callScaler/latest/actions/add-number-group-members', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callScaler/actions/add-number-group-members/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

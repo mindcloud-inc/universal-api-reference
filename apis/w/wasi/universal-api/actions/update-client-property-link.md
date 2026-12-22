@@ -3,37 +3,41 @@
 Updates a client-to-property relationship in Wasi.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/wasi/latest/actions/update-client-property-link
+POST https://connect.mindcloud.co/v2/universal/apps/wasi/actions/update-client-property-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wasi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wasi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/wasi/latest/actions/update-client-property-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wasi/actions/update-client-property-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "client_id": "1",
-  "client_type_id": "1",
-  "property_id": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "client_id": "1",
+    "client_type_id": "1",
+    "property_id": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wasi/latest/actions/update-client-property-link', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wasi/actions/update-client-property-link/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "client_id": "1",
-    "client_type_id": "1",
-    "property_id": "1"
+    arguments: {
+      "client_id": "1",
+      "client_type_id": "1",
+      "property_id": "1"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,33 +3,37 @@
 Checks out a specific Universe order item.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/universe/latest/actions/check-out-order-item
+POST https://connect.mindcloud.co/v2/universal/apps/universe/actions/check-out-order-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Universe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Universe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/universe/latest/actions/check-out-order-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/universe/actions/check-out-order-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": "mutation CheckOutOrderItem($input: OrderItemCheckOutInput!) {\n  orderItemCheckOut(input: $input) {\n    errors\n    orderItem {\n      id\n      checkInState\n      state\n      qrCode\n    }\n  }\n}"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "mutation CheckOutOrderItem($input: OrderItemCheckOutInput!) {\n  orderItemCheckOut(input: $input) {\n    errors\n    orderItem {\n      id\n      checkInState\n      state\n      qrCode\n    }\n  }\n}"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/universe/latest/actions/check-out-order-item', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/universe/actions/check-out-order-item/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "query": "mutation CheckOutOrderItem($input: OrderItemCheckOutInput!) {\n  orderItemCheckOut(input: $input) {\n    errors\n    orderItem {\n      id\n      checkInState\n      state\n      qrCode\n    }\n  }\n}"
+    arguments: {
+      "query": "mutation CheckOutOrderItem($input: OrderItemCheckOutInput!) {\n  orderItemCheckOut(input: $input) {\n    errors\n    orderItem {\n      id\n      checkInState\n      state\n      qrCode\n    }\n  }\n}"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

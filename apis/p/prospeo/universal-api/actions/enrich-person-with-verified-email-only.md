@@ -3,28 +3,41 @@
 Retrieves enriched person data from Prospeo with verified email only.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/prospeo/latest/actions/enrich-person-with-verified-email-only
+POST https://connect.mindcloud.co/v2/universal/apps/prospeo/actions/enrich-person-with-verified-email-only/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Prospeo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Prospeo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/prospeo/latest/actions/enrich-person-with-verified-email-only?connectionId=$CONNECTION_ID&data=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prospeo/actions/enrich-person-with-verified-email-only/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": {
+      "full_name": "Satya Nadella",
+      "company_website": "microsoft.com"
+    }
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "data": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/prospeo/latest/actions/enrich-person-with-verified-email-only?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prospeo/actions/enrich-person-with-verified-email-only/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "data": {"full_name":"Satya Nadella","company_website":"microsoft.com"}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +45,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

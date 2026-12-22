@@ -10,57 +10,64 @@ Access connected vehicle data, connections, and remote commands across supported
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Connections](actions/list-connections.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartcar/latest/actions/list-connections?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartcar/actions/list-connections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (11)
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connections](actions/list-connections.md) | GET | Retrieves connections from Smartcar. |
+| [List Connections](actions/list-connections.md) | read | Retrieves connections from Smartcar. |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Connection](actions/get-connection.md) | GET | Retrieves a connection from Smartcar. |
-| [Remove Connection](actions/remove-connection.md) | DELETE | Deletes an existing connection from Smartcar. |
+| [Get Connection](actions/get-connection.md) | read | Retrieves a connection from Smartcar. |
+| [Remove Connection](actions/remove-connection.md) | delete | Deletes an existing connection from Smartcar. |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscription](actions/create-subscription.md) | POST | Creates a new subscription in Smartcar. |
-| [Get Subscription](actions/get-subscription.md) | GET | Retrieves a subscription from Smartcar. |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves subscriptions from Smartcar. |
-| [Remove Subscription](actions/remove-subscription.md) | DELETE | Deletes an existing subscription from Smartcar. |
+| [Create Subscription](actions/create-subscription.md) | create | Creates a new subscription in Smartcar. |
+| [Get Subscription](actions/get-subscription.md) | read | Retrieves a subscription from Smartcar. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves subscriptions from Smartcar. |
+| [Remove Subscription](actions/remove-subscription.md) | delete | Deletes an existing subscription from Smartcar. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove User](actions/remove-user.md) | DELETE | Deletes an existing user from Smartcar. |
+| [Remove User](actions/remove-user.md) | delete | Deletes an existing user from Smartcar. |
 
 ### Vehicle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Compatible Vehicles](actions/compatible-vehicles.md) | GET | Retrieves compatible vehicles from Smartcar. |
+| [Compatible Vehicles](actions/compatible-vehicles.md) | read | Retrieves compatible vehicles from Smartcar. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook endpoint from Smartcar. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhook endpoints from Smartcar. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook endpoint from Smartcar. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhook endpoints from Smartcar. |
 

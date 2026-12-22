@@ -3,25 +3,27 @@
 Clones a form in Global Patron.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/globalPatron/latest/actions/clone-form
+POST https://connect.mindcloud.co/v2/universal/apps/globalPatron/actions/clone-form/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Global Patron `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Global Patron `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/globalPatron/latest/actions/clone-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/globalPatron/actions/clone-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/globalPatron/latest/actions/clone-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/globalPatron/actions/clone-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/globalPa
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string"
+    arguments: {
+      "formId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Creates email subscriptions for a scout in Yutori.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/yutori/latest/actions/bulk-subscribe-to-scout
+POST https://connect.mindcloud.co/v2/universal/apps/yutori/actions/bulk-subscribe-to-scout/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Yutori `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Yutori `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/yutori/latest/actions/bulk-subscribe-to-scout" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yutori/actions/bulk-subscribe-to-scout/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "scoutId": "string",
-  "emails[]": [
-    "ava@example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "scoutId": "string",
+    "emails[]": [
+      "ava@example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/yutori/latest/actions/bulk-subscribe-to-scout', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yutori/actions/bulk-subscribe-to-scout/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/yutori/l
   },
   body: JSON.stringify({
     connectionId,
-    "scoutId": "string",
-    "emails[]": ["ava@example.com"]
+    arguments: {
+      "scoutId": "string",
+      "emails[]": ["ava@example.com"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

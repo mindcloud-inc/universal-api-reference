@@ -3,28 +3,38 @@
 Retrieves a prediction from BigML.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/bigML/latest/actions/get-prediction
+POST https://connect.mindcloud.co/v2/universal/apps/bigML/actions/get-prediction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BigML `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BigML `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bigML/latest/actions/get-prediction?connectionId=$CONNECTION_ID&predictionId=69cd1234abcd1234abcd1234" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigML/actions/get-prediction/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "predictionId": "69cd1234abcd1234abcd1234"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "predictionId": "69cd1234abcd1234abcd1234"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bigML/latest/actions/get-prediction?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigML/actions/get-prediction/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "predictionId": "69cd1234abcd1234abcd1234"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Valyu connection described in [auth
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/valyu/latest/actions/list-datasources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/valyu/actions/list-datasources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/valyu/latest/actions/list-datasources?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/valyu/actions/list-datasources/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -68,17 +75,19 @@ See the full [List Datasources action reference](actions/list-datasources.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/valyu/latest/actions/create-contents-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/valyu/actions/create-contents-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "urls[]": "Add one or more HTTPS URLs"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "urls[]": "Add one or more HTTPS URLs"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/valyu/latest/actions/create-contents-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/valyu/actions/create-contents-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -86,7 +95,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/valyu/la
   },
   body: JSON.stringify({
     connectionId,
-    "urls[]": "Add one or more HTTPS URLs"
+    arguments: {
+      "urls[]": "Add one or more HTTPS URLs"
+    }
   })
 });
 

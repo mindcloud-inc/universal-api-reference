@@ -3,27 +3,34 @@
 Retrieves a private endpoint service status from Couchbase Capella.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/couchbaseCapella/latest/actions/get-private-endpoint-service-status
+POST https://connect.mindcloud.co/v2/universal/apps/couchbaseCapella/actions/get-private-endpoint-service-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Couchbase Capella `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Couchbase Capella `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/couchbaseCapella/latest/actions/get-private-endpoint-service-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/couchbaseCapella/actions/get-private-endpoint-service-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/couchbaseCapella/latest/actions/get-private-endpoint-service-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/couchbaseCapella/actions/get-private-endpoint-service-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();

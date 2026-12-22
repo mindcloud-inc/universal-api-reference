@@ -3,29 +3,42 @@
 Detaches tags from a return order in Returnless.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/returnless/latest/actions/detach-return-order-tags
+POST https://connect.mindcloud.co/v2/universal/apps/returnless/actions/detach-return-order-tags/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Returnless `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Returnless `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/returnless/latest/actions/detach-return-order-tags?connectionId=$CONNECTION_ID&returnOrder=string&tags%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/returnless/actions/detach-return-order-tags/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "returnOrder": "string",
+    "tags[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "returnOrder": "string",
-  "tags[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/returnless/latest/actions/detach-return-order-tags?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/returnless/actions/detach-return-order-tags/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "returnOrder": "string",
+      "tags[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

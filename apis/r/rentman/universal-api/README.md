@@ -11,112 +11,119 @@ Manage projects, equipment, crew, and invoices in Rentman
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rentman/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rentman/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (26)
 
 ### Appointment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Appointment](actions/create-appointment.md) | POST |  |
-| [Get Appointment](actions/get-appointment.md) | GET |  |
-| [List Appointments](actions/list-appointments.md) | GET |  |
-| [Update Appointment](actions/update-appointment.md) | PUT |  |
+| [Create Appointment](actions/create-appointment.md) | create |  |
+| [Get Appointment](actions/get-appointment.md) | read |  |
+| [List Appointments](actions/list-appointments.md) | read |  |
+| [Update Appointment](actions/update-appointment.md) | update |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Contact Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contact Persons](actions/list-contact-persons.md) | GET |  |
+| [List Contact Persons](actions/list-contact-persons.md) | read |  |
 
 ### Crew
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Crew](actions/get-crew.md) | GET |  |
-| [List Crew](actions/list-crew.md) | GET |  |
+| [Get Crew](actions/get-crew.md) | read |  |
+| [List Crew](actions/list-crew.md) | read |  |
 
 ### Equipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Equipment](actions/get-equipment.md) | GET |  |
-| [List Equipment](actions/list-equipment.md) | GET |  |
+| [Get Equipment](actions/get-equipment.md) | read |  |
+| [List Equipment](actions/list-equipment.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Project Crew
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Crew](actions/list-project-crew.md) | GET |  |
+| [List Project Crew](actions/list-project-crew.md) | read |  |
 
 ### Project Equipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Equipment](actions/list-project-equipment.md) | GET |  |
+| [List Project Equipment](actions/list-project-equipment.md) | read |  |
 
 ### Project Function
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project Function](actions/create-project-function.md) | POST |  |
-| [List Project Functions](actions/list-project-functions.md) | GET |  |
+| [Create Project Function](actions/create-project-function.md) | create |  |
+| [List Project Functions](actions/list-project-functions.md) | read |  |
 
 ### Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Crew Rates](actions/list-crew-rates.md) | GET |  |
+| [List Crew Rates](actions/list-crew-rates.md) | read |  |
 
 ### Serial Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Equipment Serial Numbers](actions/list-equipment-serial-numbers.md) | GET |  |
+| [List Equipment Serial Numbers](actions/list-equipment-serial-numbers.md) | read |  |
 
 ### Subproject
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Subprojects](actions/list-project-subprojects.md) | GET |  |
+| [List Project Subprojects](actions/list-project-subprojects.md) | read |  |
 
 ### Vehicle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Vehicles](actions/list-vehicles.md) | GET |  |
+| [List Vehicles](actions/list-vehicles.md) | read |  |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and OpnForm connection described in [au
 Lists all workspaces in the OpnForm account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/opnForm/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/opnForm/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/opnForm/latest/actions/list-workspaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/opnForm/actions/list-workspaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,19 +62,21 @@ See the full [List Workspaces action reference](actions/list-workspaces.md), or 
 Adds a user to an OpnForm workspace.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/opnForm/latest/actions/add-workspace-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/opnForm/actions/add-workspace-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": 1,
-  "email": "ava@example.com",
-  "role": "user"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": 1,
+    "email": "ava@example.com",
+    "role": "user"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/opnForm/latest/actions/add-workspace-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/opnForm/actions/add-workspace-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,9 +84,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/opnForm/
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": 1,
-    "email": "ava@example.com",
-    "role": "user"
+    arguments: {
+      "workspaceId": 1,
+      "email": "ava@example.com",
+      "role": "user"
+    }
   })
 });
 

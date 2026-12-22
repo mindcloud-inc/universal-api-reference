@@ -3,33 +3,37 @@
 Updates an employee in Craftboxx.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/craftboxx/latest/actions/update-employee
+POST https://connect.mindcloud.co/v2/universal/apps/craftboxx/actions/update-employee/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Craftboxx `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Craftboxx `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/craftboxx/latest/actions/update-employee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/craftboxx/actions/update-employee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "employeeId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "employeeId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/craftboxx/latest/actions/update-employee', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/craftboxx/actions/update-employee/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "employeeId": 1
+    arguments: {
+      "employeeId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

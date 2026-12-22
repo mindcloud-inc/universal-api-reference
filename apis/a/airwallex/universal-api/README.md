@@ -11,47 +11,52 @@ Manage balances, beneficiaries, transfers, and payment links
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Balances](actions/get-current-balances.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airwallex/latest/actions/get-current-balances?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airwallex/actions/get-current-balances/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Obtain Access Token](actions/obtain-access-token.md) | POST | Creates an API access token in Airwallex. |
+| [Obtain Access Token](actions/obtain-access-token.md) | create | Creates an API access token in Airwallex. |
 
 ### Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Balances](actions/get-current-balances.md) | GET | Retrieves current balances for a connected Airwallex account. |
+| [Get Current Balances](actions/get-current-balances.md) | read | Retrieves current balances for a connected Airwallex account. |
 
 ### Bank Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Beneficiary by ID](actions/get-beneficiary-by-id.md) | GET | Retrieves a beneficiary by ID from Airwallex. |
-| [Get Global Account by ID](actions/get-global-account-by-id.md) | GET | Retrieves a global account by ID from Airwallex. |
-| [List Beneficiaries](actions/list-beneficiaries.md) | GET | Retrieves saved payout beneficiaries from Airwallex. |
-| [List Global Accounts](actions/list-global-accounts.md) | GET | Retrieves global account records from Airwallex. |
-| [List Supported Beneficiary Banks](actions/list-supported-beneficiary-banks.md) | GET | Retrieves supported beneficiary banks from Airwallex. |
+| [Get Beneficiary by ID](actions/get-beneficiary-by-id.md) | read | Retrieves a beneficiary by ID from Airwallex. |
+| [Get Global Account by ID](actions/get-global-account-by-id.md) | read | Retrieves a global account by ID from Airwallex. |
+| [List Beneficiaries](actions/list-beneficiaries.md) | read | Retrieves saved payout beneficiaries from Airwallex. |
+| [List Global Accounts](actions/list-global-accounts.md) | read | Retrieves global account records from Airwallex. |
+| [List Supported Beneficiary Banks](actions/list-supported-beneficiary-banks.md) | read | Retrieves supported beneficiary banks from Airwallex. |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transfer](actions/create-transfer.md) | POST | Creates a new payout transfer in Airwallex. |
-| [Get Transfer by ID](actions/get-transfer-by-id.md) | GET | Retrieves a transfer by ID from Airwallex. |
-| [List Transfers](actions/list-transfers.md) | GET | Retrieves payout transfer records from Airwallex. |
-| [Validate Transfer](actions/validate-transfer.md) | GET | Validates transfer details in Airwallex before payout creation. |
+| [Create Transfer](actions/create-transfer.md) | create | Creates a new payout transfer in Airwallex. |
+| [Get Transfer by ID](actions/get-transfer-by-id.md) | read | Retrieves a transfer by ID from Airwallex. |
+| [List Transfers](actions/list-transfers.md) | read | Retrieves payout transfer records from Airwallex. |
+| [Validate Transfer](actions/validate-transfer.md) | read | Validates transfer details in Airwallex before payout creation. |
 

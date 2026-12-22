@@ -10,28 +10,33 @@ Phemex is a cryptocurrency exchange for spot, futures, margin, wallet, transfer,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/phemex/latest/actions/list-products?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/phemex/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spot Assets](actions/list-spot-assets.md) | GET |  |
+| [List Spot Assets](actions/list-spot-assets.md) | read |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET |  |
+| [List Products](actions/list-products.md) | read |  |
 

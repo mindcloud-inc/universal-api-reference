@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Zippopotamus connection described i
 Retrieves nearby places in Zippopotamus by postal code.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zippopotamus/latest/actions/list-nearby-places-by-postal-code?connectionId=$CONNECTION_ID&country=US&postalcode=90210" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zippopotamus/actions/list-nearby-places-by-postal-code/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "country": "US",
+    "postalcode": "90210"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "country": "US",
-  "postalcode": "90210"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zippopotamus/latest/actions/list-nearby-places-by-postal-code?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zippopotamus/actions/list-nearby-places-by-postal-code/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "country": "US",
+      "postalcode": "90210"
+    }
+  })
 });
 
 const { success, data } = await response.json();

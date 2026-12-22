@@ -3,30 +3,42 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/wallaForm/latest/actions/get-response-by-response-key
+POST https://connect.mindcloud.co/v2/universal/apps/wallaForm/actions/get-response-by-response-key/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Walla Form `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Walla Form `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wallaForm/latest/actions/get-response-by-response-key?connectionId=$CONNECTION_ID&workspaceKey=string&projectKey=string&responseKey=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wallaForm/actions/get-response-by-response-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceKey": "string",
+    "projectKey": "string",
+    "responseKey": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workspaceKey": "string",
-  "projectKey": "string",
-  "responseKey": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wallaForm/latest/actions/get-response-by-response-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wallaForm/actions/get-response-by-response-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceKey": "string",
+      "projectKey": "string",
+      "responseKey": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

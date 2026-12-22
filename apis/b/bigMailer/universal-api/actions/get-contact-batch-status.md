@@ -3,29 +3,40 @@
 Retrieves the status of a contact batch from a BigMailer brand.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/bigMailer/latest/actions/get-contact-batch-status
+POST https://connect.mindcloud.co/v2/universal/apps/bigMailer/actions/get-contact-batch-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BigMailer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BigMailer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bigMailer/latest/actions/get-contact-batch-status?connectionId=$CONNECTION_ID&brandId=string&batchId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigMailer/actions/get-contact-batch-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "brandId": "string",
+    "batchId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "brandId": "string",
-  "batchId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bigMailer/latest/actions/get-contact-batch-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigMailer/actions/get-contact-batch-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "brandId": "string",
+      "batchId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

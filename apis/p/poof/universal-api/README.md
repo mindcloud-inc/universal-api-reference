@@ -11,114 +11,121 @@ Create wallets, fetch crypto prices, and manage crypto payments
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Fetch Price](actions/fetch-price.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/poof/latest/actions/fetch-price?connectionId=$CONNECTION_ID&crypto=bitcoin" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/poof/actions/fetch-price/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "crypto": "bitcoin"
+  }
+}'
 ```
 
 ## Actions (18)
 
 ### Ach Debit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create ACH Debit](actions/create-ach-debit.md) | POST | Creates a new ACH debit in Poof. |
+| [Create ACH Debit](actions/create-ach-debit.md) | create | Creates a new ACH debit in Poof. |
 
 ### Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Balance](actions/check-balance.md) | GET | Retrieves wallet balance details from Poof. |
+| [Check Balance](actions/check-balance.md) | read | Retrieves wallet balance details from Poof. |
 
 ### Charge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Charge](actions/create-charge.md) | POST | Creates a new fiat charge in Poof. |
+| [Create Charge](actions/create-charge.md) | create | Creates a new fiat charge in Poof. |
 
 ### Checkout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Checkout](actions/create-checkout.md) | POST | Creates a new checkout in Poof. |
+| [Create Checkout](actions/create-checkout.md) | create | Creates a new checkout in Poof. |
 
 ### Deposit Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Deposit Address](actions/create-deposit-address.md) | POST | Creates a new deposit address in Poof. |
+| [Create Deposit Address](actions/create-deposit-address.md) | create | Creates a new deposit address in Poof. |
 
 ### Gas Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Gas Price](actions/fetch-gas-price.md) | GET | Retrieves current gas price data from Poof. |
+| [Fetch Gas Price](actions/fetch-gas-price.md) | read | Retrieves current gas price data from Poof. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST | Creates a new fiat invoice in Poof. |
+| [Create Invoice](actions/create-invoice.md) | create | Creates a new fiat invoice in Poof. |
 
 ### Payment Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment Link](actions/create-payment-link.md) | POST | Creates a new payment link in Poof. |
+| [Create Payment Link](actions/create-payment-link.md) | create | Creates a new payment link in Poof. |
 
 ### Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Price](actions/fetch-price.md) | GET | Retrieves a price quote from Poof. |
+| [Fetch Price](actions/fetch-price.md) | read | Retrieves a price quote from Poof. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Product](actions/fetch-product.md) | GET | Retrieves product details from the Poof API. |
+| [Fetch Product](actions/fetch-product.md) | read | Retrieves product details from the Poof API. |
 
 ### Smart Contract
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Smart Contracts](actions/fetch-smart-contracts.md) | GET |  |
+| [Fetch Smart Contracts](actions/fetch-smart-contracts.md) | read |  |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Transaction](actions/fetch-transaction.md) | GET | Retrieves a transaction record from Poof. |
-| [Send Transaction](actions/send-transaction.md) | POST | Creates a new payout transaction in Poof. |
-| [Transaction Query](actions/transaction-query.md) | GET | Retrieves transaction query results from Poof. |
+| [Fetch Transaction](actions/fetch-transaction.md) | read | Retrieves a transaction record from Poof. |
+| [Send Transaction](actions/send-transaction.md) | create | Creates a new payout transaction in Poof. |
+| [Transaction Query](actions/transaction-query.md) | read | Retrieves transaction query results from Poof. |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch All Transactions](actions/fetch-all-transactions.md) | GET | Retrieves all transaction records from Poof. |
+| [Fetch All Transactions](actions/fetch-all-transactions.md) | read | Retrieves all transaction records from Poof. |
 
 ### Transfer Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Transfer Status](actions/check-transfer-status.md) | GET | Retrieves ACH transfer status from Poof. |
+| [Check Transfer Status](actions/check-transfer-status.md) | read | Retrieves ACH transfer status from Poof. |
 
 ### Wallet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Wallet](actions/create-a-wallet.md) | POST | Creates a new wallet in Poof. |
+| [Create Wallet](actions/create-a-wallet.md) | create | Creates a new wallet in Poof. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Receive Notifications](actions/receive-notifications.md) | POST | Creates a new webhook in Poof. |
+| [Receive Notifications](actions/receive-notifications.md) | create | Creates a new webhook in Poof. |
 

@@ -3,25 +3,27 @@
 Applies a campaign to a record in Karma CRM.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/karmaCRM/latest/actions/apply-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/karmaCRM/actions/apply-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Karma CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Karma CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/karmaCRM/latest/actions/apply-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/karmaCRM/actions/apply-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignEntry": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignEntry": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/karmaCRM/latest/actions/apply-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/karmaCRM/actions/apply-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/karmaCRM
   },
   body: JSON.stringify({
     connectionId,
-    "campaignEntry": {}
+    arguments: {
+      "campaignEntry": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

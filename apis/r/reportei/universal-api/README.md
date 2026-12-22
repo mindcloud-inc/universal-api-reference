@@ -11,97 +11,102 @@ Create marketing reports and dashboards, manage projects, integrations, webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company Settings](actions/get-company-settings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reportei/latest/actions/get-company-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reportei/actions/get-company-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Company Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Settings](actions/get-company-settings.md) | GET | Retrieves company settings from Reportei. |
+| [Get Company Settings](actions/get-company-settings.md) | read | Retrieves company settings from Reportei. |
 
 ### Dashboard
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dashboard](actions/create-dashboard.md) | POST | Creates a new dashboard in Reportei. |
-| [Get Dashboard](actions/get-dashboard.md) | GET | Retrieves a dashboard from Reportei. |
-| [List Dashboards](actions/list-dashboards.md) | GET | Retrieves dashboards from Reportei. |
+| [Create Dashboard](actions/create-dashboard.md) | create | Creates a new dashboard in Reportei. |
+| [Get Dashboard](actions/get-dashboard.md) | read | Retrieves a dashboard from Reportei. |
+| [List Dashboards](actions/list-dashboards.md) | read | Retrieves dashboards from Reportei. |
 
 ### Integration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Integration](actions/get-integration.md) | GET | Retrieves an integration from Reportei. |
-| [List Integrations](actions/list-integrations.md) | GET | Retrieves integrations from Reportei. |
+| [Get Integration](actions/get-integration.md) | read | Retrieves an integration from Reportei. |
+| [List Integrations](actions/list-integrations.md) | read | Retrieves integrations from Reportei. |
 
 ### Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Metrics](actions/list-metrics.md) | GET | Retrieves metrics from Reportei. |
+| [List Metrics](actions/list-metrics.md) | read | Retrieves metrics from Reportei. |
 
 ### Metric Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Metric Data](actions/get-metric-data.md) | GET | Retrieves metric data from Reportei. |
+| [Get Metric Data](actions/get-metric-data.md) | read | Retrieves metric data from Reportei. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Reportei. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Reportei. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Reportei. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Reportei. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Report](actions/create-report.md) | POST | Creates a new report in Reportei. |
-| [Get Report](actions/get-report.md) | GET | Retrieves a report from Reportei. |
-| [List Reports](actions/list-reports.md) | GET | Retrieves reports from Reportei. |
+| [Create Report](actions/create-report.md) | create | Creates a new report in Reportei. |
+| [Get Report](actions/get-report.md) | read | Retrieves a report from Reportei. |
+| [List Reports](actions/list-reports.md) | read | Retrieves reports from Reportei. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET | Retrieves a template from Reportei. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from Reportei. |
+| [Get Template](actions/get-template.md) | read | Retrieves a template from Reportei. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from Reportei. |
 
 ### Timeline Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Timeline Event](actions/create-timeline-event.md) | POST | Creates a new timeline event in Reportei. |
-| [Delete Timeline Event](actions/delete-timeline-event.md) | DELETE | Deletes an existing timeline event from Reportei. |
-| [Get Timeline Event](actions/get-timeline-event.md) | GET | Retrieves a timeline event from Reportei. |
-| [List Timeline Events](actions/list-timeline-events.md) | GET | Retrieves timeline events from Reportei. |
-| [Update Timeline Event](actions/update-timeline-event.md) | PUT | Updates an existing timeline event in Reportei. |
+| [Create Timeline Event](actions/create-timeline-event.md) | create | Creates a new timeline event in Reportei. |
+| [Delete Timeline Event](actions/delete-timeline-event.md) | delete | Deletes an existing timeline event from Reportei. |
+| [Get Timeline Event](actions/get-timeline-event.md) | read | Retrieves a timeline event from Reportei. |
+| [List Timeline Events](actions/list-timeline-events.md) | read | Retrieves timeline events from Reportei. |
+| [Update Timeline Event](actions/update-timeline-event.md) | update | Updates an existing timeline event in Reportei. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Reportei. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Reportei. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from Reportei. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Reportei. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Reportei. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Reportei. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Reportei. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from Reportei. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Reportei. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Reportei. |
 
 ### Webhook Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhook Events](actions/list-webhook-events.md) | GET | Retrieves webhook event types from Reportei. |
+| [List Webhook Events](actions/list-webhook-events.md) | read | Retrieves webhook event types from Reportei. |
 

@@ -3,31 +3,33 @@
 Updates an existing license in NetLicensing.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/netLicensing/latest/actions/update-license
+POST https://connect.mindcloud.co/v2/universal/apps/netLicensing/actions/update-license/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NetLicensing `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NetLicensing `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/netLicensing/latest/actions/update-license" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/netLicensing/actions/update-license/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/netLicensing/latest/actions/update-license', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/netLicensing/actions/update-license/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Ship&Co connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shipCo/latest/actions/list-shipments?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipCo/actions/list-shipments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shipCo/latest/actions/list-shipments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipCo/actions/list-shipments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,21 +62,23 @@ See the full [List Shipments action reference](actions/list-shipments.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shipCo/latest/actions/create-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipCo/actions/create-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "setup": {},
-  "to_address": {},
-  "products[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "setup": {},
+    "to_address": {},
+    "products[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shipCo/latest/actions/create-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipCo/actions/create-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,9 +86,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/shipCo/l
   },
   body: JSON.stringify({
     connectionId,
-    "setup": {},
-    "to_address": {},
-    "products[]": [{}]
+    arguments: {
+      "setup": {},
+      "to_address": {},
+      "products[]": [{}]
+    }
   })
 });
 

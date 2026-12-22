@@ -3,25 +3,27 @@
 Creates a new project in Smartcat.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/create-project
+POST https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/create-project/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smartcat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smartcat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/create-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/create-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "request": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "request": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/create-project', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/create-project/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartcat
   },
   body: JSON.stringify({
     connectionId,
-    "request": "[object Object]"
+    arguments: {
+      "request": "[object Object]"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

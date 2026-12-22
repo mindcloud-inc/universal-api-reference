@@ -11,84 +11,91 @@ Create, send, and track email marketing campaigns
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Mailing Lists](actions/list-mailing-lists.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoCampaigns/latest/actions/list-mailing-lists?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCampaigns/actions/list-mailing-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (23)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign](actions/create-campaign.md) | POST | Creates a campaign in Zoho Campaigns. |
-| [Get Campaign Details](actions/get-campaign-details.md) | GET | Retrieves campaign details from Zoho Campaigns. |
-| [Get Last Campaign Report](actions/get-last-campaign-report.md) | GET | Retrieves the last campaign report from Zoho Campaigns. |
-| [List Campaign Reports](actions/list-campaign-reports.md) | GET | Retrieves campaign reports from Zoho Campaigns. |
-| [List Recent Campaigns](actions/list-recent-campaigns.md) | GET | Retrieves recent campaigns from Zoho Campaigns. |
-| [List Recently Sent Campaigns](actions/list-recently-sent-campaigns.md) | GET | Retrieves recently sent campaigns from Zoho Campaigns. |
-| [Schedule Campaign](actions/schedule-campaign.md) | PUT | Schedules a campaign in Zoho Campaigns. |
-| [Send Campaign](actions/send-campaign.md) | PUT | Sends a campaign in Zoho Campaigns. |
+| [Create Campaign](actions/create-campaign.md) | create | Creates a campaign in Zoho Campaigns. |
+| [Get Campaign Details](actions/get-campaign-details.md) | read | Retrieves campaign details from Zoho Campaigns. |
+| [Get Last Campaign Report](actions/get-last-campaign-report.md) | read | Retrieves the last campaign report from Zoho Campaigns. |
+| [List Campaign Reports](actions/list-campaign-reports.md) | read | Retrieves campaign reports from Zoho Campaigns. |
+| [List Recent Campaigns](actions/list-recent-campaigns.md) | read | Retrieves recent campaigns from Zoho Campaigns. |
+| [List Recently Sent Campaigns](actions/list-recently-sent-campaigns.md) | read | Retrieves recently sent campaigns from Zoho Campaigns. |
+| [Schedule Campaign](actions/schedule-campaign.md) | update | Schedules a campaign in Zoho Campaigns. |
+| [Send Campaign](actions/send-campaign.md) | update | Sends a campaign in Zoho Campaigns. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add List Contacts in Bulk](actions/add-list-contacts-in-bulk.md) | POST | Adds contacts to a Zoho Campaigns list in bulk. |
-| [Get Campaign Recipients Data](actions/get-campaign-recipients-data.md) | GET | Retrieves campaign recipient data from Zoho Campaigns. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from a Zoho Campaigns list. |
-| [Subscribe Contact to List](actions/subscribe-contact-to-list.md) | POST | Subscribes a contact to a Zoho Campaigns list. |
-| [Unsubscribe Contact from List](actions/unsubscribe-contact-from-list.md) | PUT | Unsubscribes a contact from a Zoho Campaigns list. |
+| [Add List Contacts in Bulk](actions/add-list-contacts-in-bulk.md) | create | Adds contacts to a Zoho Campaigns list in bulk. |
+| [Get Campaign Recipients Data](actions/get-campaign-recipients-data.md) | read | Retrieves campaign recipient data from Zoho Campaigns. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from a Zoho Campaigns list. |
+| [Subscribe Contact to List](actions/subscribe-contact-to-list.md) | create | Subscribes a contact to a Zoho Campaigns list. |
+| [Unsubscribe Contact from List](actions/unsubscribe-contact-from-list.md) | update | Unsubscribes a contact from a Zoho Campaigns list. |
 
 ### Contact Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contact Fields](actions/list-contact-fields.md) | GET | Retrieves all contact fields from Zoho Campaigns. |
+| [List Contact Fields](actions/list-contact-fields.md) | read | Retrieves all contact fields from Zoho Campaigns. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Segment Contacts](actions/list-segment-contacts.md) | GET | Retrieves contacts from a Zoho Campaigns segment. |
-| [Move Contact to Do Not Mail](actions/move-contact-to-do-not-mail.md) | PUT | Moves a contact to Zoho Campaigns do-not-mail. |
+| [List Segment Contacts](actions/list-segment-contacts.md) | read | Retrieves contacts from a Zoho Campaigns segment. |
+| [Move Contact to Do Not Mail](actions/move-contact-to-do-not-mail.md) | update | Moves a contact to Zoho Campaigns do-not-mail. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add New List and Contacts](actions/add-new-list-and-contacts.md) | POST | Creates a mailing list and contacts in Zoho Campaigns. |
-| [Get Total Contacts](actions/get-total-contacts.md) | GET | Retrieves total contacts from a Zoho Campaigns list. |
+| [Add New List and Contacts](actions/add-new-list-and-contacts.md) | create | Creates a mailing list and contacts in Zoho Campaigns. |
+| [Get Total Contacts](actions/get-total-contacts.md) | read | Retrieves total contacts from a Zoho Campaigns list. |
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update List Details](actions/update-list-details.md) | PUT | Updates a Zoho Campaigns mailing list. |
+| [Update List Details](actions/update-list-details.md) | update | Updates a Zoho Campaigns mailing list. |
 
 ### Mailing List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Mailing Lists](actions/list-mailing-lists.md) | GET | Retrieves mailing lists from Zoho Campaigns. |
+| [List Mailing Lists](actions/list-mailing-lists.md) | read | Retrieves mailing lists from Zoho Campaigns. |
 
 ### Segments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Segment Details](actions/get-segment-details.md) | GET | Retrieves segment details from Zoho Campaigns. |
+| [Get Segment Details](actions/get-segment-details.md) | read | Retrieves segment details from Zoho Campaigns. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Topics](actions/create-topics.md) | POST | Creates marketing topics in Zoho Campaigns. |
-| [List Topics](actions/list-topics.md) | GET | Retrieves marketing topics from Zoho Campaigns. |
+| [Create Topics](actions/create-topics.md) | create | Creates marketing topics in Zoho Campaigns. |
+| [List Topics](actions/list-topics.md) | read | Retrieves marketing topics from Zoho Campaigns. |
 

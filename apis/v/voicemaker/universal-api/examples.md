@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Voicemaker connection described in 
 Retrieves available VoxFX effects from Voicemaker.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/voicemaker/latest/actions/list-vox-fx-effects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voicemaker/actions/list-vox-fx-effects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/voicemaker/latest/actions/list-vox-fx-effects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voicemaker/actions/list-vox-fx-effects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [List VoxFX Effects action reference](actions/list-vox-fx-effects.m
 Creates converted speech from uploaded audio in Voicemaker.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voicemaker/latest/actions/convert-speech-to-speech" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voicemaker/actions/convert-speech-to-speech/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string",
-  "voiceId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string",
+    "voiceId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voicemaker/latest/actions/convert-speech-to-speech', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voicemaker/actions/convert-speech-to-speech/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voicemak
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string",
-    "voiceId": "string"
+    arguments: {
+      "file": "string",
+      "voiceId": "string"
+    }
   })
 });
 

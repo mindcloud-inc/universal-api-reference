@@ -3,26 +3,28 @@
 Assigns a link to a campaign in Recut URL Shortener.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/recutURLShortener/latest/actions/assign-link-to-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/recutURLShortener/actions/assign-link-to-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Recut URL Shortener `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Recut URL Shortener `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/recutURLShortener/latest/actions/assign-link-to-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recutURLShortener/actions/assign-link-to-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignid": 1,
-  "linkid": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignid": 1,
+    "linkid": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recutURLShortener/latest/actions/assign-link-to-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recutURLShortener/actions/assign-link-to-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/recutURL
   },
   body: JSON.stringify({
     connectionId,
-    "campaignid": 1,
-    "linkid": 1
+    arguments: {
+      "campaignid": 1,
+      "linkid": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

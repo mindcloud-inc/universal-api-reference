@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Minimax connection described in [au
 Retrieves files from Minimax.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/minimax/latest/actions/list-files?connectionId=$CONNECTION_ID&purpose=t2a_async_input" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/minimax/actions/list-files/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "purpose": "t2a_async_input"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "purpose": "t2a_async_input"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/minimax/latest/actions/list-files?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/minimax/actions/list-files/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "purpose": "t2a_async_input"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,21 +60,23 @@ See the full [List Files action reference](actions/list-files.md), or [try it in
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/minimax/latest/actions/compatible-anthropic-messages" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/minimax/actions/compatible-anthropic-messages/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "maxTokens": "32",
-  "messages[]": [
-    {}
-  ],
-  "model": "MiniMax-M2.7"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "maxTokens": "32",
+    "messages[]": [
+      {}
+    ],
+    "model": "MiniMax-M2.7"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/minimax/latest/actions/compatible-anthropic-messages', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/minimax/actions/compatible-anthropic-messages/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +84,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/minimax/
   },
   body: JSON.stringify({
     connectionId,
-    "maxTokens": "32",
-    "messages[]": [{}],
-    "model": "MiniMax-M2.7"
+    arguments: {
+      "maxTokens": "32",
+      "messages[]": [{}],
+      "model": "MiniMax-M2.7"
+    }
   })
 });
 

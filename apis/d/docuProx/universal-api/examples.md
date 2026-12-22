@@ -7,20 +7,30 @@ These examples use the MindCloud API key and DocuProx connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docuProx/latest/actions/get-job-status?connectionId=$CONNECTION_ID&jobId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docuProx/actions/get-job-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/docuProx/latest/actions/get-job-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docuProx/actions/get-job-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,18 +53,20 @@ See the full [Get Job Status action reference](actions/get-job-status.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docuProx/latest/actions/create-processing-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docuProx/actions/create-processing-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "actualImage": "string",
-  "templateId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "actualImage": "string",
+    "templateId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docuProx/latest/actions/create-processing-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docuProx/actions/create-processing-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docuProx
   },
   body: JSON.stringify({
     connectionId,
-    "actualImage": "string",
-    "templateId": "string"
+    arguments: {
+      "actualImage": "string",
+      "templateId": "string"
+    }
   })
 });
 

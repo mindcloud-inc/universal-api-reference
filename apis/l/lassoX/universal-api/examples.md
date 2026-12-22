@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Lasso X connection described in [au
 Retrieves reporting batches from Lasso X.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lassoX/latest/actions/list-reporting-batches?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lassoX/actions/list-reporting-batches/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lassoX/latest/actions/list-reporting-batches?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lassoX/actions/list-reporting-batches/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,22 +68,24 @@ See the full [List Reporting Batches action reference](actions/list-reporting-ba
 Creates a reporting batch in Lasso X.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lassoX/latest/actions/create-reporting-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lassoX/actions/create-reporting-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "batch_name": "Ava Chen",
-  "type": "string",
-  "format": "string",
-  "items[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "batch_name": "Ava Chen",
+    "type": "string",
+    "format": "string",
+    "items[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lassoX/latest/actions/create-reporting-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lassoX/actions/create-reporting-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -84,10 +93,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lassoX/l
   },
   body: JSON.stringify({
     connectionId,
-    "batch_name": "Ava Chen",
-    "type": "string",
-    "format": "string",
-    "items[]": [{}]
+    arguments: {
+      "batch_name": "Ava Chen",
+      "type": "string",
+      "format": "string",
+      "items[]": [{}]
+    }
   })
 });
 

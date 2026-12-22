@@ -11,100 +11,105 @@ Connect GanttPRO to read and manage projects, tasks, resources, comments, attach
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ganttPRO/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ganttPRO/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Attachment](actions/delete-attachment.md) | DELETE | Deletes an existing attachment from GanttPRO. |
+| [Delete Attachment](actions/delete-attachment.md) | delete | Deletes an existing attachment from GanttPRO. |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task Comment](actions/create-task-comment.md) | POST | Creates a new comment on a GanttPRO task. |
-| [Delete Task Comment](actions/delete-task-comment.md) | DELETE | Deletes an existing task comment from GanttPRO. |
-| [List Project Comments](actions/list-project-comments.md) | GET | Retrieves comments for a specific GanttPRO project. |
-| [List Task Comments](actions/list-task-comments.md) | GET | Retrieves comments for a specific GanttPRO task. |
-| [Update Task Comment](actions/update-task-comment.md) | PUT | Updates an existing task comment in GanttPRO. |
+| [Create Task Comment](actions/create-task-comment.md) | create | Creates a new comment on a GanttPRO task. |
+| [Delete Task Comment](actions/delete-task-comment.md) | delete | Deletes an existing task comment from GanttPRO. |
+| [List Project Comments](actions/list-project-comments.md) | read | Retrieves comments for a specific GanttPRO project. |
+| [List Task Comments](actions/list-task-comments.md) | read | Retrieves comments for a specific GanttPRO task. |
+| [Update Task Comment](actions/update-task-comment.md) | update | Updates an existing task comment in GanttPRO. |
 
 ### Custom Day
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project Custom Day](actions/create-project-custom-day.md) | POST | Creates a custom day in a GanttPRO project calendar. |
-| [Delete Project Custom Day](actions/delete-project-custom-day.md) | DELETE | Deletes a custom day from a GanttPRO project calendar. |
-| [Update Project Custom Day](actions/update-project-custom-day.md) | PUT | Updates a custom day in a GanttPRO project calendar. |
+| [Create Project Custom Day](actions/create-project-custom-day.md) | create | Creates a custom day in a GanttPRO project calendar. |
+| [Delete Project Custom Day](actions/delete-project-custom-day.md) | delete | Deletes a custom day from a GanttPRO project calendar. |
+| [Update Project Custom Day](actions/update-project-custom-day.md) | update | Updates a custom day in a GanttPRO project calendar. |
 
 ### Notification Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update User Notification Settings](actions/update-user-notification-settings.md) | PUT | Updates notification settings for a GanttPRO user. |
+| [Update User Notification Settings](actions/update-user-notification-settings.md) | update | Updates notification settings for a GanttPRO user. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from your GanttPRO account. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from your GanttPRO account. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from your GanttPRO account. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from your GanttPRO account. |
 
 ### Project Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Calendars](actions/list-project-calendars.md) | GET | Retrieves project calendars from your GanttPRO account. |
+| [List Project Calendars](actions/list-project-calendars.md) | read | Retrieves project calendars from your GanttPRO account. |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Resources](actions/list-resources.md) | GET | Retrieves resources from your GanttPRO account. |
+| [List Resources](actions/list-resources.md) | read | Retrieves resources from your GanttPRO account. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in GanttPRO. |
-| [Delete Task](actions/delete-task.md) | DELETE | Deletes an existing task from GanttPRO. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from your GanttPRO account. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves tasks from a specific GanttPRO project. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in GanttPRO. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in GanttPRO. |
+| [Delete Task](actions/delete-task.md) | delete | Deletes an existing task from GanttPRO. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from your GanttPRO account. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves tasks from a specific GanttPRO project. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in GanttPRO. |
 
 ### Task Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Task Fields](actions/list-project-task-fields.md) | GET | Retrieves task fields for a specific GanttPRO project. |
+| [List Project Task Fields](actions/list-project-task-fields.md) | read | Retrieves task fields for a specific GanttPRO project. |
 
 ### Task Resource Assignment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Resource To Task](actions/assign-resource-to-task.md) | POST | Assigns resources to an existing GanttPRO task. |
-| [Remove Resource From Task](actions/remove-resource-from-task.md) | DELETE | Removes resources from an existing GanttPRO task. |
+| [Assign Resource To Task](actions/assign-resource-to-task.md) | create | Assigns resources to an existing GanttPRO task. |
+| [Remove Resource From Task](actions/remove-resource-from-task.md) | delete | Removes resources from an existing GanttPRO task. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Team](actions/get-current-team.md) | GET | Retrieves the current team from GanttPRO. |
+| [Get Current Team](actions/get-current-team.md) | read | Retrieves the current team from GanttPRO. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from your GanttPRO account. |
+| [List Users](actions/list-users.md) | read | Retrieves users from your GanttPRO account. |
 

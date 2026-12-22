@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/logiwaLegacyWMS/latest/actions/insert-shipment-order
+POST https://connect.mindcloud.co/v2/universal/apps/logiwaLegacyWMS/actions/insert-shipment-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Logiwa Legacy WMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Logiwa Legacy WMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/logiwaLegacyWMS/latest/actions/insert-shipment-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logiwaLegacyWMS/actions/insert-shipment-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "methodName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "methodName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/logiwaLegacyWMS/latest/actions/insert-shipment-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/logiwaLegacyWMS/actions/insert-shipment-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/logiwaLe
   },
   body: JSON.stringify({
     connectionId,
-    "methodName": "Ava Chen"
+    arguments: {
+      "methodName": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,38 @@
 Retrieves the oldest archived capture from the Wayback Machine CDX index.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/waybackMachine/latest/actions/get-oldest-cdx-capture
+POST https://connect.mindcloud.co/v2/universal/apps/waybackMachine/actions/get-oldest-cdx-capture/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wayback Machine `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wayback Machine `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/waybackMachine/latest/actions/get-oldest-cdx-capture?connectionId=$CONNECTION_ID&url=example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waybackMachine/actions/get-oldest-cdx-capture/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/waybackMachine/latest/actions/get-oldest-cdx-capture?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waybackMachine/actions/get-oldest-cdx-capture/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

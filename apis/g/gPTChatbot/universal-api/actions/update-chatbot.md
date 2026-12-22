@@ -3,33 +3,37 @@
 Updates an existing chatbot in GPT Chatbot.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/gPTChatbot/latest/actions/update-chatbot
+POST https://connect.mindcloud.co/v2/universal/apps/gPTChatbot/actions/update-chatbot/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GPT Chatbot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GPT Chatbot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/gPTChatbot/latest/actions/update-chatbot" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gPTChatbot/actions/update-chatbot/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatbotUuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatbotUuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gPTChatbot/latest/actions/update-chatbot', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gPTChatbot/actions/update-chatbot/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "chatbotUuid": "string"
+    arguments: {
+      "chatbotUuid": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

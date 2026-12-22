@@ -3,26 +3,28 @@
 Creates a scheduled unpublishing in DatoCMS.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-scheduled-unpublishing
+POST https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-scheduled-unpublishing/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DatoCMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DatoCMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-scheduled-unpublishing" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-scheduled-unpublishing/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "itemId": "string",
-  "scheduledAt": "2026-03-10T12:00:00Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "itemId": "string",
+    "scheduledAt": "2026-03-10T12:00:00Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-scheduled-unpublishing', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-scheduled-unpublishing/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/datoCMS/
   },
   body: JSON.stringify({
     connectionId,
-    "itemId": "string",
-    "scheduledAt": "2026-03-10T12:00:00Z"
+    arguments: {
+      "itemId": "string",
+      "scheduledAt": "2026-03-10T12:00:00Z"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

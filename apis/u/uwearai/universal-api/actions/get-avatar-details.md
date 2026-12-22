@@ -3,28 +3,38 @@
 Retrieves avatar details from Uwear.ai.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/get-avatar-details
+POST https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/get-avatar-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Uwear.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Uwear.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/get-avatar-details?connectionId=$CONNECTION_ID&avatar_id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/get-avatar-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "avatar_id": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "avatar_id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/get-avatar-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/get-avatar-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "avatar_id": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

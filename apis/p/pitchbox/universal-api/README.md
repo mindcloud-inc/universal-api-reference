@@ -11,156 +11,161 @@ Pitchbox is a link building, influencer outreach, and content promotion platform
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pitchbox/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pitchbox/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign By Id](actions/get-campaign-by-id.md) | GET |  |
-| [List Campaigns](actions/list-campaigns.md) | GET |  |
+| [Get Campaign By Id](actions/get-campaign-by-id.md) | read |  |
+| [List Campaigns](actions/list-campaigns.md) | read |  |
 
 ### Campaign Outreach Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Outreach Settings](actions/get-campaign-outreach-settings.md) | GET |  |
+| [Get Campaign Outreach Settings](actions/get-campaign-outreach-settings.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact By Id](actions/get-contact-by-id.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
+| [Get Contact By Id](actions/get-contact-by-id.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET |  |
+| [List Custom Fields](actions/list-custom-fields.md) | read |  |
 
 ### Discovery Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Discovery Types](actions/list-discovery-types.md) | GET |  |
+| [List Discovery Types](actions/list-discovery-types.md) | read |  |
 
 ### Email Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Email Accounts](actions/list-email-accounts.md) | GET |  |
+| [List Email Accounts](actions/list-email-accounts.md) | read |  |
 
 ### Form Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Submissions](actions/list-form-submissions.md) | GET |  |
+| [List Form Submissions](actions/list-form-submissions.md) | read |  |
 
 ### Inbound Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inbound Emails](actions/list-inbound-emails.md) | GET |  |
+| [List Inbound Emails](actions/list-inbound-emails.md) | read |  |
 
 ### Metrics Filter Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Metrics Filter Template](actions/create-metrics-filter-template.md) | POST |  |
-| [Delete Metrics Filter Template](actions/delete-metrics-filter-template.md) | DELETE |  |
-| [List Metrics Filter Templates](actions/list-metrics-filter-templates.md) | GET |  |
-| [Update Metrics Filter Template](actions/update-metrics-filter-template.md) | PUT |  |
+| [Create Metrics Filter Template](actions/create-metrics-filter-template.md) | create |  |
+| [Delete Metrics Filter Template](actions/delete-metrics-filter-template.md) | delete |  |
+| [List Metrics Filter Templates](actions/list-metrics-filter-templates.md) | read |  |
+| [Update Metrics Filter Template](actions/update-metrics-filter-template.md) | update |  |
 
 ### Milestone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Opportunity Milestones](actions/list-opportunity-milestones.md) | GET |  |
+| [List Opportunity Milestones](actions/list-opportunity-milestones.md) | read |  |
 
 ### Opportunity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Opportunity By Id](actions/get-opportunity-by-id.md) | GET |  |
-| [List Opportunities](actions/list-opportunities.md) | GET |  |
+| [Get Opportunity By Id](actions/get-opportunity-by-id.md) | read |  |
+| [List Opportunities](actions/list-opportunities.md) | read |  |
 
 ### Opportunity Custom Field Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Opportunity Custom Field Values](actions/list-opportunity-custom-field-values.md) | GET |  |
+| [List Opportunity Custom Field Values](actions/list-opportunity-custom-field-values.md) | read |  |
 
 ### Opportunity Milestone History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Opportunity Milestone History](actions/list-opportunity-milestone-history.md) | GET |  |
+| [List Opportunity Milestone History](actions/list-opportunity-milestone-history.md) | read |  |
 
 ### Opportunity Personalization Field Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Opportunity Personalization Field Values](actions/list-opportunity-personalization-field-values.md) | GET |  |
+| [List Opportunity Personalization Field Values](actions/list-opportunity-personalization-field-values.md) | read |  |
 
 ### Outreach Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Outreach Emails](actions/list-outreach-emails.md) | GET |  |
+| [List Outreach Emails](actions/list-outreach-emails.md) | read |  |
 
 ### Personalization Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Personalization Fields](actions/list-personalization-fields.md) | GET |  |
+| [List Personalization Fields](actions/list-personalization-fields.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Reports Info](actions/get-reports-info.md) | GET |  |
+| [Get Reports Info](actions/get-reports-info.md) | read |  |
 
 ### Sent Reply Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sent Reply Emails](actions/list-sent-reply-emails.md) | GET |  |
+| [List Sent Reply Emails](actions/list-sent-reply-emails.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Campaign Tag](actions/add-campaign-tag.md) | POST |  |
-| [Delete Campaign Tag](actions/delete-campaign-tag.md) | DELETE |  |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [Add Campaign Tag](actions/add-campaign-tag.md) | create |  |
+| [Delete Campaign Tag](actions/delete-campaign-tag.md) | delete |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tasks](actions/list-tasks.md) | GET |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET |  |
+| [Get My Profile](actions/get-my-profile.md) | read |  |
 

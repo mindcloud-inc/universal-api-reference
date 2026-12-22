@@ -3,25 +3,27 @@
 Add a new company.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/aspire/latest/actions/create-companies
+POST https://connect.mindcloud.co/v2/universal/apps/aspire/actions/create-companies/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Aspire `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Aspire `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aspire/latest/actions/create-companies" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aspire/actions/create-companies/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aspire/latest/actions/create-companies', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aspire/actions/create-companies/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aspire/l
   },
   body: JSON.stringify({
     connectionId,
-    "companyName": "Ava Chen"
+    arguments: {
+      "companyName": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

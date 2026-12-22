@@ -3,28 +3,38 @@
 Retrieves appointment changes from eTermin using a sync token.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/eTermin/latest/actions/sync-appointments
+POST https://connect.mindcloud.co/v2/universal/apps/eTermin/actions/sync-appointments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a eTermin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a eTermin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eTermin/latest/actions/sync-appointments?connectionId=$CONNECTION_ID&synctoken=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eTermin/actions/sync-appointments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "synctoken": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "synctoken": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eTermin/latest/actions/sync-appointments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eTermin/actions/sync-appointments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "synctoken": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

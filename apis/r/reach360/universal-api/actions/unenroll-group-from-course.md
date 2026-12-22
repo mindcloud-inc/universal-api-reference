@@ -3,29 +3,40 @@
 Removes a group from a Reach360 course.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/reach360/latest/actions/unenroll-group-from-course
+POST https://connect.mindcloud.co/v2/universal/apps/reach360/actions/unenroll-group-from-course/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Reach360 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Reach360 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/reach360/latest/actions/unenroll-group-from-course?connectionId=$CONNECTION_ID&courseId=string&groupId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reach360/actions/unenroll-group-from-course/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "courseId": "string",
+    "groupId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "courseId": "string",
-  "groupId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/reach360/latest/actions/unenroll-group-from-course?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reach360/actions/unenroll-group-from-course/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "courseId": "string",
+      "groupId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

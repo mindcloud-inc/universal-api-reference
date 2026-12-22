@@ -3,30 +3,32 @@
 Creates a new appointment in Freshworks CRM.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/freshworksCRM/latest/actions/create-appointment
+POST https://connect.mindcloud.co/v2/universal/apps/freshworksCRM/actions/create-appointment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Freshworks CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Freshworks CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/freshworksCRM/latest/actions/create-appointment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freshworksCRM/actions/create-appointment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appointment": {},
-  "appointment.endDate": "string",
-  "appointment.fromDate": "string",
-  "appointment.targetableId": 1,
-  "appointment.targetableType": "string",
-  "appointment.title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appointment": {},
+    "appointment.endDate": "string",
+    "appointment.fromDate": "string",
+    "appointment.targetableId": 1,
+    "appointment.targetableType": "string",
+    "appointment.title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/freshworksCRM/latest/actions/create-appointment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/freshworksCRM/actions/create-appointment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/freshwor
   },
   body: JSON.stringify({
     connectionId,
-    "appointment": {},
-    "appointment.endDate": "string",
-    "appointment.fromDate": "string",
-    "appointment.targetableId": 1,
-    "appointment.targetableType": "string",
-    "appointment.title": "string"
+    arguments: {
+      "appointment": {},
+      "appointment.endDate": "string",
+      "appointment.fromDate": "string",
+      "appointment.targetableId": 1,
+      "appointment.targetableType": "string",
+      "appointment.title": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

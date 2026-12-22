@@ -7,22 +7,34 @@ These examples use the MindCloud API key and Brief connection described in [auth
 Calls an MCP tool in Brief by name.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/brief/latest/actions/call-mcp-tool?connectionId=$CONNECTION_ID&id=tool-call&mcpSessionId=string&params.name=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brief/actions/call-mcp-tool/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "tool-call",
+    "mcpSessionId": "string",
+    "params.name": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "tool-call",
-  "mcpSessionId": "string",
-  "params.name": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/brief/latest/actions/call-mcp-tool?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/brief/actions/call-mcp-tool/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "tool-call",
+      "mcpSessionId": "string",
+      "params.name": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,19 +66,21 @@ See the full [Call MCP Tool action reference](actions/call-mcp-tool.md), or [try
 Creates an MCP session in Brief.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/brief/latest/actions/initialize-mcp-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brief/actions/initialize-mcp-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "initialize",
-  "params.clientInfo.name": "mindcloud",
-  "params.clientInfo.version": "1.0.0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "initialize",
+    "params.clientInfo.name": "mindcloud",
+    "params.clientInfo.version": "1.0.0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/brief/latest/actions/initialize-mcp-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/brief/actions/initialize-mcp-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,9 +88,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/brief/la
   },
   body: JSON.stringify({
     connectionId,
-    "id": "initialize",
-    "params.clientInfo.name": "mindcloud",
-    "params.clientInfo.version": "1.0.0"
+    arguments: {
+      "id": "initialize",
+      "params.clientInfo.name": "mindcloud",
+      "params.clientInfo.version": "1.0.0"
+    }
   })
 });
 

@@ -3,31 +3,44 @@
 Retrieves transparent checkout installment options from Monetizze.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/calculate-checkout-installments
+POST https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/calculate-checkout-installments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Monetizze `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Monetizze `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/calculate-checkout-installments?connectionId=$CONNECTION_ID&ctk=string&reference=string&value=1&maxInstallments=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/calculate-checkout-installments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ctk": "string",
+    "reference": "string",
+    "value": 1,
+    "maxInstallments": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "ctk": "string",
-  "reference": "string",
-  "value": "1",
-  "maxInstallments": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/calculate-checkout-installments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/calculate-checkout-installments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "ctk": "string",
+      "reference": "string",
+      "value": 1,
+      "maxInstallments": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

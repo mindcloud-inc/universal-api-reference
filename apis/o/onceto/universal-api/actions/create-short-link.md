@@ -3,25 +3,27 @@
 Creates a new short link in Once.to.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/onceto/latest/actions/create-short-link
+POST https://connect.mindcloud.co/v2/universal/apps/onceto/actions/create-short-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Once.to `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Once.to `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/onceto/latest/actions/create-short-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onceto/actions/create-short-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetUrl": "https://example.com/offer"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetUrl": "https://example.com/offer"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/onceto/latest/actions/create-short-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onceto/actions/create-short-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/onceto/l
   },
   body: JSON.stringify({
     connectionId,
-    "targetUrl": "https://example.com/offer"
+    arguments: {
+      "targetUrl": "https://example.com/offer"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

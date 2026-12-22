@@ -11,29 +11,34 @@ Manage clients and monitor document processing activity
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Clients](actions/list-clients.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dext/latest/actions/list-clients?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dext/actions/list-clients/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Client](actions/get-client.md) | GET | Retrieves detailed client information from Dext. |
-| [List Clients](actions/list-clients.md) | GET | Retrieves all accessible clients from Dext. |
+| [Get Client](actions/get-client.md) | read | Retrieves detailed client information from Dext. |
+| [List Clients](actions/list-clients.md) | read | Retrieves all accessible clients from Dext. |
 
 ### Client Activity Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Client Activity Stats](actions/get-client-activity-stats.md) | GET | Retrieves client activity statistics from Dext. |
+| [Get Client Activity Stats](actions/get-client-activity-stats.md) | read | Retrieves client activity statistics from Dext. |
 

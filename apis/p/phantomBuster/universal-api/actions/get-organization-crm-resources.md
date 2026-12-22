@@ -3,28 +3,38 @@
 Retrieves organization CRM resources from PhantomBuster.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/phantomBuster/latest/actions/get-organization-crm-resources
+POST https://connect.mindcloud.co/v2/universal/apps/phantomBuster/actions/get-organization-crm-resources/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PhantomBuster `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PhantomBuster `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/phantomBuster/latest/actions/get-organization-crm-resources?connectionId=$CONNECTION_ID&resourceType=account_info" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/phantomBuster/actions/get-organization-crm-resources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "resourceType": "account_info"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "resourceType": "account_info"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/phantomBuster/latest/actions/get-organization-crm-resources?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/phantomBuster/actions/get-organization-crm-resources/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "resourceType": "account_info"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

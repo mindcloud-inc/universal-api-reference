@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Mobile Text Alerts connection descr
 Retrieves API key verification details from Mobile Text Alerts.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mobileTextAlerts/latest/actions/verify-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mobileTextAlerts/actions/verify-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mobileTextAlerts/latest/actions/verify-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mobileTextAlerts/actions/verify-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,23 +54,25 @@ See the full [Verify API Key action reference](actions/verify-api-key.md), or [t
 Creates a new subscriber in Mobile Text Alerts.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mobileTextAlerts/latest/actions/create-subscriber" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mobileTextAlerts/actions/create-subscriber/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mobileTextAlerts/latest/actions/create-subscriber', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mobileTextAlerts/actions/create-subscriber/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

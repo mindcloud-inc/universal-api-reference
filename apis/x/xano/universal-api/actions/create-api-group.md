@@ -3,28 +3,30 @@
 Creates a new API group in a Xano workspace.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/xano/latest/actions/create-api-group
+POST https://connect.mindcloud.co/v2/universal/apps/xano/actions/create-api-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Xano `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Xano `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xano/latest/actions/create-api-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xano/actions/create-api-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "description": "string",
-  "name": "Ava Chen",
-  "swagger": true,
-  "workspace_id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "description": "string",
+    "name": "Ava Chen",
+    "swagger": true,
+    "workspace_id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xano/latest/actions/create-api-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xano/actions/create-api-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xano/lat
   },
   body: JSON.stringify({
     connectionId,
-    "description": "string",
-    "name": "Ava Chen",
-    "swagger": true,
-    "workspace_id": 1
+    arguments: {
+      "description": "string",
+      "name": "Ava Chen",
+      "swagger": true,
+      "workspace_id": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

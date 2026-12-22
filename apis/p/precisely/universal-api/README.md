@@ -11,57 +11,64 @@ Geocode addresses, resolve PreciselyIDs, enrich locations, and retrieve geograph
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Typeahead Locations](actions/typeahead-locations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/precisely/latest/actions/typeahead-locations?connectionId=$CONNECTION_ID&searchText=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/precisely/actions/typeahead-locations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "searchText": "string"
+  }
+}'
 ```
 
 ## Actions (11)
 
 ### Intersection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Nearest Intersection By Location](actions/nearest-intersection-by-location.md) | GET | Retrieves the nearest intersection from Precisely by location. |
+| [Nearest Intersection By Location](actions/nearest-intersection-by-location.md) | read | Retrieves the nearest intersection from Precisely by location. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Geocode Address (Basic)](actions/geocode-address-basic.md) | GET | Retrieves geocoding candidates from Precisely for an address. |
-| [Key Lookup](actions/key-lookup.md) | GET | Retrieves an address from Precisely by PreciselyID or EIR code. |
-| [Location By IP Address](actions/location-by-ip-address.md) | GET | Retrieves location coordinates from Precisely by IP address. |
-| [Reverse Geocode (Basic)](actions/reverse-geocode-basic.md) | GET | Retrieves address details from Precisely for a coordinate. |
-| [Typeahead Locations](actions/typeahead-locations.md) | GET | Finds address suggestions in Precisely by partial location input. |
+| [Geocode Address (Basic)](actions/geocode-address-basic.md) | read | Retrieves geocoding candidates from Precisely for an address. |
+| [Key Lookup](actions/key-lookup.md) | read | Retrieves an address from Precisely by PreciselyID or EIR code. |
+| [Location By IP Address](actions/location-by-ip-address.md) | read | Retrieves location coordinates from Precisely by IP address. |
+| [Reverse Geocode (Basic)](actions/reverse-geocode-basic.md) | read | Retrieves address details from Precisely for a coordinate. |
+| [Typeahead Locations](actions/typeahead-locations.md) | read | Finds address suggestions in Precisely by partial location input. |
 
 ### Preciselyid
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get PreciselyID By Address](actions/get-preciselyid-by-address.md) | GET | Retrieves a PreciselyID for an address in Precisely. |
+| [Get PreciselyID By Address](actions/get-preciselyid-by-address.md) | read | Retrieves a PreciselyID for an address in Precisely. |
 
 ### Roadsegment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Nearest Speed Limit](actions/nearest-speed-limit.md) | GET | Retrieves the nearest speed limit from Precisely by location. |
+| [Nearest Speed Limit](actions/nearest-speed-limit.md) | read | Retrieves the nearest speed limit from Precisely by location. |
 
 ### School
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Nearby Schools By Address](actions/nearby-schools-by-address.md) | GET | Retrieves nearby schools from Precisely by address. |
+| [Nearby Schools By Address](actions/nearby-schools-by-address.md) | read | Retrieves nearby schools from Precisely by address. |
 
 ### Timezone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Timezone By Address](actions/timezone-by-address.md) | GET | Retrieves time zone details from Precisely by address. |
-| [Timezone By Location](actions/timezone-by-location.md) | GET | Retrieves time zone details from Precisely by location. |
+| [Timezone By Address](actions/timezone-by-address.md) | read | Retrieves time zone details from Precisely by address. |
+| [Timezone By Location](actions/timezone-by-location.md) | read | Retrieves time zone details from Precisely by location. |
 

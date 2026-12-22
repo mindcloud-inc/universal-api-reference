@@ -3,31 +3,33 @@
 Creates a ComIDP job to parse document content.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/comIDP/latest/actions/document-parsing
+POST https://connect.mindcloud.co/v2/universal/apps/comIDP/actions/document-parsing/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ComIDP `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ComIDP `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/comIDP/latest/actions/document-parsing" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/comIDP/actions/document-parsing/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/comIDP/latest/actions/document-parsing', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/comIDP/actions/document-parsing/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

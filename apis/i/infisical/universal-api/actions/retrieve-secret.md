@@ -3,30 +3,42 @@
 Retrieves a secret from a project environment in Infisical.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/infisical/latest/actions/retrieve-secret
+POST https://connect.mindcloud.co/v2/universal/apps/infisical/actions/retrieve-secret/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Infisical `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Infisical `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/infisical/latest/actions/retrieve-secret?connectionId=$CONNECTION_ID&secretName=Ava%20Chen&projectId=string&environment=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/infisical/actions/retrieve-secret/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "secretName": "Ava Chen",
+    "projectId": "string",
+    "environment": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "secretName": "Ava Chen",
-  "projectId": "string",
-  "environment": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/infisical/latest/actions/retrieve-secret?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/infisical/actions/retrieve-secret/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "secretName": "Ava Chen",
+      "projectId": "string",
+      "environment": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

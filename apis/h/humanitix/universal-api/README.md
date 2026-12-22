@@ -11,30 +11,37 @@ The Humanitix Public API for fetching event, order, ticket, or tag information.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Events](actions/list-events.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/humanitix/latest/actions/list-events?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/humanitix/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (4)
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from Humanitix by event ID. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from Humanitix for the connected account. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from Humanitix by event ID. |
+| [List Events](actions/list-events.md) | read | Retrieves events from Humanitix for the connected account. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order for an event from Humanitix. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders for an event from Humanitix. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order for an event from Humanitix. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders for an event from Humanitix. |
 

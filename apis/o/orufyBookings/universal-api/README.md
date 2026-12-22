@@ -11,46 +11,51 @@ Orufy Bookings is an online scheduling platform for creating booking pages, mana
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Events](actions/list-events.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/orufyBookings/latest/actions/list-events?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orufyBookings/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Appointment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Booking](actions/cancel-booking.md) | PUT |  |
-| [Create Booking](actions/create-booking.md) | POST |  |
-| [Reschedule Booking](actions/reschedule-booking.md) | PUT |  |
-| [Validate Booking Slot](actions/validate-booking-slot.md) | GET |  |
+| [Cancel Booking](actions/cancel-booking.md) | update |  |
+| [Create Booking](actions/create-booking.md) | create |  |
+| [Reschedule Booking](actions/reschedule-booking.md) | update |  |
+| [Validate Booking Slot](actions/validate-booking-slot.md) | read |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET |  |
-| [Get Public Event](actions/get-public-event.md) | GET |  |
-| [List Events](actions/list-events.md) | GET |  |
-| [List Public Events](actions/list-public-events.md) | GET |  |
+| [Get Event](actions/get-event.md) | read |  |
+| [Get Public Event](actions/get-public-event.md) | read |  |
+| [List Events](actions/list-events.md) | read |  |
+| [List Public Events](actions/list-public-events.md) | read |  |
 
 ### Queue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Booking Queue Status](actions/get-booking-queue-status.md) | GET |  |
+| [Get Booking Queue Status](actions/get-booking-queue-status.md) | read |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Availability](actions/get-event-availability.md) | GET |  |
+| [Get Event Availability](actions/get-event-availability.md) | read |  |
 

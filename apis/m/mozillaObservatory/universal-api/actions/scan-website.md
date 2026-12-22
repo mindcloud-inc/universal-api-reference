@@ -3,25 +3,27 @@
 Creates a new website scan in Mozilla Observatory.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mozillaObservatory/latest/actions/scan-website
+POST https://connect.mindcloud.co/v2/universal/apps/mozillaObservatory/actions/scan-website/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mozilla Observatory `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mozilla Observatory `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mozillaObservatory/latest/actions/scan-website" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mozillaObservatory/actions/scan-website/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "host": "example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "host": "example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mozillaObservatory/latest/actions/scan-website', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mozillaObservatory/actions/scan-website/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mozillaO
   },
   body: JSON.stringify({
     connectionId,
-    "host": "example.com"
+    arguments: {
+      "host": "example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

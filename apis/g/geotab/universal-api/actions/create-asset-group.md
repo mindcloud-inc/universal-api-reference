@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/geotab/latest/actions/create-asset-group
+POST https://connect.mindcloud.co/v2/universal/apps/geotab/actions/create-asset-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Geotab `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Geotab `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/geotab/latest/actions/create-asset-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geotab/actions/create-asset-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entity": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entity": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/geotab/latest/actions/create-asset-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/geotab/actions/create-asset-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/geotab/l
   },
   body: JSON.stringify({
     connectionId,
-    "entity": {}
+    arguments: {
+      "entity": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

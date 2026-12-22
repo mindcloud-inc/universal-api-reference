@@ -3,31 +3,33 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/omnara/latest/actions/migrate-worktree
+POST https://connect.mindcloud.co/v2/universal/apps/omnara/actions/migrate-worktree/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Omnara `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Omnara `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/omnara/latest/actions/migrate-worktree" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/omnara/actions/migrate-worktree/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/omnara/latest/actions/migrate-worktree', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/omnara/actions/migrate-worktree/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

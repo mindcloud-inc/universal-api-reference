@@ -3,28 +3,38 @@
 Retrieves the likely country of residence for a full name in Namsor.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/namsor/latest/actions/full-name-country
+POST https://connect.mindcloud.co/v2/universal/apps/namsor/actions/full-name-country/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Namsor `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Namsor `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/namsor/latest/actions/full-name-country?connectionId=$CONNECTION_ID&personalNameFull=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/namsor/actions/full-name-country/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "personalNameFull": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "personalNameFull": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/namsor/latest/actions/full-name-country?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/namsor/actions/full-name-country/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "personalNameFull": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

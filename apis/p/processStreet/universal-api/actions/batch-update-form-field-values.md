@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/processStreet/latest/actions/batch-update-form-field-values
+POST https://connect.mindcloud.co/v2/universal/apps/processStreet/actions/batch-update-form-field-values/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Process Street `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Process Street `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/processStreet/latest/actions/batch-update-form-field-values" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/processStreet/actions/batch-update-form-field-values/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workflowRunId": "string",
-  "fields[].id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowRunId": "string",
+    "fields[].id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/processStreet/latest/actions/batch-update-form-field-values', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/processStreet/actions/batch-update-form-field-values/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "workflowRunId": "string",
-    "fields[].id": "string"
+    arguments: {
+      "workflowRunId": "string",
+      "fields[].id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

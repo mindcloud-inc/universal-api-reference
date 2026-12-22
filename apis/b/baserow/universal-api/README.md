@@ -11,63 +11,68 @@ Manage Baserow databases, tables, and rows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List All Tables](actions/list-all-tables.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/baserow/latest/actions/list-all-tables?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/baserow/actions/list-all-tables/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Authentication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Password Field Authentication](actions/password-field-authentication.md) | GET | Checks a Baserow row against a password field. |
+| [Password Field Authentication](actions/password-field-authentication.md) | read | Checks a Baserow row against a password field. |
 
 ### Database Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Database Token](actions/check-database-token.md) | GET | Checks whether a Baserow API token is valid. |
+| [Check Database Token](actions/check-database-token.md) | read | Checks whether a Baserow API token is valid. |
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Field](actions/create-field.md) | POST | Creates a new field in Baserow. |
-| [List Fields](actions/list-fields.md) | GET | Retrieves fields from a Baserow table. |
+| [Create Field](actions/create-field.md) | create | Creates a new field in Baserow. |
+| [List Fields](actions/list-fields.md) | read | Retrieves fields from a Baserow table. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload File](actions/upload-file.md) | POST | Uploads a file directly to Baserow. |
-| [Upload File Via URL](actions/upload-file-via-url.md) | POST | Uploads a file to Baserow from a URL. |
+| [Upload File](actions/upload-file.md) | create | Uploads a file directly to Baserow. |
+| [Upload File Via URL](actions/upload-file-via-url.md) | create | Uploads a file to Baserow from a URL. |
 
 ### Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Create Rows](actions/batch-create-rows.md) | POST | Creates multiple rows in a Baserow table. |
-| [Batch Delete Rows](actions/batch-delete-rows.md) | DELETE | Deletes multiple rows from a Baserow table. |
-| [Batch Update Rows](actions/batch-update-rows.md) | PUT | Updates multiple rows in a Baserow table. |
-| [Create Row](actions/create-row.md) | POST | Creates a new row in Baserow. |
-| [Delete Row](actions/delete-row.md) | DELETE | Deletes an existing row from Baserow. |
-| [Get Row](actions/get-row.md) | GET | Retrieves a row from Baserow. |
-| [List Row Names](actions/list-row-names.md) | GET | Retrieves primary row names from Baserow. |
-| [List Rows](actions/list-rows.md) | GET | Retrieves rows from a Baserow table. |
-| [Move Row](actions/move-row.md) | PUT | Moves an existing row in a Baserow table. |
-| [Update Row](actions/update-row.md) | PUT | Updates an existing row in Baserow. |
+| [Batch Create Rows](actions/batch-create-rows.md) | create | Creates multiple rows in a Baserow table. |
+| [Batch Delete Rows](actions/batch-delete-rows.md) | delete | Deletes multiple rows from a Baserow table. |
+| [Batch Update Rows](actions/batch-update-rows.md) | update | Updates multiple rows in a Baserow table. |
+| [Create Row](actions/create-row.md) | create | Creates a new row in Baserow. |
+| [Delete Row](actions/delete-row.md) | delete | Deletes an existing row from Baserow. |
+| [Get Row](actions/get-row.md) | read | Retrieves a row from Baserow. |
+| [List Row Names](actions/list-row-names.md) | read | Retrieves primary row names from Baserow. |
+| [List Rows](actions/list-rows.md) | read | Retrieves rows from a Baserow table. |
+| [Move Row](actions/move-row.md) | update | Moves an existing row in a Baserow table. |
+| [Update Row](actions/update-row.md) | update | Updates an existing row in Baserow. |
 
 ### Table
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Tables](actions/list-all-tables.md) | GET | Retrieves all accessible tables from Baserow. |
+| [List All Tables](actions/list-all-tables.md) | read | Retrieves all accessible tables from Baserow. |
 

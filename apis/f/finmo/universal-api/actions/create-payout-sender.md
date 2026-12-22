@@ -3,26 +3,28 @@
 Creates a new payout sender in Finmo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/finmo/latest/actions/create-payout-sender
+POST https://connect.mindcloud.co/v2/universal/apps/finmo/actions/create-payout-sender/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Finmo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Finmo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/finmo/latest/actions/create-payout-sender" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finmo/actions/create-payout-sender/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "senderName": "Ava Chen",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "senderName": "Ava Chen",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/finmo/latest/actions/create-payout-sender', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/finmo/actions/create-payout-sender/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/finmo/la
   },
   body: JSON.stringify({
     connectionId,
-    "senderName": "Ava Chen",
-    "type": "string"
+    arguments: {
+      "senderName": "Ava Chen",
+      "type": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

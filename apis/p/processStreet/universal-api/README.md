@@ -11,100 +11,105 @@ Manage workflows, workflow runs, tasks, and data sets
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test Authentication](actions/test-authentication.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/processStreet/latest/actions/test-authentication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/processStreet/actions/test-authentication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Approval
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve or Reject Task](actions/approve-or-reject-task.md) | PUT |  |
-| [List Approvals](actions/list-approvals.md) | GET |  |
+| [Approve or Reject Task](actions/approve-or-reject-task.md) | update |  |
+| [List Approvals](actions/list-approvals.md) | read |  |
 
 ### Authentication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Authentication](actions/test-authentication.md) | GET |  |
+| [Test Authentication](actions/test-authentication.md) | read |  |
 
 ### Data Set
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Data Sets](actions/list-data-sets.md) | GET |  |
+| [List Data Sets](actions/list-data-sets.md) | read |  |
 
 ### Data Set Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Data Set Record](actions/get-data-set-record.md) | GET |  |
-| [List Data Set Records](actions/list-data-set-records.md) | GET |  |
+| [Get Data Set Record](actions/get-data-set-record.md) | read |  |
+| [List Data Set Records](actions/list-data-set-records.md) | read |  |
 
 ### Form Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Fields](actions/list-form-fields.md) | GET |  |
+| [List Form Fields](actions/list-form-fields.md) | read |  |
 
 ### Form Field Option
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Field Options](actions/list-form-field-options.md) | GET |  |
+| [List Form Field Options](actions/list-form-field-options.md) | read |  |
 
 ### Form Field Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Update Form Field Values](actions/batch-update-form-field-values.md) | PUT |  |
-| [List Task Form Field Values](actions/list-task-form-field-values.md) | GET |  |
-| [List Workflow Run Form Field Values](actions/list-workflow-run-form-field-values.md) | GET |  |
+| [Batch Update Form Field Values](actions/batch-update-form-field-values.md) | update |  |
+| [List Task Form Field Values](actions/list-task-form-field-values.md) | read |  |
+| [List Workflow Run Form Field Values](actions/list-workflow-run-form-field-values.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Task](actions/get-task.md) | GET |  |
-| [List Workflow Run Tasks](actions/list-workflow-run-tasks.md) | GET |  |
-| [Update Task](actions/update-task.md) | PUT |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [List Workflow Run Tasks](actions/list-workflow-run-tasks.md) | read |  |
+| [Update Task](actions/update-task.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET |  |
+| [List Users](actions/list-users.md) | read |  |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workflows](actions/list-workflows.md) | GET |  |
+| [List Workflows](actions/list-workflows.md) | read |  |
 
 ### Workflow Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workflow Run](actions/create-workflow-run.md) | POST |  |
-| [Delete Workflow Run](actions/delete-workflow-run.md) | DELETE |  |
-| [Get Workflow Run](actions/get-workflow-run.md) | GET |  |
-| [Search Workflow Runs](actions/search-workflow-runs.md) | GET |  |
-| [Update Workflow Run](actions/update-workflow-run.md) | PUT |  |
+| [Create Workflow Run](actions/create-workflow-run.md) | create |  |
+| [Delete Workflow Run](actions/delete-workflow-run.md) | delete |  |
+| [Get Workflow Run](actions/get-workflow-run.md) | read |  |
+| [Search Workflow Runs](actions/search-workflow-runs.md) | read |  |
+| [Update Workflow Run](actions/update-workflow-run.md) | update |  |
 
 ### Workflow Run Assignee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Workflow Run User](actions/assign-workflow-run-user.md) | PUT |  |
-| [List Workflow Run Assignees](actions/list-workflow-run-assignees.md) | GET |  |
-| [Unassign Workflow Run User](actions/unassign-workflow-run-user.md) | PUT |  |
+| [Assign Workflow Run User](actions/assign-workflow-run-user.md) | update |  |
+| [List Workflow Run Assignees](actions/list-workflow-run-assignees.md) | read |  |
+| [Unassign Workflow Run User](actions/unassign-workflow-run-user.md) | update |  |
 

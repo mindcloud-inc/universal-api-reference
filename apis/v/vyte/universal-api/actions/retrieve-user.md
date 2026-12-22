@@ -3,28 +3,38 @@
 Retrieves a user from Vyte.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/vyte/latest/actions/retrieve-user
+POST https://connect.mindcloud.co/v2/universal/apps/vyte/actions/retrieve-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vyte `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vyte `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vyte/latest/actions/retrieve-user?connectionId=$CONNECTION_ID&userId=69ca9fead310017cb903a0fd" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vyte/actions/retrieve-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "69ca9fead310017cb903a0fd"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userId": "69ca9fead310017cb903a0fd"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vyte/latest/actions/retrieve-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vyte/actions/retrieve-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "69ca9fead310017cb903a0fd"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

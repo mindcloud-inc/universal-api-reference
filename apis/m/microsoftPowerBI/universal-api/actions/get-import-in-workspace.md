@@ -3,29 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/get-import-in-workspace
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/get-import-in-workspace/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Power BI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Power BI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/get-import-in-workspace?connectionId=$CONNECTION_ID&groupId=d5a55202-2ad7-487c-8c05-85a7092b4924&importId=d02b8896-e247-4d83-ae5a-014028cb0665" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/get-import-in-workspace/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": "d5a55202-2ad7-487c-8c05-85a7092b4924",
+    "importId": "d02b8896-e247-4d83-ae5a-014028cb0665"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "groupId": "d5a55202-2ad7-487c-8c05-85a7092b4924",
-  "importId": "d02b8896-e247-4d83-ae5a-014028cb0665"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/get-import-in-workspace?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/get-import-in-workspace/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "groupId": "d5a55202-2ad7-487c-8c05-85a7092b4924",
+      "importId": "d02b8896-e247-4d83-ae5a-014028cb0665"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

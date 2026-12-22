@@ -9,22 +9,27 @@ Retrieve a random developer excuse in the default English or documented French l
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Random Developer Excuse](actions/get-random-developer-excuse.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/devExcuses/latest/actions/get-random-developer-excuse?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/devExcuses/actions/get-random-developer-excuse/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Developer Excuse
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Developer Excuse](actions/get-random-developer-excuse.md) | GET |  |
+| [Get Random Developer Excuse](actions/get-random-developer-excuse.md) | read |  |
 

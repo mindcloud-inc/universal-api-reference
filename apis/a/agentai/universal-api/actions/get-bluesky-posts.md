@@ -3,29 +3,40 @@
 Retrieves Bluesky posts from Agent.ai by handle.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/agentai/latest/actions/get-bluesky-posts
+POST https://connect.mindcloud.co/v2/universal/apps/agentai/actions/get-bluesky-posts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agent.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agent.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agentai/latest/actions/get-bluesky-posts?connectionId=$CONNECTION_ID&handle=string&numPosts=5" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agentai/actions/get-bluesky-posts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "handle": "string",
+    "numPosts": "5"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "handle": "string",
-  "numPosts": "5"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agentai/latest/actions/get-bluesky-posts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agentai/actions/get-bluesky-posts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "handle": "string",
+      "numPosts": "5"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

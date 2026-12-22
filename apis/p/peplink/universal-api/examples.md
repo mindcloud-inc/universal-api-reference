@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Peplink connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/peplink/latest/actions/list-all-products?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peplink/actions/list-all-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/peplink/latest/actions/list-all-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peplink/actions/list-all-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,21 +49,23 @@ See the full [List All Products action reference](actions/list-all-products.md),
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/peplink/latest/actions/create-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peplink/actions/create-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerEmail": "ava@example.com",
-  "orderItems[]": [
-    "string"
-  ],
-  "orderItems[].sku": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerEmail": "ava@example.com",
+    "orderItems[]": [
+      "string"
+    ],
+    "orderItems[].sku": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/peplink/latest/actions/create-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peplink/actions/create-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -64,9 +73,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/peplink/
   },
   body: JSON.stringify({
     connectionId,
-    "customerEmail": "ava@example.com",
-    "orderItems[]": ["string"],
-    "orderItems[].sku": "string"
+    arguments: {
+      "customerEmail": "ava@example.com",
+      "orderItems[]": ["string"],
+      "orderItems[].sku": "string"
+    }
   })
 });
 

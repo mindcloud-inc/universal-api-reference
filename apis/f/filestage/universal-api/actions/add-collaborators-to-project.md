@@ -3,28 +3,30 @@
 Adds collaborators to a Filestage project.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/filestage/latest/actions/add-collaborators-to-project
+POST https://connect.mindcloud.co/v2/universal/apps/filestage/actions/add-collaborators-to-project/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Filestage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Filestage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/filestage/latest/actions/add-collaborators-to-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filestage/actions/add-collaborators-to-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "emails[]": [
-    "ava@example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "emails[]": [
+      "ava@example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/filestage/latest/actions/add-collaborators-to-project', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filestage/actions/add-collaborators-to-project/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/filestag
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "emails[]": ["ava@example.com"]
+    arguments: {
+      "projectId": "string",
+      "emails[]": ["ava@example.com"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Google Search Console connection de
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleSearchConsole/latest/actions/list-sites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleSearchConsole/actions/list-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleSearchConsole/latest/actions/list-sites?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleSearchConsole/actions/list-sites/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [List Sites action reference](actions/list-sites.md), or [try it in
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleSearchConsole/latest/actions/add-site" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleSearchConsole/actions/add-site/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "siteUrl": "sc-domain:example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "siteUrl": "sc-domain:example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleSearchConsole/latest/actions/add-site', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleSearchConsole/actions/add-site/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleSe
   },
   body: JSON.stringify({
     connectionId,
-    "siteUrl": "sc-domain:example.com"
+    arguments: {
+      "siteUrl": "sc-domain:example.com"
+    }
   })
 });
 

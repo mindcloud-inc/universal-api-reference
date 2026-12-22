@@ -3,28 +3,38 @@
 Deletes an existing tag from Wooxy.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/wooxy/latest/actions/delete-tag
+POST https://connect.mindcloud.co/v2/universal/apps/wooxy/actions/delete-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wooxy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wooxy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/wooxy/latest/actions/delete-tag?connectionId=$CONNECTION_ID&name=tag-api-test-stage3-updated" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wooxy/actions/delete-tag/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "tag-api-test-stage3-updated"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "name": "tag-api-test-stage3-updated"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wooxy/latest/actions/delete-tag?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wooxy/actions/delete-tag/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "tag-api-test-stage3-updated"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

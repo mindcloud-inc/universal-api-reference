@@ -3,27 +3,29 @@
 Adds a patient health maintenance reading in Cerbo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/add-patient-health-maintenance-reading
+POST https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/add-patient-health-maintenance-reading/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cerbo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cerbo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/add-patient-health-maintenance-reading" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/add-patient-health-maintenance-reading/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "patient_id": 1,
-  "health_maintenance_id": 1,
-  "date": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "patient_id": 1,
+    "health_maintenance_id": 1,
+    "date": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/add-patient-health-maintenance-reading', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/add-patient-health-maintenance-reading/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cerbo/la
   },
   body: JSON.stringify({
     connectionId,
-    "patient_id": 1,
-    "health_maintenance_id": 1,
-    "date": "string"
+    arguments: {
+      "patient_id": 1,
+      "health_maintenance_id": 1,
+      "date": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

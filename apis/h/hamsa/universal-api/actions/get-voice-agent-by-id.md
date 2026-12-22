@@ -3,28 +3,38 @@
 Retrieves a voice agent from Hamsa.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/get-voice-agent-by-id
+POST https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/get-voice-agent-by-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hamsa `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hamsa `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/get-voice-agent-by-id?connectionId=$CONNECTION_ID&voiceAgentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/get-voice-agent-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "voiceAgentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "voiceAgentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/get-voice-agent-by-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/get-voice-agent-by-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "voiceAgentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

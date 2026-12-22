@@ -3,38 +3,20 @@
 Updates MFA configuration for your Frontegg environment.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/update-mfa-configuration
+POST https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/update-mfa-configuration/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Frontegg `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Frontegg `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/update-mfa-configuration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/update-mfa-configuration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "authenticationApp.active": true,
-  "authenticationApp.serviceName": "Ava Chen",
-  "sms.active": true,
-  "sms.tokenLifetimeSeconds": 1,
-  "email.active": true,
-  "email.tokenLifetimeSeconds": 1,
-  "email.sender": "ava@example.com"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/update-mfa-configuration', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "authenticationApp.active": true,
     "authenticationApp.serviceName": "Ava Chen",
     "sms.active": true,
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/frontegg
     "email.active": true,
     "email.tokenLifetimeSeconds": 1,
     "email.sender": "ava@example.com"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/update-mfa-configuration/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "authenticationApp.active": true,
+      "authenticationApp.serviceName": "Ava Chen",
+      "sms.active": true,
+      "sms.tokenLifetimeSeconds": 1,
+      "email.active": true,
+      "email.tokenLifetimeSeconds": 1,
+      "email.sender": "ava@example.com"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

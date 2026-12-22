@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Dotdigital connection described in 
 Retrieves account status information from Dotdigital.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dotdigital/latest/actions/get-account-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dotdigital/actions/get-account-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dotdigital/latest/actions/get-account-information?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dotdigital/actions/get-account-information/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,21 +58,23 @@ See the full [Get Account Information action reference](actions/get-account-info
 Creates a new campaign in Dotdigital.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dotdigital/latest/actions/create-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dotdigital/actions/create-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "subject": "string",
-  "fromName": "Ava Chen",
-  "htmlContent": "string",
-  "plainTextContent": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "subject": "string",
+    "fromName": "Ava Chen",
+    "htmlContent": "string",
+    "plainTextContent": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dotdigital/latest/actions/create-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dotdigital/actions/create-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,11 +82,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dotdigit
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "subject": "string",
-    "fromName": "Ava Chen",
-    "htmlContent": "string",
-    "plainTextContent": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "subject": "string",
+      "fromName": "Ava Chen",
+      "htmlContent": "string",
+      "plainTextContent": "string"
+    }
   })
 });
 

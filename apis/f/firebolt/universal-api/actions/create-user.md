@@ -3,26 +3,28 @@
 Creates a new user in Firebolt.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/create-user
+POST https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/create-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Firebolt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Firebolt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/create-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/create-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "engineHost": "01kjtg5w4vwy72rfew4r8vg135.api.us-east-1.app.firebolt.io",
-  "userName": "mc_fb_action_user_20260422"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engineHost": "01kjtg5w4vwy72rfew4r8vg135.api.us-east-1.app.firebolt.io",
+    "userName": "mc_fb_action_user_20260422"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/create-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/create-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt
   },
   body: JSON.stringify({
     connectionId,
-    "engineHost": "01kjtg5w4vwy72rfew4r8vg135.api.us-east-1.app.firebolt.io",
-    "userName": "mc_fb_action_user_20260422"
+    arguments: {
+      "engineHost": "01kjtg5w4vwy72rfew4r8vg135.api.us-east-1.app.firebolt.io",
+      "userName": "mc_fb_action_user_20260422"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

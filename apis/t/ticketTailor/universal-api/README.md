@@ -11,110 +11,117 @@ Sell tickets, manage events, and track orders with Ticket Tailor
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Events](actions/list-events.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ticketTailor/latest/actions/list-events?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ticketTailor/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Check In
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Check Ins](actions/list-check-ins.md) | GET | Retrieves box office check-ins from Ticket Tailor. |
+| [List Check Ins](actions/list-check-ins.md) | read | Retrieves box office check-ins from Ticket Tailor. |
 
 ### Checkout Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Checkout Forms](actions/list-checkout-forms.md) | GET | Retrieves checkout forms from Ticket Tailor. |
+| [List Checkout Forms](actions/list-checkout-forms.md) | read | Retrieves checkout forms from Ticket Tailor. |
 
 ### Checkout Form Element
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Checkout Form Element](actions/get-checkout-form-element.md) | GET | Retrieves a checkout form element from Ticket Tailor. |
-| [List Checkout Form Elements](actions/list-checkout-form-elements.md) | GET | Retrieves checkout form elements from Ticket Tailor. |
+| [Get Checkout Form Element](actions/get-checkout-form-element.md) | read | Retrieves a checkout form element from Ticket Tailor. |
+| [List Checkout Form Elements](actions/list-checkout-form-elements.md) | read | Retrieves checkout form elements from Ticket Tailor. |
 
 ### Discount
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Discount](actions/get-discount.md) | GET | Retrieves a discount from Ticket Tailor. |
-| [List Discounts](actions/list-discounts.md) | GET | Retrieves discounts from Ticket Tailor. |
+| [Get Discount](actions/get-discount.md) | read | Retrieves a discount from Ticket Tailor. |
+| [List Discounts](actions/list-discounts.md) | read | Retrieves discounts from Ticket Tailor. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from Ticket Tailor. |
-| [List Events](actions/list-events.md) | GET | Retrieves box office events from Ticket Tailor. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from Ticket Tailor. |
+| [List Events](actions/list-events.md) | read | Retrieves box office events from Ticket Tailor. |
 
 ### Event Occurrence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Occurrence](actions/get-event-occurrence.md) | GET | Retrieves an event occurrence from Ticket Tailor. |
-| [List Event Occurrences](actions/list-event-occurrences.md) | GET | Retrieves event occurrences for a Ticket Tailor event series. |
+| [Get Event Occurrence](actions/get-event-occurrence.md) | read | Retrieves an event occurrence from Ticket Tailor. |
+| [List Event Occurrences](actions/list-event-occurrences.md) | read | Retrieves event occurrences for a Ticket Tailor event series. |
 
 ### Event Series
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Series](actions/get-event-series.md) | GET | Retrieves an event series from Ticket Tailor. |
-| [List Event Series](actions/list-event-series.md) | GET | Retrieves box office event series from Ticket Tailor. |
+| [Get Event Series](actions/get-event-series.md) | read | Retrieves an event series from Ticket Tailor. |
+| [List Event Series](actions/list-event-series.md) | read | Retrieves box office event series from Ticket Tailor. |
 
 ### Hold
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Hold](actions/get-hold.md) | GET | Retrieves a hold from Ticket Tailor. |
-| [List Holds](actions/list-holds.md) | GET | Retrieves holds from Ticket Tailor. |
+| [Get Hold](actions/get-hold.md) | read | Retrieves a hold from Ticket Tailor. |
+| [List Holds](actions/list-holds.md) | read | Retrieves holds from Ticket Tailor. |
 
 ### Issued Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Issued Ticket](actions/get-issued-ticket.md) | GET | Retrieves an issued ticket from Ticket Tailor. |
-| [List Issued Tickets](actions/list-issued-tickets.md) | GET | Retrieves issued tickets from Ticket Tailor. |
+| [Get Issued Ticket](actions/get-issued-ticket.md) | read | Retrieves an issued ticket from Ticket Tailor. |
+| [List Issued Tickets](actions/list-issued-tickets.md) | read | Retrieves issued tickets from Ticket Tailor. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Ticket Tailor. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves box office orders from Ticket Tailor. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Ticket Tailor. |
+| [List Orders](actions/list-orders.md) | read | Retrieves box office orders from Ticket Tailor. |
 
 ### Overview
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Overview](actions/get-overview.md) | GET | Retrieves box office overview statistics from Ticket Tailor. |
+| [Get Overview](actions/get-overview.md) | read | Retrieves box office overview statistics from Ticket Tailor. |
 
 ### Ping
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping](actions/ping.md) | GET | Checks if the Ticket Tailor API is responsive. |
+| [Ping](actions/ping.md) | read | Checks if the Ticket Tailor API is responsive. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Ticket Tailor. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Ticket Tailor. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Ticket Tailor. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Ticket Tailor. |
 
 ### Store
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Store](actions/get-store.md) | GET | Retrieves store information from Ticket Tailor. |
-| [List Stores](actions/list-stores.md) | GET | Retrieves stores from Ticket Tailor. |
+| [Get Store](actions/get-store.md) | read | Retrieves store information from Ticket Tailor. |
+| [List Stores](actions/list-stores.md) | read | Retrieves stores from Ticket Tailor. |
 

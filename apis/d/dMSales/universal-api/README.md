@@ -11,99 +11,104 @@ DMSales is a sales prospecting and customer engagement platform. This integratio
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dMSales/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dMSales/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves contact details from DMSales. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from DMSales. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves contact details from DMSales. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from DMSales. |
 
 ### Contact Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contact Events](actions/list-contact-events.md) | GET | Retrieves contact events from DMSales. |
+| [List Contact Events](actions/list-contact-events.md) | read | Retrieves contact events from DMSales. |
 
 ### Contact Involvement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact Involvement](actions/get-contact-involvement.md) | GET | Retrieves contact involvement details from DMSales. |
+| [Get Contact Involvement](actions/get-contact-involvement.md) | read | Retrieves contact involvement details from DMSales. |
 
 ### Contact Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact Note](actions/add-contact-note.md) | POST | Creates a contact note in DMSales. |
-| [Delete Contact Note](actions/delete-contact-note.md) | DELETE | Deletes an existing contact note from DMSales. |
-| [Edit Contact Note](actions/edit-contact-note.md) | PUT | Updates an existing contact note in DMSales. |
+| [Add Contact Note](actions/add-contact-note.md) | create | Creates a contact note in DMSales. |
+| [Delete Contact Note](actions/delete-contact-note.md) | delete | Deletes an existing contact note from DMSales. |
+| [Edit Contact Note](actions/edit-contact-note.md) | update | Updates an existing contact note in DMSales. |
 
 ### Contact Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contact Statuses](actions/list-contact-statuses.md) | GET | Retrieves contact statuses from DMSales. |
+| [List Contact Statuses](actions/list-contact-statuses.md) | read | Retrieves contact statuses from DMSales. |
 
 ### Contact Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Autocomplete Contact Tags](actions/autocomplete-contact-tags.md) | GET | Finds contact tags in DMSales by partial tag. |
+| [Autocomplete Contact Tags](actions/autocomplete-contact-tags.md) | read | Finds contact tags in DMSales by partial tag. |
 
 ### Custom Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Custom Event](actions/add-custom-event.md) | POST | Creates a custom event in DMSales. |
+| [Add Custom Event](actions/add-custom-event.md) | create | Creates a custom event in DMSales. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in DMSales. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from DMSales. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in DMSales. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from DMSales. |
 
 ### Refer Score Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Refer Score Report ID](actions/get-refer-score-report-id.md) | GET | Retrieves a Refer Score report ID from DMSales. |
+| [Get Refer Score Report ID](actions/get-refer-score-report-id.md) | read | Retrieves a Refer Score report ID from DMSales. |
 
 ### Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Searches](actions/list-searches.md) | GET | Retrieves searches from DMSales. |
+| [List Searches](actions/list-searches.md) | read | Retrieves searches from DMSales. |
 
 ### Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Segment](actions/create-segment.md) | POST | Creates a new segment in DMSales. |
-| [List Segments](actions/list-segments.md) | GET | Retrieves segments from DMSales. |
+| [Create Segment](actions/create-segment.md) | create | Creates a new segment in DMSales. |
+| [List Segments](actions/list-segments.md) | read | Retrieves segments from DMSales. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from DMSales. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from DMSales. |
 
 ### Wallet Points
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Wallet Points](actions/get-wallet-points.md) | GET | Retrieves wallet points from DMSales. |
+| [Get Wallet Points](actions/get-wallet-points.md) | read | Retrieves wallet points from DMSales. |
 

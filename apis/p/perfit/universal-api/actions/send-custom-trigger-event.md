@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/perfit/latest/actions/send-custom-trigger-event
+POST https://connect.mindcloud.co/v2/universal/apps/perfit/actions/send-custom-trigger-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Perfit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Perfit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/perfit/latest/actions/send-custom-trigger-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/perfit/actions/send-custom-trigger-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "trigger_key": "string",
-  "contact": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "trigger_key": "string",
+    "contact": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/perfit/latest/actions/send-custom-trigger-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/perfit/actions/send-custom-trigger-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/perfit/l
   },
   body: JSON.stringify({
     connectionId,
-    "trigger_key": "string",
-    "contact": "string"
+    arguments: {
+      "trigger_key": "string",
+      "contact": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

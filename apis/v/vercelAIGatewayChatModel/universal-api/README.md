@@ -11,30 +11,35 @@ Generate, embed, and inspect AI Gateway model activity
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vercelAIGatewayChatModel/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vercelAIGatewayChatModel/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Credit Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credits](actions/get-credits.md) | GET | Retrieves AI Gateway credit balance and spend from Vercel. |
+| [Get Credits](actions/get-credits.md) | read | Retrieves AI Gateway credit balance and spend from Vercel. |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Model](actions/get-model.md) | GET | Retrieves a specific model from Vercel AI Gateway. |
-| [Get Model Endpoints](actions/get-model-endpoints.md) | GET | Retrieves provider endpoints for a specific Vercel AI Gateway model. |
-| [List Models](actions/list-models.md) | GET | Retrieves available models from Vercel AI Gateway. |
+| [Get Model](actions/get-model.md) | read | Retrieves a specific model from Vercel AI Gateway. |
+| [Get Model Endpoints](actions/get-model-endpoints.md) | read | Retrieves provider endpoints for a specific Vercel AI Gateway model. |
+| [List Models](actions/list-models.md) | read | Retrieves available models from Vercel AI Gateway. |
 

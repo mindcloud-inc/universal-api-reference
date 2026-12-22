@@ -3,29 +3,40 @@
 Retrieves release metadata, ownership, and vulnerabilities from PyPI.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pyPI/latest/actions/get-release-metadata
+POST https://connect.mindcloud.co/v2/universal/apps/pyPI/actions/get-release-metadata/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PyPI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PyPI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pyPI/latest/actions/get-release-metadata?connectionId=$CONNECTION_ID&project=sampleproject&version=4.0.0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pyPI/actions/get-release-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project": "sampleproject",
+    "version": "4.0.0"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "project": "sampleproject",
-  "version": "4.0.0"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pyPI/latest/actions/get-release-metadata?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pyPI/actions/get-release-metadata/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "project": "sampleproject",
+      "version": "4.0.0"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

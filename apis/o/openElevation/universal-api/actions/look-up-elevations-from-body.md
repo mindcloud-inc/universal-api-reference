@@ -3,30 +3,42 @@
 Retrieves elevations from Open-Elevation for coordinates in the request body.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openElevation/latest/actions/look-up-elevations-from-body
+POST https://connect.mindcloud.co/v2/universal/apps/openElevation/actions/look-up-elevations-from-body/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Open-Elevation `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Open-Elevation `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openElevation/latest/actions/look-up-elevations-from-body?connectionId=$CONNECTION_ID&locations%5B%5D=%5Bobject%20Object%5D&locations%5B%5D.latitude=41.161758&locations%5B%5D.longitude=-8.583933" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openElevation/actions/look-up-elevations-from-body/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "locations[]": "[object Object]",
+    "locations[].latitude": "41.161758",
+    "locations[].longitude": "-8.583933"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "locations[]": "[object Object]",
-  "locations[].latitude": "41.161758",
-  "locations[].longitude": "-8.583933"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openElevation/latest/actions/look-up-elevations-from-body?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openElevation/actions/look-up-elevations-from-body/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "locations[]": "[object Object]",
+      "locations[].latitude": "41.161758",
+      "locations[].longitude": "-8.583933"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

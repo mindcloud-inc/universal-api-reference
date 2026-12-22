@@ -3,26 +3,28 @@
 Creates multiple email list records in Toofr.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/toofr/latest/actions/bulk-create-email-list-records
+POST https://connect.mindcloud.co/v2/universal/apps/toofr/actions/bulk-create-email-list-records/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Toofr `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Toofr `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/toofr/latest/actions/bulk-create-email-list-records" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/toofr/actions/bulk-create-email-list-records/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listId": "string",
-  "records": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": "string",
+    "records": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/toofr/latest/actions/bulk-create-email-list-records', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/toofr/actions/bulk-create-email-list-records/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/toofr/la
   },
   body: JSON.stringify({
     connectionId,
-    "listId": "string",
-    "records": "string"
+    arguments: {
+      "listId": "string",
+      "records": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,37 +3,41 @@
 Replaces an existing document in Restdb.io.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/replace-document
+POST https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/replace-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Restdb.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Restdb.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/replace-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/replace-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "collection": "string",
-  "document": "string",
-  "documentId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collection": "string",
+    "document": "string",
+    "documentId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/replace-document', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/replace-document/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "collection": "string",
-    "document": "string",
-    "documentId": "string"
+    arguments: {
+      "collection": "string",
+      "document": "string",
+      "documentId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

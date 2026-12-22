@@ -7,19 +7,26 @@ These examples use the MindCloud API key and KIS connection described in [authen
 Retrieves all data table structures from KIS.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kIS/latest/actions/list-tables?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kIS/actions/list-tables/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kIS/latest/actions/list-tables?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kIS/actions/list-tables/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,20 +49,22 @@ See the full [List Tables action reference](actions/list-tables.md), or [try it 
 Creates one or more records in a KIS data table.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kIS/latest/actions/create-records" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kIS/actions/create-records/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "collectionName": "Ava Chen",
-  "documents[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collectionName": "Ava Chen",
+    "documents[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kIS/latest/actions/create-records', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kIS/actions/create-records/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,8 +72,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kIS/late
   },
   body: JSON.stringify({
     connectionId,
-    "collectionName": "Ava Chen",
-    "documents[]": [{}]
+    arguments: {
+      "collectionName": "Ava Chen",
+      "documents[]": [{}]
+    }
   })
 });
 

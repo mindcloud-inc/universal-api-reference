@@ -3,46 +3,48 @@
 Creates a minimal Swiss QR invoice in Magic Heidi.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/swissQRInvoice/latest/actions/generate-minimal-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/swissQRInvoice/actions/generate-minimal-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Swiss QR Invoice `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Swiss QR Invoice `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/swissQRInvoice/latest/actions/generate-minimal-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/swissQRInvoice/actions/generate-minimal-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": {
-    "user_details": {
-      "zip": "8001",
-      "city": "Zurich",
-      "iban": "CH0700700112900411647",
-      "name": "MindCloud GmbH",
-      "address": "Bahnhofstrasse 1"
-    },
-    "invoice_items": [
-      {
-        "quantity": 1,
-        "unit_price": 149.5,
-        "description": "Platform subscription"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": {
+      "user_details": {
+        "zip": "8001",
+        "city": "Zurich",
+        "iban": "CH0700700112900411647",
+        "name": "MindCloud GmbH",
+        "address": "Bahnhofstrasse 1"
+      },
+      "invoice_items": [
+        {
+          "quantity": 1,
+          "unit_price": 149.5,
+          "description": "Platform subscription"
+        }
+      ],
+      "customer_details": {
+        "zip": "1204",
+        "city": "Geneva",
+        "name": "Sample Customer AG",
+        "address": "Rue du Rhone 1"
       }
-    ],
-    "customer_details": {
-      "zip": "1204",
-      "city": "Geneva",
-      "name": "Sample Customer AG",
-      "address": "Rue du Rhone 1"
     }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/swissQRInvoice/latest/actions/generate-minimal-invoice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/swissQRInvoice/actions/generate-minimal-invoice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -50,7 +52,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/swissQRI
   },
   body: JSON.stringify({
     connectionId,
-    "data": {"user_details":{"zip":"8001","city":"Zurich","iban":"CH0700700112900411647","name":"MindCloud GmbH","address":"Bahnhofstrasse 1"},"invoice_items":[{"quantity":1,"unit_price":149.5,"description":"Platform subscription"}],"customer_details":{"zip":"1204","city":"Geneva","name":"Sample Customer AG","address":"Rue du Rhone 1"}}
+    arguments: {
+      "data": {"user_details":{"zip":"8001","city":"Zurich","iban":"CH0700700112900411647","name":"MindCloud GmbH","address":"Bahnhofstrasse 1"},"invoice_items":[{"quantity":1,"unit_price":149.5,"description":"Platform subscription"}],"customer_details":{"zip":"1204","city":"Geneva","name":"Sample Customer AG","address":"Rue du Rhone 1"}}
+    }
   })
 });
 
@@ -59,7 +63,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

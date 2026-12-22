@@ -3,25 +3,27 @@
 Creates a new distributor order in Universal API.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/universalAPI/latest/actions/create-distributor-order
+POST https://connect.mindcloud.co/v2/universal/apps/universalAPI/actions/create-distributor-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Universal API `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Universal API `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/universalAPI/latest/actions/create-distributor-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/universalAPI/actions/create-distributor-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/universalAPI/latest/actions/create-distributor-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/universalAPI/actions/create-distributor-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/universa
   },
   body: JSON.stringify({
     connectionId,
-    "body": {}
+    arguments: {
+      "body": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

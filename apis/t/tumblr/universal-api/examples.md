@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Tumblr connection described in [aut
 Checks whether a Tumblr blog is followed by another blog.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/check-if-blog-is-followed-by-another-blog?connectionId=$CONNECTION_ID&blogIdentifier=string&query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/check-if-blog-is-followed-by-another-blog/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "blogIdentifier": "string",
+    "query": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "blogIdentifier": "string",
-  "query": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/check-if-blog-is-followed-by-another-blog?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/check-if-blog-is-followed-by-another-blog/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "blogIdentifier": "string",
+      "query": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,18 +59,20 @@ See the full [Check If Blog Is Followed By Another Blog action reference](action
 Creates a new Tumblr post using NPF.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/create-post-npf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/create-post-npf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "blogIdentifier": "mindcloudapps",
-  "content[]": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "blogIdentifier": "mindcloudapps",
+    "content[]": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/create-post-npf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/create-post-npf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +80,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tumblr/l
   },
   body: JSON.stringify({
     connectionId,
-    "blogIdentifier": "mindcloudapps",
-    "content[]": "[object Object]"
+    arguments: {
+      "blogIdentifier": "mindcloudapps",
+      "content[]": "[object Object]"
+    }
   })
 });
 

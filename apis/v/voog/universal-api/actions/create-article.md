@@ -3,26 +3,28 @@
 Creates a new article in the current Voog site.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/voog/latest/actions/create-article
+POST https://connect.mindcloud.co/v2/universal/apps/voog/actions/create-article/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Voog `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Voog `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voog/latest/actions/create-article" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voog/actions/create-article/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "autosavedTitle": "string",
-  "pageId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "autosavedTitle": "string",
+    "pageId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voog/latest/actions/create-article', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voog/actions/create-article/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voog/lat
   },
   body: JSON.stringify({
     connectionId,
-    "autosavedTitle": "string",
-    "pageId": 1
+    arguments: {
+      "autosavedTitle": "string",
+      "pageId": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

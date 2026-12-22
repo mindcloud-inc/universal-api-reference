@@ -3,33 +3,37 @@
 Regenerates an existing API key in Chargback.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/chargback/latest/actions/regenerate-api-key
+POST https://connect.mindcloud.co/v2/universal/apps/chargback/actions/regenerate-api-key/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chargback `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chargback `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/chargback/latest/actions/regenerate-api-key" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargback/actions/regenerate-api-key/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "platform": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "platform": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chargback/latest/actions/regenerate-api-key', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chargback/actions/regenerate-api-key/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "platform": "string"
+    arguments: {
+      "platform": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

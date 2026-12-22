@@ -3,28 +3,38 @@
 Retrieves keyword profile keys from Agilite by group.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/agilite/latest/actions/get-keyword-profile-keys-by-group
+POST https://connect.mindcloud.co/v2/universal/apps/agilite/actions/get-keyword-profile-keys-by-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agilite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agilite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agilite/latest/actions/get-keyword-profile-keys-by-group?connectionId=$CONNECTION_ID&groupName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agilite/actions/get-keyword-profile-keys-by-group/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupName": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "groupName": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agilite/latest/actions/get-keyword-profile-keys-by-group?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agilite/actions/get-keyword-profile-keys-by-group/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "groupName": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

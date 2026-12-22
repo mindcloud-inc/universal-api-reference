@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/get-customer
+POST https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/get-customer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Acumatica `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Acumatica `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/get-customer?connectionId=$CONNECTION_ID&id=01a0c017-df7f-ea11-8175-b9d61cb73193" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/get-customer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "01a0c017-df7f-ea11-8175-b9d61cb73193"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "01a0c017-df7f-ea11-8175-b9d61cb73193"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/get-customer?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/get-customer/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "01a0c017-df7f-ea11-8175-b9d61cb73193"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

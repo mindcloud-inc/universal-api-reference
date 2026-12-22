@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ShortPen connection described in [a
 Retrieves authenticated user details from ShortPen.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shortPen/latest/actions/get-authenticated-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortPen/actions/get-authenticated-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shortPen/latest/actions/get-authenticated-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shortPen/actions/get-authenticated-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [Get Authenticated User action reference](actions/get-authenticated
 Creates a new link in ShortPen.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shortPen/latest/actions/create-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortPen/actions/create-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com",
-  "domain_id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com",
+    "domain_id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shortPen/latest/actions/create-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shortPen/actions/create-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/shortPen
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com",
-    "domain_id": 1
+    arguments: {
+      "url": "https://example.com",
+      "domain_id": 1
+    }
   })
 });
 

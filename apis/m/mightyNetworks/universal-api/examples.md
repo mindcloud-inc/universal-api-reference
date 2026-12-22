@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Mighty Networks connection describe
 Retrieves the current user from Mighty Networks.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mightyNetworks/latest/actions/get-current-user?connectionId=$CONNECTION_ID&networkId=%7B%7Bcredentials.networkId%7D%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mightyNetworks/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "networkId": "{{credentials.networkId}}"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "networkId": "{{credentials.networkId}}"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mightyNetworks/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mightyNetworks/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "networkId": "{{credentials.networkId}}"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,19 +75,21 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Adds a member to a space in Mighty Networks.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mightyNetworks/latest/actions/add-space-member" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mightyNetworks/actions/add-space-member/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "networkId": "{{credentials.networkId}}",
-  "spaceId": "23049325",
-  "userId": "38689843"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "networkId": "{{credentials.networkId}}",
+    "spaceId": "23049325",
+    "userId": "38689843"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mightyNetworks/latest/actions/add-space-member', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mightyNetworks/actions/add-space-member/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -85,9 +97,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mightyNe
   },
   body: JSON.stringify({
     connectionId,
-    "networkId": "{{credentials.networkId}}",
-    "spaceId": "23049325",
-    "userId": "38689843"
+    arguments: {
+      "networkId": "{{credentials.networkId}}",
+      "spaceId": "23049325",
+      "userId": "38689843"
+    }
   })
 });
 

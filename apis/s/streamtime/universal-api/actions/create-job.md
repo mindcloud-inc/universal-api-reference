@@ -3,38 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/streamtime/latest/actions/create-job
+POST https://connect.mindcloud.co/v2/universal/apps/streamtime/actions/create-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Streamtime `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Streamtime `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/streamtime/latest/actions/create-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/streamtime/actions/create-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": 1,
-  "rateCardId": 1,
-  "branchId": 1,
-  "jobStatus.id": "1",
-  "number": "JOB-2025-010",
-  "name": "Website Redesign",
-  "contactId": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/streamtime/latest/actions/create-job', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "companyId": 1,
     "rateCardId": 1,
     "branchId": 1,
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/streamti
     "number": "JOB-2025-010",
     "name": "Website Redesign",
     "contactId": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/streamtime/actions/create-job/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyId": 1,
+      "rateCardId": 1,
+      "branchId": 1,
+      "jobStatus.id": "1",
+      "number": "JOB-2025-010",
+      "name": "Website Redesign",
+      "contactId": 1
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

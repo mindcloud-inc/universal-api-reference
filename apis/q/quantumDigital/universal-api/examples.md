@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Quantum Digital connection describe
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quantumDigital/latest/actions/list-orders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quantumDigital/actions/list-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quantumDigital/latest/actions/list-orders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quantumDigital/actions/list-orders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,33 +59,12 @@ See the full [List Orders action reference](actions/list-orders.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quantumDigital/latest/actions/create-payment-method" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quantumDigital/actions/create-payment-method/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "billingAddress1": "string",
-  "billingCity": "string",
-  "billingCountry": "Canada",
-  "billingPostalCode": "string",
-  "billingStateProvince": "string",
-  "creditCardNumber": "string",
-  "creditCardType": "American Express",
-  "expMonth": "string",
-  "expYear": "string",
-  "nameOnCard": "Ava Chen"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quantumDigital/latest/actions/create-payment-method', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "billingAddress1": "string",
     "billingCity": "string",
     "billingCountry": "Canada",
@@ -89,6 +75,31 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quantumD
     "expMonth": "string",
     "expYear": "string",
     "nameOnCard": "Ava Chen"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quantumDigital/actions/create-payment-method/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "billingAddress1": "string",
+      "billingCity": "string",
+      "billingCountry": "Canada",
+      "billingPostalCode": "string",
+      "billingStateProvince": "string",
+      "creditCardNumber": "string",
+      "creditCardType": "American Express",
+      "expMonth": "string",
+      "expYear": "string",
+      "nameOnCard": "Ava Chen"
+    }
   })
 });
 

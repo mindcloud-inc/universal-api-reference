@@ -11,59 +11,64 @@ Search, filter, and analyze Foreplay ads, brands, boards, swipefile, and usage d
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Usage](actions/get-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/foreplay/latest/actions/get-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/foreplay/actions/get-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Ad
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ad](actions/get-ad.md) | GET | Retrieves a Foreplay ad by public ad ID. |
-| [Get Ad by ID](actions/get-ad-by-id.md) | GET | Retrieves a Foreplay ad by internal ID. |
-| [List Ad Duplicates](actions/list-ad-duplicates.md) | GET | Retrieves ads in Foreplay sharing an ad's creative. |
-| [List Board Ads](actions/list-board-ads.md) | GET | Retrieves ads from a specific Foreplay board. |
-| [List Brand Ads by Brand ID](actions/list-brand-ads-by-brand-id.md) | GET | Retrieves ads for one or more Foreplay brand IDs. |
-| [List Brand Ads by Page ID](actions/list-brand-ads-by-page-id.md) | GET | Retrieves ads for a Facebook page ID in Foreplay. |
-| [List Spyder Brand Ads](actions/list-spyder-brand-ads.md) | GET | Retrieves ads for a tracked Spyder brand in Foreplay. |
-| [List Swipefile Ads](actions/list-swipefile-ads.md) | GET | Retrieves your saved swipefile ads from Foreplay. |
-| [Search Discovery Ads](actions/search-discovery-ads.md) | GET | Finds ads in Foreplay's discovery index. |
+| [Get Ad](actions/get-ad.md) | read | Retrieves a Foreplay ad by public ad ID. |
+| [Get Ad by ID](actions/get-ad-by-id.md) | read | Retrieves a Foreplay ad by internal ID. |
+| [List Ad Duplicates](actions/list-ad-duplicates.md) | read | Retrieves ads in Foreplay sharing an ad's creative. |
+| [List Board Ads](actions/list-board-ads.md) | read | Retrieves ads from a specific Foreplay board. |
+| [List Brand Ads by Brand ID](actions/list-brand-ads-by-brand-id.md) | read | Retrieves ads for one or more Foreplay brand IDs. |
+| [List Brand Ads by Page ID](actions/list-brand-ads-by-page-id.md) | read | Retrieves ads for a Facebook page ID in Foreplay. |
+| [List Spyder Brand Ads](actions/list-spyder-brand-ads.md) | read | Retrieves ads for a tracked Spyder brand in Foreplay. |
+| [List Swipefile Ads](actions/list-swipefile-ads.md) | read | Retrieves your saved swipefile ads from Foreplay. |
+| [Search Discovery Ads](actions/search-discovery-ads.md) | read | Finds ads in Foreplay's discovery index. |
 
 ### Board
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Boards](actions/list-boards.md) | GET | Retrieves your accessible boards from Foreplay. |
+| [List Boards](actions/list-boards.md) | read | Retrieves your accessible boards from Foreplay. |
 
 ### Brand
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Discover Brands by Ads](actions/discover-brands-by-ads.md) | GET | Finds brands in Foreplay by ad characteristics. |
-| [Get Spyder Brand](actions/get-spyder-brand.md) | GET | Retrieves a tracked Spyder brand from Foreplay. |
-| [List Board Brands](actions/list-board-brands.md) | GET | Retrieves brands from a specific Foreplay board. |
-| [List Brands by Domain](actions/list-brands-by-domain.md) | GET | Finds Foreplay brands by advertising domain. |
-| [List Spyder Brands](actions/list-spyder-brands.md) | GET | Retrieves your tracked Spyder brands from Foreplay. |
-| [Search Discovery Brands](actions/search-discovery-brands.md) | GET | Finds brands in Foreplay's discovery index. |
+| [Discover Brands by Ads](actions/discover-brands-by-ads.md) | read | Finds brands in Foreplay by ad characteristics. |
+| [Get Spyder Brand](actions/get-spyder-brand.md) | read | Retrieves a tracked Spyder brand from Foreplay. |
+| [List Board Brands](actions/list-board-brands.md) | read | Retrieves brands from a specific Foreplay board. |
+| [List Brands by Domain](actions/list-brands-by-domain.md) | read | Finds Foreplay brands by advertising domain. |
+| [List Spyder Brands](actions/list-spyder-brands.md) | read | Retrieves your tracked Spyder brands from Foreplay. |
+| [Search Discovery Brands](actions/search-discovery-brands.md) | read | Finds brands in Foreplay's discovery index. |
 
 ### Brand Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Brand Analytics](actions/get-brand-analytics.md) | GET | Retrieves brand analytics data from Foreplay. |
+| [Get Brand Analytics](actions/get-brand-analytics.md) | read | Retrieves brand analytics data from Foreplay. |
 
 ### Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage](actions/get-usage.md) | GET | Retrieves your Foreplay account usage details. |
+| [Get Usage](actions/get-usage.md) | read | Retrieves your Foreplay account usage details. |
 

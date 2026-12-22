@@ -3,25 +3,27 @@
 Runs an existing monitor in Postman.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/postman/latest/actions/run-monitor
+POST https://connect.mindcloud.co/v2/universal/apps/postman/actions/run-monitor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Postman `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Postman `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postman/latest/actions/run-monitor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postman/actions/run-monitor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "monitorId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "monitorId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postman/latest/actions/run-monitor', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postman/actions/run-monitor/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/postman/
   },
   body: JSON.stringify({
     connectionId,
-    "monitorId": "string"
+    arguments: {
+      "monitorId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

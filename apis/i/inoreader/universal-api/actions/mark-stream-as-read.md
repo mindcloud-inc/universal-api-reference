@@ -3,35 +3,39 @@
 Marks an Inoreader stream as read.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/inoreader/latest/actions/mark-stream-as-read
+POST https://connect.mindcloud.co/v2/universal/apps/inoreader/actions/mark-stream-as-read/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Inoreader `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Inoreader `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/inoreader/latest/actions/mark-stream-as-read" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inoreader/actions/mark-stream-as-read/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "streamId": "string",
-  "timestamp": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "streamId": "string",
+    "timestamp": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/inoreader/latest/actions/mark-stream-as-read', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inoreader/actions/mark-stream-as-read/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "streamId": "string",
-    "timestamp": 1
+    arguments: {
+      "streamId": "string",
+      "timestamp": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

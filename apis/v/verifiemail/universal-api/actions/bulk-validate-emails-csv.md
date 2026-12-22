@@ -3,28 +3,38 @@
 Retrieves bulk email validation results from verifi.email using the emails query parameter.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/verifiemail/latest/actions/bulk-validate-emails-csv
+POST https://connect.mindcloud.co/v2/universal/apps/verifiemail/actions/bulk-validate-emails-csv/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a verifi.email `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a verifi.email `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/verifiemail/latest/actions/bulk-validate-emails-csv?connectionId=$CONNECTION_ID&emails=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verifiemail/actions/bulk-validate-emails-csv/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "emails": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/verifiemail/latest/actions/bulk-validate-emails-csv?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/verifiemail/actions/bulk-validate-emails-csv/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "emails": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

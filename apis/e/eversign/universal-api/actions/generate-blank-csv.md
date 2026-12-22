@@ -3,28 +3,38 @@
 Downloads a blank bulk-send CSV from Eversign.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/eversign/latest/actions/generate-blank-csv
+POST https://connect.mindcloud.co/v2/universal/apps/eversign/actions/generate-blank-csv/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Eversign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Eversign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eversign/latest/actions/generate-blank-csv?connectionId=$CONNECTION_ID&templateHash=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eversign/actions/generate-blank-csv/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateHash": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "templateHash": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eversign/latest/actions/generate-blank-csv?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eversign/actions/generate-blank-csv/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "templateHash": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

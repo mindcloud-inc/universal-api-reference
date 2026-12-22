@@ -3,31 +3,33 @@
 Generates an authenticated cloud app URI in DataBridge.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dataBridge/latest/actions/generate-cloud-uri
+POST https://connect.mindcloud.co/v2/universal/apps/dataBridge/actions/generate-cloud-uri/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DataBridge `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DataBridge `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dataBridge/latest/actions/generate-cloud-uri" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataBridge/actions/generate-cloud-uri/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataBridge/latest/actions/generate-cloud-uri', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataBridge/actions/generate-cloud-uri/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

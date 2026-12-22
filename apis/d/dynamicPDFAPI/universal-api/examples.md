@@ -7,20 +7,30 @@ These examples use the MindCloud API key and DynamicPDF connection described in 
 Converts a PDF to images in DynamicPDF API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dynamicPDFAPI/latest/actions/convert-pdf-to-image?connectionId=$CONNECTION_ID&pdf=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicPDFAPI/actions/convert-pdf-to-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pdf": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "pdf": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dynamicPDFAPI/latest/actions/convert-pdf-to-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynamicPDFAPI/actions/convert-pdf-to-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "pdf": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,25 +68,29 @@ See the full [Convert PDF To Image action reference](actions/convert-pdf-to-imag
 Adds a barcode to an existing PDF in DynamicPDF API.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dynamicPDFAPI/latest/actions/add-barcode-to-existing-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicPDFAPI/actions/add-barcode-to-existing-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "instructions": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "instructions": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dynamicPDFAPI/latest/actions/add-barcode-to-existing-pdf', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynamicPDFAPI/actions/add-barcode-to-existing-pdf/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "instructions": {}
+    arguments: {
+      "instructions": {}
+    }
   })
 });
 

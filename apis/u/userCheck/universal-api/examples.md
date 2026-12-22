@@ -7,19 +7,26 @@ These examples use the MindCloud API key and UserCheck connection described in [
 Retrieves account status details from UserCheck.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/userCheck/latest/actions/get-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userCheck/actions/get-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/userCheck/latest/actions/get-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/userCheck/actions/get-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [Get Status action reference](actions/get-status.md), or [try it in
 Adds a domain to the UserCheck blocklist.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/userCheck/latest/actions/add-domain-to-blocklist" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userCheck/actions/add-domain-to-blocklist/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/userCheck/latest/actions/add-domain-to-blocklist', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/userCheck/actions/add-domain-to-blocklist/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/userChec
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "string"
+    arguments: {
+      "domain": "string"
+    }
   })
 });
 

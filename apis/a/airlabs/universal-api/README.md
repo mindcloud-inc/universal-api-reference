@@ -11,109 +11,114 @@ Aviation data API for real-time flights, schedules, flight details, airports, ai
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Ping Airlabs](actions/ping-airlabs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airlabs/latest/actions/ping-airlabs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airlabs/actions/ping-airlabs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Aircraft
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Aircraft Fleets](actions/list-aircraft-fleets.md) | GET | Retrieves airline fleet data from Airlabs. |
+| [List Aircraft Fleets](actions/list-aircraft-fleets.md) | read | Retrieves airline fleet data from Airlabs. |
 
 ### Airline
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Airlines](actions/list-airlines.md) | GET | Retrieves airline database records from Airlabs. |
+| [List Airlines](actions/list-airlines.md) | read | Retrieves airline database records from Airlabs. |
 
 ### Airport
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Airports](actions/list-airports.md) | GET | Retrieves airport database records from Airlabs. |
+| [List Airports](actions/list-airports.md) | read | Retrieves airport database records from Airlabs. |
 
 ### Api Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping Airlabs](actions/ping-airlabs.md) | GET | Retrieves API status details from Airlabs. |
+| [Ping Airlabs](actions/ping-airlabs.md) | read | Retrieves API status details from Airlabs. |
 
 ### City
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cities](actions/list-cities.md) | GET | Retrieves city database records from Airlabs. |
+| [List Cities](actions/list-cities.md) | read | Retrieves city database records from Airlabs. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves country database records from Airlabs. |
+| [List Countries](actions/list-countries.md) | read | Retrieves country database records from Airlabs. |
 
 ### Destination Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Suggest Destinations](actions/suggest-destinations.md) | GET | Finds destination suggestions in Airlabs by search query. |
+| [Suggest Destinations](actions/suggest-destinations.md) | read | Finds destination suggestions in Airlabs by search query. |
 
 ### Flight
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Flight Information](actions/get-flight-information.md) | GET | Retrieves current flight information from Airlabs. |
-| [List Real-Time Flights](actions/list-real-time-flights.md) | GET | Retrieves real-time flight data from Airlabs. |
+| [Get Flight Information](actions/get-flight-information.md) | read | Retrieves current flight information from Airlabs. |
+| [List Real-Time Flights](actions/list-real-time-flights.md) | read | Retrieves real-time flight data from Airlabs. |
 
 ### Flight Alert Listener
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Flight Alert Listener](actions/create-flight-alert-listener.md) | POST | Creates a flight alert listener in Airlabs. |
-| [Delete Flight Alert Listener](actions/delete-flight-alert-listener.md) | DELETE | Deletes a flight alert listener from Airlabs. |
-| [List Flight Alert Listeners](actions/list-flight-alert-listeners.md) | GET | Retrieves flight alert listeners from Airlabs. |
+| [Create Flight Alert Listener](actions/create-flight-alert-listener.md) | create | Creates a flight alert listener in Airlabs. |
+| [Delete Flight Alert Listener](actions/delete-flight-alert-listener.md) | delete | Deletes a flight alert listener from Airlabs. |
+| [List Flight Alert Listeners](actions/list-flight-alert-listeners.md) | read | Retrieves flight alert listeners from Airlabs. |
 
 ### Flight Alert Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Flight Alert Webhook History](actions/list-flight-alert-webhook-history.md) | GET | Retrieves flight alert webhook history from Airlabs. |
+| [List Flight Alert Webhook History](actions/list-flight-alert-webhook-history.md) | read | Retrieves flight alert webhook history from Airlabs. |
 
 ### Flight Route
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Routes](actions/list-routes.md) | GET | Retrieves airline route data from Airlabs. |
+| [List Routes](actions/list-routes.md) | read | Retrieves airline route data from Airlabs. |
 
 ### Flight Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Flight Schedules](actions/list-flight-schedules.md) | GET | Retrieves upcoming flight schedules from Airlabs. |
+| [List Flight Schedules](actions/list-flight-schedules.md) | read | Retrieves upcoming flight schedules from Airlabs. |
 
 ### Nearby Airport
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Nearby Airports](actions/find-nearby-airports.md) | GET | Finds nearby airports in Airlabs by coordinates. |
+| [Find Nearby Airports](actions/find-nearby-airports.md) | read | Finds nearby airports in Airlabs by coordinates. |
 
 ### Tax Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tax Codes](actions/list-tax-codes.md) | GET | Retrieves airline tax codes from Airlabs. |
+| [List Tax Codes](actions/list-tax-codes.md) | read | Retrieves airline tax codes from Airlabs. |
 
 ### Time Zone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Time Zones](actions/list-time-zones.md) | GET | Retrieves time zone records from Airlabs. |
+| [List Time Zones](actions/list-time-zones.md) | read | Retrieves time zone records from Airlabs. |
 

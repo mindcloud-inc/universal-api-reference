@@ -3,28 +3,38 @@
 Retrieves SMS conversations from Smsmobileapi.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/smsmobileapi/latest/actions/list-sms-conversations
+POST https://connect.mindcloud.co/v2/universal/apps/smsmobileapi/actions/list-sms-conversations/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smsmobileapi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smsmobileapi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smsmobileapi/latest/actions/list-sms-conversations?connectionId=$CONNECTION_ID&origineConversation=received" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smsmobileapi/actions/list-sms-conversations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "origineConversation": "received"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "origineConversation": "received"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smsmobileapi/latest/actions/list-sms-conversations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smsmobileapi/actions/list-sms-conversations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "origineConversation": "received"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

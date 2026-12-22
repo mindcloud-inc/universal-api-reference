@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Wbiztool connection described in [a
 Checks whether your Wbiztool credentials are valid.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wbiztool/latest/actions/check-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wbiztool/actions/check-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wbiztool/latest/actions/check-credentials?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wbiztool/actions/check-credentials/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [Check Credentials action reference](actions/check-credentials.md),
 Connects a WhatsApp account in Wbiztool.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wbiztool/latest/actions/connect-whats-app-number" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wbiztool/actions/connect-whats-app-number/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "whatsappNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "whatsappNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wbiztool/latest/actions/connect-whats-app-number', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wbiztool/actions/connect-whats-app-number/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wbiztool
   },
   body: JSON.stringify({
     connectionId,
-    "whatsappNumber": "string"
+    arguments: {
+      "whatsappNumber": "string"
+    }
   })
 });
 

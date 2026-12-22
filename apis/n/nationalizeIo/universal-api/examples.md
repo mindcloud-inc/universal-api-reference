@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Nationalize_io connection described
 Retrieves nationality predictions from Nationalize.io for one name.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nationalizeIo/latest/actions/predict-nationality-by-name?connectionId=$CONNECTION_ID&name=johnson" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nationalizeIo/actions/predict-nationality-by-name/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "johnson"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "name": "johnson"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nationalizeIo/latest/actions/predict-nationality-by-name?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nationalizeIo/actions/predict-nationality-by-name/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "johnson"
+    }
+  })
 });
 
 const { success, data } = await response.json();

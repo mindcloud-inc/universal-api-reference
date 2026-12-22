@@ -3,33 +3,37 @@
 Restores big data operations in a SeaTable base.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/restore-big-data-operations
+POST https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/restore-big-data-operations/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SeaTable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SeaTable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/restore-big-data-operations" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/restore-big-data-operations/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "opId": "302944"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "opId": "302944"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/restore-big-data-operations', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/restore-big-data-operations/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "opId": "302944"
+    arguments: {
+      "opId": "302944"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,57 +3,20 @@
 Creates a new document in Edusign from Base64.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/edusign/latest/actions/create-document-using-base64
+POST https://connect.mindcloud.co/v2/universal/apps/edusign/actions/create-document-using-base64/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Edusign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Edusign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/edusign/latest/actions/create-document-using-base64" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/edusign/actions/create-document-using-base64/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sendDocumentToSignByEmail": "ava@example.com",
-  "sendDocumentByEmailWhenCompleted": "ava@example.com",
-  "signatureValidationMethod": "string",
-  "signWithOrder": true,
-  "sendCustomDocumentEmail.subject": "ava@example.com",
-  "sendCustomDocumentEmail.body": "ava@example.com",
-  "sendCustomSignatureReminderEmail.subject": "ava@example.com",
-  "sendCustomSignatureReminderEmail.body": "ava@example.com",
-  "sendCustomSignatureReminderEmail.amount": 1,
-  "sendCustomSignatureReminderEmail.interval": 1,
-  "sendCustomEmailWhenDocumentCompleted.subject": "ava@example.com",
-  "sendCustomEmailWhenDocumentCompleted.body": "ava@example.com",
-  "adminId": "string",
-  "recipients[]": [
-    [
-      "string"
-    ]
-  ],
-  "inputs[]": [
-    {}
-  ],
-  "document": {},
-  "document.name": "Ava Chen",
-  "document.base64": "string",
-  "attachedDocuments[].name": "Ava Chen",
-  "attachedDocuments[].url": "https://example.com"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/edusign/latest/actions/create-document-using-base64', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "sendDocumentToSignByEmail": "ava@example.com",
     "sendDocumentByEmailWhenCompleted": "ava@example.com",
     "signatureValidationMethod": "string",
@@ -67,13 +30,54 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/edusign/
     "sendCustomEmailWhenDocumentCompleted.subject": "ava@example.com",
     "sendCustomEmailWhenDocumentCompleted.body": "ava@example.com",
     "adminId": "string",
-    "recipients[]": [["string"]],
-    "inputs[]": [{}],
+    "recipients[]": [
+      [
+        "string"
+      ]
+    ],
+    "inputs[]": [
+      {}
+    ],
     "document": {},
     "document.name": "Ava Chen",
     "document.base64": "string",
     "attachedDocuments[].name": "Ava Chen",
     "attachedDocuments[].url": "https://example.com"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/edusign/actions/create-document-using-base64/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sendDocumentToSignByEmail": "ava@example.com",
+      "sendDocumentByEmailWhenCompleted": "ava@example.com",
+      "signatureValidationMethod": "string",
+      "signWithOrder": true,
+      "sendCustomDocumentEmail.subject": "ava@example.com",
+      "sendCustomDocumentEmail.body": "ava@example.com",
+      "sendCustomSignatureReminderEmail.subject": "ava@example.com",
+      "sendCustomSignatureReminderEmail.body": "ava@example.com",
+      "sendCustomSignatureReminderEmail.amount": 1,
+      "sendCustomSignatureReminderEmail.interval": 1,
+      "sendCustomEmailWhenDocumentCompleted.subject": "ava@example.com",
+      "sendCustomEmailWhenDocumentCompleted.body": "ava@example.com",
+      "adminId": "string",
+      "recipients[]": [["string"]],
+      "inputs[]": [{}],
+      "document": {},
+      "document.name": "Ava Chen",
+      "document.base64": "string",
+      "attachedDocuments[].name": "Ava Chen",
+      "attachedDocuments[].url": "https://example.com"
+    }
   })
 });
 
@@ -82,7 +86,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,36 +11,43 @@ Build, deploy, and manage AI agents with SVAHNAR
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Agent Configuration](actions/get-agent-configuration.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sVAHNAR/latest/actions/get-agent-configuration?connectionId=$CONNECTION_ID&agentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sVAHNAR/actions/get-agent-configuration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string"
+  }
+}'
 ```
 
 ## Actions (10)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Agent](actions/delete-agent.md) | DELETE | Deletes an existing agent from SVAHNAR. |
-| [Delete Multiple Agents](actions/delete-multiple-agents.md) | DELETE | Deletes multiple agents from SVAHNAR. |
-| [List All Agents](actions/list-all-agents.md) | GET | Retrieves all agents from SVAHNAR. |
+| [Delete Agent](actions/delete-agent.md) | delete | Deletes an existing agent from SVAHNAR. |
+| [Delete Multiple Agents](actions/delete-multiple-agents.md) | delete | Deletes multiple agents from SVAHNAR. |
+| [List All Agents](actions/list-all-agents.md) | read | Retrieves all agents from SVAHNAR. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agent Configuration](actions/get-agent-configuration.md) | GET | Retrieves an agent configuration from SVAHNAR. |
-| [Get Agent Details](actions/get-agent-details.md) | GET | Retrieves agent details from SVAHNAR. |
-| [Get Credits](actions/get-credits.md) | GET |  |
-| [Login](actions/login.md) | GET |  |
-| [Run Agent](actions/run-agent.md) | POST | Runs an agent in SVAHNAR. |
-| [Test Agent](actions/test-agent.md) | POST | Tests an agent in SVAHNAR. |
-| [Validate Agent Configuration](actions/validate-agent-configuration.md) | GET | Validates an agent configuration in SVAHNAR. |
+| [Get Agent Configuration](actions/get-agent-configuration.md) | read | Retrieves an agent configuration from SVAHNAR. |
+| [Get Agent Details](actions/get-agent-details.md) | read | Retrieves agent details from SVAHNAR. |
+| [Get Credits](actions/get-credits.md) | read |  |
+| [Login](actions/login.md) | read |  |
+| [Run Agent](actions/run-agent.md) | create | Runs an agent in SVAHNAR. |
+| [Test Agent](actions/test-agent.md) | create | Tests an agent in SVAHNAR. |
+| [Validate Agent Configuration](actions/validate-agent-configuration.md) | read | Validates an agent configuration in SVAHNAR. |
 

@@ -11,84 +11,89 @@ Task management and shared inbox platform for teams to track work, manage projec
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Accounts](actions/list-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/doneDone/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/doneDone/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves accounts from DoneDone. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves accounts from DoneDone. |
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Task History](actions/get-task-history.md) | GET | Retrieves task history from DoneDone. |
+| [Get Task History](actions/get-task-history.md) | read | Retrieves task history from DoneDone. |
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Task Comment](actions/add-task-comment.md) | POST | Creates a new task comment in DoneDone. |
+| [Add Task Comment](actions/add-task-comment.md) | create | Creates a new task comment in DoneDone. |
 
 ### Labels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Priorities](actions/list-project-priorities.md) | GET | Retrieves project priorities from DoneDone. |
+| [List Project Priorities](actions/list-project-priorities.md) | read | Retrieves project priorities from DoneDone. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves project details from DoneDone. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from DoneDone. |
+| [Get Project](actions/get-project.md) | read | Retrieves project details from DoneDone. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from DoneDone. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Statuses](actions/list-project-statuses.md) | GET | Retrieves project statuses from DoneDone. |
-| [List Workflow Statuses](actions/list-workflow-statuses.md) | GET | Retrieves workflow statuses from DoneDone. |
+| [List Project Statuses](actions/list-project-statuses.md) | read | Retrieves project statuses from DoneDone. |
+| [List Workflow Statuses](actions/list-workflow-statuses.md) | read | Retrieves workflow statuses from DoneDone. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Tags](actions/list-project-tags.md) | GET | Retrieves project tags from DoneDone. |
+| [List Project Tags](actions/list-project-tags.md) | read | Retrieves project tags from DoneDone. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in DoneDone. |
-| [Delete Task](actions/delete-task.md) | DELETE | Deletes an existing task from DoneDone. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from DoneDone. |
-| [Update Task Priority](actions/update-task-priority.md) | PUT | Updates an existing task priority in DoneDone. |
-| [Update Task Status](actions/update-task-status.md) | PUT | Updates an existing task status in DoneDone. |
-| [Update Task Title](actions/update-task-title.md) | PUT | Updates an existing task title in DoneDone. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in DoneDone. |
+| [Delete Task](actions/delete-task.md) | delete | Deletes an existing task from DoneDone. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from DoneDone. |
+| [Update Task Priority](actions/update-task-priority.md) | update | Updates an existing task priority in DoneDone. |
+| [Update Task Status](actions/update-task-status.md) | update | Updates an existing task status in DoneDone. |
+| [Update Task Title](actions/update-task-title.md) | update | Updates an existing task title in DoneDone. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile](actions/get-profile.md) | GET | Retrieves your DoneDone profile. |
+| [Get Profile](actions/get-profile.md) | read | Retrieves your DoneDone profile. |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow](actions/get-workflow.md) | GET | Retrieves workflow details from DoneDone. |
-| [List Workflows](actions/list-workflows.md) | GET | Retrieves workflows from DoneDone. |
+| [Get Workflow](actions/get-workflow.md) | read | Retrieves workflow details from DoneDone. |
+| [List Workflows](actions/list-workflows.md) | read | Retrieves workflows from DoneDone. |
 

@@ -10,88 +10,95 @@ Send direct mail, verify addresses, and manage Lob mailpieces.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Addresses](actions/list-addresses.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lob/latest/actions/list-addresses?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lob/actions/list-addresses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (27)
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Address](actions/create-address.md) | POST |  |
-| [Delete Address](actions/delete-address.md) | DELETE |  |
-| [List Addresses](actions/list-addresses.md) | GET |  |
-| [Retrieve Address](actions/retrieve-address.md) | GET |  |
+| [Create Address](actions/create-address.md) | create |  |
+| [Delete Address](actions/delete-address.md) | delete |  |
+| [List Addresses](actions/list-addresses.md) | read |  |
+| [Retrieve Address](actions/retrieve-address.md) | read |  |
 
 ### Bank Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bank Account](actions/create-bank-account.md) | POST |  |
-| [Delete Bank Account](actions/delete-bank-account.md) | DELETE |  |
-| [List Bank Accounts](actions/list-bank-accounts.md) | GET |  |
-| [Retrieve Bank Account](actions/retrieve-bank-account.md) | GET |  |
-| [Verify Bank Account](actions/verify-bank-account.md) | PUT |  |
+| [Create Bank Account](actions/create-bank-account.md) | create |  |
+| [Delete Bank Account](actions/delete-bank-account.md) | delete |  |
+| [List Bank Accounts](actions/list-bank-accounts.md) | read |  |
+| [Retrieve Bank Account](actions/retrieve-bank-account.md) | read |  |
+| [Verify Bank Account](actions/verify-bank-account.md) | update |  |
 
 ### Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Check](actions/cancel-check.md) | DELETE |  |
-| [Create Check](actions/create-check.md) | POST |  |
-| [List Checks](actions/list-checks.md) | GET |  |
-| [Retrieve Check](actions/retrieve-check.md) | GET |  |
+| [Cancel Check](actions/cancel-check.md) | delete |  |
+| [Create Check](actions/create-check.md) | create |  |
+| [List Checks](actions/list-checks.md) | read |  |
+| [Retrieve Check](actions/retrieve-check.md) | read |  |
 
 ### International Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Verify International Addresses](actions/bulk-verify-international-addresses.md) | POST |  |
-| [Verify International Address](actions/verify-international-address.md) | POST |  |
+| [Bulk Verify International Addresses](actions/bulk-verify-international-addresses.md) | create |  |
+| [Verify International Address](actions/verify-international-address.md) | create |  |
 
 ### Letter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Letter](actions/cancel-letter.md) | DELETE |  |
-| [Create Letter](actions/create-letter.md) | POST |  |
-| [List Letters](actions/list-letters.md) | GET |  |
-| [Retrieve Letter](actions/retrieve-letter.md) | GET |  |
+| [Cancel Letter](actions/cancel-letter.md) | delete |  |
+| [Create Letter](actions/create-letter.md) | create |  |
+| [List Letters](actions/list-letters.md) | read |  |
+| [Retrieve Letter](actions/retrieve-letter.md) | read |  |
 
 ### Postcard
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Postcard](actions/cancel-postcard.md) | DELETE |  |
-| [Create Postcard](actions/create-postcard.md) | POST |  |
-| [List Postcards](actions/list-postcards.md) | GET |  |
-| [Retrieve Postcard](actions/retrieve-postcard.md) | GET |  |
+| [Cancel Postcard](actions/cancel-postcard.md) | delete |  |
+| [Create Postcard](actions/create-postcard.md) | create |  |
+| [List Postcards](actions/list-postcards.md) | read |  |
+| [Retrieve Postcard](actions/retrieve-postcard.md) | read |  |
 
 ### Us Autocompletion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Autocomplete US Addresses](actions/autocomplete-us-addresses.md) | GET |  |
+| [Autocomplete US Addresses](actions/autocomplete-us-addresses.md) | read |  |
 
 ### Us Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Verify US Addresses](actions/bulk-verify-us-addresses.md) | POST |  |
-| [Verify US Address](actions/verify-us-address.md) | POST |  |
+| [Bulk Verify US Addresses](actions/bulk-verify-us-addresses.md) | create |  |
+| [Verify US Address](actions/verify-us-address.md) | create |  |
 
 ### Us Zip Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup US ZIP Code](actions/lookup-uszip-code.md) | GET |  |
+| [Lookup US ZIP Code](actions/lookup-uszip-code.md) | read |  |
 

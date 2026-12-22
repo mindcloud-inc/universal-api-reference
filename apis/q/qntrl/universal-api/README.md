@@ -11,168 +11,173 @@ Qntrl: Manage cards, forms, blueprints, and workflow activity
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Organization Details](actions/get-organization-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/qntrl/latest/actions/get-organization-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qntrl/actions/get-organization-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (42)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Card Activities](actions/list-card-activities.md) | GET | Retrieves card activities from Qntrl. |
+| [List Card Activities](actions/list-card-activities.md) | read | Retrieves card activities from Qntrl. |
 
 ### Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Attachment Details](actions/get-attachment-details.md) | GET | Retrieves attachment details from Qntrl. |
-| [List Card Attachments](actions/list-card-attachments.md) | GET | Retrieves card attachments from Qntrl. |
+| [Get Attachment Details](actions/get-attachment-details.md) | read | Retrieves attachment details from Qntrl. |
+| [List Card Attachments](actions/list-card-attachments.md) | read | Retrieves card attachments from Qntrl. |
 
 ### Blueprint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blueprint Details](actions/get-blueprint-details.md) | GET | Retrieves blueprint details from Qntrl. |
-| [List Active Blueprints](actions/list-active-blueprints.md) | GET | Retrieves active blueprints from Qntrl. |
-| [List Blueprints](actions/list-blueprints.md) | GET | Retrieves blueprints from Qntrl. |
+| [Get Blueprint Details](actions/get-blueprint-details.md) | read | Retrieves blueprint details from Qntrl. |
+| [List Active Blueprints](actions/list-active-blueprints.md) | read | Retrieves active blueprints from Qntrl. |
+| [List Blueprints](actions/list-blueprints.md) | read | Retrieves blueprints from Qntrl. |
 
 ### Card
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Card Details](actions/get-card-details.md) | GET | Retrieves card details from Qntrl. |
-| [List Cards](actions/list-cards.md) | GET | Retrieves a list of cards from Qntrl. |
-| [List Deleted Cards](actions/list-deleted-cards.md) | GET | Retrieves deleted cards from Qntrl. |
+| [Get Card Details](actions/get-card-details.md) | read | Retrieves card details from Qntrl. |
+| [List Cards](actions/list-cards.md) | read | Retrieves a list of cards from Qntrl. |
+| [List Deleted Cards](actions/list-deleted-cards.md) | read | Retrieves deleted cards from Qntrl. |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Card Comment Details](actions/get-card-comment-details.md) | GET | Retrieves card comment details from Qntrl. |
-| [List Card Comments](actions/list-card-comments.md) | GET | Retrieves card comments from Qntrl. |
+| [Get Card Comment Details](actions/get-card-comment-details.md) | read | Retrieves card comment details from Qntrl. |
+| [List Card Comments](actions/list-card-comments.md) | read | Retrieves card comments from Qntrl. |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Custom Field Details](actions/get-custom-field-details.md) | GET | Retrieves custom field details from Qntrl. |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves custom fields from Qntrl. |
+| [Get Custom Field Details](actions/get-custom-field-details.md) | read | Retrieves custom field details from Qntrl. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves custom fields from Qntrl. |
 
 ### Custom View
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Custom View Details](actions/get-custom-view-details.md) | GET | Retrieves custom view details from Qntrl. |
-| [List Custom Views](actions/list-custom-views.md) | GET | Retrieves custom views from Qntrl. |
+| [Get Custom View Details](actions/get-custom-view-details.md) | read | Retrieves custom view details from Qntrl. |
+| [List Custom Views](actions/list-custom-views.md) | read | Retrieves custom views from Qntrl. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form Details](actions/get-form-details.md) | GET | Retrieves form details from Qntrl. |
-| [List Forms](actions/list-forms.md) | GET | Retrieves a list of forms from Qntrl. |
+| [Get Form Details](actions/get-form-details.md) | read | Retrieves form details from Qntrl. |
+| [List Forms](actions/list-forms.md) | read | Retrieves a list of forms from Qntrl. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves a list of organizations from Qntrl. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves a list of organizations from Qntrl. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Details](actions/get-organization-details.md) | GET | Retrieves organization details from Qntrl. |
+| [Get Organization Details](actions/get-organization-details.md) | read | Retrieves organization details from Qntrl. |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile Details](actions/get-profile-details.md) | GET | Retrieves profile details from Qntrl. |
-| [List Profile Permissions](actions/list-profile-permissions.md) | GET | Retrieves profile permissions from Qntrl. |
-| [List Profiles](actions/list-profiles.md) | GET | Retrieves profiles from Qntrl. |
+| [Get Profile Details](actions/get-profile-details.md) | read | Retrieves profile details from Qntrl. |
+| [List Profile Permissions](actions/list-profile-permissions.md) | read | Retrieves profile permissions from Qntrl. |
+| [List Profiles](actions/list-profiles.md) | read | Retrieves profiles from Qntrl. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Report Details](actions/get-report-details.md) | GET | Retrieves report details from Qntrl. |
-| [List Reports](actions/list-reports.md) | GET | Retrieves reports from Qntrl. |
+| [Get Report Details](actions/get-report-details.md) | read | Retrieves report details from Qntrl. |
+| [List Reports](actions/list-reports.md) | read | Retrieves reports from Qntrl. |
 
 ### Report Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Report Folder Details](actions/get-report-folder-details.md) | GET | Retrieves report folder details from Qntrl. |
-| [List Report Folders](actions/list-report-folders.md) | GET | Retrieves report folders from Qntrl. |
+| [Get Report Folder Details](actions/get-report-folder-details.md) | read | Retrieves report folder details from Qntrl. |
+| [List Report Folders](actions/list-report-folders.md) | read | Retrieves report folders from Qntrl. |
 
 ### Role
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Role Details](actions/get-role-details.md) | GET | Retrieves role details from Qntrl. |
-| [List Roles](actions/list-roles.md) | GET | Retrieves roles from Qntrl. |
+| [Get Role Details](actions/get-role-details.md) | read | Retrieves role details from Qntrl. |
+| [List Roles](actions/list-roles.md) | read | Retrieves roles from Qntrl. |
 
 ### Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Row Details](actions/get-row-details.md) | GET | Retrieves row details from a Qntrl table. |
-| [List Rows](actions/list-rows.md) | GET | Retrieves rows from a Qntrl table. |
+| [Get Row Details](actions/get-row-details.md) | read | Retrieves row details from a Qntrl table. |
+| [List Rows](actions/list-rows.md) | read | Retrieves rows from a Qntrl table. |
 
 ### Stage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stage Details](actions/get-stage-details.md) | GET | Retrieves stage details from Qntrl. |
-| [List Stages](actions/list-stages.md) | GET | Retrieves a list of stages from Qntrl. |
+| [Get Stage Details](actions/get-stage-details.md) | read | Retrieves stage details from Qntrl. |
+| [List Stages](actions/list-stages.md) | read | Retrieves a list of stages from Qntrl. |
 
 ### Table
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Table Details](actions/get-table-details.md) | GET | Retrieves table details from Qntrl. |
-| [List Tables](actions/list-tables.md) | GET | Retrieves tables from Qntrl. |
+| [Get Table Details](actions/get-table-details.md) | read | Retrieves table details from Qntrl. |
+| [List Tables](actions/list-tables.md) | read | Retrieves tables from Qntrl. |
 
 ### Transition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Next Card Transitions](actions/list-next-card-transitions.md) | GET | Retrieves next card transitions from Qntrl. |
+| [List Next Card Transitions](actions/list-next-card-transitions.md) | read | Retrieves next card transitions from Qntrl. |
 
 ### Transition Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transition Rule](actions/get-transition-rule.md) | GET | Retrieves a transition rule from Qntrl. |
+| [Get Transition Rule](actions/get-transition-rule.md) | read | Retrieves a transition rule from Qntrl. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My User Details](actions/get-my-user-details.md) | GET | Retrieves your user details from Qntrl. |
-| [Get User Details](actions/get-user-details.md) | GET | Retrieves user details from Qntrl. |
-| [List User Dropdown Values](actions/list-user-dropdown-values.md) | GET | Retrieves user dropdown values from Qntrl. |
-| [List Users](actions/list-users.md) | GET | Retrieves a list of users from Qntrl. |
+| [Get My User Details](actions/get-my-user-details.md) | read | Retrieves your user details from Qntrl. |
+| [Get User Details](actions/get-user-details.md) | read | Retrieves user details from Qntrl. |
+| [List User Dropdown Values](actions/list-user-dropdown-values.md) | read | Retrieves user dropdown values from Qntrl. |
+| [List Users](actions/list-users.md) | read | Retrieves a list of users from Qntrl. |
 
 ### User Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Activity](actions/get-user-activity.md) | GET | Retrieves user activity from Qntrl. |
+| [Get User Activity](actions/get-user-activity.md) | read | Retrieves user activity from Qntrl. |
 
 ### User Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Users](actions/export-users.md) | GET | Retrieves an exported user list from Qntrl. |
+| [Export Users](actions/export-users.md) | read | Retrieves an exported user list from Qntrl. |
 

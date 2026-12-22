@@ -11,59 +11,64 @@ Build forms, collect payments, capture submissions, and automate follow-ups.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Info](actions/get-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tally/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tally/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Form](actions/delete-form.md) | DELETE |  |
-| [Get Form](actions/get-form.md) | GET |  |
-| [List Forms](actions/list-forms.md) | GET |  |
+| [Delete Form](actions/delete-form.md) | delete |  |
+| [Get Form](actions/get-form.md) | read |  |
+| [List Forms](actions/list-forms.md) | read |  |
 
 ### Form Question
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Questions](actions/list-form-questions.md) | GET |  |
+| [List Form Questions](actions/list-form-questions.md) | read |  |
 
 ### Form Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Form Submission](actions/delete-form-submission.md) | DELETE |  |
-| [Get Form Submission](actions/get-form-submission.md) | GET |  |
-| [List Form Submissions](actions/list-form-submissions.md) | GET |  |
+| [Delete Form Submission](actions/delete-form-submission.md) | delete |  |
+| [Get Form Submission](actions/get-form-submission.md) | read |  |
+| [List Form Submissions](actions/list-form-submissions.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Invite](actions/cancel-invite.md) | DELETE |  |
-| [Create Invite](actions/create-invite.md) | POST |  |
-| [Delete User](actions/delete-user.md) | DELETE |  |
-| [Get User Info](actions/get-user-info.md) | GET |  |
-| [List Invites](actions/list-invites.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Cancel Invite](actions/cancel-invite.md) | delete |  |
+| [Create Invite](actions/create-invite.md) | create |  |
+| [Delete User](actions/delete-user.md) | delete |  |
+| [Get User Info](actions/get-user-info.md) | read |  |
+| [List Invites](actions/list-invites.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workspace](actions/create-workspace.md) | POST |  |
-| [Delete Workspace](actions/delete-workspace.md) | DELETE |  |
-| [Get Workspace](actions/get-workspace.md) | GET |  |
-| [List Workspaces](actions/list-workspaces.md) | GET |  |
-| [Update Workspace](actions/update-workspace.md) | PUT |  |
+| [Create Workspace](actions/create-workspace.md) | create |  |
+| [Delete Workspace](actions/delete-workspace.md) | delete |  |
+| [Get Workspace](actions/get-workspace.md) | read |  |
+| [List Workspaces](actions/list-workspaces.md) | read |  |
+| [Update Workspace](actions/update-workspace.md) | update |  |
 

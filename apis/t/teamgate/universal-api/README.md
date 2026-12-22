@@ -11,126 +11,133 @@ Manage leads, people, companies, deals, and activities
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/teamgate/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teamgate/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity](actions/get-activity.md) | GET | Retrieves an activity from Teamgate. |
-| [Update Activity](actions/update-activity.md) | PUT | Updates an activity in Teamgate. |
+| [Get Activity](actions/get-activity.md) | read | Retrieves an activity from Teamgate. |
+| [Update Activity](actions/update-activity.md) | update | Updates an activity in Teamgate. |
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Activities](actions/list-activities.md) | GET | Retrieves activities from Teamgate. |
+| [List Activities](actions/list-activities.md) | read | Retrieves activities from Teamgate. |
 
 ### Appointment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Appointment](actions/create-appointment.md) | POST | Creates a new appointment in Teamgate. |
+| [Create Appointment](actions/create-appointment.md) | create | Creates a new appointment in Teamgate. |
 
 ### Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Call](actions/create-call.md) | POST | Creates a new call in Teamgate. |
+| [Create Call](actions/create-call.md) | create | Creates a new call in Teamgate. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST | Creates a new company in Teamgate. |
-| [Delete Company](actions/delete-company.md) | DELETE | Deletes a company from Teamgate. |
-| [Get Company](actions/get-company.md) | GET | Retrieves a company from Teamgate. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves companies from Teamgate. |
-| [List Deal Companies](actions/list-deal-companies.md) | GET | Retrieves companies for a deal in Teamgate. |
-| [Search Companies](actions/search-companies.md) | GET | Finds companies in Teamgate. |
-| [Update Company](actions/update-company.md) | PUT | Updates a company in Teamgate. |
+| [Create Company](actions/create-company.md) | create | Creates a new company in Teamgate. |
+| [Delete Company](actions/delete-company.md) | delete | Deletes a company from Teamgate. |
+| [Get Company](actions/get-company.md) | read | Retrieves a company from Teamgate. |
+| [List Companies](actions/list-companies.md) | read | Retrieves companies from Teamgate. |
+| [List Deal Companies](actions/list-deal-companies.md) | read | Retrieves companies for a deal in Teamgate. |
+| [Search Companies](actions/search-companies.md) | read | Finds companies in Teamgate. |
+| [Update Company](actions/update-company.md) | update | Updates a company in Teamgate. |
 
 ### Deal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Deal](actions/create-deal.md) | POST | Creates a new deal in Teamgate. |
-| [Delete Deal](actions/delete-deal.md) | DELETE | Deletes a deal from Teamgate. |
-| [Get Deal](actions/get-deal.md) | GET | Retrieves a deal from Teamgate. |
-| [List Deals](actions/list-deals.md) | GET | Retrieves deals from Teamgate. |
-| [List Person Deals](actions/list-person-deals.md) | GET | Retrieves deals for a person in Teamgate. |
-| [Search Deals](actions/search-deals.md) | GET | Finds deals in Teamgate. |
-| [Update Deal](actions/update-deal.md) | PUT | Updates a deal in Teamgate. |
+| [Create Deal](actions/create-deal.md) | create | Creates a new deal in Teamgate. |
+| [Delete Deal](actions/delete-deal.md) | delete | Deletes a deal from Teamgate. |
+| [Get Deal](actions/get-deal.md) | read | Retrieves a deal from Teamgate. |
+| [List Deals](actions/list-deals.md) | read | Retrieves deals from Teamgate. |
+| [List Person Deals](actions/list-person-deals.md) | read | Retrieves deals for a person in Teamgate. |
+| [Search Deals](actions/search-deals.md) | read | Finds deals in Teamgate. |
+| [Update Deal](actions/update-deal.md) | update | Updates a deal in Teamgate. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lead](actions/create-lead.md) | POST | Creates a new lead in Teamgate. |
-| [Delete Lead](actions/delete-lead.md) | DELETE | Deletes a lead from Teamgate. |
-| [Get Lead](actions/get-lead.md) | GET | Retrieves a lead from Teamgate. |
-| [List Leads](actions/list-leads.md) | GET | Retrieves leads from Teamgate. |
-| [Search Leads](actions/search-leads.md) | GET | Finds leads in Teamgate. |
-| [Update Lead](actions/update-lead.md) | PUT | Updates a lead in Teamgate. |
+| [Create Lead](actions/create-lead.md) | create | Creates a new lead in Teamgate. |
+| [Delete Lead](actions/delete-lead.md) | delete | Deletes a lead from Teamgate. |
+| [Get Lead](actions/get-lead.md) | read | Retrieves a lead from Teamgate. |
+| [List Leads](actions/list-leads.md) | read | Retrieves leads from Teamgate. |
+| [Search Leads](actions/search-leads.md) | read | Finds leads in Teamgate. |
+| [Update Lead](actions/update-lead.md) | update | Updates a lead in Teamgate. |
 
 ### Lead Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lead Activities](actions/list-lead-activities.md) | GET | Retrieves activities for a lead in Teamgate. |
+| [List Lead Activities](actions/list-lead-activities.md) | read | Retrieves activities for a lead in Teamgate. |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST | Creates a new note in Teamgate. |
+| [Create Note](actions/create-note.md) | create | Creates a new note in Teamgate. |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person](actions/create-person.md) | POST | Creates a new person in Teamgate. |
-| [Delete Person](actions/delete-person.md) | DELETE | Deletes a person from Teamgate. |
-| [Get Person](actions/get-person.md) | GET | Retrieves a person from Teamgate. |
-| [List Deal People](actions/list-deal-people.md) | GET | Retrieves people for a deal in Teamgate. |
-| [List People](actions/list-people.md) | GET | Retrieves people from Teamgate. |
-| [Search People](actions/search-people.md) | GET | Finds people in Teamgate. |
-| [Update Person](actions/update-person.md) | PUT | Updates a person in Teamgate. |
+| [Create Person](actions/create-person.md) | create | Creates a new person in Teamgate. |
+| [Delete Person](actions/delete-person.md) | delete | Deletes a person from Teamgate. |
+| [Get Person](actions/get-person.md) | read | Retrieves a person from Teamgate. |
+| [List Deal People](actions/list-deal-people.md) | read | Retrieves people for a deal in Teamgate. |
+| [List People](actions/list-people.md) | read | Retrieves people from Teamgate. |
+| [Search People](actions/search-people.md) | read | Finds people in Teamgate. |
+| [Update Person](actions/update-person.md) | update | Updates a person in Teamgate. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lead Statuses](actions/list-lead-statuses.md) | GET | Retrieves lead statuses from Teamgate. |
+| [List Lead Statuses](actions/list-lead-statuses.md) | read | Retrieves lead statuses from Teamgate. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in Teamgate. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in Teamgate. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves custom fields from Teamgate. |
-| [List Pipelines](actions/list-pipelines.md) | GET | Retrieves pipelines from Teamgate. |
-| [List Sources](actions/list-sources.md) | GET | Retrieves sources from Teamgate. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves custom fields from Teamgate. |
+| [List Pipelines](actions/list-pipelines.md) | read | Retrieves pipelines from Teamgate. |
+| [List Sources](actions/list-sources.md) | read | Retrieves sources from Teamgate. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Teamgate. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Teamgate. |
 

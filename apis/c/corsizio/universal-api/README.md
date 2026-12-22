@@ -11,36 +11,41 @@ Manage Corsizio events, attendees, registrations, and payments
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Details](actions/get-account-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/corsizio/latest/actions/get-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/corsizio/actions/get-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Details](actions/get-account-details.md) | GET | Retrieves account details from a Corsizio account. |
+| [Get Account Details](actions/get-account-details.md) | read | Retrieves account details from a Corsizio account. |
 
 ### Attendee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Attendee Details](actions/get-attendee-details.md) | GET | Retrieves an attendee from Corsizio by ID. |
-| [List Attendees](actions/list-attendees.md) | GET | Retrieves attendees from a Corsizio account. |
+| [Get Attendee Details](actions/get-attendee-details.md) | read | Retrieves an attendee from Corsizio by ID. |
+| [List Attendees](actions/list-attendees.md) | read | Retrieves attendees from a Corsizio account. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Details](actions/get-event-details.md) | GET | Retrieves an event from Corsizio by ID. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from a Corsizio account. |
+| [Get Event Details](actions/get-event-details.md) | read | Retrieves an event from Corsizio by ID. |
+| [List Events](actions/list-events.md) | read | Retrieves events from a Corsizio account. |
 

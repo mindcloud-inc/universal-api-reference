@@ -3,26 +3,28 @@
 Creates a bank journal export in Agicap for ready-to-export entries.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/agicap/latest/actions/create-bank-journal-export
+POST https://connect.mindcloud.co/v2/universal/apps/agicap/actions/create-bank-journal-export/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agicap `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agicap `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/agicap/latest/actions/create-bank-journal-export" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agicap/actions/create-bank-journal-export/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entityId": "140010",
-  "exportId": "47a62f3d-6885-4f33-a7d2-40a4470b3a5f"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entityId": "140010",
+    "exportId": "47a62f3d-6885-4f33-a7d2-40a4470b3a5f"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agicap/latest/actions/create-bank-journal-export', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agicap/actions/create-bank-journal-export/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/agicap/l
   },
   body: JSON.stringify({
     connectionId,
-    "entityId": "140010",
-    "exportId": "47a62f3d-6885-4f33-a7d2-40a4470b3a5f"
+    arguments: {
+      "entityId": "140010",
+      "exportId": "47a62f3d-6885-4f33-a7d2-40a4470b3a5f"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

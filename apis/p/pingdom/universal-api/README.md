@@ -11,75 +11,80 @@ Monitor uptime, manage alerts, and run synthetic checks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pingdom/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pingdom/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Alerts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Actions](actions/list-actions.md) | GET |  |
+| [List Actions](actions/list-actions.md) | read |  |
 
 ### Check Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Check Results](actions/list-check-results.md) | GET |  |
+| [List Check Results](actions/list-check-results.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credits](actions/get-credits.md) | GET |  |
+| [Get Credits](actions/get-credits.md) | read |  |
 
 ### Maintenance Window
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Maintenance Window](actions/create-maintenance-window.md) | POST |  |
-| [Delete Maintenance Window](actions/delete-maintenance-window.md) | DELETE |  |
-| [Get Maintenance Window](actions/get-maintenance-window.md) | GET |  |
-| [List Maintenance Windows](actions/list-maintenance-windows.md) | GET |  |
-| [Update Maintenance Window](actions/update-maintenance-window.md) | PUT |  |
+| [Create Maintenance Window](actions/create-maintenance-window.md) | create |  |
+| [Delete Maintenance Window](actions/delete-maintenance-window.md) | delete |  |
+| [Get Maintenance Window](actions/get-maintenance-window.md) | read |  |
+| [List Maintenance Windows](actions/list-maintenance-windows.md) | read |  |
+| [Update Maintenance Window](actions/update-maintenance-window.md) | update |  |
 
 ### Monitors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Check](actions/create-check.md) | POST |  |
-| [Delete Check](actions/delete-check.md) | DELETE |  |
-| [Get Check](actions/get-check.md) | GET |  |
-| [List Checks](actions/list-checks.md) | GET |  |
-| [Update Check](actions/update-check.md) | PUT |  |
-| [Update Checks](actions/update-checks.md) | PUT |  |
+| [Create Check](actions/create-check.md) | create |  |
+| [Delete Check](actions/delete-check.md) | delete |  |
+| [Get Check](actions/get-check.md) | read |  |
+| [List Checks](actions/list-checks.md) | read |  |
+| [Update Check](actions/update-check.md) | update |  |
+| [Update Checks](actions/update-checks.md) | update |  |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Team](actions/create-team.md) | POST |  |
-| [Delete Team](actions/delete-team.md) | DELETE |  |
-| [Get Team](actions/get-team.md) | GET |  |
-| [List Teams](actions/list-teams.md) | GET |  |
-| [Update Team](actions/update-team.md) | PUT |  |
+| [Create Team](actions/create-team.md) | create |  |
+| [Delete Team](actions/delete-team.md) | delete |  |
+| [Get Team](actions/get-team.md) | read |  |
+| [List Teams](actions/list-teams.md) | read |  |
+| [Update Team](actions/update-team.md) | update |  |
 

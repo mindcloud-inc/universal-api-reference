@@ -3,30 +3,46 @@
 Generates ad group themes in Google Ads.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/generate-ad-group-themes
+POST https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/generate-ad-group-themes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Ads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Ads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/generate-ad-group-themes?connectionId=$CONNECTION_ID&customerId=1234567890&keywords%5B%5D=string&adGroups%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/generate-ad-group-themes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "1234567890",
+    "keywords[]": [
+      "string"
+    ],
+    "adGroups[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "customerId": "1234567890",
-  "keywords[]": "string",
-  "adGroups[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/generate-ad-group-themes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/generate-ad-group-themes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customerId": "1234567890",
+      "keywords[]": ["string"],
+      "adGroups[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

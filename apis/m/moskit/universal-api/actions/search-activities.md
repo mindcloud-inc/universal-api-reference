@@ -3,34 +3,50 @@
 Finds activities in Moskit by search criteria.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/moskit/latest/actions/search-activities
+POST https://connect.mindcloud.co/v2/universal/apps/moskit/actions/search-activities/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Moskit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Moskit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`), [sorting](../sorting.md) (`sort`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/moskit/latest/actions/search-activities?connectionId=$CONNECTION_ID&limit=25&offset=0&conditions%5B%5D=%5Bobject%20Object%5D&conditions%5B%5D.expression=like&conditions%5B%5D.field=title" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moskit/actions/search-activities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conditions[]": [
+      {}
+    ],
+    "conditions[].expression": "like",
+    "conditions[].field": "title"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "conditions[]": "[object Object]",
-  "conditions[].expression": "like",
-  "conditions[].field": "title"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/moskit/latest/actions/search-activities?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moskit/actions/search-activities/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "conditions[]": [{}],
+      "conditions[].expression": "like",
+      "conditions[].field": "title"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -38,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates an accurate business avatar in DeepImage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/accurate-business-avatar
+POST https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/accurate-business-avatar/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DeepImage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DeepImage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/accurate-business-avatar" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/accurate-business-avatar/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://deep-image.ai/api-example3.jpg",
-  "background.generate.description": "A woman sitting behind a desk in a modern office environment. Her smiling face is seen from behind her computer screen, with only the top of her head and a portion of her shoulders visible. The office space around her is bright and airy, illuminated by soft, natural light streaming in from large windows."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://deep-image.ai/api-example3.jpg",
+    "background.generate.description": "A woman sitting behind a desk in a modern office environment. Her smiling face is seen from behind her computer screen, with only the top of her head and a portion of her shoulders visible. The office space around her is bright and airy, illuminated by soft, natural light streaming in from large windows."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/accurate-business-avatar', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/accurate-business-avatar/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImag
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://deep-image.ai/api-example3.jpg",
-    "background.generate.description": "A woman sitting behind a desk in a modern office environment. Her smiling face is seen from behind her computer screen, with only the top of her head and a portion of her shoulders visible. The office space around her is bright and airy, illuminated by soft, natural light streaming in from large windows."
+    arguments: {
+      "url": "https://deep-image.ai/api-example3.jpg",
+      "background.generate.description": "A woman sitting behind a desk in a modern office environment. Her smiling face is seen from behind her computer screen, with only the top of her head and a portion of her shoulders visible. The office space around her is bright and airy, illuminated by soft, natural light streaming in from large windows."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

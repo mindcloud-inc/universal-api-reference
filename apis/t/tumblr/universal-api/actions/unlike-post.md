@@ -3,29 +3,40 @@
 Removes a like from a Tumblr post.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/unlike-post
+POST https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/unlike-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Tumblr `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Tumblr `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/unlike-post?connectionId=$CONNECTION_ID&id=string&reblogKey=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/unlike-post/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "reblogKey": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string",
-  "reblogKey": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/unlike-post?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/unlike-post/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string",
+      "reblogKey": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

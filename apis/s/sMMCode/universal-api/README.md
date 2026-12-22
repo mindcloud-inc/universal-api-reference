@@ -11,41 +11,46 @@ SMMCode is a social media marketing panel API for listing services, placing orde
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Services](actions/list-services.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMMCode/latest/actions/list-services?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMMCode/actions/list-services/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Account Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Balance](actions/get-user-balance.md) | GET |  |
+| [Get User Balance](actions/get-user-balance.md) | read |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Order](actions/add-order.md) | POST |  |
+| [Add Order](actions/add-order.md) | create |  |
 
 ### Order Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Multiple Order Statuses](actions/get-multiple-order-statuses.md) | GET |  |
-| [Get Order Status](actions/get-order-status.md) | GET |  |
+| [Get Multiple Order Statuses](actions/get-multiple-order-statuses.md) | read |  |
+| [Get Order Status](actions/get-order-status.md) | read |  |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Services](actions/list-services.md) | GET |  |
+| [List Services](actions/list-services.md) | read |  |
 

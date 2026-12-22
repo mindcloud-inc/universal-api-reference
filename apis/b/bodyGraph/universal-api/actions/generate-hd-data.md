@@ -3,29 +3,40 @@
 Retrieves Human Design chart data from BodyGraph.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/bodyGraph/latest/actions/generate-hd-data
+POST https://connect.mindcloud.co/v2/universal/apps/bodyGraph/actions/generate-hd-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BodyGraph `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BodyGraph `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bodyGraph/latest/actions/generate-hd-data?connectionId=$CONNECTION_ID&date=2019-05-05%2010%3A10&timezone=Europe%2FLondon" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bodyGraph/actions/generate-hd-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "date": "2019-05-05 10:10",
+    "timezone": "Europe/London"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "date": "2019-05-05 10:10",
-  "timezone": "Europe/London"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bodyGraph/latest/actions/generate-hd-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bodyGraph/actions/generate-hd-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "date": "2019-05-05 10:10",
+      "timezone": "Europe/London"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

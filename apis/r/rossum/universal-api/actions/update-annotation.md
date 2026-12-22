@@ -3,35 +3,39 @@
 Updates an annotation in Rossum.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/rossum/latest/actions/update-annotation
+POST https://connect.mindcloud.co/v2/universal/apps/rossum/actions/update-annotation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rossum `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rossum `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rossum/latest/actions/update-annotation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rossum/actions/update-annotation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "annotationID": 1,
-  "metadata.mindcloud_test_marker": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "annotationID": 1,
+    "metadata.mindcloud_test_marker": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rossum/latest/actions/update-annotation', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rossum/actions/update-annotation/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "annotationID": 1,
-    "metadata.mindcloud_test_marker": "string"
+    arguments: {
+      "annotationID": 1,
+      "metadata.mindcloud_test_marker": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

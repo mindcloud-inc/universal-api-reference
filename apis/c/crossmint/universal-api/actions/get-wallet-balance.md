@@ -3,29 +3,40 @@
 Retrieves a wallet balance from Crossmint.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/get-wallet-balance
+POST https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/get-wallet-balance/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crossmint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crossmint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/get-wallet-balance?connectionId=$CONNECTION_ID&walletLocator=email%3Auser%40example.com%3Aevm%3Asmart&tokens=base-sepolia%3Ausdxm" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/get-wallet-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "walletLocator": "email:user@example.com:evm:smart",
+    "tokens": "base-sepolia:usdxm"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "walletLocator": "email:user@example.com:evm:smart",
-  "tokens": "base-sepolia:usdxm"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/get-wallet-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/get-wallet-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "walletLocator": "email:user@example.com:evm:smart",
+      "tokens": "base-sepolia:usdxm"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

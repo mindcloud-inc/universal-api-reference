@@ -3,26 +3,28 @@
 Creates a Botster keyword search volume and CPC job.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/botster/latest/actions/run-search-volume-and-cpc-finder
+POST https://connect.mindcloud.co/v2/universal/apps/botster/actions/run-search-volume-and-cpc-finder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Botster `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Botster `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botster/latest/actions/run-search-volume-and-cpc-finder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botster/actions/run-search-volume-and-cpc-finder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input": "string",
-  "regionKey": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input": "string",
+    "regionKey": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botster/latest/actions/run-search-volume-and-cpc-finder', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botster/actions/run-search-volume-and-cpc-finder/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/botster/
   },
   body: JSON.stringify({
     connectionId,
-    "input": "string",
-    "regionKey": "string"
+    arguments: {
+      "input": "string",
+      "regionKey": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

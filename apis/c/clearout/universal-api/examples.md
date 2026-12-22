@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Clearout connection described in [a
 Retrieves available credits from your Clearout account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clearout/latest/actions/get-available-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clearout/actions/get-available-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clearout/latest/actions/get-available-credits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clearout/actions/get-available-credits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,25 +61,29 @@ See the full [Get Available Credits action reference](actions/get-available-cred
 Cancels a running bulk email finder batch in Clearout.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/clearout/latest/actions/cancel-bulk-email-finder-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clearout/actions/cancel-bulk-email-finder-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clearout/latest/actions/cancel-bulk-email-finder-batch', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clearout/actions/cancel-bulk-email-finder-batch/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "listId": "string"
+    arguments: {
+      "listId": "string"
+    }
   })
 });
 

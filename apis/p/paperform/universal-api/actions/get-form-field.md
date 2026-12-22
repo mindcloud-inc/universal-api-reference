@@ -3,29 +3,40 @@
 Retrieves a field from a Paperform form.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/paperform/latest/actions/get-form-field
+POST https://connect.mindcloud.co/v2/universal/apps/paperform/actions/get-form-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Paperform `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Paperform `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/paperform/latest/actions/get-form-field?connectionId=$CONNECTION_ID&slugOrId=contact-form&fieldKey=first_name" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paperform/actions/get-form-field/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "slugOrId": "contact-form",
+    "fieldKey": "first_name"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "slugOrId": "contact-form",
-  "fieldKey": "first_name"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/paperform/latest/actions/get-form-field?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paperform/actions/get-form-field/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "slugOrId": "contact-form",
+      "fieldKey": "first_name"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

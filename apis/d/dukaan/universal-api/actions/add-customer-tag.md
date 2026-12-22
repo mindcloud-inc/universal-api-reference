@@ -3,28 +3,30 @@
 Adds a tag to a customer in Dukaan.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/add-customer-tag
+POST https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/add-customer-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dukaan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dukaan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/add-customer-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/add-customer-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "storeUuid": "your-store-uuid",
-  "tag": "90198",
-  "objectId": "21881957",
-  "contentType": "storelead"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "storeUuid": "your-store-uuid",
+    "tag": "90198",
+    "objectId": "21881957",
+    "contentType": "storelead"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/add-customer-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/add-customer-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dukaan/l
   },
   body: JSON.stringify({
     connectionId,
-    "storeUuid": "your-store-uuid",
-    "tag": "90198",
-    "objectId": "21881957",
-    "contentType": "storelead"
+    arguments: {
+      "storeUuid": "your-store-uuid",
+      "tag": "90198",
+      "objectId": "21881957",
+      "contentType": "storelead"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Adds a contact to boards in echowin.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/echowin/latest/actions/add-contact-to-boards
+POST https://connect.mindcloud.co/v2/universal/apps/echowin/actions/add-contact-to-boards/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a echowin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a echowin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/echowin/latest/actions/add-contact-to-boards" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/echowin/actions/add-contact-to-boards/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactId": "string",
-  "boardIds[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "string",
+    "boardIds[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/echowin/latest/actions/add-contact-to-boards', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/echowin/actions/add-contact-to-boards/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/echowin/
   },
   body: JSON.stringify({
     connectionId,
-    "contactId": "string",
-    "boardIds[]": ["string"]
+    arguments: {
+      "contactId": "string",
+      "boardIds[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,61 +11,66 @@ Tailwind lets you manage Pinterest publishing through Tailwind by listing connec
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Accounts](actions/list-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tailwind/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tailwind/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves Pinterest accounts from Tailwind. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves Pinterest accounts from Tailwind. |
 
 ### Board Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Board Lists](actions/list-board-lists.md) | GET | Retrieves board lists from Tailwind. |
+| [List Board Lists](actions/list-board-lists.md) | read | Retrieves board lists from Tailwind. |
 
 ### Boards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Boards](actions/list-boards.md) | GET | Retrieves boards from Tailwind. |
+| [List Boards](actions/list-boards.md) | read | Retrieves boards from Tailwind. |
 
 ### Health Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health Check](actions/health-check.md) | GET | Retrieves Tailwind API health status. |
+| [Health Check](actions/health-check.md) | read | Retrieves Tailwind API health status. |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Post](actions/create-post.md) | POST | Creates a new post in Tailwind. |
-| [Delete Post](actions/delete-post.md) | DELETE | Deletes an existing post from Tailwind. |
-| [Get Post](actions/get-post.md) | GET | Retrieves a post from Tailwind. |
-| [Schedule Post](actions/schedule-post.md) | PUT | Schedules an existing post in Tailwind. |
+| [Create Post](actions/create-post.md) | create | Creates a new post in Tailwind. |
+| [Delete Post](actions/delete-post.md) | delete | Deletes an existing post from Tailwind. |
+| [Get Post](actions/get-post.md) | read | Retrieves a post from Tailwind. |
+| [Schedule Post](actions/schedule-post.md) | update | Schedules an existing post in Tailwind. |
 
 ### Posts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Posts](actions/list-posts.md) | GET | Retrieves posts from Tailwind. |
+| [List Posts](actions/list-posts.md) | read | Retrieves posts from Tailwind. |
 
 ### Timeslots
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Timeslots](actions/list-timeslots.md) | GET | Retrieves publishing timeslots from Tailwind. |
+| [List Timeslots](actions/list-timeslots.md) | read | Retrieves publishing timeslots from Tailwind. |
 

@@ -11,61 +11,66 @@ Decode VINs, check theft status, and estimate vehicle values
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Balance](actions/get-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vincario/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vincario/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance](actions/get-balance.md) | GET |  |
+| [Get Balance](actions/get-balance.md) | read |  |
 
 ### Oem Vin Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [OEM VIN Lookup](actions/oem-vin-lookup.md) | GET |  |
+| [OEM VIN Lookup](actions/oem-vin-lookup.md) | read |  |
 
 ### Stolen Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Stolen Check](actions/stolen-check.md) | GET |  |
+| [Stolen Check](actions/stolen-check.md) | read |  |
 
 ### Value Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Body Types](actions/list-body-types.md) | GET |  |
-| [List Colors](actions/list-colors.md) | GET |  |
-| [List Drive Types](actions/list-drive-types.md) | GET |  |
-| [List Fuel Types](actions/list-fuel-types.md) | GET |  |
-| [List Makes](actions/list-makes.md) | GET |  |
-| [List Models](actions/list-models.md) | GET |  |
-| [List Product Types](actions/list-product-types.md) | GET |  |
-| [List Transmission Types](actions/list-transmission-types.md) | GET |  |
-| [List Vehicles](actions/list-vehicles.md) | GET |  |
+| [List Body Types](actions/list-body-types.md) | read |  |
+| [List Colors](actions/list-colors.md) | read |  |
+| [List Drive Types](actions/list-drive-types.md) | read |  |
+| [List Fuel Types](actions/list-fuel-types.md) | read |  |
+| [List Makes](actions/list-makes.md) | read |  |
+| [List Models](actions/list-models.md) | read |  |
+| [List Product Types](actions/list-product-types.md) | read |  |
+| [List Transmission Types](actions/list-transmission-types.md) | read |  |
+| [List Vehicles](actions/list-vehicles.md) | read |  |
 
 ### Vehicle Market Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Vehicle Market Value](actions/vehicle-market-value.md) | GET |  |
+| [Vehicle Market Value](actions/vehicle-market-value.md) | read |  |
 
 ### Vin Decoder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [VIN Decode](actions/vin-decode.md) | GET |  |
-| [VIN Decode Info](actions/vin-decode-info.md) | GET |  |
+| [VIN Decode](actions/vin-decode.md) | read |  |
+| [VIN Decode Info](actions/vin-decode-info.md) | read |  |
 

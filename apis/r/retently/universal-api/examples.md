@@ -7,24 +7,38 @@ These examples use the MindCloud API key and Retently connection described in [a
 Retrieves a list of customers from Retently.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/retently/latest/actions/list-customers?connectionId=$CONNECTION_ID&limit=25&offset=0&attributes%5B%5D.name=Ava%20Chen&attributes%5B%5D.op=string&attributes%5B%5D.value=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retently/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "attributes[].name": "Ava Chen",
+    "attributes[].op": "string",
+    "attributes[].value": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "attributes[].name": "Ava Chen",
-  "attributes[].op": "string",
-  "attributes[].value": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/retently/latest/actions/list-customers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/retently/actions/list-customers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "attributes[].name": "Ava Chen",
+      "attributes[].op": "string",
+      "attributes[].value": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -79,25 +93,29 @@ See the full [List Customers action reference](actions/list-customers.md), or [t
 Updates tags on a feedback response in Retently.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/retently/latest/actions/add-feedback-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retently/actions/add-feedback-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/retently/latest/actions/add-feedback-tags', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/retently/actions/add-feedback-tags/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

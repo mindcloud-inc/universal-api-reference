@@ -3,35 +3,39 @@
 Updates a Paycove deal with a new CRM deal ID.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/paycove/latest/actions/reassign-to-new-crm-deal
+POST https://connect.mindcloud.co/v2/universal/apps/paycove/actions/reassign-to-new-crm-deal/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Paycove `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Paycove `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/paycove/latest/actions/reassign-to-new-crm-deal" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paycove/actions/reassign-to-new-crm-deal/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "crmDealId": "string",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "crmDealId": "string",
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/paycove/latest/actions/reassign-to-new-crm-deal', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paycove/actions/reassign-to-new-crm-deal/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "crmDealId": "string",
-    "id": "string"
+    arguments: {
+      "crmDealId": "string",
+      "id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

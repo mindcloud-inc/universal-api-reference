@@ -3,45 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rOApp/latest/actions/create-estimate-item
+POST https://connect.mindcloud.co/v2/universal/apps/rOApp/actions/create-estimate-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RO App `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RO App `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rOApp/latest/actions/create-estimate-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rOApp/actions/create-estimate-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "estimateId": 1,
-  "entityId": 1,
-  "assigneeId": 1,
-  "quantity": 1,
-  "price": 1,
-  "cost": 1,
-  "discount": {},
-  "discount.type": "string",
-  "discount.percentage": 1,
-  "discount.amount": 1,
-  "discount.sponsor": "string",
-  "warranty": {},
-  "warranty.period": "string",
-  "warranty.periodUnits": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rOApp/latest/actions/create-estimate-item', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "estimateId": 1,
     "entityId": 1,
     "assigneeId": 1,
@@ -56,6 +31,35 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rOApp/la
     "warranty": {},
     "warranty.period": "string",
     "warranty.periodUnits": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rOApp/actions/create-estimate-item/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "estimateId": 1,
+      "entityId": 1,
+      "assigneeId": 1,
+      "quantity": 1,
+      "price": 1,
+      "cost": 1,
+      "discount": {},
+      "discount.type": "string",
+      "discount.percentage": 1,
+      "discount.amount": 1,
+      "discount.sponsor": "string",
+      "warranty": {},
+      "warranty.period": "string",
+      "warranty.periodUnits": "string"
+    }
   })
 });
 
@@ -64,7 +68,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and MOONTO Shopping Lists - Checkpad co
 Retrieves a list of shopping lists from Checkpad.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mOONTOShoppingListsCheckpad/latest/actions/list-lists?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mOONTOShoppingListsCheckpad/actions/list-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mOONTOShoppingListsCheckpad/latest/actions/list-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mOONTOShoppingListsCheckpad/actions/list-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +60,20 @@ See the full [List Lists action reference](actions/list-lists.md), or [try it in
 Creates a new shopping list item in Checkpad.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mOONTOShoppingListsCheckpad/latest/actions/add-list-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mOONTOShoppingListsCheckpad/actions/add-list-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "list_id": "string",
-  "item": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "list_id": "string",
+    "item": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mOONTOShoppingListsCheckpad/latest/actions/add-list-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mOONTOShoppingListsCheckpad/actions/add-list-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +81,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mOONTOSh
   },
   body: JSON.stringify({
     connectionId,
-    "list_id": "string",
-    "item": "string"
+    arguments: {
+      "list_id": "string",
+      "item": "string"
+    }
   })
 });
 

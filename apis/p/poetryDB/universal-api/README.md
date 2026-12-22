@@ -8,37 +8,44 @@ PoetryDB through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Poems by Author](actions/get-poems-by-author.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/poetryDB/latest/actions/get-poems-by-author?connectionId=$CONNECTION_ID&author=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/poetryDB/actions/get-poems-by-author/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "author": "string"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Author Discovery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Authors](actions/list-authors.md) | GET |  |
+| [List Authors](actions/list-authors.md) | read |  |
 
 ### Poem
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Poems by Author](actions/get-poems-by-author.md) | GET |  |
-| [Get Poems by Title](actions/get-poems-by-title.md) | GET |  |
-| [Get Random Poem](actions/get-random-poem.md) | GET |  |
-| [Get Random Poems](actions/get-random-poems.md) | GET |  |
+| [Get Poems by Author](actions/get-poems-by-author.md) | read |  |
+| [Get Poems by Title](actions/get-poems-by-title.md) | read |  |
+| [Get Random Poem](actions/get-random-poem.md) | read |  |
+| [Get Random Poems](actions/get-random-poems.md) | read |  |
 
 ### Title Discovery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Titles](actions/list-titles.md) | GET |  |
+| [List Titles](actions/list-titles.md) | read |  |
 

@@ -11,38 +11,43 @@ Access Sympla organizer data including events, orders, participants, check-ins, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Events](actions/list-events.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sympla/latest/actions/list-events?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sympla/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event By ID](actions/get-event-by-id.md) | GET | Retrieves an event from Sympla by event ID. |
-| [List Events](actions/list-events.md) | GET | Retrieves the organizer's events from Sympla. |
+| [Get Event By ID](actions/get-event-by-id.md) | read | Retrieves an event from Sympla by event ID. |
+| [List Events](actions/list-events.md) | read | Retrieves the organizer's events from Sympla. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order By ID](actions/get-order-by-id.md) | GET | Retrieves an order from Sympla by order ID. |
-| [List Orders By Event](actions/list-orders-by-event.md) | GET | Retrieves orders from Sympla for a specific event. |
+| [Get Order By ID](actions/get-order-by-id.md) | read | Retrieves an order from Sympla by order ID. |
+| [List Orders By Event](actions/list-orders-by-event.md) | read | Retrieves orders from Sympla for a specific event. |
 
 ### Participant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check In Participant](actions/check-in-participant.md) | PUT | Checks in a participant in Sympla by participant ID. |
-| [List Participants By Event](actions/list-participants-by-event.md) | GET | Retrieves participants from Sympla for a specific event. |
-| [List Participants By Order](actions/list-participants-by-order.md) | GET | Retrieves participants from Sympla for a specific order. |
+| [Check In Participant](actions/check-in-participant.md) | update | Checks in a participant in Sympla by participant ID. |
+| [List Participants By Event](actions/list-participants-by-event.md) | read | Retrieves participants from Sympla for a specific event. |
+| [List Participants By Order](actions/list-participants-by-order.md) | read | Retrieves participants from Sympla for a specific order. |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Explara connection described in [au
 Retrieves an account profile from Explara.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/explara/latest/actions/account-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/explara/actions/account-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/explara/latest/actions/account-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/explara/actions/account-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,20 +49,22 @@ See the full [Account Profile action reference](actions/account-profile.md), or 
 Creates a new event order in Explara.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/explara/latest/actions/event-generate-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/explara/actions/event-generate-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventId": "string",
-  "tickets[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventId": "string",
+    "tickets[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/explara/latest/actions/event-generate-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/explara/actions/event-generate-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,8 +72,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/explara/
   },
   body: JSON.stringify({
     connectionId,
-    "eventId": "string",
-    "tickets[]": [{}]
+    arguments: {
+      "eventId": "string",
+      "tickets[]": [{}]
+    }
   })
 });
 

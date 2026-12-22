@@ -11,81 +11,86 @@ Connect knowledge sources and power context-aware AI assistants
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Workspace](actions/get-workspace.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tinqai/latest/actions/get-workspace?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tinqai/actions/get-workspace/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Activities](actions/list-activities.md) | GET |  |
+| [List Activities](actions/list-activities.md) | read |  |
 
 ### Datasource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Datasource](actions/get-datasource.md) | GET |  |
-| [List Datasources](actions/list-datasources.md) | GET |  |
+| [Get Datasource](actions/get-datasource.md) | read |  |
+| [List Datasources](actions/list-datasources.md) | read |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Documents](actions/delete-documents.md) | DELETE |  |
-| [Get Document](actions/get-document.md) | GET |  |
-| [List Datasource Documents](actions/list-datasource-documents.md) | GET |  |
-| [List Documents](actions/list-documents.md) | GET |  |
+| [Delete Documents](actions/delete-documents.md) | delete |  |
+| [Get Document](actions/get-document.md) | read |  |
+| [List Datasource Documents](actions/list-datasource-documents.md) | read |  |
+| [List Documents](actions/list-documents.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sync Datasource Documents](actions/sync-datasource-documents.md) | PUT |  |
+| [Sync Datasource Documents](actions/sync-datasource-documents.md) | update |  |
 
 ### Enhanced Prompt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enhance Prompt](actions/enhance-prompt.md) | POST |  |
+| [Enhance Prompt](actions/enhance-prompt.md) | create |  |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Models](actions/list-models.md) | GET |  |
+| [List Models](actions/list-models.md) | read |  |
 
 ### Rewrite Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Rewrite Text](actions/rewrite-text.md) | POST |  |
+| [Rewrite Text](actions/rewrite-text.md) | create |  |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Workspace](actions/search-workspace.md) | GET |  |
+| [Search Workspace](actions/search-workspace.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Task Status](actions/get-task-status.md) | GET |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
+| [Get Task Status](actions/get-task-status.md) | read |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workspace](actions/get-workspace.md) | GET |  |
+| [Get Workspace](actions/get-workspace.md) | read |  |
 

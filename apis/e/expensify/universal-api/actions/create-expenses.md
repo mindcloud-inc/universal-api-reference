@@ -3,26 +3,28 @@
 Creates new expenses in Expensify.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/expensify/latest/actions/create-expenses
+POST https://connect.mindcloud.co/v2/universal/apps/expensify/actions/create-expenses/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Expensify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Expensify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/expensify/latest/actions/create-expenses" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/expensify/actions/create-expenses/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "employeeEmail": "ava@example.com",
-  "transactionListJson": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "employeeEmail": "ava@example.com",
+    "transactionListJson": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/expensify/latest/actions/create-expenses', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/expensify/actions/create-expenses/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/expensif
   },
   body: JSON.stringify({
     connectionId,
-    "employeeEmail": "ava@example.com",
-    "transactionListJson": "string"
+    arguments: {
+      "employeeEmail": "ava@example.com",
+      "transactionListJson": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

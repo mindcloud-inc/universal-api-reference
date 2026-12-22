@@ -3,28 +3,38 @@
 Deletes a test from Headless Testing.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/headlessTesting/latest/actions/delete-test
+POST https://connect.mindcloud.co/v2/universal/apps/headlessTesting/actions/delete-test/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Headless Testing `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Headless Testing `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/headlessTesting/latest/actions/delete-test?connectionId=$CONNECTION_ID&webdriver_session_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/headlessTesting/actions/delete-test/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webdriver_session_id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "webdriver_session_id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/headlessTesting/latest/actions/delete-test?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/headlessTesting/actions/delete-test/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "webdriver_session_id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

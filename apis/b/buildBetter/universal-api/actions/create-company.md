@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/buildBetter/latest/actions/create-company
+POST https://connect.mindcloud.co/v2/universal/apps/buildBetter/actions/create-company/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BuildBetter `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BuildBetter `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/buildBetter/latest/actions/create-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildBetter/actions/create-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Example Corp"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Example Corp"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/buildBetter/latest/actions/create-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/buildBetter/actions/create-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/buildBet
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Example Corp"
+    arguments: {
+      "name": "Example Corp"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

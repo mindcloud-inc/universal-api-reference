@@ -3,27 +3,29 @@
 Applies a payment to an order in VSCO Workspace.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vSCOWorkspace/latest/actions/apply-payment-to-order
+POST https://connect.mindcloud.co/v2/universal/apps/vSCOWorkspace/actions/apply-payment-to-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a VSCO Workspace `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a VSCO Workspace `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vSCOWorkspace/latest/actions/apply-payment-to-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vSCOWorkspace/actions/apply-payment-to-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "orderId": "string",
-  "amount": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "orderId": "string",
+    "amount": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vSCOWorkspace/latest/actions/apply-payment-to-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vSCOWorkspace/actions/apply-payment-to-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vSCOWork
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "orderId": "string",
-    "amount": 1
+    arguments: {
+      "id": "string",
+      "orderId": "string",
+      "amount": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates an image generation in Glam AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/glamAI/latest/actions/create-generation
+POST https://connect.mindcloud.co/v2/universal/apps/glamAI/actions/create-generation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Glam AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Glam AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/glamAI/latest/actions/create-generation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/glamAI/actions/create-generation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mediaUrl": "https://example.com",
-  "filterName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mediaUrl": "https://example.com",
+    "filterName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/glamAI/latest/actions/create-generation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/glamAI/actions/create-generation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/glamAI/l
   },
   body: JSON.stringify({
     connectionId,
-    "mediaUrl": "https://example.com",
-    "filterName": "Ava Chen"
+    arguments: {
+      "mediaUrl": "https://example.com",
+      "filterName": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

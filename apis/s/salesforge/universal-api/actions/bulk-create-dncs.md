@@ -3,26 +3,28 @@
 Creates DNC entries in bulk in Salesforge.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/bulk-create-dncs
+POST https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/bulk-create-dncs/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Salesforge `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Salesforge `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/bulk-create-dncs" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/bulk-create-dncs/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
-  "dncs[]": "dnc@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
+    "dncs[]": "dnc@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/bulk-create-dncs', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/bulk-create-dncs/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salesfor
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
-    "dncs[]": "dnc@example.com"
+    arguments: {
+      "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
+      "dncs[]": "dnc@example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

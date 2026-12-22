@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/create-webhook-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/create-webhook-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CheckFlow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CheckFlow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/create-webhook-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/create-webhook-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "source": "custom",
-  "eventType": "task_completed",
-  "targetUrl": "https://example.com/hooks/task-done"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "source": "custom",
+    "eventType": "task_completed",
+    "targetUrl": "https://example.com/hooks/task-done"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/create-webhook-subscription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/create-webhook-subscription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/checkFlo
   },
   body: JSON.stringify({
     connectionId,
-    "source": "custom",
-    "eventType": "task_completed",
-    "targetUrl": "https://example.com/hooks/task-done"
+    arguments: {
+      "source": "custom",
+      "eventType": "task_completed",
+      "targetUrl": "https://example.com/hooks/task-done"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and MailUp connection described in [aut
 Retrieves existing mailing lists from MailUp.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailUp/latest/actions/list-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailUp/actions/list-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mailUp/latest/actions/list-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailUp/actions/list-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,20 +57,22 @@ See the full [List Lists action reference](actions/list-lists.md), or [try it in
 Creates a new email message in MailUp.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailUp/latest/actions/create-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailUp/actions/create-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "idList": 1,
-  "subject": "string",
-  "content": "string",
-  "trackingInfo": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idList": 1,
+    "subject": "string",
+    "content": "string",
+    "trackingInfo": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailUp/latest/actions/create-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailUp/actions/create-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,10 +80,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mailUp/l
   },
   body: JSON.stringify({
     connectionId,
-    "idList": 1,
-    "subject": "string",
-    "content": "string",
-    "trackingInfo": "[object Object]"
+    arguments: {
+      "idList": 1,
+      "subject": "string",
+      "content": "string",
+      "trackingInfo": "[object Object]"
+    }
   })
 });
 

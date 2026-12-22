@@ -11,79 +11,86 @@ Paperless lets you create, send, track, and manage digital documents, templates,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Templates](actions/list-templates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/paperless/latest/actions/list-templates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paperless/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (38)
 
 ### Blob
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Blob](actions/create-blob.md) | POST |  |
-| [Create Blob For Attachment](actions/create-blob-for-attachment.md) | POST |  |
-| [Create Blob For Image](actions/create-blob-for-image.md) | POST |  |
-| [Create Blob For PDF](actions/create-blob-for-pdf.md) | POST |  |
+| [Create Blob](actions/create-blob.md) | create |  |
+| [Create Blob For Attachment](actions/create-blob-for-attachment.md) | create |  |
+| [Create Blob For Image](actions/create-blob-for-image.md) | create |  |
+| [Create Blob For PDF](actions/create-blob-for-pdf.md) | create |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Advanced Document](actions/create-advanced-document.md) | POST |  |
-| [Create Document](actions/create-document.md) | POST |  |
-| [Create Document From PDF](actions/create-document-from-pdf.md) | POST |  |
-| [Create Document From Template](actions/create-document-from-template.md) | POST |  |
-| [Create Document With Email Content](actions/create-document-with-email-content.md) | POST |  |
-| [Create Document With Form Fields](actions/create-document-with-form-fields.md) | POST |  |
-| [Create Document With Hidden Blocks](actions/create-document-with-hidden-blocks.md) | POST |  |
-| [Create Document With Redirect URL](actions/create-document-with-redirect-url.md) | POST |  |
-| [Create Document With Reminder Settings](actions/create-document-with-reminder-settings.md) | POST |  |
-| [Create Document With Signature Fields](actions/create-document-with-signature-fields.md) | POST |  |
-| [Create Document With Variables](actions/create-document-with-variables.md) | POST |  |
-| [Create Document With Visible Blocks](actions/create-document-with-visible-blocks.md) | POST |  |
-| [Delete Document](actions/delete-document.md) | DELETE |  |
-| [Get Document](actions/get-document.md) | GET |  |
-| [List Documents](actions/list-documents.md) | GET |  |
-| [Set Document Email Content](actions/set-document-email-content.md) | PUT |  |
-| [Update Document](actions/update-document.md) | PUT |  |
-| [Update Document Block Visibility](actions/update-document-block-visibility.md) | PUT |  |
+| [Create Advanced Document](actions/create-advanced-document.md) | create |  |
+| [Create Document](actions/create-document.md) | create |  |
+| [Create Document From PDF](actions/create-document-from-pdf.md) | create |  |
+| [Create Document From Template](actions/create-document-from-template.md) | create |  |
+| [Create Document With Email Content](actions/create-document-with-email-content.md) | create |  |
+| [Create Document With Form Fields](actions/create-document-with-form-fields.md) | create |  |
+| [Create Document With Hidden Blocks](actions/create-document-with-hidden-blocks.md) | create |  |
+| [Create Document With Redirect URL](actions/create-document-with-redirect-url.md) | create |  |
+| [Create Document With Reminder Settings](actions/create-document-with-reminder-settings.md) | create |  |
+| [Create Document With Signature Fields](actions/create-document-with-signature-fields.md) | create |  |
+| [Create Document With Variables](actions/create-document-with-variables.md) | create |  |
+| [Create Document With Visible Blocks](actions/create-document-with-visible-blocks.md) | create |  |
+| [Delete Document](actions/delete-document.md) | delete |  |
+| [Get Document](actions/get-document.md) | read |  |
+| [List Documents](actions/list-documents.md) | read |  |
+| [Set Document Email Content](actions/set-document-email-content.md) | update |  |
+| [Update Document](actions/update-document.md) | update |  |
+| [Update Document Block Visibility](actions/update-document-block-visibility.md) | update |  |
 
 ### Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Submission](actions/get-submission.md) | GET |  |
-| [List Submissions](actions/list-submissions.md) | GET |  |
+| [Get Submission](actions/get-submission.md) | read |  |
+| [List Submissions](actions/list-submissions.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET |  |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [Get Template](actions/get-template.md) | read |  |
+| [List Templates](actions/list-templates.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document Created Webhook](actions/create-document-created-webhook.md) | POST |  |
-| [Create Document Updated Webhook](actions/create-document-updated-webhook.md) | POST |  |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Document Created Webhooks](actions/list-document-created-webhooks.md) | GET |  |
-| [List Document Updated Webhooks](actions/list-document-updated-webhooks.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
-| [List Webhooks By Event](actions/list-webhooks-by-event.md) | GET |  |
-| [Update Document Created Webhook](actions/update-document-created-webhook.md) | PUT |  |
-| [Update Document Updated Webhook](actions/update-document-updated-webhook.md) | PUT |  |
-| [Update Webhook](actions/update-webhook.md) | PUT |  |
+| [Create Document Created Webhook](actions/create-document-created-webhook.md) | create |  |
+| [Create Document Updated Webhook](actions/create-document-updated-webhook.md) | create |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Document Created Webhooks](actions/list-document-created-webhooks.md) | read |  |
+| [List Document Updated Webhooks](actions/list-document-updated-webhooks.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
+| [List Webhooks By Event](actions/list-webhooks-by-event.md) | read |  |
+| [Update Document Created Webhook](actions/update-document-created-webhook.md) | update |  |
+| [Update Document Updated Webhook](actions/update-document-updated-webhook.md) | update |  |
+| [Update Webhook](actions/update-webhook.md) | update |  |
 

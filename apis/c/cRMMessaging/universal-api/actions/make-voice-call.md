@@ -3,26 +3,28 @@
 Starts a voice call in CRM Messaging.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cRMMessaging/latest/actions/make-voice-call
+POST https://connect.mindcloud.co/v2/universal/apps/cRMMessaging/actions/make-voice-call/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CRM Messaging `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CRM Messaging `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cRMMessaging/latest/actions/make-voice-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cRMMessaging/actions/make-voice-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "toNumber": "string",
-  "fromNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "toNumber": "string",
+    "fromNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cRMMessaging/latest/actions/make-voice-call', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cRMMessaging/actions/make-voice-call/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cRMMessa
   },
   body: JSON.stringify({
     connectionId,
-    "toNumber": "string",
-    "fromNumber": "string"
+    arguments: {
+      "toNumber": "string",
+      "fromNumber": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

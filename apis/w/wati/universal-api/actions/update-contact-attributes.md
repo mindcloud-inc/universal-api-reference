@@ -3,37 +3,41 @@
 Updates contact attributes for one contact in Wati.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/wati/latest/actions/update-contact-attributes
+POST https://connect.mindcloud.co/v2/universal/apps/wati/actions/update-contact-attributes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wati `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wati `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/wati/latest/actions/update-contact-attributes" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wati/actions/update-contact-attributes/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "whatsappNumber": "string",
-  "customParams[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "whatsappNumber": "string",
+    "customParams[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wati/latest/actions/update-contact-attributes', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wati/actions/update-contact-attributes/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "whatsappNumber": "string",
-    "customParams[]": [{}]
+    arguments: {
+      "whatsappNumber": "string",
+      "customParams[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

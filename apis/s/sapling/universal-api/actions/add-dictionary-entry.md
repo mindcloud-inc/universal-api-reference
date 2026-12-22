@@ -3,25 +3,27 @@
 Adds a custom dictionary entry in Sapling.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sapling/latest/actions/add-dictionary-entry
+POST https://connect.mindcloud.co/v2/universal/apps/sapling/actions/add-dictionary-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sapling `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sapling `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sapling/latest/actions/add-dictionary-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sapling/actions/add-dictionary-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entry": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entry": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sapling/latest/actions/add-dictionary-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sapling/actions/add-dictionary-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sapling/
   },
   body: JSON.stringify({
     connectionId,
-    "entry": "string"
+    arguments: {
+      "entry": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

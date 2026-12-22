@@ -3,30 +3,32 @@
 Creates a Botster Google rank checking job.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/botster/latest/actions/run-google-rank-checker
+POST https://connect.mindcloud.co/v2/universal/apps/botster/actions/run-google-rank-checker/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Botster `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Botster `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botster/latest/actions/run-google-rank-checker" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botster/actions/run-google-rank-checker/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input": "string",
-  "coordinates": {},
-  "language": "string",
-  "device": "Desktop",
-  "os": "string",
-  "domain": "example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input": "string",
+    "coordinates": {},
+    "language": "string",
+    "device": "Desktop",
+    "os": "string",
+    "domain": "example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botster/latest/actions/run-google-rank-checker', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botster/actions/run-google-rank-checker/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/botster/
   },
   body: JSON.stringify({
     connectionId,
-    "input": "string",
-    "coordinates": {},
-    "language": "string",
-    "device": "Desktop",
-    "os": "string",
-    "domain": "example.com"
+    arguments: {
+      "input": "string",
+      "coordinates": {},
+      "language": "string",
+      "device": "Desktop",
+      "os": "string",
+      "domain": "example.com"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

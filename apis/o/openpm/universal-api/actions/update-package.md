@@ -3,38 +3,20 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/openpm/latest/actions/update-package
+POST https://connect.mindcloud.co/v2/universal/apps/openpm/actions/update-package/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a openpm `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a openpm `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/openpm/latest/actions/update-package" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openpm/actions/update-package/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "packageId": "string",
-  "id": "string",
-  "openapi": "string",
-  "oauthClientId": "string",
-  "oauthClientSecret": "string",
-  "oauthAuthorizationUrl": "https://example.com",
-  "oauthTokenUrl": "https://example.com"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openpm/latest/actions/update-package', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "packageId": "string",
     "id": "string",
     "openapi": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openpm/l
     "oauthClientSecret": "string",
     "oauthAuthorizationUrl": "https://example.com",
     "oauthTokenUrl": "https://example.com"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openpm/actions/update-package/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "packageId": "string",
+      "id": "string",
+      "openapi": "string",
+      "oauthClientId": "string",
+      "oauthClientSecret": "string",
+      "oauthAuthorizationUrl": "https://example.com",
+      "oauthTokenUrl": "https://example.com"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

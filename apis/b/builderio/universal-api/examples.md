@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Builder.io connection described in 
 Retrieves content models from Builder.io Admin API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/builderio/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/builderio/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/builderio/latest/actions/list-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/builderio/actions/list-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();

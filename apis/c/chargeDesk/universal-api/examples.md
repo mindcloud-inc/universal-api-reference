@@ -7,21 +7,30 @@ These examples use the MindCloud API key and ChargeDesk connection described in 
 Retrieves charges from ChargeDesk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chargeDesk/latest/actions/list-charges?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargeDesk/actions/list-charges/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chargeDesk/latest/actions/list-charges?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chargeDesk/actions/list-charges/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -73,19 +82,21 @@ See the full [List Charges action reference](actions/list-charges.md), or [try i
 Creates a new charge in ChargeDesk.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chargeDesk/latest/actions/create-charge" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargeDesk/actions/create-charge/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "amount": "string",
-  "currency": "string",
-  "customerId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "amount": "string",
+    "currency": "string",
+    "customerId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chargeDesk/latest/actions/create-charge', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chargeDesk/actions/create-charge/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -93,9 +104,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chargeDe
   },
   body: JSON.stringify({
     connectionId,
-    "amount": "string",
-    "currency": "string",
-    "customerId": "string"
+    arguments: {
+      "amount": "string",
+      "currency": "string",
+      "customerId": "string"
+    }
   })
 });
 

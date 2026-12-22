@@ -3,28 +3,38 @@
 Retrieves a service account from a Snyk group.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/snyk/latest/actions/get-one-group-service-account
+POST https://connect.mindcloud.co/v2/universal/apps/snyk/actions/get-one-group-service-account/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Snyk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Snyk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/snyk/latest/actions/get-one-group-service-account?connectionId=$CONNECTION_ID&serviceAccountId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snyk/actions/get-one-group-service-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "serviceAccountId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "serviceAccountId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/snyk/latest/actions/get-one-group-service-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/snyk/actions/get-one-group-service-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "serviceAccountId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

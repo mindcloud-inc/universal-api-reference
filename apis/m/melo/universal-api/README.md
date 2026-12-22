@@ -11,50 +11,55 @@ Melo provides real-estate data APIs for querying property listings, indicators, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Departments](actions/list-departments.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/melo/latest/actions/list-departments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/melo/actions/list-departments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### City
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cities](actions/list-cities.md) | GET | Retrieves cities from Melo matching the provided criteria. |
+| [List Cities](actions/list-cities.md) | read | Retrieves cities from Melo matching the provided criteria. |
 
 ### Department
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Departments](actions/list-departments.md) | GET |  |
+| [List Departments](actions/list-departments.md) | read |  |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Locations](actions/search-locations.md) | GET | Finds locations in Melo by search term. |
+| [Search Locations](actions/search-locations.md) | read | Finds locations in Melo by search term. |
 
 ### Point Of Interest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Points of Interest](actions/list-points-of-interest.md) | GET | Retrieves points of interest from Melo near specific coordinates. |
+| [List Points of Interest](actions/list-points-of-interest.md) | read | Retrieves points of interest from Melo near specific coordinates. |
 
 ### Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Search](actions/create-search.md) | POST | Creates a new search in Melo. |
-| [Delete Search](actions/delete-search.md) | DELETE | Deletes an existing search from Melo. |
-| [Get Search](actions/get-search.md) | GET | Retrieves details for an existing search from Melo. |
-| [List Searches](actions/list-searches.md) | GET | Retrieves existing searches from Melo matching the current criteria. |
-| [Update Search](actions/update-search.md) | PUT | Updates an existing search in Melo. |
+| [Create Search](actions/create-search.md) | create | Creates a new search in Melo. |
+| [Delete Search](actions/delete-search.md) | delete | Deletes an existing search from Melo. |
+| [Get Search](actions/get-search.md) | read | Retrieves details for an existing search from Melo. |
+| [List Searches](actions/list-searches.md) | read | Retrieves existing searches from Melo matching the current criteria. |
+| [Update Search](actions/update-search.md) | update | Updates an existing search in Melo. |
 

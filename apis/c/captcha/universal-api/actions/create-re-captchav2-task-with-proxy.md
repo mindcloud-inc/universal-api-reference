@@ -3,29 +3,31 @@
 Creates a proxied reCAPTCHA v2 task in 2Captcha.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-re-captchav2-task-with-proxy
+POST https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-re-captchav2-task-with-proxy/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 2Captcha `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 2Captcha `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-re-captchav2-task-with-proxy" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-re-captchav2-task-with-proxy/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "task.websiteURL": "https://example.com",
-  "task.websiteKey": "string",
-  "task.proxyType": "string",
-  "task.proxyAddress": "string",
-  "task.proxyPort": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "task.websiteURL": "https://example.com",
+    "task.websiteKey": "string",
+    "task.proxyType": "string",
+    "task.proxyAddress": "string",
+    "task.proxyPort": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-re-captchav2-task-with-proxy', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-re-captchav2-task-with-proxy/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/captcha/
   },
   body: JSON.stringify({
     connectionId,
-    "task.websiteURL": "https://example.com",
-    "task.websiteKey": "string",
-    "task.proxyType": "string",
-    "task.proxyAddress": "string",
-    "task.proxyPort": 1
+    arguments: {
+      "task.websiteURL": "https://example.com",
+      "task.websiteKey": "string",
+      "task.proxyType": "string",
+      "task.proxyAddress": "string",
+      "task.proxyPort": 1
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

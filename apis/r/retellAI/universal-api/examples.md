@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Retell AI connection described in [
 Retrieves voices from Retell AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/retellAI/latest/actions/list-voices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retellAI/actions/list-voices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/retellAI/latest/actions/list-voices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/retellAI/actions/list-voices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,29 +63,33 @@ See the full [List Voices action reference](actions/list-voices.md), or [try it 
 Adds sources to a knowledge base in Retell AI.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/retellAI/latest/actions/add-knowledge-base-sources" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retellAI/actions/add-knowledge-base-sources/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "knowledgeBaseId": "string",
-  "knowledgeBaseTexts[].title": "string",
-  "knowledgeBaseTexts[].text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "knowledgeBaseId": "string",
+    "knowledgeBaseTexts[].title": "string",
+    "knowledgeBaseTexts[].text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/retellAI/latest/actions/add-knowledge-base-sources', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/retellAI/actions/add-knowledge-base-sources/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "knowledgeBaseId": "string",
-    "knowledgeBaseTexts[].title": "string",
-    "knowledgeBaseTexts[].text": "string"
+    arguments: {
+      "knowledgeBaseId": "string",
+      "knowledgeBaseTexts[].title": "string",
+      "knowledgeBaseTexts[].text": "string"
+    }
   })
 });
 

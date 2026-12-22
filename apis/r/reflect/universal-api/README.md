@@ -11,48 +11,53 @@ Capture notes, connect ideas, and organize thoughts in Reflect
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reflect/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reflect/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Books
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Books](actions/list-books.md) | GET | Retrieves books from a graph in Reflect. |
+| [List Books](actions/list-books.md) | read | Retrieves books from a graph in Reflect. |
 
 ### Graphs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Graphs](actions/list-graphs.md) | GET | Retrieves graphs from Reflect. |
+| [List Graphs](actions/list-graphs.md) | read | Retrieves graphs from Reflect. |
 
 ### Links
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Link](actions/create-link.md) | POST | Creates a new link in a Reflect graph. |
-| [List Links](actions/list-links.md) | GET | Retrieves links from a graph in Reflect. |
+| [Create Link](actions/create-link.md) | create | Creates a new link in a Reflect graph. |
+| [List Links](actions/list-links.md) | read | Retrieves links from a graph in Reflect. |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Append to Daily Note](actions/append-to-daily-note.md) | PUT | Appends text to a daily note in Reflect. |
-| [Create Note](actions/create-note.md) | POST | Creates a new note in Reflect. |
+| [Append to Daily Note](actions/append-to-daily-note.md) | update | Appends text to a daily note in Reflect. |
+| [Create Note](actions/create-note.md) | create | Creates a new note in Reflect. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Reflect. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Reflect. |
 

@@ -3,39 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/joggAI/latest/actions/create-video-from-product
+POST https://connect.mindcloud.co/v2/universal/apps/joggAI/actions/create-video-from-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a JoggAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a JoggAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/joggAI/latest/actions/create-video-from-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/joggAI/actions/create-video-from-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "avatar.id": 1,
-  "avatar.type": 1,
-  "productId": "string",
-  "script.language": "string",
-  "script.style": "string",
-  "video_spec.aspect_ratio": "string",
-  "video_spec.length": "string",
-  "voice.id": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/joggAI/latest/actions/create-video-from-product', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "avatar.id": 1,
     "avatar.type": 1,
     "productId": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/joggAI/l
     "video_spec.aspect_ratio": "string",
     "video_spec.length": "string",
     "voice.id": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/joggAI/actions/create-video-from-product/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "avatar.id": 1,
+      "avatar.type": 1,
+      "productId": "string",
+      "script.language": "string",
+      "script.style": "string",
+      "video_spec.aspect_ratio": "string",
+      "video_spec.length": "string",
+      "voice.id": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

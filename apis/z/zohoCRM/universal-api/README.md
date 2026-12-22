@@ -11,160 +11,165 @@ Manage leads, contacts, deals, and sales activities
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Organization Details](actions/get-organization-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoCRM/latest/actions/get-organization-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCRM/actions/get-organization-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (49)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account](actions/create-account.md) | POST | Creates a new account in Zoho CRM. |
-| [Search Accounts](actions/search-accounts.md) | GET | Finds account records in Zoho CRM by search criteria. |
-| [Update Account](actions/update-account.md) | PUT | Updates an existing account in Zoho CRM. |
-| [Upsert Account](actions/upsert-account.md) | POST | Finds an account in Zoho CRM, or creates one if needed. |
+| [Create Account](actions/create-account.md) | create | Creates a new account in Zoho CRM. |
+| [Search Accounts](actions/search-accounts.md) | read | Finds account records in Zoho CRM by search criteria. |
+| [Update Account](actions/update-account.md) | update | Updates an existing account in Zoho CRM. |
+| [Upsert Account](actions/upsert-account.md) | create | Finds an account in Zoho CRM, or creates one if needed. |
 
 ### Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Accounts](actions/create-accounts-batch.md) | POST |  |
-| [Update Accounts](actions/update-accounts-batch.md) | PUT |  |
+| [Create Accounts](actions/create-accounts-batch.md) | create |  |
+| [Update Accounts](actions/update-accounts-batch.md) | update |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves an account record from Zoho CRM. |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves account records from Zoho CRM. |
+| [Get Account](actions/get-account.md) | read | Retrieves an account record from Zoho CRM. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves account records from Zoho CRM. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Zoho CRM. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact record from Zoho CRM. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contact records from Zoho CRM. |
-| [Search Contacts](actions/search-contacts.md) | GET | Finds contact records in Zoho CRM by search criteria. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Zoho CRM. |
-| [Upsert Contact](actions/upsert-contact.md) | POST | Finds a contact in Zoho CRM, or creates one if needed. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Zoho CRM. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact record from Zoho CRM. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contact records from Zoho CRM. |
+| [Search Contacts](actions/search-contacts.md) | read | Finds contact records in Zoho CRM by search criteria. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Zoho CRM. |
+| [Upsert Contact](actions/upsert-contact.md) | create | Finds a contact in Zoho CRM, or creates one if needed. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contacts](actions/create-contacts-batch.md) | POST |  |
-| [Update Contacts](actions/update-contacts-batch.md) | PUT |  |
+| [Create Contacts](actions/create-contacts-batch.md) | create |  |
+| [Update Contacts](actions/update-contacts-batch.md) | update |  |
 
 ### Coql Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Records through COQL Query](actions/get-records-through-coql-query.md) | GET | Retrieves records from Zoho CRM using a COQL query. |
+| [Get Records through COQL Query](actions/get-records-through-coql-query.md) | read | Retrieves records from Zoho CRM using a COQL query. |
 
 ### Custom Object
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Objects](actions/list-custom-objects.md) | GET |  |
+| [List Custom Objects](actions/list-custom-objects.md) | read |  |
 
 ### Custom Object Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Object Record](actions/create-custom-object-record.md) | POST |  |
-| [Get Custom Object Record](actions/get-custom-object-record.md) | GET |  |
-| [Update Custom Object Record](actions/update-custom-object-record.md) | PUT |  |
-| [Upsert Custom Object Record](actions/upsert-custom-object-record.md) | POST |  |
+| [Create Custom Object Record](actions/create-custom-object-record.md) | create |  |
+| [Get Custom Object Record](actions/get-custom-object-record.md) | read |  |
+| [Update Custom Object Record](actions/update-custom-object-record.md) | update |  |
+| [Upsert Custom Object Record](actions/upsert-custom-object-record.md) | create |  |
 
 ### Deal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Deal](actions/create-deal.md) | POST | Creates a new deal in Zoho CRM. |
-| [Get Deal](actions/get-deal.md) | GET | Retrieves a deal record from Zoho CRM. |
-| [List Deals](actions/list-deals.md) | GET | Retrieves deal records from Zoho CRM. |
-| [Search Deals](actions/search-deals.md) | GET | Finds deal records in Zoho CRM by search criteria. |
-| [Update Deal](actions/update-deal.md) | PUT | Updates an existing deal in Zoho CRM. |
-| [Upsert Deal](actions/upsert-deal.md) | POST | Finds a deal in Zoho CRM, or creates one if needed. |
+| [Create Deal](actions/create-deal.md) | create | Creates a new deal in Zoho CRM. |
+| [Get Deal](actions/get-deal.md) | read | Retrieves a deal record from Zoho CRM. |
+| [List Deals](actions/list-deals.md) | read | Retrieves deal records from Zoho CRM. |
+| [Search Deals](actions/search-deals.md) | read | Finds deal records in Zoho CRM by search criteria. |
+| [Update Deal](actions/update-deal.md) | update | Updates an existing deal in Zoho CRM. |
+| [Upsert Deal](actions/upsert-deal.md) | create | Finds a deal in Zoho CRM, or creates one if needed. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Opportunity Group](actions/get-opportunity-group.md) | GET | Retrieves an Opportunity Group from Zoho CRM. |
+| [Get Opportunity Group](actions/get-opportunity-group.md) | read | Retrieves an Opportunity Group from Zoho CRM. |
 
 ### Field Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Fields Metadata](actions/get-fields-metadata.md) | GET | Retrieves field metadata for a Zoho CRM module. |
+| [Get Fields Metadata](actions/get-fields-metadata.md) | read | Retrieves field metadata for a Zoho CRM module. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Lead](actions/convert-lead.md) | PUT | Converts a lead into CRM records in Zoho CRM. |
-| [Create Lead](actions/create-lead.md) | POST | Creates a new lead in Zoho CRM. |
-| [Get Lead](actions/get-lead.md) | GET | Retrieves a lead record from Zoho CRM. |
-| [List Leads](actions/list-leads.md) | GET | Retrieves lead records from Zoho CRM. |
-| [Search Leads](actions/search-leads.md) | GET | Finds lead records in Zoho CRM by search criteria. |
-| [Update Lead](actions/update-lead.md) | PUT | Updates an existing lead in Zoho CRM. |
-| [Upsert Lead](actions/upsert-lead.md) | POST | Finds a lead in Zoho CRM, or creates one if needed. |
+| [Convert Lead](actions/convert-lead.md) | update | Converts a lead into CRM records in Zoho CRM. |
+| [Create Lead](actions/create-lead.md) | create | Creates a new lead in Zoho CRM. |
+| [Get Lead](actions/get-lead.md) | read | Retrieves a lead record from Zoho CRM. |
+| [List Leads](actions/list-leads.md) | read | Retrieves lead records from Zoho CRM. |
+| [Search Leads](actions/search-leads.md) | read | Finds lead records in Zoho CRM by search criteria. |
+| [Update Lead](actions/update-lead.md) | update | Updates an existing lead in Zoho CRM. |
+| [Upsert Lead](actions/upsert-lead.md) | create | Finds a lead in Zoho CRM, or creates one if needed. |
 
 ### Module
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Modules](actions/get-modules.md) | GET | Retrieves available modules from Zoho CRM. |
+| [Get Modules](actions/get-modules.md) | read | Retrieves available modules from Zoho CRM. |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note for Record](actions/create-note-for-record.md) | POST | Creates a new note for a Zoho CRM record. |
-| [Get Notes for Record](actions/get-notes-for-record.md) | GET | Retrieves notes for a Zoho CRM record. |
-| [Update Note](actions/update-note.md) | PUT | Updates an existing note in Zoho CRM. |
+| [Create Note for Record](actions/create-note-for-record.md) | create | Creates a new note for a Zoho CRM record. |
+| [Get Notes for Record](actions/get-notes-for-record.md) | read | Retrieves notes for a Zoho CRM record. |
+| [Update Note](actions/update-note.md) | update | Updates an existing note in Zoho CRM. |
 
 ### Opportunity Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Opportunity Group](actions/create-opportunity-group.md) | POST | Creates a new Opportunity Group in Zoho CRM. |
-| [Search Opportunity Groups](actions/search-opportunity-groups.md) | GET | Finds Opportunity Groups in Zoho CRM by search criteria. |
-| [Update Opportunity Group](actions/update-opportunity-group.md) | PUT |  |
+| [Create Opportunity Group](actions/create-opportunity-group.md) | create | Creates a new Opportunity Group in Zoho CRM. |
+| [Search Opportunity Groups](actions/search-opportunity-groups.md) | read | Finds Opportunity Groups in Zoho CRM by search criteria. |
+| [Update Opportunity Group](actions/update-opportunity-group.md) | update |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Details](actions/get-organization-details.md) | GET | Retrieves organization details from Zoho CRM. |
+| [Get Organization Details](actions/get-organization-details.md) | read | Retrieves organization details from Zoho CRM. |
 
 ### Registration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Registrations](actions/create-registrations-batch.md) | POST |  |
-| [Update Registrations](actions/update-registrations-batch.md) | PUT |  |
+| [Create Registrations](actions/create-registrations-batch.md) | create |  |
+| [Update Registrations](actions/update-registrations-batch.md) | update |  |
 
 ### Related Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Related Records](actions/get-related-records.md) | GET | Retrieves related records for a Zoho CRM record. |
+| [Get Related Records](actions/get-related-records.md) | read | Retrieves related records for a Zoho CRM record. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Users](actions/get-users.md) | GET | Retrieves user records from Zoho CRM. |
+| [Get Users](actions/get-users.md) | read | Retrieves user records from Zoho CRM. |
 

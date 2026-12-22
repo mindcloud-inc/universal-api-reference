@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LastPass connection described in [a
 Retrieves detailed shared folder data from LastPass.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lastPass/latest/actions/get-detailed-shared-folder-data?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lastPass/actions/get-detailed-shared-folder-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lastPass/latest/actions/get-detailed-shared-folder-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lastPass/actions/get-detailed-shared-folder-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,20 +65,22 @@ See the full [Get Detailed Shared Folder Data action reference](actions/get-deta
 Creates a new user in LastPass.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lastPass/latest/actions/create-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lastPass/actions/create-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "password": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "password": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lastPass/latest/actions/create-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lastPass/actions/create-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,10 +88,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lastPass
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "password": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "password": "string"
+    }
   })
 });
 

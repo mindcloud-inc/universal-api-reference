@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/linguinAI/latest/actions/detect-profanity
+POST https://connect.mindcloud.co/v2/universal/apps/linguinAI/actions/detect-profanity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Linguin AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Linguin AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linguinAI/latest/actions/detect-profanity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linguinAI/actions/detect-profanity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "q": "You are a moron!"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "You are a moron!"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linguinAI/latest/actions/detect-profanity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linguinAI/actions/detect-profanity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/linguinA
   },
   body: JSON.stringify({
     connectionId,
-    "q": "You are a moron!"
+    arguments: {
+      "q": "You are a moron!"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

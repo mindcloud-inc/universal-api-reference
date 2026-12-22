@@ -3,33 +3,37 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/notion/latest/actions/update-data-source
+POST https://connect.mindcloud.co/v2/universal/apps/notion/actions/update-data-source/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Notion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Notion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/notion/latest/actions/update-data-source" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/notion/actions/update-data-source/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dataSourceId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataSourceId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/notion/latest/actions/update-data-source', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/notion/actions/update-data-source/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "dataSourceId": "string"
+    arguments: {
+      "dataSourceId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

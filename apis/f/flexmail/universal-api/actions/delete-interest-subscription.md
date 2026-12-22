@@ -3,29 +3,40 @@
 Deletes an interest subscription from a contact in Flexmail.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/flexmail/latest/actions/delete-interest-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/flexmail/actions/delete-interest-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Flexmail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Flexmail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/flexmail/latest/actions/delete-interest-subscription?connectionId=$CONNECTION_ID&id=1&interestId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flexmail/actions/delete-interest-subscription/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1,
+    "interestId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "1",
-  "interestId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flexmail/latest/actions/delete-interest-subscription?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flexmail/actions/delete-interest-subscription/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1,
+      "interestId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

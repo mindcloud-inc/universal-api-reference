@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Giftbit connection described in [au
 Tests your Giftbit authentication and API health.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/giftbit/latest/actions/ping?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/giftbit/actions/ping/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/giftbit/latest/actions/ping?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/giftbit/actions/ping/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,18 +55,20 @@ See the full [Ping action reference](actions/ping.md), or [try it interactively]
 Creates a Giftbit campaign order for emailed or shortlink rewards.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/giftbit/latest/actions/create-campaign-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/giftbit/actions/create-campaign-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "priceInCents": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "priceInCents": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/giftbit/latest/actions/create-campaign-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/giftbit/actions/create-campaign-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/giftbit/
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "priceInCents": 1
+    arguments: {
+      "id": "string",
+      "priceInCents": 1
+    }
   })
 });
 

@@ -11,124 +11,131 @@ Fitness management software that helps businesses schedule classes, take payment
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Providers](actions/list-providers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goTeamup/latest/actions/list-providers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goTeamup/actions/list-providers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (33)
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Membership Categories](actions/list-membership-categories.md) | GET | Finds membership categories in GoTeamup. |
-| [List Offering Types Helper](actions/list-offering-types-helper.md) | GET | Finds offering types in GoTeamup. |
+| [List Membership Categories](actions/list-membership-categories.md) | read | Finds membership categories in GoTeamup. |
+| [List Offering Types Helper](actions/list-offering-types-helper.md) | read | Finds offering types in GoTeamup. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Provider Entitlements](actions/get-provider-entitlements.md) | GET | Retrieves provider entitlements from GoTeamup. |
-| [Retrieve Provider](actions/retrieve-provider.md) | GET | Retrieves a provider from GoTeamup. |
+| [Get Provider Entitlements](actions/get-provider-entitlements.md) | read | Retrieves provider entitlements from GoTeamup. |
+| [Retrieve Provider](actions/retrieve-provider.md) | read | Retrieves a provider from GoTeamup. |
 
 ### Coupons
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Discount Codes](actions/list-discount-codes.md) | GET | Finds discount codes in GoTeamup. |
+| [List Discount Codes](actions/list-discount-codes.md) | read | Finds discount codes in GoTeamup. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in GoTeamup. |
-| [List Customers](actions/list-customers.md) | GET | Finds customers in GoTeamup. |
-| [Retrieve Customer](actions/retrieve-customer.md) | GET | Retrieves a customer from GoTeamup. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in GoTeamup. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in GoTeamup. |
+| [List Customers](actions/list-customers.md) | read | Finds customers in GoTeamup. |
+| [Retrieve Customer](actions/retrieve-customer.md) | read | Retrieves a customer from GoTeamup. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in GoTeamup. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Waivers](actions/list-waivers.md) | GET | Finds waivers in GoTeamup. |
+| [List Waivers](actions/list-waivers.md) | read | Finds waivers in GoTeamup. |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Instructors](actions/list-instructors.md) | GET | Finds instructors in GoTeamup. |
-| [Retrieve Instructor](actions/retrieve-instructor.md) | GET | Retrieves an instructor from GoTeamup. |
-| [Retrieve Instructor Availability](actions/retrieve-instructor-availability.md) | GET | Retrieves instructor availability from GoTeamup. |
+| [List Instructors](actions/list-instructors.md) | read | Finds instructors in GoTeamup. |
+| [Retrieve Instructor](actions/retrieve-instructor.md) | read | Retrieves an instructor from GoTeamup. |
+| [Retrieve Instructor Availability](actions/retrieve-instructor-availability.md) | read | Retrieves instructor availability from GoTeamup. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET | Finds events in GoTeamup. |
+| [List Events](actions/list-events.md) | read | Finds events in GoTeamup. |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customer Forms](actions/list-customer-forms.md) | GET | Finds customer forms in GoTeamup. |
+| [List Customer Forms](actions/list-customer-forms.md) | read | Finds customer forms in GoTeamup. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Venues](actions/list-venues.md) | GET | Finds venues in GoTeamup. |
+| [List Venues](actions/list-venues.md) | read | Finds venues in GoTeamup. |
 
 ### Memberships
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Customer Membership](actions/cancel-customer-membership.md) | PUT | Cancels an existing customer membership in GoTeamup. |
-| [Create Customer Membership](actions/create-customer-membership.md) | POST | Creates a new customer membership in GoTeamup. |
-| [Create Membership](actions/create-membership.md) | POST | Creates a new membership in GoTeamup. |
-| [Get Customer Membership Usage](actions/get-customer-membership-usage.md) | GET | Retrieves customer membership usage from GoTeamup. |
-| [Get Membership Allotment](actions/get-membership-allotment.md) | GET | Retrieves membership allotment details from GoTeamup. |
-| [List Customer Memberships](actions/list-customer-memberships.md) | GET | Finds customer memberships in GoTeamup. |
-| [List Memberships](actions/list-memberships.md) | GET | Finds memberships in GoTeamup. |
-| [Retrieve Customer Membership](actions/retrieve-customer-membership.md) | GET | Retrieves a customer membership from GoTeamup. |
-| [Retrieve Membership](actions/retrieve-membership.md) | GET | Retrieves a membership from GoTeamup. |
-| [Update Membership](actions/update-membership.md) | PUT | Updates an existing membership in GoTeamup. |
+| [Cancel Customer Membership](actions/cancel-customer-membership.md) | update | Cancels an existing customer membership in GoTeamup. |
+| [Create Customer Membership](actions/create-customer-membership.md) | create | Creates a new customer membership in GoTeamup. |
+| [Create Membership](actions/create-membership.md) | create | Creates a new membership in GoTeamup. |
+| [Get Customer Membership Usage](actions/get-customer-membership-usage.md) | read | Retrieves customer membership usage from GoTeamup. |
+| [Get Membership Allotment](actions/get-membership-allotment.md) | read | Retrieves membership allotment details from GoTeamup. |
+| [List Customer Memberships](actions/list-customer-memberships.md) | read | Finds customer memberships in GoTeamup. |
+| [List Memberships](actions/list-memberships.md) | read | Finds memberships in GoTeamup. |
+| [Retrieve Customer Membership](actions/retrieve-customer-membership.md) | read | Retrieves a customer membership from GoTeamup. |
+| [Retrieve Membership](actions/retrieve-membership.md) | read | Retrieves a membership from GoTeamup. |
+| [Update Membership](actions/update-membership.md) | update | Updates an existing membership in GoTeamup. |
 
 ### Offering Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Offering Type Helper](actions/create-offering-type-helper.md) | POST | Creates a new offering type in GoTeamup. |
+| [Create Offering Type Helper](actions/create-offering-type-helper.md) | create | Creates a new offering type in GoTeamup. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in GoTeamup. |
-| [List Orders](actions/list-orders.md) | GET | Finds orders in GoTeamup. |
-| [Retrieve Order](actions/retrieve-order.md) | GET | Retrieves an order from GoTeamup. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in GoTeamup. |
+| [List Orders](actions/list-orders.md) | read | Finds orders in GoTeamup. |
+| [Retrieve Order](actions/retrieve-order.md) | read | Retrieves an order from GoTeamup. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET | Finds products in GoTeamup. |
+| [List Products](actions/list-products.md) | read | Finds products in GoTeamup. |
 
 ### Provider
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Providers](actions/list-providers.md) | GET | Finds providers in GoTeamup. |
+| [List Providers](actions/list-providers.md) | read | Finds providers in GoTeamup. |
 
 ### Venue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Venues Helper](actions/list-venues-helper.md) | GET | Finds venues in GoTeamup. |
+| [List Venues Helper](actions/list-venues-helper.md) | read | Finds venues in GoTeamup. |
 

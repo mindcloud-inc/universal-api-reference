@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Tiliter connection described in [au
 Retrieves the Tiliter Recognition API health status.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tiliter/latest/actions/health-check?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tiliter/actions/health-check/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tiliter/latest/actions/health-check?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tiliter/actions/health-check/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,26 +58,28 @@ See the full [Health Check action reference](actions/health-check.md), or [try i
 Creates a device in the Tiliter Recognition API.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tiliter/latest/actions/create-device" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tiliter/actions/create-device/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "deviceIdPath": "string",
-  "deviceId": "string",
-  "cameras[]": [
-    "string"
-  ],
-  "operationalMode": "string",
-  "storeId": "string",
-  "departments[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "deviceIdPath": "string",
+    "deviceId": "string",
+    "cameras[]": [
+      "string"
+    ],
+    "operationalMode": "string",
+    "storeId": "string",
+    "departments[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tiliter/latest/actions/create-device', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tiliter/actions/create-device/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,14 +87,16 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tiliter/
   },
   body: JSON.stringify({
     connectionId,
-    "deviceIdPath": "string",
-    "deviceId": "string",
-    "cameras[]": ["string"],
-    "cameras[]": ["string"],
-    "operationalMode": "string",
-    "storeId": "string",
-    "departments[]": ["string"],
-    "departments[]": ["string"]
+    arguments: {
+      "deviceIdPath": "string",
+      "deviceId": "string",
+      "cameras[]": ["string"],
+      "cameras[]": ["string"],
+      "operationalMode": "string",
+      "storeId": "string",
+      "departments[]": ["string"],
+      "departments[]": ["string"]
+    }
   })
 });
 

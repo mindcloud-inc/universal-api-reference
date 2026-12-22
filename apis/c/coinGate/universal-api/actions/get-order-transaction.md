@@ -3,29 +3,40 @@
 Retrieves a blockchain transaction for a CoinGate order.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/get-order-transaction
+POST https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/get-order-transaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CoinGate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CoinGate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/get-order-transaction?connectionId=$CONNECTION_ID&orderId=1&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/get-order-transaction/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": 1,
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "orderId": "1",
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/get-order-transaction?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/get-order-transaction/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "orderId": 1,
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

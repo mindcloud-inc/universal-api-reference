@@ -3,29 +3,40 @@
 Retrieves workspace details from Seqera.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/seqera/latest/actions/describe-workspace
+POST https://connect.mindcloud.co/v2/universal/apps/seqera/actions/describe-workspace/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Seqera `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Seqera `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/seqera/latest/actions/describe-workspace?connectionId=$CONNECTION_ID&orgId=1&workspaceId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seqera/actions/describe-workspace/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orgId": 1,
+    "workspaceId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "orgId": "1",
-  "workspaceId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/seqera/latest/actions/describe-workspace?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seqera/actions/describe-workspace/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "orgId": 1,
+      "workspaceId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

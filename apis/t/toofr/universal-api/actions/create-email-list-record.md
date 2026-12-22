@@ -3,28 +3,30 @@
 Creates a new email list record in Toofr.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/toofr/latest/actions/create-email-list-record
+POST https://connect.mindcloud.co/v2/universal/apps/toofr/actions/create-email-list-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Toofr `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Toofr `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/toofr/latest/actions/create-email-list-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/toofr/actions/create-email-list-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "company": "string",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "listId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "company": "string",
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "listId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/toofr/latest/actions/create-email-list-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/toofr/actions/create-email-list-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/toofr/la
   },
   body: JSON.stringify({
     connectionId,
-    "company": "string",
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "listId": "string"
+    arguments: {
+      "company": "string",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "listId": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

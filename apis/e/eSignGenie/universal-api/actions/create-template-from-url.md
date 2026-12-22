@@ -3,31 +3,33 @@
 Creates a new template from document URLs in eSign Genie.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eSignGenie/latest/actions/create-template-from-url
+POST https://connect.mindcloud.co/v2/universal/apps/eSignGenie/actions/create-template-from-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a eSign Genie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a eSign Genie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eSignGenie/latest/actions/create-template-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eSignGenie/actions/create-template-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eSignGenie/latest/actions/create-template-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eSignGenie/actions/create-template-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

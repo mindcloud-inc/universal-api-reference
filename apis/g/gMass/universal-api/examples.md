@@ -7,19 +7,26 @@ These examples use the MindCloud API key and GMass connection described in [auth
 Retrieves your current GMass account information.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gMass/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gMass/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gMass/latest/actions/get-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gMass/actions/get-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [Get User action reference](actions/get-user.md), or [try it intera
 Adds an address to your GMass unsubscribe list.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gMass/latest/actions/add-account-unsubscribe" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gMass/actions/add-account-unsubscribe/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailAddress": "gmass-stage3@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailAddress": "gmass-stage3@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gMass/latest/actions/add-account-unsubscribe', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gMass/actions/add-account-unsubscribe/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gMass/la
   },
   body: JSON.stringify({
     connectionId,
-    "emailAddress": "gmass-stage3@example.com"
+    arguments: {
+      "emailAddress": "gmass-stage3@example.com"
+    }
   })
 });
 

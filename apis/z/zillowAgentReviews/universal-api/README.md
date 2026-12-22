@@ -11,28 +11,33 @@ Bridge-hosted Zillow Agent Reviews data access. Requires a Bridge account and ac
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List reviewees](actions/list-reviewees.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zillowAgentReviews/latest/actions/list-reviewees?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zillowAgentReviews/actions/list-reviewees/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List reviews](actions/list-reviews.md) | GET | Retrieves agent reviews from Zillow Agent Reviews. |
+| [List reviews](actions/list-reviews.md) | read | Retrieves agent reviews from Zillow Agent Reviews. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List reviewees](actions/list-reviewees.md) | GET | Retrieves reviewees from Zillow Agent Reviews. |
+| [List reviewees](actions/list-reviewees.md) | read | Retrieves reviewees from Zillow Agent Reviews. |
 

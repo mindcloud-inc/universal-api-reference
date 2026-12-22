@@ -11,65 +11,70 @@ Manage WhatsApp messages, contacts, and message templates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Message Templates](actions/list-message-templates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wati/latest/actions/list-message-templates?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wati/actions/list-message-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Broadcast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Template Messages](actions/send-template-messages.md) | POST | Sends template messages to multiple contacts in Wati. |
+| [Send Template Messages](actions/send-template-messages.md) | create | Sends template messages to multiple contacts in Wati. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact](actions/add-contact.md) | POST | Creates a new contact in Wati. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Wati using optional filters. |
-| [Update Contact Attributes](actions/update-contact-attributes.md) | PUT | Updates contact attributes for one contact in Wati. |
+| [Add Contact](actions/add-contact.md) | create | Creates a new contact in Wati. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from Wati using optional filters. |
+| [Update Contact Attributes](actions/update-contact-attributes.md) | update | Updates contact attributes for one contact in Wati. |
 
 ### Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign User](actions/assign-user.md) | PUT | Updates a conversation assignment in Wati. |
+| [Assign User](actions/assign-user.md) | update | Updates a conversation assignment in Wati. |
 
 ### Media File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Media by File Name](actions/get-media-by-file-name.md) | GET | Retrieves a media file from Wati by file name. |
+| [Get Media by File Name](actions/get-media-by-file-name.md) | read | Retrieves a media file from Wati by file name. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Messages by WhatsApp Number](actions/list-messages-by-whatsapp-number.md) | GET | Retrieves message history for a WhatsApp number from Wati. |
-| [Send File to Open Session](actions/send-file-to-open-session.md) | POST | Sends a file in an open Wati session. |
-| [Send Interactive Buttons Message](actions/send-interactive-buttons-message.md) | POST | Sends an interactive button message in Wati. |
-| [Send Interactive List Message](actions/send-interactive-list-message.md) | POST | Sends an interactive list message in Wati. |
-| [Send Message to Open Session](actions/send-message-to-open-session.md) | POST | Sends a text message in an open Wati session. |
-| [Send Template Message](actions/send-template-message.md) | POST | Sends an approved WhatsApp template message through Wati. |
+| [List Messages by WhatsApp Number](actions/list-messages-by-whatsapp-number.md) | read | Retrieves message history for a WhatsApp number from Wati. |
+| [Send File to Open Session](actions/send-file-to-open-session.md) | create | Sends a file in an open Wati session. |
+| [Send Interactive Buttons Message](actions/send-interactive-buttons-message.md) | create | Sends an interactive button message in Wati. |
+| [Send Interactive List Message](actions/send-interactive-list-message.md) | create | Sends an interactive list message in Wati. |
+| [Send Message to Open Session](actions/send-message-to-open-session.md) | create | Sends a text message in an open Wati session. |
+| [Send Template Message](actions/send-template-message.md) | create | Sends an approved WhatsApp template message through Wati. |
 
 ### Message Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Message Templates](actions/list-message-templates.md) | GET | Retrieves available message templates from Wati. |
+| [List Message Templates](actions/list-message-templates.md) | read | Retrieves available message templates from Wati. |
 
 ### Message Template Broadcast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Template Messages CSV](actions/send-template-messages-csv.md) | POST | Sends template messages from a CSV file in Wati. |
+| [Send Template Messages CSV](actions/send-template-messages-csv.md) | create | Sends template messages from a CSV file in Wati. |
 

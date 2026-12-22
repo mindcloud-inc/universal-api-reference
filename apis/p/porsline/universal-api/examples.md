@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Porsline connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/porsline/latest/actions/list-folders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/porsline/actions/list-folders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/porsline/latest/actions/list-folders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/porsline/actions/list-folders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [List Folders action reference](actions/list-folders.md), or [try i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/porsline/latest/actions/create-authentication-codes" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/porsline/actions/create-authentication-codes/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "survey_id": 1,
-  "codes": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "survey_id": 1,
+    "codes": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/porsline/latest/actions/create-authentication-codes', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/porsline/actions/create-authentication-codes/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/porsline
   },
   body: JSON.stringify({
     connectionId,
-    "survey_id": 1,
-    "codes": "string"
+    arguments: {
+      "survey_id": 1,
+      "codes": "string"
+    }
   })
 });
 

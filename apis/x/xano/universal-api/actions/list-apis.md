@@ -3,29 +3,40 @@
 Finds API endpoints in a Xano API group.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/xano/latest/actions/list-apis
+POST https://connect.mindcloud.co/v2/universal/apps/xano/actions/list-apis/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Xano `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Xano `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xano/latest/actions/list-apis?connectionId=$CONNECTION_ID&apigroup_id=1&workspace_id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xano/actions/list-apis/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "apigroup_id": 1,
+    "workspace_id": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "apigroup_id": "1",
-  "workspace_id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/xano/latest/actions/list-apis?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xano/actions/list-apis/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "apigroup_id": 1,
+      "workspace_id": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

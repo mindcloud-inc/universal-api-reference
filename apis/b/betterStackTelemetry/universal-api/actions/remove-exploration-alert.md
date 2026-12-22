@@ -3,29 +3,40 @@
 Deletes an existing exploration alert from Better Stack Telemetry.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/betterStackTelemetry/latest/actions/remove-exploration-alert
+POST https://connect.mindcloud.co/v2/universal/apps/betterStackTelemetry/actions/remove-exploration-alert/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Better Stack Telemetry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Better Stack Telemetry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/betterStackTelemetry/latest/actions/remove-exploration-alert?connectionId=$CONNECTION_ID&explorationId=746510&id=1857617807" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/betterStackTelemetry/actions/remove-exploration-alert/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "explorationId": "746510",
+    "id": "1857617807"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "explorationId": "746510",
-  "id": "1857617807"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/betterStackTelemetry/latest/actions/remove-exploration-alert?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/betterStackTelemetry/actions/remove-exploration-alert/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "explorationId": "746510",
+      "id": "1857617807"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

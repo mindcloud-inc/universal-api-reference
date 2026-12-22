@@ -3,29 +3,31 @@
 Creates a new record in Rubitime.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rubitime/latest/actions/create-record
+POST https://connect.mindcloud.co/v2/universal/apps/rubitime/actions/create-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rubitime `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rubitime `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rubitime/latest/actions/create-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rubitime/actions/create-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "branchId": 1,
-  "cooperatorId": 1,
-  "serviceId": 1,
-  "record": "2026-05-01 10:00:00",
-  "status": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "branchId": 1,
+    "cooperatorId": 1,
+    "serviceId": 1,
+    "record": "2026-05-01 10:00:00",
+    "status": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rubitime/latest/actions/create-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rubitime/actions/create-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rubitime
   },
   body: JSON.stringify({
     connectionId,
-    "branchId": 1,
-    "cooperatorId": 1,
-    "serviceId": 1,
-    "record": "2026-05-01 10:00:00",
-    "status": "0"
+    arguments: {
+      "branchId": 1,
+      "cooperatorId": 1,
+      "serviceId": 1,
+      "record": "2026-05-01 10:00:00",
+      "status": "0"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

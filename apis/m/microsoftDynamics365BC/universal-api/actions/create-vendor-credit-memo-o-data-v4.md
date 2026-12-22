@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/microsoftDynamics365BC/latest/actions/create-vendor-credit-memo-o-data-v4
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365BC/actions/create-vendor-credit-memo-o-data-v4/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Dynamics 365 BC `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Dynamics 365 BC `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/microsoftDynamics365BC/latest/actions/create-vendor-credit-memo-o-data-v4" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365BC/actions/create-vendor-credit-memo-o-data-v4/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "company": "'\''Active260127'\''"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "company": "'\''Active260127'\''"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoftDynamics365BC/latest/actions/create-vendor-credit-memo-o-data-v4', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365BC/actions/create-vendor-credit-memo-o-data-v4/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
   },
   body: JSON.stringify({
     connectionId,
-    "company": "'Active260127'"
+    arguments: {
+      "company": "'Active260127'"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -57,6 +61,7 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `Vendor_Cr_Memo_No` | string | no |  |
 | `Applies_to_Doc_Type` | string | no |  |
 | `Applies_to_Doc_No` | string | no |  |
+| `No` | string | no |  |
 
 ## Response
 

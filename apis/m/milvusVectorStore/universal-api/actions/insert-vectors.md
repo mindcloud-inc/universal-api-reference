@@ -3,31 +3,33 @@
 Inserts vectors into Milvus Vector Store.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/milvusVectorStore/latest/actions/insert-vectors
+POST https://connect.mindcloud.co/v2/universal/apps/milvusVectorStore/actions/insert-vectors/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Milvus Vector Store `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Milvus Vector Store `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/milvusVectorStore/latest/actions/insert-vectors" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/milvusVectorStore/actions/insert-vectors/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/milvusVectorStore/latest/actions/insert-vectors', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/milvusVectorStore/actions/insert-vectors/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

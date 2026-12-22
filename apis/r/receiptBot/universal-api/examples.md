@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Receipt Bot connection described in
 Retrieves statement details from Receipt Bot by document ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/receiptBot/latest/actions/get-statement-details?connectionId=$CONNECTION_ID&documentId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/receiptBot/actions/get-statement-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "documentId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/receiptBot/latest/actions/get-statement-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/receiptBot/actions/get-statement-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -82,18 +92,20 @@ See the full [Get Statement Details action reference](actions/get-statement-deta
 Uploads a base64-encoded file to Receipt Bot.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/receiptBot/latest/actions/upload-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/receiptBot/actions/upload-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileName": "Ava Chen",
-  "fileContent": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileName": "Ava Chen",
+    "fileContent": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/receiptBot/latest/actions/upload-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/receiptBot/actions/upload-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -101,8 +113,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/receiptB
   },
   body: JSON.stringify({
     connectionId,
-    "fileName": "Ava Chen",
-    "fileContent": "string"
+    arguments: {
+      "fileName": "Ava Chen",
+      "fileContent": "string"
+    }
   })
 });
 

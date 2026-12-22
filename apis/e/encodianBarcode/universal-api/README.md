@@ -10,67 +10,74 @@ Create and read barcodes, QR codes, and Swiss QR codes using Encodian's Barcode 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Barcode - Read Document Status](actions/barcode-read-document-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/encodianBarcode/latest/actions/barcode-read-document-status?connectionId=$CONNECTION_ID&operationId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianBarcode/actions/barcode-read-document-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "operationId": "string"
+  }
+}'
 ```
 
 ## Actions (11)
 
 ### Barcode Document Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Barcode - Read Document Status](actions/barcode-read-document-status.md) | GET |  |
+| [Barcode - Read Document Status](actions/barcode-read-document-status.md) | read |  |
 
 ### Barcode Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Barcode - Create](actions/barcode-create.md) | POST |  |
+| [Barcode - Create](actions/barcode-create.md) | create |  |
 
 ### Barcode Values
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Barcode - Read from Document](actions/barcode-read-from-document.md) | GET |  |
-| [Barcode - Read from Image](actions/barcode-read-from-image.md) | GET |  |
+| [Barcode - Read from Document](actions/barcode-read-from-document.md) | read |  |
+| [Barcode - Read from Image](actions/barcode-read-from-image.md) | read |  |
 
 ### Qr Code Document Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [QR Code - Read Document Status](actions/qr-code-read-document-status.md) | GET |  |
+| [QR Code - Read Document Status](actions/qr-code-read-document-status.md) | read |  |
 
 ### Qr Code Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [QR Code - Create](actions/qr-code-create.md) | POST |  |
+| [QR Code - Create](actions/qr-code-create.md) | create |  |
 
 ### Qr Code Values
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [QR Code - Read from Document](actions/qr-code-read-from-document.md) | GET |  |
-| [QR Code - Read from Image](actions/qr-code-read-from-image.md) | GET |  |
+| [QR Code - Read from Document](actions/qr-code-read-from-document.md) | read |  |
+| [QR Code - Read from Image](actions/qr-code-read-from-image.md) | read |  |
 
 ### Swiss Qr Code Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Swiss QR Code - Create](actions/swiss-qr-code-create.md) | POST |  |
+| [Swiss QR Code - Create](actions/swiss-qr-code-create.md) | create |  |
 
 ### Swiss Qr Code Values
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Swiss QR Code - Read from Document](actions/swiss-qr-code-read-from-document.md) | GET |  |
-| [Swiss QR Code - Read from Image](actions/swiss-qr-code-read-from-image.md) | GET |  |
+| [Swiss QR Code - Read from Document](actions/swiss-qr-code-read-from-document.md) | read |  |
+| [Swiss QR Code - Read from Image](actions/swiss-qr-code-read-from-image.md) | read |  |
 

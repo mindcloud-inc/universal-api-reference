@@ -7,19 +7,26 @@ These examples use the MindCloud API key and API Template connection described i
 Retrieves account information from API Template.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aPITemplate/latest/actions/query-account-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPITemplate/actions/query-account-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aPITemplate/latest/actions/query-account-information?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aPITemplate/actions/query-account-information/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,17 +49,19 @@ See the full [Query Account Information action reference](actions/query-account-
 Creates an image in API Template.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aPITemplate/latest/actions/create-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPITemplate/actions/create-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aPITemplate/latest/actions/create-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aPITemplate/actions/create-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -60,7 +69,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aPITempl
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "string"
+    arguments: {
+      "templateId": "string"
+    }
   })
 });
 

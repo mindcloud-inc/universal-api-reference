@@ -11,34 +11,41 @@ Bridge-hosted Zillow economic data access. Requires a Bridge account and approve
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get region metadata](actions/get-region-metadata.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zillowEcon/latest/actions/get-region-metadata?connectionId=$CONNECTION_ID&stateCodeFIPS=48" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zillowEcon/actions/get-region-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "stateCodeFIPS": "48"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get region metadata](actions/get-region-metadata.md) | GET | Retrieves region metadata from Zillow Econ. |
+| [Get region metadata](actions/get-region-metadata.md) | read | Retrieves region metadata from Zillow Econ. |
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get market type metadata](actions/get-market-type-metadata.md) | GET | Retrieves market type metadata from Zillow Econ. |
+| [Get market type metadata](actions/get-market-type-metadata.md) | read | Retrieves market type metadata from Zillow Econ. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get market report](actions/get-market-report.md) | GET | Retrieves market report data from Zillow Econ. |
+| [Get market report](actions/get-market-report.md) | read | Retrieves market report data from Zillow Econ. |
 

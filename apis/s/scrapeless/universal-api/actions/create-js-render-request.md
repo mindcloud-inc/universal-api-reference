@@ -3,43 +3,20 @@
 Creates a JS render request in Scrapeless.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/scrapeless/latest/actions/create-js-render-request
+POST https://connect.mindcloud.co/v2/universal/apps/scrapeless/actions/create-js-render-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Scrapeless `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Scrapeless `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scrapeless/latest/actions/create-js-render-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeless/actions/create-js-render-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "proxy": {},
-  "proxy.country": "string",
-  "input": {},
-  "input.url": "https://example.com",
-  "input.cookies[].domain": "string",
-  "input.cookies[].path": "string",
-  "input.cookies[].name": "Ava Chen",
-  "input.cookies[].value": "string",
-  "input.jsRender": {},
-  "input.jsRender.enabled": true,
-  "input.jsRender.response": {},
-  "input.jsRender.response.type": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeless/latest/actions/create-js-render-request', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "proxy": {},
     "proxy.country": "string",
     "input": {},
@@ -52,6 +29,33 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapele
     "input.jsRender.enabled": true,
     "input.jsRender.response": {},
     "input.jsRender.response.type": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeless/actions/create-js-render-request/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "proxy": {},
+      "proxy.country": "string",
+      "input": {},
+      "input.url": "https://example.com",
+      "input.cookies[].domain": "string",
+      "input.cookies[].path": "string",
+      "input.cookies[].name": "Ava Chen",
+      "input.cookies[].value": "string",
+      "input.jsRender": {},
+      "input.jsRender.enabled": true,
+      "input.jsRender.response": {},
+      "input.jsRender.response.type": "string"
+    }
   })
 });
 
@@ -60,7 +64,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

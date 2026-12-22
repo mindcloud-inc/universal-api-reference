@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Encodian - Barcode connection descr
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/encodianBarcode/latest/actions/barcode-read-document-status?connectionId=$CONNECTION_ID&operationId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianBarcode/actions/barcode-read-document-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "operationId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "operationId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/encodianBarcode/latest/actions/barcode-read-document-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianBarcode/actions/barcode-read-document-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "operationId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,19 +66,21 @@ See the full [Barcode - Read Document Status action reference](actions/barcode-r
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianBarcode/latest/actions/barcode-create" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianBarcode/actions/barcode-create/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "barcodeType": "0",
-  "barcodeData": "string",
-  "barcodeImageFormat": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "barcodeType": "0",
+    "barcodeData": "string",
+    "barcodeImageFormat": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianBarcode/latest/actions/barcode-create', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianBarcode/actions/barcode-create/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,9 +88,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "barcodeType": "0",
-    "barcodeData": "string",
-    "barcodeImageFormat": "0"
+    arguments: {
+      "barcodeType": "0",
+      "barcodeData": "string",
+      "barcodeImageFormat": "0"
+    }
   })
 });
 

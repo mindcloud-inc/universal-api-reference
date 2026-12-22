@@ -3,29 +3,40 @@
 Validates document markdown content in Autype.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/autype/latest/actions/validate-markdown
+POST https://connect.mindcloud.co/v2/universal/apps/autype/actions/validate-markdown/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Autype `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Autype `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/autype/latest/actions/validate-markdown?connectionId=$CONNECTION_ID&content=string&document=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/autype/actions/validate-markdown/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "string",
+    "document": {}
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "content": "string",
-  "document": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/autype/latest/actions/validate-markdown?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/autype/actions/validate-markdown/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "content": "string",
+      "document": {}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

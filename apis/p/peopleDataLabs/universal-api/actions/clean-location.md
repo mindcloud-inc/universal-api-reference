@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/peopleDataLabs/latest/actions/clean-location
+POST https://connect.mindcloud.co/v2/universal/apps/peopleDataLabs/actions/clean-location/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a People Data Labs `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a People Data Labs `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/peopleDataLabs/latest/actions/clean-location?connectionId=$CONNECTION_ID&location=san%20francisco%2C%20california%2C%20united%20states" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peopleDataLabs/actions/clean-location/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "location": "san francisco, california, united states"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "location": "san francisco, california, united states"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/peopleDataLabs/latest/actions/clean-location?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peopleDataLabs/actions/clean-location/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "location": "san francisco, california, united states"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

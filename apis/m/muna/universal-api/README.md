@@ -11,23 +11,30 @@ Build and run Muna predictors and inspect predictor metadata via the Muna REST A
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Predictor](actions/retrieve-predictor.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/muna/latest/actions/retrieve-predictor?connectionId=$CONNECTION_ID&tag=my-predictor" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/muna/actions/retrieve-predictor/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tag": "my-predictor"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Prediction](actions/create-prediction.md) | POST | Creates a prediction in Muna for a predictor tag. |
-| [Retrieve Predictor](actions/retrieve-predictor.md) | GET | Retrieves a predictor from Muna by tag. |
+| [Create Prediction](actions/create-prediction.md) | create | Creates a prediction in Muna for a predictor tag. |
+| [Retrieve Predictor](actions/retrieve-predictor.md) | read | Retrieves a predictor from Muna by tag. |
 

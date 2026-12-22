@@ -3,28 +3,38 @@
 Retrieves vehicles on routes containing a selected BKK Futar stop.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/bKKFutar/latest/actions/get-vehicles-for-stop
+POST https://connect.mindcloud.co/v2/universal/apps/bKKFutar/actions/get-vehicles-for-stop/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BKK Futar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BKK Futar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bKKFutar/latest/actions/get-vehicles-for-stop?connectionId=$CONNECTION_ID&stop_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bKKFutar/actions/get-vehicles-for-stop/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "stop_id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "stop_id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bKKFutar/latest/actions/get-vehicles-for-stop?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bKKFutar/actions/get-vehicles-for-stop/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "stop_id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

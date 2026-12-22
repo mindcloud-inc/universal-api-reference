@@ -11,156 +11,161 @@ Create campaigns, manage lists, and track email engagement
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User](actions/get-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gMass/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gMass/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign](actions/get-campaign.md) | GET | Retrieves a GMass campaign and its aggregate statistics. |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves GMass campaigns and their aggregate statistics. |
-| [List Campaigns For Zapier](actions/list-campaigns-for-zapier.md) | GET | Retrieves GMass campaigns available for Zapier. |
-| [Send Campaign From Draft](actions/send-campaign-from-draft.md) | POST | Creates and sends a GMass campaign from a draft. |
+| [Get Campaign](actions/get-campaign.md) | read | Retrieves a GMass campaign and its aggregate statistics. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves GMass campaigns and their aggregate statistics. |
+| [List Campaigns For Zapier](actions/list-campaigns-for-zapier.md) | read | Retrieves GMass campaigns available for Zapier. |
+| [Send Campaign From Draft](actions/send-campaign-from-draft.md) | create | Creates and sends a GMass campaign from a draft. |
 
 ### Campaign Block
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Blocks](actions/list-campaign-blocks.md) | GET | Retrieves blocked recipients from a GMass campaign. |
+| [List Campaign Blocks](actions/list-campaign-blocks.md) | read | Retrieves blocked recipients from a GMass campaign. |
 
 ### Campaign Bounce
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Bounces](actions/list-campaign-bounces.md) | GET | Retrieves recipients whose emails bounced in a GMass campaign. |
+| [List Campaign Bounces](actions/list-campaign-bounces.md) | read | Retrieves recipients whose emails bounced in a GMass campaign. |
 
 ### Campaign Click
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Clicks](actions/list-campaign-clicks.md) | GET | Retrieves recipients who clicked links in a GMass campaign. |
+| [List Campaign Clicks](actions/list-campaign-clicks.md) | read | Retrieves recipients who clicked links in a GMass campaign. |
 
 ### Campaign Draft
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign Draft](actions/create-campaign-draft.md) | POST | Creates a Gmail draft for a GMass campaign. |
+| [Create Campaign Draft](actions/create-campaign-draft.md) | create | Creates a Gmail draft for a GMass campaign. |
 
 ### Campaign Open
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Opens](actions/list-campaign-opens.md) | GET | Retrieves recipients who opened a GMass campaign. |
+| [List Campaign Opens](actions/list-campaign-opens.md) | read | Retrieves recipients who opened a GMass campaign. |
 
 ### Campaign Recipient
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Recipients](actions/list-campaign-recipients.md) | GET | Retrieves recipients from a GMass campaign. |
+| [List Campaign Recipients](actions/list-campaign-recipients.md) | read | Retrieves recipients from a GMass campaign. |
 
 ### Campaign Reply
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Replies](actions/list-campaign-replies.md) | GET | Retrieves recipients who replied to a GMass campaign. |
+| [List Campaign Replies](actions/list-campaign-replies.md) | read | Retrieves recipients who replied to a GMass campaign. |
 
 ### Campaign Unsubscribe
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Unsubscribes](actions/list-campaign-unsubscribes.md) | GET | Retrieves recipients who unsubscribed from a GMass campaign. |
+| [List Campaign Unsubscribes](actions/list-campaign-unsubscribes.md) | read | Retrieves recipients who unsubscribed from a GMass campaign. |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Transactional Email](actions/send-transactional-email.md) | POST | Sends a transactional email through GMass. |
+| [Send Transactional Email](actions/send-transactional-email.md) | create | Sends a transactional email through GMass. |
 
 ### Google Sheet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Google Sheets](actions/list-google-sheets.md) | GET | Retrieves Google Sheets connected to GMass. |
+| [List Google Sheets](actions/list-google-sheets.md) | read | Retrieves Google Sheets connected to GMass. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email List](actions/create-email-list.md) | POST | Creates an email list in GMass. |
-| [List Email Lists](actions/list-email-lists.md) | GET | Retrieves email lists from your GMass account. |
+| [Create Email List](actions/create-email-list.md) | create | Creates an email list in GMass. |
+| [List Email Lists](actions/list-email-lists.md) | read | Retrieves email lists from your GMass account. |
 
 ### Sample Bounce
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sample Bounces](actions/list-sample-bounces.md) | GET | Retrieves sample bounces from your GMass account. |
+| [List Sample Bounces](actions/list-sample-bounces.md) | read | Retrieves sample bounces from your GMass account. |
 
 ### Sample Click
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sample Clicks](actions/list-sample-clicks.md) | GET | Retrieves sample clicks from your GMass account. |
+| [List Sample Clicks](actions/list-sample-clicks.md) | read | Retrieves sample clicks from your GMass account. |
 
 ### Sample Open
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sample Opens](actions/list-sample-opens.md) | GET | Retrieves sample opens from your GMass account. |
+| [List Sample Opens](actions/list-sample-opens.md) | read | Retrieves sample opens from your GMass account. |
 
 ### Sample Reply
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sample Replies](actions/list-sample-replies.md) | GET | Retrieves sample replies from your GMass account. |
+| [List Sample Replies](actions/list-sample-replies.md) | read | Retrieves sample replies from your GMass account. |
 
 ### Sample Unsubscribe
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sample Unsubscribes](actions/list-sample-unsubscribes.md) | GET | Retrieves sample unsubscribes from your GMass account. |
+| [List Sample Unsubscribes](actions/list-sample-unsubscribes.md) | read | Retrieves sample unsubscribes from your GMass account. |
 
 ### Unsubscribe
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Account Unsubscribe](actions/add-account-unsubscribe.md) | POST | Adds an address to your GMass unsubscribe list. |
-| [Add Campaign Unsubscribe](actions/add-campaign-unsubscribe.md) | POST | Suppresses an email address for a GMass campaign. |
-| [Remove Account Unsubscribe](actions/remove-account-unsubscribe.md) | DELETE | Deletes an address from your GMass unsubscribe list. |
+| [Add Account Unsubscribe](actions/add-account-unsubscribe.md) | create | Adds an address to your GMass unsubscribe list. |
+| [Add Campaign Unsubscribe](actions/add-campaign-unsubscribe.md) | create | Suppresses an email address for a GMass campaign. |
+| [Remove Account Unsubscribe](actions/remove-account-unsubscribe.md) | delete | Deletes an address from your GMass unsubscribe list. |
 
 ### Unsubscribed Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Unsubscribed Domain](actions/add-unsubscribed-domain.md) | POST | Unsubscribes a domain from your GMass account. |
-| [List Unsubscribed Domains](actions/list-unsubscribed-domains.md) | GET | Retrieves unsubscribed domains from your GMass account. |
-| [Remove Unsubscribed Domain](actions/remove-unsubscribed-domain.md) | DELETE | Deletes an unsubscribed domain from GMass. |
+| [Add Unsubscribed Domain](actions/add-unsubscribed-domain.md) | create | Unsubscribes a domain from your GMass account. |
+| [List Unsubscribed Domains](actions/list-unsubscribed-domains.md) | read | Retrieves unsubscribed domains from your GMass account. |
+| [Remove Unsubscribed Domain](actions/remove-unsubscribed-domain.md) | delete | Deletes an unsubscribed domain from GMass. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves your current GMass account information. |
+| [Get User](actions/get-user.md) | read | Retrieves your current GMass account information. |
 
 ### Warmup Stat
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Warmup Stats](actions/get-warmup-stats.md) | GET | Retrieves warmup stats for your GMass account. |
+| [Get Warmup Stats](actions/get-warmup-stats.md) | read | Retrieves warmup stats for your GMass account. |
 
 ### Worksheet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sheet Worksheets](actions/list-sheet-worksheets.md) | GET | Retrieves worksheets from a connected Google Sheet in GMass. |
+| [List Sheet Worksheets](actions/list-sheet-worksheets.md) | read | Retrieves worksheets from a connected Google Sheet in GMass. |
 

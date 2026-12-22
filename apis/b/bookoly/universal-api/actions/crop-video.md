@@ -3,41 +3,20 @@
 Crops a video to a selected area in Bookoly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bookoly/latest/actions/crop-video
+POST https://connect.mindcloud.co/v2/universal/apps/bookoly/actions/crop-video/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bookoly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bookoly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bookoly/latest/actions/crop-video" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bookoly/actions/crop-video/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "video": {},
-  "video.name": "Ava Chen",
-  "video.url": "https://example.com",
-  "video.mute": true,
-  "cropOption": {},
-  "cropOption.point": {},
-  "cropOption.point.x": 1,
-  "cropOption.point.y": 1,
-  "cropOption.width": 1,
-  "cropOption.height": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bookoly/latest/actions/crop-video', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "video": {},
     "video.name": "Ava Chen",
     "video.url": "https://example.com",
@@ -48,6 +27,31 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bookoly/
     "cropOption.point.y": 1,
     "cropOption.width": 1,
     "cropOption.height": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bookoly/actions/crop-video/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "video": {},
+      "video.name": "Ava Chen",
+      "video.url": "https://example.com",
+      "video.mute": true,
+      "cropOption": {},
+      "cropOption.point": {},
+      "cropOption.point.x": 1,
+      "cropOption.point.y": 1,
+      "cropOption.width": 1,
+      "cropOption.height": 1
+    }
   })
 });
 
@@ -56,7 +60,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

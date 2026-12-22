@@ -3,29 +3,40 @@
 Finds organization details in Leadboxer by domain name.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/lookup-domain
+POST https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/lookup-domain/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leadboxer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leadboxer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/lookup-domain?connectionId=$CONNECTION_ID&accountId=string&domain=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/lookup-domain/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "domain": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accountId": "string",
-  "domain": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/lookup-domain?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/lookup-domain/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountId": "string",
+      "domain": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

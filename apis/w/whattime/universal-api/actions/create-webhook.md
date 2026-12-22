@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/whattime/latest/actions/create-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/whattime/actions/create-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Whattime `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Whattime `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/whattime/latest/actions/create-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whattime/actions/create-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "kind": "string",
-  "callbackUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "kind": "string",
+    "callbackUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/whattime/latest/actions/create-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whattime/actions/create-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/whattime
   },
   body: JSON.stringify({
     connectionId,
-    "kind": "string",
-    "callbackUrl": "https://example.com"
+    arguments: {
+      "kind": "string",
+      "callbackUrl": "https://example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

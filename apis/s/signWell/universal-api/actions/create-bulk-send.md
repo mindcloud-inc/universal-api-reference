@@ -3,28 +3,30 @@
 Creates a new bulk send in SignWell.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/signWell/latest/actions/create-bulk-send
+POST https://connect.mindcloud.co/v2/universal/apps/signWell/actions/create-bulk-send/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SignWell `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SignWell `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/signWell/latest/actions/create-bulk-send" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signWell/actions/create-bulk-send/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateIds[]": [
-    "string"
-  ],
-  "bulkSendCsv": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateIds[]": [
+      "string"
+    ],
+    "bulkSendCsv": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signWell/latest/actions/create-bulk-send', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signWell/actions/create-bulk-send/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/signWell
   },
   body: JSON.stringify({
     connectionId,
-    "templateIds[]": ["string"],
-    "bulkSendCsv": "string"
+    arguments: {
+      "templateIds[]": ["string"],
+      "bulkSendCsv": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Submits event data to an Absinthe registered event.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/absinthe/latest/actions/submit-event-data
+POST https://connect.mindcloud.co/v2/universal/apps/absinthe/actions/submit-event-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Absinthe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Absinthe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/absinthe/latest/actions/submit-event-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/absinthe/actions/submit-event-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventId": "string",
-  "accountId": "string",
-  "identityType": "string",
-  "amount": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventId": "string",
+    "accountId": "string",
+    "identityType": "string",
+    "amount": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/absinthe/latest/actions/submit-event-data', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/absinthe/actions/submit-event-data/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/absinthe
   },
   body: JSON.stringify({
     connectionId,
-    "eventId": "string",
-    "accountId": "string",
-    "identityType": "string",
-    "amount": 1
+    arguments: {
+      "eventId": "string",
+      "accountId": "string",
+      "identityType": "string",
+      "amount": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

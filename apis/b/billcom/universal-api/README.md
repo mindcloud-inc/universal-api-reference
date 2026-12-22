@@ -10,100 +10,105 @@ The intelligent way to create and pay bills, send invoices, manage expenses, con
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/billcom/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billcom/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (19)
 
 ### Bill Approver
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Approvers Assigned to a Bill](actions/list-bill-approvers.md) | GET | Retrieves approvers assigned to a bill in Bill.com. |
+| [List Approvers Assigned to a Bill](actions/list-bill-approvers.md) | read | Retrieves approvers assigned to a bill in Bill.com. |
 
 ### Bill Credit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bill Credits](actions/list-bill-credits.md) | GET | Retrieves bill credits from Bill.com. |
+| [List Bill Credits](actions/list-bill-credits.md) | read | Retrieves bill credits from Bill.com. |
 
 ### Bills
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bill](actions/get-bill.md) | GET | Retrieves a bill from Bill.com. |
-| [List Bills](actions/list-bills.md) | GET | Retrieves bills from Bill.com. |
+| [Get Bill](actions/get-bill.md) | read | Retrieves a bill from Bill.com. |
+| [List Bills](actions/list-bills.md) | read | Retrieves bills from Bill.com. |
 
 ### Chart Of Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Charts of Accounts](actions/list-charts-of-accounts.md) | GET | Retrieves chart of accounts from Bill.com. |
+| [List Charts of Accounts](actions/list-charts-of-accounts.md) | read | Retrieves chart of accounts from Bill.com. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Bill.com. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Bill.com. |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from Bill.com. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from Bill.com. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Items](actions/list-items.md) | GET | Retrieves items from Bill.com. |
+| [List Items](actions/list-items.md) | read | Retrieves items from Bill.com. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve Bill](actions/approve-bill.md) | POST | Approves a bill in Bill.com. |
-| [Authenticate](actions/authenticate.md) | POST | Signs in to Bill.com and creates an API session. |
-| [Create Record](actions/create-record.md) | POST | Creates a record in Bill.com. |
-| [Update Record](actions/create-record-copy.md) | PUT | Updates a record in Bill.com. |
+| [Approve Bill](actions/approve-bill.md) | create | Approves a bill in Bill.com. |
+| [Authenticate](actions/authenticate.md) | create | Signs in to Bill.com and creates an API session. |
+| [Create Record](actions/create-record.md) | create | Creates a record in Bill.com. |
+| [Update Record](actions/create-record-copy.md) | update | Updates a record in Bill.com. |
 
 ### Purchase Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Purchase Orders](actions/list-purchase-orders.md) | GET | Retrieves purchase orders from Bill.com. |
+| [List Purchase Orders](actions/list-purchase-orders.md) | read | Retrieves purchase orders from Bill.com. |
 
 ### Sent Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sent Payments](actions/list-sent-payments.md) | GET | Retrieves sent payments from Bill.com. |
+| [List Sent Payments](actions/list-sent-payments.md) | read | Retrieves sent payments from Bill.com. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Bill.com. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Bill.com. |
 
 ### Vendor Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Vendor Credits](actions/list-vendor-credits.md) | GET | Retrieves vendor credits from Bill.com. |
+| [List Vendor Credits](actions/list-vendor-credits.md) | read | Retrieves vendor credits from Bill.com. |
 
 ### Vendors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Vendor](actions/create-vendor.md) | POST | Creates a vendor in Bill.com. |
-| [List Vendors](actions/list-vendors.md) | GET | Retrieves vendors from Bill.com. |
-| [Update Vendor](actions/update-vendor.md) | PUT | Updates a vendor in Bill.com. |
+| [Create Vendor](actions/create-vendor.md) | create | Creates a vendor in Bill.com. |
+| [List Vendors](actions/list-vendors.md) | read | Retrieves vendors from Bill.com. |
+| [Update Vendor](actions/update-vendor.md) | update | Updates a vendor in Bill.com. |
 

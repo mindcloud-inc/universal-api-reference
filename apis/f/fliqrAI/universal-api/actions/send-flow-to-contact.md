@@ -3,26 +3,28 @@
 Sends a flow to a contact in Fliqr AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fliqrAI/latest/actions/send-flow-to-contact
+POST https://connect.mindcloud.co/v2/universal/apps/fliqrAI/actions/send-flow-to-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fliqr AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fliqr AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fliqrAI/latest/actions/send-flow-to-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fliqrAI/actions/send-flow-to-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": 1,
-  "flowId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": 1,
+    "flowId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fliqrAI/latest/actions/send-flow-to-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fliqrAI/actions/send-flow-to-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fliqrAI/
   },
   body: JSON.stringify({
     connectionId,
-    "userId": 1,
-    "flowId": 1
+    arguments: {
+      "userId": 1,
+      "flowId": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

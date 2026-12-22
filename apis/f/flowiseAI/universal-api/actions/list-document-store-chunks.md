@@ -3,30 +3,42 @@
 Retrieves chunks from a FlowiseAI document loader.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/list-document-store-chunks
+POST https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/list-document-store-chunks/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FlowiseAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FlowiseAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/list-document-store-chunks?connectionId=$CONNECTION_ID&loaderId=string&pageNo=1&storeId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/list-document-store-chunks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "loaderId": "string",
+    "pageNo": 1,
+    "storeId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "loaderId": "string",
-  "pageNo": "1",
-  "storeId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/list-document-store-chunks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/list-document-store-chunks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "loaderId": "string",
+      "pageNo": 1,
+      "storeId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

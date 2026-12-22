@@ -11,126 +11,133 @@ Jitbit Helpdesk provides ticketing, user, company, knowledge base, automation ru
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Attachment](actions/get-attachment.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jitbitHelpdesk/latest/actions/get-attachment?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jitbitHelpdesk/actions/get-attachment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ## Actions (20)
 
 ### Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Attachment](actions/get-attachment.md) | GET |  |
-| [List Attachments](actions/list-attachments.md) | GET |  |
+| [Get Attachment](actions/get-attachment.md) | read |  |
+| [List Attachments](actions/list-attachments.md) | read |  |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET |  |
+| [List Categories](actions/list-categories.md) | read |  |
 
 ### Category Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields for Category](actions/list-custom-fields-for-category.md) | GET |  |
+| [List Custom Fields for Category](actions/list-custom-fields-for-category.md) | read |  |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Comments](actions/list-comments.md) | GET |  |
+| [List Comments](actions/list-comments.md) | read |  |
 
 ### Comment Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Comment Templates](actions/list-comment-templates.md) | GET |  |
+| [List Comment Templates](actions/list-comment-templates.md) | read |  |
 
 ### Linked Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Linked Tickets](actions/list-linked-tickets.md) | GET |  |
+| [List Linked Tickets](actions/list-linked-tickets.md) | read |  |
 
 ### Parent Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Parent Ticket](actions/get-parent-ticket.md) | GET |  |
+| [Get Parent Ticket](actions/get-parent-ticket.md) | read |  |
 
 ### Priority
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Priorities](actions/list-priorities.md) | GET |  |
+| [List Priorities](actions/list-priorities.md) | read |  |
 
 ### Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stats](actions/get-stats.md) | GET |  |
+| [Get Stats](actions/get-stats.md) | read |  |
 
 ### Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscribers](actions/list-subscribers.md) | GET |  |
+| [List Subscribers](actions/list-subscribers.md) | read |  |
 
 ### Subticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subtickets](actions/list-subtickets.md) | GET |  |
+| [List Subtickets](actions/list-subtickets.md) | read |  |
 
 ### Technician
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Techs for Category](actions/list-techs-for-category.md) | GET |  |
+| [List Techs for Category](actions/list-techs-for-category.md) | read |  |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ticket](actions/get-ticket.md) | GET |  |
-| [List Tickets](actions/list-tickets.md) | GET |  |
+| [Get Ticket](actions/get-ticket.md) | read |  |
+| [List Tickets](actions/list-tickets.md) | read |  |
 
 ### Ticket Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Custom Fields](actions/list-ticket-custom-fields.md) | GET |  |
+| [List Ticket Custom Fields](actions/list-ticket-custom-fields.md) | read |  |
 
 ### Ticket Integration Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ticket Integration Data](actions/get-ticket-integration-data.md) | GET |  |
+| [Get Ticket Integration Data](actions/get-ticket-integration-data.md) | read |  |
 
 ### Ticket Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Tickets](actions/search-tickets.md) | GET |  |
+| [Search Tickets](actions/search-tickets.md) | read |  |
 
 ### Time Spent Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Time Spent Log](actions/list-time-spent-log.md) | GET |  |
+| [List Time Spent Log](actions/list-time-spent-log.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
 

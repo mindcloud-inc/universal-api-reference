@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/papyrs/latest/actions/post-to-activity-stream
+POST https://connect.mindcloud.co/v2/universal/apps/papyrs/actions/post-to-activity-stream/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Papyrs `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Papyrs `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/papyrs/latest/actions/post-to-activity-stream" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/papyrs/actions/post-to-activity-stream/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "msg": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "msg": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/papyrs/latest/actions/post-to-activity-stream', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/papyrs/actions/post-to-activity-stream/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/papyrs/l
   },
   body: JSON.stringify({
     connectionId,
-    "msg": "string"
+    arguments: {
+      "msg": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

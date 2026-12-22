@@ -3,27 +3,29 @@
 Creates a schedule in Zubie.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zubie/latest/actions/create-schedule
+POST https://connect.mindcloud.co/v2/universal/apps/zubie/actions/create-schedule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zubie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zubie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zubie/latest/actions/create-schedule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zubie/actions/create-schedule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "periods[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "periods[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zubie/latest/actions/create-schedule', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zubie/actions/create-schedule/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zubie/la
   },
   body: JSON.stringify({
     connectionId,
-    "periods[]": [{}]
+    arguments: {
+      "periods[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

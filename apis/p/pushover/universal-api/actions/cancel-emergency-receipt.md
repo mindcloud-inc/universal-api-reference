@@ -3,33 +3,37 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/pushover/latest/actions/cancel-emergency-receipt
+POST https://connect.mindcloud.co/v2/universal/apps/pushover/actions/cancel-emergency-receipt/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pushover `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pushover `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pushover/latest/actions/cancel-emergency-receipt" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushover/actions/cancel-emergency-receipt/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "receipt": "p3v6Q9x2Lm4N8c1R5t7Y0z2Aa4Bb6C"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "receipt": "p3v6Q9x2Lm4N8c1R5t7Y0z2Aa4Bb6C"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pushover/latest/actions/cancel-emergency-receipt', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pushover/actions/cancel-emergency-receipt/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "receipt": "p3v6Q9x2Lm4N8c1R5t7Y0z2Aa4Bb6C"
+    arguments: {
+      "receipt": "p3v6Q9x2Lm4N8c1R5t7Y0z2Aa4Bb6C"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

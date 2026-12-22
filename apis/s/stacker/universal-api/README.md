@@ -11,57 +11,62 @@ Manage Stacker accounts, stacks, objects, fields, and records
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Accounts](actions/list-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stacker/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stacker/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves accounts from Stacker. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves accounts from Stacker. |
 
 ### Action Button
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Action Buttons](actions/list-action-buttons.md) | GET | Retrieves action buttons for a Stacker object. |
+| [List Action Buttons](actions/list-action-buttons.md) | read | Retrieves action buttons for a Stacker object. |
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fields](actions/list-fields.md) | GET | Retrieves fields for a Stacker object. |
+| [List Fields](actions/list-fields.md) | read | Retrieves fields for a Stacker object. |
 
 ### Object
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Objects](actions/list-objects.md) | GET | Retrieves objects from Stacker. |
+| [List Objects](actions/list-objects.md) | read | Retrieves objects from Stacker. |
 
 ### Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Create and Update Records](actions/bulk-create-and-update-records.md) | PUT | Creates or updates records in a Stacker object. |
-| [Create Record](actions/create-record.md) | POST | Creates a new record in a Stacker object. |
-| [Delete Record](actions/delete-record.md) | DELETE | Deletes a record from a Stacker object. |
-| [Get Record](actions/get-record.md) | GET | Retrieves a record from a Stacker object. |
-| [Search Records](actions/search-records.md) | GET | Finds records in a Stacker object. |
-| [Update Record](actions/update-record.md) | PUT | Updates an existing record in a Stacker object. |
+| [Bulk Create and Update Records](actions/bulk-create-and-update-records.md) | update | Creates or updates records in a Stacker object. |
+| [Create Record](actions/create-record.md) | create | Creates a new record in a Stacker object. |
+| [Delete Record](actions/delete-record.md) | delete | Deletes a record from a Stacker object. |
+| [Get Record](actions/get-record.md) | read | Retrieves a record from a Stacker object. |
+| [Search Records](actions/search-records.md) | read | Finds records in a Stacker object. |
+| [Update Record](actions/update-record.md) | update | Updates an existing record in a Stacker object. |
 
 ### Stack
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Stacks](actions/list-stacks.md) | GET | Retrieves stacks from Stacker. |
+| [List Stacks](actions/list-stacks.md) | read | Retrieves stacks from Stacker. |
 

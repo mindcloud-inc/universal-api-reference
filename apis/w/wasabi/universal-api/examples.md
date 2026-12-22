@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Wasabi connection described in [aut
 Retrieves the buckets available in your Wasabi account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wasabi/latest/actions/list-buckets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wasabi/actions/list-buckets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wasabi/latest/actions/list-buckets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wasabi/actions/list-buckets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [List Buckets action reference](actions/list-buckets.md), or [try i
 Creates a new bucket in Wasabi.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wasabi/latest/actions/create-bucket" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wasabi/actions/create-bucket/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "mindcloud-wasabi-agent-20260422"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "mindcloud-wasabi-agent-20260422"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wasabi/latest/actions/create-bucket', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wasabi/actions/create-bucket/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wasabi/l
   },
   body: JSON.stringify({
     connectionId,
-    "name": "mindcloud-wasabi-agent-20260422"
+    arguments: {
+      "name": "mindcloud-wasabi-agent-20260422"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SendApp connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendApp/latest/actions/list-templates?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendApp/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sendApp/latest/actions/list-templates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendApp/actions/list-templates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,19 +53,21 @@ See the full [List Templates action reference](actions/list-templates.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendApp/latest/actions/send-media-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendApp/actions/send-media-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mediaUrl": "https://example.com",
-  "number": "string",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mediaUrl": "https://example.com",
+    "number": "string",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendApp/latest/actions/send-media-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendApp/actions/send-media-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,9 +75,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendApp/
   },
   body: JSON.stringify({
     connectionId,
-    "mediaUrl": "https://example.com",
-    "number": "string",
-    "type": "string"
+    arguments: {
+      "mediaUrl": "https://example.com",
+      "number": "string",
+      "type": "string"
+    }
   })
 });
 

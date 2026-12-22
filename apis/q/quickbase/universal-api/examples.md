@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Quickbase connection described in [
 Retrieves a Quickbase app by ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quickbase/latest/actions/get-app?connectionId=$CONNECTION_ID&appId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickbase/actions/get-app/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "appId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quickbase/latest/actions/get-app?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quickbase/actions/get-app/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "appId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,19 +66,21 @@ See the full [Get App action reference](actions/get-app.md), or [try it interact
 Creates a new field in Quickbase.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quickbase/latest/actions/create-a-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickbase/actions/create-a-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tableId": "string",
-  "label": "string",
-  "fieldType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tableId": "string",
+    "label": "string",
+    "fieldType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quickbase/latest/actions/create-a-field', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quickbase/actions/create-a-field/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,9 +88,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quickbas
   },
   body: JSON.stringify({
     connectionId,
-    "tableId": "string",
-    "label": "string",
-    "fieldType": "string"
+    arguments: {
+      "tableId": "string",
+      "label": "string",
+      "fieldType": "string"
+    }
   })
 });
 

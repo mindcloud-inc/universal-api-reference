@@ -3,25 +3,27 @@
 Creates a checkout page in Checkout Page.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/create-checkout-page
+POST https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/create-checkout-page/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Checkout Page `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Checkout Page `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/create-checkout-page" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/create-checkout-page/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/create-checkout-page', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/create-checkout-page/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/checkout
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

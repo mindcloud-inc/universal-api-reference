@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/teachlrOrganizations/latest/actions/invite-user-with-role
+POST https://connect.mindcloud.co/v2/universal/apps/teachlrOrganizations/actions/invite-user-with-role/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Teachlr Organizations `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Teachlr Organizations `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/teachlrOrganizations/latest/actions/invite-user-with-role" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teachlrOrganizations/actions/invite-user-with-role/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "role": "2"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "role": "2"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/teachlrOrganizations/latest/actions/invite-user-with-role', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teachlrOrganizations/actions/invite-user-with-role/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/teachlrO
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "role": "2"
+    arguments: {
+      "email": "ava@example.com",
+      "role": "2"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

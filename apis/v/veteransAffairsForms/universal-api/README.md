@@ -10,23 +10,28 @@ Look up VA forms, search form metadata, retrieve PDF links, and check revision h
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List VA Forms](actions/list-va-forms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/veteransAffairsForms/latest/actions/list-va-forms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veteransAffairsForms/actions/list-va-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Va Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get VA Form](actions/get-va-form.md) | GET | Retrieves a VA form by form name. |
-| [List VA Forms](actions/list-va-forms.md) | GET | Finds VA forms by number, keyword, or title. |
+| [Get VA Form](actions/get-va-form.md) | read | Retrieves a VA form by form name. |
+| [List VA Forms](actions/list-va-forms.md) | read | Finds VA forms by number, keyword, or title. |
 

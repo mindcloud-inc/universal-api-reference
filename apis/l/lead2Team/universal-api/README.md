@@ -11,40 +11,45 @@ Read Lead2Team profiles, teams, locations, and widget details
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Widget ID](actions/get-widget-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lead2Team/latest/actions/get-widget-id?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lead2Team/actions/get-widget-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Locations](actions/list-locations.md) | GET |  |
+| [List Locations](actions/list-locations.md) | read |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Profiles](actions/list-profiles.md) | GET |  |
+| [List Profiles](actions/list-profiles.md) | read |  |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET |  |
+| [List Teams](actions/list-teams.md) | read |  |
 
 ### Widget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Widget ID](actions/get-widget-id.md) | GET |  |
+| [Get Widget ID](actions/get-widget-id.md) | read |  |
 

@@ -3,29 +3,40 @@
 Deletes a document from Restdb.io.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/delete-document
+POST https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/delete-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Restdb.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Restdb.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/delete-document?connectionId=$CONNECTION_ID&collection=string&documentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/delete-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collection": "string",
+    "documentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "collection": "string",
-  "documentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/delete-document?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/delete-document/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "collection": "string",
+      "documentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and BlueFox Email connection described 
 Retrieves subscribers from a BlueFox Email list.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/blueFoxEmail/latest/actions/list-subscribers?connectionId=$CONNECTION_ID&subscriberListId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blueFoxEmail/actions/list-subscribers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscriberListId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "subscriberListId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/blueFoxEmail/latest/actions/list-subscribers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blueFoxEmail/actions/list-subscribers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "subscriberListId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,27 +70,31 @@ See the full [List Subscribers action reference](actions/list-subscribers.md), o
 Activates a subscriber in a BlueFox Email list.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/blueFoxEmail/latest/actions/activate-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blueFoxEmail/actions/activate-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subscriberListId": "string",
-  "subscriberEmailAddress": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscriberListId": "string",
+    "subscriberEmailAddress": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blueFoxEmail/latest/actions/activate-subscription', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blueFoxEmail/actions/activate-subscription/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "subscriberListId": "string",
-    "subscriberEmailAddress": "ava@example.com"
+    arguments: {
+      "subscriberListId": "string",
+      "subscriberEmailAddress": "ava@example.com"
+    }
   })
 });
 

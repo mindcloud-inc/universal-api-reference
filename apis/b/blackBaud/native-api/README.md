@@ -1,6 +1,6 @@
 # BlackBaud: Native API Reference
 
-A consolidated summary of BlackBaud's API configuration and 23 documented operations, with links to official documentation.
+A consolidated summary of BlackBaud's API configuration and 25 documented operations, with links to official documentation.
 
 - **Official docs:** https://developer.blackbaud.com/skyapi/docs/getting-started
 - **API base URL:** `https://api.sky.blackbaud.com/`
@@ -45,12 +45,14 @@ Use `limit` in the query string to set the page size. Use `start_row_index` in t
 
 Set the sort field with `sort_parameter` in the query string. Set the direction separately with `sort_order`. Use `asc` for ascending order and `desc` for descending order. Only one sort field is accepted.
 
-## Endpoints (23 documented)
+## Endpoints (25 documented)
 
 | Operation | Method & path | Vendor docs |
 | --- | --- | --- |
+| [Execute Ad-hoc Query Inline](actions/execute-ad-hoc-query-inline.md) | `POST alt-anamg/adhocqueries/executions` | [docs](https://developer.blackbaud.com/skyapi/products/altru) |
 | [Get Action](actions/get-action.md) | `GET constituent/v1/actions/{action_id}` | [docs](https://developer.blackbaud.com/skyapi/renxt/constituent/entities) |
 | [Get Actions](actions/get-actions.md) | `GET constituent/v1/actions` | [docs](https://developer.blackbaud.com/skyapi/renxt/constituent/entities) |
+| [Get Ad-hoc Query Definition](actions/get-ad-hoc-query-definition.md) | `GET alt-anamg/adhocqueries/:queryId/definition` | [docs](https://developer.blackbaud.com/skyapi/products/altru) |
 | [Get Campaign](actions/get-campaign.md) | `GET fundraising/v1/campaigns/{campaign_id}` | [docs](https://developer.blackbaud.com/skyapi/renxt/fundraising/entities) |
 | [Get Campaigns](actions/get-campaigns.md) | `GET fundraising/v1/campaigns` | [docs](https://developer.blackbaud.com/skyapi/renxt/fundraising/entities) |
 | [Get Constituent](actions/get-constituent.md) | `GET constituent/v1/constituents/{constituent_id}` | [docs](https://developer.blackbaud.com/skyapi/renxt/constituent/entities) |

@@ -3,27 +3,29 @@
 Resubmits a user's entries and expenses for approval in Clockify.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clockify/latest/actions/resubmit-user-entries-and-expenses-for-approval
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/resubmit-user-entries-and-expenses-for-approval/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/resubmit-user-entries-and-expenses-for-approval" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/resubmit-user-entries-and-expenses-for-approval/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": "string",
-  "userId": "string",
-  "periodStart": "2026-01-01"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string",
+    "userId": "string",
+    "periodStart": "2026-01-01"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clockify/latest/actions/resubmit-user-entries-and-expenses-for-approval', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/resubmit-user-entries-and-expenses-for-approval/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clockify
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": "string",
-    "userId": "string",
-    "periodStart": "2026-01-01"
+    arguments: {
+      "workspaceId": "string",
+      "userId": "string",
+      "periodStart": "2026-01-01"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

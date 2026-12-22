@@ -3,33 +3,37 @@
 Updates an existing sheet in Smartsheet.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/update-sheet
+POST https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/update-sheet/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smartsheet `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smartsheet `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/update-sheet" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/update-sheet/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sheetId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sheetId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/update-sheet', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/update-sheet/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "sheetId": 1
+    arguments: {
+      "sheetId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

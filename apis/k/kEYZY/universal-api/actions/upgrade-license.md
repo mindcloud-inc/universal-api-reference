@@ -3,35 +3,39 @@
 Upgrades a KEYZY license from another license.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/kEYZY/latest/actions/upgrade-license
+POST https://connect.mindcloud.co/v2/universal/apps/kEYZY/actions/upgrade-license/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KEYZY `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KEYZY `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/kEYZY/latest/actions/upgrade-license" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kEYZY/actions/upgrade-license/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "currentSerial": "string",
-  "upgradeSerial": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "currentSerial": "string",
+    "upgradeSerial": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kEYZY/latest/actions/upgrade-license', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kEYZY/actions/upgrade-license/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "currentSerial": "string",
-    "upgradeSerial": "string"
+    arguments: {
+      "currentSerial": "string",
+      "upgradeSerial": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

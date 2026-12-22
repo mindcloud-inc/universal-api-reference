@@ -3,29 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/wodely/latest/actions/search-tasks
+POST https://connect.mindcloud.co/v2/universal/apps/wodely/actions/search-tasks/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wodely `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wodely `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wodely/latest/actions/search-tasks?connectionId=$CONNECTION_ID&startDateTime=2026-03-27T00%3A00%3A00Z&endDateTime=2026-03-27T23%3A59%3A59Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wodely/actions/search-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "startDateTime": "2026-03-27T00:00:00Z",
+    "endDateTime": "2026-03-27T23:59:59Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "startDateTime": "2026-03-27T00:00:00Z",
-  "endDateTime": "2026-03-27T23:59:59Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wodely/latest/actions/search-tasks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wodely/actions/search-tasks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "startDateTime": "2026-03-27T00:00:00Z",
+      "endDateTime": "2026-03-27T23:59:59Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

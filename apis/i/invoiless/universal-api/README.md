@@ -11,42 +11,49 @@ Create, send, and manage invoices and customers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Invoices](actions/list-invoices.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/invoiless/latest/actions/list-invoices?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invoiless/actions/list-invoices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (11)
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Invoiless. |
-| [Delete Customer](actions/delete-customer.md) | DELETE | Deletes an existing customer from Invoiless. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Invoiless. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Invoiless. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Invoiless. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Invoiless. |
+| [Delete Customer](actions/delete-customer.md) | delete | Deletes an existing customer from Invoiless. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Invoiless. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Invoiless. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Invoiless. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from Invoiless. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from Invoiless. |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST | Creates a new invoice in Invoiless. |
-| [Delete Invoice](actions/delete-invoice.md) | DELETE | Deletes an existing invoice from Invoiless. |
-| [Get Invoice](actions/get-invoice.md) | GET | Retrieves an invoice from Invoiless. |
-| [Send Invoice](actions/send-invoice.md) | PUT | Sends an invoice to a customer in Invoiless. |
-| [Update Invoice](actions/update-invoice.md) | PUT | Updates an existing invoice in Invoiless. |
+| [Create Invoice](actions/create-invoice.md) | create | Creates a new invoice in Invoiless. |
+| [Delete Invoice](actions/delete-invoice.md) | delete | Deletes an existing invoice from Invoiless. |
+| [Get Invoice](actions/get-invoice.md) | read | Retrieves an invoice from Invoiless. |
+| [Send Invoice](actions/send-invoice.md) | update | Sends an invoice to a customer in Invoiless. |
+| [Update Invoice](actions/update-invoice.md) | update | Updates an existing invoice in Invoiless. |
 

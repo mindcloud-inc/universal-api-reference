@@ -3,37 +3,41 @@
 Publishes a contract in Oneflow.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/oneflow/latest/actions/publish-contract
+POST https://connect.mindcloud.co/v2/universal/apps/oneflow/actions/publish-contract/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Oneflow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Oneflow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/oneflow/latest/actions/publish-contract" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneflow/actions/publish-contract/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "subject": "string",
-  "message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "subject": "string",
+    "message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneflow/latest/actions/publish-contract', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneflow/actions/publish-contract/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "subject": "string",
-    "message": "string"
+    arguments: {
+      "id": "string",
+      "subject": "string",
+      "message": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

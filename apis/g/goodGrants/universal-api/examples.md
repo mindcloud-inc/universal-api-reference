@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Good Grants connection described in
 Retrieves account details from Good Grants.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goodGrants/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goodGrants/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/goodGrants/latest/actions/get-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goodGrants/actions/get-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,21 +67,23 @@ See the full [Get account action reference](actions/get-account.md), or [try it 
 Creates a new application in Good Grants.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goodGrants/latest/actions/create-application" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goodGrants/actions/create-application/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "category": "string",
-  "chapter": "string",
-  "applicant": "string",
-  "season": "string",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "category": "string",
+    "chapter": "string",
+    "applicant": "string",
+    "season": "string",
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goodGrants/latest/actions/create-application', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goodGrants/actions/create-application/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -82,11 +91,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goodGran
   },
   body: JSON.stringify({
     connectionId,
-    "category": "string",
-    "chapter": "string",
-    "applicant": "string",
-    "season": "string",
-    "title": "string"
+    arguments: {
+      "category": "string",
+      "chapter": "string",
+      "applicant": "string",
+      "season": "string",
+      "title": "string"
+    }
   })
 });
 

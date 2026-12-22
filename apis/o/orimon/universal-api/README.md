@@ -11,22 +11,24 @@ Sales-focused generative AI chatbot platform for customer conversations and lead
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Send Message](actions/send-message.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/orimon/latest/actions/send-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orimon/actions/send-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "info.tenantId": "8c3a16ee-e978-4013-8209-9bea26d0c3e4",
-  "info.psid": "visitor-123_tenant-abc",
-  "message.payload.text": "What is Orimon?",
-  "message.id": "msg-001"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "info.tenantId": "8c3a16ee-e978-4013-8209-9bea26d0c3e4",
+    "info.psid": "visitor-123_tenant-abc",
+    "message.payload.text": "What is Orimon?",
+    "message.id": "msg-001"
+  }
 }'
 ```
 
@@ -34,7 +36,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/orimon/latest/actions/se
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Message](actions/send-message.md) | POST | Creates a chatbot message in Orimon. |
+| [Send Message](actions/send-message.md) | create | Creates a chatbot message in Orimon. |
 

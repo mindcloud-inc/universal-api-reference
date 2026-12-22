@@ -3,27 +3,29 @@
 Creates a Zapier-friendly line chart in Chartly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chartLy/latest/actions/create-line-chart-zapier
+POST https://connect.mindcloud.co/v2/universal/apps/chartLy/actions/create-line-chart-zapier/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChartLy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChartLy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chartLy/latest/actions/create-line-chart-zapier" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chartLy/actions/create-line-chart-zapier/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "labels": "string",
-  "values": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "labels": "string",
+    "values": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chartLy/latest/actions/create-line-chart-zapier', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chartLy/actions/create-line-chart-zapier/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chartLy/
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "labels": "string",
-    "values": "string"
+    arguments: {
+      "title": "string",
+      "labels": "string",
+      "values": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

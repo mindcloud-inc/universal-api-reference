@@ -3,29 +3,31 @@
 Creates a new pay code in your Aspire account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/aspire/latest/actions/create-item-allocation
+POST https://connect.mindcloud.co/v2/universal/apps/aspire/actions/create-item-allocation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Aspire `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Aspire `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aspire/latest/actions/create-item-allocation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aspire/actions/create-item-allocation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "AllocationDate": "string",
-  "CatalogItemID": 1,
-  "InventoryLocationID": 1,
-  "WorkTicketID": 1,
-  "Quantity": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "AllocationDate": "string",
+    "CatalogItemID": 1,
+    "InventoryLocationID": 1,
+    "WorkTicketID": 1,
+    "Quantity": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aspire/latest/actions/create-item-allocation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aspire/actions/create-item-allocation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aspire/l
   },
   body: JSON.stringify({
     connectionId,
-    "AllocationDate": "string",
-    "CatalogItemID": 1,
-    "InventoryLocationID": 1,
-    "WorkTicketID": 1,
-    "Quantity": "string"
+    arguments: {
+      "AllocationDate": "string",
+      "CatalogItemID": 1,
+      "InventoryLocationID": 1,
+      "WorkTicketID": 1,
+      "Quantity": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

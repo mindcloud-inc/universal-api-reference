@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/avionte/latest/actions/query-multiple-jobs
+POST https://connect.mindcloud.co/v2/universal/apps/avionte/actions/query-multiple-jobs/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Avionte `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Avionte `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/avionte/latest/actions/query-multiple-jobs" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/avionte/actions/query-multiple-jobs/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jobIds": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobIds": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/avionte/latest/actions/query-multiple-jobs', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/avionte/actions/query-multiple-jobs/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/avionte/
   },
   body: JSON.stringify({
     connectionId,
-    "jobIds": "string"
+    arguments: {
+      "jobIds": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

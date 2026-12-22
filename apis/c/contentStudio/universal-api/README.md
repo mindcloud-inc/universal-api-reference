@@ -11,86 +11,91 @@ Create, schedule, publish, and analyze social content
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Authenticated User](actions/get-authenticated-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/contentStudio/latest/actions/get-authenticated-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/contentStudio/actions/get-authenticated-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaigns for a workspace from ContentStudio. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaigns for a workspace from ContentStudio. |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Comment to Post](actions/add-comment-to-post.md) | POST | Adds a comment or internal note to a ContentStudio post. |
-| [List Post Comments](actions/list-post-comments.md) | GET | Retrieves comments for a post from ContentStudio. |
+| [Add Comment to Post](actions/add-comment-to-post.md) | create | Adds a comment or internal note to a ContentStudio post. |
+| [List Post Comments](actions/list-post-comments.md) | read | Retrieves comments for a post from ContentStudio. |
 
 ### Content Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Content Categories](actions/list-content-categories.md) | GET | Retrieves content categories for a workspace from ContentStudio. |
+| [List Content Categories](actions/list-content-categories.md) | read | Retrieves content categories for a workspace from ContentStudio. |
 
 ### Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Labels](actions/list-labels.md) | GET | Retrieves labels for a workspace from ContentStudio. |
+| [List Labels](actions/list-labels.md) | read | Retrieves labels for a workspace from ContentStudio. |
 
 ### Media Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Media Assets](actions/list-media-assets.md) | GET | Retrieves media assets for a workspace from ContentStudio. |
-| [Upload Media](actions/upload-media.md) | POST | Creates a media asset in a ContentStudio workspace. |
+| [List Media Assets](actions/list-media-assets.md) | read | Retrieves media assets for a workspace from ContentStudio. |
+| [Upload Media](actions/upload-media.md) | create | Creates a media asset in a ContentStudio workspace. |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Post](actions/create-post.md) | POST | Creates a new social media post in ContentStudio. |
-| [Delete Post](actions/delete-post.md) | DELETE | Deletes a social media post from ContentStudio, optionally deleting it from platforms. |
-| [List Posts](actions/list-posts.md) | GET | Retrieves social media posts for a ContentStudio workspace. |
+| [Create Post](actions/create-post.md) | create | Creates a new social media post in ContentStudio. |
+| [Delete Post](actions/delete-post.md) | delete | Deletes a social media post from ContentStudio, optionally deleting it from platforms. |
+| [List Posts](actions/list-posts.md) | read | Retrieves social media posts for a ContentStudio workspace. |
 
 ### Post Approval
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve or Reject Post](actions/approve-or-reject-post.md) | PUT | Approves or rejects a post under review in ContentStudio. |
+| [Approve or Reject Post](actions/approve-or-reject-post.md) | update | Approves or rejects a post under review in ContentStudio. |
 
 ### Social Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Social Accounts](actions/list-social-accounts.md) | GET | Retrieves social accounts for a workspace from ContentStudio. |
+| [List Social Accounts](actions/list-social-accounts.md) | read | Retrieves social accounts for a workspace from ContentStudio. |
 
 ### Team Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Members](actions/list-team-members.md) | GET | Retrieves team members for a workspace from ContentStudio. |
+| [List Team Members](actions/list-team-members.md) | read | Retrieves team members for a workspace from ContentStudio. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authenticated User](actions/get-authenticated-user.md) | GET | Retrieves the authenticated user from ContentStudio. |
+| [Get Authenticated User](actions/get-authenticated-user.md) | read | Retrieves the authenticated user from ContentStudio. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves workspaces for the authenticated user from ContentStudio. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves workspaces for the authenticated user from ContentStudio. |
 

@@ -3,26 +3,28 @@
 Creates a native token transfer from a 1Shot API wallet.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/oneShot/latest/actions/transfer-native-token
+POST https://connect.mindcloud.co/v2/universal/apps/oneShot/actions/transfer-native-token/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 1Shot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 1Shot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oneShot/latest/actions/transfer-native-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneShot/actions/transfer-native-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "walletId": "string",
-  "destinationAccountAddress": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "walletId": "string",
+    "destinationAccountAddress": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneShot/latest/actions/transfer-native-token', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneShot/actions/transfer-native-token/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oneShot/
   },
   body: JSON.stringify({
     connectionId,
-    "walletId": "string",
-    "destinationAccountAddress": "string"
+    arguments: {
+      "walletId": "string",
+      "destinationAccountAddress": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

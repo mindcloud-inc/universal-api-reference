@@ -3,29 +3,40 @@
 Retrieves sprints from Zoho Sprints.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zohoSprints/latest/actions/list-sprints
+POST https://connect.mindcloud.co/v2/universal/apps/zohoSprints/actions/list-sprints/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Sprints `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Sprints `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoSprints/latest/actions/list-sprints?connectionId=$CONNECTION_ID&teamId=string&projectId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoSprints/actions/list-sprints/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": "string",
+    "projectId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "teamId": "string",
-  "projectId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoSprints/latest/actions/list-sprints?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoSprints/actions/list-sprints/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "teamId": "string",
+      "projectId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

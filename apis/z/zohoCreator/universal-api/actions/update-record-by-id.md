@@ -3,41 +3,45 @@
 Updates a specific Zoho Creator record by ID.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zohoCreator/latest/actions/update-record-by-id
+POST https://connect.mindcloud.co/v2/universal/apps/zohoCreator/actions/update-record-by-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Creator `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Creator `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoCreator/latest/actions/update-record-by-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCreator/actions/update-record-by-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountOwnerName": "Ava Chen",
-  "appLinkName": "https://example.com",
-  "data": {},
-  "recordId": "string",
-  "reportLinkName": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountOwnerName": "Ava Chen",
+    "appLinkName": "https://example.com",
+    "data": {},
+    "recordId": "string",
+    "reportLinkName": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCreator/latest/actions/update-record-by-id', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCreator/actions/update-record-by-id/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "accountOwnerName": "Ava Chen",
-    "appLinkName": "https://example.com",
-    "data": {},
-    "recordId": "string",
-    "reportLinkName": "https://example.com"
+    arguments: {
+      "accountOwnerName": "Ava Chen",
+      "appLinkName": "https://example.com",
+      "data": {},
+      "recordId": "string",
+      "reportLinkName": "https://example.com"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

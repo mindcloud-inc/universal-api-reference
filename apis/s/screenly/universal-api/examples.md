@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Screenly connection described in [a
 Retrieves groups from Screenly.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/screenly/latest/actions/list-groups?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/screenly/actions/list-groups/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/screenly/latest/actions/list-groups?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/screenly/actions/list-groups/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,17 +64,19 @@ See the full [List Groups action reference](actions/list-groups.md), or [try it 
 Creates a new asset in Screenly.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/screenly/latest/actions/create-asset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/screenly/actions/create-asset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/screenly/latest/actions/create-asset', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/screenly/actions/create-asset/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,7 +84,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/screenly
   },
   body: JSON.stringify({
     connectionId,
-    "sourceUrl": "https://example.com"
+    arguments: {
+      "sourceUrl": "https://example.com"
+    }
   })
 });
 

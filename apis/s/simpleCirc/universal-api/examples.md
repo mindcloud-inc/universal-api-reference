@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SimpleCirc connection described in 
 Retrieves a list of subscribers from SimpleCirc.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/simpleCirc/latest/actions/list-subscribers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simpleCirc/actions/list-subscribers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/simpleCirc/latest/actions/list-subscribers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/simpleCirc/actions/list-subscribers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -105,21 +112,23 @@ See the full [List Subscribers action reference](actions/list-subscribers.md), o
 Creates or updates a subscriber address in SimpleCirc.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/simpleCirc/latest/actions/create-or-update-address" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simpleCirc/actions/create-or-update-address/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "address1": "string",
-  "city": "string",
-  "state": "string",
-  "zipcode": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "address1": "string",
+    "city": "string",
+    "state": "string",
+    "zipcode": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/simpleCirc/latest/actions/create-or-update-address', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/simpleCirc/actions/create-or-update-address/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -127,11 +136,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/simpleCi
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "string",
-    "address1": "string",
-    "city": "string",
-    "state": "string",
-    "zipcode": "string"
+    arguments: {
+      "accountId": "string",
+      "address1": "string",
+      "city": "string",
+      "state": "string",
+      "zipcode": "string"
+    }
   })
 });
 

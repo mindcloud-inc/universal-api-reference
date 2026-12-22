@@ -3,29 +3,40 @@
 Retrieves upcoming events from WaiverFile.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/list-upcoming-events
+POST https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/list-upcoming-events/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WaiverFile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WaiverFile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/list-upcoming-events?connectionId=$CONNECTION_ID&startDateUTC=2026-05-07T12%3A00%3A00.000Z&endDateUTC=2026-05-07T12%3A00%3A00.000Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/list-upcoming-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "startDateUTC": "2026-05-07T12:00:00.000Z",
+    "endDateUTC": "2026-05-07T12:00:00.000Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "startDateUTC": "2026-05-07T12:00:00.000Z",
-  "endDateUTC": "2026-05-07T12:00:00.000Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/list-upcoming-events?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/list-upcoming-events/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "startDateUTC": "2026-05-07T12:00:00.000Z",
+      "endDateUTC": "2026-05-07T12:00:00.000Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

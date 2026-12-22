@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Privy connection described in [auth
 Retrieves a list of users from Privy.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/privy/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/privy/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/privy/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/privy/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,23 +72,25 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Authenticates a wallet session in Privy.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/privy/latest/actions/authenticate-wallet" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/privy/actions/authenticate-wallet/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/privy/latest/actions/authenticate-wallet', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/privy/actions/authenticate-wallet/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

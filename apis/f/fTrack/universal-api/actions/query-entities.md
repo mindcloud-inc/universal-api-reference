@@ -3,28 +3,38 @@
 Retrieves entities from FTrack using an expression.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/query-entities
+POST https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/query-entities/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FTrack `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FTrack `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/query-entities?connectionId=$CONNECTION_ID&expression=select%20id%20from%20Project" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/query-entities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "expression": "select id from Project"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "expression": "select id from Project"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/query-entities?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/query-entities/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "expression": "select id from Project"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

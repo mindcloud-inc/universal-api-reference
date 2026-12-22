@@ -3,29 +3,40 @@
 Burns an NFT from Crossmint.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/burn-nft
+POST https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/burn-nft/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crossmint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crossmint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/burn-nft?connectionId=$CONNECTION_ID&collectionId=2b93e85e-d500-4f14-8a76-515c604e59ff&id=b398a6e7-4b6d-4097-869c-33dd1f454629" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/burn-nft/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collectionId": "2b93e85e-d500-4f14-8a76-515c604e59ff",
+    "id": "b398a6e7-4b6d-4097-869c-33dd1f454629"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "collectionId": "2b93e85e-d500-4f14-8a76-515c604e59ff",
-  "id": "b398a6e7-4b6d-4097-869c-33dd1f454629"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/burn-nft?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/burn-nft/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "collectionId": "2b93e85e-d500-4f14-8a76-515c604e59ff",
+      "id": "b398a6e7-4b6d-4097-869c-33dd1f454629"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

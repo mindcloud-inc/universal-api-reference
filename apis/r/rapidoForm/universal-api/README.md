@@ -11,43 +11,48 @@ Create forms, manage questions and themes, capture responses, and send webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Forms](actions/list-forms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rapidoForm/latest/actions/list-forms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rapidoForm/actions/list-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Form](actions/create-form.md) | POST | Creates a new form in RapidoForm. |
-| [List Forms](actions/list-forms.md) | GET | Retrieves all available forms from RapidoForm. |
+| [Create Form](actions/create-form.md) | create | Creates a new form in RapidoForm. |
+| [List Forms](actions/list-forms.md) | read | Retrieves all available forms from RapidoForm. |
 
 ### Questions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Question](actions/create-question.md) | POST | Creates a new question in RapidoForm. |
+| [Create Question](actions/create-question.md) | create | Creates a new question in RapidoForm. |
 
 ### Themes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Theme](actions/create-theme.md) | POST | Creates a new theme in RapidoForm. |
-| [List My Themes](actions/list-my-themes.md) | GET | Retrieves your saved themes from RapidoForm. |
-| [List Theme Gallery](actions/list-theme-gallery.md) | GET | Retrieves all gallery themes from RapidoForm. |
+| [Create Theme](actions/create-theme.md) | create | Creates a new theme in RapidoForm. |
+| [List My Themes](actions/list-my-themes.md) | read | Retrieves your saved themes from RapidoForm. |
+| [List Theme Gallery](actions/list-theme-gallery.md) | read | Retrieves all gallery themes from RapidoForm. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a webhook for RapidoForm form submissions. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a webhook for RapidoForm form submissions. |
 

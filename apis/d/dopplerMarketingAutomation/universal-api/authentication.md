@@ -1,6 +1,6 @@
 # Doppler Marketing Automation Universal API Authentication
 
-Every Doppler Marketing Automation API request through MindCloud uses a MindCloud API key and the `connectionId` of a Doppler Marketing Automation connection.
+Every Doppler Marketing Automation API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Doppler Marketing Automation connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every Doppler Marketing Automation API request through MindCloud uses a MindClou
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [Doppler Marketing Automation action](README.md#actions-18) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Doppler Marketing Automation has a default connection or only one valid connection.

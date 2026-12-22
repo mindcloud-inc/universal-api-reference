@@ -3,27 +3,29 @@
 Creates a new customer in Dukaan.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/create-customer
+POST https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/create-customer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dukaan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dukaan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Sample Customer",
-  "mobile": "+91-9999999998",
-  "store": "102712269"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Sample Customer",
+    "mobile": "+91-9999999998",
+    "store": "102712269"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dukaan/l
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Sample Customer",
-    "mobile": "+91-9999999998",
-    "store": "102712269"
+    arguments: {
+      "name": "Sample Customer",
+      "mobile": "+91-9999999998",
+      "store": "102712269"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

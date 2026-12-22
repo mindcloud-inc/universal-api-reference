@@ -7,19 +7,26 @@ These examples use the MindCloud API key and CommercioNetwork connection describ
 Retrieves your wallet address from CommercioNetwork.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/commercioNetwork/latest/actions/get-wallet-address?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/commercioNetwork/actions/get-wallet-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/commercioNetwork/latest/actions/get-wallet-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/commercioNetwork/actions/get-wallet-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,18 +59,20 @@ See the full [Get Wallet Address action reference](actions/get-wallet-address.md
 Creates a receipt process in CommercioNetwork.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/commercioNetwork/latest/actions/create-receipt" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/commercioNetwork/actions/create-receipt/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentTxHash": "CDE319A5...",
-  "documentUuid": "41a2b679-..."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentTxHash": "CDE319A5...",
+    "documentUuid": "41a2b679-..."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/commercioNetwork/latest/actions/create-receipt', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/commercioNetwork/actions/create-receipt/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,8 +80,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/commerci
   },
   body: JSON.stringify({
     connectionId,
-    "documentTxHash": "CDE319A5...",
-    "documentUuid": "41a2b679-..."
+    arguments: {
+      "documentTxHash": "CDE319A5...",
+      "documentUuid": "41a2b679-..."
+    }
   })
 });
 

@@ -3,38 +3,20 @@
 Uploads an attachment to a NocoDB cell.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nocoDB/latest/actions/upload-attachment-to-cell
+POST https://connect.mindcloud.co/v2/universal/apps/nocoDB/actions/upload-attachment-to-cell/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NocoDB `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NocoDB `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nocoDB/latest/actions/upload-attachment-to-cell" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nocoDB/actions/upload-attachment-to-cell/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "baseId": "string",
-  "modelId": "string",
-  "recordId": "string",
-  "fieldId": "string",
-  "contentType": "string",
-  "file": "string",
-  "filename": "Ava Chen"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nocoDB/latest/actions/upload-attachment-to-cell', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "baseId": "string",
     "modelId": "string",
     "recordId": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nocoDB/l
     "contentType": "string",
     "file": "string",
     "filename": "Ava Chen"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nocoDB/actions/upload-attachment-to-cell/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "baseId": "string",
+      "modelId": "string",
+      "recordId": "string",
+      "fieldId": "string",
+      "contentType": "string",
+      "file": "string",
+      "filename": "Ava Chen"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

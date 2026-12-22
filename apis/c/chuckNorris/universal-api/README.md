@@ -11,29 +11,34 @@ Get random and searchable Chuck Norris facts by category.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Random Fact](actions/get-random-fact.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chuckNorris/latest/actions/get-random-fact?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chuckNorris/actions/get-random-fact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Chuck Norris Fact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Fact](actions/get-random-fact.md) | GET |  |
-| [Search Facts](actions/search-facts.md) | GET |  |
+| [Get Random Fact](actions/get-random-fact.md) | read |  |
+| [Search Facts](actions/search-facts.md) | read |  |
 
 ### Fact Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fact Categories](actions/list-fact-categories.md) | GET |  |
+| [List Fact Categories](actions/list-fact-categories.md) | read |  |
 

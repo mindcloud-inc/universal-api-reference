@@ -11,41 +11,48 @@ ChangeCrab lets teams manage product changelogs, categories, and posts through a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Changelog](actions/get-changelog.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/get-changelog?connectionId=$CONNECTION_ID&id=e.g.%20product-updates" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/get-changelog/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "e.g. product-updates"
+  }
+}'
 ```
 
 ## Actions (10)
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories for a changelog from ChangeCrab. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories for a changelog from ChangeCrab. |
 
 ### Changelog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Changelog](actions/create-changelog.md) | POST | Creates a new changelog in ChangeCrab. |
-| [Delete Changelog](actions/delete-changelog.md) | DELETE | Deletes an existing changelog from ChangeCrab. |
-| [Get Changelog](actions/get-changelog.md) | GET | Retrieves a changelog from ChangeCrab. |
-| [List Changelogs](actions/list-changelogs.md) | GET | Retrieves changelogs from ChangeCrab. |
-| [Update Changelog](actions/update-changelog.md) | PUT | Updates an existing changelog in ChangeCrab. |
+| [Create Changelog](actions/create-changelog.md) | create | Creates a new changelog in ChangeCrab. |
+| [Delete Changelog](actions/delete-changelog.md) | delete | Deletes an existing changelog from ChangeCrab. |
+| [Get Changelog](actions/get-changelog.md) | read | Retrieves a changelog from ChangeCrab. |
+| [List Changelogs](actions/list-changelogs.md) | read | Retrieves changelogs from ChangeCrab. |
+| [Update Changelog](actions/update-changelog.md) | update | Updates an existing changelog in ChangeCrab. |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Post](actions/create-post.md) | POST | Creates a new post in ChangeCrab. |
-| [Delete Post](actions/delete-post.md) | DELETE | Deletes an existing post from ChangeCrab. |
-| [List Posts](actions/list-posts.md) | GET | Retrieves posts for a changelog from ChangeCrab. |
-| [Update Post](actions/update-post.md) | PUT | Updates an existing post in ChangeCrab. |
+| [Create Post](actions/create-post.md) | create | Creates a new post in ChangeCrab. |
+| [Delete Post](actions/delete-post.md) | delete | Deletes an existing post from ChangeCrab. |
+| [List Posts](actions/list-posts.md) | read | Retrieves posts for a changelog from ChangeCrab. |
+| [Update Post](actions/update-post.md) | update | Updates an existing post in ChangeCrab. |
 

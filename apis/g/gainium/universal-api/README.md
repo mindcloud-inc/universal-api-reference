@@ -10,114 +10,119 @@ Create, run, and analyze crypto trading bots
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Exchanges](actions/list-exchanges.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gainium/latest/actions/list-exchanges?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gainium/actions/list-exchanges/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Balances](actions/list-balances.md) | GET |  |
+| [List Balances](actions/list-balances.md) | read |  |
 
 ### Bot Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bot Schema Definition](actions/get-bot-schema-definition.md) | GET |  |
-| [List Bot Schema Definitions](actions/list-bot-schema-definitions.md) | GET |  |
+| [Get Bot Schema Definition](actions/get-bot-schema-definition.md) | read |  |
+| [List Bot Schema Definitions](actions/list-bot-schema-definitions.md) | read |  |
 
 ### Bot Section
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bot Sections](actions/list-bot-sections.md) | GET |  |
+| [List Bot Sections](actions/list-bot-sections.md) | read |  |
 
 ### Combo Backtest Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Combo Backtest Requests](actions/list-combo-backtest-requests.md) | GET |  |
+| [List Combo Backtest Requests](actions/list-combo-backtest-requests.md) | read |  |
 
 ### Combo Bot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Combo Bots](actions/list-combo-bots.md) | GET |  |
+| [List Combo Bots](actions/list-combo-bots.md) | read |  |
 
 ### Combo Deal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Combo Deals](actions/list-combo-deals.md) | GET |  |
+| [List Combo Deals](actions/list-combo-deals.md) | read |  |
 
 ### Dca Backtest Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List DCA Backtest Requests](actions/list-dca-backtest-requests.md) | GET |  |
+| [List DCA Backtest Requests](actions/list-dca-backtest-requests.md) | read |  |
 
 ### Dca Bot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List DCA Bots](actions/list-dca-bots.md) | GET |  |
+| [List DCA Bots](actions/list-dca-bots.md) | read |  |
 
 ### Dca Deal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List DCA Deals](actions/list-dca-deals.md) | GET |  |
+| [List DCA Deals](actions/list-dca-deals.md) | read |  |
 
 ### Exchange
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Exchanges](actions/list-exchanges.md) | GET |  |
+| [List Exchanges](actions/list-exchanges.md) | read |  |
 
 ### Global Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Global Variables](actions/list-global-variables.md) | GET |  |
+| [List Global Variables](actions/list-global-variables.md) | read |  |
 
 ### Grid Backtest Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Grid Backtest Requests](actions/list-grid-backtest-requests.md) | GET |  |
+| [List Grid Backtest Requests](actions/list-grid-backtest-requests.md) | read |  |
 
 ### Grid Bot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Grid Bots](actions/list-grid-bots.md) | GET |  |
+| [List Grid Bots](actions/list-grid-bots.md) | read |  |
 
 ### Indicator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Indicator Definition](actions/get-indicator-definition.md) | GET |  |
-| [List Indicator Types](actions/list-indicator-types.md) | GET |  |
+| [Get Indicator Definition](actions/get-indicator-definition.md) | read |  |
+| [List Indicator Types](actions/list-indicator-types.md) | read |  |
 
 ### Supported Exchange
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Exchanges](actions/list-supported-exchanges.md) | GET |  |
+| [List Supported Exchanges](actions/list-supported-exchanges.md) | read |  |
 
 ### Terminal Deal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Terminal Deals](actions/list-terminal-deals.md) | GET |  |
+| [List Terminal Deals](actions/list-terminal-deals.md) | read |  |
 

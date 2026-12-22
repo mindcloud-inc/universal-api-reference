@@ -3,29 +3,42 @@
 Retrieves a cost estimate for personalized SMS messages.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/sMSto/latest/actions/estimate-personalized-message
+POST https://connect.mindcloud.co/v2/universal/apps/sMSto/actions/estimate-personalized-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SMS.to `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SMS.to `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSto/latest/actions/estimate-personalized-message?connectionId=$CONNECTION_ID&messages%5B%5D=%5Bobject%20Object%5D&messages%5B%5D.message=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSto/actions/estimate-personalized-message/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messages[]": [
+      {}
+    ],
+    "messages[].message": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "messages[]": "[object Object]",
-  "messages[].message": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sMSto/latest/actions/estimate-personalized-message?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSto/actions/estimate-personalized-message/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "messages[]": [{}],
+      "messages[].message": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

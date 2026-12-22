@@ -11,32 +11,37 @@ Email Hippo MORE email verification and quota APIs for validating email addresse
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Quota Usage](actions/get-quota-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emailHippo/latest/actions/get-quota-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailHippo/actions/get-quota-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Email Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email (MORE V2)](actions/verify-email-morev2.md) | GET | Verifies an email address with Email Hippo MORE V2. |
-| [Verify Email (MORE V3 BSON)](actions/verify-email-morev3-bson.md) | GET | Verifies an email address with Email Hippo MORE V3 BSON. |
-| [Verify Email (MORE V3 JSON)](actions/verify-email-morev3-json.md) | GET | Verifies an email address with Email Hippo MORE V3 JSON. |
-| [Verify Email (MORE V3 Protobuf)](actions/verify-email-morev3-protobuf.md) | GET | Verifies an email address with Email Hippo MORE V3 Protobuf. |
-| [Verify Email (MORE V3 XML)](actions/verify-email-morev3-xml.md) | GET | Verifies an email address with Email Hippo MORE V3 XML. |
+| [Verify Email (MORE V2)](actions/verify-email-morev2.md) | read | Verifies an email address with Email Hippo MORE V2. |
+| [Verify Email (MORE V3 BSON)](actions/verify-email-morev3-bson.md) | read | Verifies an email address with Email Hippo MORE V3 BSON. |
+| [Verify Email (MORE V3 JSON)](actions/verify-email-morev3-json.md) | read | Verifies an email address with Email Hippo MORE V3 JSON. |
+| [Verify Email (MORE V3 Protobuf)](actions/verify-email-morev3-protobuf.md) | read | Verifies an email address with Email Hippo MORE V3 Protobuf. |
+| [Verify Email (MORE V3 XML)](actions/verify-email-morev3-xml.md) | read | Verifies an email address with Email Hippo MORE V3 XML. |
 
 ### Quota Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Quota Usage](actions/get-quota-usage.md) | GET | Retrieves quota usage details from Email Hippo. |
+| [Get Quota Usage](actions/get-quota-usage.md) | read | Retrieves quota usage details from Email Hippo. |
 

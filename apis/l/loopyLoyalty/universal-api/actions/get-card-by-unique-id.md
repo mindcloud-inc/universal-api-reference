@@ -3,30 +3,42 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/loopyLoyalty/latest/actions/get-card-by-unique-id
+POST https://connect.mindcloud.co/v2/universal/apps/loopyLoyalty/actions/get-card-by-unique-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Loopy Loyalty `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Loopy Loyalty `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/loopyLoyalty/latest/actions/get-card-by-unique-id?connectionId=$CONNECTION_ID&campaignId=5fcDywPejwj9QszwngBTKg&uniqueIdType=email&uniqueIdValue=taylor.stage3.1774385507840%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loopyLoyalty/actions/get-card-by-unique-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "5fcDywPejwj9QszwngBTKg",
+    "uniqueIdType": "email",
+    "uniqueIdValue": "taylor.stage3.1774385507840@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "campaignId": "5fcDywPejwj9QszwngBTKg",
-  "uniqueIdType": "email",
-  "uniqueIdValue": "taylor.stage3.1774385507840@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/loopyLoyalty/latest/actions/get-card-by-unique-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loopyLoyalty/actions/get-card-by-unique-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "campaignId": "5fcDywPejwj9QszwngBTKg",
+      "uniqueIdType": "email",
+      "uniqueIdValue": "taylor.stage3.1774385507840@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

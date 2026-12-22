@@ -3,28 +3,38 @@
 Retrieves warehouses from SalesRender.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/salesRender/latest/actions/list-warehouses
+POST https://connect.mindcloud.co/v2/universal/apps/salesRender/actions/list-warehouses/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SalesRender `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SalesRender `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesRender/latest/actions/list-warehouses?connectionId=$CONNECTION_ID&query=query%20%7B%0A%20%20warehousesFetcher%20%7B%0A%20%20%20%20warehouses%20%7B%0A%20%20%20%20%20%20id%0A%20%20%20%20%20%20name%0A%20%20%20%20%20%20archived%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesRender/actions/list-warehouses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query {\n  warehousesFetcher {\n    warehouses {\n      id\n      name\n      archived\n    }\n  }\n}"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query {\n  warehousesFetcher {\n    warehouses {\n      id\n      name\n      archived\n    }\n  }\n}"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/salesRender/latest/actions/list-warehouses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesRender/actions/list-warehouses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query {\n  warehousesFetcher {\n    warehouses {\n      id\n      name\n      archived\n    }\n  }\n}"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

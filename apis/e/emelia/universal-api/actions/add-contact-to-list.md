@@ -3,31 +3,33 @@
 Adds a contact to a list in Emelia.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/emelia/latest/actions/add-contact-to-list
+POST https://connect.mindcloud.co/v2/universal/apps/emelia/actions/add-contact-to-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Emelia `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Emelia `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/emelia/latest/actions/add-contact-to-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emelia/actions/add-contact-to-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contact": {
-    "email": "apps+emelia-list-stage4@mindcloud.co",
-    "lastName": "Cloud",
-    "firstName": "Mind",
-    "phoneNumber": "+15555550123"
-  },
-  "id": "69c6b32a8745944e0e345746"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contact": {
+      "email": "apps+emelia-list-stage4@mindcloud.co",
+      "lastName": "Cloud",
+      "firstName": "Mind",
+      "phoneNumber": "+15555550123"
+    },
+    "id": "69c6b32a8745944e0e345746"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/emelia/latest/actions/add-contact-to-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emelia/actions/add-contact-to-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,8 +37,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/emelia/l
   },
   body: JSON.stringify({
     connectionId,
-    "contact": {"email":"apps+emelia-list-stage4@mindcloud.co","lastName":"Cloud","firstName":"Mind","phoneNumber":"+15555550123"},
-    "id": "69c6b32a8745944e0e345746"
+    arguments: {
+      "contact": {"email":"apps+emelia-list-stage4@mindcloud.co","lastName":"Cloud","firstName":"Mind","phoneNumber":"+15555550123"},
+      "id": "69c6b32a8745944e0e345746"
+    }
   })
 });
 
@@ -45,7 +49,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/stormGlass/latest/actions/get-astronomy": {
-      "get": {
+    "/v2/universal/apps/stormGlass/actions/get-astronomy/run": {
+      "post": {
         "operationId": "stormGlass.get-astronomy",
         "summary": "Get Astronomy",
         "description": "Retrieves astronomy data from Storm Glass.",
@@ -33,70 +33,60 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lat",
-            "in": "query",
-            "required": true,
-            "description": "Latitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Latitude of the desired coordinate in decimal degrees.",
-              "default": 37.7749
-            }
-          },
-          {
-            "name": "lng",
-            "in": "query",
-            "required": true,
-            "description": "Longitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Longitude of the desired coordinate in decimal degrees.",
-              "default": -122.4194
-            }
-          },
-          {
-            "name": "start",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "end",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC end date or timestamp. Storm Glass returns astronomy data for up to 10 days.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC end date or timestamp. Storm Glass returns astronomy data for up to 10 days.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "lat",
+                      "lng"
+                    ],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "description": "Latitude of the desired coordinate in decimal degrees.",
+                        "default": 37.7749
+                      },
+                      "lng": {
+                        "type": "number",
+                        "description": "Longitude of the desired coordinate in decimal degrees.",
+                        "default": -122.4194
+                      },
+                      "start": {
+                        "type": "string",
+                        "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "end": {
+                        "type": "string",
+                        "description": "Optional UTC end date or timestamp. Storm Glass returns astronomy data for up to 10 days.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -106,8 +96,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -147,122 +136,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stormGlass/latest/actions/get-bio-data": {
-      "get": {
+    "/v2/universal/apps/stormGlass/actions/get-bio-data/run": {
+      "post": {
         "operationId": "stormGlass.get-bio-data",
         "summary": "Get Bio Data",
         "description": "Retrieves bio data from Storm Glass.",
@@ -274,93 +175,72 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lat",
-            "in": "query",
-            "required": true,
-            "description": "Latitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Latitude of the desired coordinate in decimal degrees.",
-              "default": 37.7749
-            }
-          },
-          {
-            "name": "lng",
-            "in": "query",
-            "required": true,
-            "description": "Longitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Longitude of the desired coordinate in decimal degrees.",
-              "default": -122.4194
-            }
-          },
-          {
-            "name": "params",
-            "in": "query",
-            "required": true,
-            "description": "Comma-separated bio parameters to retrieve, such as soilMoisture,soilTemperature,salinity.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated bio parameters to retrieve, such as soilMoisture,soilTemperature,salinity.",
-              "default": "soilMoisture,soilTemperature,salinity"
-            }
-          },
-          {
-            "name": "source",
-            "in": "query",
-            "required": false,
-            "description": "Optional single source or comma-separated sources.",
-            "schema": {
-              "type": "string",
-              "description": "Optional single source or comma-separated sources.",
-              "default": "sg",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "start",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "end",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "lat",
+                      "lng",
+                      "params"
+                    ],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "description": "Latitude of the desired coordinate in decimal degrees.",
+                        "default": 37.7749
+                      },
+                      "lng": {
+                        "type": "number",
+                        "description": "Longitude of the desired coordinate in decimal degrees.",
+                        "default": -122.4194
+                      },
+                      "params": {
+                        "type": "string",
+                        "description": "Comma-separated bio parameters to retrieve, such as soilMoisture,soilTemperature,salinity.",
+                        "default": "soilMoisture,soilTemperature,salinity"
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "Optional single source or comma-separated sources.",
+                        "default": "sg",
+                        "x-mindcloud-advanced": true
+                      },
+                      "start": {
+                        "type": "string",
+                        "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "end": {
+                        "type": "string",
+                        "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -370,8 +250,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -411,122 +290,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stormGlass/latest/actions/get-elevation": {
-      "get": {
+    "/v2/universal/apps/stormGlass/actions/get-elevation/run": {
+      "post": {
         "operationId": "stormGlass.get-elevation",
         "summary": "Get Elevation",
         "description": "Retrieves elevation data from Storm Glass.",
@@ -538,48 +329,50 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lat",
-            "in": "query",
-            "required": true,
-            "description": "Latitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Latitude of the desired coordinate in decimal degrees.",
-              "default": 37.7749
-            }
-          },
-          {
-            "name": "lng",
-            "in": "query",
-            "required": true,
-            "description": "Longitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Longitude of the desired coordinate in decimal degrees.",
-              "default": -122.4194
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "lat",
+                      "lng"
+                    ],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "description": "Latitude of the desired coordinate in decimal degrees.",
+                        "default": 37.7749
+                      },
+                      "lng": {
+                        "type": "number",
+                        "description": "Longitude of the desired coordinate in decimal degrees.",
+                        "default": -122.4194
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -589,8 +382,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -627,122 +419,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stormGlass/latest/actions/get-historical-weather": {
-      "get": {
+    "/v2/universal/apps/stormGlass/actions/get-historical-weather/run": {
+      "post": {
         "operationId": "stormGlass.get-historical-weather",
         "summary": "Get Historical Weather",
         "description": "Retrieves historical weather data from Storm Glass.",
@@ -754,93 +458,74 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lat",
-            "in": "query",
-            "required": true,
-            "description": "Latitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Latitude of the desired coordinate in decimal degrees.",
-              "default": 37.7749
-            }
-          },
-          {
-            "name": "lng",
-            "in": "query",
-            "required": true,
-            "description": "Longitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Longitude of the desired coordinate in decimal degrees.",
-              "default": -122.4194
-            }
-          },
-          {
-            "name": "params",
-            "in": "query",
-            "required": true,
-            "description": "Comma-separated historical weather parameters to retrieve, such as airTemperature,windSpeed,waveHeight.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated historical weather parameters to retrieve, such as airTemperature,windSpeed,waveHeight.",
-              "default": "airTemperature,windSpeed,waveHeight"
-            }
-          },
-          {
-            "name": "start",
-            "in": "query",
-            "required": true,
-            "description": "UTC first hour as UNIX time or ISO time. Historical requests require a start and end window.",
-            "schema": {
-              "type": "string",
-              "description": "UTC first hour as UNIX time or ISO time. Historical requests require a start and end window.",
-              "default": "2026-04-15T00:00:00Z"
-            }
-          },
-          {
-            "name": "end",
-            "in": "query",
-            "required": true,
-            "description": "UTC final hour as UNIX time or ISO time. Each historical response covers up to 10 days.",
-            "schema": {
-              "type": "string",
-              "description": "UTC final hour as UNIX time or ISO time. Each historical response covers up to 10 days.",
-              "default": "2026-04-15T03:00:00Z"
-            }
-          },
-          {
-            "name": "source",
-            "in": "query",
-            "required": false,
-            "description": "Optional source such as sg, ecmwf, ecmwf:era5, cmems, or cmems:gopaf.",
-            "schema": {
-              "type": "string",
-              "description": "Optional source such as sg, ecmwf, ecmwf:era5, cmems, or cmems:gopaf.",
-              "default": "sg",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "lat",
+                      "lng",
+                      "params",
+                      "start",
+                      "end"
+                    ],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "description": "Latitude of the desired coordinate in decimal degrees.",
+                        "default": 37.7749
+                      },
+                      "lng": {
+                        "type": "number",
+                        "description": "Longitude of the desired coordinate in decimal degrees.",
+                        "default": -122.4194
+                      },
+                      "params": {
+                        "type": "string",
+                        "description": "Comma-separated historical weather parameters to retrieve, such as airTemperature,windSpeed,waveHeight.",
+                        "default": "airTemperature,windSpeed,waveHeight"
+                      },
+                      "start": {
+                        "type": "string",
+                        "description": "UTC first hour as UNIX time or ISO time. Historical requests require a start and end window.",
+                        "default": "2026-04-15T00:00:00Z"
+                      },
+                      "end": {
+                        "type": "string",
+                        "description": "UTC final hour as UNIX time or ISO time. Each historical response covers up to 10 days.",
+                        "default": "2026-04-15T03:00:00Z"
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "Optional source such as sg, ecmwf, ecmwf:era5, cmems, or cmems:gopaf.",
+                        "default": "sg",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -850,8 +535,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -891,122 +575,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stormGlass/latest/actions/get-marine-forecast": {
-      "get": {
+    "/v2/universal/apps/stormGlass/actions/get-marine-forecast/run": {
+      "post": {
         "operationId": "stormGlass.get-marine-forecast",
         "summary": "Get Marine Forecast",
         "description": "Retrieves marine weather forecasts from Storm Glass.",
@@ -1018,93 +614,72 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lat",
-            "in": "query",
-            "required": true,
-            "description": "Latitude of the desired marine coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Latitude of the desired marine coordinate in decimal degrees.",
-              "default": 37.7749
-            }
-          },
-          {
-            "name": "lng",
-            "in": "query",
-            "required": true,
-            "description": "Longitude of the desired marine coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Longitude of the desired marine coordinate in decimal degrees.",
-              "default": -122.4194
-            }
-          },
-          {
-            "name": "params",
-            "in": "query",
-            "required": true,
-            "description": "Comma-separated marine parameters to retrieve, such as waveHeight,swellHeight,windSpeed.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated marine parameters to retrieve, such as waveHeight,swellHeight,windSpeed.",
-              "default": "waveHeight,waveDirection,wavePeriod,swellHeight,swellDirection,swellPeriod,windWaveHeight,windWaveDirection,windWavePeriod,currentSpeed,currentDirection,waterTemperature,windSpeed"
-            }
-          },
-          {
-            "name": "source",
-            "in": "query",
-            "required": false,
-            "description": "Optional single source or comma-separated sources. Use sg for Storm Glass AI.",
-            "schema": {
-              "type": "string",
-              "description": "Optional single source or comma-separated sources. Use sg for Storm Glass AI.",
-              "default": "sg",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "start",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "end",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "lat",
+                      "lng",
+                      "params"
+                    ],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "description": "Latitude of the desired marine coordinate in decimal degrees.",
+                        "default": 37.7749
+                      },
+                      "lng": {
+                        "type": "number",
+                        "description": "Longitude of the desired marine coordinate in decimal degrees.",
+                        "default": -122.4194
+                      },
+                      "params": {
+                        "type": "string",
+                        "description": "Comma-separated marine parameters to retrieve, such as waveHeight,swellHeight,windSpeed.",
+                        "default": "waveHeight,waveDirection,wavePeriod,swellHeight,swellDirection,swellPeriod,windWaveHeight,windWaveDirection,windWavePeriod,currentSpeed,currentDirection,waterTemperature,windSpeed"
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "Optional single source or comma-separated sources. Use sg for Storm Glass AI.",
+                        "default": "sg",
+                        "x-mindcloud-advanced": true
+                      },
+                      "start": {
+                        "type": "string",
+                        "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "end": {
+                        "type": "string",
+                        "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1114,8 +689,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1155,122 +729,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stormGlass/latest/actions/get-solar-data": {
-      "get": {
+    "/v2/universal/apps/stormGlass/actions/get-solar-data/run": {
+      "post": {
         "operationId": "stormGlass.get-solar-data",
         "summary": "Get Solar Data",
         "description": "Retrieves solar data from Storm Glass.",
@@ -1282,93 +768,72 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lat",
-            "in": "query",
-            "required": true,
-            "description": "Latitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Latitude of the desired coordinate in decimal degrees.",
-              "default": 37.7749
-            }
-          },
-          {
-            "name": "lng",
-            "in": "query",
-            "required": true,
-            "description": "Longitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Longitude of the desired coordinate in decimal degrees.",
-              "default": -122.4194
-            }
-          },
-          {
-            "name": "params",
-            "in": "query",
-            "required": true,
-            "description": "Comma-separated solar parameters to retrieve, such as uvIndex,solarDownwardRadiationFlux.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated solar parameters to retrieve, such as uvIndex,solarDownwardRadiationFlux.",
-              "default": "uvIndex,solarDownwardRadiationFlux"
-            }
-          },
-          {
-            "name": "source",
-            "in": "query",
-            "required": false,
-            "description": "Optional single source or comma-separated sources.",
-            "schema": {
-              "type": "string",
-              "description": "Optional single source or comma-separated sources.",
-              "default": "sg",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "start",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "end",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "lat",
+                      "lng",
+                      "params"
+                    ],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "description": "Latitude of the desired coordinate in decimal degrees.",
+                        "default": 37.7749
+                      },
+                      "lng": {
+                        "type": "number",
+                        "description": "Longitude of the desired coordinate in decimal degrees.",
+                        "default": -122.4194
+                      },
+                      "params": {
+                        "type": "string",
+                        "description": "Comma-separated solar parameters to retrieve, such as uvIndex,solarDownwardRadiationFlux.",
+                        "default": "uvIndex,solarDownwardRadiationFlux"
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "Optional single source or comma-separated sources.",
+                        "default": "sg",
+                        "x-mindcloud-advanced": true
+                      },
+                      "start": {
+                        "type": "string",
+                        "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "end": {
+                        "type": "string",
+                        "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1378,8 +843,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1419,122 +883,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stormGlass/latest/actions/get-tide-extremes": {
-      "get": {
+    "/v2/universal/apps/stormGlass/actions/get-tide-extremes/run": {
+      "post": {
         "operationId": "stormGlass.get-tide-extremes",
         "summary": "Get Tide Extremes",
         "description": "Retrieves tide extremes from Storm Glass.",
@@ -1546,82 +922,66 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lat",
-            "in": "query",
-            "required": true,
-            "description": "Latitude of the desired tide coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Latitude of the desired tide coordinate in decimal degrees.",
-              "default": 37.7749
-            }
-          },
-          {
-            "name": "lng",
-            "in": "query",
-            "required": true,
-            "description": "Longitude of the desired tide coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Longitude of the desired tide coordinate in decimal degrees.",
-              "default": -122.4194
-            }
-          },
-          {
-            "name": "start",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "end",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "datum",
-            "in": "query",
-            "required": false,
-            "description": "Optional tide datum. Use MSL or MLLW.",
-            "schema": {
-              "type": "string",
-              "description": "Optional tide datum. Use MSL or MLLW.",
-              "default": "MSL",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "lat",
+                      "lng"
+                    ],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "description": "Latitude of the desired tide coordinate in decimal degrees.",
+                        "default": 37.7749
+                      },
+                      "lng": {
+                        "type": "number",
+                        "description": "Longitude of the desired tide coordinate in decimal degrees.",
+                        "default": -122.4194
+                      },
+                      "start": {
+                        "type": "string",
+                        "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "end": {
+                        "type": "string",
+                        "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "datum": {
+                        "type": "string",
+                        "description": "Optional tide datum. Use MSL or MLLW.",
+                        "default": "MSL",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1631,8 +991,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1672,122 +1031,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stormGlass/latest/actions/get-tide-sea-level": {
-      "get": {
+    "/v2/universal/apps/stormGlass/actions/get-tide-sea-level/run": {
+      "post": {
         "operationId": "stormGlass.get-tide-sea-level",
         "summary": "Get Tide Sea Level",
         "description": "Retrieves tide sea-level data from Storm Glass.",
@@ -1799,82 +1070,66 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lat",
-            "in": "query",
-            "required": true,
-            "description": "Latitude of the desired tide coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Latitude of the desired tide coordinate in decimal degrees.",
-              "default": 37.7749
-            }
-          },
-          {
-            "name": "lng",
-            "in": "query",
-            "required": true,
-            "description": "Longitude of the desired tide coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Longitude of the desired tide coordinate in decimal degrees.",
-              "default": -122.4194
-            }
-          },
-          {
-            "name": "start",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "end",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "datum",
-            "in": "query",
-            "required": false,
-            "description": "Optional tide datum. Use MSL or MLLW.",
-            "schema": {
-              "type": "string",
-              "description": "Optional tide datum. Use MSL or MLLW.",
-              "default": "MSL",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "lat",
+                      "lng"
+                    ],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "description": "Latitude of the desired tide coordinate in decimal degrees.",
+                        "default": 37.7749
+                      },
+                      "lng": {
+                        "type": "number",
+                        "description": "Longitude of the desired tide coordinate in decimal degrees.",
+                        "default": -122.4194
+                      },
+                      "start": {
+                        "type": "string",
+                        "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "end": {
+                        "type": "string",
+                        "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "datum": {
+                        "type": "string",
+                        "description": "Optional tide datum. Use MSL or MLLW.",
+                        "default": "MSL",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1884,8 +1139,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1925,122 +1179,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stormGlass/latest/actions/get-weather-forecast": {
-      "get": {
+    "/v2/universal/apps/stormGlass/actions/get-weather-forecast/run": {
+      "post": {
         "operationId": "stormGlass.get-weather-forecast",
         "summary": "Get Weather Forecast",
         "description": "Retrieves weather forecasts from Storm Glass.",
@@ -2052,93 +1218,72 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lat",
-            "in": "query",
-            "required": true,
-            "description": "Latitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Latitude of the desired coordinate in decimal degrees.",
-              "default": 37.7749
-            }
-          },
-          {
-            "name": "lng",
-            "in": "query",
-            "required": true,
-            "description": "Longitude of the desired coordinate in decimal degrees.",
-            "schema": {
-              "type": "number",
-              "description": "Longitude of the desired coordinate in decimal degrees.",
-              "default": -122.4194
-            }
-          },
-          {
-            "name": "params",
-            "in": "query",
-            "required": true,
-            "description": "Comma-separated weather parameters to retrieve, such as airTemperature,windSpeed,waveHeight.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated weather parameters to retrieve, such as airTemperature,windSpeed,waveHeight.",
-              "default": "airTemperature,windSpeed,waveHeight"
-            }
-          },
-          {
-            "name": "source",
-            "in": "query",
-            "required": false,
-            "description": "Optional single source or comma-separated sources. Use sg for Storm Glass AI.",
-            "schema": {
-              "type": "string",
-              "description": "Optional single source or comma-separated sources. Use sg for Storm Glass AI.",
-              "default": "sg",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "start",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "end",
-            "in": "query",
-            "required": false,
-            "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-            "schema": {
-              "type": "string",
-              "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "lat",
+                      "lng",
+                      "params"
+                    ],
+                    "properties": {
+                      "lat": {
+                        "type": "number",
+                        "description": "Latitude of the desired coordinate in decimal degrees.",
+                        "default": 37.7749
+                      },
+                      "lng": {
+                        "type": "number",
+                        "description": "Longitude of the desired coordinate in decimal degrees.",
+                        "default": -122.4194
+                      },
+                      "params": {
+                        "type": "string",
+                        "description": "Comma-separated weather parameters to retrieve, such as airTemperature,windSpeed,waveHeight.",
+                        "default": "airTemperature,windSpeed,waveHeight"
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "Optional single source or comma-separated sources. Use sg for Storm Glass AI.",
+                        "default": "sg",
+                        "x-mindcloud-advanced": true
+                      },
+                      "start": {
+                        "type": "string",
+                        "description": "Optional UTC start timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "end": {
+                        "type": "string",
+                        "description": "Optional UTC end timestamp as UNIX time or URL-encoded ISO time.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2148,8 +1293,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2189,122 +1333,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Referral Rock connection described 
 Retrieves referral programs from Referral Rock.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/referralRock/latest/actions/list-programs?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/referralRock/actions/list-programs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/referralRock/latest/actions/list-programs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/referralRock/actions/list-programs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,18 +65,20 @@ See the full [List Programs action reference](actions/list-programs.md), or [try
 Creates a webhook subscription in Referral Rock.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/referralRock/latest/actions/create-hook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/referralRock/actions/create-hook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetUrl": "https://example.com",
-  "event": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetUrl": "https://example.com",
+    "event": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/referralRock/latest/actions/create-hook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/referralRock/actions/create-hook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/referral
   },
   body: JSON.stringify({
     connectionId,
-    "targetUrl": "https://example.com",
-    "event": "string"
+    arguments: {
+      "targetUrl": "https://example.com",
+      "event": "string"
+    }
   })
 });
 

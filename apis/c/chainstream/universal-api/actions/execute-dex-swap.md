@@ -3,30 +3,32 @@
 Creates a DEX swap transaction in Chainstream.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chainstream/latest/actions/execute-dex-swap
+POST https://connect.mindcloud.co/v2/universal/apps/chainstream/actions/execute-dex-swap/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chainstream `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chainstream `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chainstream/latest/actions/execute-dex-swap" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chainstream/actions/execute-dex-swap/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chain": "string",
-  "dex": "string",
-  "userAddress": "string",
-  "amount": "string",
-  "swapMode": "string",
-  "slippage": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chain": "string",
+    "dex": "string",
+    "userAddress": "string",
+    "amount": "string",
+    "swapMode": "string",
+    "slippage": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chainstream/latest/actions/execute-dex-swap', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chainstream/actions/execute-dex-swap/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chainstr
   },
   body: JSON.stringify({
     connectionId,
-    "chain": "string",
-    "dex": "string",
-    "userAddress": "string",
-    "amount": "string",
-    "swapMode": "string",
-    "slippage": 1
+    arguments: {
+      "chain": "string",
+      "dex": "string",
+      "userAddress": "string",
+      "amount": "string",
+      "swapMode": "string",
+      "slippage": 1
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

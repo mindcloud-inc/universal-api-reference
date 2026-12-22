@@ -3,29 +3,40 @@
 Finds whether a phone number is on WhatsApp in 2Chat.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/chat/latest/actions/check-if-number-is-on-whats-app
+POST https://connect.mindcloud.co/v2/universal/apps/chat/actions/check-if-number-is-on-whats-app/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 2Chat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 2Chat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chat/latest/actions/check-if-number-is-on-whats-app?connectionId=$CONNECTION_ID&from_number=string&number_to_check=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chat/actions/check-if-number-is-on-whats-app/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from_number": "string",
+    "number_to_check": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "from_number": "string",
-  "number_to_check": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chat/latest/actions/check-if-number-is-on-whats-app?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chat/actions/check-if-number-is-on-whats-app/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "from_number": "string",
+      "number_to_check": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

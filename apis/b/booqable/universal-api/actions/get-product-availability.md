@@ -3,34 +3,48 @@
 Retrieves availability for a product in Booqable.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/booqable/latest/actions/get-product-availability
+POST https://connect.mindcloud.co/v2/universal/apps/booqable/actions/get-product-availability/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Booqable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Booqable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/booqable/latest/actions/get-product-availability?connectionId=$CONNECTION_ID&limit=25&offset=0&month=4&year=2026&productId=6774b37c-a832-4868-8ae9-b9c90cb5c75e" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/booqable/actions/get-product-availability/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "month": "4",
+    "year": "2026",
+    "productId": "6774b37c-a832-4868-8ae9-b9c90cb5c75e"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "month": "4",
-  "year": "2026",
-  "productId": "6774b37c-a832-4868-8ae9-b9c90cb5c75e"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/booqable/latest/actions/get-product-availability?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/booqable/actions/get-product-availability/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "month": "4",
+      "year": "2026",
+      "productId": "6774b37c-a832-4868-8ae9-b9c90cb5c75e"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -38,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,40 @@
 Retrieves purchase orders from a Zahara business unit.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zahara/latest/actions/list-purchase-orders
+POST https://connect.mindcloud.co/v2/universal/apps/zahara/actions/list-purchase-orders/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zahara `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zahara `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zahara/latest/actions/list-purchase-orders?connectionId=$CONNECTION_ID&skip=0&take=5" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zahara/actions/list-purchase-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "skip": "0",
+    "take": "5"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "skip": "0",
-  "take": "5"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zahara/latest/actions/list-purchase-orders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zahara/actions/list-purchase-orders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "skip": "0",
+      "take": "5"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

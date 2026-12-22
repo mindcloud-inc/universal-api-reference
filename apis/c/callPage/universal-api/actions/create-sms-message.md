@@ -3,27 +3,29 @@
 Creates a new SMS message in CallPage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/callPage/latest/actions/create-sms-message
+POST https://connect.mindcloud.co/v2/universal/apps/callPage/actions/create-sms-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CallPage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CallPage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/callPage/latest/actions/create-sms-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callPage/actions/create-sms-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "widgetId": 1,
-  "messageId": "visitor.call-scheduled",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "widgetId": 1,
+    "messageId": "visitor.call-scheduled",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/callPage/latest/actions/create-sms-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callPage/actions/create-sms-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/callPage
   },
   body: JSON.stringify({
     connectionId,
-    "widgetId": 1,
-    "messageId": "visitor.call-scheduled",
-    "text": "string"
+    arguments: {
+      "widgetId": 1,
+      "messageId": "visitor.call-scheduled",
+      "text": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

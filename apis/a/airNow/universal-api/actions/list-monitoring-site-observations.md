@@ -3,32 +3,46 @@
 Retrieves monitoring site observations from AirNow within a geographic area.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/airNow/latest/actions/list-monitoring-site-observations
+POST https://connect.mindcloud.co/v2/universal/apps/airNow/actions/list-monitoring-site-observations/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AirNow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AirNow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airNow/latest/actions/list-monitoring-site-observations?connectionId=$CONNECTION_ID&startDate=string&endDate=string&parameters=string&bbox=string&dataType=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airNow/actions/list-monitoring-site-observations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "startDate": "string",
+    "endDate": "string",
+    "parameters": "string",
+    "bbox": "string",
+    "dataType": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "startDate": "string",
-  "endDate": "string",
-  "parameters": "string",
-  "bbox": "string",
-  "dataType": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/airNow/latest/actions/list-monitoring-site-observations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airNow/actions/list-monitoring-site-observations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "startDate": "string",
+      "endDate": "string",
+      "parameters": "string",
+      "bbox": "string",
+      "dataType": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

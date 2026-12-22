@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Gemini connection described in [aut
 Retrieves a list of models from Gemini.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gemini/latest/actions/list-models?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gemini/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gemini/latest/actions/list-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gemini/actions/list-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,18 +65,20 @@ See the full [List Models action reference](actions/list-models.md), or [try it 
 Enqueues a batch embed content job in Gemini.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gemini/latest/actions/async-batch-embed-content" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gemini/actions/async-batch-embed-content/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "gemini-embedding-001:asyncBatchEmbedContent",
-  "batch": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "gemini-embedding-001:asyncBatchEmbedContent",
+    "batch": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gemini/latest/actions/async-batch-embed-content', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gemini/actions/async-batch-embed-content/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gemini/l
   },
   body: JSON.stringify({
     connectionId,
-    "model": "gemini-embedding-001:asyncBatchEmbedContent",
-    "batch": "[object Object]"
+    arguments: {
+      "model": "gemini-embedding-001:asyncBatchEmbedContent",
+      "batch": "[object Object]"
+    }
   })
 });
 

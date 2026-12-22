@@ -3,28 +3,38 @@
 Retrieves an SMS receipt from ClickSend SMS.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/clickSendSMS/latest/actions/get-sms-receipt
+POST https://connect.mindcloud.co/v2/universal/apps/clickSendSMS/actions/get-sms-receipt/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ClickSend SMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ClickSend SMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clickSendSMS/latest/actions/get-sms-receipt?connectionId=$CONNECTION_ID&message_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clickSendSMS/actions/get-sms-receipt/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "message_id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "message_id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clickSendSMS/latest/actions/get-sms-receipt?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clickSendSMS/actions/get-sms-receipt/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "message_id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,30 +3,44 @@
 Searches entities in FTrack by terms and entity type.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/search-entities
+POST https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/search-entities/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FTrack `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FTrack `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/search-entities?connectionId=$CONNECTION_ID&expression=project.name%20is%20%22Demo%20Project%22&terms%5B%5D=string&entityType=Task" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/search-entities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "expression": "project.name is \"Demo Project\"",
+    "terms[]": [
+      "string"
+    ],
+    "entityType": "Task"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "expression": "project.name is \"Demo Project\"",
-  "terms[]": "string",
-  "entityType": "Task"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/search-entities?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/search-entities/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "expression": "project.name is \"Demo Project\"",
+      "terms[]": ["string"],
+      "entityType": "Task"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

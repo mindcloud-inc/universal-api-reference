@@ -3,26 +3,28 @@
 Creates a text datasource in Chaindesk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chaindesk/latest/actions/create-text-datasource
+POST https://connect.mindcloud.co/v2/universal/apps/chaindesk/actions/create-text-datasource/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chaindesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chaindesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chaindesk/latest/actions/create-text-datasource" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chaindesk/actions/create-text-datasource/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "datastoreId": "string",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datastoreId": "string",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chaindesk/latest/actions/create-text-datasource', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chaindesk/actions/create-text-datasource/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chaindes
   },
   body: JSON.stringify({
     connectionId,
-    "datastoreId": "string",
-    "text": "string"
+    arguments: {
+      "datastoreId": "string",
+      "text": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

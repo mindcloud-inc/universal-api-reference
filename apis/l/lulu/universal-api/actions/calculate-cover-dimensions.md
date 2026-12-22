@@ -3,29 +3,40 @@
 Calculates cover dimensions in Lulu.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/lulu/latest/actions/calculate-cover-dimensions
+POST https://connect.mindcloud.co/v2/universal/apps/lulu/actions/calculate-cover-dimensions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lulu `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lulu `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lulu/latest/actions/calculate-cover-dimensions?connectionId=$CONNECTION_ID&interiorPageCount=32&podPackageId=0600X0900.BW.STD.PB.060UW444.MXX" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lulu/actions/calculate-cover-dimensions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "interiorPageCount": "32",
+    "podPackageId": "0600X0900.BW.STD.PB.060UW444.MXX"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "interiorPageCount": "32",
-  "podPackageId": "0600X0900.BW.STD.PB.060UW444.MXX"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lulu/latest/actions/calculate-cover-dimensions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lulu/actions/calculate-cover-dimensions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "interiorPageCount": "32",
+      "podPackageId": "0600X0900.BW.STD.PB.060UW444.MXX"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

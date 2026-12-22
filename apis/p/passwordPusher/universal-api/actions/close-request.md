@@ -3,28 +3,38 @@
 Closes an existing request in Password Pusher.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/close-request
+POST https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/close-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Password Pusher `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Password Pusher `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/close-request?connectionId=$CONNECTION_ID&urlToken=orpw2wkg00vpn0a" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/close-request/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "urlToken": "orpw2wkg00vpn0a"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "urlToken": "orpw2wkg00vpn0a"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/close-request?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/close-request/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "urlToken": "orpw2wkg00vpn0a"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

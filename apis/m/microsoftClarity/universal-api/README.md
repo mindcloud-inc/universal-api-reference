@@ -11,22 +11,27 @@ Export recent Microsoft Clarity dashboard insights for traffic, engagement, devi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Project Live Insights](actions/get-project-live-insights.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftClarity/latest/actions/get-project-live-insights?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftClarity/actions/get-project-live-insights/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Project Live Insight
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Live Insights](actions/get-project-live-insights.md) | GET | Retrieves project live insights from Microsoft Clarity. |
+| [Get Project Live Insights](actions/get-project-live-insights.md) | read | Retrieves project live insights from Microsoft Clarity. |
 

@@ -10,125 +10,132 @@ Toofr, now FindEmails, provides email discovery, verification, company-domain lo
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company Domain](actions/get-company-domain.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/toofr/latest/actions/get-company-domain?connectionId=$CONNECTION_ID&companyName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/toofr/actions/get-company-domain/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyName": "Ava Chen"
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Bulk Email List Record Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Create Email List Records](actions/bulk-create-email-list-records.md) | POST | Creates multiple email list records in Toofr. |
+| [Bulk Create Email List Records](actions/bulk-create-email-list-records.md) | create | Creates multiple email list records in Toofr. |
 
 ### Company Classification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Classify Company](actions/classify-company.md) | GET | Retrieves company classification details from Toofr. |
+| [Classify Company](actions/classify-company.md) | read | Retrieves company classification details from Toofr. |
 
 ### Company Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Domain](actions/get-company-domain.md) | GET | Retrieves a company's domain from Toofr. |
+| [Get Company Domain](actions/get-company-domain.md) | read | Retrieves a company's domain from Toofr. |
 
 ### Company Prospect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Prospects](actions/get-company-prospects.md) | GET | Retrieves prospects for a company from Toofr. |
+| [Get Company Prospects](actions/get-company-prospects.md) | read | Retrieves prospects for a company from Toofr. |
 
 ### Company Prospect List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company Prospect List](actions/create-company-prospect-list.md) | POST | Creates a company prospect list in Toofr. |
+| [Create Company Prospect List](actions/create-company-prospect-list.md) | create | Creates a company prospect list in Toofr. |
 
 ### Email Guess
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Guess Email](actions/guess-email.md) | GET | Guesses a prospect's email address in Toofr. |
-| [Queue Email Guess](actions/queue-email-guess.md) | POST | Queues an email guess in Toofr for callback delivery. |
+| [Guess Email](actions/guess-email.md) | read | Guesses a prospect's email address in Toofr. |
+| [Queue Email Guess](actions/queue-email-guess.md) | create | Queues an email guess in Toofr for callback delivery. |
 
 ### Email List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email List](actions/create-email-list.md) | POST | Creates a new email list in Toofr. |
-| [Get Email List](actions/get-email-list.md) | GET | Retrieves an email list from Toofr. |
-| [List Marketplace Email Lists](actions/list-marketplace-email-lists.md) | GET | Retrieves marketplace email lists from Toofr. |
-| [List Owned Email Lists](actions/list-owned-email-lists.md) | GET | Retrieves owned email lists from Toofr. |
+| [Create Email List](actions/create-email-list.md) | create | Creates a new email list in Toofr. |
+| [Get Email List](actions/get-email-list.md) | read | Retrieves an email list from Toofr. |
+| [List Marketplace Email Lists](actions/list-marketplace-email-lists.md) | read | Retrieves marketplace email lists from Toofr. |
+| [List Owned Email Lists](actions/list-owned-email-lists.md) | read | Retrieves owned email lists from Toofr. |
 
 ### Email List Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email List Record](actions/create-email-list-record.md) | POST | Creates a new email list record in Toofr. |
-| [Get Email List Record](actions/get-email-list-record.md) | GET | Retrieves an email list record from Toofr. |
-| [List Email List Records](actions/list-email-list-records.md) | GET | Retrieves email list records from a Toofr list. |
+| [Create Email List Record](actions/create-email-list-record.md) | create | Creates a new email list record in Toofr. |
+| [Get Email List Record](actions/get-email-list-record.md) | read | Retrieves an email list record from Toofr. |
+| [List Email List Records](actions/list-email-list-records.md) | read | Retrieves email list records from a Toofr list. |
 
 ### Email List Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Marketplace Email Lists](actions/search-marketplace-email-lists.md) | GET | Finds marketplace email lists in Toofr by search query. |
-| [Search Owned Email Lists](actions/search-owned-email-lists.md) | GET | Finds owned email lists in Toofr by search query. |
+| [Search Marketplace Email Lists](actions/search-marketplace-email-lists.md) | read | Finds marketplace email lists in Toofr by search query. |
+| [Search Owned Email Lists](actions/search-owned-email-lists.md) | read | Finds owned email lists in Toofr by search query. |
 
 ### Email Pattern List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email Pattern List](actions/create-email-pattern-list.md) | POST | Creates an email pattern list in Toofr. |
+| [Create Email Pattern List](actions/create-email-pattern-list.md) | create | Creates an email pattern list in Toofr. |
 
 ### Email Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email](actions/verify-email.md) | GET | Queues an email verification in Toofr for callback delivery. |
+| [Verify Email](actions/verify-email.md) | read | Queues an email verification in Toofr for callback delivery. |
 
 ### Email Verification List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email Verification List](actions/create-email-verification-list.md) | POST | Creates an email verification list in Toofr. |
+| [Create Email Verification List](actions/create-email-verification-list.md) | create | Creates an email verification list in Toofr. |
 
 ### Guess All Processing List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Guess All Processing List](actions/create-guess-all-processing-list.md) | POST | Creates a guess-all processing list in Toofr. |
+| [Create Guess All Processing List](actions/create-guess-all-processing-list.md) | create | Creates a guess-all processing list in Toofr. |
 
 ### Guess Processing List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Guess Processing List](actions/create-guess-processing-list.md) | POST | Creates a guess processing list in Toofr. |
+| [Create Guess Processing List](actions/create-guess-processing-list.md) | create | Creates a guess processing list in Toofr. |
 
 ### Prospect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Prospects](actions/find-prospects.md) | GET | Finds prospects in Toofr by title or company. |
+| [Find Prospects](actions/find-prospects.md) | read | Finds prospects in Toofr by title or company. |
 
 ### Prospect Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Prospect Profile](actions/get-prospect-profile.md) | GET | Retrieves a prospect profile from Toofr. |
+| [Get Prospect Profile](actions/get-prospect-profile.md) | read | Retrieves a prospect profile from Toofr. |
 
 ### Purchased Email List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Purchase Marketplace List](actions/purchase-marketplace-list.md) | POST | Purchases a marketplace email list in Toofr. |
+| [Purchase Marketplace List](actions/purchase-marketplace-list.md) | create | Purchases a marketplace email list in Toofr. |
 

@@ -3,25 +3,27 @@
 Creates a new organization in LoginRadius.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-organization
+POST https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-organization/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LoginRadius `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LoginRadius `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-organization" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-organization/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "MindCloud Stage3 Organization"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "MindCloud Stage3 Organization"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-organization', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-organization/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRad
   },
   body: JSON.stringify({
     connectionId,
-    "name": "MindCloud Stage3 Organization"
+    arguments: {
+      "name": "MindCloud Stage3 Organization"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

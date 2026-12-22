@@ -7,19 +7,26 @@ These examples use the MindCloud API key and 2Captcha connection described in [a
 Retrieves your current 2Captcha account balance.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/captcha/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/captcha/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/captcha/latest/actions/get-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/captcha/actions/get-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,20 +54,22 @@ See the full [Get Balance action reference](actions/get-balance.md), or [try it 
 Creates a proxyless Amazon WAF captcha task in 2Captcha.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-amazon-waf-task-proxyless" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-amazon-waf-task-proxyless/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "task.websiteURL": "https://example.com",
-  "task.websiteKey": "string",
-  "task.iv": "string",
-  "task.context": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "task.websiteURL": "https://example.com",
+    "task.websiteKey": "string",
+    "task.iv": "string",
+    "task.context": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-amazon-waf-task-proxyless', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-amazon-waf-task-proxyless/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,10 +77,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/captcha/
   },
   body: JSON.stringify({
     connectionId,
-    "task.websiteURL": "https://example.com",
-    "task.websiteKey": "string",
-    "task.iv": "string",
-    "task.context": "string"
+    arguments: {
+      "task.websiteURL": "https://example.com",
+      "task.websiteKey": "string",
+      "task.iv": "string",
+      "task.context": "string"
+    }
   })
 });
 

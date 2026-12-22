@@ -3,42 +3,20 @@
 Enables scheduler settings for a sitemap in WebScraper.IO.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/webScraperIO/latest/actions/enable-sitemap-scheduler
+POST https://connect.mindcloud.co/v2/universal/apps/webScraperIO/actions/enable-sitemap-scheduler/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WebScraper.IO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WebScraper.IO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/webScraperIO/latest/actions/enable-sitemap-scheduler" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webScraperIO/actions/enable-sitemap-scheduler/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cronDay": "string",
-  "cronHour": "string",
-  "cronMinute": "string",
-  "cronMonth": "string",
-  "cronTimezone": "string",
-  "cronWeekday": "string",
-  "driver": "string",
-  "pageLoadDelay": 1,
-  "proxy": "string",
-  "requestInterval": 1,
-  "sitemapId": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webScraperIO/latest/actions/enable-sitemap-scheduler', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "cronDay": "string",
     "cronHour": "string",
     "cronMinute": "string",
@@ -50,6 +28,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/webScrap
     "proxy": "string",
     "requestInterval": 1,
     "sitemapId": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webScraperIO/actions/enable-sitemap-scheduler/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "cronDay": "string",
+      "cronHour": "string",
+      "cronMinute": "string",
+      "cronMonth": "string",
+      "cronTimezone": "string",
+      "cronWeekday": "string",
+      "driver": "string",
+      "pageLoadDelay": 1,
+      "proxy": "string",
+      "requestInterval": 1,
+      "sitemapId": 1
+    }
   })
 });
 
@@ -58,7 +62,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

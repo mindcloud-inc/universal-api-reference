@@ -3,26 +3,28 @@
 Creates a new telemetry source in Better Stack Telemetry.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/betterStackTelemetry/latest/actions/create-source
+POST https://connect.mindcloud.co/v2/universal/apps/betterStackTelemetry/actions/create-source/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Better Stack Telemetry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Better Stack Telemetry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/betterStackTelemetry/latest/actions/create-source" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/betterStackTelemetry/actions/create-source/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "platform": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "platform": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/betterStackTelemetry/latest/actions/create-source', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/betterStackTelemetry/actions/create-source/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/betterSt
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "platform": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "platform": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

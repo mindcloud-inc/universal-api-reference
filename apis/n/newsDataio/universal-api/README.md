@@ -11,64 +11,71 @@ NewsData.io provides real-time, historical, crypto, market, and source-metadata 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Latest News](actions/list-latest-news.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/newsDataio/latest/actions/list-latest-news?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/newsDataio/actions/list-latest-news/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (8)
 
 ### Archived News Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Archived News](actions/list-archived-news.md) | GET |  |
+| [List Archived News](actions/list-archived-news.md) | read |  |
 
 ### Crypto News Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Crypto News](actions/list-crypto-news.md) | GET |  |
+| [List Crypto News](actions/list-crypto-news.md) | read |  |
 
 ### Crypto News Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Crypto News](actions/count-crypto-news.md) | GET |  |
+| [Count Crypto News](actions/count-crypto-news.md) | read |  |
 
 ### Market News Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Market News](actions/list-market-news.md) | GET |  |
+| [List Market News](actions/list-market-news.md) | read |  |
 
 ### Market News Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Market News](actions/count-market-news.md) | GET |  |
+| [Count Market News](actions/count-market-news.md) | read |  |
 
 ### News Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Latest News](actions/list-latest-news.md) | GET |  |
+| [List Latest News](actions/list-latest-news.md) | read |  |
 
 ### News Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Archived News](actions/count-archived-news.md) | GET |  |
+| [Count Archived News](actions/count-archived-news.md) | read |  |
 
 ### News Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List News Sources](actions/list-news-sources.md) | GET |  |
+| [List News Sources](actions/list-news-sources.md) | read |  |
 

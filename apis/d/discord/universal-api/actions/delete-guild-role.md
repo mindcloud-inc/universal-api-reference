@@ -3,29 +3,40 @@
 Deletes a role from a Discord guild.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/discord/latest/actions/delete-guild-role
+POST https://connect.mindcloud.co/v2/universal/apps/discord/actions/delete-guild-role/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Discord `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Discord `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/discord/latest/actions/delete-guild-role?connectionId=$CONNECTION_ID&guildId=123456789012345678&roleId=123456789012345678" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/discord/actions/delete-guild-role/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "guildId": "123456789012345678",
+    "roleId": "123456789012345678"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "guildId": "123456789012345678",
-  "roleId": "123456789012345678"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/discord/latest/actions/delete-guild-role?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/discord/actions/delete-guild-role/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "guildId": "123456789012345678",
+      "roleId": "123456789012345678"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,46 +11,51 @@ Send and track SMS messages with GatewayAPI
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Balance](actions/get-account-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gatewayAPISMS/latest/actions/get-account-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gatewayAPISMS/actions/get-account-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Account Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Balance](actions/get-account-balance.md) | GET | Retrieves your GatewayAPI SMS account balance and currency. |
+| [Get Account Balance](actions/get-account-balance.md) | read | Retrieves your GatewayAPI SMS account balance and currency. |
 
 ### Keyword
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Keywords](actions/list-keywords.md) | GET | Retrieves configured keywords from GatewayAPI SMS. |
+| [List Keywords](actions/list-keywords.md) | read | Retrieves configured keywords from GatewayAPI SMS. |
 
 ### Keyword Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Keyword Availability](actions/check-keyword-availability.md) | GET | Checks whether a keyword is available in GatewayAPI SMS. |
+| [Check Keyword Availability](actions/check-keyword-availability.md) | read | Checks whether a keyword is available in GatewayAPI SMS. |
 
 ### Label Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage by Label](actions/get-usage-by-label.md) | GET | Retrieves GatewayAPI SMS usage by label and country. |
+| [Get Usage by Label](actions/get-usage-by-label.md) | read | Retrieves GatewayAPI SMS usage by label and country. |
 
 ### Sms Prices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SMS Prices](actions/get-sms-prices.md) | GET | Retrieves GatewayAPI SMS prices by country and prefix. |
+| [Get SMS Prices](actions/get-sms-prices.md) | read | Retrieves GatewayAPI SMS prices by country and prefix. |
 

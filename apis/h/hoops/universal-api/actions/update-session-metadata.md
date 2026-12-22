@@ -3,33 +3,37 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/hoops/latest/actions/update-session-metadata
+POST https://connect.mindcloud.co/v2/universal/apps/hoops/actions/update-session-metadata/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hoops `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hoops `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/hoops/latest/actions/update-session-metadata" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hoops/actions/update-session-metadata/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sessionId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sessionId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hoops/latest/actions/update-session-metadata', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hoops/actions/update-session-metadata/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "sessionId": "string"
+    arguments: {
+      "sessionId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,74 @@
 Retrieves a Kuromasu validation result from Shadify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/shadify/latest/actions/verify-kuromasu-puzzle
+POST https://connect.mindcloud.co/v2/universal/apps/shadify/actions/verify-kuromasu-puzzle/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shadify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shadify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shadify/latest/actions/verify-kuromasu-puzzle?connectionId=$CONNECTION_ID&solution%5B%5D=6%2C4%2Cx%2C4%2C6%2C9%2C7%2C8%2C7%2C9%2C9%2C7%2C8%2C7%2C9%2C5%2Cx%2C4%2Cx%2C5%2C9%2C5%2C8%2C5%2C9" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shadify/actions/verify-kuromasu-puzzle/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "solution[]": [
+      [
+        "6",
+        "4",
+        "x",
+        "4",
+        "6"
+      ],
+      [
+        "9",
+        "7",
+        "8",
+        "7",
+        "9"
+      ],
+      [
+        "9",
+        "7",
+        "8",
+        "7",
+        "9"
+      ],
+      [
+        "5",
+        "x",
+        "4",
+        "x",
+        "5"
+      ],
+      [
+        "9",
+        "5",
+        "8",
+        "5",
+        "9"
+      ]
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "solution[]": "6,4,x,4,6,9,7,8,7,9,9,7,8,7,9,5,x,4,x,5,9,5,8,5,9"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shadify/latest/actions/verify-kuromasu-puzzle?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shadify/actions/verify-kuromasu-puzzle/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "solution[]": [["6","4","x","4","6"],["9","7","8","7","9"],["9","7","8","7","9"],["5","x","4","x","5"],["9","5","8","5","9"]]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +78,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

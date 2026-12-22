@@ -11,150 +11,155 @@ Search Google, maps, news, shopping, and other SearchApi results
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/searchApi/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/searchApi/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET |  |
+| [Get Account](actions/get-account.md) | read |  |
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Reviews](actions/get-product-reviews.md) | GET |  |
+| [Get Product Reviews](actions/get-product-reviews.md) | read |  |
 
 ### Conversations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Forums](actions/search-forums.md) | GET |  |
+| [Search Forums](actions/search-forums.md) | read |  |
 
 ### Directions Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Directions](actions/get-directions.md) | GET |  |
+| [Get Directions](actions/get-directions.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Patents](actions/search-patents.md) | GET |  |
+| [Search Patents](actions/search-patents.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Videos](actions/search-videos.md) | GET |  |
+| [Search Videos](actions/search-videos.md) | read |  |
 
 ### Image Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Images](actions/search-images.md) | GET |  |
+| [Search Images](actions/search-images.md) | read |  |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Jobs](actions/search-jobs.md) | GET |  |
+| [Search Jobs](actions/search-jobs.md) | read |  |
 
 ### Journeys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Flights](actions/search-flights.md) | GET |  |
+| [Search Flights](actions/search-flights.md) | read |  |
 
 ### Keywords
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Autocomplete Suggestions](actions/get-autocomplete-suggestions.md) | GET |  |
-| [Search Trends](actions/search-trends.md) | GET |  |
+| [Get Autocomplete Suggestions](actions/get-autocomplete-suggestions.md) | read |  |
+| [Search Trends](actions/search-trends.md) | read |  |
 
 ### Knowledge Articles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Scholar](actions/search-scholar.md) | GET |  |
+| [Search Scholar](actions/search-scholar.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Hotels](actions/search-hotels.md) | GET |  |
+| [Search Hotels](actions/search-hotels.md) | read |  |
 
 ### Map Photo
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Map Photos](actions/get-map-photos.md) | GET |  |
+| [Get Map Photos](actions/get-map-photos.md) | read |  |
 
 ### Map Place
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Map Place](actions/get-map-place.md) | GET |  |
+| [Get Map Place](actions/get-map-place.md) | read |  |
 
 ### Map Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Maps](actions/search-maps.md) | GET |  |
+| [Search Maps](actions/search-maps.md) | read |  |
 
 ### Map Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Map Reviews](actions/get-map-reviews.md) | GET |  |
+| [Get Map Reviews](actions/get-map-reviews.md) | read |  |
 
 ### News Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search News](actions/search-news.md) | GET |  |
+| [Search News](actions/search-news.md) | read |  |
 
 ### Offers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Offers](actions/get-product-offers.md) | GET |  |
+| [Get Product Offers](actions/get-product-offers.md) | read |  |
 
 ### Prices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Finance](actions/search-finance.md) | GET |  |
+| [Search Finance](actions/search-finance.md) | read |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET |  |
-| [Get Product Specs](actions/get-product-specs.md) | GET |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [Get Product Specs](actions/get-product-specs.md) | read |  |
 
 ### Shopping Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Shopping](actions/search-shopping.md) | GET |  |
+| [Search Shopping](actions/search-shopping.md) | read |  |
 
 ### Web Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Web](actions/search-web.md) | GET |  |
+| [Search Web](actions/search-web.md) | read |  |
 

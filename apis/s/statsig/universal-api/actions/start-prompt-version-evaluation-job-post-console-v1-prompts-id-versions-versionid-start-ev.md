@@ -3,35 +3,39 @@
 Starts a prompt version evaluation job in Statsig.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/statsig/latest/actions/start-prompt-version-evaluation-job-post-console-v1-prompts-id-versions-versionid-start-ev
+POST https://connect.mindcloud.co/v2/universal/apps/statsig/actions/start-prompt-version-evaluation-job-post-console-v1-prompts-id-versions-versionid-start-ev/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Statsig `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Statsig `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/statsig/latest/actions/start-prompt-version-evaluation-job-post-console-v1-prompts-id-versions-versionid-start-ev" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statsig/actions/start-prompt-version-evaluation-job-post-console-v1-prompts-id-versions-versionid-start-ev/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "versionId": "string",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "versionId": "string",
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/statsig/latest/actions/start-prompt-version-evaluation-job-post-console-v1-prompts-id-versions-versionid-start-ev', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statsig/actions/start-prompt-version-evaluation-job-post-console-v1-prompts-id-versions-versionid-start-ev/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "versionId": "string",
-    "id": "string"
+    arguments: {
+      "versionId": "string",
+      "id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

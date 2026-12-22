@@ -7,19 +7,26 @@ These examples use the MindCloud API key and CallTrackingMetrics connection desc
 Retrieves active account IDs and names from CallTrackingMetrics.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/callTrackingMetrics/latest/actions/list-active-account-ids-and-names?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callTrackingMetrics/actions/list-active-account-ids-and-names/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/callTrackingMetrics/latest/actions/list-active-account-ids-and-names?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callTrackingMetrics/actions/list-active-account-ids-and-names/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +57,19 @@ See the full [List Active Account IDs And Names action reference](actions/list-a
 Creates a new tracking source in CallTrackingMetrics.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/callTrackingMetrics/latest/actions/create-tracking-source" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callTrackingMetrics/actions/create-tracking-source/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/callTrackingMetrics/latest/actions/create-tracking-source', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callTrackingMetrics/actions/create-tracking-source/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +77,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/callTrac
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

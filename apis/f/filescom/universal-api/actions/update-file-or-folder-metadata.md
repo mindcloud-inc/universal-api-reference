@@ -3,33 +3,37 @@
 Updates file or folder metadata in Files.com.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/filescom/latest/actions/update-file-or-folder-metadata
+POST https://connect.mindcloud.co/v2/universal/apps/filescom/actions/update-file-or-folder-metadata/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Files.com `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Files.com `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/filescom/latest/actions/update-file-or-folder-metadata" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filescom/actions/update-file-or-folder-metadata/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "path": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "path": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/filescom/latest/actions/update-file-or-folder-metadata', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filescom/actions/update-file-or-folder-metadata/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "path": "string"
+    arguments: {
+      "path": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

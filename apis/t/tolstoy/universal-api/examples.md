@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Tolstoy connection described in [au
 Retrieves all video records from Tolstoy.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tolstoy/latest/actions/list-videos?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tolstoy/actions/list-videos/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tolstoy/latest/actions/list-videos?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tolstoy/actions/list-videos/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,18 +63,20 @@ See the full [List Videos action reference](actions/list-videos.md), or [try it 
 Creates a new webhook in Tolstoy.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tolstoy/latest/actions/add-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tolstoy/actions/add-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "event": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tolstoy/latest/actions/add-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tolstoy/actions/add-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,8 +84,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tolstoy/
   },
   body: JSON.stringify({
     connectionId,
-    "event": "string",
-    "url": "https://example.com"
+    arguments: {
+      "event": "string",
+      "url": "https://example.com"
+    }
   })
 });
 

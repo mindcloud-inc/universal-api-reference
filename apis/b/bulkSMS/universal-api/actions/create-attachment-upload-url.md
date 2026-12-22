@@ -3,26 +3,28 @@
 Creates a signed BulkSMS attachment upload URL.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bulkSMS/latest/actions/create-attachment-upload-url
+POST https://connect.mindcloud.co/v2/universal/apps/bulkSMS/actions/create-attachment-upload-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BulkSMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BulkSMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bulkSMS/latest/actions/create-attachment-upload-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bulkSMS/actions/create-attachment-upload-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileExtension": "string",
-  "mediaType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileExtension": "string",
+    "mediaType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bulkSMS/latest/actions/create-attachment-upload-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bulkSMS/actions/create-attachment-upload-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bulkSMS/
   },
   body: JSON.stringify({
     connectionId,
-    "fileExtension": "string",
-    "mediaType": "string"
+    arguments: {
+      "fileExtension": "string",
+      "mediaType": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

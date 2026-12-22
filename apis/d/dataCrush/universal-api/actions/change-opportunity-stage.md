@@ -3,35 +3,39 @@
 Updates an opportunity stage in DataCrush.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/dataCrush/latest/actions/change-opportunity-stage
+POST https://connect.mindcloud.co/v2/universal/apps/dataCrush/actions/change-opportunity-stage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DataCrush `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DataCrush `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dataCrush/latest/actions/change-opportunity-stage" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataCrush/actions/change-opportunity-stage/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "opportunity_key": "string",
-  "stage": "closed_won"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "opportunity_key": "string",
+    "stage": "closed_won"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataCrush/latest/actions/change-opportunity-stage', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataCrush/actions/change-opportunity-stage/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "opportunity_key": "string",
-    "stage": "closed_won"
+    arguments: {
+      "opportunity_key": "string",
+      "stage": "closed_won"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

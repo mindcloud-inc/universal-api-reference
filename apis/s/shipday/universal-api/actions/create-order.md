@@ -3,30 +3,32 @@
 Creates a new delivery order in Shipday.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/shipday/latest/actions/create-order
+POST https://connect.mindcloud.co/v2/universal/apps/shipday/actions/create-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shipday `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shipday `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shipday/latest/actions/create-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipday/actions/create-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderNumber": "99qT5A",
-  "customerName": "Mr. Jhon Mason",
-  "customerAddress": "556 Crestlake Dr, San Francisco, CA 94132, USA",
-  "customerPhoneNumber": "+14152392212",
-  "restaurantName": "Popeyes Louisiana Kitchen",
-  "restaurantAddress": "890 Geneva Ave, San Francisco, CA 94112, United States"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderNumber": "99qT5A",
+    "customerName": "Mr. Jhon Mason",
+    "customerAddress": "556 Crestlake Dr, San Francisco, CA 94132, USA",
+    "customerPhoneNumber": "+14152392212",
+    "restaurantName": "Popeyes Louisiana Kitchen",
+    "restaurantAddress": "890 Geneva Ave, San Francisco, CA 94112, United States"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shipday/latest/actions/create-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipday/actions/create-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/shipday/
   },
   body: JSON.stringify({
     connectionId,
-    "orderNumber": "99qT5A",
-    "customerName": "Mr. Jhon Mason",
-    "customerAddress": "556 Crestlake Dr, San Francisco, CA 94132, USA",
-    "customerPhoneNumber": "+14152392212",
-    "restaurantName": "Popeyes Louisiana Kitchen",
-    "restaurantAddress": "890 Geneva Ave, San Francisco, CA 94112, United States"
+    arguments: {
+      "orderNumber": "99qT5A",
+      "customerName": "Mr. Jhon Mason",
+      "customerAddress": "556 Crestlake Dr, San Francisco, CA 94132, USA",
+      "customerPhoneNumber": "+14152392212",
+      "restaurantName": "Popeyes Louisiana Kitchen",
+      "restaurantAddress": "890 Geneva Ave, San Francisco, CA 94112, United States"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

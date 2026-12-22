@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Excuser connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/excuser/latest/actions/fetch-excuse-by-id?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/excuser/actions/fetch-excuse-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/excuser/latest/actions/fetch-excuse-by-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/excuser/actions/fetch-excuse-by-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();

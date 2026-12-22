@@ -11,38 +11,43 @@ Capture leads, automate marketing, and manage customer campaigns
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Lists](actions/list-lists.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadfox/latest/actions/list-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadfox/actions/list-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Contact History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact History](actions/get-contact-history.md) | GET |  |
+| [Get Contact History](actions/get-contact-history.md) | read |  |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lists](actions/list-lists.md) | GET |  |
+| [List Lists](actions/list-lists.md) | read |  |
 

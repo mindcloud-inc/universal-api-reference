@@ -19,9 +19,9 @@ Send these additional headers for this operation:
 
 | Parameter | Location | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `text` | body | `string` | no | Text of the post. Required unless media is supplied; leave empty for a media-only post. Maximum length: 280. |
+| `text` | body | `string` | no | Text of the post. X takes up to 280 characters, or longer when the account has X Premium. Required unless media is supplied; leave empty for a media-only post. |
 | `media` | body | `object` | no | — |
-| `media.media_ids[]` | body | `array<string>` | no | Uploaded media IDs. Required when Media is provided. Up to four images, one GIF, or one video. |
+| `media.media_ids[]` | body | `array<string>` | no | Uploaded media IDs. Required when Media is provided. Up to 20 images, one GIF, or one video. |
 | `media.tagged_user_ids[]` | body | `array<string>` | no | Up to ten user IDs to tag. |
 | `media.title` | body | `string` | no | — |
 | `media.description` | body | `string` | no | — |
@@ -56,3 +56,7 @@ Send these additional headers for this operation:
 | `card_uri` | body | `string` | no | Card URI parameter. |
 | `direct_message_deep_link` | body | `string` | no | Direct message deep link. |
 | `nullcast` | body | `boolean` | no | Do not display this post in the public timeline. |
+| `clip` | body | `object` | no | Share a clip of another post’s video. Cannot be combined with media, a poll, a card, a quoted post, or a direct message deep link. |
+| `clip.post_id` | body | `string` | no | Post whose video is clipped. It must have exactly one video, longer than 2 minutes. Required when Clip is supplied. |
+| `clip.start_seconds` | body | `number` | no | Second of the video where the clip starts. Required when Clip is supplied. |
+| `clip.end_seconds` | body | `number` | no | Second of the video where the clip ends. A clip is 5–60 seconds and at most 30% of the video. Required when Clip is supplied. |

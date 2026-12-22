@@ -3,33 +3,35 @@
 Creates a new product in Turis.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/turis/latest/actions/create-product
+POST https://connect.mindcloud.co/v2/universal/apps/turis/actions/create-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Turis `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Turis `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/turis/latest/actions/create-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/turis/actions/create-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "case_quantity": 1,
-  "category_id": 1,
-  "category_ids[]": [
-    1
-  ],
-  "name": "Ava Chen",
-  "sku": "string",
-  "stock": 1,
-  "unit_cost": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "case_quantity": 1,
+    "category_id": 1,
+    "category_ids[]": [
+      1
+    ],
+    "name": "Ava Chen",
+    "sku": "string",
+    "stock": 1,
+    "unit_cost": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/turis/latest/actions/create-product', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/turis/actions/create-product/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -37,13 +39,15 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/turis/la
   },
   body: JSON.stringify({
     connectionId,
-    "case_quantity": 1,
-    "category_id": 1,
-    "category_ids[]": [1],
-    "name": "Ava Chen",
-    "sku": "string",
-    "stock": 1,
-    "unit_cost": 1
+    arguments: {
+      "case_quantity": 1,
+      "category_id": 1,
+      "category_ids[]": [1],
+      "name": "Ava Chen",
+      "sku": "string",
+      "stock": 1,
+      "unit_cost": 1
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

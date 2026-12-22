@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Realcrux connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/realcrux/latest/actions/list-mail-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/realcrux/actions/list-mail-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/realcrux/latest/actions/list-mail-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/realcrux/actions/list-mail-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,18 +57,20 @@ See the full [List Mail Lists action reference](actions/list-mail-lists.md), or 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/realcrux/latest/actions/upsert-subscriber" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/realcrux/actions/upsert-subscriber/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "list_uid": "string",
-  "EMAIL": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "list_uid": "string",
+    "EMAIL": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/realcrux/latest/actions/upsert-subscriber', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/realcrux/actions/upsert-subscriber/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/realcrux
   },
   body: JSON.stringify({
     connectionId,
-    "list_uid": "string",
-    "EMAIL": "ava@example.com"
+    arguments: {
+      "list_uid": "string",
+      "EMAIL": "ava@example.com"
+    }
   })
 });
 

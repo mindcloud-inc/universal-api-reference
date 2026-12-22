@@ -3,28 +3,30 @@
 Creates a chat message in YouGile.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/youGile/latest/actions/create-chat-message
+POST https://connect.mindcloud.co/v2/universal/apps/youGile/actions/create-chat-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a YouGile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a YouGile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/youGile/latest/actions/create-chat-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/youGile/actions/create-chat-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatId": "string",
-  "text": "string",
-  "textHtml": "string",
-  "label": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatId": "string",
+    "text": "string",
+    "textHtml": "string",
+    "label": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/youGile/latest/actions/create-chat-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/youGile/actions/create-chat-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/youGile/
   },
   body: JSON.stringify({
     connectionId,
-    "chatId": "string",
-    "text": "string",
-    "textHtml": "string",
-    "label": "string"
+    arguments: {
+      "chatId": "string",
+      "text": "string",
+      "textHtml": "string",
+      "label": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

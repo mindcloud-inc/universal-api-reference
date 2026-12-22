@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Linkly connection described in [aut
 Retrieves links from Linkly.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkly/latest/actions/list-links?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkly/actions/list-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/linkly/latest/actions/list-links?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkly/actions/list-links/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,17 +65,19 @@ See the full [List Links action reference](actions/list-links.md), or [try it in
 Creates a new link in Linkly.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linkly/latest/actions/create-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkly/actions/create-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkly/latest/actions/create-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkly/actions/create-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,7 +85,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/linkly/l
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com"
+    arguments: {
+      "url": "https://example.com"
+    }
   })
 });
 

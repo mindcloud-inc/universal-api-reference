@@ -3,28 +3,30 @@
 Creates a new transcript from a media URL in AssemblyAI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/assemblyAI/latest/actions/transcribe-audio
+POST https://connect.mindcloud.co/v2/universal/apps/assemblyAI/actions/transcribe-audio/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AssemblyAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AssemblyAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/assemblyAI/latest/actions/transcribe-audio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/assemblyAI/actions/transcribe-audio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "audioUrl": "https://example.com",
-  "speechModels[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audioUrl": "https://example.com",
+    "speechModels[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/assemblyAI/latest/actions/transcribe-audio', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/assemblyAI/actions/transcribe-audio/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/assembly
   },
   body: JSON.stringify({
     connectionId,
-    "audioUrl": "https://example.com",
-    "speechModels[]": ["string"]
+    arguments: {
+      "audioUrl": "https://example.com",
+      "speechModels[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

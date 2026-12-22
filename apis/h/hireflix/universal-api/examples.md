@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Hireflix connection described in [a
 Retrieves positions from Hireflix.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hireflix/latest/actions/list-positions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hireflix/actions/list-positions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hireflix/latest/actions/list-positions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hireflix/actions/list-positions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,18 +67,20 @@ See the full [List Positions action reference](actions/list-positions.md), or [t
 Creates an interview comment in Hireflix.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hireflix/latest/actions/add-interview-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hireflix/actions/add-interview-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.id": "string",
-  "variables.comment": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.id": "string",
+    "variables.comment": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hireflix/latest/actions/add-interview-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hireflix/actions/add-interview-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,8 +88,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hireflix
   },
   body: JSON.stringify({
     connectionId,
-    "variables.id": "string",
-    "variables.comment": "string"
+    arguments: {
+      "variables.id": "string",
+      "variables.comment": "string"
+    }
   })
 });
 

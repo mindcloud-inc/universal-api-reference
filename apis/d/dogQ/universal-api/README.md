@@ -11,18 +11,19 @@ Run DogQ tests, manage webhooks, and inspect execution results
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Run Project](actions/run-project.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dogQ/latest/actions/run-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dogQ/actions/run-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
@@ -30,7 +31,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/dogQ/latest/actions/run-
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run Project](actions/run-project.md) | POST | Runs a DogQ project with optional variables and contexts. |
+| [Run Project](actions/run-project.md) | create | Runs a DogQ project with optional variables and contexts. |
 

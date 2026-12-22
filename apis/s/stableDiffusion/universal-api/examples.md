@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Stable Diffusion connection describ
 Retrieves account balance from Stable Diffusion.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stableDiffusion/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stableDiffusion/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/stableDiffusion/latest/actions/get-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stableDiffusion/actions/get-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,18 +53,20 @@ See the full [Get Balance action reference](actions/get-balance.md), or [try it 
 Generates an image from a sketch in Stable Diffusion.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stableDiffusion/latest/actions/control-sketch-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stableDiffusion/actions/control-sketch-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "image": "string",
-  "prompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "image": "string",
+    "prompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stableDiffusion/latest/actions/control-sketch-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stableDiffusion/actions/control-sketch-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stableDi
   },
   body: JSON.stringify({
     connectionId,
-    "image": "string",
-    "prompt": "string"
+    arguments: {
+      "image": "string",
+      "prompt": "string"
+    }
   })
 });
 

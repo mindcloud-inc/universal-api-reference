@@ -3,29 +3,40 @@
 Deletes an existing card from InstantCard.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/delete-card
+POST https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/delete-card/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InstantCard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InstantCard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/delete-card?connectionId=$CONNECTION_ID&organizationId=20003827&id=3145927" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/delete-card/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "20003827",
+    "id": "3145927"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "organizationId": "20003827",
-  "id": "3145927"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/delete-card?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/delete-card/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "organizationId": "20003827",
+      "id": "3145927"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

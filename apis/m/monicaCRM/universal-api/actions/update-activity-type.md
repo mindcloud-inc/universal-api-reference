@@ -3,37 +3,41 @@
 Updates an existing activity type in Monica CRM.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/monicaCRM/latest/actions/update-activity-type
+POST https://connect.mindcloud.co/v2/universal/apps/monicaCRM/actions/update-activity-type/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Monica CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Monica CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/monicaCRM/latest/actions/update-activity-type" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monicaCRM/actions/update-activity-type/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "activityTypeCategoryId": "string",
-  "activityTypeId": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activityTypeCategoryId": "string",
+    "activityTypeId": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/monicaCRM/latest/actions/update-activity-type', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monicaCRM/actions/update-activity-type/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "activityTypeCategoryId": "string",
-    "activityTypeId": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "activityTypeCategoryId": "string",
+      "activityTypeId": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

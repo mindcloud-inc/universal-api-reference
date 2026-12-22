@@ -3,35 +3,39 @@
 Moves a task to a phase in Rocketlane.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/rocketlane/latest/actions/move-task-to-phase
+POST https://connect.mindcloud.co/v2/universal/apps/rocketlane/actions/move-task-to-phase/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rocketlane `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rocketlane `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rocketlane/latest/actions/move-task-to-phase" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rocketlane/actions/move-task-to-phase/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": 1,
-  "phase": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": 1,
+    "phase": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rocketlane/latest/actions/move-task-to-phase', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rocketlane/actions/move-task-to-phase/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": 1,
-    "phase": {}
+    arguments: {
+      "taskId": 1,
+      "phase": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

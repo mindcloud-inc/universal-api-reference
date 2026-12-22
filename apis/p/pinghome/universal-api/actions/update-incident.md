@@ -3,39 +3,43 @@
 Updates an existing incident in Pinghome.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/update-incident
+POST https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/update-incident/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinghome `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinghome `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/update-incident" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/update-incident/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "incidentId": "ea719d39-5dae-46f4-b85e-ed881772af2e",
-  "name": "MindCloud Test Incident Updated",
-  "description": "Updated by MindCloud action test",
-  "urgency": "high"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "incidentId": "ea719d39-5dae-46f4-b85e-ed881772af2e",
+    "name": "MindCloud Test Incident Updated",
+    "description": "Updated by MindCloud action test",
+    "urgency": "high"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/update-incident', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/update-incident/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "incidentId": "ea719d39-5dae-46f4-b85e-ed881772af2e",
-    "name": "MindCloud Test Incident Updated",
-    "description": "Updated by MindCloud action test",
-    "urgency": "high"
+    arguments: {
+      "incidentId": "ea719d39-5dae-46f4-b85e-ed881772af2e",
+      "name": "MindCloud Test Incident Updated",
+      "description": "Updated by MindCloud action test",
+      "urgency": "high"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

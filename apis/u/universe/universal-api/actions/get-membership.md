@@ -3,29 +3,42 @@
 Retrieves a specific membership from Universe.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-membership
+POST https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-membership/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Universe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Universe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-membership?connectionId=$CONNECTION_ID&query=query%20GetMembership(%24membershipId%3A%20ID!)%20%7B%0A%20%20membership(id%3A%20%24membershipId)%20%7B%0A%20%20%20%20id%0A%20%20%20%20organizationName%0A%20%20%20%20state%0A%20%20%20%20allEvents%0A%20%20%20%20eventIds%0A%20%20%20%20listingIds%0A%20%20%20%20owner%20%7B%0A%20%20%20%20%20%20id%0A%20%20%20%20%20%20name%0A%20%20%20%20%20%20slug%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D&variables=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-membership/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query GetMembership($membershipId: ID!) {\n  membership(id: $membershipId) {\n    id\n    organizationName\n    state\n    allEvents\n    eventIds\n    listingIds\n    owner {\n      id\n      name\n      slug\n    }\n  }\n}",
+    "variables": {
+      "membershipId": "69bd3f0c22b4d6003c5b58f6"
+    }
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query GetMembership($membershipId: ID!) {\n  membership(id: $membershipId) {\n    id\n    organizationName\n    state\n    allEvents\n    eventIds\n    listingIds\n    owner {\n      id\n      name\n      slug\n    }\n  }\n}",
-  "variables": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-membership?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-membership/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query GetMembership($membershipId: ID!) {\n  membership(id: $membershipId) {\n    id\n    organizationName\n    state\n    allEvents\n    eventIds\n    listingIds\n    owner {\n      id\n      name\n      slug\n    }\n  }\n}",
+      "variables": {"membershipId":"69bd3f0c22b4d6003c5b58f6"}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

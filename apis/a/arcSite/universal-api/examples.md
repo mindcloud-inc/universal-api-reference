@@ -7,21 +7,30 @@ These examples use the MindCloud API key and ArcSite connection described in [au
 Retrieves proposal templates from your ArcSite organization.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/arcSite/latest/actions/list-proposal-templates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/arcSite/actions/list-proposal-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/arcSite/latest/actions/list-proposal-templates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/arcSite/actions/list-proposal-templates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,29 +58,33 @@ See the full [List Proposal Templates action reference](actions/list-proposal-te
 Adds collaborators to an existing ArcSite project.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/arcSite/latest/actions/add-project-collaborators" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/arcSite/actions/add-project-collaborators/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "collaborators[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "collaborators[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/arcSite/latest/actions/add-project-collaborators', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/arcSite/actions/add-project-collaborators/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "collaborators[]": [{}]
+    arguments: {
+      "projectId": "string",
+      "collaborators[]": [{}]
+    }
   })
 });
 

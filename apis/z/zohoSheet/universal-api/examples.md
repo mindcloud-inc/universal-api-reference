@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zoho Sheet connection described in 
 Retrieves all workbooks from Zoho Sheet.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/list-all-workbooks?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/list-all-workbooks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/list-all-workbooks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/list-all-workbooks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,19 +62,21 @@ See the full [List All Workbooks action reference](actions/list-all-workbooks.md
 Adds records to a table in Zoho Sheet.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/add-records-to-table" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/add-records-to-table/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "resourceId": "string",
-  "tableName": "Ava Chen",
-  "jsonData": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "resourceId": "string",
+    "tableName": "Ava Chen",
+    "jsonData": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/add-records-to-table', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/add-records-to-table/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,9 +84,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoShee
   },
   body: JSON.stringify({
     connectionId,
-    "resourceId": "string",
-    "tableName": "Ava Chen",
-    "jsonData": "string"
+    arguments: {
+      "resourceId": "string",
+      "tableName": "Ava Chen",
+      "jsonData": "string"
+    }
   })
 });
 

@@ -3,35 +3,39 @@
 Updates a rate plan in Channex.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/channex/latest/actions/update-rate-plan
+POST https://connect.mindcloud.co/v2/universal/apps/channex/actions/update-rate-plan/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Channex `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Channex `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/channex/latest/actions/update-rate-plan" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/channex/actions/update-rate-plan/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "ratePlan": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "ratePlan": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/channex/latest/actions/update-rate-plan', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/channex/actions/update-rate-plan/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "ratePlan": {}
+    arguments: {
+      "id": "string",
+      "ratePlan": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

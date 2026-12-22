@@ -3,42 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/matomo/latest/actions/custom-alerts-add-alert
+POST https://connect.mindcloud.co/v2/universal/apps/matomo/actions/custom-alerts-add-alert/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Matomo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Matomo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/matomo/latest/actions/custom-alerts-add-alert" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/matomo/actions/custom-alerts-add-alert/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "idSites": "1",
-  "period": "day",
-  "emailMe": "ava@example.com",
-  "additionalEmails": "ava@example.com",
-  "phoneNumbers": "string",
-  "metric": "string",
-  "metricCondition": "string",
-  "metricValue": "string",
-  "comparedTo": "string",
-  "reportUniqueId": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/matomo/latest/actions/custom-alerts-add-alert', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "name": "Ava Chen",
     "idSites": "1",
     "period": "day",
@@ -50,6 +28,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/matomo/l
     "metricValue": "string",
     "comparedTo": "string",
     "reportUniqueId": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/matomo/actions/custom-alerts-add-alert/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "Ava Chen",
+      "idSites": "1",
+      "period": "day",
+      "emailMe": "ava@example.com",
+      "additionalEmails": "ava@example.com",
+      "phoneNumbers": "string",
+      "metric": "string",
+      "metricCondition": "string",
+      "metricValue": "string",
+      "comparedTo": "string",
+      "reportUniqueId": "string"
+    }
   })
 });
 
@@ -58,7 +62,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

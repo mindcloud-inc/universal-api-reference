@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Clicksign connection described in [
 Retrieves envelopes from Clicksign.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clicksign/latest/actions/list-envelopes?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clicksign/actions/list-envelopes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clicksign/latest/actions/list-envelopes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clicksign/actions/list-envelopes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,20 +53,22 @@ See the full [List Envelopes action reference](actions/list-envelopes.md), or [t
 Creates an authentication requirement in Clicksign.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clicksign/latest/actions/create-authentication-requirement" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clicksign/actions/create-authentication-requirement/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data.attributes.auth": "string",
-  "data.relationships.document.data.id": "string",
-  "data.relationships.signer.data.id": "string",
-  "envelopeId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data.attributes.auth": "string",
+    "data.relationships.document.data.id": "string",
+    "data.relationships.signer.data.id": "string",
+    "envelopeId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clicksign/latest/actions/create-authentication-requirement', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clicksign/actions/create-authentication-requirement/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,10 +76,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clicksig
   },
   body: JSON.stringify({
     connectionId,
-    "data.attributes.auth": "string",
-    "data.relationships.document.data.id": "string",
-    "data.relationships.signer.data.id": "string",
-    "envelopeId": "string"
+    arguments: {
+      "data.attributes.auth": "string",
+      "data.relationships.document.data.id": "string",
+      "data.relationships.signer.data.id": "string",
+      "envelopeId": "string"
+    }
   })
 });
 

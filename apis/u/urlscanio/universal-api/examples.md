@@ -7,19 +7,26 @@ These examples use the MindCloud API key and urlscan.io connection described in 
 Retrieves your current API quotas from urlscan.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/urlscanio/latest/actions/get-quotas?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/urlscanio/actions/get-quotas/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/urlscanio/latest/actions/get-quotas?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/urlscanio/actions/get-quotas/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,23 +54,25 @@ See the full [Get Quotas action reference](actions/get-quotas.md), or [try it in
 Updates an incident by closing it in urlscan.io.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/urlscanio/latest/actions/close-incident" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/urlscanio/actions/close-incident/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/urlscanio/latest/actions/close-incident', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/urlscanio/actions/close-incident/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

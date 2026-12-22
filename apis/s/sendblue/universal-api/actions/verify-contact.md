@@ -3,25 +3,27 @@
 Sends a verification message to a contact in Sendblue.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/verify-contact
+POST https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/verify-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sendblue `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sendblue `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/verify-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/verify-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "number": "+14155550123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "number": "+14155550123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/verify-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/verify-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendblue
   },
   body: JSON.stringify({
     connectionId,
-    "number": "+14155550123"
+    arguments: {
+      "number": "+14155550123"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

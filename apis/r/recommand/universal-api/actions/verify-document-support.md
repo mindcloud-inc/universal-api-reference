@@ -3,29 +3,40 @@
 Verifies document support for a Recommand recipient.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/recommand/latest/actions/verify-document-support
+POST https://connect.mindcloud.co/v2/universal/apps/recommand/actions/verify-document-support/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Recommand `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Recommand `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/recommand/latest/actions/verify-document-support?connectionId=$CONNECTION_ID&documenttype=string&peppoladdress=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recommand/actions/verify-document-support/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documenttype": "string",
+    "peppoladdress": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "documenttype": "string",
-  "peppoladdress": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/recommand/latest/actions/verify-document-support?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recommand/actions/verify-document-support/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documenttype": "string",
+      "peppoladdress": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

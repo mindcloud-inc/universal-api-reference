@@ -3,26 +3,28 @@
 Creates a form response in Deftform.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/deftform/latest/actions/add-form-response
+POST https://connect.mindcloud.co/v2/universal/apps/deftform/actions/add-form-response/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Deftform `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Deftform `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deftform/latest/actions/add-form-response" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deftform/actions/add-form-response/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string",
-  "data": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string",
+    "data": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deftform/latest/actions/add-form-response', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deftform/actions/add-form-response/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deftform
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string",
-    "data": "[object Object]"
+    arguments: {
+      "formId": "string",
+      "data": "[object Object]"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

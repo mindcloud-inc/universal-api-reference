@@ -3,28 +3,38 @@
 Finds an account tag in Fliqr AI by name.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/fliqrAI/latest/actions/find-account-tag-by-name
+POST https://connect.mindcloud.co/v2/universal/apps/fliqrAI/actions/find-account-tag-by-name/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fliqr AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fliqr AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fliqrAI/latest/actions/find-account-tag-by-name?connectionId=$CONNECTION_ID&tagName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fliqrAI/actions/find-account-tag-by-name/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tagName": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "tagName": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fliqrAI/latest/actions/find-account-tag-by-name?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fliqrAI/actions/find-account-tag-by-name/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "tagName": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

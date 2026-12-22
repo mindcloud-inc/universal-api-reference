@@ -11,36 +11,41 @@ Hygraph is a headless CMS for creating, managing, and delivering structured cont
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Introspect Schema](actions/introspect-schema.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hygraph/latest/actions/introspect-schema?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hygraph/actions/introspect-schema/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Asset From Remote URL](actions/create-asset-from-remote-url.md) | POST | Creates a new asset from a remote URL in Hygraph. |
-| [Delete Asset](actions/delete-asset.md) | DELETE | Deletes an existing asset from Hygraph. |
-| [Get Asset](actions/get-asset.md) | GET | Retrieves an asset from Hygraph. |
-| [List Assets](actions/list-assets.md) | GET | Retrieves assets from Hygraph. |
-| [Publish Asset](actions/publish-asset.md) | PUT | Publishes an asset to content stages in Hygraph. |
-| [Unpublish Asset](actions/unpublish-asset.md) | PUT | Unpublishes an asset from content stages in Hygraph. |
-| [Update Asset Remote URL](actions/update-asset-remote-url.md) | PUT | Updates an existing asset from a remote URL in Hygraph. |
+| [Create Asset From Remote URL](actions/create-asset-from-remote-url.md) | create | Creates a new asset from a remote URL in Hygraph. |
+| [Delete Asset](actions/delete-asset.md) | delete | Deletes an existing asset from Hygraph. |
+| [Get Asset](actions/get-asset.md) | read | Retrieves an asset from Hygraph. |
+| [List Assets](actions/list-assets.md) | read | Retrieves assets from Hygraph. |
+| [Publish Asset](actions/publish-asset.md) | update | Publishes an asset to content stages in Hygraph. |
+| [Unpublish Asset](actions/unpublish-asset.md) | update | Unpublishes an asset from content stages in Hygraph. |
+| [Update Asset Remote URL](actions/update-asset-remote-url.md) | update | Updates an existing asset from a remote URL in Hygraph. |
 
 ### Queries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Execute GraphQL Mutation](actions/execute-graphql-mutation.md) | POST | Executes a GraphQL mutation in Hygraph. |
-| [Execute GraphQL Query](actions/execute-graphql-query.md) | GET | Executes a GraphQL query in Hygraph. |
-| [Introspect Schema](actions/introspect-schema.md) | GET | Retrieves GraphQL schema details from Hygraph. |
+| [Execute GraphQL Mutation](actions/execute-graphql-mutation.md) | create | Executes a GraphQL mutation in Hygraph. |
+| [Execute GraphQL Query](actions/execute-graphql-query.md) | read | Executes a GraphQL query in Hygraph. |
+| [Introspect Schema](actions/introspect-schema.md) | read | Retrieves GraphQL schema details from Hygraph. |
 

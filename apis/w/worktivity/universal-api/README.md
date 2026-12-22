@@ -11,105 +11,112 @@ Worktivity provides time tracking, employee monitoring, project/task management,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Teams](actions/list-teams.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/worktivity/latest/actions/list-teams?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/worktivity/actions/list-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Application Usage Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Application Usage Summary](actions/get-application-usage-summary.md) | GET | Retrieves application usage summaries from Worktivity. |
+| [Get Application Usage Summary](actions/get-application-usage-summary.md) | read | Retrieves application usage summaries from Worktivity. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Customer](actions/create-or-update-customer.md) | PUT | Creates or updates a customer in Worktivity. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Worktivity with optional filters. |
+| [Create or Update Customer](actions/create-or-update-customer.md) | update | Creates or updates a customer in Worktivity. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Worktivity with optional filters. |
 
 ### Employee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Block or Unblock Employee](actions/block-or-unblock-employee.md) | PUT | Blocks or unblocks an employee in Worktivity. |
-| [Create Employee](actions/create-employee.md) | POST | Creates a new employee in Worktivity. |
-| [List Employees](actions/list-employees.md) | GET | Retrieves employees from Worktivity with optional filters. |
-| [Update Employee](actions/update-employee.md) | PUT | Updates an existing employee in Worktivity. |
+| [Block or Unblock Employee](actions/block-or-unblock-employee.md) | update | Blocks or unblocks an employee in Worktivity. |
+| [Create Employee](actions/create-employee.md) | create | Creates a new employee in Worktivity. |
+| [List Employees](actions/list-employees.md) | read | Retrieves employees from Worktivity with optional filters. |
+| [Update Employee](actions/update-employee.md) | update | Updates an existing employee in Worktivity. |
 
 ### Enumeration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List System Enumerations](actions/list-system-enumerations.md) | GET | Retrieves system enumeration values from Worktivity. |
+| [List System Enumerations](actions/list-system-enumerations.md) | read | Retrieves system enumeration values from Worktivity. |
 
 ### Productivity Insight
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Productivity Insights](actions/get-productivity-insights.md) | GET | Retrieves productivity insights from Worktivity for selected filters. |
+| [Get Productivity Insights](actions/get-productivity-insights.md) | read | Retrieves productivity insights from Worktivity for selected filters. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Project](actions/create-or-update-project.md) | PUT | Creates or updates a project in Worktivity. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Worktivity by project ID. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Worktivity with optional filters. |
+| [Create or Update Project](actions/create-or-update-project.md) | update | Creates or updates a project in Worktivity. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Worktivity by project ID. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Worktivity with optional filters. |
 
 ### Screenshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Screenshots](actions/list-screenshots.md) | GET | Retrieves screenshots from Worktivity with optional filters. |
+| [List Screenshots](actions/list-screenshots.md) | read | Retrieves screenshots from Worktivity with optional filters. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Project Task](actions/create-or-update-project-task.md) | PUT | Creates or updates a project task in Worktivity. |
-| [Get Project Task](actions/get-project-task.md) | GET | Retrieves a project task from Worktivity by task ID. |
-| [List Project Tasks](actions/list-project-tasks.md) | GET | Retrieves project tasks from Worktivity with optional filters. |
-| [Update Project Task Assignees](actions/update-project-task-assignees.md) | PUT | Updates assignees for a project task in Worktivity. |
-| [Update Project Task Status](actions/update-project-task-status.md) | PUT | Updates a project task status in Worktivity. |
+| [Create or Update Project Task](actions/create-or-update-project-task.md) | update | Creates or updates a project task in Worktivity. |
+| [Get Project Task](actions/get-project-task.md) | read | Retrieves a project task from Worktivity by task ID. |
+| [List Project Tasks](actions/list-project-tasks.md) | read | Retrieves project tasks from Worktivity with optional filters. |
+| [Update Project Task Assignees](actions/update-project-task-assignees.md) | update | Updates assignees for a project task in Worktivity. |
+| [Update Project Task Status](actions/update-project-task-status.md) | update | Updates a project task status in Worktivity. |
 
 ### Task Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Task Comments](actions/list-project-task-comments.md) | GET | Retrieves project task comments from Worktivity. |
+| [List Project Task Comments](actions/list-project-task-comments.md) | read | Retrieves project task comments from Worktivity. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Team](actions/create-or-update-team.md) | PUT | Creates or updates a team in Worktivity. |
-| [List Teams](actions/list-teams.md) | GET | Retrieves teams from Worktivity with optional filters. |
+| [Create or Update Team](actions/create-or-update-team.md) | update | Creates or updates a team in Worktivity. |
+| [List Teams](actions/list-teams.md) | read | Retrieves teams from Worktivity with optional filters. |
 
 ### Time Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Manual Time Entries](actions/list-manual-time-entries.md) | GET | Retrieves manual time entries from Worktivity. |
+| [List Manual Time Entries](actions/list-manual-time-entries.md) | read | Retrieves manual time entries from Worktivity. |
 
 ### Timesheet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Timesheets](actions/list-timesheets.md) | GET | Retrieves timesheets from Worktivity with date filters. |
+| [List Timesheets](actions/list-timesheets.md) | read | Retrieves timesheets from Worktivity with date filters. |
 
 ### Work Times Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Work Times Analytics](actions/get-work-times-analytics.md) | GET | Retrieves work time analytics from Worktivity. |
+| [Get Work Times Analytics](actions/get-work-times-analytics.md) | read | Retrieves work time analytics from Worktivity. |
 

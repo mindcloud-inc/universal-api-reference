@@ -3,28 +3,38 @@
 Deletes an existing voice clone from Voicemaker.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/voicemaker/latest/actions/delete-voice-clone
+POST https://connect.mindcloud.co/v2/universal/apps/voicemaker/actions/delete-voice-clone/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Voicemaker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Voicemaker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/voicemaker/latest/actions/delete-voice-clone?connectionId=$CONNECTION_ID&voiceId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voicemaker/actions/delete-voice-clone/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "voiceId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "voiceId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/voicemaker/latest/actions/delete-voice-clone?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voicemaker/actions/delete-voice-clone/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "voiceId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

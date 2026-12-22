@@ -11,26 +11,33 @@ Read HTTP status dog representations as JPEG, WebP, JXL, AVIF, or JSON.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get HTTP Status Dog AVIF](actions/get-http-status-dog-avif.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hTTPDogs/latest/actions/get-http-status-dog-avif?connectionId=$CONNECTION_ID&statusCode=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hTTPDogs/actions/get-http-status-dog-avif/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "statusCode": 1
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Http Status Dog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get HTTP Status Dog AVIF](actions/get-http-status-dog-avif.md) | GET |  |
-| [Get HTTP Status Dog JPEG](actions/get-http-status-dog-jpeg.md) | GET |  |
-| [Get HTTP Status Dog JSON](actions/get-http-status-dog-json.md) | GET |  |
-| [Get HTTP Status Dog JXL](actions/get-http-status-dog-jxl.md) | GET |  |
-| [Get HTTP Status Dog WebP](actions/get-http-status-dog-webp.md) | GET |  |
+| [Get HTTP Status Dog AVIF](actions/get-http-status-dog-avif.md) | read |  |
+| [Get HTTP Status Dog JPEG](actions/get-http-status-dog-jpeg.md) | read |  |
+| [Get HTTP Status Dog JSON](actions/get-http-status-dog-json.md) | read |  |
+| [Get HTTP Status Dog JXL](actions/get-http-status-dog-jxl.md) | read |  |
+| [Get HTTP Status Dog WebP](actions/get-http-status-dog-webp.md) | read |  |
 

@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Dappier connection described in [au
 Retrieves a real-time AI search response from Dappier.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dappier/latest/actions/search-real-time-data?connectionId=$CONNECTION_ID&aiModelId=am_01j06ytn18ejftedz6dyhz2b15&query=What%20is%20the%20weather%20in%20Austin%20today%3F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dappier/actions/search-real-time-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "aiModelId": "am_01j06ytn18ejftedz6dyhz2b15",
+    "query": "What is the weather in Austin today?"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "aiModelId": "am_01j06ytn18ejftedz6dyhz2b15",
-  "query": "What is the weather in Austin today?"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dappier/latest/actions/search-real-time-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dappier/actions/search-real-time-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "aiModelId": "am_01j06ytn18ejftedz6dyhz2b15",
+      "query": "What is the weather in Austin today?"
+    }
+  })
 });
 
 const { success, data } = await response.json();

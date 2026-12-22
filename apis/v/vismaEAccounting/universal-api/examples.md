@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Visma eAccounting connection descri
 Retrieves all customers from Visma eAccounting.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vismaEAccounting/latest/actions/list-customers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vismaEAccounting/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vismaEAccounting/latest/actions/list-customers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vismaEAccounting/actions/list-customers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,23 +67,25 @@ See the full [List Customers action reference](actions/list-customers.md), or [t
 Accepts an existing quote in Visma eAccounting.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/vismaEAccounting/latest/actions/accept-quote" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vismaEAccounting/actions/accept-quote/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vismaEAccounting/latest/actions/accept-quote', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vismaEAccounting/actions/accept-quote/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

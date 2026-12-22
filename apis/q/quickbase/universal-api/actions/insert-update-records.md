@@ -3,26 +3,28 @@
 Creates Quickbase records, or updates matching records if they exist.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/quickbase/latest/actions/insert-update-records
+POST https://connect.mindcloud.co/v2/universal/apps/quickbase/actions/insert-update-records/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Quickbase `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Quickbase `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quickbase/latest/actions/insert-update-records" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickbase/actions/insert-update-records/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "to": "string",
-  "data": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "to": "string",
+    "data": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quickbase/latest/actions/insert-update-records', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quickbase/actions/insert-update-records/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quickbas
   },
   body: JSON.stringify({
     connectionId,
-    "to": "string",
-    "data": "string"
+    arguments: {
+      "to": "string",
+      "data": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

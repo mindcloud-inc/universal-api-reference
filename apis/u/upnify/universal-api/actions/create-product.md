@@ -3,45 +3,20 @@
 Creates a new product in Upnify.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-product
+POST https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Upnify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Upnify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "idProductoServicioMx": 1,
-  "idUnidadMx": 1,
-  "codigo": "string",
-  "nombre": "string",
-  "costo": 1,
-  "unidad": "string",
-  "precioMinimo": 1,
-  "existencia": 1,
-  "tkMarca": "string",
-  "tkLinea": "string",
-  "precio1": 1,
-  "comision1": 1,
-  "impuesto1": 1,
-  "impuestoR1": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-product', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "idProductoServicioMx": 1,
     "idUnidadMx": 1,
     "codigo": "string",
@@ -56,6 +31,35 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/l
     "comision1": 1,
     "impuesto1": 1,
     "impuestoR1": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-product/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "idProductoServicioMx": 1,
+      "idUnidadMx": 1,
+      "codigo": "string",
+      "nombre": "string",
+      "costo": 1,
+      "unidad": "string",
+      "precioMinimo": 1,
+      "existencia": 1,
+      "tkMarca": "string",
+      "tkLinea": "string",
+      "precio1": 1,
+      "comision1": 1,
+      "impuesto1": 1,
+      "impuestoR1": 1
+    }
   })
 });
 
@@ -64,7 +68,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

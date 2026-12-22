@@ -11,161 +11,168 @@ Protect networks, block threats, and manage DNS filtering policies
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Networks](actions/list-networks.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dNSFilter/latest/actions/list-networks?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dNSFilter/actions/list-networks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Application](actions/get-application.md) | GET |  |
-| [List All Applications](actions/list-all-applications.md) | GET |  |
-| [List Applications](actions/list-applications.md) | GET |  |
+| [Get Application](actions/get-application.md) | read |  |
+| [List All Applications](actions/list-all-applications.md) | read |  |
+| [List Applications](actions/list-applications.md) | read |  |
 
 ### Application Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Application Category](actions/get-application-category.md) | GET |  |
-| [List Application Categories](actions/list-application-categories.md) | GET |  |
+| [Get Application Category](actions/get-application-category.md) | read |  |
+| [List Application Categories](actions/list-application-categories.md) | read |  |
 
 ### Block Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Block Page](actions/get-block-page.md) | GET |  |
-| [List Block Pages](actions/list-block-pages.md) | GET |  |
+| [Get Block Page](actions/get-block-page.md) | read |  |
+| [List Block Pages](actions/list-block-pages.md) | read |  |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Category](actions/get-category.md) | GET |  |
-| [List All Categories](actions/list-all-categories.md) | GET |  |
-| [List Categories](actions/list-categories.md) | GET |  |
+| [Get Category](actions/get-category.md) | read |  |
+| [List All Categories](actions/list-all-categories.md) | read |  |
+| [List Categories](actions/list-categories.md) | read |  |
 
 ### Domain Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Lookup Domains](actions/bulk-lookup-domains.md) | GET |  |
-| [Lookup Domain](actions/lookup-domain.md) | GET |  |
+| [Bulk Lookup Domains](actions/bulk-lookup-domains.md) | read |  |
+| [Lookup Domain](actions/lookup-domain.md) | read |  |
 
 ### Domain Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Domain Note](actions/get-domain-note.md) | GET |  |
+| [Get Domain Note](actions/get-domain-note.md) | read |  |
 
 ### Ip Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IP Address](actions/get-ip-address.md) | GET |  |
-| [List All IP Addresses](actions/list-all-ip-addresses.md) | GET |  |
-| [List IP Addresses](actions/list-ip-addresses.md) | GET |  |
+| [Get IP Address](actions/get-ip-address.md) | read |  |
+| [List All IP Addresses](actions/list-all-ip-addresses.md) | read |  |
+| [List IP Addresses](actions/list-ip-addresses.md) | read |  |
 
 ### Ip Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify IP Address](actions/verify-ip-address.md) | GET |  |
+| [Verify IP Address](actions/verify-ip-address.md) | read |  |
 
 ### Mac Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get MAC Address](actions/get-mac-address.md) | GET |  |
-| [List All MAC Addresses](actions/list-all-mac-addresses.md) | GET |  |
-| [List MAC Addresses](actions/list-mac-addresses.md) | GET |  |
+| [Get MAC Address](actions/get-mac-address.md) | read |  |
+| [List All MAC Addresses](actions/list-all-mac-addresses.md) | read |  |
+| [List MAC Addresses](actions/list-mac-addresses.md) | read |  |
 
 ### Network
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Network](actions/get-network.md) | GET |  |
-| [List All Networks](actions/list-all-networks.md) | GET |  |
-| [List Networks](actions/list-networks.md) | GET |  |
+| [Get Network](actions/get-network.md) | read |  |
+| [List All Networks](actions/list-all-networks.md) | read |  |
+| [List Networks](actions/list-networks.md) | read |  |
 
 ### Network Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Network Counts](actions/get-network-counts.md) | GET |  |
+| [Get Network Counts](actions/get-network-counts.md) | read |  |
 
 ### Network Geo
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Network Geo](actions/get-network-geo.md) | GET |  |
+| [Get Network Geo](actions/get-network-geo.md) | read |  |
 
 ### Network Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup Network](actions/lookup-network.md) | GET |  |
+| [Lookup Network](actions/lookup-network.md) | read |  |
 
 ### Network Subnet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Network Subnet](actions/get-network-subnet.md) | GET |  |
-| [List Network Subnets](actions/list-network-subnets.md) | GET |  |
+| [Get Network Subnet](actions/get-network-subnet.md) | read |  |
+| [List Network Subnets](actions/list-network-subnets.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET |  |
-| [List All Organizations](actions/list-all-organizations.md) | GET |  |
-| [List Organizations](actions/list-organizations.md) | GET |  |
+| [Get Organization](actions/get-organization.md) | read |  |
+| [List All Organizations](actions/list-all-organizations.md) | read |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
 
 ### Organization Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Settings](actions/get-organization-settings.md) | GET |  |
+| [Get Organization Settings](actions/get-organization-settings.md) | read |  |
 
 ### Organization User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization User](actions/get-organization-user.md) | GET |  |
-| [List Organization Users](actions/list-organization-users.md) | GET |  |
+| [Get Organization User](actions/get-organization-user.md) | read |  |
+| [List Organization Users](actions/list-organization-users.md) | read |  |
 
 ### Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Policy](actions/get-policy.md) | GET |  |
-| [List All Policies](actions/list-all-policies.md) | GET |  |
-| [List Policies](actions/list-policies.md) | GET |  |
+| [Get Policy](actions/get-policy.md) | read |  |
+| [List All Policies](actions/list-all-policies.md) | read |  |
+| [List Policies](actions/list-policies.md) | read |  |
 
 ### Policy Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Policy Application](actions/get-policy-application.md) | GET |  |
+| [Get Policy Application](actions/get-policy-application.md) | read |  |
 
 ### Policy Permissive Mode
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Policy Permissive Mode](actions/get-policy-permissive-mode.md) | GET |  |
+| [Get Policy Permissive Mode](actions/get-policy-permissive-mode.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 

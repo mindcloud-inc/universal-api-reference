@@ -3,31 +3,33 @@
 Creates a custom regex rule in Merge Agent Handler.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mergeAgentHandler/latest/actions/create-custom-regex-rule
+POST https://connect.mindcloud.co/v2/universal/apps/mergeAgentHandler/actions/create-custom-regex-rule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Merge Agent Handler `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Merge Agent Handler `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mergeAgentHandler/latest/actions/create-custom-regex-rule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mergeAgentHandler/actions/create-custom-regex-rule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mergeAgentHandler/latest/actions/create-custom-regex-rule', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mergeAgentHandler/actions/create-custom-regex-rule/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

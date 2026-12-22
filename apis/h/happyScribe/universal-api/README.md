@@ -11,58 +11,65 @@ HappyScribe API integration for uploads, transcription orders, exports, translat
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Signed URL](actions/get-signed-url.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/get-signed-url?connectionId=$CONNECTION_ID&filename=my_media.mp3" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/get-signed-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "my_media.mp3"
+  }
+}'
 ```
 
 ## Actions (12)
 
 ### Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Export](actions/create-export.md) | POST | Creates a new export in HappyScribe. |
-| [Retrieve Export](actions/retrieve-export.md) | GET | Retrieves an export from HappyScribe. |
+| [Create Export](actions/create-export.md) | create | Creates a new export in HappyScribe. |
+| [Retrieve Export](actions/retrieve-export.md) | read | Retrieves an export from HappyScribe. |
 
 ### Glossary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Glossaries](actions/list-glossaries.md) | GET | Retrieves glossaries from HappyScribe. |
+| [List Glossaries](actions/list-glossaries.md) | read | Retrieves glossaries from HappyScribe. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Confirm Order](actions/confirm-order.md) | PUT | Confirms an order in HappyScribe. |
-| [Create Transcription or Subtitling Order](actions/create-transcription-or-subtitling-order.md) | POST | Creates a transcription or subtitling order in HappyScribe. |
-| [Create Translation Order](actions/create-translation-order.md) | POST | Creates a translation order in HappyScribe. |
-| [Retrieve Order](actions/retrieve-order.md) | GET | Retrieves an order from HappyScribe. |
+| [Confirm Order](actions/confirm-order.md) | update | Confirms an order in HappyScribe. |
+| [Create Transcription or Subtitling Order](actions/create-transcription-or-subtitling-order.md) | create | Creates a transcription or subtitling order in HappyScribe. |
+| [Create Translation Order](actions/create-translation-order.md) | create | Creates a translation order in HappyScribe. |
+| [Retrieve Order](actions/retrieve-order.md) | read | Retrieves an order from HappyScribe. |
 
 ### Style Guide
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Style Guides](actions/list-style-guides.md) | GET | Retrieves style guides from HappyScribe. |
+| [List Style Guides](actions/list-style-guides.md) | read | Retrieves style guides from HappyScribe. |
 
 ### Transcription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Transcription](actions/delete-transcription.md) | DELETE | Deletes a transcription from HappyScribe. |
-| [List Transcriptions](actions/list-transcriptions.md) | GET | Retrieves transcriptions from HappyScribe. |
-| [Retrieve Transcription](actions/retrieve-transcription.md) | GET | Retrieves a transcription from HappyScribe. |
+| [Delete Transcription](actions/delete-transcription.md) | delete | Deletes a transcription from HappyScribe. |
+| [List Transcriptions](actions/list-transcriptions.md) | read | Retrieves transcriptions from HappyScribe. |
+| [Retrieve Transcription](actions/retrieve-transcription.md) | read | Retrieves a transcription from HappyScribe. |
 
 ### Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Signed URL](actions/get-signed-url.md) | GET | Retrieves a signed upload URL from HappyScribe. |
+| [Get Signed URL](actions/get-signed-url.md) | read | Retrieves a signed upload URL from HappyScribe. |
 

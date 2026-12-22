@@ -3,29 +3,31 @@
 Creates a data item in Showcase Workshop.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/showcaseWorkshop/latest/actions/add-data
+POST https://connect.mindcloud.co/v2/universal/apps/showcaseWorkshop/actions/add-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Showcase Workshop `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Showcase Workshop `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/showcaseWorkshop/latest/actions/add-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/showcaseWorkshop/actions/add-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dataName": "Form1",
-  "showcaseId": 1,
-  "userEmail": "name@example.com",
-  "content": "[object Object]",
-  "dateEntered": "2013-01-28T13:01:01Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataName": "Form1",
+    "showcaseId": 1,
+    "userEmail": "name@example.com",
+    "content": "[object Object]",
+    "dateEntered": "2013-01-28T13:01:01Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/showcaseWorkshop/latest/actions/add-data', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/showcaseWorkshop/actions/add-data/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/showcase
   },
   body: JSON.stringify({
     connectionId,
-    "dataName": "Form1",
-    "showcaseId": 1,
-    "userEmail": "name@example.com",
-    "content": "[object Object]",
-    "dateEntered": "2013-01-28T13:01:01Z"
+    arguments: {
+      "dataName": "Form1",
+      "showcaseId": 1,
+      "userEmail": "name@example.com",
+      "content": "[object Object]",
+      "dateEntered": "2013-01-28T13:01:01Z"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

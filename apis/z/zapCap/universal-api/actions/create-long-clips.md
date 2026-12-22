@@ -3,27 +3,29 @@
 Creates a long clip task in ZapCap.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zapCap/latest/actions/create-long-clips
+POST https://connect.mindcloud.co/v2/universal/apps/zapCap/actions/create-long-clips/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ZapCap `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ZapCap `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zapCap/latest/actions/create-long-clips" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zapCap/actions/create-long-clips/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "videoId": "string",
-  "maxClips": 1,
-  "durationRange": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "videoId": "string",
+    "maxClips": 1,
+    "durationRange": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zapCap/latest/actions/create-long-clips', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zapCap/actions/create-long-clips/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zapCap/l
   },
   body: JSON.stringify({
     connectionId,
-    "videoId": "string",
-    "maxClips": 1,
-    "durationRange": "string"
+    arguments: {
+      "videoId": "string",
+      "maxClips": 1,
+      "durationRange": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,92 +11,97 @@ Simple CRM for contact management, marketing campaigns, sales pipelines, and aut
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Identify Organization](actions/identify-organization.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nextLead/latest/actions/identify-organization?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextLead/actions/identify-organization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Action](actions/create-action.md) | POST | Creates a new task in NextLead. |
+| [Create Action](actions/create-action.md) | create | Creates a new task in NextLead. |
 
 ### Action Column
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Action Columns](actions/list-action-columns.md) | GET | Retrieves action stage columns from NextLead. |
+| [List Action Columns](actions/list-action-columns.md) | read | Retrieves action stage columns from NextLead. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Contact](actions/find-contact.md) | GET | Finds a contact in NextLead by email or LinkedIn. |
+| [Find Contact](actions/find-contact.md) | read | Finds a contact in NextLead by email or LinkedIn. |
 
 ### Conversion Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Conversion Statuses](actions/list-conversion-statuses.md) | GET | Retrieves available conversion statuses from NextLead. |
+| [List Conversion Statuses](actions/list-conversion-statuses.md) | read | Retrieves available conversion statuses from NextLead. |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves available contact custom fields from NextLead. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves available contact custom fields from NextLead. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Form](actions/create-form.md) | POST | Creates a new audience list form in NextLead. |
-| [Get Form](actions/get-form.md) | GET | Retrieves a form from NextLead by list ID. |
+| [Create Form](actions/create-form.md) | create | Creates a new audience list form in NextLead. |
+| [Get Form](actions/get-form.md) | read | Retrieves a form from NextLead by list ID. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lists](actions/list-lists.md) | GET | Retrieves audience lists with details from NextLead. |
+| [List Lists](actions/list-lists.md) | read | Retrieves audience lists with details from NextLead. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Identify Organization](actions/identify-organization.md) | GET | Verifies your API key and retrieves your NextLead organization. |
+| [Identify Organization](actions/identify-organization.md) | read | Verifies your API key and retrieves your NextLead organization. |
 
 ### Sale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sale](actions/create-sale.md) | POST | Creates a new sales deal in NextLead. |
+| [Create Sale](actions/create-sale.md) | create | Creates a new sales deal in NextLead. |
 
 ### Sales Column
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sales Columns](actions/list-sales-columns.md) | GET | Retrieves sales stage columns from NextLead. |
+| [List Sales Columns](actions/list-sales-columns.md) | read | Retrieves sales stage columns from NextLead. |
 
 ### Structure
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Structure](actions/create-structure.md) | POST | Creates a new structure in NextLead. |
-| [Delete Structure](actions/delete-structure.md) | DELETE | Deletes an existing structure from NextLead. |
-| [Edit Structure](actions/edit-structure.md) | PUT | Updates an existing structure in NextLead. |
-| [List Structures](actions/list-structures.md) | GET | Retrieves all organization structures from NextLead. |
+| [Create Structure](actions/create-structure.md) | create | Creates a new structure in NextLead. |
+| [Delete Structure](actions/delete-structure.md) | delete | Deletes an existing structure from NextLead. |
+| [Edit Structure](actions/edit-structure.md) | update | Updates an existing structure in NextLead. |
+| [List Structures](actions/list-structures.md) | read | Retrieves all organization structures from NextLead. |
 
 ### Team Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Members](actions/list-team-members.md) | GET | Retrieves your organization's team members from NextLead. |
+| [List Team Members](actions/list-team-members.md) | read | Retrieves your organization's team members from NextLead. |
 

@@ -3,30 +3,32 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/create-new-team
+POST https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/create-new-team/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kite Suite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kite Suite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/create-new-team" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/create-new-team/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "name": "Ava Chen",
-  "description": "string",
-  "members[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {},
+    "name": "Ava Chen",
+    "description": "string",
+    "members[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/create-new-team', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/create-new-team/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuit
   },
   body: JSON.stringify({
     connectionId,
-    "body": {},
-    "name": "Ava Chen",
-    "description": "string",
-    "members[]": ["string"]
+    arguments: {
+      "body": {},
+      "name": "Ava Chen",
+      "description": "string",
+      "members[]": ["string"]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

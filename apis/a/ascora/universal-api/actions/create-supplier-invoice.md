@@ -3,38 +3,20 @@
 Creates a new supplier invoice in Ascora.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ascora/latest/actions/create-supplier-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/ascora/actions/create-supplier-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ascora `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ascora `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ascora/latest/actions/create-supplier-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ascora/actions/create-supplier-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "trackingNumber": "SUP-20260324-001",
-  "invoiceDate": "2026-03-24",
-  "dueDate": "2026-04-24",
-  "supplier.name": "Codex Stage3 Supplier 202603241835",
-  "lines[].description": "PVC fittings",
-  "lines[].quantity": "1",
-  "lines[].totalAmountExTax": "50"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ascora/latest/actions/create-supplier-invoice', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "trackingNumber": "SUP-20260324-001",
     "invoiceDate": "2026-03-24",
     "dueDate": "2026-04-24",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ascora/l
     "lines[].description": "PVC fittings",
     "lines[].quantity": "1",
     "lines[].totalAmountExTax": "50"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ascora/actions/create-supplier-invoice/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "trackingNumber": "SUP-20260324-001",
+      "invoiceDate": "2026-03-24",
+      "dueDate": "2026-04-24",
+      "supplier.name": "Codex Stage3 Supplier 202603241835",
+      "lines[].description": "PVC fittings",
+      "lines[].quantity": "1",
+      "lines[].totalAmountExTax": "50"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,40 @@
 Retrieves chats from Social Intents using a date range.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/socialIntents/latest/actions/list-chats-by-date-range
+POST https://connect.mindcloud.co/v2/universal/apps/socialIntents/actions/list-chats-by-date-range/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Social Intents `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Social Intents `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/socialIntents/latest/actions/list-chats-by-date-range?connectionId=$CONNECTION_ID&dateFrom=2025-01-01&dateTo=2025-01-31" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/socialIntents/actions/list-chats-by-date-range/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dateFrom": "2025-01-01",
+    "dateTo": "2025-01-31"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "dateFrom": "2025-01-01",
-  "dateTo": "2025-01-31"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/socialIntents/latest/actions/list-chats-by-date-range?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/socialIntents/actions/list-chats-by-date-range/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "dateFrom": "2025-01-01",
+      "dateTo": "2025-01-31"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

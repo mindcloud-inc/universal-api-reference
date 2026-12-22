@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/salesmate/latest/actions/add-activity": {
+    "/v2/universal/apps/salesmate/actions/add-activity/run": {
       "post": {
         "operationId": "salesmate.add-activity",
         "summary": "Add Activity",
@@ -39,69 +39,77 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "title",
-                  "owner",
-                  "type"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "title": {
-                    "type": "string",
-                    "description": "Activity title."
-                  },
-                  "owner": {
-                    "type": "number",
-                    "description": "Salesmate user ID that owns the activity."
-                  },
-                  "type": {
-                    "type": "string",
-                    "description": "Activity type such as Call or Meeting."
-                  },
-                  "dueDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "Activity due date/time."
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "Internal activity description."
-                  },
-                  "duration": {
-                    "type": "number",
-                    "description": "Activity duration in minutes."
-                  },
-                  "primaryContact": {
-                    "type": "number",
-                    "description": "Primary contact linked to the activity."
-                  },
-                  "tags": {
-                    "type": "string",
-                    "description": "Comma-separated tag list."
-                  },
-                  "isCalendarInvite": {
-                    "type": "boolean",
-                    "description": "Whether Salesmate should send a calendar invite.",
-                    "default": false,
-                    "x-mindcloud-advanced": true
-                  },
-                  "isCompleted": {
-                    "type": "boolean",
-                    "description": "Whether the activity is already completed.",
-                    "default": false,
-                    "x-mindcloud-advanced": true
-                  },
-                  "followers[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "title",
+                      "owner",
+                      "type"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "Activity title."
+                      },
+                      "owner": {
+                        "type": "number",
+                        "description": "Salesmate user ID that owns the activity."
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "Activity type such as Call or Meeting."
+                      },
+                      "dueDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Activity due date/time."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Internal activity description."
+                      },
+                      "duration": {
+                        "type": "number",
+                        "description": "Activity duration in minutes."
+                      },
+                      "primaryContact": {
+                        "type": "number",
+                        "description": "Primary contact linked to the activity."
+                      },
+                      "tags": {
+                        "type": "string",
+                        "description": "Comma-separated tag list."
+                      },
+                      "isCalendarInvite": {
+                        "type": "boolean",
+                        "description": "Whether Salesmate should send a calendar invite.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "isCompleted": {
+                        "type": "boolean",
+                        "description": "Whether the activity is already completed.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "followers[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Follower objects such as { userId } or { contactId }.",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "Follower objects such as { userId } or { contactId }.",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -118,8 +126,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -149,121 +156,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/add-company": {
+    "/v2/universal/apps/salesmate/actions/add-company/run": {
       "post": {
         "operationId": "salesmate.add-company",
         "summary": "Add Company",
@@ -282,50 +201,58 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "name",
-                  "owner"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "name": {
-                    "type": "string",
-                    "description": "Company name."
-                  },
-                  "owner": {
-                    "type": "number",
-                    "description": "Salesmate user ID that owns the company."
-                  },
-                  "website": {
-                    "type": "string",
-                    "description": "Company website URL."
-                  },
-                  "phone": {
-                    "type": "string",
-                    "description": "Primary phone number."
-                  },
-                  "otherPhone": {
-                    "type": "string",
-                    "description": "Secondary phone number.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "currency": {
-                    "type": "string",
-                    "description": "Three-letter ISO currency code.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "Internal company description.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "tags": {
-                    "type": "string",
-                    "description": "Comma-separated tag list.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "owner"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Company name."
+                      },
+                      "owner": {
+                        "type": "number",
+                        "description": "Salesmate user ID that owns the company."
+                      },
+                      "website": {
+                        "type": "string",
+                        "description": "Company website URL."
+                      },
+                      "phone": {
+                        "type": "string",
+                        "description": "Primary phone number."
+                      },
+                      "otherPhone": {
+                        "type": "string",
+                        "description": "Secondary phone number.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "currency": {
+                        "type": "string",
+                        "description": "Three-letter ISO currency code.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Internal company description.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "tags": {
+                        "type": "string",
+                        "description": "Comma-separated tag list.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -342,8 +269,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -373,121 +299,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/add-company-note": {
+    "/v2/universal/apps/salesmate/actions/add-company-note/run": {
       "post": {
         "operationId": "salesmate.add-company-note",
         "summary": "Add Company Note",
@@ -506,22 +344,30 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "companyId",
-                  "note"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "companyId": {
-                    "type": "number",
-                    "description": "Salesmate company ID."
-                  },
-                  "note": {
-                    "type": "string",
-                    "description": "Note body in HTML or rich text markup."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "companyId",
+                      "note"
+                    ],
+                    "properties": {
+                      "companyId": {
+                        "type": "number",
+                        "description": "Salesmate company ID."
+                      },
+                      "note": {
+                        "type": "string",
+                        "description": "Note body in HTML or rich text markup."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -538,8 +384,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -569,121 +414,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/add-contact": {
+    "/v2/universal/apps/salesmate/actions/add-contact/run": {
       "post": {
         "operationId": "salesmate.add-contact",
         "summary": "Add Contact",
@@ -702,56 +459,64 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "lastName",
-                  "owner"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "firstName": {
-                    "type": "string",
-                    "description": "Contact first name."
-                  },
-                  "lastName": {
-                    "type": "string",
-                    "description": "Contact last name."
-                  },
-                  "email": {
-                    "type": "string",
-                    "description": "Primary email address."
-                  },
-                  "mobile": {
-                    "type": "string",
-                    "description": "Mobile phone number."
-                  },
-                  "owner": {
-                    "type": "number",
-                    "description": "Salesmate user ID that owns the contact."
-                  },
-                  "company": {
-                    "type": "number",
-                    "description": "Existing company ID linked to the contact."
-                  },
-                  "designation": {
-                    "type": "string",
-                    "description": "Job title or role."
-                  },
-                  "website": {
-                    "type": "string",
-                    "description": "Website URL."
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "Internal description for the contact.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "tags": {
-                    "type": "string",
-                    "description": "Comma-separated tag list.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "lastName",
+                      "owner"
+                    ],
+                    "properties": {
+                      "firstName": {
+                        "type": "string",
+                        "description": "Contact first name."
+                      },
+                      "lastName": {
+                        "type": "string",
+                        "description": "Contact last name."
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "Primary email address."
+                      },
+                      "mobile": {
+                        "type": "string",
+                        "description": "Mobile phone number."
+                      },
+                      "owner": {
+                        "type": "number",
+                        "description": "Salesmate user ID that owns the contact."
+                      },
+                      "company": {
+                        "type": "number",
+                        "description": "Existing company ID linked to the contact."
+                      },
+                      "designation": {
+                        "type": "string",
+                        "description": "Job title or role."
+                      },
+                      "website": {
+                        "type": "string",
+                        "description": "Website URL."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Internal description for the contact.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "tags": {
+                        "type": "string",
+                        "description": "Comma-separated tag list.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -768,8 +533,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -799,121 +563,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/add-contact-note": {
+    "/v2/universal/apps/salesmate/actions/add-contact-note/run": {
       "post": {
         "operationId": "salesmate.add-contact-note",
         "summary": "Add Contact Note",
@@ -932,22 +608,30 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "contactId",
-                  "note"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "contactId": {
-                    "type": "number",
-                    "description": "Salesmate contact ID."
-                  },
-                  "note": {
-                    "type": "string",
-                    "description": "Note body in HTML or rich text markup."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "contactId",
+                      "note"
+                    ],
+                    "properties": {
+                      "contactId": {
+                        "type": "number",
+                        "description": "Salesmate contact ID."
+                      },
+                      "note": {
+                        "type": "string",
+                        "description": "Note body in HTML or rich text markup."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -964,8 +648,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -995,121 +678,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/add-deal": {
+    "/v2/universal/apps/salesmate/actions/add-deal/run": {
       "post": {
         "operationId": "salesmate.add-deal",
         "summary": "Add Deal",
@@ -1128,74 +723,82 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "title",
-                  "owner"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "title": {
-                    "type": "string",
-                    "description": "Deal title."
-                  },
-                  "owner": {
-                    "type": "number",
-                    "description": "Salesmate user ID that owns the deal."
-                  },
-                  "primaryContact": {
-                    "type": "number",
-                    "description": "Primary contact linked to the deal."
-                  },
-                  "primaryCompany": {
-                    "type": "number",
-                    "description": "Primary company linked to the deal."
-                  },
-                  "dealValue": {
-                    "type": "number",
-                    "description": "Deal value amount."
-                  },
-                  "estimatedCloseDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "Estimated close date/time."
-                  },
-                  "pipeline": {
-                    "type": "string",
-                    "description": "Pipeline name.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "stage": {
-                    "type": "string",
-                    "description": "Pipeline stage.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "status": {
-                    "type": "string",
-                    "description": "Deal status.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "priority": {
-                    "type": "string",
-                    "description": "Deal priority.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "source": {
-                    "type": "string",
-                    "description": "Deal source.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "Internal deal description.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "tags": {
-                    "type": "string",
-                    "description": "Comma-separated tag list.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "title",
+                      "owner"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "Deal title."
+                      },
+                      "owner": {
+                        "type": "number",
+                        "description": "Salesmate user ID that owns the deal."
+                      },
+                      "primaryContact": {
+                        "type": "number",
+                        "description": "Primary contact linked to the deal."
+                      },
+                      "primaryCompany": {
+                        "type": "number",
+                        "description": "Primary company linked to the deal."
+                      },
+                      "dealValue": {
+                        "type": "number",
+                        "description": "Deal value amount."
+                      },
+                      "estimatedCloseDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Estimated close date/time."
+                      },
+                      "pipeline": {
+                        "type": "string",
+                        "description": "Pipeline name.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "stage": {
+                        "type": "string",
+                        "description": "Pipeline stage.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "status": {
+                        "type": "string",
+                        "description": "Deal status.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "priority": {
+                        "type": "string",
+                        "description": "Deal priority.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "Deal source.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Internal deal description.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "tags": {
+                        "type": "string",
+                        "description": "Comma-separated tag list.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1212,8 +815,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1243,121 +845,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/add-deal-note": {
+    "/v2/universal/apps/salesmate/actions/add-deal-note/run": {
       "post": {
         "operationId": "salesmate.add-deal-note",
         "summary": "Add Deal Note",
@@ -1376,22 +890,30 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "dealId",
-                  "note"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "dealId": {
-                    "type": "number",
-                    "description": "Salesmate deal ID."
-                  },
-                  "note": {
-                    "type": "string",
-                    "description": "Note body in HTML or rich text markup."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "dealId",
+                      "note"
+                    ],
+                    "properties": {
+                      "dealId": {
+                        "type": "number",
+                        "description": "Salesmate deal ID."
+                      },
+                      "note": {
+                        "type": "string",
+                        "description": "Note body in HTML or rich text markup."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1408,8 +930,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1439,122 +960,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/delete-activity": {
-      "delete": {
+    "/v2/universal/apps/salesmate/actions/delete-activity/run": {
+      "post": {
         "operationId": "salesmate.delete-activity",
         "summary": "Delete Activity",
         "externalDocs": {
@@ -1565,27 +998,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "activityId",
-            "in": "query",
-            "required": true,
-            "description": "Salesmate activity ID.",
-            "schema": {
-              "type": "number",
-              "description": "Salesmate activity ID."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "activityId"
+                    ],
+                    "properties": {
+                      "activityId": {
+                        "type": "number",
+                        "description": "Salesmate activity ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1595,8 +1040,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1626,122 +1070,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/delete-company": {
-      "delete": {
+    "/v2/universal/apps/salesmate/actions/delete-company/run": {
+      "post": {
         "operationId": "salesmate.delete-company",
         "summary": "Delete Company",
         "externalDocs": {
@@ -1752,27 +1108,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "description": "Salesmate company ID.",
-            "schema": {
-              "type": "number",
-              "description": "Salesmate company ID."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "companyId"
+                    ],
+                    "properties": {
+                      "companyId": {
+                        "type": "number",
+                        "description": "Salesmate company ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1782,8 +1150,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1813,122 +1180,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/delete-contact": {
-      "delete": {
+    "/v2/universal/apps/salesmate/actions/delete-contact/run": {
+      "post": {
         "operationId": "salesmate.delete-contact",
         "summary": "Delete Contact",
         "externalDocs": {
@@ -1939,27 +1218,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "contactId",
-            "in": "query",
-            "required": true,
-            "description": "Salesmate contact ID.",
-            "schema": {
-              "type": "number",
-              "description": "Salesmate contact ID."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "contactId"
+                    ],
+                    "properties": {
+                      "contactId": {
+                        "type": "number",
+                        "description": "Salesmate contact ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1969,8 +1260,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2000,122 +1290,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/delete-deal": {
-      "delete": {
+    "/v2/universal/apps/salesmate/actions/delete-deal/run": {
+      "post": {
         "operationId": "salesmate.delete-deal",
         "summary": "Delete Deal",
         "externalDocs": {
@@ -2126,27 +1328,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "dealId",
-            "in": "query",
-            "required": true,
-            "description": "Salesmate deal ID.",
-            "schema": {
-              "type": "number",
-              "description": "Salesmate deal ID."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "dealId"
+                    ],
+                    "properties": {
+                      "dealId": {
+                        "type": "number",
+                        "description": "Salesmate deal ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2156,8 +1370,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2187,122 +1400,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/get-active-users": {
-      "get": {
+    "/v2/universal/apps/salesmate/actions/get-active-users/run": {
+      "post": {
         "operationId": "salesmate.get-active-users",
         "summary": "Get Active Users",
         "externalDocs": {
@@ -2313,26 +1438,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2342,8 +1473,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2432,122 +1562,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/get-activity": {
-      "get": {
+    "/v2/universal/apps/salesmate/actions/get-activity/run": {
+      "post": {
         "operationId": "salesmate.get-activity",
         "summary": "Get Activity",
         "externalDocs": {
@@ -2558,36 +1600,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "activityId",
-            "in": "query",
-            "required": true,
-            "description": "Salesmate activity ID.",
-            "schema": {
-              "type": "number",
-              "description": "Salesmate activity ID."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "activityId"
+                    ],
+                    "properties": {
+                      "activityId": {
+                        "type": "number",
+                        "description": "Salesmate activity ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2597,8 +1646,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2728,122 +1776,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/get-company": {
-      "get": {
+    "/v2/universal/apps/salesmate/actions/get-company/run": {
+      "post": {
         "operationId": "salesmate.get-company",
         "summary": "Get Company",
         "externalDocs": {
@@ -2854,36 +1814,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "description": "Salesmate company ID.",
-            "schema": {
-              "type": "number",
-              "description": "Salesmate company ID."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "companyId"
+                    ],
+                    "properties": {
+                      "companyId": {
+                        "type": "number",
+                        "description": "Salesmate company ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2893,8 +1860,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3031,122 +1997,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/get-contact": {
-      "get": {
+    "/v2/universal/apps/salesmate/actions/get-contact/run": {
+      "post": {
         "operationId": "salesmate.get-contact",
         "summary": "Get Contact",
         "externalDocs": {
@@ -3157,36 +2035,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "contactId",
-            "in": "query",
-            "required": true,
-            "description": "Salesmate contact ID.",
-            "schema": {
-              "type": "number",
-              "description": "Salesmate contact ID."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "contactId"
+                    ],
+                    "properties": {
+                      "contactId": {
+                        "type": "number",
+                        "description": "Salesmate contact ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3196,8 +2081,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3323,122 +2207,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/get-deal": {
-      "get": {
+    "/v2/universal/apps/salesmate/actions/get-deal/run": {
+      "post": {
         "operationId": "salesmate.get-deal",
         "summary": "Get Deal",
         "externalDocs": {
@@ -3449,36 +2245,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "dealId",
-            "in": "query",
-            "required": true,
-            "description": "Salesmate deal ID.",
-            "schema": {
-              "type": "number",
-              "description": "Salesmate deal ID."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "dealId"
+                    ],
+                    "properties": {
+                      "dealId": {
+                        "type": "number",
+                        "description": "Salesmate deal ID."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3488,8 +2291,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3628,122 +2430,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/search-activities": {
-      "get": {
+    "/v2/universal/apps/salesmate/actions/search-activities/run": {
+      "post": {
         "operationId": "salesmate.search-activities",
         "summary": "Search Activities",
         "externalDocs": {
@@ -3754,55 +2468,56 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filterQuery",
-            "in": "query",
-            "required": false,
-            "description": "Salesmate search filter object.",
-            "schema": {
-              "type": "object",
-              "additionalProperties": true,
-              "description": "Salesmate search filter object.",
-              "default": {
-                "group": {
-                  "rules": [
-                    {
-                      "data": "Jan 01, 1970 05:30 AM",
-                      "field": {
-                        "type": "DateTime",
-                        "fieldName": "activity.createdAt",
-                        "displayName": "Created At"
-                      },
-                      "condition": "IS_AFTER",
-                      "eventType": "DateTime",
-                      "moduleName": "Task"
-                    }
-                  ],
-                  "operator": "AND"
-                }
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "filterQuery": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Salesmate search filter object.",
+                        "default": {
+                          "group": {
+                            "rules": [
+                              {
+                                "data": "Jan 01, 1970 05:30 AM",
+                                "field": {
+                                  "type": "DateTime",
+                                  "fieldName": "activity.createdAt",
+                                  "displayName": "Created At"
+                                },
+                                "condition": "IS_AFTER",
+                                "eventType": "DateTime",
+                                "moduleName": "Task"
+                              }
+                            ],
+                            "operator": "AND"
+                          }
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
               }
             }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
-            }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3812,8 +2527,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3861,122 +2575,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/search-companies": {
-      "get": {
+    "/v2/universal/apps/salesmate/actions/search-companies/run": {
+      "post": {
         "operationId": "salesmate.search-companies",
         "summary": "Search Companies",
         "externalDocs": {
@@ -3987,55 +2613,56 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filterQuery",
-            "in": "query",
-            "required": false,
-            "description": "Salesmate search filter object.",
-            "schema": {
-              "type": "object",
-              "additionalProperties": true,
-              "description": "Salesmate search filter object.",
-              "default": {
-                "group": {
-                  "rules": [
-                    {
-                      "data": "Jan 01, 1970 05:30 AM",
-                      "field": {
-                        "type": "DateTime",
-                        "fieldName": "company.createdAt",
-                        "displayName": "Created At"
-                      },
-                      "condition": "IS_AFTER",
-                      "eventType": "DateTime",
-                      "moduleName": "Company"
-                    }
-                  ],
-                  "operator": "AND"
-                }
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "filterQuery": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Salesmate search filter object.",
+                        "default": {
+                          "group": {
+                            "rules": [
+                              {
+                                "data": "Jan 01, 1970 05:30 AM",
+                                "field": {
+                                  "type": "DateTime",
+                                  "fieldName": "company.createdAt",
+                                  "displayName": "Created At"
+                                },
+                                "condition": "IS_AFTER",
+                                "eventType": "DateTime",
+                                "moduleName": "Company"
+                              }
+                            ],
+                            "operator": "AND"
+                          }
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
               }
             }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
-            }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -4045,8 +2672,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4088,122 +2714,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/search-contacts": {
-      "get": {
+    "/v2/universal/apps/salesmate/actions/search-contacts/run": {
+      "post": {
         "operationId": "salesmate.search-contacts",
         "summary": "Search Contacts",
         "externalDocs": {
@@ -4214,55 +2752,56 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filterQuery",
-            "in": "query",
-            "required": false,
-            "description": "Salesmate search filter object.",
-            "schema": {
-              "type": "object",
-              "additionalProperties": true,
-              "description": "Salesmate search filter object.",
-              "default": {
-                "group": {
-                  "rules": [
-                    {
-                      "data": "Jan 01, 1970 05:30 AM",
-                      "field": {
-                        "type": "DateTime",
-                        "fieldName": "contact.createdAt",
-                        "displayName": "Created At"
-                      },
-                      "condition": "IS_AFTER",
-                      "eventType": "DateTime",
-                      "moduleName": "Contact"
-                    }
-                  ],
-                  "operator": "AND"
-                }
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "filterQuery": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Salesmate search filter object.",
+                        "default": {
+                          "group": {
+                            "rules": [
+                              {
+                                "data": "Jan 01, 1970 05:30 AM",
+                                "field": {
+                                  "type": "DateTime",
+                                  "fieldName": "contact.createdAt",
+                                  "displayName": "Created At"
+                                },
+                                "condition": "IS_AFTER",
+                                "eventType": "DateTime",
+                                "moduleName": "Contact"
+                              }
+                            ],
+                            "operator": "AND"
+                          }
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
               }
             }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
-            }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -4272,8 +2811,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4316,122 +2854,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/search-deals": {
-      "get": {
+    "/v2/universal/apps/salesmate/actions/search-deals/run": {
+      "post": {
         "operationId": "salesmate.search-deals",
         "summary": "Search Deals",
         "externalDocs": {
@@ -4442,55 +2892,56 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filterQuery",
-            "in": "query",
-            "required": false,
-            "description": "Salesmate search filter object.",
-            "schema": {
-              "type": "object",
-              "additionalProperties": true,
-              "description": "Salesmate search filter object.",
-              "default": {
-                "group": {
-                  "rules": [
-                    {
-                      "data": "Jan 01, 1970 05:30 AM",
-                      "field": {
-                        "type": "DateTime",
-                        "fieldName": "deal.createdAt",
-                        "displayName": "Created At"
-                      },
-                      "condition": "IS_AFTER",
-                      "eventType": "DateTime",
-                      "moduleName": "Deal"
-                    }
-                  ],
-                  "operator": "AND"
-                }
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "filterQuery": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Salesmate search filter object.",
+                        "default": {
+                          "group": {
+                            "rules": [
+                              {
+                                "data": "Jan 01, 1970 05:30 AM",
+                                "field": {
+                                  "type": "DateTime",
+                                  "fieldName": "deal.createdAt",
+                                  "displayName": "Created At"
+                                },
+                                "condition": "IS_AFTER",
+                                "eventType": "DateTime",
+                                "moduleName": "Deal"
+                              }
+                            ],
+                            "operator": "AND"
+                          }
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
               }
             }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
-            }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -4500,8 +2951,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4543,122 +2993,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/update-activity": {
-      "put": {
+    "/v2/universal/apps/salesmate/actions/update-activity/run": {
+      "post": {
         "operationId": "salesmate.update-activity",
         "summary": "Update Activity",
         "externalDocs": {
@@ -4676,74 +3038,82 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "activityId",
-                  "title",
-                  "owner",
-                  "type"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "activityId": {
-                    "type": "number",
-                    "description": "Salesmate activity ID."
-                  },
-                  "title": {
-                    "type": "string",
-                    "description": "Activity title."
-                  },
-                  "owner": {
-                    "type": "number",
-                    "description": "Salesmate user ID that owns the activity."
-                  },
-                  "type": {
-                    "type": "string",
-                    "description": "Activity type such as Call or Meeting."
-                  },
-                  "dueDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "Activity due date/time."
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "Internal activity description."
-                  },
-                  "duration": {
-                    "type": "number",
-                    "description": "Activity duration in minutes."
-                  },
-                  "primaryContact": {
-                    "type": "number",
-                    "description": "Primary contact linked to the activity."
-                  },
-                  "tags": {
-                    "type": "string",
-                    "description": "Comma-separated tag list."
-                  },
-                  "isCalendarInvite": {
-                    "type": "boolean",
-                    "description": "Whether Salesmate should send a calendar invite.",
-                    "default": false,
-                    "x-mindcloud-advanced": true
-                  },
-                  "isCompleted": {
-                    "type": "boolean",
-                    "description": "Whether the activity is already completed.",
-                    "default": false,
-                    "x-mindcloud-advanced": true
-                  },
-                  "followers[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "activityId",
+                      "title",
+                      "owner",
+                      "type"
+                    ],
+                    "properties": {
+                      "activityId": {
+                        "type": "number",
+                        "description": "Salesmate activity ID."
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Activity title."
+                      },
+                      "owner": {
+                        "type": "number",
+                        "description": "Salesmate user ID that owns the activity."
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "Activity type such as Call or Meeting."
+                      },
+                      "dueDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Activity due date/time."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Internal activity description."
+                      },
+                      "duration": {
+                        "type": "number",
+                        "description": "Activity duration in minutes."
+                      },
+                      "primaryContact": {
+                        "type": "number",
+                        "description": "Primary contact linked to the activity."
+                      },
+                      "tags": {
+                        "type": "string",
+                        "description": "Comma-separated tag list."
+                      },
+                      "isCalendarInvite": {
+                        "type": "boolean",
+                        "description": "Whether Salesmate should send a calendar invite.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "isCompleted": {
+                        "type": "boolean",
+                        "description": "Whether the activity is already completed.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "followers[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Follower objects such as { userId } or { contactId }.",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "Follower objects such as { userId } or { contactId }.",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4760,8 +3130,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4791,122 +3160,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/update-company": {
-      "put": {
+    "/v2/universal/apps/salesmate/actions/update-company/run": {
+      "post": {
         "operationId": "salesmate.update-company",
         "summary": "Update Company",
         "externalDocs": {
@@ -4924,55 +3205,63 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "companyId",
-                  "name",
-                  "owner"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "companyId": {
-                    "type": "number",
-                    "description": "Salesmate company ID."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "Company name."
-                  },
-                  "owner": {
-                    "type": "number",
-                    "description": "Salesmate user ID that owns the company."
-                  },
-                  "website": {
-                    "type": "string",
-                    "description": "Company website URL."
-                  },
-                  "phone": {
-                    "type": "string",
-                    "description": "Primary phone number."
-                  },
-                  "otherPhone": {
-                    "type": "string",
-                    "description": "Secondary phone number.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "currency": {
-                    "type": "string",
-                    "description": "Three-letter ISO currency code.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "Internal company description.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "tags": {
-                    "type": "string",
-                    "description": "Comma-separated tag list.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "companyId",
+                      "name",
+                      "owner"
+                    ],
+                    "properties": {
+                      "companyId": {
+                        "type": "number",
+                        "description": "Salesmate company ID."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Company name."
+                      },
+                      "owner": {
+                        "type": "number",
+                        "description": "Salesmate user ID that owns the company."
+                      },
+                      "website": {
+                        "type": "string",
+                        "description": "Company website URL."
+                      },
+                      "phone": {
+                        "type": "string",
+                        "description": "Primary phone number."
+                      },
+                      "otherPhone": {
+                        "type": "string",
+                        "description": "Secondary phone number.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "currency": {
+                        "type": "string",
+                        "description": "Three-letter ISO currency code.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Internal company description.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "tags": {
+                        "type": "string",
+                        "description": "Comma-separated tag list.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4989,8 +3278,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -5020,122 +3308,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/update-contact": {
-      "put": {
+    "/v2/universal/apps/salesmate/actions/update-contact/run": {
+      "post": {
         "operationId": "salesmate.update-contact",
         "summary": "Update Contact",
         "externalDocs": {
@@ -5153,61 +3353,69 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "contactId",
-                  "lastName",
-                  "owner"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "contactId": {
-                    "type": "number",
-                    "description": "Salesmate contact ID."
-                  },
-                  "firstName": {
-                    "type": "string",
-                    "description": "Contact first name."
-                  },
-                  "lastName": {
-                    "type": "string",
-                    "description": "Contact last name."
-                  },
-                  "email": {
-                    "type": "string",
-                    "description": "Primary email address."
-                  },
-                  "mobile": {
-                    "type": "string",
-                    "description": "Mobile phone number."
-                  },
-                  "owner": {
-                    "type": "number",
-                    "description": "Salesmate user ID that owns the contact."
-                  },
-                  "company": {
-                    "type": "number",
-                    "description": "Existing company ID linked to the contact."
-                  },
-                  "designation": {
-                    "type": "string",
-                    "description": "Job title or role."
-                  },
-                  "website": {
-                    "type": "string",
-                    "description": "Website URL."
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "Internal description for the contact.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "tags": {
-                    "type": "string",
-                    "description": "Comma-separated tag list.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "contactId",
+                      "lastName",
+                      "owner"
+                    ],
+                    "properties": {
+                      "contactId": {
+                        "type": "number",
+                        "description": "Salesmate contact ID."
+                      },
+                      "firstName": {
+                        "type": "string",
+                        "description": "Contact first name."
+                      },
+                      "lastName": {
+                        "type": "string",
+                        "description": "Contact last name."
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "Primary email address."
+                      },
+                      "mobile": {
+                        "type": "string",
+                        "description": "Mobile phone number."
+                      },
+                      "owner": {
+                        "type": "number",
+                        "description": "Salesmate user ID that owns the contact."
+                      },
+                      "company": {
+                        "type": "number",
+                        "description": "Existing company ID linked to the contact."
+                      },
+                      "designation": {
+                        "type": "string",
+                        "description": "Job title or role."
+                      },
+                      "website": {
+                        "type": "string",
+                        "description": "Website URL."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Internal description for the contact.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "tags": {
+                        "type": "string",
+                        "description": "Comma-separated tag list.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -5224,8 +3432,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -5255,122 +3462,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/salesmate/latest/actions/update-deal": {
-      "put": {
+    "/v2/universal/apps/salesmate/actions/update-deal/run": {
+      "post": {
         "operationId": "salesmate.update-deal",
         "summary": "Update Deal",
         "externalDocs": {
@@ -5388,78 +3507,86 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "dealId",
-                  "owner"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "dealId": {
-                    "type": "number",
-                    "description": "Salesmate deal ID."
-                  },
-                  "title": {
-                    "type": "string",
-                    "description": "Deal title."
-                  },
-                  "owner": {
-                    "type": "number",
-                    "description": "Salesmate user ID that owns the deal."
-                  },
-                  "primaryContact": {
-                    "type": "number",
-                    "description": "Primary contact linked to the deal."
-                  },
-                  "primaryCompany": {
-                    "type": "number",
-                    "description": "Primary company linked to the deal."
-                  },
-                  "dealValue": {
-                    "type": "number",
-                    "description": "Deal value amount."
-                  },
-                  "estimatedCloseDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "Estimated close date/time."
-                  },
-                  "pipeline": {
-                    "type": "string",
-                    "description": "Pipeline name.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "stage": {
-                    "type": "string",
-                    "description": "Pipeline stage.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "status": {
-                    "type": "string",
-                    "description": "Deal status.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "priority": {
-                    "type": "string",
-                    "description": "Deal priority.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "source": {
-                    "type": "string",
-                    "description": "Deal source.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "Internal deal description.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "tags": {
-                    "type": "string",
-                    "description": "Comma-separated tag list.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "dealId",
+                      "owner"
+                    ],
+                    "properties": {
+                      "dealId": {
+                        "type": "number",
+                        "description": "Salesmate deal ID."
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Deal title."
+                      },
+                      "owner": {
+                        "type": "number",
+                        "description": "Salesmate user ID that owns the deal."
+                      },
+                      "primaryContact": {
+                        "type": "number",
+                        "description": "Primary contact linked to the deal."
+                      },
+                      "primaryCompany": {
+                        "type": "number",
+                        "description": "Primary company linked to the deal."
+                      },
+                      "dealValue": {
+                        "type": "number",
+                        "description": "Deal value amount."
+                      },
+                      "estimatedCloseDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Estimated close date/time."
+                      },
+                      "pipeline": {
+                        "type": "string",
+                        "description": "Pipeline name.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "stage": {
+                        "type": "string",
+                        "description": "Pipeline stage.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "status": {
+                        "type": "string",
+                        "description": "Deal status.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "priority": {
+                        "type": "string",
+                        "description": "Deal priority.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "Deal source.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Internal deal description.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "tags": {
+                        "type": "string",
+                        "description": "Comma-separated tag list.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -5476,8 +3603,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -5507,122 +3633,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

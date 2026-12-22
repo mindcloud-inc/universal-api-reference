@@ -3,28 +3,30 @@
 Creates translation versions for a template in Stripo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/stripo/latest/actions/create-template-translation-versions
+POST https://connect.mindcloud.co/v2/universal/apps/stripo/actions/create-template-translation-versions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stripo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stripo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stripo/latest/actions/create-template-translation-versions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stripo/actions/create-template-translation-versions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1,
-  "languages[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1,
+    "languages[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stripo/latest/actions/create-template-translation-versions', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stripo/actions/create-template-translation-versions/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stripo/l
   },
   body: JSON.stringify({
     connectionId,
-    "id": 1,
-    "languages[]": ["string"]
+    arguments: {
+      "id": 1,
+      "languages[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,30 +3,42 @@
 Retrieves readings for a Temp Stick sensor over a selected period.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/get-sensor-readings
+POST https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/get-sensor-readings/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Temp Stick `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Temp Stick `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/get-sensor-readings?connectionId=$CONNECTION_ID&offset=0&sensorId=string&setting=today" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/get-sensor-readings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "offset": "0",
+    "sensorId": "string",
+    "setting": "today"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "offset": "0",
-  "sensorId": "string",
-  "setting": "today"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/get-sensor-readings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/get-sensor-readings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "offset": "0",
+      "sensorId": "string",
+      "setting": "today"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

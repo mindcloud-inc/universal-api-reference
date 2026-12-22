@@ -3,27 +3,29 @@
 Creates a new session in Qualiobee.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/qualiobee/latest/actions/create-session
+POST https://connect.mindcloud.co/v2/universal/apps/qualiobee/actions/create-session/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Qualiobee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Qualiobee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qualiobee/latest/actions/create-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qualiobee/actions/create-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationUuid": "string",
-  "formationUuid": "string",
-  "learnerUuids": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationUuid": "string",
+    "formationUuid": "string",
+    "learnerUuids": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qualiobee/latest/actions/create-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qualiobee/actions/create-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qualiobe
   },
   body: JSON.stringify({
     connectionId,
-    "organizationUuid": "string",
-    "formationUuid": "string",
-    "learnerUuids": "string"
+    arguments: {
+      "organizationUuid": "string",
+      "formationUuid": "string",
+      "learnerUuids": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

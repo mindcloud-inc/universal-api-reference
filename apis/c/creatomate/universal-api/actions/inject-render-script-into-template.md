@@ -3,28 +3,30 @@
 Creates a render by injecting RenderScript into a template.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/creatomate/latest/actions/inject-render-script-into-template
+POST https://connect.mindcloud.co/v2/universal/apps/creatomate/actions/inject-render-script-into-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Creatomate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Creatomate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/creatomate/latest/actions/inject-render-script-into-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/creatomate/actions/inject-render-script-into-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "YOUR_TEMPLATE_ID_HERE",
-  "videoUrls[]": [
-    "https://example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "YOUR_TEMPLATE_ID_HERE",
+    "videoUrls[]": [
+      "https://example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/creatomate/latest/actions/inject-render-script-into-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/creatomate/actions/inject-render-script-into-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/creatoma
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "YOUR_TEMPLATE_ID_HERE",
-    "videoUrls[]": ["https://example.com"]
+    arguments: {
+      "templateId": "YOUR_TEMPLATE_ID_HERE",
+      "videoUrls[]": ["https://example.com"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

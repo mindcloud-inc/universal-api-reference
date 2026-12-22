@@ -3,32 +3,44 @@
 Retrieves plans from a Mighty Networks network.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/mightyNetworks/latest/actions/list-plans
+POST https://connect.mindcloud.co/v2/universal/apps/mightyNetworks/actions/list-plans/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mighty Networks `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mighty Networks `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mightyNetworks/latest/actions/list-plans?connectionId=$CONNECTION_ID&limit=25&offset=0&networkId=%7B%7Bcredentials.networkId%7D%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mightyNetworks/actions/list-plans/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "networkId": "{{credentials.networkId}}"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "networkId": "{{credentials.networkId}}"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mightyNetworks/latest/actions/list-plans?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mightyNetworks/actions/list-plans/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "networkId": "{{credentials.networkId}}"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

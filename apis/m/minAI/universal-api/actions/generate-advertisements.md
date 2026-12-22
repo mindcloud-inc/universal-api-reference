@@ -3,26 +3,28 @@
 Creates advertisement copy drafts in 1minAI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/minAI/latest/actions/generate-advertisements
+POST https://connect.mindcloud.co/v2/universal/apps/minAI/actions/generate-advertisements/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 1minAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 1minAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/minAI/latest/actions/generate-advertisements" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/minAI/actions/generate-advertisements/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "adPlatform": "google",
-  "prompt": "Create ad copy for a CRM trial"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "adPlatform": "google",
+    "prompt": "Create ad copy for a CRM trial"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/minAI/latest/actions/generate-advertisements', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/minAI/actions/generate-advertisements/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/minAI/la
   },
   body: JSON.stringify({
     connectionId,
-    "adPlatform": "google",
-    "prompt": "Create ad copy for a CRM trial"
+    arguments: {
+      "adPlatform": "google",
+      "prompt": "Create ad copy for a CRM trial"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

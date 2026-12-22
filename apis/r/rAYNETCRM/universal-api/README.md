@@ -11,72 +11,79 @@ RAYNET CRM is a cloud CRM for managing accounts, contacts, leads, deals, product
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rAYNETCRM/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rAYNETCRM/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (26)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST |  |
-| [Delete Company](actions/delete-company.md) | DELETE |  |
-| [Get Company](actions/get-company.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
-| [Update Company](actions/update-company.md) | PUT |  |
+| [Create Company](actions/create-company.md) | create |  |
+| [Delete Company](actions/delete-company.md) | delete |  |
+| [Get Company](actions/get-company.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
+| [Update Company](actions/update-company.md) | update |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Deals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Deal](actions/create-deal.md) | POST |  |
-| [Delete Deal](actions/delete-deal.md) | DELETE |  |
-| [Get Deal](actions/get-deal.md) | GET |  |
-| [List Deals](actions/list-deals.md) | GET |  |
-| [Update Deal](actions/update-deal.md) | PUT |  |
+| [Create Deal](actions/create-deal.md) | create |  |
+| [Delete Deal](actions/delete-deal.md) | delete |  |
+| [Get Deal](actions/get-deal.md) | read |  |
+| [List Deals](actions/list-deals.md) | read |  |
+| [Update Deal](actions/update-deal.md) | update |  |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Lead](actions/convert-lead.md) | PUT |  |
-| [Create Lead](actions/create-lead.md) | POST |  |
-| [Delete Lead](actions/delete-lead.md) | DELETE |  |
-| [Get Lead](actions/get-lead.md) | GET |  |
-| [List Leads](actions/list-leads.md) | GET |  |
-| [Update Lead](actions/update-lead.md) | PUT |  |
+| [Convert Lead](actions/convert-lead.md) | update |  |
+| [Create Lead](actions/create-lead.md) | create |  |
+| [Delete Lead](actions/delete-lead.md) | delete |  |
+| [Get Lead](actions/get-lead.md) | read |  |
+| [List Leads](actions/list-leads.md) | read |  |
+| [Update Lead](actions/update-lead.md) | update |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 

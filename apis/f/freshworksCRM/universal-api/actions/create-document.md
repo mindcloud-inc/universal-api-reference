@@ -3,27 +3,29 @@
 Creates a new document in Freshworks CRM.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/freshworksCRM/latest/actions/create-document
+POST https://connect.mindcloud.co/v2/universal/apps/freshworksCRM/actions/create-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Freshworks CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Freshworks CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/freshworksCRM/latest/actions/create-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freshworksCRM/actions/create-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cpqDocument": {},
-  "cpqDocument.dealId": 1,
-  "cpqDocument.documentType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cpqDocument": {},
+    "cpqDocument.dealId": 1,
+    "cpqDocument.documentType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/freshworksCRM/latest/actions/create-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/freshworksCRM/actions/create-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/freshwor
   },
   body: JSON.stringify({
     connectionId,
-    "cpqDocument": {},
-    "cpqDocument.dealId": 1,
-    "cpqDocument.documentType": "string"
+    arguments: {
+      "cpqDocument": {},
+      "cpqDocument.dealId": 1,
+      "cpqDocument.documentType": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

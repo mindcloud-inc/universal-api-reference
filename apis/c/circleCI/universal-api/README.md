@@ -11,250 +11,255 @@ CircleCI lets teams build, test, and deploy software with pipelines, workflows, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (94)
 
 ### Checkout Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Checkout Key](actions/create-checkout-key.md) | POST |  |
-| [Delete Checkout Key](actions/delete-checkout-key.md) | DELETE |  |
-| [Get Checkout Key](actions/get-checkout-key.md) | GET |  |
-| [List Checkout Keys](actions/list-checkout-keys.md) | GET |  |
+| [Create Checkout Key](actions/create-checkout-key.md) | create |  |
+| [Delete Checkout Key](actions/delete-checkout-key.md) | delete |  |
+| [Get Checkout Key](actions/get-checkout-key.md) | read |  |
+| [List Checkout Keys](actions/list-checkout-keys.md) | read |  |
 
 ### Collaboration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collaborations](actions/list-collaborations.md) | GET |  |
+| [List Collaborations](actions/list-collaborations.md) | read |  |
 
 ### Context
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Context](actions/get-context.md) | GET |  |
-| [List Contexts](actions/list-contexts.md) | GET |  |
+| [Get Context](actions/get-context.md) | read |  |
+| [List Contexts](actions/list-contexts.md) | read |  |
 
 ### Custom Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Context](actions/create-context.md) | POST |  |
-| [Create Context Restriction](actions/create-context-restriction.md) | POST |  |
-| [Create URL Orb Allow List Entry](actions/create-url-orb-allow-list-entry.md) | POST |  |
-| [Create Usage Export Job](actions/create-usage-export-job.md) | POST |  |
-| [Delete Context](actions/delete-context.md) | DELETE |  |
-| [Delete Context Environment Variable](actions/delete-context-environment-variable.md) | DELETE |  |
-| [Delete Context Restriction](actions/delete-context-restriction.md) | DELETE |  |
-| [Delete Organization OIDC Claims](actions/delete-organization-oidc-claims.md) | DELETE |  |
-| [Delete URL Orb Allow List Entry](actions/delete-url-orb-allow-list-entry.md) | DELETE |  |
-| [Get Deploy Component](actions/get-deploy-component.md) | GET |  |
-| [Get Job Artifacts](actions/get-job-artifacts.md) | GET |  |
-| [Get Job Tests](actions/get-job-tests.md) | GET |  |
-| [Get Organization OIDC Claims](actions/get-organization-oidc-claims.md) | GET |  |
-| [Get Pipeline Config](actions/get-pipeline-config.md) | GET |  |
-| [Get Schedule](actions/get-schedule.md) | GET |  |
-| [Get Usage Export Job](actions/get-usage-export-job.md) | GET |  |
-| [List Context Environment Variables](actions/list-context-environment-variables.md) | GET |  |
-| [List Context Restrictions](actions/list-context-restrictions.md) | GET |  |
-| [List Deploy Component Versions](actions/list-deploy-component-versions.md) | GET |  |
-| [List Deploy Components](actions/list-deploy-components.md) | GET |  |
-| [List Project Schedules](actions/list-project-schedules.md) | GET |  |
-| [Patch Organization OIDC Claims](actions/patch-organization-oidc-claims.md) | PUT |  |
-| [Upsert Context Environment Variable](actions/upsert-context-environment-variable.md) | PUT |  |
+| [Create Context](actions/create-context.md) | create |  |
+| [Create Context Restriction](actions/create-context-restriction.md) | create |  |
+| [Create URL Orb Allow List Entry](actions/create-url-orb-allow-list-entry.md) | create |  |
+| [Create Usage Export Job](actions/create-usage-export-job.md) | create |  |
+| [Delete Context](actions/delete-context.md) | delete |  |
+| [Delete Context Environment Variable](actions/delete-context-environment-variable.md) | delete |  |
+| [Delete Context Restriction](actions/delete-context-restriction.md) | delete |  |
+| [Delete Organization OIDC Claims](actions/delete-organization-oidc-claims.md) | delete |  |
+| [Delete URL Orb Allow List Entry](actions/delete-url-orb-allow-list-entry.md) | delete |  |
+| [Get Deploy Component](actions/get-deploy-component.md) | read |  |
+| [Get Job Artifacts](actions/get-job-artifacts.md) | read |  |
+| [Get Job Tests](actions/get-job-tests.md) | read |  |
+| [Get Organization OIDC Claims](actions/get-organization-oidc-claims.md) | read |  |
+| [Get Pipeline Config](actions/get-pipeline-config.md) | read |  |
+| [Get Schedule](actions/get-schedule.md) | read |  |
+| [Get Usage Export Job](actions/get-usage-export-job.md) | read |  |
+| [List Context Environment Variables](actions/list-context-environment-variables.md) | read |  |
+| [List Context Restrictions](actions/list-context-restrictions.md) | read |  |
+| [List Deploy Component Versions](actions/list-deploy-component-versions.md) | read |  |
+| [List Deploy Components](actions/list-deploy-components.md) | read |  |
+| [List Project Schedules](actions/list-project-schedules.md) | read |  |
+| [Patch Organization OIDC Claims](actions/patch-organization-oidc-claims.md) | update |  |
+| [Upsert Context Environment Variable](actions/upsert-context-environment-variable.md) | update |  |
 
 ### Environments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deploy Environment](actions/get-deploy-environment.md) | GET |  |
-| [List Deploy Environments](actions/list-deploy-environments.md) | GET |  |
+| [Get Deploy Environment](actions/get-deploy-environment.md) | read |  |
+| [List Deploy Environments](actions/list-deploy-environments.md) | read |  |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Organization Group](actions/create-organization-group.md) | POST |  |
-| [Delete Organization Group](actions/delete-organization-group.md) | DELETE |  |
-| [Get Organization Group](actions/get-organization-group.md) | GET |  |
-| [List Organization Groups](actions/list-organization-groups.md) | GET |  |
+| [Create Organization Group](actions/create-organization-group.md) | create |  |
+| [Delete Organization Group](actions/delete-organization-group.md) | delete |  |
+| [Get Organization Group](actions/get-organization-group.md) | read |  |
+| [List Organization Groups](actions/list-organization-groups.md) | read |  |
 
 ### Insight Branch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Insight Branches](actions/list-insight-branches.md) | GET |  |
+| [List Insight Branches](actions/list-insight-branches.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve Pending Approval Job](actions/approve-pending-approval-job.md) | PUT |  |
-| [Cancel Job By ID](actions/cancel-job-by-id.md) | PUT |  |
-| [Cancel Job By Number](actions/cancel-job-by-number.md) | PUT |  |
-| [List Insight Workflow Jobs](actions/list-insight-workflow-jobs.md) | GET |  |
+| [Approve Pending Approval Job](actions/approve-pending-approval-job.md) | update |  |
+| [Cancel Job By ID](actions/cancel-job-by-id.md) | update |  |
+| [Cancel Job By Number](actions/cancel-job-by-number.md) | update |  |
+| [List Insight Workflow Jobs](actions/list-insight-workflow-jobs.md) | read |  |
 
 ### Job Timeseries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job Timeseries](actions/get-job-timeseries.md) | GET |  |
+| [Get Job Timeseries](actions/get-job-timeseries.md) | read |  |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job](actions/get-job.md) | GET |  |
-| [Get Project Job Details](actions/get-project-job-details.md) | GET |  |
-| [List Workflow Jobs](actions/list-workflow-jobs.md) | GET |  |
+| [Get Job](actions/get-job.md) | read |  |
+| [Get Project Job Details](actions/get-project-job-details.md) | read |  |
+| [List Workflow Jobs](actions/list-workflow-jobs.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET |  |
+| [Get Organization](actions/get-organization.md) | read |  |
 
 ### Pipeline
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Continue Pipeline](actions/continue-pipeline.md) | POST |  |
-| [List Project Pipelines Mine](actions/list-project-pipelines-mine.md) | GET |  |
-| [Trigger Pipeline](actions/trigger-pipeline.md) | POST |  |
-| [Trigger Pipeline Run](actions/trigger-pipeline-run.md) | POST |  |
+| [Continue Pipeline](actions/continue-pipeline.md) | create |  |
+| [List Project Pipelines Mine](actions/list-project-pipelines-mine.md) | read |  |
+| [Trigger Pipeline](actions/trigger-pipeline.md) | create |  |
+| [Trigger Pipeline Run](actions/trigger-pipeline-run.md) | create |  |
 
 ### Pipeline Definition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Pipeline Definition](actions/create-pipeline-definition.md) | POST |  |
-| [Delete Pipeline Definition](actions/delete-pipeline-definition.md) | DELETE |  |
-| [Get Pipeline Definition](actions/get-pipeline-definition.md) | GET |  |
-| [List Pipeline Definitions](actions/list-pipeline-definitions.md) | GET |  |
-| [Update Pipeline Definition](actions/update-pipeline-definition.md) | PUT |  |
+| [Create Pipeline Definition](actions/create-pipeline-definition.md) | create |  |
+| [Delete Pipeline Definition](actions/delete-pipeline-definition.md) | delete |  |
+| [Get Pipeline Definition](actions/get-pipeline-definition.md) | read |  |
+| [List Pipeline Definitions](actions/list-pipeline-definitions.md) | read |  |
+| [Update Pipeline Definition](actions/update-pipeline-definition.md) | update |  |
 
 ### Pipeline Definition Trigger
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pipeline Definition Triggers](actions/list-pipeline-definition-triggers.md) | GET |  |
+| [List Pipeline Definition Triggers](actions/list-pipeline-definition-triggers.md) | read |  |
 
 ### Pipeline Values
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Pipeline Values](actions/get-pipeline-values.md) | GET |  |
+| [Get Pipeline Values](actions/get-pipeline-values.md) | read |  |
 
 ### Pipelines
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Pipeline](actions/get-pipeline.md) | GET |  |
-| [Get Project Pipeline By Number](actions/get-project-pipeline-by-number.md) | GET |  |
-| [List Pipelines](actions/list-pipelines.md) | GET |  |
-| [List Project Pipelines](actions/list-project-pipelines.md) | GET |  |
+| [Get Pipeline](actions/get-pipeline.md) | read |  |
+| [Get Project Pipeline By Number](actions/get-project-pipeline-by-number.md) | read |  |
+| [List Pipelines](actions/list-pipelines.md) | read |  |
+| [List Project Pipelines](actions/list-project-pipelines.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
-| [Delete Project](actions/delete-project.md) | DELETE |  |
-| [Patch Project Settings](actions/patch-project-settings.md) | PUT |  |
-| [Rollback Project](actions/rollback-project.md) | PUT |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [Delete Project](actions/delete-project.md) | delete |  |
+| [Patch Project Settings](actions/patch-project-settings.md) | update |  |
+| [Rollback Project](actions/rollback-project.md) | update |  |
 
 ### Project Environment Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project Environment Variable](actions/create-project-environment-variable.md) | POST |  |
-| [Delete Project Environment Variable](actions/delete-project-environment-variable.md) | DELETE |  |
-| [Get Project Environment Variable](actions/get-project-environment-variable.md) | GET |  |
-| [List Project Environment Variables](actions/list-project-environment-variables.md) | GET |  |
+| [Create Project Environment Variable](actions/create-project-environment-variable.md) | create |  |
+| [Delete Project Environment Variable](actions/delete-project-environment-variable.md) | delete |  |
+| [Get Project Environment Variable](actions/get-project-environment-variable.md) | read |  |
+| [List Project Environment Variables](actions/list-project-environment-variables.md) | read |  |
 
 ### Project Oidc Claims
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Project OIDC Claims](actions/delete-project-oidc-claims.md) | DELETE |  |
-| [Get Project OIDC Claims](actions/get-project-oidc-claims.md) | GET |  |
-| [Patch Project OIDC Claims](actions/patch-project-oidc-claims.md) | PUT |  |
+| [Delete Project OIDC Claims](actions/delete-project-oidc-claims.md) | delete |  |
+| [Get Project OIDC Claims](actions/get-project-oidc-claims.md) | read |  |
+| [Patch Project OIDC Claims](actions/patch-project-oidc-claims.md) | update |  |
 
 ### Project Workflow Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Workflows Page Data](actions/get-project-workflows-page-data.md) | GET |  |
+| [Get Project Workflows Page Data](actions/get-project-workflows-page-data.md) | read |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project By Slug](actions/get-project-by-slug.md) | GET |  |
-| [Get Project Settings](actions/get-project-settings.md) | GET |  |
+| [Get Project By Slug](actions/get-project-by-slug.md) | read |  |
+| [Get Project Settings](actions/get-project-settings.md) | read |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Schedule](actions/create-schedule.md) | POST |  |
-| [Delete Schedule](actions/delete-schedule.md) | DELETE |  |
-| [Update Schedule](actions/update-schedule.md) | PUT |  |
+| [Create Schedule](actions/create-schedule.md) | create |  |
+| [Delete Schedule](actions/delete-schedule.md) | delete |  |
+| [Update Schedule](actions/update-schedule.md) | update |  |
 
 ### Url Orb Allow List Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List URL Orb Allow List Entries](actions/list-url-orb-allow-list-entries.md) | GET |  |
+| [List URL Orb Allow List Entries](actions/list-url-orb-allow-list-entries.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
-| [Update Webhook](actions/update-webhook.md) | PUT |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
+| [Update Webhook](actions/update-webhook.md) | update |  |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Workflow](actions/cancel-workflow.md) | PUT |  |
-| [Get Insight Workflow](actions/get-insight-workflow.md) | GET |  |
-| [Get Insight Workflow Summary](actions/get-insight-workflow-summary.md) | GET |  |
-| [List Insight Workflows](actions/list-insight-workflows.md) | GET |  |
-| [Rerun Workflow](actions/rerun-workflow.md) | PUT |  |
+| [Cancel Workflow](actions/cancel-workflow.md) | update |  |
+| [Get Insight Workflow](actions/get-insight-workflow.md) | read |  |
+| [Get Insight Workflow Summary](actions/get-insight-workflow-summary.md) | read |  |
+| [List Insight Workflows](actions/list-insight-workflows.md) | read |  |
+| [Rerun Workflow](actions/rerun-workflow.md) | update |  |
 
 ### Workflow Test Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Insight Workflow Test Metrics](actions/list-insight-workflow-test-metrics.md) | GET |  |
+| [List Insight Workflow Test Metrics](actions/list-insight-workflow-test-metrics.md) | read |  |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow](actions/get-workflow.md) | GET |  |
-| [List Pipeline Workflows](actions/list-pipeline-workflows.md) | GET |  |
+| [Get Workflow](actions/get-workflow.md) | read |  |
+| [List Pipeline Workflows](actions/list-pipeline-workflows.md) | read |  |
 

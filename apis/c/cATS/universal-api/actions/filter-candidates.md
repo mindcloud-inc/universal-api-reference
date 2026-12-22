@@ -3,30 +3,42 @@
 Finds candidates in CATS by filter criteria.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/cATS/latest/actions/filter-candidates
+POST https://connect.mindcloud.co/v2/universal/apps/cATS/actions/filter-candidates/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CATS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CATS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cATS/latest/actions/filter-candidates?connectionId=$CONNECTION_ID&field=first_name&filter=contains&value=MindCloud" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cATS/actions/filter-candidates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "field": "first_name",
+    "filter": "contains",
+    "value": "MindCloud"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "field": "first_name",
-  "filter": "contains",
-  "value": "MindCloud"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cATS/latest/actions/filter-candidates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cATS/actions/filter-candidates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "field": "first_name",
+      "filter": "contains",
+      "value": "MindCloud"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

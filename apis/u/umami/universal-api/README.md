@@ -11,130 +11,137 @@ Manage websites and analyze traffic, events, and visitor sessions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Websites](actions/list-websites.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/umami/latest/actions/list-websites?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/umami/actions/list-websites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Active Visitor Snapshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Active Visitors](actions/get-active-visitors.md) | GET |  |
+| [Get Active Visitors](actions/get-active-visitors.md) | read |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET |  |
+| [List Events](actions/list-events.md) | read |  |
 
 ### Event Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Data](actions/get-event-data.md) | GET |  |
-| [List Event Data](actions/list-event-data.md) | GET |  |
+| [Get Event Data](actions/get-event-data.md) | read |  |
+| [List Event Data](actions/list-event-data.md) | read |  |
 
 ### Event Data Breakdown
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Data Events](actions/get-event-data-events.md) | GET |  |
+| [Get Event Data Events](actions/get-event-data-events.md) | read |  |
 
 ### Event Series
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Series](actions/get-event-series.md) | GET |  |
+| [Get Event Series](actions/get-event-series.md) | read |  |
 
 ### Event Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Stats](actions/get-event-stats.md) | GET |  |
+| [Get Event Stats](actions/get-event-stats.md) | read |  |
 
 ### Pageview Series
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Website Pageviews](actions/get-website-pageviews.md) | GET |  |
+| [Get Website Pageviews](actions/get-website-pageviews.md) | read |  |
 
 ### Realtime Snapshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Realtime](actions/get-realtime.md) | GET |  |
+| [Get Realtime](actions/get-realtime.md) | read |  |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Session](actions/get-session.md) | GET |  |
-| [List Sessions](actions/list-sessions.md) | GET |  |
+| [Get Session](actions/get-session.md) | read |  |
+| [List Sessions](actions/list-sessions.md) | read |  |
 
 ### Session Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Session Activity](actions/get-session-activity.md) | GET |  |
+| [Get Session Activity](actions/get-session-activity.md) | read |  |
 
 ### Session Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Session Properties](actions/list-session-properties.md) | GET |  |
+| [List Session Properties](actions/list-session-properties.md) | read |  |
 
 ### Session Property Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Session Property Values](actions/list-session-property-values.md) | GET |  |
+| [List Session Property Values](actions/list-session-property-values.md) | read |  |
 
 ### Session Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Session Stats](actions/get-session-stats.md) | GET |  |
+| [Get Session Stats](actions/get-session-stats.md) | read |  |
 
 ### Website
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Website](actions/create-website.md) | POST |  |
-| [Get Website](actions/get-website.md) | GET |  |
-| [List Websites](actions/list-websites.md) | GET |  |
-| [Update Website](actions/update-website.md) | PUT |  |
+| [Create Website](actions/create-website.md) | create |  |
+| [Get Website](actions/get-website.md) | read |  |
+| [List Websites](actions/list-websites.md) | read |  |
+| [Update Website](actions/update-website.md) | update |  |
 
 ### Website Date Range
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Website Date Range](actions/get-website-date-range.md) | GET |  |
+| [Get Website Date Range](actions/get-website-date-range.md) | read |  |
 
 ### Website Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Expanded Website Metrics](actions/get-expanded-website-metrics.md) | GET |  |
-| [Get Website Metrics](actions/get-website-metrics.md) | GET |  |
+| [Get Expanded Website Metrics](actions/get-expanded-website-metrics.md) | read |  |
+| [Get Website Metrics](actions/get-website-metrics.md) | read |  |
 
 ### Website Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Website Stats](actions/get-website-stats.md) | GET |  |
+| [Get Website Stats](actions/get-website-stats.md) | read |  |
 
 ### Weekly Session Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Weekly Sessions](actions/get-weekly-sessions.md) | GET |  |
+| [Get Weekly Sessions](actions/get-weekly-sessions.md) | read |  |
 

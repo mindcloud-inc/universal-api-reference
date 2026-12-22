@@ -11,43 +11,50 @@ Workday scaffold based on the attached Time Tracking v5 OpenAPI spec. Current sc
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Workers](actions/get-workers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/workday/latest/actions/get-workers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/workday/actions/get-workers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (12)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Token](actions/get-token.md) | GET | Exchange a refresh token for a new Workday access token. |
+| [Get Token](actions/get-token.md) | read | Exchange a refresh token for a new Workday access token. |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job Profiles](actions/get-job-profiles.md) | GET |  |
-| [Get Person](actions/get-person.md) | GET | Get a single person from the Workday Person API by Workday person ID. |
-| [Get Worker](actions/get-worker.md) | GET | Get a single worker from Workday Time Tracking by Workday worker ID. |
-| [Get Workers](actions/get-workers.md) | GET | List workers from Workday Time Tracking with optional name or worker ID search, visibility filtering, and pagination. |
-| [Get Workers History](actions/get-workers-history.md) | GET |  |
-| [List People](actions/list-people.md) | GET | List people from the Workday Person API, optionally filtering by universal ID. |
-| [List Time Tracking Workers](actions/list-time-tracking-workers.md) | GET | List workers from Workday Time Tracking with optional search, organization visibility filtering, and pagination. |
-| [List Worker Organizations](actions/list-worker-organizations.md) | GET |  |
+| [Get Job Profiles](actions/get-job-profiles.md) | read |  |
+| [Get Person](actions/get-person.md) | read | Get a single person from the Workday Person API by Workday person ID. |
+| [Get Worker](actions/get-worker.md) | read | Get a single worker from Workday Time Tracking by Workday worker ID. |
+| [Get Workers](actions/get-workers.md) | read | List workers from Workday Time Tracking with optional name or worker ID search, visibility filtering, and pagination. |
+| [Get Workers History](actions/get-workers-history.md) | read |  |
+| [List People](actions/list-people.md) | read | List people from the Workday Person API, optionally filtering by universal ID. |
+| [List Time Tracking Workers](actions/list-time-tracking-workers.md) | read | List workers from Workday Time Tracking with optional search, organization visibility filtering, and pagination. |
+| [List Worker Organizations](actions/list-worker-organizations.md) | read |  |
 
 ### Timesheet Entries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Timesheet Entry](actions/create-timesheet-entry.md) | POST | Create a worker time block in Workday Time Tracking for a specific worker using either quantity-based or clock-in and clock-out entry… |
-| [List Worker Time Blocks](actions/list-worker-time-blocks.md) | GET | List worker time blocks from Workday Time Tracking so you can review timesheet-style entries by worker, date range, status, project, or… |
-| [Update Timesheet Entry](actions/update-timesheet-entry.md) | PUT | Update an existing worker time block in Workday Time Tracking for a specific worker and time block ID. |
+| [Create Timesheet Entry](actions/create-timesheet-entry.md) | create | Create a worker time block in Workday Time Tracking for a specific worker using either quantity-based or clock-in and clock-out entry… |
+| [List Worker Time Blocks](actions/list-worker-time-blocks.md) | read | List worker time blocks from Workday Time Tracking so you can review timesheet-style entries by worker, date range, status, project, or… |
+| [Update Timesheet Entry](actions/update-timesheet-entry.md) | update | Update an existing worker time block in Workday Time Tracking for a specific worker and time block ID. |
 

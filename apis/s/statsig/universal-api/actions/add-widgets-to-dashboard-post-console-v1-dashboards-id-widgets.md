@@ -3,26 +3,28 @@
 Adds widgets to dashboard in Statsig.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/statsig/latest/actions/add-widgets-to-dashboard-post-console-v1-dashboards-id-widgets
+POST https://connect.mindcloud.co/v2/universal/apps/statsig/actions/add-widgets-to-dashboard-post-console-v1-dashboards-id-widgets/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Statsig `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Statsig `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/statsig/latest/actions/add-widgets-to-dashboard-post-console-v1-dashboards-id-widgets" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statsig/actions/add-widgets-to-dashboard-post-console-v1-dashboards-id-widgets/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "widgets": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "widgets": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/statsig/latest/actions/add-widgets-to-dashboard-post-console-v1-dashboards-id-widgets', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statsig/actions/add-widgets-to-dashboard-post-console-v1-dashboards-id-widgets/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/statsig/
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "widgets": "string"
+    arguments: {
+      "id": "string",
+      "widgets": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

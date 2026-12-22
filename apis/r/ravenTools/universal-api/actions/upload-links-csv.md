@@ -3,26 +3,28 @@
 Uploads links from a CSV file to Raven Tools.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/upload-links-csv
+POST https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/upload-links-csv/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Raven Tools `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Raven Tools `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/upload-links-csv" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/upload-links-csv/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "mindcloud.co",
-  "file": "c3RhdHVzLGxpbmsgdHlwZSxsaW5rIHRleHQsbGluayB1cmwsd2Vic2l0ZSB1cmwsd2Vic2l0ZSB0eXBlLHRhZ3MKYWN0aXZlLE9yZ2FuaWMsVXBsb2FkZWQgUmF2ZW4gTGluayxodHRwczovL21pbmRjbG91ZC5jbyxodHRwczovL2V4YW1wbGUuY29tL3VwbG9hZGVkLE90aGVyLCJ1cGxvYWQsdGVzdCINCg=="
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "mindcloud.co",
+    "file": "c3RhdHVzLGxpbmsgdHlwZSxsaW5rIHRleHQsbGluayB1cmwsd2Vic2l0ZSB1cmwsd2Vic2l0ZSB0eXBlLHRhZ3MKYWN0aXZlLE9yZ2FuaWMsVXBsb2FkZWQgUmF2ZW4gTGluayxodHRwczovL21pbmRjbG91ZC5jbyxodHRwczovL2V4YW1wbGUuY29tL3VwbG9hZGVkLE90aGVyLCJ1cGxvYWQsdGVzdCINCg=="
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/upload-links-csv', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/upload-links-csv/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ravenToo
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "mindcloud.co",
-    "file": "c3RhdHVzLGxpbmsgdHlwZSxsaW5rIHRleHQsbGluayB1cmwsd2Vic2l0ZSB1cmwsd2Vic2l0ZSB0eXBlLHRhZ3MKYWN0aXZlLE9yZ2FuaWMsVXBsb2FkZWQgUmF2ZW4gTGluayxodHRwczovL21pbmRjbG91ZC5jbyxodHRwczovL2V4YW1wbGUuY29tL3VwbG9hZGVkLE90aGVyLCJ1cGxvYWQsdGVzdCINCg=="
+    arguments: {
+      "domain": "mindcloud.co",
+      "file": "c3RhdHVzLGxpbmsgdHlwZSxsaW5rIHRleHQsbGluayB1cmwsd2Vic2l0ZSB1cmwsd2Vic2l0ZSB0eXBlLHRhZ3MKYWN0aXZlLE9yZ2FuaWMsVXBsb2FkZWQgUmF2ZW4gTGluayxodHRwczovL21pbmRjbG91ZC5jbyxodHRwczovL2V4YW1wbGUuY29tL3VwbG9hZGVkLE90aGVyLCJ1cGxvYWQsdGVzdCINCg=="
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,31 @@
 Queues transactional emails in Bento Now.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/create-emails
+POST https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/create-emails/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bento Now `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bento Now `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/create-emails" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/create-emails/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emails[].from": "ava@example.com",
-  "emails[].htmlBody": "ava@example.com",
-  "emails[].subject": "ava@example.com",
-  "emails[].to": "ava@example.com",
-  "emails[].transactional": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails[].from": "ava@example.com",
+    "emails[].htmlBody": "ava@example.com",
+    "emails[].subject": "ava@example.com",
+    "emails[].to": "ava@example.com",
+    "emails[].transactional": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/create-emails', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/create-emails/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bentoNow
   },
   body: JSON.stringify({
     connectionId,
-    "emails[].from": "ava@example.com",
-    "emails[].htmlBody": "ava@example.com",
-    "emails[].subject": "ava@example.com",
-    "emails[].to": "ava@example.com",
-    "emails[].transactional": true
+    arguments: {
+      "emails[].from": "ava@example.com",
+      "emails[].htmlBody": "ava@example.com",
+      "emails[].subject": "ava@example.com",
+      "emails[].to": "ava@example.com",
+      "emails[].transactional": true
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

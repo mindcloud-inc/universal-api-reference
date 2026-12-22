@@ -7,21 +7,32 @@ These examples use the MindCloud API key and TXT Werk connection described in [a
 Analyzes text content in TXT Werk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tXTWerk/latest/actions/analyze-text?connectionId=$CONNECTION_ID&text=string&services=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tXTWerk/actions/analyze-text/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string",
+    "services": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "string",
-  "services": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tXTWerk/latest/actions/analyze-text?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tXTWerk/actions/analyze-text/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "string",
+      "services": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

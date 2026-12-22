@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PushAlert connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pushAlert/latest/actions/get-all-segments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushAlert/actions/get-all-segments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pushAlert/latest/actions/get-all-segments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pushAlert/actions/get-all-segments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,27 +56,31 @@ See the full [Get All Segments action reference](actions/get-all-segments.md), o
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pushAlert/latest/actions/add-subscriber-attributes" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushAlert/actions/add-subscriber-attributes/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subscriber": "string",
-  "attributes": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscriber": "string",
+    "attributes": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pushAlert/latest/actions/add-subscriber-attributes', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pushAlert/actions/add-subscriber-attributes/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "subscriber": "string",
-    "attributes": "string"
+    arguments: {
+      "subscriber": "string",
+      "attributes": "string"
+    }
   })
 });
 

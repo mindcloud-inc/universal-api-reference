@@ -11,201 +11,206 @@ ProductLift is a customer feedback, roadmap, changelog, and product vision platf
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Portal](actions/get-portal.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/productLift/latest/actions/get-portal?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productLift/actions/get-portal/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (75)
 
 ### Anonymous Vote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Revoke Anonymous Vote](actions/revoke-anonymous-vote.md) | DELETE |  |
-| [Vote Anonymously](actions/vote-anonymously.md) | POST |  |
+| [Revoke Anonymous Vote](actions/revoke-anonymous-vote.md) | delete |  |
+| [Vote Anonymously](actions/vote-anonymously.md) | create |  |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Category](actions/create-category.md) | POST |  |
-| [Delete Category](actions/delete-category.md) | DELETE |  |
-| [List Categories](actions/list-categories.md) | GET |  |
-| [Update Category](actions/update-category.md) | PUT |  |
+| [Create Category](actions/create-category.md) | create |  |
+| [Delete Category](actions/delete-category.md) | delete |  |
+| [List Categories](actions/list-categories.md) | read |  |
+| [Update Category](actions/update-category.md) | update |  |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST |  |
-| [Delete Comment](actions/delete-comment.md) | DELETE |  |
-| [List Comments](actions/list-comments.md) | GET |  |
-| [Update Comment](actions/update-comment.md) | PUT |  |
+| [Create Comment](actions/create-comment.md) | create |  |
+| [Delete Comment](actions/delete-comment.md) | delete |  |
+| [List Comments](actions/list-comments.md) | read |  |
+| [Update Comment](actions/update-comment.md) | update |  |
 
 ### Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Feedback](actions/create-feedback.md) | POST |  |
-| [Delete Feedback](actions/delete-feedback.md) | DELETE |  |
-| [List Feedback](actions/list-feedback.md) | GET |  |
-| [Update Feedback](actions/update-feedback.md) | PUT |  |
+| [Create Feedback](actions/create-feedback.md) | create |  |
+| [Delete Feedback](actions/delete-feedback.md) | delete |  |
+| [List Feedback](actions/list-feedback.md) | read |  |
+| [Update Feedback](actions/update-feedback.md) | update |  |
 
 ### Feedback Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Summarize Feedback](actions/summarize-feedback.md) | GET |  |
+| [Summarize Feedback](actions/summarize-feedback.md) | read |  |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST |  |
-| [Delete Group](actions/delete-group.md) | DELETE |  |
-| [Get Group](actions/get-group.md) | GET |  |
-| [List Groups](actions/list-groups.md) | GET |  |
-| [Update Group](actions/update-group.md) | PUT |  |
+| [Create Group](actions/create-group.md) | create |  |
+| [Delete Group](actions/delete-group.md) | delete |  |
+| [Get Group](actions/get-group.md) | read |  |
+| [List Groups](actions/list-groups.md) | read |  |
+| [Update Group](actions/update-group.md) | update |  |
 
 ### Group Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User To Group](actions/add-user-to-group.md) | POST |  |
-| [Remove User From Group](actions/remove-user-from-group.md) | DELETE |  |
+| [Add User To Group](actions/add-user-to-group.md) | create |  |
+| [Remove User From Group](actions/remove-user-from-group.md) | delete |  |
 
 ### Group User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Group Users](actions/list-group-users.md) | GET |  |
+| [List Group Users](actions/list-group-users.md) | read |  |
 
 ### Moderation Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve Moderation Item](actions/approve-moderation-item.md) | PUT |  |
-| [List Pending Moderation Items](actions/list-pending-moderation-items.md) | GET |  |
-| [List Rejected Moderation Items](actions/list-rejected-moderation-items.md) | GET |  |
-| [Reject Moderation Item](actions/reject-moderation-item.md) | PUT |  |
+| [Approve Moderation Item](actions/approve-moderation-item.md) | update |  |
+| [List Pending Moderation Items](actions/list-pending-moderation-items.md) | read |  |
+| [List Rejected Moderation Items](actions/list-rejected-moderation-items.md) | read |  |
+| [Reject Moderation Item](actions/reject-moderation-item.md) | update |  |
 
 ### Plan Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Plan Types](actions/list-user-plan-types.md) | GET |  |
+| [List User Plan Types](actions/list-user-plan-types.md) | read |  |
 
 ### Portal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Portal](actions/get-portal.md) | GET |  |
+| [Get Portal](actions/get-portal.md) | read |  |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Adjust Post Text](actions/adjust-post-text.md) | PUT |  |
-| [Create Post](actions/create-post.md) | POST |  |
-| [Delete Post](actions/delete-post.md) | DELETE |  |
-| [Get Post](actions/get-post.md) | GET |  |
-| [Improve Post Writing](actions/improve-post-writing.md) | PUT |  |
-| [List Posts](actions/list-posts.md) | GET |  |
-| [List Posts For Tab](actions/list-posts-for-tab.md) | GET |  |
-| [Search Duplicate Posts](actions/search-duplicate-posts.md) | GET |  |
-| [Search Posts Within Tab](actions/search-posts-within-tab.md) | GET |  |
-| [Toggle Post Publish](actions/toggle-post-publish.md) | PUT |  |
-| [Update Post](actions/update-post.md) | PUT |  |
+| [Adjust Post Text](actions/adjust-post-text.md) | update |  |
+| [Create Post](actions/create-post.md) | create |  |
+| [Delete Post](actions/delete-post.md) | delete |  |
+| [Get Post](actions/get-post.md) | read |  |
+| [Improve Post Writing](actions/improve-post-writing.md) | update |  |
+| [List Posts](actions/list-posts.md) | read |  |
+| [List Posts For Tab](actions/list-posts-for-tab.md) | read |  |
+| [Search Duplicate Posts](actions/search-duplicate-posts.md) | read |  |
+| [Search Posts Within Tab](actions/search-posts-within-tab.md) | read |  |
+| [Toggle Post Publish](actions/toggle-post-publish.md) | update |  |
+| [Update Post](actions/update-post.md) | update |  |
 
 ### Product Vision
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Or Update Product Vision](actions/create-or-update-product-vision.md) | PUT |  |
-| [Delete Product Vision](actions/delete-product-vision.md) | DELETE |  |
-| [Generate Product Vision](actions/generate-product-vision.md) | POST |  |
-| [Get Product Vision](actions/get-product-vision.md) | GET |  |
+| [Create Or Update Product Vision](actions/create-or-update-product-vision.md) | update |  |
+| [Delete Product Vision](actions/delete-product-vision.md) | delete |  |
+| [Generate Product Vision](actions/generate-product-vision.md) | create |  |
+| [Get Product Vision](actions/get-product-vision.md) | read |  |
 
 ### Section
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Section](actions/create-section.md) | POST |  |
-| [Delete Section](actions/delete-section.md) | DELETE |  |
-| [List Child Sections](actions/list-child-sections.md) | GET |  |
-| [List Root Sections](actions/list-root-sections.md) | GET |  |
-| [Update Section](actions/update-section.md) | PUT |  |
+| [Create Section](actions/create-section.md) | create |  |
+| [Delete Section](actions/delete-section.md) | delete |  |
+| [List Child Sections](actions/list-child-sections.md) | read |  |
+| [List Root Sections](actions/list-root-sections.md) | read |  |
+| [Update Section](actions/update-section.md) | update |  |
 
 ### Segment Metadata Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Segment Metadata Keys](actions/list-user-segment-metadata-keys.md) | GET |  |
+| [List User Segment Metadata Keys](actions/list-user-segment-metadata-keys.md) | read |  |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Status](actions/create-status.md) | POST |  |
-| [Delete Status](actions/delete-status.md) | DELETE |  |
-| [List Statuses](actions/list-statuses.md) | GET |  |
-| [Update Status](actions/update-status.md) | PUT |  |
+| [Create Status](actions/create-status.md) | create |  |
+| [Delete Status](actions/delete-status.md) | delete |  |
+| [List Statuses](actions/list-statuses.md) | read |  |
+| [Update Status](actions/update-status.md) | update |  |
 
 ### Tab
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tab](actions/get-tab.md) | GET |  |
-| [List Tabs](actions/list-tabs.md) | GET |  |
+| [Get Tab](actions/get-tab.md) | read |  |
+| [List Tabs](actions/list-tabs.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST |  |
-| [Delete Tag](actions/delete-tag.md) | DELETE |  |
-| [List Tags](actions/list-tags.md) | GET |  |
-| [Update Tag](actions/update-tag.md) | PUT |  |
+| [Create Tag](actions/create-tag.md) | create |  |
+| [Delete Tag](actions/delete-tag.md) | delete |  |
+| [List Tags](actions/list-tags.md) | read |  |
+| [Update Tag](actions/update-tag.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Block Users](actions/bulk-block-users.md) | PUT |  |
-| [Bulk Delete Users](actions/bulk-delete-users.md) | DELETE |  |
-| [Bulk Unblock Users](actions/bulk-unblock-users.md) | PUT |  |
-| [Create User](actions/create-user.md) | POST |  |
-| [Delete User](actions/delete-user.md) | DELETE |  |
-| [Find User By Email](actions/find-user-by-email.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Bulk Block Users](actions/bulk-block-users.md) | update |  |
+| [Bulk Delete Users](actions/bulk-delete-users.md) | delete |  |
+| [Bulk Unblock Users](actions/bulk-unblock-users.md) | update |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Delete User](actions/delete-user.md) | delete |  |
+| [Find User By Email](actions/find-user-by-email.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
+| [Update User](actions/update-user.md) | update |  |
 
 ### User Group Filter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Group Filters](actions/list-user-group-filters.md) | GET |  |
+| [List User Group Filters](actions/list-user-group-filters.md) | read |  |
 
 ### Vote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Post Votes](actions/list-post-votes.md) | GET |  |
-| [Revoke User Vote](actions/revoke-user-vote.md) | DELETE |  |
-| [Vote With User](actions/vote-with-user.md) | POST |  |
+| [List Post Votes](actions/list-post-votes.md) | read |  |
+| [Revoke User Vote](actions/revoke-user-vote.md) | delete |  |
+| [Vote With User](actions/vote-with-user.md) | create |  |
 
 ### Widget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Widget](actions/get-widget.md) | GET |  |
-| [List Widgets](actions/list-widgets.md) | GET |  |
+| [Get Widget](actions/get-widget.md) | read |  |
+| [List Widgets](actions/list-widgets.md) | read |  |
 

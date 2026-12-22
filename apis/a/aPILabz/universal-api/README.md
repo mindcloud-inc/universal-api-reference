@@ -11,41 +11,48 @@ API Labz gives agents a broad catalog of AI, search, validation, lookup, documen
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Email Validator](actions/email-validator.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aPILabz/latest/actions/email-validator?connectionId=$CONNECTION_ID&emailAddress=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPILabz/actions/email-validator/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailAddress": "ava@example.com"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Domain Lookup](actions/domain-lookup.md) | GET | Retrieves domain information from API Labz. |
-| [Domain WHOIS Lookup](actions/domain-whois-lookup.md) | GET | Retrieves WHOIS details for a domain in API Labz. |
+| [Domain Lookup](actions/domain-lookup.md) | read | Retrieves domain information from API Labz. |
+| [Domain WHOIS Lookup](actions/domain-whois-lookup.md) | read | Retrieves WHOIS details for a domain in API Labz. |
 
 ### Bank Infos
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [IBAN Validator](actions/iban-validator.md) | GET | Validates an IBAN with API Labz. |
+| [IBAN Validator](actions/iban-validator.md) | read | Validates an IBAN with API Labz. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Email Validator](actions/email-validator.md) | GET | Validates an email address with API Labz. |
+| [Email Validator](actions/email-validator.md) | read | Validates an email address with API Labz. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [VAT Validator](actions/vat-validator.md) | GET | Validates a VAT number with API Labz. |
+| [VAT Validator](actions/vat-validator.md) | read | Validates a VAT number with API Labz. |
 

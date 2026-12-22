@@ -10,77 +10,82 @@ Connect to Status Hero to retrieve team members, reports, check-ins, tags, comme
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List members](actions/list-members.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/statusHero/latest/actions/list-members?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statusHero/actions/list-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get comment](actions/get-comment.md) | GET |  |
+| [Get comment](actions/get-comment.md) | read |  |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get member](actions/get-member.md) | GET |  |
-| [List members](actions/list-members.md) | GET |  |
+| [Get member](actions/get-member.md) | read |  |
+| [List members](actions/list-members.md) | read |  |
 
 ### Member Absence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add member absence](actions/add-member-absence.md) | POST |  |
-| [Remove member absence](actions/remove-member-absence.md) | DELETE |  |
+| [Add member absence](actions/add-member-absence.md) | create |  |
+| [Remove member absence](actions/remove-member-absence.md) | delete |  |
 
 ### Reaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get reaction](actions/get-reaction.md) | GET |  |
+| [Get reaction](actions/get-reaction.md) | read |  |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get report](actions/get-report.md) | GET |  |
-| [List reports](actions/list-reports.md) | GET |  |
+| [Get report](actions/get-report.md) | read |  |
+| [List reports](actions/list-reports.md) | read |  |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get status](actions/get-status.md) | GET |  |
-| [List statuses](actions/list-statuses.md) | GET |  |
-| [List statuses by tag](actions/list-statuses-by-tag.md) | GET |  |
+| [Get status](actions/get-status.md) | read |  |
+| [List statuses](actions/list-statuses.md) | read |  |
+| [List statuses by tag](actions/list-statuses-by-tag.md) | read |  |
 
 ### Status Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add status activity](actions/add-status-activity.md) | POST |  |
-| [Get status activity](actions/get-status-activity.md) | GET |  |
+| [Add status activity](actions/add-status-activity.md) | create |  |
+| [Get status activity](actions/get-status-activity.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List tags](actions/list-tags.md) | GET |  |
+| [List tags](actions/list-tags.md) | read |  |
 
 ### Team Absence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add team absence](actions/add-team-absence.md) | POST |  |
-| [Remove team absence](actions/remove-team-absence.md) | DELETE |  |
+| [Add team absence](actions/add-team-absence.md) | create |  |
+| [Remove team absence](actions/remove-team-absence.md) | delete |  |
 

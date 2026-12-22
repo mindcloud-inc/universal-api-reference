@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/relevanceAI/latest/actions/trigger-tool
+POST https://connect.mindcloud.co/v2/universal/apps/relevanceAI/actions/trigger-tool/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Relevance AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Relevance AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/relevanceAI/latest/actions/trigger-tool" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/relevanceAI/actions/trigger-tool/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "project": "string",
-  "toolId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project": "string",
+    "toolId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/relevanceAI/latest/actions/trigger-tool', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/relevanceAI/actions/trigger-tool/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/relevanc
   },
   body: JSON.stringify({
     connectionId,
-    "project": "string",
-    "toolId": "string"
+    arguments: {
+      "project": "string",
+      "toolId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates a blended product scene in DeepImage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/generate-product-scene-blended
+POST https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/generate-product-scene-blended/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DeepImage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DeepImage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/generate-product-scene-blended" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/generate-product-scene-blended/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://deep-image.ai/api-example.png",
-  "background.generate.description": "Small item positioned on a moss-covered rock, misty forest in the background."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://deep-image.ai/api-example.png",
+    "background.generate.description": "Small item positioned on a moss-covered rock, misty forest in the background."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/generate-product-scene-blended', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/generate-product-scene-blended/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImag
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://deep-image.ai/api-example.png",
-    "background.generate.description": "Small item positioned on a moss-covered rock, misty forest in the background."
+    arguments: {
+      "url": "https://deep-image.ai/api-example.png",
+      "background.generate.description": "Small item positioned on a moss-covered rock, misty forest in the background."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

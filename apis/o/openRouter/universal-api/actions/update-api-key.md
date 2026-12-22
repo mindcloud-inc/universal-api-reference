@@ -3,33 +3,37 @@
 Updates an existing API key in OpenRouter.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/openRouter/latest/actions/update-api-key
+POST https://connect.mindcloud.co/v2/universal/apps/openRouter/actions/update-api-key/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpenRouter `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpenRouter `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/openRouter/latest/actions/update-api-key" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openRouter/actions/update-api-key/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hash": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hash": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openRouter/latest/actions/update-api-key', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openRouter/actions/update-api-key/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "hash": "string"
+    arguments: {
+      "hash": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

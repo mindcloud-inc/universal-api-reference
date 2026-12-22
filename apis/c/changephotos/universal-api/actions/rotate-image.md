@@ -3,26 +3,28 @@
 Creates a rotated image in change.photos.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/changephotos/latest/actions/rotate-image
+POST https://connect.mindcloud.co/v2/universal/apps/changephotos/actions/rotate-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a change.photos `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a change.photos `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/changephotos/latest/actions/rotate-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/changephotos/actions/rotate-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com/photo.jpg",
-  "rotate": "45"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/photo.jpg",
+    "rotate": "45"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/changephotos/latest/actions/rotate-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/changephotos/actions/rotate-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/changeph
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com/photo.jpg",
-    "rotate": "45"
+    arguments: {
+      "url": "https://example.com/photo.jpg",
+      "rotate": "45"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

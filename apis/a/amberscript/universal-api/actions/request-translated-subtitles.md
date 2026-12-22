@@ -3,26 +3,28 @@
 Requests translated subtitles for an existing Amberscript manual captions job.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/amberscript/latest/actions/request-translated-subtitles
+POST https://connect.mindcloud.co/v2/universal/apps/amberscript/actions/request-translated-subtitles/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Amberscript `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Amberscript `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/amberscript/latest/actions/request-translated-subtitles" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amberscript/actions/request-translated-subtitles/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceJobId": "string",
-  "targetLanguage": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceJobId": "string",
+    "targetLanguage": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/amberscript/latest/actions/request-translated-subtitles', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amberscript/actions/request-translated-subtitles/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/amberscr
   },
   body: JSON.stringify({
     connectionId,
-    "sourceJobId": "string",
-    "targetLanguage": "string"
+    arguments: {
+      "sourceJobId": "string",
+      "targetLanguage": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

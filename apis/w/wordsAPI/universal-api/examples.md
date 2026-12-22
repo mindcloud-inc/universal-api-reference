@@ -7,20 +7,30 @@ These examples use the MindCloud API key and WordsAPI connection described in [a
 Retrieves full details for a word from WordsAPI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wordsAPI/latest/actions/get-word?connectionId=$CONNECTION_ID&word=soliloquy" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wordsAPI/actions/get-word/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "word": "soliloquy"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "word": "soliloquy"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wordsAPI/latest/actions/get-word?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wordsAPI/actions/get-word/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "word": "soliloquy"
+    }
+  })
 });
 
 const { success, data } = await response.json();

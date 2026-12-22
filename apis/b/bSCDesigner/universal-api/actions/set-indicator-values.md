@@ -3,39 +3,20 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/bSCDesigner/latest/actions/set-indicator-values
+POST https://connect.mindcloud.co/v2/universal/apps/bSCDesigner/actions/set-indicator-values/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BSC Designer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BSC Designer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/bSCDesigner/latest/actions/set-indicator-values" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bSCDesigner/actions/set-indicator-values/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "docId": "string",
-  "guid": "string",
-  "date": "string",
-  "value": 1,
-  "target": 1,
-  "baseline": 1,
-  "min": 1,
-  "max": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bSCDesigner/latest/actions/set-indicator-values', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "docId": "string",
     "guid": "string",
     "date": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bSCDesig
     "baseline": 1,
     "min": 1,
     "max": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bSCDesigner/actions/set-indicator-values/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "docId": "string",
+      "guid": "string",
+      "date": "string",
+      "value": 1,
+      "target": 1,
+      "baseline": 1,
+      "min": 1,
+      "max": 1
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

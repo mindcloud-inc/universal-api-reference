@@ -11,48 +11,53 @@ Generate, convert, and protect documents and PDFs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Profile Info](actions/get-profile-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/plumsailDocuments/latest/actions/get-profile-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/plumsailDocuments/actions/get-profile-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (22)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Watermark to PDF](actions/add-watermark-to-pdf.md) | POST | Adds a watermark to a PDF in Plumsail Documents. |
-| [Compress PDF Document](actions/compress-pdf-document.md) | POST | Compresses a PDF document in Plumsail Documents. |
-| [Convert Any to PDF](actions/convert-any-to-pdf.md) | POST | Converts a document to PDF in Plumsail Documents. |
-| [Convert CSV to XLSX](actions/convert-csv-to-xlsx.md) | POST | Converts CSV to XLSX in Plumsail Documents. |
-| [Convert DOC to DOCX](actions/convert-doc-to-docx.md) | POST | Converts DOC to DOCX in Plumsail Documents. |
-| [Convert DOCX to PDF](actions/convert-docx-to-pdf.md) | POST | Converts DOCX to PDF in Plumsail Documents. |
-| [Convert HTML to PDF](actions/convert-html-to-pdf.md) | POST | Converts HTML to PDF in Plumsail Documents. |
-| [Convert PPT to PPTX](actions/convert-ppt-to-pptx.md) | POST | Converts PPT to PPTX in Plumsail Documents. |
-| [Convert PPTX to PDF](actions/convert-pptx-to-pdf.md) | POST | Converts PPTX to PDF in Plumsail Documents. |
-| [Convert XLS to XLSX](actions/convert-xls-to-xlsx.md) | POST | Converts XLS to XLSX in Plumsail Documents. |
-| [Convert XLSX to PDF](actions/convert-xlsx-to-pdf.md) | POST | Converts XLSX to PDF in Plumsail Documents. |
-| [Create DOCX Document](actions/create-docx-document.md) | POST | Creates a DOCX document in Plumsail Documents. |
-| [Create HTML Document](actions/create-html-document.md) | POST | Creates an HTML document in Plumsail Documents. |
-| [Create PPTX Document](actions/create-pptx-document.md) | POST | Creates a PPTX document in Plumsail Documents. |
-| [Create XLSX Document](actions/create-xlsx-document.md) | POST | Creates an XLSX document in Plumsail Documents. |
-| [Extract Text from PDF](actions/extract-text-from-pdf.md) | POST | Extracts text from a PDF in Plumsail Documents. |
-| [Fill DOCX Merge Fields](actions/fill-docx-merge-fields.md) | POST | Fills merge fields in a DOCX document in Plumsail Documents. |
-| [Fill PDF Form](actions/fill-pdf-form.md) | POST | Fills a PDF form in Plumsail Documents. |
-| [Get PDF Form](actions/get-pdf-form.md) | GET | Retrieves form fields from a PDF in Plumsail Documents. |
-| [Protect PDF Document](actions/protect-pdf-document.md) | POST | Protects a PDF document in Plumsail Documents. |
-| [Split PDF](actions/split-pdf.md) | POST | Splits a PDF in Plumsail Documents. |
+| [Add Watermark to PDF](actions/add-watermark-to-pdf.md) | create | Adds a watermark to a PDF in Plumsail Documents. |
+| [Compress PDF Document](actions/compress-pdf-document.md) | create | Compresses a PDF document in Plumsail Documents. |
+| [Convert Any to PDF](actions/convert-any-to-pdf.md) | create | Converts a document to PDF in Plumsail Documents. |
+| [Convert CSV to XLSX](actions/convert-csv-to-xlsx.md) | create | Converts CSV to XLSX in Plumsail Documents. |
+| [Convert DOC to DOCX](actions/convert-doc-to-docx.md) | create | Converts DOC to DOCX in Plumsail Documents. |
+| [Convert DOCX to PDF](actions/convert-docx-to-pdf.md) | create | Converts DOCX to PDF in Plumsail Documents. |
+| [Convert HTML to PDF](actions/convert-html-to-pdf.md) | create | Converts HTML to PDF in Plumsail Documents. |
+| [Convert PPT to PPTX](actions/convert-ppt-to-pptx.md) | create | Converts PPT to PPTX in Plumsail Documents. |
+| [Convert PPTX to PDF](actions/convert-pptx-to-pdf.md) | create | Converts PPTX to PDF in Plumsail Documents. |
+| [Convert XLS to XLSX](actions/convert-xls-to-xlsx.md) | create | Converts XLS to XLSX in Plumsail Documents. |
+| [Convert XLSX to PDF](actions/convert-xlsx-to-pdf.md) | create | Converts XLSX to PDF in Plumsail Documents. |
+| [Create DOCX Document](actions/create-docx-document.md) | create | Creates a DOCX document in Plumsail Documents. |
+| [Create HTML Document](actions/create-html-document.md) | create | Creates an HTML document in Plumsail Documents. |
+| [Create PPTX Document](actions/create-pptx-document.md) | create | Creates a PPTX document in Plumsail Documents. |
+| [Create XLSX Document](actions/create-xlsx-document.md) | create | Creates an XLSX document in Plumsail Documents. |
+| [Extract Text from PDF](actions/extract-text-from-pdf.md) | create | Extracts text from a PDF in Plumsail Documents. |
+| [Fill DOCX Merge Fields](actions/fill-docx-merge-fields.md) | create | Fills merge fields in a DOCX document in Plumsail Documents. |
+| [Fill PDF Form](actions/fill-pdf-form.md) | create | Fills a PDF form in Plumsail Documents. |
+| [Get PDF Form](actions/get-pdf-form.md) | read | Retrieves form fields from a PDF in Plumsail Documents. |
+| [Protect PDF Document](actions/protect-pdf-document.md) | create | Protects a PDF document in Plumsail Documents. |
+| [Split PDF](actions/split-pdf.md) | create | Splits a PDF in Plumsail Documents. |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile Info](actions/get-profile-info.md) | GET | Retrieves profile information from Plumsail Documents. |
+| [Get Profile Info](actions/get-profile-info.md) | read | Retrieves profile information from Plumsail Documents. |
 

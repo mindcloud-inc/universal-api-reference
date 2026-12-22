@@ -3,60 +3,25 @@
 Creates an order in Cloudprinter.com.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cloudprintercom/latest/actions/add-order
+POST https://connect.mindcloud.co/v2/universal/apps/cloudprintercom/actions/add-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cloudprinter.com `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cloudprinter.com `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cloudprintercom/latest/actions/add-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudprintercom/actions/add-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reference": "string",
-  "email": "ava@example.com",
-  "addresses[]": [
-    {}
-  ],
-  "addresses[].type": "delivery",
-  "addresses[].firstname": "Ava",
-  "addresses[].lastname": "Chen",
-  "addresses[].street1": "string",
-  "addresses[].zip": "string",
-  "addresses[].city": "string",
-  "addresses[].country": "string",
-  "addresses[].email": "ava@example.com",
-  "addresses[].phone": "string",
-  "items[]": [
-    {}
-  ],
-  "items[].reference": "string",
-  "items[].product": "string",
-  "items[].count": "string",
-  "items[].files[]": [
-    {}
-  ],
-  "items[].files[].type": "string",
-  "items[].files[].url": "https://example.com",
-  "items[].files[].md5sum": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudprintercom/latest/actions/add-order', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "reference": "string",
     "email": "ava@example.com",
-    "addresses[]": [{}],
+    "addresses[]": [
+      {}
+    ],
     "addresses[].type": "delivery",
     "addresses[].firstname": "Ava",
     "addresses[].lastname": "Chen",
@@ -66,14 +31,53 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudpri
     "addresses[].country": "string",
     "addresses[].email": "ava@example.com",
     "addresses[].phone": "string",
-    "items[]": [{}],
+    "items[]": [
+      {}
+    ],
     "items[].reference": "string",
     "items[].product": "string",
     "items[].count": "string",
-    "items[].files[]": [{}],
+    "items[].files[]": [
+      {}
+    ],
     "items[].files[].type": "string",
     "items[].files[].url": "https://example.com",
     "items[].files[].md5sum": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudprintercom/actions/add-order/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "reference": "string",
+      "email": "ava@example.com",
+      "addresses[]": [{}],
+      "addresses[].type": "delivery",
+      "addresses[].firstname": "Ava",
+      "addresses[].lastname": "Chen",
+      "addresses[].street1": "string",
+      "addresses[].zip": "string",
+      "addresses[].city": "string",
+      "addresses[].country": "string",
+      "addresses[].email": "ava@example.com",
+      "addresses[].phone": "string",
+      "items[]": [{}],
+      "items[].reference": "string",
+      "items[].product": "string",
+      "items[].count": "string",
+      "items[].files[]": [{}],
+      "items[].files[].type": "string",
+      "items[].files[].url": "https://example.com",
+      "items[].files[].md5sum": "string"
+    }
   })
 });
 
@@ -82,7 +86,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

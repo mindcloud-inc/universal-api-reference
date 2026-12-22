@@ -7,19 +7,26 @@ These examples use the MindCloud API key and TranslatePlus connection described 
 Retrieves account summary and credit usage from TranslatePlus.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/translatePlus/latest/actions/get-account-summary?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/translatePlus/actions/get-account-summary/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/translatePlus/latest/actions/get-account-summary?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/translatePlus/actions/get-account-summary/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,21 +61,23 @@ See the full [Get Account Summary action reference](actions/get-account-summary.
 Translates multiple texts in one TranslatePlus request.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/translatePlus/latest/actions/batch-translate-text" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/translatePlus/actions/batch-translate-text/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "texts[]": [
-    "string"
-  ],
-  "source": "string",
-  "target": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "texts[]": [
+      "string"
+    ],
+    "source": "string",
+    "target": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/translatePlus/latest/actions/batch-translate-text', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/translatePlus/actions/batch-translate-text/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,9 +85,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/translat
   },
   body: JSON.stringify({
     connectionId,
-    "texts[]": ["string"],
-    "source": "string",
-    "target": "string"
+    arguments: {
+      "texts[]": ["string"],
+      "source": "string",
+      "target": "string"
+    }
   })
 });
 

@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/temu/latest/actions/get-combined-shipping-groups": {
-      "get": {
+    "/v2/universal/apps/temu/actions/get-combined-shipping-groups/run": {
+      "post": {
         "operationId": "temu.get-combined-shipping-groups",
         "summary": "Get Combined Shipping Groups",
         "description": "Retrieve combined shipping groups including lists of parent orders that can be combined for shipping.",
@@ -33,26 +33,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -62,8 +68,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -88,122 +93,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/temu/latest/actions/get-order": {
-      "get": {
+    "/v2/universal/apps/temu/actions/get-order/run": {
+      "post": {
         "operationId": "temu.get-order",
         "summary": "Get Order",
         "description": "Retrieve detailed information about a specific order.",
@@ -215,51 +132,50 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "parentOrderSn",
-            "in": "query",
-            "required": true,
-            "description": "The parent order serial number - 'parentOrderSn'",
-            "schema": {
-              "type": "string",
-              "description": "The parent order serial number - 'parentOrderSn'"
-            }
-          },
-          {
-            "name": "fulfillmentTypeList",
-            "in": "query",
-            "required": false,
-            "description": "The type of order fulfillment",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "The type of order fulfillment"
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "parentOrderSn"
+                    ],
+                    "properties": {
+                      "parentOrderSn": {
+                        "type": "string",
+                        "description": "The parent order serial number - 'parentOrderSn'"
+                      },
+                      "fulfillmentTypeList": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "The type of order fulfillment"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -269,8 +185,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -496,122 +411,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/temu/latest/actions/get-order-address": {
-      "get": {
+    "/v2/universal/apps/temu/actions/get-order-address/run": {
+      "post": {
         "operationId": "temu.get-order-address",
         "summary": "Get Order Address",
         "description": "Retrieve shipping address information for a specific order.",
@@ -623,36 +450,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "parentOrderSn",
-            "in": "query",
-            "required": true,
-            "description": "The parent order serial number - 'parentOrderSn'",
-            "schema": {
-              "type": "string",
-              "description": "The parent order serial number - 'parentOrderSn'"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "parentOrderSn"
+                    ],
+                    "properties": {
+                      "parentOrderSn": {
+                        "type": "string",
+                        "description": "The parent order serial number - 'parentOrderSn'"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -662,8 +496,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -744,122 +577,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/temu/latest/actions/get-order-customization": {
-      "get": {
+    "/v2/universal/apps/temu/actions/get-order-customization/run": {
+      "post": {
         "operationId": "temu.get-order-customization",
         "summary": "Get Order Customization",
         "description": "Retrieve customized product content information in bulk",
@@ -871,41 +616,40 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "orderSnList",
-            "in": "query",
-            "required": false,
-            "description": "One or more Order Serial Numbers - 'orderSnList[\"string\"]'\n\n**Up to 10 Orders can be queried at once.**",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "One or more Order Serial Numbers - 'orderSnList[\"string\"]'\n\n**Up to 10 Orders can be queried at once.**"
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "orderSnList": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "One or more Order Serial Numbers - 'orderSnList[\"string\"]'\n\n**Up to 10 Orders can be queried at once.**"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -915,8 +659,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -941,122 +684,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/temu/latest/actions/list-local-sk-us": {
-      "get": {
+    "/v2/universal/apps/temu/actions/list-local-sk-us/run": {
+      "post": {
         "operationId": "temu.list-local-sk-us",
         "summary": "List Local SKUs",
         "description": "Search the local SKU list",
@@ -1068,190 +723,114 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "skuSearchType",
-            "in": "query",
-            "required": true,
-            "description": "SKU status filter",
-            "schema": {
-              "type": "string",
-              "description": "SKU status filter"
-            }
-          },
-          {
-            "name": "goodsName",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "goodsSearchTags",
-            "in": "query",
-            "required": false,
-            "description": "Optional.\n\n**Goods search tags:**\n1 - Low traffic\n4 - Restricted traffic",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "Optional.\n\n**Goods search tags:**\n1 - Low traffic\n4 - Restricted traffic"
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "catIdList",
-            "in": "query",
-            "required": false,
-            "description": "Category id for search\nlimit of 100",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "Category id for search\nlimit of 100"
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "skuIdList",
-            "in": "query",
-            "required": false,
-            "description": "Sku ID for search\nlimit of 200",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "Sku ID for search\nlimit of 200"
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "goodsIdList",
-            "in": "query",
-            "required": false,
-            "description": "Product ID for search\nlimit of 100",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "Product ID for search\nlimit of 100"
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "outSkuSnList",
-            "in": "query",
-            "required": false,
-            "description": "OutSkuSn for search\nlimit of 200",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "OutSkuSn for search\nlimit of 200"
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "outGoodsSnList",
-            "in": "query",
-            "required": false,
-            "description": "OutGoodsSn for search\nlimit of 100",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "OutGoodsSn for search\nlimit of 100"
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "goodsCreateTimeFrom",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          {
-            "name": "goodsCreateTimeTo",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          {
-            "name": "skuStatusChangeTimeFrom",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          {
-            "name": "skuStatusChangeTimeTo",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          {
-            "name": "orderField",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "default": "create_time",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "orderType",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "default": "0",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "skuSearchType"
+                    ],
+                    "properties": {
+                      "skuSearchType": {
+                        "type": "string",
+                        "description": "SKU status filter"
+                      },
+                      "goodsName": {
+                        "type": "string"
+                      },
+                      "goodsSearchTags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Optional.\n\n**Goods search tags:**\n1 - Low traffic\n4 - Restricted traffic"
+                      },
+                      "catIdList": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Category id for search\nlimit of 100"
+                      },
+                      "skuIdList": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Sku ID for search\nlimit of 200"
+                      },
+                      "goodsIdList": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Product ID for search\nlimit of 100"
+                      },
+                      "outSkuSnList": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "OutSkuSn for search\nlimit of 200"
+                      },
+                      "outGoodsSnList": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "OutGoodsSn for search\nlimit of 100"
+                      },
+                      "goodsCreateTimeFrom": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "goodsCreateTimeTo": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "skuStatusChangeTimeFrom": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "skuStatusChangeTimeTo": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "orderField": {
+                        "type": "string",
+                        "default": "create_time",
+                        "x-mindcloud-advanced": true
+                      },
+                      "orderType": {
+                        "type": "string",
+                        "default": "0",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1261,8 +840,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1381,122 +959,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/temu/latest/actions/list-orders": {
-      "get": {
+    "/v2/universal/apps/temu/actions/list-orders/run": {
+      "post": {
         "operationId": "temu.list-orders",
         "summary": "List Orders",
         "description": "List orders with optional filters",
@@ -1508,177 +998,102 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "regionId",
-            "in": "query",
-            "required": false,
-            "description": "Region ID, e.g., USA - 211.",
-            "schema": {
-              "type": "string",
-              "description": "Region ID, e.g., USA - 211."
-            }
-          },
-          {
-            "name": "parentOrderLabel",
-            "in": "query",
-            "required": false,
-            "description": "List of PO order status labels:\n\n- soon_to_be_overdue\n- past_due\n- pending_buyer_cancellation\n- pending_buyer_address_change\n- pending_risk_control_alert\n- signature_required_on_delivery",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "List of PO order status labels:\n\n- soon_to_be_overdue\n- past_due\n- pending_buyer_cancellation\n- pending_buyer_address_change\n- pending_risk_control_alert\n- signature_required_on_delivery"
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "parentOrderStatus",
-            "in": "query",
-            "required": false,
-            "description": "Parent order status, default is to query all.\n\n0 :All,\n1 :PENDING, Pending status\n2 :UN_SHIPPING, Awaiting shipment\n3 :CANCELED, Order canceled,\n4 :SHIPPED, Order shipped,\n5 : RECEIPTED, Order received\n41: Partially shipped(only for local mall),\n51 :Partially received(only for local mall).",
-            "schema": {
-              "type": "string",
-              "description": "Parent order status, default is to query all.\n\n0 :All,\n1 :PENDING, Pending status\n2 :UN_SHIPPING, Awaiting shipment\n3 :CANCELED, Order canceled,\n4 :SHIPPED, Order shipped,\n5 : RECEIPTED, Order received\n41: Partially shipped(only for local mall),\n51 :Partially received(only for local mall)."
-            }
-          },
-          {
-            "name": "parentOrderSnList",
-            "in": "query",
-            "required": false,
-            "description": "List of parent order serial numbers 'parentOrderSn'.\n\n**Max 20 per Request**",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "List of parent order serial numbers 'parentOrderSn'.\n\n**Max 20 per Request**"
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "fulfillmentTypeList",
-            "in": "query",
-            "required": false,
-            "description": "Filter by type of order fulfillment.\n\nEnum Values:\n- fulfillBySeller : fulfill by seller,\n- fulfillByCooperativeWarehouse : fulfill by CooperativeWarehouse.",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "Filter by type of order fulfillment.\n\nEnum Values:\n- fulfillBySeller : fulfill by seller,\n- fulfillByCooperativeWarehouse : fulfill by CooperativeWarehouse."
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "createdAfter",
-            "in": "query",
-            "required": false,
-            "description": "Start time for querying parent order creation, in seconds(timestamp).\nDefines the starting range of the creation time when querying parent orders.\n\n**Must be used in conjunction with createBefore.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Start time for querying parent order creation, in seconds(timestamp).\nDefines the starting range of the creation time when querying parent orders.\n\n**Must be used in conjunction with createBefore."
-            }
-          },
-          {
-            "name": "createBefore",
-            "in": "query",
-            "required": false,
-            "description": "End time for querying parent order creation, in seconds(timestamp).\nDefines the ending range (closed interval) of the creation time when querying parent orders.\n\n**Must be used in conjunction with createAfter.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "End time for querying parent order creation, in seconds(timestamp).\nDefines the ending range (closed interval) of the creation time when querying parent orders.\n\n**Must be used in conjunction with createAfter."
-            }
-          },
-          {
-            "name": "expectShipLatestTimeStart",
-            "in": "query",
-            "required": false,
-            "description": "Start time for querying expected latest shipment, in seconds.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Start time for querying expected latest shipment, in seconds."
-            }
-          },
-          {
-            "name": "expectShipLatestTimeEnd",
-            "in": "query",
-            "required": false,
-            "description": "End time for querying expected latest shipment, in seconds.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "End time for querying expected latest shipment, in seconds."
-            }
-          },
-          {
-            "name": "updateAtStart",
-            "in": "query",
-            "required": false,
-            "description": "Start time for querying order update, in seconds(timestamp).\nDefines the starting range of the status change time when querying parent orders.\n\n**Must be used in conjunction with updateAtEnd.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Start time for querying order update, in seconds(timestamp).\nDefines the starting range of the status change time when querying parent orders.\n\n**Must be used in conjunction with updateAtEnd."
-            }
-          },
-          {
-            "name": "updateAtEnd",
-            "in": "query",
-            "required": false,
-            "description": "End time for querying order update, in seconds(timestamp).\nDefines the ending range (closed interval) of the status change time when querying parent orders.\n\n**Must be used in conjunction with updateAtStart.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "End time for querying order update, in seconds(timestamp).\nDefines the ending range (closed interval) of the status change time when querying parent orders.\n\n**Must be used in conjunction with updateAtStart."
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of records to return.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Number of records to skip before returning results.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "regionId": {
+                        "type": "string",
+                        "description": "Region ID, e.g., USA - 211."
+                      },
+                      "parentOrderLabel": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "List of PO order status labels:\n\n- soon_to_be_overdue\n- past_due\n- pending_buyer_cancellation\n- pending_buyer_address_change\n- pending_risk_control_alert\n- signature_required_on_delivery"
+                      },
+                      "parentOrderStatus": {
+                        "type": "string",
+                        "description": "Parent order status, default is to query all.\n\n0 :All,\n1 :PENDING, Pending status\n2 :UN_SHIPPING, Awaiting shipment\n3 :CANCELED, Order canceled,\n4 :SHIPPED, Order shipped,\n5 : RECEIPTED, Order received\n41: Partially shipped(only for local mall),\n51 :Partially received(only for local mall)."
+                      },
+                      "parentOrderSnList": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "List of parent order serial numbers 'parentOrderSn'.\n\n**Max 20 per Request**"
+                      },
+                      "fulfillmentTypeList": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Filter by type of order fulfillment.\n\nEnum Values:\n- fulfillBySeller : fulfill by seller,\n- fulfillByCooperativeWarehouse : fulfill by CooperativeWarehouse."
+                      },
+                      "createdAfter": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Start time for querying parent order creation, in seconds(timestamp).\nDefines the starting range of the creation time when querying parent orders.\n\n**Must be used in conjunction with createBefore."
+                      },
+                      "createBefore": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "End time for querying parent order creation, in seconds(timestamp).\nDefines the ending range (closed interval) of the creation time when querying parent orders.\n\n**Must be used in conjunction with createAfter."
+                      },
+                      "expectShipLatestTimeStart": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Start time for querying expected latest shipment, in seconds."
+                      },
+                      "expectShipLatestTimeEnd": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "End time for querying expected latest shipment, in seconds."
+                      },
+                      "updateAtStart": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Start time for querying order update, in seconds(timestamp).\nDefines the starting range of the status change time when querying parent orders.\n\n**Must be used in conjunction with updateAtEnd."
+                      },
+                      "updateAtEnd": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "End time for querying order update, in seconds(timestamp).\nDefines the ending range (closed interval) of the status change time when querying parent orders.\n\n**Must be used in conjunction with updateAtStart."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum number of records to return."
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of records to skip before returning results."
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1688,8 +1103,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1892,122 +1306,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

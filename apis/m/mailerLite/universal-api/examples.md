@@ -7,21 +7,30 @@ These examples use the MindCloud API key and MailerLite connection described in 
 Retrieves a page of subscribers from MailerLite.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailerLite/latest/actions/list-subscribers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailerLite/actions/list-subscribers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mailerLite/latest/actions/list-subscribers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailerLite/actions/list-subscribers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -81,27 +90,31 @@ See the full [List Subscribers action reference](actions/list-subscribers.md), o
 Assigns an existing subscriber to a group in MailerLite.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mailerLite/latest/actions/assign-subscriber-to-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailerLite/actions/assign-subscriber-to-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subscriber_id": "180863157267334516",
-  "group_id": "180900000000000001"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscriber_id": "180863157267334516",
+    "group_id": "180900000000000001"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailerLite/latest/actions/assign-subscriber-to-group', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailerLite/actions/assign-subscriber-to-group/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "subscriber_id": "180863157267334516",
-    "group_id": "180900000000000001"
+    arguments: {
+      "subscriber_id": "180863157267334516",
+      "group_id": "180900000000000001"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and EDEN AI connection described in [au
 Retrieves your available credits from EDEN AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eDENAI/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eDENAI/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eDENAI/latest/actions/get-credits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eDENAI/actions/get-credits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,23 +53,25 @@ See the full [Get Credits action reference](actions/get-credits.md), or [try it 
 Creates a text moderation request in EDEN AI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eDENAI/latest/actions/moderate-text" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eDENAI/actions/moderate-text/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eDENAI/latest/actions/moderate-text', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eDENAI/actions/moderate-text/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

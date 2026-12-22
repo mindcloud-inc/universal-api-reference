@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/issueBadge/latest/actions/issue-badge-to-recipient
+POST https://connect.mindcloud.co/v2/universal/apps/issueBadge/actions/issue-badge-to-recipient/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a IssueBadge `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a IssueBadge `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/issueBadge/latest/actions/issue-badge-to-recipient" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/issueBadge/actions/issue-badge-to-recipient/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "badgeId": "string",
-  "name": "Ava Chen",
-  "idempotencyKey": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "badgeId": "string",
+    "name": "Ava Chen",
+    "idempotencyKey": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/issueBadge/latest/actions/issue-badge-to-recipient', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/issueBadge/actions/issue-badge-to-recipient/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/issueBad
   },
   body: JSON.stringify({
     connectionId,
-    "badgeId": "string",
-    "name": "Ava Chen",
-    "idempotencyKey": "string"
+    arguments: {
+      "badgeId": "string",
+      "name": "Ava Chen",
+      "idempotencyKey": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

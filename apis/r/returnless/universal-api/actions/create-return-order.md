@@ -3,31 +3,33 @@
 Creates a new return order in Returnless.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/returnless/latest/actions/create-return-order
+POST https://connect.mindcloud.co/v2/universal/apps/returnless/actions/create-return-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Returnless `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Returnless `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/returnless/latest/actions/create-return-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/returnless/actions/create-return-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/returnless/latest/actions/create-return-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/returnless/actions/create-return-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

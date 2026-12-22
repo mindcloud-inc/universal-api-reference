@@ -11,22 +11,29 @@ Browse RAWG video game data, including games, platforms, stores, genres, tags, c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Games](actions/list-games.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rAWGVideoGamesDatabase/latest/actions/list-games?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rAWGVideoGamesDatabase/actions/list-games/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (1)
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Games](actions/list-games.md) | GET | Retrieves games from RAWG Video Games Database. |
+| [List Games](actions/list-games.md) | read | Retrieves games from RAWG Video Games Database. |
 

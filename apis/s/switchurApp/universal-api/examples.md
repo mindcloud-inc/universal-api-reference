@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Switchur App connection described i
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/switchurApp/latest/actions/get-switchboard-item-value?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/switchurApp/actions/get-switchboard-item-value/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/switchurApp/latest/actions/get-switchboard-item-value?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/switchurApp/actions/get-switchboard-item-value/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,25 +53,29 @@ See the full [Get Switchboard Item Value action reference](actions/get-switchboa
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/switchurApp/latest/actions/set-switchboard-item-value" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/switchurApp/actions/set-switchboard-item-value/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "setToValue": "on"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "setToValue": "on"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/switchurApp/latest/actions/set-switchboard-item-value', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/switchurApp/actions/set-switchboard-item-value/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "setToValue": "on"
+    arguments: {
+      "setToValue": "on"
+    }
   })
 });
 

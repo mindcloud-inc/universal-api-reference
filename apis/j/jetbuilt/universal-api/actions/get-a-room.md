@@ -3,29 +3,40 @@
 Retrieve the details of an individual project room. Equipment and labor totals (cost & price). Line items in this room. Project factors, along with how much of each factor applies to the room.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/jetbuilt/latest/actions/get-a-room
+POST https://connect.mindcloud.co/v2/universal/apps/jetbuilt/actions/get-a-room/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jetbuilt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jetbuilt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jetbuilt/latest/actions/get-a-room?connectionId=$CONNECTION_ID&projectId=1&roomId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jetbuilt/actions/get-a-room/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "roomId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "1",
-  "roomId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/jetbuilt/latest/actions/get-a-room?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jetbuilt/actions/get-a-room/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": 1,
+      "roomId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

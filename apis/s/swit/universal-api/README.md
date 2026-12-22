@@ -11,37 +11,42 @@ Connect Swit workspaces to manage teams, users, and messaging through the offici
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Teams](actions/list-teams.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/swit/latest/actions/list-teams?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/swit/actions/list-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Message](actions/create-message.md) | POST | Creates a new message in Swit. |
+| [Create Message](actions/create-message.md) | create | Creates a new message in Swit. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Users To Team](actions/add-users-to-team.md) | PUT | Adds users to a team in Swit. |
-| [Create Team](actions/create-team.md) | POST | Creates a new team in Swit. |
-| [List Teams](actions/list-teams.md) | GET | Retrieves teams and member IDs from Swit. |
+| [Add Users To Team](actions/add-users-to-team.md) | update | Adds users to a team in Swit. |
+| [Create Team](actions/create-team.md) | create | Creates a new team in Swit. |
+| [List Teams](actions/list-teams.md) | read | Retrieves teams and member IDs from Swit. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in Swit. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Swit with paginated results. |
+| [Create User](actions/create-user.md) | create | Creates a new user in Swit. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Swit with paginated results. |
 

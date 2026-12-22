@@ -3,26 +3,28 @@
 Sends an SMS with AvoSMS.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/avoSMS/latest/actions/send-sms
+POST https://connect.mindcloud.co/v2/universal/apps/avoSMS/actions/send-sms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AvoSMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AvoSMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/avoSMS/latest/actions/send-sms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/avoSMS/actions/send-sms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recipients": "33612345678",
-  "message": "MindCloud stage 3 test"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recipients": "33612345678",
+    "message": "MindCloud stage 3 test"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/avoSMS/latest/actions/send-sms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/avoSMS/actions/send-sms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/avoSMS/l
   },
   body: JSON.stringify({
     connectionId,
-    "recipients": "33612345678",
-    "message": "MindCloud stage 3 test"
+    arguments: {
+      "recipients": "33612345678",
+      "message": "MindCloud stage 3 test"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

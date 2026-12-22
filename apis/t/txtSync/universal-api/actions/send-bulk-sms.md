@@ -3,26 +3,28 @@
 Creates bulk SMS messages in TxtSync.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/txtSync/latest/actions/send-bulk-sms
+POST https://connect.mindcloud.co/v2/universal/apps/txtSync/actions/send-bulk-sms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TxtSync `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TxtSync `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/txtSync/latest/actions/send-bulk-sms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/txtSync/actions/send-bulk-sms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "string",
-  "message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "string",
+    "message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/txtSync/latest/actions/send-bulk-sms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/txtSync/actions/send-bulk-sms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/txtSync/
   },
   body: JSON.stringify({
     connectionId,
-    "from": "string",
-    "message": "string"
+    arguments: {
+      "from": "string",
+      "message": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

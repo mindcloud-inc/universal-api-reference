@@ -11,52 +11,59 @@ Validate and enrich email addresses and domains with MailRook's email validation
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate Email](actions/validate-email.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailRookEmailValidation/latest/actions/validate-email?connectionId=$CONNECTION_ID&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailRookEmailValidation/actions/validate-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Domain Enrichment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich Domain](actions/enrich-domain.md) | GET | Retrieves enrichment data from MailRook for a domain. |
+| [Enrich Domain](actions/enrich-domain.md) | read | Retrieves enrichment data from MailRook for a domain. |
 
 ### Domain Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich Input](actions/enrich-input.md) | GET | Retrieves enrichment data from MailRook for an email or domain. |
+| [Enrich Input](actions/enrich-input.md) | read | Retrieves enrichment data from MailRook for an email or domain. |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Email](actions/validate-email.md) | GET | Validates an email address in MailRook. |
+| [Validate Email](actions/validate-email.md) | read | Validates an email address in MailRook. |
 
 ### Email Enrichment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich Email](actions/enrich-email.md) | GET | Retrieves enrichment data from MailRook for an email address. |
+| [Enrich Email](actions/enrich-email.md) | read | Retrieves enrichment data from MailRook for an email address. |
 
 ### Validation Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Submit Validation Batch](actions/submit-validation-batch.md) | POST | Submits a batch of email addresses for validation in MailRook. |
+| [Submit Validation Batch](actions/submit-validation-batch.md) | create | Submits a batch of email addresses for validation in MailRook. |
 
 ### Validation Batch Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Validation Batch Results](actions/get-validation-batch-results.md) | GET | Retrieves email validation batch results from MailRook. |
+| [Get Validation Batch Results](actions/get-validation-batch-results.md) | read | Retrieves email validation batch results from MailRook. |
 

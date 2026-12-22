@@ -11,28 +11,35 @@ Lookup domain WHOIS records and hosted domains by IP
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Lookup Domain WHOIS](actions/lookup-domain-whois.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iP2WHOIS/latest/actions/lookup-domain-whois?connectionId=$CONNECTION_ID&domain=example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iP2WHOIS/actions/lookup-domain-whois/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "example.com"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Hosted Domain Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Hosted Domains by IP](actions/list-hosted-domains-by-ip.md) | GET | Finds hosted domains in IP2WHOIS by IP address. |
+| [List Hosted Domains by IP](actions/list-hosted-domains-by-ip.md) | read | Finds hosted domains in IP2WHOIS by IP address. |
 
 ### Whois Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup Domain WHOIS](actions/lookup-domain-whois.md) | GET | Retrieves domain WHOIS details from IP2WHOIS. |
+| [Lookup Domain WHOIS](actions/lookup-domain-whois.md) | read | Retrieves domain WHOIS details from IP2WHOIS. |
 

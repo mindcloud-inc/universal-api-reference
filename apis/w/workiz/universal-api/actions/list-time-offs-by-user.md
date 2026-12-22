@@ -3,28 +3,38 @@
 Finds time off entries in Workiz by user name.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/workiz/latest/actions/list-time-offs-by-user
+POST https://connect.mindcloud.co/v2/universal/apps/workiz/actions/list-time-offs-by-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Workiz `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Workiz `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/workiz/latest/actions/list-time-offs-by-user?connectionId=$CONNECTION_ID&userName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/workiz/actions/list-time-offs-by-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userName": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userName": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/workiz/latest/actions/list-time-offs-by-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/workiz/actions/list-time-offs-by-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userName": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

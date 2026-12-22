@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Uspacy connection described in [aut
 Retrieves the authenticated user profile from Uspacy.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uspacy/latest/actions/get-self-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uspacy/actions/get-self-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uspacy/latest/actions/get-self-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uspacy/actions/get-self-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +59,21 @@ See the full [Get Self Profile action reference](actions/get-self-profile.md), o
 Creates a new activity in Uspacy.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uspacy/latest/actions/create-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uspacy/actions/create-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "start_time": 1,
-  "end_time": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "start_time": 1,
+    "end_time": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uspacy/latest/actions/create-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uspacy/actions/create-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uspacy/l
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "start_time": 1,
-    "end_time": 1
+    arguments: {
+      "title": "string",
+      "start_time": 1,
+      "end_time": 1
+    }
   })
 });
 

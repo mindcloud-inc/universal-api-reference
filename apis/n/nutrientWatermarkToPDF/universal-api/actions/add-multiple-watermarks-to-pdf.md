@@ -3,67 +3,71 @@
 Updates a PDF with multiple watermarks in Nutrient.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/nutrientWatermarkToPDF/latest/actions/add-multiple-watermarks-to-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/nutrientWatermarkToPDF/actions/add-multiple-watermarks-to-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nutrient - Watermark to PDF `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nutrient - Watermark to PDF `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/nutrientWatermarkToPDF/latest/actions/add-multiple-watermarks-to-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nutrientWatermarkToPDF/actions/add-multiple-watermarks-to-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "document": "string",
-  "logo": "string",
-  "instructions": {
-    "parts": [
-      {
-        "file": "document"
-      }
-    ],
-    "actions": [
-      {
-        "type": "watermark",
-        "image": "logo",
-        "width": "50%"
-      },
-      {
-        "left": 0,
-        "text": "Property of Nutrient",
-        "type": "watermark",
-        "width": 250,
-        "bottom": "100%",
-        "height": 200,
-        "opacity": 0.5,
-        "fontSize": 50,
-        "rotation": 10,
-        "fontColor": "#FF0000",
-        "fontStyle": [
-          "italic",
-          "bold"
-        ],
-        "fontFamily": "Helvetica"
-      }
-    ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "document": "string",
+    "logo": "string",
+    "instructions": {
+      "parts": [
+        {
+          "file": "document"
+        }
+      ],
+      "actions": [
+        {
+          "type": "watermark",
+          "image": "logo",
+          "width": "50%"
+        },
+        {
+          "left": 0,
+          "text": "Property of Nutrient",
+          "type": "watermark",
+          "width": 250,
+          "bottom": "100%",
+          "height": 200,
+          "opacity": 0.5,
+          "fontSize": 50,
+          "rotation": 10,
+          "fontColor": "#FF0000",
+          "fontStyle": [
+            "italic",
+            "bold"
+          ],
+          "fontFamily": "Helvetica"
+        }
+      ]
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nutrientWatermarkToPDF/latest/actions/add-multiple-watermarks-to-pdf', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nutrientWatermarkToPDF/actions/add-multiple-watermarks-to-pdf/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "document": "string",
-    "logo": "string",
-    "instructions": {"parts":[{"file":"document"}],"actions":[{"type":"watermark","image":"logo","width":"50%"},{"left":0,"text":"Property of Nutrient","type":"watermark","width":250,"bottom":"100%","height":200,"opacity":0.5,"fontSize":50,"rotation":10,"fontColor":"#FF0000","fontStyle":["italic","bold"],"fontFamily":"Helvetica"}]}
+    arguments: {
+      "document": "string",
+      "logo": "string",
+      "instructions": {"parts":[{"file":"document"}],"actions":[{"type":"watermark","image":"logo","width":"50%"},{"left":0,"text":"Property of Nutrient","type":"watermark","width":250,"bottom":"100%","height":200,"opacity":0.5,"fontSize":50,"rotation":10,"fontColor":"#FF0000","fontStyle":["italic","bold"],"fontFamily":"Helvetica"}]}
+    }
   })
 });
 
@@ -72,7 +76,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

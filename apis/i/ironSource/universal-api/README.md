@@ -11,82 +11,87 @@ Build automations and reporting workflows for Unity LevelPlay / ironSource Ads, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Bearer Token](actions/get-bearer-token.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ironSource/latest/actions/get-bearer-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ironSource/actions/get-bearer-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bearer Token](actions/get-bearer-token.md) | GET | Retrieves a bearer token from ironSource. |
+| [Get Bearer Token](actions/get-bearer-token.md) | read | Retrieves a bearer token from ironSource. |
 
 ### Ad Unit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ad Units](actions/create-ad-units.md) | POST | Creates new ad units in ironSource. |
-| [Get Ad Units](actions/get-ad-units.md) | GET | Retrieves ad units from ironSource. |
-| [Update Ad Units](actions/update-ad-units.md) | PUT | Updates existing ad units in ironSource. |
+| [Create Ad Units](actions/create-ad-units.md) | create | Creates new ad units in ironSource. |
+| [Get Ad Units](actions/get-ad-units.md) | read | Retrieves ad units from ironSource. |
+| [Update Ad Units](actions/update-ad-units.md) | update | Updates existing ad units in ironSource. |
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Application](actions/create-application.md) | POST | Creates a new application in ironSource. |
-| [List Applications](actions/list-applications.md) | GET | Lists applications in ironSource. |
+| [Create Application](actions/create-application.md) | create | Creates a new application in ironSource. |
+| [List Applications](actions/list-applications.md) | read | Lists applications in ironSource. |
 
 ### Impression Level Revenue Report Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Impression Level Revenue Report URL](actions/get-impression-level-revenue-report-url.md) | GET | Retrieves an impression-level revenue report URL from ironSource. |
+| [Get Impression Level Revenue Report URL](actions/get-impression-level-revenue-report-url.md) | read | Retrieves an impression-level revenue report URL from ironSource. |
 
 ### Mediation Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Mediation Groups](actions/create-mediation-groups.md) | POST | Creates new mediation groups in ironSource. |
-| [Delete Mediation Groups](actions/delete-mediation-groups.md) | DELETE | Deletes existing mediation groups from ironSource. |
-| [Get Mediation Groups](actions/get-mediation-groups.md) | GET | Retrieves mediation groups from ironSource. |
-| [Update Mediation Groups](actions/update-mediation-groups.md) | PUT | Updates existing mediation groups in ironSource. |
+| [Create Mediation Groups](actions/create-mediation-groups.md) | create | Creates new mediation groups in ironSource. |
+| [Delete Mediation Groups](actions/delete-mediation-groups.md) | delete | Deletes existing mediation groups from ironSource. |
+| [Get Mediation Groups](actions/get-mediation-groups.md) | read | Retrieves mediation groups from ironSource. |
+| [Update Mediation Groups](actions/update-mediation-groups.md) | update | Updates existing mediation groups in ironSource. |
 
 ### Network Instance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Network Instances](actions/create-network-instances.md) | POST | Creates new network instances in ironSource. |
-| [Delete Network Instances](actions/delete-network-instances.md) | DELETE | Deletes existing network instances from ironSource. |
-| [Get Network Instances](actions/get-network-instances.md) | GET | Retrieves network instances from ironSource. |
-| [Update Network Instances](actions/update-network-instances.md) | PUT | Updates existing network instances in ironSource. |
+| [Create Network Instances](actions/create-network-instances.md) | create | Creates new network instances in ironSource. |
+| [Delete Network Instances](actions/delete-network-instances.md) | delete | Deletes existing network instances from ironSource. |
+| [Get Network Instances](actions/get-network-instances.md) | read | Retrieves network instances from ironSource. |
+| [Update Network Instances](actions/update-network-instances.md) | update | Updates existing network instances in ironSource. |
 
 ### Placement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Placements](actions/create-placements.md) | POST | Creates new placements in ironSource. |
-| [Delete Placement](actions/delete-placement.md) | DELETE | Deletes an existing placement from ironSource by archiving it. |
-| [Get Placements](actions/get-placements.md) | GET | Retrieves placements from ironSource. |
-| [Update Placements](actions/update-placements.md) | PUT | Updates existing placements in ironSource. |
+| [Create Placements](actions/create-placements.md) | create | Creates new placements in ironSource. |
+| [Delete Placement](actions/delete-placement.md) | delete | Deletes an existing placement from ironSource by archiving it. |
+| [Get Placements](actions/get-placements.md) | read | Retrieves placements from ironSource. |
+| [Update Placements](actions/update-placements.md) | update | Updates existing placements in ironSource. |
 
 ### Reporting Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Reporting](actions/get-reporting.md) | GET | Retrieves reporting data from ironSource. |
+| [Get Reporting](actions/get-reporting.md) | read | Retrieves reporting data from ironSource. |
 
 ### User Ad Revenue Report Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Ad Revenue Report URL](actions/get-user-ad-revenue-report-url.md) | GET | Retrieves a user ad revenue report URL from ironSource. |
+| [Get User Ad Revenue Report URL](actions/get-user-ad-revenue-report-url.md) | read | Retrieves a user ad revenue report URL from ironSource. |
 

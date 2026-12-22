@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Faire connection described in [auth
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/Faire/latest/actions/list-orders?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/Faire/actions/list-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/Faire/latest/actions/list-orders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/Faire/actions/list-orders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,17 +53,19 @@ See the full [List Orders action reference](actions/list-orders.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/Faire/latest/actions/add-shipments-to-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/Faire/actions/add-shipments-to-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": "bo_bxdmjbwxid"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": "bo_bxdmjbwxid"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/Faire/latest/actions/add-shipments-to-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/Faire/actions/add-shipments-to-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/Faire/la
   },
   body: JSON.stringify({
     connectionId,
-    "orderId": "bo_bxdmjbwxid"
+    arguments: {
+      "orderId": "bo_bxdmjbwxid"
+    }
   })
 });
 

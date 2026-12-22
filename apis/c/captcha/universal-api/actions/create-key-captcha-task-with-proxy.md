@@ -3,39 +3,20 @@
 Creates a proxied KeyCaptcha task in 2Captcha.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-key-captcha-task-with-proxy
+POST https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-key-captcha-task-with-proxy/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 2Captcha `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 2Captcha `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-key-captcha-task-with-proxy" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-key-captcha-task-with-proxy/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "task.websiteURL": "https://example.com",
-  "task.sSCUserId": "string",
-  "task.sSCSessionId": "string",
-  "task.sSCWebServerSign": "string",
-  "task.sSCWebServerSign2": "string",
-  "task.proxyType": "string",
-  "task.proxyAddress": "string",
-  "task.proxyPort": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-key-captcha-task-with-proxy', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "task.websiteURL": "https://example.com",
     "task.sSCUserId": "string",
     "task.sSCSessionId": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/captcha/
     "task.proxyType": "string",
     "task.proxyAddress": "string",
     "task.proxyPort": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-key-captcha-task-with-proxy/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "task.websiteURL": "https://example.com",
+      "task.sSCUserId": "string",
+      "task.sSCSessionId": "string",
+      "task.sSCWebServerSign": "string",
+      "task.sSCWebServerSign2": "string",
+      "task.proxyType": "string",
+      "task.proxyAddress": "string",
+      "task.proxyPort": 1
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

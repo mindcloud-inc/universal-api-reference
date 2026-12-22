@@ -11,74 +11,79 @@ Novofon provides virtual PBX, SIP, callback, call statistics, call recordings, a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Balance](actions/get-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/novofon/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/novofon/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Billing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance](actions/get-balance.md) | GET | Retrieves account balance from Novofon. |
+| [Get Balance](actions/get-balance.md) | read | Retrieves account balance from Novofon. |
 
 ### Call Requests
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Callback](actions/request-callback.md) | POST | Creates a callback request in Novofon. |
-| [Request Check Number](actions/request-check-number.md) | POST | Creates a number check request in Novofon. |
+| [Request Callback](actions/request-callback.md) | create | Creates a callback request in Novofon. |
+| [Request Check Number](actions/request-check-number.md) | create | Creates a number check request in Novofon. |
 
 ### Direct Numbers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Direct Number](actions/get-direct-number.md) | GET | Retrieves a direct number from Novofon. |
-| [List Direct Number Countries](actions/list-direct-number-countries.md) | GET | Retrieves direct number countries from Novofon. |
-| [List Direct Numbers](actions/list-direct-numbers.md) | GET | Retrieves direct numbers from Novofon. |
+| [Get Direct Number](actions/get-direct-number.md) | read | Retrieves a direct number from Novofon. |
+| [List Direct Number Countries](actions/list-direct-number-countries.md) | read | Retrieves direct number countries from Novofon. |
+| [List Direct Numbers](actions/list-direct-numbers.md) | read | Retrieves direct numbers from Novofon. |
 
 ### Pbx
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get PBX Internal Status](actions/get-pbx-internal-status.md) | GET | Retrieves PBX internal status from Novofon. |
-| [List PBX Internal Numbers](actions/list-pbx-internal-numbers.md) | GET | Retrieves PBX internal numbers from Novofon. |
+| [Get PBX Internal Status](actions/get-pbx-internal-status.md) | read | Retrieves PBX internal status from Novofon. |
+| [List PBX Internal Numbers](actions/list-pbx-internal-numbers.md) | read | Retrieves PBX internal numbers from Novofon. |
 
 ### Recordings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Call Recording](actions/request-call-recording.md) | GET | Retrieves call recording links from Novofon. |
+| [Request Call Recording](actions/request-call-recording.md) | read | Retrieves call recording links from Novofon. |
 
 ### Sip
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SIP Status](actions/get-sip-status.md) | GET | Retrieves SIP status from Novofon. |
-| [List SIP Numbers](actions/list-sip-numbers.md) | GET | Retrieves SIP numbers from Novofon. |
+| [Get SIP Status](actions/get-sip-status.md) | read | Retrieves SIP status from Novofon. |
+| [List SIP Numbers](actions/list-sip-numbers.md) | read | Retrieves SIP numbers from Novofon. |
 
 ### Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Call Statistics](actions/get-call-statistics.md) | GET | Retrieves call statistics from Novofon. |
-| [Get Callback Widget Statistics](actions/get-callback-widget-statistics.md) | GET | Retrieves callback widget statistics from Novofon. |
-| [Get Incoming Call Statistics](actions/get-incoming-call-statistics.md) | GET | Retrieves incoming call statistics from Novofon. |
-| [Get PBX Call Statistics](actions/get-pbx-call-statistics.md) | GET | Retrieves PBX call statistics from Novofon. |
+| [Get Call Statistics](actions/get-call-statistics.md) | read | Retrieves call statistics from Novofon. |
+| [Get Callback Widget Statistics](actions/get-callback-widget-statistics.md) | read | Retrieves callback widget statistics from Novofon. |
+| [Get Incoming Call Statistics](actions/get-incoming-call-statistics.md) | read | Retrieves incoming call statistics from Novofon. |
+| [Get PBX Call Statistics](actions/get-pbx-call-statistics.md) | read | Retrieves PBX call statistics from Novofon. |
 
 ### System
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Timezone](actions/get-timezone.md) | GET | Retrieves account timezone details from Novofon. |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves supported currencies from Novofon. |
-| [List Languages](actions/list-languages.md) | GET | Retrieves supported languages from Novofon. |
+| [Get Timezone](actions/get-timezone.md) | read | Retrieves account timezone details from Novofon. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves supported currencies from Novofon. |
+| [List Languages](actions/list-languages.md) | read | Retrieves supported languages from Novofon. |
 

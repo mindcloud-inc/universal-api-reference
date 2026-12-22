@@ -3,29 +3,31 @@
 Creates a video generation task from an image in Runway.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/runway/latest/actions/image-to-video
+POST https://connect.mindcloud.co/v2/universal/apps/runway/actions/image-to-video/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Runway `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Runway `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/runway/latest/actions/image-to-video" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/runway/actions/image-to-video/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "gen4.5",
-  "promptImage": "string",
-  "promptText": "string",
-  "ratio": "string",
-  "duration": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "gen4.5",
+    "promptImage": "string",
+    "promptText": "string",
+    "ratio": "string",
+    "duration": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/runway/latest/actions/image-to-video', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/runway/actions/image-to-video/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/runway/l
   },
   body: JSON.stringify({
     connectionId,
-    "model": "gen4.5",
-    "promptImage": "string",
-    "promptText": "string",
-    "ratio": "string",
-    "duration": 1
+    arguments: {
+      "model": "gen4.5",
+      "promptImage": "string",
+      "promptText": "string",
+      "ratio": "string",
+      "duration": 1
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

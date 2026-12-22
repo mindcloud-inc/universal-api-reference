@@ -7,19 +7,26 @@ These examples use the MindCloud API key and WebCategorize connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webCategorize/latest/actions/list-url-tags?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webCategorize/actions/list-url-tags/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/webCategorize/latest/actions/list-url-tags?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webCategorize/actions/list-url-tags/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,18 +53,20 @@ See the full [List URL Tags action reference](actions/list-url-tags.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/webCategorize/latest/actions/add-content-feedback" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webCategorize/actions/add-content-feedback/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contentId": "string",
-  "score": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contentId": "string",
+    "score": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webCategorize/latest/actions/add-content-feedback', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webCategorize/actions/add-content-feedback/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/webCateg
   },
   body: JSON.stringify({
     connectionId,
-    "contentId": "string",
-    "score": 1
+    arguments: {
+      "contentId": "string",
+      "score": 1
+    }
   })
 });
 

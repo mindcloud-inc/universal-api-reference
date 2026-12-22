@@ -3,30 +3,42 @@
 Retrieves free/busy information from Google Calendar.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/googleCalendar/latest/actions/query-free-busy
+POST https://connect.mindcloud.co/v2/universal/apps/googleCalendar/actions/query-free-busy/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Calendar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Calendar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleCalendar/latest/actions/query-free-busy?connectionId=$CONNECTION_ID&timeMin=2026-05-07T12%3A00%3A00.000Z&timeMax=2026-05-07T12%3A00%3A00.000Z&items%5B0%5D.id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleCalendar/actions/query-free-busy/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "timeMin": "2026-05-07T12:00:00.000Z",
+    "timeMax": "2026-05-07T12:00:00.000Z",
+    "items[0].id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "timeMin": "2026-05-07T12:00:00.000Z",
-  "timeMax": "2026-05-07T12:00:00.000Z",
-  "items[0].id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleCalendar/latest/actions/query-free-busy?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleCalendar/actions/query-free-busy/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "timeMin": "2026-05-07T12:00:00.000Z",
+      "timeMax": "2026-05-07T12:00:00.000Z",
+      "items[0].id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

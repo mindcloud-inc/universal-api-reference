@@ -7,19 +7,26 @@ These examples use the MindCloud API key and CodeREADr connection described in [
 Retrieves API usage limits from CodeREADr.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/codeREADr/latest/actions/retrieve-limits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/codeREADr/actions/retrieve-limits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/codeREADr/latest/actions/retrieve-limits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/codeREADr/actions/retrieve-limits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -68,27 +75,31 @@ See the full [Retrieve Limits action reference](actions/retrieve-limits.md), or 
 Adds a question to a scanning service in CodeREADr.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/codeREADr/latest/actions/add-question-to-service" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/codeREADr/actions/add-question-to-service/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "serviceId": "2231648",
-  "questionId": "123456"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "serviceId": "2231648",
+    "questionId": "123456"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/codeREADr/latest/actions/add-question-to-service', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/codeREADr/actions/add-question-to-service/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "serviceId": "2231648",
-    "questionId": "123456"
+    arguments: {
+      "serviceId": "2231648",
+      "questionId": "123456"
+    }
   })
 });
 

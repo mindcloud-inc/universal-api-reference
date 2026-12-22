@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Missive connection described in [au
 Retrieves a conversation from your Missive workspace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/missive/latest/actions/get-conversation?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/missive/actions/get-conversation/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/missive/latest/actions/get-conversation?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/missive/actions/get-conversation/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -81,23 +91,25 @@ See the full [Get Conversation action reference](actions/get-conversation.md), o
 Creates a draft in your Missive workspace.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/missive/latest/actions/create-draft" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/missive/actions/create-draft/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/missive/latest/actions/create-draft', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/missive/actions/create-draft/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

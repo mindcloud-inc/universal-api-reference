@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Encodian - Sign connection describe
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/encodianSign/latest/actions/get-trigr-subscription-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianSign/actions/get-trigr-subscription-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/encodianSign/latest/actions/get-trigr-subscription-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianSign/actions/get-trigr-subscription-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,18 +66,20 @@ See the full [Get Trigr Subscription Status action reference](actions/get-trigr-
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianSign/latest/actions/create-trigr-webhook-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianSign/actions/create-trigr-webhook-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "callbackUrl": "https://example.com",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "callbackUrl": "https://example.com",
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianSign/latest/actions/create-trigr-webhook-subscription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianSign/actions/create-trigr-webhook-subscription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,8 +87,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "callbackUrl": "https://example.com",
-    "title": "string"
+    arguments: {
+      "callbackUrl": "https://example.com",
+      "title": "string"
+    }
   })
 });
 

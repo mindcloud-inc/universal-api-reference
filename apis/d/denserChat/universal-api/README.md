@@ -11,22 +11,29 @@ Query DenserChat chatbots over REST from custom apps, internal tools, and automa
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Query Chatbot](actions/query-chatbot.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/denserChat/latest/actions/query-chatbot?connectionId=$CONNECTION_ID&question=What%20are%20the%20pricing%20options%20for%20denserbot%3F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/denserChat/actions/query-chatbot/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "question": "What are the pricing options for denserbot?"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Chatbot Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Chatbot](actions/query-chatbot.md) | GET | Retrieves a chatbot answer from DenserChat. |
+| [Query Chatbot](actions/query-chatbot.md) | read | Retrieves a chatbot answer from DenserChat. |
 

@@ -3,25 +3,27 @@
 Validates a documentation definition in Bump.sh.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bumpsh/latest/actions/validate-definition
+POST https://connect.mindcloud.co/v2/universal/apps/bumpsh/actions/validate-definition/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bump.sh `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bump.sh `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bumpsh/latest/actions/validate-definition" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bumpsh/actions/validate-definition/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "definition": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "definition": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bumpsh/latest/actions/validate-definition', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bumpsh/actions/validate-definition/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bumpsh/l
   },
   body: JSON.stringify({
     connectionId,
-    "definition": "string"
+    arguments: {
+      "definition": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

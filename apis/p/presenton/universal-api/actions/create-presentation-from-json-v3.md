@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/presenton/latest/actions/create-presentation-from-json-v3
+POST https://connect.mindcloud.co/v2/universal/apps/presenton/actions/create-presentation-from-json-v3/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Presenton `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Presenton `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/presenton/latest/actions/create-presentation-from-json-v3" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/presenton/actions/create-presentation-from-json-v3/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "slides[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "slides[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/presenton/latest/actions/create-presentation-from-json-v3', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/presenton/actions/create-presentation-from-json-v3/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/presento
   },
   body: JSON.stringify({
     connectionId,
-    "slides[]": [{}]
+    arguments: {
+      "slides[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

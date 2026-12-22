@@ -11,51 +11,56 @@ List Pipio actors and voices and generate avatar videos
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Languages](actions/list-languages.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pipio/latest/actions/list-languages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipio/actions/list-languages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Avatar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Avatars](actions/list-avatars.md) | GET | Finds available digital avatars in Pipio. |
+| [List Avatars](actions/list-avatars.md) | read | Finds available digital avatars in Pipio. |
 
 ### Ethnicity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ethnicities](actions/list-ethnicities.md) | GET | Finds supported avatar ethnicities in Pipio. |
+| [List Ethnicities](actions/list-ethnicities.md) | read | Finds supported avatar ethnicities in Pipio. |
 
 ### Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Languages](actions/list-languages.md) | GET | Finds supported voice languages in Pipio. |
+| [List Languages](actions/list-languages.md) | read | Finds supported voice languages in Pipio. |
 
 ### Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Dubbed Video Legacy](actions/generate-dubbed-video-legacy.md) | POST | Creates a dubbed video in Pipio using the legacy workflow. |
-| [Generate Dubbed Video V2](actions/generate-dubbed-video-v2.md) | POST | Creates a dubbed video in Pipio using the v2 workflow. |
-| [Generate Lip Sync Video](actions/generate-lip-sync-video.md) | POST | Creates a lip-synced video in Pipio from source video and audio. |
-| [Generate Single Clip Video](actions/generate-single-clip-video.md) | POST | Creates a single-clip video in Pipio. |
-| [List Videos](actions/list-videos.md) | GET | Finds all generated videos in Pipio. |
-| [Retrieve Video](actions/retrieve-video.md) | GET | Retrieves a generated video from Pipio. |
+| [Generate Dubbed Video Legacy](actions/generate-dubbed-video-legacy.md) | create | Creates a dubbed video in Pipio using the legacy workflow. |
+| [Generate Dubbed Video V2](actions/generate-dubbed-video-v2.md) | create | Creates a dubbed video in Pipio using the v2 workflow. |
+| [Generate Lip Sync Video](actions/generate-lip-sync-video.md) | create | Creates a lip-synced video in Pipio from source video and audio. |
+| [Generate Single Clip Video](actions/generate-single-clip-video.md) | create | Creates a single-clip video in Pipio. |
+| [List Videos](actions/list-videos.md) | read | Finds all generated videos in Pipio. |
+| [Retrieve Video](actions/retrieve-video.md) | read | Retrieves a generated video from Pipio. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Voices](actions/list-voices.md) | GET | Finds available voice options in Pipio. |
+| [List Voices](actions/list-voices.md) | read | Finds available voice options in Pipio. |
 

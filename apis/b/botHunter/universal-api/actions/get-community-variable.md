@@ -3,28 +3,38 @@
 Retrieves a BotHunter community variable value.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/get-community-variable
+POST https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/get-community-variable/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BotHunter `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BotHunter `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/get-community-variable?connectionId=$CONNECTION_ID&varId=607d97c6a01c6a25972ed95e" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/get-community-variable/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "varId": "607d97c6a01c6a25972ed95e"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "varId": "607d97c6a01c6a25972ed95e"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/get-community-variable?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/get-community-variable/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "varId": "607d97c6a01c6a25972ed95e"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

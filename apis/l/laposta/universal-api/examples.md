@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Laposta connection described in [au
 Retrieves lists from Laposta.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/laposta/latest/actions/list-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/laposta/actions/list-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/laposta/latest/actions/list-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/laposta/actions/list-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,22 +62,24 @@ See the full [List Lists action reference](actions/list-lists.md), or [try it in
 Creates a custom field in Laposta.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/laposta/latest/actions/create-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/laposta/actions/create-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listId": "string",
-  "name": "Ava Chen",
-  "datatype": "date",
-  "required": true,
-  "inForm": true,
-  "inList": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": "string",
+    "name": "Ava Chen",
+    "datatype": "date",
+    "required": true,
+    "inForm": true,
+    "inList": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/laposta/latest/actions/create-field', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/laposta/actions/create-field/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,12 +87,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/laposta/
   },
   body: JSON.stringify({
     connectionId,
-    "listId": "string",
-    "name": "Ava Chen",
-    "datatype": "date",
-    "required": true,
-    "inForm": true,
-    "inList": true
+    arguments: {
+      "listId": "string",
+      "name": "Ava Chen",
+      "datatype": "date",
+      "required": true,
+      "inForm": true,
+      "inList": true
+    }
   })
 });
 

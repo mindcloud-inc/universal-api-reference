@@ -3,31 +3,33 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/agent700/latest/actions/add-user-to-organization
+POST https://connect.mindcloud.co/v2/universal/apps/agent700/actions/add-user-to-organization/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agent700 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agent700 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/agent700/latest/actions/add-user-to-organization" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agent700/actions/add-user-to-organization/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agent700/latest/actions/add-user-to-organization', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agent700/actions/add-user-to-organization/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

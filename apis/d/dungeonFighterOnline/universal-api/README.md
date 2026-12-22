@@ -11,91 +11,96 @@ Dungeon Fighter Online is a multiplayer action RPG. This MindCloud app wraps Neo
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Servers](actions/list-servers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dungeonFighterOnline/latest/actions/list-servers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dungeonFighterOnline/actions/list-servers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Auction Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Auction Item](actions/get-auction-item.md) | GET | Retrieves an auction listing from Dungeon Fighter Online. |
-| [Search Auction Items](actions/search-auction-items.md) | GET | Finds auction listings in Dungeon Fighter Online by item name. |
+| [Get Auction Item](actions/get-auction-item.md) | read | Retrieves an auction listing from Dungeon Fighter Online. |
+| [Search Auction Items](actions/search-auction-items.md) | read | Finds auction listings in Dungeon Fighter Online by item name. |
 
 ### Avatar Market Hashtag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Avatar Market Hashtags](actions/list-avatar-market-hashtags.md) | GET | Retrieves avatar market hashtags from Dungeon Fighter Online. |
+| [List Avatar Market Hashtags](actions/list-avatar-market-hashtags.md) | read | Retrieves avatar market hashtags from Dungeon Fighter Online. |
 
 ### Avatar Market Sale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Avatar Market Sale](actions/get-avatar-market-sale.md) | GET | Retrieves an avatar market listing from Dungeon Fighter Online. |
-| [Search Avatar Market Sales](actions/search-avatar-market-sales.md) | GET | Finds avatar market listings in Dungeon Fighter Online. |
+| [Get Avatar Market Sale](actions/get-avatar-market-sale.md) | read | Retrieves an avatar market listing from Dungeon Fighter Online. |
+| [Search Avatar Market Sales](actions/search-avatar-market-sales.md) | read | Finds avatar market listings in Dungeon Fighter Online. |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Item](actions/get-item.md) | GET | Retrieves item details from Dungeon Fighter Online. |
-| [Get Multiple Items](actions/get-multiple-items.md) | GET | Retrieves details for multiple items from Dungeon Fighter Online. |
-| [Search Items](actions/search-items.md) | GET | Finds items in Dungeon Fighter Online by item name. |
+| [Get Item](actions/get-item.md) | read | Retrieves item details from Dungeon Fighter Online. |
+| [Get Multiple Items](actions/get-multiple-items.md) | read | Retrieves details for multiple items from Dungeon Fighter Online. |
+| [Search Items](actions/search-items.md) | read | Finds items in Dungeon Fighter Online by item name. |
 
 ### Item Hashtag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Item Hashtags](actions/list-item-hashtags.md) | GET | Retrieves item hashtags from Dungeon Fighter Online. |
+| [List Item Hashtags](actions/list-item-hashtags.md) | read | Retrieves item hashtags from Dungeon Fighter Online. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Jobs](actions/list-jobs.md) | GET | Retrieves job information from Dungeon Fighter Online. |
+| [List Jobs](actions/list-jobs.md) | read | Retrieves job information from Dungeon Fighter Online. |
 
 ### Server
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Servers](actions/list-servers.md) | GET | Retrieves server information from Dungeon Fighter Online. |
+| [List Servers](actions/list-servers.md) | read | Retrieves server information from Dungeon Fighter Online. |
 
 ### Set Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Multiple Set Items](actions/get-multiple-set-items.md) | GET | Retrieves details for multiple set items from Dungeon Fighter Online. |
-| [Get Set Item](actions/get-set-item.md) | GET | Retrieves set item details from Dungeon Fighter Online. |
-| [Search Set Items](actions/search-set-items.md) | GET | Finds set items in Dungeon Fighter Online by set name. |
+| [Get Multiple Set Items](actions/get-multiple-set-items.md) | read | Retrieves details for multiple set items from Dungeon Fighter Online. |
+| [Get Set Item](actions/get-set-item.md) | read | Retrieves set item details from Dungeon Fighter Online. |
+| [Search Set Items](actions/search-set-items.md) | read | Finds set items in Dungeon Fighter Online by set name. |
 
 ### Skill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Multiple Skills](actions/get-multiple-skills.md) | GET | Retrieves details for multiple skills from Dungeon Fighter Online. |
-| [Get Skill](actions/get-skill.md) | GET | Retrieves skill details from Dungeon Fighter Online. |
-| [List Skills](actions/list-skills.md) | GET | Retrieves a job's skills from Dungeon Fighter Online. |
+| [Get Multiple Skills](actions/get-multiple-skills.md) | read | Retrieves details for multiple skills from Dungeon Fighter Online. |
+| [Get Skill](actions/get-skill.md) | read | Retrieves skill details from Dungeon Fighter Online. |
+| [List Skills](actions/list-skills.md) | read | Retrieves a job's skills from Dungeon Fighter Online. |
 
 ### Sold Auction Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Sold Auction Items](actions/search-sold-auction-items.md) | GET | Finds sold auction listings in Dungeon Fighter Online by item name. |
+| [Search Sold Auction Items](actions/search-sold-auction-items.md) | read | Finds sold auction listings in Dungeon Fighter Online by item name. |
 
 ### Sold Avatar Market Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Avatar Market Sold Item](actions/get-avatar-market-sold-item.md) | GET | Retrieves sold avatar market pricing from Dungeon Fighter Online. |
-| [Search Avatar Market Sold Items](actions/search-avatar-market-sold-items.md) | GET | Finds sold avatar market listings in Dungeon Fighter Online. |
+| [Get Avatar Market Sold Item](actions/get-avatar-market-sold-item.md) | read | Retrieves sold avatar market pricing from Dungeon Fighter Online. |
+| [Search Avatar Market Sold Items](actions/search-avatar-market-sold-items.md) | read | Finds sold avatar market listings in Dungeon Fighter Online. |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ReputationLync connection described
 Validates an API key in ReputationLync.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reputationLync/latest/actions/validate-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reputationLync/actions/validate-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/reputationLync/latest/actions/validate-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reputationLync/actions/validate-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [Validate API Key action reference](actions/validate-api-key.md), o
 Creates a new customer in ReputationLync.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/reputationLync/latest/actions/add-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reputationLync/actions/add-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerName": "Jane Doe"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerName": "Jane Doe"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/reputationLync/latest/actions/add-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reputationLync/actions/add-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/reputati
   },
   body: JSON.stringify({
     connectionId,
-    "customerName": "Jane Doe"
+    arguments: {
+      "customerName": "Jane Doe"
+    }
   })
 });
 

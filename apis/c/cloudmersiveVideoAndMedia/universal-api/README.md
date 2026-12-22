@@ -11,28 +11,33 @@ Convert, resize, edit, and inspect audio and video
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Media Information](actions/get-media-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudmersiveVideoAndMedia/latest/actions/get-media-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudmersiveVideoAndMedia/actions/get-media-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Audio File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Audio to MP3](actions/convert-audio-to-mp3.md) | GET | Converts an audio file to MP3 in Cloudmersive Video and Media. |
+| [Convert Audio to MP3](actions/convert-audio-to-mp3.md) | read | Converts an audio file to MP3 in Cloudmersive Video and Media. |
 
 ### Media Information
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Media Information](actions/get-media-information.md) | GET | Retrieves media information from Cloudmersive Video and Media. |
+| [Get Media Information](actions/get-media-information.md) | read | Retrieves media information from Cloudmersive Video and Media. |
 

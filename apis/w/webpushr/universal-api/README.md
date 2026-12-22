@@ -11,37 +11,42 @@ Send, segment, and track website push notifications
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Subscriber Count](actions/get-subscriber-count.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webpushr/latest/actions/get-subscriber-count?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webpushr/actions/get-subscriber-count/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Push Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Push to All Subscribers](actions/send-push-to-all-subscribers.md) | POST |  |
-| [Send Push to Custom Attributes](actions/send-push-to-custom-attributes.md) | POST |  |
-| [Send Push to Segments](actions/send-push-to-segments.md) | POST |  |
-| [Send Push to Subscriber ID](actions/send-push-to-subscriber-id.md) | POST |  |
+| [Send Push to All Subscribers](actions/send-push-to-all-subscribers.md) | create |  |
+| [Send Push to Custom Attributes](actions/send-push-to-custom-attributes.md) | create |  |
+| [Send Push to Segments](actions/send-push-to-segments.md) | create |  |
+| [Send Push to Subscriber ID](actions/send-push-to-subscriber-id.md) | create |  |
 
 ### Push Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Push Status](actions/get-push-status.md) | GET |  |
+| [Get Push Status](actions/get-push-status.md) | read |  |
 
 ### Subscriber Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subscriber Count](actions/get-subscriber-count.md) | GET |  |
+| [Get Subscriber Count](actions/get-subscriber-count.md) | read |  |
 

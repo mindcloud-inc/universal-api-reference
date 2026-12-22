@@ -3,28 +3,38 @@
 Deletes an existing account from LoginRadius by UID.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/delete-account-by-uid
+POST https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/delete-account-by-uid/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LoginRadius `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LoginRadius `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/delete-account-by-uid?connectionId=$CONNECTION_ID&uid=loginradius-uid" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/delete-account-by-uid/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "loginradius-uid"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "uid": "loginradius-uid"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/delete-account-by-uid?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/delete-account-by-uid/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "uid": "loginradius-uid"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

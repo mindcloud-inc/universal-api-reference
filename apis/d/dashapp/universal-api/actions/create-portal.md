@@ -3,31 +3,33 @@
 Creates a new portal in Dash.app.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/create-portal
+POST https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/create-portal/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dash.app `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dash.app `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/create-portal" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/create-portal/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "showRecentlyAddedAssets": "true",
-  "slug": "string",
-  "welcomeMessage": "[object Object]",
-  "whitelistedFolderFieldOptionIds[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "showRecentlyAddedAssets": "true",
+    "slug": "string",
+    "welcomeMessage": "[object Object]",
+    "whitelistedFolderFieldOptionIds[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/create-portal', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/create-portal/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dashapp/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "showRecentlyAddedAssets": "true",
-    "slug": "string",
-    "welcomeMessage": "[object Object]",
-    "whitelistedFolderFieldOptionIds[]": ["string"]
+    arguments: {
+      "name": "Ava Chen",
+      "showRecentlyAddedAssets": "true",
+      "slug": "string",
+      "welcomeMessage": "[object Object]",
+      "whitelistedFolderFieldOptionIds[]": ["string"]
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

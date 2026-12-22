@@ -3,33 +3,51 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/googleAnalytics/latest/actions/get-landing-pages-report
+POST https://connect.mindcloud.co/v2/universal/apps/googleAnalytics/actions/get-landing-pages-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Analytics `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Analytics `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleAnalytics/latest/actions/get-landing-pages-report?connectionId=$CONNECTION_ID&limit=25&offset=0&propertyId=123456789&dateRanges%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAnalytics/actions/get-landing-pages-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "propertyId": "123456789",
+    "dateRanges[]": [
+      {
+        "endDate": "today",
+        "startDate": "30daysAgo"
+      }
+    ]
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "propertyId": "123456789",
-  "dateRanges[]": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleAnalytics/latest/actions/get-landing-pages-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAnalytics/actions/get-landing-pages-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "propertyId": "123456789",
+      "dateRanges[]": [{"endDate":"today","startDate":"30daysAgo"}]
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -37,7 +55,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Creates or updates a response in Simplesat.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/simplesat/latest/actions/create-or-update-response
+POST https://connect.mindcloud.co/v2/universal/apps/simplesat/actions/create-or-update-response/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Simplesat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Simplesat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/simplesat/latest/actions/create-or-update-response" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simplesat/actions/create-or-update-response/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "surveyId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "surveyId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/simplesat/latest/actions/create-or-update-response', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/simplesat/actions/create-or-update-response/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/simplesa
   },
   body: JSON.stringify({
     connectionId,
-    "surveyId": 1
+    arguments: {
+      "surveyId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

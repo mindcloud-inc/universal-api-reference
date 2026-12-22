@@ -3,31 +3,33 @@
 Creates a new agent seller service in Skyfire.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/skyfire/latest/actions/create-agent-seller-service
+POST https://connect.mindcloud.co/v2/universal/apps/skyfire/actions/create-agent-seller-service/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Skyfire `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Skyfire `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/skyfire/latest/actions/create-agent-seller-service" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/skyfire/actions/create-agent-seller-service/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/skyfire/latest/actions/create-agent-seller-service', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/skyfire/actions/create-agent-seller-service/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 
@@ -36,7 +38,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

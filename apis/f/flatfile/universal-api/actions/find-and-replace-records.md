@@ -3,35 +3,39 @@
 Finds and replaces matching record values in Flatfile.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/find-and-replace-records
+POST https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/find-and-replace-records/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Flatfile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Flatfile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/find-and-replace-records" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/find-and-replace-records/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fieldKey": "status",
-  "sheetId": "us_sht_mindcloud_flatfile"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fieldKey": "status",
+    "sheetId": "us_sht_mindcloud_flatfile"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/find-and-replace-records', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/find-and-replace-records/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "fieldKey": "status",
-    "sheetId": "us_sht_mindcloud_flatfile"
+    arguments: {
+      "fieldKey": "status",
+      "sheetId": "us_sht_mindcloud_flatfile"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

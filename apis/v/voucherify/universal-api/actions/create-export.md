@@ -3,25 +3,27 @@
 Creates a new export in Voucherify.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/voucherify/latest/actions/create-export
+POST https://connect.mindcloud.co/v2/universal/apps/voucherify/actions/create-export/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Voucherify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Voucherify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voucherify/latest/actions/create-export" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voucherify/actions/create-export/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "exportedObject": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "exportedObject": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voucherify/latest/actions/create-export', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voucherify/actions/create-export/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voucheri
   },
   body: JSON.stringify({
     connectionId,
-    "exportedObject": "string"
+    arguments: {
+      "exportedObject": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,96 +11,101 @@ Create, generate, and manage branded designs and image exports
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Fonts](actions/get-fonts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/get-fonts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/get-fonts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Design
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Design Details](actions/get-design-details.md) | GET | Retrieves design details from Abyssale. |
-| [Get Design Details Advanced](actions/get-design-details-advanced.md) | GET | Retrieves detailed design information from Abyssale. |
-| [List Designs](actions/list-designs.md) | GET | Retrieves designs from Abyssale. |
-| [List Designs By Category](actions/list-designs-by-category.md) | GET | Retrieves designs from Abyssale by category. |
-| [List Designs By Type](actions/list-designs-by-type.md) | GET | Retrieves designs from Abyssale by type. |
+| [Get Design Details](actions/get-design-details.md) | read | Retrieves design details from Abyssale. |
+| [Get Design Details Advanced](actions/get-design-details-advanced.md) | read | Retrieves detailed design information from Abyssale. |
+| [List Designs](actions/list-designs.md) | read | Retrieves designs from Abyssale. |
+| [List Designs By Category](actions/list-designs-by-category.md) | read | Retrieves designs from Abyssale by category. |
+| [List Designs By Type](actions/list-designs-by-type.md) | read | Retrieves designs from Abyssale by type. |
 
 ### Design Format
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Design Format Details](actions/get-design-format-details.md) | GET | Retrieves design format details from Abyssale. |
+| [Get Design Format Details](actions/get-design-format-details.md) | read | Retrieves design format details from Abyssale. |
 
 ### Duplication Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Duplication Request Status](actions/get-duplication-request-status.md) | GET | Retrieves a template duplication request status from Abyssale. |
+| [Get Duplication Request Status](actions/get-duplication-request-status.md) | read | Retrieves a template duplication request status from Abyssale. |
 
 ### Dynamic Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dynamic Image URL](actions/create-dynamic-image-url.md) | POST | Creates a dynamic image URL in Abyssale. |
+| [Create Dynamic Image URL](actions/create-dynamic-image-url.md) | create | Creates a dynamic image URL in Abyssale. |
 
 ### Export Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Banner Export ZIP](actions/create-banner-export-zip.md) | POST | Exports Abyssale banners as a ZIP archive. |
+| [Create Banner Export ZIP](actions/create-banner-export-zip.md) | create | Exports Abyssale banners as a ZIP archive. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get File](actions/get-file.md) | GET | Retrieves a generated file from Abyssale. |
+| [Get File](actions/get-file.md) | read | Retrieves a generated file from Abyssale. |
 
 ### Font
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Fonts](actions/get-fonts.md) | GET | Retrieves available fonts from Abyssale. |
+| [Get Fonts](actions/get-fonts.md) | read | Retrieves available fonts from Abyssale. |
 
 ### Generated Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate New Visual Version](actions/generate-new-visual-version.md) | POST | Generates a new visual variation in Abyssale. |
-| [Generate Single Image](actions/generate-single-image.md) | POST | Generates a single image in Abyssale. |
+| [Generate New Visual Version](actions/generate-new-visual-version.md) | create | Generates a new visual variation in Abyssale. |
+| [Generate Single Image](actions/generate-single-image.md) | create | Generates a single image in Abyssale. |
 
 ### Generation Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate All Formats For A Design](actions/generate-all-formats-for-a-design.md) | POST | Generates multi-format assets asynchronously in Abyssale. |
-| [Generate Animated GIFs](actions/generate-animated-gifs.md) | POST | Generates animated GIFs asynchronously in Abyssale. |
-| [Generate Async Visual Version](actions/generate-async-visual-version.md) | POST | Generates a visual variation asynchronously in Abyssale. |
-| [Generate HTML5 Banner Ads](actions/generate-html5-banner-ads.md) | POST | Generates HTML5 banner ads asynchronously in Abyssale. |
-| [Generate MP4 Videos](actions/generate-mp4-videos.md) | POST | Generates MP4 videos asynchronously in Abyssale. |
-| [Generate Multi-Page Printable PDF](actions/generate-multi-page-printable-pdf.md) | POST | Generates a multi-page printable PDF in Abyssale. |
-| [Generate Printable PDF Batch](actions/generate-printable-pdf-batch.md) | POST | Generates printable PDFs asynchronously in Abyssale. |
-| [Poll Async Generation Request](actions/poll-async-generation-request.md) | GET | Retrieves an async generation request status from Abyssale. |
+| [Generate All Formats For A Design](actions/generate-all-formats-for-a-design.md) | create | Generates multi-format assets asynchronously in Abyssale. |
+| [Generate Animated GIFs](actions/generate-animated-gifs.md) | create | Generates animated GIFs asynchronously in Abyssale. |
+| [Generate Async Visual Version](actions/generate-async-visual-version.md) | create | Generates a visual variation asynchronously in Abyssale. |
+| [Generate HTML5 Banner Ads](actions/generate-html5-banner-ads.md) | create | Generates HTML5 banner ads asynchronously in Abyssale. |
+| [Generate MP4 Videos](actions/generate-mp4-videos.md) | create | Generates MP4 videos asynchronously in Abyssale. |
+| [Generate Multi-Page Printable PDF](actions/generate-multi-page-printable-pdf.md) | create | Generates a multi-page printable PDF in Abyssale. |
+| [Generate Printable PDF Batch](actions/generate-printable-pdf-batch.md) | create | Generates printable PDFs asynchronously in Abyssale. |
+| [Poll Async Generation Request](actions/poll-async-generation-request.md) | read | Retrieves an async generation request status from Abyssale. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Abyssale. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Abyssale. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Abyssale. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Abyssale. |
 
 ### Workspace Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Duplicate Workspace Template](actions/duplicate-workspace-template.md) | POST | Duplicates a workspace template into an Abyssale project. |
-| [Duplicate Workspace Template With Custom Name](actions/duplicate-workspace-template-with-custom-name.md) | POST | Duplicates a workspace template into an Abyssale project with a custom name. |
+| [Duplicate Workspace Template](actions/duplicate-workspace-template.md) | create | Duplicates a workspace template into an Abyssale project. |
+| [Duplicate Workspace Template With Custom Name](actions/duplicate-workspace-template-with-custom-name.md) | create | Duplicates a workspace template into an Abyssale project with a custom name. |
 

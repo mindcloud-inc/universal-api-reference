@@ -11,82 +11,87 @@ Extract document data and classify files with AI
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/extractaai/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/extractaai/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Classification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Classification](actions/create-classification.md) | POST | Creates a new classification in Extracta.ai. |
-| [Delete Classification](actions/delete-classification.md) | DELETE | Deletes an existing classification from Extracta.ai. |
-| [Update Classification](actions/update-classification.md) | PUT | Updates an existing classification in Extracta.ai. |
-| [View Classification](actions/view-classification.md) | GET | Retrieves a classification from Extracta.ai. |
+| [Create Classification](actions/create-classification.md) | create | Creates a new classification in Extracta.ai. |
+| [Delete Classification](actions/delete-classification.md) | delete | Deletes an existing classification from Extracta.ai. |
+| [Update Classification](actions/update-classification.md) | update | Updates an existing classification in Extracta.ai. |
+| [View Classification](actions/view-classification.md) | read | Retrieves a classification from Extracta.ai. |
 
 ### Classification Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Classification Batch](actions/delete-classification-batch.md) | DELETE | Deletes a classification batch from Extracta.ai. |
-| [Upload Files to Classification Batch](actions/upload-files-to-classification-batch.md) | POST | Uploads files to a classification batch in Extracta.ai. |
+| [Delete Classification Batch](actions/delete-classification-batch.md) | delete | Deletes a classification batch from Extracta.ai. |
+| [Upload Files to Classification Batch](actions/upload-files-to-classification-batch.md) | create | Uploads files to a classification batch in Extracta.ai. |
 
 ### Classification File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Classification Files](actions/delete-classification-files.md) | DELETE | Deletes classification files from Extracta.ai. |
-| [Upload Files to Classification](actions/upload-files-to-classification.md) | POST | Uploads files to a classification in Extracta.ai. |
+| [Delete Classification Files](actions/delete-classification-files.md) | delete | Deletes classification files from Extracta.ai. |
+| [Upload Files to Classification](actions/upload-files-to-classification.md) | create | Uploads files to a classification in Extracta.ai. |
 
 ### Classification Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Classification Batch Results](actions/get-classification-batch-results.md) | GET | Retrieves classification batch results from Extracta.ai. |
-| [Get Classification File Results](actions/get-classification-file-results.md) | GET | Retrieves classification file results from Extracta.ai. |
+| [Get Classification Batch Results](actions/get-classification-batch-results.md) | read | Retrieves classification batch results from Extracta.ai. |
+| [Get Classification File Results](actions/get-classification-file-results.md) | read | Retrieves classification file results from Extracta.ai. |
 
 ### Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credits](actions/get-credits.md) | GET | Retrieves credits from Extracta.ai. |
+| [Get Credits](actions/get-credits.md) | read | Retrieves credits from Extracta.ai. |
 
 ### Extraction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Extraction](actions/create-extraction.md) | POST | Creates a new extraction in Extracta.ai. |
-| [Delete Extraction](actions/delete-extraction.md) | DELETE | Deletes an existing extraction from Extracta.ai. |
-| [Update Extraction](actions/update-extraction.md) | PUT | Updates an existing extraction in Extracta.ai. |
-| [View Extraction](actions/view-extraction.md) | GET | Retrieves an extraction from Extracta.ai. |
+| [Create Extraction](actions/create-extraction.md) | create | Creates a new extraction in Extracta.ai. |
+| [Delete Extraction](actions/delete-extraction.md) | delete | Deletes an existing extraction from Extracta.ai. |
+| [Update Extraction](actions/update-extraction.md) | update | Updates an existing extraction in Extracta.ai. |
+| [View Extraction](actions/view-extraction.md) | read | Retrieves an extraction from Extracta.ai. |
 
 ### Extraction Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Extraction Batch](actions/delete-extraction-batch.md) | DELETE | Deletes an extraction batch from Extracta.ai. |
-| [Upload Files to Extraction Batch](actions/upload-files-to-extraction-batch.md) | POST | Uploads files to an extraction batch in Extracta.ai. |
+| [Delete Extraction Batch](actions/delete-extraction-batch.md) | delete | Deletes an extraction batch from Extracta.ai. |
+| [Upload Files to Extraction Batch](actions/upload-files-to-extraction-batch.md) | create | Uploads files to an extraction batch in Extracta.ai. |
 
 ### Extraction File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Extraction File](actions/delete-extraction-file.md) | DELETE | Deletes an extraction file from Extracta.ai. |
-| [Upload Files to Extraction](actions/upload-files-to-extraction.md) | POST | Uploads files to an extraction in Extracta.ai. |
+| [Delete Extraction File](actions/delete-extraction-file.md) | delete | Deletes an extraction file from Extracta.ai. |
+| [Upload Files to Extraction](actions/upload-files-to-extraction.md) | create | Uploads files to an extraction in Extracta.ai. |
 
 ### Extraction Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Extraction Batch Results](actions/get-extraction-batch-results.md) | GET | Retrieves extraction batch results from Extracta.ai. |
-| [Get Extraction File Results](actions/get-extraction-file-results.md) | GET | Retrieves extraction file results from Extracta.ai. |
+| [Get Extraction Batch Results](actions/get-extraction-batch-results.md) | read | Retrieves extraction batch results from Extracta.ai. |
+| [Get Extraction File Results](actions/get-extraction-file-results.md) | read | Retrieves extraction file results from Extracta.ai. |
 

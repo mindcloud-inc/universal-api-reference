@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/insightoai/latest/actions/create-assistant
+POST https://connect.mindcloud.co/v2/universal/apps/insightoai/actions/create-assistant/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Insighto.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Insighto.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/insightoai/latest/actions/create-assistant" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insightoai/actions/create-assistant/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "assistantType": "simple",
-  "llmModel": "gpt-4o-mini"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "assistantType": "simple",
+    "llmModel": "gpt-4o-mini"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/insightoai/latest/actions/create-assistant', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/insightoai/actions/create-assistant/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/insighto
   },
   body: JSON.stringify({
     connectionId,
-    "assistantType": "simple",
-    "llmModel": "gpt-4o-mini"
+    arguments: {
+      "assistantType": "simple",
+      "llmModel": "gpt-4o-mini"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

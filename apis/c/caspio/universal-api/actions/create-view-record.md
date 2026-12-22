@@ -3,25 +3,27 @@
 Creates a new view record in Caspio.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/caspio/latest/actions/create-view-record
+POST https://connect.mindcloud.co/v2/universal/apps/caspio/actions/create-view-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Caspio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Caspio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/caspio/latest/actions/create-view-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/caspio/actions/create-view-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "viewName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "viewName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/caspio/latest/actions/create-view-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/caspio/actions/create-view-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/caspio/l
   },
   body: JSON.stringify({
     connectionId,
-    "viewName": "Ava Chen"
+    arguments: {
+      "viewName": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

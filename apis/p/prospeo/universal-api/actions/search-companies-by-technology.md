@@ -3,28 +3,45 @@
 Finds companies in Prospeo by technology.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/prospeo/latest/actions/search-companies-by-technology
+POST https://connect.mindcloud.co/v2/universal/apps/prospeo/actions/search-companies-by-technology/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Prospeo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Prospeo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/prospeo/latest/actions/search-companies-by-technology?connectionId=$CONNECTION_ID&filters=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prospeo/actions/search-companies-by-technology/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filters": {
+      "company_technology": {
+        "include": [
+          "Salesforce",
+          "HubSpot"
+        ]
+      }
+    }
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filters": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/prospeo/latest/actions/search-companies-by-technology?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prospeo/actions/search-companies-by-technology/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filters": {"company_technology":{"include":["Salesforce","HubSpot"]}}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +49,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

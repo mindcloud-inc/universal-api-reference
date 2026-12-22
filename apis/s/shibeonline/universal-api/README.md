@@ -10,34 +10,39 @@ Get random Shiba Inu, cat, and bird image results from Shibe.online.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Random Bird Images](actions/get-random-bird-images.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shibeonline/latest/actions/get-random-bird-images?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shibeonline/actions/get-random-bird-images/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Bird Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Bird Images](actions/get-random-bird-images.md) | GET |  |
+| [Get Random Bird Images](actions/get-random-bird-images.md) | read |  |
 
 ### Cat Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Cat Images](actions/get-random-cat-images.md) | GET |  |
+| [Get Random Cat Images](actions/get-random-cat-images.md) | read |  |
 
 ### Shibe Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Shibe Images](actions/get-random-shibe-images.md) | GET |  |
+| [Get Random Shibe Images](actions/get-random-shibe-images.md) | read |  |
 

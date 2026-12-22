@@ -11,76 +11,81 @@ Salesflare is a B2B CRM platform for managing accounts, contacts, opportunities,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesflare/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesflare/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account](actions/create-account.md) | POST |  |
-| [Delete Account](actions/delete-account.md) | DELETE |  |
-| [Get Account](actions/get-account.md) | GET |  |
-| [List Accounts](actions/list-accounts.md) | GET |  |
-| [Update Account](actions/update-account.md) | PUT |  |
+| [Create Account](actions/create-account.md) | create |  |
+| [Delete Account](actions/delete-account.md) | delete |  |
+| [Get Account](actions/get-account.md) | read |  |
+| [List Accounts](actions/list-accounts.md) | read |  |
+| [Update Account](actions/update-account.md) | update |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Opportunity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Opportunity](actions/create-opportunity.md) | POST |  |
-| [Delete Opportunity](actions/delete-opportunity.md) | DELETE |  |
-| [Get Opportunity](actions/get-opportunity.md) | GET |  |
-| [List Opportunities](actions/list-opportunities.md) | GET |  |
-| [Update Opportunity](actions/update-opportunity.md) | PUT |  |
+| [Create Opportunity](actions/create-opportunity.md) | create |  |
+| [Delete Opportunity](actions/delete-opportunity.md) | delete |  |
+| [Get Opportunity](actions/get-opportunity.md) | read |  |
+| [List Opportunities](actions/list-opportunities.md) | read |  |
+| [Update Opportunity](actions/update-opportunity.md) | update |  |
 
 ### Pipeline
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pipelines](actions/list-pipelines.md) | GET |  |
+| [List Pipelines](actions/list-pipelines.md) | read |  |
 
 ### Stage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stage](actions/get-stage.md) | GET |  |
-| [List Stages](actions/list-stages.md) | GET |  |
+| [Get Stage](actions/get-stage.md) | read |  |
+| [List Stages](actions/list-stages.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Delete Task](actions/delete-task.md) | DELETE |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
-| [Update Task](actions/update-task.md) | PUT |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Delete Task](actions/delete-task.md) | delete |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
+| [Update Task](actions/update-task.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 

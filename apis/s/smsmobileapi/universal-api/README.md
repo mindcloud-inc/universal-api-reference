@@ -11,52 +11,57 @@ SMSMobileAPI turns connected mobile phones into SMS, call, notification, and mes
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Connected Mobiles](actions/list-connected-mobiles.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smsmobileapi/latest/actions/list-connected-mobiles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smsmobileapi/actions/list-connected-mobiles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Calls
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Missed Calls](actions/list-missed-calls.md) | GET | Retrieves missed calls from Smsmobileapi. |
+| [List Missed Calls](actions/list-missed-calls.md) | read | Retrieves missed calls from Smsmobileapi. |
 
 ### Connected Mobile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connected Mobiles](actions/list-connected-mobiles.md) | GET | Retrieves connected gateway mobiles from Smsmobileapi. |
+| [List Connected Mobiles](actions/list-connected-mobiles.md) | read | Retrieves connected gateway mobiles from Smsmobileapi. |
 
 ### Conversations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SMS Conversations](actions/list-sms-conversations.md) | GET | Retrieves SMS conversations from Smsmobileapi. |
+| [List SMS Conversations](actions/list-sms-conversations.md) | read | Retrieves SMS conversations from Smsmobileapi. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List API Sent SMS](actions/list-api-sent-sms.md) | GET | Retrieves SMS messages sent through Smsmobileapi. |
+| [List API Sent SMS](actions/list-api-sent-sms.md) | read | Retrieves SMS messages sent through Smsmobileapi. |
 
 ### Notifications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notifications](actions/list-notifications.md) | GET | Retrieves notifications from Smsmobileapi. |
+| [List Notifications](actions/list-notifications.md) | read | Retrieves notifications from Smsmobileapi. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Set WhatsApp Retrieval Status](actions/set-whatsapp-retrieval-status.md) | PUT | Updates WhatsApp retrieval status in Smsmobileapi. |
+| [Set WhatsApp Retrieval Status](actions/set-whatsapp-retrieval-status.md) | update | Updates WhatsApp retrieval status in Smsmobileapi. |
 

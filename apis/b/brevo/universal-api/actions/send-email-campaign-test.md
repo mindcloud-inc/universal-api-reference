@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/brevo/latest/actions/send-email-campaign-test
+POST https://connect.mindcloud.co/v2/universal/apps/brevo/actions/send-email-campaign-test/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Brevo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Brevo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/brevo/latest/actions/send-email-campaign-test" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brevo/actions/send-email-campaign-test/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": 1,
-  "emailTo[]": [
-    "ava@example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": 1,
+    "emailTo[]": [
+      "ava@example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/brevo/latest/actions/send-email-campaign-test', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/brevo/actions/send-email-campaign-test/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/brevo/la
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": 1,
-    "emailTo[]": ["ava@example.com"]
+    arguments: {
+      "campaignId": 1,
+      "emailTo[]": ["ava@example.com"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

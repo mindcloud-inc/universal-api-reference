@@ -3,25 +3,27 @@
 Runs a file download task in Skyvern.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/skyvern/latest/actions/run-file-download-task
+POST https://connect.mindcloud.co/v2/universal/apps/skyvern/actions/run-file-download-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Skyvern `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Skyvern `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/skyvern/latest/actions/run-file-download-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/skyvern/actions/run-file-download-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "navigationGoal": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "navigationGoal": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/skyvern/latest/actions/run-file-download-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/skyvern/actions/run-file-download-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/skyvern/
   },
   body: JSON.stringify({
     connectionId,
-    "navigationGoal": "string"
+    arguments: {
+      "navigationGoal": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

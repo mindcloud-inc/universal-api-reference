@@ -3,29 +3,40 @@
 Retrieves a changelog from your Productlane workspace.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/productlane/latest/actions/get-changelog
+POST https://connect.mindcloud.co/v2/universal/apps/productlane/actions/get-changelog/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Productlane `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Productlane `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/productlane/latest/actions/get-changelog?connectionId=$CONNECTION_ID&workspaceId=string&changelogId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productlane/actions/get-changelog/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string",
+    "changelogId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workspaceId": "string",
-  "changelogId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/productlane/latest/actions/get-changelog?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/productlane/actions/get-changelog/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceId": "string",
+      "changelogId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

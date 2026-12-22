@@ -3,27 +3,29 @@
 Creates a new work order in Fleetio.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fleetio/latest/actions/create-work-order
+POST https://connect.mindcloud.co/v2/universal/apps/fleetio/actions/create-work-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fleetio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fleetio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fleetio/latest/actions/create-work-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetio/actions/create-work-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "issuedAt": "2026-05-07T12:00:00.000Z",
-  "workOrderStatusId": 1,
-  "vehicleId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "issuedAt": "2026-05-07T12:00:00.000Z",
+    "workOrderStatusId": 1,
+    "vehicleId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetio/latest/actions/create-work-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fleetio/actions/create-work-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetio/
   },
   body: JSON.stringify({
     connectionId,
-    "issuedAt": "2026-05-07T12:00:00.000Z",
-    "workOrderStatusId": 1,
-    "vehicleId": 1
+    arguments: {
+      "issuedAt": "2026-05-07T12:00:00.000Z",
+      "workOrderStatusId": 1,
+      "vehicleId": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

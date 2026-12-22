@@ -11,95 +11,103 @@ Manage Smartsheet sheets, rows, workspaces, and dashboards
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Row](actions/get-row.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/get-row?connectionId=$CONNECTION_ID&sheetId=1&rowId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/get-row/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sheetId": 1,
+    "rowId": 1
+  }
+}'
 ```
 
 ## Actions (29)
 
 ### Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Link Attachment on Sheet](actions/create-link-attachment-on-sheet.md) | POST | Creates a link attachment on a Smartsheet sheet. |
-| [List Sheet Attachments](actions/list-sheet-attachments.md) | GET | Retrieves attachments from a Smartsheet sheet. |
+| [Create Link Attachment on Sheet](actions/create-link-attachment-on-sheet.md) | create | Creates a link attachment on a Smartsheet sheet. |
+| [List Sheet Attachments](actions/list-sheet-attachments.md) | read | Retrieves attachments from a Smartsheet sheet. |
 
 ### Column
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Column](actions/create-column.md) | POST | Creates a new column in a Smartsheet sheet. |
-| [Delete Column](actions/delete-column.md) | DELETE | Deletes an existing column from a Smartsheet sheet. |
-| [List Columns](actions/list-columns.md) | GET | Retrieves columns from a Smartsheet sheet. |
-| [Update Column](actions/update-column.md) | PUT | Updates an existing column in a Smartsheet sheet. |
+| [Create Column](actions/create-column.md) | create | Creates a new column in a Smartsheet sheet. |
+| [Delete Column](actions/delete-column.md) | delete | Deletes an existing column from a Smartsheet sheet. |
+| [List Columns](actions/list-columns.md) | read | Retrieves columns from a Smartsheet sheet. |
+| [Update Column](actions/update-column.md) | update | Updates an existing column in a Smartsheet sheet. |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder in Workspace](actions/create-folder-in-workspace.md) | POST | Creates a new folder in a Smartsheet workspace. |
+| [Create Folder in Workspace](actions/create-folder-in-workspace.md) | create | Creates a new folder in a Smartsheet workspace. |
 
 ### Folder Child
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Folder Children](actions/list-folder-children.md) | GET | Retrieves items in a Smartsheet folder. |
+| [List Folder Children](actions/list-folder-children.md) | read | Retrieves items in a Smartsheet folder. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reports](actions/list-reports.md) | GET | Retrieves reports from Smartsheet. |
+| [List Reports](actions/list-reports.md) | read | Retrieves reports from Smartsheet. |
 
 ### Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Copy Rows](actions/copy-rows.md) | POST | Copies rows to another sheet in Smartsheet. |
-| [Create Row](actions/create-row.md) | POST | Creates a new row in a Smartsheet sheet. |
-| [Delete Rows](actions/delete-rows.md) | DELETE | Deletes rows from a Smartsheet sheet. |
-| [Get Row](actions/get-row.md) | GET | Retrieves a row from a Smartsheet sheet. |
-| [Move Rows](actions/move-rows.md) | PUT | Moves rows to another sheet in Smartsheet. |
-| [Sort Sheet Rows](actions/sort-sheet-rows.md) | PUT | Sorts rows in a Smartsheet sheet. |
-| [Update Row](actions/update-row.md) | PUT | Updates a row in a Smartsheet sheet. |
+| [Copy Rows](actions/copy-rows.md) | create | Copies rows to another sheet in Smartsheet. |
+| [Create Row](actions/create-row.md) | create | Creates a new row in a Smartsheet sheet. |
+| [Delete Rows](actions/delete-rows.md) | delete | Deletes rows from a Smartsheet sheet. |
+| [Get Row](actions/get-row.md) | read | Retrieves a row from a Smartsheet sheet. |
+| [Move Rows](actions/move-rows.md) | update | Moves rows to another sheet in Smartsheet. |
+| [Sort Sheet Rows](actions/sort-sheet-rows.md) | update | Sorts rows in a Smartsheet sheet. |
+| [Update Row](actions/update-row.md) | update | Updates a row in a Smartsheet sheet. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Smartsheet](actions/search-smartsheet.md) | GET | Finds matching items in Smartsheet by query. |
+| [Search Smartsheet](actions/search-smartsheet.md) | read | Finds matching items in Smartsheet by query. |
 
 ### Sheet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Copy Sheet](actions/copy-sheet.md) | POST | Creates a copy of a sheet in Smartsheet. |
-| [Create Sheet](actions/create-sheet.md) | POST | Creates a new sheet in Smartsheet. |
-| [Create Sheet in Folder](actions/create-sheet-in-folder.md) | POST | Creates a new sheet in a Smartsheet folder. |
-| [Create Sheet in Workspace](actions/create-sheet-in-workspace.md) | POST | Creates a new sheet in a Smartsheet workspace. |
-| [Delete Sheet](actions/delete-sheet.md) | DELETE | Deletes an existing sheet from Smartsheet. |
-| [Get Sheet](actions/get-sheet.md) | GET | Retrieves a sheet from Smartsheet. |
-| [List Sheets](actions/list-sheets.md) | GET | Retrieves sheets from Smartsheet. |
-| [Move Sheet](actions/move-sheet.md) | PUT | Moves a sheet in Smartsheet. |
-| [Update Sheet](actions/update-sheet.md) | PUT | Updates an existing sheet in Smartsheet. |
+| [Copy Sheet](actions/copy-sheet.md) | create | Creates a copy of a sheet in Smartsheet. |
+| [Create Sheet](actions/create-sheet.md) | create | Creates a new sheet in Smartsheet. |
+| [Create Sheet in Folder](actions/create-sheet-in-folder.md) | create | Creates a new sheet in a Smartsheet folder. |
+| [Create Sheet in Workspace](actions/create-sheet-in-workspace.md) | create | Creates a new sheet in a Smartsheet workspace. |
+| [Delete Sheet](actions/delete-sheet.md) | delete | Deletes an existing sheet from Smartsheet. |
+| [Get Sheet](actions/get-sheet.md) | read | Retrieves a sheet from Smartsheet. |
+| [List Sheets](actions/list-sheets.md) | read | Retrieves sheets from Smartsheet. |
+| [Move Sheet](actions/move-sheet.md) | update | Moves a sheet in Smartsheet. |
+| [Update Sheet](actions/update-sheet.md) | update | Updates an existing sheet in Smartsheet. |
 
 ### Sheet Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sheet Summary](actions/get-sheet-summary.md) | GET | Retrieves a sheet summary from Smartsheet. |
+| [Get Sheet Summary](actions/get-sheet-summary.md) | read | Retrieves a sheet summary from Smartsheet. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workspace](actions/get-workspace.md) | GET | Retrieves a workspace from Smartsheet. |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves workspaces from Smartsheet. |
+| [Get Workspace](actions/get-workspace.md) | read | Retrieves a workspace from Smartsheet. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves workspaces from Smartsheet. |
 

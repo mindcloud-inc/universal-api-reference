@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Crazy Egg connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/crazyEgg/latest/actions/authenticate-api-signature?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crazyEgg/actions/authenticate-api-signature/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/crazyEgg/latest/actions/authenticate-api-signature?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crazyEgg/actions/authenticate-api-signature/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,18 +53,20 @@ See the full [Authenticate API Signature action reference](actions/authenticate-
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/crazyEgg/latest/actions/create-snapshot" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crazyEgg/actions/create-snapshot/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "snapshot.sourceUrl": "https://example.com",
-  "snapshot.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "snapshot.sourceUrl": "https://example.com",
+    "snapshot.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/crazyEgg/latest/actions/create-snapshot', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crazyEgg/actions/create-snapshot/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/crazyEgg
   },
   body: JSON.stringify({
     connectionId,
-    "snapshot.sourceUrl": "https://example.com",
-    "snapshot.name": "Ava Chen"
+    arguments: {
+      "snapshot.sourceUrl": "https://example.com",
+      "snapshot.name": "Ava Chen"
+    }
   })
 });
 

@@ -3,28 +3,38 @@
 Deletes an attendance event from GIRITON.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/gIRITON/latest/actions/delete-attendance-event
+POST https://connect.mindcloud.co/v2/universal/apps/gIRITON/actions/delete-attendance-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GIRITON `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GIRITON `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/gIRITON/latest/actions/delete-attendance-event?connectionId=$CONNECTION_ID&attendanceEventId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gIRITON/actions/delete-attendance-event/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "attendanceEventId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "attendanceEventId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gIRITON/latest/actions/delete-attendance-event?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gIRITON/actions/delete-attendance-event/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "attendanceEventId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

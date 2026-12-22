@@ -3,28 +3,30 @@
 Replaces an extractor's starter links with a new list.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/webAutomationio/latest/actions/add-starter-links
+POST https://connect.mindcloud.co/v2/universal/apps/webAutomationio/actions/add-starter-links/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WebAutomation.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WebAutomation.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/webAutomationio/latest/actions/add-starter-links" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webAutomationio/actions/add-starter-links/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "extractorId": 1,
-  "startUrls[]": [
-    "https://example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "extractorId": 1,
+    "startUrls[]": [
+      "https://example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webAutomationio/latest/actions/add-starter-links', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webAutomationio/actions/add-starter-links/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/webAutom
   },
   body: JSON.stringify({
     connectionId,
-    "extractorId": 1,
-    "startUrls[]": ["https://example.com"]
+    arguments: {
+      "extractorId": 1,
+      "startUrls[]": ["https://example.com"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

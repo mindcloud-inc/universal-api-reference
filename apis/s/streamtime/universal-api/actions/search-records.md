@@ -3,31 +3,44 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/streamtime/latest/actions/search-records
+POST https://connect.mindcloud.co/v2/universal/apps/streamtime/actions/search-records/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Streamtime `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Streamtime `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/streamtime/latest/actions/search-records?connectionId=$CONNECTION_ID&searchView=12&filterGroupCollection=%5Bobject%20Object%5D&filterGroupCollection.conditionMatchTypeId=1&filterGroupCollection.filterGroups%5B%5D=" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/streamtime/actions/search-records/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "searchView": "12",
+    "filterGroupCollection": {},
+    "filterGroupCollection.conditionMatchTypeId": "1",
+    "filterGroupCollection.filterGroups[]": []
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "searchView": "12",
-  "filterGroupCollection": "[object Object]",
-  "filterGroupCollection.conditionMatchTypeId": "1",
-  "filterGroupCollection.filterGroups[]": ""
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/streamtime/latest/actions/search-records?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/streamtime/actions/search-records/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "searchView": "12",
+      "filterGroupCollection": {},
+      "filterGroupCollection.conditionMatchTypeId": "1",
+      "filterGroupCollection.filterGroups[]": []
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Cloudflare Browser Run connection d
 Verifies whether a Cloudflare API token works.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudflareBrowserRun/latest/actions/verify-api-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudflareBrowserRun/actions/verify-api-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cloudflareBrowserRun/latest/actions/verify-api-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudflareBrowserRun/actions/verify-api-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,27 +64,31 @@ See the full [Verify API Token action reference](actions/verify-api-token.md), o
 Activates a browser target in Cloudflare Browser Run.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cloudflareBrowserRun/latest/actions/activate-browser-target" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudflareBrowserRun/actions/activate-browser-target/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sessionId": "string",
-  "targetId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sessionId": "string",
+    "targetId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudflareBrowserRun/latest/actions/activate-browser-target', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudflareBrowserRun/actions/activate-browser-target/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "sessionId": "string",
-    "targetId": "string"
+    arguments: {
+      "sessionId": "string",
+      "targetId": "string"
+    }
   })
 });
 

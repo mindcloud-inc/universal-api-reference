@@ -3,26 +3,28 @@
 Runs a server access test in DeployHQ.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/deployHQ/latest/actions/run-server-test-access
+POST https://connect.mindcloud.co/v2/universal/apps/deployHQ/actions/run-server-test-access/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DeployHQ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DeployHQ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deployHQ/latest/actions/run-server-test-access" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deployHQ/actions/run-server-test-access/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "serverId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "serverId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deployHQ/latest/actions/run-server-test-access', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deployHQ/actions/run-server-test-access/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deployHQ
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "serverId": "string"
+    arguments: {
+      "projectId": "string",
+      "serverId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

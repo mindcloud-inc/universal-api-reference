@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Geotab connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/geotab/latest/actions/authenticate?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geotab/actions/authenticate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/geotab/latest/actions/authenticate?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/geotab/actions/authenticate/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +58,19 @@ See the full [Authenticate action reference](actions/authenticate.md), or [try i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/geotab/latest/actions/create-asset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geotab/actions/create-asset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entity": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entity": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/geotab/latest/actions/create-asset', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/geotab/actions/create-asset/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +78,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/geotab/l
   },
   body: JSON.stringify({
     connectionId,
-    "entity": {}
+    arguments: {
+      "entity": {}
+    }
   })
 });
 

@@ -3,30 +3,32 @@
 Creates a table in a Sisense dataset.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sisense/latest/actions/create-table
+POST https://connect.mindcloud.co/v2/universal/apps/sisense/actions/create-table/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sisense `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sisense `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sisense/latest/actions/create-table" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sisense/actions/create-table/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "datamodelId": "string",
-  "datasetId": "string",
-  "id": "mc_stage3_table",
-  "name": "MindCloud Stage3 Table",
-  "type": "custom",
-  "expression": "select 1 as id"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datamodelId": "string",
+    "datasetId": "string",
+    "id": "mc_stage3_table",
+    "name": "MindCloud Stage3 Table",
+    "type": "custom",
+    "expression": "select 1 as id"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sisense/latest/actions/create-table', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sisense/actions/create-table/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sisense/
   },
   body: JSON.stringify({
     connectionId,
-    "datamodelId": "string",
-    "datasetId": "string",
-    "id": "mc_stage3_table",
-    "name": "MindCloud Stage3 Table",
-    "type": "custom",
-    "expression": "select 1 as id"
+    arguments: {
+      "datamodelId": "string",
+      "datasetId": "string",
+      "id": "mc_stage3_table",
+      "name": "MindCloud Stage3 Table",
+      "type": "custom",
+      "expression": "select 1 as id"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

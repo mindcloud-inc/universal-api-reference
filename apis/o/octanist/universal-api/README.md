@@ -11,38 +11,43 @@ Access Octanist leads, conversion stats, ad spend reports, and API health checks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check API Key](actions/check-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/octanist/latest/actions/check-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/octanist/actions/check-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ad Spend](actions/get-ad-spend.md) | GET | Retrieves ad spend data from Octanist. |
-| [Get Stats](actions/get-stats.md) | GET | Retrieves dashboard statistics from Octanist. |
+| [Get Ad Spend](actions/get-ad-spend.md) | read | Retrieves ad spend data from Octanist. |
+| [Get Stats](actions/get-stats.md) | read | Retrieves dashboard statistics from Octanist. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lead](actions/create-lead.md) | POST | Creates a new lead in Octanist. |
-| [Get Lead by ID](actions/get-lead-by-id.md) | GET | Retrieves a lead by ID from Octanist. |
-| [List Leads](actions/list-leads.md) | GET | Retrieves leads from Octanist. |
-| [Update Lead](actions/update-lead.md) | PUT | Updates an existing lead in Octanist. |
+| [Create Lead](actions/create-lead.md) | create | Creates a new lead in Octanist. |
+| [Get Lead by ID](actions/get-lead-by-id.md) | read | Retrieves a lead by ID from Octanist. |
+| [List Leads](actions/list-leads.md) | read | Retrieves leads from Octanist. |
+| [Update Lead](actions/update-lead.md) | update | Updates an existing lead in Octanist. |
 
 ### Utility
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check API Key](actions/check-api-key.md) | GET | Checks whether an Octanist API key is valid. |
+| [Check API Key](actions/check-api-key.md) | read | Checks whether an Octanist API key is valid. |
 

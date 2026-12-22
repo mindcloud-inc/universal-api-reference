@@ -11,96 +11,103 @@ Ship&Co is a shipping and tracking API for creating labels, managing orders, ret
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Shipments](actions/list-shipments.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shipCo/latest/actions/list-shipments?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipCo/actions/list-shipments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (25)
 
 ### Carrier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Carrier](actions/delete-carrier.md) | DELETE |  |
-| [List Carriers](actions/list-carriers.md) | GET |  |
-| [Register Carrier](actions/register-carrier.md) | POST |  |
+| [Delete Carrier](actions/delete-carrier.md) | delete |  |
+| [List Carriers](actions/list-carriers.md) | read |  |
+| [Register Carrier](actions/register-carrier.md) | create |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Files](actions/list-files.md) | GET |  |
-| [Upload File](actions/upload-file.md) | POST |  |
+| [List Files](actions/list-files.md) | read |  |
+| [Upload File](actions/upload-file.md) | create |  |
 
 ### Negotiated Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Negotiated Rates](actions/delete-negotiated-rates.md) | DELETE |  |
-| [Upload Negotiated Rates](actions/upload-negotiated-rates.md) | PUT |  |
+| [Delete Negotiated Rates](actions/delete-negotiated-rates.md) | delete |  |
+| [Upload Negotiated Rates](actions/upload-negotiated-rates.md) | update |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST |  |
-| [Delete Order](actions/delete-order.md) | DELETE |  |
-| [List Orders](actions/list-orders.md) | GET |  |
+| [Create Order](actions/create-order.md) | create |  |
+| [Delete Order](actions/delete-order.md) | delete |  |
+| [List Orders](actions/list-orders.md) | read |  |
 
 ### Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Rates](actions/list-rates.md) | GET |  |
+| [List Rates](actions/list-rates.md) | read |  |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Shipment](actions/create-shipment.md) | POST |  |
-| [Delete Shipment](actions/delete-shipment.md) | DELETE |  |
-| [Get Shipment](actions/get-shipment.md) | GET |  |
-| [List Shipments](actions/list-shipments.md) | GET |  |
+| [Create Shipment](actions/create-shipment.md) | create |  |
+| [Delete Shipment](actions/delete-shipment.md) | delete |  |
+| [Get Shipment](actions/get-shipment.md) | read |  |
+| [List Shipments](actions/list-shipments.md) | read |  |
 
 ### Shipping Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Shipping Addresses](actions/list-shipping-addresses.md) | GET |  |
-| [Register Shipping Address](actions/register-shipping-address.md) | POST |  |
+| [List Shipping Addresses](actions/list-shipping-addresses.md) | read |  |
+| [Register Shipping Address](actions/register-shipping-address.md) | create |  |
 
 ### Sub User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Sub User](actions/delete-sub-user.md) | DELETE |  |
-| [Get Sub User](actions/get-sub-user.md) | GET |  |
-| [List Sub Users](actions/list-sub-users.md) | GET |  |
-| [Register Sub User](actions/register-sub-user.md) | POST |  |
+| [Delete Sub User](actions/delete-sub-user.md) | delete |  |
+| [Get Sub User](actions/get-sub-user.md) | read |  |
+| [List Sub Users](actions/list-sub-users.md) | read |  |
+| [Register Sub User](actions/register-sub-user.md) | create |  |
 
 ### Sub User Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Regenerate Sub User API Token](actions/regenerate-sub-user-api-token.md) | PUT |  |
+| [Regenerate Sub User API Token](actions/regenerate-sub-user-api-token.md) | update |  |
 
 ### Tracking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tracking](actions/get-tracking.md) | GET |  |
+| [Get Tracking](actions/get-tracking.md) | read |  |
 
 ### Warehouse
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Warehouses](actions/list-warehouses.md) | GET |  |
-| [Register Warehouse](actions/register-warehouse.md) | POST |  |
+| [List Warehouses](actions/list-warehouses.md) | read |  |
+| [Register Warehouse](actions/register-warehouse.md) | create |  |
 

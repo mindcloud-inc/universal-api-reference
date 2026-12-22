@@ -11,36 +11,41 @@ Transcribe audio and video with Temi, list transcription jobs, retrieve transcri
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Details](actions/get-account-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/temi/latest/actions/get-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/temi/actions/get-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Details](actions/get-account-details.md) | GET | Retrieves Temi account details. |
+| [Get Account Details](actions/get-account-details.md) | read | Retrieves Temi account details. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST | Creates a transcription job in Temi. |
-| [Delete Job](actions/delete-job.md) | DELETE | Deletes a transcription job from Temi. |
-| [List Jobs](actions/list-jobs.md) | GET | Retrieves transcription jobs from Temi. |
+| [Create Job](actions/create-job.md) | create | Creates a transcription job in Temi. |
+| [Delete Job](actions/delete-job.md) | delete | Deletes a transcription job from Temi. |
+| [List Jobs](actions/list-jobs.md) | read | Retrieves transcription jobs from Temi. |
 
 ### Transcript Share Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Share Transcript Editor URL](actions/share-transcript-editor-url.md) | POST | Creates a shareable transcript editor URL in Temi. |
+| [Share Transcript Editor URL](actions/share-transcript-editor-url.md) | create | Creates a shareable transcript editor URL in Temi. |
 

@@ -3,29 +3,40 @@
 Retrieves defect comments from Tricentis qTest.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/tricentisQTest/latest/actions/list-defect-comments
+POST https://connect.mindcloud.co/v2/universal/apps/tricentisQTest/actions/list-defect-comments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Tricentis qTest `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Tricentis qTest `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tricentisQTest/latest/actions/list-defect-comments?connectionId=$CONNECTION_ID&projectId=1&idOrKey=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tricentisQTest/actions/list-defect-comments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "idOrKey": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "1",
-  "idOrKey": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tricentisQTest/latest/actions/list-defect-comments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tricentisQTest/actions/list-defect-comments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": 1,
+      "idOrKey": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

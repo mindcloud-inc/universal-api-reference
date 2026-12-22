@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/merrenIO/latest/actions/generate-whats-app-deploy-link
+POST https://connect.mindcloud.co/v2/universal/apps/merrenIO/actions/generate-whats-app-deploy-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MerrenIO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MerrenIO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/merrenIO/latest/actions/generate-whats-app-deploy-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/merrenIO/actions/generate-whats-app-deploy-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "surveyId": "680000000000000000000000"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "surveyId": "680000000000000000000000"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/merrenIO/latest/actions/generate-whats-app-deploy-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/merrenIO/actions/generate-whats-app-deploy-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/merrenIO
   },
   body: JSON.stringify({
     connectionId,
-    "surveyId": "680000000000000000000000"
+    arguments: {
+      "surveyId": "680000000000000000000000"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,135 +11,142 @@ Extract web data, run workflows, monitor sites, and manage schemas.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Schemas](actions/list-schemas.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kadoa/latest/actions/list-schemas?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kadoa/actions/list-schemas/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (44)
 
 ### Changes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Change](actions/get-change.md) | GET |  |
-| [List Changes](actions/list-changes.md) | GET |  |
+| [Get Change](actions/get-change.md) | read |  |
+| [List Changes](actions/list-changes.md) | read |  |
 
 ### Crawl Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Crawl Page Content](actions/get-crawl-page-content.md) | GET |  |
-| [Get Crawl Pages](actions/get-crawl-pages.md) | GET |  |
-| [Get Crawl Status](actions/get-crawl-status.md) | GET |  |
-| [Start Crawl](actions/start-crawl.md) | POST |  |
+| [Get Crawl Page Content](actions/get-crawl-page-content.md) | read |  |
+| [Get Crawl Pages](actions/get-crawl-pages.md) | read |  |
+| [Get Crawl Status](actions/get-crawl-status.md) | read |  |
+| [Start Crawl](actions/start-crawl.md) | create |  |
 
 ### Event Types
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Type](actions/get-event-type.md) | GET |  |
-| [List Event Types](actions/list-event-types.md) | GET |  |
+| [Get Event Type](actions/get-event-type.md) | read |  |
+| [List Event Types](actions/list-event-types.md) | read |  |
 
 ### Extractions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Data](actions/extract-data.md) | GET |  |
+| [Extract Data](actions/extract-data.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Locations](actions/list-locations.md) | GET |  |
+| [List Locations](actions/list-locations.md) | read |  |
 
 ### Notification Channels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Notification Channel](actions/create-notification-channel.md) | POST |  |
-| [Delete Notification Channel](actions/delete-notification-channel.md) | DELETE |  |
-| [Get Notification Channel](actions/get-notification-channel.md) | GET |  |
-| [List Notification Channels](actions/list-notification-channels.md) | GET |  |
-| [Update Notification Channel](actions/update-notification-channel.md) | PUT |  |
+| [Create Notification Channel](actions/create-notification-channel.md) | create |  |
+| [Delete Notification Channel](actions/delete-notification-channel.md) | delete |  |
+| [Get Notification Channel](actions/get-notification-channel.md) | read |  |
+| [List Notification Channels](actions/list-notification-channels.md) | read |  |
+| [Update Notification Channel](actions/update-notification-channel.md) | update |  |
 
 ### Notification Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Notification Settings](actions/create-notification-settings.md) | POST |  |
-| [Delete Notification Settings](actions/delete-notification-settings.md) | DELETE |  |
-| [Get Notification Settings](actions/get-notification-settings.md) | GET |  |
-| [List Notification Settings](actions/list-notification-settings.md) | GET |  |
-| [Update Notification Settings](actions/update-notification-settings.md) | PUT |  |
+| [Create Notification Settings](actions/create-notification-settings.md) | create |  |
+| [Delete Notification Settings](actions/delete-notification-settings.md) | delete |  |
+| [Get Notification Settings](actions/get-notification-settings.md) | read |  |
+| [List Notification Settings](actions/list-notification-settings.md) | read |  |
+| [Update Notification Settings](actions/update-notification-settings.md) | update |  |
 
 ### Notifications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Notification](actions/test-notification.md) | POST |  |
+| [Test Notification](actions/test-notification.md) | create |  |
 
 ### Schemas
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Schema](actions/create-schema.md) | POST |  |
-| [Delete Schema](actions/delete-schema.md) | DELETE |  |
-| [Get Schema](actions/get-schema.md) | GET |  |
-| [List Schemas](actions/list-schemas.md) | GET |  |
-| [Update Schema](actions/update-schema.md) | PUT |  |
+| [Create Schema](actions/create-schema.md) | create |  |
+| [Delete Schema](actions/delete-schema.md) | delete |  |
+| [Get Schema](actions/get-schema.md) | read |  |
+| [List Schemas](actions/list-schemas.md) | read |  |
+| [Update Schema](actions/update-schema.md) | update |  |
 
 ### Validation Config
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Validation Config](actions/get-validation-config.md) | GET |  |
-| [Toggle Validation](actions/toggle-validation.md) | PUT |  |
+| [Get Validation Config](actions/get-validation-config.md) | read |  |
+| [Toggle Validation](actions/toggle-validation.md) | update |  |
 
 ### Validation Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Validation Results](actions/get-validation-results.md) | GET |  |
+| [Get Validation Results](actions/get-validation-results.md) | read |  |
 
 ### Validation Rules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Approve Rules](actions/bulk-approve-rules.md) | PUT |  |
-| [Bulk Delete Rules](actions/bulk-delete-rules.md) | DELETE |  |
-| [Generate Validation Rules](actions/generate-validation-rules.md) | POST |  |
-| [List Validation Rules](actions/list-validation-rules.md) | GET |  |
+| [Bulk Approve Rules](actions/bulk-approve-rules.md) | update |  |
+| [Bulk Delete Rules](actions/bulk-delete-rules.md) | delete |  |
+| [Generate Validation Rules](actions/generate-validation-rules.md) | create |  |
+| [List Validation Rules](actions/list-validation-rules.md) | read |  |
 
 ### Workflow Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow Data](actions/get-workflow-data.md) | GET |  |
+| [Get Workflow Data](actions/get-workflow-data.md) | read |  |
 
 ### Workflow Runs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow History](actions/get-workflow-history.md) | GET |  |
+| [Get Workflow History](actions/get-workflow-history.md) | read |  |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workflow](actions/create-workflow.md) | POST |  |
-| [Delete Workflow](actions/delete-workflow.md) | DELETE |  |
-| [Get Workflow](actions/get-workflow.md) | GET |  |
-| [List Workflows](actions/list-workflows.md) | GET |  |
-| [Pause Workflow](actions/pause-workflow.md) | PUT |  |
-| [Resume Workflow](actions/resume-workflow.md) | PUT |  |
-| [Run Workflow](actions/run-workflow.md) | PUT |  |
-| [Schedule Workflow](actions/schedule-workflow.md) | PUT |  |
-| [Update Workflow Metadata](actions/update-workflow-metadata.md) | PUT |  |
+| [Create Workflow](actions/create-workflow.md) | create |  |
+| [Delete Workflow](actions/delete-workflow.md) | delete |  |
+| [Get Workflow](actions/get-workflow.md) | read |  |
+| [List Workflows](actions/list-workflows.md) | read |  |
+| [Pause Workflow](actions/pause-workflow.md) | update |  |
+| [Resume Workflow](actions/resume-workflow.md) | update |  |
+| [Run Workflow](actions/run-workflow.md) | update |  |
+| [Schedule Workflow](actions/schedule-workflow.md) | update |  |
+| [Update Workflow Metadata](actions/update-workflow-metadata.md) | update |  |
 

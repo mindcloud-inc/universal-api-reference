@@ -11,140 +11,147 @@ Explore Bitcoin blockchain, mempool, fee, mining, address, transaction, and bloc
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Address Summary](actions/get-address-summary.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mempool/latest/actions/get-address-summary?connectionId=$CONNECTION_ID&address=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mempool/actions/get-address-summary/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "string"
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Address Mempool Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Address Mempool Transactions](actions/list-address-mempool-transactions.md) | GET | Retrieves unconfirmed transaction history for an address from Mempool. |
+| [List Address Mempool Transactions](actions/list-address-mempool-transactions.md) | read | Retrieves unconfirmed transaction history for an address from Mempool. |
 
 ### Address Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Address Transactions](actions/list-address-transactions.md) | GET | Retrieves transaction history for an address from Mempool. |
+| [List Address Transactions](actions/list-address-transactions.md) | read | Retrieves transaction history for an address from Mempool. |
 
 ### Bitcoin Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Address Summary](actions/get-address-summary.md) | GET | Retrieves summary details for an address from Mempool. |
+| [Get Address Summary](actions/get-address-summary.md) | read | Retrieves summary details for an address from Mempool. |
 
 ### Bitcoin Prices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bitcoin Prices](actions/get-bitcoin-prices.md) | GET | Retrieves Bitcoin price data from Mempool. |
+| [Get Bitcoin Prices](actions/get-bitcoin-prices.md) | read | Retrieves Bitcoin price data from Mempool. |
 
 ### Block
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Block](actions/get-block.md) | GET | Retrieves details about a block from Mempool. |
-| [List Recent Blocks](actions/list-recent-blocks.md) | GET | Retrieves recent blocks with fee and mining details from Mempool. |
+| [Get Block](actions/get-block.md) | read | Retrieves details about a block from Mempool. |
+| [List Recent Blocks](actions/list-recent-blocks.md) | read | Retrieves recent blocks with fee and mining details from Mempool. |
 
 ### Block Hash
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tip Hash](actions/get-tip-hash.md) | GET | Retrieves the current block hash from Mempool. |
+| [Get Tip Hash](actions/get-tip-hash.md) | read | Retrieves the current block hash from Mempool. |
 
 ### Block Header
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Block Header](actions/get-block-header.md) | GET | Retrieves a block header from Mempool. |
+| [Get Block Header](actions/get-block-header.md) | read | Retrieves a block header from Mempool. |
 
 ### Block Height
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tip Height](actions/get-tip-height.md) | GET | Retrieves the current block height from Mempool. |
+| [Get Tip Height](actions/get-tip-height.md) | read | Retrieves the current block height from Mempool. |
 
 ### Block Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Block Status](actions/get-block-status.md) | GET | Retrieves the confirmation status of a block from Mempool. |
+| [Get Block Status](actions/get-block-status.md) | read | Retrieves the confirmation status of a block from Mempool. |
 
 ### Block Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Block Transactions](actions/list-block-transactions.md) | GET | Retrieves transactions from a block in Mempool. |
+| [List Block Transactions](actions/list-block-transactions.md) | read | Retrieves transactions from a block in Mempool. |
 
 ### Difficulty Adjustment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Difficulty Adjustment](actions/get-difficulty-adjustment.md) | GET | Retrieves difficulty adjustment details from Mempool. |
+| [Get Difficulty Adjustment](actions/get-difficulty-adjustment.md) | read | Retrieves difficulty adjustment details from Mempool. |
 
 ### Mempool Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Mempool Summary](actions/get-mempool-summary.md) | GET | Retrieves current mempool backlog statistics from Mempool. |
+| [Get Mempool Summary](actions/get-mempool-summary.md) | read | Retrieves current mempool backlog statistics from Mempool. |
 
 ### Mempool Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Recent Mempool Transactions](actions/list-recent-mempool-transactions.md) | GET | Retrieves recent mempool transactions from Mempool. |
+| [List Recent Mempool Transactions](actions/list-recent-mempool-transactions.md) | read | Retrieves recent mempool transactions from Mempool. |
 
 ### Mining Hashrate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Mining Hashrate](actions/get-mining-hashrate.md) | GET | Retrieves network hashrate and difficulty from Mempool. |
+| [Get Mining Hashrate](actions/get-mining-hashrate.md) | read | Retrieves network hashrate and difficulty from Mempool. |
 
 ### Mining Pool
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Mining Pool](actions/get-mining-pool.md) | GET | Retrieves mining pool details from Mempool. |
-| [List Mining Pools](actions/list-mining-pools.md) | GET | Retrieves mining pools from Mempool for a time period. |
+| [Get Mining Pool](actions/get-mining-pool.md) | read | Retrieves mining pool details from Mempool. |
+| [List Mining Pools](actions/list-mining-pools.md) | read | Retrieves mining pools from Mempool for a time period. |
 
 ### Recommended Fees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Recommended Fees](actions/get-recommended-fees.md) | GET | Retrieves recommended transaction fees from Mempool. |
+| [Get Recommended Fees](actions/get-recommended-fees.md) | read | Retrieves recommended transaction fees from Mempool. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves full transaction details from Mempool. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves full transaction details from Mempool. |
 
 ### Transaction Hex
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction Hex](actions/get-transaction-hex.md) | GET | Retrieves a transaction serialized as hex from Mempool. |
+| [Get Transaction Hex](actions/get-transaction-hex.md) | read | Retrieves a transaction serialized as hex from Mempool. |
 
 ### Transaction Id
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Block Transaction ID at Index](actions/get-block-transaction-id-at-index.md) | GET | Retrieves a block transaction ID from Mempool by index. |
-| [List Block Transaction IDs](actions/list-block-transaction-ids.md) | GET | Retrieves all transaction IDs for a block from Mempool. |
-| [List Mempool Transaction IDs](actions/list-mempool-transaction-ids.md) | GET | Retrieves all mempool transaction IDs from Mempool. |
+| [Get Block Transaction ID at Index](actions/get-block-transaction-id-at-index.md) | read | Retrieves a block transaction ID from Mempool by index. |
+| [List Block Transaction IDs](actions/list-block-transaction-ids.md) | read | Retrieves all transaction IDs for a block from Mempool. |
+| [List Mempool Transaction IDs](actions/list-mempool-transaction-ids.md) | read | Retrieves all mempool transaction IDs from Mempool. |
 
 ### Transaction Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction Status](actions/get-transaction-status.md) | GET | Retrieves transaction confirmation status from Mempool. |
+| [Get Transaction Status](actions/get-transaction-status.md) | read | Retrieves transaction confirmation status from Mempool. |
 

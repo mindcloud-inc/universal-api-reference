@@ -3,27 +3,29 @@
 Creates a conversion job in Ainoflow Convert from an external URL.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ainoflowConvert/latest/actions/submit-external-url
+POST https://connect.mindcloud.co/v2/universal/apps/ainoflowConvert/actions/submit-external-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ainoflow Convert `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ainoflow Convert `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ainoflowConvert/latest/actions/submit-external-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ainoflowConvert/actions/submit-external-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceUrl": "https://example.com/document.pdf",
-  "languages": "en,de",
-  "outputs": "text,pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceUrl": "https://example.com/document.pdf",
+    "languages": "en,de",
+    "outputs": "text,pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ainoflowConvert/latest/actions/submit-external-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ainoflowConvert/actions/submit-external-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ainoflow
   },
   body: JSON.stringify({
     connectionId,
-    "sourceUrl": "https://example.com/document.pdf",
-    "languages": "en,de",
-    "outputs": "text,pdf"
+    arguments: {
+      "sourceUrl": "https://example.com/document.pdf",
+      "languages": "en,de",
+      "outputs": "text,pdf"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

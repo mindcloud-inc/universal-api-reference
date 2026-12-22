@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Ainoflow Convert connection describ
 Retrieves conversion job status and download URLs from Ainoflow Convert.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ainoflowConvert/latest/actions/get-job-status?connectionId=$CONNECTION_ID&jobId=00000000-0000-0000-0000-000000000000" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ainoflowConvert/actions/get-job-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "00000000-0000-0000-0000-000000000000"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "00000000-0000-0000-0000-000000000000"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ainoflowConvert/latest/actions/get-job-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ainoflowConvert/actions/get-job-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "00000000-0000-0000-0000-000000000000"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,19 +75,21 @@ See the full [Get Job Status action reference](actions/get-job-status.md), or [t
 Creates a conversion job in Ainoflow Convert from base64 content.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ainoflowConvert/latest/actions/submit-base64-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ainoflowConvert/actions/submit-base64-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentBase64": "JVBERi0xLjQK...",
-  "languages": "en,de",
-  "outputs": "text,pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentBase64": "JVBERi0xLjQK...",
+    "languages": "en,de",
+    "outputs": "text,pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ainoflowConvert/latest/actions/submit-base64-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ainoflowConvert/actions/submit-base64-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -85,9 +97,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ainoflow
   },
   body: JSON.stringify({
     connectionId,
-    "documentBase64": "JVBERi0xLjQK...",
-    "languages": "en,de",
-    "outputs": "text,pdf"
+    arguments: {
+      "documentBase64": "JVBERi0xLjQK...",
+      "languages": "en,de",
+      "outputs": "text,pdf"
+    }
   })
 });
 

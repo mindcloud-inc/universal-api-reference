@@ -7,20 +7,30 @@ These examples use the MindCloud API key and WhoisJson connection described in [
 Retrieves WHOIS data for a domain from WhoisJson.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whoisJson/latest/actions/get-whois-data?connectionId=$CONNECTION_ID&domain=example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whoisJson/actions/get-whois-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "domain": "example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/whoisJson/latest/actions/get-whois-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whoisJson/actions/get-whois-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "domain": "example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();

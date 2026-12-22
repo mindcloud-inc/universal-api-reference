@@ -11,34 +11,41 @@ Manage Payhip coupons and license keys
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Coupons](actions/list-coupons.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/payhip/latest/actions/list-coupons?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payhip/actions/list-coupons/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (8)
 
 ### Coupon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Coupon](actions/create-coupon.md) | POST | Creates a new coupon in Payhip. |
-| [Get Coupon](actions/get-coupon.md) | GET | Retrieves a coupon from Payhip by ID. |
-| [List Coupons](actions/list-coupons.md) | GET | Retrieves a paginated list of coupons from Payhip. |
+| [Create Coupon](actions/create-coupon.md) | create | Creates a new coupon in Payhip. |
+| [Get Coupon](actions/get-coupon.md) | read | Retrieves a coupon from Payhip by ID. |
+| [List Coupons](actions/list-coupons.md) | read | Retrieves a paginated list of coupons from Payhip. |
 
 ### License Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Decrease License Usage](actions/decrease-license-usage.md) | PUT | Decreases a Payhip license key usage count. |
-| [Disable License Key](actions/disable-license-key.md) | PUT | Disables an existing license key in Payhip. |
-| [Enable License Key](actions/enable-license-key.md) | PUT | Enables an existing license key in Payhip. |
-| [Increase License Usage](actions/increase-license-usage.md) | PUT | Increases a Payhip license key usage count. |
-| [Verify License Key](actions/verify-license-key.md) | GET | Verifies a Payhip license key and returns its details. |
+| [Decrease License Usage](actions/decrease-license-usage.md) | update | Decreases a Payhip license key usage count. |
+| [Disable License Key](actions/disable-license-key.md) | update | Disables an existing license key in Payhip. |
+| [Enable License Key](actions/enable-license-key.md) | update | Enables an existing license key in Payhip. |
+| [Increase License Usage](actions/increase-license-usage.md) | update | Increases a Payhip license key usage count. |
+| [Verify License Key](actions/verify-license-key.md) | read | Verifies a Payhip license key and returns its details. |
 

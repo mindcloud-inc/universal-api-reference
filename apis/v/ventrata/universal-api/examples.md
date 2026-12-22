@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Ventrata connection described in [a
 Retrieves capabilities from Ventrata.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ventrata/latest/actions/list-capabilities?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ventrata/actions/list-capabilities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ventrata/latest/actions/list-capabilities?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ventrata/actions/list-capabilities/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,25 +59,29 @@ See the full [List Capabilities action reference](actions/list-capabilities.md),
 Confirms an existing booking in Ventrata.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ventrata/latest/actions/confirm-booking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ventrata/actions/confirm-booking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ventrata/latest/actions/confirm-booking', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ventrata/actions/confirm-booking/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "uuid": "string"
+    arguments: {
+      "uuid": "string"
+    }
   })
 });
 

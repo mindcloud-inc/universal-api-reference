@@ -3,41 +3,45 @@
 Updates an existing account address in Click2Mail.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/click2Mail/latest/actions/update-account-address
+POST https://connect.mindcloud.co/v2/universal/apps/click2Mail/actions/update-account-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Click2Mail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Click2Mail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/click2Mail/latest/actions/update-account-address" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/click2Mail/actions/update-account-address/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "addressId": "string",
-  "description": "string",
-  "type": "string",
-  "address1": "string",
-  "city": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "addressId": "string",
+    "description": "string",
+    "type": "string",
+    "address1": "string",
+    "city": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/click2Mail/latest/actions/update-account-address', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/click2Mail/actions/update-account-address/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "addressId": "string",
-    "description": "string",
-    "type": "string",
-    "address1": "string",
-    "city": "string"
+    arguments: {
+      "addressId": "string",
+      "description": "string",
+      "type": "string",
+      "address1": "string",
+      "city": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

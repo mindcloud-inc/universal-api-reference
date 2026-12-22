@@ -3,42 +3,66 @@
 Delete a purchase order from Prime. Undocumented in the vendor guide — confirm semantics with Rillion before production use.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/delete-purchase-order
+POST https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/delete-purchase-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rillion Prime Web Service `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rillion Prime Web Service `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/delete-purchase-order?connectionId=$CONNECTION_ID&purchaseOrder=%5Bobject%20Object%5D&purchaseOrder.company=string&purchaseOrder.purchaseOrderNo=string&purchaseOrder.purchaseOrderMatchType=1&purchaseOrder.supplier=string&purchaseOrder.currency=string&purchaseOrder.purchaseOrderLine%5B%5D.company=string&purchaseOrder.purchaseOrderLine%5B%5D.purchaseOrderNo=string&purchaseOrder.purchaseOrderLine%5B%5D.lineNo=string&purchaseOrder.purchaseOrderLine%5B%5D.item=string&purchaseOrder.purchaseOrderLine%5B%5D.number=1&purchaseOrder.purchaseOrderLine%5B%5D.price=1&purchaseOrder.purchaseOrderLine%5B%5D.amount=1&purchaseOrder.purchaseOrderLine%5B%5D.discount=1&transferFromQueue=true" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/delete-purchase-order/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "purchaseOrder": {},
+    "purchaseOrder.company": "string",
+    "purchaseOrder.purchaseOrderNo": "string",
+    "purchaseOrder.purchaseOrderMatchType": 1,
+    "purchaseOrder.supplier": "string",
+    "purchaseOrder.currency": "string",
+    "purchaseOrder.purchaseOrderLine[].company": "string",
+    "purchaseOrder.purchaseOrderLine[].purchaseOrderNo": "string",
+    "purchaseOrder.purchaseOrderLine[].lineNo": "string",
+    "purchaseOrder.purchaseOrderLine[].item": "string",
+    "purchaseOrder.purchaseOrderLine[].number": 1,
+    "purchaseOrder.purchaseOrderLine[].price": 1,
+    "purchaseOrder.purchaseOrderLine[].amount": 1,
+    "purchaseOrder.purchaseOrderLine[].discount": 1,
+    "transferFromQueue": true
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "purchaseOrder": "[object Object]",
-  "purchaseOrder.company": "string",
-  "purchaseOrder.purchaseOrderNo": "string",
-  "purchaseOrder.purchaseOrderMatchType": "1",
-  "purchaseOrder.supplier": "string",
-  "purchaseOrder.currency": "string",
-  "purchaseOrder.purchaseOrderLine[].company": "string",
-  "purchaseOrder.purchaseOrderLine[].purchaseOrderNo": "string",
-  "purchaseOrder.purchaseOrderLine[].lineNo": "string",
-  "purchaseOrder.purchaseOrderLine[].item": "string",
-  "purchaseOrder.purchaseOrderLine[].number": "1",
-  "purchaseOrder.purchaseOrderLine[].price": "1",
-  "purchaseOrder.purchaseOrderLine[].amount": "1",
-  "purchaseOrder.purchaseOrderLine[].discount": "1",
-  "transferFromQueue": "true"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/delete-purchase-order?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/delete-purchase-order/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "purchaseOrder": {},
+      "purchaseOrder.company": "string",
+      "purchaseOrder.purchaseOrderNo": "string",
+      "purchaseOrder.purchaseOrderMatchType": 1,
+      "purchaseOrder.supplier": "string",
+      "purchaseOrder.currency": "string",
+      "purchaseOrder.purchaseOrderLine[].company": "string",
+      "purchaseOrder.purchaseOrderLine[].purchaseOrderNo": "string",
+      "purchaseOrder.purchaseOrderLine[].lineNo": "string",
+      "purchaseOrder.purchaseOrderLine[].item": "string",
+      "purchaseOrder.purchaseOrderLine[].number": 1,
+      "purchaseOrder.purchaseOrderLine[].price": 1,
+      "purchaseOrder.purchaseOrderLine[].amount": 1,
+      "purchaseOrder.purchaseOrderLine[].discount": 1,
+      "transferFromQueue": true
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,7 +70,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

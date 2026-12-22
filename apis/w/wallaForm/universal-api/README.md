@@ -11,59 +11,64 @@ Access Walla workspaces, forms, columns, and response data through Walla's offic
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Workspaces](actions/list-workspaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wallaForm/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wallaForm/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Columns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Column Metadata](actions/get-column-metadata.md) | GET |  |
-| [Get Project Columns](actions/get-project-columns.md) | GET |  |
+| [Get Column Metadata](actions/get-column-metadata.md) | read |  |
+| [Get Project Columns](actions/get-project-columns.md) | read |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Customer Key Exists](actions/check-customer-key-exists.md) | GET |  |
-| [List Customer Keys](actions/list-customer-keys.md) | GET |  |
+| [Check Customer Key Exists](actions/check-customer-key-exists.md) | read |  |
+| [List Customer Keys](actions/list-customer-keys.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Project Responses](actions/download-project-responses.md) | GET |  |
+| [Download Project Responses](actions/download-project-responses.md) | read |  |
 
 ### Form Submissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Response by Customer Key](actions/get-response-by-customer-key.md) | GET |  |
-| [Get Response by Response Key](actions/get-response-by-response-key.md) | GET |  |
-| [Query Responses by Date Range](actions/query-responses-by-date-range.md) | GET |  |
+| [Get Response by Customer Key](actions/get-response-by-customer-key.md) | read |  |
+| [Get Response by Response Key](actions/get-response-by-response-key.md) | read |  |
+| [Query Responses by Date Range](actions/query-responses-by-date-range.md) | read |  |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workspace](actions/get-workspace.md) | GET |  |
-| [Get Workspace Key by Project Key](actions/get-workspace-key-by-project-key.md) | GET |  |
-| [List Workspaces](actions/list-workspaces.md) | GET |  |
+| [Get Workspace](actions/get-workspace.md) | read |  |
+| [Get Workspace Key by Project Key](actions/get-workspace-key-by-project-key.md) | read |  |
+| [List Workspaces](actions/list-workspaces.md) | read |  |
 

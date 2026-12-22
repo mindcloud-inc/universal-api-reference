@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/instasent/latest/actions/create-datasource
+POST https://connect.mindcloud.co/v2/universal/apps/instasent/actions/create-datasource/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Instasent `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Instasent `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/instasent/latest/actions/create-datasource" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instasent/actions/create-datasource/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "project": "string",
-  "name": "Ava Chen",
-  "audienceTags[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project": "string",
+    "name": "Ava Chen",
+    "audienceTags[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/instasent/latest/actions/create-datasource', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instasent/actions/create-datasource/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/instasen
   },
   body: JSON.stringify({
     connectionId,
-    "project": "string",
-    "name": "Ava Chen",
-    "audienceTags[]": ["string"]
+    arguments: {
+      "project": "string",
+      "name": "Ava Chen",
+      "audienceTags[]": ["string"]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

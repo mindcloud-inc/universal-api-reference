@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PingBell connection described in [a
 Retrieves PingBells from your PingBell account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pingBell/latest/actions/list-pingbells?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pingBell/actions/list-pingbells/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pingBell/latest/actions/list-pingbells?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pingBell/actions/list-pingbells/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [List PingBells action reference](actions/list-pingbells.md), or [t
 Creates a notification for a specific PingBell.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pingBell/latest/actions/send-notification" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pingBell/actions/send-notification/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "pingbellId": "FyUlzEhej6gW0XAUmgL6"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pingbellId": "FyUlzEhej6gW0XAUmgL6"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pingBell/latest/actions/send-notification', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pingBell/actions/send-notification/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pingBell
   },
   body: JSON.stringify({
     connectionId,
-    "pingbellId": "FyUlzEhej6gW0XAUmgL6"
+    arguments: {
+      "pingbellId": "FyUlzEhej6gW0XAUmgL6"
+    }
   })
 });
 

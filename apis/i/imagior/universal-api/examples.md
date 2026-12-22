@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Imagior connection described in [au
 Retrieves account details from Imagior.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/imagior/latest/actions/retrieve-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imagior/actions/retrieve-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/imagior/latest/actions/retrieve-account-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/imagior/actions/retrieve-account-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +57,19 @@ See the full [Retrieve Account Details action reference](actions/retrieve-accoun
 Creates an image in Imagior from a template.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/imagior/latest/actions/generate-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imagior/actions/generate-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/imagior/latest/actions/generate-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/imagior/actions/generate-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +77,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/imagior/
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "string"
+    arguments: {
+      "templateId": "string"
+    }
   })
 });
 

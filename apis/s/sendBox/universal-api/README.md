@@ -11,60 +11,65 @@ SendBox shipping and payments API for shipment quotes, shipment creation, tracki
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Saved Addresses](actions/list-saved-addresses.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/list-saved-addresses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/list-saved-addresses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Saved Addresses](actions/list-saved-addresses.md) | GET |  |
+| [List Saved Addresses](actions/list-saved-addresses.md) | read |  |
 
 ### Landed Cost Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Landed Cost](actions/calculate-landed-cost.md) | GET |  |
+| [Calculate Landed Cost](actions/calculate-landed-cost.md) | read |  |
 
 ### Payment Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payment Profile](actions/get-payment-profile.md) | GET |  |
+| [Get Payment Profile](actions/get-payment-profile.md) | read |  |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Shipment](actions/create-shipment.md) | POST |  |
-| [Get Shipment](actions/get-shipment.md) | GET |  |
-| [List Shipments](actions/list-shipments.md) | GET |  |
+| [Create Shipment](actions/create-shipment.md) | create |  |
+| [Get Shipment](actions/get-shipment.md) | read |  |
+| [List Shipments](actions/list-shipments.md) | read |  |
 
 ### Shipment Tracking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Shipment](actions/track-shipment.md) | GET |  |
+| [Track Shipment](actions/track-shipment.md) | read |  |
 
 ### Shipping Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Shipping Quotes](actions/request-shipping-quotes.md) | GET |  |
+| [Request Shipping Quotes](actions/request-shipping-quotes.md) | read |  |
 
 ### Virtual Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Virtual Accounts](actions/list-virtual-accounts.md) | GET |  |
+| [List Virtual Accounts](actions/list-virtual-accounts.md) | read |  |
 

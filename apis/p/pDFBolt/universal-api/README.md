@@ -11,38 +11,43 @@ Generate PDFs from URLs, HTML, and templates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Usage](actions/get-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFBolt/latest/actions/get-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFBolt/actions/get-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create PDF from HTML](actions/create-pdf-from-html.md) | POST | Creates a PDF from HTML in PDFBolt. |
-| [Create PDF from Template](actions/create-pdf-from-template.md) | POST | Creates a PDF from a template in PDFBolt. |
-| [Create PDF from URL](actions/create-pdf-from-url.md) | POST | Creates a PDF from a URL in PDFBolt. |
+| [Create PDF from HTML](actions/create-pdf-from-html.md) | create | Creates a PDF from HTML in PDFBolt. |
+| [Create PDF from Template](actions/create-pdf-from-template.md) | create | Creates a PDF from a template in PDFBolt. |
+| [Create PDF from URL](actions/create-pdf-from-url.md) | create | Creates a PDF from a URL in PDFBolt. |
 
 ### Pdf Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create PDF Link from HTML](actions/create-pdf-link-from-html.md) | POST | Creates a PDF download link from HTML in PDFBolt. |
-| [Create PDF Link from Template](actions/create-pdf-link-from-template.md) | POST | Creates a PDF download link from a template in PDFBolt. |
-| [Create PDF Link from URL](actions/create-pdf-link-from-url.md) | POST | Creates a PDF download link from a URL in PDFBolt. |
+| [Create PDF Link from HTML](actions/create-pdf-link-from-html.md) | create | Creates a PDF download link from HTML in PDFBolt. |
+| [Create PDF Link from Template](actions/create-pdf-link-from-template.md) | create | Creates a PDF download link from a template in PDFBolt. |
+| [Create PDF Link from URL](actions/create-pdf-link-from-url.md) | create | Creates a PDF download link from a URL in PDFBolt. |
 
 ### Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage](actions/get-usage.md) | GET | Retrieves usage details from PDFBolt. |
+| [Get Usage](actions/get-usage.md) | read | Retrieves usage details from PDFBolt. |
 

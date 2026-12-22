@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Reply connection described in [auth
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reply/latest/actions/get-list-of-campaigns?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reply/actions/get-list-of-campaigns/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/reply/latest/actions/get-list-of-campaigns?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reply/actions/get-list-of-campaigns/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,37 +71,15 @@ See the full [Get List of Campaigns action reference](actions/get-list-of-campai
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/reply/latest/actions/create-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reply/actions/create-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailAccounts[]": [
-    "ava@example.com"
-  ],
-  "name": "Ava Chen",
-  "settings.dailyThrottling": 1,
-  "settings.daysToFinishProspect": 1,
-  "settings.disableOpensTracking": true,
-  "settings.emailsCountPerDay": 1,
-  "settings.emailSendingDelaySeconds": 1,
-  "settings.enableLinksTracking": true,
-  "settings.repliesHandlingType": "string",
-  "steps[].inMinutesCount": 1,
-  "steps[].number": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/reply/latest/actions/create-campaign', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
-    "emailAccounts[]": ["ava@example.com"],
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailAccounts[]": [
+      "ava@example.com"
+    ],
     "name": "Ava Chen",
     "settings.dailyThrottling": 1,
     "settings.daysToFinishProspect": 1,
@@ -105,6 +90,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/reply/la
     "settings.repliesHandlingType": "string",
     "steps[].inMinutesCount": 1,
     "steps[].number": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reply/actions/create-campaign/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "emailAccounts[]": ["ava@example.com"],
+      "name": "Ava Chen",
+      "settings.dailyThrottling": 1,
+      "settings.daysToFinishProspect": 1,
+      "settings.disableOpensTracking": true,
+      "settings.emailsCountPerDay": 1,
+      "settings.emailSendingDelaySeconds": 1,
+      "settings.enableLinksTracking": true,
+      "settings.repliesHandlingType": "string",
+      "steps[].inMinutesCount": 1,
+      "steps[].number": 1
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Vadootv connection described in [au
 Retrieves your current credit balance from Vadootv.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vadootv/latest/actions/get-my-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vadootv/actions/get-my-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vadootv/latest/actions/get-my-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vadootv/actions/get-my-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,17 +53,19 @@ See the full [Get my balance action reference](actions/get-my-balance.md), or [t
 Creates a captioned video in Vadootv.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vadootv/latest/actions/add-captions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vadootv/actions/add-captions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com/video.mp4"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/video.mp4"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vadootv/latest/actions/add-captions', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vadootv/actions/add-captions/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -64,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vadootv/
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com/video.mp4"
+    arguments: {
+      "url": "https://example.com/video.mp4"
+    }
   })
 });
 

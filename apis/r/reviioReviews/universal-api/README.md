@@ -11,76 +11,83 @@ Revi.io API wrapper for syncing ecommerce orders and products, linking order lin
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Hello World](actions/hello-world.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reviioReviews/latest/actions/hello-world?connectionId=$CONNECTION_ID&test=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reviioReviews/actions/hello-world/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "test": "string"
+  }
+}'
 ```
 
 ## Actions (10)
 
 ### Connection Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Hello World](actions/hello-world.md) | GET | Tests the Revi.io Reviews API connection. |
+| [Hello World](actions/hello-world.md) | read | Tests the Revi.io Reviews API connection. |
 
 ### Order Deletion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Orders](actions/delete-orders.md) | DELETE | Deletes orders from Revi.io Reviews. |
+| [Delete Orders](actions/delete-orders.md) | delete | Deletes orders from Revi.io Reviews. |
 
 ### Order Product Full Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Link Full Products to Orders](actions/link-full-products-to-orders.md) | PUT | Links full products to orders in Revi.io Reviews. |
+| [Link Full Products to Orders](actions/link-full-products-to-orders.md) | update | Links full products to orders in Revi.io Reviews. |
 
 ### Order Product Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Link Products to Orders](actions/link-products-to-orders.md) | PUT | Links products to orders in Revi.io Reviews. |
+| [Link Products to Orders](actions/link-products-to-orders.md) | update | Links products to orders in Revi.io Reviews. |
 
 ### Order Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Order Statuses](actions/update-order-statuses.md) | PUT | Updates order statuses in Revi.io Reviews. |
+| [Update Order Statuses](actions/update-order-statuses.md) | update | Updates order statuses in Revi.io Reviews. |
 
 ### Order Sync
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Orders](actions/create-orders.md) | POST | Creates orders in Revi.io Reviews. |
+| [Create Orders](actions/create-orders.md) | create | Creates orders in Revi.io Reviews. |
 
 ### Product Review Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Review Info](actions/get-product-review-info.md) | GET | Retrieves product review info from Revi.io Reviews. |
+| [Get Product Review Info](actions/get-product-review-info.md) | read | Retrieves product review info from Revi.io Reviews. |
 
 ### Product Sync
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Products](actions/create-products.md) | POST | Creates products in Revi.io Reviews. |
+| [Create Products](actions/create-products.md) | create | Creates products in Revi.io Reviews. |
 
 ### Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Reviews](actions/get-reviews.md) | GET | Retrieves reviews from Revi.io Reviews. |
+| [Get Reviews](actions/get-reviews.md) | read | Retrieves reviews from Revi.io Reviews. |
 
 ### Shop Rating
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Shop Rating Info](actions/get-shop-rating-info.md) | GET | Retrieves shop rating info from Revi.io Reviews. |
+| [Get Shop Rating Info](actions/get-shop-rating-info.md) | read | Retrieves shop rating info from Revi.io Reviews. |
 

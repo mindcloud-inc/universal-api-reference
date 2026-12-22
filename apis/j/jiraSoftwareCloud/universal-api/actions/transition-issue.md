@@ -3,37 +3,41 @@
 Transitions an issue in Jira Software Cloud.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/transition-issue
+POST https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/transition-issue/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jira Software Cloud `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jira Software Cloud `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/transition-issue" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/transition-issue/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cloudId": "string",
-  "issueIdOrKey": "string",
-  "transition": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cloudId": "string",
+    "issueIdOrKey": "string",
+    "transition": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/transition-issue', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/transition-issue/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "cloudId": "string",
-    "issueIdOrKey": "string",
-    "transition": {}
+    arguments: {
+      "cloudId": "string",
+      "issueIdOrKey": "string",
+      "transition": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

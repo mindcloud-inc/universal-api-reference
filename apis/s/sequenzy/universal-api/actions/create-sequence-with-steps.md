@@ -3,26 +3,28 @@
 Creates a sequence with explicit steps in Sequenzy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sequenzy/latest/actions/create-sequence-with-steps
+POST https://connect.mindcloud.co/v2/universal/apps/sequenzy/actions/create-sequence-with-steps/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sequenzy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sequenzy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sequenzy/latest/actions/create-sequence-with-steps" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sequenzy/actions/create-sequence-with-steps/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventName": "Ava Chen",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventName": "Ava Chen",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sequenzy/latest/actions/create-sequence-with-steps', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sequenzy/actions/create-sequence-with-steps/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sequenzy
   },
   body: JSON.stringify({
     connectionId,
-    "eventName": "Ava Chen",
-    "name": "Ava Chen"
+    arguments: {
+      "eventName": "Ava Chen",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

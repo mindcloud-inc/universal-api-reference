@@ -11,74 +11,79 @@ Common Ninja is a website-widget platform with APIs for managing widgets, projec
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Details](actions/get-user-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/commonNinja/latest/actions/get-user-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/commonNinja/actions/get-user-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a project contact from Common Ninja. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves project contacts from Common Ninja. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a project contact from Common Ninja. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves project contacts from Common Ninja. |
 
 ### Form Submissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Submission](actions/get-submission.md) | GET | Retrieves a project submission from Common Ninja. |
-| [List Submissions](actions/list-submissions.md) | GET | Retrieves project submissions from Common Ninja. |
+| [Get Submission](actions/get-submission.md) | read | Retrieves a project submission from Common Ninja. |
+| [List Submissions](actions/list-submissions.md) | read | Retrieves project submissions from Common Ninja. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Common Ninja. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves user projects from Common Ninja. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Common Ninja. |
+| [List Projects](actions/list-projects.md) | read | Retrieves user projects from Common Ninja. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Details](actions/get-user-details.md) | GET | Retrieves user details from Common Ninja. |
+| [Get User Details](actions/get-user-details.md) | read | Retrieves user details from Common Ninja. |
 
 ### Widget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Widget](actions/create-widget.md) | POST | Creates a widget in Common Ninja. |
-| [Delete Widget](actions/delete-widget.md) | DELETE | Deletes a widget from Common Ninja. |
-| [Get Widget](actions/get-widget.md) | GET | Retrieves a widget from Common Ninja. |
-| [Get Widget Editor URL](actions/get-widget-editor-url.md) | GET | Retrieves a widget editor URL from Common Ninja. |
-| [Get Widget Embed Code](actions/get-widget-embed-code.md) | GET | Retrieves a widget embed code from Common Ninja. |
-| [List Widgets](actions/list-widgets.md) | GET | Retrieves user widgets from Common Ninja. |
-| [Update Widget](actions/update-widget.md) | PUT | Updates a widget in Common Ninja. |
+| [Create Widget](actions/create-widget.md) | create | Creates a widget in Common Ninja. |
+| [Delete Widget](actions/delete-widget.md) | delete | Deletes a widget from Common Ninja. |
+| [Get Widget](actions/get-widget.md) | read | Retrieves a widget from Common Ninja. |
+| [Get Widget Editor URL](actions/get-widget-editor-url.md) | read | Retrieves a widget editor URL from Common Ninja. |
+| [Get Widget Embed Code](actions/get-widget-embed-code.md) | read | Retrieves a widget embed code from Common Ninja. |
+| [List Widgets](actions/list-widgets.md) | read | Retrieves user widgets from Common Ninja. |
+| [Update Widget](actions/update-widget.md) | update | Updates a widget in Common Ninja. |
 
 ### Widget Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Widget Analytics](actions/get-widget-analytics.md) | GET | Retrieves widget analytics from Common Ninja. |
+| [Get Widget Analytics](actions/get-widget-analytics.md) | read | Retrieves widget analytics from Common Ninja. |
 
 ### Widget Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Widget Type](actions/get-widget-type.md) | GET | Retrieves a widget type from Common Ninja. |
-| [List Widget Types](actions/list-widget-types.md) | GET | Retrieves widget types from Common Ninja. |
+| [Get Widget Type](actions/get-widget-type.md) | read | Retrieves a widget type from Common Ninja. |
+| [List Widget Types](actions/list-widget-types.md) | read | Retrieves widget types from Common Ninja. |
 
 ### Widget Type Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Widget Type Schema](actions/get-widget-type-schema.md) | GET | Retrieves a widget type schema from Common Ninja. |
+| [Get Widget Type Schema](actions/get-widget-type-schema.md) | read | Retrieves a widget type schema from Common Ninja. |
 

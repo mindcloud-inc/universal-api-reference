@@ -3,27 +3,29 @@
 Validates a cover file in Lulu.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lulu/latest/actions/validate-cover
+POST https://connect.mindcloud.co/v2/universal/apps/lulu/actions/validate-cover/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lulu `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lulu `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lulu/latest/actions/validate-cover" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lulu/actions/validate-cover/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceUrl": "https://www.dropbox.com/sh/p3zh22vzsaegiri/AADP367j0bTWlt8fCu-_tm2ia/161025/139056_cover.pdf?dl=1",
-  "podPackageId": "0600X0900.BW.STD.PB.060UW444.MXX",
-  "interiorPageCount": "32"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceUrl": "https://www.dropbox.com/sh/p3zh22vzsaegiri/AADP367j0bTWlt8fCu-_tm2ia/161025/139056_cover.pdf?dl=1",
+    "podPackageId": "0600X0900.BW.STD.PB.060UW444.MXX",
+    "interiorPageCount": "32"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lulu/latest/actions/validate-cover', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lulu/actions/validate-cover/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lulu/lat
   },
   body: JSON.stringify({
     connectionId,
-    "sourceUrl": "https://www.dropbox.com/sh/p3zh22vzsaegiri/AADP367j0bTWlt8fCu-_tm2ia/161025/139056_cover.pdf?dl=1",
-    "podPackageId": "0600X0900.BW.STD.PB.060UW444.MXX",
-    "interiorPageCount": "32"
+    arguments: {
+      "sourceUrl": "https://www.dropbox.com/sh/p3zh22vzsaegiri/AADP367j0bTWlt8fCu-_tm2ia/161025/139056_cover.pdf?dl=1",
+      "podPackageId": "0600X0900.BW.STD.PB.060UW444.MXX",
+      "interiorPageCount": "32"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,38 @@
 Retrieves a company from OneSuite.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/get-company
+POST https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/get-company/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OneSuite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OneSuite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/get-company?connectionId=$CONNECTION_ID&companyId=cmo7gu3gq02robo05g27zy4n0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/get-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "cmo7gu3gq02robo05g27zy4n0"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "companyId": "cmo7gu3gq02robo05g27zy4n0"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/get-company?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/get-company/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyId": "cmo7gu3gq02robo05g27zy4n0"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

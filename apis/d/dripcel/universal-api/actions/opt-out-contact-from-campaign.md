@@ -3,35 +3,39 @@
 Updates a contact to opt out of one Dripcel campaign.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/dripcel/latest/actions/opt-out-contact-from-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/dripcel/actions/opt-out-contact-from-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dripcel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dripcel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dripcel/latest/actions/opt-out-contact-from-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dripcel/actions/opt-out-contact-from-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cell": "string",
-  "campaignId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cell": "string",
+    "campaignId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dripcel/latest/actions/opt-out-contact-from-campaign', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dripcel/actions/opt-out-contact-from-campaign/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "cell": "string",
-    "campaignId": "string"
+    arguments: {
+      "cell": "string",
+      "campaignId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

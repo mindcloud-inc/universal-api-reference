@@ -3,31 +3,33 @@
 Creates new contacts in Dripcel.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dripcel/latest/actions/upload-contacts
+POST https://connect.mindcloud.co/v2/universal/apps/dripcel/actions/upload-contacts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dripcel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dripcel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dripcel/latest/actions/upload-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dripcel/actions/upload-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dripcel/latest/actions/upload-contacts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dripcel/actions/upload-contacts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

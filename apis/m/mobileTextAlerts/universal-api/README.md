@@ -11,50 +11,55 @@ Send and manage SMS messaging through Mobile Text Alerts using a bearer API key.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify API Key](actions/verify-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mobileTextAlerts/latest/actions/verify-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mobileTextAlerts/actions/verify-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Api Key Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify API Key](actions/verify-api-key.md) | GET | Retrieves API key verification details from Mobile Text Alerts. |
+| [Verify API Key](actions/verify-api-key.md) | read | Retrieves API key verification details from Mobile Text Alerts. |
 
 ### Delivery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Deliveries](actions/list-deliveries.md) | GET | Retrieves message deliveries from Mobile Text Alerts. |
+| [List Deliveries](actions/list-deliveries.md) | read | Retrieves message deliveries from Mobile Text Alerts. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Message](actions/send-message.md) | POST | Creates a message in Mobile Text Alerts. |
+| [Send Message](actions/send-message.md) | create | Creates a message in Mobile Text Alerts. |
 
 ### Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscriber](actions/create-subscriber.md) | POST | Creates a new subscriber in Mobile Text Alerts. |
-| [Delete Subscriber](actions/delete-subscriber.md) | DELETE | Deletes an existing subscriber from Mobile Text Alerts. |
-| [Get Subscriber](actions/get-subscriber.md) | GET | Finds a subscriber in Mobile Text Alerts by ID, number, or email. |
-| [List Subscribers](actions/list-subscribers.md) | GET | Retrieves subscribers from Mobile Text Alerts. |
-| [Update Subscriber](actions/update-subscriber.md) | PUT | Updates an existing subscriber in Mobile Text Alerts. |
+| [Create Subscriber](actions/create-subscriber.md) | create | Creates a new subscriber in Mobile Text Alerts. |
+| [Delete Subscriber](actions/delete-subscriber.md) | delete | Deletes an existing subscriber from Mobile Text Alerts. |
+| [Get Subscriber](actions/get-subscriber.md) | read | Finds a subscriber in Mobile Text Alerts by ID, number, or email. |
+| [List Subscribers](actions/list-subscribers.md) | read | Retrieves subscribers from Mobile Text Alerts. |
+| [Update Subscriber](actions/update-subscriber.md) | update | Updates an existing subscriber in Mobile Text Alerts. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from Mobile Text Alerts. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from Mobile Text Alerts. |
 

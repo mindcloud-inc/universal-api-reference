@@ -3,30 +3,42 @@
 Removes a number from a pool in Routee.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/routee/latest/actions/delete-a-number-from-a-pool
+POST https://connect.mindcloud.co/v2/universal/apps/routee/actions/delete-a-number-from-a-pool/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Routee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Routee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/routee/latest/actions/delete-a-number-from-a-pool?connectionId=$CONNECTION_ID&poolid=string&poolId=string&msisdn=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/routee/actions/delete-a-number-from-a-pool/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "poolid": "string",
+    "poolId": "string",
+    "msisdn": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "poolid": "string",
-  "poolId": "string",
-  "msisdn": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/routee/latest/actions/delete-a-number-from-a-pool?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/routee/actions/delete-a-number-from-a-pool/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "poolid": "string",
+      "poolId": "string",
+      "msisdn": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

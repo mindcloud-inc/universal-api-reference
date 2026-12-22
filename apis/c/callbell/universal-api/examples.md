@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Callbell connection described in [a
 Retrieves current authenticated user details from Callbell.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/callbell/latest/actions/get-auth-me?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callbell/actions/get-auth-me/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/callbell/latest/actions/get-auth-me?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callbell/actions/get-auth-me/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,25 +56,29 @@ See the full [Get Auth Me action reference](actions/get-auth-me.md), or [try it 
 Closes a contact conversation in Callbell.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/callbell/latest/actions/close-contact-conversation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callbell/actions/close-contact-conversation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/callbell/latest/actions/close-contact-conversation', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callbell/actions/close-contact-conversation/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "uuid": "string"
+    arguments: {
+      "uuid": "string"
+    }
   })
 });
 

@@ -11,74 +11,81 @@ Manage events, attendees, orders, and check-ins
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Events](actions/list-events.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eventzilla/latest/actions/list-events?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventzilla/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (18)
 
 ### Attendee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Attendee](actions/get-attendee.md) | GET | Retrieves an attendee from Eventzilla. |
-| [List Event Attendees](actions/list-event-attendees.md) | GET | Retrieves attendees for an event from Eventzilla. |
-| [Update Attendee Check-In](actions/update-attendee-check-in.md) | PUT | Updates attendee check-in status in Eventzilla. |
+| [Get Attendee](actions/get-attendee.md) | read | Retrieves an attendee from Eventzilla. |
+| [List Event Attendees](actions/list-event-attendees.md) | read | Retrieves attendees for an event from Eventzilla. |
+| [Update Attendee Check-In](actions/update-attendee-check-in.md) | update | Updates attendee check-in status in Eventzilla. |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from Eventzilla. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from Eventzilla. |
 
 ### Checkout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Confirm Checkout](actions/confirm-checkout.md) | PUT | Confirms a checkout in Eventzilla. |
-| [Create Checkout](actions/create-checkout.md) | POST | Creates a checkout in Eventzilla. |
-| [Fill Checkout Order](actions/fill-checkout-order.md) | PUT | Updates checkout order details in Eventzilla. |
-| [Prepare Checkout](actions/prepare-checkout.md) | GET | Retrieves checkout details for an event date from Eventzilla. |
+| [Confirm Checkout](actions/confirm-checkout.md) | update | Confirms a checkout in Eventzilla. |
+| [Create Checkout](actions/create-checkout.md) | create | Creates a checkout in Eventzilla. |
+| [Fill Checkout Order](actions/fill-checkout-order.md) | update | Updates checkout order details in Eventzilla. |
+| [Prepare Checkout](actions/prepare-checkout.md) | read | Retrieves checkout details for an event date from Eventzilla. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from Eventzilla. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from Eventzilla. |
-| [Toggle Event Sales](actions/toggle-event-sales.md) | PUT | Updates event sales status in Eventzilla. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from Eventzilla. |
+| [List Events](actions/list-events.md) | read | Retrieves events from Eventzilla. |
+| [Toggle Event Sales](actions/toggle-event-sales.md) | update | Updates event sales status in Eventzilla. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Event Order](actions/cancel-event-order.md) | PUT | Cancels an event order in Eventzilla. |
-| [Confirm Event Order](actions/confirm-event-order.md) | PUT | Confirms an event order in Eventzilla. |
+| [Cancel Event Order](actions/cancel-event-order.md) | update | Cancels an event order in Eventzilla. |
+| [Confirm Event Order](actions/confirm-event-order.md) | update | Confirms an event order in Eventzilla. |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Tickets](actions/list-event-tickets.md) | GET | Retrieves tickets for an event from Eventzilla. |
+| [List Event Tickets](actions/list-event-tickets.md) | read | Retrieves tickets for an event from Eventzilla. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves a transaction from Eventzilla by checkout ID or reference. |
-| [List Event Transactions](actions/list-event-transactions.md) | GET | Retrieves transactions for an event from Eventzilla. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves a transaction from Eventzilla by checkout ID or reference. |
+| [List Event Transactions](actions/list-event-transactions.md) | read | Retrieves transactions for an event from Eventzilla. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Eventzilla. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Eventzilla. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Eventzilla. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Eventzilla. |
 

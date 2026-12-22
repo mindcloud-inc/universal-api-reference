@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/salesForce/latest/actions/create-order-item
+POST https://connect.mindcloud.co/v2/universal/apps/salesForce/actions/create-order-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Salesforce `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Salesforce `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salesForce/latest/actions/create-order-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesForce/actions/create-order-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "product2Id": "string",
-  "orderId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "product2Id": "string",
+    "orderId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesForce/latest/actions/create-order-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesForce/actions/create-order-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salesFor
   },
   body: JSON.stringify({
     connectionId,
-    "product2Id": "string",
-    "orderId": "string"
+    arguments: {
+      "product2Id": "string",
+      "orderId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

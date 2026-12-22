@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Agilite connection described in [au
 Retrieves active BPM steps from Agilite by process key.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agilite/latest/actions/get-active-bpm-steps?connectionId=$CONNECTION_ID&processKey=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agilite/actions/get-active-bpm-steps/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "processKey": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "processKey": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agilite/latest/actions/get-active-bpm-steps?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agilite/actions/get-active-bpm-steps/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "processKey": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,31 +53,35 @@ See the full [Get Active BPM Steps action reference](actions/get-active-bpm-step
 Assigns a role to a BPM record in Agilite.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/agilite/latest/actions/assign-bpm-role" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agilite/actions/assign-bpm-role/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bpmRecordId": "string",
-  "currentUser": "string",
-  "roleName": "Ava Chen",
-  "responsibleUsers": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bpmRecordId": "string",
+    "currentUser": "string",
+    "roleName": "Ava Chen",
+    "responsibleUsers": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agilite/latest/actions/assign-bpm-role', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agilite/actions/assign-bpm-role/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "bpmRecordId": "string",
-    "currentUser": "string",
-    "roleName": "Ava Chen",
-    "responsibleUsers": "string"
+    arguments: {
+      "bpmRecordId": "string",
+      "currentUser": "string",
+      "roleName": "Ava Chen",
+      "responsibleUsers": "string"
+    }
   })
 });
 

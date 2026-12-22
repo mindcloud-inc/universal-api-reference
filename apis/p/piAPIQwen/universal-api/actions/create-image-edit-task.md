@@ -3,26 +3,28 @@
 Creates an image edit task in PiAPI/Qwen.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIQwen/latest/actions/create-image-edit-task
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIQwen/actions/create-image-edit-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/Qwen `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/Qwen `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIQwen/latest/actions/create-image-edit-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIQwen/actions/create-image-edit-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.image1": "https://example.com/image1.png",
-  "input.prompt": "Describe the edit you want"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.image1": "https://example.com/image1.png",
+    "input.prompt": "Describe the edit you want"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIQwen/latest/actions/create-image-edit-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIQwen/actions/create-image-edit-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIQwe
   },
   body: JSON.stringify({
     connectionId,
-    "input.image1": "https://example.com/image1.png",
-    "input.prompt": "Describe the edit you want"
+    arguments: {
+      "input.image1": "https://example.com/image1.png",
+      "input.prompt": "Describe the edit you want"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

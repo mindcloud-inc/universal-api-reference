@@ -7,25 +7,29 @@ These examples use the MindCloud API key and Google BigQuery connection describe
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/googleBigQuery/latest/actions/query" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleBigQuery/actions/query/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleBigQuery/latest/actions/query', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleBigQuery/actions/query/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "query": "string"
+    arguments: {
+      "query": "string"
+    }
   })
 });
 

@@ -7,25 +7,40 @@ These examples use the MindCloud API key and Forecast connection described in [a
 Generates forecasts in Forecast.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/forecast/latest/actions/generate-forecast?connectionId=$CONNECTION_ID&identifier=SKU-12345&data=%5Bobject%20Object%5D&periods=6&frequency=M&data%5B%5D.date=2024-01-01&data%5B%5D.value=120" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/forecast/actions/generate-forecast/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "SKU-12345",
+    "data": {},
+    "periods": "6",
+    "frequency": "M",
+    "data[].date": "2024-01-01",
+    "data[].value": "120"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "identifier": "SKU-12345",
-  "data": "[object Object]",
-  "periods": "6",
-  "frequency": "M",
-  "data[].date": "2024-01-01",
-  "data[].value": "120"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/forecast/latest/actions/generate-forecast?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/forecast/actions/generate-forecast/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "identifier": "SKU-12345",
+      "data": {},
+      "periods": "6",
+      "frequency": "M",
+      "data[].date": "2024-01-01",
+      "data[].value": "120"
+    }
+  })
 });
 
 const { success, data } = await response.json();

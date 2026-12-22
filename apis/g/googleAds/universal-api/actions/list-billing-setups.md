@@ -3,29 +3,40 @@
 Retrieves billing setups from Google Ads.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/list-billing-setups
+POST https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/list-billing-setups/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Ads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Ads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/list-billing-setups?connectionId=$CONNECTION_ID&customerId=1234567890&query=SELECT%20billing_setup.id%2C%20billing_setup.status%20FROM%20billing_setup%20LIMIT%2050" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/list-billing-setups/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "1234567890",
+    "query": "SELECT billing_setup.id, billing_setup.status FROM billing_setup LIMIT 50"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "customerId": "1234567890",
-  "query": "SELECT billing_setup.id, billing_setup.status FROM billing_setup LIMIT 50"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/list-billing-setups?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/list-billing-setups/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customerId": "1234567890",
+      "query": "SELECT billing_setup.id, billing_setup.status FROM billing_setup LIMIT 50"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

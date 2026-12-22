@@ -11,89 +11,94 @@ Manage driver compliance records, regulated documents, and related files in Flee
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Person Metadata](actions/get-person-metadata.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fleetworthy/latest/actions/get-person-metadata?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetworthy/actions/get-person-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (33)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate User Token](actions/generate-user-token.md) | POST |  |
+| [Generate User Token](actions/generate-user-token.md) | create |  |
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Asset](actions/get-asset.md) | GET |  |
-| [Get Asset Client Metadata](actions/get-asset-client-metadata.md) | GET |  |
-| [Get Asset Import Progress](actions/get-asset-import-progress.md) | GET |  |
-| [Get Asset Import Schema](actions/get-asset-import-schema.md) | GET |  |
-| [Get Asset Metadata](actions/get-asset-metadata.md) | GET |  |
-| [Get Asset Procurement Information](actions/get-asset-procurement-information.md) | GET |  |
-| [Get Asset Schema](actions/get-asset-schema.md) | GET |  |
-| [Get Asset Specification](actions/get-asset-specification.md) | GET |  |
-| [List Asset Specification History](actions/list-asset-specification-history.md) | GET |  |
+| [Get Asset](actions/get-asset.md) | read |  |
+| [Get Asset Client Metadata](actions/get-asset-client-metadata.md) | read |  |
+| [Get Asset Import Progress](actions/get-asset-import-progress.md) | read |  |
+| [Get Asset Import Schema](actions/get-asset-import-schema.md) | read |  |
+| [Get Asset Metadata](actions/get-asset-metadata.md) | read |  |
+| [Get Asset Procurement Information](actions/get-asset-procurement-information.md) | read |  |
+| [Get Asset Schema](actions/get-asset-schema.md) | read |  |
+| [Get Asset Specification](actions/get-asset-specification.md) | read |  |
+| [List Asset Specification History](actions/list-asset-specification-history.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person Regulated Document](actions/create-person-regulated-document.md) | POST |  |
-| [Get Asset Document](actions/get-asset-document.md) | GET |  |
-| [Get Asset Document Schema](actions/get-asset-document-schema.md) | GET |  |
-| [Get People Client Metadata](actions/get-people-client-metadata.md) | GET |  |
-| [Get Person File Info](actions/get-person-file-info.md) | GET |  |
-| [Get Person Metadata](actions/get-person-metadata.md) | GET |  |
-| [List Person Company Documents](actions/list-person-company-documents.md) | GET |  |
-| [List Person Regulated Documents](actions/list-person-regulated-documents.md) | GET |  |
-| [Search Regulated Documents](actions/search-regulated-documents.md) | GET |  |
-| [Upload Person File](actions/upload-person-file.md) | POST |  |
+| [Create Person Regulated Document](actions/create-person-regulated-document.md) | create |  |
+| [Get Asset Document](actions/get-asset-document.md) | read |  |
+| [Get Asset Document Schema](actions/get-asset-document-schema.md) | read |  |
+| [Get People Client Metadata](actions/get-people-client-metadata.md) | read |  |
+| [Get Person File Info](actions/get-person-file-info.md) | read |  |
+| [Get Person Metadata](actions/get-person-metadata.md) | read |  |
+| [List Person Company Documents](actions/list-person-company-documents.md) | read |  |
+| [List Person Regulated Documents](actions/list-person-regulated-documents.md) | read |  |
+| [Search Regulated Documents](actions/search-regulated-documents.md) | read |  |
+| [Upload Person File](actions/upload-person-file.md) | create |  |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get People Import Progress](actions/get-people-import-progress.md) | GET |  |
-| [Get Person](actions/get-person.md) | GET |  |
-| [Search People](actions/search-people.md) | GET |  |
+| [Get People Import Progress](actions/get-people-import-progress.md) | read |  |
+| [Get Person](actions/get-person.md) | read |  |
+| [Search People](actions/search-people.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Asset File](actions/download-asset-file.md) | GET |  |
-| [Download Latest Report](actions/download-latest-report.md) | GET |  |
-| [Download Person File](actions/download-person-file.md) | GET |  |
-| [Download Report File](actions/download-report-file.md) | GET |  |
-| [Get Asset File Info](actions/get-asset-file-info.md) | GET |  |
+| [Download Asset File](actions/download-asset-file.md) | read |  |
+| [Download Latest Report](actions/download-latest-report.md) | read |  |
+| [Download Person File](actions/download-person-file.md) | read |  |
+| [Download Report File](actions/download-report-file.md) | read |  |
+| [Get Asset File Info](actions/get-asset-file-info.md) | read |  |
 
 ### Health
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Health](actions/get-api-health.md) | GET |  |
+| [Get API Health](actions/get-api-health.md) | read |  |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Asset Document Notes](actions/list-asset-document-notes.md) | GET |  |
-| [List Asset Notes](actions/list-asset-notes.md) | GET |  |
+| [List Asset Document Notes](actions/list-asset-document-notes.md) | read |  |
+| [List Asset Notes](actions/list-asset-notes.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Report Runs](actions/list-report-runs.md) | GET |  |
-| [List Reporting Configurations](actions/list-reporting-configurations.md) | GET |  |
+| [List Report Runs](actions/list-report-runs.md) | read |  |
+| [List Reporting Configurations](actions/list-reporting-configurations.md) | read |  |
 

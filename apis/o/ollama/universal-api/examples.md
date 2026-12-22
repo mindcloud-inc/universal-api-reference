@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Ollama connection described in [aut
 Retrieves available models from Ollama.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ollama/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ollama/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ollama/latest/actions/list-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ollama/actions/list-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,21 +55,23 @@ See the full [List Models action reference](actions/list-models.md), or [try it 
 Creates an Anthropic-compatible message in Ollama.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ollama/latest/actions/create-anthropic-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ollama/actions/create-anthropic-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "string",
-  "maxTokens": 1,
-  "messages[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "string",
+    "maxTokens": 1,
+    "messages[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ollama/latest/actions/create-anthropic-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ollama/actions/create-anthropic-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,9 +79,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ollama/l
   },
   body: JSON.stringify({
     connectionId,
-    "model": "string",
-    "maxTokens": 1,
-    "messages[]": [{}]
+    arguments: {
+      "model": "string",
+      "maxTokens": 1,
+      "messages[]": [{}]
+    }
   })
 });
 

@@ -8,27 +8,34 @@ Fun Translations through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Translate to Dothraki](actions/translate-dothraki.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/funTranslations/latest/actions/translate-dothraki?connectionId=$CONNECTION_ID&text=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/funTranslations/actions/translate-dothraki/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Translation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Translate to Dothraki](actions/translate-dothraki.md) | GET |  |
-| [Translate to Klingon](actions/translate-klingon.md) | GET |  |
-| [Translate to Minion](actions/translate-minion.md) | GET |  |
-| [Translate to Pirate](actions/translate-pirate.md) | GET |  |
-| [Translate to Shakespeare](actions/translate-shakespeare.md) | GET |  |
-| [Translate to Yoda](actions/translate-yoda.md) | GET |  |
+| [Translate to Dothraki](actions/translate-dothraki.md) | read |  |
+| [Translate to Klingon](actions/translate-klingon.md) | read |  |
+| [Translate to Minion](actions/translate-minion.md) | read |  |
+| [Translate to Pirate](actions/translate-pirate.md) | read |  |
+| [Translate to Shakespeare](actions/translate-shakespeare.md) | read |  |
+| [Translate to Yoda](actions/translate-yoda.md) | read |  |
 

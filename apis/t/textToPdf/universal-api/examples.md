@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Text to pdf connection described in
 Retrieves a file from Text to PDF by file ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/textToPdf/latest/actions/download-file?connectionId=$CONNECTION_ID&arguments=%5Bobject%20Object%5D&arguments.fileId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/textToPdf/actions/download-file/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "arguments": {},
+    "arguments.fileId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "arguments": "[object Object]",
-  "arguments.fileId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/textToPdf/latest/actions/download-file?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/textToPdf/actions/download-file/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "arguments": {},
+      "arguments.fileId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,19 +67,21 @@ See the full [Download File action reference](actions/download-file.md), or [try
 Creates a PDF document from text in Text to PDF.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/textToPdf/latest/actions/convert-text-to-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/textToPdf/actions/convert-text-to-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "arguments": {},
-  "arguments.text": "string",
-  "arguments.fileType": "txt"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "arguments": {},
+    "arguments.text": "string",
+    "arguments.fileType": "txt"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/textToPdf/latest/actions/convert-text-to-pdf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/textToPdf/actions/convert-text-to-pdf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,9 +89,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/textToPd
   },
   body: JSON.stringify({
     connectionId,
-    "arguments": {},
-    "arguments.text": "string",
-    "arguments.fileType": "txt"
+    arguments: {
+      "arguments": {},
+      "arguments.text": "string",
+      "arguments.fileType": "txt"
+    }
   })
 });
 

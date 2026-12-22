@@ -3,33 +3,35 @@
 Creates a new broadcast in Kit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/kit/latest/actions/create-broadcast
+POST https://connect.mindcloud.co/v2/universal/apps/kit/actions/create-broadcast/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kit/latest/actions/create-broadcast" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kit/actions/create-broadcast/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subject": "string",
-  "preview_text": "string",
-  "content": "string",
-  "description": "string",
-  "public": true,
-  "published_at": "2026-05-07T12:00:00.000Z",
-  "subscriber_filter[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subject": "string",
+    "preview_text": "string",
+    "content": "string",
+    "description": "string",
+    "public": true,
+    "published_at": "2026-05-07T12:00:00.000Z",
+    "subscriber_filter[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kit/latest/actions/create-broadcast', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kit/actions/create-broadcast/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -37,13 +39,15 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kit/late
   },
   body: JSON.stringify({
     connectionId,
-    "subject": "string",
-    "preview_text": "string",
-    "content": "string",
-    "description": "string",
-    "public": true,
-    "published_at": "2026-05-07T12:00:00.000Z",
-    "subscriber_filter[]": [{}]
+    arguments: {
+      "subject": "string",
+      "preview_text": "string",
+      "content": "string",
+      "description": "string",
+      "public": true,
+      "published_at": "2026-05-07T12:00:00.000Z",
+      "subscriber_filter[]": [{}]
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

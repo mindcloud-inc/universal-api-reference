@@ -11,104 +11,109 @@ Create, update, distribute, and manage Apple Wallet and Google Wallet passes thr
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Templates](actions/list-templates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/passslot/latest/actions/list-templates?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passslot/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (38)
 
 ### Actions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template Actions](actions/get-template-actions.md) | GET |  |
-| [Update Template Actions](actions/update-template-actions.md) | PUT |  |
+| [Get Template Actions](actions/get-template-actions.md) | read |  |
+| [Update Template Actions](actions/update-template-actions.md) | update |  |
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Pass](actions/delete-pass.md) | DELETE |  |
-| [Get Pass Description](actions/get-pass-description.md) | GET |  |
-| [Get Pass Link](actions/get-pass-link.md) | GET |  |
-| [Get Pass Values](actions/get-pass-values.md) | GET |  |
-| [List Passes](actions/list-passes.md) | GET |  |
-| [List Passes By Pass Type](actions/list-passes-by-pass-type.md) | GET |  |
-| [Push Pass](actions/push-pass.md) | PUT |  |
-| [Send Pass by Email](actions/send-pass-by-email.md) | PUT |  |
-| [Update Pass Value](actions/update-pass-value.md) | PUT |  |
-| [Update Pass Values](actions/update-pass-values.md) | PUT |  |
+| [Delete Pass](actions/delete-pass.md) | delete |  |
+| [Get Pass Description](actions/get-pass-description.md) | read |  |
+| [Get Pass Link](actions/get-pass-link.md) | read |  |
+| [Get Pass Values](actions/get-pass-values.md) | read |  |
+| [List Passes](actions/list-passes.md) | read |  |
+| [List Passes By Pass Type](actions/list-passes-by-pass-type.md) | read |  |
+| [Push Pass](actions/push-pass.md) | update |  |
+| [Send Pass by Email](actions/send-pass-by-email.md) | update |  |
+| [Update Pass Value](actions/update-pass-value.md) | update |  |
+| [Update Pass Values](actions/update-pass-values.md) | update |  |
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scanner](actions/create-scanner.md) | POST |  |
-| [Delete Scanner](actions/delete-scanner.md) | DELETE |  |
-| [Get Scanner](actions/get-scanner.md) | GET |  |
-| [List Scanners](actions/list-scanners.md) | GET |  |
-| [Update Scanner](actions/update-scanner.md) | PUT |  |
+| [Create Scanner](actions/create-scanner.md) | create |  |
+| [Delete Scanner](actions/delete-scanner.md) | delete |  |
+| [Get Scanner](actions/get-scanner.md) | read |  |
+| [List Scanners](actions/list-scanners.md) | read |  |
+| [Update Scanner](actions/update-scanner.md) | update |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Template Footer Image](actions/delete-template-footer-image.md) | DELETE |  |
-| [Update Template Footer Image](actions/update-template-footer-image.md) | PUT |  |
+| [Delete Template Footer Image](actions/delete-template-footer-image.md) | delete |  |
+| [Update Template Footer Image](actions/update-template-footer-image.md) | update |  |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Pass Type](actions/get-pass-type.md) | GET |  |
-| [List Pass Types](actions/list-pass-types.md) | GET |  |
+| [Get Pass Type](actions/get-pass-type.md) | read |  |
+| [List Pass Types](actions/list-pass-types.md) | read |  |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template Payment Settings](actions/get-template-payment-settings.md) | GET |  |
-| [Update Template Payment Settings](actions/update-template-payment-settings.md) | PUT |  |
+| [Get Template Payment Settings](actions/get-template-payment-settings.md) | read |  |
+| [Update Template Payment Settings](actions/update-template-payment-settings.md) | update |  |
 
 ### Policies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template Distribution Restrictions](actions/get-template-distribution-restrictions.md) | GET |  |
-| [Update Template Distribution Restrictions](actions/update-template-distribution-restrictions.md) | PUT |  |
+| [Get Template Distribution Restrictions](actions/get-template-distribution-restrictions.md) | read |  |
+| [Update Template Distribution Restrictions](actions/update-template-distribution-restrictions.md) | update |  |
 
 ### Prices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Pass Price](actions/delete-pass-price.md) | DELETE |  |
-| [Get Pass Price](actions/get-pass-price.md) | GET |  |
-| [Update Pass Price](actions/update-pass-price.md) | PUT |  |
+| [Delete Pass Price](actions/delete-pass-price.md) | delete |  |
+| [Get Pass Price](actions/get-pass-price.md) | read |  |
+| [Update Pass Price](actions/update-pass-price.md) | update |  |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Pass Status](actions/get-pass-status.md) | GET |  |
-| [Update Pass Status](actions/update-pass-status.md) | PUT |  |
+| [Get Pass Status](actions/get-pass-status.md) | read |  |
+| [Update Pass Status](actions/update-pass-status.md) | update |  |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST |  |
-| [Delete Template](actions/delete-template.md) | DELETE |  |
-| [Get Template](actions/get-template.md) | GET |  |
-| [Get Template Branding Settings](actions/get-template-branding-settings.md) | GET |  |
-| [Get Template Link](actions/get-template-link.md) | GET |  |
-| [List Templates](actions/list-templates.md) | GET |  |
-| [Update Template](actions/update-template.md) | PUT |  |
-| [Update Template Branding Settings](actions/update-template-branding-settings.md) | PUT |  |
+| [Create Template](actions/create-template.md) | create |  |
+| [Delete Template](actions/delete-template.md) | delete |  |
+| [Get Template](actions/get-template.md) | read |  |
+| [Get Template Branding Settings](actions/get-template-branding-settings.md) | read |  |
+| [Get Template Link](actions/get-template-link.md) | read |  |
+| [List Templates](actions/list-templates.md) | read |  |
+| [Update Template](actions/update-template.md) | update |  |
+| [Update Template Branding Settings](actions/update-template-branding-settings.md) | update |  |
 

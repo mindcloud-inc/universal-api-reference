@@ -3,29 +3,40 @@
 Removes a member from a folder in your Timeular workspace.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/timeular/latest/actions/remove-member-from-folder
+POST https://connect.mindcloud.co/v2/universal/apps/timeular/actions/remove-member-from-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timeular `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timeular `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/timeular/latest/actions/remove-member-from-folder?connectionId=$CONNECTION_ID&folderId=string&memberId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timeular/actions/remove-member-from-folder/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "folderId": "string",
+    "memberId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "folderId": "string",
-  "memberId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/timeular/latest/actions/remove-member-from-folder?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timeular/actions/remove-member-from-folder/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "folderId": "string",
+      "memberId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Social Intents connection described
 Retrieves widgets from Social Intents.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/socialIntents/latest/actions/list-widgets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/socialIntents/actions/list-widgets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/socialIntents/latest/actions/list-widgets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/socialIntents/actions/list-widgets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [List Widgets action reference](actions/list-widgets.md), or [try i
 Creates a chat completed webhook in Social Intents.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/socialIntents/latest/actions/create-chat-completed-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/socialIntents/actions/create-chat-completed-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "string",
-  "targetUrl": "https://example.com/webhooks/social-intents"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string",
+    "targetUrl": "https://example.com/webhooks/social-intents"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/socialIntents/latest/actions/create-chat-completed-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/socialIntents/actions/create-chat-completed-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/socialIn
   },
   body: JSON.stringify({
     connectionId,
-    "appId": "string",
-    "targetUrl": "https://example.com/webhooks/social-intents"
+    arguments: {
+      "appId": "string",
+      "targetUrl": "https://example.com/webhooks/social-intents"
+    }
   })
 });
 

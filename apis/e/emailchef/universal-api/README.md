@@ -11,61 +11,68 @@ Emailchef is an email marketing platform for managing lists, contacts, segments,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Lists](actions/list-lists.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emailchef/latest/actions/list-lists?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailchef/actions/list-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (25)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clone Campaign](actions/clone-campaign.md) | POST | Creates a cloned campaign in Emailchef. |
-| [Create Campaign](actions/create-campaign.md) | POST | Creates a new campaign in Emailchef. |
-| [Delete Campaign](actions/delete-campaign.md) | DELETE | Deletes an existing campaign from Emailchef. |
-| [Get Campaign](actions/get-campaign.md) | GET | Retrieves a campaign from Emailchef. |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves all campaigns from Emailchef. |
-| [Schedule Campaign](actions/schedule-campaign.md) | PUT | Schedules a campaign in Emailchef. |
-| [Send Campaign](actions/send-campaign.md) | PUT | Sends a campaign in Emailchef. |
-| [Send Test Campaign](actions/send-test-campaign.md) | PUT | Sends a test campaign email in Emailchef. |
-| [Update Campaign](actions/update-campaign.md) | PUT | Updates an existing campaign in Emailchef. |
+| [Clone Campaign](actions/clone-campaign.md) | create | Creates a cloned campaign in Emailchef. |
+| [Create Campaign](actions/create-campaign.md) | create | Creates a new campaign in Emailchef. |
+| [Delete Campaign](actions/delete-campaign.md) | delete | Deletes an existing campaign from Emailchef. |
+| [Get Campaign](actions/get-campaign.md) | read | Retrieves a campaign from Emailchef. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves all campaigns from Emailchef. |
+| [Schedule Campaign](actions/schedule-campaign.md) | update | Schedules a campaign in Emailchef. |
+| [Send Campaign](actions/send-campaign.md) | update | Sends a campaign in Emailchef. |
+| [Send Test Campaign](actions/send-test-campaign.md) | update | Sends a test campaign email in Emailchef. |
+| [Update Campaign](actions/update-campaign.md) | update | Updates an existing campaign in Emailchef. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Emailchef. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Emailchef. |
-| [Import Contacts](actions/import-contacts.md) | POST | Imports contacts into an Emailchef list. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves a list of contacts from Emailchef. |
-| [Unsubscribe Contact From List](actions/unsubscribe-contact-from-list.md) | PUT | Unsubscribes a contact from an Emailchef list. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Emailchef. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Emailchef. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Emailchef. |
+| [Import Contacts](actions/import-contacts.md) | create | Imports contacts into an Emailchef list. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves a list of contacts from Emailchef. |
+| [Unsubscribe Contact From List](actions/unsubscribe-contact-from-list.md) | update | Unsubscribes a contact from an Emailchef list. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Emailchef. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List](actions/create-list.md) | POST | Creates a new mailing list in Emailchef. |
-| [Delete List](actions/delete-list.md) | DELETE | Deletes an existing mailing list from Emailchef. |
-| [Get List](actions/get-list.md) | GET | Retrieves a mailing list from Emailchef. |
-| [Get List Stats](actions/get-list-stats.md) | GET | Retrieves mailing list statistics from Emailchef. |
-| [List Lists](actions/list-lists.md) | GET | Retrieves all mailing lists from Emailchef. |
-| [Update List](actions/update-list.md) | PUT | Updates an existing mailing list in Emailchef. |
+| [Create List](actions/create-list.md) | create | Creates a new mailing list in Emailchef. |
+| [Delete List](actions/delete-list.md) | delete | Deletes an existing mailing list from Emailchef. |
+| [Get List](actions/get-list.md) | read | Retrieves a mailing list from Emailchef. |
+| [Get List Stats](actions/get-list-stats.md) | read | Retrieves mailing list statistics from Emailchef. |
+| [List Lists](actions/list-lists.md) | read | Retrieves all mailing lists from Emailchef. |
+| [Update List](actions/update-list.md) | update | Updates an existing mailing list in Emailchef. |
 
 ### Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Segment](actions/create-segment.md) | POST | Creates a new segment in Emailchef. |
-| [Get Segment](actions/get-segment.md) | GET | Retrieves a segment from Emailchef. |
-| [List Segments](actions/list-segments.md) | GET | Retrieves segments for a list from Emailchef. |
-| [Update Segment](actions/update-segment.md) | PUT | Updates an existing segment in Emailchef. |
+| [Create Segment](actions/create-segment.md) | create | Creates a new segment in Emailchef. |
+| [Get Segment](actions/get-segment.md) | read | Retrieves a segment from Emailchef. |
+| [List Segments](actions/list-segments.md) | read | Retrieves segments for a list from Emailchef. |
+| [Update Segment](actions/update-segment.md) | update | Updates an existing segment in Emailchef. |
 

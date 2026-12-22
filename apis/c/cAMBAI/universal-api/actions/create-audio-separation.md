@@ -3,25 +3,27 @@
 Creates a new audio separation task in CAMB.AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cAMBAI/latest/actions/create-audio-separation
+POST https://connect.mindcloud.co/v2/universal/apps/cAMBAI/actions/create-audio-separation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CAMB.AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CAMB.AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cAMBAI/latest/actions/create-audio-separation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cAMBAI/actions/create-audio-separation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "media_file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "media_file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cAMBAI/latest/actions/create-audio-separation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cAMBAI/actions/create-audio-separation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cAMBAI/l
   },
   body: JSON.stringify({
     connectionId,
-    "media_file": "string"
+    arguments: {
+      "media_file": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,68 +11,73 @@ Manage tasks, notes, habits, journals, and relationships
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Ping](actions/ping.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lunatask/latest/actions/ping?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lunatask/actions/ping/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Habit Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Habit Activity](actions/track-habit-activity.md) | POST |  |
+| [Track Habit Activity](actions/track-habit-activity.md) | create |  |
 
 ### Journal Entries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Journal Entry](actions/create-journal-entry.md) | POST |  |
+| [Create Journal Entry](actions/create-journal-entry.md) | create |  |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST |  |
-| [Delete Note](actions/delete-note.md) | DELETE |  |
-| [List Notes](actions/list-notes.md) | GET |  |
-| [Update Note](actions/update-note.md) | PUT |  |
+| [Create Note](actions/create-note.md) | create |  |
+| [Delete Note](actions/delete-note.md) | delete |  |
+| [List Notes](actions/list-notes.md) | read |  |
+| [Update Note](actions/update-note.md) | update |  |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person](actions/create-person.md) | POST |  |
-| [Delete Person](actions/delete-person.md) | DELETE |  |
-| [List People](actions/list-people.md) | GET |  |
-| [Retrieve Person](actions/retrieve-person.md) | GET |  |
+| [Create Person](actions/create-person.md) | create |  |
+| [Delete Person](actions/delete-person.md) | delete |  |
+| [List People](actions/list-people.md) | read |  |
+| [Retrieve Person](actions/retrieve-person.md) | read |  |
 
 ### Person Timeline Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person Timeline Note](actions/create-person-timeline-note.md) | POST |  |
+| [Create Person Timeline Note](actions/create-person-timeline-note.md) | create |  |
 
 ### Ping
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping](actions/ping.md) | GET |  |
+| [Ping](actions/ping.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Delete Task](actions/delete-task.md) | DELETE |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
-| [Retrieve Task](actions/retrieve-task.md) | GET |  |
-| [Update Task](actions/update-task.md) | PUT |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Delete Task](actions/delete-task.md) | delete |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
+| [Retrieve Task](actions/retrieve-task.md) | read |  |
+| [Update Task](actions/update-task.md) | update |  |
 

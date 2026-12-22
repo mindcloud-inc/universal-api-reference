@@ -3,41 +3,45 @@
 Updates asset locations in Shuffll.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/shuffll/latest/actions/move-assets
+POST https://connect.mindcloud.co/v2/universal/apps/shuffll/actions/move-assets/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shuffll `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shuffll `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/shuffll/latest/actions/move-assets" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shuffll/actions/move-assets/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "assetIds[]": [
-    "string"
-  ],
-  "organizationId": "69cac8104c4a701fd26271a1",
-  "toFolder": "string",
-  "workspaceId": "69cac8104c4a701fd26271a5"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "assetIds[]": [
+      "string"
+    ],
+    "organizationId": "69cac8104c4a701fd26271a1",
+    "toFolder": "string",
+    "workspaceId": "69cac8104c4a701fd26271a5"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shuffll/latest/actions/move-assets', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shuffll/actions/move-assets/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "assetIds[]": ["string"],
-    "organizationId": "69cac8104c4a701fd26271a1",
-    "toFolder": "string",
-    "workspaceId": "69cac8104c4a701fd26271a5"
+    arguments: {
+      "assetIds[]": ["string"],
+      "organizationId": "69cac8104c4a701fd26271a1",
+      "toFolder": "string",
+      "workspaceId": "69cac8104c4a701fd26271a5"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

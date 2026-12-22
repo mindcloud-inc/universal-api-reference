@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Powrbot connection described in [au
 Finds a company in Powrbot by company name.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/powrbot/latest/actions/search-company?connectionId=$CONNECTION_ID&company=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/powrbot/actions/search-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "company": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "company": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/powrbot/latest/actions/search-company?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/powrbot/actions/search-company/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "company": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +63,19 @@ See the full [Search Company action reference](actions/search-company.md), or [t
 Creates a bulk search job in Powrbot.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/powrbot/latest/actions/start-bulk-search" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/powrbot/actions/start-bulk-search/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "csv_file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "csv_file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/powrbot/latest/actions/start-bulk-search', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/powrbot/actions/start-bulk-search/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +83,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/powrbot/
   },
   body: JSON.stringify({
     connectionId,
-    "csv_file": "string"
+    arguments: {
+      "csv_file": "string"
+    }
   })
 });
 

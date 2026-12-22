@@ -3,29 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/list-deploy-components
+POST https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/list-deploy-components/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CircleCI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CircleCI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/list-deploy-components?connectionId=$CONNECTION_ID&orgId=afbcafd1-31ea-4324-bc26-bf5d7e8e3e16&pageSize=20" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/list-deploy-components/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orgId": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16",
+    "pageSize": "20"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "orgId": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16",
-  "pageSize": "20"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/list-deploy-components?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/list-deploy-components/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "orgId": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16",
+      "pageSize": "20"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,37 +3,41 @@
 Adds tags to a Dynosend contact by email address.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/add-contact-tags-by-email
+POST https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/add-contact-tags-by-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dynosend `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dynosend `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/add-contact-tags-by-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/add-contact-tags-by-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "audienceUid": "string",
-  "email": "ava@example.com",
-  "tag": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audienceUid": "string",
+    "email": "ava@example.com",
+    "tag": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/add-contact-tags-by-email', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/add-contact-tags-by-email/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "audienceUid": "string",
-    "email": "ava@example.com",
-    "tag": "string"
+    arguments: {
+      "audienceUid": "string",
+      "email": "ava@example.com",
+      "tag": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

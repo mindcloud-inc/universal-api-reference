@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SquareSpace connection described in
 Retrieves basic site information from Squarespace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/retrieve-basic-site-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/retrieve-basic-site-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/retrieve-basic-site-information?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/retrieve-basic-site-information/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,25 +61,29 @@ See the full [Retrieve Basic Site Information action reference](actions/retrieve
 Updates stock quantities in Squarespace.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/adjust-stock-quantities" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/adjust-stock-quantities/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "idempotencyKey": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idempotencyKey": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/adjust-stock-quantities', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/adjust-stock-quantities/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "idempotencyKey": "string"
+    arguments: {
+      "idempotencyKey": "string"
+    }
   })
 });
 

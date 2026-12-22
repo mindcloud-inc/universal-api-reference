@@ -3,26 +3,28 @@
 Starts AI fashion model generation in Claid AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/claidAI/latest/actions/start-ai-fashion-models
+POST https://connect.mindcloud.co/v2/universal/apps/claidAI/actions/start-ai-fashion-models/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Claid AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Claid AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/claidAI/latest/actions/start-ai-fashion-models" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/claidAI/actions/start-ai-fashion-models/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input": {},
-  "options": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input": {},
+    "options": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/claidAI/latest/actions/start-ai-fashion-models', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/claidAI/actions/start-ai-fashion-models/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/claidAI/
   },
   body: JSON.stringify({
     connectionId,
-    "input": {},
-    "options": {}
+    arguments: {
+      "input": {},
+      "options": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

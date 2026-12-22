@@ -3,29 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zakeke/latest/actions/retrieve-print-ready-file
+POST https://connect.mindcloud.co/v2/universal/apps/zakeke/actions/retrieve-print-ready-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zakeke `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zakeke `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zakeke/latest/actions/retrieve-print-ready-file?connectionId=$CONNECTION_ID&designId=000-RE1olDzbT234viB6D11a10&fileFormat=pdf" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zakeke/actions/retrieve-print-ready-file/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "designId": "000-RE1olDzbT234viB6D11a10",
+    "fileFormat": "pdf"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "designId": "000-RE1olDzbT234viB6D11a10",
-  "fileFormat": "pdf"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zakeke/latest/actions/retrieve-print-ready-file?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zakeke/actions/retrieve-print-ready-file/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "designId": "000-RE1olDzbT234viB6D11a10",
+      "fileFormat": "pdf"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

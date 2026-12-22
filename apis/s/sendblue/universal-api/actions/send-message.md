@@ -3,27 +3,29 @@
 Sends a message through Sendblue.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/send-message
+POST https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/send-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sendblue `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sendblue `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/send-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/send-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "number": "+584248435662",
-  "content": "Stage 3 safe validation",
-  "fromNumber": "+16232843671"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "number": "+584248435662",
+    "content": "Stage 3 safe validation",
+    "fromNumber": "+16232843671"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/send-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/send-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendblue
   },
   body: JSON.stringify({
     connectionId,
-    "number": "+584248435662",
-    "content": "Stage 3 safe validation",
-    "fromNumber": "+16232843671"
+    arguments: {
+      "number": "+584248435662",
+      "content": "Stage 3 safe validation",
+      "fromNumber": "+16232843671"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

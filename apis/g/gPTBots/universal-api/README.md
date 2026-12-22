@@ -11,22 +11,27 @@ GPTBots is an enterprise AI agent platform with REST APIs for conversations, wor
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Agent Information](actions/get-agent-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gPTBots/latest/actions/get-agent-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gPTBots/actions/get-agent-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agent Information](actions/get-agent-information.md) | GET | Retrieves the configured agent information from GPTBots. |
+| [Get Agent Information](actions/get-agent-information.md) | read | Retrieves the configured agent information from GPTBots. |
 

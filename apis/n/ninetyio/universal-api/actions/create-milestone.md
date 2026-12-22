@@ -3,28 +3,30 @@
 Creates a new milestone in Ninety.io.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/create-milestone
+POST https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/create-milestone/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ninety.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ninety.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/create-milestone" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/create-milestone/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "rockId": "string",
-  "title": "string",
-  "dueDate": "2026-06-30T23:59:59.000Z",
-  "teamId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "rockId": "string",
+    "title": "string",
+    "dueDate": "2026-06-30T23:59:59.000Z",
+    "teamId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/create-milestone', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/create-milestone/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ninetyio
   },
   body: JSON.stringify({
     connectionId,
-    "rockId": "string",
-    "title": "string",
-    "dueDate": "2026-06-30T23:59:59.000Z",
-    "teamId": "string"
+    arguments: {
+      "rockId": "string",
+      "title": "string",
+      "dueDate": "2026-06-30T23:59:59.000Z",
+      "teamId": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Cody connection described in [authe
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cody/latest/actions/get-conversation?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cody/actions/get-conversation/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cody/latest/actions/get-conversation?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cody/actions/get-conversation/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,18 +60,20 @@ See the full [Get Conversation action reference](actions/get-conversation.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cody/latest/actions/create-conversation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cody/actions/create-conversation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "botId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "botId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cody/latest/actions/create-conversation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cody/actions/create-conversation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +81,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cody/lat
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "botId": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "botId": "string"
+    }
   })
 });
 

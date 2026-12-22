@@ -3,26 +3,28 @@
 Removes the background from an image with APImage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/aPImage/latest/actions/remove-background
+POST https://connect.mindcloud.co/v2/universal/apps/aPImage/actions/remove-background/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a APImage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a APImage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aPImage/latest/actions/remove-background" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPImage/actions/remove-background/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input_image": "https://example.com/image.png",
-  "prompt": "remove background"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input_image": "https://example.com/image.png",
+    "prompt": "remove background"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aPImage/latest/actions/remove-background', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aPImage/actions/remove-background/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aPImage/
   },
   body: JSON.stringify({
     connectionId,
-    "input_image": "https://example.com/image.png",
-    "prompt": "remove background"
+    arguments: {
+      "input_image": "https://example.com/image.png",
+      "prompt": "remove background"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

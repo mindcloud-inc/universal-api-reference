@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Invoiless connection described in [
 Retrieves invoices from Invoiless.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/invoiless/latest/actions/list-invoices?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invoiless/actions/list-invoices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/invoiless/latest/actions/list-invoices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/invoiless/actions/list-invoices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -105,17 +114,19 @@ See the full [List Invoices action reference](actions/list-invoices.md), or [try
 Creates a new customer in Invoiless.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/invoiless/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invoiless/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "billTo": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "billTo": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/invoiless/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/invoiless/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -123,7 +134,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/invoiles
   },
   body: JSON.stringify({
     connectionId,
-    "billTo": {}
+    arguments: {
+      "billTo": {}
+    }
   })
 });
 

@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/placker/latest/actions/update-checklist
+POST https://connect.mindcloud.co/v2/universal/apps/placker/actions/update-checklist/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Placker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Placker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/placker/latest/actions/update-checklist" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placker/actions/update-checklist/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "checklist": "sjwa8k5le5p1c",
-  "title": "Updated checklist title"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "checklist": "sjwa8k5le5p1c",
+    "title": "Updated checklist title"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/placker/latest/actions/update-checklist', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/placker/actions/update-checklist/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "checklist": "sjwa8k5le5p1c",
-    "title": "Updated checklist title"
+    arguments: {
+      "checklist": "sjwa8k5le5p1c",
+      "title": "Updated checklist title"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

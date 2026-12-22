@@ -3,26 +3,28 @@
 Creates a new subscriber in a Sendcrux email list.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sendcrux/latest/actions/create-subscriber
+POST https://connect.mindcloud.co/v2/universal/apps/sendcrux/actions/create-subscriber/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sendcrux `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sendcrux `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendcrux/latest/actions/create-subscriber" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendcrux/actions/create-subscriber/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "EMAIL": "ava@example.com",
-  "list_uid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "EMAIL": "ava@example.com",
+    "list_uid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendcrux/latest/actions/create-subscriber', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendcrux/actions/create-subscriber/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendcrux
   },
   body: JSON.stringify({
     connectionId,
-    "EMAIL": "ava@example.com",
-    "list_uid": "string"
+    arguments: {
+      "EMAIL": "ava@example.com",
+      "list_uid": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,38 @@
 Retrieves NDCs for an SPL from DailyMed.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dailyMed/latest/actions/list-spl-ndcs
+POST https://connect.mindcloud.co/v2/universal/apps/dailyMed/actions/list-spl-ndcs/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DailyMed `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DailyMed `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dailyMed/latest/actions/list-spl-ndcs?connectionId=$CONNECTION_ID&setid=4543e156-1deb-666e-e063-6394a90a719c" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dailyMed/actions/list-spl-ndcs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "setid": "4543e156-1deb-666e-e063-6394a90a719c"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "setid": "4543e156-1deb-666e-e063-6394a90a719c"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dailyMed/latest/actions/list-spl-ndcs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dailyMed/actions/list-spl-ndcs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "setid": "4543e156-1deb-666e-e063-6394a90a719c"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

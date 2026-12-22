@@ -3,33 +3,37 @@
 Links entities to a company in OkoCRM.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/okoCRM/latest/actions/link-company-entities
+POST https://connect.mindcloud.co/v2/universal/apps/okoCRM/actions/link-company-entities/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OkoCRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OkoCRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/okoCRM/latest/actions/link-company-entities" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/okoCRM/actions/link-company-entities/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "company_id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "company_id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/okoCRM/latest/actions/link-company-entities', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/okoCRM/actions/link-company-entities/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "company_id": 1
+    arguments: {
+      "company_id": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

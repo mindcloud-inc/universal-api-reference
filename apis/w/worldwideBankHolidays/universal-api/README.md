@@ -11,49 +11,56 @@ Access public holiday, bank holiday, supported country, long weekend, and upcomi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Today Public Holiday](actions/check-today-public-holiday.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/worldwideBankHolidays/latest/actions/check-today-public-holiday?connectionId=$CONNECTION_ID&countryCode=US" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/worldwideBankHolidays/actions/check-today-public-holiday/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "countryCode": "US"
+  }
+}'
 ```
 
 ## Actions (8)
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Country Info](actions/get-country-info.md) | GET |  |
-| [List Available Countries](actions/list-available-countries.md) | GET |  |
+| [Get Country Info](actions/get-country-info.md) | read |  |
+| [List Available Countries](actions/list-available-countries.md) | read |  |
 
 ### Long Weekend
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Long Weekends](actions/list-long-weekends.md) | GET |  |
+| [List Long Weekends](actions/list-long-weekends.md) | read |  |
 
 ### Public Holiday
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Holidays](actions/list-public-holidays.md) | GET |  |
-| [List Upcoming Public Holidays](actions/list-upcoming-public-holidays.md) | GET |  |
-| [List Worldwide Upcoming Public Holidays](actions/list-worldwide-upcoming-public-holidays.md) | GET |  |
+| [List Public Holidays](actions/list-public-holidays.md) | read |  |
+| [List Upcoming Public Holidays](actions/list-upcoming-public-holidays.md) | read |  |
+| [List Worldwide Upcoming Public Holidays](actions/list-worldwide-upcoming-public-holidays.md) | read |  |
 
 ### Public Holiday Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Today Public Holiday](actions/check-today-public-holiday.md) | GET |  |
+| [Check Today Public Holiday](actions/check-today-public-holiday.md) | read |  |
 
 ### Version Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Version](actions/get-api-version.md) | GET |  |
+| [Get API Version](actions/get-api-version.md) | read |  |
 

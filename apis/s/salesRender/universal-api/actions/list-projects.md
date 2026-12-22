@@ -3,28 +3,38 @@
 Retrieves projects from SalesRender.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/salesRender/latest/actions/list-projects
+POST https://connect.mindcloud.co/v2/universal/apps/salesRender/actions/list-projects/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SalesRender `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SalesRender `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesRender/latest/actions/list-projects?connectionId=$CONNECTION_ID&query=query%20%7B%20projectsFetcher%20%7B%20projects%20%7B%20id%20name%20archived%20%7D%20%7D%20%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesRender/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query { projectsFetcher { projects { id name archived } } }"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query { projectsFetcher { projects { id name archived } } }"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/salesRender/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesRender/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query { projectsFetcher { projects { id name archived } } }"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

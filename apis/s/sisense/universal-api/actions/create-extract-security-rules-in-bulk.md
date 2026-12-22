@@ -3,39 +3,20 @@
 Creates extract security rules in Sisense.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sisense/latest/actions/create-extract-security-rules-in-bulk
+POST https://connect.mindcloud.co/v2/universal/apps/sisense/actions/create-extract-security-rules-in-bulk/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sisense `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sisense `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sisense/latest/actions/create-extract-security-rules-in-bulk" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sisense/actions/create-extract-security-rules-in-bulk/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "[0].server": "string",
-  "[0].elasticube": "string",
-  "[0].table": "string",
-  "[0].column": "string",
-  "[0].datatype": "text",
-  "[0].allMembers": "true",
-  "[0].shares[0].party": "string",
-  "[0].shares[0].type": "user"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sisense/latest/actions/create-extract-security-rules-in-bulk', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "[0].server": "string",
     "[0].elasticube": "string",
     "[0].table": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sisense/
     "[0].allMembers": "true",
     "[0].shares[0].party": "string",
     "[0].shares[0].type": "user"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sisense/actions/create-extract-security-rules-in-bulk/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "[0].server": "string",
+      "[0].elasticube": "string",
+      "[0].table": "string",
+      "[0].column": "string",
+      "[0].datatype": "text",
+      "[0].allMembers": "true",
+      "[0].shares[0].party": "string",
+      "[0].shares[0].type": "user"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

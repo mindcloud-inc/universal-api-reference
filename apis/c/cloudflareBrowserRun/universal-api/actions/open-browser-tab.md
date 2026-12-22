@@ -3,25 +3,27 @@
 Opens a new browser tab in Cloudflare Browser Run.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cloudflareBrowserRun/latest/actions/open-browser-tab
+POST https://connect.mindcloud.co/v2/universal/apps/cloudflareBrowserRun/actions/open-browser-tab/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cloudflare Browser Run `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cloudflare Browser Run `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cloudflareBrowserRun/latest/actions/open-browser-tab" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudflareBrowserRun/actions/open-browser-tab/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sessionId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sessionId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudflareBrowserRun/latest/actions/open-browser-tab', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudflareBrowserRun/actions/open-browser-tab/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudfla
   },
   body: JSON.stringify({
     connectionId,
-    "sessionId": "string"
+    arguments: {
+      "sessionId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

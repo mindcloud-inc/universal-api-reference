@@ -3,28 +3,30 @@
 Invites a new employee to your Insightful account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/insightful/latest/actions/invite-employee
+POST https://connect.mindcloud.co/v2/universal/apps/insightful/actions/invite-employee/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Insightful `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Insightful `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/insightful/latest/actions/invite-employee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insightful/actions/invite-employee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "name": "Ava Chen",
-  "sharedSettingsId": "string",
-  "teamId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "name": "Ava Chen",
+    "sharedSettingsId": "string",
+    "teamId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/insightful/latest/actions/invite-employee', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/insightful/actions/invite-employee/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/insightf
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "name": "Ava Chen",
-    "sharedSettingsId": "string",
-    "teamId": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "name": "Ava Chen",
+      "sharedSettingsId": "string",
+      "teamId": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

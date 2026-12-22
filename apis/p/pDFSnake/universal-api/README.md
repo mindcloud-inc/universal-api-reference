@@ -11,28 +11,33 @@ Impose PDF, PNG, and JPEG files into booklets, business cards, and other print l
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Byte Balance](actions/get-byte-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFSnake/latest/actions/get-byte-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFSnake/actions/get-byte-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Byte Balance](actions/get-byte-balance.md) | GET | Retrieves your current byte balance from PDF Snake. |
+| [Get Byte Balance](actions/get-byte-balance.md) | read | Retrieves your current byte balance from PDF Snake. |
 
 ### Imposed File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Impose Document](actions/impose-document.md) | POST | Creates an imposed document from uploaded files in PDF Snake. |
+| [Impose Document](actions/impose-document.md) | create | Creates an imposed document from uploaded files in PDF Snake. |
 

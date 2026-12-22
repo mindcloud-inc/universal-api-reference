@@ -11,69 +11,74 @@ Manage Lodgify properties, availability, reservations, rates, and webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Properties](actions/list-properties.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lodgify/latest/actions/list-properties?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lodgify/actions/list-properties/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Availability](actions/list-availability.md) | GET | Retrieves availability calendar data from Lodgify. |
-| [Update Room Availability](actions/update-room-availability.md) | PUT | Updates a room's availability in Lodgify. |
+| [List Availability](actions/list-availability.md) | read | Retrieves availability calendar data from Lodgify. |
+| [Update Room Availability](actions/update-room-availability.md) | update | Updates a room's availability in Lodgify. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves a list of countries from Lodgify. |
+| [List Countries](actions/list-countries.md) | read | Retrieves a list of countries from Lodgify. |
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves a list of currencies from Lodgify. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves a list of currencies from Lodgify. |
 
 ### Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Property](actions/get-property.md) | GET | Retrieves details for a property from Lodgify. |
-| [List Properties](actions/list-properties.md) | GET | Retrieves a list of properties from Lodgify. |
+| [Get Property](actions/get-property.md) | read | Retrieves details for a property from Lodgify. |
+| [List Properties](actions/list-properties.md) | read | Retrieves a list of properties from Lodgify. |
 
 ### Rate Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Rate Calendar](actions/get-rate-calendar.md) | GET | Retrieves a nightly rate calendar from Lodgify. |
+| [Get Rate Calendar](actions/get-rate-calendar.md) | read | Retrieves a nightly rate calendar from Lodgify. |
 
 ### Reservation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Booking](actions/get-booking.md) | GET | Retrieves details for a booking from Lodgify. |
-| [Get Thread Details](actions/get-thread-details.md) | GET | Retrieves message thread details from Lodgify. |
-| [List Bookings](actions/list-bookings.md) | GET | Retrieves bookings and enquiries from Lodgify. |
-| [Update Reservation Status](actions/update-reservation-status.md) | PUT | Updates a booking's status in Lodgify. |
+| [Get Booking](actions/get-booking.md) | read | Retrieves details for a booking from Lodgify. |
+| [Get Thread Details](actions/get-thread-details.md) | read | Retrieves message thread details from Lodgify. |
+| [List Bookings](actions/list-bookings.md) | read | Retrieves bookings and enquiries from Lodgify. |
+| [Update Reservation Status](actions/update-reservation-status.md) | update | Updates a booking's status in Lodgify. |
 
 ### Room
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Rooms](actions/list-available-rooms.md) | GET | Retrieves available room types from Lodgify. |
+| [List Available Rooms](actions/list-available-rooms.md) | read | Retrieves available room types from Lodgify. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves a list of webhooks from Lodgify. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves a list of webhooks from Lodgify. |
 

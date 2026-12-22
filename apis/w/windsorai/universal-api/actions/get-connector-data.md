@@ -3,29 +3,40 @@
 Retrieves report data from one Windsor.ai connector.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/windsorai/latest/actions/get-connector-data
+POST https://connect.mindcloud.co/v2/universal/apps/windsorai/actions/get-connector-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Windsor.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Windsor.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/windsorai/latest/actions/get-connector-data?connectionId=$CONNECTION_ID&connector=string&fields=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/windsorai/actions/get-connector-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "connector": "string",
+    "fields": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "connector": "string",
-  "fields": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/windsorai/latest/actions/get-connector-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/windsorai/actions/get-connector-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "connector": "string",
+      "fields": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

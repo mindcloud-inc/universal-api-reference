@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ManyChat connection described in [a
 Retrieves connected page details from ManyChat.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/manyChat/latest/actions/get-page-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/manyChat/actions/get-page-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/manyChat/latest/actions/get-page-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/manyChat/actions/get-page-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,27 +61,31 @@ See the full [Get Page Info action reference](actions/get-page-info.md), or [try
 Adds a tag to a subscriber in ManyChat.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/manyChat/latest/actions/add-tag-to-subscriber" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/manyChat/actions/add-tag-to-subscriber/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subscriber_id": 1,
-  "tag_id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscriber_id": 1,
+    "tag_id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/manyChat/latest/actions/add-tag-to-subscriber', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/manyChat/actions/add-tag-to-subscriber/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "subscriber_id": 1,
-    "tag_id": 1
+    arguments: {
+      "subscriber_id": 1,
+      "tag_id": 1
+    }
   })
 });
 

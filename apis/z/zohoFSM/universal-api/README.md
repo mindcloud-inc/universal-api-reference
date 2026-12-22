@@ -11,80 +11,85 @@ Zoho FSM helps teams manage field service requests, work orders, appointments, c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Requests](actions/list-requests.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/list-requests?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/list-requests/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST | Creates a new company in Zoho FSM. |
-| [Get Company](actions/get-company.md) | GET | Retrieves company details from Zoho FSM. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves companies from Zoho FSM. |
+| [Create Company](actions/create-company.md) | create | Creates a new company in Zoho FSM. |
+| [Get Company](actions/get-company.md) | read | Retrieves company details from Zoho FSM. |
+| [List Companies](actions/list-companies.md) | read | Retrieves companies from Zoho FSM. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Zoho FSM. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves contact details from Zoho FSM. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Zoho FSM. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Zoho FSM. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves contact details from Zoho FSM. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from Zoho FSM. |
 
 ### Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Estimate](actions/create-estimate.md) | POST | Creates a new estimate in Zoho FSM. |
-| [Get Estimate](actions/get-estimate.md) | GET | Retrieves estimate details from Zoho FSM. |
-| [List Estimates](actions/list-estimates.md) | GET | Retrieves estimates from Zoho FSM. |
+| [Create Estimate](actions/create-estimate.md) | create | Creates a new estimate in Zoho FSM. |
+| [Get Estimate](actions/get-estimate.md) | read | Retrieves estimate details from Zoho FSM. |
+| [List Estimates](actions/list-estimates.md) | read | Retrieves estimates from Zoho FSM. |
 
 ### Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Request](actions/create-request.md) | POST | Creates a new request in Zoho FSM. |
-| [Get Request](actions/get-request.md) | GET | Retrieves request details from Zoho FSM. |
-| [List Requests](actions/list-requests.md) | GET | Retrieves requests from Zoho FSM. |
-| [Update Request](actions/update-request.md) | PUT | Updates an existing request in Zoho FSM. |
+| [Create Request](actions/create-request.md) | create | Creates a new request in Zoho FSM. |
+| [Get Request](actions/get-request.md) | read | Retrieves request details from Zoho FSM. |
+| [List Requests](actions/list-requests.md) | read | Retrieves requests from Zoho FSM. |
+| [Update Request](actions/update-request.md) | update | Updates an existing request in Zoho FSM. |
 
 ### Request Transition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Request Transitions](actions/list-request-transitions.md) | GET | Retrieves available request transitions from Zoho FSM. |
-| [Perform Request Transition](actions/perform-request-transition.md) | PUT | Performs a request blueprint transition in Zoho FSM. |
+| [List Request Transitions](actions/list-request-transitions.md) | read | Retrieves available request transitions from Zoho FSM. |
+| [Perform Request Transition](actions/perform-request-transition.md) | update | Performs a request blueprint transition in Zoho FSM. |
 
 ### Service Appointment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Service Appointment](actions/create-service-appointment.md) | POST | Creates a new service appointment in Zoho FSM. |
-| [List Service Appointments](actions/list-service-appointments.md) | GET | Retrieves service appointments from Zoho FSM. |
-| [Update Service Appointment](actions/update-service-appointment.md) | PUT | Updates an existing service appointment in Zoho FSM. |
+| [Create Service Appointment](actions/create-service-appointment.md) | create | Creates a new service appointment in Zoho FSM. |
+| [List Service Appointments](actions/list-service-appointments.md) | read | Retrieves service appointments from Zoho FSM. |
+| [Update Service Appointment](actions/update-service-appointment.md) | update | Updates an existing service appointment in Zoho FSM. |
 
 ### Work Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Work Order](actions/create-work-order.md) | POST | Creates a new work order in Zoho FSM. |
-| [Get Work Order](actions/get-work-order.md) | GET | Retrieves work order details from Zoho FSM. |
-| [List Work Orders](actions/list-work-orders.md) | GET | Retrieves work orders from Zoho FSM. |
-| [Update Work Order](actions/update-work-order.md) | PUT | Updates an existing work order in Zoho FSM. |
+| [Create Work Order](actions/create-work-order.md) | create | Creates a new work order in Zoho FSM. |
+| [Get Work Order](actions/get-work-order.md) | read | Retrieves work order details from Zoho FSM. |
+| [List Work Orders](actions/list-work-orders.md) | read | Retrieves work orders from Zoho FSM. |
+| [Update Work Order](actions/update-work-order.md) | update | Updates an existing work order in Zoho FSM. |
 
 ### Work Order Transition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Work Order Transitions](actions/list-work-order-transitions.md) | GET | Retrieves available work order transitions from Zoho FSM. |
-| [Perform Work Order Transition](actions/perform-work-order-transition.md) | PUT | Performs a work order blueprint transition in Zoho FSM. |
+| [List Work Order Transitions](actions/list-work-order-transitions.md) | read | Retrieves available work order transitions from Zoho FSM. |
+| [Perform Work Order Transition](actions/perform-work-order-transition.md) | update | Performs a work order blueprint transition in Zoho FSM. |
 

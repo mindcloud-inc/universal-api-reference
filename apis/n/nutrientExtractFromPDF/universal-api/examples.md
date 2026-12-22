@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Nutrient - Extract from PDF connect
 Converts a PDF to Markdown with Nutrient.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nutrientExtractFromPDF/latest/actions/convert-pdf-to-markdown?connectionId=$CONNECTION_ID&file=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nutrientExtractFromPDF/actions/convert-pdf-to-markdown/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "file": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nutrientExtractFromPDF/latest/actions/convert-pdf-to-markdown?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nutrientExtractFromPDF/actions/convert-pdf-to-markdown/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "file": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

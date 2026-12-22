@@ -11,100 +11,105 @@
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fx/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fx/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Array
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert CSV to Array](actions/convert-csv-to-array.md) | POST | Converts a CSV file into an array of objects. |
-| [Filter Array](actions/filter-array.md) | GET | Filters an array by a comparison operator. |
-| [Remove Duplicates](actions/remove-duplicates.md) | GET | Removes duplicate items from an array. |
+| [Convert CSV to Array](actions/convert-csv-to-array.md) | create | Converts a CSV file into an array of objects. |
+| [Filter Array](actions/filter-array.md) | read | Filters an array by a comparison operator. |
+| [Remove Duplicates](actions/remove-duplicates.md) | read | Removes duplicate items from an array. |
 
 ### Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Asset to Base64](actions/convert-asset-to-base64.md) | POST | Converts an asset or URL into a base64 string. |
-| [Upload Asset](actions/upload-asset.md) | POST | Uploads an asset to 1001fx and returns a temporary download URL. |
+| [Convert Asset to Base64](actions/convert-asset-to-base64.md) | create | Converts an asset or URL into a base64 string. |
+| [Upload Asset](actions/upload-asset.md) | create | Uploads an asset to 1001fx and returns a temporary download URL. |
 
 ### Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Content](actions/get-content.md) | GET | Retrieves structured content from a URL in 1001fx. |
+| [Get Content](actions/get-content.md) | read | Retrieves structured content from a URL in 1001fx. |
 
 ### Credit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credits](actions/get-credits.md) | GET | Retrieves your current 1001fx API credit balance. |
+| [Get Credits](actions/get-credits.md) | read | Retrieves your current 1001fx API credit balance. |
 
 ### Date Time
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Format Date and Time](actions/format-date-and-time.md) | GET | Formats a date and time into a specified output format. |
+| [Format Date and Time](actions/format-date-and-time.md) | read | Formats a date and time into a specified output format. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Office Document](actions/convert-office-document.md) | POST | Converts an office document into a PDF. |
-| [Merge PDFs](actions/merge-pdfs.md) | POST | Merges up to three PDFs into one PDF. |
-| [Split PDF](actions/split-pdf.md) | POST | Splits a PDF into individual pages in a ZIP file. |
+| [Convert Office Document](actions/convert-office-document.md) | create | Converts an office document into a PDF. |
+| [Merge PDFs](actions/merge-pdfs.md) | create | Merges up to three PDFs into one PDF. |
+| [Split PDF](actions/split-pdf.md) | create | Splits a PDF into individual pages in a ZIP file. |
 
 ### Fake Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Fake Data](actions/create-fake-data.md) | POST | Creates fake test data with 1001fx. |
+| [Create Fake Data](actions/create-fake-data.md) | create | Creates fake test data with 1001fx. |
 
 ### Html
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Scrape HTML](actions/scrape-html.md) | GET | Retrieves structured content from HTML or a website. |
+| [Scrape HTML](actions/scrape-html.md) | read | Retrieves structured content from HTML or a website. |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Crop Image](actions/crop-image.md) | POST | Crops an image by width, height, and coordinates. |
-| [Get Image Metadata](actions/get-image-metadata.md) | GET | Retrieves metadata from an image file. |
-| [HTML to Image](actions/html-to-image.md) | POST | Converts HTML or a URL into an image. |
-| [Resize Image](actions/resize-image.md) | POST | Resizes an image to specified dimensions. |
+| [Crop Image](actions/crop-image.md) | create | Crops an image by width, height, and coordinates. |
+| [Get Image Metadata](actions/get-image-metadata.md) | read | Retrieves metadata from an image file. |
+| [HTML to Image](actions/html-to-image.md) | create | Converts HTML or a URL into an image. |
+| [Resize Image](actions/resize-image.md) | create | Resizes an image to specified dimensions. |
 
 ### Json
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get JSON Keys and Values](actions/get-json-keys-and-values.md) | GET | Retrieves JSON object keys and values. |
-| [Parse String to JSON](actions/parse-string-to-json.md) | POST | Parses a string into a JSON object. |
-| [Search JSON](actions/search-json.md) | GET | Finds matching key-value pairs in a JSON object. |
-| [Stringify JSON](actions/stringify-json.md) | POST | Converts a JSON object into a string. |
-| [Transform JSON](actions/transform-json.md) | POST | Transforms JSON into another structure using a template. |
+| [Get JSON Keys and Values](actions/get-json-keys-and-values.md) | read | Retrieves JSON object keys and values. |
+| [Parse String to JSON](actions/parse-string-to-json.md) | create | Parses a string into a JSON object. |
+| [Search JSON](actions/search-json.md) | read | Finds matching key-value pairs in a JSON object. |
+| [Stringify JSON](actions/stringify-json.md) | create | Converts a JSON object into a string. |
+| [Transform JSON](actions/transform-json.md) | create | Transforms JSON into another structure using a template. |
 
 ### Qr Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate QR Code](actions/generate-qr-code.md) | POST | Creates a QR code from text. |
+| [Generate QR Code](actions/generate-qr-code.md) | create | Creates a QR code from text. |
 
 ### String
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate String Format](actions/validate-string-format.md) | GET | Validates a string against a supported format. |
+| [Validate String Format](actions/validate-string-format.md) | read | Validates a string against a supported format. |
 

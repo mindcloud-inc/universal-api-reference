@@ -3,26 +3,28 @@
 Assigns services to a calendar in eTermin.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eTermin/latest/actions/assign-calendar-services
+POST https://connect.mindcloud.co/v2/universal/apps/eTermin/actions/assign-calendar-services/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a eTermin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a eTermin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eTermin/latest/actions/assign-calendar-services" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eTermin/actions/assign-calendar-services/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "calendarid": "string",
-  "serviceid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "calendarid": "string",
+    "serviceid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eTermin/latest/actions/assign-calendar-services', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eTermin/actions/assign-calendar-services/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eTermin/
   },
   body: JSON.stringify({
     connectionId,
-    "calendarid": "string",
-    "serviceid": "string"
+    arguments: {
+      "calendarid": "string",
+      "serviceid": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

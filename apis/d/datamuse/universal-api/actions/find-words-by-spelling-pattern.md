@@ -3,28 +3,38 @@
 Finds words in Datamuse by spelling pattern.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/datamuse/latest/actions/find-words-by-spelling-pattern
+POST https://connect.mindcloud.co/v2/universal/apps/datamuse/actions/find-words-by-spelling-pattern/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Datamuse `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Datamuse `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datamuse/latest/actions/find-words-by-spelling-pattern?connectionId=$CONNECTION_ID&spellingPattern=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datamuse/actions/find-words-by-spelling-pattern/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spellingPattern": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "spellingPattern": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/datamuse/latest/actions/find-words-by-spelling-pattern?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datamuse/actions/find-words-by-spelling-pattern/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "spellingPattern": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

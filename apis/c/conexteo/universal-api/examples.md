@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Conexteo connection described in [a
 Finds contact lists in Conexteo.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/conexteo/latest/actions/list-contact-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/conexteo/actions/list-contact-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/conexteo/latest/actions/list-contact-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/conexteo/actions/list-contact-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,20 +56,22 @@ See the full [List Contact Lists action reference](actions/list-contact-lists.md
 Creates contacts in Conexteo.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/conexteo/latest/actions/add-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/conexteo/actions/add-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactlist_id": 1,
-  "contacts[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactlist_id": 1,
+    "contacts[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/conexteo/latest/actions/add-contacts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/conexteo/actions/add-contacts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +79,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/conexteo
   },
   body: JSON.stringify({
     connectionId,
-    "contactlist_id": 1,
-    "contacts[]": [{}]
+    arguments: {
+      "contactlist_id": 1,
+      "contacts[]": [{}]
+    }
   })
 });
 

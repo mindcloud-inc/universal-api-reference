@@ -3,31 +3,33 @@
 Uploads a template document to airSlate.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/airslate/latest/actions/upload-template-document
+POST https://connect.mindcloud.co/v2/universal/apps/airslate/actions/upload-template-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Airslate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Airslate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/airslate/latest/actions/upload-template-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airslate/actions/upload-template-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/airslate/latest/actions/upload-template-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airslate/actions/upload-template-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

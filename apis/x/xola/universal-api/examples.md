@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Xola connection described in [authe
 Finds experiences in Xola.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xola/latest/actions/list-experiences?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xola/actions/list-experiences/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/xola/latest/actions/list-experiences?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xola/actions/list-experiences/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -104,19 +113,21 @@ See the full [List Experiences action reference](actions/list-experiences.md), o
 Creates a new affiliate for a seller in Xola.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xola/latest/actions/create-affiliate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xola/actions/create-affiliate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "code": "string",
-  "id": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "code": "string",
+    "id": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xola/latest/actions/create-affiliate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xola/actions/create-affiliate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -124,9 +135,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xola/lat
   },
   body: JSON.stringify({
     connectionId,
-    "code": "string",
-    "id": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "code": "string",
+      "id": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

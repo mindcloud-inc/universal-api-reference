@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/voiceShot/latest/actions/delete-pending-calls": {
-      "delete": {
+    "/v2/universal/apps/voiceShot/actions/delete-pending-calls/run": {
+      "post": {
         "operationId": "voiceShot.delete-pending-calls",
         "summary": "Delete Pending Calls",
         "description": "Deletes pending calls from a VoiceShot campaign.",
@@ -33,42 +33,47 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "callIds[]"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "callIds[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Call identifiers to remove from the pending queue."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
-          },
-          {
-            "name": "menuId",
-            "in": "query",
-            "required": true,
-            "description": "VoiceShot campaign identifier.",
-            "schema": {
-              "type": "string",
-              "description": "VoiceShot campaign identifier."
-            }
-          },
-          {
-            "name": "callIds[]",
-            "in": "query",
-            "required": true,
-            "description": "Call identifiers to remove from the pending queue.",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "Call identifiers to remove from the pending queue."
-            },
-            "style": "form",
-            "explode": false
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -78,8 +83,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -114,122 +118,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/delete-sound-file": {
-      "delete": {
+    "/v2/universal/apps/voiceShot/actions/delete-sound-file/run": {
+      "post": {
         "operationId": "voiceShot.delete-sound-file",
         "summary": "Delete Sound File",
         "description": "Deletes a sound file from VoiceShot.",
@@ -241,27 +157,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filename",
-            "in": "query",
-            "required": true,
-            "description": "WAV filename to delete from VoiceShot.",
-            "schema": {
-              "type": "string",
-              "description": "WAV filename to delete from VoiceShot."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "filename"
+                    ],
+                    "properties": {
+                      "filename": {
+                        "type": "string",
+                        "description": "WAV filename to delete from VoiceShot."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -271,8 +199,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -307,122 +234,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/pause-pending-calls": {
-      "put": {
+    "/v2/universal/apps/voiceShot/actions/pause-pending-calls/run": {
+      "post": {
         "operationId": "voiceShot.pause-pending-calls",
         "summary": "Pause Pending Calls",
         "description": "Pauses pending calls in a VoiceShot campaign.",
@@ -441,17 +280,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -468,8 +315,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -504,122 +350,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/query-call-by-call-id": {
-      "get": {
+    "/v2/universal/apps/voiceShot/actions/query-call-by-call-id/run": {
+      "post": {
         "operationId": "voiceShot.query-call-by-call-id",
         "summary": "Query Call By Call ID",
         "description": "Retrieves a call from VoiceShot by call ID.",
@@ -631,46 +389,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "menuId",
-            "in": "query",
-            "required": true,
-            "description": "VoiceShot campaign identifier.",
-            "schema": {
-              "type": "string",
-              "description": "VoiceShot campaign identifier."
-            }
-          },
-          {
-            "name": "callId",
-            "in": "query",
-            "required": true,
-            "description": "Call identifier to query.",
-            "schema": {
-              "type": "string",
-              "description": "Call identifier to query."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "callId"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "callId": {
+                        "type": "string",
+                        "description": "Call identifier to query."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -680,8 +440,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -728,122 +487,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/query-calls-by-menu-id": {
-      "get": {
+    "/v2/universal/apps/voiceShot/actions/query-calls-by-menu-id/run": {
+      "post": {
         "operationId": "voiceShot.query-calls-by-menu-id",
         "summary": "Query Calls By Menu ID",
         "description": "Retrieves calls from VoiceShot by menu ID.",
@@ -855,36 +526,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "menuId",
-            "in": "query",
-            "required": true,
-            "description": "VoiceShot campaign identifier.",
-            "schema": {
-              "type": "string",
-              "description": "VoiceShot campaign identifier."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -894,8 +572,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -942,121 +619,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/send-per-recipient-sms-batch": {
+    "/v2/universal/apps/voiceShot/actions/send-per-recipient-sms-batch/run": {
       "post": {
         "operationId": "voiceShot.send-per-recipient-sms-batch",
         "summary": "Send Per-Recipient SMS Batch",
@@ -1076,52 +665,60 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId",
-                  "recipients[]",
-                  "recipients[].number",
-                  "recipients[].message"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
-                  },
-                  "recipients[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "recipients[]",
+                      "recipients[].number",
+                      "recipients[].message"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "recipients[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Recipient list with per-recipient SMS content."
+                      },
+                      "recipients[].number": {
+                        "type": "string",
+                        "description": "Destination phone number."
+                      },
+                      "recipients[].message": {
+                        "type": "string",
+                        "description": "SMS body for this recipient."
+                      },
+                      "recipients[].callId": {
+                        "type": "string",
+                        "description": "Optional client-defined call identifier."
+                      },
+                      "recipients[].callerId": {
+                        "type": "string",
+                        "description": "Optional caller ID for this recipient."
+                      },
+                      "recipients[].countryCode": {
+                        "type": "string",
+                        "description": "Optional country code."
+                      },
+                      "recipients[].dateAndTime": {
+                        "type": "string",
+                        "description": "Optional scheduled delivery time."
+                      }
                     },
-                    "description": "Recipient list with per-recipient SMS content."
-                  },
-                  "recipients[].number": {
-                    "type": "string",
-                    "description": "Destination phone number."
-                  },
-                  "recipients[].message": {
-                    "type": "string",
-                    "description": "SMS body for this recipient."
-                  },
-                  "recipients[].callId": {
-                    "type": "string",
-                    "description": "Optional client-defined call identifier."
-                  },
-                  "recipients[].callerId": {
-                    "type": "string",
-                    "description": "Optional caller ID for this recipient."
-                  },
-                  "recipients[].countryCode": {
-                    "type": "string",
-                    "description": "Optional country code."
-                  },
-                  "recipients[].dateAndTime": {
-                    "type": "string",
-                    "description": "Optional scheduled delivery time."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1138,8 +735,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1174,121 +770,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/send-per-recipient-tts-voice-batch": {
+    "/v2/universal/apps/voiceShot/actions/send-per-recipient-tts-voice-batch/run": {
       "post": {
         "operationId": "voiceShot.send-per-recipient-tts-voice-batch",
         "summary": "Send Per-Recipient TTS Voice Batch",
@@ -1308,65 +816,73 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId",
-                  "promptId",
-                  "recipients[]",
-                  "recipients[].number",
-                  "recipients[].message"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
-                  },
-                  "callerId": {
-                    "type": "string",
-                    "description": "Optional default caller ID when a recipient does not provide one."
-                  },
-                  "promptId": {
-                    "type": "string",
-                    "description": "Prompt identifier inside the VoiceShot campaign."
-                  },
-                  "recipients[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "promptId",
+                      "recipients[]",
+                      "recipients[].number",
+                      "recipients[].message"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "callerId": {
+                        "type": "string",
+                        "description": "Optional default caller ID when a recipient does not provide one."
+                      },
+                      "promptId": {
+                        "type": "string",
+                        "description": "Prompt identifier inside the VoiceShot campaign."
+                      },
+                      "recipients[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Recipient list with per-recipient TTS content."
+                      },
+                      "recipients[].number": {
+                        "type": "string",
+                        "description": "Destination phone number."
+                      },
+                      "recipients[].message": {
+                        "type": "string",
+                        "description": "Text-to-speech message to speak for this recipient."
+                      },
+                      "recipients[].callId": {
+                        "type": "string",
+                        "description": "Optional client-defined call identifier."
+                      },
+                      "recipients[].callerId": {
+                        "type": "string",
+                        "description": "Optional caller ID override."
+                      },
+                      "recipients[].countryCode": {
+                        "type": "string",
+                        "description": "Optional country code."
+                      },
+                      "recipients[].dateAndTime": {
+                        "type": "string",
+                        "description": "Optional scheduled delivery time."
+                      },
+                      "recipients[].transferTo": {
+                        "type": "string",
+                        "description": "Optional transfer target for this recipient."
+                      }
                     },
-                    "description": "Recipient list with per-recipient TTS content."
-                  },
-                  "recipients[].number": {
-                    "type": "string",
-                    "description": "Destination phone number."
-                  },
-                  "recipients[].message": {
-                    "type": "string",
-                    "description": "Text-to-speech message to speak for this recipient."
-                  },
-                  "recipients[].callId": {
-                    "type": "string",
-                    "description": "Optional client-defined call identifier."
-                  },
-                  "recipients[].callerId": {
-                    "type": "string",
-                    "description": "Optional caller ID override."
-                  },
-                  "recipients[].countryCode": {
-                    "type": "string",
-                    "description": "Optional country code."
-                  },
-                  "recipients[].dateAndTime": {
-                    "type": "string",
-                    "description": "Optional scheduled delivery time."
-                  },
-                  "recipients[].transferTo": {
-                    "type": "string",
-                    "description": "Optional transfer target for this recipient."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1383,8 +899,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1419,121 +934,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/send-per-recipient-wav-voice-batch": {
+    "/v2/universal/apps/voiceShot/actions/send-per-recipient-wav-voice-batch/run": {
       "post": {
         "operationId": "voiceShot.send-per-recipient-wav-voice-batch",
         "summary": "Send Per-Recipient WAV Voice Batch",
@@ -1553,65 +980,73 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId",
-                  "promptId",
-                  "recipients[]",
-                  "recipients[].number",
-                  "recipients[].filename"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
-                  },
-                  "callerId": {
-                    "type": "string",
-                    "description": "Optional default caller ID when a recipient does not provide one."
-                  },
-                  "promptId": {
-                    "type": "string",
-                    "description": "Prompt identifier inside the VoiceShot campaign."
-                  },
-                  "recipients[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "promptId",
+                      "recipients[]",
+                      "recipients[].number",
+                      "recipients[].filename"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "callerId": {
+                        "type": "string",
+                        "description": "Optional default caller ID when a recipient does not provide one."
+                      },
+                      "promptId": {
+                        "type": "string",
+                        "description": "Prompt identifier inside the VoiceShot campaign."
+                      },
+                      "recipients[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Recipient list with per-recipient WAV prompts."
+                      },
+                      "recipients[].number": {
+                        "type": "string",
+                        "description": "Destination phone number."
+                      },
+                      "recipients[].filename": {
+                        "type": "string",
+                        "description": "Previously uploaded WAV file to play for this recipient."
+                      },
+                      "recipients[].callId": {
+                        "type": "string",
+                        "description": "Optional client-defined call identifier."
+                      },
+                      "recipients[].callerId": {
+                        "type": "string",
+                        "description": "Optional caller ID override."
+                      },
+                      "recipients[].countryCode": {
+                        "type": "string",
+                        "description": "Optional country code."
+                      },
+                      "recipients[].dateAndTime": {
+                        "type": "string",
+                        "description": "Optional scheduled delivery time."
+                      },
+                      "recipients[].transferTo": {
+                        "type": "string",
+                        "description": "Optional transfer target for this recipient."
+                      }
                     },
-                    "description": "Recipient list with per-recipient WAV prompts."
-                  },
-                  "recipients[].number": {
-                    "type": "string",
-                    "description": "Destination phone number."
-                  },
-                  "recipients[].filename": {
-                    "type": "string",
-                    "description": "Previously uploaded WAV file to play for this recipient."
-                  },
-                  "recipients[].callId": {
-                    "type": "string",
-                    "description": "Optional client-defined call identifier."
-                  },
-                  "recipients[].callerId": {
-                    "type": "string",
-                    "description": "Optional caller ID override."
-                  },
-                  "recipients[].countryCode": {
-                    "type": "string",
-                    "description": "Optional country code."
-                  },
-                  "recipients[].dateAndTime": {
-                    "type": "string",
-                    "description": "Optional scheduled delivery time."
-                  },
-                  "recipients[].transferTo": {
-                    "type": "string",
-                    "description": "Optional transfer target for this recipient."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1628,8 +1063,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1664,121 +1098,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/send-sms-to-many-numbers": {
+    "/v2/universal/apps/voiceShot/actions/send-sms-to-many-numbers/run": {
       "post": {
         "operationId": "voiceShot.send-sms-to-many-numbers",
         "summary": "Send SMS To Many Numbers",
@@ -1798,53 +1144,61 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId",
-                  "callerId",
-                  "message",
-                  "recipients[]",
-                  "recipients[].number"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
-                  },
-                  "callerId": {
-                    "type": "string",
-                    "description": "Caller ID to display for all recipients."
-                  },
-                  "message": {
-                    "type": "string",
-                    "description": "SMS body to send for every recipient."
-                  },
-                  "recipients[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "callerId",
+                      "message",
+                      "recipients[]",
+                      "recipients[].number"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "callerId": {
+                        "type": "string",
+                        "description": "Caller ID to display for all recipients."
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "SMS body to send for every recipient."
+                      },
+                      "recipients[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Recipient list for the outbound text message."
+                      },
+                      "recipients[].number": {
+                        "type": "string",
+                        "description": "Destination phone number."
+                      },
+                      "recipients[].callId": {
+                        "type": "string",
+                        "description": "Optional client-defined call identifier."
+                      },
+                      "recipients[].countryCode": {
+                        "type": "string",
+                        "description": "Optional country code."
+                      },
+                      "recipients[].dateAndTime": {
+                        "type": "string",
+                        "description": "Optional scheduled delivery time."
+                      }
                     },
-                    "description": "Recipient list for the outbound text message."
-                  },
-                  "recipients[].number": {
-                    "type": "string",
-                    "description": "Destination phone number."
-                  },
-                  "recipients[].callId": {
-                    "type": "string",
-                    "description": "Optional client-defined call identifier."
-                  },
-                  "recipients[].countryCode": {
-                    "type": "string",
-                    "description": "Optional country code."
-                  },
-                  "recipients[].dateAndTime": {
-                    "type": "string",
-                    "description": "Optional scheduled delivery time."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1861,8 +1215,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1897,121 +1250,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/send-sms-to-one-number": {
+    "/v2/universal/apps/voiceShot/actions/send-sms-to-one-number/run": {
       "post": {
         "operationId": "voiceShot.send-sms-to-one-number",
         "summary": "Send SMS To One Number",
@@ -2031,44 +1296,52 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId",
-                  "callerId",
-                  "number",
-                  "message"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
-                  },
-                  "callerId": {
-                    "type": "string",
-                    "description": "Caller ID to display for the outbound text."
-                  },
-                  "number": {
-                    "type": "string",
-                    "description": "Destination phone number."
-                  },
-                  "message": {
-                    "type": "string",
-                    "description": "SMS body to send."
-                  },
-                  "callId": {
-                    "type": "string",
-                    "description": "Optional client-defined call identifier."
-                  },
-                  "countryCode": {
-                    "type": "string",
-                    "description": "Optional country code for the destination number."
-                  },
-                  "dateAndTime": {
-                    "type": "string",
-                    "description": "Optional scheduled delivery time."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "callerId",
+                      "number",
+                      "message"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "callerId": {
+                        "type": "string",
+                        "description": "Caller ID to display for the outbound text."
+                      },
+                      "number": {
+                        "type": "string",
+                        "description": "Destination phone number."
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "SMS body to send."
+                      },
+                      "callId": {
+                        "type": "string",
+                        "description": "Optional client-defined call identifier."
+                      },
+                      "countryCode": {
+                        "type": "string",
+                        "description": "Optional country code for the destination number."
+                      },
+                      "dateAndTime": {
+                        "type": "string",
+                        "description": "Optional scheduled delivery time."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2085,8 +1358,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2121,121 +1393,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/send-tts-voice-call-to-many-numbers": {
+    "/v2/universal/apps/voiceShot/actions/send-tts-voice-call-to-many-numbers/run": {
       "post": {
         "operationId": "voiceShot.send-tts-voice-call-to-many-numbers",
         "summary": "Send TTS Voice Call To Many Numbers",
@@ -2255,62 +1439,70 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId",
-                  "callerId",
-                  "promptId",
-                  "message",
-                  "recipients[]",
-                  "recipients[].number"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
-                  },
-                  "callerId": {
-                    "type": "string",
-                    "description": "Caller ID to display for all recipients."
-                  },
-                  "promptId": {
-                    "type": "string",
-                    "description": "Prompt identifier inside the VoiceShot campaign."
-                  },
-                  "message": {
-                    "type": "string",
-                    "description": "Text-to-speech message to speak for every recipient."
-                  },
-                  "transferTo": {
-                    "type": "string",
-                    "description": "Optional phone number to transfer recipients to."
-                  },
-                  "recipients[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "callerId",
+                      "promptId",
+                      "message",
+                      "recipients[]",
+                      "recipients[].number"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "callerId": {
+                        "type": "string",
+                        "description": "Caller ID to display for all recipients."
+                      },
+                      "promptId": {
+                        "type": "string",
+                        "description": "Prompt identifier inside the VoiceShot campaign."
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "Text-to-speech message to speak for every recipient."
+                      },
+                      "transferTo": {
+                        "type": "string",
+                        "description": "Optional phone number to transfer recipients to."
+                      },
+                      "recipients[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Recipient list for the outbound call."
+                      },
+                      "recipients[].number": {
+                        "type": "string",
+                        "description": "Destination phone number."
+                      },
+                      "recipients[].callId": {
+                        "type": "string",
+                        "description": "Optional client-defined call identifier."
+                      },
+                      "recipients[].countryCode": {
+                        "type": "string",
+                        "description": "Optional country code."
+                      },
+                      "recipients[].dateAndTime": {
+                        "type": "string",
+                        "description": "Optional scheduled delivery time."
+                      }
                     },
-                    "description": "Recipient list for the outbound call."
-                  },
-                  "recipients[].number": {
-                    "type": "string",
-                    "description": "Destination phone number."
-                  },
-                  "recipients[].callId": {
-                    "type": "string",
-                    "description": "Optional client-defined call identifier."
-                  },
-                  "recipients[].countryCode": {
-                    "type": "string",
-                    "description": "Optional country code."
-                  },
-                  "recipients[].dateAndTime": {
-                    "type": "string",
-                    "description": "Optional scheduled delivery time."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2327,8 +1519,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2363,121 +1554,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/send-tts-voice-call-to-one-number": {
+    "/v2/universal/apps/voiceShot/actions/send-tts-voice-call-to-one-number/run": {
       "post": {
         "operationId": "voiceShot.send-tts-voice-call-to-one-number",
         "summary": "Send TTS Voice Call To One Number",
@@ -2497,53 +1600,61 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId",
-                  "callerId",
-                  "number",
-                  "promptId",
-                  "message"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
-                  },
-                  "callerId": {
-                    "type": "string",
-                    "description": "Caller ID to display for the outbound call."
-                  },
-                  "number": {
-                    "type": "string",
-                    "description": "Destination phone number."
-                  },
-                  "promptId": {
-                    "type": "string",
-                    "description": "Prompt identifier inside the VoiceShot campaign."
-                  },
-                  "message": {
-                    "type": "string",
-                    "description": "Text-to-speech message to speak."
-                  },
-                  "callId": {
-                    "type": "string",
-                    "description": "Optional client-defined call identifier."
-                  },
-                  "countryCode": {
-                    "type": "string",
-                    "description": "Optional country code for the destination number."
-                  },
-                  "dateAndTime": {
-                    "type": "string",
-                    "description": "Optional scheduled delivery time."
-                  },
-                  "transferTo": {
-                    "type": "string",
-                    "description": "Optional phone number to transfer the recipient to."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "callerId",
+                      "number",
+                      "promptId",
+                      "message"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "callerId": {
+                        "type": "string",
+                        "description": "Caller ID to display for the outbound call."
+                      },
+                      "number": {
+                        "type": "string",
+                        "description": "Destination phone number."
+                      },
+                      "promptId": {
+                        "type": "string",
+                        "description": "Prompt identifier inside the VoiceShot campaign."
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "Text-to-speech message to speak."
+                      },
+                      "callId": {
+                        "type": "string",
+                        "description": "Optional client-defined call identifier."
+                      },
+                      "countryCode": {
+                        "type": "string",
+                        "description": "Optional country code for the destination number."
+                      },
+                      "dateAndTime": {
+                        "type": "string",
+                        "description": "Optional scheduled delivery time."
+                      },
+                      "transferTo": {
+                        "type": "string",
+                        "description": "Optional phone number to transfer the recipient to."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2560,8 +1671,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2596,121 +1706,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/send-wav-voice-call-to-many-numbers": {
+    "/v2/universal/apps/voiceShot/actions/send-wav-voice-call-to-many-numbers/run": {
       "post": {
         "operationId": "voiceShot.send-wav-voice-call-to-many-numbers",
         "summary": "Send WAV Voice Call To Many Numbers",
@@ -2730,62 +1752,70 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId",
-                  "callerId",
-                  "promptId",
-                  "filename",
-                  "recipients[]",
-                  "recipients[].number"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
-                  },
-                  "callerId": {
-                    "type": "string",
-                    "description": "Caller ID to display for all recipients."
-                  },
-                  "promptId": {
-                    "type": "string",
-                    "description": "Prompt identifier inside the VoiceShot campaign."
-                  },
-                  "filename": {
-                    "type": "string",
-                    "description": "Previously uploaded WAV file to play for every recipient."
-                  },
-                  "transferTo": {
-                    "type": "string",
-                    "description": "Optional phone number to transfer recipients to."
-                  },
-                  "recipients[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "callerId",
+                      "promptId",
+                      "filename",
+                      "recipients[]",
+                      "recipients[].number"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "callerId": {
+                        "type": "string",
+                        "description": "Caller ID to display for all recipients."
+                      },
+                      "promptId": {
+                        "type": "string",
+                        "description": "Prompt identifier inside the VoiceShot campaign."
+                      },
+                      "filename": {
+                        "type": "string",
+                        "description": "Previously uploaded WAV file to play for every recipient."
+                      },
+                      "transferTo": {
+                        "type": "string",
+                        "description": "Optional phone number to transfer recipients to."
+                      },
+                      "recipients[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Recipient list for the outbound call."
+                      },
+                      "recipients[].number": {
+                        "type": "string",
+                        "description": "Destination phone number."
+                      },
+                      "recipients[].callId": {
+                        "type": "string",
+                        "description": "Optional client-defined call identifier."
+                      },
+                      "recipients[].countryCode": {
+                        "type": "string",
+                        "description": "Optional country code."
+                      },
+                      "recipients[].dateAndTime": {
+                        "type": "string",
+                        "description": "Optional scheduled delivery time."
+                      }
                     },
-                    "description": "Recipient list for the outbound call."
-                  },
-                  "recipients[].number": {
-                    "type": "string",
-                    "description": "Destination phone number."
-                  },
-                  "recipients[].callId": {
-                    "type": "string",
-                    "description": "Optional client-defined call identifier."
-                  },
-                  "recipients[].countryCode": {
-                    "type": "string",
-                    "description": "Optional country code."
-                  },
-                  "recipients[].dateAndTime": {
-                    "type": "string",
-                    "description": "Optional scheduled delivery time."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2802,8 +1832,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2838,121 +1867,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/send-wav-voice-call-to-one-number": {
+    "/v2/universal/apps/voiceShot/actions/send-wav-voice-call-to-one-number/run": {
       "post": {
         "operationId": "voiceShot.send-wav-voice-call-to-one-number",
         "summary": "Send WAV Voice Call To One Number",
@@ -2972,53 +1913,61 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId",
-                  "callerId",
-                  "number",
-                  "promptId",
-                  "filename"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
-                  },
-                  "callerId": {
-                    "type": "string",
-                    "description": "Caller ID to display for the outbound call."
-                  },
-                  "number": {
-                    "type": "string",
-                    "description": "Destination phone number."
-                  },
-                  "promptId": {
-                    "type": "string",
-                    "description": "Prompt identifier inside the VoiceShot campaign."
-                  },
-                  "filename": {
-                    "type": "string",
-                    "description": "Previously uploaded WAV file to play."
-                  },
-                  "callId": {
-                    "type": "string",
-                    "description": "Optional client-defined call identifier."
-                  },
-                  "countryCode": {
-                    "type": "string",
-                    "description": "Optional country code for the destination number."
-                  },
-                  "dateAndTime": {
-                    "type": "string",
-                    "description": "Optional scheduled delivery time."
-                  },
-                  "transferTo": {
-                    "type": "string",
-                    "description": "Optional phone number to transfer the recipient to."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId",
+                      "callerId",
+                      "number",
+                      "promptId",
+                      "filename"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      },
+                      "callerId": {
+                        "type": "string",
+                        "description": "Caller ID to display for the outbound call."
+                      },
+                      "number": {
+                        "type": "string",
+                        "description": "Destination phone number."
+                      },
+                      "promptId": {
+                        "type": "string",
+                        "description": "Prompt identifier inside the VoiceShot campaign."
+                      },
+                      "filename": {
+                        "type": "string",
+                        "description": "Previously uploaded WAV file to play."
+                      },
+                      "callId": {
+                        "type": "string",
+                        "description": "Optional client-defined call identifier."
+                      },
+                      "countryCode": {
+                        "type": "string",
+                        "description": "Optional country code for the destination number."
+                      },
+                      "dateAndTime": {
+                        "type": "string",
+                        "description": "Optional scheduled delivery time."
+                      },
+                      "transferTo": {
+                        "type": "string",
+                        "description": "Optional phone number to transfer the recipient to."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3035,8 +1984,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3071,122 +2019,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/test-configuration": {
-      "get": {
+    "/v2/universal/apps/voiceShot/actions/test-configuration/run": {
+      "post": {
         "operationId": "voiceShot.test-configuration",
         "summary": "Test Configuration",
         "description": "Retrieves a configuration test result from VoiceShot.",
@@ -3198,26 +2058,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3227,8 +2093,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3263,122 +2128,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/unpause-pending-calls": {
-      "put": {
+    "/v2/universal/apps/voiceShot/actions/unpause-pending-calls/run": {
+      "post": {
         "operationId": "voiceShot.unpause-pending-calls",
         "summary": "Unpause Pending Calls",
         "description": "Resumes paused calls in a VoiceShot campaign.",
@@ -3397,17 +2174,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "menuId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "menuId": {
-                    "type": "string",
-                    "description": "VoiceShot campaign identifier."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "menuId"
+                    ],
+                    "properties": {
+                      "menuId": {
+                        "type": "string",
+                        "description": "VoiceShot campaign identifier."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3424,8 +2209,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3460,121 +2244,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/voiceShot/latest/actions/upload-sound-file": {
+    "/v2/universal/apps/voiceShot/actions/upload-sound-file/run": {
       "post": {
         "operationId": "voiceShot.upload-sound-file",
         "summary": "Upload Sound File",
@@ -3594,22 +2290,30 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "filename",
-                  "fileContentBase64"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "filename": {
-                    "type": "string",
-                    "description": "WAV filename to create in VoiceShot."
-                  },
-                  "fileContentBase64": {
-                    "type": "string",
-                    "description": "Base64-encoded WAV file contents."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "filename",
+                      "fileContentBase64"
+                    ],
+                    "properties": {
+                      "filename": {
+                        "type": "string",
+                        "description": "WAV filename to create in VoiceShot."
+                      },
+                      "fileContentBase64": {
+                        "type": "string",
+                        "description": "Base64-encoded WAV file contents."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3626,8 +2330,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3662,122 +2365,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

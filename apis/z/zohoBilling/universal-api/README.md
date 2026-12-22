@@ -11,70 +11,75 @@ Manage subscriptions, customers, invoices, and billing catalogs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Organizations](actions/list-organizations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoBilling/latest/actions/list-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoBilling/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Retrieve Customer](actions/retrieve-customer.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Retrieve Customer](actions/retrieve-customer.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
-| [Retrieve Invoice](actions/retrieve-invoice.md) | GET |  |
-| [Update Invoice](actions/update-invoice.md) | PUT |  |
+| [Create Invoice](actions/create-invoice.md) | create |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
+| [Retrieve Invoice](actions/retrieve-invoice.md) | read |  |
+| [Update Invoice](actions/update-invoice.md) | update |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET |  |
-| [List Organizations](actions/list-organizations.md) | GET |  |
+| [Get Organization](actions/get-organization.md) | read |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Plan](actions/create-plan.md) | POST |  |
-| [List Plans](actions/list-plans.md) | GET |  |
-| [Retrieve Plan](actions/retrieve-plan.md) | GET |  |
-| [Update Plan](actions/update-plan.md) | PUT |  |
+| [Create Plan](actions/create-plan.md) | create |  |
+| [List Plans](actions/list-plans.md) | read |  |
+| [Retrieve Plan](actions/retrieve-plan.md) | read |  |
+| [Update Plan](actions/update-plan.md) | update |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [Retrieve Product](actions/retrieve-product.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [List Products](actions/list-products.md) | read |  |
+| [Retrieve Product](actions/retrieve-product.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Subscription](actions/cancel-subscription.md) | PUT |  |
-| [Create Subscription](actions/create-subscription.md) | POST |  |
-| [List Subscriptions](actions/list-subscriptions.md) | GET |  |
-| [Reactivate Subscription](actions/reactivate-subscription.md) | PUT |  |
-| [Retrieve Subscription](actions/retrieve-subscription.md) | GET |  |
-| [Update Subscription](actions/update-subscription.md) | PUT |  |
+| [Cancel Subscription](actions/cancel-subscription.md) | update |  |
+| [Create Subscription](actions/create-subscription.md) | create |  |
+| [List Subscriptions](actions/list-subscriptions.md) | read |  |
+| [Reactivate Subscription](actions/reactivate-subscription.md) | update |  |
+| [Retrieve Subscription](actions/retrieve-subscription.md) | read |  |
+| [Update Subscription](actions/update-subscription.md) | update |  |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Promptmate.io connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/promptmateio/latest/actions/get-app-result-rows?connectionId=$CONNECTION_ID&appId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/promptmateio/actions/get-app-result-rows/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "appId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/promptmateio/latest/actions/get-app-result-rows?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/promptmateio/actions/get-app-result-rows/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "appId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,20 +63,22 @@ See the full [Get App Result Rows action reference](actions/get-app-result-rows.
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/promptmateio/latest/actions/create-app-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/promptmateio/actions/create-app-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "string",
-  "data[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string",
+    "data[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/promptmateio/latest/actions/create-app-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/promptmateio/actions/create-app-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/promptma
   },
   body: JSON.stringify({
     connectionId,
-    "appId": "string",
-    "data[]": [{}]
+    arguments: {
+      "appId": "string",
+      "data[]": [{}]
+    }
   })
 });
 

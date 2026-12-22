@@ -3,29 +3,40 @@
 Finds verified connected social accounts for a creator in Influencers.club.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/influencersclub/latest/actions/find-creator-connected-socials
+POST https://connect.mindcloud.co/v2/universal/apps/influencersclub/actions/find-creator-connected-socials/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Influencers.club `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Influencers.club `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/influencersclub/latest/actions/find-creator-connected-socials?connectionId=$CONNECTION_ID&platform=string&handle=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/influencersclub/actions/find-creator-connected-socials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "platform": "string",
+    "handle": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "platform": "string",
-  "handle": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/influencersclub/latest/actions/find-creator-connected-socials?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/influencersclub/actions/find-creator-connected-socials/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "platform": "string",
+      "handle": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,43 +3,20 @@
 Creates a watermarked image in Picnie using text.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/picnie/latest/actions/add-text-watermark
+POST https://connect.mindcloud.co/v2/universal/apps/picnie/actions/add-text-watermark/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Picnie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Picnie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/picnie/latest/actions/add-text-watermark" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/picnie/actions/add-text-watermark/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageUrl": "https://example.com",
-  "projectId": 1,
-  "watermarkText": "© 2026 MindCloud",
-  "position": "bottom-right",
-  "fontSize": "32",
-  "fontPath": "Anton-Regular.ttf",
-  "fontColor": "#FF0000",
-  "opacity": "0.8",
-  "rotation": "45",
-  "padding": "20",
-  "backgroundColor": "#000000",
-  "backgroundOpacity": "0.5"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/picnie/latest/actions/add-text-watermark', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "imageUrl": "https://example.com",
     "projectId": 1,
     "watermarkText": "© 2026 MindCloud",
@@ -52,6 +29,33 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/picnie/l
     "padding": "20",
     "backgroundColor": "#000000",
     "backgroundOpacity": "0.5"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/picnie/actions/add-text-watermark/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "imageUrl": "https://example.com",
+      "projectId": 1,
+      "watermarkText": "© 2026 MindCloud",
+      "position": "bottom-right",
+      "fontSize": "32",
+      "fontPath": "Anton-Regular.ttf",
+      "fontColor": "#FF0000",
+      "opacity": "0.8",
+      "rotation": "45",
+      "padding": "20",
+      "backgroundColor": "#000000",
+      "backgroundOpacity": "0.5"
+    }
   })
 });
 
@@ -60,7 +64,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

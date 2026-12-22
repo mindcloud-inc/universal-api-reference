@@ -7,20 +7,30 @@ These examples use the MindCloud API key and TinyPNG connection described in [au
 Downloads an optimized image from TinyPNG.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tinyPNG/latest/actions/download-optimized-image?connectionId=$CONNECTION_ID&outputPath=%2Foutput%2Fabc123" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tinyPNG/actions/download-optimized-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "outputPath": "/output/abc123"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "outputPath": "/output/abc123"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tinyPNG/latest/actions/download-optimized-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tinyPNG/actions/download-optimized-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "outputPath": "/output/abc123"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +61,19 @@ See the full [Download Optimized Image action reference](actions/download-optimi
 Compresses an image from a URL with TinyPNG.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tinyPNG/latest/actions/compress-image-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tinyPNG/actions/compress-image-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageUrl": "https://tinypng.com/images/panda-happy.png"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageUrl": "https://tinypng.com/images/panda-happy.png"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tinyPNG/latest/actions/compress-image-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tinyPNG/actions/compress-image-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +81,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tinyPNG/
   },
   body: JSON.stringify({
     connectionId,
-    "imageUrl": "https://tinypng.com/images/panda-happy.png"
+    arguments: {
+      "imageUrl": "https://tinypng.com/images/panda-happy.png"
+    }
   })
 });
 

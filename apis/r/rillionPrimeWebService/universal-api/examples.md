@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Rillion Prime Web Service connectio
 Count how many times an invoice has been account coded.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/count-account-coded-invoices?connectionId=$CONNECTION_ID&invoiceSeries=string&invoiceNo=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/count-account-coded-invoices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "invoiceSeries": "string",
+    "invoiceNo": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "invoiceSeries": "string",
-  "invoiceNo": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/count-account-coded-invoices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/count-account-coded-invoices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "invoiceSeries": "string",
+      "invoiceNo": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,20 +59,22 @@ See the full [Count Account Coded Invoices action reference](actions/count-accou
 Insert a general ledger account into the Prime register queue.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/insert-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/insert-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "account": {},
-  "account.account": "string",
-  "account.keyType": 1,
-  "transferFromQueue": "true"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account": {},
+    "account.account": "string",
+    "account.keyType": 1,
+    "transferFromQueue": "true"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/insert-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/insert-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,10 +82,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rillionP
   },
   body: JSON.stringify({
     connectionId,
-    "account": {},
-    "account.account": "string",
-    "account.keyType": 1,
-    "transferFromQueue": "true"
+    arguments: {
+      "account": {},
+      "account.account": "string",
+      "account.keyType": 1,
+      "transferFromQueue": "true"
+    }
   })
 });
 

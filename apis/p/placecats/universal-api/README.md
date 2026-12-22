@@ -10,24 +10,32 @@ Read public random, named, and grayscale cat placeholder images with documented 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Grayscale Cat Placeholder](actions/get-grayscale-cat-placeholder.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/placecats/latest/actions/get-grayscale-cat-placeholder?connectionId=$CONNECTION_ID&width=1&height=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placecats/actions/get-grayscale-cat-placeholder/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "width": 1,
+    "height": 1
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Cat Placeholder Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Grayscale Cat Placeholder](actions/get-grayscale-cat-placeholder.md) | GET |  |
-| [Get Random Cat Placeholder](actions/get-random-cat-placeholder.md) | GET |  |
-| [Get Specific Cat Placeholder](actions/get-specific-cat-placeholder.md) | GET |  |
+| [Get Grayscale Cat Placeholder](actions/get-grayscale-cat-placeholder.md) | read |  |
+| [Get Random Cat Placeholder](actions/get-random-cat-placeholder.md) | read |  |
+| [Get Specific Cat Placeholder](actions/get-specific-cat-placeholder.md) | read |  |
 

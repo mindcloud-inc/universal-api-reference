@@ -3,28 +3,30 @@
 Detects the header row in a Flatfile file.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/detect-file-header
+POST https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/detect-file-header/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Flatfile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Flatfile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/detect-file-header" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/detect-file-header/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": "header1,header2\\nvalue1,value2",
-  "options": {
-    "encoding": "utf-8"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": "header1,header2\\nvalue1,value2",
+    "options": {
+      "encoding": "utf-8"
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/detect-file-header', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/detect-file-header/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/flatfile
   },
   body: JSON.stringify({
     connectionId,
-    "data": "header1,header2\\nvalue1,value2",
-    "options": {"encoding":"utf-8"}
+    arguments: {
+      "data": "header1,header2\\nvalue1,value2",
+      "options": {"encoding":"utf-8"}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

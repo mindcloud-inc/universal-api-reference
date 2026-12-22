@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Handwrite connection described in [
 Retrieves handwritings from Handwrite.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/handwrite/latest/actions/list-handwritings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/handwrite/actions/list-handwritings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/handwrite/latest/actions/list-handwritings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/handwrite/actions/list-handwritings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +55,21 @@ See the full [List Handwritings action reference](actions/list-handwritings.md),
 Sends batch letters through Handwrite.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/handwrite/latest/actions/send-batch-letters" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/handwrite/actions/send-batch-letters/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orders[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orders[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/handwrite/latest/actions/send-batch-letters', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/handwrite/actions/send-batch-letters/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +77,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/handwrit
   },
   body: JSON.stringify({
     connectionId,
-    "orders[]": [{}]
+    arguments: {
+      "orders[]": [{}]
+    }
   })
 });
 

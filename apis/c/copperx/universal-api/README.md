@@ -11,126 +11,131 @@ Copperx API for managing organizations, payment settings, customers, invoices, p
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/copperx/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/copperx/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (35)
 
 ### Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Assets](actions/list-assets.md) | GET | Retrieves all asset records from Copperx. |
+| [List Assets](actions/list-assets.md) | read | Retrieves all asset records from Copperx. |
 
 ### Chain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chains](actions/list-chains.md) | GET | Retrieves all chain records from Copperx. |
+| [List Chains](actions/list-chains.md) | read | Retrieves all chain records from Copperx. |
 
 ### Checkout Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Checkout Session](actions/get-checkout-session.md) | GET | Retrieves a checkout session from Copperx. |
-| [List Checkout Sessions](actions/list-checkout-sessions.md) | GET | Retrieves all checkout sessions from Copperx. |
+| [Get Checkout Session](actions/get-checkout-session.md) | read | Retrieves a checkout session from Copperx. |
+| [List Checkout Sessions](actions/list-checkout-sessions.md) | read | Retrieves all checkout sessions from Copperx. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves customer record details from Copperx. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves all customer records from Copperx. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves customer record details from Copperx. |
+| [List Customers](actions/list-customers.md) | read | Retrieves all customer records from Copperx. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Duplicate Invoice](actions/duplicate-invoice.md) | PUT | Duplicates an existing invoice in Copperx. |
-| [Finalize Invoice](actions/finalize-invoice.md) | PUT | Finalizes an existing invoice in Copperx. |
-| [Get Invoice](actions/get-invoice.md) | GET | Retrieves invoice record details from Copperx. |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves all invoice records from Copperx. |
-| [Send Invoice](actions/send-invoice.md) | PUT | Sends an invoice and finalizes it if needed in Copperx. |
-| [Void Invoice](actions/void-invoice.md) | PUT | Voids an existing invoice in Copperx. |
+| [Duplicate Invoice](actions/duplicate-invoice.md) | update | Duplicates an existing invoice in Copperx. |
+| [Finalize Invoice](actions/finalize-invoice.md) | update | Finalizes an existing invoice in Copperx. |
+| [Get Invoice](actions/get-invoice.md) | read | Retrieves invoice record details from Copperx. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves all invoice records from Copperx. |
+| [Send Invoice](actions/send-invoice.md) | update | Sends an invoice and finalizes it if needed in Copperx. |
+| [Void Invoice](actions/void-invoice.md) | update | Voids an existing invoice in Copperx. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Info](actions/get-organization-info.md) | GET | Retrieves organization record details from Copperx. |
+| [Get Organization Info](actions/get-organization-info.md) | read | Retrieves organization record details from Copperx. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Activate Payment Link](actions/activate-payment-link.md) | PUT | Activates a payment link in Copperx. |
-| [Deactivate Payment Link](actions/deactivate-payment-link.md) | PUT | Deactivates a payment link in Copperx. |
-| [Get Payment Link](actions/get-payment-link.md) | GET | Retrieves a payment link from Copperx. |
-| [Get Payment Setting](actions/get-payment-setting.md) | GET | Retrieves organization payment settings from Copperx. |
-| [List Payment Links](actions/list-payment-links.md) | GET | Retrieves all payment links from Copperx. |
+| [Activate Payment Link](actions/activate-payment-link.md) | update | Activates a payment link in Copperx. |
+| [Deactivate Payment Link](actions/deactivate-payment-link.md) | update | Deactivates a payment link in Copperx. |
+| [Get Payment Link](actions/get-payment-link.md) | read | Retrieves a payment link from Copperx. |
+| [Get Payment Setting](actions/get-payment-setting.md) | read | Retrieves organization payment settings from Copperx. |
+| [List Payment Links](actions/list-payment-links.md) | read | Retrieves all payment links from Copperx. |
 
 ### Prices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Price](actions/get-price.md) | GET | Retrieves price record details from Copperx. |
-| [Get Price Constants](actions/get-price-constants.md) | GET | Retrieves pricing constant values from Copperx. |
-| [List Prices](actions/list-prices.md) | GET | Retrieves all price records from Copperx. |
+| [Get Price](actions/get-price.md) | read | Retrieves price record details from Copperx. |
+| [Get Price Constants](actions/get-price-constants.md) | read | Retrieves pricing constant values from Copperx. |
+| [List Prices](actions/list-prices.md) | read | Retrieves all price records from Copperx. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Activate Product](actions/activate-product.md) | PUT | Activates an existing product in Copperx. |
-| [Deactivate Product](actions/deactivate-product.md) | PUT | Deactivates an existing product in Copperx. |
-| [Get Product](actions/get-product.md) | GET | Retrieves product record details from Copperx. |
-| [List Products](actions/list-products.md) | GET | Retrieves all product records from Copperx. |
+| [Activate Product](actions/activate-product.md) | update | Activates an existing product in Copperx. |
+| [Deactivate Product](actions/deactivate-product.md) | update | Deactivates an existing product in Copperx. |
+| [Get Product](actions/get-product.md) | read | Retrieves product record details from Copperx. |
+| [List Products](actions/list-products.md) | read | Retrieves all product records from Copperx. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subscription](actions/get-subscription.md) | GET | Retrieves subscription record details from Copperx. |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves all subscription records from Copperx. |
+| [Get Subscription](actions/get-subscription.md) | read | Retrieves subscription record details from Copperx. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves all subscription records from Copperx. |
 
 ### Tax Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tax Rate](actions/get-tax-rate.md) | GET | Retrieves a tax rate from Copperx. |
-| [List Tax Rates](actions/list-tax-rates.md) | GET | Retrieves all tax rates from Copperx. |
+| [Get Tax Rate](actions/get-tax-rate.md) | read | Retrieves a tax rate from Copperx. |
+| [List Tax Rates](actions/list-tax-rates.md) | read | Retrieves all tax rates from Copperx. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves all transaction records from Copperx. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves all transaction records from Copperx. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Copperx. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Copperx. |
 
 ### Webhook Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Webhook Endpoint](actions/get-webhook-endpoint.md) | GET | Retrieves a webhook endpoint from Copperx. |
-| [List Webhook Endpoints](actions/list-webhook-endpoints.md) | GET | Retrieves all webhook endpoints from Copperx. |
+| [Get Webhook Endpoint](actions/get-webhook-endpoint.md) | read | Retrieves a webhook endpoint from Copperx. |
+| [List Webhook Endpoints](actions/list-webhook-endpoints.md) | read | Retrieves all webhook endpoints from Copperx. |
 
 ### Withdrawal Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Withdrawal Address](actions/get-withdrawal-address.md) | GET | Retrieves a withdrawal address from Copperx. |
-| [List Withdrawal Addresses](actions/list-withdrawal-addresses.md) | GET | Retrieves all withdrawal addresses from Copperx. |
+| [Get Withdrawal Address](actions/get-withdrawal-address.md) | read | Retrieves a withdrawal address from Copperx. |
+| [List Withdrawal Addresses](actions/list-withdrawal-addresses.md) | read | Retrieves all withdrawal addresses from Copperx. |
 

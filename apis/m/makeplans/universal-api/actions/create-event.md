@@ -3,29 +3,31 @@
 Creates a new event in Makeplans.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/makeplans/latest/actions/create-event
+POST https://connect.mindcloud.co/v2/universal/apps/makeplans/actions/create-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Makeplans `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Makeplans `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/makeplans/latest/actions/create-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/makeplans/actions/create-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "resourceId": 1,
-  "serviceId": 1,
-  "capacity": 1,
-  "startsAt": "2026-05-07T12:00:00.000Z",
-  "endsAt": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "resourceId": 1,
+    "serviceId": 1,
+    "capacity": 1,
+    "startsAt": "2026-05-07T12:00:00.000Z",
+    "endsAt": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/makeplans/latest/actions/create-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/makeplans/actions/create-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/makeplan
   },
   body: JSON.stringify({
     connectionId,
-    "resourceId": 1,
-    "serviceId": 1,
-    "capacity": 1,
-    "startsAt": "2026-05-07T12:00:00.000Z",
-    "endsAt": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "resourceId": 1,
+      "serviceId": 1,
+      "capacity": 1,
+      "startsAt": "2026-05-07T12:00:00.000Z",
+      "endsAt": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

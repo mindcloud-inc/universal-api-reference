@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/apilio/latest/actions/get-variable-condition
+POST https://connect.mindcloud.co/v2/universal/apps/apilio/actions/get-variable-condition/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Apilio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Apilio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/apilio/latest/actions/get-variable-condition?connectionId=$CONNECTION_ID&uuid=a40f21df-7707-4898-9688-69bf1f8dd184" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apilio/actions/get-variable-condition/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/apilio/latest/actions/get-variable-condition?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apilio/actions/get-variable-condition/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

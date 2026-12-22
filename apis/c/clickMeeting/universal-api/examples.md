@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ClickMeeting connection described i
 Retrieves available phone gateways from ClickMeeting.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clickMeeting/latest/actions/list-phone-gateways?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clickMeeting/actions/list-phone-gateways/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clickMeeting/latest/actions/list-phone-gateways?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clickMeeting/actions/list-phone-gateways/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,20 +59,22 @@ See the full [List Phone Gateways action reference](actions/list-phone-gateways.
 Creates a new conference in ClickMeeting.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clickMeeting/latest/actions/create-conference" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clickMeeting/actions/create-conference/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "room_type": "meeting",
-  "permanent_room": true,
-  "access_type": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "room_type": "meeting",
+    "permanent_room": true,
+    "access_type": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clickMeeting/latest/actions/create-conference', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clickMeeting/actions/create-conference/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,10 +82,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clickMee
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "room_type": "meeting",
-    "permanent_room": true,
-    "access_type": "1"
+    arguments: {
+      "name": "Ava Chen",
+      "room_type": "meeting",
+      "permanent_room": true,
+      "access_type": "1"
+    }
   })
 });
 

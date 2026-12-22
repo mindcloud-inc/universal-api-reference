@@ -11,81 +11,86 @@ Aqara Home for US
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Positions](actions/list-positions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aqaraHomeForUS/latest/actions/list-positions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForUS/actions/list-positions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Actions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Linkage](actions/create-linkage.md) | POST | Creates a new linkage in Aqara Home for US. |
-| [List Scenes by Position](actions/list-scenes-by-position.md) | GET | Retrieves scenes from Aqara Home for US by position. |
+| [Create Linkage](actions/create-linkage.md) | create | Creates a new linkage in Aqara Home for US. |
+| [List Scenes by Position](actions/list-scenes-by-position.md) | read | Retrieves scenes from Aqara Home for US by position. |
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Device Binding](actions/check-device-binding.md) | GET | Retrieves Aqara hub binding status from a bind key. |
-| [Disable Hub Add-Device Mode](actions/disable-hub-add-device-mode.md) | PUT | Disables hub add-device mode in Aqara Home for US. |
-| [Enable Hub Add-Device Mode](actions/enable-hub-add-device-mode.md) | PUT | Enables hub add-device mode in Aqara Home for US. |
-| [Get Device Bind Key](actions/get-device-bind-key.md) | GET | Retrieves a bind key for adding an Aqara hub. |
-| [Get Device Info](actions/get-device-info.md) | GET | Retrieves device details from Aqara Home for US. |
-| [Get Device Sub-Info](actions/get-device-sub-info.md) | GET | Retrieves Aqara sub-device details for a gateway. |
-| [List Supported Gateways](actions/list-supported-gateways.md) | GET | Retrieves gateways that support an Aqara sub-device. |
-| [Set Device Name](actions/set-device-name.md) | PUT | Updates a device name in Aqara Home for US. |
-| [Set Device Position](actions/set-device-position.md) | PUT | Updates a device position in Aqara Home for US. |
-| [Unbind Device](actions/unbind-device.md) | DELETE | Deletes an Aqara device binding from its gateway. |
+| [Check Device Binding](actions/check-device-binding.md) | read | Retrieves Aqara hub binding status from a bind key. |
+| [Disable Hub Add-Device Mode](actions/disable-hub-add-device-mode.md) | update | Disables hub add-device mode in Aqara Home for US. |
+| [Enable Hub Add-Device Mode](actions/enable-hub-add-device-mode.md) | update | Enables hub add-device mode in Aqara Home for US. |
+| [Get Device Bind Key](actions/get-device-bind-key.md) | read | Retrieves a bind key for adding an Aqara hub. |
+| [Get Device Info](actions/get-device-info.md) | read | Retrieves device details from Aqara Home for US. |
+| [Get Device Sub-Info](actions/get-device-sub-info.md) | read | Retrieves Aqara sub-device details for a gateway. |
+| [List Supported Gateways](actions/list-supported-gateways.md) | read | Retrieves gateways that support an Aqara sub-device. |
+| [Set Device Name](actions/set-device-name.md) | update | Updates a device name in Aqara Home for US. |
+| [Set Device Position](actions/set-device-position.md) | update | Updates a device position in Aqara Home for US. |
+| [Unbind Device](actions/unbind-device.md) | delete | Deletes an Aqara device binding from its gateway. |
 
 ### Positions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Position](actions/create-position.md) | POST | Creates a new position in Aqara Home for US. |
-| [Delete Position](actions/delete-position.md) | DELETE | Deletes an existing position from Aqara Home for US. |
-| [Get Position Details](actions/get-position-details.md) | GET | Retrieves Aqara Home for US position details by ID. |
-| [List Positions](actions/list-positions.md) | GET | Retrieves subordinate positions from Aqara Home for US. |
-| [Set Position Time Zone](actions/set-position-time-zone.md) | PUT | Updates a top-level position time zone in Aqara Home for US. |
-| [Update Position](actions/update-position.md) | PUT | Updates an existing position in Aqara Home for US. |
+| [Create Position](actions/create-position.md) | create | Creates a new position in Aqara Home for US. |
+| [Delete Position](actions/delete-position.md) | delete | Deletes an existing position from Aqara Home for US. |
+| [Get Position Details](actions/get-position-details.md) | read | Retrieves Aqara Home for US position details by ID. |
+| [List Positions](actions/list-positions.md) | read | Retrieves subordinate positions from Aqara Home for US. |
+| [Set Position Time Zone](actions/set-position-time-zone.md) | update | Updates a top-level position time zone in Aqara Home for US. |
+| [Update Position](actions/update-position.md) | update | Updates an existing position in Aqara Home for US. |
 
 ### Reactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List IFTTT Actions](actions/list-ifttt-actions.md) | GET | Retrieves IFTTT actions for an Aqara object model. |
+| [List IFTTT Actions](actions/list-ifttt-actions.md) | read | Retrieves IFTTT actions for an Aqara object model. |
 
 ### Releases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Firmware Versions](actions/query-firmware-versions.md) | GET | Retrieves firmware versions for an Aqara device model. |
+| [Query Firmware Versions](actions/query-firmware-versions.md) | read | Retrieves firmware versions for an Aqara device model. |
 
 ### Resource Allocations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Control Resource Device](actions/control-resource-device.md) | PUT | Updates an Aqara device through resource controls. |
-| [Get Resource History](actions/get-resource-history.md) | GET | Retrieves historical resource values from an Aqara device. |
-| [Get Resource Info](actions/get-resource-info.md) | GET | Retrieves resource details for an Aqara device. |
-| [Get Resource Names](actions/get-resource-names.md) | GET | Retrieves default resource names for an Aqara device. |
-| [Get Resource Statistics](actions/get-resource-statistics.md) | GET | Retrieves resource statistics from an Aqara device. |
-| [Get Resource Value](actions/get-resource-value.md) | GET | Retrieves current resource values from an Aqara device. |
-| [Set Resource Info](actions/set-resource-info.md) | PUT | Updates resource information for an Aqara device. |
-| [Subscribe Resource Reports](actions/subscribe-resource-reports.md) | POST | Creates a resource report subscription in Aqara Home for US. |
-| [Unsubscribe Resource Reports](actions/unsubscribe-resource-reports.md) | DELETE | Deletes a resource report subscription from Aqara Home for US. |
+| [Control Resource Device](actions/control-resource-device.md) | update | Updates an Aqara device through resource controls. |
+| [Get Resource History](actions/get-resource-history.md) | read | Retrieves historical resource values from an Aqara device. |
+| [Get Resource Info](actions/get-resource-info.md) | read | Retrieves resource details for an Aqara device. |
+| [Get Resource Names](actions/get-resource-names.md) | read | Retrieves default resource names for an Aqara device. |
+| [Get Resource Statistics](actions/get-resource-statistics.md) | read | Retrieves resource statistics from an Aqara device. |
+| [Get Resource Value](actions/get-resource-value.md) | read | Retrieves current resource values from an Aqara device. |
+| [Set Resource Info](actions/set-resource-info.md) | update | Updates resource information for an Aqara device. |
+| [Subscribe Resource Reports](actions/subscribe-resource-reports.md) | create | Creates a resource report subscription in Aqara Home for US. |
+| [Unsubscribe Resource Reports](actions/unsubscribe-resource-reports.md) | delete | Deletes a resource report subscription from Aqara Home for US. |
 
 ### Triggers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List IFTTT Triggers](actions/list-ifttt-triggers.md) | GET | Retrieves IFTTT triggers for an Aqara object model. |
+| [List IFTTT Triggers](actions/list-ifttt-triggers.md) | read | Retrieves IFTTT triggers for an Aqara object model. |
 

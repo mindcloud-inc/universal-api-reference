@@ -11,23 +11,28 @@ Read public random Breaking Bad quotes and their authors from the unofficial Bre
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Random Quote](actions/get-random-quote.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/breakingBadQuotes/latest/actions/get-random-quote?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/breakingBadQuotes/actions/get-random-quote/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Quote](actions/get-random-quote.md) | GET |  |
-| [Get Random Quotes](actions/get-random-quotes.md) | GET |  |
+| [Get Random Quote](actions/get-random-quote.md) | read |  |
+| [Get Random Quotes](actions/get-random-quotes.md) | read |  |
 

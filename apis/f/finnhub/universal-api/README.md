@@ -11,160 +11,167 @@ Access stock, forex, crypto, company fundamentals, news, calendars, and market d
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Stock Quote](actions/get-stock-quote.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/finnhub/latest/actions/get-stock-quote?connectionId=$CONNECTION_ID&symbol=e.g.%20AAPL" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finnhub/actions/get-stock-quote/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "symbol": "e.g. AAPL"
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Basic Financial
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Basic Financials](actions/get-basic-financials.md) | GET | Retrieves basic financials from Finnhub. |
+| [Get Basic Financials](actions/get-basic-financials.md) | read | Retrieves basic financials from Finnhub. |
 
 ### Company News
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company News](actions/list-company-news.md) | GET | Retrieves company news from Finnhub. |
+| [List Company News](actions/list-company-news.md) | read | Retrieves company news from Finnhub. |
 
 ### Company Peer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Peers](actions/list-company-peers.md) | GET | Retrieves company peers from Finnhub. |
+| [List Company Peers](actions/list-company-peers.md) | read | Retrieves company peers from Finnhub. |
 
 ### Company Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Profile](actions/get-company-profile.md) | GET | Retrieves a company profile from Finnhub. |
+| [Get Company Profile](actions/get-company-profile.md) | read | Retrieves a company profile from Finnhub. |
 
 ### Crypto Exchange
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Crypto Exchanges](actions/list-crypto-exchanges.md) | GET | Retrieves crypto exchanges from Finnhub. |
+| [List Crypto Exchanges](actions/list-crypto-exchanges.md) | read | Retrieves crypto exchanges from Finnhub. |
 
 ### Crypto Symbol
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Crypto Symbols](actions/list-crypto-symbols.md) | GET | Retrieves crypto symbols from Finnhub. |
+| [List Crypto Symbols](actions/list-crypto-symbols.md) | read | Retrieves crypto symbols from Finnhub. |
 
 ### Dividend
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Dividends](actions/list-dividends.md) | GET | Retrieves dividends from Finnhub. |
+| [List Dividends](actions/list-dividends.md) | read | Retrieves dividends from Finnhub. |
 
 ### Earnings Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Earnings Calendar](actions/list-earnings-calendar.md) | GET | Retrieves the earnings calendar from Finnhub. |
+| [List Earnings Calendar](actions/list-earnings-calendar.md) | read | Retrieves the earnings calendar from Finnhub. |
 
 ### Earnings Surprise
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Earnings Surprises](actions/list-earnings-surprises.md) | GET | Retrieves earnings surprises from Finnhub. |
+| [List Earnings Surprises](actions/list-earnings-surprises.md) | read | Retrieves earnings surprises from Finnhub. |
 
 ### Forex Exchange
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forex Exchanges](actions/list-forex-exchanges.md) | GET | Retrieves forex exchanges from Finnhub. |
+| [List Forex Exchanges](actions/list-forex-exchanges.md) | read | Retrieves forex exchanges from Finnhub. |
 
 ### Forex Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Forex Rates](actions/get-forex-rates.md) | GET | Retrieves forex rates from Finnhub. |
+| [Get Forex Rates](actions/get-forex-rates.md) | read | Retrieves forex rates from Finnhub. |
 
 ### Forex Symbol
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forex Symbols](actions/list-forex-symbols.md) | GET | Retrieves forex symbols from Finnhub. |
+| [List Forex Symbols](actions/list-forex-symbols.md) | read | Retrieves forex symbols from Finnhub. |
 
 ### Ipo Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List IPO Calendar](actions/list-ipo-calendar.md) | GET | Retrieves the IPO calendar from Finnhub. |
+| [List IPO Calendar](actions/list-ipo-calendar.md) | read | Retrieves the IPO calendar from Finnhub. |
 
 ### Market Holiday
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Market Holidays](actions/list-market-holidays.md) | GET | Retrieves market holidays from Finnhub. |
+| [List Market Holidays](actions/list-market-holidays.md) | read | Retrieves market holidays from Finnhub. |
 
 ### Market News
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Market News](actions/get-market-news.md) | GET | Retrieves market news from Finnhub. |
+| [Get Market News](actions/get-market-news.md) | read | Retrieves market news from Finnhub. |
 
 ### Market Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Market Status](actions/get-market-status.md) | GET | Retrieves market status from Finnhub. |
+| [Get Market Status](actions/get-market-status.md) | read | Retrieves market status from Finnhub. |
 
 ### News Sentiment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get News Sentiment](actions/get-news-sentiment.md) | GET | Retrieves news sentiment from Finnhub. |
+| [Get News Sentiment](actions/get-news-sentiment.md) | read | Retrieves news sentiment from Finnhub. |
 
 ### Price Target
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Price Target](actions/get-price-target.md) | GET | Retrieves a price target from Finnhub. |
+| [Get Price Target](actions/get-price-target.md) | read | Retrieves a price target from Finnhub. |
 
 ### Recommendation Trend
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Recommendation Trends](actions/get-recommendation-trends.md) | GET | Retrieves recommendation trends from Finnhub. |
+| [Get Recommendation Trends](actions/get-recommendation-trends.md) | read | Retrieves recommendation trends from Finnhub. |
 
 ### Stock Candle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stock Candles](actions/get-stock-candles.md) | GET | Retrieves stock candles from Finnhub. |
+| [Get Stock Candles](actions/get-stock-candles.md) | read | Retrieves stock candles from Finnhub. |
 
 ### Stock Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stock Quote](actions/get-stock-quote.md) | GET | Retrieves a stock quote from Finnhub. |
+| [Get Stock Quote](actions/get-stock-quote.md) | read | Retrieves a stock quote from Finnhub. |
 
 ### Stock Symbol
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Stock Symbols](actions/list-stock-symbols.md) | GET | Retrieves stock symbols from Finnhub. |
+| [List Stock Symbols](actions/list-stock-symbols.md) | read | Retrieves stock symbols from Finnhub. |
 
 ### Stock Upgrade Downgrade
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Stock Upgrades Downgrades](actions/list-stock-upgrades-downgrades.md) | GET | Retrieves stock upgrades and downgrades from Finnhub. |
+| [List Stock Upgrades Downgrades](actions/list-stock-upgrades-downgrades.md) | read | Retrieves stock upgrades and downgrades from Finnhub. |
 
 ### Symbol
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Symbols](actions/search-symbols.md) | GET | Finds symbols in Finnhub by search text. |
+| [Search Symbols](actions/search-symbols.md) | read | Finds symbols in Finnhub by search text. |
 

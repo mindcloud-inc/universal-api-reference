@@ -7,21 +7,32 @@ These examples use the MindCloud API key and PDF4me Image connection described i
 Retrieves metadata for an image in PDF4me Image.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDF4meImage/latest/actions/get-image-metadata?connectionId=$CONNECTION_ID&docContent=string&docName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDF4meImage/actions/get-image-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "docContent": "string",
+    "docName": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "docContent": "string",
-  "docName": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pDF4meImage/latest/actions/get-image-metadata?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDF4meImage/actions/get-image-metadata/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "docContent": "string",
+      "docName": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -11,60 +11,65 @@ Production-ready wrapper for Plate Recognizer cloud APIs across Snapshot, OCR, V
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Statistics](actions/get-statistics.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/platerecognizer/latest/actions/get-statistics?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/platerecognizer/actions/get-statistics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Blur Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Blur Plates And Faces In Image](actions/blur-plates-and-faces-in-image.md) | GET | Blurs plates and faces in an image with Plate Recognizer. |
+| [Blur Plates And Faces In Image](actions/blur-plates-and-faces-in-image.md) | read | Blurs plates and faces in an image with Plate Recognizer. |
 
 ### Camera Monitoring Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Camera Monitoring Log](actions/create-camera-monitoring-log.md) | POST | Creates a camera monitoring log in Plate Recognizer VisionAlert. |
+| [Create Camera Monitoring Log](actions/create-camera-monitoring-log.md) | create | Creates a camera monitoring log in Plate Recognizer VisionAlert. |
 
 ### Ocr Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Text From Image](actions/extract-text-from-image.md) | GET | Extracts text from an image with Plate Recognizer OCR. |
+| [Extract Text From Image](actions/extract-text-from-image.md) | read | Extracts text from an image with Plate Recognizer OCR. |
 
 ### Plate Recognition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read Number Plates From Image](actions/read-number-plates-from-image.md) | GET | Reads vehicle number plates from an image with Plate Recognizer. |
+| [Read Number Plates From Image](actions/read-number-plates-from-image.md) | read | Reads vehicle number plates from an image with Plate Recognizer. |
 
 ### Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get OCR Statistics](actions/get-ocr-statistics.md) | GET | Retrieves your Plate Recognizer OCR usage statistics. |
-| [Get Statistics](actions/get-statistics.md) | GET | Retrieves your Plate Recognizer Snapshot usage statistics. |
-| [Get VIN Statistics](actions/get-vin-statistics.md) | GET | Retrieves your Plate Recognizer VIN ID usage statistics. |
+| [Get OCR Statistics](actions/get-ocr-statistics.md) | read | Retrieves your Plate Recognizer OCR usage statistics. |
+| [Get Statistics](actions/get-statistics.md) | read | Retrieves your Plate Recognizer Snapshot usage statistics. |
+| [Get VIN Statistics](actions/get-vin-statistics.md) | read | Retrieves your Plate Recognizer VIN ID usage statistics. |
 
 ### Video Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Video For Stream Cloud](actions/upload-video-for-stream-cloud.md) | POST | Uploads a video to Plate Recognizer Stream Cloud. |
+| [Upload Video For Stream Cloud](actions/upload-video-for-stream-cloud.md) | create | Uploads a video to Plate Recognizer Stream Cloud. |
 
 ### Vin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read VIN From Image](actions/read-vin-from-image.md) | GET | Reads a VIN from an image with Plate Recognizer. |
+| [Read VIN From Image](actions/read-vin-from-image.md) | read | Reads a VIN from an image with Plate Recognizer. |
 

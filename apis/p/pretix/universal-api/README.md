@@ -11,111 +11,116 @@ pretix is an open-source and hosted ticketing platform for selling tickets, mana
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Profile](actions/get-user-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pretix/latest/actions/get-user-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pretix/actions/get-user-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Coupons
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Voucher](actions/get-voucher.md) | GET | Retrieves a voucher from pretix. |
-| [List Vouchers](actions/list-vouchers.md) | GET | Retrieves vouchers from a pretix event. |
+| [Get Voucher](actions/get-voucher.md) | read | Retrieves a voucher from pretix. |
+| [List Vouchers](actions/list-vouchers.md) | read | Retrieves vouchers from a pretix event. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from pretix. |
-| [Get Event Settings](actions/get-event-settings.md) | GET | Retrieves event settings from pretix. |
-| [Get Sub Event](actions/get-sub-event.md) | GET | Retrieves a sub-event from pretix. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from a pretix organizer. |
-| [List Sub Events](actions/list-sub-events.md) | GET | Retrieves sub-events from a pretix event. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from pretix. |
+| [Get Event Settings](actions/get-event-settings.md) | read | Retrieves event settings from pretix. |
+| [Get Sub Event](actions/get-sub-event.md) | read | Retrieves a sub-event from pretix. |
+| [List Events](actions/list-events.md) | read | Retrieves events from a pretix organizer. |
+| [List Sub Events](actions/list-sub-events.md) | read | Retrieves sub-events from a pretix event. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Invoice](actions/download-invoice.md) | GET | Retrieves an invoice download from pretix. |
-| [Download Order Ticket PDF](actions/download-order-ticket-pdf.md) | GET | Retrieves an order ticket PDF from pretix. |
+| [Download Invoice](actions/download-invoice.md) | read | Retrieves an invoice download from pretix. |
+| [Download Order Ticket PDF](actions/download-order-ticket-pdf.md) | read | Retrieves an order ticket PDF from pretix. |
 
 ### Inventory Levels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Quota](actions/get-quota.md) | GET | Retrieves a quota from pretix. |
-| [Get Quota Availability](actions/get-quota-availability.md) | GET | Retrieves quota availability from pretix. |
-| [List Quotas](actions/list-quotas.md) | GET | Retrieves quotas from a pretix event. |
+| [Get Quota](actions/get-quota.md) | read | Retrieves a quota from pretix. |
+| [Get Quota Availability](actions/get-quota-availability.md) | read | Retrieves quota availability from pretix. |
+| [List Quotas](actions/list-quotas.md) | read | Retrieves quotas from a pretix event. |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET | Retrieves an invoice from pretix. |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from a pretix event. |
+| [Get Invoice](actions/get-invoice.md) | read | Retrieves an invoice from pretix. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from a pretix event. |
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Check In List](actions/get-check-in-list.md) | GET | Retrieves a check-in list from pretix. |
-| [List Check In Lists](actions/list-check-in-lists.md) | GET | Retrieves check-in lists from a pretix event. |
+| [Get Check In List](actions/get-check-in-list.md) | read | Retrieves a check-in list from pretix. |
+| [List Check In Lists](actions/list-check-in-lists.md) | read | Retrieves check-in lists from a pretix event. |
 
 ### Order Lines
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Position](actions/get-order-position.md) | GET | Retrieves an order position from pretix. |
-| [List Order Positions](actions/list-order-positions.md) | GET | Retrieves order positions from a pretix event. |
+| [Get Order Position](actions/get-order-position.md) | read | Retrieves an order position from pretix. |
+| [List Order Positions](actions/list-order-positions.md) | read | Retrieves order positions from a pretix event. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from pretix. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from a pretix event. |
-| [Search Organizer Orders](actions/search-organizer-orders.md) | GET | Searches orders across a pretix organizer. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from pretix. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from a pretix event. |
+| [Search Organizer Orders](actions/search-organizer-orders.md) | read | Searches orders across a pretix organizer. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organizer](actions/get-organizer.md) | GET | Retrieves an organizer from pretix. |
-| [Get Organizer Settings](actions/get-organizer-settings.md) | GET | Retrieves organizer settings from pretix. |
-| [List Organizers](actions/list-organizers.md) | GET | Retrieves organizers from pretix. |
+| [Get Organizer](actions/get-organizer.md) | read | Retrieves an organizer from pretix. |
+| [Get Organizer Settings](actions/get-organizer-settings.md) | read | Retrieves organizer settings from pretix. |
+| [List Organizers](actions/list-organizers.md) | read | Retrieves organizers from pretix. |
 
 ### Product Variants
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Item Variation](actions/get-item-variation.md) | GET | Retrieves an item variation from pretix. |
-| [List Item Variations](actions/list-item-variations.md) | GET | Retrieves item variations from pretix. |
+| [Get Item Variation](actions/get-item-variation.md) | read | Retrieves an item variation from pretix. |
+| [List Item Variations](actions/list-item-variations.md) | read | Retrieves item variations from pretix. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Item](actions/get-item.md) | GET | Retrieves an item from pretix. |
-| [List Items](actions/list-items.md) | GET | Retrieves items from a pretix event. |
+| [Get Item](actions/get-item.md) | read | Retrieves an item from pretix. |
+| [List Items](actions/list-items.md) | read | Retrieves items from a pretix event. |
 
 ### Tickets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Check In Tickets](actions/search-check-in-tickets.md) | GET | Searches check-in tickets in pretix. |
+| [Search Check In Tickets](actions/search-check-in-tickets.md) | read | Searches check-in tickets in pretix. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Profile](actions/get-user-profile.md) | GET | Retrieves your pretix user profile. |
+| [Get User Profile](actions/get-user-profile.md) | read | Retrieves your pretix user profile. |
 

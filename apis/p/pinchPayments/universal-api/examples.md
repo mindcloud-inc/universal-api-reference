@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Pinch Payments connection described
 Retrieves your merchant details from Pinch Payments.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pinchPayments/latest/actions/get-merchant?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinchPayments/actions/get-merchant/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pinchPayments/latest/actions/get-merchant?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinchPayments/actions/get-merchant/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -123,18 +130,20 @@ See the full [Get Merchant action reference](actions/get-merchant.md), or [try i
 Creates or updates a payer in Pinch Payments.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pinchPayments/latest/actions/create-or-update-payer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinchPayments/actions/create-or-update-payer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailAddress": "ava@example.com",
-  "firstName": "Ava"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailAddress": "ava@example.com",
+    "firstName": "Ava"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinchPayments/latest/actions/create-or-update-payer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinchPayments/actions/create-or-update-payer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -142,8 +151,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pinchPay
   },
   body: JSON.stringify({
     connectionId,
-    "emailAddress": "ava@example.com",
-    "firstName": "Ava"
+    arguments: {
+      "emailAddress": "ava@example.com",
+      "firstName": "Ava"
+    }
   })
 });
 

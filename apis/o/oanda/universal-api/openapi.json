@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/oanda/latest/actions/get-aggregated-rates": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-aggregated-rates/run": {
+      "post": {
         "operationId": "oanda.get-aggregated-rates",
         "summary": "Get Aggregated Rates",
         "description": "Retrieves aggregated candle rates from Oanda.",
@@ -33,111 +33,82 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "base",
-            "in": "query",
-            "required": true,
-            "description": "Base currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Base currency or comma-separated list.",
-              "default": "EUR"
-            }
-          },
-          {
-            "name": "data_set",
-            "in": "query",
-            "required": false,
-            "description": "Dataset code.",
-            "schema": {
-              "type": "string",
-              "description": "Dataset code."
-            }
-          },
-          {
-            "name": "decimal_places",
-            "in": "query",
-            "required": false,
-            "description": "Decimal precision or all.",
-            "schema": {
-              "type": "string",
-              "description": "Decimal precision or all."
-            }
-          },
-          {
-            "name": "end_time",
-            "in": "query",
-            "required": true,
-            "description": "ISO 8601 end timestamp on a 15-minute boundary.",
-            "schema": {
-              "type": "string",
-              "description": "ISO 8601 end timestamp on a 15-minute boundary.",
-              "default": "2025-04-10T13:00:00+00:00"
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated response fields."
-            }
-          },
-          {
-            "name": "interbank",
-            "in": "query",
-            "required": false,
-            "description": "Interbank pricing multiplier.",
-            "schema": {
-              "type": "string",
-              "description": "Interbank pricing multiplier."
-            }
-          },
-          {
-            "name": "quote",
-            "in": "query",
-            "required": false,
-            "description": "Quote currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Quote currency or comma-separated list."
-            }
-          },
-          {
-            "name": "start_time",
-            "in": "query",
-            "required": true,
-            "description": "ISO 8601 start timestamp on a 15-minute boundary.",
-            "schema": {
-              "type": "string",
-              "description": "ISO 8601 start timestamp on a 15-minute boundary.",
-              "default": "2025-04-10T12:00:00+00:00"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "base",
+                      "end_time",
+                      "ext",
+                      "start_time"
+                    ],
+                    "properties": {
+                      "base": {
+                        "type": "string",
+                        "description": "Base currency or comma-separated list.",
+                        "default": "EUR"
+                      },
+                      "data_set": {
+                        "type": "string",
+                        "description": "Dataset code."
+                      },
+                      "decimal_places": {
+                        "type": "string",
+                        "description": "Decimal precision or all."
+                      },
+                      "end_time": {
+                        "type": "string",
+                        "description": "ISO 8601 end timestamp on a 15-minute boundary.",
+                        "default": "2025-04-10T13:00:00+00:00"
+                      },
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      },
+                      "fields": {
+                        "type": "string",
+                        "description": "Comma-separated response fields."
+                      },
+                      "interbank": {
+                        "type": "string",
+                        "description": "Interbank pricing multiplier."
+                      },
+                      "quote": {
+                        "type": "string",
+                        "description": "Quote currency or comma-separated list."
+                      },
+                      "start_time": {
+                        "type": "string",
+                        "description": "ISO 8601 start timestamp on a 15-minute boundary.",
+                        "default": "2025-04-10T12:00:00+00:00"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -147,8 +118,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -188,122 +158,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/get-candle-rate": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-candle-rate/run": {
+      "post": {
         "operationId": "oanda.get-candle-rate",
         "summary": "Get Candle Rate",
         "description": "Retrieves one daily candle rate from Oanda.",
@@ -315,109 +197,78 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "base",
-            "in": "query",
-            "required": true,
-            "description": "Base currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Base currency or comma-separated list.",
-              "default": "EUR"
-            }
-          },
-          {
-            "name": "data_set",
-            "in": "query",
-            "required": false,
-            "description": "Dataset code.",
-            "schema": {
-              "type": "string",
-              "description": "Dataset code."
-            }
-          },
-          {
-            "name": "date_time",
-            "in": "query",
-            "required": false,
-            "description": "ISO 8601 timestamp on a 15-minute boundary.",
-            "schema": {
-              "type": "string",
-              "description": "ISO 8601 timestamp on a 15-minute boundary."
-            }
-          },
-          {
-            "name": "decimal_places",
-            "in": "query",
-            "required": false,
-            "description": "Decimal precision or all.",
-            "schema": {
-              "type": "string",
-              "description": "Decimal precision or all."
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated response fields."
-            }
-          },
-          {
-            "name": "interbank",
-            "in": "query",
-            "required": false,
-            "description": "Interbank pricing multiplier.",
-            "schema": {
-              "type": "string",
-              "description": "Interbank pricing multiplier."
-            }
-          },
-          {
-            "name": "quote",
-            "in": "query",
-            "required": false,
-            "description": "Quote currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Quote currency or comma-separated list."
-            }
-          },
-          {
-            "name": "source_date",
-            "in": "query",
-            "required": false,
-            "description": "Historical source date.",
-            "schema": {
-              "type": "string",
-              "description": "Historical source date."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "base",
+                      "ext"
+                    ],
+                    "properties": {
+                      "base": {
+                        "type": "string",
+                        "description": "Base currency or comma-separated list.",
+                        "default": "EUR"
+                      },
+                      "data_set": {
+                        "type": "string",
+                        "description": "Dataset code."
+                      },
+                      "date_time": {
+                        "type": "string",
+                        "description": "ISO 8601 timestamp on a 15-minute boundary."
+                      },
+                      "decimal_places": {
+                        "type": "string",
+                        "description": "Decimal precision or all."
+                      },
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      },
+                      "fields": {
+                        "type": "string",
+                        "description": "Comma-separated response fields."
+                      },
+                      "interbank": {
+                        "type": "string",
+                        "description": "Interbank pricing multiplier."
+                      },
+                      "quote": {
+                        "type": "string",
+                        "description": "Quote currency or comma-separated list."
+                      },
+                      "source_date": {
+                        "type": "string",
+                        "description": "Historical source date."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -427,8 +278,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -468,122 +318,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/get-candle-series": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-candle-series/run": {
+      "post": {
         "operationId": "oanda.get-candle-series",
         "summary": "Get Candle Series",
         "description": "Retrieves daily candle rates from Oanda over a time range.",
@@ -595,121 +357,86 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "base",
-            "in": "query",
-            "required": true,
-            "description": "Base currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Base currency or comma-separated list.",
-              "default": "EUR"
-            }
-          },
-          {
-            "name": "data_set",
-            "in": "query",
-            "required": false,
-            "description": "Dataset code.",
-            "schema": {
-              "type": "string",
-              "description": "Dataset code."
-            }
-          },
-          {
-            "name": "decimal_places",
-            "in": "query",
-            "required": false,
-            "description": "Decimal precision or all.",
-            "schema": {
-              "type": "string",
-              "description": "Decimal precision or all."
-            }
-          },
-          {
-            "name": "end_time",
-            "in": "query",
-            "required": true,
-            "description": "ISO 8601 end timestamp on a 15-minute boundary.",
-            "schema": {
-              "type": "string",
-              "description": "ISO 8601 end timestamp on a 15-minute boundary.",
-              "default": "2025-04-10T13:00:00+00:00"
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated response fields."
-            }
-          },
-          {
-            "name": "interbank",
-            "in": "query",
-            "required": false,
-            "description": "Interbank pricing multiplier.",
-            "schema": {
-              "type": "string",
-              "description": "Interbank pricing multiplier."
-            }
-          },
-          {
-            "name": "quote",
-            "in": "query",
-            "required": false,
-            "description": "Quote currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Quote currency or comma-separated list."
-            }
-          },
-          {
-            "name": "source_date",
-            "in": "query",
-            "required": false,
-            "description": "Historical source date.",
-            "schema": {
-              "type": "string",
-              "description": "Historical source date."
-            }
-          },
-          {
-            "name": "start_time",
-            "in": "query",
-            "required": true,
-            "description": "ISO 8601 start timestamp on a 15-minute boundary.",
-            "schema": {
-              "type": "string",
-              "description": "ISO 8601 start timestamp on a 15-minute boundary.",
-              "default": "2025-04-10T12:00:00+00:00"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "base",
+                      "end_time",
+                      "ext",
+                      "start_time"
+                    ],
+                    "properties": {
+                      "base": {
+                        "type": "string",
+                        "description": "Base currency or comma-separated list.",
+                        "default": "EUR"
+                      },
+                      "data_set": {
+                        "type": "string",
+                        "description": "Dataset code."
+                      },
+                      "decimal_places": {
+                        "type": "string",
+                        "description": "Decimal precision or all."
+                      },
+                      "end_time": {
+                        "type": "string",
+                        "description": "ISO 8601 end timestamp on a 15-minute boundary.",
+                        "default": "2025-04-10T13:00:00+00:00"
+                      },
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      },
+                      "fields": {
+                        "type": "string",
+                        "description": "Comma-separated response fields."
+                      },
+                      "interbank": {
+                        "type": "string",
+                        "description": "Interbank pricing multiplier."
+                      },
+                      "quote": {
+                        "type": "string",
+                        "description": "Quote currency or comma-separated list."
+                      },
+                      "source_date": {
+                        "type": "string",
+                        "description": "Historical source date."
+                      },
+                      "start_time": {
+                        "type": "string",
+                        "description": "ISO 8601 start timestamp on a 15-minute boundary.",
+                        "default": "2025-04-10T12:00:00+00:00"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -719,8 +446,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -760,122 +486,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/get-dataset": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-dataset/run": {
+      "post": {
         "operationId": "oanda.get-dataset",
         "summary": "Get Dataset",
         "description": "Retrieves exchange-rate dataset details from Oanda.",
@@ -887,48 +525,50 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "data_set",
-            "in": "query",
-            "required": true,
-            "description": "Dataset code.",
-            "schema": {
-              "type": "string",
-              "description": "Dataset code.",
-              "default": "OANDA"
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "data_set",
+                      "ext"
+                    ],
+                    "properties": {
+                      "data_set": {
+                        "type": "string",
+                        "description": "Dataset code.",
+                        "default": "OANDA"
+                      },
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -938,8 +578,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -974,122 +613,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/get-forward-rate": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-forward-rate/run": {
+      "post": {
         "operationId": "oanda.get-forward-rate",
         "summary": "Get Forward Rate",
         "description": "Retrieves forward rates from Oanda by tenor.",
@@ -1101,79 +652,64 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "base",
-            "in": "query",
-            "required": true,
-            "description": "Base currency code.",
-            "schema": {
-              "type": "string",
-              "description": "Base currency code.",
-              "default": "EUR"
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "quote",
-            "in": "query",
-            "required": true,
-            "description": "Quote currency code.",
-            "schema": {
-              "type": "string",
-              "description": "Quote currency code.",
-              "default": "USD"
-            }
-          },
-          {
-            "name": "source_date",
-            "in": "query",
-            "required": false,
-            "description": "Historical source date.",
-            "schema": {
-              "type": "string",
-              "description": "Historical source date."
-            }
-          },
-          {
-            "name": "tenor",
-            "in": "query",
-            "required": false,
-            "description": "Forward tenor or comma-separated list of tenors.",
-            "schema": {
-              "type": "string",
-              "description": "Forward tenor or comma-separated list of tenors."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "base",
+                      "ext",
+                      "quote"
+                    ],
+                    "properties": {
+                      "base": {
+                        "type": "string",
+                        "description": "Base currency code.",
+                        "default": "EUR"
+                      },
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      },
+                      "quote": {
+                        "type": "string",
+                        "description": "Quote currency code.",
+                        "default": "USD"
+                      },
+                      "source_date": {
+                        "type": "string",
+                        "description": "Historical source date."
+                      },
+                      "tenor": {
+                        "type": "string",
+                        "description": "Forward tenor or comma-separated list of tenors."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1183,8 +719,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1224,122 +759,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/get-order-book": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-order-book/run": {
+      "post": {
         "operationId": "oanda.get-order-book",
         "summary": "Get Order Book",
         "description": "Retrieves order book snapshots from Oanda.",
@@ -1351,47 +798,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "date",
-            "in": "query",
-            "required": false,
-            "description": "The time of the snapshot to fetch.",
-            "schema": {
-              "type": "string",
-              "description": "The time of the snapshot to fetch."
-            }
-          },
-          {
-            "name": "instrument",
-            "in": "query",
-            "required": true,
-            "description": "Instrument name, for example EUR_USD.",
-            "schema": {
-              "type": "string",
-              "description": "Instrument name, for example EUR_USD.",
-              "default": "EUR_USD"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "instrument"
+                    ],
+                    "properties": {
+                      "date": {
+                        "type": "string",
+                        "description": "The time of the snapshot to fetch."
+                      },
+                      "instrument": {
+                        "type": "string",
+                        "description": "Instrument name, for example EUR_USD.",
+                        "default": "EUR_USD"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1401,8 +849,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1434,122 +881,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/get-position-book": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-position-book/run": {
+      "post": {
         "operationId": "oanda.get-position-book",
         "summary": "Get Position Book",
         "description": "Retrieves position book snapshots from Oanda.",
@@ -1561,47 +920,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "date",
-            "in": "query",
-            "required": false,
-            "description": "The time of the snapshot to fetch.",
-            "schema": {
-              "type": "string",
-              "description": "The time of the snapshot to fetch."
-            }
-          },
-          {
-            "name": "instrument",
-            "in": "query",
-            "required": true,
-            "description": "Instrument name, for example EUR_USD.",
-            "schema": {
-              "type": "string",
-              "description": "Instrument name, for example EUR_USD.",
-              "default": "EUR_USD"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "instrument"
+                    ],
+                    "properties": {
+                      "date": {
+                        "type": "string",
+                        "description": "The time of the snapshot to fetch."
+                      },
+                      "instrument": {
+                        "type": "string",
+                        "description": "Instrument name, for example EUR_USD.",
+                        "default": "EUR_USD"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1611,8 +971,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1644,122 +1003,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/get-rates": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-rates/run": {
+      "post": {
         "operationId": "oanda.get-rates",
         "summary": "Get Rates",
         "description": "Retrieves exchange rates from Oanda for one base currency.",
@@ -1771,109 +1042,78 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "base",
-            "in": "query",
-            "required": true,
-            "description": "Base currency code.",
-            "schema": {
-              "type": "string",
-              "description": "Base currency code.",
-              "default": "EUR"
-            }
-          },
-          {
-            "name": "data_set",
-            "in": "query",
-            "required": false,
-            "description": "Dataset code.",
-            "schema": {
-              "type": "string",
-              "description": "Dataset code."
-            }
-          },
-          {
-            "name": "date",
-            "in": "query",
-            "required": false,
-            "description": "Historical date in YYYY-MM-DD.",
-            "schema": {
-              "type": "string",
-              "description": "Historical date in YYYY-MM-DD."
-            }
-          },
-          {
-            "name": "decimal_places",
-            "in": "query",
-            "required": false,
-            "description": "Decimal precision or all.",
-            "schema": {
-              "type": "string",
-              "description": "Decimal precision or all."
-            }
-          },
-          {
-            "name": "end",
-            "in": "query",
-            "required": false,
-            "description": "End date in YYYY-MM-DD.",
-            "schema": {
-              "type": "string",
-              "description": "End date in YYYY-MM-DD."
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated response fields."
-            }
-          },
-          {
-            "name": "quote",
-            "in": "query",
-            "required": false,
-            "description": "Quote currency or comma-separated list of quote currencies.",
-            "schema": {
-              "type": "string",
-              "description": "Quote currency or comma-separated list of quote currencies."
-            }
-          },
-          {
-            "name": "start",
-            "in": "query",
-            "required": false,
-            "description": "Start date in YYYY-MM-DD.",
-            "schema": {
-              "type": "string",
-              "description": "Start date in YYYY-MM-DD."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "base",
+                      "ext"
+                    ],
+                    "properties": {
+                      "base": {
+                        "type": "string",
+                        "description": "Base currency code.",
+                        "default": "EUR"
+                      },
+                      "data_set": {
+                        "type": "string",
+                        "description": "Dataset code."
+                      },
+                      "date": {
+                        "type": "string",
+                        "description": "Historical date in YYYY-MM-DD."
+                      },
+                      "decimal_places": {
+                        "type": "string",
+                        "description": "Decimal precision or all."
+                      },
+                      "end": {
+                        "type": "string",
+                        "description": "End date in YYYY-MM-DD."
+                      },
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      },
+                      "fields": {
+                        "type": "string",
+                        "description": "Comma-separated response fields."
+                      },
+                      "quote": {
+                        "type": "string",
+                        "description": "Quote currency or comma-separated list of quote currencies."
+                      },
+                      "start": {
+                        "type": "string",
+                        "description": "Start date in YYYY-MM-DD."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1883,8 +1123,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1925,122 +1164,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/get-remaining-quotes": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-remaining-quotes/run": {
+      "post": {
         "operationId": "oanda.get-remaining-quotes",
         "summary": "Get Remaining Quotes",
         "description": "Retrieves remaining quote usage from Oanda.",
@@ -2052,37 +1203,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "ext"
+                    ],
+                    "properties": {
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2092,8 +1250,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2128,122 +1285,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/get-spot-rates": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-spot-rates/run": {
+      "post": {
         "operationId": "oanda.get-spot-rates",
         "summary": "Get Spot Rates",
         "description": "Retrieves spot exchange rates from Oanda.",
@@ -2255,98 +1324,70 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "base",
-            "in": "query",
-            "required": true,
-            "description": "Base currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Base currency or comma-separated list.",
-              "default": "EUR"
-            }
-          },
-          {
-            "name": "data_set",
-            "in": "query",
-            "required": false,
-            "description": "Dataset code.",
-            "schema": {
-              "type": "string",
-              "description": "Dataset code."
-            }
-          },
-          {
-            "name": "date_time",
-            "in": "query",
-            "required": false,
-            "description": "ISO 8601 timestamp.",
-            "schema": {
-              "type": "string",
-              "description": "ISO 8601 timestamp."
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "interbank",
-            "in": "query",
-            "required": false,
-            "description": "Interbank pricing multiplier.",
-            "schema": {
-              "type": "string",
-              "description": "Interbank pricing multiplier."
-            }
-          },
-          {
-            "name": "quote",
-            "in": "query",
-            "required": false,
-            "description": "Quote currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Quote currency or comma-separated list."
-            }
-          },
-          {
-            "name": "source_date",
-            "in": "query",
-            "required": false,
-            "description": "Historical source date.",
-            "schema": {
-              "type": "string",
-              "description": "Historical source date."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "base",
+                      "ext"
+                    ],
+                    "properties": {
+                      "base": {
+                        "type": "string",
+                        "description": "Base currency or comma-separated list.",
+                        "default": "EUR"
+                      },
+                      "data_set": {
+                        "type": "string",
+                        "description": "Dataset code."
+                      },
+                      "date_time": {
+                        "type": "string",
+                        "description": "ISO 8601 timestamp."
+                      },
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      },
+                      "interbank": {
+                        "type": "string",
+                        "description": "Interbank pricing multiplier."
+                      },
+                      "quote": {
+                        "type": "string",
+                        "description": "Quote currency or comma-separated list."
+                      },
+                      "source_date": {
+                        "type": "string",
+                        "description": "Historical source date."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2356,8 +1397,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2397,122 +1437,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/get-supported-forwards": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/get-supported-forwards/run": {
+      "post": {
         "operationId": "oanda.get-supported-forwards",
         "summary": "Get Supported Forwards",
         "description": "Retrieves supported forward tenors from Oanda.",
@@ -2524,67 +1476,56 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "base",
-            "in": "query",
-            "required": false,
-            "description": "Base currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Base currency or comma-separated list."
-            }
-          },
-          {
-            "name": "data_set",
-            "in": "query",
-            "required": false,
-            "description": "Dataset code.",
-            "schema": {
-              "type": "string",
-              "description": "Dataset code."
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "quote",
-            "in": "query",
-            "required": false,
-            "description": "Quote currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Quote currency or comma-separated list."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "ext"
+                    ],
+                    "properties": {
+                      "base": {
+                        "type": "string",
+                        "description": "Base currency or comma-separated list."
+                      },
+                      "data_set": {
+                        "type": "string",
+                        "description": "Dataset code."
+                      },
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      },
+                      "quote": {
+                        "type": "string",
+                        "description": "Quote currency or comma-separated list."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2594,8 +1535,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2630,122 +1570,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/list-currencies": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/list-currencies/run": {
+      "post": {
         "operationId": "oanda.list-currencies",
         "summary": "List Currencies",
         "description": "Retrieves supported currency codes from Oanda.",
@@ -2757,47 +1609,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "data_set",
-            "in": "query",
-            "required": false,
-            "description": "Dataset code to filter currencies.",
-            "schema": {
-              "type": "string",
-              "description": "Dataset code to filter currencies."
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "ext"
+                    ],
+                    "properties": {
+                      "data_set": {
+                        "type": "string",
+                        "description": "Dataset code to filter currencies."
+                      },
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2807,8 +1660,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2843,122 +1695,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/oanda/latest/actions/stream-rates": {
-      "get": {
+    "/v2/universal/apps/oanda/actions/stream-rates/run": {
+      "post": {
         "operationId": "oanda.stream-rates",
         "summary": "Stream Rates",
         "description": "Streams live exchange rates from Oanda.",
@@ -2970,78 +1734,62 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "base",
-            "in": "query",
-            "required": true,
-            "description": "Base currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Base currency or comma-separated list.",
-              "default": "EUR"
-            }
-          },
-          {
-            "name": "data_set",
-            "in": "query",
-            "required": false,
-            "description": "Dataset code.",
-            "schema": {
-              "type": "string",
-              "description": "Dataset code."
-            }
-          },
-          {
-            "name": "ext",
-            "in": "query",
-            "required": true,
-            "description": "Response format.",
-            "schema": {
-              "type": "string",
-              "description": "Response format.",
-              "default": "json"
-            }
-          },
-          {
-            "name": "quote",
-            "in": "query",
-            "required": false,
-            "description": "Quote currency or comma-separated list.",
-            "schema": {
-              "type": "string",
-              "description": "Quote currency or comma-separated list."
-            }
-          },
-          {
-            "name": "tenor",
-            "in": "query",
-            "required": false,
-            "description": "Forward tenor or comma-separated list of tenors.",
-            "schema": {
-              "type": "string",
-              "description": "Forward tenor or comma-separated list of tenors."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "base",
+                      "ext"
+                    ],
+                    "properties": {
+                      "base": {
+                        "type": "string",
+                        "description": "Base currency or comma-separated list.",
+                        "default": "EUR"
+                      },
+                      "data_set": {
+                        "type": "string",
+                        "description": "Dataset code."
+                      },
+                      "ext": {
+                        "type": "string",
+                        "description": "Response format.",
+                        "default": "json"
+                      },
+                      "quote": {
+                        "type": "string",
+                        "description": "Quote currency or comma-separated list."
+                      },
+                      "tenor": {
+                        "type": "string",
+                        "description": "Forward tenor or comma-separated list of tenors."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3051,8 +1799,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3092,122 +1839,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

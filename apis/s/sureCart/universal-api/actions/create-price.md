@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/create-price
+POST https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/create-price/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SureCart `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SureCart `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/create-price" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/create-price/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "price.product_id": "2fed6132-36c1-4761-b3a2-e30af3c4b0dd",
-  "price.amount": "2900",
-  "price.currency": "usd"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "price.product_id": "2fed6132-36c1-4761-b3a2-e30af3c4b0dd",
+    "price.amount": "2900",
+    "price.currency": "usd"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/create-price', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/create-price/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sureCart
   },
   body: JSON.stringify({
     connectionId,
-    "price.product_id": "2fed6132-36c1-4761-b3a2-e30af3c4b0dd",
-    "price.amount": "2900",
-    "price.currency": "usd"
+    arguments: {
+      "price.product_id": "2fed6132-36c1-4761-b3a2-e30af3c4b0dd",
+      "price.amount": "2900",
+      "price.currency": "usd"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

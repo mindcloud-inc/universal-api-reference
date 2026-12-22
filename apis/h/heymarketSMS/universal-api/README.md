@@ -11,78 +11,85 @@ Manage contacts, conversations, and messages in Heymarket
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Contact](actions/get-contact.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/heymarketSMS/latest/actions/get-contact?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/heymarketSMS/actions/get-contact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ## Actions (27)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Create Contacts](actions/batch-create-contacts.md) | POST |  |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [Get Contact Status](actions/get-contact-status.md) | GET |  |
-| [List Contact Fields](actions/list-contact-fields.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Set Contact Status](actions/set-contact-status.md) | PUT |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Batch Create Contacts](actions/batch-create-contacts.md) | create |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [Get Contact Status](actions/get-contact-status.md) | read |  |
+| [List Contact Fields](actions/list-contact-fields.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Set Contact Status](actions/set-contact-status.md) | update |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Close Conversation](actions/close-conversation.md) | PUT |  |
-| [Get Conversation](actions/get-conversation.md) | GET |  |
-| [List Conversations](actions/list-conversations.md) | GET |  |
-| [Mark Conversation Read](actions/mark-conversation-read.md) | PUT |  |
-| [Mark Conversation Unread](actions/mark-conversation-unread.md) | PUT |  |
-| [Open Conversation](actions/open-conversation.md) | PUT |  |
-| [Reassign Conversation](actions/reassign-conversation.md) | PUT |  |
+| [Close Conversation](actions/close-conversation.md) | update |  |
+| [Get Conversation](actions/get-conversation.md) | read |  |
+| [List Conversations](actions/list-conversations.md) | read |  |
+| [Mark Conversation Read](actions/mark-conversation-read.md) | update |  |
+| [Mark Conversation Unread](actions/mark-conversation-unread.md) | update |  |
+| [Open Conversation](actions/open-conversation.md) | update |  |
+| [Reassign Conversation](actions/reassign-conversation.md) | update |  |
 
 ### Inbox
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inboxes](actions/list-inboxes.md) | GET |  |
+| [List Inboxes](actions/list-inboxes.md) | read |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Conversation Message History](actions/get-conversation-message-history.md) | GET |  |
-| [List Team Messages](actions/list-team-messages.md) | GET |  |
-| [Send Message](actions/send-message.md) | POST |  |
+| [Get Conversation Message History](actions/get-conversation-message-history.md) | read |  |
+| [List Team Messages](actions/list-team-messages.md) | read |  |
+| [Send Message](actions/send-message.md) | create |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Schedule](actions/create-schedule.md) | POST |  |
-| [Get Schedule](actions/get-schedule.md) | GET |  |
-| [Update Schedule](actions/update-schedule.md) | PUT |  |
+| [Create Schedule](actions/create-schedule.md) | create |  |
+| [Get Schedule](actions/get-schedule.md) | read |  |
+| [Update Schedule](actions/update-schedule.md) | update |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST |  |
-| [Get Template](actions/get-template.md) | GET |  |
-| [List Templates](actions/list-templates.md) | GET |  |
-| [Update Template](actions/update-template.md) | PUT |  |
+| [Create Template](actions/create-template.md) | create |  |
+| [Get Template](actions/get-template.md) | read |  |
+| [List Templates](actions/list-templates.md) | read |  |
+| [Update Template](actions/update-template.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Users](actions/get-users.md) | GET |  |
+| [Get Users](actions/get-users.md) | read |  |
 

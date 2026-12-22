@@ -3,26 +3,28 @@
 Creates a reaction for a Stream message.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/stream/latest/actions/send-reaction
+POST https://connect.mindcloud.co/v2/universal/apps/stream/actions/send-reaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stream `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stream `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stream/latest/actions/send-reaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stream/actions/send-reaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "reaction": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "reaction": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stream/latest/actions/send-reaction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stream/actions/send-reaction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stream/l
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "reaction": {}
+    arguments: {
+      "id": "string",
+      "reaction": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

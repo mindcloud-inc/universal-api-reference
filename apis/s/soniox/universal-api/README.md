@@ -11,40 +11,45 @@ Transcribe audio, manage files, and retrieve transcripts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get models](actions/get-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/soniox/latest/actions/get-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/soniox/actions/get-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete file](actions/delete-file.md) | DELETE | Deletes an existing file from Soniox. |
-| [Get file](actions/get-file.md) | GET | Retrieves a file from Soniox. |
-| [Get files](actions/get-files.md) | GET | Retrieves uploaded files from Soniox. |
+| [Delete file](actions/delete-file.md) | delete | Deletes an existing file from Soniox. |
+| [Get file](actions/get-file.md) | read | Retrieves a file from Soniox. |
+| [Get files](actions/get-files.md) | read | Retrieves uploaded files from Soniox. |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create transcription](actions/create-transcription.md) | POST | Creates a new transcription in Soniox. |
-| [Delete transcription](actions/delete-transcription.md) | DELETE | Deletes an existing transcription from Soniox. |
-| [Get transcription](actions/get-transcription.md) | GET | Retrieves a transcription from Soniox. |
-| [Get transcription transcript](actions/get-transcription-transcript.md) | GET | Retrieves transcript text for a Soniox transcription. |
-| [Get transcriptions](actions/get-transcriptions.md) | GET | Retrieves transcriptions from Soniox. |
+| [Create transcription](actions/create-transcription.md) | create | Creates a new transcription in Soniox. |
+| [Delete transcription](actions/delete-transcription.md) | delete | Deletes an existing transcription from Soniox. |
+| [Get transcription](actions/get-transcription.md) | read | Retrieves a transcription from Soniox. |
+| [Get transcription transcript](actions/get-transcription-transcript.md) | read | Retrieves transcript text for a Soniox transcription. |
+| [Get transcriptions](actions/get-transcriptions.md) | read | Retrieves transcriptions from Soniox. |
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get models](actions/get-models.md) | GET | Retrieves available transcription models from Soniox. |
+| [Get models](actions/get-models.md) | read | Retrieves available transcription models from Soniox. |
 

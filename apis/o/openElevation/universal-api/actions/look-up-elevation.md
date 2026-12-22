@@ -3,28 +3,38 @@
 Retrieves elevations from Open-Elevation for coordinates in the query string.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openElevation/latest/actions/look-up-elevation
+POST https://connect.mindcloud.co/v2/universal/apps/openElevation/actions/look-up-elevation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Open-Elevation `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Open-Elevation `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openElevation/latest/actions/look-up-elevation?connectionId=$CONNECTION_ID&locations=41.161758%2C-8.583933" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openElevation/actions/look-up-elevation/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "locations": "41.161758,-8.583933"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "locations": "41.161758,-8.583933"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openElevation/latest/actions/look-up-elevation?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openElevation/actions/look-up-elevation/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "locations": "41.161758,-8.583933"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

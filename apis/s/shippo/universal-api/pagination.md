@@ -1,19 +1,26 @@
 # Shippo - Legacy Universal API Pagination
 
-Paginated list actions accept `limit` and `offset` as query parameters. MindCloud translates them into whatever pagination model Shippo - Legacy expects, so the request shape stays the same even when the native API uses pages or cursors.
+Paginated list actions accept `limit` and `offset` in the JSON body. MindCloud translates them into whatever pagination model Shippo - Legacy expects, so the request shape stays the same even when the native API uses pages or cursors.
 
-| Parameter | Description |
+| Body field | Description |
 | --- | --- |
 | `limit` | Maximum number of records to return |
 | `offset` | Number of records to skip |
 
-Start with `offset=0`, add `limit` to the offset after each page, and stop when a page returns fewer rows than requested.
+Start with `"offset": 0`, add `limit` to the offset after each page, and stop when a page returns fewer rows than requested.
 
 ## Example
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shippo/latest/actions/list-all-carrier-parcel-templates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shippo/actions/list-all-carrier-parcel-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Shippo - Legacy actions that support pagination

@@ -3,28 +3,38 @@
 Retrieves details for a VAT rate from Edoobox.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/edoobox/latest/actions/get-vat
+POST https://connect.mindcloud.co/v2/universal/apps/edoobox/actions/get-vat/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Edoobox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Edoobox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/edoobox/latest/actions/get-vat?connectionId=$CONNECTION_ID&vatId=vat_648528185726_254729455" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/edoobox/actions/get-vat/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vatId": "vat_648528185726_254729455"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "vatId": "vat_648528185726_254729455"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/edoobox/latest/actions/get-vat?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/edoobox/actions/get-vat/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "vatId": "vat_648528185726_254729455"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

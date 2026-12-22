@@ -11,40 +11,47 @@ Tolq is a translation API for submitting text or file translation jobs, quoting 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Translation Requests](actions/list-translation-requests.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tolq/latest/actions/list-translation-requests?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tolq/actions/list-translation-requests/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (9)
 
 ### Quote Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Quote Request](actions/create-quote-request.md) | POST | Creates a quote request in Tolq. |
-| [Quote an Uploaded File](actions/quote-an-uploaded-file.md) | POST | Creates a quote for an uploaded file in Tolq. |
+| [Create Quote Request](actions/create-quote-request.md) | create | Creates a quote request in Tolq. |
+| [Quote an Uploaded File](actions/quote-an-uploaded-file.md) | create | Creates a quote for an uploaded file in Tolq. |
 
 ### Translation Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Translation Request](actions/create-translation-request.md) | POST | Creates a translation request in Tolq. |
-| [Get Translation Request](actions/get-translation-request.md) | GET | Retrieves a translation request from Tolq. |
-| [List Translation Requests](actions/list-translation-requests.md) | GET | Retrieves translation requests from Tolq. |
-| [Order a Quoted Request](actions/order-a-quoted-request.md) | POST | Orders a quoted translation request in Tolq. |
-| [Order an Uploaded File](actions/order-an-uploaded-file.md) | POST | Orders an uploaded file in Tolq. |
+| [Create Translation Request](actions/create-translation-request.md) | create | Creates a translation request in Tolq. |
+| [Get Translation Request](actions/get-translation-request.md) | read | Retrieves a translation request from Tolq. |
+| [List Translation Requests](actions/list-translation-requests.md) | read | Retrieves translation requests from Tolq. |
+| [Order a Quoted Request](actions/order-a-quoted-request.md) | create | Orders a quoted translation request in Tolq. |
+| [Order an Uploaded File](actions/order-an-uploaded-file.md) | create | Orders an uploaded file in Tolq. |
 
 ### Uploaded File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Uploaded File Info](actions/get-uploaded-file-info.md) | GET | Retrieves uploaded file details from Tolq. |
-| [Initiate File Upload](actions/initiate-file-upload.md) | POST | Initiates a file upload in Tolq. |
+| [Get Uploaded File Info](actions/get-uploaded-file-info.md) | read | Retrieves uploaded file details from Tolq. |
+| [Initiate File Upload](actions/initiate-file-upload.md) | create | Initiates a file upload in Tolq. |
 

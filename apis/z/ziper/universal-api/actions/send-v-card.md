@@ -3,26 +3,28 @@
 Sends a WhatsApp vCard message with Ziper.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ziper/latest/actions/send-v-card
+POST https://connect.mindcloud.co/v2/universal/apps/ziper/actions/send-v-card/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ziper `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ziper `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ziper/latest/actions/send-v-card" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ziper/actions/send-v-card/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "number": "string",
-  "contacts": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "number": "string",
+    "contacts": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ziper/latest/actions/send-v-card', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ziper/actions/send-v-card/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ziper/la
   },
   body: JSON.stringify({
     connectionId,
-    "number": "string",
-    "contacts": {}
+    arguments: {
+      "number": "string",
+      "contacts": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

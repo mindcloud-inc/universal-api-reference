@@ -11,55 +11,60 @@ HITL.sh routes reviews and approvals to human reviewers through loops and reques
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test API Key](actions/test-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hITLPlatform/latest/actions/test-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hITLPlatform/actions/test-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Request Feedback](actions/add-request-feedback.md) | POST |  |
+| [Add Request Feedback](actions/add-request-feedback.md) | create |  |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Loop](actions/create-loop.md) | POST |  |
-| [Delete Loop](actions/delete-loop.md) | DELETE |  |
-| [Get Loop](actions/get-loop.md) | GET |  |
-| [List Loops](actions/list-loops.md) | GET |  |
-| [Update Loop](actions/update-loop.md) | PUT |  |
+| [Create Loop](actions/create-loop.md) | create |  |
+| [Delete Loop](actions/delete-loop.md) | delete |  |
+| [Get Loop](actions/get-loop.md) | read |  |
+| [List Loops](actions/list-loops.md) | read |  |
+| [Update Loop](actions/update-loop.md) | update |  |
 
 ### Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Loop Members](actions/list-loop-members.md) | GET |  |
-| [Remove Loop Member](actions/remove-loop-member.md) | DELETE |  |
+| [List Loop Members](actions/list-loop-members.md) | read |  |
+| [Remove Loop Member](actions/remove-loop-member.md) | delete |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Request](actions/cancel-request.md) | DELETE |  |
-| [Create Request](actions/create-request.md) | POST |  |
-| [Get Request](actions/get-request.md) | GET |  |
-| [List Loop Requests](actions/list-loop-requests.md) | GET |  |
-| [List Requests](actions/list-requests.md) | GET |  |
+| [Cancel Request](actions/cancel-request.md) | delete |  |
+| [Create Request](actions/create-request.md) | create |  |
+| [Get Request](actions/get-request.md) | read |  |
+| [List Loop Requests](actions/list-loop-requests.md) | read |  |
+| [List Requests](actions/list-requests.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test API Key](actions/test-api-key.md) | GET |  |
+| [Test API Key](actions/test-api-key.md) | read |  |
 

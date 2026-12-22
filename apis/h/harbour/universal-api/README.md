@@ -11,85 +11,92 @@ Harbour is a document workflow platform for creating, sending, and managing docu
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Convert Document](actions/convert-document.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/harbour/latest/actions/convert-document?connectionId=$CONNECTION_ID&document_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harbour/actions/convert-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "document_id": "string"
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Agreement Link Submissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agreement Link Submission](actions/get-agreement-link-submission.md) | GET | Retrieves a specific agreement link submission from Harbour. |
-| [List Agreement Link Submissions](actions/list-agreement-link-submissions.md) | GET | Retrieves submissions for an agreement link from Harbour. |
+| [Get Agreement Link Submission](actions/get-agreement-link-submission.md) | read | Retrieves a specific agreement link submission from Harbour. |
+| [List Agreement Link Submissions](actions/list-agreement-link-submissions.md) | read | Retrieves submissions for an agreement link from Harbour. |
 
 ### Agreement Links
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agreement Link](actions/create-agreement-link.md) | POST | Creates a new agreement link in Harbour. |
-| [Download Agreement Link](actions/download-agreement-link.md) | GET | Retrieves downloadable agreement link files from Harbour. |
-| [Get Agreement Link](actions/get-agreement-link.md) | GET | Retrieves a specific agreement link from Harbour. |
-| [List Agreement Links](actions/list-agreement-links.md) | GET | Retrieves a list of agreement links from Harbour. |
+| [Create Agreement Link](actions/create-agreement-link.md) | create | Creates a new agreement link in Harbour. |
+| [Download Agreement Link](actions/download-agreement-link.md) | read | Retrieves downloadable agreement link files from Harbour. |
+| [Get Agreement Link](actions/get-agreement-link.md) | read | Retrieves a specific agreement link from Harbour. |
+| [List Agreement Links](actions/list-agreement-links.md) | read | Retrieves a list of agreement links from Harbour. |
 
 ### Agreements
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agreement](actions/create-agreement.md) | POST | Creates a new agreement in Harbour. |
-| [Download Agreement](actions/download-agreement.md) | GET | Retrieves downloadable agreement files from Harbour. |
-| [Get Agreement](actions/get-agreement.md) | GET | Retrieves a specific agreement from Harbour. |
-| [List Agreements](actions/list-agreements.md) | GET | Retrieves a list of agreements from Harbour. |
+| [Create Agreement](actions/create-agreement.md) | create | Creates a new agreement in Harbour. |
+| [Download Agreement](actions/download-agreement.md) | read | Retrieves downloadable agreement files from Harbour. |
+| [Get Agreement](actions/get-agreement.md) | read | Retrieves a specific agreement from Harbour. |
+| [List Agreements](actions/list-agreements.md) | read | Retrieves a list of agreements from Harbour. |
 
 ### Brands
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Brand](actions/get-brand.md) | GET | Retrieves a specific brand from Harbour. |
-| [List Brands](actions/list-brands.md) | GET | Retrieves a list of brands from Harbour. |
+| [Get Brand](actions/get-brand.md) | read | Retrieves a specific brand from Harbour. |
+| [List Brands](actions/list-brands.md) | read | Retrieves a list of brands from Harbour. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Annotate Document](actions/annotate-document.md) | PUT | Adds annotations to an existing document in Harbour. |
-| [Convert Document](actions/convert-document.md) | GET | Converts a Harbour document and returns a download URL. |
-| [Convert Document From Base64](actions/convert-document-from-base64.md) | GET | Converts a base64 document in Harbour and returns a download URL. |
-| [Create Document](actions/create-document.md) | POST | Creates a new document in Harbour. |
-| [Get Document](actions/get-document.md) | GET | Retrieves a specific document from Harbour. |
-| [List Documents](actions/list-documents.md) | GET | Retrieves a list of documents from Harbour. |
+| [Annotate Document](actions/annotate-document.md) | update | Adds annotations to an existing document in Harbour. |
+| [Convert Document](actions/convert-document.md) | read | Converts a Harbour document and returns a download URL. |
+| [Convert Document From Base64](actions/convert-document-from-base64.md) | read | Converts a base64 document in Harbour and returns a download URL. |
+| [Create Document](actions/create-document.md) | create | Creates a new document in Harbour. |
+| [Get Document](actions/get-document.md) | read | Retrieves a specific document from Harbour. |
+| [List Documents](actions/list-documents.md) | read | Retrieves a list of documents from Harbour. |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Folder](actions/get-folder.md) | GET | Retrieves a specific folder from Harbour. |
-| [List Folders](actions/list-folders.md) | GET | Retrieves a list of folders from Harbour. |
+| [Get Folder](actions/get-folder.md) | read | Retrieves a specific folder from Harbour. |
+| [List Folders](actions/list-folders.md) | read | Retrieves a list of folders from Harbour. |
 
 ### Insights
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Insights](actions/create-insights.md) | POST | Creates document insights from completed documents, drafts, or URLs in Harbour. |
+| [Create Insights](actions/create-insights.md) | create | Creates document insights from completed documents, drafts, or URLs in Harbour. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Item](actions/get-item.md) | GET | Retrieves a specific item from Harbour. |
-| [List Items](actions/list-items.md) | GET | Retrieves a list of items from Harbour. |
+| [Get Item](actions/get-item.md) | read | Retrieves a specific item from Harbour. |
+| [List Items](actions/list-items.md) | read | Retrieves a list of items from Harbour. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves a list of organizations from Harbour. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves a list of organizations from Harbour. |
 

@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/commerceLayer/latest/actions/create-inventory-model
+POST https://connect.mindcloud.co/v2/universal/apps/commerceLayer/actions/create-inventory-model/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Commerce Layer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Commerce Layer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/commerceLayer/latest/actions/create-inventory-model" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/commerceLayer/actions/create-inventory-model/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "EU Inventory Model"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "EU Inventory Model"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/commerceLayer/latest/actions/create-inventory-model', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/commerceLayer/actions/create-inventory-model/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/commerce
   },
   body: JSON.stringify({
     connectionId,
-    "name": "EU Inventory Model"
+    arguments: {
+      "name": "EU Inventory Model"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

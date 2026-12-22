@@ -11,100 +11,105 @@ GitHub Utils provides utility actions for repositories, issues, pull requests, c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Authenticated User](actions/get-authenticated-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gitHubUtils/latest/actions/get-authenticated-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gitHubUtils/actions/get-authenticated-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Branch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Branches](actions/list-branches.md) | GET | Retrieves branches from a GitHub repository. |
+| [List Branches](actions/list-branches.md) | read | Retrieves branches from a GitHub repository. |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Issue Comment](actions/create-issue-comment.md) | POST | Creates an issue comment on GitHub. |
+| [Create Issue Comment](actions/create-issue-comment.md) | create | Creates an issue comment on GitHub. |
 
 ### Commit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Commits](actions/list-commits.md) | GET | Retrieves commits from a GitHub repository. |
+| [List Commits](actions/list-commits.md) | read | Retrieves commits from a GitHub repository. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Repository Content](actions/get-repository-content.md) | GET | Retrieves repository content from GitHub. |
-| [List Pull Request Files](actions/list-pull-request-files.md) | GET | Retrieves files from a GitHub pull request. |
+| [Get Repository Content](actions/get-repository-content.md) | read | Retrieves repository content from GitHub. |
+| [List Pull Request Files](actions/list-pull-request-files.md) | read | Retrieves files from a GitHub pull request. |
 
 ### Issue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Issue](actions/create-issue.md) | POST | Creates a new issue on GitHub. |
-| [Get Issue](actions/get-issue.md) | GET | Retrieves an issue from a GitHub repository. |
-| [List Repository Issues](actions/list-repository-issues.md) | GET | Retrieves issues from a GitHub repository. |
-| [Search Issues and Pull Requests](actions/search-issues-and-pull-requests.md) | GET | Finds issues and pull requests on GitHub by query. |
-| [Update Issue](actions/update-issue.md) | PUT | Updates an existing issue on GitHub. |
+| [Create Issue](actions/create-issue.md) | create | Creates a new issue on GitHub. |
+| [Get Issue](actions/get-issue.md) | read | Retrieves an issue from a GitHub repository. |
+| [List Repository Issues](actions/list-repository-issues.md) | read | Retrieves issues from a GitHub repository. |
+| [Search Issues and Pull Requests](actions/search-issues-and-pull-requests.md) | read | Finds issues and pull requests on GitHub by query. |
+| [Update Issue](actions/update-issue.md) | update | Updates an existing issue on GitHub. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Authenticated User Organizations](actions/list-authenticated-user-organizations.md) | GET | Retrieves organizations for the authenticated GitHub user. |
+| [List Authenticated User Organizations](actions/list-authenticated-user-organizations.md) | read | Retrieves organizations for the authenticated GitHub user. |
 
 ### Pull Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Pull Request](actions/create-pull-request.md) | POST | Creates a pull request on GitHub. |
-| [Get Pull Request](actions/get-pull-request.md) | GET | Retrieves a pull request from a GitHub repository. |
-| [List Pull Requests](actions/list-pull-requests.md) | GET | Retrieves pull requests from a GitHub repository. |
-| [Update Pull Request](actions/update-pull-request.md) | PUT | Updates an existing pull request on GitHub. |
+| [Create Pull Request](actions/create-pull-request.md) | create | Creates a pull request on GitHub. |
+| [Get Pull Request](actions/get-pull-request.md) | read | Retrieves a pull request from a GitHub repository. |
+| [List Pull Requests](actions/list-pull-requests.md) | read | Retrieves pull requests from a GitHub repository. |
+| [Update Pull Request](actions/update-pull-request.md) | update | Updates an existing pull request on GitHub. |
 
 ### Release
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Latest Release](actions/get-latest-release.md) | GET | Retrieves the latest release from a GitHub repository. |
-| [List Releases](actions/list-releases.md) | GET | Retrieves releases from a GitHub repository. |
+| [Get Latest Release](actions/get-latest-release.md) | read | Retrieves the latest release from a GitHub repository. |
+| [List Releases](actions/list-releases.md) | read | Retrieves releases from a GitHub repository. |
 
 ### Repository
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Repository](actions/get-repository.md) | GET | Retrieves a repository from GitHub. |
-| [List Authenticated User Repositories](actions/list-authenticated-user-repositories.md) | GET | Retrieves repositories for the authenticated GitHub user. |
-| [Search Repositories](actions/search-repositories.md) | GET | Finds repositories on GitHub by query. |
+| [Get Repository](actions/get-repository.md) | read | Retrieves a repository from GitHub. |
+| [List Authenticated User Repositories](actions/list-authenticated-user-repositories.md) | read | Retrieves repositories for the authenticated GitHub user. |
+| [Search Repositories](actions/search-repositories.md) | read | Finds repositories on GitHub by query. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authenticated User](actions/get-authenticated-user.md) | GET | Retrieves the authenticated user from GitHub. |
+| [Get Authenticated User](actions/get-authenticated-user.md) | read | Retrieves the authenticated user from GitHub. |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Repository Workflows](actions/list-repository-workflows.md) | GET | Retrieves workflows from a GitHub repository. |
+| [List Repository Workflows](actions/list-repository-workflows.md) | read | Retrieves workflows from a GitHub repository. |
 
 ### Workflow Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow Run](actions/get-workflow-run.md) | GET | Retrieves a workflow run from a GitHub repository. |
-| [List Repository Workflow Runs](actions/list-repository-workflow-runs.md) | GET | Retrieves workflow runs from a GitHub repository. |
+| [Get Workflow Run](actions/get-workflow-run.md) | read | Retrieves a workflow run from a GitHub repository. |
+| [List Repository Workflow Runs](actions/list-repository-workflow-runs.md) | read | Retrieves workflow runs from a GitHub repository. |
 

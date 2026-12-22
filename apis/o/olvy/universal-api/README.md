@@ -11,43 +11,50 @@ Olvy centralizes customer feedback, issues, contacts, release notes, and surveys
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Query](actions/query.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/olvy/latest/actions/query?connectionId=$CONNECTION_ID&query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/olvy/actions/query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "string"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Category](actions/get-category.md) | GET | Retrieves category details from Olvy. |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from Olvy. |
+| [Get Category](actions/get-category.md) | read | Retrieves category details from Olvy. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from Olvy. |
 
 ### Email Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Email](actions/validate-email.md) | GET | Validates an email address in Olvy. |
+| [Validate Email](actions/validate-email.md) | read | Validates an email address in Olvy. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves project details from Olvy. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Olvy. |
+| [Get Project](actions/get-project.md) | read | Retrieves project details from Olvy. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Olvy. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organisation](actions/get-organisation.md) | GET | Retrieves organisation details from Olvy. |
-| [Query](actions/query.md) | GET | Makes an authenticated raw API request to Olvy. |
+| [Get Organisation](actions/get-organisation.md) | read | Retrieves organisation details from Olvy. |
+| [Query](actions/query.md) | read | Makes an authenticated raw API request to Olvy. |
 

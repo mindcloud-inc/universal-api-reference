@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ChatBot connection described in [au
 Retrieves chatbot story records from ChatBot API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatBot/latest/actions/list-stories?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatBot/actions/list-stories/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chatBot/latest/actions/list-stories?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatBot/actions/list-stories/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,27 +60,31 @@ See the full [List Stories action reference](actions/list-stories.md), or [try i
 Adds segments to an existing ChatBot user.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/chatBot/latest/actions/add-segments-to-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatBot/actions/add-segments-to-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "69baf2590ee62a000879d09c",
-  "segmentIds[]": "69baf25884fd9e0007485fcf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "69baf2590ee62a000879d09c",
+    "segmentIds[]": "69baf25884fd9e0007485fcf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatBot/latest/actions/add-segments-to-user', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatBot/actions/add-segments-to-user/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "69baf2590ee62a000879d09c",
-    "segmentIds[]": "69baf25884fd9e0007485fcf"
+    arguments: {
+      "id": "69baf2590ee62a000879d09c",
+      "segmentIds[]": "69baf25884fd9e0007485fcf"
+    }
   })
 });
 

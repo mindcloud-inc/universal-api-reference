@@ -3,29 +3,40 @@
 Compares documents in Diffchecker and returns an HTML JSON diff from data URLs.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/diffchecker/latest/actions/compare-documents-html-json-data-urls
+POST https://connect.mindcloud.co/v2/universal/apps/diffchecker/actions/compare-documents-html-json-data-urls/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Diffchecker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Diffchecker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/diffchecker/latest/actions/compare-documents-html-json-data-urls?connectionId=$CONNECTION_ID&leftPdf=string&rightPdf=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/diffchecker/actions/compare-documents-html-json-data-urls/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "leftPdf": "string",
+    "rightPdf": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "leftPdf": "string",
-  "rightPdf": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/diffchecker/latest/actions/compare-documents-html-json-data-urls?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/diffchecker/actions/compare-documents-html-json-data-urls/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "leftPdf": "string",
+      "rightPdf": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

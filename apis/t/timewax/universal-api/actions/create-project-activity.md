@@ -3,27 +3,29 @@
 Creates a new project activity in Timewax.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/timewax/latest/actions/create-project-activity
+POST https://connect.mindcloud.co/v2/universal/apps/timewax/actions/create-project-activity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timewax `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timewax `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/timewax/latest/actions/create-project-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timewax/actions/create-project-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "request.project": "string",
-  "request.code": "string",
-  "request.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "request.project": "string",
+    "request.code": "string",
+    "request.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/timewax/latest/actions/create-project-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timewax/actions/create-project-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/timewax/
   },
   body: JSON.stringify({
     connectionId,
-    "request.project": "string",
-    "request.code": "string",
-    "request.name": "Ava Chen"
+    arguments: {
+      "request.project": "string",
+      "request.code": "string",
+      "request.name": "Ava Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

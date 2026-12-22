@@ -3,26 +3,28 @@
 Creates a new document from a template in Xodo Sign.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/xodoSign/latest/actions/use-template
+POST https://connect.mindcloud.co/v2/universal/apps/xodoSign/actions/use-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Xodo Sign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Xodo Sign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xodoSign/latest/actions/use-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xodoSign/actions/use-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "business_id": "string",
-  "template_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "business_id": "string",
+    "template_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xodoSign/latest/actions/use-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xodoSign/actions/use-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xodoSign
   },
   body: JSON.stringify({
     connectionId,
-    "business_id": "string",
-    "template_id": "string"
+    arguments: {
+      "business_id": "string",
+      "template_id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

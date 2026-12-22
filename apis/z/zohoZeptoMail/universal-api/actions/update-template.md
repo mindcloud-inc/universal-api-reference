@@ -3,37 +3,41 @@
 Updates an existing email template in Zoho ZeptoMail.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zohoZeptoMail/latest/actions/update-template
+POST https://connect.mindcloud.co/v2/universal/apps/zohoZeptoMail/actions/update-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho ZeptoMail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho ZeptoMail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoZeptoMail/latest/actions/update-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoZeptoMail/actions/update-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateName": "Ava Chen",
-  "templateKey": "string",
-  "subject": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateName": "Ava Chen",
+    "templateKey": "string",
+    "subject": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoZeptoMail/latest/actions/update-template', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoZeptoMail/actions/update-template/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "templateName": "Ava Chen",
-    "templateKey": "string",
-    "subject": "string"
+    arguments: {
+      "templateName": "Ava Chen",
+      "templateKey": "string",
+      "subject": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

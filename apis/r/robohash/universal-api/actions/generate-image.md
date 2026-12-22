@@ -3,29 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/robohash/latest/actions/generate-image
+POST https://connect.mindcloud.co/v2/universal/apps/robohash/actions/generate-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Robohash `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Robohash `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/robohash/latest/actions/generate-image?connectionId=$CONNECTION_ID&text=user%40example.com&format=png" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/robohash/actions/generate-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "user@example.com",
+    "format": "png"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "user@example.com",
-  "format": "png"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/robohash/latest/actions/generate-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/robohash/actions/generate-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "user@example.com",
+      "format": "png"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

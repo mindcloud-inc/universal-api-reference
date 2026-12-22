@@ -7,21 +7,32 @@ These examples use the MindCloud API key and TeleSign connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/teleSign/latest/actions/check-phone-number-channel-capability?connectionId=$CONNECTION_ID&channel=string&phoneNumber=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teleSign/actions/check-phone-number-channel-capability/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channel": "string",
+    "phoneNumber": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "channel": "string",
-  "phoneNumber": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/teleSign/latest/actions/check-phone-number-channel-capability?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teleSign/actions/check-phone-number-channel-capability/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "channel": "string",
+      "phoneNumber": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,23 +63,25 @@ See the full [Check Phone Number Channel Capability action reference](actions/ch
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/teleSign/latest/actions/create-masked-sms-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teleSign/actions/create-masked-sms-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/teleSign/latest/actions/create-masked-sms-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teleSign/actions/create-masked-sms-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

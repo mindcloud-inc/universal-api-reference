@@ -11,116 +11,121 @@ Access FCC Public Inspection Files APIs for broadcast and cable facility data, c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Facilities](actions/search-facilities.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/federalCommunicationsCommission/latest/actions/search-facilities?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/federalCommunicationsCommission/actions/search-facilities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Facility Applications](actions/list-facility-applications.md) | GET | Retrieves FCC facility applications by entity ID. |
+| [List Facility Applications](actions/list-facility-applications.md) | read | Retrieves FCC facility applications by entity ID. |
 
 ### Cable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Cable Details by PSID](actions/get-cable-details-by-psid.md) | GET | Retrieves FCC cable details by PSID. |
-| [Get Cable Relationship by COALS ID](actions/get-cable-relationship-by-coals-id.md) | GET | Retrieves FCC cable relationships by COALS ID. |
-| [List Cable Communities by PSID](actions/list-cable-communities-by-psid.md) | GET | Retrieves FCC cable communities by PSID. |
-| [List Cable EEO](actions/list-cable-eeo.md) | GET | Retrieves FCC cable EEO records by grouping. |
-| [Update Cable Operator Address](actions/update-cable-operator-address.md) | PUT | Updates an FCC cable operator address. |
-| [Update Cable Principal Address](actions/update-cable-principal-address.md) | PUT | Updates an FCC cable principal address. |
-| [Update Cable Service Employee Units](actions/update-cable-service-employee-units.md) | PUT | Updates FCC cable service employee units. |
-| [Update Cable Service Zip Codes](actions/update-cable-service-zip-codes.md) | PUT | Updates FCC cable service ZIP codes. |
+| [Get Cable Details by PSID](actions/get-cable-details-by-psid.md) | read | Retrieves FCC cable details by PSID. |
+| [Get Cable Relationship by COALS ID](actions/get-cable-relationship-by-coals-id.md) | read | Retrieves FCC cable relationships by COALS ID. |
+| [List Cable Communities by PSID](actions/list-cable-communities-by-psid.md) | read | Retrieves FCC cable communities by PSID. |
+| [List Cable EEO](actions/list-cable-eeo.md) | read | Retrieves FCC cable EEO records by grouping. |
+| [Update Cable Operator Address](actions/update-cable-operator-address.md) | update | Updates an FCC cable operator address. |
+| [Update Cable Principal Address](actions/update-cable-principal-address.md) | update | Updates an FCC cable principal address. |
+| [Update Cable Service Employee Units](actions/update-cable-service-employee-units.md) | update | Updates FCC cable service employee units. |
+| [Update Cable Service Zip Codes](actions/update-cable-service-zip-codes.md) | update | Updates FCC cable service ZIP codes. |
 
 ### Contours
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Broadcast Contour](actions/get-broadcast-contour.md) | GET | Retrieves FCC broadcast contour data by service and identifier. |
+| [Get Broadcast Contour](actions/get-broadcast-contour.md) | read | Retrieves FCC broadcast contour data by service and identifier. |
 
 ### Dbs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get DBS EEO by Facility](actions/get-dbs-eeo-by-facility.md) | GET | Retrieves FCC DBS EEO records by facility ID. |
-| [Get DBS Entity by FRN](actions/get-dbs-entity-by-frn.md) | GET | Retrieves FCC DBS entity details by FRN. |
-| [Update DBS Licensee Address](actions/update-dbs-licensee-address.md) | PUT | Updates an FCC DBS licensee address. |
+| [Get DBS EEO by Facility](actions/get-dbs-eeo-by-facility.md) | read | Retrieves FCC DBS EEO records by facility ID. |
+| [Get DBS Entity by FRN](actions/get-dbs-entity-by-frn.md) | read | Retrieves FCC DBS entity details by FRN. |
+| [Update DBS Licensee Address](actions/update-dbs-licensee-address.md) | update | Updates an FCC DBS licensee address. |
 
 ### Entity Access
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Entity Access Token](actions/get-entity-access-token.md) | GET | Retrieves an FCC entity access token. |
+| [Get Entity Access Token](actions/get-entity-access-token.md) | read | Retrieves an FCC entity access token. |
 
 ### Facilities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Facility by ID](actions/get-facility-by-id.md) | GET | Retrieves an FCC facility by entity ID. |
-| [List Facilities by Service Type](actions/list-facilities-by-service-type.md) | GET | Retrieves FCC facilities by service type. |
-| [List Facility EEO](actions/list-facility-eeo.md) | GET | Retrieves FCC facility EEO records by entity ID. |
-| [List Facility Ownership](actions/list-facility-ownership.md) | GET | Retrieves FCC facility ownership records by entity ID. |
-| [Search Facilities](actions/search-facilities.md) | GET | Retrieves FCC facilities matching a keyword. |
+| [Get Facility by ID](actions/get-facility-by-id.md) | read | Retrieves an FCC facility by entity ID. |
+| [List Facilities by Service Type](actions/list-facilities-by-service-type.md) | read | Retrieves FCC facilities by service type. |
+| [List Facility EEO](actions/list-facility-eeo.md) | read | Retrieves FCC facility EEO records by entity ID. |
+| [List Facility Ownership](actions/list-facility-ownership.md) | read | Retrieves FCC facility ownership records by entity ID. |
+| [Search Facilities](actions/search-facilities.md) | read | Retrieves FCC facilities matching a keyword. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get File Details](actions/get-file-details.md) | GET | Retrieves FCC OPIF file details by file ID. |
-| [List File History](actions/list-file-history.md) | GET | Retrieves FCC OPIF file change history. |
-| [Move File](actions/move-file.md) | PUT | Moves an FCC OPIF file to a new folder. |
-| [Rename File](actions/rename-file.md) | PUT | Updates the name of an FCC OPIF file. |
-| [Restore File](actions/restore-file.md) | PUT | Restores an FCC OPIF file. |
-| [Upload File](actions/upload-file.md) | POST | Uploads a file to FCC OPIF. |
+| [Get File Details](actions/get-file-details.md) | read | Retrieves FCC OPIF file details by file ID. |
+| [List File History](actions/list-file-history.md) | read | Retrieves FCC OPIF file change history. |
+| [Move File](actions/move-file.md) | update | Moves an FCC OPIF file to a new folder. |
+| [Rename File](actions/rename-file.md) | update | Updates the name of an FCC OPIF file. |
+| [Restore File](actions/restore-file.md) | update | Restores an FCC OPIF file. |
+| [Upload File](actions/upload-file.md) | create | Uploads a file to FCC OPIF. |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST | Creates a new FCC OPIF folder. |
-| [Get Folder by ID](actions/get-folder-by-id.md) | GET | Retrieves an FCC OPIF folder and its contents. |
-| [Get Folder by Path](actions/get-folder-by-path.md) | GET | Retrieves an FCC OPIF folder by path. |
-| [List Folder History](actions/list-folder-history.md) | GET | Retrieves FCC OPIF folder change history. |
-| [List More Public Folders](actions/list-more-public-folders.md) | GET | Retrieves FCC OPIF More Public Files folders. |
-| [List Parent Folders](actions/list-parent-folders.md) | GET | Retrieves FCC OPIF parent folders. |
-| [Rename Folder](actions/rename-folder.md) | PUT | Updates the name of an FCC OPIF folder. |
-| [Restore Folder](actions/restore-folder.md) | PUT | Restores an FCC OPIF folder. |
+| [Create Folder](actions/create-folder.md) | create | Creates a new FCC OPIF folder. |
+| [Get Folder by ID](actions/get-folder-by-id.md) | read | Retrieves an FCC OPIF folder and its contents. |
+| [Get Folder by Path](actions/get-folder-by-path.md) | read | Retrieves an FCC OPIF folder by path. |
+| [List Folder History](actions/list-folder-history.md) | read | Retrieves FCC OPIF folder change history. |
+| [List More Public Folders](actions/list-more-public-folders.md) | read | Retrieves FCC OPIF More Public Files folders. |
+| [List Parent Folders](actions/list-parent-folders.md) | read | Retrieves FCC OPIF parent folders. |
+| [Rename Folder](actions/rename-folder.md) | update | Updates the name of an FCC OPIF folder. |
+| [Restore Folder](actions/restore-folder.md) | update | Restores an FCC OPIF folder. |
 
 ### Logos
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Entity Logo](actions/upload-entity-logo.md) | POST | Uploads an FCC entity logo file. |
+| [Upload Entity Logo](actions/upload-entity-logo.md) | create | Uploads an FCC entity logo file. |
 
 ### Relationships
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Relationship by FRN](actions/get-relationship-by-frn.md) | GET | Retrieves FCC relationships by FRN. |
-| [Get Service Relationship by FRN](actions/get-service-relationship-by-frn.md) | GET | Retrieves FCC service relationships by FRN. |
+| [Get Relationship by FRN](actions/get-relationship-by-frn.md) | read | Retrieves FCC relationships by FRN. |
+| [Get Service Relationship by FRN](actions/get-service-relationship-by-frn.md) | read | Retrieves FCC service relationships by FRN. |
 
 ### Sdars
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SDARS EEO by Facility](actions/get-sdars-eeo-by-facility.md) | GET | Retrieves FCC SDARS EEO records by facility ID. |
-| [Get SDARS Entity by FRN](actions/get-sdars-entity-by-frn.md) | GET | Retrieves FCC SDARS entity details by FRN. |
-| [Update SDARS Licensee Address](actions/update-sdars-licensee-address.md) | PUT | Updates an FCC SDARS licensee address. |
+| [Get SDARS EEO by Facility](actions/get-sdars-eeo-by-facility.md) | read | Retrieves FCC SDARS EEO records by facility ID. |
+| [Get SDARS Entity by FRN](actions/get-sdars-entity-by-frn.md) | read | Retrieves FCC SDARS entity details by FRN. |
+| [Update SDARS Licensee Address](actions/update-sdars-licensee-address.md) | update | Updates an FCC SDARS licensee address. |
 
 ### Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Files and Folders](actions/search-files-and-folders.md) | GET | Finds FCC OPIF files and folders by search key. |
+| [Search Files and Folders](actions/search-files-and-folders.md) | read | Finds FCC OPIF files and folders by search key. |
 

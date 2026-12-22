@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Airtop connection described in [aut
 Finds sessions in Airtop by ID or status.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airtop/latest/actions/list-sessions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airtop/actions/list-sessions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/airtop/latest/actions/list-sessions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airtop/actions/list-sessions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,29 +49,33 @@ See the full [List Sessions action reference](actions/list-sessions.md), or [try
 Clicks an element in a specific Airtop window.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/airtop/latest/actions/click" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airtop/actions/click/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sessionId": "string",
-  "windowId": "string",
-  "elementDescription": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sessionId": "string",
+    "windowId": "string",
+    "elementDescription": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/airtop/latest/actions/click', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airtop/actions/click/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "sessionId": "string",
-    "windowId": "string",
-    "elementDescription": "string"
+    arguments: {
+      "sessionId": "string",
+      "windowId": "string",
+      "elementDescription": "string"
+    }
   })
 });
 

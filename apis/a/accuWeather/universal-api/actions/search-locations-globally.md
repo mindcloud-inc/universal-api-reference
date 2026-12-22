@@ -3,28 +3,38 @@
 Finds locations in AccuWeather by global text search.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/search-locations-globally
+POST https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/search-locations-globally/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AccuWeather `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AccuWeather `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/search-locations-globally?connectionId=$CONNECTION_ID&q=Buenos%20Aires" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/search-locations-globally/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "Buenos Aires"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "q": "Buenos Aires"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/search-locations-globally?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/search-locations-globally/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "q": "Buenos Aires"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

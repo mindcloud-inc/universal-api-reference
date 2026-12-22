@@ -11,40 +11,45 @@ Generate Hunyuan videos and monitor PiAPI task status
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Info](actions/get-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPIHunyuan/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIHunyuan/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Info](actions/get-account-info.md) | GET |  |
+| [Get Account Info](actions/get-account-info.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Active Tasks](actions/list-active-tasks.md) | GET |  |
-| [List User Task History](actions/list-user-task-history.md) | GET |  |
+| [List Active Tasks](actions/list-active-tasks.md) | read |  |
+| [List User Task History](actions/list-user-task-history.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Fast Text to Video Task](actions/create-fast-text-to-video-task.md) | POST |  |
-| [Create Image to Video (Concat) Task](actions/create-image-to-video-concat-task.md) | POST |  |
-| [Create Image to Video (Replace) Task](actions/create-image-to-video-replace-task.md) | POST |  |
-| [Create Text to Video Task](actions/create-text-to-video-task.md) | POST |  |
-| [Create Text to Video with LoRA Task](actions/create-text-to-video-with-lo-ra-task.md) | POST |  |
-| [Get Task](actions/get-task.md) | GET |  |
+| [Create Fast Text to Video Task](actions/create-fast-text-to-video-task.md) | create |  |
+| [Create Image to Video (Concat) Task](actions/create-image-to-video-concat-task.md) | create |  |
+| [Create Image to Video (Replace) Task](actions/create-image-to-video-replace-task.md) | create |  |
+| [Create Text to Video Task](actions/create-text-to-video-task.md) | create |  |
+| [Create Text to Video with LoRA Task](actions/create-text-to-video-with-lo-ra-task.md) | create |  |
+| [Get Task](actions/get-task.md) | read |  |
 

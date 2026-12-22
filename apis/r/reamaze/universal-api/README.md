@@ -11,119 +11,124 @@ Reamaze is a customer support platform for conversations, contacts, channels, kn
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Conversations](actions/list-conversations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reamaze/latest/actions/list-conversations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reamaze/actions/list-conversations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (38)
 
 ### Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Article](actions/create-article.md) | POST |  |
-| [Get Article](actions/get-article.md) | GET |  |
-| [List Articles](actions/list-articles.md) | GET |  |
-| [Update Article](actions/update-article.md) | PUT |  |
+| [Create Article](actions/create-article.md) | create |  |
+| [Get Article](actions/get-article.md) | read |  |
+| [List Articles](actions/list-articles.md) | read |  |
+| [Update Article](actions/update-article.md) | update |  |
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel](actions/get-channel.md) | GET |  |
-| [List Channels](actions/list-channels.md) | GET |  |
+| [Get Channel](actions/get-channel.md) | read |  |
+| [List Channels](actions/list-channels.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Contact Identity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Identity](actions/create-identity.md) | POST |  |
-| [List Contact Identities](actions/list-contact-identities.md) | GET |  |
+| [Create Identity](actions/create-identity.md) | create |  |
+| [List Contact Identities](actions/list-contact-identities.md) | read |  |
 
 ### Contact Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact Note](actions/create-contact-note.md) | POST |  |
-| [Delete Contact Note](actions/delete-contact-note.md) | DELETE |  |
-| [List Contact Notes](actions/list-contact-notes.md) | GET |  |
-| [Update Contact Note](actions/update-contact-note.md) | PUT |  |
+| [Create Contact Note](actions/create-contact-note.md) | create |  |
+| [Delete Contact Note](actions/delete-contact-note.md) | delete |  |
+| [List Contact Notes](actions/list-contact-notes.md) | read |  |
+| [Update Contact Note](actions/update-contact-note.md) | update |  |
 
 ### Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Conversation](actions/create-conversation.md) | POST |  |
-| [Create Message](actions/create-message.md) | POST |  |
-| [Get Conversation](actions/get-conversation.md) | GET |  |
-| [List Conversations](actions/list-conversations.md) | GET |  |
-| [Update Conversation](actions/update-conversation.md) | PUT |  |
+| [Create Conversation](actions/create-conversation.md) | create |  |
+| [Create Message](actions/create-message.md) | create |  |
+| [Get Conversation](actions/get-conversation.md) | read |  |
+| [List Conversations](actions/list-conversations.md) | read |  |
+| [Update Conversation](actions/update-conversation.md) | update |  |
 
 ### Incident
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Incident](actions/create-incident.md) | POST |  |
-| [Get Incident](actions/get-incident.md) | GET |  |
-| [List Incidents](actions/list-incidents.md) | GET |  |
-| [Update Incident](actions/update-incident.md) | PUT |  |
+| [Create Incident](actions/create-incident.md) | create |  |
+| [Get Incident](actions/get-incident.md) | read |  |
+| [List Incidents](actions/list-incidents.md) | read |  |
+| [Update Incident](actions/update-incident.md) | update |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Messages](actions/list-messages.md) | GET |  |
+| [List Messages](actions/list-messages.md) | read |  |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel Summary Report](actions/get-channel-summary-report.md) | GET |  |
-| [Get Response Time Report](actions/get-response-time-report.md) | GET |  |
-| [Get Staff Report](actions/get-staff-report.md) | GET |  |
-| [Get Tags Report](actions/get-tags-report.md) | GET |  |
-| [Get Volume Report](actions/get-volume-report.md) | GET |  |
+| [Get Channel Summary Report](actions/get-channel-summary-report.md) | read |  |
+| [Get Response Time Report](actions/get-response-time-report.md) | read |  |
+| [Get Staff Report](actions/get-staff-report.md) | read |  |
+| [Get Tags Report](actions/get-tags-report.md) | read |  |
+| [Get Volume Report](actions/get-volume-report.md) | read |  |
 
 ### Response Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Response Template](actions/create-response-template.md) | POST |  |
-| [Get Response Template](actions/get-response-template.md) | GET |  |
-| [List Response Templates](actions/list-response-templates.md) | GET |  |
-| [Update Response Template](actions/update-response-template.md) | PUT |  |
+| [Create Response Template](actions/create-response-template.md) | create |  |
+| [Get Response Template](actions/get-response-template.md) | read |  |
+| [List Response Templates](actions/list-response-templates.md) | read |  |
+| [Update Response Template](actions/update-response-template.md) | update |  |
 
 ### Satisfaction Rating
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Satisfaction Ratings](actions/list-satisfaction-ratings.md) | GET |  |
+| [List Satisfaction Ratings](actions/list-satisfaction-ratings.md) | read |  |
 
 ### Staff User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Staff](actions/create-staff.md) | POST |  |
-| [List Staff](actions/list-staff.md) | GET |  |
+| [Create Staff](actions/create-staff.md) | create |  |
+| [List Staff](actions/list-staff.md) | read |  |
 
 ### System
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Systems](actions/list-systems.md) | GET |  |
+| [List Systems](actions/list-systems.md) | read |  |
 

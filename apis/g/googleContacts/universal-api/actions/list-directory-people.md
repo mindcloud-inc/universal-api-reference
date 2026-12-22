@@ -3,28 +3,38 @@
 Retrieves directory people from the authenticated user's domain in Google Contacts.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/googleContacts/latest/actions/list-directory-people
+POST https://connect.mindcloud.co/v2/universal/apps/googleContacts/actions/list-directory-people/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Contacts `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Contacts `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleContacts/latest/actions/list-directory-people?connectionId=$CONNECTION_ID&readMask=names%2CemailAddresses%2Corganizations%2CphoneNumbers" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleContacts/actions/list-directory-people/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "readMask": "names,emailAddresses,organizations,phoneNumbers"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "readMask": "names,emailAddresses,organizations,phoneNumbers"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleContacts/latest/actions/list-directory-people?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleContacts/actions/list-directory-people/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "readMask": "names,emailAddresses,organizations,phoneNumbers"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

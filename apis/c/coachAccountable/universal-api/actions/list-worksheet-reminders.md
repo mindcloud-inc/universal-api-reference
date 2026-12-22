@@ -3,28 +3,38 @@
 Retrieves worksheet reminders from CoachAccountable.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/list-worksheet-reminders
+POST https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/list-worksheet-reminders/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CoachAccountable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CoachAccountable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/list-worksheet-reminders?connectionId=$CONNECTION_ID&worksheetId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/list-worksheet-reminders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "worksheetId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "worksheetId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/list-worksheet-reminders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/list-worksheet-reminders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "worksheetId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

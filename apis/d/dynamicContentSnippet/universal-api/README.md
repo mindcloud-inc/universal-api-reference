@@ -11,23 +11,28 @@ ContentSnip lets users manage URL-specific HTML snippets through a provider-host
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve URL Mappings](actions/retrieve-url-mappings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dynamicContentSnippet/latest/actions/retrieve-url-mappings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicContentSnippet/actions/retrieve-url-mappings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Url Mapping
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update URL Mapping](actions/create-or-update-url-mapping.md) | PUT | Updates a URL mapping in Dynamic Content Snippet, or creates one if needed. |
-| [Retrieve URL Mappings](actions/retrieve-url-mappings.md) | GET | Retrieves URL mappings from Dynamic Content Snippet. |
+| [Create or Update URL Mapping](actions/create-or-update-url-mapping.md) | update | Updates a URL mapping in Dynamic Content Snippet, or creates one if needed. |
+| [Retrieve URL Mappings](actions/retrieve-url-mappings.md) | read | Retrieves URL mappings from Dynamic Content Snippet. |
 

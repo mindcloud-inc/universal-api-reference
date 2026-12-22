@@ -3,28 +3,38 @@
 Retrieves form responses from AidaForm by form ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/aidaForm/latest/actions/list-responses
+POST https://connect.mindcloud.co/v2/universal/apps/aidaForm/actions/list-responses/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AidaForm `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AidaForm `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aidaForm/latest/actions/list-responses?connectionId=$CONNECTION_ID&formId=61bdb4a6-fb25-4400-952b-a5d74604f90f" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aidaForm/actions/list-responses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "61bdb4a6-fb25-4400-952b-a5d74604f90f"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "formId": "61bdb4a6-fb25-4400-952b-a5d74604f90f"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aidaForm/latest/actions/list-responses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aidaForm/actions/list-responses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "formId": "61bdb4a6-fb25-4400-952b-a5d74604f90f"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

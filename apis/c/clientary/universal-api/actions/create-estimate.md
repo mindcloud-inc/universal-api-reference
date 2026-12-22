@@ -3,26 +3,28 @@
 Creates a new estimate in Clientary.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clientary/latest/actions/create-estimate
+POST https://connect.mindcloud.co/v2/universal/apps/clientary/actions/create-estimate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clientary `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clientary `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clientary/latest/actions/create-estimate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clientary/actions/create-estimate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "estimate.currencyCode": "string",
-  "estimate.date": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "estimate.currencyCode": "string",
+    "estimate.date": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clientary/latest/actions/create-estimate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clientary/actions/create-estimate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clientar
   },
   body: JSON.stringify({
     connectionId,
-    "estimate.currencyCode": "string",
-    "estimate.date": "string"
+    arguments: {
+      "estimate.currencyCode": "string",
+      "estimate.date": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

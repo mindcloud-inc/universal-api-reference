@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Superglue connection described in [
 Retrieves tools from Superglue.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/superglue/latest/actions/list-tools?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superglue/actions/list-tools/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/superglue/latest/actions/list-tools?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/superglue/actions/list-tools/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,25 +68,29 @@ See the full [List Tools action reference](actions/list-tools.md), or [try it in
 Cancels an existing run in Superglue.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/superglue/latest/actions/cancel-run" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superglue/actions/cancel-run/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "runId": "7f3e9c1a-2b4d-4e8f-9a3b-1c5d7e9f2a4b"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "runId": "7f3e9c1a-2b4d-4e8f-9a3b-1c5d7e9f2a4b"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/superglue/latest/actions/cancel-run', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/superglue/actions/cancel-run/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "runId": "7f3e9c1a-2b4d-4e8f-9a3b-1c5d7e9f2a4b"
+    arguments: {
+      "runId": "7f3e9c1a-2b4d-4e8f-9a3b-1c5d7e9f2a4b"
+    }
   })
 });
 

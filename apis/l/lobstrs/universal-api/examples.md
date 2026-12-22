@@ -7,20 +7,30 @@ These examples use the MindCloud API key and lobst.rs connection described in [a
 Finds stories in lobst.rs by URL.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lobstrs/latest/actions/find-stories-by-url?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fgithub.com%2Fjemalloc%2Fjemalloc%2Freleases%2Ftag%2F5.3.1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lobstrs/actions/find-stories-by-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://github.com/jemalloc/jemalloc/releases/tag/5.3.1"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://github.com/jemalloc/jemalloc/releases/tag/5.3.1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lobstrs/latest/actions/find-stories-by-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lobstrs/actions/find-stories-by-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://github.com/jemalloc/jemalloc/releases/tag/5.3.1"
+    }
+  })
 });
 
 const { success, data } = await response.json();

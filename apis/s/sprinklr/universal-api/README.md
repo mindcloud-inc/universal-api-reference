@@ -11,121 +11,126 @@ Sprinklr is an AI-native customer experience platform. This wrapper provides OAu
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Custom Entity Definitions](actions/list-custom-entity-definitions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sprinklr/latest/actions/list-custom-entity-definitions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sprinklr/actions/list-custom-entity-definitions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves an account from Sprinklr. |
+| [Get Account](actions/get-account.md) | read | Retrieves an account from Sprinklr. |
 
 ### Cases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Case](actions/create-case.md) | POST | Creates a case in Sprinklr. |
-| [Get Case](actions/get-case.md) | GET | Retrieves a case from Sprinklr. |
-| [Update Case](actions/update-case.md) | PUT | Updates an existing case in Sprinklr. |
+| [Create Case](actions/create-case.md) | create | Creates a case in Sprinklr. |
+| [Get Case](actions/get-case.md) | read | Retrieves a case from Sprinklr. |
+| [Update Case](actions/update-case.md) | update | Updates an existing case in Sprinklr. |
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Comment](actions/add-comment.md) | POST | Creates a comment in Sprinklr. |
+| [Add Comment](actions/add-comment.md) | create | Creates a comment in Sprinklr. |
 
 ### Custom Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Entity](actions/create-custom-entity.md) | POST | Creates a custom entity in Sprinklr. |
-| [Delete Custom Entity](actions/delete-custom-entity.md) | DELETE | Deletes an existing custom entity from Sprinklr. |
-| [Get Custom Entity](actions/get-custom-entity.md) | GET | Retrieves a custom entity from Sprinklr. |
-| [Patch Custom Entity](actions/patch-custom-entity.md) | PUT | Updates part of a custom entity in Sprinklr. |
-| [Update Custom Entity](actions/update-custom-entity.md) | PUT | Updates an existing custom entity in Sprinklr. |
-| [Upsert Custom Entity](actions/upsert-custom-entity.md) | PUT | Updates or creates a custom entity in Sprinklr. |
+| [Create Custom Entity](actions/create-custom-entity.md) | create | Creates a custom entity in Sprinklr. |
+| [Delete Custom Entity](actions/delete-custom-entity.md) | delete | Deletes an existing custom entity from Sprinklr. |
+| [Get Custom Entity](actions/get-custom-entity.md) | read | Retrieves a custom entity from Sprinklr. |
+| [Patch Custom Entity](actions/patch-custom-entity.md) | update | Updates part of a custom entity in Sprinklr. |
+| [Update Custom Entity](actions/update-custom-entity.md) | update | Updates an existing custom entity in Sprinklr. |
+| [Upsert Custom Entity](actions/upsert-custom-entity.md) | update | Updates or creates a custom entity in Sprinklr. |
 
 ### Custom Entity Definition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Entity Definitions](actions/list-custom-entity-definitions.md) | GET | Retrieves custom entity definitions from Sprinklr. |
+| [List Custom Entity Definitions](actions/list-custom-entity-definitions.md) | read | Retrieves custom entity definitions from Sprinklr. |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Standard Entity Field](actions/get-standard-entity-field.md) | GET | Retrieves a standard entity field from Sprinklr. |
-| [List Custom Entity Fields](actions/list-custom-entity-fields.md) | GET | Retrieves custom entity fields from Sprinklr. |
-| [List Standard Entity Fields](actions/list-standard-entity-fields.md) | GET | Retrieves standard entity fields from Sprinklr. |
+| [Get Standard Entity Field](actions/get-standard-entity-field.md) | read | Retrieves a standard entity field from Sprinklr. |
+| [List Custom Entity Fields](actions/list-custom-entity-fields.md) | read | Retrieves custom entity fields from Sprinklr. |
+| [List Standard Entity Fields](actions/list-standard-entity-fields.md) | read | Retrieves standard entity fields from Sprinklr. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Message](actions/get-message.md) | GET | Retrieves a message from Sprinklr. |
-| [List Case Messages](actions/list-case-messages.md) | GET | Retrieves case messages from Sprinklr. |
-| [Perform Message Action](actions/perform-message-action.md) | PUT | Updates a message in Sprinklr by performing an action. |
+| [Get Message](actions/get-message.md) | read | Retrieves a message from Sprinklr. |
+| [List Case Messages](actions/list-case-messages.md) | read | Retrieves case messages from Sprinklr. |
+| [Perform Message Action](actions/perform-message-action.md) | update | Updates a message in Sprinklr by performing an action. |
 
 ### Participant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Participant](actions/create-participant.md) | POST | Creates a participant in Sprinklr. |
-| [Get Participant](actions/get-participant.md) | GET | Retrieves a participant from Sprinklr. |
-| [List Account Participants](actions/list-account-participants.md) | GET | Retrieves account participants from Sprinklr. |
-| [Update Account Participant](actions/update-account-participant.md) | PUT | Updates an existing account participant in Sprinklr. |
+| [Create Participant](actions/create-participant.md) | create | Creates a participant in Sprinklr. |
+| [Get Participant](actions/get-participant.md) | read | Retrieves a participant from Sprinklr. |
+| [List Account Participants](actions/list-account-participants.md) | read | Retrieves account participants from Sprinklr. |
+| [Update Account Participant](actions/update-account-participant.md) | update | Updates an existing account participant in Sprinklr. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Search Results Page](actions/get-search-results-page.md) | GET | Retrieves a search results page from Sprinklr. |
-| [Search Entities](actions/search-entities.md) | GET | Finds entities in Sprinklr by search criteria. |
+| [Get Search Results Page](actions/get-search-results-page.md) | read | Retrieves a search results page from Sprinklr. |
+| [Search Entities](actions/search-entities.md) | read | Finds entities in Sprinklr by search criteria. |
 
 ### Standard Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Standard Entity](actions/create-standard-entity.md) | POST | Creates a standard entity in Sprinklr. |
-| [Delete Standard Entity](actions/delete-standard-entity.md) | DELETE | Deletes an existing standard entity from Sprinklr. |
-| [Get Standard Entity](actions/get-standard-entity.md) | GET | Retrieves a standard entity from Sprinklr. |
-| [Get Standard Entity By Primary Key](actions/get-standard-entity-by-primary-key.md) | GET | Retrieves a standard entity from Sprinklr by primary key. |
-| [Patch Standard Entity](actions/patch-standard-entity.md) | PUT | Updates part of a standard entity in Sprinklr. |
-| [Search Standard Entities By Primary Key Prefix](actions/search-standard-entities-by-primary-key-prefix.md) | GET | Finds standard entities in Sprinklr by primary key prefix. |
-| [Update Standard Entity](actions/update-standard-entity.md) | PUT | Updates an existing standard entity in Sprinklr. |
-| [Upsert Standard Entity](actions/upsert-standard-entity.md) | PUT | Updates or creates a standard entity in Sprinklr. |
-| [Upsert Standard Entity By Primary Key](actions/upsert-standard-entity-by-primary-key.md) | PUT | Updates or creates a standard entity in Sprinklr by primary key. |
+| [Create Standard Entity](actions/create-standard-entity.md) | create | Creates a standard entity in Sprinklr. |
+| [Delete Standard Entity](actions/delete-standard-entity.md) | delete | Deletes an existing standard entity from Sprinklr. |
+| [Get Standard Entity](actions/get-standard-entity.md) | read | Retrieves a standard entity from Sprinklr. |
+| [Get Standard Entity By Primary Key](actions/get-standard-entity-by-primary-key.md) | read | Retrieves a standard entity from Sprinklr by primary key. |
+| [Patch Standard Entity](actions/patch-standard-entity.md) | update | Updates part of a standard entity in Sprinklr. |
+| [Search Standard Entities By Primary Key Prefix](actions/search-standard-entities-by-primary-key-prefix.md) | read | Finds standard entities in Sprinklr by primary key prefix. |
+| [Update Standard Entity](actions/update-standard-entity.md) | update | Updates an existing standard entity in Sprinklr. |
+| [Upsert Standard Entity](actions/upsert-standard-entity.md) | update | Updates or creates a standard entity in Sprinklr. |
+| [Upsert Standard Entity By Primary Key](actions/upsert-standard-entity-by-primary-key.md) | update | Updates or creates a standard entity in Sprinklr by primary key. |
 
 ### Standard Entity Definition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Standard Entity Definition](actions/get-standard-entity-definition.md) | GET | Retrieves a standard entity definition from Sprinklr. |
+| [Get Standard Entity Definition](actions/get-standard-entity-definition.md) | read | Retrieves a standard entity definition from Sprinklr. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a task in Sprinklr. |
-| [Delete Task](actions/delete-task.md) | DELETE | Deletes an existing task from Sprinklr. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from Sprinklr. |
-| [Get Tasks](actions/get-tasks.md) | GET | Retrieves tasks from Sprinklr. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in Sprinklr. |
+| [Create Task](actions/create-task.md) | create | Creates a task in Sprinklr. |
+| [Delete Task](actions/delete-task.md) | delete | Deletes an existing task from Sprinklr. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from Sprinklr. |
+| [Get Tasks](actions/get-tasks.md) | read | Retrieves tasks from Sprinklr. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in Sprinklr. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Profiles](actions/search-profiles.md) | GET | Finds profiles in Sprinklr by search criteria. |
+| [Search Profiles](actions/search-profiles.md) | read | Finds profiles in Sprinklr by search criteria. |
 

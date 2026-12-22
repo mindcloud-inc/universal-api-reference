@@ -3,25 +3,27 @@
 Starts or completes Agenthost.ai login by email verification.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/agenthostai/latest/actions/log-in
+POST https://connect.mindcloud.co/v2/universal/apps/agenthostai/actions/log-in/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agenthost.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agenthost.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/agenthostai/latest/actions/log-in" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agenthostai/actions/log-in/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "user@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "user@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agenthostai/latest/actions/log-in', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agenthostai/actions/log-in/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/agenthos
   },
   body: JSON.stringify({
     connectionId,
-    "email": "user@example.com"
+    arguments: {
+      "email": "user@example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

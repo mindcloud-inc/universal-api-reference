@@ -3,27 +3,29 @@
 Creates a new report in Sunwise.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sunwise/latest/actions/create-report
+POST https://connect.mindcloud.co/v2/universal/apps/sunwise/actions/create-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sunwise `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sunwise `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sunwise/latest/actions/create-report" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sunwise/actions/create-report/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "history_id": "string",
-  "report_name": "Ava Chen",
-  "project_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "history_id": "string",
+    "report_name": "Ava Chen",
+    "project_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sunwise/latest/actions/create-report', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sunwise/actions/create-report/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sunwise/
   },
   body: JSON.stringify({
     connectionId,
-    "history_id": "string",
-    "report_name": "Ava Chen",
-    "project_id": "string"
+    arguments: {
+      "history_id": "string",
+      "report_name": "Ava Chen",
+      "project_id": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

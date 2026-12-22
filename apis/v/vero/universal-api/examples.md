@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Vero connection described in [authe
 Retrieves a trigger record from Vero.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vero/latest/actions/get-trigger?connectionId=$CONNECTION_ID&id=trigger_example" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vero/actions/get-trigger/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "trigger_example"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "trigger_example"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vero/latest/actions/get-trigger?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vero/actions/get-trigger/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "trigger_example"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,27 +59,31 @@ See the full [Get Trigger action reference](actions/get-trigger.md), or [try it 
 Aliases an existing user record in Vero.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/vero/latest/actions/alias" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vero/actions/alias/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "new_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "new_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vero/latest/actions/alias', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vero/actions/alias/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "new_id": "string"
+    arguments: {
+      "id": "string",
+      "new_id": "string"
+    }
   })
 });
 

@@ -11,28 +11,35 @@ Upload documents, extract data, and automate bookkeeping workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Statement Details](actions/get-statement-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/receiptBot/latest/actions/get-statement-details?connectionId=$CONNECTION_ID&documentId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/receiptBot/actions/get-statement-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": 1
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload File](actions/upload-file.md) | POST | Uploads a base64-encoded file to Receipt Bot. |
+| [Upload File](actions/upload-file.md) | create | Uploads a base64-encoded file to Receipt Bot. |
 
 ### Statement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Statement Details](actions/get-statement-details.md) | GET | Retrieves statement details from Receipt Bot by document ID. |
+| [Get Statement Details](actions/get-statement-details.md) | read | Retrieves statement details from Receipt Bot by document ID. |
 

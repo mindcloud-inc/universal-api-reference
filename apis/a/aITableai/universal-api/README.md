@@ -11,93 +11,101 @@ AITable.ai is a spreadsheet-database platform for managing spaces, datasheets, r
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Member](actions/get-member.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aITableai/latest/actions/get-member?connectionId=$CONNECTION_ID&spaceId=string&unitId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aITableai/actions/get-member/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spaceId": "string",
+    "unitId": "string"
+  }
+}'
 ```
 
 ## Actions (22)
 
 ### Datasheet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Datasheet](actions/create-datasheet.md) | POST | Creates a new datasheet in AITable.ai. |
+| [Create Datasheet](actions/create-datasheet.md) | create | Creates a new datasheet in AITable.ai. |
 
 ### Embedded Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Embedded Link](actions/create-embedded-link.md) | POST | Creates a new embedded link in AITable.ai. |
-| [Delete Embedded Link](actions/delete-embedded-link.md) | DELETE | Deletes an existing embedded link from AITable.ai. |
-| [List Embedded Links](actions/list-embedded-links.md) | GET | Retrieves embedded links for a node in AITable.ai. |
+| [Create Embedded Link](actions/create-embedded-link.md) | create | Creates a new embedded link in AITable.ai. |
+| [Delete Embedded Link](actions/delete-embedded-link.md) | delete | Deletes an existing embedded link from AITable.ai. |
+| [List Embedded Links](actions/list-embedded-links.md) | read | Retrieves embedded links for a node in AITable.ai. |
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Field](actions/create-field.md) | POST | Creates a new datasheet field in AITable.ai. |
-| [Delete Field](actions/delete-field.md) | DELETE | Deletes an existing datasheet field from AITable.ai. |
-| [List Fields](actions/list-fields.md) | GET | Retrieves fields from a datasheet in AITable.ai. |
+| [Create Field](actions/create-field.md) | create | Creates a new datasheet field in AITable.ai. |
+| [Delete Field](actions/delete-field.md) | delete | Deletes an existing datasheet field from AITable.ai. |
+| [List Fields](actions/list-fields.md) | read | Retrieves fields from a datasheet in AITable.ai. |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Member](actions/get-member.md) | GET | Retrieves a member from a space in AITable.ai. |
-| [List Team Members](actions/list-team-members.md) | GET | Retrieves members of a team in AITable.ai. |
+| [Get Member](actions/get-member.md) | read | Retrieves a member from a space in AITable.ai. |
+| [List Team Members](actions/list-team-members.md) | read | Retrieves members of a team in AITable.ai. |
 
 ### Node
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Node](actions/get-node.md) | GET | Retrieves a node from a space in AITable.ai. |
-| [List Nodes](actions/list-nodes.md) | GET | Retrieves nodes from a space in AITable.ai. |
+| [Get Node](actions/get-node.md) | read | Retrieves a node from a space in AITable.ai. |
+| [List Nodes](actions/list-nodes.md) | read | Retrieves nodes from a space in AITable.ai. |
 
 ### Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Records](actions/create-records.md) | POST | Creates new records in a datasheet in AITable.ai. |
-| [Delete Records](actions/delete-records.md) | DELETE | Deletes existing records from a datasheet in AITable.ai. |
-| [List Records](actions/list-records.md) | GET | Retrieves records from a datasheet in AITable.ai. |
-| [Update Records](actions/update-records.md) | PUT | Updates existing records in a datasheet in AITable.ai. |
+| [Create Records](actions/create-records.md) | create | Creates new records in a datasheet in AITable.ai. |
+| [Delete Records](actions/delete-records.md) | delete | Deletes existing records from a datasheet in AITable.ai. |
+| [List Records](actions/list-records.md) | read | Retrieves records from a datasheet in AITable.ai. |
+| [Update Records](actions/update-records.md) | update | Updates existing records in a datasheet in AITable.ai. |
 
 ### Role
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Roles](actions/list-roles.md) | GET | Retrieves roles from a space in AITable.ai. |
+| [List Roles](actions/list-roles.md) | read | Retrieves roles from a space in AITable.ai. |
 
 ### Role Unit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Role Units](actions/list-role-units.md) | GET | Retrieves units under a role in AITable.ai. |
+| [List Role Units](actions/list-role-units.md) | read | Retrieves units under a role in AITable.ai. |
 
 ### Space
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spaces](actions/list-spaces.md) | GET | Retrieves a list of spaces from AITable.ai. |
+| [List Spaces](actions/list-spaces.md) | read | Retrieves a list of spaces from AITable.ai. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Team](actions/create-team.md) | POST | Creates a new team in AITable.ai. |
-| [List Sub Teams](actions/list-sub-teams.md) | GET | Retrieves sub teams from AITable.ai. |
-| [Update Team](actions/update-team.md) | PUT | Updates an existing team in AITable.ai. |
+| [Create Team](actions/create-team.md) | create | Creates a new team in AITable.ai. |
+| [List Sub Teams](actions/list-sub-teams.md) | read | Retrieves sub teams from AITable.ai. |
+| [Update Team](actions/update-team.md) | update | Updates an existing team in AITable.ai. |
 
 ### View
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Views](actions/list-views.md) | GET | Retrieves views from a datasheet in AITable.ai. |
+| [List Views](actions/list-views.md) | read | Retrieves views from a datasheet in AITable.ai. |
 

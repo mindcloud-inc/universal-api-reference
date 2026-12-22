@@ -11,112 +11,117 @@ DateX connects to Wavelength/SKU warehouse and fulfillment APIs for read-only op
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Echo Test](actions/echo-test.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dateX/latest/actions/echo-test?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dateX/actions/echo-test/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Available Inventory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Inventory](actions/list-available-inventory.md) | GET |  |
+| [List Available Inventory](actions/list-available-inventory.md) | read |  |
 
 ### Carrier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Carriers](actions/list-carriers.md) | GET |  |
+| [List Carriers](actions/list-carriers.md) | read |  |
 
 ### Echo
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Echo Test](actions/echo-test.md) | GET |  |
+| [Echo Test](actions/echo-test.md) | read |  |
 
 ### Inventory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inventory](actions/list-inventory.md) | GET |  |
+| [List Inventory](actions/list-inventory.md) | read |  |
 
 ### Material
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Materials](actions/list-materials.md) | GET |  |
+| [List Materials](actions/list-materials.md) | read |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Save Shipping Label](actions/save-shipping-label.md) | POST |  |
+| [Save Shipping Label](actions/save-shipping-label.md) | create |  |
 
 ### Owner
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Owners](actions/list-owners.md) | GET |  |
+| [List Owners](actions/list-owners.md) | read |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Materials](actions/update-materials.md) | PUT |  |
+| [Update Materials](actions/update-materials.md) | update |  |
 
 ### Sales Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sales Orders](actions/list-sales-orders.md) | GET |  |
+| [List Sales Orders](actions/list-sales-orders.md) | read |  |
 
 ### Sales Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sales Order](actions/create-sales-order.md) | POST |  |
+| [Create Sales Order](actions/create-sales-order.md) | create |  |
 
 ### Salesorder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Sales Order](actions/update-sales-order.md) | PUT |  |
+| [Update Sales Order](actions/update-sales-order.md) | update |  |
 
 ### Shipmen
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update sale order shipment containers](actions/update-sale-order-shipment-containers.md) | PUT | Just the markup value, status gets updated automatically |
+| [Update sale order shipment containers](actions/update-sale-order-shipment-containers.md) | update | Just the markup value, status gets updated automatically |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sales Shipments](actions/list-sales-shipments.md) | GET |  |
+| [List Sales Shipments](actions/list-sales-shipments.md) | read |  |
 
 ### Shipments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Shipment](actions/update-shipment.md) | PUT |  |
+| [Update Shipment](actions/update-shipment.md) | update |  |
 
 ### Shipping Detail
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Shipping Details](actions/list-shipping-details.md) | GET |  |
+| [List Shipping Details](actions/list-shipping-details.md) | read |  |
 
 ### Warehouse
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Warehouses](actions/list-warehouses.md) | GET |  |
+| [List Warehouses](actions/list-warehouses.md) | read |  |
 

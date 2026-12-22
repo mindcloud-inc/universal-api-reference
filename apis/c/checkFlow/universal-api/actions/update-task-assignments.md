@@ -3,41 +3,45 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/update-task-assignments
+POST https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/update-task-assignments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CheckFlow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CheckFlow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/update-task-assignments" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/update-task-assignments/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": "5678",
-  "assignees[]": "[object Object]",
-  "assignees[].assigneeId": "21831",
-  "assignees[].assigneeType": "1",
-  "isAssignedExclusively": "false"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "5678",
+    "assignees[]": "[object Object]",
+    "assignees[].assigneeId": "21831",
+    "assignees[].assigneeType": "1",
+    "isAssignedExclusively": "false"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/update-task-assignments', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/update-task-assignments/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": "5678",
-    "assignees[]": "[object Object]",
-    "assignees[].assigneeId": "21831",
-    "assignees[].assigneeType": "1",
-    "isAssignedExclusively": "false"
+    arguments: {
+      "taskId": "5678",
+      "assignees[]": "[object Object]",
+      "assignees[].assigneeId": "21831",
+      "assignees[].assigneeType": "1",
+      "isAssignedExclusively": "false"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

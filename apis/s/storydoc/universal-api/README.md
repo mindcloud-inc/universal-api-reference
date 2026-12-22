@@ -11,35 +11,40 @@ Create, personalize, and track interactive sales stories and presentations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Details](actions/get-account-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/storydoc/latest/actions/get-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/storydoc/actions/get-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Details](actions/get-account-details.md) | GET | Retrieves account details from Storydoc. |
+| [Get Account Details](actions/get-account-details.md) | read | Retrieves account details from Storydoc. |
 
 ### Story
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Story Details](actions/get-story-details.md) | GET | Retrieves story details from Storydoc. |
-| [List Stories](actions/list-stories.md) | GET | Retrieves stories from Storydoc. |
+| [Get Story Details](actions/get-story-details.md) | read | Retrieves story details from Storydoc. |
+| [List Stories](actions/list-stories.md) | read | Retrieves stories from Storydoc. |
 
 ### Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Story Version](actions/create-story-version.md) | POST | Creates a new story version in Storydoc. |
+| [Create Story Version](actions/create-story-version.md) | create | Creates a new story version in Storydoc. |
 

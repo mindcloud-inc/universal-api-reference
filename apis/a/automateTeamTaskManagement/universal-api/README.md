@@ -11,46 +11,53 @@ Read Automate Team task workspaces, categories, users, and task records through 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Task Counts](actions/get-task-counts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/automateTeamTaskManagement/latest/actions/get-task-counts?connectionId=$CONNECTION_ID&workspaceId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/automateTeamTaskManagement/actions/get-task-counts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": 1
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET |  |
+| [List Categories](actions/list-categories.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Task Counts](actions/get-task-counts.md) | GET |  |
+| [Get Task Counts](actions/get-task-counts.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tasks](actions/list-tasks.md) | GET |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Task Users](actions/list-task-users.md) | GET |  |
+| [List Task Users](actions/list-task-users.md) | read |  |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup Workspace](actions/lookup-workspace.md) | GET |  |
+| [Lookup Workspace](actions/lookup-workspace.md) | read |  |
 

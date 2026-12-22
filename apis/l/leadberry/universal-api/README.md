@@ -11,192 +11,197 @@ Identify website visitors, capture leads, and sync them to sales tools
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Websites](actions/list-websites.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadberry/latest/actions/list-websites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadberry/actions/list-websites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (36)
 
 ### Alert Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Alert Setting](actions/create-alert-setting.md) | POST |  |
-| [Remove Alert Setting](actions/remove-alert-setting.md) | DELETE |  |
-| [Update Alert Setting](actions/update-alert-setting.md) | PUT |  |
+| [Create Alert Setting](actions/create-alert-setting.md) | create |  |
+| [Remove Alert Setting](actions/remove-alert-setting.md) | delete |  |
+| [Update Alert Setting](actions/update-alert-setting.md) | update |  |
 
 ### Crawler Site Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Crawler Site Results](actions/get-crawler-site-results.md) | GET |  |
+| [Get Crawler Site Results](actions/get-crawler-site-results.md) | read |  |
 
 ### Crm Additional Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CRM Additional Info](actions/get-crm-additional-info.md) | GET |  |
+| [Get CRM Additional Info](actions/get-crm-additional-info.md) | read |  |
 
 ### Crm Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove CRM Connection](actions/remove-crm-connection.md) | DELETE |  |
+| [Remove CRM Connection](actions/remove-crm-connection.md) | delete |  |
 
 ### Crm Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Lead To CRM](actions/add-lead-to-crm.md) | POST |  |
+| [Add Lead To CRM](actions/add-lead-to-crm.md) | create |  |
 
 ### Dashboard Csv Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Dashboard CSV](actions/export-dashboard-csv.md) | GET |  |
+| [Export Dashboard CSV](actions/export-dashboard-csv.md) | read |  |
 
 ### Email Address Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Email Addresses](actions/download-email-addresses.md) | GET |  |
+| [Download Email Addresses](actions/download-email-addresses.md) | read |  |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Leads](actions/list-leads.md) | GET |  |
+| [List Leads](actions/list-leads.md) | read |  |
 
 ### Lead Csv Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Leads CSV](actions/export-leads-csv.md) | GET |  |
+| [Export Leads CSV](actions/export-leads-csv.md) | read |  |
 
 ### Lead Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Lead Email](actions/send-lead-email.md) | POST |  |
+| [Send Lead Email](actions/send-lead-email.md) | create |  |
 
 ### Lead Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Estimate Leads For All Website Profile Combinations](actions/estimate-leads-for-all-website-profile-combinations.md) | GET |  |
-| [Estimate Number Of Leads](actions/estimate-number-of-leads.md) | GET |  |
+| [Estimate Leads For All Website Profile Combinations](actions/estimate-leads-for-all-website-profile-combinations.md) | read |  |
+| [Estimate Number Of Leads](actions/estimate-number-of-leads.md) | read |  |
 
 ### Lead Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lead Note](actions/create-lead-note.md) | POST |  |
-| [Remove Lead Note](actions/remove-lead-note.md) | DELETE |  |
+| [Create Lead Note](actions/create-lead-note.md) | create |  |
+| [Remove Lead Note](actions/remove-lead-note.md) | delete |  |
 
 ### Lead Score Level
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change Lead Score Level](actions/change-lead-score-level.md) | PUT |  |
+| [Change Lead Score Level](actions/change-lead-score-level.md) | update |  |
 
 ### Pabbly Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Pabbly API Key](actions/request-pabbly-api-key.md) | POST |  |
+| [Request Pabbly API Key](actions/request-pabbly-api-key.md) | create |  |
 
 ### Pabbly Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove Pabbly Webhook](actions/remove-pabbly-webhook.md) | DELETE |  |
-| [Save Pabbly Webhook](actions/save-pabbly-webhook.md) | POST |  |
+| [Remove Pabbly Webhook](actions/remove-pabbly-webhook.md) | delete |  |
+| [Save Pabbly Webhook](actions/save-pabbly-webhook.md) | create |  |
 
 ### Pabbly Webhook Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Pabbly Webhook](actions/test-pabbly-webhook.md) | GET |  |
+| [Test Pabbly Webhook](actions/test-pabbly-webhook.md) | read |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Added Profiles](actions/list-added-profiles.md) | GET |  |
-| [Search Profiles](actions/search-profiles.md) | GET |  |
+| [List Added Profiles](actions/list-added-profiles.md) | read |  |
+| [Search Profiles](actions/search-profiles.md) | read |  |
 
 ### Similar Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Similar Companies](actions/search-similar-companies.md) | GET |  |
+| [Search Similar Companies](actions/search-similar-companies.md) | read |  |
 
 ### Similar Lead Details
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Similar Lead Details](actions/get-similar-lead-details.md) | GET |  |
+| [Get Similar Lead Details](actions/get-similar-lead-details.md) | read |  |
 
 ### Slack View
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Save Slack View](actions/save-slack-view.md) | POST |  |
+| [Save Slack View](actions/save-slack-view.md) | create |  |
 
 ### Tracking Install Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Tracking Install](actions/check-tracking-install.md) | GET |  |
+| [Check Tracking Install](actions/check-tracking-install.md) | read |  |
 
 ### Tracking Website
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Tracking Website](actions/add-tracking-website.md) | POST |  |
+| [Add Tracking Website](actions/add-tracking-website.md) | create |  |
 
 ### Url Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check URL Exists](actions/check-url-exists.md) | GET |  |
+| [Check URL Exists](actions/check-url-exists.md) | read |  |
 
 ### User Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update User Settings](actions/update-user-settings.md) | PUT |  |
+| [Update User Settings](actions/update-user-settings.md) | update |  |
 
 ### User Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Settings](actions/get-user-settings.md) | GET |  |
+| [Get User Settings](actions/get-user-settings.md) | read |  |
 
 ### Website
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Disable Website](actions/disable-website.md) | PUT |  |
-| [List Websites](actions/list-websites.md) | GET |  |
-| [Whitelist Website](actions/whitelist-website.md) | PUT |  |
+| [Disable Website](actions/disable-website.md) | update |  |
+| [List Websites](actions/list-websites.md) | read |  |
+| [Whitelist Website](actions/whitelist-website.md) | update |  |
 
 ### Zapier Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Zapier API Key](actions/request-zapier-api-key.md) | POST |  |
+| [Request Zapier API Key](actions/request-zapier-api-key.md) | create |  |
 
 ### Zoho Grant Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Zoho Grant Code](actions/request-zoho-grant-code.md) | POST |  |
+| [Request Zoho Grant Code](actions/request-zoho-grant-code.md) | create |  |
 

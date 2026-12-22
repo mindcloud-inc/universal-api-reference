@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/microsoftEntra/latest/actions/get-user
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftEntra/actions/get-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Entra `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Entra `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftEntra/latest/actions/get-user?connectionId=$CONNECTION_ID&userId=87d349ed-44d7-43e1-9a83-5f2406dee5bd" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftEntra/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "87d349ed-44d7-43e1-9a83-5f2406dee5bd"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userId": "87d349ed-44d7-43e1-9a83-5f2406dee5bd"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/microsoftEntra/latest/actions/get-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftEntra/actions/get-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "87d349ed-44d7-43e1-9a83-5f2406dee5bd"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

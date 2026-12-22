@@ -11,30 +11,37 @@ swiDOC provides a secure, legally compliant document archiving API for storing, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Document Metadata](actions/get-document-metadata.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/swiDOC/latest/actions/get-document-metadata?connectionId=$CONNECTION_ID&documentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/swiDOC/actions/get-document-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string"
+  }
+}'
 ```
 
 ## Actions (4)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Document](actions/archive-document.md) | POST | Archives a document in swiDOC. |
-| [Get Document](actions/get-document.md) | GET | Retrieves a document from swiDOC by document ID. |
+| [Archive Document](actions/archive-document.md) | create | Archives a document in swiDOC. |
+| [Get Document](actions/get-document.md) | read | Retrieves a document from swiDOC by document ID. |
 
 ### Document Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document Metadata](actions/get-document-metadata.md) | GET | Retrieves document metadata from swiDOC by document ID. |
-| [Update Document Metadata](actions/update-document-metadata.md) | PUT | Updates document metadata in swiDOC by document ID. |
+| [Get Document Metadata](actions/get-document-metadata.md) | read | Retrieves document metadata from swiDOC by document ID. |
+| [Update Document Metadata](actions/update-document-metadata.md) | update | Updates document metadata in swiDOC by document ID. |
 

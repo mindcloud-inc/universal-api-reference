@@ -3,39 +3,43 @@
 Adds recipients to a broadcast in Heyy.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/heyy/latest/actions/add-recipients-to-broadcast
+POST https://connect.mindcloud.co/v2/universal/apps/heyy/actions/add-recipients-to-broadcast/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Heyy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Heyy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/heyy/latest/actions/add-recipients-to-broadcast" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/heyy/actions/add-recipients-to-broadcast/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "broadcastId": "string",
-  "channelId": "string",
-  "contactsIds[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "broadcastId": "string",
+    "channelId": "string",
+    "contactsIds[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/heyy/latest/actions/add-recipients-to-broadcast', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/heyy/actions/add-recipients-to-broadcast/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "broadcastId": "string",
-    "channelId": "string",
-    "contactsIds[]": ["string"]
+    arguments: {
+      "broadcastId": "string",
+      "channelId": "string",
+      "contactsIds[]": ["string"]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

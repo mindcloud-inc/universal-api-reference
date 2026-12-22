@@ -3,27 +3,29 @@
 Imports contacts into Smoove in bulk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smoove/latest/actions/import-contacts-in-bulk
+POST https://connect.mindcloud.co/v2/universal/apps/smoove/actions/import-contacts-in-bulk/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smoove `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smoove `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smoove/latest/actions/import-contacts-in-bulk" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smoove/actions/import-contacts-in-bulk/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contacts[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contacts[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smoove/latest/actions/import-contacts-in-bulk', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smoove/actions/import-contacts-in-bulk/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smoove/l
   },
   body: JSON.stringify({
     connectionId,
-    "contacts[]": [{}]
+    arguments: {
+      "contacts[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

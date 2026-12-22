@@ -3,37 +3,41 @@
 Updates a payment by refunding it in Payfunnels.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/payfunnels/latest/actions/refund-payment
+POST https://connect.mindcloud.co/v2/universal/apps/payfunnels/actions/refund-payment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Payfunnels `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Payfunnels `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/payfunnels/latest/actions/refund-payment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payfunnels/actions/refund-payment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "amount": 1,
-  "id": "string",
-  "reason": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "amount": 1,
+    "id": "string",
+    "reason": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/payfunnels/latest/actions/refund-payment', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/payfunnels/actions/refund-payment/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "amount": 1,
-    "id": "string",
-    "reason": "string"
+    arguments: {
+      "amount": 1,
+      "id": "string",
+      "reason": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

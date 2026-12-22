@@ -11,132 +11,137 @@ Organize research, notes, highlights, collections, and shared team knowledge in 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve User Settings](actions/retrieve-user-settings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/histre/latest/actions/retrieve-user-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/histre/actions/retrieve-user-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Auth Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Obtain Auth Tokens](actions/obtain-auth-tokens.md) | GET | Obtains authentication tokens from Histre for API access. |
+| [Obtain Auth Tokens](actions/obtain-auth-tokens.md) | read | Obtains authentication tokens from Histre for API access. |
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create a New Collection](actions/create-new-collection.md) | POST | Creates a new collection in Histre. |
-| [Retrieve Collection Details](actions/retrieve-collection-details.md) | GET | Retrieves collection details from Histre. |
-| [Update Collection Details](actions/update-collection-details.md) | PUT | Updates collection details in Histre. |
+| [Create a New Collection](actions/create-new-collection.md) | create | Creates a new collection in Histre. |
+| [Retrieve Collection Details](actions/retrieve-collection-details.md) | read | Retrieves collection details from Histre. |
+| [Update Collection Details](actions/update-collection-details.md) | update | Updates collection details in Histre. |
 
 ### Collection Delete Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete a Collection](actions/delete-collection.md) | DELETE | Deletes a collection from Histre. |
+| [Delete a Collection](actions/delete-collection.md) | delete | Deletes a collection from Histre. |
 
 ### Collection Note Add Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Notes to Collections](actions/add-notes-to-collections.md) | PUT | Adds notes to collections in Histre. |
+| [Add Notes to Collections](actions/add-notes-to-collections.md) | update | Adds notes to collections in Histre. |
 
 ### Collection Note Remove Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove Note from Collections](actions/remove-note-from-collections.md) | PUT | Removes a note from collections in Histre. |
+| [Remove Note from Collections](actions/remove-note-from-collections.md) | update | Removes a note from collections in Histre. |
 
 ### Collection Search Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search for Collections](actions/search-collections.md) | GET | Finds collections in Histre by search query. |
+| [Search for Collections](actions/search-collections.md) | read | Finds collections in Histre by search query. |
 
 ### Collections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Collections](actions/list-all-collections.md) | GET | Retrieves collections from Histre. |
+| [List All Collections](actions/list-all-collections.md) | read | Retrieves collections from Histre. |
 
 ### Highlight Delete Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Highlight](actions/delete-highlight.md) | DELETE | Deletes a highlight from Histre. |
+| [Delete Highlight](actions/delete-highlight.md) | delete | Deletes a highlight from Histre. |
 
 ### Highlight Save Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Save Page Highlights](actions/save-page-highlights.md) | POST | Creates page highlights in Histre. |
+| [Save Page Highlights](actions/save-page-highlights.md) | create | Creates page highlights in Histre. |
 
 ### Highlight Search Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search for Highlights](actions/search-highlights.md) | GET | Finds highlights in Histre by search query. |
+| [Search for Highlights](actions/search-highlights.md) | read | Finds highlights in Histre by search query. |
 
 ### Highlight Update Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update a Highlight](actions/update-highlight.md) | PUT | Updates a highlight in Histre. |
+| [Update a Highlight](actions/update-highlight.md) | update | Updates a highlight in Histre. |
 
 ### Highlights
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Page Highlights](actions/retrieve-page-highlights.md) | GET | Retrieves page highlights from Histre. |
+| [Retrieve Page Highlights](actions/retrieve-page-highlights.md) | read | Retrieves page highlights from Histre. |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve a Note](actions/retrieve-note.md) | GET | Retrieves a note from Histre. |
+| [Retrieve a Note](actions/retrieve-note.md) | read | Retrieves a note from Histre. |
 
 ### Note Delete Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete a Note](actions/delete-note.md) | DELETE | Deletes a note from Histre. |
+| [Delete a Note](actions/delete-note.md) | delete | Deletes a note from Histre. |
 
 ### Note Mutation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Or Update Notes](actions/create-or-update-notes.md) | POST | Creates or updates notes in Histre. |
+| [Create Or Update Notes](actions/create-or-update-notes.md) | create | Creates or updates notes in Histre. |
 
 ### Note Search Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Notes](actions/search-notes.md) | GET | Finds notes in Histre by search query. |
+| [Search Notes](actions/search-notes.md) | read | Finds notes in Histre by search query. |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notes](actions/list-notes.md) | GET | Retrieves notes from Histre. |
+| [List Notes](actions/list-notes.md) | read | Retrieves notes from Histre. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Tags](actions/retrieve-tags.md) | GET | Retrieves tags from Histre. |
+| [Retrieve Tags](actions/retrieve-tags.md) | read | Retrieves tags from Histre. |
 
 ### User Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve User Settings](actions/retrieve-user-settings.md) | GET | Retrieves user settings from Histre. |
+| [Retrieve User Settings](actions/retrieve-user-settings.md) | read | Retrieves user settings from Histre. |
 

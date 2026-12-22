@@ -3,28 +3,38 @@
 Retrieves a document from OneDeck.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/oneDeck/latest/actions/get-document
+POST https://connect.mindcloud.co/v2/universal/apps/oneDeck/actions/get-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OneDeck `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OneDeck `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneDeck/latest/actions/get-document?connectionId=$CONNECTION_ID&documentId=f7bcf3b6-d8a7-4bf9-94d8-2f0d7c5e1234" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneDeck/actions/get-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "f7bcf3b6-d8a7-4bf9-94d8-2f0d7c5e1234"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "documentId": "f7bcf3b6-d8a7-4bf9-94d8-2f0d7c5e1234"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneDeck/latest/actions/get-document?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneDeck/actions/get-document/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentId": "f7bcf3b6-d8a7-4bf9-94d8-2f0d7c5e1234"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

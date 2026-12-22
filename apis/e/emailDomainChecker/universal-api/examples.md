@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Email Domain Checker connection des
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emailDomainChecker/latest/actions/check-domain?connectionId=$CONNECTION_ID&domain=mightora.io" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailDomainChecker/actions/check-domain/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "mightora.io"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "domain": "mightora.io"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/emailDomainChecker/latest/actions/check-domain?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emailDomainChecker/actions/check-domain/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "domain": "mightora.io"
+    }
+  })
 });
 
 const { success, data } = await response.json();

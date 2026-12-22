@@ -3,28 +3,38 @@
 Retrieves a signed URL for a private Storyblok asset.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/storyblok/latest/actions/get-signed-asset-url
+POST https://connect.mindcloud.co/v2/universal/apps/storyblok/actions/get-signed-asset-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Storyblok `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Storyblok `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/storyblok/latest/actions/get-signed-asset-url?connectionId=$CONNECTION_ID&filename=https%3A%2F%2Fa.storyblok.com%2Ff%2F88751%2F600x400%2Fsample.png" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/storyblok/actions/get-signed-asset-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "https://a.storyblok.com/f/88751/600x400/sample.png"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filename": "https://a.storyblok.com/f/88751/600x400/sample.png"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/storyblok/latest/actions/get-signed-asset-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/storyblok/actions/get-signed-asset-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filename": "https://a.storyblok.com/f/88751/600x400/sample.png"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

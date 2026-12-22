@@ -10,26 +10,33 @@ Fill PDFs, add images, and apply watermarks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Extract Text From URL](actions/extract-text-from-url.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFAPIHub/latest/actions/extract-text-from-url?connectionId=$CONNECTION_ID&fileUrl=https%3A%2F%2Fwww.adobe.com%2Fsupport%2Fproducts%2Fenterprise%2Fknowledgecenter%2Fmedia%2Fc4611_sample_explain.pdf" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFAPIHub/actions/extract-text-from-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileUrl": "https://www.adobe.com/support/products/enterprise/knowledgecenter/media/c4611_sample_explain.pdf"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract CSV From File](actions/extract-csv-from-file.md) | GET |  |
-| [Extract Text From File](actions/extract-text-from-file.md) | GET |  |
-| [Extract Text From URL](actions/extract-text-from-url.md) | GET |  |
-| [Fill PDF](actions/fill-pdf.md) | POST |  |
-| [Watermark PDF](actions/watermark-pdf.md) | POST |  |
+| [Extract CSV From File](actions/extract-csv-from-file.md) | read |  |
+| [Extract Text From File](actions/extract-text-from-file.md) | read |  |
+| [Extract Text From URL](actions/extract-text-from-url.md) | read |  |
+| [Fill PDF](actions/fill-pdf.md) | create |  |
+| [Watermark PDF](actions/watermark-pdf.md) | create |  |
 

@@ -3,25 +3,27 @@
 Creates a bulk email validation job in CampaignKit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/campaignKit/latest/actions/create-validation-job
+POST https://connect.mindcloud.co/v2/universal/apps/campaignKit/actions/create-validation-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CampaignKit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CampaignKit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/campaignKit/latest/actions/create-validation-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/campaignKit/actions/create-validation-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "source": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "source": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/campaignKit/latest/actions/create-validation-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/campaignKit/actions/create-validation-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/campaign
   },
   body: JSON.stringify({
     connectionId,
-    "source": "0"
+    arguments: {
+      "source": "0"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

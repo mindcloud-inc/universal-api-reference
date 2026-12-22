@@ -3,31 +3,33 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/flespi/latest/actions/update-gw-modems-modem-selector2
+POST https://connect.mindcloud.co/v2/universal/apps/flespi/actions/update-gw-modems-modem-selector2/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Flespi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Flespi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/flespi/latest/actions/update-gw-modems-modem-selector2" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flespi/actions/update-gw-modems-modem-selector2/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flespi/latest/actions/update-gw-modems-modem-selector2', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flespi/actions/update-gw-modems-modem-selector2/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

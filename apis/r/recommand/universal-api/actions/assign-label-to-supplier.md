@@ -3,35 +3,39 @@
 Assigns a label to a Recommand supplier.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/recommand/latest/actions/assign-label-to-supplier
+POST https://connect.mindcloud.co/v2/universal/apps/recommand/actions/assign-label-to-supplier/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Recommand `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Recommand `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/recommand/latest/actions/assign-label-to-supplier" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recommand/actions/assign-label-to-supplier/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "labelid": "string",
-  "supplierid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "labelid": "string",
+    "supplierid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recommand/latest/actions/assign-label-to-supplier', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recommand/actions/assign-label-to-supplier/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "labelid": "string",
-    "supplierid": "string"
+    arguments: {
+      "labelid": "string",
+      "supplierid": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

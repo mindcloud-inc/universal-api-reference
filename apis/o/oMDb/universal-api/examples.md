@@ -7,20 +7,30 @@ These examples use the MindCloud API key and OMDb connection described in [authe
 Retrieves title details from OMDb by IMDb ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oMDb/latest/actions/get-title-by-imdb-id?connectionId=$CONNECTION_ID&imdbId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oMDb/actions/get-title-by-imdb-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imdbId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "imdbId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oMDb/latest/actions/get-title-by-imdb-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oMDb/actions/get-title-by-imdb-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "imdbId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

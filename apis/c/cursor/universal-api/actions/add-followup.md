@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cursor/latest/actions/add-followup
+POST https://connect.mindcloud.co/v2/universal/apps/cursor/actions/add-followup/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cursor `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cursor `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cursor/latest/actions/add-followup" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cursor/actions/add-followup/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "bc_abc123",
-  "prompt.text": "Also add a section about troubleshooting"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "bc_abc123",
+    "prompt.text": "Also add a section about troubleshooting"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cursor/latest/actions/add-followup', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cursor/actions/add-followup/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cursor/l
   },
   body: JSON.stringify({
     connectionId,
-    "id": "bc_abc123",
-    "prompt.text": "Also add a section about troubleshooting"
+    arguments: {
+      "id": "bc_abc123",
+      "prompt.text": "Also add a section about troubleshooting"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

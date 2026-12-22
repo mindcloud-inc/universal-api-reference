@@ -11,116 +11,123 @@ Manage AI agents, squads, workflows, channels, and support
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Agents](actions/list-agents.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zaia/latest/actions/list-agents?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zaia/actions/list-agents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (20)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Agents](actions/list-agents.md) | GET | Retrieves agents from your Zaia workspace. |
+| [List Agents](actions/list-agents.md) | read | Retrieves agents from your Zaia workspace. |
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Channels](actions/list-channels.md) | GET | Retrieves channels from your Zaia workspace. |
+| [List Channels](actions/list-channels.md) | read | Retrieves channels from your Zaia workspace. |
 
 ### Component
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Components](actions/list-components.md) | GET | Retrieves components from your Zaia workspace. |
+| [List Components](actions/list-components.md) | read | Retrieves components from your Zaia workspace. |
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connections](actions/list-connections.md) | GET | Retrieves connections from your Zaia workspace. |
+| [List Connections](actions/list-connections.md) | read | Retrieves connections from your Zaia workspace. |
 
 ### Datagrid
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Datagrids](actions/list-datagrids.md) | GET | Retrieves datagrids from your Zaia workspace. |
+| [List Datagrids](actions/list-datagrids.md) | read | Retrieves datagrids from your Zaia workspace. |
 
 ### Dataset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Datasets](actions/list-datasets.md) | GET | Retrieves datasets from your Zaia workspace. |
+| [List Datasets](actions/list-datasets.md) | read | Retrieves datasets from your Zaia workspace. |
 
 ### Execution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Executions](actions/list-executions.md) | GET | Retrieves executions from your Zaia workspace. |
+| [List Executions](actions/list-executions.md) | read | Retrieves executions from your Zaia workspace. |
 
 ### External User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List External Users](actions/list-external-users.md) | GET | Retrieves external users from your Zaia workspace. |
+| [List External Users](actions/list-external-users.md) | read | Retrieves external users from your Zaia workspace. |
 
 ### Llm Provider
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List LLM Providers](actions/list-llm-providers.md) | GET | Retrieves LLM providers from your Zaia workspace. |
+| [List LLM Providers](actions/list-llm-providers.md) | read | Retrieves LLM providers from your Zaia workspace. |
 
 ### Llm Provider Option
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List LLM Provider Options](actions/list-llm-provider-options.md) | GET | Retrieves LLM provider options from your Zaia workspace. |
+| [List LLM Provider Options](actions/list-llm-provider-options.md) | read | Retrieves LLM provider options from your Zaia workspace. |
 
 ### Mcp
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List MCPs](actions/list-mcps.md) | GET | Retrieves MCPs from your Zaia workspace. |
+| [List MCPs](actions/list-mcps.md) | read | Retrieves MCPs from your Zaia workspace. |
 
 ### Mcp Option
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List MCP Options](actions/list-mcp-options.md) | GET | Retrieves MCP options from your Zaia workspace. |
+| [List MCP Options](actions/list-mcp-options.md) | read | Retrieves MCP options from your Zaia workspace. |
 
 ### Responder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Responders](actions/list-responders.md) | GET | Retrieves responder identities from your Zaia workspace. |
+| [List Responders](actions/list-responders.md) | read | Retrieves responder identities from your Zaia workspace. |
 
 ### Squad
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Squads](actions/list-squads.md) | GET | Retrieves squads from your Zaia workspace. |
+| [List Squads](actions/list-squads.md) | read | Retrieves squads from your Zaia workspace. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a new tag in Zaia. |
-| [Delete Tag](actions/delete-tag.md) | DELETE | Deletes an existing tag from Zaia. |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a tag from your Zaia workspace. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from your Zaia workspace. |
-| [Update Tag](actions/update-tag.md) | PUT | Updates an existing tag in Zaia. |
+| [Create Tag](actions/create-tag.md) | create | Creates a new tag in Zaia. |
+| [Delete Tag](actions/delete-tag.md) | delete | Deletes an existing tag from Zaia. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a tag from your Zaia workspace. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from your Zaia workspace. |
+| [Update Tag](actions/update-tag.md) | update | Updates an existing tag in Zaia. |
 
 ### Ticketing Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticketing Teams](actions/list-ticketing-teams.md) | GET | Retrieves ticketing teams from your Zaia workspace. |
+| [List Ticketing Teams](actions/list-ticketing-teams.md) | read | Retrieves ticketing teams from your Zaia workspace. |
 

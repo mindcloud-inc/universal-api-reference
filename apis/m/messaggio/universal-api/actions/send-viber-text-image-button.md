@@ -3,38 +3,20 @@
 Creates a Viber image message with a button in Messaggio.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/messaggio/latest/actions/send-viber-text-image-button
+POST https://connect.mindcloud.co/v2/universal/apps/messaggio/actions/send-viber-text-image-button/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Messaggio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Messaggio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/messaggio/latest/actions/send-viber-text-image-button" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/messaggio/actions/send-viber-text-image-button/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recipientPhone": "string",
-  "senderCode": "string",
-  "messageLabel": "string",
-  "messageText": "string",
-  "imageUrl": "https://example.com",
-  "buttonText": "string",
-  "buttonUrl": "https://example.com"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/messaggio/latest/actions/send-viber-text-image-button', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "recipientPhone": "string",
     "senderCode": "string",
     "messageLabel": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/messaggi
     "imageUrl": "https://example.com",
     "buttonText": "string",
     "buttonUrl": "https://example.com"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/messaggio/actions/send-viber-text-image-button/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "recipientPhone": "string",
+      "senderCode": "string",
+      "messageLabel": "string",
+      "messageText": "string",
+      "imageUrl": "https://example.com",
+      "buttonText": "string",
+      "buttonUrl": "https://example.com"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

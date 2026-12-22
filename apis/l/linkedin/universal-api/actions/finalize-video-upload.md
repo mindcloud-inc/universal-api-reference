@@ -3,39 +3,43 @@
 Finalizes a video upload in LinkedIn.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/linkedin/latest/actions/finalize-video-upload
+POST https://connect.mindcloud.co/v2/universal/apps/linkedin/actions/finalize-video-upload/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LinkedIn `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LinkedIn `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/linkedin/latest/actions/finalize-video-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkedin/actions/finalize-video-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "finalizeUploadRequest": {},
-  "finalizeUploadRequest.video": "urn:li:video:C4D10AQGdk0RzRUup4A",
-  "finalizeUploadRequest.uploadToken": "AQEDASBASD...",
-  "finalizeUploadRequest.uploadedPartIds[]": "part-id-1,part-id-2"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "finalizeUploadRequest": {},
+    "finalizeUploadRequest.video": "urn:li:video:C4D10AQGdk0RzRUup4A",
+    "finalizeUploadRequest.uploadToken": "AQEDASBASD...",
+    "finalizeUploadRequest.uploadedPartIds[]": "part-id-1,part-id-2"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkedin/latest/actions/finalize-video-upload', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkedin/actions/finalize-video-upload/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "finalizeUploadRequest": {},
-    "finalizeUploadRequest.video": "urn:li:video:C4D10AQGdk0RzRUup4A",
-    "finalizeUploadRequest.uploadToken": "AQEDASBASD...",
-    "finalizeUploadRequest.uploadedPartIds[]": "part-id-1,part-id-2"
+    arguments: {
+      "finalizeUploadRequest": {},
+      "finalizeUploadRequest.video": "urn:li:video:C4D10AQGdk0RzRUup4A",
+      "finalizeUploadRequest.uploadToken": "AQEDASBASD...",
+      "finalizeUploadRequest.uploadedPartIds[]": "part-id-1,part-id-2"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

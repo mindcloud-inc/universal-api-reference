@@ -3,35 +3,39 @@
 Updates a WhatsApp QR code in ME-QR.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mEQR/latest/actions/update-whats-app-qr
+POST https://connect.mindcloud.co/v2/universal/apps/mEQR/actions/update-whats-app-qr/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ME-QR `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ME-QR `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mEQR/latest/actions/update-whats-app-qr" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mEQR/actions/update-whats-app-qr/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entryUID": "string",
-  "qrFieldsData": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entryUID": "string",
+    "qrFieldsData": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mEQR/latest/actions/update-whats-app-qr', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mEQR/actions/update-whats-app-qr/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "entryUID": "string",
-    "qrFieldsData": {}
+    arguments: {
+      "entryUID": "string",
+      "qrFieldsData": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

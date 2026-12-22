@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Extruct AI connection described in 
 Retrieves the authenticated user from Extruct AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/extructAI/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/extructAI/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/extructAI/latest/actions/get-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/extructAI/actions/get-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,20 +59,22 @@ See the full [Get User action reference](actions/get-user.md), or [try it intera
 Adds input data rows to a table in Extruct AI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/extructAI/latest/actions/add-input-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/extructAI/actions/add-input-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tableId": "string",
-  "rows[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tableId": "string",
+    "rows[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/extructAI/latest/actions/add-input-data', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/extructAI/actions/add-input-data/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/extructA
   },
   body: JSON.stringify({
     connectionId,
-    "tableId": "string",
-    "rows[]": [{}]
+    arguments: {
+      "tableId": "string",
+      "rows[]": [{}]
+    }
   })
 });
 

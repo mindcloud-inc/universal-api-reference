@@ -3,35 +3,39 @@
 Removes a password from a PDF in PDF.co.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/pDFco/latest/actions/remove-password-from-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/pDFco/actions/remove-password-from-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PDF.co `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PDF.co `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pDFco/latest/actions/remove-password-from-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFco/actions/remove-password-from-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://pdf-temp-files.s3.us-west-2.amazonaws.com/6GFS1FA3VPY5V4GHYISGGDK7AA2GYJGL/sample.pdf",
-  "password": "demo123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://pdf-temp-files.s3.us-west-2.amazonaws.com/6GFS1FA3VPY5V4GHYISGGDK7AA2GYJGL/sample.pdf",
+    "password": "demo123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFco/latest/actions/remove-password-from-pdf', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFco/actions/remove-password-from-pdf/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://pdf-temp-files.s3.us-west-2.amazonaws.com/6GFS1FA3VPY5V4GHYISGGDK7AA2GYJGL/sample.pdf",
-    "password": "demo123"
+    arguments: {
+      "url": "https://pdf-temp-files.s3.us-west-2.amazonaws.com/6GFS1FA3VPY5V4GHYISGGDK7AA2GYJGL/sample.pdf",
+      "password": "demo123"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

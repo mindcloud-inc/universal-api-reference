@@ -10,46 +10,53 @@ Fetch forecasts, current conditions, metrics, and moon phases
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Weather Forecast JSON](actions/get-weather-forecast-json.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wttrin/latest/actions/get-weather-forecast-json?connectionId=$CONNECTION_ID&location=London" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wttrin/actions/get-weather-forecast-json/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "location": "London"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Compact Weather Forecast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Compact Weather Forecast JSON](actions/get-compact-weather-forecast-json.md) | GET | Retrieves compact weather forecast JSON from wttr.in. |
+| [Get Compact Weather Forecast JSON](actions/get-compact-weather-forecast-json.md) | read | Retrieves compact weather forecast JSON from wttr.in. |
 
 ### Current Weather Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Weather Summary](actions/get-current-weather-summary.md) | GET | Retrieves the current weather summary from wttr.in. |
+| [Get Current Weather Summary](actions/get-current-weather-summary.md) | read | Retrieves the current weather summary from wttr.in. |
 
 ### Moon Phase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Moon Phase](actions/get-moon-phase.md) | GET | Retrieves the moon phase for a date from wttr.in. |
+| [Get Moon Phase](actions/get-moon-phase.md) | read | Retrieves the moon phase for a date from wttr.in. |
 
 ### Weather Forecast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Weather Forecast JSON](actions/get-weather-forecast-json.md) | GET | Retrieves full weather forecast JSON from wttr.in. |
+| [Get Weather Forecast JSON](actions/get-weather-forecast-json.md) | read | Retrieves full weather forecast JSON from wttr.in. |
 
 ### Weather Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Weather Metrics](actions/get-weather-metrics.md) | GET | Retrieves Prometheus weather metrics from wttr.in. |
+| [Get Weather Metrics](actions/get-weather-metrics.md) | read | Retrieves Prometheus weather metrics from wttr.in. |
 

@@ -3,25 +3,27 @@
 Uploads files to an activity in 5pm.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pm/latest/actions/attach-files
+POST https://connect.mindcloud.co/v2/universal/apps/pm/actions/attach-files/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 5pm `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 5pm `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pm/latest/actions/attach-files" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pm/actions/attach-files/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "activityId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activityId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pm/latest/actions/attach-files', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pm/actions/attach-files/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pm/lates
   },
   body: JSON.stringify({
     connectionId,
-    "activityId": "string"
+    arguments: {
+      "activityId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

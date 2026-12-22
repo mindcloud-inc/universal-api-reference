@@ -3,31 +3,33 @@
 Starts a new realtime transcript in Trint.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/trint/latest/actions/start-new-realtime-transcript
+POST https://connect.mindcloud.co/v2/universal/apps/trint/actions/start-new-realtime-transcript/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Trint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Trint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/trint/latest/actions/start-new-realtime-transcript" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trint/actions/start-new-realtime-transcript/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trint/latest/actions/start-new-realtime-transcript', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trint/actions/start-new-realtime-transcript/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

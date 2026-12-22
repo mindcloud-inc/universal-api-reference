@@ -3,29 +3,40 @@
 Removes a member from a Zeplin styleguide.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/remove-styleguide-member
+POST https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/remove-styleguide-member/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zeplin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zeplin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/remove-styleguide-member?connectionId=$CONNECTION_ID&styleguideId=string&memberId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/remove-styleguide-member/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "styleguideId": "string",
+    "memberId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "styleguideId": "string",
-  "memberId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/remove-styleguide-member?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/remove-styleguide-member/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "styleguideId": "string",
+      "memberId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

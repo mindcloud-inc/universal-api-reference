@@ -11,60 +11,65 @@ Generate PDFs, manage templates, preview documents, and automate delivery.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFMonkey/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFMonkey/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST | Creates a document asynchronously in PDFMonkey. |
-| [Delete Document](actions/delete-document.md) | DELETE | Deletes an existing document from PDFMonkey. |
-| [Get Document](actions/get-document.md) | GET | Retrieves a document from PDFMonkey. |
-| [Update Document](actions/update-document.md) | PUT | Updates an existing document in PDFMonkey. |
+| [Create Document](actions/create-document.md) | create | Creates a document asynchronously in PDFMonkey. |
+| [Delete Document](actions/delete-document.md) | delete | Deletes an existing document from PDFMonkey. |
+| [Get Document](actions/get-document.md) | read | Retrieves a document from PDFMonkey. |
+| [Update Document](actions/update-document.md) | update | Updates an existing document in PDFMonkey. |
 
 ### Document Card
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Document Synchronously](actions/generate-document-synchronously.md) | POST | Generates a document synchronously in PDFMonkey. |
-| [Get Document Card](actions/get-document-card.md) | GET | Retrieves a document card from PDFMonkey. |
-| [List Documents](actions/list-documents.md) | GET | Retrieves documents from PDFMonkey. |
+| [Generate Document Synchronously](actions/generate-document-synchronously.md) | create | Generates a document synchronously in PDFMonkey. |
+| [Get Document Card](actions/get-document-card.md) | read | Retrieves a document card from PDFMonkey. |
+| [List Documents](actions/list-documents.md) | read | Retrieves documents from PDFMonkey. |
 
 ### Document Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST | Creates a template in PDFMonkey. |
-| [Delete Template](actions/delete-template.md) | DELETE | Deletes an existing template from PDFMonkey. |
-| [Get Template](actions/get-template.md) | GET | Retrieves a template from PDFMonkey. |
-| [Update Template](actions/update-template.md) | PUT | Updates an existing template in PDFMonkey. |
+| [Create Template](actions/create-template.md) | create | Creates a template in PDFMonkey. |
+| [Delete Template](actions/delete-template.md) | delete | Deletes an existing template from PDFMonkey. |
+| [Get Template](actions/get-template.md) | read | Retrieves a template from PDFMonkey. |
+| [Update Template](actions/update-template.md) | update | Updates an existing template in PDFMonkey. |
 
 ### Document Template Card
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from PDFMonkey. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from PDFMonkey. |
 
 ### Pdf Engine
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List PDF Engines](actions/list-pdf-engines.md) | GET | Retrieves PDF engines from PDFMonkey. |
+| [List PDF Engines](actions/list-pdf-engines.md) | read | Retrieves PDF engines from PDFMonkey. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from PDFMonkey. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from PDFMonkey. |
 

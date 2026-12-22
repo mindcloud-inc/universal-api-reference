@@ -3,29 +3,31 @@
 Creates a new activity in Moskit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/moskit/latest/actions/create-activity
+POST https://connect.mindcloud.co/v2/universal/apps/moskit/actions/create-activity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Moskit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Moskit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/moskit/latest/actions/create-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moskit/actions/create-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "createdBy.id": 1,
-  "responsible.id": 1,
-  "dueDate": "2026-05-07T12:00:00.000Z",
-  "type.id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "createdBy.id": 1,
+    "responsible.id": 1,
+    "dueDate": "2026-05-07T12:00:00.000Z",
+    "type.id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moskit/latest/actions/create-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moskit/actions/create-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/moskit/l
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "createdBy.id": 1,
-    "responsible.id": 1,
-    "dueDate": "2026-05-07T12:00:00.000Z",
-    "type.id": 1
+    arguments: {
+      "title": "string",
+      "createdBy.id": 1,
+      "responsible.id": 1,
+      "dueDate": "2026-05-07T12:00:00.000Z",
+      "type.id": 1
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

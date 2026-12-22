@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Lodgify connection described in [au
 Retrieves a list of properties from Lodgify.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lodgify/latest/actions/list-properties?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lodgify/actions/list-properties/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lodgify/latest/actions/list-properties?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lodgify/actions/list-properties/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -76,27 +83,31 @@ See the full [List Properties action reference](actions/list-properties.md), or 
 Updates a booking's status in Lodgify.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/lodgify/latest/actions/update-reservation-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lodgify/actions/update-reservation-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reservationId": "19199854",
-  "statusAction": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reservationId": "19199854",
+    "statusAction": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lodgify/latest/actions/update-reservation-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lodgify/actions/update-reservation-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "reservationId": "19199854",
-    "statusAction": "string"
+    arguments: {
+      "reservationId": "19199854",
+      "statusAction": "string"
+    }
   })
 });
 

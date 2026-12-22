@@ -11,41 +11,46 @@ Monitor web mentions and manage keyword alerts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Info](actions/get-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/syften/latest/actions/get-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/syften/actions/get-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Info](actions/get-info.md) | GET | Retrieves account details and plan information from Syften. |
+| [Get Info](actions/get-info.md) | read | Retrieves account details and plan information from Syften. |
 
 ### Filter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Filters](actions/list-filters.md) | GET | Retrieves saved keyword filters from Syften. |
-| [Set Filters](actions/set-filters.md) | PUT | Updates the saved filter list in Syften. |
+| [List Filters](actions/list-filters.md) | read | Retrieves saved keyword filters from Syften. |
+| [Set Filters](actions/set-filters.md) | update | Updates the saved filter list in Syften. |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Items](actions/list-items.md) | GET | Retrieves matching mention items from Syften. |
+| [List Items](actions/list-items.md) | read | Retrieves matching mention items from Syften. |
 
 ### Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Settings](actions/get-settings.md) | GET | Retrieves keyword alert settings from Syften. |
+| [Get Settings](actions/get-settings.md) | read | Retrieves keyword alert settings from Syften. |
 

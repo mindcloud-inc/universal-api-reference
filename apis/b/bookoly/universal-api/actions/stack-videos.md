@@ -3,40 +3,20 @@
 Creates a stacked video in Bookoly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bookoly/latest/actions/stack-videos
+POST https://connect.mindcloud.co/v2/universal/apps/bookoly/actions/stack-videos/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bookoly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bookoly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bookoly/latest/actions/stack-videos" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bookoly/actions/stack-videos/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "video": {},
-  "video.name": "Ava Chen",
-  "video.url": "https://example.com",
-  "video.mute": true,
-  "secondaryVideo": {},
-  "secondaryVideo.url": "https://example.com",
-  "secondaryVideo.mute": true,
-  "stackOption": {},
-  "stackOption.layout": "horizontal"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bookoly/latest/actions/stack-videos', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "video": {},
     "video.name": "Ava Chen",
     "video.url": "https://example.com",
@@ -46,6 +26,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bookoly/
     "secondaryVideo.mute": true,
     "stackOption": {},
     "stackOption.layout": "horizontal"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bookoly/actions/stack-videos/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "video": {},
+      "video.name": "Ava Chen",
+      "video.url": "https://example.com",
+      "video.mute": true,
+      "secondaryVideo": {},
+      "secondaryVideo.url": "https://example.com",
+      "secondaryVideo.mute": true,
+      "stackOption": {},
+      "stackOption.layout": "horizontal"
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,151 +11,156 @@ GetResponse: Manage contacts, campaigns, newsletters, and marketing automation w
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/getResponse/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/getResponse/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves your current GetResponse account details. |
+| [Get Account](actions/get-account.md) | read | Retrieves your current GetResponse account details. |
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Addresses](actions/list-addresses.md) | GET | Retrieves a list of addresses from GetResponse. |
+| [List Addresses](actions/list-addresses.md) | read | Retrieves a list of addresses from GetResponse. |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves a list of campaigns from GetResponse. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves a list of campaigns from GetResponse. |
 
 ### Campaignstatistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Statistics Balance](actions/get-campaign-statistics-balance.md) | GET | Retrieves balance statistics for GetResponse campaigns. |
-| [Get Campaign Statistics List Size](actions/get-campaign-statistics-list-size.md) | GET | Retrieves list size statistics for GetResponse campaigns. |
-| [Get Campaign Statistics Locations](actions/get-campaign-statistics-locations.md) | GET | Retrieves subscriber location statistics for GetResponse campaigns. |
-| [Get Campaign Statistics Origins](actions/get-campaign-statistics-origins.md) | GET | Retrieves subscriber origin statistics for GetResponse campaigns. |
-| [Get Campaign Statistics Removals](actions/get-campaign-statistics-removals.md) | GET | Retrieves removal statistics for GetResponse campaigns. |
-| [Get Campaign Statistics Subscriptions](actions/get-campaign-statistics-subscriptions.md) | GET | Retrieves subscription counts and origins for GetResponse campaigns. |
-| [Get Campaign Statistics Summary](actions/get-campaign-statistics-summary.md) | GET | Retrieves summary statistics for selected GetResponse campaigns. |
+| [Get Campaign Statistics Balance](actions/get-campaign-statistics-balance.md) | read | Retrieves balance statistics for GetResponse campaigns. |
+| [Get Campaign Statistics List Size](actions/get-campaign-statistics-list-size.md) | read | Retrieves list size statistics for GetResponse campaigns. |
+| [Get Campaign Statistics Locations](actions/get-campaign-statistics-locations.md) | read | Retrieves subscriber location statistics for GetResponse campaigns. |
+| [Get Campaign Statistics Origins](actions/get-campaign-statistics-origins.md) | read | Retrieves subscriber origin statistics for GetResponse campaigns. |
+| [Get Campaign Statistics Removals](actions/get-campaign-statistics-removals.md) | read | Retrieves removal statistics for GetResponse campaigns. |
+| [Get Campaign Statistics Subscriptions](actions/get-campaign-statistics-subscriptions.md) | read | Retrieves subscription counts and origins for GetResponse campaigns. |
+| [Get Campaign Statistics Summary](actions/get-campaign-statistics-summary.md) | read | Retrieves summary statistics for selected GetResponse campaigns. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in GetResponse. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes a contact by ID from GetResponse. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves contact details by ID from GetResponse. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves a list of contacts from GetResponse. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in GetResponse. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in GetResponse. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes a contact by ID from GetResponse. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves contact details by ID from GetResponse. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves a list of contacts from GetResponse. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in GetResponse. |
 
 ### Customfield
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves a list of custom fields from GetResponse. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves a list of custom fields from GetResponse. |
 
 ### Facebookpixel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Facebook Pixels](actions/list-facebook-pixels.md) | GET | Retrieves a list of Facebook pixels from GetResponse. |
+| [List Facebook Pixels](actions/list-facebook-pixels.md) | read | Retrieves a list of Facebook pixels from GetResponse. |
 
 ### Fromfield
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List From Fields](actions/list-from-fields.md) | GET | Retrieves From addresses from GetResponse. |
+| [List From Fields](actions/list-from-fields.md) | read | Retrieves From addresses from GetResponse. |
 
 ### Industry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Industries](actions/list-industries.md) | GET | Retrieves available industry tags from GetResponse. |
+| [List Industries](actions/list-industries.md) | read | Retrieves available industry tags from GetResponse. |
 
 ### Loginhistory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Login History](actions/get-account-login-history.md) | GET | Retrieves login history for your GetResponse account. |
+| [Get Account Login History](actions/get-account-login-history.md) | read | Retrieves login history for your GetResponse account. |
 
 ### Newsletter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Newsletters](actions/list-newsletters.md) | GET | Retrieves a list of newsletters from GetResponse. |
+| [List Newsletters](actions/list-newsletters.md) | read | Retrieves a list of newsletters from GetResponse. |
 
 ### Newsletterstatistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Newsletter Statistics](actions/get-newsletter-statistics.md) | GET | Retrieves total newsletter statistics from GetResponse. |
+| [Get Newsletter Statistics](actions/get-newsletter-statistics.md) | read | Retrieves total newsletter statistics from GetResponse. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in a GetResponse shop. |
-| [Create Shop](actions/create-shop.md) | POST | Creates a new shop in GetResponse. |
-| [Delete Product](actions/delete-product.md) | DELETE | Deletes an existing product from a GetResponse shop. |
-| [Delete Shop](actions/delete-shop.md) | DELETE | Deletes an existing shop from GetResponse. |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product by ID from a GetResponse shop. |
-| [Get Shop](actions/get-shop.md) | GET | Retrieves a shop by ID from GetResponse. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from a GetResponse shop. |
-| [List Shops](actions/list-shops.md) | GET | Retrieves a list of shops from GetResponse. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in a GetResponse shop. |
-| [Update Shop](actions/update-shop.md) | PUT | Updates an existing shop in GetResponse. |
-| [Upsert Product Categories](actions/upsert-product-categories.md) | PUT | Creates or updates product categories for a GetResponse shop product. |
-| [Upsert Product Meta Fields](actions/upsert-product-meta-fields.md) | PUT | Creates or updates product meta fields for a GetResponse shop product. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in a GetResponse shop. |
+| [Create Shop](actions/create-shop.md) | create | Creates a new shop in GetResponse. |
+| [Delete Product](actions/delete-product.md) | delete | Deletes an existing product from a GetResponse shop. |
+| [Delete Shop](actions/delete-shop.md) | delete | Deletes an existing shop from GetResponse. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product by ID from a GetResponse shop. |
+| [Get Shop](actions/get-shop.md) | read | Retrieves a shop by ID from GetResponse. |
+| [List Products](actions/list-products.md) | read | Retrieves products from a GetResponse shop. |
+| [List Shops](actions/list-shops.md) | read | Retrieves a list of shops from GetResponse. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in a GetResponse shop. |
+| [Update Shop](actions/update-shop.md) | update | Updates an existing shop in GetResponse. |
+| [Upsert Product Categories](actions/upsert-product-categories.md) | update | Creates or updates product categories for a GetResponse shop product. |
+| [Upsert Product Meta Fields](actions/upsert-product-meta-fields.md) | update | Creates or updates product meta fields for a GetResponse shop product. |
 
 ### Searchcontact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Search Contacts](actions/list-search-contacts.md) | GET | Retrieves saved search contact lists from GetResponse. |
+| [List Search Contacts](actions/list-search-contacts.md) | read | Retrieves saved search contact lists from GetResponse. |
 
 ### Sendinglimit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sending Limits](actions/get-sending-limits.md) | GET | Retrieves current sending limits from GetResponse. |
+| [Get Sending Limits](actions/get-sending-limits.md) | read | Retrieves current sending limits from GetResponse. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET | Retrieves a list of tags from GetResponse. |
+| [List Tags](actions/list-tags.md) | read | Retrieves a list of tags from GetResponse. |
 
 ### Timezone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Timezones](actions/list-timezones.md) | GET | Retrieves the list of available GetResponse timezones. |
+| [List Timezones](actions/list-timezones.md) | read | Retrieves the list of available GetResponse timezones. |
 
 ### Tracking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tracking Snippets](actions/get-tracking-snippets.md) | GET | Retrieves tracking code snippets from GetResponse. |
+| [Get Tracking Snippets](actions/get-tracking-snippets.md) | read | Retrieves tracking code snippets from GetResponse. |
 
 ### Website
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Websites](actions/list-websites.md) | GET | Retrieves a list of websites from GetResponse. |
+| [List Websites](actions/list-websites.md) | read | Retrieves a list of websites from GetResponse. |
 

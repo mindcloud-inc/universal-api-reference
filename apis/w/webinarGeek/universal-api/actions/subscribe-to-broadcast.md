@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/webinarGeek/latest/actions/subscribe-to-broadcast
+POST https://connect.mindcloud.co/v2/universal/apps/webinarGeek/actions/subscribe-to-broadcast/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WebinarGeek `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WebinarGeek `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/webinarGeek/latest/actions/subscribe-to-broadcast" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webinarGeek/actions/subscribe-to-broadcast/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "broadcastId": 1,
-  "firstname": "Ava",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "broadcastId": 1,
+    "firstname": "Ava",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webinarGeek/latest/actions/subscribe-to-broadcast', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webinarGeek/actions/subscribe-to-broadcast/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/webinarG
   },
   body: JSON.stringify({
     connectionId,
-    "broadcastId": 1,
-    "firstname": "Ava",
-    "email": "ava@example.com"
+    arguments: {
+      "broadcastId": 1,
+      "firstname": "Ava",
+      "email": "ava@example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

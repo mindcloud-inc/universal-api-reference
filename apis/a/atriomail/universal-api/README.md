@@ -11,66 +11,71 @@ White-label email hosting and provisioning API for resellers and agencies, inclu
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/atriomail/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atriomail/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Catch-all
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Catch-All](actions/get-catch-all.md) | GET |  |
-| [List Catch-Alls](actions/list-catch-alls.md) | GET |  |
+| [Get Catch-All](actions/get-catch-all.md) | read |  |
+| [List Catch-Alls](actions/list-catch-alls.md) | read |  |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Domain](actions/create-domain.md) | POST |  |
-| [Get Domain](actions/get-domain.md) | GET |  |
-| [List Domains](actions/list-domains.md) | GET |  |
+| [Create Domain](actions/create-domain.md) | create |  |
+| [Get Domain](actions/get-domain.md) | read |  |
+| [List Domains](actions/list-domains.md) | read |  |
 
 ### Forwarder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Forwarder](actions/get-forwarder.md) | GET |  |
-| [List Forwarders](actions/list-forwarders.md) | GET |  |
+| [Get Forwarder](actions/get-forwarder.md) | read |  |
+| [List Forwarders](actions/list-forwarders.md) | read |  |
 
 ### Mailbox
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Mailbox](actions/create-mailbox.md) | POST |  |
-| [Delete Mailbox](actions/delete-mailbox.md) | DELETE |  |
-| [Get Mailbox](actions/get-mailbox.md) | GET |  |
-| [List Domain Mailboxes](actions/list-domain-mailboxes.md) | GET |  |
-| [List Mailboxes](actions/list-mailboxes.md) | GET |  |
-| [Update Mailbox](actions/update-mailbox.md) | PUT |  |
+| [Create Mailbox](actions/create-mailbox.md) | create |  |
+| [Delete Mailbox](actions/delete-mailbox.md) | delete |  |
+| [Get Mailbox](actions/get-mailbox.md) | read |  |
+| [List Domain Mailboxes](actions/list-domain-mailboxes.md) | read |  |
+| [List Mailboxes](actions/list-mailboxes.md) | read |  |
+| [Update Mailbox](actions/update-mailbox.md) | update |  |
 
 ### Migration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Migrations](actions/list-migrations.md) | GET |  |
+| [List Migrations](actions/list-migrations.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST |  |
-| [Delete User](actions/delete-user.md) | DELETE |  |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Delete User](actions/delete-user.md) | delete |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
+| [Update User](actions/update-user.md) | update |  |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Humantic AI connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/humanticAI/latest/actions/fetch-analysis?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/humanticAI/actions/fetch-analysis/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/humanticAI/latest/actions/fetch-analysis?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/humanticAI/actions/fetch-analysis/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -78,18 +88,20 @@ See the full [Fetch Analysis action reference](actions/fetch-analysis.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/humanticAI/latest/actions/create-document-analysis" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/humanticAI/actions/create-document-analysis/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "document": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "document": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/humanticAI/latest/actions/create-document-analysis', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/humanticAI/actions/create-document-analysis/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -97,8 +109,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/humantic
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "document": "string"
+    arguments: {
+      "id": "string",
+      "document": "string"
+    }
   })
 });
 

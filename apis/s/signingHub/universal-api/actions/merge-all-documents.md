@@ -3,25 +3,27 @@
 Merges all documents in a package in SigningHub.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/merge-all-documents
+POST https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/merge-all-documents/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SigningHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SigningHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/merge-all-documents" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/merge-all-documents/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "packageId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "packageId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/merge-all-documents', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/merge-all-documents/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/signingH
   },
   body: JSON.stringify({
     connectionId,
-    "packageId": 1
+    arguments: {
+      "packageId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

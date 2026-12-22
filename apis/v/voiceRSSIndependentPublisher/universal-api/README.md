@@ -11,20 +11,22 @@ Convert text into speech audio with VoiceRSS
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Convert Text to Speech](actions/convert-text-to-speech.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voiceRSSIndependentPublisher/latest/actions/convert-text-to-speech" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voiceRSSIndependentPublisher/actions/convert-text-to-speech/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "language": "en-us",
-  "source_text": "Hello, world!"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "language": "en-us",
+    "source_text": "Hello, world!"
+  }
 }'
 ```
 
@@ -32,7 +34,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/voiceRSSIndependentPubli
 
 ### Speech Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Text to Speech](actions/convert-text-to-speech.md) | POST | Creates speech audio from text in VoiceRSS. |
+| [Convert Text to Speech](actions/convert-text-to-speech.md) | create | Creates speech audio from text in VoiceRSS. |
 

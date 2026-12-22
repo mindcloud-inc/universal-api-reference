@@ -3,55 +3,24 @@
 Creates a web call in Retell AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/retellAI/latest/actions/create-web-call
+POST https://connect.mindcloud.co/v2/universal/apps/retellAI/actions/create-web-call/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Retell AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Retell AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/retellAI/latest/actions/create-web-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retellAI/actions/create-web-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "agentOverride.agent.piiConfig.categories[]": [
-    "string"
-  ],
-  "agentOverride.agent.responseEngine.type": "string",
-  "agentOverride.agent.responseEngine.llmId": "string",
-  "agentOverride.agent.pronunciationDictionary[].word": "string",
-  "agentOverride.agent.pronunciationDictionary[].alphabet": "string",
-  "agentOverride.agent.pronunciationDictionary[].phoneme": "string",
-  "agentOverride.agent.voicemailOption.action": {},
-  "agentOverride.agent.voicemailOption.action.type": "ava@example.com",
-  "agentOverride.agent.voicemailOption.action.text": "ava@example.com",
-  "agentOverride.agent.ivrOption.action": {},
-  "agentOverride.agent.ivrOption.action.type": "string",
-  "agentOverride.agent.postCallAnalysisData[].type": "string",
-  "agentOverride.agent.postCallAnalysisData[].name": "Ava Chen",
-  "agentOverride.agent.postCallAnalysisData[].description": "string",
-  "agentOverride.agent.customSttConfig.provider": "string",
-  "agentOverride.agent.customSttConfig.endpointingMs": 1,
-  "agentOverride.agent.piiConfig.mode": "string",
-  "agentOverride.conversationFlow.modelChoice.type": "string",
-  "agentOverride.conversationFlow.modelChoice.model": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/retellAI/latest/actions/create-web-call', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "agentId": "string",
-    "agentOverride.agent.piiConfig.categories[]": ["string"],
+    "agentOverride.agent.piiConfig.categories[]": [
+      "string"
+    ],
     "agentOverride.agent.responseEngine.type": "string",
     "agentOverride.agent.responseEngine.llmId": "string",
     "agentOverride.agent.pronunciationDictionary[].word": "string",
@@ -68,10 +37,45 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/retellAI
     "agentOverride.agent.customSttConfig.provider": "string",
     "agentOverride.agent.customSttConfig.endpointingMs": 1,
     "agentOverride.agent.piiConfig.mode": "string",
-    "agentOverride.agent.piiConfig.categories[]": ["string"],
-    "agentOverride.agent.piiConfig.categories[]": ["string"],
     "agentOverride.conversationFlow.modelChoice.type": "string",
     "agentOverride.conversationFlow.modelChoice.model": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/retellAI/actions/create-web-call/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "agentId": "string",
+      "agentOverride.agent.piiConfig.categories[]": ["string"],
+      "agentOverride.agent.responseEngine.type": "string",
+      "agentOverride.agent.responseEngine.llmId": "string",
+      "agentOverride.agent.pronunciationDictionary[].word": "string",
+      "agentOverride.agent.pronunciationDictionary[].alphabet": "string",
+      "agentOverride.agent.pronunciationDictionary[].phoneme": "string",
+      "agentOverride.agent.voicemailOption.action": {},
+      "agentOverride.agent.voicemailOption.action.type": "ava@example.com",
+      "agentOverride.agent.voicemailOption.action.text": "ava@example.com",
+      "agentOverride.agent.ivrOption.action": {},
+      "agentOverride.agent.ivrOption.action.type": "string",
+      "agentOverride.agent.postCallAnalysisData[].type": "string",
+      "agentOverride.agent.postCallAnalysisData[].name": "Ava Chen",
+      "agentOverride.agent.postCallAnalysisData[].description": "string",
+      "agentOverride.agent.customSttConfig.provider": "string",
+      "agentOverride.agent.customSttConfig.endpointingMs": 1,
+      "agentOverride.agent.piiConfig.mode": "string",
+      "agentOverride.agent.piiConfig.categories[]": ["string"],
+      "agentOverride.agent.piiConfig.categories[]": ["string"],
+      "agentOverride.conversationFlow.modelChoice.type": "string",
+      "agentOverride.conversationFlow.modelChoice.model": "string"
+    }
   })
 });
 
@@ -80,7 +84,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Adds a new SM Customer Record.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-sm-customer
+POST https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-sm-customer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Viewpoint Vista `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Viewpoint Vista `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-sm-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-sm-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sMCo": 1,
-  "Customer": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sMCo": 1,
+    "Customer": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-sm-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-sm-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpoin
   },
   body: JSON.stringify({
     connectionId,
-    "sMCo": 1,
-    "Customer": 1
+    arguments: {
+      "sMCo": 1,
+      "Customer": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

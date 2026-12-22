@@ -11,34 +11,39 @@ Calendarific provides worldwide holiday and observance data across countries, st
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Countries](actions/list-countries.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/calendarific/latest/actions/list-countries?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendarific/actions/list-countries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves supported countries from Calendarific. |
+| [List Countries](actions/list-countries.md) | read | Retrieves supported countries from Calendarific. |
 
 ### Holiday
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Holidays](actions/list-holidays.md) | GET | Retrieves holidays from Calendarific by country and year. |
+| [List Holidays](actions/list-holidays.md) | read | Retrieves holidays from Calendarific by country and year. |
 
 ### Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Languages](actions/list-languages.md) | GET | Retrieves supported languages from Calendarific. |
+| [List Languages](actions/list-languages.md) | read | Retrieves supported languages from Calendarific. |
 

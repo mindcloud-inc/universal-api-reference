@@ -3,27 +3,29 @@
 Adds a document to a Smartcat project.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/add-project-document
+POST https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/add-project-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smartcat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smartcat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/add-project-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/add-project-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "project-id",
-  "request": "[object Object],[object Object]",
-  "FILE_1": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "project-id",
+    "request": "[object Object],[object Object]",
+    "FILE_1": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/add-project-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/add-project-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartcat
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "project-id",
-    "request": "[object Object],[object Object]",
-    "FILE_1": "string"
+    arguments: {
+      "projectId": "project-id",
+      "request": "[object Object],[object Object]",
+      "FILE_1": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

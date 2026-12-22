@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Storm Glass connection described in
 Retrieves astronomy data from Storm Glass.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stormGlass/latest/actions/get-astronomy?connectionId=$CONNECTION_ID&lat=37.7749&lng=-122.4194" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stormGlass/actions/get-astronomy/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lat": "37.7749",
+    "lng": "-122.4194"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "lat": "37.7749",
-  "lng": "-122.4194"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/stormGlass/latest/actions/get-astronomy?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stormGlass/actions/get-astronomy/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "lat": "37.7749",
+      "lng": "-122.4194"
+    }
+  })
 });
 
 const { success, data } = await response.json();

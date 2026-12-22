@@ -3,28 +3,30 @@
 Triggers a GitHub Actions workflow run.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/github/latest/actions/create-workflow-dispatch-event
+POST https://connect.mindcloud.co/v2/universal/apps/github/actions/create-workflow-dispatch-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GitHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GitHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/github/latest/actions/create-workflow-dispatch-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/github/actions/create-workflow-dispatch-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "owner": "string",
-  "repo": "string",
-  "workflow_id": "string",
-  "ref": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "owner": "string",
+    "repo": "string",
+    "workflow_id": "string",
+    "ref": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/github/latest/actions/create-workflow-dispatch-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/github/actions/create-workflow-dispatch-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/github/l
   },
   body: JSON.stringify({
     connectionId,
-    "owner": "string",
-    "repo": "string",
-    "workflow_id": "string",
-    "ref": "string"
+    arguments: {
+      "owner": "string",
+      "repo": "string",
+      "workflow_id": "string",
+      "ref": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

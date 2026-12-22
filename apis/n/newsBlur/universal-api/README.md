@@ -10,111 +10,118 @@ NewsBlur is a personal news reader for following RSS feeds, reading unread stori
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Autocomplete Feeds](actions/autocomplete-feeds.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/newsBlur/latest/actions/autocomplete-feeds?connectionId=$CONNECTION_ID&term=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/newsBlur/actions/autocomplete-feeds/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "term": "string"
+  }
+}'
 ```
 
 ## Actions (25)
 
 ### Favicon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Favicons](actions/list-favicons.md) | GET | Retrieves feed favicons from NewsBlur. |
+| [List Favicons](actions/list-favicons.md) | read | Retrieves feed favicons from NewsBlur. |
 
 ### Feed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Feed](actions/add-feed.md) | POST | Adds a feed to NewsBlur. |
-| [Autocomplete Feeds](actions/autocomplete-feeds.md) | GET | Finds feeds in NewsBlur by search phrase. |
-| [List Feeds](actions/list-feeds.md) | GET | Retrieves subscribed feeds from NewsBlur. |
-| [Mark Feeds As Read](actions/mark-feeds-as-read.md) | PUT | Marks feeds as read in NewsBlur. |
-| [Search Feed](actions/search-feed.md) | GET | Finds a feed in NewsBlur by website or RSS address. |
+| [Add Feed](actions/add-feed.md) | create | Adds a feed to NewsBlur. |
+| [Autocomplete Feeds](actions/autocomplete-feeds.md) | read | Finds feeds in NewsBlur by search phrase. |
+| [List Feeds](actions/list-feeds.md) | read | Retrieves subscribed feeds from NewsBlur. |
+| [Mark Feeds As Read](actions/mark-feeds-as-read.md) | update | Marks feeds as read in NewsBlur. |
+| [Search Feed](actions/search-feed.md) | read | Finds a feed in NewsBlur by website or RSS address. |
 
 ### Feed Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Refresh Feed Counts](actions/refresh-feed-counts.md) | GET | Retrieves unread feed counts from NewsBlur. |
+| [Refresh Feed Counts](actions/refresh-feed-counts.md) | read | Retrieves unread feed counts from NewsBlur. |
 
 ### Feed Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Feed Page](actions/get-feed-page.md) | GET | Retrieves a feed page from NewsBlur. |
+| [Get Feed Page](actions/get-feed-page.md) | read | Retrieves a feed page from NewsBlur. |
 
 ### Feed Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Feed Statistics](actions/get-feed-statistics.md) | GET | Retrieves feed statistics from NewsBlur. |
+| [Get Feed Statistics](actions/get-feed-statistics.md) | read | Retrieves feed statistics from NewsBlur. |
 
 ### Feed Trainer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Feed Trainers](actions/list-feed-trainers.md) | GET | Retrieves feed classifiers from NewsBlur. |
+| [List Feed Trainers](actions/list-feed-trainers.md) | read | Retrieves feed classifiers from NewsBlur. |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Folder](actions/add-folder.md) | POST | Creates a folder in NewsBlur. |
+| [Add Folder](actions/add-folder.md) | create | Creates a folder in NewsBlur. |
 
 ### Read Story
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Read Stories](actions/list-read-stories.md) | GET | Retrieves read stories from NewsBlur. |
+| [List Read Stories](actions/list-read-stories.md) | read | Retrieves read stories from NewsBlur. |
 
 ### Saved Story
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Starred Stories](actions/list-starred-stories.md) | GET | Retrieves starred stories from NewsBlur. |
-| [Save Story](actions/save-story.md) | PUT | Saves a story in NewsBlur. |
-| [Unsave Story](actions/unsave-story.md) | PUT | Removes a saved story from NewsBlur. |
+| [List Starred Stories](actions/list-starred-stories.md) | read | Retrieves starred stories from NewsBlur. |
+| [Save Story](actions/save-story.md) | update | Saves a story in NewsBlur. |
+| [Unsave Story](actions/unsave-story.md) | update | Removes a saved story from NewsBlur. |
 
 ### Saved Story Hash
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Starred Story Hashes](actions/list-starred-story-hashes.md) | GET | Retrieves starred story hashes from NewsBlur. |
+| [List Starred Story Hashes](actions/list-starred-story-hashes.md) | read | Retrieves starred story hashes from NewsBlur. |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Log In](actions/log-in.md) | POST | Creates a session in NewsBlur. |
+| [Log In](actions/log-in.md) | create | Creates a session in NewsBlur. |
 
 ### Story
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Feed Stories](actions/get-feed-stories.md) | GET | Retrieves stories from a feed in NewsBlur. |
-| [Get Original Story](actions/get-original-story.md) | GET | Retrieves a story's original webpage from NewsBlur. |
-| [Get River Stories](actions/get-river-stories.md) | GET | Retrieves stories from multiple feeds in NewsBlur. |
-| [Get Stories By Hash](actions/get-stories-by-hash.md) | GET | Retrieves stories from NewsBlur by story hash. |
-| [Mark Stories As Read](actions/mark-stories-as-read.md) | PUT | Marks stories as read in NewsBlur. |
-| [Mark Story As Unread](actions/mark-story-as-unread.md) | PUT | Marks stories as unread in NewsBlur. |
+| [Get Feed Stories](actions/get-feed-stories.md) | read | Retrieves stories from a feed in NewsBlur. |
+| [Get Original Story](actions/get-original-story.md) | read | Retrieves a story's original webpage from NewsBlur. |
+| [Get River Stories](actions/get-river-stories.md) | read | Retrieves stories from multiple feeds in NewsBlur. |
+| [Get Stories By Hash](actions/get-stories-by-hash.md) | read | Retrieves stories from NewsBlur by story hash. |
+| [Mark Stories As Read](actions/mark-stories-as-read.md) | update | Marks stories as read in NewsBlur. |
+| [Mark Story As Unread](actions/mark-story-as-unread.md) | update | Marks stories as unread in NewsBlur. |
 
 ### Story Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Original Text](actions/get-original-text.md) | GET | Retrieves a story's original text from NewsBlur. |
+| [Get Original Text](actions/get-original-text.md) | read | Retrieves a story's original text from NewsBlur. |
 
 ### Unread Story Hash
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Unread Story Hashes](actions/list-unread-story-hashes.md) | GET | Retrieves unread story hashes from NewsBlur. |
+| [List Unread Story Hashes](actions/list-unread-story-hashes.md) | read | Retrieves unread story hashes from NewsBlur. |
 

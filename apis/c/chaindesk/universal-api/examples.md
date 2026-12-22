@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Chaindesk connection described in [
 Retrieves conversations from your Chaindesk workspace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chaindesk/latest/actions/list-conversations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chaindesk/actions/list-conversations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chaindesk/latest/actions/list-conversations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chaindesk/actions/list-conversations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -110,19 +117,21 @@ See the full [List Conversations action reference](actions/list-conversations.md
 Sends a follow-up query in a Chaindesk conversation.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chaindesk/latest/actions/continue-agent-conversation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chaindesk/actions/continue-agent-conversation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "conversationId": "string",
-  "query": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "conversationId": "string",
+    "query": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chaindesk/latest/actions/continue-agent-conversation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chaindesk/actions/continue-agent-conversation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -130,9 +139,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chaindes
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "conversationId": "string",
-    "query": "string"
+    arguments: {
+      "agentId": "string",
+      "conversationId": "string",
+      "query": "string"
+    }
   })
 });
 

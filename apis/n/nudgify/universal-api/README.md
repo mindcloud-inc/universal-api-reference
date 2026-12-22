@@ -11,22 +11,24 @@ Send sign-ups and purchases to power social proof nudges
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Create Conversion](actions/create-conversion.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nudgify/latest/actions/create-conversion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nudgify/actions/create-conversion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "conversions[]": [
-    {}
-  ],
-  "conversions[].date": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conversions[]": [
+      {}
+    ],
+    "conversions[].date": "string"
+  }
 }'
 ```
 
@@ -34,13 +36,13 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/nudgify/latest/actions/c
 
 ### Conversion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Conversion](actions/create-conversion.md) | POST | Creates conversion events in Nudgify. |
+| [Create Conversion](actions/create-conversion.md) | create | Creates conversion events in Nudgify. |
 
 ### Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Purchase](actions/create-purchase.md) | POST | Creates purchase events in Nudgify. |
+| [Create Purchase](actions/create-purchase.md) | create | Creates purchase events in Nudgify. |
 

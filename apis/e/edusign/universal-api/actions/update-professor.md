@@ -3,41 +3,45 @@
 Updates an existing professor in Edusign.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/edusign/latest/actions/update-professor
+POST https://connect.mindcloud.co/v2/universal/apps/edusign/actions/update-professor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Edusign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Edusign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/edusign/latest/actions/update-professor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/edusign/actions/update-professor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "professor": {},
-  "professor.id": "string",
-  "professor.firstname": "Ava",
-  "professor.lastname": "Chen",
-  "professor.email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "professor": {},
+    "professor.id": "string",
+    "professor.firstname": "Ava",
+    "professor.lastname": "Chen",
+    "professor.email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/edusign/latest/actions/update-professor', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/edusign/actions/update-professor/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "professor": {},
-    "professor.id": "string",
-    "professor.firstname": "Ava",
-    "professor.lastname": "Chen",
-    "professor.email": "ava@example.com"
+    arguments: {
+      "professor": {},
+      "professor.id": "string",
+      "professor.firstname": "Ava",
+      "professor.lastname": "Chen",
+      "professor.email": "ava@example.com"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

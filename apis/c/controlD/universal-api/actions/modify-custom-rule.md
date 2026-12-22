@@ -3,41 +3,45 @@
 Updates a custom rule in Control D.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/controlD/latest/actions/modify-custom-rule
+POST https://connect.mindcloud.co/v2/universal/apps/controlD/actions/modify-custom-rule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Control D `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Control D `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/controlD/latest/actions/modify-custom-rule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/controlD/actions/modify-custom-rule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "profileId": "string",
-  "do": 1,
-  "status": 1,
-  "hostnames[]": [
-    "Ava Chen"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileId": "string",
+    "do": 1,
+    "status": 1,
+    "hostnames[]": [
+      "Ava Chen"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/controlD/latest/actions/modify-custom-rule', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/controlD/actions/modify-custom-rule/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "profileId": "string",
-    "do": 1,
-    "status": 1,
-    "hostnames[]": ["Ava Chen"]
+    arguments: {
+      "profileId": "string",
+      "do": 1,
+      "status": 1,
+      "hostnames[]": ["Ava Chen"]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,87 +11,94 @@ Quentn integration for contacts, terms, custom fields, email, and campaign trigg
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contact Comments](actions/list-contact-comments.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quentn/latest/actions/list-contact-comments?connectionId=$CONNECTION_ID&contactId=123" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quentn/actions/list-contact-comments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "123"
+  }
+}'
 ```
 
 ## Actions (21)
 
 ### Campaign Trigger
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact to Campaign](actions/add-contact-to-campaign.md) | POST |  |
+| [Add Contact to Campaign](actions/add-contact-to-campaign.md) | create |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Retrieve Contact](actions/retrieve-contact.md) | GET |  |
-| [Retrieve Contacts by Mail](actions/retrieve-contacts-by-mail.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Retrieve Contact](actions/retrieve-contact.md) | read |  |
+| [Retrieve Contacts by Mail](actions/retrieve-contacts-by-mail.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Contact Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact Comment](actions/add-contact-comment.md) | POST |  |
-| [List Contact Comments](actions/list-contact-comments.md) | GET |  |
-| [Update Contact Comment](actions/update-contact-comment.md) | PUT |  |
+| [Add Contact Comment](actions/add-contact-comment.md) | create |  |
+| [List Contact Comments](actions/list-contact-comments.md) | read |  |
+| [Update Contact Comment](actions/update-contact-comment.md) | update |  |
 
 ### Contact Term
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contact Terms](actions/list-contact-terms.md) | GET |  |
+| [List Contact Terms](actions/list-contact-terms.md) | read |  |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Field](actions/create-custom-field.md) | POST |  |
-| [List Custom Fields](actions/list-custom-fields.md) | GET |  |
-| [Retrieve Custom Field by ID](actions/retrieve-custom-field-by-id.md) | GET |  |
+| [Create Custom Field](actions/create-custom-field.md) | create |  |
+| [List Custom Fields](actions/list-custom-fields.md) | read |  |
+| [Retrieve Custom Field by ID](actions/retrieve-custom-field-by-id.md) | read |  |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email](actions/create-email.md) | POST |  |
-| [Retrieve Email](actions/retrieve-email.md) | GET |  |
+| [Create Email](actions/create-email.md) | create |  |
+| [Retrieve Email](actions/retrieve-email.md) | read |  |
 
 ### Email Delivery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Email](actions/send-email.md) | POST |  |
+| [Send Email](actions/send-email.md) | create |  |
 
 ### Mail Sender
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Mail Senders](actions/list-mail-senders.md) | GET |  |
+| [List Mail Senders](actions/list-mail-senders.md) | read |  |
 
 ### Term
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Term](actions/create-term.md) | POST |  |
-| [List Terms](actions/list-terms.md) | GET |  |
-| [Retrieve Term by ID](actions/retrieve-term-by-id.md) | GET |  |
+| [Create Term](actions/create-term.md) | create |  |
+| [List Terms](actions/list-terms.md) | read |  |
+| [Retrieve Term by ID](actions/retrieve-term-by-id.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET |  |
+| [List Users](actions/list-users.md) | read |  |
 

@@ -3,32 +3,46 @@
 Deletes translation units from a Lara Translate memory.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/laraTranslate/latest/actions/delete-translation-unit-from-memory
+POST https://connect.mindcloud.co/v2/universal/apps/laraTranslate/actions/delete-translation-unit-from-memory/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lara Translate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lara Translate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/laraTranslate/latest/actions/delete-translation-unit-from-memory?connectionId=$CONNECTION_ID&id=mem_123&source=en-US&target=it-IT&sentence=string&translation=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/laraTranslate/actions/delete-translation-unit-from-memory/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "mem_123",
+    "source": "en-US",
+    "target": "it-IT",
+    "sentence": "string",
+    "translation": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "mem_123",
-  "source": "en-US",
-  "target": "it-IT",
-  "sentence": "string",
-  "translation": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/laraTranslate/latest/actions/delete-translation-unit-from-memory?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/laraTranslate/actions/delete-translation-unit-from-memory/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "mem_123",
+      "source": "en-US",
+      "target": "it-IT",
+      "sentence": "string",
+      "translation": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

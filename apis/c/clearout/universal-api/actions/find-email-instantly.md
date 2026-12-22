@@ -3,29 +3,40 @@
 Finds contact email addresses in Clearout instantly.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/clearout/latest/actions/find-email-instantly
+POST https://connect.mindcloud.co/v2/universal/apps/clearout/actions/find-email-instantly/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clearout `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clearout `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clearout/latest/actions/find-email-instantly?connectionId=$CONNECTION_ID&name=Ava%20Chen&domain=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clearout/actions/find-email-instantly/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "domain": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "name": "Ava Chen",
-  "domain": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clearout/latest/actions/find-email-instantly?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clearout/actions/find-email-instantly/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "Ava Chen",
+      "domain": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

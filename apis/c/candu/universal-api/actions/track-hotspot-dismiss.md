@@ -3,26 +3,28 @@
 Tracks a hotspot dismiss event in Candu.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/candu/latest/actions/track-hotspot-dismiss
+POST https://connect.mindcloud.co/v2/universal/apps/candu/actions/track-hotspot-dismiss/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Candu `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Candu `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/candu/latest/actions/track-hotspot-dismiss" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/candu/actions/track-hotspot-dismiss/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": "string",
-  "properties": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "string",
+    "properties": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/candu/latest/actions/track-hotspot-dismiss', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/candu/actions/track-hotspot-dismiss/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/candu/la
   },
   body: JSON.stringify({
     connectionId,
-    "userId": "string",
-    "properties": {}
+    arguments: {
+      "userId": "string",
+      "properties": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SMSEdge connection described in [au
 Retrieves API user details from SMSEdge.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSEdge/latest/actions/get-user-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSEdge/actions/get-user-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sMSEdge/latest/actions/get-user-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSEdge/actions/get-user-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [Get User Details action reference](actions/get-user-details.md), o
 Creates a new contact in a SMSEdge list.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sMSEdge/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSEdge/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "list_id": 1,
-  "number": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "list_id": 1,
+    "number": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sMSEdge/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSEdge/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sMSEdge/
   },
   body: JSON.stringify({
     connectionId,
-    "list_id": 1,
-    "number": "string"
+    arguments: {
+      "list_id": 1,
+      "number": "string"
+    }
   })
 });
 

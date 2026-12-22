@@ -3,29 +3,40 @@
 Retrieves a month's first and last working days.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/calculateWorkingDay/latest/actions/first-and-last-working-day-of-month
+POST https://connect.mindcloud.co/v2/universal/apps/calculateWorkingDay/actions/first-and-last-working-day-of-month/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calculate Working Day `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calculate Working Day `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/calculateWorkingDay/latest/actions/first-and-last-working-day-of-month?connectionId=$CONNECTION_ID&date=2026-04-29&working_days=1%2C2%2C3%2C4%2C5" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calculateWorkingDay/actions/first-and-last-working-day-of-month/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "date": "2026-04-29",
+    "working_days": "1,2,3,4,5"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "date": "2026-04-29",
-  "working_days": "1,2,3,4,5"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/calculateWorkingDay/latest/actions/first-and-last-working-day-of-month?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calculateWorkingDay/actions/first-and-last-working-day-of-month/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "date": "2026-04-29",
+      "working_days": "1,2,3,4,5"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

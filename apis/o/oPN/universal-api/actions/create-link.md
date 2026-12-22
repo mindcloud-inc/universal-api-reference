@@ -3,28 +3,30 @@
 Creates a new link in OPN.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/oPN/latest/actions/create-link
+POST https://connect.mindcloud.co/v2/universal/apps/oPN/actions/create-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OPN `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OPN `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oPN/latest/actions/create-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oPN/actions/create-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "amount": 1,
-  "currency": "string",
-  "description": "string",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "amount": 1,
+    "currency": "string",
+    "description": "string",
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oPN/latest/actions/create-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oPN/actions/create-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oPN/late
   },
   body: JSON.stringify({
     connectionId,
-    "amount": 1,
-    "currency": "string",
-    "description": "string",
-    "title": "string"
+    arguments: {
+      "amount": 1,
+      "currency": "string",
+      "description": "string",
+      "title": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

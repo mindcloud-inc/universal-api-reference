@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Middesk connection described in [au
 Retrieves TIN match availability from Middesk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/middesk/latest/actions/get-tin-match-availability?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/middesk/actions/get-tin-match-availability/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/middesk/latest/actions/get-tin-match-availability?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/middesk/actions/get-tin-match-availability/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,17 +53,19 @@ See the full [Get TIN Match Availability action reference](actions/get-tin-match
 Autocompletes business identities in your Middesk account.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/middesk/latest/actions/autocomplete-business-identities" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/middesk/actions/autocomplete-business-identities/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/middesk/latest/actions/autocomplete-business-identities', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/middesk/actions/autocomplete-business-identities/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -64,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/middesk/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

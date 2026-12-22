@@ -3,27 +3,29 @@
 Creates a new product in the Bookingmood API.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bookingmood/latest/actions/create-product
+POST https://connect.mindcloud.co/v2/universal/apps/bookingmood/actions/create-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bookingmood `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bookingmood `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bookingmood/latest/actions/create-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bookingmood/actions/create-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name.default": "Ava Chen",
-  "rentPeriod": "string",
-  "timezone": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name.default": "Ava Chen",
+    "rentPeriod": "string",
+    "timezone": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bookingmood/latest/actions/create-product', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bookingmood/actions/create-product/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bookingm
   },
   body: JSON.stringify({
     connectionId,
-    "name.default": "Ava Chen",
-    "rentPeriod": "string",
-    "timezone": "string"
+    arguments: {
+      "name.default": "Ava Chen",
+      "rentPeriod": "string",
+      "timezone": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

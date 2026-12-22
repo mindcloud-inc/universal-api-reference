@@ -7,19 +7,26 @@ These examples use the MindCloud API key and CustomJS connection described in [a
 Retrieves hosted HTML pages from CustomJS.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/customJS/latest/actions/list-html-pages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customJS/actions/list-html-pages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/customJS/latest/actions/list-html-pages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customJS/actions/list-html-pages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -67,17 +74,19 @@ See the full [List HTML Pages action reference](actions/list-html-pages.md), or 
 Captures a website screenshot in CustomJS.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/customJS/latest/actions/capture-screenshot" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customJS/actions/capture-screenshot/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/customJS/latest/actions/capture-screenshot', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customJS/actions/capture-screenshot/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -85,7 +94,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/customJS
   },
   body: JSON.stringify({
     connectionId,
-    "input.url": "https://example.com"
+    arguments: {
+      "input.url": "https://example.com"
+    }
   })
 });
 

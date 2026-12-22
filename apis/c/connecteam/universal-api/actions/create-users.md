@@ -3,28 +3,30 @@
 Create individual or multiple users associated with the account using the provided details.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/connecteam/latest/actions/create-users
+POST https://connect.mindcloud.co/v2/universal/apps/connecteam/actions/create-users/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Connecteam `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Connecteam `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/connecteam/latest/actions/create-users" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/connecteam/actions/create-users/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "users[].firstName": "Ava",
-  "users[].lastName": "Chen",
-  "users[].phoneNumber": "string",
-  "users[].userType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "users[].firstName": "Ava",
+    "users[].lastName": "Chen",
+    "users[].phoneNumber": "string",
+    "users[].userType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/connecteam/latest/actions/create-users', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/connecteam/actions/create-users/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/connecte
   },
   body: JSON.stringify({
     connectionId,
-    "users[].firstName": "Ava",
-    "users[].lastName": "Chen",
-    "users[].phoneNumber": "string",
-    "users[].userType": "string"
+    arguments: {
+      "users[].firstName": "Ava",
+      "users[].lastName": "Chen",
+      "users[].phoneNumber": "string",
+      "users[].userType": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

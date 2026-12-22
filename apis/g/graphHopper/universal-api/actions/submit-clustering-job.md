@@ -3,25 +3,27 @@
 Submits a clustering job in GraphHopper.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/graphHopper/latest/actions/submit-clustering-job
+POST https://connect.mindcloud.co/v2/universal/apps/graphHopper/actions/submit-clustering-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GraphHopper `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GraphHopper `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/graphHopper/latest/actions/submit-clustering-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/graphHopper/actions/submit-clustering-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "requestBody": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestBody": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/graphHopper/latest/actions/submit-clustering-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/graphHopper/actions/submit-clustering-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/graphHop
   },
   body: JSON.stringify({
     connectionId,
-    "requestBody": {}
+    arguments: {
+      "requestBody": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

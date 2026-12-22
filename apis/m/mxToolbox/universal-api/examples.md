@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Mx Toolbox connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mxToolbox/latest/actions/check-blocklist?connectionId=$CONNECTION_ID&target=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mxToolbox/actions/check-blocklist/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "target": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "target": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mxToolbox/latest/actions/check-blocklist?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mxToolbox/actions/check-blocklist/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "target": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

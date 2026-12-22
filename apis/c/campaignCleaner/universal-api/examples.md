@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Campaign Cleaner connection describ
 Retrieves remaining credits from Campaign Cleaner.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/campaignCleaner/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/campaignCleaner/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/campaignCleaner/latest/actions/get-credits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/campaignCleaner/actions/get-credits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,18 +53,20 @@ See the full [Get Credits action reference](actions/get-credits.md), or [try it 
 Submits a campaign for processing in Campaign Cleaner.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/campaignCleaner/latest/actions/send-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/campaignCleaner/actions/send-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "send_campaign.campaign_html": "string",
-  "send_campaign.campaign_name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "send_campaign.campaign_html": "string",
+    "send_campaign.campaign_name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/campaignCleaner/latest/actions/send-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/campaignCleaner/actions/send-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/campaign
   },
   body: JSON.stringify({
     connectionId,
-    "send_campaign.campaign_html": "string",
-    "send_campaign.campaign_name": "Ava Chen"
+    arguments: {
+      "send_campaign.campaign_html": "string",
+      "send_campaign.campaign_name": "Ava Chen"
+    }
   })
 });
 

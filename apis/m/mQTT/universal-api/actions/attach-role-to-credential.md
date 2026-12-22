@@ -3,35 +3,39 @@
 Updates an MQTT credential in HiveMQ Cloud by attaching a role.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mQTT/latest/actions/attach-role-to-credential
+POST https://connect.mindcloud.co/v2/universal/apps/mQTT/actions/attach-role-to-credential/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MQTT `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MQTT `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mQTT/latest/actions/attach-role-to-credential" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mQTT/actions/attach-role-to-credential/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "roleId": 1,
-  "username": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "roleId": 1,
+    "username": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mQTT/latest/actions/attach-role-to-credential', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mQTT/actions/attach-role-to-credential/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "roleId": 1,
-    "username": "Ava Chen"
+    arguments: {
+      "roleId": 1,
+      "username": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

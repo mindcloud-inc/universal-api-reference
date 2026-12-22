@@ -3,28 +3,38 @@
 
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/matomo/latest/actions/dashboard-remove-dashboard
+POST https://connect.mindcloud.co/v2/universal/apps/matomo/actions/dashboard-remove-dashboard/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Matomo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Matomo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/matomo/latest/actions/dashboard-remove-dashboard?connectionId=$CONNECTION_ID&idDashboard=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/matomo/actions/dashboard-remove-dashboard/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idDashboard": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "idDashboard": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/matomo/latest/actions/dashboard-remove-dashboard?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/matomo/actions/dashboard-remove-dashboard/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "idDashboard": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

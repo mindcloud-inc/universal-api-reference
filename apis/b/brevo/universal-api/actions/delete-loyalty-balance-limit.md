@@ -3,30 +3,42 @@
 
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/brevo/latest/actions/delete-loyalty-balance-limit
+POST https://connect.mindcloud.co/v2/universal/apps/brevo/actions/delete-loyalty-balance-limit/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Brevo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Brevo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/brevo/latest/actions/delete-loyalty-balance-limit?connectionId=$CONNECTION_ID&bdid=string&blid=string&pid=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brevo/actions/delete-loyalty-balance-limit/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bdid": "string",
+    "blid": "string",
+    "pid": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "bdid": "string",
-  "blid": "string",
-  "pid": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/brevo/latest/actions/delete-loyalty-balance-limit?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/brevo/actions/delete-loyalty-balance-limit/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "bdid": "string",
+      "blid": "string",
+      "pid": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

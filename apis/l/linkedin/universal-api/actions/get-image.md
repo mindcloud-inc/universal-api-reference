@@ -3,28 +3,38 @@
 Retrieves an image from LinkedIn.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/linkedin/latest/actions/get-image
+POST https://connect.mindcloud.co/v2/universal/apps/linkedin/actions/get-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LinkedIn `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LinkedIn `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkedin/latest/actions/get-image?connectionId=$CONNECTION_ID&imageUrn=urn%253Ali%253Aimage%253AD4D10AQFS1_ExBi4C-w" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkedin/actions/get-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageUrn": "urn%3Ali%3Aimage%3AD4D10AQFS1_ExBi4C-w"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "imageUrn": "urn%3Ali%3Aimage%3AD4D10AQFS1_ExBi4C-w"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/linkedin/latest/actions/get-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkedin/actions/get-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "imageUrn": "urn%3Ali%3Aimage%3AD4D10AQFS1_ExBi4C-w"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

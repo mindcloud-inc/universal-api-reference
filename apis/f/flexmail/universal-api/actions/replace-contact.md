@@ -3,41 +3,45 @@
 Replaces an existing contact in Flexmail.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/flexmail/latest/actions/replace-contact
+POST https://connect.mindcloud.co/v2/universal/apps/flexmail/actions/replace-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Flexmail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Flexmail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/flexmail/latest/actions/replace-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flexmail/actions/replace-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1,
-  "email": "ava@example.com",
-  "firstName": "Ava",
-  "name": "Ava Chen",
-  "language": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1,
+    "email": "ava@example.com",
+    "firstName": "Ava",
+    "name": "Ava Chen",
+    "language": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flexmail/latest/actions/replace-contact', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flexmail/actions/replace-contact/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": 1,
-    "email": "ava@example.com",
-    "firstName": "Ava",
-    "name": "Ava Chen",
-    "language": "string"
+    arguments: {
+      "id": 1,
+      "email": "ava@example.com",
+      "firstName": "Ava",
+      "name": "Ava Chen",
+      "language": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

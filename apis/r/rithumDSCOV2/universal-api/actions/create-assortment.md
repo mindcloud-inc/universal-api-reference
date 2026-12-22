@@ -3,31 +3,33 @@
 Creates an assortment in Rithum DSCO.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rithumDSCOV2/latest/actions/create-assortment
+POST https://connect.mindcloud.co/v2/universal/apps/rithumDSCOV2/actions/create-assortment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rithum DSCO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rithum DSCO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rithumDSCOV2/latest/actions/create-assortment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rithumDSCOV2/actions/create-assortment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rithumDSCOV2/latest/actions/create-assortment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rithumDSCOV2/actions/create-assortment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

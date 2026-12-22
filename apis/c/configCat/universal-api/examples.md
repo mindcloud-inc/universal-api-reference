@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ConfigCat connection described in [
 Retrieves authenticated user details from ConfigCat.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/configCat/latest/actions/get-authenticated-user-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/configCat/actions/get-authenticated-user-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/configCat/latest/actions/get-authenticated-user-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/configCat/actions/get-authenticated-user-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [Get Authenticated User Details action reference](actions/get-authe
 Creates a new config in ConfigCat.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/configCat/latest/actions/create-config" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/configCat/actions/create-config/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "productId": "string",
-  "config": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "productId": "string",
+    "config": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/configCat/latest/actions/create-config', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/configCat/actions/create-config/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/configCa
   },
   body: JSON.stringify({
     connectionId,
-    "productId": "string",
-    "config": {}
+    arguments: {
+      "productId": "string",
+      "config": {}
+    }
   })
 });
 

@@ -3,29 +3,31 @@
 Creates and sends a document from a RightSignature reusable template.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rightSignature/latest/actions/merge-and-send-document
+POST https://connect.mindcloud.co/v2/universal/apps/rightSignature/actions/merge-and-send-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RightSignature `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RightSignature `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rightSignature/latest/actions/merge-and-send-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rightSignature/actions/merge-and-send-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "roles": {},
-  "roles.name": "Ava Chen",
-  "mergeFieldData": {},
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "roles": {},
+    "roles.name": "Ava Chen",
+    "mergeFieldData": {},
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rightSignature/latest/actions/merge-and-send-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rightSignature/actions/merge-and-send-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rightSig
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "roles": {},
-    "roles.name": "Ava Chen",
-    "mergeFieldData": {},
-    "id": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "roles": {},
+      "roles.name": "Ava Chen",
+      "mergeFieldData": {},
+      "id": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Bookingmood connection described in
 Retrieves product records from the Bookingmood API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bookingmood/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bookingmood/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bookingmood/latest/actions/list-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bookingmood/actions/list-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -69,20 +78,22 @@ See the full [List Products action reference](actions/list-products.md), or [try
 Creates a booking in Bookingmood from product, interval, occupancy, and form values.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bookingmood/latest/actions/book" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bookingmood/actions/book/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "interval.end": "string",
-  "interval.start": "string",
-  "occupancy": "string",
-  "productId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "interval.end": "string",
+    "interval.start": "string",
+    "occupancy": "string",
+    "productId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bookingmood/latest/actions/book', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bookingmood/actions/book/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -90,10 +101,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bookingm
   },
   body: JSON.stringify({
     connectionId,
-    "interval.end": "string",
-    "interval.start": "string",
-    "occupancy": "string",
-    "productId": "string"
+    arguments: {
+      "interval.end": "string",
+      "interval.start": "string",
+      "occupancy": "string",
+      "productId": "string"
+    }
   })
 });
 

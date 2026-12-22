@@ -3,33 +3,37 @@
 Updates an existing newsletter in Ghost.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/ghost/latest/actions/update-newsletter
+POST https://connect.mindcloud.co/v2/universal/apps/ghost/actions/update-newsletter/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ghost `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ghost `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ghost/latest/actions/update-newsletter" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ghost/actions/update-newsletter/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "69b0579966c805000821a77d"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "69b0579966c805000821a77d"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ghost/latest/actions/update-newsletter', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ghost/actions/update-newsletter/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "69b0579966c805000821a77d"
+    arguments: {
+      "id": "69b0579966c805000821a77d"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

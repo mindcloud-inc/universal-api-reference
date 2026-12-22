@@ -11,30 +11,35 @@ Generate PDF documents and manage templates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Templates](actions/list-templates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFAPIio/latest/actions/list-templates?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFAPIio/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Pdf Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Merge Templates](actions/merge-templates.md) | POST | Creates one PDF document from multiple templates in PDF-API.io. |
-| [Render PDF from Template](actions/render-pdf-from-template.md) | POST | Creates a PDF document from a template in PDF-API.io. |
+| [Merge Templates](actions/merge-templates.md) | create | Creates one PDF document from multiple templates in PDF-API.io. |
+| [Render PDF from Template](actions/render-pdf-from-template.md) | create | Creates a PDF document from a template in PDF-API.io. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET | Retrieves a specific template from PDF-API.io. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves a list of templates from PDF-API.io. |
+| [Get Template](actions/get-template.md) | read | Retrieves a specific template from PDF-API.io. |
+| [List Templates](actions/list-templates.md) | read | Retrieves a list of templates from PDF-API.io. |
 

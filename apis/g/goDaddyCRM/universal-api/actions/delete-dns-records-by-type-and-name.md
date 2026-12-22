@@ -3,30 +3,42 @@
 Deletes DNS records from a GoDaddy domain.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/delete-dns-records-by-type-and-name
+POST https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/delete-dns-records-by-type-and-name/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GoDaddy CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GoDaddy CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/delete-dns-records-by-type-and-name?connectionId=$CONNECTION_ID&domain=example.com&type=A&name=%40" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/delete-dns-records-by-type-and-name/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "example.com",
+    "type": "A",
+    "name": "@"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "domain": "example.com",
-  "type": "A",
-  "name": "@"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/delete-dns-records-by-type-and-name?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/delete-dns-records-by-type-and-name/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "domain": "example.com",
+      "type": "A",
+      "name": "@"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates a ZIP archive from files in Encodian.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/archive-create-zip
+POST https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/archive-create-zip/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian - General `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian - General `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/archive-create-zip" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/archive-create-zip/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "outputFilename": "Ava Chen",
-  "Documents": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "outputFilename": "Ava Chen",
+    "Documents": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/archive-create-zip', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/archive-create-zip/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "outputFilename": "Ava Chen",
-    "Documents": {}
+    arguments: {
+      "outputFilename": "Ava Chen",
+      "Documents": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

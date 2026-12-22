@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Fiddle connection described in [aut
 Retrieves inventory type records from Fiddle.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fiddle/latest/actions/list-inventory-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fiddle/actions/list-inventory-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fiddle/latest/actions/list-inventory-types?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fiddle/actions/list-inventory-types/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -70,17 +77,19 @@ See the full [List Inventory Types action reference](actions/list-inventory-type
 Creates a new customer in Fiddle.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fiddle/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fiddle/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fiddle/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fiddle/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -88,7 +97,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fiddle/l
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and MOBIDI connection described in [aut
 Retrieves record counts for a MOBIDI query.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mOBIDI/latest/actions/query-record-counts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mOBIDI/actions/query-record-counts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mOBIDI/latest/actions/query-record-counts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mOBIDI/actions/query-record-counts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,17 +49,19 @@ See the full [Query Record Counts action reference](actions/query-record-counts.
 Creates or updates a record in MOBIDI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mOBIDI/latest/actions/create-or-update-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mOBIDI/actions/create-or-update-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entry": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entry": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mOBIDI/latest/actions/create-or-update-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mOBIDI/actions/create-or-update-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -60,7 +69,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mOBIDI/l
   },
   body: JSON.stringify({
     connectionId,
-    "entry": "string"
+    arguments: {
+      "entry": "string"
+    }
   })
 });
 

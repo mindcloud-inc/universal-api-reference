@@ -3,25 +3,27 @@
 Starts a catalog PDF rebuild job in Catalog Machine.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/catalogMachine/latest/actions/rebuild-catalog-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/catalogMachine/actions/rebuild-catalog-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Catalog Machine `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Catalog Machine `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/catalogMachine/latest/actions/rebuild-catalog-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/catalogMachine/actions/rebuild-catalog-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "permalink": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "permalink": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/catalogMachine/latest/actions/rebuild-catalog-pdf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/catalogMachine/actions/rebuild-catalog-pdf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/catalogM
   },
   body: JSON.stringify({
     connectionId,
-    "permalink": "https://example.com"
+    arguments: {
+      "permalink": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

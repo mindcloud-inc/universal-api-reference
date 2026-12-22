@@ -11,28 +11,33 @@ Generate speech and list AI voices
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Voices](actions/list-voices.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aiVOOV/latest/actions/list-voices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aiVOOV/actions/list-voices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Audio](actions/create-audio.md) | POST | Creates audio from multiple voice and text inputs in AiVOOV. |
+| [Create Audio](actions/create-audio.md) | create | Creates audio from multiple voice and text inputs in AiVOOV. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Voices](actions/list-voices.md) | GET | Retrieves available voice IDs from AiVOOV. |
+| [List Voices](actions/list-voices.md) | read | Retrieves available voice IDs from AiVOOV. |
 

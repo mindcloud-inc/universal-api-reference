@@ -7,19 +7,26 @@ These examples use the MindCloud API key and GAN.AI connection described in [aut
 Retrieves available voice profiles from GAN.AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/list-voices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/list-voices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/list-voices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/list-voices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [List Voices action reference](actions/list-voices.md), or [try it 
 Creates a custom voice in GAN.AI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/add-voice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/add-voice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/add-voice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/add-voice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gANAI/la
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string"
+    arguments: {
+      "file": "string"
+    }
   })
 });
 

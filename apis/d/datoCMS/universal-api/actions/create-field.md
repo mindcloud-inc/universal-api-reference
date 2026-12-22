@@ -3,28 +3,30 @@
 Creates a new field in DatoCMS.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-field
+POST https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DatoCMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DatoCMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "itemTypeId": "drhAV2GeQC6f8ScV_Tq5Pw",
-  "fieldLabel": "Title",
-  "fieldApiKey": "title",
-  "fieldType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "itemTypeId": "drhAV2GeQC6f8ScV_Tq5Pw",
+    "fieldLabel": "Title",
+    "fieldApiKey": "title",
+    "fieldType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-field', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-field/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/datoCMS/
   },
   body: JSON.stringify({
     connectionId,
-    "itemTypeId": "drhAV2GeQC6f8ScV_Tq5Pw",
-    "fieldLabel": "Title",
-    "fieldApiKey": "title",
-    "fieldType": "string"
+    arguments: {
+      "itemTypeId": "drhAV2GeQC6f8ScV_Tq5Pw",
+      "fieldLabel": "Title",
+      "fieldApiKey": "title",
+      "fieldType": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

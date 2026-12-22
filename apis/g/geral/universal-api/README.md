@@ -11,95 +11,100 @@ Manage links, QR codes, analytics, and custom domains
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User](actions/get-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/geral/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geral/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Account Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Logs](actions/list-account-logs.md) | GET | Retrieves account logs from Geral. |
+| [List Account Logs](actions/list-account-logs.md) | read | Retrieves account logs from Geral. |
 
 ### Collected Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collected Data](actions/get-collected-data.md) | GET | Retrieves collected data from Geral by ID. |
-| [List Collected Data](actions/list-collected-data.md) | GET | Retrieves collected data from Geral. |
+| [Get Collected Data](actions/get-collected-data.md) | read | Retrieves collected data from Geral by ID. |
+| [List Collected Data](actions/list-collected-data.md) | read | Retrieves collected data from Geral. |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Domain](actions/delete-domain.md) | DELETE | Deletes a custom domain from Geral. |
-| [Get Domain](actions/get-domain.md) | GET | Retrieves a custom domain from Geral by ID. |
-| [List Domains](actions/list-domains.md) | GET | Retrieves custom domains from Geral. |
+| [Delete Domain](actions/delete-domain.md) | delete | Deletes a custom domain from Geral. |
+| [Get Domain](actions/get-domain.md) | read | Retrieves a custom domain from Geral by ID. |
+| [List Domains](actions/list-domains.md) | read | Retrieves custom domains from Geral. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Link](actions/delete-link.md) | DELETE | Deletes a link from Geral. |
-| [Get Link](actions/get-link.md) | GET | Retrieves a link from Geral by ID. |
-| [List Links](actions/list-links.md) | GET | Retrieves links from Geral. |
+| [Delete Link](actions/delete-link.md) | delete | Deletes a link from Geral. |
+| [Get Link](actions/get-link.md) | read | Retrieves a link from Geral by ID. |
+| [List Links](actions/list-links.md) | read | Retrieves links from Geral. |
 
 ### Notification Handler
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Notification Handler](actions/get-notification-handler.md) | GET | Retrieves a notification handler from Geral by ID. |
-| [List Notification Handlers](actions/list-notification-handlers.md) | GET | Retrieves notification handlers from Geral. |
+| [Get Notification Handler](actions/get-notification-handler.md) | read | Retrieves a notification handler from Geral by ID. |
+| [List Notification Handlers](actions/list-notification-handlers.md) | read | Retrieves notification handlers from Geral. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payment](actions/get-payment.md) | GET | Retrieves an account payment from Geral by ID. |
-| [List Payments](actions/list-payments.md) | GET | Retrieves account payments from Geral. |
+| [Get Payment](actions/get-payment.md) | read | Retrieves an account payment from Geral by ID. |
+| [List Payments](actions/list-payments.md) | read | Retrieves account payments from Geral. |
 
 ### Pixel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Pixel](actions/delete-pixel.md) | DELETE | Deletes a pixel from Geral. |
-| [Get Pixel](actions/get-pixel.md) | GET | Retrieves a pixel from Geral by ID. |
-| [List Pixels](actions/list-pixels.md) | GET | Retrieves pixels from Geral. |
+| [Delete Pixel](actions/delete-pixel.md) | delete | Deletes a pixel from Geral. |
+| [Get Pixel](actions/get-pixel.md) | read | Retrieves a pixel from Geral by ID. |
+| [List Pixels](actions/list-pixels.md) | read | Retrieves pixels from Geral. |
 
 ### Qr Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete QR Code](actions/delete-qr-code.md) | DELETE | Deletes a QR code from Geral. |
-| [Get QR Code](actions/get-qr-code.md) | GET | Retrieves a QR code from Geral by ID. |
-| [List QR Codes](actions/list-qr-codes.md) | GET | Retrieves QR codes from Geral. |
+| [Delete QR Code](actions/delete-qr-code.md) | delete | Deletes a QR code from Geral. |
+| [Get QR Code](actions/get-qr-code.md) | read | Retrieves a QR code from Geral by ID. |
+| [List QR Codes](actions/list-qr-codes.md) | read | Retrieves QR codes from Geral. |
 
 ### Splash Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Splash Page](actions/get-splash-page.md) | GET | Retrieves a splash page from Geral by ID. |
-| [List Splash Pages](actions/list-splash-pages.md) | GET | Retrieves splash pages from Geral. |
+| [Get Splash Page](actions/get-splash-page.md) | read | Retrieves a splash page from Geral by ID. |
+| [List Splash Pages](actions/list-splash-pages.md) | read | Retrieves splash pages from Geral. |
 
 ### Statistic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Link Statistics](actions/get-link-statistics.md) | GET | Retrieves statistics for a link in Geral. |
-| [List Statistics](actions/list-statistics.md) | GET | Retrieves account statistics from Geral. |
+| [Get Link Statistics](actions/get-link-statistics.md) | read | Retrieves statistics for a link in Geral. |
+| [List Statistics](actions/list-statistics.md) | read | Retrieves account statistics from Geral. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves the current user from Geral. |
+| [Get User](actions/get-user.md) | read | Retrieves the current user from Geral. |
 

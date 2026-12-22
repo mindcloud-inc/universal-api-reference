@@ -3,31 +3,44 @@
 Retrieves OCR text from an image in Picnie.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/picnie/latest/actions/transcribe-image
+POST https://connect.mindcloud.co/v2/universal/apps/picnie/actions/transcribe-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Picnie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Picnie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/picnie/latest/actions/transcribe-image?connectionId=$CONNECTION_ID&projectId=1&imageUrl=https%3A%2F%2Fexample.com&method=Original&language=Original" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/picnie/actions/transcribe-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "imageUrl": "https://example.com",
+    "method": "Original",
+    "language": "Original"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "1",
-  "imageUrl": "https://example.com",
-  "method": "Original",
-  "language": "Original"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/picnie/latest/actions/transcribe-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/picnie/actions/transcribe-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": 1,
+      "imageUrl": "https://example.com",
+      "method": "Original",
+      "language": "Original"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

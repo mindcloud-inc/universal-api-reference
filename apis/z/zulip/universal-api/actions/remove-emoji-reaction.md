@@ -3,29 +3,40 @@
 Removes an emoji reaction from a Zulip message.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/zulip/latest/actions/remove-emoji-reaction
+POST https://connect.mindcloud.co/v2/universal/apps/zulip/actions/remove-emoji-reaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zulip `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zulip `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/zulip/latest/actions/remove-emoji-reaction?connectionId=$CONNECTION_ID&emojiName=Ava%20Chen&messageId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zulip/actions/remove-emoji-reaction/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emojiName": "Ava Chen",
+    "messageId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "emojiName": "Ava Chen",
-  "messageId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zulip/latest/actions/remove-emoji-reaction?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zulip/actions/remove-emoji-reaction/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "emojiName": "Ava Chen",
+      "messageId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

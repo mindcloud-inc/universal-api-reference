@@ -7,19 +7,26 @@ These examples use the MindCloud API key and gyfti connection described in [auth
 Verifies gyfti API credentials with an access token.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gyfti/latest/actions/verify-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gyfti/actions/verify-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gyfti/latest/actions/verify-credentials?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gyfti/actions/verify-credentials/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,20 +59,22 @@ See the full [Verify Credentials action reference](actions/verify-credentials.md
 Adds a contact to an email campaign in gyfti.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gyfti/latest/actions/add-contact-to-email-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gyfti/actions/add-contact-to-email-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaign": "string",
-  "contactEmail": "ava@example.com",
-  "contactFirstname": "Ava",
-  "contactLastname": "Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaign": "string",
+    "contactEmail": "ava@example.com",
+    "contactFirstname": "Ava",
+    "contactLastname": "Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gyfti/latest/actions/add-contact-to-email-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gyfti/actions/add-contact-to-email-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,10 +82,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gyfti/la
   },
   body: JSON.stringify({
     connectionId,
-    "campaign": "string",
-    "contactEmail": "ava@example.com",
-    "contactFirstname": "Ava",
-    "contactLastname": "Chen"
+    arguments: {
+      "campaign": "string",
+      "contactEmail": "ava@example.com",
+      "contactFirstname": "Ava",
+      "contactLastname": "Chen"
+    }
   })
 });
 

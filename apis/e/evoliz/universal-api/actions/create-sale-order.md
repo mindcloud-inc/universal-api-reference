@@ -3,31 +3,33 @@
 Creates a new sale order in Evoliz.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/evoliz/latest/actions/create-sale-order
+POST https://connect.mindcloud.co/v2/universal/apps/evoliz/actions/create-sale-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Evoliz `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Evoliz `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/evoliz/latest/actions/create-sale-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/evoliz/actions/create-sale-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/evoliz/latest/actions/create-sale-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/evoliz/actions/create-sale-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,29 +3,40 @@
 Revokes a organization API key from Neon.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/neon/latest/actions/revoke-org-api-key
+POST https://connect.mindcloud.co/v2/universal/apps/neon/actions/revoke-org-api-key/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Neon `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Neon `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/neon/latest/actions/revoke-org-api-key?connectionId=$CONNECTION_ID&org_id=string&key_id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neon/actions/revoke-org-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "org_id": "string",
+    "key_id": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "org_id": "string",
-  "key_id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/neon/latest/actions/revoke-org-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neon/actions/revoke-org-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "org_id": "string",
+      "key_id": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

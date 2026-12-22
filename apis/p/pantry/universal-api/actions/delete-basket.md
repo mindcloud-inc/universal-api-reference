@@ -3,28 +3,38 @@
 Deletes an existing basket from Pantry.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/pantry/latest/actions/delete-basket
+POST https://connect.mindcloud.co/v2/universal/apps/pantry/actions/delete-basket/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pantry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pantry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/pantry/latest/actions/delete-basket?connectionId=$CONNECTION_ID&basketName=ProjectSettings" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pantry/actions/delete-basket/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "basketName": "ProjectSettings"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "basketName": "ProjectSettings"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pantry/latest/actions/delete-basket?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pantry/actions/delete-basket/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "basketName": "ProjectSettings"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

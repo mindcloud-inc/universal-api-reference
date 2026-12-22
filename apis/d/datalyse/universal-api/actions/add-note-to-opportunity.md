@@ -3,35 +3,39 @@
 Adds a note to an opportunity in Datalyse.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/datalyse/latest/actions/add-note-to-opportunity
+POST https://connect.mindcloud.co/v2/universal/apps/datalyse/actions/add-note-to-opportunity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Datalyse `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Datalyse `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/datalyse/latest/actions/add-note-to-opportunity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datalyse/actions/add-note-to-opportunity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "opportunityId": "string",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "opportunityId": "string",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/datalyse/latest/actions/add-note-to-opportunity', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datalyse/actions/add-note-to-opportunity/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "opportunityId": "string",
-    "text": "string"
+    arguments: {
+      "opportunityId": "string",
+      "text": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

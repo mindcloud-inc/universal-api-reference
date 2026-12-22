@@ -11,85 +11,92 @@ Manage bookings, calendars, guests, payments, and rental websites
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bookingmood/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bookingmood/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Availability](actions/query-availability.md) | GET | Retrieves long-range availability for multiple Bookingmood products. |
-| [Search Availability](actions/search-availability.md) | GET | Finds Bookingmood product availability by interval, occupancy, and attribute options. |
+| [Query Availability](actions/query-availability.md) | read | Retrieves long-range availability for multiple Bookingmood products. |
+| [Search Availability](actions/search-availability.md) | read | Finds Bookingmood product availability by interval, occupancy, and attribute options. |
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Book](actions/book.md) | POST | Creates a booking in Bookingmood from product, interval, occupancy, and form values. |
-| [Delete Bookings](actions/delete-bookings.md) | DELETE | Deletes booking records from the Bookingmood API. |
-| [List Bookings](actions/list-bookings.md) | GET | Retrieves booking records from the Bookingmood API. |
-| [Update Bookings](actions/update-bookings.md) | PUT | Updates booking records in the Bookingmood API. |
+| [Book](actions/book.md) | create | Creates a booking in Bookingmood from product, interval, occupancy, and form values. |
+| [Delete Bookings](actions/delete-bookings.md) | delete | Deletes booking records from the Bookingmood API. |
+| [List Bookings](actions/list-bookings.md) | read | Retrieves booking records from the Bookingmood API. |
+| [Update Bookings](actions/update-bookings.md) | update | Updates booking records in the Bookingmood API. |
 
 ### Calendar Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Calendar Events](actions/delete-calendar-events.md) | DELETE | Deletes calendar event records from the Bookingmood API. |
-| [List Calendar Events](actions/list-calendar-events.md) | GET | Retrieves calendar event records from the Bookingmood API. |
-| [Update Calendar Events](actions/update-calendar-events.md) | PUT | Updates calendar event records in the Bookingmood API. |
+| [Delete Calendar Events](actions/delete-calendar-events.md) | delete | Deletes calendar event records from the Bookingmood API. |
+| [List Calendar Events](actions/list-calendar-events.md) | read | Retrieves calendar event records from the Bookingmood API. |
+| [Update Calendar Events](actions/update-calendar-events.md) | update | Updates calendar event records in the Bookingmood API. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in the Bookingmood API. |
-| [Delete Contacts](actions/delete-contacts.md) | DELETE | Deletes contact records from the Bookingmood API. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contact records from the Bookingmood API. |
-| [Update Contacts](actions/update-contacts.md) | PUT | Updates contact records in the Bookingmood API. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in the Bookingmood API. |
+| [Delete Contacts](actions/delete-contacts.md) | delete | Deletes contact records from the Bookingmood API. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contact records from the Bookingmood API. |
+| [Update Contacts](actions/update-contacts.md) | update | Updates contact records in the Bookingmood API. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST | Creates a new invoice in the Bookingmood API. |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoice records from the Bookingmood API. |
+| [Create Invoice](actions/create-invoice.md) | create | Creates a new invoice in the Bookingmood API. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoice records from the Bookingmood API. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Messages](actions/list-messages.md) | GET | Retrieves messages scheduled or sent to Bookingmood guests. |
+| [List Messages](actions/list-messages.md) | read | Retrieves messages scheduled or sent to Bookingmood guests. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment](actions/create-payment.md) | POST | Creates a new payment in the Bookingmood API. |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payment records from the Bookingmood API. |
-| [Update Payments](actions/update-payments.md) | PUT | Updates payment records in the Bookingmood API. |
+| [Create Payment](actions/create-payment.md) | create | Creates a new payment in the Bookingmood API. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payment records from the Bookingmood API. |
+| [Update Payments](actions/update-payments.md) | update | Updates payment records in the Bookingmood API. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in the Bookingmood API. |
-| [Delete Products](actions/delete-products.md) | DELETE | Deletes product records from the Bookingmood API. |
-| [List Products](actions/list-products.md) | GET | Retrieves product records from the Bookingmood API. |
-| [Update Products](actions/update-products.md) | PUT | Updates product records in the Bookingmood API. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in the Bookingmood API. |
+| [Delete Products](actions/delete-products.md) | delete | Deletes product records from the Bookingmood API. |
+| [List Products](actions/list-products.md) | read | Retrieves product records from the Bookingmood API. |
+| [Update Products](actions/update-products.md) | update | Updates product records in the Bookingmood API. |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sites](actions/list-sites.md) | GET | Retrieves site records from the Bookingmood API. |
+| [List Sites](actions/list-sites.md) | read | Retrieves site records from the Bookingmood API. |
 

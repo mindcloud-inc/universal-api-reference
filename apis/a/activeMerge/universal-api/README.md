@@ -11,48 +11,53 @@ ActiveMerge API for generating and merging documents/images from templates, list
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Credits](actions/get-user-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/activeMerge/latest/actions/get-user-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/activeMerge/actions/get-user-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Document](actions/generate-document.md) | POST | Generates a document from a template in ActiveMerge. |
+| [Generate Document](actions/generate-document.md) | create | Generates a document from a template in ActiveMerge. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Files](actions/list-files.md) | GET | Retrieves files and folders for the authenticated user from ActiveMerge. |
+| [List Files](actions/list-files.md) | read | Retrieves files and folders for the authenticated user from ActiveMerge. |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Image Templates](actions/list-image-templates.md) | GET | Retrieves image templates for the authenticated user from ActiveMerge. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates for the authenticated user from ActiveMerge. |
+| [List Image Templates](actions/list-image-templates.md) | read | Retrieves image templates for the authenticated user from ActiveMerge. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates for the authenticated user from ActiveMerge. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Credits](actions/get-user-credits.md) | GET | Retrieves remaining user credits from ActiveMerge. |
+| [Get User Credits](actions/get-user-credits.md) | read | Retrieves remaining user credits from ActiveMerge. |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Workflow Documents](actions/generate-workflow-documents.md) | POST | Generates documents from a workflow in ActiveMerge. |
-| [List Workflows](actions/list-workflows.md) | GET | Retrieves workflows for the authenticated user from ActiveMerge. |
+| [Generate Workflow Documents](actions/generate-workflow-documents.md) | create | Generates documents from a workflow in ActiveMerge. |
+| [List Workflows](actions/list-workflows.md) | read | Retrieves workflows for the authenticated user from ActiveMerge. |
 

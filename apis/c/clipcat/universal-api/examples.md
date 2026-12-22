@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Clipcat connection described in [au
 Retrieves authorization status for the current Clipcat workspace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clipcat/latest/actions/get-authorization-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clipcat/actions/get-authorization-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clipcat/latest/actions/get-authorization-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clipcat/actions/get-authorization-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,24 +54,26 @@ See the full [Get Authorization Status action reference](actions/get-authorizati
 Creates a new video render request in Clipcat.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clipcat/latest/actions/create-render" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clipcat/actions/create-render/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "modifications[]": [
-    {
-      "text": "Validator test",
-      "scene": "Scene 1",
-      "object": "_sample_object"
-    }
-  ],
-  "template": "sample-template-uid"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "modifications[]": [
+      {
+        "text": "Validator test",
+        "scene": "Scene 1",
+        "object": "_sample_object"
+      }
+    ],
+    "template": "sample-template-uid"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clipcat/latest/actions/create-render', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clipcat/actions/create-render/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,8 +81,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clipcat/
   },
   body: JSON.stringify({
     connectionId,
-    "modifications[]": [{"text":"Validator test","scene":"Scene 1","object":"_sample_object"}],
-    "template": "sample-template-uid"
+    arguments: {
+      "modifications[]": [{"text":"Validator test","scene":"Scene 1","object":"_sample_object"}],
+      "template": "sample-template-uid"
+    }
   })
 });
 

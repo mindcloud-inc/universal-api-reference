@@ -11,104 +11,109 @@ Production-ready Mercado Pago wrapper centered on notification-topic readbacks a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Payment Methods](actions/list-payment-methods.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mercadoPago/latest/actions/list-payment-methods?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mercadoPago/actions/list-payment-methods/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Charge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Chargeback](actions/get-chargeback.md) | GET | Retrieves a chargeback from Mercado Pago. |
+| [Get Chargeback](actions/get-chargeback.md) | read | Retrieves a chargeback from Mercado Pago. |
 
 ### Checkout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Preference](actions/create-preference.md) | POST | Creates a checkout preference in Mercado Pago. |
-| [Get Preference](actions/get-preference.md) | GET | Retrieves a checkout preference from Mercado Pago. |
-| [Search Preferences](actions/search-preferences.md) | GET | Finds checkout preferences in Mercado Pago by filter criteria. |
-| [Update Preference](actions/update-preference.md) | PUT | Updates an existing checkout preference in Mercado Pago. |
+| [Create Preference](actions/create-preference.md) | create | Creates a checkout preference in Mercado Pago. |
+| [Get Preference](actions/get-preference.md) | read | Retrieves a checkout preference from Mercado Pago. |
+| [Search Preferences](actions/search-preferences.md) | read | Finds checkout preferences in Mercado Pago by filter criteria. |
+| [Update Preference](actions/update-preference.md) | update | Updates an existing checkout preference in Mercado Pago. |
 
 ### Claim
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Claim Details](actions/get-claim-details.md) | GET | Retrieves claim details from Mercado Pago. |
-| [Search Claims](actions/search-claims.md) | GET | Finds claims in Mercado Pago by filter criteria. |
+| [Get Claim Details](actions/get-claim-details.md) | read | Retrieves claim details from Mercado Pago. |
+| [Search Claims](actions/search-claims.md) | read | Finds claims in Mercado Pago by filter criteria. |
 
 ### Claim Evidence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Claim Evidence](actions/get-claim-evidence.md) | GET | Retrieves claim evidence from Mercado Pago. |
+| [Get Claim Evidence](actions/get-claim-evidence.md) | read | Retrieves claim evidence from Mercado Pago. |
 
 ### Claim History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Claim History](actions/get-claim-history.md) | GET | Retrieves claim status history from Mercado Pago. |
+| [Get Claim History](actions/get-claim-history.md) | read | Retrieves claim status history from Mercado Pago. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice Data](actions/get-invoice-data.md) | GET | Retrieves invoice data from Mercado Pago. |
+| [Get Invoice Data](actions/get-invoice-data.md) | read | Retrieves invoice data from Mercado Pago. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Mercado Pago. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Mercado Pago. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Cancellation](actions/create-cancellation.md) | PUT | Cancels a payment in Mercado Pago. |
-| [Get Payment](actions/get-payment.md) | GET | Retrieves a payment from Mercado Pago. |
-| [Search Payments](actions/search-payments.md) | GET | Finds payments in Mercado Pago by filter criteria. |
+| [Create Cancellation](actions/create-cancellation.md) | update | Cancels a payment in Mercado Pago. |
+| [Get Payment](actions/get-payment.md) | read | Retrieves a payment from Mercado Pago. |
+| [Search Payments](actions/search-payments.md) | read | Finds payments in Mercado Pago by filter criteria. |
 
 ### Payment Method
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Methods](actions/list-payment-methods.md) | GET | Retrieves payment methods from Mercado Pago. |
+| [List Payment Methods](actions/list-payment-methods.md) | read | Retrieves payment methods from Mercado Pago. |
 
 ### Purchase Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Merchant Order](actions/get-merchant-order.md) | GET | Retrieves a merchant order from Mercado Pago. |
-| [Search Merchant Orders](actions/search-merchant-orders.md) | GET | Finds merchant orders in Mercado Pago by filter criteria. |
-| [Update Merchant Order](actions/update-merchant-order.md) | PUT | Updates an existing merchant order in Mercado Pago. |
+| [Get Merchant Order](actions/get-merchant-order.md) | read | Retrieves a merchant order from Mercado Pago. |
+| [Search Merchant Orders](actions/search-merchant-orders.md) | read | Finds merchant orders in Mercado Pago by filter criteria. |
+| [Update Merchant Order](actions/update-merchant-order.md) | update | Updates an existing merchant order in Mercado Pago. |
 
 ### Refund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Refund](actions/create-refund.md) | POST | Creates a refund in Mercado Pago. |
-| [Get Refund](actions/get-refund.md) | GET | Retrieves a refund from Mercado Pago. |
-| [List Refunds](actions/list-refunds.md) | GET | Retrieves refunds for a payment from Mercado Pago. |
+| [Create Refund](actions/create-refund.md) | create | Creates a refund in Mercado Pago. |
+| [Get Refund](actions/get-refund.md) | read | Retrieves a refund from Mercado Pago. |
+| [List Refunds](actions/list-refunds.md) | read | Retrieves refunds for a payment from Mercado Pago. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Subscriptions](actions/search-subscriptions.md) | GET | Finds subscriptions in Mercado Pago by filter criteria. |
+| [Search Subscriptions](actions/search-subscriptions.md) | read | Finds subscriptions in Mercado Pago by filter criteria. |
 
 ### Subscription Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Subscription Plans](actions/search-subscription-plans.md) | GET | Finds subscription plans in Mercado Pago by filter criteria. |
+| [Search Subscription Plans](actions/search-subscription-plans.md) | read | Finds subscription plans in Mercado Pago by filter criteria. |
 

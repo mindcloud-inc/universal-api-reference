@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/import-csv-contacts-to-an-instant-email
+POST https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/import-csv-contacts-to-an-instant-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Maildrip `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Maildrip `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/import-csv-contacts-to-an-instant-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/import-csv-contacts-to-an-instant-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "draftEmailId": "ava@example.com",
-  "contacts[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "draftEmailId": "ava@example.com",
+    "contacts[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/import-csv-contacts-to-an-instant-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/import-csv-contacts-to-an-instant-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/maildrip
   },
   body: JSON.stringify({
     connectionId,
-    "draftEmailId": "ava@example.com",
-    "contacts[]": [{}]
+    arguments: {
+      "draftEmailId": "ava@example.com",
+      "contacts[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

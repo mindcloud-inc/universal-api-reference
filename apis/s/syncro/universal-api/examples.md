@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Syncro connection described in [aut
 Retrieves a contact from Syncro by ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/syncro/latest/actions/get-contact?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/syncro/actions/get-contact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/syncro/latest/actions/get-contact?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/syncro/actions/get-contact/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,19 +70,21 @@ See the full [Get Contact action reference](actions/get-contact.md), or [try it 
 Adds a comment to a ticket in Syncro.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/syncro/latest/actions/add-ticket-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/syncro/actions/add-ticket-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1,
-  "subject": "string",
-  "body": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1,
+    "subject": "string",
+    "body": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/syncro/latest/actions/add-ticket-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/syncro/actions/add-ticket-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,9 +92,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/syncro/l
   },
   body: JSON.stringify({
     connectionId,
-    "id": 1,
-    "subject": "string",
-    "body": "string"
+    arguments: {
+      "id": 1,
+      "subject": "string",
+      "body": "string"
+    }
   })
 });
 

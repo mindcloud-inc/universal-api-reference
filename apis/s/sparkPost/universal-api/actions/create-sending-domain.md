@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/create-sending-domain
+POST https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/create-sending-domain/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SparkPost `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SparkPost `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/create-sending-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/create-sending-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "mail-codex-stage3-20260324.net"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "mail-codex-stage3-20260324.net"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/create-sending-domain', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/create-sending-domain/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sparkPos
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "mail-codex-stage3-20260324.net"
+    arguments: {
+      "domain": "mail-codex-stage3-20260324.net"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

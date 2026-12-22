@@ -11,20 +11,22 @@ Manage Explodely affiliates, payouts, contracts, and rebills
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Add Affiliate To Affiliate Referral Contract](actions/add-affiliate-to-affiliate-referral-contract.md):
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/explodely/latest/actions/add-affiliate-to-affiliate-referral-contract" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/explodely/actions/add-affiliate-to-affiliate-referral-contract/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contractId": "12345",
-  "affiliateUsername": "affiliate_username"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contractId": "12345",
+    "affiliateUsername": "affiliate_username"
+  }
 }'
 ```
 
@@ -32,29 +34,29 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/explodely/latest/actions/
 
 ### Affiliate Referral Contract
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Affiliate To Affiliate Referral Contract](actions/add-affiliate-to-affiliate-referral-contract.md) | PUT | Updates an affiliate referral contract in Explodely by adding an affiliate. |
-| [Create Affiliate Referral Contract](actions/create-affiliate-referral-contract.md) | POST | Creates a new affiliate referral contract in Explodely. |
-| [Update Affiliate Referral Contract](actions/update-affiliate-referral-contract.md) | PUT | Updates an affiliate referral contract in Explodely. |
+| [Add Affiliate To Affiliate Referral Contract](actions/add-affiliate-to-affiliate-referral-contract.md) | update | Updates an affiliate referral contract in Explodely by adding an affiliate. |
+| [Create Affiliate Referral Contract](actions/create-affiliate-referral-contract.md) | create | Creates a new affiliate referral contract in Explodely. |
+| [Update Affiliate Referral Contract](actions/update-affiliate-referral-contract.md) | update | Updates an affiliate referral contract in Explodely. |
 
 ### Affiliate User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Affiliate User](actions/create-affiliate-user.md) | POST | Creates a new affiliate user in Explodely. |
+| [Create Affiliate User](actions/create-affiliate-user.md) | create | Creates a new affiliate user in Explodely. |
 
 ### Private Affiliate Payout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Private Affiliate Payouts](actions/list-private-affiliate-payouts.md) | POST |  |
-| [Update Private Affiliate Payout](actions/update-private-affiliate-payout.md) | PUT | Updates a private affiliate payout in Explodely. |
+| [List Private Affiliate Payouts](actions/list-private-affiliate-payouts.md) | create |  |
+| [Update Private Affiliate Payout](actions/update-private-affiliate-payout.md) | update | Updates a private affiliate payout in Explodely. |
 
 ### Rebill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Rebill](actions/cancel-rebill.md) | DELETE | Cancels rebills in Explodely by main order ID. |
-| [Pause Rebill](actions/pause-rebill.md) | PUT | Updates a rebill in Explodely by delaying the next charge. |
+| [Cancel Rebill](actions/cancel-rebill.md) | delete | Cancels rebills in Explodely by main order ID. |
+| [Pause Rebill](actions/pause-rebill.md) | update | Updates a rebill in Explodely by delaying the next charge. |
 

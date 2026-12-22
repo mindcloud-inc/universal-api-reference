@@ -3,28 +3,38 @@
 Retrieves cart sync settings from Ordoro.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ordoro/latest/actions/get-cart-sync-setting
+POST https://connect.mindcloud.co/v2/universal/apps/ordoro/actions/get-cart-sync-setting/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ordoro `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ordoro `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ordoro/latest/actions/get-cart-sync-setting?connectionId=$CONNECTION_ID&cartId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ordoro/actions/get-cart-sync-setting/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cartId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "cartId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ordoro/latest/actions/get-cart-sync-setting?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ordoro/actions/get-cart-sync-setting/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "cartId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

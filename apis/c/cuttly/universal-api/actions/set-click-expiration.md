@@ -3,37 +3,41 @@
 Sets click-based expiration for a shortened link in Cutt.ly.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/cuttly/latest/actions/set-click-expiration
+POST https://connect.mindcloud.co/v2/universal/apps/cuttly/actions/set-click-expiration/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cutt.ly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cutt.ly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cuttly/latest/actions/set-click-expiration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cuttly/actions/set-click-expiration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "edit": "string",
-  "expireCond": 1,
-  "expireRedirect": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "edit": "string",
+    "expireCond": 1,
+    "expireRedirect": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cuttly/latest/actions/set-click-expiration', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cuttly/actions/set-click-expiration/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "edit": "string",
-    "expireCond": 1,
-    "expireRedirect": "string"
+    arguments: {
+      "edit": "string",
+      "expireCond": 1,
+      "expireRedirect": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

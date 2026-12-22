@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Video Indexer (V2) connection descr
 Retrieves accounts from Video Indexer (V2).
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/videoIndexerV2/latest/actions/get-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/videoIndexerV2/actions/get-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/videoIndexerV2/latest/actions/get-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/videoIndexerV2/actions/get-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,31 +59,35 @@ See the full [Get Accounts action reference](actions/get-accounts.md), or [try i
 Re-indexes a video in Video Indexer (V2).
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/videoIndexerV2/latest/actions/re-index-video" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/videoIndexerV2/actions/re-index-video/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "location": "string",
-  "accountId": "string",
-  "videoId": "string",
-  "accessToken": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "location": "string",
+    "accountId": "string",
+    "videoId": "string",
+    "accessToken": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/videoIndexerV2/latest/actions/re-index-video', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/videoIndexerV2/actions/re-index-video/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "location": "string",
-    "accountId": "string",
-    "videoId": "string",
-    "accessToken": "string"
+    arguments: {
+      "location": "string",
+      "accountId": "string",
+      "videoId": "string",
+      "accessToken": "string"
+    }
   })
 });
 

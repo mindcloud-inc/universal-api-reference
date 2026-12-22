@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Wayback Machine connection describe
 Retrieves archived snapshot availability for a URL in Wayback Machine.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/waybackMachine/latest/actions/check-url-availability?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waybackMachine/actions/check-url-availability/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/waybackMachine/latest/actions/check-url-availability?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waybackMachine/actions/check-url-availability/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();

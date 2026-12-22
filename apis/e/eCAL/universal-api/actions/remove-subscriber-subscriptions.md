@@ -3,35 +3,39 @@
 Removes calendar subscriptions from an ECAL subscriber.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/eCAL/latest/actions/remove-subscriber-subscriptions
+POST https://connect.mindcloud.co/v2/universal/apps/eCAL/actions/remove-subscriber-subscriptions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ECAL `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ECAL `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/eCAL/latest/actions/remove-subscriber-subscriptions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eCAL/actions/remove-subscriber-subscriptions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ecalId": "string",
-  "requestBody": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ecalId": "string",
+    "requestBody": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eCAL/latest/actions/remove-subscriber-subscriptions', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eCAL/actions/remove-subscriber-subscriptions/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "ecalId": "string",
-    "requestBody": {}
+    arguments: {
+      "ecalId": "string",
+      "requestBody": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

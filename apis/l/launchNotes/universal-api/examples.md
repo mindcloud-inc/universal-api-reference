@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LaunchNotes connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/launchNotes/latest/actions/get-viewer?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/launchNotes/actions/get-viewer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/launchNotes/latest/actions/get-viewer?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/launchNotes/actions/get-viewer/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,25 +57,29 @@ See the full [Get Viewer action reference](actions/get-viewer.md), or [try it in
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/launchNotes/latest/actions/archive-announcement" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/launchNotes/actions/archive-announcement/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/launchNotes/latest/actions/archive-announcement', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/launchNotes/actions/archive-announcement/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "input": {}
+    arguments: {
+      "input": {}
+    }
   })
 });
 

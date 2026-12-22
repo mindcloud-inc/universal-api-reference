@@ -3,28 +3,30 @@
 Requests leave in RotaCloud.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rotaCloud/latest/actions/create-leave-request
+POST https://connect.mindcloud.co/v2/universal/apps/rotaCloud/actions/create-leave-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RotaCloud `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RotaCloud `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rotaCloud/latest/actions/create-leave-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rotaCloud/actions/create-leave-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "end_date": "string",
-  "start_date": "string",
-  "type": 1,
-  "user": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "end_date": "string",
+    "start_date": "string",
+    "type": 1,
+    "user": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rotaCloud/latest/actions/create-leave-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rotaCloud/actions/create-leave-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rotaClou
   },
   body: JSON.stringify({
     connectionId,
-    "end_date": "string",
-    "start_date": "string",
-    "type": 1,
-    "user": 1
+    arguments: {
+      "end_date": "string",
+      "start_date": "string",
+      "type": 1,
+      "user": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/goldbelly/latest/actions/debit-gift-card
+POST https://connect.mindcloud.co/v2/universal/apps/goldbelly/actions/debit-gift-card/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Goldbelly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Goldbelly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/goldbelly/latest/actions/debit-gift-card" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goldbelly/actions/debit-gift-card/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "code": "string",
-  "amount": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "code": "string",
+    "amount": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goldbelly/latest/actions/debit-gift-card', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goldbelly/actions/debit-gift-card/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "code": "string",
-    "amount": 1
+    arguments: {
+      "code": "string",
+      "amount": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

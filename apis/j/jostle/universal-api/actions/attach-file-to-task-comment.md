@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/jostle/latest/actions/attach-file-to-task-comment
+POST https://connect.mindcloud.co/v2/universal/apps/jostle/actions/attach-file-to-task-comment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jostle `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jostle `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jostle/latest/actions/attach-file-to-task-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jostle/actions/attach-file-to-task-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": "string",
-  "commentId": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string",
+    "commentId": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jostle/latest/actions/attach-file-to-task-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jostle/actions/attach-file-to-task-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jostle/l
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": "string",
-    "commentId": "string",
-    "url": "https://example.com"
+    arguments: {
+      "taskId": "string",
+      "commentId": "string",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

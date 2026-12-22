@@ -11,20 +11,22 @@ APImage is an AI image generation and editing platform with a unified Image Stud
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Analyze Image](actions/analyze-image.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aPImage/latest/actions/analyze-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPImage/actions/analyze-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "image_url": "https://example.com/image.png",
-  "prompt": "List the objects and text visible in the image."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "image_url": "https://example.com/image.png",
+    "prompt": "List the objects and text visible in the image."
+  }
 }'
 ```
 
@@ -32,25 +34,25 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/aPImage/latest/actions/a
 
 ### Background Removal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove Background](actions/remove-background.md) | POST | Removes the background from an image with APImage. |
+| [Remove Background](actions/remove-background.md) | create | Removes the background from an image with APImage. |
 
 ### Image Analysis
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Analyze Image](actions/analyze-image.md) | POST | Extracts text from an image with APImage. |
+| [Analyze Image](actions/analyze-image.md) | create | Extracts text from an image with APImage. |
 
 ### Image Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Image](actions/generate-image.md) | POST | Generates or edits an image with APImage. |
+| [Generate Image](actions/generate-image.md) | create | Generates or edits an image with APImage. |
 
 ### Prompt Enhancement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enhance Prompt](actions/enhance-prompt.md) | POST | Rewrites a prompt for AI image generation in APImage. |
+| [Enhance Prompt](actions/enhance-prompt.md) | create | Rewrites a prompt for AI image generation in APImage. |
 

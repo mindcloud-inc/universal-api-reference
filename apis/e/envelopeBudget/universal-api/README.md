@@ -11,62 +11,67 @@ Track budgets, manage envelopes, and sync transactions with EnvelopeBudget
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Budgets](actions/list-budgets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/envelopeBudget/latest/actions/list-budgets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/envelopeBudget/actions/list-budgets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account](actions/create-account.md) | POST |  |
-| [Delete Account](actions/delete-account.md) | DELETE |  |
-| [Get Account](actions/get-account.md) | GET |  |
-| [List Accounts](actions/list-accounts.md) | GET |  |
-| [Update Account](actions/update-account.md) | PUT |  |
+| [Create Account](actions/create-account.md) | create |  |
+| [Delete Account](actions/delete-account.md) | delete |  |
+| [Get Account](actions/get-account.md) | read |  |
+| [List Accounts](actions/list-accounts.md) | read |  |
+| [Update Account](actions/update-account.md) | update |  |
 
 ### Budget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Budget](actions/get-budget.md) | GET |  |
-| [List Budgets](actions/list-budgets.md) | GET |  |
+| [Get Budget](actions/get-budget.md) | read |  |
+| [List Budgets](actions/list-budgets.md) | read |  |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Category](actions/create-category.md) | POST |  |
-| [Delete Category](actions/delete-category.md) | DELETE |  |
-| [Get Category](actions/get-category.md) | GET |  |
-| [List Categories](actions/list-categories.md) | GET |  |
-| [Update Category](actions/update-category.md) | PUT |  |
+| [Create Category](actions/create-category.md) | create |  |
+| [Delete Category](actions/delete-category.md) | delete |  |
+| [Get Category](actions/get-category.md) | read |  |
+| [List Categories](actions/list-categories.md) | read |  |
+| [Update Category](actions/update-category.md) | update |  |
 
 ### Envelope
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Envelope](actions/delete-envelope.md) | DELETE |  |
-| [Get Envelope](actions/get-envelope.md) | GET |  |
-| [List Envelopes](actions/list-envelopes.md) | GET |  |
-| [Update Envelope](actions/update-envelope.md) | PUT |  |
+| [Delete Envelope](actions/delete-envelope.md) | delete |  |
+| [Get Envelope](actions/get-envelope.md) | read |  |
+| [List Envelopes](actions/list-envelopes.md) | read |  |
+| [Update Envelope](actions/update-envelope.md) | update |  |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transaction](actions/create-transaction.md) | POST |  |
-| [Delete Transaction](actions/delete-transaction.md) | DELETE |  |
-| [Get Transaction](actions/get-transaction.md) | GET |  |
-| [List Transactions](actions/list-transactions.md) | GET |  |
-| [Patch Transaction](actions/patch-transaction.md) | PUT |  |
+| [Create Transaction](actions/create-transaction.md) | create |  |
+| [Delete Transaction](actions/delete-transaction.md) | delete |  |
+| [Get Transaction](actions/get-transaction.md) | read |  |
+| [List Transactions](actions/list-transactions.md) | read |  |
+| [Patch Transaction](actions/patch-transaction.md) | update |  |
 

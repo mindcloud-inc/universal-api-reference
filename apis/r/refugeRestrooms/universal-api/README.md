@@ -10,25 +10,32 @@ Official open-source restroom finder for safe, accessible, and unisex restroom r
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Restrooms](actions/list-restrooms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/refugeRestrooms/latest/actions/list-restrooms?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/refugeRestrooms/actions/list-restrooms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (4)
 
 ### Restroom
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Restrooms](actions/list-restrooms.md) | GET |  |
-| [Search Restrooms](actions/search-restrooms.md) | GET |  |
-| [Search Restrooms by Date](actions/search-restrooms-by-date.md) | GET |  |
-| [Search Restrooms by Location](actions/search-restrooms-by-location.md) | GET |  |
+| [List Restrooms](actions/list-restrooms.md) | read |  |
+| [Search Restrooms](actions/search-restrooms.md) | read |  |
+| [Search Restrooms by Date](actions/search-restrooms-by-date.md) | read |  |
+| [Search Restrooms by Location](actions/search-restrooms-by-location.md) | read |  |
 

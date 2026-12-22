@@ -11,109 +11,114 @@ Order Sender Business API wrapper for exporting, importing, and deleting busines
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Connection](actions/verify-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/orderSender/latest/actions/verify-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orderSender/actions/verify-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Commission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Commissions](actions/import-commissions.md) | POST | Imports commission records into Order Sender. |
-| [List Commissions](actions/list-commissions.md) | GET | Retrieves commission records from Order Sender. |
+| [Import Commissions](actions/import-commissions.md) | create | Imports commission records into Order Sender. |
+| [List Commissions](actions/list-commissions.md) | read | Retrieves commission records from Order Sender. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Connection](actions/verify-connection.md) | GET | Retrieves Order Sender account status and API access validity. |
+| [Verify Connection](actions/verify-connection.md) | read | Retrieves Order Sender account status and API access validity. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Customers](actions/delete-customers.md) | DELETE | Deletes customer records from Order Sender. |
-| [Import Customers](actions/import-customers.md) | POST | Imports customer records into Order Sender. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customer records from Order Sender. |
+| [Delete Customers](actions/delete-customers.md) | delete | Deletes customer records from Order Sender. |
+| [Import Customers](actions/import-customers.md) | create | Imports customer records into Order Sender. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customer records from Order Sender. |
 
 ### Customer Payment Condition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Customer Payment Conditions](actions/import-customer-payment-conditions.md) | POST | Imports customer payment conditions into Order Sender. |
-| [List Customer Payment Conditions](actions/list-customer-payment-conditions.md) | GET | Retrieves customer payment conditions from Order Sender. |
+| [Import Customer Payment Conditions](actions/import-customer-payment-conditions.md) | create | Imports customer payment conditions into Order Sender. |
+| [List Customer Payment Conditions](actions/list-customer-payment-conditions.md) | read | Retrieves customer payment conditions from Order Sender. |
 
 ### Discount
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Discounts](actions/delete-discounts.md) | DELETE | Deletes discount records from Order Sender. |
-| [Import Discounts](actions/import-discounts.md) | POST | Imports discount records into Order Sender. |
-| [List Discounts](actions/list-discounts.md) | GET | Retrieves discount records from Order Sender. |
+| [Delete Discounts](actions/delete-discounts.md) | delete | Deletes discount records from Order Sender. |
+| [Import Discounts](actions/import-discounts.md) | create | Imports discount records into Order Sender. |
+| [List Discounts](actions/list-discounts.md) | read | Retrieves discount records from Order Sender. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Orders](actions/list-orders.md) | GET | Retrieves sales orders from Order Sender. |
+| [List Orders](actions/list-orders.md) | read | Retrieves sales orders from Order Sender. |
 
 ### Payment Condition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Payment Conditions](actions/delete-payment-conditions.md) | DELETE | Deletes payment conditions from Order Sender. |
-| [Import Payment Conditions](actions/import-payment-conditions.md) | POST | Imports payment conditions into Order Sender. |
-| [List Payment Conditions](actions/list-payment-conditions.md) | GET | Retrieves payment conditions from Order Sender. |
+| [Delete Payment Conditions](actions/delete-payment-conditions.md) | delete | Deletes payment conditions from Order Sender. |
+| [Import Payment Conditions](actions/import-payment-conditions.md) | create | Imports payment conditions into Order Sender. |
+| [List Payment Conditions](actions/list-payment-conditions.md) | read | Retrieves payment conditions from Order Sender. |
 
 ### Price List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Price Lists](actions/import-price-lists.md) | POST | Imports price lists into Order Sender. |
-| [List Price Lists](actions/list-price-lists.md) | GET | Retrieves price lists from Order Sender. |
+| [Import Price Lists](actions/import-price-lists.md) | create | Imports price lists into Order Sender. |
+| [List Price Lists](actions/list-price-lists.md) | read | Retrieves price lists from Order Sender. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Products](actions/delete-products.md) | DELETE | Deletes product records from Order Sender. |
-| [Import Products](actions/import-products.md) | POST | Imports product records into Order Sender. |
-| [List Products](actions/list-products.md) | GET | Retrieves product records from Order Sender. |
+| [Delete Products](actions/delete-products.md) | delete | Deletes product records from Order Sender. |
+| [Import Products](actions/import-products.md) | create | Imports product records into Order Sender. |
+| [List Products](actions/list-products.md) | read | Retrieves product records from Order Sender. |
 
 ### Prospect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Prospects](actions/delete-prospects.md) | DELETE | Deletes prospect records from Order Sender. |
-| [Import Prospects](actions/import-prospects.md) | POST | Imports prospect records into Order Sender. |
-| [List Prospects](actions/list-prospects.md) | GET | Retrieves prospect records from Order Sender. |
+| [Delete Prospects](actions/delete-prospects.md) | delete | Deletes prospect records from Order Sender. |
+| [Import Prospects](actions/import-prospects.md) | create | Imports prospect records into Order Sender. |
+| [List Prospects](actions/list-prospects.md) | read | Retrieves prospect records from Order Sender. |
 
 ### Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Quotes](actions/list-quotes.md) | GET | Retrieves sales quotes from Order Sender. |
+| [List Quotes](actions/list-quotes.md) | read | Retrieves sales quotes from Order Sender. |
 
 ### Secondary Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Secondary Addresses](actions/delete-secondary-addresses.md) | DELETE | Deletes secondary addresses from Order Sender. |
-| [Import Secondary Addresses](actions/import-secondary-addresses.md) | POST | Imports secondary addresses into Order Sender. |
+| [Delete Secondary Addresses](actions/delete-secondary-addresses.md) | delete | Deletes secondary addresses from Order Sender. |
+| [Import Secondary Addresses](actions/import-secondary-addresses.md) | create | Imports secondary addresses into Order Sender. |
 
 ### Supplier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Suppliers](actions/import-suppliers.md) | POST | Imports supplier records into Order Sender. |
-| [List Suppliers](actions/list-suppliers.md) | GET | Retrieves supplier records from Order Sender. |
+| [Import Suppliers](actions/import-suppliers.md) | create | Imports supplier records into Order Sender. |
+| [List Suppliers](actions/list-suppliers.md) | read | Retrieves supplier records from Order Sender. |
 

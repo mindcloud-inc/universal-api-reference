@@ -3,26 +3,28 @@
 Creates a new Taskade project in a folder.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/taskade/latest/actions/create-project
+POST https://connect.mindcloud.co/v2/universal/apps/taskade/actions/create-project/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Taskade `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Taskade `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/taskade/latest/actions/create-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/taskade/actions/create-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "folderId": "string",
-  "content": "# Project Title\n\nDescribe the project here."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "folderId": "string",
+    "content": "# Project Title\n\nDescribe the project here."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/taskade/latest/actions/create-project', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/taskade/actions/create-project/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/taskade/
   },
   body: JSON.stringify({
     connectionId,
-    "folderId": "string",
-    "content": "# Project Title\n\nDescribe the project here."
+    arguments: {
+      "folderId": "string",
+      "content": "# Project Title\n\nDescribe the project here."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

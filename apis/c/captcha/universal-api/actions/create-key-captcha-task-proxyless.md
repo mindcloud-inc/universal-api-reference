@@ -3,29 +3,31 @@
 Creates a proxyless KeyCaptcha task in 2Captcha.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-key-captcha-task-proxyless
+POST https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-key-captcha-task-proxyless/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 2Captcha `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 2Captcha `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-key-captcha-task-proxyless" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-key-captcha-task-proxyless/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "task.websiteURL": "https://example.com",
-  "task.sSCUserId": "string",
-  "task.sSCSessionId": "string",
-  "task.sSCWebServerSign": "string",
-  "task.sSCWebServerSign2": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "task.websiteURL": "https://example.com",
+    "task.sSCUserId": "string",
+    "task.sSCSessionId": "string",
+    "task.sSCWebServerSign": "string",
+    "task.sSCWebServerSign2": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/captcha/latest/actions/create-key-captcha-task-proxyless', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/captcha/actions/create-key-captcha-task-proxyless/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/captcha/
   },
   body: JSON.stringify({
     connectionId,
-    "task.websiteURL": "https://example.com",
-    "task.sSCUserId": "string",
-    "task.sSCSessionId": "string",
-    "task.sSCWebServerSign": "string",
-    "task.sSCWebServerSign2": "string"
+    arguments: {
+      "task.websiteURL": "https://example.com",
+      "task.sSCUserId": "string",
+      "task.sSCSessionId": "string",
+      "task.sSCWebServerSign": "string",
+      "task.sSCWebServerSign2": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/generate-credential-draft
+POST https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/generate-credential-draft/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hyperstack Certificates `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hyperstack Certificates `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/generate-credential-draft" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/generate-credential-draft/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recipientName": "Ava Chen",
-  "recipientEmail": "ava@example.com",
-  "groupKey": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recipientName": "Ava Chen",
+    "recipientEmail": "ava@example.com",
+    "groupKey": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/generate-credential-draft', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/generate-credential-draft/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hypersta
   },
   body: JSON.stringify({
     connectionId,
-    "recipientName": "Ava Chen",
-    "recipientEmail": "ava@example.com",
-    "groupKey": "string"
+    arguments: {
+      "recipientName": "Ava Chen",
+      "recipientEmail": "ava@example.com",
+      "groupKey": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

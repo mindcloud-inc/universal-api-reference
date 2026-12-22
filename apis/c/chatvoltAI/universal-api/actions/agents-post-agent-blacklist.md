@@ -3,26 +3,28 @@
 Adds an agent blacklist entry in Chatvolt AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/agents-post-agent-blacklist
+POST https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/agents-post-agent-blacklist/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chatvolt AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chatvolt AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/agents-post-agent-blacklist" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/agents-post-agent-blacklist/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "userIdentify": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "userIdentify": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/agents-post-agent-blacklist', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/agents-post-agent-blacklist/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chatvolt
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "userIdentify": "string"
+    arguments: {
+      "agentId": "string",
+      "userIdentify": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

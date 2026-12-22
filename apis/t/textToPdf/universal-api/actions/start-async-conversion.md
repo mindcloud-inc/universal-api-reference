@@ -3,28 +3,30 @@
 Starts an asynchronous file conversion job in Text to PDF.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/textToPdf/latest/actions/start-async-conversion
+POST https://connect.mindcloud.co/v2/universal/apps/textToPdf/actions/start-async-conversion/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Text to pdf `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Text to pdf `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/textToPdf/latest/actions/start-async-conversion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/textToPdf/actions/start-async-conversion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "arguments": {},
-  "arguments.fromFormat": "string",
-  "arguments.toFormat": "pdf",
-  "arguments.file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "arguments": {},
+    "arguments.fromFormat": "string",
+    "arguments.toFormat": "pdf",
+    "arguments.file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/textToPdf/latest/actions/start-async-conversion', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/textToPdf/actions/start-async-conversion/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/textToPd
   },
   body: JSON.stringify({
     connectionId,
-    "arguments": {},
-    "arguments.fromFormat": "string",
-    "arguments.toFormat": "pdf",
-    "arguments.file": "string"
+    arguments: {
+      "arguments": {},
+      "arguments.fromFormat": "string",
+      "arguments.toFormat": "pdf",
+      "arguments.file": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,100 +11,105 @@ Manage products, purchases, and affiliates with Digistore24
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/digistore24/latest/actions/list-products?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digistore24/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Buy Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Buy URL](actions/create-buy-url.md) | POST | Creates a customized buy URL in Digistore24. |
-| [List Buy URLs](actions/list-buy-urls.md) | GET | Retrieves a list of buy URLs from Digistore24. |
+| [Create Buy URL](actions/create-buy-url.md) | create | Creates a customized buy URL in Digistore24. |
+| [List Buy URLs](actions/list-buy-urls.md) | read | Retrieves a list of buy URLs from Digistore24. |
 
 ### Buyer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Buyer](actions/update-buyer.md) | PUT | Updates an existing buyer in Digistore24. |
+| [Update Buyer](actions/update-buyer.md) | update | Updates an existing buyer in Digistore24. |
 
 ### Commission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Commissions](actions/list-commissions.md) | GET | Retrieves a list of commission amounts from Digistore24. |
+| [List Commissions](actions/list-commissions.md) | read | Retrieves a list of commission amounts from Digistore24. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices for a Digistore24 purchase. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices for a Digistore24 purchase. |
 
 ### Payment Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment Plan](actions/create-payment-plan.md) | POST | Creates a new payment plan in Digistore24. |
-| [List Payment Plans](actions/list-payment-plans.md) | GET | Retrieves payment plans for a Digistore24 product. |
-| [Update Payment Plan](actions/update-payment-plan.md) | PUT | Updates an existing payment plan in Digistore24. |
+| [Create Payment Plan](actions/create-payment-plan.md) | create | Creates a new payment plan in Digistore24. |
+| [List Payment Plans](actions/list-payment-plans.md) | read | Retrieves payment plans for a Digistore24 product. |
+| [Update Payment Plan](actions/update-payment-plan.md) | update | Updates an existing payment plan in Digistore24. |
 
 ### Payout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payouts](actions/list-payouts.md) | GET | Retrieves payout credit notes from Digistore24. |
+| [List Payouts](actions/list-payouts.md) | read | Retrieves payout credit notes from Digistore24. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in Digistore24. |
-| [List Products](actions/list-products.md) | GET | Retrieves a list of products from Digistore24. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in Digistore24. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in Digistore24. |
+| [List Products](actions/list-products.md) | read | Retrieves a list of products from Digistore24. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in Digistore24. |
 
 ### Product Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Product Groups](actions/list-product-groups.md) | GET | Retrieves a list of product groups from Digistore24. |
-| [Update Product Group](actions/update-product-group.md) | PUT | Updates an existing product group in Digistore24. |
+| [List Product Groups](actions/list-product-groups.md) | read | Retrieves a list of product groups from Digistore24. |
+| [Update Product Group](actions/update-product-group.md) | update | Updates an existing product group in Digistore24. |
 
 ### Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Purchase](actions/get-purchase.md) | GET | Retrieves detailed purchase data from Digistore24. |
-| [List Purchases](actions/list-purchases.md) | GET | Retrieves a list of purchases from Digistore24. |
-| [Refund Partially](actions/refund-partially.md) | PUT | Partially refunds a payment in Digistore24 while keeping the order status. |
-| [Refund Purchase](actions/refund-purchase.md) | PUT | Refunds all refundable payments for a Digistore24 purchase. |
-| [Update Purchase](actions/update-purchase.md) | PUT | Updates an existing purchase in Digistore24. |
+| [Get Purchase](actions/get-purchase.md) | read | Retrieves detailed purchase data from Digistore24. |
+| [List Purchases](actions/list-purchases.md) | read | Retrieves a list of purchases from Digistore24. |
+| [Refund Partially](actions/refund-partially.md) | update | Partially refunds a payment in Digistore24 while keeping the order status. |
+| [Refund Purchase](actions/refund-purchase.md) | update | Refunds all refundable payments for a Digistore24 purchase. |
+| [Update Purchase](actions/update-purchase.md) | update | Updates an existing purchase in Digistore24. |
 
 ### Rebilling
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Start Rebilling](actions/start-rebilling.md) | PUT | Resumes rebilling for a Digistore24 purchase. |
-| [Stop Rebilling](actions/stop-rebilling.md) | PUT | Stops rebilling for a Digistore24 purchase. |
+| [Start Rebilling](actions/start-rebilling.md) | update | Resumes rebilling for a Digistore24 purchase. |
+| [Stop Rebilling](actions/stop-rebilling.md) | update | Stops rebilling for a Digistore24 purchase. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves payments, returns, and chargebacks from Digistore24. |
-| [Refund Transaction](actions/refund-transaction.md) | PUT | Refunds a payment transaction in Digistore24. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves payments, returns, and chargebacks from Digistore24. |
+| [Refund Transaction](actions/refund-transaction.md) | update | Refunds a payment transaction in Digistore24. |
 
 ### Voucher
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Vouchers](actions/list-vouchers.md) | GET | Retrieves a list of voucher codes from Digistore24. |
+| [List Vouchers](actions/list-vouchers.md) | read | Retrieves a list of voucher codes from Digistore24. |
 

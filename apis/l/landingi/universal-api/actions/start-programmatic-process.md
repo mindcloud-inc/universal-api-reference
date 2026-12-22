@@ -3,30 +3,32 @@
 Starts a programmatic landing page process in Landingi.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/landingi/latest/actions/start-programmatic-process
+POST https://connect.mindcloud.co/v2/universal/apps/landingi/actions/start-programmatic-process/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Landingi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Landingi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/landingi/latest/actions/start-programmatic-process" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/landingi/actions/start-programmatic-process/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceLandingPageUuid": "string",
-  "name": "Ava Chen",
-  "immediatePublication": true,
-  "variants[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceLandingPageUuid": "string",
+    "name": "Ava Chen",
+    "immediatePublication": true,
+    "variants[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/landingi/latest/actions/start-programmatic-process', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/landingi/actions/start-programmatic-process/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/landingi
   },
   body: JSON.stringify({
     connectionId,
-    "sourceLandingPageUuid": "string",
-    "name": "Ava Chen",
-    "immediatePublication": true,
-    "variants[]": [{}]
+    arguments: {
+      "sourceLandingPageUuid": "string",
+      "name": "Ava Chen",
+      "immediatePublication": true,
+      "variants[]": [{}]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

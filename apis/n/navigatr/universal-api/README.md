@@ -11,41 +11,48 @@ Create, issue, and manage digital badges and learning pathways
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Detail](actions/get-user-detail.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/navigatr/latest/actions/get-user-detail?connectionId=$CONNECTION_ID&userId=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/navigatr/actions/get-user-detail/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "0"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Badge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Badge Assertions](actions/list-badge-assertions.md) | GET |  |
-| [List Badges](actions/list-badges.md) | GET |  |
+| [List Badge Assertions](actions/list-badge-assertions.md) | read |  |
+| [List Badges](actions/list-badges.md) | read |  |
 
 ### Badge Assertion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Badges](actions/list-user-badges.md) | GET |  |
+| [List User Badges](actions/list-user-badges.md) | read |  |
 
 ### Community
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Communities](actions/list-user-communities.md) | GET |  |
+| [List User Communities](actions/list-user-communities.md) | read |  |
 
 ### User Detail
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Detail](actions/get-user-detail.md) | GET | Retrieves user details from Navigatr. |
+| [Get User Detail](actions/get-user-detail.md) | read | Retrieves user details from Navigatr. |
 

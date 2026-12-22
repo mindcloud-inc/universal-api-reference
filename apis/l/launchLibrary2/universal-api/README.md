@@ -10,115 +10,122 @@ Public REST API from The Space Devs for rocket launches, space events, agencies,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Agency](actions/get-agency.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/launchLibrary2/latest/actions/get-agency?connectionId=$CONNECTION_ID&id=121" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/launchLibrary2/actions/get-agency/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "121"
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Agency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agency](actions/get-agency.md) | GET |  |
-| [List Agencies](actions/list-agencies.md) | GET |  |
+| [Get Agency](actions/get-agency.md) | read |  |
+| [List Agencies](actions/list-agencies.md) | read |  |
 
 ### Astronaut
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Astronaut](actions/get-astronaut.md) | GET |  |
-| [List Astronauts](actions/list-astronauts.md) | GET |  |
+| [Get Astronaut](actions/get-astronaut.md) | read |  |
+| [List Astronauts](actions/list-astronauts.md) | read |  |
 
 ### Docking Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Docking Events](actions/list-docking-events.md) | GET |  |
+| [List Docking Events](actions/list-docking-events.md) | read |  |
 
 ### Expedition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Expeditions](actions/list-expeditions.md) | GET |  |
+| [List Expeditions](actions/list-expeditions.md) | read |  |
 
 ### Launch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Launch](actions/get-launch.md) | GET |  |
-| [List Launches](actions/list-launches.md) | GET |  |
-| [List Previous Launches](actions/list-previous-launches.md) | GET |  |
-| [List Upcoming Launches](actions/list-upcoming-launches.md) | GET |  |
+| [Get Launch](actions/get-launch.md) | read |  |
+| [List Launches](actions/list-launches.md) | read |  |
+| [List Previous Launches](actions/list-previous-launches.md) | read |  |
+| [List Upcoming Launches](actions/list-upcoming-launches.md) | read |  |
 
 ### Launch Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Locations](actions/list-locations.md) | GET |  |
+| [List Locations](actions/list-locations.md) | read |  |
 
 ### Launch Pad
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pads](actions/list-pads.md) | GET |  |
+| [List Pads](actions/list-pads.md) | read |  |
 
 ### Launcher Configuration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Launcher Configurations](actions/list-launcher-configurations.md) | GET |  |
+| [List Launcher Configurations](actions/list-launcher-configurations.md) | read |  |
 
 ### Payload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payloads](actions/list-payloads.md) | GET |  |
+| [List Payloads](actions/list-payloads.md) | read |  |
 
 ### Space Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET |  |
-| [List Events](actions/list-events.md) | GET |  |
-| [List Previous Events](actions/list-previous-events.md) | GET |  |
-| [List Upcoming Events](actions/list-upcoming-events.md) | GET |  |
+| [Get Event](actions/get-event.md) | read |  |
+| [List Events](actions/list-events.md) | read |  |
+| [List Previous Events](actions/list-previous-events.md) | read |  |
+| [List Upcoming Events](actions/list-upcoming-events.md) | read |  |
 
 ### Space Program
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Programs](actions/list-programs.md) | GET |  |
+| [List Programs](actions/list-programs.md) | read |  |
 
 ### Space Station
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Space Station](actions/get-space-station.md) | GET |  |
-| [List Space Stations](actions/list-space-stations.md) | GET |  |
+| [Get Space Station](actions/get-space-station.md) | read |  |
+| [List Space Stations](actions/list-space-stations.md) | read |  |
 
 ### Spacecraft
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spacecraft](actions/list-spacecraft.md) | GET |  |
+| [List Spacecraft](actions/list-spacecraft.md) | read |  |
 
 ### Spacewalk
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spacewalks](actions/list-spacewalks.md) | GET |  |
+| [List Spacewalks](actions/list-spacewalks.md) | read |  |
 
 ### Update
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Updates](actions/list-updates.md) | GET |  |
+| [List Updates](actions/list-updates.md) | read |  |
 

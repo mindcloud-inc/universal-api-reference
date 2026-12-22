@@ -3,25 +3,27 @@
 Creates a Camio in Camio.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/camio/latest/actions/create-camio
+POST https://connect.mindcloud.co/v2/universal/apps/camio/actions/create-camio/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Camio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Camio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/camio/latest/actions/create-camio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/camio/actions/create-camio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/camio/latest/actions/create-camio', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/camio/actions/create-camio/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/camio/la
   },
   body: JSON.stringify({
     connectionId,
-    "query": {}
+    arguments: {
+      "query": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

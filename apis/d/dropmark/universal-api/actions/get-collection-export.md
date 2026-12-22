@@ -3,30 +3,42 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dropmark/latest/actions/get-collection-export
+POST https://connect.mindcloud.co/v2/universal/apps/dropmark/actions/get-collection-export/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dropmark `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dropmark `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dropmark/latest/actions/get-collection-export?connectionId=$CONNECTION_ID&collectionId=1&format=0&collectionKey=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dropmark/actions/get-collection-export/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collectionId": 1,
+    "format": "0",
+    "collectionKey": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "collectionId": "1",
-  "format": "0",
-  "collectionKey": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dropmark/latest/actions/get-collection-export?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dropmark/actions/get-collection-export/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "collectionId": 1,
+      "format": "0",
+      "collectionKey": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

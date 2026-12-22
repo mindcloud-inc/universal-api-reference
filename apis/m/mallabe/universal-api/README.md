@@ -11,49 +11,56 @@ Process images, upload files, inspect websites, convert currencies, and parse us
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Image Metadata](actions/get-image-metadata.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mallabe/latest/actions/get-image-metadata?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mallabe/actions/get-image-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (8)
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Currency](actions/convert-currency.md) | GET | Retrieves a currency conversion from Mallabe. |
+| [Convert Currency](actions/convert-currency.md) | read | Retrieves a currency conversion from Mallabe. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload File](actions/upload-file.md) | POST | Uploads a file to Mallabe for hosting. |
+| [Upload File](actions/upload-file.md) | create | Uploads a file to Mallabe for hosting. |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Compress Image](actions/compress-image.md) | POST | Creates a compressed image in Mallabe. |
-| [Get Image Metadata](actions/get-image-metadata.md) | GET | Retrieves metadata for an image from Mallabe. |
-| [Resize Image](actions/resize-image.md) | POST | Creates a resized image in Mallabe. |
+| [Compress Image](actions/compress-image.md) | create | Creates a compressed image in Mallabe. |
+| [Get Image Metadata](actions/get-image-metadata.md) | read | Retrieves metadata for an image from Mallabe. |
+| [Resize Image](actions/resize-image.md) | create | Creates a resized image in Mallabe. |
 
 ### User Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Parse User Agent](actions/parse-user-agent.md) | GET | Retrieves parsed user agent details from Mallabe. |
+| [Parse User Agent](actions/parse-user-agent.md) | read | Retrieves parsed user agent details from Mallabe. |
 
 ### Website
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Website Status](actions/get-website-status.md) | GET | Retrieves website status details from Mallabe. |
-| [Get Website Thumbnail](actions/get-website-thumbnail.md) | GET | Retrieves a website thumbnail from Mallabe. |
+| [Get Website Status](actions/get-website-status.md) | read | Retrieves website status details from Mallabe. |
+| [Get Website Thumbnail](actions/get-website-thumbnail.md) | read | Retrieves a website thumbnail from Mallabe. |
 

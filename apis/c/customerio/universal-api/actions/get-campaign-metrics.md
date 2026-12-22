@@ -3,29 +3,40 @@
 Retrieves metrics for a Customer.io campaign.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/customerio/latest/actions/get-campaign-metrics
+POST https://connect.mindcloud.co/v2/universal/apps/customerio/actions/get-campaign-metrics/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Customer.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Customer.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/customerio/latest/actions/get-campaign-metrics?connectionId=$CONNECTION_ID&campaignId=1&version=2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customerio/actions/get-campaign-metrics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": 1,
+    "version": "2"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "campaignId": "1",
-  "version": "2"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/customerio/latest/actions/get-campaign-metrics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customerio/actions/get-campaign-metrics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "campaignId": 1,
+      "version": "2"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

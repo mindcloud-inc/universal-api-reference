@@ -11,81 +11,88 @@ Build, manage, and operate AI phone-call and chat agents, assistants, widgets, d
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Assistants](actions/list-assistants.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/insightoai/latest/actions/list-assistants?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insightoai/actions/list-assistants/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (30)
 
 ### Assistant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Datasource To Assistant](actions/add-datasource-to-assistant.md) | PUT |  |
-| [Add Intent To Assistant](actions/add-intent-to-assistant.md) | PUT |  |
-| [Create Assistant](actions/create-assistant.md) | POST |  |
-| [Delete Assistant By Id](actions/delete-assistant-by-id.md) | DELETE |  |
-| [Get Assistant By Id](actions/get-assistant-by-id.md) | GET |  |
-| [List Assistants](actions/list-assistants.md) | GET |  |
-| [Update Assistant By Id](actions/update-assistant-by-id.md) | PUT |  |
+| [Add Datasource To Assistant](actions/add-datasource-to-assistant.md) | update |  |
+| [Add Intent To Assistant](actions/add-intent-to-assistant.md) | update |  |
+| [Create Assistant](actions/create-assistant.md) | create |  |
+| [Delete Assistant By Id](actions/delete-assistant-by-id.md) | delete |  |
+| [Get Assistant By Id](actions/get-assistant-by-id.md) | read |  |
+| [List Assistants](actions/list-assistants.md) | read |  |
+| [Update Assistant By Id](actions/update-assistant-by-id.md) | update |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact By Id](actions/get-contact-by-id.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact By Id](actions/update-contact-by-id.md) | PUT |  |
-| [Upsert Contact By Email Or Phone Number](actions/upsert-contact-by-email-or-phone-number.md) | POST |  |
+| [Get Contact By Id](actions/get-contact-by-id.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact By Id](actions/update-contact-by-id.md) | update |  |
+| [Upsert Contact By Email Or Phone Number](actions/upsert-contact-by-email-or-phone-number.md) | create |  |
 
 ### Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Conversation By Id](actions/get-conversation-by-id.md) | GET |  |
-| [Get Transcript Of A Conversation](actions/get-conversation-transcript.md) | GET |  |
-| [List Conversations](actions/list-conversations.md) | GET |  |
-| [Get List Of Conversations By Contact Id](actions/list-conversations-by-contact-id.md) | GET |  |
+| [Get Conversation By Id](actions/get-conversation-by-id.md) | read |  |
+| [Get Transcript Of A Conversation](actions/get-conversation-transcript.md) | read |  |
+| [List Conversations](actions/list-conversations.md) | read |  |
+| [Get List Of Conversations By Contact Id](actions/list-conversations-by-contact-id.md) | read |  |
 
 ### Data Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Datasourcefile](actions/add-datasource-file.md) | PUT |  |
-| [Add Datasourcefile Text Blob](actions/add-datasource-text-blob.md) | PUT |  |
-| [Create Data Source](actions/create-data-source.md) | POST |  |
-| [Delete Datasource By Id](actions/delete-datasource-by-id.md) | DELETE |  |
-| [Get Datasource By Id](actions/get-datasource-by-id.md) | GET |  |
-| [List Data Sources](actions/list-data-sources.md) | GET |  |
+| [Add Datasourcefile](actions/add-datasource-file.md) | update |  |
+| [Add Datasourcefile Text Blob](actions/add-datasource-text-blob.md) | update |  |
+| [Create Data Source](actions/create-data-source.md) | create |  |
+| [Delete Datasource By Id](actions/delete-datasource-by-id.md) | delete |  |
+| [Get Datasource By Id](actions/get-datasource-by-id.md) | read |  |
+| [List Data Sources](actions/list-data-sources.md) | read |  |
 
 ### Data Source File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Data Source Files For Data Source Id](actions/list-data-source-files-by-datasource-id.md) | GET |  |
+| [List Data Source Files For Data Source Id](actions/list-data-source-files-by-datasource-id.md) | read |  |
 
 ### Intent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Intent](actions/create-intent.md) | POST |  |
-| [Get Intent By Id](actions/get-intent-by-id.md) | GET |  |
-| [List Intents](actions/list-intents.md) | GET |  |
+| [Create Intent](actions/create-intent.md) | create |  |
+| [Get Intent By Id](actions/get-intent-by-id.md) | read |  |
+| [List Intents](actions/list-intents.md) | read |  |
 
 ### Widget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Widget](actions/create-widget.md) | POST |  |
-| [Delete Widget By Id](actions/delete-widget-by-id.md) | DELETE |  |
-| [Get Widget By Id](actions/get-widget-by-id.md) | GET |  |
-| [List Widgets](actions/list-widgets.md) | GET |  |
-| [Update Widget By Id](actions/update-widget-by-id.md) | PUT |  |
+| [Create Widget](actions/create-widget.md) | create |  |
+| [Delete Widget By Id](actions/delete-widget-by-id.md) | delete |  |
+| [Get Widget By Id](actions/get-widget-by-id.md) | read |  |
+| [List Widgets](actions/list-widgets.md) | read |  |
+| [Update Widget By Id](actions/update-widget-by-id.md) | update |  |
 

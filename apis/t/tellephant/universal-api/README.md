@@ -11,96 +11,104 @@ Tellephant provides WhatsApp messaging, OTP, contact tagging, unsubscribe, log, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List incoming logs](actions/list-incoming-logs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tellephant/latest/actions/list-incoming-logs?connectionId=$CONNECTION_ID&startDate=24-04-2026&endDate=24-04-2026" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tellephant/actions/list-incoming-logs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "startDate": "24-04-2026",
+    "endDate": "24-04-2026"
+  }
+}'
 ```
 
 ## Actions (15)
 
 ### Contact Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get contact tags](actions/get-contact-tags.md) | GET | Retrieves tags for a Tellephant contact. |
-| [Update contact tags](actions/update-contact-tags.md) | PUT | Updates tags for WhatsApp contacts in Tellephant. |
+| [Get contact tags](actions/get-contact-tags.md) | read | Retrieves tags for a Tellephant contact. |
+| [Update contact tags](actions/update-contact-tags.md) | update | Updates tags for WhatsApp contacts in Tellephant. |
 
 ### Incoming Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List incoming logs](actions/list-incoming-logs.md) | GET | Retrieves incoming message logs from Tellephant. |
+| [List incoming logs](actions/list-incoming-logs.md) | read | Retrieves incoming message logs from Tellephant. |
 
 ### Message History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get message history](actions/get-message-history.md) | GET | Retrieves delivery history for a message in Tellephant. |
+| [Get message history](actions/get-message-history.md) | read | Retrieves delivery history for a message in Tellephant. |
 
 ### Otp
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send OTP](actions/send-otp.md) | POST | Sends an OTP message through Tellephant. |
+| [Send OTP](actions/send-otp.md) | create | Sends an OTP message through Tellephant. |
 
 ### Otp Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate OTP](actions/validate-otp.md) | GET | Validates an OTP code in Tellephant. |
+| [Validate OTP](actions/validate-otp.md) | read | Validates an OTP code in Tellephant. |
 
 ### Outgoing Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List outgoing logs](actions/list-outgoing-logs.md) | GET | Retrieves outgoing message logs from Tellephant. |
+| [List outgoing logs](actions/list-outgoing-logs.md) | read | Retrieves outgoing message logs from Tellephant. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create tags](actions/create-tags.md) | POST | Creates tags for contacts in Tellephant. |
+| [Create tags](actions/create-tags.md) | create | Creates tags for contacts in Tellephant. |
 
 ### Template Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List template logs](actions/list-template-logs.md) | GET | Retrieves template message logs from Tellephant. |
+| [List template logs](actions/list-template-logs.md) | read | Retrieves template message logs from Tellephant. |
 
 ### Unsubscribe Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update unsubscribe status](actions/update-unsubscribe-status.md) | PUT | Updates contact subscription status in Tellephant. |
+| [Update unsubscribe status](actions/update-unsubscribe-status.md) | update | Updates contact subscription status in Tellephant. |
 
 ### Unsubscribed Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List unsubscribed contacts](actions/list-unsubscribed-contacts.md) | GET | Retrieves contacts by subscription status from Tellephant. |
+| [List unsubscribed contacts](actions/list-unsubscribed-contacts.md) | read | Retrieves contacts by subscription status from Tellephant. |
 
 ### Webhook Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get webhooks](actions/get-webhooks.md) | GET | Retrieves current webhook settings from Tellephant. |
-| [Update webhook](actions/update-webhook.md) | PUT | Updates a webhook configuration in Tellephant. |
+| [Get webhooks](actions/get-webhooks.md) | read | Retrieves current webhook settings from Tellephant. |
+| [Update webhook](actions/update-webhook.md) | update | Updates a webhook configuration in Tellephant. |
 
 ### Whatsapp Session Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send WhatsApp session message](actions/send-whats-app-session-message.md) | POST | Sends a WhatsApp session message through Tellephant. |
+| [Send WhatsApp session message](actions/send-whats-app-session-message.md) | create | Sends a WhatsApp session message through Tellephant. |
 
 ### Whatsapp Template Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send WhatsApp template message](actions/send-whats-app-template-message.md) | POST | Sends a WhatsApp template message through Tellephant. |
+| [Send WhatsApp template message](actions/send-whats-app-template-message.md) | create | Sends a WhatsApp template message through Tellephant. |
 

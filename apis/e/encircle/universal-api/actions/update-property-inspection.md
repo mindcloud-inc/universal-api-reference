@@ -3,33 +3,37 @@
 Updates a property inspection in Encircle.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/encircle/latest/actions/update-property-inspection
+POST https://connect.mindcloud.co/v2/universal/apps/encircle/actions/update-property-inspection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encircle `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encircle `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/encircle/latest/actions/update-property-inspection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encircle/actions/update-property-inspection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "propertyInspectionId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "propertyInspectionId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encircle/latest/actions/update-property-inspection', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encircle/actions/update-property-inspection/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "propertyInspectionId": 1
+    arguments: {
+      "propertyInspectionId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

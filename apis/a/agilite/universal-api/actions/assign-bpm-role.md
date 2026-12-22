@@ -3,39 +3,43 @@
 Assigns a role to a BPM record in Agilite.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/agilite/latest/actions/assign-bpm-role
+POST https://connect.mindcloud.co/v2/universal/apps/agilite/actions/assign-bpm-role/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agilite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agilite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/agilite/latest/actions/assign-bpm-role" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agilite/actions/assign-bpm-role/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bpmRecordId": "string",
-  "currentUser": "string",
-  "roleName": "Ava Chen",
-  "responsibleUsers": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bpmRecordId": "string",
+    "currentUser": "string",
+    "roleName": "Ava Chen",
+    "responsibleUsers": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agilite/latest/actions/assign-bpm-role', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agilite/actions/assign-bpm-role/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "bpmRecordId": "string",
-    "currentUser": "string",
-    "roleName": "Ava Chen",
-    "responsibleUsers": "string"
+    arguments: {
+      "bpmRecordId": "string",
+      "currentUser": "string",
+      "roleName": "Ava Chen",
+      "responsibleUsers": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

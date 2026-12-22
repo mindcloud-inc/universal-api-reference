@@ -11,54 +11,59 @@ AddCal: Create and manage calendar events, calendars, and RSVPs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/addCal/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/addCal/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Attendee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event RSVP](actions/create-event-rsvp.md) | POST | Creates an RSVP for a specific AddCal event. |
-| [Delete Event RSVP](actions/delete-event-rsvp.md) | DELETE | Deletes an RSVP from a specific AddCal event. |
-| [Get Event RSVP](actions/get-event-rsvp.md) | GET | Retrieves an RSVP from a specific AddCal event. |
-| [List Event RSVPs](actions/list-event-rsvps.md) | GET | Retrieves RSVPs for a specific AddCal event. |
-| [Update Event RSVP](actions/update-event-rsvp.md) | PUT | Updates an RSVP for a specific AddCal event. |
+| [Create Event RSVP](actions/create-event-rsvp.md) | create | Creates an RSVP for a specific AddCal event. |
+| [Delete Event RSVP](actions/delete-event-rsvp.md) | delete | Deletes an RSVP from a specific AddCal event. |
+| [Get Event RSVP](actions/get-event-rsvp.md) | read | Retrieves an RSVP from a specific AddCal event. |
+| [List Event RSVPs](actions/list-event-rsvps.md) | read | Retrieves RSVPs for a specific AddCal event. |
+| [Update Event RSVP](actions/update-event-rsvp.md) | update | Updates an RSVP for a specific AddCal event. |
 
 ### Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Calendar](actions/create-calendar.md) | POST | Creates a new calendar in AddCal. |
-| [Delete Calendar](actions/delete-calendar.md) | DELETE | Deletes an existing calendar from AddCal. |
-| [Get Calendar](actions/get-calendar.md) | GET | Retrieves a calendar from AddCal. |
-| [List Calendars](actions/list-calendars.md) | GET | Retrieves calendars from AddCal. |
-| [Update Calendar](actions/update-calendar.md) | PUT | Updates an existing calendar in AddCal. |
+| [Create Calendar](actions/create-calendar.md) | create | Creates a new calendar in AddCal. |
+| [Delete Calendar](actions/delete-calendar.md) | delete | Deletes an existing calendar from AddCal. |
+| [Get Calendar](actions/get-calendar.md) | read | Retrieves a calendar from AddCal. |
+| [List Calendars](actions/list-calendars.md) | read | Retrieves calendars from AddCal. |
+| [Update Calendar](actions/update-calendar.md) | update | Updates an existing calendar in AddCal. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Calendar Event](actions/create-calendar-event.md) | POST | Creates an event in a specific AddCal calendar. |
-| [Create Event](actions/create-event.md) | POST | Creates an event in AddCal with smart calendar defaults. |
-| [Delete Calendar Event](actions/delete-calendar-event.md) | DELETE | Deletes an event from a specific AddCal calendar. |
-| [Get Calendar Event](actions/get-calendar-event.md) | GET | Retrieves an event from a specific AddCal calendar. |
-| [List Calendar Events](actions/list-calendar-events.md) | GET | Retrieves events from a specific AddCal calendar. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from AddCal. |
-| [Update Calendar Event](actions/update-calendar-event.md) | PUT | Updates an event in a specific AddCal calendar. |
+| [Create Calendar Event](actions/create-calendar-event.md) | create | Creates an event in a specific AddCal calendar. |
+| [Create Event](actions/create-event.md) | create | Creates an event in AddCal with smart calendar defaults. |
+| [Delete Calendar Event](actions/delete-calendar-event.md) | delete | Deletes an event from a specific AddCal calendar. |
+| [Get Calendar Event](actions/get-calendar-event.md) | read | Retrieves an event from a specific AddCal calendar. |
+| [List Calendar Events](actions/list-calendar-events.md) | read | Retrieves events from a specific AddCal calendar. |
+| [List Events](actions/list-events.md) | read | Retrieves events from AddCal. |
+| [Update Calendar Event](actions/update-calendar-event.md) | update | Updates an event in a specific AddCal calendar. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from AddCal. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from AddCal. |
 

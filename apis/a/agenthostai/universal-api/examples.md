@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Agenthost.ai connection described i
 Retrieves a user's message limit from Agenthost.ai.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agenthostai/latest/actions/get-user-message-limit?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agenthostai/actions/get-user-message-limit/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agenthostai/latest/actions/get-user-message-limit?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agenthostai/actions/get-user-message-limit/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,17 +53,19 @@ See the full [Get User Message Limit action reference](actions/get-user-message-
 Starts or completes Agenthost.ai login by email verification.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/agenthostai/latest/actions/log-in" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agenthostai/actions/log-in/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "user@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "user@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agenthostai/latest/actions/log-in', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agenthostai/actions/log-in/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -64,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/agenthos
   },
   body: JSON.stringify({
     connectionId,
-    "email": "user@example.com"
+    arguments: {
+      "email": "user@example.com"
+    }
   })
 });
 

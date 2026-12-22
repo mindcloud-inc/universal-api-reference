@@ -3,28 +3,38 @@
 Executes a GraphQL query in Hygraph.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/hygraph/latest/actions/execute-graphql-query
+POST https://connect.mindcloud.co/v2/universal/apps/hygraph/actions/execute-graphql-query/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hygraph `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hygraph `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hygraph/latest/actions/execute-graphql-query?connectionId=$CONNECTION_ID&query=query%20%7B%20assets(first%3A%2010)%20%7B%20id%20fileName%20url%20%7D%20%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hygraph/actions/execute-graphql-query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query { assets(first: 10) { id fileName url } }"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query { assets(first: 10) { id fileName url } }"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hygraph/latest/actions/execute-graphql-query?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hygraph/actions/execute-graphql-query/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query { assets(first: 10) { id fileName url } }"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

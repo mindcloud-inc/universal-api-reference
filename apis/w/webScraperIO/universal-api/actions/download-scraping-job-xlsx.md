@@ -3,28 +3,38 @@
 Downloads scraping job data as XLSX from WebScraper.IO.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/webScraperIO/latest/actions/download-scraping-job-xlsx
+POST https://connect.mindcloud.co/v2/universal/apps/webScraperIO/actions/download-scraping-job-xlsx/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WebScraper.IO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WebScraper.IO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webScraperIO/latest/actions/download-scraping-job-xlsx?connectionId=$CONNECTION_ID&scrapingJobId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webScraperIO/actions/download-scraping-job-xlsx/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "scrapingJobId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "scrapingJobId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/webScraperIO/latest/actions/download-scraping-job-xlsx?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webScraperIO/actions/download-scraping-job-xlsx/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "scrapingJobId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

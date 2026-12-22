@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Fish Audio connection described in 
 Retrieves current API credit balance from Fish Audio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fishAudio/latest/actions/get-api-credit?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fishAudio/actions/get-api-credit/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fishAudio/latest/actions/get-api-credit?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fishAudio/actions/get-api-credit/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,20 +59,22 @@ See the full [Get API Credit action reference](actions/get-api-credit.md), or [t
 Creates a new voice model in Fish Audio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fishAudio/latest/actions/create-model" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fishAudio/actions/create-model/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "voices[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "voices[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fishAudio/latest/actions/create-model', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fishAudio/actions/create-model/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fishAudi
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "voices[]": ["string"]
+    arguments: {
+      "title": "string",
+      "voices[]": ["string"]
+    }
   })
 });
 

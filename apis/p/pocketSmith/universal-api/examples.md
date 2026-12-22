@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PocketSmith connection described in
 Retrieves the authorised PocketSmith user.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/get-authorised-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/get-authorised-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/get-authorised-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/get-authorised-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [Get Authorised User action reference](actions/get-authorised-user.
 Creates a category for a PocketSmith user.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/create-category-in-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/create-category-in-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "userId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "userId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/create-category-in-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/create-category-in-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pocketSm
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "userId": 1
+    arguments: {
+      "title": "string",
+      "userId": 1
+    }
   })
 });
 

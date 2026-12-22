@@ -7,23 +7,25 @@ These examples use the MindCloud API key and Automate Sales CRM connection descr
 Creates a new lead in Automate Sales CRM.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/automateSalesCRM/latest/actions/create-new-lead-v2" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/automateSalesCRM/actions/create-new-lead-v2/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/automateSalesCRM/latest/actions/create-new-lead-v2', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/automateSalesCRM/actions/create-new-lead-v2/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

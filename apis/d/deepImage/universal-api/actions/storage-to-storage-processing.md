@@ -3,26 +3,28 @@
 Queues storage-to-storage image processing in DeepImage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/storage-to-storage-processing
+POST https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/storage-to-storage-processing/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DeepImage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DeepImage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/storage-to-storage-processing" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/storage-to-storage-processing/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "storage://aws-deep-image/2025/may/my-photo.png",
-  "target": "storage://onedrive-deep-image/processed"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "storage://aws-deep-image/2025/may/my-photo.png",
+    "target": "storage://onedrive-deep-image/processed"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/storage-to-storage-processing', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/storage-to-storage-processing/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImag
   },
   body: JSON.stringify({
     connectionId,
-    "url": "storage://aws-deep-image/2025/may/my-photo.png",
-    "target": "storage://onedrive-deep-image/processed"
+    arguments: {
+      "url": "storage://aws-deep-image/2025/may/my-photo.png",
+      "target": "storage://onedrive-deep-image/processed"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

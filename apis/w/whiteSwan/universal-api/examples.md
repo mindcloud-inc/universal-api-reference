@@ -7,19 +7,26 @@ These examples use the MindCloud API key and White Swan connection described in 
 Retrieves account users from White Swan.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whiteSwan/latest/actions/list-account-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whiteSwan/actions/list-account-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/whiteSwan/latest/actions/list-account-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whiteSwan/actions/list-account-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,17 +62,19 @@ See the full [List Account Users action reference](actions/list-account-users.md
 Adds a case party to a White Swan case.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/whiteSwan/latest/actions/add-case-party" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whiteSwan/actions/add-case-party/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "request": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "request": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/whiteSwan/latest/actions/add-case-party', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whiteSwan/actions/add-case-party/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,7 +82,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/whiteSwa
   },
   body: JSON.stringify({
     connectionId,
-    "request": "string"
+    arguments: {
+      "request": "string"
+    }
   })
 });
 

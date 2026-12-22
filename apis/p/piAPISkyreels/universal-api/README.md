@@ -11,29 +11,34 @@ Create Skyreels video tasks and get task results
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Info](actions/get-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPISkyreels/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPISkyreels/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Info](actions/get-account-info.md) | GET | Retrieves information about your PiAPI account. |
+| [Get Account Info](actions/get-account-info.md) | read | Retrieves information about your PiAPI account. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Skyreels Task](actions/create-skyreels-task.md) | POST | Creates a new Skyreels task in PiAPI. |
-| [Get Skyreels Task](actions/get-skyreels-task.md) | GET | Retrieves a Skyreels task by ID from PiAPI. |
+| [Create Skyreels Task](actions/create-skyreels-task.md) | create | Creates a new Skyreels task in PiAPI. |
+| [Get Skyreels Task](actions/get-skyreels-task.md) | read | Retrieves a Skyreels task by ID from PiAPI. |
 

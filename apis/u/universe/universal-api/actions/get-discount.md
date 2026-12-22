@@ -3,28 +3,38 @@
 Retrieves a specific discount from Universe.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-discount
+POST https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-discount/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Universe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Universe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-discount?connectionId=$CONNECTION_ID&query=query%20GetDiscount(%24discountId%3A%20ID!)%20%7B%0A%20%20discount(id%3A%20%24discountId)%20%7B%0A%20%20%20%20id%0A%20%20%20%20code%0A%20%20%20%20state%0A%20%20%20%20quantity%0A%20%20%20%20remaining%0A%20%20%20%20used%0A%20%20%20%20percent%0A%20%20%20%20fixed%0A%20%20%20%20redemptionType%0A%20%20%20%20createdAt%0A%20%20%20%20updatedAt%0A%20%20%7D%0A%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-discount/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query GetDiscount($discountId: ID!) {\n  discount(id: $discountId) {\n    id\n    code\n    state\n    quantity\n    remaining\n    used\n    percent\n    fixed\n    redemptionType\n    createdAt\n    updatedAt\n  }\n}"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query GetDiscount($discountId: ID!) {\n  discount(id: $discountId) {\n    id\n    code\n    state\n    quantity\n    remaining\n    used\n    percent\n    fixed\n    redemptionType\n    createdAt\n    updatedAt\n  }\n}"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-discount?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-discount/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query GetDiscount($discountId: ID!) {\n  discount(id: $discountId) {\n    id\n    code\n    state\n    quantity\n    remaining\n    used\n    percent\n    fixed\n    redemptionType\n    createdAt\n    updatedAt\n  }\n}"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

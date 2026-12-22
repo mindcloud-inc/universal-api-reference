@@ -3,39 +3,43 @@
 Rates an AI answer in Chatling.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/chatling/latest/actions/rate-ai-answer
+POST https://connect.mindcloud.co/v2/universal/apps/chatling/actions/rate-ai-answer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chatling `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chatling `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/chatling/latest/actions/rate-ai-answer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatling/actions/rate-ai-answer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatbotId": "string",
-  "conversationId": "string",
-  "messageId": "string",
-  "rating": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatbotId": "string",
+    "conversationId": "string",
+    "messageId": "string",
+    "rating": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatling/latest/actions/rate-ai-answer', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatling/actions/rate-ai-answer/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "chatbotId": "string",
-    "conversationId": "string",
-    "messageId": "string",
-    "rating": "0"
+    arguments: {
+      "chatbotId": "string",
+      "conversationId": "string",
+      "messageId": "string",
+      "rating": "0"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

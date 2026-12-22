@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Formstack Documents connection desc
 Retrieves a list of documents from Formstack Documents.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/formstackDocuments/latest/actions/list-documents?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formstackDocuments/actions/list-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/formstackDocuments/latest/actions/list-documents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formstackDocuments/actions/list-documents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,18 +62,20 @@ See the full [List Documents action reference](actions/list-documents.md), or [t
 Combines files into one file in Formstack Documents.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/formstackDocuments/latest/actions/combine-files" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formstackDocuments/actions/combine-files/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "files[].name": "Ava Chen",
-  "output": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "files[].name": "Ava Chen",
+    "output": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/formstackDocuments/latest/actions/combine-files', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formstackDocuments/actions/combine-files/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,8 +83,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/formstac
   },
   body: JSON.stringify({
     connectionId,
-    "files[].name": "Ava Chen",
-    "output": "string"
+    arguments: {
+      "files[].name": "Ava Chen",
+      "output": "string"
+    }
   })
 });
 

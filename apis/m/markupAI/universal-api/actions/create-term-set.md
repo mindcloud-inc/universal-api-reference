@@ -3,25 +3,27 @@
 Creates a new term set in Markup AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/markupAI/latest/actions/create-term-set
+POST https://connect.mindcloud.co/v2/universal/apps/markupAI/actions/create-term-set/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Markup AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Markup AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/markupAI/latest/actions/create-term-set" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/markupAI/actions/create-term-set/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "instructions": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "instructions": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/markupAI/latest/actions/create-term-set', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/markupAI/actions/create-term-set/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/markupAI
   },
   body: JSON.stringify({
     connectionId,
-    "instructions": "string"
+    arguments: {
+      "instructions": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -10,76 +10,81 @@ Connect to Epicor Prophet 21 to read customers, contacts, addresses, sales order
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Product Groups](actions/list-product-groups.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/epicorProphet21/latest/actions/list-product-groups?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/epicorProphet21/actions/list-product-groups/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Addresses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Addresses](actions/list-addresses.md) | GET |  |
-| [List Entity Addresses](actions/list-entity-addresses.md) | GET |  |
+| [List Addresses](actions/list-addresses.md) | read |  |
+| [List Entity Addresses](actions/list-entity-addresses.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [List Entity Contacts](actions/list-entity-contacts.md) | GET |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [List Entity Contacts](actions/list-entity-contacts.md) | read |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [List Entity Customers](actions/list-entity-customers.md) | GET |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [List Entity Customers](actions/list-entity-customers.md) | read |  |
 
 ### Order Lines
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Lines](actions/list-order-lines.md) | GET |  |
+| [List Order Lines](actions/list-order-lines.md) | read |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sales Orders](actions/list-sales-orders.md) | GET |  |
+| [List Sales Orders](actions/list-sales-orders.md) | read |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Data View Metadata](actions/get-data-view-metadata.md) | GET |  |
-| [Get Data View Record](actions/get-data-view-record.md) | GET |  |
-| [Get Manifest Metadata](actions/get-manifest-metadata.md) | GET |  |
-| [Get OData Table Metadata](actions/get-odata-table-metadata.md) | GET |  |
-| [Get OData View Metadata](actions/get-odata-view-metadata.md) | GET |  |
-| [List Data Views](actions/list-data-views.md) | GET |  |
-| [List Manifest Collections](actions/list-manifest-collections.md) | GET |  |
-| [List OData Tables](actions/list-odata-tables.md) | GET |  |
-| [List OData Views](actions/list-odata-views.md) | GET |  |
-| [List Product Groups](actions/list-product-groups.md) | GET |  |
-| [Query Data View](actions/query-data-view.md) | GET |  |
-| [Query Manifest Collection](actions/query-manifest-collection.md) | GET |  |
-| [Query OData Table](actions/query-odata-table.md) | GET |  |
-| [Query OData Table with Body](actions/query-odata-table-with-body.md) | GET |  |
-| [Query OData View](actions/query-odata-view.md) | GET |  |
-| [Query OData View with Body](actions/query-odata-view-with-body.md) | GET |  |
+| [Get Data View Metadata](actions/get-data-view-metadata.md) | read |  |
+| [Get Data View Record](actions/get-data-view-record.md) | read |  |
+| [Get Manifest Metadata](actions/get-manifest-metadata.md) | read |  |
+| [Get OData Table Metadata](actions/get-odata-table-metadata.md) | read |  |
+| [Get OData View Metadata](actions/get-odata-view-metadata.md) | read |  |
+| [List Data Views](actions/list-data-views.md) | read |  |
+| [List Manifest Collections](actions/list-manifest-collections.md) | read |  |
+| [List OData Tables](actions/list-odata-tables.md) | read |  |
+| [List OData Views](actions/list-odata-views.md) | read |  |
+| [List Product Groups](actions/list-product-groups.md) | read |  |
+| [Query Data View](actions/query-data-view.md) | read |  |
+| [Query Manifest Collection](actions/query-manifest-collection.md) | read |  |
+| [Query OData Table](actions/query-odata-table.md) | read |  |
+| [Query OData Table with Body](actions/query-odata-table-with-body.md) | read |  |
+| [Query OData View](actions/query-odata-view.md) | read |  |
+| [Query OData View with Body](actions/query-odata-view-with-body.md) | read |  |
 
 ### Quotes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Quotes](actions/list-quotes.md) | GET |  |
+| [List Quotes](actions/list-quotes.md) | read |  |
 

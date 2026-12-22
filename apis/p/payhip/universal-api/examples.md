@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Payhip connection described in [aut
 Retrieves a paginated list of coupons from Payhip.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/payhip/latest/actions/list-coupons?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payhip/actions/list-coupons/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/payhip/latest/actions/list-coupons?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/payhip/actions/list-coupons/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,18 +68,20 @@ See the full [List Coupons action reference](actions/list-coupons.md), or [try i
 Creates a new coupon in Payhip.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/payhip/latest/actions/create-coupon" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payhip/actions/create-coupon/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "couponType": "all_products",
-  "code": "SPRING2026"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "couponType": "all_products",
+    "code": "SPRING2026"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/payhip/latest/actions/create-coupon', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/payhip/actions/create-coupon/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,8 +89,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/payhip/l
   },
   body: JSON.stringify({
     connectionId,
-    "couponType": "all_products",
-    "code": "SPRING2026"
+    arguments: {
+      "couponType": "all_products",
+      "code": "SPRING2026"
+    }
   })
 });
 

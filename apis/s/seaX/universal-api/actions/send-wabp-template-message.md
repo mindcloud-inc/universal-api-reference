@@ -3,27 +3,29 @@
 Sends a WhatsApp template message from SeaX.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/seaX/latest/actions/send-wabp-template-message
+POST https://connect.mindcloud.co/v2/universal/apps/seaX/actions/send-wabp-template-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SeaX `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SeaX `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/seaX/latest/actions/send-wabp-template-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seaX/actions/send-wabp-template-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "conversationId": "string",
-  "templateLanguage": "string",
-  "templateName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conversationId": "string",
+    "templateLanguage": "string",
+    "templateName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/seaX/latest/actions/send-wabp-template-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seaX/actions/send-wabp-template-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/seaX/lat
   },
   body: JSON.stringify({
     connectionId,
-    "conversationId": "string",
-    "templateLanguage": "string",
-    "templateName": "Ava Chen"
+    arguments: {
+      "conversationId": "string",
+      "templateLanguage": "string",
+      "templateName": "Ava Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

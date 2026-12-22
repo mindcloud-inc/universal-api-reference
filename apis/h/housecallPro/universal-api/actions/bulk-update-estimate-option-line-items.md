@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/housecallPro/latest/actions/bulk-update-estimate-option-line-items
+POST https://connect.mindcloud.co/v2/universal/apps/housecallPro/actions/bulk-update-estimate-option-line-items/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Housecall Pro `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Housecall Pro `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/housecallPro/latest/actions/bulk-update-estimate-option-line-items" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/housecallPro/actions/bulk-update-estimate-option-line-items/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "estimateId": "csr_48c56f1d6e304fd3bd64069968d58d3b",
-  "optionId": "est_4c3bbad072de4216a21da7918c8e5854",
-  "lineItems[].name": "Diagnostic Add-on"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "estimateId": "csr_48c56f1d6e304fd3bd64069968d58d3b",
+    "optionId": "est_4c3bbad072de4216a21da7918c8e5854",
+    "lineItems[].name": "Diagnostic Add-on"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/housecallPro/latest/actions/bulk-update-estimate-option-line-items', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/housecallPro/actions/bulk-update-estimate-option-line-items/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "estimateId": "csr_48c56f1d6e304fd3bd64069968d58d3b",
-    "optionId": "est_4c3bbad072de4216a21da7918c8e5854",
-    "lineItems[].name": "Diagnostic Add-on"
+    arguments: {
+      "estimateId": "csr_48c56f1d6e304fd3bd64069968d58d3b",
+      "optionId": "est_4c3bbad072de4216a21da7918c8e5854",
+      "lineItems[].name": "Diagnostic Add-on"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

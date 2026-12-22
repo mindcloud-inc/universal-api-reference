@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Password.link connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/passwordlink/latest/actions/list-secrets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passwordlink/actions/list-secrets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/passwordlink/latest/actions/list-secrets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/passwordlink/actions/list-secrets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,18 +66,20 @@ See the full [List Secrets action reference](actions/list-secrets.md), or [try i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/passwordlink/latest/actions/create-secret" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passwordlink/actions/create-secret/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ciphertext": "string",
-  "passwordPartPrivate": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ciphertext": "string",
+    "passwordPartPrivate": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/passwordlink/latest/actions/create-secret', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/passwordlink/actions/create-secret/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,8 +87,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/password
   },
   body: JSON.stringify({
     connectionId,
-    "ciphertext": "string",
-    "passwordPartPrivate": "string"
+    arguments: {
+      "ciphertext": "string",
+      "passwordPartPrivate": "string"
+    }
   })
 });
 

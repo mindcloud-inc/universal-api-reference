@@ -3,29 +3,40 @@
 Retrieves a document PDF from Everbill.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/everbill/latest/actions/get-document-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/everbill/actions/get-document-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Everbill `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Everbill `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/everbill/latest/actions/get-document-pdf?connectionId=$CONNECTION_ID&document_name=Ava%20Chen&document_number=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/everbill/actions/get-document-pdf/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "document_name": "Ava Chen",
+    "document_number": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "document_name": "Ava Chen",
-  "document_number": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/everbill/latest/actions/get-document-pdf?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/everbill/actions/get-document-pdf/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "document_name": "Ava Chen",
+      "document_number": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

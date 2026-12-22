@@ -3,29 +3,40 @@
 Deletes a property image from Wasi.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/wasi/latest/actions/remove-property-image
+POST https://connect.mindcloud.co/v2/universal/apps/wasi/actions/remove-property-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wasi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wasi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/wasi/latest/actions/remove-property-image?connectionId=$CONNECTION_ID&image_id=1&property_id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wasi/actions/remove-property-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "image_id": "1",
+    "property_id": "1"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "image_id": "1",
-  "property_id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wasi/latest/actions/remove-property-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wasi/actions/remove-property-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "image_id": "1",
+      "property_id": "1"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,63 +11,70 @@ Track Caltrain routes, stops, service alerts, and live train data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Stop Alerts](actions/get-stop-alerts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/caltrain/latest/actions/get-stop-alerts?connectionId=$CONNECTION_ID&stopId=22nd_street" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/caltrain/actions/get-stop-alerts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "stopId": "22nd_street"
+  }
+}'
 ```
 
 ## Actions (12)
 
 ### Alerts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stop Alerts](actions/get-stop-alerts.md) | GET | Retrieves alerts for a Caltrain stop. |
-| [List Node Service Alerts](actions/list-node-service-alerts.md) | GET | Retrieves service alerts for a Caltrain node. |
-| [List Service Alerts](actions/list-service-alerts.md) | GET | Retrieves Caltrain service alerts. |
+| [Get Stop Alerts](actions/get-stop-alerts.md) | read | Retrieves alerts for a Caltrain stop. |
+| [List Node Service Alerts](actions/list-node-service-alerts.md) | read | Retrieves service alerts for a Caltrain node. |
+| [List Service Alerts](actions/list-service-alerts.md) | read | Retrieves Caltrain service alerts. |
 
 ### Amenity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Stop Amenities](actions/list-stop-amenities.md) | GET | Retrieves amenities for a Caltrain stop. |
-| [Search Amenities](actions/search-amenities.md) | GET | Finds Caltrain amenities within map bounds. |
+| [List Stop Amenities](actions/list-stop-amenities.md) | read | Retrieves amenities for a Caltrain stop. |
+| [Search Amenities](actions/search-amenities.md) | read | Finds Caltrain amenities within map bounds. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Locations](actions/search-locations.md) | GET | Finds Caltrain locations by search query. |
+| [Search Locations](actions/search-locations.md) | read | Finds Caltrain locations by search query. |
 
 ### Route
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Routes](actions/list-routes.md) | GET | Retrieves Caltrain routes. |
+| [List Routes](actions/list-routes.md) | read | Retrieves Caltrain routes. |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stop Predictions](actions/get-stop-predictions.md) | GET | Retrieves arrival predictions for a Caltrain stop. |
-| [Get Trip Updates Feed](actions/list-trip-updates.md) | GET | Retrieves the Caltrain trip updates feed. |
+| [Get Stop Predictions](actions/get-stop-predictions.md) | read | Retrieves arrival predictions for a Caltrain stop. |
+| [Get Trip Updates Feed](actions/list-trip-updates.md) | read | Retrieves the Caltrain trip updates feed. |
 
 ### Stop
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Nearby Stops](actions/list-nearby-stops.md) | GET | Finds Caltrain stops near a location. |
-| [List Route Stops](actions/list-route-stops.md) | GET | Retrieves stops for a Caltrain route. |
+| [List Nearby Stops](actions/list-nearby-stops.md) | read | Finds Caltrain stops near a location. |
+| [List Route Stops](actions/list-route-stops.md) | read | Retrieves stops for a Caltrain route. |
 
 ### Vehicle Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vehicle Positions Feed](actions/list-vehicle-positions.md) | GET | Retrieves the Caltrain vehicle positions feed. |
+| [Get Vehicle Positions Feed](actions/list-vehicle-positions.md) | read | Retrieves the Caltrain vehicle positions feed. |
 

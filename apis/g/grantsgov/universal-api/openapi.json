@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/grantsgov/latest/actions/fetch-opportunity": {
-      "get": {
+    "/v2/universal/apps/grantsgov/actions/fetch-opportunity/run": {
+      "post": {
         "operationId": "grantsgov.fetch-opportunity",
         "summary": "Fetch Opportunity",
         "description": "Retrieves grant opportunity details from Grants.gov by opportunity ID.",
@@ -33,36 +33,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "opportunityId",
-            "in": "query",
-            "required": true,
-            "description": "Numeric Grants.gov opportunity identifier returned by Search Opportunities.",
-            "schema": {
-              "type": "number",
-              "description": "Numeric Grants.gov opportunity identifier returned by Search Opportunities."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "opportunityId"
+                    ],
+                    "properties": {
+                      "opportunityId": {
+                        "type": "number",
+                        "description": "Numeric Grants.gov opportunity identifier returned by Search Opportunities."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -72,8 +79,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -231,122 +237,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/grantsgov/latest/actions/search-opportunities": {
-      "get": {
+    "/v2/universal/apps/grantsgov/actions/search-opportunities/run": {
+      "post": {
         "operationId": "grantsgov.search-opportunities",
         "summary": "Search Opportunities",
         "description": "Finds grant opportunities in Grants.gov by public search filters.",
@@ -358,135 +276,82 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "keyword",
-            "in": "query",
-            "required": false,
-            "description": "Keyword search over public grant opportunity titles and details.",
-            "schema": {
-              "type": "string",
-              "description": "Keyword search over public grant opportunity titles and details."
-            }
-          },
-          {
-            "name": "oppNum",
-            "in": "query",
-            "required": false,
-            "description": "Funding Opportunity Number to search for.",
-            "schema": {
-              "type": "string",
-              "description": "Funding Opportunity Number to search for."
-            }
-          },
-          {
-            "name": "cfda",
-            "in": "query",
-            "required": false,
-            "description": "CFDA or Assistance Listing Number. This key is runtime-verified even though the docs sample still shows aln.",
-            "schema": {
-              "type": "string",
-              "description": "CFDA or Assistance Listing Number. This key is runtime-verified even though the docs sample still shows aln."
-            }
-          },
-          {
-            "name": "agencies",
-            "in": "query",
-            "required": false,
-            "description": "Agency or sub-agency code filter such as HHS or HHS-NIH11.",
-            "schema": {
-              "type": "string",
-              "description": "Agency or sub-agency code filter such as HHS or HHS-NIH11."
-            }
-          },
-          {
-            "name": "eligibilities",
-            "in": "query",
-            "required": false,
-            "description": "Eligibility code filter such as 01 for county governments.",
-            "schema": {
-              "type": "string",
-              "description": "Eligibility code filter such as 01 for county governments."
-            }
-          },
-          {
-            "name": "fundingCategories",
-            "in": "query",
-            "required": false,
-            "description": "Funding activity category code such as HL for Health.",
-            "schema": {
-              "type": "string",
-              "description": "Funding activity category code such as HL for Health."
-            }
-          },
-          {
-            "name": "oppStatuses",
-            "in": "query",
-            "required": false,
-            "description": "One or more opportunity statuses to include.",
-            "schema": {
-              "type": "string",
-              "description": "One or more opportunity statuses to include. Pass multiple values separated by `|`.",
-              "enum": [
-                "archived",
-                "closed",
-                "forecasted",
-                "posted"
-              ],
-              "default": "forecasted|posted"
-            }
-          },
-          {
-            "name": "rows",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of opportunities to return.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum number of opportunities to return.",
-              "default": 10
-            }
-          },
-          {
-            "name": "fundingInstruments",
-            "in": "query",
-            "required": false,
-            "description": "Funding instrument code such as G for Grant or CA for Cooperative Agreement.",
-            "schema": {
-              "type": "string",
-              "description": "Funding instrument code such as G for Grant or CA for Cooperative Agreement."
-            }
-          },
-          {
-            "name": "startRecordNum",
-            "in": "query",
-            "required": false,
-            "description": "Zero-based record offset for paged search results.",
-            "schema": {
-              "type": "number",
-              "description": "Zero-based record offset for paged search results.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "keyword": {
+                        "type": "string",
+                        "description": "Keyword search over public grant opportunity titles and details."
+                      },
+                      "oppNum": {
+                        "type": "string",
+                        "description": "Funding Opportunity Number to search for."
+                      },
+                      "cfda": {
+                        "type": "string",
+                        "description": "CFDA or Assistance Listing Number. This key is runtime-verified even though the docs sample still shows aln."
+                      },
+                      "agencies": {
+                        "type": "string",
+                        "description": "Agency or sub-agency code filter such as HHS or HHS-NIH11."
+                      },
+                      "eligibilities": {
+                        "type": "string",
+                        "description": "Eligibility code filter such as 01 for county governments."
+                      },
+                      "fundingCategories": {
+                        "type": "string",
+                        "description": "Funding activity category code such as HL for Health."
+                      },
+                      "oppStatuses": {
+                        "type": "string",
+                        "description": "One or more opportunity statuses to include. Pass multiple values separated by `|`.",
+                        "enum": [
+                          "archived",
+                          "closed",
+                          "forecasted",
+                          "posted"
+                        ],
+                        "default": "forecasted|posted"
+                      },
+                      "rows": {
+                        "type": "number",
+                        "description": "Maximum number of opportunities to return.",
+                        "default": 10
+                      },
+                      "fundingInstruments": {
+                        "type": "string",
+                        "description": "Funding instrument code such as G for Grant or CA for Cooperative Agreement."
+                      },
+                      "startRecordNum": {
+                        "type": "number",
+                        "description": "Zero-based record offset for paged search results.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -496,8 +361,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -567,122 +431,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

@@ -3,33 +3,37 @@
 Updates an existing invoice in Starfish.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/starfish/latest/actions/update-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/starfish/actions/update-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Starfish `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Starfish `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/starfish/latest/actions/update-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/starfish/actions/update-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "invoiceId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "invoiceId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/starfish/latest/actions/update-invoice', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/starfish/actions/update-invoice/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "invoiceId": 1
+    arguments: {
+      "invoiceId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

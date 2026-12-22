@@ -3,26 +3,28 @@
 Creates a single-use scheduling link in Calendly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-single-use-scheduling-link
+POST https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-single-use-scheduling-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calendly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calendly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-single-use-scheduling-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-single-use-scheduling-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "owner": "https://api.calendly.com/event_types/8d38b11a-269e-4878-ab4a-12048b63906d",
-  "owner_type": "EventType"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "owner": "https://api.calendly.com/event_types/8d38b11a-269e-4878-ab4a-12048b63906d",
+    "owner_type": "EventType"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-single-use-scheduling-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-single-use-scheduling-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/calendly
   },
   body: JSON.stringify({
     connectionId,
-    "owner": "https://api.calendly.com/event_types/8d38b11a-269e-4878-ab4a-12048b63906d",
-    "owner_type": "EventType"
+    arguments: {
+      "owner": "https://api.calendly.com/event_types/8d38b11a-269e-4878-ab4a-12048b63906d",
+      "owner_type": "EventType"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

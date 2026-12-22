@@ -11,76 +11,81 @@ Send SMS campaigns and manage contacts, templates, and responses
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Balance](actions/get-account-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/avoSMS/latest/actions/get-account-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/avoSMS/actions/get-account-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Account Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Balance](actions/get-account-balance.md) | GET | Retrieves your account balance from AvoSMS. |
+| [Get Account Balance](actions/get-account-balance.md) | read | Retrieves your account balance from AvoSMS. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact](actions/add-contact.md) | POST | Creates a new contact in AvoSMS. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from AvoSMS. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in AvoSMS. |
+| [Add Contact](actions/add-contact.md) | create | Creates a new contact in AvoSMS. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from AvoSMS. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in AvoSMS. |
 
 ### Contact List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact List](actions/create-contact-list.md) | POST | Creates a new contact list in AvoSMS. |
-| [Delete Contact List](actions/delete-contact-list.md) | DELETE | Deletes an existing contact list from AvoSMS. |
-| [Get Contact List](actions/get-contact-list.md) | GET | Retrieves a contact list and its contacts from AvoSMS. |
-| [List Contact Lists](actions/list-contact-lists.md) | GET | Retrieves contact lists from AvoSMS. |
-| [Rename Contact List](actions/rename-contact-list.md) | PUT | Updates an existing contact list in AvoSMS. |
+| [Create Contact List](actions/create-contact-list.md) | create | Creates a new contact list in AvoSMS. |
+| [Delete Contact List](actions/delete-contact-list.md) | delete | Deletes an existing contact list from AvoSMS. |
+| [Get Contact List](actions/get-contact-list.md) | read | Retrieves a contact list and its contacts from AvoSMS. |
+| [List Contact Lists](actions/list-contact-lists.md) | read | Retrieves contact lists from AvoSMS. |
+| [Rename Contact List](actions/rename-contact-list.md) | update | Updates an existing contact list in AvoSMS. |
 
 ### Destination
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Destinations](actions/list-available-destinations.md) | GET | Retrieves available destinations from AvoSMS. |
+| [List Available Destinations](actions/list-available-destinations.md) | read | Retrieves available destinations from AvoSMS. |
 
 ### Sender
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sender](actions/create-sender.md) | POST | Creates a new sender in AvoSMS. |
-| [Delete Sender](actions/delete-sender.md) | DELETE | Deletes an existing sender from AvoSMS. |
-| [List Senders](actions/list-senders.md) | GET | Retrieves senders from AvoSMS. |
+| [Create Sender](actions/create-sender.md) | create | Creates a new sender in AvoSMS. |
+| [Delete Sender](actions/delete-sender.md) | delete | Deletes an existing sender from AvoSMS. |
+| [List Senders](actions/list-senders.md) | read | Retrieves senders from AvoSMS. |
 
 ### Sms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send SMS](actions/send-sms.md) | POST | Sends an SMS with AvoSMS. |
+| [Send SMS](actions/send-sms.md) | create | Sends an SMS with AvoSMS. |
 
 ### Sms Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SMS Responses](actions/list-sms-responses.md) | GET | Retrieves SMS responses from AvoSMS. |
+| [List SMS Responses](actions/list-sms-responses.md) | read | Retrieves SMS responses from AvoSMS. |
 
 ### Sms Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create SMS Template](actions/create-sms-template.md) | POST | Creates a new SMS template in AvoSMS. |
-| [Delete SMS Template](actions/delete-sms-template.md) | DELETE | Deletes an existing SMS template from AvoSMS. |
-| [Get SMS Template](actions/get-sms-template.md) | GET | Retrieves an SMS template from AvoSMS. |
-| [List SMS Templates](actions/list-sms-templates.md) | GET | Retrieves SMS templates from AvoSMS. |
-| [Update SMS Template](actions/update-sms-template.md) | PUT | Updates an existing SMS template in AvoSMS. |
+| [Create SMS Template](actions/create-sms-template.md) | create | Creates a new SMS template in AvoSMS. |
+| [Delete SMS Template](actions/delete-sms-template.md) | delete | Deletes an existing SMS template from AvoSMS. |
+| [Get SMS Template](actions/get-sms-template.md) | read | Retrieves an SMS template from AvoSMS. |
+| [List SMS Templates](actions/list-sms-templates.md) | read | Retrieves SMS templates from AvoSMS. |
+| [Update SMS Template](actions/update-sms-template.md) | update | Updates an existing SMS template in AvoSMS. |
 

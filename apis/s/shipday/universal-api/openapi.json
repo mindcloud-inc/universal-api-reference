@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/shipday/latest/actions/add-carrier": {
+    "/v2/universal/apps/shipday/actions/add-carrier/run": {
       "post": {
         "operationId": "shipday.add-carrier",
         "summary": "Add Carrier",
@@ -39,28 +39,31 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "connectionId"
-                ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "name": {
-                    "type": "string",
-                    "description": "Full name of the carrier.",
-                    "example": "John Doe"
-                  },
-                  "email": {
-                    "type": "string",
-                    "description": "Email address for the carrier.",
-                    "example": "user@example.com"
-                  },
-                  "phoneNumber": {
-                    "type": "string",
-                    "description": "Phone number for the carrier.",
-                    "example": "+1-555-123-4567"
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Full name of the carrier.",
+                        "example": "John Doe"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "Email address for the carrier.",
+                        "example": "user@example.com"
+                      },
+                      "phoneNumber": {
+                        "type": "string",
+                        "description": "Phone number for the carrier.",
+                        "example": "+1-555-123-4567"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -77,8 +80,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -103,122 +105,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/assign-order-to-driver": {
-      "put": {
+    "/v2/universal/apps/shipday/actions/assign-order-to-driver/run": {
+      "post": {
         "operationId": "shipday.assign-order-to-driver",
         "summary": "Assign Order to Driver",
         "description": "Assigns an existing order to a driver in Shipday.",
@@ -237,23 +151,31 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "orderId",
-                  "carrierId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "orderId": {
-                    "type": "number",
-                    "description": "Shipday order ID used in the request path.",
-                    "example": 44865172
-                  },
-                  "carrierId": {
-                    "type": "number",
-                    "description": "Shipday carrier ID used in the request path."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "orderId",
+                      "carrierId"
+                    ],
+                    "properties": {
+                      "orderId": {
+                        "type": "number",
+                        "description": "Shipday order ID used in the request path.",
+                        "example": 44865172
+                      },
+                      "carrierId": {
+                        "type": "number",
+                        "description": "Shipday carrier ID used in the request path."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -270,8 +192,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -306,122 +227,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/availability": {
-      "get": {
+    "/v2/universal/apps/shipday/actions/availability/run": {
+      "post": {
         "operationId": "shipday.availability",
         "summary": "Availability",
         "description": "Checks on-demand service availability in Shipday.",
@@ -433,60 +266,57 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "pickupAddress",
-            "in": "query",
-            "required": true,
-            "description": "Pickup address used for on-demand availability lookup.",
-            "schema": {
-              "type": "string",
-              "description": "Pickup address used for on-demand availability lookup.",
-              "example": "1 Wall St, New York, NY 10005, USA"
-            }
-          },
-          {
-            "name": "deliveryAddress",
-            "in": "query",
-            "required": true,
-            "description": "Delivery address used for on-demand availability lookup.",
-            "schema": {
-              "type": "string",
-              "description": "Delivery address used for on-demand availability lookup.",
-              "example": "1000 5th Ave, New York, NY 10028, USA"
-            }
-          },
-          {
-            "name": "deliveryTime",
-            "in": "query",
-            "required": true,
-            "description": "Requested delivery timestamp for the availability check.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Requested delivery timestamp for the availability check.",
-              "example": "2025-06-25T17:20:26Z"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "pickupAddress",
+                      "deliveryAddress",
+                      "deliveryTime"
+                    ],
+                    "properties": {
+                      "pickupAddress": {
+                        "type": "string",
+                        "description": "Pickup address used for on-demand availability lookup.",
+                        "example": "1 Wall St, New York, NY 10005, USA"
+                      },
+                      "deliveryAddress": {
+                        "type": "string",
+                        "description": "Delivery address used for on-demand availability lookup.",
+                        "example": "1000 5th Ave, New York, NY 10028, USA"
+                      },
+                      "deliveryTime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Requested delivery timestamp for the availability check.",
+                        "example": "2025-06-25T17:20:26Z"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -496,8 +326,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -586,121 +415,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/create-order": {
+    "/v2/universal/apps/shipday/actions/create-order/run": {
       "post": {
         "operationId": "shipday.create-order",
         "summary": "Create Order",
@@ -720,260 +461,268 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "orderNumber",
-                  "customerName",
-                  "customerAddress",
-                  "customerPhoneNumber",
-                  "restaurantName",
-                  "restaurantAddress"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "orderNumber": {
-                    "type": "string",
-                    "description": "Alphanumeric identifier for the order.",
-                    "example": "99qT5A"
-                  },
-                  "customerName": {
-                    "type": "string",
-                    "description": "Customer name for the order.",
-                    "example": "Mr. Jhon Mason"
-                  },
-                  "customerAddress": {
-                    "type": "string",
-                    "description": "Customer delivery address.",
-                    "example": "556 Crestlake Dr, San Francisco, CA 94132, USA"
-                  },
-                  "customerEmail": {
-                    "type": "string",
-                    "description": "Customer email address.",
-                    "example": "jhonMason@gmail.com"
-                  },
-                  "customerPhoneNumber": {
-                    "type": "string",
-                    "description": "Customer phone number with country code.",
-                    "example": "+14152392212"
-                  },
-                  "restaurantName": {
-                    "type": "string",
-                    "description": "Restaurant name for the order.",
-                    "example": "Popeyes Louisiana Kitchen"
-                  },
-                  "restaurantAddress": {
-                    "type": "string",
-                    "description": "Restaurant pickup address.",
-                    "example": "890 Geneva Ave, San Francisco, CA 94112, United States"
-                  },
-                  "restaurantPhoneNumber": {
-                    "type": "string",
-                    "description": "Restaurant phone number with country code.",
-                    "example": "+14152392013"
-                  },
-                  "expectedDeliveryDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "Requested delivery date.",
-                    "example": "2021-06-03"
-                  },
-                  "expectedPickupTime": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "Requested pickup time.",
-                    "example": "17:45:00"
-                  },
-                  "expectedDeliveryTime": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "Requested delivery time.",
-                    "example": "19:22:00"
-                  },
-                  "orderItem[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "orderNumber",
+                      "customerName",
+                      "customerAddress",
+                      "customerPhoneNumber",
+                      "restaurantName",
+                      "restaurantAddress"
+                    ],
+                    "properties": {
+                      "orderNumber": {
+                        "type": "string",
+                        "description": "Alphanumeric identifier for the order.",
+                        "example": "99qT5A"
+                      },
+                      "customerName": {
+                        "type": "string",
+                        "description": "Customer name for the order.",
+                        "example": "Mr. Jhon Mason"
+                      },
+                      "customerAddress": {
+                        "type": "string",
+                        "description": "Customer delivery address.",
+                        "example": "556 Crestlake Dr, San Francisco, CA 94132, USA"
+                      },
+                      "customerEmail": {
+                        "type": "string",
+                        "description": "Customer email address.",
+                        "example": "jhonMason@gmail.com"
+                      },
+                      "customerPhoneNumber": {
+                        "type": "string",
+                        "description": "Customer phone number with country code.",
+                        "example": "+14152392212"
+                      },
+                      "restaurantName": {
+                        "type": "string",
+                        "description": "Restaurant name for the order.",
+                        "example": "Popeyes Louisiana Kitchen"
+                      },
+                      "restaurantAddress": {
+                        "type": "string",
+                        "description": "Restaurant pickup address.",
+                        "example": "890 Geneva Ave, San Francisco, CA 94112, United States"
+                      },
+                      "restaurantPhoneNumber": {
+                        "type": "string",
+                        "description": "Restaurant phone number with country code.",
+                        "example": "+14152392013"
+                      },
+                      "expectedDeliveryDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Requested delivery date.",
+                        "example": "2021-06-03"
+                      },
+                      "expectedPickupTime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Requested pickup time.",
+                        "example": "17:45:00"
+                      },
+                      "expectedDeliveryTime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Requested delivery time.",
+                        "example": "19:22:00"
+                      },
+                      "orderItem[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "JSON array of order item objects."
+                      },
+                      "tips": {
+                        "type": "number",
+                        "description": "Tip amount for the order.",
+                        "example": 2.5
+                      },
+                      "tax": {
+                        "type": "number",
+                        "description": "Tax amount for the order.",
+                        "example": 1.5
+                      },
+                      "discountAmount": {
+                        "type": "number",
+                        "description": "Discount amount for the order.",
+                        "example": 1.5
+                      },
+                      "deliveryFee": {
+                        "type": "number",
+                        "description": "Delivery fee charged for the order.",
+                        "example": 3
+                      },
+                      "totalOrderCost": {
+                        "type": "number",
+                        "description": "Total order cost.",
+                        "example": 13.47
+                      },
+                      "pickupInstruction": {
+                        "type": "string",
+                        "description": "Pickup instructions for the carrier."
+                      },
+                      "deliveryInstruction": {
+                        "type": "string",
+                        "description": "Delivery instructions for the carrier.",
+                        "example": "fast"
+                      },
+                      "paymentMethod": {
+                        "type": "string",
+                        "description": "Payment method for the order.",
+                        "example": "credit_card"
+                      },
+                      "pickup": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Pickup details object."
+                      },
+                      "dropoff": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Dropoff details object."
+                      },
+                      "orderSource": {
+                        "type": "string",
+                        "description": "Source of the order.",
+                        "example": "Seamless"
+                      },
+                      "additionalId": {
+                        "type": "string",
+                        "description": "Additional ID for the order.",
+                        "example": "4532"
+                      },
+                      "clientRestaurantId": {
+                        "type": "number",
+                        "description": "Client Restaurant ID.",
+                        "example": 12
+                      },
+                      "creditCardType": {
+                        "type": "string",
+                        "description": "Type of the credit card when payment method is not cash.",
+                        "example": "visa"
+                      },
+                      "creditCardId": {
+                        "type": "number",
+                        "description": "Last four digits of the credit card when payment method is not cash.",
+                        "example": 1234
+                      },
+                      "isCatering": {
+                        "type": "boolean",
+                        "description": "Marker of catering order.",
+                        "example": false
+                      },
+                      "pickup.address": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Address details."
+                      },
+                      "pickup.address.unit": {
+                        "type": "string",
+                        "description": "unit/address line 2",
+                        "example": "Suite 1"
+                      },
+                      "pickup.address.street": {
+                        "type": "string",
+                        "description": "street/address line 1",
+                        "example": "890 Geneva Ave"
+                      },
+                      "pickup.address.city": {
+                        "type": "string",
+                        "description": "Pickup address city.",
+                        "example": "San Francisco"
+                      },
+                      "pickup.address.state": {
+                        "type": "string",
+                        "description": "Pickup address state.",
+                        "example": "CA"
+                      },
+                      "pickup.address.zip": {
+                        "type": "string",
+                        "description": "Pickup address ZIP code.",
+                        "example": "94112"
+                      },
+                      "pickup.address.country": {
+                        "type": "string",
+                        "description": "Pickup address country code.",
+                        "example": "US"
+                      },
+                      "dropoff.address": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Address details."
+                      },
+                      "dropoff.address.unit": {
+                        "type": "string",
+                        "description": "unit/address line 2",
+                        "example": "Apt 2"
+                      },
+                      "dropoff.address.street": {
+                        "type": "string",
+                        "description": "street/address line 1",
+                        "example": "556 Crestlake Dr"
+                      },
+                      "dropoff.address.city": {
+                        "type": "string",
+                        "description": "Dropoff address city.",
+                        "example": "San Francisco"
+                      },
+                      "dropoff.address.state": {
+                        "type": "string",
+                        "description": "Dropoff address state.",
+                        "example": "CA"
+                      },
+                      "dropoff.address.zip": {
+                        "type": "string",
+                        "description": "Dropoff address ZIP code.",
+                        "example": "94132"
+                      },
+                      "dropoff.address.country": {
+                        "type": "string",
+                        "description": "Dropoff address country code.",
+                        "example": "US"
+                      },
+                      "orderItem[].name": {
+                        "type": "string",
+                        "description": "Name of the order item.",
+                        "example": "Popcorn Shrimp"
+                      },
+                      "orderItem[].quantity": {
+                        "type": "number",
+                        "description": "Quantity of the order item.",
+                        "example": 3
+                      },
+                      "orderItem[].unitPrice": {
+                        "type": "number",
+                        "description": "Price of the order item per unit.",
+                        "example": 2.99
+                      },
+                      "orderItem[].addOns[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Array of add-on items."
+                      },
+                      "orderItem[].detail": {
+                        "type": "string",
+                        "description": "Detailed note for the order item.",
+                        "example": "Please add less salt"
+                      }
                     },
-                    "description": "JSON array of order item objects."
-                  },
-                  "tips": {
-                    "type": "number",
-                    "description": "Tip amount for the order.",
-                    "example": 2.5
-                  },
-                  "tax": {
-                    "type": "number",
-                    "description": "Tax amount for the order.",
-                    "example": 1.5
-                  },
-                  "discountAmount": {
-                    "type": "number",
-                    "description": "Discount amount for the order.",
-                    "example": 1.5
-                  },
-                  "deliveryFee": {
-                    "type": "number",
-                    "description": "Delivery fee charged for the order.",
-                    "example": 3
-                  },
-                  "totalOrderCost": {
-                    "type": "number",
-                    "description": "Total order cost.",
-                    "example": 13.47
-                  },
-                  "pickupInstruction": {
-                    "type": "string",
-                    "description": "Pickup instructions for the carrier."
-                  },
-                  "deliveryInstruction": {
-                    "type": "string",
-                    "description": "Delivery instructions for the carrier.",
-                    "example": "fast"
-                  },
-                  "paymentMethod": {
-                    "type": "string",
-                    "description": "Payment method for the order.",
-                    "example": "credit_card"
-                  },
-                  "pickup": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Pickup details object."
-                  },
-                  "dropoff": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Dropoff details object."
-                  },
-                  "orderSource": {
-                    "type": "string",
-                    "description": "Source of the order.",
-                    "example": "Seamless"
-                  },
-                  "additionalId": {
-                    "type": "string",
-                    "description": "Additional ID for the order.",
-                    "example": "4532"
-                  },
-                  "clientRestaurantId": {
-                    "type": "number",
-                    "description": "Client Restaurant ID.",
-                    "example": 12
-                  },
-                  "creditCardType": {
-                    "type": "string",
-                    "description": "Type of the credit card when payment method is not cash.",
-                    "example": "visa"
-                  },
-                  "creditCardId": {
-                    "type": "number",
-                    "description": "Last four digits of the credit card when payment method is not cash.",
-                    "example": 1234
-                  },
-                  "isCatering": {
-                    "type": "boolean",
-                    "description": "Marker of catering order.",
-                    "example": false
-                  },
-                  "pickup.address": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Address details."
-                  },
-                  "pickup.address.unit": {
-                    "type": "string",
-                    "description": "unit/address line 2",
-                    "example": "Suite 1"
-                  },
-                  "pickup.address.street": {
-                    "type": "string",
-                    "description": "street/address line 1",
-                    "example": "890 Geneva Ave"
-                  },
-                  "pickup.address.city": {
-                    "type": "string",
-                    "description": "Pickup address city.",
-                    "example": "San Francisco"
-                  },
-                  "pickup.address.state": {
-                    "type": "string",
-                    "description": "Pickup address state.",
-                    "example": "CA"
-                  },
-                  "pickup.address.zip": {
-                    "type": "string",
-                    "description": "Pickup address ZIP code.",
-                    "example": "94112"
-                  },
-                  "pickup.address.country": {
-                    "type": "string",
-                    "description": "Pickup address country code.",
-                    "example": "US"
-                  },
-                  "dropoff.address": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Address details."
-                  },
-                  "dropoff.address.unit": {
-                    "type": "string",
-                    "description": "unit/address line 2",
-                    "example": "Apt 2"
-                  },
-                  "dropoff.address.street": {
-                    "type": "string",
-                    "description": "street/address line 1",
-                    "example": "556 Crestlake Dr"
-                  },
-                  "dropoff.address.city": {
-                    "type": "string",
-                    "description": "Dropoff address city.",
-                    "example": "San Francisco"
-                  },
-                  "dropoff.address.state": {
-                    "type": "string",
-                    "description": "Dropoff address state.",
-                    "example": "CA"
-                  },
-                  "dropoff.address.zip": {
-                    "type": "string",
-                    "description": "Dropoff address ZIP code.",
-                    "example": "94132"
-                  },
-                  "dropoff.address.country": {
-                    "type": "string",
-                    "description": "Dropoff address country code.",
-                    "example": "US"
-                  },
-                  "orderItem[].name": {
-                    "type": "string",
-                    "description": "Name of the order item.",
-                    "example": "Popcorn Shrimp"
-                  },
-                  "orderItem[].quantity": {
-                    "type": "number",
-                    "description": "Quantity of the order item.",
-                    "example": 3
-                  },
-                  "orderItem[].unitPrice": {
-                    "type": "number",
-                    "description": "Price of the order item per unit.",
-                    "example": 2.99
-                  },
-                  "orderItem[].addOns[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Array of add-on items."
-                  },
-                  "orderItem[].detail": {
-                    "type": "string",
-                    "description": "Detailed note for the order item.",
-                    "example": "Please add less salt"
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -990,8 +739,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1016,122 +764,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/delete-order": {
-      "delete": {
+    "/v2/universal/apps/shipday/actions/delete-order/run": {
+      "post": {
         "operationId": "shipday.delete-order",
         "summary": "Delete Order",
         "description": "Deletes an existing order from Shipday.",
@@ -1143,28 +803,40 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "orderId",
-            "in": "query",
-            "required": true,
-            "description": "Shipday order ID used in the request path.",
-            "schema": {
-              "type": "number",
-              "description": "Shipday order ID used in the request path.",
-              "example": 44865172
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "orderId"
+                    ],
+                    "properties": {
+                      "orderId": {
+                        "type": "number",
+                        "description": "Shipday order ID used in the request path.",
+                        "example": 44865172
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1174,8 +846,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1200,122 +871,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/get-estimate": {
-      "get": {
+    "/v2/universal/apps/shipday/actions/get-estimate/run": {
+      "post": {
         "operationId": "shipday.get-estimate",
         "summary": "Get Estimate",
         "description": "Retrieves an estimate from Shipday for an order.",
@@ -1327,37 +910,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "orderId",
-            "in": "query",
-            "required": true,
-            "description": "Shipday order ID used in the request path.",
-            "schema": {
-              "type": "number",
-              "description": "Shipday order ID used in the request path.",
-              "example": 44865172
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "orderId"
+                    ],
+                    "properties": {
+                      "orderId": {
+                        "type": "number",
+                        "description": "Shipday order ID used in the request path.",
+                        "example": 44865172
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1367,8 +957,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1437,122 +1026,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/list-active-orders": {
-      "get": {
+    "/v2/universal/apps/shipday/actions/list-active-orders/run": {
+      "post": {
         "operationId": "shipday.list-active-orders",
         "summary": "List Active Orders",
         "description": "Retrieves active orders from Shipday.",
@@ -1564,26 +1065,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1593,8 +1100,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1793,122 +1299,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/list-carriers": {
-      "get": {
+    "/v2/universal/apps/shipday/actions/list-carriers/run": {
+      "post": {
         "operationId": "shipday.list-carriers",
         "summary": "List Carriers",
         "description": "Retrieves all available carriers from Shipday.",
@@ -1920,26 +1338,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1949,8 +1373,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2021,122 +1444,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/list-services": {
-      "get": {
+    "/v2/universal/apps/shipday/actions/list-services/run": {
+      "post": {
         "operationId": "shipday.list-services",
         "summary": "List Services",
         "description": "Retrieves all available services from Shipday.",
@@ -2148,26 +1483,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2177,8 +1518,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2217,122 +1557,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/retrieve-order-delivery-progress": {
-      "get": {
+    "/v2/universal/apps/shipday/actions/retrieve-order-delivery-progress/run": {
+      "post": {
         "operationId": "shipday.retrieve-order-delivery-progress",
         "summary": "Retrieve Order Delivery Progress",
         "description": "Retrieves order delivery progress from Shipday.",
@@ -2344,37 +1596,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "trackingId",
-            "in": "query",
-            "required": true,
-            "description": "Shipday tracking token from the order tracking link.",
-            "schema": {
-              "type": "string",
-              "description": "Shipday tracking token from the order tracking link.",
-              "example": "cHB2eWZhcWE="
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "trackingId"
+                    ],
+                    "properties": {
+                      "trackingId": {
+                        "type": "string",
+                        "description": "Shipday tracking token from the order tracking link.",
+                        "example": "cHB2eWZhcWE="
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2384,8 +1643,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2595,122 +1853,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/retrieve-order-details": {
-      "get": {
+    "/v2/universal/apps/shipday/actions/retrieve-order-details/run": {
+      "post": {
         "operationId": "shipday.retrieve-order-details",
         "summary": "Retrieve Order Details",
         "description": "Retrieves order details from Shipday.",
@@ -2722,37 +1892,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "orderNumber",
-            "in": "query",
-            "required": true,
-            "description": "Shipday order reference used in the request path.",
-            "schema": {
-              "type": "string",
-              "description": "Shipday order reference used in the request path.",
-              "example": "Test order 002"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "orderNumber"
+                    ],
+                    "properties": {
+                      "orderNumber": {
+                        "type": "string",
+                        "description": "Shipday order reference used in the request path.",
+                        "example": "Test order 002"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2762,8 +1939,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2962,122 +2138,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/search-delivery-orders": {
-      "get": {
+    "/v2/universal/apps/shipday/actions/search-delivery-orders/run": {
+      "post": {
         "operationId": "shipday.search-delivery-orders",
         "summary": "Search Delivery Orders",
         "description": "Finds delivery orders in Shipday by query filters.",
@@ -3089,83 +2177,60 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "startTime",
-            "in": "query",
-            "required": false,
-            "description": "Start timestamp for the delivery-order query window.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Start timestamp for the delivery-order query window.",
-              "example": "2020-01-01T00:00:00Z"
-            }
-          },
-          {
-            "name": "endTime",
-            "in": "query",
-            "required": false,
-            "description": "End timestamp for the delivery-order query window.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "End timestamp for the delivery-order query window.",
-              "example": "2021-04-11T23:59:59Z"
-            }
-          },
-          {
-            "name": "orderStatus",
-            "in": "query",
-            "required": false,
-            "description": "Order-status filter applied to the query.",
-            "schema": {
-              "type": "string",
-              "description": "Order-status filter applied to the query.",
-              "example": "ALREADY_DELIVERED"
-            }
-          },
-          {
-            "name": "startCursor",
-            "in": "query",
-            "required": false,
-            "description": "Start cursor for the returned order range.",
-            "schema": {
-              "type": "number",
-              "description": "Start cursor for the returned order range.",
-              "example": 1
-            }
-          },
-          {
-            "name": "endCursor",
-            "in": "query",
-            "required": false,
-            "description": "End cursor for the returned order range.",
-            "schema": {
-              "type": "number",
-              "description": "End cursor for the returned order range.",
-              "example": 3
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "startTime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Start timestamp for the delivery-order query window.",
+                        "example": "2020-01-01T00:00:00Z"
+                      },
+                      "endTime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "End timestamp for the delivery-order query window.",
+                        "example": "2021-04-11T23:59:59Z"
+                      },
+                      "orderStatus": {
+                        "type": "string",
+                        "description": "Order-status filter applied to the query.",
+                        "example": "ALREADY_DELIVERED"
+                      },
+                      "startCursor": {
+                        "type": "number",
+                        "description": "Start cursor for the returned order range.",
+                        "example": 1
+                      },
+                      "endCursor": {
+                        "type": "number",
+                        "description": "End cursor for the returned order range.",
+                        "example": 3
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3175,8 +2240,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3201,122 +2265,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/set-order-ready-to-pickup": {
-      "put": {
+    "/v2/universal/apps/shipday/actions/set-order-ready-to-pickup/run": {
+      "post": {
         "operationId": "shipday.set-order-ready-to-pickup",
         "summary": "Set Order Ready to Pickup",
         "description": "Marks an existing order ready for pickup in Shipday.",
@@ -3335,24 +2311,32 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "orderId",
-                  "readyToPickup"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "orderId": {
-                    "type": "number",
-                    "description": "Shipday order ID used in the request path.",
-                    "example": 44865172
-                  },
-                  "readyToPickup": {
-                    "type": "boolean",
-                    "description": "Pickup-ready status sent in the request body.",
-                    "example": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "orderId",
+                      "readyToPickup"
+                    ],
+                    "properties": {
+                      "orderId": {
+                        "type": "number",
+                        "description": "Shipday order ID used in the request path.",
+                        "example": 44865172
+                      },
+                      "readyToPickup": {
+                        "type": "boolean",
+                        "description": "Pickup-ready status sent in the request body.",
+                        "example": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3369,8 +2353,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3395,122 +2378,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/unassign-order-from-driver": {
-      "put": {
+    "/v2/universal/apps/shipday/actions/unassign-order-from-driver/run": {
+      "post": {
         "operationId": "shipday.unassign-order-from-driver",
         "summary": "Unassign Order from Driver",
         "description": "Unassigns an existing order from a driver in Shipday.",
@@ -3529,18 +2424,26 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "orderId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "orderId": {
-                    "type": "number",
-                    "description": "Shipday order ID used in the request path.",
-                    "example": 44865172
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "orderId"
+                    ],
+                    "properties": {
+                      "orderId": {
+                        "type": "number",
+                        "description": "Shipday order ID used in the request path.",
+                        "example": 44865172
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3557,8 +2460,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3593,122 +2495,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/shipday/latest/actions/update-order-status": {
-      "put": {
+    "/v2/universal/apps/shipday/actions/update-order-status/run": {
+      "post": {
         "operationId": "shipday.update-order-status",
         "summary": "Update Order Status",
         "description": "Updates an existing order status in Shipday.",
@@ -3727,24 +2541,32 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "orderId",
-                  "status"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "orderId": {
-                    "type": "number",
-                    "description": "Shipday order ID used in the request path.",
-                    "example": 44865172
-                  },
-                  "status": {
-                    "type": "string",
-                    "description": "Delivery status value sent in the request body.",
-                    "example": "STARTED"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "orderId",
+                      "status"
+                    ],
+                    "properties": {
+                      "orderId": {
+                        "type": "number",
+                        "description": "Shipday order ID used in the request path.",
+                        "example": 44865172
+                      },
+                      "status": {
+                        "type": "string",
+                        "description": "Delivery status value sent in the request body.",
+                        "example": "STARTED"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3761,8 +2583,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3801,122 +2622,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

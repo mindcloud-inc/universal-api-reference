@@ -3,25 +3,27 @@
 Bulk uploads image URLs for alt text generation in AltText.Ai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/altTextAi/latest/actions/bulk-upload-images
+POST https://connect.mindcloud.co/v2/universal/apps/altTextAi/actions/bulk-upload-images/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AltText.Ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AltText.Ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/altTextAi/latest/actions/bulk-upload-images" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/altTextAi/actions/bulk-upload-images/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/altTextAi/latest/actions/bulk-upload-images', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/altTextAi/actions/bulk-upload-images/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/altTextA
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string"
+    arguments: {
+      "file": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

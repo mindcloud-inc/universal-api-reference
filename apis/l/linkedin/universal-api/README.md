@@ -11,42 +11,47 @@ Manage organization posts, comments, images, and profile data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Info](actions/get-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkedin/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkedin/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Finalize Video Upload](actions/finalize-video-upload.md) | PUT | Finalizes a video upload in LinkedIn. |
-| [Get Document](actions/get-document.md) | GET | Retrieves a document from LinkedIn. |
-| [Get Image](actions/get-image.md) | GET | Retrieves an image from LinkedIn. |
-| [Get Video](actions/get-video.md) | GET | Retrieves a video from LinkedIn. |
-| [Initialize Document Upload](actions/initialize-document-upload.md) | POST | Initializes a document upload in LinkedIn. |
-| [Initialize Image Upload](actions/initialize-image-upload.md) | POST | Initializes an image upload in LinkedIn. |
-| [Initialize Video Upload](actions/initialize-video-upload.md) | POST | Initializes a video upload in LinkedIn. |
+| [Finalize Video Upload](actions/finalize-video-upload.md) | update | Finalizes a video upload in LinkedIn. |
+| [Get Document](actions/get-document.md) | read | Retrieves a document from LinkedIn. |
+| [Get Image](actions/get-image.md) | read | Retrieves an image from LinkedIn. |
+| [Get Video](actions/get-video.md) | read | Retrieves a video from LinkedIn. |
+| [Initialize Document Upload](actions/initialize-document-upload.md) | create | Initializes a document upload in LinkedIn. |
+| [Initialize Image Upload](actions/initialize-image-upload.md) | create | Initializes an image upload in LinkedIn. |
+| [Initialize Video Upload](actions/initialize-video-upload.md) | create | Initializes a video upload in LinkedIn. |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Post](actions/create-post.md) | POST | Creates a new post in LinkedIn. |
-| [Delete Post](actions/delete-post.md) | DELETE | Deletes an existing post from LinkedIn. |
-| [Update Post](actions/update-post.md) | PUT | Updates an existing post in LinkedIn. |
+| [Create Post](actions/create-post.md) | create | Creates a new post in LinkedIn. |
+| [Delete Post](actions/delete-post.md) | delete | Deletes an existing post from LinkedIn. |
+| [Update Post](actions/update-post.md) | update | Updates an existing post in LinkedIn. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET | Retrieves the authenticated user's profile from LinkedIn. |
+| [Get User Info](actions/get-user-info.md) | read | Retrieves the authenticated user's profile from LinkedIn. |
 

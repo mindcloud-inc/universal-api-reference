@@ -3,29 +3,40 @@
 Retrieves a worldwide URL overview from SE Ranking Data.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/get-worldwide-url-overview
+POST https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/get-worldwide-url-overview/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SE Ranking Data `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SE Ranking Data `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/get-worldwide-url-overview?connectionId=$CONNECTION_ID&source=us&url=https%3A%2F%2Fseranking.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/get-worldwide-url-overview/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "source": "us",
+    "url": "https://seranking.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "source": "us",
-  "url": "https://seranking.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/get-worldwide-url-overview?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/get-worldwide-url-overview/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "source": "us",
+      "url": "https://seranking.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

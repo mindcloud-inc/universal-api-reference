@@ -10,58 +10,63 @@ Create invoices, track expenses, and manage business profile data in Finmei.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Invoices](actions/list-invoices.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/finmei/latest/actions/list-invoices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finmei/actions/list-invoices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Attachments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Expense](actions/download-expense.md) | GET |  |
-| [Download Invoice](actions/download-invoice.md) | GET |  |
-| [Replace Expense File](actions/replace-expense-file.md) | PUT |  |
+| [Download Expense](actions/download-expense.md) | read |  |
+| [Download Invoice](actions/download-invoice.md) | read |  |
+| [Replace Expense File](actions/replace-expense-file.md) | update |  |
 
 ### Company Infos
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile](actions/get-profile.md) | GET |  |
+| [Get Profile](actions/get-profile.md) | read |  |
 
 ### Expenses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Expense](actions/create-expense.md) | POST |  |
-| [Delete Expense](actions/delete-expense.md) | DELETE |  |
-| [Get Expense](actions/get-expense.md) | GET |  |
-| [List Expenses](actions/list-expenses.md) | GET |  |
-| [Patch Expense](actions/patch-expense.md) | PUT |  |
-| [Update Expense](actions/update-expense.md) | PUT |  |
+| [Create Expense](actions/create-expense.md) | create |  |
+| [Delete Expense](actions/delete-expense.md) | delete |  |
+| [Get Expense](actions/get-expense.md) | read |  |
+| [List Expenses](actions/list-expenses.md) | read |  |
+| [Patch Expense](actions/patch-expense.md) | update |  |
+| [Update Expense](actions/update-expense.md) | update |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST |  |
-| [Delete Invoice](actions/delete-invoice.md) | DELETE |  |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
-| [Patch Invoice](actions/patch-invoice.md) | PUT |  |
-| [Update Invoice](actions/update-invoice.md) | PUT |  |
+| [Create Invoice](actions/create-invoice.md) | create |  |
+| [Delete Invoice](actions/delete-invoice.md) | delete |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
+| [Patch Invoice](actions/patch-invoice.md) | update |  |
+| [Update Invoice](actions/update-invoice.md) | update |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET |  |
+| [List Currencies](actions/list-currencies.md) | read |  |
 

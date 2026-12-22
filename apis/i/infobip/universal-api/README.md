@@ -11,116 +11,121 @@ Send and manage SMS, email, and 2FA messaging with Infobip.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Outbound SMS Delivery Reports](actions/get-outbound-sms-delivery-reports.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/infobip/latest/actions/get-outbound-sms-delivery-reports?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/infobip/actions/get-outbound-sms-delivery-reports/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### 2fa Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create 2FA Application](actions/create2fa-application.md) | POST |  |
-| [Get 2FA Applications](actions/get2fa-applications.md) | GET |  |
+| [Create 2FA Application](actions/create2fa-application.md) | create |  |
+| [Get 2FA Applications](actions/get2fa-applications.md) | read |  |
 
 ### 2fa Pin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send 2FA PIN Code Over SMS](actions/send2fa-pin-code-over-sms.md) | POST |  |
-| [Verify 2FA PIN](actions/verify2fa-pin.md) | PUT |  |
+| [Send 2FA PIN Code Over SMS](actions/send2fa-pin-code-over-sms.md) | create |  |
+| [Verify 2FA PIN](actions/verify2fa-pin.md) | update |  |
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Balance](actions/get-account-balance.md) | GET |  |
+| [Get Account Balance](actions/get-account-balance.md) | read |  |
 
 ### Email Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Email Domain](actions/add-email-domain.md) | POST |  |
-| [Delete Email Domain](actions/delete-email-domain.md) | DELETE |  |
-| [Get Email Domain Details](actions/get-email-domain-details.md) | GET |  |
-| [Get Email Domains](actions/get-email-domains.md) | GET |  |
-| [Update Email Domain Tracking Events](actions/update-email-domain-tracking-events.md) | PUT |  |
-| [Verify Email Domain](actions/verify-email-domain.md) | PUT |  |
+| [Add Email Domain](actions/add-email-domain.md) | create |  |
+| [Delete Email Domain](actions/delete-email-domain.md) | delete |  |
+| [Get Email Domain Details](actions/get-email-domain-details.md) | read |  |
+| [Get Email Domains](actions/get-email-domains.md) | read |  |
+| [Update Email Domain Tracking Events](actions/update-email-domain-tracking-events.md) | update |  |
+| [Verify Email Domain](actions/verify-email-domain.md) | update |  |
 
 ### Email Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Email Message Logs](actions/get-email-message-logs.md) | GET |  |
-| [Get Outbound Email Delivery Reports](actions/get-outbound-email-delivery-reports.md) | GET |  |
-| [Send Email Messages](actions/send-email-messages.md) | POST |  |
-| [Send Fully Featured Email](actions/send-fully-featured-email.md) | POST |  |
+| [Get Email Message Logs](actions/get-email-message-logs.md) | read |  |
+| [Get Outbound Email Delivery Reports](actions/get-outbound-email-delivery-reports.md) | read |  |
+| [Send Email Messages](actions/send-email-messages.md) | create |  |
+| [Send Fully Featured Email](actions/send-fully-featured-email.md) | create |  |
 
 ### Email Suppression
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Email Suppressions](actions/add-email-suppressions.md) | POST |  |
-| [Delete Email Suppressions](actions/delete-email-suppressions.md) | DELETE |  |
-| [Get Email Suppressions](actions/get-email-suppressions.md) | GET |  |
-| [Get Suppression Domains](actions/get-suppression-domains.md) | GET |  |
+| [Add Email Suppressions](actions/add-email-suppressions.md) | create |  |
+| [Delete Email Suppressions](actions/delete-email-suppressions.md) | delete |  |
+| [Get Email Suppressions](actions/get-email-suppressions.md) | read |  |
+| [Get Suppression Domains](actions/get-suppression-domains.md) | read |  |
 
 ### Email Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email Template](actions/create-email-template.md) | POST |  |
-| [Delete Email Template](actions/delete-email-template.md) | DELETE |  |
-| [Generate Email Template Preview](actions/generate-email-template-preview.md) | GET |  |
-| [Get Email Template](actions/get-email-template.md) | GET |  |
-| [Get Email Templates](actions/get-email-templates.md) | GET |  |
-| [Update Email Template](actions/update-email-template.md) | PUT |  |
+| [Create Email Template](actions/create-email-template.md) | create |  |
+| [Delete Email Template](actions/delete-email-template.md) | delete |  |
+| [Generate Email Template Preview](actions/generate-email-template-preview.md) | read |  |
+| [Get Email Template](actions/get-email-template.md) | read |  |
+| [Get Email Templates](actions/get-email-templates.md) | read |  |
+| [Update Email Template](actions/update-email-template.md) | update |  |
 
 ### Email Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Email Validations](actions/request-email-validations.md) | POST |  |
-| [Validate Email Address](actions/validate-email-address.md) | POST |  |
+| [Request Email Validations](actions/request-email-validations.md) | create |  |
+| [Validate Email Address](actions/validate-email-address.md) | create |  |
 
 ### Inbound Sms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inbound SMS Messages](actions/get-inbound-sms-messages.md) | GET |  |
+| [Get Inbound SMS Messages](actions/get-inbound-sms-messages.md) | read |  |
 
 ### Scheduled Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Scheduled Email Statuses](actions/get-scheduled-email-statuses.md) | GET |  |
-| [Get Scheduled Emails](actions/get-scheduled-emails.md) | GET |  |
-| [Reschedule Emails](actions/reschedule-emails.md) | PUT |  |
-| [Update Scheduled Email Statuses](actions/update-scheduled-email-statuses.md) | PUT |  |
+| [Get Scheduled Email Statuses](actions/get-scheduled-email-statuses.md) | read |  |
+| [Get Scheduled Emails](actions/get-scheduled-emails.md) | read |  |
+| [Reschedule Emails](actions/reschedule-emails.md) | update |  |
+| [Update Scheduled Email Statuses](actions/update-scheduled-email-statuses.md) | update |  |
 
 ### Scheduled Sms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Scheduled SMS Message Status](actions/get-scheduled-sms-message-status.md) | GET |  |
-| [Get Scheduled SMS Messages](actions/get-scheduled-sms-messages.md) | GET |  |
-| [Reschedule SMS Messages](actions/reschedule-sms-messages.md) | PUT |  |
-| [Update Scheduled SMS Message Status](actions/update-scheduled-sms-message-status.md) | PUT |  |
+| [Get Scheduled SMS Message Status](actions/get-scheduled-sms-message-status.md) | read |  |
+| [Get Scheduled SMS Messages](actions/get-scheduled-sms-messages.md) | read |  |
+| [Reschedule SMS Messages](actions/reschedule-sms-messages.md) | update |  |
+| [Update Scheduled SMS Message Status](actions/update-scheduled-sms-message-status.md) | update |  |
 
 ### Sms Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Outbound SMS Delivery Reports](actions/get-outbound-sms-delivery-reports.md) | GET |  |
-| [Get Outbound SMS Message Logs](actions/get-outbound-sms-message-logs.md) | GET |  |
-| [Preview SMS Message](actions/preview-sms-message.md) | GET |  |
-| [Send SMS Message](actions/send-sms-message.md) | POST |  |
+| [Get Outbound SMS Delivery Reports](actions/get-outbound-sms-delivery-reports.md) | read |  |
+| [Get Outbound SMS Message Logs](actions/get-outbound-sms-message-logs.md) | read |  |
+| [Preview SMS Message](actions/preview-sms-message.md) | read |  |
+| [Send SMS Message](actions/send-sms-message.md) | create |  |
 

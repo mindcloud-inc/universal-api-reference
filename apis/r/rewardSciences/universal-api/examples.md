@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Reward Sciences connection describe
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rewardSciences/latest/actions/list-reward-categories?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rewardSciences/actions/list-reward-categories/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rewardSciences/latest/actions/list-reward-categories?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rewardSciences/actions/list-reward-categories/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,19 +60,21 @@ See the full [List Reward Categories action reference](actions/list-reward-categ
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rewardSciences/latest/actions/assign-external-identity-to-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rewardSciences/actions/assign-external-identity-to-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": 1,
-  "idp": "string",
-  "identity": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": 1,
+    "idp": "string",
+    "identity": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rewardSciences/latest/actions/assign-external-identity-to-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rewardSciences/actions/assign-external-identity-to-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,9 +82,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rewardSc
   },
   body: JSON.stringify({
     connectionId,
-    "userId": 1,
-    "idp": "string",
-    "identity": "string"
+    arguments: {
+      "userId": 1,
+      "idp": "string",
+      "identity": "string"
+    }
   })
 });
 

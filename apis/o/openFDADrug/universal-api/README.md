@@ -10,88 +10,95 @@ Public FDA drug datasets exposed through the official openFDA Drug API, includin
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Count Drug Adverse Event Records](actions/count-drug-adverse-event-records.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openFDADrug/latest/actions/count-drug-adverse-event-records?connectionId=$CONNECTION_ID&count=patient.drug.medicinalproduct.exact" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openFDADrug/actions/count-drug-adverse-event-records/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "count": "patient.drug.medicinalproduct.exact"
+  }
+}'
 ```
 
 ## Actions (12)
 
 ### Drug Adverse Event Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Drug Adverse Event Records](actions/count-drug-adverse-event-records.md) | GET | Counts drug adverse event records in openFDA Drug by field. |
+| [Count Drug Adverse Event Records](actions/count-drug-adverse-event-records.md) | read | Counts drug adverse event records in openFDA Drug by field. |
 
 ### Drug Adverse Event Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Drug Adverse Event Records](actions/search-drug-adverse-event-records.md) | GET | Finds drug adverse event records in openFDA Drug. |
+| [Search Drug Adverse Event Records](actions/search-drug-adverse-event-records.md) | read | Finds drug adverse event records in openFDA Drug. |
 
 ### Drug Enforcement Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Drug Enforcement Records](actions/count-drug-enforcement-records.md) | GET | Counts drug recall enforcement records in openFDA Drug by field. |
+| [Count Drug Enforcement Records](actions/count-drug-enforcement-records.md) | read | Counts drug recall enforcement records in openFDA Drug by field. |
 
 ### Drug Enforcement Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Drug Enforcement Records](actions/search-drug-enforcement-records.md) | GET | Finds drug recall enforcement records in openFDA Drug. |
+| [Search Drug Enforcement Records](actions/search-drug-enforcement-records.md) | read | Finds drug recall enforcement records in openFDA Drug. |
 
 ### Drug Label Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Drug Label Records](actions/count-drug-label-records.md) | GET | Counts drug label records in openFDA Drug by field. |
+| [Count Drug Label Records](actions/count-drug-label-records.md) | read | Counts drug label records in openFDA Drug by field. |
 
 ### Drug Label Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Drug Label Records](actions/search-drug-label-records.md) | GET | Finds drug label records in openFDA Drug. |
+| [Search Drug Label Records](actions/search-drug-label-records.md) | read | Finds drug label records in openFDA Drug. |
 
 ### Drug Ndc Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Drug NDC Records](actions/count-drug-ndc-records.md) | GET | Counts drug NDC records in openFDA Drug by field. |
+| [Count Drug NDC Records](actions/count-drug-ndc-records.md) | read | Counts drug NDC records in openFDA Drug by field. |
 
 ### Drug Ndc Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Drug NDC Records](actions/search-drug-ndc-records.md) | GET | Finds drug NDC records in openFDA Drug. |
+| [Search Drug NDC Records](actions/search-drug-ndc-records.md) | read | Finds drug NDC records in openFDA Drug. |
 
 ### Drug Shortage Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Drug Shortage Records](actions/count-drug-shortage-records.md) | GET | Counts drug shortage records in openFDA Drug by field. |
+| [Count Drug Shortage Records](actions/count-drug-shortage-records.md) | read | Counts drug shortage records in openFDA Drug by field. |
 
 ### Drug Shortage Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Drug Shortage Records](actions/search-drug-shortage-records.md) | GET | Finds drug shortage records in openFDA Drug. |
+| [Search Drug Shortage Records](actions/search-drug-shortage-records.md) | read | Finds drug shortage records in openFDA Drug. |
 
 ### Drugs@fda Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Drugs@FDA Records](actions/count-drugs-fda-records.md) | GET | Counts Drugs@FDA records in openFDA Drug by field. |
+| [Count Drugs@FDA Records](actions/count-drugs-fda-records.md) | read | Counts Drugs@FDA records in openFDA Drug by field. |
 
 ### Drugs@fda Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Drugs@FDA Records](actions/search-drugs-fda-records.md) | GET | Finds Drugs@FDA records in openFDA Drug. |
+| [Search Drugs@FDA Records](actions/search-drugs-fda-records.md) | read | Finds Drugs@FDA records in openFDA Drug. |
 

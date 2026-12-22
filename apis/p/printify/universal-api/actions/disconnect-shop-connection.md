@@ -3,28 +3,38 @@
 Disconnects a Printify shop connection.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/printify/latest/actions/disconnect-shop-connection
+POST https://connect.mindcloud.co/v2/universal/apps/printify/actions/disconnect-shop-connection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Printify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Printify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/printify/latest/actions/disconnect-shop-connection?connectionId=$CONNECTION_ID&shop_id=27141936" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printify/actions/disconnect-shop-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "shop_id": "27141936"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "shop_id": "27141936"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/printify/latest/actions/disconnect-shop-connection?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printify/actions/disconnect-shop-connection/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "shop_id": "27141936"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

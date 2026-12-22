@@ -3,27 +3,29 @@
 Creates a new folder in Checkmk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/checkmk/latest/actions/create-folder
+POST https://connect.mindcloud.co/v2/universal/apps/checkmk/actions/create-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Checkmk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Checkmk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/checkmk/latest/actions/create-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkmk/actions/create-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "title": "string",
-  "parent": "~"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "title": "string",
+    "parent": "~"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/checkmk/latest/actions/create-folder', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkmk/actions/create-folder/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/checkmk/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "title": "string",
-    "parent": "~"
+    arguments: {
+      "name": "Ava Chen",
+      "title": "string",
+      "parent": "~"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

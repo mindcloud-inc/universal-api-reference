@@ -3,33 +3,48 @@
 Retrieves the content of a range in Zoho Sheet.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/get-content-of-range
+POST https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/get-content-of-range/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Sheet `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Sheet `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/get-content-of-range?connectionId=$CONNECTION_ID&resourceId=string&worksheetName=Ava%20Chen&startRow=1&startColumn=1&endRow=1&endColumn=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/get-content-of-range/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "resourceId": "string",
+    "worksheetName": "Ava Chen",
+    "startRow": 1,
+    "startColumn": 1,
+    "endRow": 1,
+    "endColumn": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "resourceId": "string",
-  "worksheetName": "Ava Chen",
-  "startRow": "1",
-  "startColumn": "1",
-  "endRow": "1",
-  "endColumn": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/get-content-of-range?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/get-content-of-range/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "resourceId": "string",
+      "worksheetName": "Ava Chen",
+      "startRow": 1,
+      "startColumn": 1,
+      "endRow": 1,
+      "endColumn": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -37,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

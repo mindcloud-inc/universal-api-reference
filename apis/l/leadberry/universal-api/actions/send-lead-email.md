@@ -3,30 +3,32 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/leadberry/latest/actions/send-lead-email
+POST https://connect.mindcloud.co/v2/universal/apps/leadberry/actions/send-lead-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leadberry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leadberry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leadberry/latest/actions/send-lead-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadberry/actions/send-lead-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "address": "string",
-  "visibleUrlId": "https://example.com",
-  "date": "2026-05-07T12:00:00.000Z",
-  "source": "string",
-  "country": "string",
-  "landingPagePath": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "string",
+    "visibleUrlId": "https://example.com",
+    "date": "2026-05-07T12:00:00.000Z",
+    "source": "string",
+    "country": "string",
+    "landingPagePath": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leadberry/latest/actions/send-lead-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadberry/actions/send-lead-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leadberr
   },
   body: JSON.stringify({
     connectionId,
-    "address": "string",
-    "visibleUrlId": "https://example.com",
-    "date": "2026-05-07T12:00:00.000Z",
-    "source": "string",
-    "country": "string",
-    "landingPagePath": "string"
+    arguments: {
+      "address": "string",
+      "visibleUrlId": "https://example.com",
+      "date": "2026-05-07T12:00:00.000Z",
+      "source": "string",
+      "country": "string",
+      "landingPagePath": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,38 @@
 Generates a Waze map URL for coordinates and zoom.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/wazeDeepLinks/latest/actions/show-location-on-map
+POST https://connect.mindcloud.co/v2/universal/apps/wazeDeepLinks/actions/show-location-on-map/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Waze Deep Links `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Waze Deep Links `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wazeDeepLinks/latest/actions/show-location-on-map?connectionId=$CONNECTION_ID&ll=45.6906304%2C-120.810983" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wazeDeepLinks/actions/show-location-on-map/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ll": "45.6906304,-120.810983"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "ll": "45.6906304,-120.810983"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wazeDeepLinks/latest/actions/show-location-on-map?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wazeDeepLinks/actions/show-location-on-map/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "ll": "45.6906304,-120.810983"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,23 +11,30 @@ Validate email lists with no2bounce bulk verification jobs and retrieve validati
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Bulk Validation Status](actions/get-bulk-validation-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/no2bounce/latest/actions/get-bulk-validation-status?connectionId=$CONNECTION_ID&trackingId=Paste%20the%20tracking%20ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/no2bounce/actions/get-bulk-validation-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "trackingId": "Paste the tracking ID"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Validation Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bulk Validation Status](actions/get-bulk-validation-status.md) | GET | Retrieves bulk validation status from no2bounce by tracking ID. |
-| [Submit Bulk Validation](actions/submit-bulk-validation.md) | POST | Creates a bulk validation job in no2bounce. |
+| [Get Bulk Validation Status](actions/get-bulk-validation-status.md) | read | Retrieves bulk validation status from no2bounce by tracking ID. |
+| [Submit Bulk Validation](actions/submit-bulk-validation.md) | create | Creates a bulk validation job in no2bounce. |
 

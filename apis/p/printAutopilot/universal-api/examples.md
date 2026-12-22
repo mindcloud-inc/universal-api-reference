@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Print Autopilot connection describe
 Retrieves print jobs from Print Autopilot.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/printAutopilot/latest/actions/list-print-jobs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printAutopilot/actions/list-print-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/printAutopilot/latest/actions/list-print-jobs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printAutopilot/actions/list-print-jobs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,17 +72,19 @@ See the full [List Print Jobs action reference](actions/list-print-jobs.md), or 
 Creates a document in Print Autopilot from a base64 PDF.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/printAutopilot/latest/actions/create-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printAutopilot/actions/create-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "base64": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "base64": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/printAutopilot/latest/actions/create-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printAutopilot/actions/create-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,7 +92,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/printAut
   },
   body: JSON.stringify({
     connectionId,
-    "base64": "string"
+    arguments: {
+      "base64": "string"
+    }
   })
 });
 

@@ -3,49 +3,20 @@
 Updates an existing check in Veryfi.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/put-api-v8-partner-checks-document-id
+POST https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/put-api-v8-partner-checks-document-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Veryfi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Veryfi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/put-api-v8-partner-checks-document-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/put-api-v8-partner-checks-document-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string",
-  "amount": "string",
-  "amountText": {},
-  "bankAddress": {},
-  "bankName": {},
-  "fractionalRoutingNumber": {},
-  "micr": "string",
-  "checkNumber": {},
-  "date": {},
-  "isSigned": {},
-  "memo": {},
-  "endorsement": "string",
-  "payerAddress": {},
-  "payerName": {},
-  "receiverAddress": {},
-  "receiverName": {},
-  "currencyCode": {},
-  "checkType": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/put-api-v8-partner-checks-document-id', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "documentId": "string",
     "amount": "string",
     "amountText": {},
@@ -64,6 +35,39 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/veryfi/l
     "receiverName": {},
     "currencyCode": {},
     "checkType": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/put-api-v8-partner-checks-document-id/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentId": "string",
+      "amount": "string",
+      "amountText": {},
+      "bankAddress": {},
+      "bankName": {},
+      "fractionalRoutingNumber": {},
+      "micr": "string",
+      "checkNumber": {},
+      "date": {},
+      "isSigned": {},
+      "memo": {},
+      "endorsement": "string",
+      "payerAddress": {},
+      "payerName": {},
+      "receiverAddress": {},
+      "receiverName": {},
+      "currencyCode": {},
+      "checkType": "string"
+    }
   })
 });
 
@@ -72,7 +76,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

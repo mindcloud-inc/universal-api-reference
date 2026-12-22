@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Dynamic Content Snippet connection 
 Retrieves URL mappings from Dynamic Content Snippet.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dynamicContentSnippet/latest/actions/retrieve-url-mappings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicContentSnippet/actions/retrieve-url-mappings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dynamicContentSnippet/latest/actions/retrieve-url-mappings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynamicContentSnippet/actions/retrieve-url-mappings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,27 +58,31 @@ See the full [Retrieve URL Mappings action reference](actions/retrieve-url-mappi
 Updates a URL mapping in Dynamic Content Snippet, or creates one if needed.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dynamicContentSnippet/latest/actions/create-or-update-url-mapping" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicContentSnippet/actions/create-or-update-url-mapping/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com/page",
-  "htmlContent": "<div>Hello World</div>"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/page",
+    "htmlContent": "<div>Hello World</div>"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dynamicContentSnippet/latest/actions/create-or-update-url-mapping', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynamicContentSnippet/actions/create-or-update-url-mapping/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com/page",
-    "htmlContent": "<div>Hello World</div>"
+    arguments: {
+      "url": "https://example.com/page",
+      "htmlContent": "<div>Hello World</div>"
+    }
   })
 });
 

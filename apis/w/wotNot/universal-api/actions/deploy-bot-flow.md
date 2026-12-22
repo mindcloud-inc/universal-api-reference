@@ -3,35 +3,39 @@
 Deploys a bot flow in WotNot.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/deploy-bot-flow
+POST https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/deploy-bot-flow/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WotNot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WotNot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/deploy-bot-flow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/deploy-bot-flow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "botId": 1,
-  "flowDiagram": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "botId": 1,
+    "flowDiagram": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/deploy-bot-flow', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/deploy-bot-flow/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "botId": 1,
-    "flowDiagram": "string"
+    arguments: {
+      "botId": 1,
+      "flowDiagram": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

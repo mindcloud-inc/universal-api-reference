@@ -11,28 +11,35 @@ Generate static, dynamic, and endpoint-backed badges through the public Shields.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Generate Static Badge](actions/generate-static-badge.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shieldsio/latest/actions/generate-static-badge?connectionId=$CONNECTION_ID&badgeContent=build-passing-brightgreen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shieldsio/actions/generate-static-badge/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "badgeContent": "build-passing-brightgreen"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Badge Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Dynamic JSON Badge](actions/generate-dynamic-json-badge.md) | GET | Retrieves a badge image from JSON data in Shields.io. |
-| [Generate Dynamic Regex Badge](actions/generate-dynamic-regex-badge.md) | GET | Retrieves a badge image from regex-matched text in Shields.io. |
-| [Generate Dynamic TOML Badge](actions/generate-dynamic-toml-badge.md) | GET | Retrieves a badge image from TOML data in Shields.io. |
-| [Generate Dynamic XML Badge](actions/generate-dynamic-xml-badge.md) | GET | Retrieves a badge image from XML data in Shields.io. |
-| [Generate Dynamic YAML Badge](actions/generate-dynamic-yaml-badge.md) | GET | Retrieves a badge image from YAML data in Shields.io. |
-| [Generate Endpoint Badge](actions/generate-endpoint-badge.md) | GET | Retrieves a badge image from a JSON endpoint in Shields.io. |
-| [Generate Static Badge](actions/generate-static-badge.md) | GET | Retrieves a custom static badge image from Shields.io. |
+| [Generate Dynamic JSON Badge](actions/generate-dynamic-json-badge.md) | read | Retrieves a badge image from JSON data in Shields.io. |
+| [Generate Dynamic Regex Badge](actions/generate-dynamic-regex-badge.md) | read | Retrieves a badge image from regex-matched text in Shields.io. |
+| [Generate Dynamic TOML Badge](actions/generate-dynamic-toml-badge.md) | read | Retrieves a badge image from TOML data in Shields.io. |
+| [Generate Dynamic XML Badge](actions/generate-dynamic-xml-badge.md) | read | Retrieves a badge image from XML data in Shields.io. |
+| [Generate Dynamic YAML Badge](actions/generate-dynamic-yaml-badge.md) | read | Retrieves a badge image from YAML data in Shields.io. |
+| [Generate Endpoint Badge](actions/generate-endpoint-badge.md) | read | Retrieves a badge image from a JSON endpoint in Shields.io. |
+| [Generate Static Badge](actions/generate-static-badge.md) | read | Retrieves a custom static badge image from Shields.io. |
 

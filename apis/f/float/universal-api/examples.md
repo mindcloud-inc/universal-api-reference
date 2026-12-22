@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Float connection described in [auth
 Retrieves people from Float.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/float/latest/actions/list-people?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/float/actions/list-people/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/float/latest/actions/list-people?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/float/actions/list-people/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -70,20 +79,22 @@ See the full [List People action reference](actions/list-people.md), or [try it 
 Creates a new allocation in Float.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/float/latest/actions/create-allocation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/float/actions/create-allocation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": 1,
-  "startDate": "string",
-  "endDate": "string",
-  "hours": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "startDate": "string",
+    "endDate": "string",
+    "hours": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/float/latest/actions/create-allocation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/float/actions/create-allocation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -91,10 +102,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/float/la
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": 1,
-    "startDate": "string",
-    "endDate": "string",
-    "hours": 1
+    arguments: {
+      "projectId": 1,
+      "startDate": "string",
+      "endDate": "string",
+      "hours": 1
+    }
   })
 });
 

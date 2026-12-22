@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Bookoly connection described in [au
 Validates the current Bookoly API token.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bookoly/latest/actions/validate-api-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bookoly/actions/validate-api-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bookoly/latest/actions/validate-api-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bookoly/actions/validate-api-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,31 +53,12 @@ See the full [Validate API Token action reference](actions/validate-api-token.md
 Adds audio to a video in Bookoly.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bookoly/latest/actions/add-audio-to-video" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bookoly/actions/add-audio-to-video/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "video": {},
-  "video.name": "Ava Chen",
-  "video.url": "https://example.com",
-  "video.mute": true,
-  "audio": {},
-  "audio.url": "https://example.com",
-  "audio.trim": true,
-  "audio.volume": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bookoly/latest/actions/add-audio-to-video', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "video": {},
     "video.name": "Ava Chen",
     "video.url": "https://example.com",
@@ -79,6 +67,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bookoly/
     "audio.url": "https://example.com",
     "audio.trim": true,
     "audio.volume": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bookoly/actions/add-audio-to-video/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "video": {},
+      "video.name": "Ava Chen",
+      "video.url": "https://example.com",
+      "video.mute": true,
+      "audio": {},
+      "audio.url": "https://example.com",
+      "audio.trim": true,
+      "audio.volume": 1
+    }
   })
 });
 

@@ -11,19 +11,21 @@ Encharge Ingest sends people updates and event data from your backend into Encha
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Alias Person](actions/alias-person.md):
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/enchargeIngest/latest/actions/alias-person" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/enchargeIngest/actions/alias-person/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "user": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "user": {}
+  }
 }'
 ```
 
@@ -31,15 +33,15 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/enchargeIngest/latest/act
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Event](actions/send-event.md) | POST |  |
+| [Send Event](actions/send-event.md) | create |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Alias Person](actions/alias-person.md) | PUT |  |
-| [Group Object](actions/group-object.md) | POST |  |
-| [Identify Person](actions/identify-person.md) | PUT |  |
+| [Alias Person](actions/alias-person.md) | update |  |
+| [Group Object](actions/group-object.md) | create |  |
+| [Identify Person](actions/identify-person.md) | update |  |
 

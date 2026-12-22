@@ -7,20 +7,30 @@ These examples use the MindCloud API key and FindyMail connection described in [
 Verifies an email address with FindyMail.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/findyMail/latest/actions/verify-email?connectionId=$CONNECTION_ID&email=john%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/findyMail/actions/verify-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "john@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "john@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/findyMail/latest/actions/verify-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/findyMail/actions/verify-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "john@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();

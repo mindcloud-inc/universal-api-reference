@@ -11,85 +11,90 @@ Bika.ai is an AI workflow automation and database platform for spaces, databases
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get System Meta](actions/get-system-meta.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bikaai/latest/actions/get-system-meta?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bikaai/actions/get-system-meta/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Attachment](actions/upload-attachment.md) | POST | Uploads an attachment to Bika.ai. |
+| [Upload Attachment](actions/upload-attachment.md) | create | Uploads an attachment to Bika.ai. |
 
 ### Automation Trigger
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Automation Triggers](actions/list-automation-triggers.md) | GET |  |
+| [List Automation Triggers](actions/list-automation-triggers.md) | read |  |
 
 ### Database Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Database Record](actions/create-database-record.md) | POST | Creates a database record in Bika.ai. |
-| [Delete Database Record](actions/delete-database-record.md) | DELETE | Deletes a database record from Bika.ai. |
-| [List Database Records](actions/list-database-records.md) | GET | Retrieves database records from Bika.ai. |
-| [Update Database Record](actions/update-database-record.md) | PUT | Updates a database record in Bika.ai. |
+| [Create Database Record](actions/create-database-record.md) | create | Creates a database record in Bika.ai. |
+| [Delete Database Record](actions/delete-database-record.md) | delete | Deletes a database record from Bika.ai. |
+| [List Database Records](actions/list-database-records.md) | read | Retrieves database records from Bika.ai. |
+| [Update Database Record](actions/update-database-record.md) | update | Updates a database record in Bika.ai. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Space Nodes](actions/list-space-nodes.md) | GET | Retrieves nodes from a Bika.ai space. |
+| [List Space Nodes](actions/list-space-nodes.md) | read | Retrieves nodes from a Bika.ai space. |
 
 ### Outbound Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Register Outbound Webhook](actions/register-outbound-webhook.md) | POST | Creates an outbound webhook in Bika.ai. |
+| [Register Outbound Webhook](actions/register-outbound-webhook.md) | create | Creates an outbound webhook in Bika.ai. |
 
 ### Space
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spaces](actions/list-spaces.md) | GET | Retrieves spaces from Bika.ai. |
+| [List Spaces](actions/list-spaces.md) | read | Retrieves spaces from Bika.ai. |
 
 ### System Meta
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get System Meta](actions/get-system-meta.md) | GET | Retrieves system metadata from Bika.ai. |
+| [Get System Meta](actions/get-system-meta.md) | read | Retrieves system metadata from Bika.ai. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Embed Links](actions/list-embed-links.md) | GET | Retrieves embed links from a Bika.ai space. |
+| [List Embed Links](actions/list-embed-links.md) | read | Retrieves embed links from a Bika.ai space. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Profile](actions/get-user-profile.md) | GET | Retrieves your Bika.ai user profile. |
+| [Get User Profile](actions/get-user-profile.md) | read | Retrieves your Bika.ai user profile. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Outbound Webhooks](actions/list-outbound-webhooks.md) | GET | Retrieves outbound webhooks from a Bika.ai space. |
+| [List Outbound Webhooks](actions/list-outbound-webhooks.md) | read | Retrieves outbound webhooks from a Bika.ai space. |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Space](actions/get-space.md) | GET | Retrieves a space from Bika.ai. |
+| [Get Space](actions/get-space.md) | read | Retrieves a space from Bika.ai. |
 

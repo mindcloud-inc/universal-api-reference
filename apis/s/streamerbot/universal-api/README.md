@@ -11,37 +11,42 @@ Connect to Streamer.bot to read credits, inspect actions, and trigger local stre
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/streamerbot/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/streamerbot/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Do Action](actions/do-action.md) | POST | Triggers an existing action in Streamer.bot. |
-| [Get Actions](actions/get-actions.md) | GET | Retrieves all available actions from Streamer.bot. |
+| [Do Action](actions/do-action.md) | create | Triggers an existing action in Streamer.bot. |
+| [Get Actions](actions/get-actions.md) | read | Retrieves all available actions from Streamer.bot. |
 
 ### Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clear Credits](actions/clear-credits.md) | DELETE | Clears the current credits in Streamer.bot. |
-| [Get Credits](actions/get-credits.md) | GET | Retrieves the current credits data from Streamer.bot. |
-| [Test Credits](actions/test-credits.md) | GET | Tests the current credits data in Streamer.bot. |
+| [Clear Credits](actions/clear-credits.md) | delete | Clears the current credits in Streamer.bot. |
+| [Get Credits](actions/get-credits.md) | read | Retrieves the current credits data from Streamer.bot. |
+| [Test Credits](actions/test-credits.md) | read | Tests the current credits data in Streamer.bot. |
 
 ### First Word Cache
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clear First Words Cache](actions/clear-first-words-cache.md) | DELETE | Clears the first words cache in Streamer.bot. |
+| [Clear First Words Cache](actions/clear-first-words-cache.md) | delete | Clears the first words cache in Streamer.bot. |
 

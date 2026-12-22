@@ -3,30 +3,42 @@
 Retrieves lead details from Leadboxer.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/retrieve-lead-details
+POST https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/retrieve-lead-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leadboxer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leadboxer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/retrieve-lead-details?connectionId=$CONNECTION_ID&leadId=string&email=ava%40example.com&site=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/retrieve-lead-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "leadId": "string",
+    "email": "ava@example.com",
+    "site": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "leadId": "string",
-  "email": "ava@example.com",
-  "site": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/retrieve-lead-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/retrieve-lead-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "leadId": "string",
+      "email": "ava@example.com",
+      "site": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

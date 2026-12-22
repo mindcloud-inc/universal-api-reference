@@ -3,28 +3,38 @@
 Retrieves tracker results by tracking number in Ship24.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ship24/latest/actions/get-tracker-results-by-tracking-number
+POST https://connect.mindcloud.co/v2/universal/apps/ship24/actions/get-tracker-results-by-tracking-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ship24 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ship24 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ship24/latest/actions/get-tracker-results-by-tracking-number?connectionId=$CONNECTION_ID&trackingNumber=9400115901047177598206" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ship24/actions/get-tracker-results-by-tracking-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "trackingNumber": "9400115901047177598206"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "trackingNumber": "9400115901047177598206"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ship24/latest/actions/get-tracker-results-by-tracking-number?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ship24/actions/get-tracker-results-by-tracking-number/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "trackingNumber": "9400115901047177598206"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

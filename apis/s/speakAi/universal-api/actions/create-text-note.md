@@ -3,27 +3,29 @@
 Creates a text note in Speak Ai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/speakAi/latest/actions/create-text-note
+POST https://connect.mindcloud.co/v2/universal/apps/speakAi/actions/create-text-note/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Speak Ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Speak Ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/speakAi/latest/actions/create-text-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/speakAi/actions/create-text-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "text": "string",
-  "rawText": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "text": "string",
+    "rawText": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/speakAi/latest/actions/create-text-note', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/speakAi/actions/create-text-note/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/speakAi/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "text": "string",
-    "rawText": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "text": "string",
+      "rawText": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

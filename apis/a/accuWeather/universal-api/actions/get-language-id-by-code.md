@@ -3,28 +3,38 @@
 Retrieves a language ID from AccuWeather by code.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/get-language-id-by-code
+POST https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/get-language-id-by-code/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AccuWeather `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AccuWeather `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/get-language-id-by-code?connectionId=$CONNECTION_ID&languageCode=en-us" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/get-language-id-by-code/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "languageCode": "en-us"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "languageCode": "en-us"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/get-language-id-by-code?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/get-language-id-by-code/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "languageCode": "en-us"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

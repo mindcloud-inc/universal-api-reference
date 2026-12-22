@@ -3,33 +3,35 @@
 Submits parallel API requests to Asana.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/submit-parallel-requests
+POST https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/submit-parallel-requests/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/submit-parallel-requests" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/submit-parallel-requests/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dataActions][]": [
-    "string"
-  ],
-  "dataActionsData": {},
-  "dataActionsMethod": "string",
-  "dataActionsOptionsFields": "string",
-  "dataActionsOptionsLimit": 1,
-  "dataActionsOptionsOffset": 1,
-  "dataActionsRelativePath": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataActions][]": [
+      "string"
+    ],
+    "dataActionsData": {},
+    "dataActionsMethod": "string",
+    "dataActionsOptionsFields": "string",
+    "dataActionsOptionsLimit": 1,
+    "dataActionsOptionsOffset": 1,
+    "dataActionsRelativePath": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/submit-parallel-requests', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/submit-parallel-requests/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -37,13 +39,15 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew
   },
   body: JSON.stringify({
     connectionId,
-    "dataActions][]": ["string"],
-    "dataActionsData": {},
-    "dataActionsMethod": "string",
-    "dataActionsOptionsFields": "string",
-    "dataActionsOptionsLimit": 1,
-    "dataActionsOptionsOffset": 1,
-    "dataActionsRelativePath": "string"
+    arguments: {
+      "dataActions][]": ["string"],
+      "dataActionsData": {},
+      "dataActionsMethod": "string",
+      "dataActionsOptionsFields": "string",
+      "dataActionsOptionsLimit": 1,
+      "dataActionsOptionsOffset": 1,
+      "dataActionsRelativePath": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

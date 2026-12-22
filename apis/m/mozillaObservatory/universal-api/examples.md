@@ -7,17 +7,19 @@ These examples use the MindCloud API key and Mozilla Observatory connection desc
 Creates a new website scan in Mozilla Observatory.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mozillaObservatory/latest/actions/scan-website" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mozillaObservatory/actions/scan-website/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "host": "example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "host": "example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mozillaObservatory/latest/actions/scan-website', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mozillaObservatory/actions/scan-website/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mozillaO
   },
   body: JSON.stringify({
     connectionId,
-    "host": "example.com"
+    arguments: {
+      "host": "example.com"
+    }
   })
 });
 

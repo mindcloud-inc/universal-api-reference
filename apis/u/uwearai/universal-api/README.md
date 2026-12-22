@@ -11,75 +11,82 @@ Generate fashion images, videos, clothing items, and avatars
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get All Clothing Items](actions/get-all-clothing-items.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/get-all-clothing-items?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/get-all-clothing-items/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (19)
 
 ### Avatar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Avatar](actions/delete-avatar.md) | DELETE | Deletes an existing avatar from Uwear.ai. |
-| [Get All Avatars](actions/get-all-avatars.md) | GET | Retrieves avatars from Uwear.ai. |
-| [Get Avatar Details](actions/get-avatar-details.md) | GET | Retrieves avatar details from Uwear.ai. |
-| [Save Avatar](actions/save-avatar.md) | POST | Creates an avatar from a generation result in Uwear.ai. |
-| [Update Avatar](actions/update-avatar.md) | PUT | Updates an existing avatar in Uwear.ai. |
+| [Delete Avatar](actions/delete-avatar.md) | delete | Deletes an existing avatar from Uwear.ai. |
+| [Get All Avatars](actions/get-all-avatars.md) | read | Retrieves avatars from Uwear.ai. |
+| [Get Avatar Details](actions/get-avatar-details.md) | read | Retrieves avatar details from Uwear.ai. |
+| [Save Avatar](actions/save-avatar.md) | create | Creates an avatar from a generation result in Uwear.ai. |
+| [Update Avatar](actions/update-avatar.md) | update | Updates an existing avatar in Uwear.ai. |
 
 ### Avatar Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Avatar](actions/create-avatar.md) | POST | Creates an avatar generation in Uwear.ai. |
+| [Create Avatar](actions/create-avatar.md) | create | Creates an avatar generation in Uwear.ai. |
 
 ### Clothing Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create New Clothing Item](actions/create-new-clothing-item.md) | POST | Creates a new clothing item in Uwear.ai. |
-| [Delete Clothing Item](actions/delete-clothing-item.md) | DELETE | Deletes an existing clothing item from Uwear.ai. |
-| [Get All Clothing Items](actions/get-all-clothing-items.md) | GET | Retrieves clothing items from Uwear.ai. |
-| [Get Clothing Item Details](actions/get-clothing-item-details.md) | GET | Retrieves clothing item details from Uwear.ai. |
-| [Update Clothing Item](actions/update-clothing-item.md) | PUT | Updates an existing clothing item in Uwear.ai. |
+| [Create New Clothing Item](actions/create-new-clothing-item.md) | create | Creates a new clothing item in Uwear.ai. |
+| [Delete Clothing Item](actions/delete-clothing-item.md) | delete | Deletes an existing clothing item from Uwear.ai. |
+| [Get All Clothing Items](actions/get-all-clothing-items.md) | read | Retrieves clothing items from Uwear.ai. |
+| [Get Clothing Item Details](actions/get-clothing-item-details.md) | read | Retrieves clothing item details from Uwear.ai. |
+| [Update Clothing Item](actions/update-clothing-item.md) | update | Updates an existing clothing item in Uwear.ai. |
 
 ### Edited Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Edit](actions/create-edit.md) | POST | Creates an edited generation in Uwear.ai. |
+| [Create Edit](actions/create-edit.md) | create | Creates an edited generation in Uwear.ai. |
 
 ### Generated Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Video](actions/create-video.md) | POST | Creates a video generation in Uwear.ai. |
+| [Create Video](actions/create-video.md) | create | Creates a video generation in Uwear.ai. |
 
 ### Generation Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Generation](actions/create-generation.md) | POST | Creates a generation in Uwear.ai. |
-| [Get All Generations](actions/get-all-generations.md) | GET | Retrieves generations from Uwear.ai. |
-| [Get Generation Details](actions/get-generation-details.md) | GET | Retrieves generation details from Uwear.ai. |
+| [Create Generation](actions/create-generation.md) | create | Creates a generation in Uwear.ai. |
+| [Get All Generations](actions/get-all-generations.md) | read | Retrieves generations from Uwear.ai. |
+| [Get Generation Details](actions/get-generation-details.md) | read | Retrieves generation details from Uwear.ai. |
 
 ### Generation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Generation Results](actions/get-all-generation-results.md) | GET | Retrieves generation results from Uwear.ai. |
-| [Get Generation Result Details](actions/get-generation-result-details.md) | GET | Retrieves generation result details from Uwear.ai. |
+| [Get All Generation Results](actions/get-all-generation-results.md) | read | Retrieves generation results from Uwear.ai. |
+| [Get Generation Result Details](actions/get-generation-result-details.md) | read | Retrieves generation result details from Uwear.ai. |
 
 ### Upscaled Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Upscale](actions/create-upscale.md) | POST | Creates an upscale generation in Uwear.ai. |
+| [Create Upscale](actions/create-upscale.md) | create | Creates an upscale generation in Uwear.ai. |
 

@@ -3,38 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fleetworthy/latest/actions/upload-person-file
+POST https://connect.mindcloud.co/v2/universal/apps/fleetworthy/actions/upload-person-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fleetworthy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fleetworthy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fleetworthy/latest/actions/upload-person-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetworthy/actions/upload-person-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "locationId": "string",
-  "objectId": "string",
-  "parentObjectId": "string",
-  "objectDisplayName": "Ava Chen",
-  "setAsPrimary": "true",
-  "metaData": "string",
-  "file": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetworthy/latest/actions/upload-person-file', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "locationId": "string",
     "objectId": "string",
     "parentObjectId": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetwor
     "setAsPrimary": "true",
     "metaData": "string",
     "file": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fleetworthy/actions/upload-person-file/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "locationId": "string",
+      "objectId": "string",
+      "parentObjectId": "string",
+      "objectDisplayName": "Ava Chen",
+      "setAsPrimary": "true",
+      "metaData": "string",
+      "file": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

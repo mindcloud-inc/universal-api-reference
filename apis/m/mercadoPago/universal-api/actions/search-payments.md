@@ -3,31 +3,44 @@
 Finds payments in Mercado Pago by filter criteria.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/mercadoPago/latest/actions/search-payments
+POST https://connect.mindcloud.co/v2/universal/apps/mercadoPago/actions/search-payments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mercado Pago `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mercado Pago `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mercadoPago/latest/actions/search-payments?connectionId=$CONNECTION_ID&sort=date_created&criteria=desc&external_reference=string&range=date_created" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mercadoPago/actions/search-payments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sort": "date_created",
+    "criteria": "desc",
+    "external_reference": "string",
+    "range": "date_created"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sort": "date_created",
-  "criteria": "desc",
-  "external_reference": "string",
-  "range": "date_created"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mercadoPago/latest/actions/search-payments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mercadoPago/actions/search-payments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sort": "date_created",
+      "criteria": "desc",
+      "external_reference": "string",
+      "range": "date_created"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

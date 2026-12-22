@@ -3,28 +3,30 @@
 Creates a time entry in Timelink.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/timelink/latest/actions/create-time-entry
+POST https://connect.mindcloud.co/v2/universal/apps/timelink/actions/create-time-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timelink `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timelink `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/timelink/latest/actions/create-time-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timelink/actions/create-time-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "user_id": "string",
-  "client_id": "string",
-  "started_at": "string",
-  "ended_at": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "user_id": "string",
+    "client_id": "string",
+    "started_at": "string",
+    "ended_at": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/timelink/latest/actions/create-time-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timelink/actions/create-time-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/timelink
   },
   body: JSON.stringify({
     connectionId,
-    "user_id": "string",
-    "client_id": "string",
-    "started_at": "string",
-    "ended_at": "string"
+    arguments: {
+      "user_id": "string",
+      "client_id": "string",
+      "started_at": "string",
+      "ended_at": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

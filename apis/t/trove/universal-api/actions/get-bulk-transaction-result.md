@@ -3,28 +3,38 @@
 Retrieves the result of a bulk enrichment request from Trove.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/trove/latest/actions/get-bulk-transaction-result
+POST https://connect.mindcloud.co/v2/universal/apps/trove/actions/get-bulk-transaction-result/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Trove `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Trove `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trove/latest/actions/get-bulk-transaction-result?connectionId=$CONNECTION_ID&bulkRequestToken=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trove/actions/get-bulk-transaction-result/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bulkRequestToken": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "bulkRequestToken": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/trove/latest/actions/get-bulk-transaction-result?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trove/actions/get-bulk-transaction-result/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "bulkRequestToken": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

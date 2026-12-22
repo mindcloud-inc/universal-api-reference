@@ -3,27 +3,29 @@
 Adds one line to a G/L journal entry batch in Spectrum. Lines sent with the same GUID form one balanced journal.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/viewpointSpectrum/latest/actions/add-gl-journal-entry
+POST https://connect.mindcloud.co/v2/universal/apps/viewpointSpectrum/actions/add-gl-journal-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Viewpoint Spectrum `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Viewpoint Spectrum `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/viewpointSpectrum/latest/actions/add-gl-journal-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointSpectrum/actions/add-gl-journal-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transactionDate": "2026-10-31",
-  "journalDesc": "string",
-  "journalRemarks": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transactionDate": "2026-10-31",
+    "journalDesc": "string",
+    "journalRemarks": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpointSpectrum/latest/actions/add-gl-journal-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointSpectrum/actions/add-gl-journal-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpoin
   },
   body: JSON.stringify({
     connectionId,
-    "transactionDate": "2026-10-31",
-    "journalDesc": "string",
-    "journalRemarks": "string"
+    arguments: {
+      "transactionDate": "2026-10-31",
+      "journalDesc": "string",
+      "journalRemarks": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,152 +11,157 @@ Upload documents, extract data, standardize results, and automate workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Information](actions/get-account-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docuPipe/latest/actions/get-account-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docuPipe/actions/get-account-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (71)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Information](actions/get-account-information.md) | GET | Retrieves account information from DocuPipe. |
+| [Get Account Information](actions/get-account-information.md) | read | Retrieves account information from DocuPipe. |
 
 ### Analysi
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Analyze Data](actions/analyze-data.md) | POST | Analyzes structured data in DocuPipe. |
-| [Delete Multiple Analyses](actions/delete-multiple-analyses.md) | DELETE | Deletes multiple analyses from DocuPipe. |
-| [List Analyses](actions/list-analyses.md) | GET | Retrieves analyses from DocuPipe. |
-| [Retrieve Analysis](actions/retrieve-analysis.md) | GET | Retrieves an analysis from DocuPipe. |
+| [Analyze Data](actions/analyze-data.md) | create | Analyzes structured data in DocuPipe. |
+| [Delete Multiple Analyses](actions/delete-multiple-analyses.md) | delete | Deletes multiple analyses from DocuPipe. |
+| [List Analyses](actions/list-analyses.md) | read | Retrieves analyses from DocuPipe. |
+| [Retrieve Analysis](actions/retrieve-analysis.md) | read | Retrieves an analysis from DocuPipe. |
 
 ### Classification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add a Class](actions/add-a-class.md) | POST | Creates a class in DocuPipe. |
-| [Copy a Class to Another Workspace](actions/copy-a-class-to-another-workspace.md) | POST | Copies a class to another DocuPipe workspace. |
-| [Delete a Class](actions/delete-a-class.md) | DELETE | Deletes a class from DocuPipe. |
-| [List Classes](actions/list-classes.md) | GET | Retrieves classes from DocuPipe. |
+| [Add a Class](actions/add-a-class.md) | create | Creates a class in DocuPipe. |
+| [Copy a Class to Another Workspace](actions/copy-a-class-to-another-workspace.md) | create | Copies a class to another DocuPipe workspace. |
+| [Delete a Class](actions/delete-a-class.md) | delete | Deletes a class from DocuPipe. |
+| [List Classes](actions/list-classes.md) | read | Retrieves classes from DocuPipe. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Analyze Document](actions/analyze-document.md) | POST | Analyzes a document in DocuPipe. |
-| [Bulk Download OCR PDFs](actions/bulk-download-ocrpd-fs.md) | POST | Creates bulk OCR PDF download URLs in DocuPipe. |
-| [Bulk Download Original Documents](actions/bulk-download-original-documents.md) | POST | Creates bulk original document download URLs in DocuPipe. |
-| [Classify Documents](actions/classify-documents.md) | POST | Classifies documents in DocuPipe. |
-| [Delete a Document](actions/delete-a-document.md) | DELETE | Deletes a document from DocuPipe. |
-| [Delete Multiple Documents](actions/delete-multiple-documents.md) | DELETE | Deletes multiple documents from DocuPipe. |
-| [Download OCR URL](actions/download-ocrurl.md) | GET | Retrieves an OCR PDF download URL from DocuPipe. |
-| [Download Original URL](actions/download-original-url.md) | GET | Retrieves an original document download URL from DocuPipe. |
-| [Download Public URL](actions/download-public-url.md) | GET | Retrieves a public document download URL from DocuPipe. |
-| [Get Document Count](actions/get-document-count.md) | GET | Retrieves the document count from DocuPipe. |
-| [Get Schema Proposals](actions/get-schema-proposals.md) | GET | Retrieves schema proposals for a DocuPipe document. |
-| [List Dataset Names](actions/list-dataset-names.md) | GET | Retrieves dataset names from DocuPipe. |
-| [List Documents](actions/list-documents.md) | GET | Retrieves documents from DocuPipe. |
-| [Merge Documents](actions/merge-documents.md) | POST | Merges documents in DocuPipe. |
-| [Retrieve a Processed Document](actions/retrieve-a-processed-document.md) | GET | Retrieves a processed document from DocuPipe. |
-| [Retrieve Detailed Processing Result](actions/retrieve-detailed-processing-result.md) | GET | Retrieves detailed processing results from DocuPipe. |
-| [Search Documents](actions/search-documents.md) | GET | Finds documents in DocuPipe. |
-| [Split a Document](actions/split-a-document.md) | POST | Splits a document in DocuPipe. |
-| [Submit a Document for Processing](actions/submit-a-document-for-processing.md) | POST | Submits a document for processing in DocuPipe. |
-| [Update Dataset](actions/update-dataset.md) | PUT | Updates a dataset for DocuPipe documents. |
+| [Analyze Document](actions/analyze-document.md) | create | Analyzes a document in DocuPipe. |
+| [Bulk Download OCR PDFs](actions/bulk-download-ocrpd-fs.md) | create | Creates bulk OCR PDF download URLs in DocuPipe. |
+| [Bulk Download Original Documents](actions/bulk-download-original-documents.md) | create | Creates bulk original document download URLs in DocuPipe. |
+| [Classify Documents](actions/classify-documents.md) | create | Classifies documents in DocuPipe. |
+| [Delete a Document](actions/delete-a-document.md) | delete | Deletes a document from DocuPipe. |
+| [Delete Multiple Documents](actions/delete-multiple-documents.md) | delete | Deletes multiple documents from DocuPipe. |
+| [Download OCR URL](actions/download-ocrurl.md) | read | Retrieves an OCR PDF download URL from DocuPipe. |
+| [Download Original URL](actions/download-original-url.md) | read | Retrieves an original document download URL from DocuPipe. |
+| [Download Public URL](actions/download-public-url.md) | read | Retrieves a public document download URL from DocuPipe. |
+| [Get Document Count](actions/get-document-count.md) | read | Retrieves the document count from DocuPipe. |
+| [Get Schema Proposals](actions/get-schema-proposals.md) | read | Retrieves schema proposals for a DocuPipe document. |
+| [List Dataset Names](actions/list-dataset-names.md) | read | Retrieves dataset names from DocuPipe. |
+| [List Documents](actions/list-documents.md) | read | Retrieves documents from DocuPipe. |
+| [Merge Documents](actions/merge-documents.md) | create | Merges documents in DocuPipe. |
+| [Retrieve a Processed Document](actions/retrieve-a-processed-document.md) | read | Retrieves a processed document from DocuPipe. |
+| [Retrieve Detailed Processing Result](actions/retrieve-detailed-processing-result.md) | read | Retrieves detailed processing results from DocuPipe. |
+| [Search Documents](actions/search-documents.md) | read | Finds documents in DocuPipe. |
+| [Split a Document](actions/split-a-document.md) | create | Splits a document in DocuPipe. |
+| [Submit a Document for Processing](actions/submit-a-document-for-processing.md) | create | Submits a document for processing in DocuPipe. |
+| [Update Dataset](actions/update-dataset.md) | update | Updates a dataset for DocuPipe documents. |
 
 ### Health Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health Check](actions/health-check.md) | GET | Retrieves DocuPipe health status. |
+| [Health Check](actions/health-check.md) | read | Retrieves DocuPipe health status. |
 
 ### Health Check Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health Check Post](actions/health-check-post.md) | POST | Performs a POST health check in DocuPipe. |
+| [Health Check Post](actions/health-check-post.md) | create | Performs a POST health check in DocuPipe. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Jobs](actions/delete-jobs.md) | DELETE | Deletes jobs from DocuPipe. |
-| [Get Job Count](actions/get-job-count.md) | GET | Retrieves the job count from DocuPipe. |
-| [List Jobs](actions/list-jobs.md) | GET | Retrieves jobs from DocuPipe. |
-| [Retrieve a Job](actions/retrieve-a-job.md) | GET | Retrieves a job from DocuPipe. |
+| [Delete Jobs](actions/delete-jobs.md) | delete | Deletes jobs from DocuPipe. |
+| [Get Job Count](actions/get-job-count.md) | read | Retrieves the job count from DocuPipe. |
+| [List Jobs](actions/list-jobs.md) | read | Retrieves jobs from DocuPipe. |
+| [Retrieve a Job](actions/retrieve-a-job.md) | read | Retrieves a job from DocuPipe. |
 
 ### Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Reviews](actions/delete-reviews.md) | DELETE | Deletes reviews from DocuPipe. |
-| [Generate a Presigned URL for a Review](actions/generate-a-presigned-url-for-a-review.md) | GET | Retrieves a presigned review URL from DocuPipe. |
-| [Generate a Visual Review](actions/generate-a-visual-review.md) | POST | Creates a visual review in DocuPipe. |
-| [List Reviews](actions/list-reviews.md) | GET | Retrieves reviews from DocuPipe. |
-| [Retrieve a Review by ID](actions/retrieve-a-review-by-id.md) | GET | Retrieves a review from DocuPipe by ID. |
-| [Retrieve review by standardization ID](actions/retrieve-review-by-standardization-id.md) | GET | Retrieves a review by standardization ID in DocuPipe. |
-| [Update a Review](actions/update-a-review.md) | PUT | Updates a review in DocuPipe. |
+| [Delete Reviews](actions/delete-reviews.md) | delete | Deletes reviews from DocuPipe. |
+| [Generate a Presigned URL for a Review](actions/generate-a-presigned-url-for-a-review.md) | read | Retrieves a presigned review URL from DocuPipe. |
+| [Generate a Visual Review](actions/generate-a-visual-review.md) | create | Creates a visual review in DocuPipe. |
+| [List Reviews](actions/list-reviews.md) | read | Retrieves reviews from DocuPipe. |
+| [Retrieve a Review by ID](actions/retrieve-a-review-by-id.md) | read | Retrieves a review from DocuPipe by ID. |
+| [Retrieve review by standardization ID](actions/retrieve-review-by-standardization-id.md) | read | Retrieves a review by standardization ID in DocuPipe. |
+| [Update a Review](actions/update-a-review.md) | update | Updates a review in DocuPipe. |
 
 ### Root
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Root](actions/root.md) | GET | Retrieves the DocuPipe API root response. |
+| [Root](actions/root.md) | read | Retrieves the DocuPipe API root response. |
 
 ### Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add a New Schema](actions/add-a-new-schema.md) | POST | Creates a schema in DocuPipe. |
-| [AutoGenerate a Schema](actions/auto-generate-a-schema.md) | POST | Generates a schema in DocuPipe. |
-| [Copy a Schema to Another Workspace](actions/copy-a-schema-to-another-workspace.md) | POST | Copies a schema to another DocuPipe workspace. |
-| [Delete a Schema](actions/delete-a-schema.md) | DELETE | Deletes a schema from DocuPipe. |
-| [Edit a Schema](actions/edit-a-schema.md) | PUT | Updates a schema in DocuPipe. |
-| [List Schemas](actions/list-schemas.md) | GET | Retrieves schemas from DocuPipe. |
-| [Retrieve a Schema](actions/retrieve-a-schema.md) | GET | Retrieves a schema from DocuPipe. |
+| [Add a New Schema](actions/add-a-new-schema.md) | create | Creates a schema in DocuPipe. |
+| [AutoGenerate a Schema](actions/auto-generate-a-schema.md) | create | Generates a schema in DocuPipe. |
+| [Copy a Schema to Another Workspace](actions/copy-a-schema-to-another-workspace.md) | create | Copies a schema to another DocuPipe workspace. |
+| [Delete a Schema](actions/delete-a-schema.md) | delete | Deletes a schema from DocuPipe. |
+| [Edit a Schema](actions/edit-a-schema.md) | update | Updates a schema in DocuPipe. |
+| [List Schemas](actions/list-schemas.md) | read | Retrieves schemas from DocuPipe. |
+| [Retrieve a Schema](actions/retrieve-a-schema.md) | read | Retrieves a schema from DocuPipe. |
 
 ### Standardization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Download Standardization Excels](actions/bulk-download-standardization-excels.md) | POST | Creates bulk Excel download URLs for DocuPipe standardizations. |
-| [Bulk Download Standardization XMLs](actions/bulk-download-standardization-xm-ls.md) | POST | Creates bulk XML download URLs for DocuPipe standardizations. |
-| [Delete a Standardization](actions/delete-a-standardization.md) | DELETE | Deletes a standardization from DocuPipe. |
-| [Delete Multiple Standardizations](actions/delete-multiple-standardizations.md) | DELETE | Deletes multiple standardizations from DocuPipe. |
-| [Download Excel URL](actions/download-excel-url.md) | GET | Retrieves an Excel download URL from DocuPipe. |
-| [Get Standardization Count](actions/get-standardization-count.md) | GET | Retrieves the standardization count from DocuPipe. |
-| [List Standardizations](actions/list-standardizations.md) | GET | Retrieves standardizations from DocuPipe. |
-| [Match a standardization to a list of candidates](actions/match-a-standardization-to-a-list-of-candidates.md) | POST | Matches a standardization to candidates in DocuPipe. |
-| [Query Standardizations](actions/query-standardizations.md) | POST | Queries standardizations in DocuPipe. |
-| [Retrieve a Standardization JSON](actions/retrieve-a-standardization-json.md) | GET | Retrieves standardization JSON from DocuPipe. |
-| [Retrieve a Standardization XML](actions/retrieve-a-standardization-xml.md) | GET | Retrieves standardization XML from DocuPipe. |
-| [Search Standardizations](actions/search-standardizations.md) | GET | Finds standardizations in DocuPipe. |
-| [Standardize V2 (Stable)](actions/standardize-v2-stable.md) | POST | Standardizes documents in DocuPipe using V2. |
-| [Standardize V3 (Beta)](actions/standardize-v3-beta.md) | POST | Standardizes documents in DocuPipe using V3. |
+| [Bulk Download Standardization Excels](actions/bulk-download-standardization-excels.md) | create | Creates bulk Excel download URLs for DocuPipe standardizations. |
+| [Bulk Download Standardization XMLs](actions/bulk-download-standardization-xm-ls.md) | create | Creates bulk XML download URLs for DocuPipe standardizations. |
+| [Delete a Standardization](actions/delete-a-standardization.md) | delete | Deletes a standardization from DocuPipe. |
+| [Delete Multiple Standardizations](actions/delete-multiple-standardizations.md) | delete | Deletes multiple standardizations from DocuPipe. |
+| [Download Excel URL](actions/download-excel-url.md) | read | Retrieves an Excel download URL from DocuPipe. |
+| [Get Standardization Count](actions/get-standardization-count.md) | read | Retrieves the standardization count from DocuPipe. |
+| [List Standardizations](actions/list-standardizations.md) | read | Retrieves standardizations from DocuPipe. |
+| [Match a standardization to a list of candidates](actions/match-a-standardization-to-a-list-of-candidates.md) | create | Matches a standardization to candidates in DocuPipe. |
+| [Query Standardizations](actions/query-standardizations.md) | create | Queries standardizations in DocuPipe. |
+| [Retrieve a Standardization JSON](actions/retrieve-a-standardization-json.md) | read | Retrieves standardization JSON from DocuPipe. |
+| [Retrieve a Standardization XML](actions/retrieve-a-standardization-xml.md) | read | Retrieves standardization XML from DocuPipe. |
+| [Search Standardizations](actions/search-standardizations.md) | read | Finds standardizations in DocuPipe. |
+| [Standardize V2 (Stable)](actions/standardize-v2-stable.md) | create | Standardizes documents in DocuPipe using V2. |
+| [Standardize V3 (Beta)](actions/standardize-v3-beta.md) | create | Standardizes documents in DocuPipe using V3. |
 
 ### Webhook Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Deregister an Endpoint](actions/deregister-an-endpoint.md) | DELETE | Deletes a webhook endpoint from DocuPipe. |
-| [Get Webhook Portal URL](actions/get-webhook-portal-url.md) | GET | Retrieves the webhook portal URL from DocuPipe. |
-| [Register an Endpoint](actions/register-an-endpoint.md) | POST | Registers a webhook endpoint in DocuPipe. |
+| [Deregister an Endpoint](actions/deregister-an-endpoint.md) | delete | Deletes a webhook endpoint from DocuPipe. |
+| [Get Webhook Portal URL](actions/get-webhook-portal-url.md) | read | Retrieves the webhook portal URL from DocuPipe. |
+| [Register an Endpoint](actions/register-an-endpoint.md) | create | Registers a webhook endpoint in DocuPipe. |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create a Workflow](actions/create-a-workflow.md) | POST | Creates a workflow in DocuPipe. |
-| [Delete a Workflow](actions/delete-a-workflow.md) | DELETE | Deletes a workflow from DocuPipe. |
-| [List your Workflows](actions/list-your-workflows.md) | GET | Retrieves workflows from DocuPipe. |
-| [Update a Workflow](actions/update-a-workflow.md) | PUT | Updates a workflow in DocuPipe. |
+| [Create a Workflow](actions/create-a-workflow.md) | create | Creates a workflow in DocuPipe. |
+| [Delete a Workflow](actions/delete-a-workflow.md) | delete | Deletes a workflow from DocuPipe. |
+| [List your Workflows](actions/list-your-workflows.md) | read | Retrieves workflows from DocuPipe. |
+| [Update a Workflow](actions/update-a-workflow.md) | update | Updates a workflow in DocuPipe. |
 

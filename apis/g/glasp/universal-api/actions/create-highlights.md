@@ -3,27 +3,29 @@
 Creates new highlights in your Glasp account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/glasp/latest/actions/create-highlights
+POST https://connect.mindcloud.co/v2/universal/apps/glasp/actions/create-highlights/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Glasp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Glasp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/glasp/latest/actions/create-highlights" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/glasp/actions/create-highlights/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "highlights[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "highlights[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/glasp/latest/actions/create-highlights', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/glasp/actions/create-highlights/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/glasp/la
   },
   body: JSON.stringify({
     connectionId,
-    "highlights[]": [{}]
+    arguments: {
+      "highlights[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

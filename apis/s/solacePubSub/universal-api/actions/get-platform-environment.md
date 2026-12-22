@@ -3,28 +3,38 @@
 Retrieves a platform environment from Solace PubSub+.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/solacePubSub/latest/actions/get-platform-environment
+POST https://connect.mindcloud.co/v2/universal/apps/solacePubSub/actions/get-platform-environment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Solace PubSub+ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Solace PubSub+ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/solacePubSub/latest/actions/get-platform-environment?connectionId=$CONNECTION_ID&id=bv8dag6sk7v" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/solacePubSub/actions/get-platform-environment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "bv8dag6sk7v"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "bv8dag6sk7v"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/solacePubSub/latest/actions/get-platform-environment?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/solacePubSub/actions/get-platform-environment/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "bv8dag6sk7v"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

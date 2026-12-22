@@ -7,19 +7,26 @@ These examples use the MindCloud API key and imgix connection described in [auth
 Retrieves sources from imgix.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/imgix/latest/actions/list-sources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imgix/actions/list-sources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/imgix/latest/actions/list-sources?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/imgix/actions/list-sources/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -66,18 +73,20 @@ See the full [List Sources action reference](actions/list-sources.md), or [try i
 Adds an asset from origin to imgix.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/imgix/latest/actions/add-asset-from-origin" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imgix/actions/add-asset-from-origin/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "originPath": "string",
-  "sourceId": "69de49d580720625c04f9162"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "originPath": "string",
+    "sourceId": "69de49d580720625c04f9162"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/imgix/latest/actions/add-asset-from-origin', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/imgix/actions/add-asset-from-origin/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -85,8 +94,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/imgix/la
   },
   body: JSON.stringify({
     connectionId,
-    "originPath": "string",
-    "sourceId": "69de49d580720625c04f9162"
+    arguments: {
+      "originPath": "string",
+      "sourceId": "69de49d580720625c04f9162"
+    }
   })
 });
 

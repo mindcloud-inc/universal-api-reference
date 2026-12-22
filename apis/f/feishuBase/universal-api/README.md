@@ -11,46 +11,53 @@ Access Feishu Base (Bitable) apps, tables, records, views, and fields through th
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get App Info](actions/get-app-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/feishuBase/latest/actions/get-app-info?connectionId=$CONNECTION_ID&appToken=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feishuBase/actions/get-app-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appToken": "string"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tenant Access Token](actions/get-tenant-access-token.md) | GET | Retrieves a Feishu tenant access token. |
+| [Get Tenant Access Token](actions/get-tenant-access-token.md) | read | Retrieves a Feishu tenant access token. |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fields](actions/list-fields.md) | GET | Retrieves fields from a Feishu Base table. |
+| [List Fields](actions/list-fields.md) | read | Retrieves fields from a Feishu Base table. |
 
 ### Custom Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Records](actions/list-records.md) | GET | Retrieves records from a Feishu Base table. |
+| [List Records](actions/list-records.md) | read | Retrieves records from a Feishu Base table. |
 
 ### Databases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get App Info](actions/get-app-info.md) | GET | Retrieves metadata for a Feishu Base app. |
+| [Get App Info](actions/get-app-info.md) | read | Retrieves metadata for a Feishu Base app. |
 
 ### Datasets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tables](actions/list-tables.md) | GET | Retrieves tables from a Feishu Base app. |
+| [List Tables](actions/list-tables.md) | read | Retrieves tables from a Feishu Base app. |
 

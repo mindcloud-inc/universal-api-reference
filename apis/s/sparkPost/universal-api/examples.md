@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SparkPost connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/retrieve-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/retrieve-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/retrieve-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/retrieve-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,20 +65,22 @@ See the full [Retrieve Account action reference](actions/retrieve-account.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/create-recipient-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/create-recipient-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "recipients[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "recipients[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/create-recipient-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/create-recipient-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,8 +88,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sparkPos
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "recipients[]": [{}]
+    arguments: {
+      "id": "string",
+      "recipients[]": [{}]
+    }
   })
 });
 

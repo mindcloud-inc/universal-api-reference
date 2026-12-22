@@ -3,28 +3,38 @@
 Retrieves theme data from OneMap SG.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/retrieve-theme
+POST https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/retrieve-theme/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OneMap SG `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OneMap SG `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/retrieve-theme?connectionId=$CONNECTION_ID&queryName=dengue_cluster" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/retrieve-theme/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "queryName": "dengue_cluster"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "queryName": "dengue_cluster"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/retrieve-theme?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/retrieve-theme/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "queryName": "dengue_cluster"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

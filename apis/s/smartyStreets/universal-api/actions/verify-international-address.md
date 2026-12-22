@@ -3,29 +3,40 @@
 Retrieves international address verification details from Smarty-streets.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/verify-international-address
+POST https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/verify-international-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smarty-streets `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smarty-streets `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/verify-international-address?connectionId=$CONNECTION_ID&country=Brazil&freeform=Rua%20Padre%20Antonio%20D'Angelo%20121%20Sao%20Paulo%2002516-040%20SP" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/verify-international-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "country": "Brazil",
+    "freeform": "Rua Padre Antonio D'\''Angelo 121 Sao Paulo 02516-040 SP"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "country": "Brazil",
-  "freeform": "Rua Padre Antonio D'Angelo 121 Sao Paulo 02516-040 SP"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/verify-international-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/verify-international-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "country": "Brazil",
+      "freeform": "Rua Padre Antonio D'Angelo 121 Sao Paulo 02516-040 SP"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

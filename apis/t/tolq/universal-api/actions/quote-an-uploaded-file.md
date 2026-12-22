@@ -3,27 +3,29 @@
 Creates a quote for an uploaded file in Tolq.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/tolq/latest/actions/quote-an-uploaded-file
+POST https://connect.mindcloud.co/v2/universal/apps/tolq/actions/quote-an-uploaded-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Tolq `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Tolq `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tolq/latest/actions/quote-an-uploaded-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tolq/actions/quote-an-uploaded-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uid": "a8d75d4706f38108d0dd86f7",
-  "target_language_code": "de",
-  "quality": "translation"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "a8d75d4706f38108d0dd86f7",
+    "target_language_code": "de",
+    "quality": "translation"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tolq/latest/actions/quote-an-uploaded-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tolq/actions/quote-an-uploaded-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tolq/lat
   },
   body: JSON.stringify({
     connectionId,
-    "uid": "a8d75d4706f38108d0dd86f7",
-    "target_language_code": "de",
-    "quality": "translation"
+    arguments: {
+      "uid": "a8d75d4706f38108d0dd86f7",
+      "target_language_code": "de",
+      "quality": "translation"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

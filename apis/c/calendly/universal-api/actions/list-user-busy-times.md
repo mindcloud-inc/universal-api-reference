@@ -3,32 +3,44 @@
 Retrieves user busy times from Calendly.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/calendly/latest/actions/list-user-busy-times
+POST https://connect.mindcloud.co/v2/universal/apps/calendly/actions/list-user-busy-times/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calendly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calendly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [filtering](../filtering.md) (`where`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/calendly/latest/actions/list-user-busy-times?connectionId=$CONNECTION_ID&user=https%3A%2F%2Fapi.calendly.com%2Fusers%2F264e5a40-147f-45f9-a96c-a6f2f0a91dff&startTime=2026-02-26T00%3A00%3A00Z&endTime=2026-03-05T00%3A00%3A00Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendly/actions/list-user-busy-times/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "user": "https://api.calendly.com/users/264e5a40-147f-45f9-a96c-a6f2f0a91dff",
+    "startTime": "2026-02-26T00:00:00Z",
+    "endTime": "2026-03-05T00:00:00Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "user": "https://api.calendly.com/users/264e5a40-147f-45f9-a96c-a6f2f0a91dff",
-  "startTime": "2026-02-26T00:00:00Z",
-  "endTime": "2026-03-05T00:00:00Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/calendly/latest/actions/list-user-busy-times?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calendly/actions/list-user-busy-times/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "user": "https://api.calendly.com/users/264e5a40-147f-45f9-a96c-a6f2f0a91dff",
+      "startTime": "2026-02-26T00:00:00Z",
+      "endTime": "2026-03-05T00:00:00Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

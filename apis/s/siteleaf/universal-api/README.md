@@ -11,96 +11,101 @@ A friendly CMS for static sites with a headless API for content, publishing, and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sites](actions/list-sites.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/siteleaf/latest/actions/list-sites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/siteleaf/actions/list-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Post Categories](actions/list-post-categories.md) | GET | Retrieves post categories from Siteleaf. |
+| [List Post Categories](actions/list-post-categories.md) | read | Retrieves post categories from Siteleaf. |
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Collection](actions/create-collection.md) | POST | Creates a new collection in Siteleaf. |
-| [Delete Collection](actions/delete-collection.md) | DELETE | Deletes an existing collection from Siteleaf. |
-| [Get Collection](actions/get-collection.md) | GET | Retrieves a collection from Siteleaf. |
-| [List Collections](actions/list-collections.md) | GET | Retrieves collections from Siteleaf. |
-| [Update Collection](actions/update-collection.md) | PUT | Updates an existing collection in Siteleaf. |
+| [Create Collection](actions/create-collection.md) | create | Creates a new collection in Siteleaf. |
+| [Delete Collection](actions/delete-collection.md) | delete | Deletes an existing collection from Siteleaf. |
+| [Get Collection](actions/get-collection.md) | read | Retrieves a collection from Siteleaf. |
+| [List Collections](actions/list-collections.md) | read | Retrieves collections from Siteleaf. |
+| [Update Collection](actions/update-collection.md) | update | Updates an existing collection in Siteleaf. |
 
 ### Collection File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collection Files](actions/list-collection-files.md) | GET | Retrieves collection files from Siteleaf. |
+| [List Collection Files](actions/list-collection-files.md) | read | Retrieves collection files from Siteleaf. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST | Creates a new document in Siteleaf. |
-| [Delete Document](actions/delete-document.md) | DELETE | Deletes an existing document from Siteleaf. |
-| [Get Document](actions/get-document.md) | GET | Retrieves a document from Siteleaf. |
-| [List Documents](actions/list-documents.md) | GET | Retrieves documents from Siteleaf. |
-| [Update Document](actions/update-document.md) | PUT | Updates an existing document in Siteleaf. |
+| [Create Document](actions/create-document.md) | create | Creates a new document in Siteleaf. |
+| [Delete Document](actions/delete-document.md) | delete | Deletes an existing document from Siteleaf. |
+| [Get Document](actions/get-document.md) | read | Retrieves a document from Siteleaf. |
+| [List Documents](actions/list-documents.md) | read | Retrieves documents from Siteleaf. |
+| [Update Document](actions/update-document.md) | update | Updates an existing document in Siteleaf. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Replace File](actions/create-or-replace-file.md) | PUT | Creates or replaces a file in Siteleaf. |
-| [Delete File](actions/delete-file.md) | DELETE | Deletes an existing file from Siteleaf. |
-| [Get Files](actions/get-files.md) | GET | Retrieves files or directory contents from Siteleaf. |
+| [Create or Replace File](actions/create-or-replace-file.md) | update | Creates or replaces a file in Siteleaf. |
+| [Delete File](actions/delete-file.md) | delete | Deletes an existing file from Siteleaf. |
+| [Get Files](actions/get-files.md) | read | Retrieves files or directory contents from Siteleaf. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Listen to Job](actions/listen-to-job.md) | GET | Retrieves a job status stream from Siteleaf. |
-| [Publish Site](actions/publish-site.md) | POST | Publishes a site in Siteleaf. |
+| [Listen to Job](actions/listen-to-job.md) | read | Retrieves a job status stream from Siteleaf. |
+| [Publish Site](actions/publish-site.md) | create | Publishes a site in Siteleaf. |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page](actions/create-page.md) | POST | Creates a new page in Siteleaf. |
-| [Delete Page](actions/delete-page.md) | DELETE | Deletes an existing page from Siteleaf. |
-| [Get Page](actions/get-page.md) | GET | Retrieves a page from Siteleaf. |
-| [List Pages](actions/list-pages.md) | GET | Retrieves pages from Siteleaf. |
-| [Update Page](actions/update-page.md) | PUT | Updates an existing page in Siteleaf. |
+| [Create Page](actions/create-page.md) | create | Creates a new page in Siteleaf. |
+| [Delete Page](actions/delete-page.md) | delete | Deletes an existing page from Siteleaf. |
+| [Get Page](actions/get-page.md) | read | Retrieves a page from Siteleaf. |
+| [List Pages](actions/list-pages.md) | read | Retrieves pages from Siteleaf. |
+| [Update Page](actions/update-page.md) | update | Updates an existing page in Siteleaf. |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Site](actions/create-site.md) | POST | Creates a new site in Siteleaf. |
-| [Delete Site](actions/delete-site.md) | DELETE | Deletes an existing site from Siteleaf. |
-| [Get Site](actions/get-site.md) | GET | Retrieves a site from Siteleaf. |
-| [List Sites](actions/list-sites.md) | GET | Retrieves sites from Siteleaf. |
-| [Update Site](actions/update-site.md) | PUT | Updates an existing site in Siteleaf. |
+| [Create Site](actions/create-site.md) | create | Creates a new site in Siteleaf. |
+| [Delete Site](actions/delete-site.md) | delete | Deletes an existing site from Siteleaf. |
+| [Get Site](actions/get-site.md) | read | Retrieves a site from Siteleaf. |
+| [List Sites](actions/list-sites.md) | read | Retrieves sites from Siteleaf. |
+| [Update Site](actions/update-site.md) | update | Updates an existing site in Siteleaf. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Post Tags](actions/list-post-tags.md) | GET | Retrieves post tags from Siteleaf. |
+| [List Post Tags](actions/list-post-tags.md) | read | Retrieves post tags from Siteleaf. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authenticated User](actions/get-authenticated-user.md) | GET | Retrieves the authenticated user from Siteleaf. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Siteleaf. |
+| [Get Authenticated User](actions/get-authenticated-user.md) | read | Retrieves the authenticated user from Siteleaf. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Siteleaf. |
 

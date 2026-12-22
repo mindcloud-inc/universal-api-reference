@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Cloud CLI connection described in [
 Retrieves supported AI agent models from Cloud CLI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/list-ai-agent-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/list-ai-agent-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/list-ai-agent-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/list-ai-agent-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,18 +60,20 @@ See the full [List AI Agent Models action reference](actions/list-ai-agent-model
 Creates a new environment in Cloud CLI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/create-environment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/create-environment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "My Backend API",
-  "subdomain": "mybackend-abc123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "My Backend API",
+    "subdomain": "mybackend-abc123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/create-environment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/create-environment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,8 +81,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudCLI
   },
   body: JSON.stringify({
     connectionId,
-    "name": "My Backend API",
-    "subdomain": "mybackend-abc123"
+    arguments: {
+      "name": "My Backend API",
+      "subdomain": "mybackend-abc123"
+    }
   })
 });
 

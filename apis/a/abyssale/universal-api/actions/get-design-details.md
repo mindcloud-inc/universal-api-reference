@@ -3,28 +3,38 @@
 Retrieves design details from Abyssale.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/get-design-details
+POST https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/get-design-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Abyssale `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Abyssale `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/get-design-details?connectionId=$CONNECTION_ID&designId=7dc0229b-cc0e-4fe5-971d-325164480887" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/get-design-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "designId": "7dc0229b-cc0e-4fe5-971d-325164480887"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "designId": "7dc0229b-cc0e-4fe5-971d-325164480887"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/get-design-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/get-design-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "designId": "7dc0229b-cc0e-4fe5-971d-325164480887"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

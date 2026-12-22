@@ -7,21 +7,32 @@ These examples use the MindCloud API key and IN-D KYC India connection described
 Retrieves ID document classification results from IN-D KYC India.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iNDKYCIndia/latest/actions/classify-id-document?connectionId=$CONNECTION_ID&filename=sample.png&payload=iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8%2Fx8AAwMCAO%2B%2Fp9sAAAAASUVORK5CYII%3D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iNDKYCIndia/actions/classify-id-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "sample.png",
+    "payload": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII="
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filename": "sample.png",
-  "payload": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII="
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/iNDKYCIndia/latest/actions/classify-id-document?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iNDKYCIndia/actions/classify-id-document/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filename": "sample.png",
+      "payload": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII="
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,23 +55,25 @@ See the full [Classify ID Document action reference](actions/classify-id-documen
 Creates a new KYC session UID in IN-D KYC India.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/iNDKYCIndia/latest/actions/generate-uid" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iNDKYCIndia/actions/generate-uid/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/iNDKYCIndia/latest/actions/generate-uid', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iNDKYCIndia/actions/generate-uid/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

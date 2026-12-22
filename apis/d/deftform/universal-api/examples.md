@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Deftform connection described in [a
 Retrieves forms and fields from Deftform.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/deftform/latest/actions/list-forms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deftform/actions/list-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/deftform/latest/actions/list-forms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deftform/actions/list-forms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -62,18 +69,20 @@ See the full [List Forms action reference](actions/list-forms.md), or [try it in
 Creates a form response in Deftform.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deftform/latest/actions/add-form-response" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deftform/actions/add-form-response/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string",
-  "data": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string",
+    "data": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deftform/latest/actions/add-form-response', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deftform/actions/add-form-response/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,8 +90,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deftform
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string",
-    "data": "[object Object]"
+    arguments: {
+      "formId": "string",
+      "data": "[object Object]"
+    }
   })
 });
 

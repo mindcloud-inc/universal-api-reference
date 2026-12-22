@@ -7,19 +7,26 @@ These examples use the MindCloud API key and BoloForms connection described in [
 Retrieves documents from BoloForms.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/boloForms/latest/actions/list-documents?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boloForms/actions/list-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/boloForms/latest/actions/list-documents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/boloForms/actions/list-documents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -74,25 +81,27 @@ See the full [List Documents action reference](actions/list-documents.md), or [t
 Sends a BoloForms template for signing.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/boloForms/latest/actions/send-template-for-signing" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boloForms/actions/send-template-for-signing/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string",
-  "signingType": "0",
-  "receiversList[]": [
-    {}
-  ],
-  "receiversList[].name": "Ava Chen",
-  "receiversList[].email": "ava@example.com",
-  "customVariables[].varName": "Ava Chen",
-  "customVariables[].varValue": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string",
+    "signingType": "0",
+    "receiversList[]": [
+      {}
+    ],
+    "receiversList[].name": "Ava Chen",
+    "receiversList[].email": "ava@example.com",
+    "customVariables[].varName": "Ava Chen",
+    "customVariables[].varValue": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/boloForms/latest/actions/send-template-for-signing', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/boloForms/actions/send-template-for-signing/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -100,13 +109,15 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/boloForm
   },
   body: JSON.stringify({
     connectionId,
-    "documentId": "string",
-    "signingType": "0",
-    "receiversList[]": [{}],
-    "receiversList[].name": "Ava Chen",
-    "receiversList[].email": "ava@example.com",
-    "customVariables[].varName": "Ava Chen",
-    "customVariables[].varValue": "string"
+    arguments: {
+      "documentId": "string",
+      "signingType": "0",
+      "receiversList[]": [{}],
+      "receiversList[].name": "Ava Chen",
+      "receiversList[].email": "ava@example.com",
+      "customVariables[].varName": "Ava Chen",
+      "customVariables[].varValue": "string"
+    }
   })
 });
 

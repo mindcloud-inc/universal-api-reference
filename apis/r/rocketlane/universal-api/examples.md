@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Rocketlane connection described in 
 Lists users in Rocketlane.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rocketlane/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rocketlane/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rocketlane/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rocketlane/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -66,25 +75,29 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Adds members to a conversation in Rocketlane.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rocketlane/latest/actions/add-conversation-members" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rocketlane/actions/add-conversation-members/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "conversationId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conversationId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rocketlane/latest/actions/add-conversation-members', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rocketlane/actions/add-conversation-members/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "conversationId": 1
+    arguments: {
+      "conversationId": 1
+    }
   })
 });
 

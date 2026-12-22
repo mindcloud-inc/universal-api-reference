@@ -3,26 +3,28 @@
 Creates a custom day in a GanttPRO project calendar.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ganttPRO/latest/actions/create-project-custom-day
+POST https://connect.mindcloud.co/v2/universal/apps/ganttPRO/actions/create-project-custom-day/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GanttPRO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GanttPRO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ganttPRO/latest/actions/create-project-custom-day" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ganttPRO/actions/create-project-custom-day/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": 1,
-  "from": "YYYY-MM-DD"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "from": "YYYY-MM-DD"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ganttPRO/latest/actions/create-project-custom-day', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ganttPRO/actions/create-project-custom-day/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ganttPRO
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": 1,
-    "from": "YYYY-MM-DD"
+    arguments: {
+      "projectId": 1,
+      "from": "YYYY-MM-DD"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

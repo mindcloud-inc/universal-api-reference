@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Fleetio connection described in [au
 Retrieves a list of vehicles from Fleetio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fleetio/latest/actions/list-vehicles?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetio/actions/list-vehicles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fleetio/latest/actions/list-vehicles?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fleetio/actions/list-vehicles/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -170,17 +179,19 @@ See the full [List Vehicles action reference](actions/list-vehicles.md), or [try
 Creates a new contact in Fleetio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fleetio/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetio/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Ava"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetio/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fleetio/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -188,7 +199,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetio/
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "Ava"
+    arguments: {
+      "firstName": "Ava"
+    }
   })
 });
 

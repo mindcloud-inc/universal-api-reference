@@ -3,25 +3,27 @@
 Creates a new workflow from an existing package in SigningHub.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/start-new-workflow-from-existing-package
+POST https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/start-new-workflow-from-existing-package/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SigningHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SigningHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/start-new-workflow-from-existing-package" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/start-new-workflow-from-existing-package/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "packageId": "11191524"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "packageId": "11191524"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/start-new-workflow-from-existing-package', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/start-new-workflow-from-existing-package/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/signingH
   },
   body: JSON.stringify({
     connectionId,
-    "packageId": "11191524"
+    arguments: {
+      "packageId": "11191524"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

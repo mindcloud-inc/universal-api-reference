@@ -7,27 +7,31 @@ These examples use the MindCloud API key and PDF Blocks connection described in 
 Updates a PDF document with an image watermark in PDF Blocks.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pDFBlocks/latest/actions/add-image-watermark" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFBlocks/actions/add-image-watermark/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string",
-  "image": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string",
+    "image": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFBlocks/latest/actions/add-image-watermark', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFBlocks/actions/add-image-watermark/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string",
-    "image": "string"
+    arguments: {
+      "file": "string",
+      "image": "string"
+    }
   })
 });
 

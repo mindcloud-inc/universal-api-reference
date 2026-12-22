@@ -3,25 +3,27 @@
 Creates a source in BigML.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-source
+POST https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-source/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BigML `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BigML `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-source" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-source/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceUrl": "https://storage.example.com/data/train.csv"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceUrl": "https://storage.example.com/data/train.csv"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-source', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-source/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bigML/la
   },
   body: JSON.stringify({
     connectionId,
-    "sourceUrl": "https://storage.example.com/data/train.csv"
+    arguments: {
+      "sourceUrl": "https://storage.example.com/data/train.csv"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

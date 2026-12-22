@@ -3,37 +3,41 @@
 Pauses a subscriber in a BlueFox Email list.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/blueFoxEmail/latest/actions/pause-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/blueFoxEmail/actions/pause-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BlueFox Email `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BlueFox Email `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/blueFoxEmail/latest/actions/pause-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blueFoxEmail/actions/pause-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subscriberListId": "string",
-  "subscriberEmailAddress": "ava@example.com",
-  "pausedUntil": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscriberListId": "string",
+    "subscriberEmailAddress": "ava@example.com",
+    "pausedUntil": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blueFoxEmail/latest/actions/pause-subscription', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blueFoxEmail/actions/pause-subscription/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "subscriberListId": "string",
-    "subscriberEmailAddress": "ava@example.com",
-    "pausedUntil": "string"
+    arguments: {
+      "subscriberListId": "string",
+      "subscriberEmailAddress": "ava@example.com",
+      "pausedUntil": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

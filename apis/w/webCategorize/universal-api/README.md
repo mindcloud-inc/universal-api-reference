@@ -11,63 +11,68 @@ WebCategorize classifies URLs and supplied web content in real time using docume
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List URL Tags](actions/list-url-tags.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webCategorize/latest/actions/list-url-tags?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webCategorize/actions/list-url-tags/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create API Key](actions/create-api-key.md) | POST |  |
-| [List API Keys](actions/list-api-keys.md) | GET |  |
+| [Create API Key](actions/create-api-key.md) | create |  |
+| [List API Keys](actions/list-api-keys.md) | read |  |
 
 ### Content Categorization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Categorize Content](actions/categorize-content.md) | POST |  |
-| [List Content Categorizations](actions/list-content-categorizations.md) | GET |  |
-| [Retrieve Content Categorization](actions/retrieve-content-categorization.md) | GET |  |
+| [Categorize Content](actions/categorize-content.md) | create |  |
+| [List Content Categorizations](actions/list-content-categorizations.md) | read |  |
+| [Retrieve Content Categorization](actions/retrieve-content-categorization.md) | read |  |
 
 ### Content Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Content Feedback](actions/add-content-feedback.md) | POST |  |
+| [Add Content Feedback](actions/add-content-feedback.md) | create |  |
 
 ### Content Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Content Tags](actions/list-content-tags.md) | GET |  |
+| [List Content Tags](actions/list-content-tags.md) | read |  |
 
 ### Url Categorization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Categorize URL](actions/categorize-url.md) | POST |  |
-| [List URL Categorizations](actions/list-url-categorizations.md) | GET |  |
-| [Retrieve URL Categorization](actions/retrieve-url-categorization.md) | GET |  |
+| [Categorize URL](actions/categorize-url.md) | create |  |
+| [List URL Categorizations](actions/list-url-categorizations.md) | read |  |
+| [Retrieve URL Categorization](actions/retrieve-url-categorization.md) | read |  |
 
 ### Url Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add URL Feedback](actions/add-url-feedback.md) | POST |  |
+| [Add URL Feedback](actions/add-url-feedback.md) | create |  |
 
 ### Url Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List URL Tags](actions/list-url-tags.md) | GET |  |
+| [List URL Tags](actions/list-url-tags.md) | read |  |
 

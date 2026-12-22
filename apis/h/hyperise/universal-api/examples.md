@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Hyperise connection described in [a
 Retrieves the current user from Hyperise.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hyperise/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperise/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hyperise/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperise/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,19 +57,21 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Creates a new business in Hyperise.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hyperise/latest/actions/create-business" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperise/actions/create-business/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "businessName": "Ava Chen",
-  "email": "ava@example.com",
-  "website": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "businessName": "Ava Chen",
+    "email": "ava@example.com",
+    "website": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperise/latest/actions/create-business', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperise/actions/create-business/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,9 +79,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperise
   },
   body: JSON.stringify({
     connectionId,
-    "businessName": "Ava Chen",
-    "email": "ava@example.com",
-    "website": "string"
+    arguments: {
+      "businessName": "Ava Chen",
+      "email": "ava@example.com",
+      "website": "string"
+    }
   })
 });
 

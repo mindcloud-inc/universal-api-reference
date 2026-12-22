@@ -7,19 +7,26 @@ These examples use the MindCloud API key and CompanyHub connection described in 
 Retrieves the current user from CompanyHub.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/companyHub/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/companyHub/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/companyHub/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/companyHub/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Creates a new record in a CompanyHub table.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/companyHub/latest/actions/create-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/companyHub/actions/create-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tableName": "Contact"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tableName": "Contact"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/companyHub/latest/actions/create-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/companyHub/actions/create-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/companyH
   },
   body: JSON.stringify({
     connectionId,
-    "tableName": "Contact"
+    arguments: {
+      "tableName": "Contact"
+    }
   })
 });
 

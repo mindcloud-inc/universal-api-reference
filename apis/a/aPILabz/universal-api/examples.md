@@ -7,20 +7,30 @@ These examples use the MindCloud API key and API Labz connection described in [a
 Validates an email address with API Labz.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aPILabz/latest/actions/email-validator?connectionId=$CONNECTION_ID&emailAddress=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPILabz/actions/email-validator/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailAddress": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "emailAddress": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aPILabz/latest/actions/email-validator?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aPILabz/actions/email-validator/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "emailAddress": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();

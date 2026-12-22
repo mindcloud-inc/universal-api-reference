@@ -11,33 +11,40 @@ Get random, typed, and identified jokes from the Official Joke API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Joke by ID](actions/get-joke-by-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/officialJokeAPI/latest/actions/get-joke-by-id?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/officialJokeAPI/actions/get-joke-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Joke
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Joke by ID](actions/get-joke-by-id.md) | GET |  |
-| [Get Random Joke](actions/get-random-joke.md) | GET |  |
-| [Get Random Joke by Type](actions/get-random-joke-by-type.md) | GET |  |
-| [Get Random Jokes](actions/get-random-jokes.md) | GET |  |
-| [Get Ten Jokes by Type](actions/get-ten-jokes-by-type.md) | GET |  |
-| [Get Ten Random Jokes](actions/get-ten-random-jokes.md) | GET |  |
+| [Get Joke by ID](actions/get-joke-by-id.md) | read |  |
+| [Get Random Joke](actions/get-random-joke.md) | read |  |
+| [Get Random Joke by Type](actions/get-random-joke-by-type.md) | read |  |
+| [Get Random Jokes](actions/get-random-jokes.md) | read |  |
+| [Get Ten Jokes by Type](actions/get-ten-jokes-by-type.md) | read |  |
+| [Get Ten Random Jokes](actions/get-ten-random-jokes.md) | read |  |
 
 ### Joke Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Joke Types](actions/list-joke-types.md) | GET |  |
+| [List Joke Types](actions/list-joke-types.md) | read |  |
 

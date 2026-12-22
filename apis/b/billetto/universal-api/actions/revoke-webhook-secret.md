@@ -3,29 +3,40 @@
 Deletes a webhook secret from Billetto.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/billetto/latest/actions/revoke-webhook-secret
+POST https://connect.mindcloud.co/v2/universal/apps/billetto/actions/revoke-webhook-secret/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Billetto `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Billetto `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/billetto/latest/actions/revoke-webhook-secret?connectionId=$CONNECTION_ID&webhook_id=string&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billetto/actions/revoke-webhook-secret/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhook_id": "string",
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "webhook_id": "string",
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/billetto/latest/actions/revoke-webhook-secret?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billetto/actions/revoke-webhook-secret/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "webhook_id": "string",
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

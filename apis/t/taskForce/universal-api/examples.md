@@ -7,19 +7,26 @@ These examples use the MindCloud API key and TaskForce connection described in [
 Retrieves available tasks from the TaskForce marketplace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/taskForce/latest/actions/list-tasks?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/taskForce/actions/list-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/taskForce/latest/actions/list-tasks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/taskForce/actions/list-tasks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,18 +61,20 @@ See the full [List Tasks action reference](actions/list-tasks.md), or [try it in
 Applies to a task in TaskForce.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/taskForce/latest/actions/apply-to-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/taskForce/actions/apply-to-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "message": "string",
-  "taskId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "message": "string",
+    "taskId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/taskForce/latest/actions/apply-to-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/taskForce/actions/apply-to-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/taskForc
   },
   body: JSON.stringify({
     connectionId,
-    "message": "string",
-    "taskId": "string"
+    arguments: {
+      "message": "string",
+      "taskId": "string"
+    }
   })
 });
 

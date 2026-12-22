@@ -11,197 +11,202 @@ Classe365 is a school management platform and student information system for man
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Academic Sessions](actions/list-academic-sessions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/classe365/latest/actions/list-academic-sessions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/classe365/actions/list-academic-sessions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (41)
 
 ### Academic Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Academic Item](actions/get-academic-item.md) | GET | Retrieves an academic item from Classe365 by type and ID. |
+| [Get Academic Item](actions/get-academic-item.md) | read | Retrieves an academic item from Classe365 by type and ID. |
 
 ### Academic Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Academic Sessions](actions/list-academic-sessions.md) | GET | Retrieves a list of academic sessions from Classe365. |
+| [List Academic Sessions](actions/list-academic-sessions.md) | read | Retrieves a list of academic sessions from Classe365. |
 
 ### Academic Structure
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Academic Structure](actions/get-academic-structure.md) | GET | Retrieves the academic structure from Classe365. |
+| [Get Academic Structure](actions/get-academic-structure.md) | read | Retrieves the academic structure from Classe365. |
 
 ### Account Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Entries](actions/list-account-entries.md) | GET | Retrieves a list of account entries from Classe365. |
+| [List Account Entries](actions/list-account-entries.md) | read | Retrieves a list of account entries from Classe365. |
 
 ### Admin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Admins](actions/list-admins.md) | GET | Retrieves a list of admins from Classe365. |
-| [Upsert Admin](actions/upsert-admin.md) | POST | Creates or updates an admin in Classe365. |
+| [List Admins](actions/list-admins.md) | read | Retrieves a list of admins from Classe365. |
+| [Upsert Admin](actions/upsert-admin.md) | create | Creates or updates an admin in Classe365. |
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Agents](actions/list-agents.md) | GET | Retrieves a list of agents from Classe365. |
-| [Upsert Agent](actions/upsert-agent.md) | POST | Creates or updates an agent in Classe365. |
+| [List Agents](actions/list-agents.md) | read | Retrieves a list of agents from Classe365. |
+| [Upsert Agent](actions/upsert-agent.md) | create | Creates or updates an agent in Classe365. |
 
 ### Assessment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Assessments](actions/list-assessments.md) | GET | Retrieves a list of assessments from Classe365. |
+| [List Assessments](actions/list-assessments.md) | read | Retrieves a list of assessments from Classe365. |
 
 ### Assessment Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Multiple Student Assessment Scores](actions/get-multiple-student-assessment-scores.md) | GET | Retrieves assessment scores for multiple students from Classe365. |
-| [Get Student Assessment Scores](actions/get-student-assessment-scores.md) | GET | Retrieves assessment scores for one student from Classe365. |
-| [Get Subject Assessment Scores](actions/get-subject-assessment-scores.md) | GET | Retrieves assessment scores for one subject from Classe365. |
-| [Upsert Assessment Score](actions/upsert-assessment-score.md) | POST | Creates or updates an assessment score in Classe365. |
+| [Get Multiple Student Assessment Scores](actions/get-multiple-student-assessment-scores.md) | read | Retrieves assessment scores for multiple students from Classe365. |
+| [Get Student Assessment Scores](actions/get-student-assessment-scores.md) | read | Retrieves assessment scores for one student from Classe365. |
+| [Get Subject Assessment Scores](actions/get-subject-assessment-scores.md) | read | Retrieves assessment scores for one subject from Classe365. |
+| [Upsert Assessment Score](actions/upsert-assessment-score.md) | create | Creates or updates an assessment score in Classe365. |
 
 ### Attendance Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Attendance by Date](actions/get-attendance-by-date.md) | GET | Retrieves attendance data from Classe365 for a specific date. |
-| [Get Attendance by Date (Linear View)](actions/get-attendance-by-date-linear-view.md) | GET | Retrieves attendance data in linear view from Classe365. |
-| [Get Attendance Data](actions/get-attendance-data.md) | GET | Retrieves attendance data for students from Classe365. |
-| [Upsert Attendance](actions/upsert-attendance.md) | POST | Creates or updates attendance in Classe365. |
+| [Get Attendance by Date](actions/get-attendance-by-date.md) | read | Retrieves attendance data from Classe365 for a specific date. |
+| [Get Attendance by Date (Linear View)](actions/get-attendance-by-date-linear-view.md) | read | Retrieves attendance data in linear view from Classe365. |
+| [Get Attendance Data](actions/get-attendance-data.md) | read | Retrieves attendance data for students from Classe365. |
+| [Upsert Attendance](actions/upsert-attendance.md) | create | Creates or updates attendance in Classe365. |
 
 ### Attendance Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Attendance Settings](actions/get-attendance-settings.md) | GET | Retrieves attendance configuration settings from Classe365. |
+| [Get Attendance Settings](actions/get-attendance-settings.md) | read | Retrieves attendance configuration settings from Classe365. |
 
 ### Class
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upsert Class](actions/upsert-class.md) | POST | Creates or updates a class in Classe365. |
+| [Upsert Class](actions/upsert-class.md) | create | Creates or updates a class in Classe365. |
 
 ### Course Enrollment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enroll Student in Course](actions/enroll-student-in-course.md) | POST | Enrolls a student in a course in Classe365. |
+| [Enroll Student in Course](actions/enroll-student-in-course.md) | create | Enrolls a student in a course in Classe365. |
 
 ### Department
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upsert Department](actions/upsert-department.md) | POST | Creates or updates a department in Classe365. |
+| [Upsert Department](actions/upsert-department.md) | create | Creates or updates a department in Classe365. |
 
 ### Elective Subject Enrollment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enroll Student in Elective Subject](actions/enroll-student-in-elective-subject.md) | POST | Enrolls a student in an elective subject in Classe365. |
+| [Enroll Student in Elective Subject](actions/enroll-student-in-elective-subject.md) | create | Enrolls a student in an elective subject in Classe365. |
 
 ### Fee Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fee Invoices](actions/list-fee-invoices.md) | GET | Retrieves a list of fee invoices from Classe365. |
+| [List Fee Invoices](actions/list-fee-invoices.md) | read | Retrieves a list of fee invoices from Classe365. |
 
 ### Fee Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Fee Records](actions/get-fee-records.md) | GET | Retrieves fee, invoice, or payment records from Classe365. |
+| [Get Fee Records](actions/get-fee-records.md) | read | Retrieves fee, invoice, or payment records from Classe365. |
 
 ### Form Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form Submission](actions/get-form-submission.md) | GET | Retrieves a form submission from Classe365. |
-| [List Submissions](actions/list-submissions.md) | GET | Retrieves a list of submissions from Classe365. |
-| [Upsert Form Submission](actions/upsert-form-submission.md) | POST | Creates or updates a form submission in Classe365. |
+| [Get Form Submission](actions/get-form-submission.md) | read | Retrieves a form submission from Classe365. |
+| [List Submissions](actions/list-submissions.md) | read | Retrieves a list of submissions from Classe365. |
+| [Upsert Form Submission](actions/upsert-form-submission.md) | create | Creates or updates a form submission in Classe365. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST | Creates a new invoice in Classe365. |
+| [Create Invoice](actions/create-invoice.md) | create | Creates a new invoice in Classe365. |
 
 ### Ledger Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ledger Accounts](actions/list-ledger-accounts.md) | GET | Retrieves a list of ledger accounts from Classe365. |
+| [List Ledger Accounts](actions/list-ledger-accounts.md) | read | Retrieves a list of ledger accounts from Classe365. |
 
 ### Section
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upsert Section](actions/upsert-section.md) | POST | Creates or updates a section in Classe365. |
+| [Upsert Section](actions/upsert-section.md) | create | Creates or updates a section in Classe365. |
 
 ### Student
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Students](actions/list-students.md) | GET | Retrieves a list of students from Classe365. |
-| [Upsert Student](actions/upsert-student.md) | POST | Creates or updates a student in Classe365. |
+| [List Students](actions/list-students.md) | read | Retrieves a list of students from Classe365. |
+| [Upsert Student](actions/upsert-student.md) | create | Creates or updates a student in Classe365. |
 
 ### Student Attribute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Student Attributes](actions/list-student-attributes.md) | GET | Retrieves a list of student attributes from Classe365. |
+| [List Student Attributes](actions/list-student-attributes.md) | read | Retrieves a list of student attributes from Classe365. |
 
 ### Student Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Total Student Count](actions/get-total-student-count.md) | GET | Retrieves the total student count from Classe365. |
+| [Get Total Student Count](actions/get-total-student-count.md) | read | Retrieves the total student count from Classe365. |
 
 ### Student Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change Student Status](actions/change-student-status.md) | PUT | Updates a student's status in Classe365. |
+| [Change Student Status](actions/change-student-status.md) | update | Updates a student's status in Classe365. |
 
 ### Student Subject Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Student Subject Status](actions/update-student-subject-status.md) | PUT | Updates a student's subject status in Classe365. |
+| [Update Student Subject Status](actions/update-student-subject-status.md) | update | Updates a student's subject status in Classe365. |
 
 ### Subject
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upsert Subject](actions/upsert-subject.md) | POST | Creates or updates a subject in Classe365. |
+| [Upsert Subject](actions/upsert-subject.md) | create | Creates or updates a subject in Classe365. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in Classe365. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves a list of tasks from Classe365. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in Classe365. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves a list of tasks from Classe365. |
 
 ### Teacher
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teachers](actions/list-teachers.md) | GET | Retrieves a list of teachers from Classe365. |
-| [Upsert Teacher](actions/upsert-teacher.md) | POST | Creates or updates a teacher in Classe365. |
+| [List Teachers](actions/list-teachers.md) | read | Retrieves a list of teachers from Classe365. |
+| [Upsert Teacher](actions/upsert-teacher.md) | create | Creates or updates a teacher in Classe365. |
 

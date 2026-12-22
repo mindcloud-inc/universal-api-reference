@@ -3,27 +3,29 @@
 Creates a draft reply in Front.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/front/latest/actions/create-draft-reply
+POST https://connect.mindcloud.co/v2/universal/apps/front/actions/create-draft-reply/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Front `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Front `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/front/latest/actions/create-draft-reply" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/front/actions/create-draft-reply/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "conversationId": "cnv_123",
-  "body": "Draft reply body.",
-  "channelId": "cha_123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conversationId": "cnv_123",
+    "body": "Draft reply body.",
+    "channelId": "cha_123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/front/latest/actions/create-draft-reply', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/front/actions/create-draft-reply/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/front/la
   },
   body: JSON.stringify({
     connectionId,
-    "conversationId": "cnv_123",
-    "body": "Draft reply body.",
-    "channelId": "cha_123"
+    arguments: {
+      "conversationId": "cnv_123",
+      "body": "Draft reply body.",
+      "channelId": "cha_123"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

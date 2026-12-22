@@ -3,26 +3,28 @@
 Creates a new block in Letta.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/letta/latest/actions/create-block
+POST https://connect.mindcloud.co/v2/universal/apps/letta/actions/create-block/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Letta `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Letta `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/letta/latest/actions/create-block" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/letta/actions/create-block/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "label": "string",
-  "value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "label": "string",
+    "value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/letta/latest/actions/create-block', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/letta/actions/create-block/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/letta/la
   },
   body: JSON.stringify({
     connectionId,
-    "label": "string",
-    "value": "string"
+    arguments: {
+      "label": "string",
+      "value": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

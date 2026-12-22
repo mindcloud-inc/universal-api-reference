@@ -3,37 +3,41 @@
 Updates an existing record in a OneDeck board.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/oneDeck/latest/actions/update-record
+POST https://connect.mindcloud.co/v2/universal/apps/oneDeck/actions/update-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OneDeck `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OneDeck `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/oneDeck/latest/actions/update-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneDeck/actions/update-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "boardId": "1ff5d564-2ea6-4053-8c20-fac2ef32f059",
-  "recordId": "1ff5d564-2ea6-4053-8c20-fac2ef32f029",
-  "updatesJson": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "boardId": "1ff5d564-2ea6-4053-8c20-fac2ef32f059",
+    "recordId": "1ff5d564-2ea6-4053-8c20-fac2ef32f029",
+    "updatesJson": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneDeck/latest/actions/update-record', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneDeck/actions/update-record/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "boardId": "1ff5d564-2ea6-4053-8c20-fac2ef32f059",
-    "recordId": "1ff5d564-2ea6-4053-8c20-fac2ef32f029",
-    "updatesJson": "[object Object]"
+    arguments: {
+      "boardId": "1ff5d564-2ea6-4053-8c20-fac2ef32f059",
+      "recordId": "1ff5d564-2ea6-4053-8c20-fac2ef32f029",
+      "updatesJson": "[object Object]"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Creates a keyword extraction run in AI21 Labs.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/aI21Labs/latest/actions/extract-keywords
+POST https://connect.mindcloud.co/v2/universal/apps/aI21Labs/actions/extract-keywords/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AI21 Labs `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AI21 Labs `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aI21Labs/latest/actions/extract-keywords" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aI21Labs/actions/extract-keywords/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input": "Paste the text to analyze for keywords and phrases."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input": "Paste the text to analyze for keywords and phrases."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aI21Labs/latest/actions/extract-keywords', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aI21Labs/actions/extract-keywords/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aI21Labs
   },
   body: JSON.stringify({
     connectionId,
-    "input": "Paste the text to analyze for keywords and phrases."
+    arguments: {
+      "input": "Paste the text to analyze for keywords and phrases."
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

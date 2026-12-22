@@ -3,29 +3,31 @@
 Creates an AI-generated document in Blaze AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/blazeAI/latest/actions/generate-doc
+POST https://connect.mindcloud.co/v2/universal/apps/blazeAI/actions/generate-doc/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Blaze AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Blaze AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/blazeAI/latest/actions/generate-doc" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blazeAI/actions/generate-doc/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspace_id": "994619",
-  "promptText": "Write a short article about AI workflow automation for operations teams.",
-  "generationType": "blog_post",
-  "tone": "professional",
-  "seoWords": "workflow automation"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspace_id": "994619",
+    "promptText": "Write a short article about AI workflow automation for operations teams.",
+    "generationType": "blog_post",
+    "tone": "professional",
+    "seoWords": "workflow automation"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blazeAI/latest/actions/generate-doc', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blazeAI/actions/generate-doc/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/blazeAI/
   },
   body: JSON.stringify({
     connectionId,
-    "workspace_id": "994619",
-    "promptText": "Write a short article about AI workflow automation for operations teams.",
-    "generationType": "blog_post",
-    "tone": "professional",
-    "seoWords": "workflow automation"
+    arguments: {
+      "workspace_id": "994619",
+      "promptText": "Write a short article about AI workflow automation for operations teams.",
+      "generationType": "blog_post",
+      "tone": "professional",
+      "seoWords": "workflow automation"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

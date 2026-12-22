@@ -3,27 +3,29 @@
 Adds a role to a Discord guild member.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/discordBot/latest/actions/add-guild-member-role
+POST https://connect.mindcloud.co/v2/universal/apps/discordBot/actions/add-guild-member-role/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Discord-Bot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Discord-Bot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/discordBot/latest/actions/add-guild-member-role" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/discordBot/actions/add-guild-member-role/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "guildId": "string",
-  "userId": "string",
-  "roleId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "guildId": "string",
+    "userId": "string",
+    "roleId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/discordBot/latest/actions/add-guild-member-role', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/discordBot/actions/add-guild-member-role/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/discordB
   },
   body: JSON.stringify({
     connectionId,
-    "guildId": "string",
-    "userId": "string",
-    "roleId": "string"
+    arguments: {
+      "guildId": "string",
+      "userId": "string",
+      "roleId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

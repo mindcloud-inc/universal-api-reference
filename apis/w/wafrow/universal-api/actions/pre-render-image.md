@@ -3,25 +3,27 @@
 Creates a pre-rendered image or PDF in Wafrow.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wafrow/latest/actions/pre-render-image
+POST https://connect.mindcloud.co/v2/universal/apps/wafrow/actions/pre-render-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wafrow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wafrow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wafrow/latest/actions/pre-render-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wafrow/actions/pre-render-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wafrow/latest/actions/pre-render-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wafrow/actions/pre-render-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wafrow/l
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "string"
+    arguments: {
+      "templateId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

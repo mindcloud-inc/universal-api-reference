@@ -11,70 +11,75 @@ Mailtrap operational API wrapper for sending domains, stats, contacts, contact l
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Permissions](actions/list-permissions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailtrap/latest/actions/list-permissions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailtrap/actions/list-permissions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Mailtrap. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Mailtrap. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Mailtrap. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Mailtrap. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Mailtrap. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from Mailtrap. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Mailtrap. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Mailtrap. |
 
 ### Email Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email Template](actions/create-email-template.md) | POST | Creates a new email template in Mailtrap. |
-| [Delete Email Template](actions/delete-email-template.md) | DELETE | Deletes an existing email template from Mailtrap. |
-| [Get Email Template](actions/get-email-template.md) | GET | Retrieves an email template from Mailtrap. |
-| [List Email Templates](actions/list-email-templates.md) | GET | Retrieves email templates from Mailtrap. |
-| [Update Email Template](actions/update-email-template.md) | PUT | Updates an existing email template in Mailtrap. |
+| [Create Email Template](actions/create-email-template.md) | create | Creates a new email template in Mailtrap. |
+| [Delete Email Template](actions/delete-email-template.md) | delete | Deletes an existing email template from Mailtrap. |
+| [Get Email Template](actions/get-email-template.md) | read | Retrieves an email template from Mailtrap. |
+| [List Email Templates](actions/list-email-templates.md) | read | Retrieves email templates from Mailtrap. |
+| [Update Email Template](actions/update-email-template.md) | update | Updates an existing email template in Mailtrap. |
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sending Domain](actions/create-sending-domain.md) | POST | Creates a new sending domain in Mailtrap. |
-| [Delete Sending Domain](actions/delete-sending-domain.md) | DELETE | Deletes an existing sending domain from Mailtrap. |
-| [Get Sending Domain](actions/get-sending-domain.md) | GET | Retrieves a sending domain from Mailtrap. |
-| [List Sending Domains](actions/list-sending-domains.md) | GET | Retrieves sending domains from Mailtrap. |
-| [Send Setup Instructions](actions/send-setup-instructions.md) | POST | Sends sending domain setup instructions from Mailtrap. |
+| [Create Sending Domain](actions/create-sending-domain.md) | create | Creates a new sending domain in Mailtrap. |
+| [Delete Sending Domain](actions/delete-sending-domain.md) | delete | Deletes an existing sending domain from Mailtrap. |
+| [Get Sending Domain](actions/get-sending-domain.md) | read | Retrieves a sending domain from Mailtrap. |
+| [List Sending Domains](actions/list-sending-domains.md) | read | Retrieves sending domains from Mailtrap. |
+| [Send Setup Instructions](actions/send-setup-instructions.md) | create | Sends sending domain setup instructions from Mailtrap. |
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact List](actions/create-contact-list.md) | POST | Creates a new contact list in Mailtrap. |
-| [Delete Contact List](actions/delete-contact-list.md) | DELETE | Deletes an existing contact list from Mailtrap. |
-| [Get Contact List](actions/get-contact-list.md) | GET | Retrieves a contact list from Mailtrap. |
-| [List Contact Lists](actions/list-contact-lists.md) | GET | Retrieves contact lists from Mailtrap. |
-| [Update Contact List](actions/update-contact-list.md) | PUT | Updates an existing contact list in Mailtrap. |
+| [Create Contact List](actions/create-contact-list.md) | create | Creates a new contact list in Mailtrap. |
+| [Delete Contact List](actions/delete-contact-list.md) | delete | Deletes an existing contact list from Mailtrap. |
+| [Get Contact List](actions/get-contact-list.md) | read | Retrieves a contact list from Mailtrap. |
+| [List Contact Lists](actions/list-contact-lists.md) | read | Retrieves contact lists from Mailtrap. |
+| [Update Contact List](actions/update-contact-list.md) | update | Updates an existing contact list in Mailtrap. |
 
 ### Permissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Permissions](actions/list-permissions.md) | GET |  |
+| [List Permissions](actions/list-permissions.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sending Stats](actions/get-sending-stats.md) | GET | Retrieves sending stats from Mailtrap. |
-| [Get Sending Stats by Categories](actions/get-sending-stats-by-categories.md) | GET | Retrieves Mailtrap sending stats by category. |
-| [Get Sending Stats by Date](actions/get-sending-stats-by-date.md) | GET | Retrieves Mailtrap sending stats by date. |
-| [Get Sending Stats by Domains](actions/get-sending-stats-by-domains.md) | GET | Retrieves Mailtrap sending stats by domain. |
+| [Get Sending Stats](actions/get-sending-stats.md) | read | Retrieves sending stats from Mailtrap. |
+| [Get Sending Stats by Categories](actions/get-sending-stats-by-categories.md) | read | Retrieves Mailtrap sending stats by category. |
+| [Get Sending Stats by Date](actions/get-sending-stats-by-date.md) | read | Retrieves Mailtrap sending stats by date. |
+| [Get Sending Stats by Domains](actions/get-sending-stats-by-domains.md) | read | Retrieves Mailtrap sending stats by domain. |
 

@@ -3,26 +3,28 @@
 Initiates a crawl for a Fluxguard monitoring session.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fluxguard/latest/actions/initiate-crawl
+POST https://connect.mindcloud.co/v2/universal/apps/fluxguard/actions/initiate-crawl/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fluxguard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fluxguard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fluxguard/latest/actions/initiate-crawl" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fluxguard/actions/initiate-crawl/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "siteId": "string",
-  "sessionId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "siteId": "string",
+    "sessionId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fluxguard/latest/actions/initiate-crawl', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fluxguard/actions/initiate-crawl/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fluxguar
   },
   body: JSON.stringify({
     connectionId,
-    "siteId": "string",
-    "sessionId": "string"
+    arguments: {
+      "siteId": "string",
+      "sessionId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

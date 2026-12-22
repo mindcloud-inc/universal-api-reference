@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/cirra/latest/actions/set-role-app-permissions
+POST https://connect.mindcloud.co/v2/universal/apps/cirra/actions/set-role-app-permissions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cirra `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cirra `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cirra/latest/actions/set-role-app-permissions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cirra/actions/set-role-app-permissions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "roleId": "string",
-  "appId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "roleId": "string",
+    "appId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cirra/latest/actions/set-role-app-permissions', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cirra/actions/set-role-app-permissions/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "roleId": "string",
-    "appId": "string"
+    arguments: {
+      "roleId": "string",
+      "appId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

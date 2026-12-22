@@ -11,140 +11,145 @@ Leadspicker is a sales automation and lead generation platform for finding prosp
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User Info](actions/get-current-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadspicker/latest/actions/get-current-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadspicker/actions/get-current-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Api Changelog Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List API Changelog Entries](actions/list-api-changelog-entries.md) | GET | Retrieves API changelog entries from Leadspicker. |
+| [List API Changelog Entries](actions/list-api-changelog-entries.md) | read | Retrieves API changelog entries from Leadspicker. |
 
 ### Dashboard Event Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Dashboard Event Types](actions/list-dashboard-event-types.md) | GET | Retrieves dashboard timeline event types from Leadspicker. |
+| [List Dashboard Event Types](actions/list-dashboard-event-types.md) | read | Retrieves dashboard timeline event types from Leadspicker. |
 
 ### Dashboard Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dashboard Statistics](actions/get-dashboard-statistics.md) | GET | Retrieves dashboard statistics from Leadspicker. |
+| [Get Dashboard Statistics](actions/get-dashboard-statistics.md) | read | Retrieves dashboard statistics from Leadspicker. |
 
 ### Dashboard Timeline Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Dashboard Timeline Events](actions/list-dashboard-timeline-events.md) | GET | Retrieves dashboard timeline events from Leadspicker. |
+| [List Dashboard Timeline Events](actions/list-dashboard-timeline-events.md) | read | Retrieves dashboard timeline events from Leadspicker. |
 
 ### Email Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Email Accounts](actions/list-email-accounts.md) | GET | Retrieves email accounts from Leadspicker. |
+| [List Email Accounts](actions/list-email-accounts.md) | read | Retrieves email accounts from Leadspicker. |
 
 ### Inbound Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inbound Messages](actions/list-inbound-messages.md) | GET | Retrieves inbound messages from Leadspicker. |
+| [List Inbound Messages](actions/list-inbound-messages.md) | read | Retrieves inbound messages from Leadspicker. |
 
 ### Inbound Message Signature
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inbound Message Signatures](actions/list-inbound-message-signatures.md) | GET | Retrieves inbound message signatures from Leadspicker. |
+| [List Inbound Message Signatures](actions/list-inbound-message-signatures.md) | read | Retrieves inbound message signatures from Leadspicker. |
 
 ### Linkedin Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List LinkedIn Accounts](actions/list-linkedin-accounts.md) | GET | Retrieves LinkedIn accounts from Leadspicker. |
+| [List LinkedIn Accounts](actions/list-linkedin-accounts.md) | read | Retrieves LinkedIn accounts from Leadspicker. |
 
 ### Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notifications](actions/list-notifications.md) | GET | Retrieves notifications from Leadspicker. |
+| [List Notifications](actions/list-notifications.md) | read | Retrieves notifications from Leadspicker. |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Person](actions/get-person.md) | GET | Retrieves a person from Leadspicker. |
-| [Get Person Summary](actions/get-person-summary.md) | GET | Retrieves a simplified person record from Leadspicker. |
-| [List Persons](actions/list-persons.md) | GET | Retrieves persons from Leadspicker. |
+| [Get Person](actions/get-person.md) | read | Retrieves a person from Leadspicker. |
+| [Get Person Summary](actions/get-person-summary.md) | read | Retrieves a simplified person record from Leadspicker. |
+| [List Persons](actions/list-persons.md) | read | Retrieves persons from Leadspicker. |
 
 ### Person Communication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Person Communication](actions/get-person-communication.md) | GET | Retrieves communication for a person in Leadspicker. |
+| [Get Person Communication](actions/get-person-communication.md) | read | Retrieves communication for a person in Leadspicker. |
 
 ### Person Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Person Labels](actions/list-person-labels.md) | GET | Retrieves person labels from Leadspicker. |
+| [List Person Labels](actions/list-person-labels.md) | read | Retrieves person labels from Leadspicker. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Leadspicker. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Leadspicker. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Leadspicker. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Leadspicker. |
 
 ### Project Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project People](actions/list-project-people.md) | GET | Retrieves people for a project in Leadspicker. |
+| [List Project People](actions/list-project-people.md) | read | Retrieves people for a project in Leadspicker. |
 
 ### Project Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Statistics](actions/get-project-statistics.md) | GET | Retrieves sequence statistics for a project in Leadspicker. |
+| [Get Project Statistics](actions/get-project-statistics.md) | read | Retrieves sequence statistics for a project in Leadspicker. |
 
 ### Project Timeline Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Timeline Events](actions/list-project-timeline-events.md) | GET | Retrieves timeline events for a project in Leadspicker. |
+| [List Project Timeline Events](actions/list-project-timeline-events.md) | read | Retrieves timeline events for a project in Leadspicker. |
 
 ### Sequence Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sequence Message](actions/get-sequence-message.md) | GET | Retrieves a sequence message from Leadspicker. |
-| [List Sequence Messages](actions/list-sequence-messages.md) | GET | Retrieves sequence messages from Leadspicker. |
+| [Get Sequence Message](actions/get-sequence-message.md) | read | Retrieves a sequence message from Leadspicker. |
+| [List Sequence Messages](actions/list-sequence-messages.md) | read | Retrieves sequence messages from Leadspicker. |
 
 ### Sequence Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sequence Templates](actions/list-sequence-templates.md) | GET | Retrieves sequence templates from Leadspicker. |
+| [List Sequence Templates](actions/list-sequence-templates.md) | read | Retrieves sequence templates from Leadspicker. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User Info](actions/get-current-user-info.md) | GET | Retrieves current user information from Leadspicker. |
+| [Get Current User Info](actions/get-current-user-info.md) | read | Retrieves current user information from Leadspicker. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Leadspicker. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Leadspicker. |
 

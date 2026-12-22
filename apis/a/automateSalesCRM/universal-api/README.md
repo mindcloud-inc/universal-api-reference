@@ -11,18 +11,19 @@ Automate Sales CRM is a CRM platform from Automate Business with a public API-ke
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Create New Lead V2](actions/create-new-lead-v2.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/automateSalesCRM/latest/actions/create-new-lead-v2" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/automateSalesCRM/actions/create-new-lead-v2/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
@@ -30,7 +31,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/automateSalesCRM/latest/
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create New Lead V2](actions/create-new-lead-v2.md) | POST | Creates a new lead in Automate Sales CRM. |
+| [Create New Lead V2](actions/create-new-lead-v2.md) | create | Creates a new lead in Automate Sales CRM. |
 

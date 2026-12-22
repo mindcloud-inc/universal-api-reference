@@ -3,25 +3,27 @@
 Creates a new resource in ProjectManager.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/create-resource
+POST https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/create-resource/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProjectManager `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProjectManager `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/create-resource" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/create-resource/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Create Resource First Name"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Create Resource First Name"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/create-resource', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/create-resource/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/projectM
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "Create Resource First Name"
+    arguments: {
+      "firstName": "Create Resource First Name"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

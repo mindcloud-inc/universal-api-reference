@@ -11,69 +11,74 @@ Create short links and track partner conversions and analytics
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Info](actions/get-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dub/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dub/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Domains](actions/list-domains.md) | GET | Retrieves domains from Dub. |
+| [List Domains](actions/list-domains.md) | read | Retrieves domains from Dub. |
 
 ### Domain Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Domain Availability](actions/check-domain-availability.md) | GET | Checks domain availability in Dub. |
+| [Check Domain Availability](actions/check-domain-availability.md) | read | Checks domain availability in Dub. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Create Links](actions/bulk-create-links.md) | POST | Creates links in Dub in bulk. |
-| [Bulk Delete Links](actions/bulk-delete-links.md) | DELETE | Deletes links from Dub in bulk. |
-| [Bulk Update Links](actions/bulk-update-links.md) | PUT | Updates links in Dub in bulk. |
-| [Create Link](actions/create-link.md) | POST | Creates a link in Dub. |
-| [Delete Link](actions/delete-link.md) | DELETE | Deletes a link from Dub. |
-| [List Links](actions/list-links.md) | GET | Retrieves links from Dub. |
-| [Retrieve Link](actions/retrieve-link.md) | GET | Retrieves a link from Dub. |
-| [Update Link](actions/update-link.md) | PUT | Updates a link in Dub. |
-| [Upsert Link](actions/upsert-link.md) | PUT | Updates or creates a link in Dub by URL. |
+| [Bulk Create Links](actions/bulk-create-links.md) | create | Creates links in Dub in bulk. |
+| [Bulk Delete Links](actions/bulk-delete-links.md) | delete | Deletes links from Dub in bulk. |
+| [Bulk Update Links](actions/bulk-update-links.md) | update | Updates links in Dub in bulk. |
+| [Create Link](actions/create-link.md) | create | Creates a link in Dub. |
+| [Delete Link](actions/delete-link.md) | delete | Deletes a link from Dub. |
+| [List Links](actions/list-links.md) | read | Retrieves links from Dub. |
+| [Retrieve Link](actions/retrieve-link.md) | read | Retrieves a link from Dub. |
+| [Update Link](actions/update-link.md) | update | Updates a link in Dub. |
+| [Upsert Link](actions/upsert-link.md) | update | Updates or creates a link in Dub by URL. |
 
 ### Link Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Links](actions/count-links.md) | GET | Retrieves the number of links in Dub. |
+| [Count Links](actions/count-links.md) | read | Retrieves the number of links in Dub. |
 
 ### Qr Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get QR Code](actions/get-qr-code.md) | GET | Retrieves a QR code for a Dub link. |
+| [Get QR Code](actions/get-qr-code.md) | read | Retrieves a QR code for a Dub link. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a tag in Dub. |
-| [Delete Tag](actions/delete-tag.md) | DELETE |  |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from Dub. |
-| [Update Tag](actions/update-tag.md) | PUT | Updates a tag in Dub. |
+| [Create Tag](actions/create-tag.md) | create | Creates a tag in Dub. |
+| [Delete Tag](actions/delete-tag.md) | delete |  |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from Dub. |
+| [Update Tag](actions/update-tag.md) | update | Updates a tag in Dub. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET | Retrieves the authenticated user and workspace info from Dub. |
+| [Get User Info](actions/get-user-info.md) | read | Retrieves the authenticated user and workspace info from Dub. |
 

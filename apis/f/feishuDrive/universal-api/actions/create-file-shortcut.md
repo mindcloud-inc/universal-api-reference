@@ -3,27 +3,29 @@
 Creates a file shortcut in Feishu Drive.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/feishuDrive/latest/actions/create-file-shortcut
+POST https://connect.mindcloud.co/v2/universal/apps/feishuDrive/actions/create-file-shortcut/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Feishu Drive `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Feishu Drive `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/feishuDrive/latest/actions/create-file-shortcut" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feishuDrive/actions/create-file-shortcut/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "parentToken": "string",
-  "referToken": "string",
-  "referType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parentToken": "string",
+    "referToken": "string",
+    "referType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/feishuDrive/latest/actions/create-file-shortcut', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feishuDrive/actions/create-file-shortcut/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/feishuDr
   },
   body: JSON.stringify({
     connectionId,
-    "parentToken": "string",
-    "referToken": "string",
-    "referType": "string"
+    arguments: {
+      "parentToken": "string",
+      "referToken": "string",
+      "referType": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

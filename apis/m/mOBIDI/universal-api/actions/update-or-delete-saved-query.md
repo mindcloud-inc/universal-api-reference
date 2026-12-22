@@ -3,37 +3,41 @@
 Updates or deletes a saved query in MOBIDI.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mOBIDI/latest/actions/update-or-delete-saved-query
+POST https://connect.mindcloud.co/v2/universal/apps/mOBIDI/actions/update-or-delete-saved-query/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MOBIDI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MOBIDI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mOBIDI/latest/actions/update-or-delete-saved-query" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mOBIDI/actions/update-or-delete-saved-query/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "queryObject": "string",
-  "queryName": "Ava Chen",
-  "savedQueryId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "queryObject": "string",
+    "queryName": "Ava Chen",
+    "savedQueryId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mOBIDI/latest/actions/update-or-delete-saved-query', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mOBIDI/actions/update-or-delete-saved-query/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "queryObject": "string",
-    "queryName": "Ava Chen",
-    "savedQueryId": "string"
+    arguments: {
+      "queryObject": "string",
+      "queryName": "Ava Chen",
+      "savedQueryId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

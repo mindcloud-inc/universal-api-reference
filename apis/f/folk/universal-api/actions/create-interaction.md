@@ -3,29 +3,31 @@
 Creates an interaction for a person or company in folk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/folk/latest/actions/create-interaction
+POST https://connect.mindcloud.co/v2/universal/apps/folk/actions/create-interaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a folk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a folk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/folk/latest/actions/create-interaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/folk/actions/create-interaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entityId": "string",
-  "dateTime": "string",
-  "title": "string",
-  "content": "string",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entityId": "string",
+    "dateTime": "string",
+    "title": "string",
+    "content": "string",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/folk/latest/actions/create-interaction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/folk/actions/create-interaction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/folk/lat
   },
   body: JSON.stringify({
     connectionId,
-    "entityId": "string",
-    "dateTime": "string",
-    "title": "string",
-    "content": "string",
-    "type": "string"
+    arguments: {
+      "entityId": "string",
+      "dateTime": "string",
+      "title": "string",
+      "content": "string",
+      "type": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

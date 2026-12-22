@@ -11,110 +11,115 @@ Manage Understory bookings, experiences, events, orders, and webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/understory/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/understory/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Booking](actions/create-booking.md) | POST | Creates a new booking in Understory. |
-| [Get Booking](actions/get-booking.md) | GET | Retrieves a booking from Understory. |
-| [List Bookings](actions/list-bookings.md) | GET | Retrieves bookings from Understory. |
+| [Create Booking](actions/create-booking.md) | create | Creates a new booking in Understory. |
+| [Get Booking](actions/get-booking.md) | read | Retrieves a booking from Understory. |
+| [List Bookings](actions/list-bookings.md) | read | Retrieves bookings from Understory. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from Understory. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from Understory. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from Understory. |
+| [List Events](actions/list-events.md) | read | Retrieves events from Understory. |
 
 ### Event Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Availability](actions/get-event-availability.md) | GET | Retrieves event availability from Understory. |
-| [List Event Availability](actions/list-event-availability.md) | GET | Retrieves event availability for an experience in Understory. |
+| [Get Event Availability](actions/get-event-availability.md) | read | Retrieves event availability from Understory. |
+| [List Event Availability](actions/list-event-availability.md) | read | Retrieves event availability for an experience in Understory. |
 
 ### Experience
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Experience](actions/get-experience.md) | GET | Retrieves an experience from Understory. |
-| [List Experiences](actions/list-experiences.md) | GET | Retrieves experiences from Understory. |
+| [Get Experience](actions/get-experience.md) | read | Retrieves an experience from Understory. |
+| [List Experiences](actions/list-experiences.md) | read | Retrieves experiences from Understory. |
 
 ### Information Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Information Requests](actions/list-information-requests.md) | GET | Retrieves information requests for an experience in Understory. |
+| [List Information Requests](actions/list-information-requests.md) | read | Retrieves information requests for an experience in Understory. |
 
 ### Marketing Consent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Marketing Consents](actions/list-marketing-consents.md) | GET | Retrieves marketing consents from Understory. |
+| [List Marketing Consents](actions/list-marketing-consents.md) | read | Retrieves marketing consents from Understory. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Understory. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Understory. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Understory. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Understory. |
 
 ### Order Line Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Line Items](actions/list-order-line-items.md) | GET | Retrieves order line items from Understory. |
+| [List Order Line Items](actions/list-order-line-items.md) | read | Retrieves order line items from Understory. |
 
 ### Order Refund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Refunds](actions/list-order-refunds.md) | GET | Retrieves order refunds from Understory. |
+| [List Order Refunds](actions/list-order-refunds.md) | read | Retrieves order refunds from Understory. |
 
 ### Order Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Transactions](actions/list-order-transactions.md) | GET | Retrieves order transactions from Understory. |
+| [List Order Transactions](actions/list-order-transactions.md) | read | Retrieves order transactions from Understory. |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Booking Tickets](actions/list-booking-tickets.md) | GET | Retrieves tickets for a booking in Understory. |
+| [List Booking Tickets](actions/list-booking-tickets.md) | read | Retrieves tickets for a booking in Understory. |
 
 ### Ticket Variant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Variants](actions/list-ticket-variants.md) | GET | Retrieves ticket variants for an experience in Understory. |
+| [List Ticket Variants](actions/list-ticket-variants.md) | read | Retrieves ticket variants for an experience in Understory. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Understory. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Understory. |
 
 ### Webhook Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Subscription](actions/create-webhook-subscription.md) | POST | Creates a new webhook subscription in Understory. |
-| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | DELETE | Deletes an existing webhook subscription from Understory. |
-| [Get Webhook Subscription](actions/get-webhook-subscription.md) | GET | Retrieves a webhook subscription from Understory. |
-| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | GET | Retrieves webhook subscriptions from Understory. |
-| [Update Webhook Subscription](actions/update-webhook-subscription.md) | PUT | Updates an existing webhook subscription in Understory. |
+| [Create Webhook Subscription](actions/create-webhook-subscription.md) | create | Creates a new webhook subscription in Understory. |
+| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | delete | Deletes an existing webhook subscription from Understory. |
+| [Get Webhook Subscription](actions/get-webhook-subscription.md) | read | Retrieves a webhook subscription from Understory. |
+| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | read | Retrieves webhook subscriptions from Understory. |
+| [Update Webhook Subscription](actions/update-webhook-subscription.md) | update | Updates an existing webhook subscription in Understory. |
 

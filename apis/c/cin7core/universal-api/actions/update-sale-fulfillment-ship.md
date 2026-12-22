@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/update-sale-fulfillment-ship
+POST https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/update-sale-fulfillment-ship/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cin7 Core `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cin7 Core `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/update-sale-fulfillment-ship" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/update-sale-fulfillment-ship/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "TaskID": "string",
-  "Status": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "TaskID": "string",
+    "Status": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/update-sale-fulfillment-ship', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/update-sale-fulfillment-ship/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "TaskID": "string",
-    "Status": "string"
+    arguments: {
+      "TaskID": "string",
+      "Status": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

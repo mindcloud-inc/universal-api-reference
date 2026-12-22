@@ -3,28 +3,30 @@
 Creates a mixed buttons message in Kommunicate.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/kommunicate/latest/actions/send-mixed-buttons-message
+POST https://connect.mindcloud.co/v2/universal/apps/kommunicate/actions/send-mixed-buttons-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kommunicate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kommunicate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kommunicate/latest/actions/send-mixed-buttons-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kommunicate/actions/send-mixed-buttons-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupId": "string",
-  "message": "string",
-  "fromUserName": "Ava Chen",
-  "payloadJson": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": "string",
+    "message": "string",
+    "fromUserName": "Ava Chen",
+    "payloadJson": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kommunicate/latest/actions/send-mixed-buttons-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kommunicate/actions/send-mixed-buttons-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kommunic
   },
   body: JSON.stringify({
     connectionId,
-    "groupId": "string",
-    "message": "string",
-    "fromUserName": "Ava Chen",
-    "payloadJson": "string"
+    arguments: {
+      "groupId": "string",
+      "message": "string",
+      "fromUserName": "Ava Chen",
+      "payloadJson": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

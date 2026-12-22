@@ -11,60 +11,67 @@ Run tools, inspect runs, and manage end-user access
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Tools](actions/list-tools.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/superglue/latest/actions/list-tools?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superglue/actions/list-tools/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (14)
 
 ### Enduser
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create End User](actions/create-end-user.md) | POST |  |
-| [Delete End User](actions/delete-end-user.md) | DELETE |  |
-| [Get End User Details](actions/get-end-user-details.md) | GET |  |
-| [List End Users](actions/list-end-users.md) | GET |  |
-| [Update End User](actions/update-end-user.md) | PUT |  |
+| [Create End User](actions/create-end-user.md) | create |  |
+| [Delete End User](actions/delete-end-user.md) | delete |  |
+| [Get End User Details](actions/get-end-user-details.md) | read |  |
+| [List End Users](actions/list-end-users.md) | read |  |
+| [Update End User](actions/update-end-user.md) | update |  |
 
 ### Portalinvitation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Portal Invitation Email](actions/send-portal-invitation-email.md) | POST |  |
+| [Send Portal Invitation Email](actions/send-portal-invitation-email.md) | create |  |
 
 ### Portallink
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Portal Link](actions/generate-portal-link.md) | POST |  |
+| [Generate Portal Link](actions/generate-portal-link.md) | create |  |
 
 ### Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Run](actions/cancel-run.md) | PUT | Cancels an existing run in Superglue. |
-| [Get Run Status and Metadata](actions/get-run-status-and-metadata.md) | GET | Retrieves run status and metadata from Superglue. |
-| [List Runs](actions/list-runs.md) | GET | Retrieves runs from Superglue. |
-| [Run Tool](actions/run-tool.md) | POST | Runs a tool in Superglue. |
+| [Cancel Run](actions/cancel-run.md) | update | Cancels an existing run in Superglue. |
+| [Get Run Status and Metadata](actions/get-run-status-and-metadata.md) | read | Retrieves run status and metadata from Superglue. |
+| [List Runs](actions/list-runs.md) | read | Retrieves runs from Superglue. |
+| [Run Tool](actions/run-tool.md) | create | Runs a tool in Superglue. |
 
 ### Runresult
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Full Run Results](actions/get-full-run-results.md) | GET | Retrieves full run results from Superglue. |
+| [Get Full Run Results](actions/get-full-run-results.md) | read | Retrieves full run results from Superglue. |
 
 ### Tool
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tool Details](actions/get-tool-details.md) | GET | Retrieves tool details from Superglue. |
-| [List Tools](actions/list-tools.md) | GET | Retrieves tools from Superglue. |
+| [Get Tool Details](actions/get-tool-details.md) | read | Retrieves tool details from Superglue. |
+| [List Tools](actions/list-tools.md) | read | Retrieves tools from Superglue. |
 

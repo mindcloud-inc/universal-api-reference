@@ -3,28 +3,30 @@
 Creates a new custom object in LoginRadius.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-custom-object
+POST https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-custom-object/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LoginRadius `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LoginRadius `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-custom-object" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-custom-object/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accessToken": "Access token",
-  "objectName": "stage3Object",
-  "objectRecordId": "record-1",
-  "label": "Stage 3 Seed Record"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accessToken": "Access token",
+    "objectName": "stage3Object",
+    "objectRecordId": "record-1",
+    "label": "Stage 3 Seed Record"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-custom-object', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-custom-object/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRad
   },
   body: JSON.stringify({
     connectionId,
-    "accessToken": "Access token",
-    "objectName": "stage3Object",
-    "objectRecordId": "record-1",
-    "label": "Stage 3 Seed Record"
+    arguments: {
+      "accessToken": "Access token",
+      "objectName": "stage3Object",
+      "objectRecordId": "record-1",
+      "label": "Stage 3 Seed Record"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

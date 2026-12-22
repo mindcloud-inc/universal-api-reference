@@ -3,29 +3,40 @@
 For orders shipped by TikTok Shop, this API retrieves the URL of shipping documents (shipping label and packing slip) for a package specified by the package ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/get-package-shipping-document
+POST https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/get-package-shipping-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TikTok Shop `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TikTok Shop `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/get-package-shipping-document?connectionId=$CONNECTION_ID&packageId=string&documentType=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/get-package-shipping-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "packageId": "string",
+    "documentType": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "packageId": "string",
-  "documentType": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/get-package-shipping-document?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/get-package-shipping-document/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "packageId": "string",
+      "documentType": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

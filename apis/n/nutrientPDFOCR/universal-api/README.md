@@ -11,22 +11,30 @@ Extract text from scanned PDFs and images by creating searchable PDF outputs wit
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [OCR Document](actions/ocr-document.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nutrientPDFOCR/latest/actions/ocr-document?connectionId=$CONNECTION_ID&file=Upload%20a%20scanned%20PDF%20or%20image%20file&data.language=english" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nutrientPDFOCR/actions/ocr-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "Upload a scanned PDF or image file",
+    "data.language": "english"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [OCR Document](actions/ocr-document.md) | GET | Retrieves a searchable PDF from Nutrient using OCR. |
+| [OCR Document](actions/ocr-document.md) | read | Retrieves a searchable PDF from Nutrient using OCR. |
 

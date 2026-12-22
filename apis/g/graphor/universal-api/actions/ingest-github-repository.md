@@ -3,25 +3,27 @@
 Creates a new source in Graphor from a GitHub repository.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/graphor/latest/actions/ingest-github-repository
+POST https://connect.mindcloud.co/v2/universal/apps/graphor/actions/ingest-github-repository/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Graphor `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Graphor `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/graphor/latest/actions/ingest-github-repository" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/graphor/actions/ingest-github-repository/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/graphor/latest/actions/ingest-github-repository', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/graphor/actions/ingest-github-repository/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/graphor/
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com"
+    arguments: {
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

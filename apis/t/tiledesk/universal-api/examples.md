@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Tiledesk connection described in [a
 Retrieves details for the current project from Tiledesk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tiledesk/latest/actions/get-project-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tiledesk/actions/get-project-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tiledesk/latest/actions/get-project-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tiledesk/actions/get-project-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,25 +58,29 @@ See the full [Get Project Details action reference](actions/get-project-details.
 Closes a request in the current Tiledesk project.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/tiledesk/latest/actions/close-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tiledesk/actions/close-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "requestId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tiledesk/latest/actions/close-request', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tiledesk/actions/close-request/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "requestId": "string"
+    arguments: {
+      "requestId": "string"
+    }
   })
 });
 

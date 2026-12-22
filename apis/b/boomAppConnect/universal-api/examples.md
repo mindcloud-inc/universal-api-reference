@@ -7,19 +7,26 @@ These examples use the MindCloud API key and boomApp Connect connection describe
 Retrieves responses to outbound messages from boomApp Connect.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/retrieve-message-responses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/retrieve-message-responses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/retrieve-message-responses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/retrieve-message-responses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,20 +67,22 @@ See the full [Retrieve Message Responses action reference](actions/retrieve-mess
 Creates a masked two-way SMS thread in boomApp Connect.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/create-masked-two-way-sms-thread" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/create-masked-two-way-sms-thread/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "447890123456",
-  "to": "447890123456",
-  "reference": "reference-id",
-  "message": "Initial message text"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "447890123456",
+    "to": "447890123456",
+    "reference": "reference-id",
+    "message": "Initial message text"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/create-masked-two-way-sms-thread', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/create-masked-two-way-sms-thread/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,10 +90,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/boomAppC
   },
   body: JSON.stringify({
     connectionId,
-    "from": "447890123456",
-    "to": "447890123456",
-    "reference": "reference-id",
-    "message": "Initial message text"
+    arguments: {
+      "from": "447890123456",
+      "to": "447890123456",
+      "reference": "reference-id",
+      "message": "Initial message text"
+    }
   })
 });
 

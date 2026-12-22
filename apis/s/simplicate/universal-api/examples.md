@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Simplicate connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/simplicate/latest/actions/list-organizations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simplicate/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/simplicate/latest/actions/list-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/simplicate/actions/list-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -117,19 +126,21 @@ See the full [List Organizations action reference](actions/list-organizations.md
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/simplicate/latest/actions/create-employee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simplicate/actions/create-employee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "personId": "string",
-  "supervisor": {},
-  "status": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "personId": "string",
+    "supervisor": {},
+    "status": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/simplicate/latest/actions/create-employee', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/simplicate/actions/create-employee/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -137,9 +148,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/simplica
   },
   body: JSON.stringify({
     connectionId,
-    "personId": "string",
-    "supervisor": {},
-    "status": {}
+    arguments: {
+      "personId": "string",
+      "supervisor": {},
+      "status": {}
+    }
   })
 });
 

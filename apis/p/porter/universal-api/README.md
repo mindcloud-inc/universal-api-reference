@@ -11,80 +11,85 @@ Manage Porter projects, applications, clusters, and deployments
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/porter/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/porter/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Applications](actions/list-applications.md) | GET | Retrieves applications from a Porter project. |
+| [List Applications](actions/list-applications.md) | read | Retrieves applications from a Porter project. |
 
 ### Audit Logs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Audit Logs](actions/list-audit-logs.md) | GET | Retrieves audit logs from a Porter project. |
+| [List Audit Logs](actions/list-audit-logs.md) | read | Retrieves audit logs from a Porter project. |
 
 ### Builds
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Build Settings](actions/list-build-settings.md) | GET | Retrieves build settings from a Porter project. |
+| [List Build Settings](actions/list-build-settings.md) | read | Retrieves build settings from a Porter project. |
 
 ### Environments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Environment Groups](actions/list-environment-groups.md) | GET | Retrieves environment groups from a Porter project. |
+| [List Environment Groups](actions/list-environment-groups.md) | read | Retrieves environment groups from a Porter project. |
 
 ### Invitations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Invites](actions/list-project-invites.md) | GET | Retrieves invites from a Porter project. |
+| [List Project Invites](actions/list-project-invites.md) | read | Retrieves invites from a Porter project. |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Job Runs](actions/list-job-runs.md) | GET | Retrieves job runs from a Porter project. |
+| [List Job Runs](actions/list-job-runs.md) | read | Retrieves job runs from a Porter project. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cloud Accounts](actions/list-cloud-accounts.md) | GET | Retrieves cloud accounts from a Porter project. |
-| [List Clusters](actions/list-clusters.md) | GET | Retrieves clusters from a Porter project. |
-| [List Migrations](actions/list-migrations.md) | GET | Retrieves migrations from a Porter project. |
+| [List Cloud Accounts](actions/list-cloud-accounts.md) | read | Retrieves cloud accounts from a Porter project. |
+| [List Clusters](actions/list-clusters.md) | read | Retrieves clusters from a Porter project. |
+| [List Migrations](actions/list-migrations.md) | read | Retrieves migrations from a Porter project. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Details](actions/get-project-details.md) | GET | Retrieves project details from Porter. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Porter. |
+| [Get Project Details](actions/get-project-details.md) | read | Retrieves project details from Porter. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Porter. |
 
 ### Services
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Services](actions/list-services.md) | GET | Retrieves services from a Porter project. |
+| [List Services](actions/list-services.md) | read | Retrieves services from a Porter project. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Porter. |
-| [List Project Members](actions/list-project-members.md) | GET | Retrieves members from a Porter project. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Porter. |
+| [List Project Members](actions/list-project-members.md) | read | Retrieves members from a Porter project. |
 

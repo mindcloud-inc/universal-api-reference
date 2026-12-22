@@ -11,35 +11,40 @@ Email verification platform for validating individual and batch email addresses 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Info](actions/get-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emailable/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailable/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Info](actions/get-account-info.md) | GET | Retrieves account information from Emailable. |
+| [Get Account Info](actions/get-account-info.md) | read | Retrieves account information from Emailable. |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email](actions/verify-email.md) | GET | Verifies an email address in Emailable. |
+| [Verify Email](actions/verify-email.md) | read | Verifies an email address in Emailable. |
 
 ### Verification Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Verification Batch](actions/create-verification-batch.md) | POST | Creates an email verification batch in Emailable. |
-| [Get Batch Status](actions/get-batch-status.md) | GET | Retrieves the status of a batch from Emailable. |
+| [Create Verification Batch](actions/create-verification-batch.md) | create | Creates an email verification batch in Emailable. |
+| [Get Batch Status](actions/get-batch-status.md) | read | Retrieves the status of a batch from Emailable. |
 

@@ -3,35 +3,39 @@
 Updates result sharing settings for a SmartSurvey survey.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/smartSurvey/latest/actions/update-survey-result-sharing
+POST https://connect.mindcloud.co/v2/universal/apps/smartSurvey/actions/update-survey-result-sharing/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SmartSurvey `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SmartSurvey `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/smartSurvey/latest/actions/update-survey-result-sharing" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSurvey/actions/update-survey-result-sharing/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "surveyId": 1,
-  "action": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "surveyId": 1,
+    "action": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSurvey/latest/actions/update-survey-result-sharing', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSurvey/actions/update-survey-result-sharing/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "surveyId": 1,
-    "action": true
+    arguments: {
+      "surveyId": 1,
+      "action": true
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

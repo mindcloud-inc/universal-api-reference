@@ -3,27 +3,29 @@
 Creates a new shop in GetResponse.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/getResponse/latest/actions/create-shop
+POST https://connect.mindcloud.co/v2/universal/apps/getResponse/actions/create-shop/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GetResponse `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GetResponse `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/getResponse/latest/actions/create-shop" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/getResponse/actions/create-shop/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "locale": "string",
-  "currency": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "locale": "string",
+    "currency": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/getResponse/latest/actions/create-shop', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/getResponse/actions/create-shop/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/getRespo
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "locale": "string",
-    "currency": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "locale": "string",
+      "currency": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

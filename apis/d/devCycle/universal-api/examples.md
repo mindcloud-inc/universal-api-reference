@@ -7,22 +7,34 @@ These examples use the MindCloud API key and DevCycle connection described in [a
 Retrieves environments from DevCycle.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/devCycle/latest/actions/list-environments?connectionId=$CONNECTION_ID&limit=25&offset=0&project=mindcloud" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/devCycle/actions/list-environments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project": "mindcloud"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "project": "mindcloud"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/devCycle/latest/actions/list-environments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/devCycle/actions/list-environments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "project": "mindcloud"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();

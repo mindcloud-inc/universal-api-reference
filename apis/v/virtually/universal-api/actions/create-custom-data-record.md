@@ -3,29 +3,31 @@
 Creates a new custom data record in Virtually.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-custom-data-record
+POST https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-custom-data-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Virtually `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Virtually `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-custom-data-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-custom-data-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data[]": [
-    {}
-  ],
-  "data[].memberId": "string",
-  "data[].properties": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data[]": [
+      {}
+    ],
+    "data[].memberId": "string",
+    "data[].properties": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-custom-data-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-custom-data-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/virtuall
   },
   body: JSON.stringify({
     connectionId,
-    "data[]": [{}],
-    "data[].memberId": "string",
-    "data[].properties": {}
+    arguments: {
+      "data[]": [{}],
+      "data[].memberId": "string",
+      "data[].properties": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

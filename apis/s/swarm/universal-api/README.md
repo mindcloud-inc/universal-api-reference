@@ -11,63 +11,68 @@ The Swarm is a relationship intelligence platform for searching professional pro
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Refresh Profile](actions/refresh-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/swarm/latest/actions/refresh-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/swarm/actions/refresh-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Post Comments](actions/get-post-comments.md) | GET | Retrieves comments for a post from Swarm. |
+| [Get Post Comments](actions/get-post-comments.md) | read | Retrieves comments for a post from Swarm. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Companies](actions/fetch-companies.md) | GET | Retrieves companies from Swarm by company ID. |
-| [Search Companies](actions/search-companies.md) | GET | Finds companies in Swarm using an OpenSearch query. |
+| [Fetch Companies](actions/fetch-companies.md) | read | Retrieves companies from Swarm by company ID. |
+| [Search Companies](actions/search-companies.md) | read | Finds companies in Swarm using an OpenSearch query. |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Profiles](actions/fetch-profiles.md) | GET | Retrieves profiles from Swarm by profile ID. |
-| [Refresh Profile](actions/refresh-profile.md) | GET | Refreshes a profile in Swarm by LinkedIn username. |
-| [Search Profiles](actions/search-profiles.md) | GET | Finds profiles in Swarm using an OpenSearch query. |
+| [Fetch Profiles](actions/fetch-profiles.md) | read | Retrieves profiles from Swarm by profile ID. |
+| [Refresh Profile](actions/refresh-profile.md) | read | Refreshes a profile in Swarm by LinkedIn username. |
+| [Search Profiles](actions/search-profiles.md) | read | Finds profiles in Swarm using an OpenSearch query. |
 
 ### Reaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Post Reactions](actions/get-post-reactions.md) | GET | Retrieves reactions for a post from Swarm. |
+| [Get Post Reactions](actions/get-post-reactions.md) | read | Retrieves reactions for a post from Swarm. |
 
 ### Reshare
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Post Reshares](actions/get-post-reshares.md) | GET | Retrieves reshares for a post from Swarm. |
+| [Get Post Reshares](actions/get-post-reshares.md) | read | Retrieves reshares for a post from Swarm. |
 
 ### Social Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile Posts](actions/get-profile-posts.md) | GET | Retrieves profile posts from Swarm by LinkedIn ID. |
+| [Get Profile Posts](actions/get-profile-posts.md) | read | Retrieves profile posts from Swarm by LinkedIn ID. |
 
 ### Warm Path
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Warm Paths by Company Name](actions/find-warm-paths-by-company-name.md) | GET | Finds warm paths in Swarm by company name. |
-| [Find Warm Paths by Company Website](actions/find-warm-paths-by-company-website.md) | GET | Finds warm paths in Swarm by company website. |
-| [Find Warm Paths by LinkedIn URL](actions/find-warm-paths-by-linkedin-url.md) | GET | Finds warm paths in Swarm by LinkedIn URL. |
+| [Find Warm Paths by Company Name](actions/find-warm-paths-by-company-name.md) | read | Finds warm paths in Swarm by company name. |
+| [Find Warm Paths by Company Website](actions/find-warm-paths-by-company-website.md) | read | Finds warm paths in Swarm by company website. |
+| [Find Warm Paths by LinkedIn URL](actions/find-warm-paths-by-linkedin-url.md) | read | Finds warm paths in Swarm by LinkedIn URL. |
 

@@ -3,25 +3,27 @@
 Creates a new batch validation job in mails.so.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mailsso/latest/actions/create-batch-validation-job
+POST https://connect.mindcloud.co/v2/universal/apps/mailsso/actions/create-batch-validation-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a mails.so `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a mails.so `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailsso/latest/actions/create-batch-validation-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailsso/actions/create-batch-validation-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emails[]": "user@example.com,hello@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails[]": "user@example.com,hello@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailsso/latest/actions/create-batch-validation-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailsso/actions/create-batch-validation-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mailsso/
   },
   body: JSON.stringify({
     connectionId,
-    "emails[]": "user@example.com,hello@example.com"
+    arguments: {
+      "emails[]": "user@example.com,hello@example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

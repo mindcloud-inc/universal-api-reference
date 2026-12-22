@@ -3,26 +3,28 @@
 Finds a channel in Stream, or creates it if needed.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/stream/latest/actions/get-or-create-channel
+POST https://connect.mindcloud.co/v2/universal/apps/stream/actions/get-or-create-channel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stream `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stream `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stream/latest/actions/get-or-create-channel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stream/actions/get-or-create-channel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "string",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "string",
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stream/latest/actions/get-or-create-channel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stream/actions/get-or-create-channel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stream/l
   },
   body: JSON.stringify({
     connectionId,
-    "type": "string",
-    "id": "string"
+    arguments: {
+      "type": "string",
+      "id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

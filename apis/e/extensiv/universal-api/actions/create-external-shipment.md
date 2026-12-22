@@ -3,30 +3,32 @@
 Creates an external shipment in Extensiv Order Manager.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/extensiv/latest/actions/create-external-shipment
+POST https://connect.mindcloud.co/v2/universal/apps/extensiv/actions/create-external-shipment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Extensiv Order Manager `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Extensiv Order Manager `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/extensiv/latest/actions/create-external-shipment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/extensiv/actions/create-external-shipment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "shipments[].shipMethod.shippingCarrier": "string",
-  "shipments[].trackingNumber": "string",
-  "shipments[].shipMethod": {},
-  "shipments[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "shipments[].shipMethod.shippingCarrier": "string",
+    "shipments[].trackingNumber": "string",
+    "shipments[].shipMethod": {},
+    "shipments[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/extensiv/latest/actions/create-external-shipment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/extensiv/actions/create-external-shipment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/extensiv
   },
   body: JSON.stringify({
     connectionId,
-    "shipments[].shipMethod.shippingCarrier": "string",
-    "shipments[].trackingNumber": "string",
-    "shipments[].shipMethod": {},
-    "shipments[]": [{}]
+    arguments: {
+      "shipments[].shipMethod.shippingCarrier": "string",
+      "shipments[].trackingNumber": "string",
+      "shipments[].shipMethod": {},
+      "shipments[]": [{}]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

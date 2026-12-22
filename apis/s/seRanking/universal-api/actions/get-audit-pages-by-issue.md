@@ -3,29 +3,40 @@
 Retrieves audit pages by issue from SE Ranking Data.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/get-audit-pages-by-issue
+POST https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/get-audit-pages-by-issue/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SE Ranking Data `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SE Ranking Data `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/get-audit-pages-by-issue?connectionId=$CONNECTION_ID&auditId=1&code=101" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/get-audit-pages-by-issue/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "auditId": "1",
+    "code": "101"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "auditId": "1",
-  "code": "101"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/get-audit-pages-by-issue?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/get-audit-pages-by-issue/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "auditId": "1",
+      "code": "101"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

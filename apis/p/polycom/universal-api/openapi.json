@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/polycom/latest/actions/count-tenant-admins": {
-      "get": {
+    "/v2/universal/apps/polycom/actions/count-tenant-admins/run": {
+      "post": {
         "operationId": "polycom.count-tenant-admins",
         "summary": "Count Tenant Admins",
         "description": "Counts admin users in a selected Poly Lens tenant.",
@@ -33,37 +33,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "variables.params.grants[0].resourceId",
-            "in": "query",
-            "required": true,
-            "description": "The Poly Lens tenant ID to scope the admin user count.",
-            "schema": {
-              "type": "string",
-              "description": "The Poly Lens tenant ID to scope the admin user count.",
-              "example": "500c2d28-df9c-491a-84d7-a02ff4b2036d"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "variables.params.grants[0].resourceId"
+                    ],
+                    "properties": {
+                      "variables.params.grants[0].resourceId": {
+                        "type": "string",
+                        "description": "The Poly Lens tenant ID to scope the admin user count.",
+                        "example": "500c2d28-df9c-491a-84d7-a02ff4b2036d"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -73,8 +80,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -104,122 +110,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/polycom/latest/actions/list-tenant-admins": {
-      "get": {
+    "/v2/universal/apps/polycom/actions/list-tenant-admins/run": {
+      "post": {
         "operationId": "polycom.list-tenant-admins",
         "summary": "List Tenant Admins",
         "description": "Lists admin users for a selected Poly Lens tenant.",
@@ -231,48 +149,50 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "query",
-            "in": "query",
-            "required": true,
-            "description": "Prefilled GraphQL document for the tenant-admins query. Keep visible due safety restrictions on hiding new privileged defaults.",
-            "schema": {
-              "type": "string",
-              "description": "Prefilled GraphQL document for the tenant-admins query. Keep visible due safety restrictions on hiding new privileged defaults.",
-              "default": "query ListTenantAdmins($params: UserSearchParams!) { users(params: $params) { edges { node { user_id email email_verified last_ip logins_count last_login } } } }"
-            }
-          },
-          {
-            "name": "variables.params.grants[0].resourceId",
-            "in": "query",
-            "required": true,
-            "description": "The tenant to search for administrator users.",
-            "schema": {
-              "type": "string",
-              "description": "The tenant to search for administrator users.",
-              "example": "500c2d28-df9c-491a-84d7-a02ff4b2036d"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "query",
+                      "variables.params.grants[0].resourceId"
+                    ],
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "Prefilled GraphQL document for the tenant-admins query. Keep visible due safety restrictions on hiding new privileged defaults.",
+                        "default": "query ListTenantAdmins($params: UserSearchParams!) { users(params: $params) { edges { node { user_id email email_verified last_ip logins_count last_login } } } }"
+                      },
+                      "variables.params.grants[0].resourceId": {
+                        "type": "string",
+                        "description": "The tenant to search for administrator users.",
+                        "example": "500c2d28-df9c-491a-84d7-a02ff4b2036d"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -282,8 +202,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -329,122 +248,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/polycom/latest/actions/list-tenant-members-by-role": {
-      "get": {
+    "/v2/universal/apps/polycom/actions/list-tenant-members-by-role/run": {
+      "post": {
         "operationId": "polycom.list-tenant-members-by-role",
         "summary": "List Tenant Members By Role",
         "description": "Lists tenant members in Poly Lens for a selected role.",
@@ -456,59 +287,56 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "query",
-            "in": "query",
-            "required": true,
-            "description": "GraphQL document for the tenant-member search.",
-            "schema": {
-              "type": "string",
-              "description": "GraphQL document for the tenant-member search.",
-              "default": "query ListTenantMembersByRole($params: UserSearchParams!) { users(params: $params) { edges { node { user_id email email_verified last_ip logins_count last_login } } } }"
-            }
-          },
-          {
-            "name": "variables.params.grants[0].resourceId",
-            "in": "query",
-            "required": true,
-            "description": "The tenant to search for users.",
-            "schema": {
-              "type": "string",
-              "description": "The tenant to search for users.",
-              "example": "500c2d28-df9c-491a-84d7-a02ff4b2036d"
-            }
-          },
-          {
-            "name": "variables.params.grants[0].roles",
-            "in": "query",
-            "required": true,
-            "description": "Supported Poly Lens roles include admin, it-admin, user, and device_user.",
-            "schema": {
-              "type": "string",
-              "description": "Supported Poly Lens roles include admin, it-admin, user, and device_user.",
-              "default": "admin"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "query",
+                      "variables.params.grants[0].resourceId",
+                      "variables.params.grants[0].roles"
+                    ],
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "GraphQL document for the tenant-member search.",
+                        "default": "query ListTenantMembersByRole($params: UserSearchParams!) { users(params: $params) { edges { node { user_id email email_verified last_ip logins_count last_login } } } }"
+                      },
+                      "variables.params.grants[0].resourceId": {
+                        "type": "string",
+                        "description": "The tenant to search for users.",
+                        "example": "500c2d28-df9c-491a-84d7-a02ff4b2036d"
+                      },
+                      "variables.params.grants[0].roles": {
+                        "type": "string",
+                        "description": "Supported Poly Lens roles include admin, it-admin, user, and device_user.",
+                        "default": "admin"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -518,8 +346,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -565,122 +392,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/polycom/latest/actions/list-tenants": {
-      "get": {
+    "/v2/universal/apps/polycom/actions/list-tenants/run": {
+      "post": {
         "operationId": "polycom.list-tenants",
         "summary": "List Tenants",
         "description": "Lists Poly Lens tenants with member, device, and room totals.",
@@ -692,26 +431,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -721,8 +466,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -770,122 +514,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/polycom/latest/actions/search-devices": {
-      "get": {
+    "/v2/universal/apps/polycom/actions/search-devices/run": {
+      "post": {
         "operationId": "polycom.search-devices",
         "summary": "Search Devices",
         "description": "Searches Poly Lens devices and returns inventory details for each result.",
@@ -897,50 +553,45 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "variables.params.nextToken",
-            "in": "query",
-            "required": false,
-            "description": "Opaque continuation token returned by the previous device search page.",
-            "schema": {
-              "type": "string",
-              "description": "Opaque continuation token returned by the previous device search page.",
-              "example": "opaque-page-token",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "variables.params.pageSize",
-            "in": "query",
-            "required": false,
-            "description": "Number of devices to return per page.",
-            "schema": {
-              "type": "number",
-              "description": "Number of devices to return per page.",
-              "example": 10,
-              "default": 10
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "variables.params.nextToken": {
+                        "type": "string",
+                        "description": "Opaque continuation token returned by the previous device search page.",
+                        "example": "opaque-page-token",
+                        "x-mindcloud-advanced": true
+                      },
+                      "variables.params.pageSize": {
+                        "type": "number",
+                        "description": "Number of devices to return per page.",
+                        "example": 10,
+                        "default": 10
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -950,8 +601,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -993,122 +643,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/polycom/latest/actions/search-studio-x-teams-and-zoom-devices": {
-      "get": {
+    "/v2/universal/apps/polycom/actions/search-studio-x-teams-and-zoom-devices/run": {
+      "post": {
         "operationId": "polycom.search-studio-x-teams-and-zoom-devices",
         "summary": "Search Studio X Teams and Zoom Devices",
         "description": "Searches Studio X devices in Poly Lens running Teams or Zoom.",
@@ -1120,104 +682,79 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "query",
-            "in": "query",
-            "required": true,
-            "description": "Hidden GraphQL document for the Studio X Teams-and-Zoom device search.",
-            "schema": {
-              "type": "string",
-              "description": "Hidden GraphQL document for the Studio X Teams-and-Zoom device search.",
-              "default": "query studioXTeamsZoomDevices($params: DeviceFindArgs) { deviceSearch(params: $params) { edges { node { name id connected serialNumber hardwareModel activeApplicationName activeApplicationVersion room { name floor } connections { name id connected } } } pageInfo { countOnPage totalCount hasNextPage nextToken } } }"
-            }
-          },
-          {
-            "name": "variables.params.filter.AND[0].OR[0].contains",
-            "in": "query",
-            "required": true,
-            "description": "First application filter value.",
-            "schema": {
-              "type": "string",
-              "description": "First application filter value.",
-              "default": "Teams"
-            }
-          },
-          {
-            "name": "variables.params.filter.AND[0].OR[1].contains",
-            "in": "query",
-            "required": true,
-            "description": "Second application filter value.",
-            "schema": {
-              "type": "string",
-              "description": "Second application filter value.",
-              "default": "Zoom"
-            }
-          },
-          {
-            "name": "variables.params.filter.AND[1].contains",
-            "in": "query",
-            "required": true,
-            "description": "Hardware model filter value.",
-            "schema": {
-              "type": "string",
-              "description": "Hardware model filter value.",
-              "default": "Studio X"
-            }
-          },
-          {
-            "name": "variables.params.sort.fields[0].name",
-            "in": "query",
-            "required": true,
-            "description": "Sort field name.",
-            "schema": {
-              "type": "string",
-              "description": "Sort field name.",
-              "default": "id",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "variables.params.pageSize",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of devices to return.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum number of devices to return.",
-              "default": 10
-            }
-          },
-          {
-            "name": "variables.params.nextToken",
-            "in": "query",
-            "required": false,
-            "description": "Opaque token for the next page of results.",
-            "schema": {
-              "type": "string",
-              "description": "Opaque token for the next page of results.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "query",
+                      "variables.params.filter.AND[0].OR[0].contains",
+                      "variables.params.filter.AND[0].OR[1].contains",
+                      "variables.params.filter.AND[1].contains",
+                      "variables.params.sort.fields[0].name"
+                    ],
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "Hidden GraphQL document for the Studio X Teams-and-Zoom device search.",
+                        "default": "query studioXTeamsZoomDevices($params: DeviceFindArgs) { deviceSearch(params: $params) { edges { node { name id connected serialNumber hardwareModel activeApplicationName activeApplicationVersion room { name floor } connections { name id connected } } } pageInfo { countOnPage totalCount hasNextPage nextToken } } }"
+                      },
+                      "variables.params.filter.AND[0].OR[0].contains": {
+                        "type": "string",
+                        "description": "First application filter value.",
+                        "default": "Teams"
+                      },
+                      "variables.params.filter.AND[0].OR[1].contains": {
+                        "type": "string",
+                        "description": "Second application filter value.",
+                        "default": "Zoom"
+                      },
+                      "variables.params.filter.AND[1].contains": {
+                        "type": "string",
+                        "description": "Hardware model filter value.",
+                        "default": "Studio X"
+                      },
+                      "variables.params.sort.fields[0].name": {
+                        "type": "string",
+                        "description": "Sort field name.",
+                        "default": "id",
+                        "x-mindcloud-advanced": true
+                      },
+                      "variables.params.pageSize": {
+                        "type": "number",
+                        "description": "Maximum number of devices to return.",
+                        "default": 10
+                      },
+                      "variables.params.nextToken": {
+                        "type": "string",
+                        "description": "Opaque token for the next page of results.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1227,8 +764,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1306,122 +842,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/polycom/latest/actions/search-teams-and-zoom-devices": {
-      "get": {
+    "/v2/universal/apps/polycom/actions/search-teams-and-zoom-devices/run": {
+      "post": {
         "operationId": "polycom.search-teams-and-zoom-devices",
         "summary": "Search Teams and Zoom Devices",
         "description": "Searches Poly Lens devices whose active application is Microsoft or Zoom.",
@@ -1433,93 +881,73 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "query",
-            "in": "query",
-            "required": true,
-            "description": "Hidden GraphQL document for the Teams-and-Zoom device search.",
-            "schema": {
-              "type": "string",
-              "description": "Hidden GraphQL document for the Teams-and-Zoom device search.",
-              "default": "query msftAndZoomDevices($params: DeviceFindArgs) { deviceSearch(params: $params) { edges { node { name id connected serialNumber hardwareModel activeApplicationName activeApplicationVersion room { name floor } connections { name id connected } } } pageInfo { countOnPage totalCount hasNextPage nextToken } } }"
-            }
-          },
-          {
-            "name": "variables.params.filter.OR[0].contains",
-            "in": "query",
-            "required": true,
-            "description": "Hidden first provider filter value.",
-            "schema": {
-              "type": "string",
-              "description": "Hidden first provider filter value.",
-              "default": "Zoom"
-            }
-          },
-          {
-            "name": "variables.params.filter.OR[1].contains",
-            "in": "query",
-            "required": true,
-            "description": "Hidden second provider filter value.",
-            "schema": {
-              "type": "string",
-              "description": "Hidden second provider filter value.",
-              "default": "Microsoft"
-            }
-          },
-          {
-            "name": "variables.params.sort.fields[0].name",
-            "in": "query",
-            "required": true,
-            "description": "Sort field name.",
-            "schema": {
-              "type": "string",
-              "description": "Sort field name.",
-              "default": "id",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "variables.params.pageSize",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of devices to return.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum number of devices to return.",
-              "default": 10
-            }
-          },
-          {
-            "name": "variables.params.nextToken",
-            "in": "query",
-            "required": false,
-            "description": "Opaque token for the next page of results.",
-            "schema": {
-              "type": "string",
-              "description": "Opaque token for the next page of results.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "query",
+                      "variables.params.filter.OR[0].contains",
+                      "variables.params.filter.OR[1].contains",
+                      "variables.params.sort.fields[0].name"
+                    ],
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "Hidden GraphQL document for the Teams-and-Zoom device search.",
+                        "default": "query msftAndZoomDevices($params: DeviceFindArgs) { deviceSearch(params: $params) { edges { node { name id connected serialNumber hardwareModel activeApplicationName activeApplicationVersion room { name floor } connections { name id connected } } } pageInfo { countOnPage totalCount hasNextPage nextToken } } }"
+                      },
+                      "variables.params.filter.OR[0].contains": {
+                        "type": "string",
+                        "description": "Hidden first provider filter value.",
+                        "default": "Zoom"
+                      },
+                      "variables.params.filter.OR[1].contains": {
+                        "type": "string",
+                        "description": "Hidden second provider filter value.",
+                        "default": "Microsoft"
+                      },
+                      "variables.params.sort.fields[0].name": {
+                        "type": "string",
+                        "description": "Sort field name.",
+                        "default": "id",
+                        "x-mindcloud-advanced": true
+                      },
+                      "variables.params.pageSize": {
+                        "type": "number",
+                        "description": "Maximum number of devices to return.",
+                        "default": 10
+                      },
+                      "variables.params.nextToken": {
+                        "type": "string",
+                        "description": "Opaque token for the next page of results.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1529,8 +957,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1608,122 +1035,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/polycom/latest/actions/search-zoom-devices": {
-      "get": {
+    "/v2/universal/apps/polycom/actions/search-zoom-devices/run": {
+      "post": {
         "operationId": "polycom.search-zoom-devices",
         "summary": "Search Zoom Devices",
         "description": "Searches Poly Lens devices whose active application is Zoom.",
@@ -1735,60 +1074,55 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "variables.params.sort.fields[0].name",
-            "in": "query",
-            "required": true,
-            "description": "Sort field name.",
-            "schema": {
-              "type": "string",
-              "description": "Sort field name.",
-              "default": "id",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "variables.params.pageSize",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of devices to return.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum number of devices to return.",
-              "default": 10
-            }
-          },
-          {
-            "name": "variables.params.nextToken",
-            "in": "query",
-            "required": false,
-            "description": "Opaque token for the next page of results.",
-            "schema": {
-              "type": "string",
-              "description": "Opaque token for the next page of results.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "variables.params.sort.fields[0].name"
+                    ],
+                    "properties": {
+                      "variables.params.sort.fields[0].name": {
+                        "type": "string",
+                        "description": "Sort field name.",
+                        "default": "id",
+                        "x-mindcloud-advanced": true
+                      },
+                      "variables.params.pageSize": {
+                        "type": "number",
+                        "description": "Maximum number of devices to return.",
+                        "default": 10
+                      },
+                      "variables.params.nextToken": {
+                        "type": "string",
+                        "description": "Opaque token for the next page of results.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1798,8 +1132,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1877,122 +1210,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

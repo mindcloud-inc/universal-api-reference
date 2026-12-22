@@ -11,19 +11,21 @@ Send talkSpirit posts and threaded updates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Send Post](actions/send-post.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/talkSpirit/latest/actions/send-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/talkSpirit/actions/send-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "string"
+  }
 }'
 ```
 
@@ -31,7 +33,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/talkSpirit/latest/action
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Post](actions/send-post.md) | POST | Creates a new post in talkSpirit via incoming webhook. |
+| [Send Post](actions/send-post.md) | create | Creates a new post in talkSpirit via incoming webhook. |
 

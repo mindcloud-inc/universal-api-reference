@@ -11,23 +11,28 @@ Manage Jaldi lead campaigns and send or retrieve leads through Jaldi webhook API
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Leads](actions/list-leads.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jaldi/latest/actions/list-leads?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jaldi/actions/list-leads/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lead](actions/create-lead.md) | POST | Creates a new lead in Jaldi. |
-| [List Leads](actions/list-leads.md) | GET | Retrieves leads from Jaldi. |
+| [Create Lead](actions/create-lead.md) | create | Creates a new lead in Jaldi. |
+| [List Leads](actions/list-leads.md) | read | Retrieves leads from Jaldi. |
 

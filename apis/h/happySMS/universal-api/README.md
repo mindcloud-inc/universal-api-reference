@@ -11,47 +11,52 @@ Happy SMS lets you send SMS messages, inspect delivery status, manage custom-dat
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Balance](actions/get-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/happySMS/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happySMS/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST |  |
-| [Create Documents Batch](actions/create-documents-batch.md) | POST |  |
-| [Delete Document](actions/delete-document.md) | DELETE |  |
-| [Delete Documents Batch](actions/delete-documents-batch.md) | DELETE |  |
-| [Get Document](actions/get-document.md) | GET |  |
-| [List Documents](actions/list-documents.md) | GET |  |
-| [Update Document](actions/update-document.md) | PUT |  |
+| [Create Document](actions/create-document.md) | create |  |
+| [Create Documents Batch](actions/create-documents-batch.md) | create |  |
+| [Delete Document](actions/delete-document.md) | delete |  |
+| [Delete Documents Batch](actions/delete-documents-batch.md) | delete |  |
+| [Get Document](actions/get-document.md) | read |  |
+| [List Documents](actions/list-documents.md) | read |  |
+| [Update Document](actions/update-document.md) | update |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Message](actions/create-message.md) | POST |  |
-| [Create Messages Batch](actions/create-messages-batch.md) | POST |  |
-| [Delete Message](actions/delete-message.md) | DELETE |  |
-| [Delete Messages Batch](actions/delete-messages-batch.md) | DELETE |  |
-| [Get Message](actions/get-message.md) | GET |  |
-| [List Messages](actions/list-messages.md) | GET |  |
-| [Pop Messages](actions/pop-messages.md) | GET |  |
-| [Search Messages](actions/search-messages.md) | GET |  |
+| [Create Message](actions/create-message.md) | create |  |
+| [Create Messages Batch](actions/create-messages-batch.md) | create |  |
+| [Delete Message](actions/delete-message.md) | delete |  |
+| [Delete Messages Batch](actions/delete-messages-batch.md) | delete |  |
+| [Get Message](actions/get-message.md) | read |  |
+| [List Messages](actions/list-messages.md) | read |  |
+| [Pop Messages](actions/pop-messages.md) | read |  |
+| [Search Messages](actions/search-messages.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance](actions/get-balance.md) | GET |  |
+| [Get Balance](actions/get-balance.md) | read |  |
 

@@ -3,27 +3,29 @@
 Uploads a source map to Honeybadger.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/honeybadger/latest/actions/upload-source-map
+POST https://connect.mindcloud.co/v2/universal/apps/honeybadger/actions/upload-source-map/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Honeybadger `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Honeybadger `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/honeybadger/latest/actions/upload-source-map" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/honeybadger/actions/upload-source-map/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "minified_url": "https://example.com",
-  "minified_file": "string",
-  "source_map": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "minified_url": "https://example.com",
+    "minified_file": "string",
+    "source_map": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/honeybadger/latest/actions/upload-source-map', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/honeybadger/actions/upload-source-map/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/honeybad
   },
   body: JSON.stringify({
     connectionId,
-    "minified_url": "https://example.com",
-    "minified_file": "string",
-    "source_map": "string"
+    arguments: {
+      "minified_url": "https://example.com",
+      "minified_file": "string",
+      "source_map": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

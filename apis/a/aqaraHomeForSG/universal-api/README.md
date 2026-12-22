@@ -11,20 +11,22 @@ Connect Aqara Home for Singapore through the Aqara Open Platform using signed SG
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Access Token](actions/get-access-token.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aqaraHomeForSG/latest/actions/get-access-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForSG/actions/get-access-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "authCode": "string",
-  "account": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "authCode": "string",
+    "account": "string"
+  }
 }'
 ```
 
@@ -32,14 +34,14 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/aqaraHomeForSG/latest/ac
 
 ### Access Reviews
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Auth Code](actions/request-auth-code.md) | POST | Requests an authorization code from Aqara Home for SG. |
+| [Request Auth Code](actions/request-auth-code.md) | create | Requests an authorization code from Aqara Home for SG. |
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Access Token](actions/get-access-token.md) | POST | Obtains an access token from Aqara Home for SG. |
-| [Refresh Access Token](actions/refresh-access-token.md) | PUT | Refreshes access and refresh tokens in Aqara Home for SG. |
+| [Get Access Token](actions/get-access-token.md) | create | Obtains an access token from Aqara Home for SG. |
+| [Refresh Access Token](actions/refresh-access-token.md) | update | Refreshes access and refresh tokens in Aqara Home for SG. |
 

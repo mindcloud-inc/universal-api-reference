@@ -3,28 +3,38 @@
 Identifies a color in The Color by HSL value.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/theColor/latest/actions/identify-color-by-hsl
+POST https://connect.mindcloud.co/v2/universal/apps/theColor/actions/identify-color-by-hsl/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a The Color `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a The Color `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/theColor/latest/actions/identify-color-by-hsl?connectionId=$CONNECTION_ID&hsl=215%2C100%25%2C34%25" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/theColor/actions/identify-color-by-hsl/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hsl": "215,100%,34%"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "hsl": "215,100%,34%"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/theColor/latest/actions/identify-color-by-hsl?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/theColor/actions/identify-color-by-hsl/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "hsl": "215,100%,34%"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

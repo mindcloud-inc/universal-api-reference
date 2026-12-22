@@ -3,33 +3,37 @@
 Updates an existing repository label in Socket.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/socket/latest/actions/update-repository-label
+POST https://connect.mindcloud.co/v2/universal/apps/socket/actions/update-repository-label/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Socket `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Socket `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/socket/latest/actions/update-repository-label" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/socket/actions/update-repository-label/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "labelId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "labelId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/socket/latest/actions/update-repository-label', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/socket/actions/update-repository-label/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "labelId": "string"
+    arguments: {
+      "labelId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

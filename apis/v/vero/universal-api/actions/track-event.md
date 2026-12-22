@@ -3,26 +3,28 @@
 Tracks an event record in Vero.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vero/latest/actions/track-event
+POST https://connect.mindcloud.co/v2/universal/apps/vero/actions/track-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vero `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vero `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vero/latest/actions/track-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vero/actions/track-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "identity": {},
-  "event_name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identity": {},
+    "event_name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vero/latest/actions/track-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vero/actions/track-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vero/lat
   },
   body: JSON.stringify({
     connectionId,
-    "identity": {},
-    "event_name": "Ava Chen"
+    arguments: {
+      "identity": {},
+      "event_name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

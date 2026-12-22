@@ -3,28 +3,38 @@
 Retrieves orders from a DigiCert subaccount and its children.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/digiCert/latest/actions/list-subaccount-orders
+POST https://connect.mindcloud.co/v2/universal/apps/digiCert/actions/list-subaccount-orders/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DigiCert `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DigiCert `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/digiCert/latest/actions/list-subaccount-orders?connectionId=$CONNECTION_ID&subaccountId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digiCert/actions/list-subaccount-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subaccountId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "subaccountId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/digiCert/latest/actions/list-subaccount-orders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/digiCert/actions/list-subaccount-orders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "subaccountId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

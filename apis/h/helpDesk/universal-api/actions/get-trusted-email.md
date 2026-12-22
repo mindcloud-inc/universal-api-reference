@@ -3,28 +3,38 @@
 Retrieves a trusted email from HelpDesk.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/helpDesk/latest/actions/get-trusted-email
+POST https://connect.mindcloud.co/v2/universal/apps/helpDesk/actions/get-trusted-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HelpDesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HelpDesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/helpDesk/latest/actions/get-trusted-email?connectionId=$CONNECTION_ID&trustedEmailID=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/helpDesk/actions/get-trusted-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "trustedEmailID": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "trustedEmailID": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/helpDesk/latest/actions/get-trusted-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/helpDesk/actions/get-trusted-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "trustedEmailID": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

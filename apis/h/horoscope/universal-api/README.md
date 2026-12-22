@@ -11,24 +11,31 @@ Get daily, weekly, and monthly horoscope readings
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Daily Horoscope](actions/get-daily-horoscope.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/horoscope/latest/actions/get-daily-horoscope?connectionId=$CONNECTION_ID&sign=aquarius" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/horoscope/actions/get-daily-horoscope/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sign": "aquarius"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Horoscope
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Daily Horoscope](actions/get-daily-horoscope.md) | GET |  |
-| [Get Monthly Horoscope](actions/get-monthly-horoscope.md) | GET |  |
-| [Get Weekly Horoscope](actions/get-weekly-horoscope.md) | GET |  |
+| [Get Daily Horoscope](actions/get-daily-horoscope.md) | read |  |
+| [Get Monthly Horoscope](actions/get-monthly-horoscope.md) | read |  |
+| [Get Weekly Horoscope](actions/get-weekly-horoscope.md) | read |  |
 

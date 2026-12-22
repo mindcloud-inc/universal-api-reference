@@ -1,6 +1,6 @@
 # Nutrient - Extract from PDF Universal API Authentication
 
-Every Nutrient - Extract from PDF API request through MindCloud uses a MindCloud API key and the `connectionId` of a Nutrient - Extract from PDF connection.
+Every Nutrient - Extract from PDF API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Nutrient - Extract from PDF connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every Nutrient - Extract from PDF API request through MindCloud uses a MindCloud
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [Nutrient - Extract from PDF action](README.md#actions-5) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Nutrient - Extract from PDF has a default connection or only one valid connection.

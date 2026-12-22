@@ -3,39 +3,43 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/bridgitBench/latest/actions/update-account-phase
+POST https://connect.mindcloud.co/v2/universal/apps/bridgitBench/actions/update-account-phase/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bridgit Bench `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bridgit Bench `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/bridgitBench/latest/actions/update-account-phase" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bridgitBench/actions/update-account-phase/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": 1,
-  "id": 1,
-  "name": "Ava Chen",
-  "includeOnNewProjects": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": 1,
+    "id": 1,
+    "name": "Ava Chen",
+    "includeOnNewProjects": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bridgitBench/latest/actions/update-account-phase', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bridgitBench/actions/update-account-phase/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": 1,
-    "id": 1,
-    "name": "Ava Chen",
-    "includeOnNewProjects": true
+    arguments: {
+      "accountId": 1,
+      "id": 1,
+      "name": "Ava Chen",
+      "includeOnNewProjects": true
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

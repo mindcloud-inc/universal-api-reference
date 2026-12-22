@@ -3,38 +3,20 @@
 Creates a new estimate in FreshBooks for an account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/freshBooks/latest/actions/create-estimate
+POST https://connect.mindcloud.co/v2/universal/apps/freshBooks/actions/create-estimate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FreshBooks `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FreshBooks `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/freshBooks/latest/actions/create-estimate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freshBooks/actions/create-estimate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "estimate.customerid": 1,
-  "estimate.create_date": "string",
-  "estimate.lines[].name": "Ava Chen",
-  "estimate.lines[].qty": 1,
-  "estimate.lines[].unit_cost.amount": "string",
-  "estimate.lines[].unit_cost.code": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/freshBooks/latest/actions/create-estimate', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "accountId": "string",
     "estimate.customerid": 1,
     "estimate.create_date": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/freshBoo
     "estimate.lines[].qty": 1,
     "estimate.lines[].unit_cost.amount": "string",
     "estimate.lines[].unit_cost.code": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/freshBooks/actions/create-estimate/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountId": "string",
+      "estimate.customerid": 1,
+      "estimate.create_date": "string",
+      "estimate.lines[].name": "Ava Chen",
+      "estimate.lines[].qty": 1,
+      "estimate.lines[].unit_cost.amount": "string",
+      "estimate.lines[].unit_cost.code": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

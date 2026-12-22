@@ -3,27 +3,29 @@
 Creates a campaign and sends voice calls in Go4Clients.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-and-send-voice
+POST https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-and-send-voice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Go4Clients `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Go4Clients `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-and-send-voice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-and-send-voice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "destinationsList[]": "573004445566",
-  "sender": "573112233445",
-  "campaignName": "MindCloud voice blast"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "destinationsList[]": "573004445566",
+    "sender": "573112233445",
+    "campaignName": "MindCloud voice blast"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-and-send-voice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-and-send-voice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clien
   },
   body: JSON.stringify({
     connectionId,
-    "destinationsList[]": "573004445566",
-    "sender": "573112233445",
-    "campaignName": "MindCloud voice blast"
+    arguments: {
+      "destinationsList[]": "573004445566",
+      "sender": "573112233445",
+      "campaignName": "MindCloud voice blast"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

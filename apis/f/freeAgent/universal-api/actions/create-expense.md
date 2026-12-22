@@ -3,28 +3,30 @@
 Creates a new expense in FreeAgent.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/freeAgent/latest/actions/create-expense
+POST https://connect.mindcloud.co/v2/universal/apps/freeAgent/actions/create-expense/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FreeAgent `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FreeAgent `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/freeAgent/latest/actions/create-expense" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freeAgent/actions/create-expense/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "expense.user": "string",
-  "expense.category": "string",
-  "expense.dated_on": "2026-05-07T12:00:00.000Z",
-  "expense.description": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "expense.user": "string",
+    "expense.category": "string",
+    "expense.dated_on": "2026-05-07T12:00:00.000Z",
+    "expense.description": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/freeAgent/latest/actions/create-expense', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/freeAgent/actions/create-expense/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/freeAgen
   },
   body: JSON.stringify({
     connectionId,
-    "expense.user": "string",
-    "expense.category": "string",
-    "expense.dated_on": "2026-05-07T12:00:00.000Z",
-    "expense.description": "string"
+    arguments: {
+      "expense.user": "string",
+      "expense.category": "string",
+      "expense.dated_on": "2026-05-07T12:00:00.000Z",
+      "expense.description": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

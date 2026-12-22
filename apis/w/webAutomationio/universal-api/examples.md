@@ -7,19 +7,26 @@ These examples use the MindCloud API key and WebAutomation.io connection describ
 Lists all extractors in your WebAutomation account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webAutomationio/latest/actions/list-extractors?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webAutomationio/actions/list-extractors/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/webAutomationio/latest/actions/list-extractors?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webAutomationio/actions/list-extractors/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,25 +49,29 @@ See the full [List Extractors action reference](actions/list-extractors.md), or 
 Activates a specific extractor for use.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/webAutomationio/latest/actions/activate-extractor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webAutomationio/actions/activate-extractor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "extractorId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "extractorId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webAutomationio/latest/actions/activate-extractor', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webAutomationio/actions/activate-extractor/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "extractorId": 1
+    arguments: {
+      "extractorId": 1
+    }
   })
 });
 

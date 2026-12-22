@@ -10,65 +10,72 @@ Read Lex Fridman podcast posts, pages, media, and site metadata
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Category](actions/get-category.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lexFridmanPodcast/latest/actions/get-category?connectionId=$CONNECTION_ID&id=3392" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lexFridmanPodcast/actions/get-category/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "3392"
+  }
+}'
 ```
 
 ## Actions (34)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Category](actions/get-category.md) | GET | Retrieves a category from Lex Fridman Podcast. |
-| [Get Content Type](actions/get-content-type.md) | GET | Retrieves a content type from Lex Fridman Podcast. |
-| [Get OEmbed Embed](actions/get-oembed-embed.md) | GET | Retrieves oEmbed data for a URL from Lex Fridman Podcast. |
-| [Get OEmbed Namespace Info](actions/get-oembed-namespace-info.md) | GET | Retrieves oEmbed namespace details from Lex Fridman Podcast. |
-| [Get Page](actions/get-page.md) | GET | Retrieves a page from Lex Fridman Podcast. |
-| [Get Post](actions/get-post.md) | GET | Retrieves a post from Lex Fridman Podcast. |
-| [Get Site API Root](actions/get-site-api-root.md) | GET | Retrieves site API root details from Lex Fridman Podcast. |
-| [Get Status](actions/get-status.md) | GET | Retrieves a content status from Lex Fridman Podcast. |
-| [Get Taxonomy](actions/get-taxonomy.md) | GET | Retrieves a taxonomy from Lex Fridman Podcast. |
-| [Get WordPress Namespace Info](actions/get-wordpress-namespace-info.md) | GET | Retrieves WordPress namespace details from Lex Fridman Podcast. |
-| [List Blocks](actions/list-blocks.md) | GET | Retrieves blocks from Lex Fridman Podcast. |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from Lex Fridman Podcast. |
-| [List Comments](actions/list-comments.md) | GET | Retrieves comments from Lex Fridman Podcast. |
-| [List Content Types](actions/list-content-types.md) | GET | Retrieves content types from Lex Fridman Podcast. |
-| [List Navigation Menus](actions/list-navigation-menus.md) | GET | Retrieves navigation menus from Lex Fridman Podcast. |
-| [List Pages](actions/list-pages.md) | GET | Retrieves pages from Lex Fridman Podcast. |
-| [List Pattern Categories](actions/list-pattern-categories.md) | GET | Retrieves pattern categories from Lex Fridman Podcast. |
-| [List Posts](actions/list-posts.md) | GET | Retrieves posts from Lex Fridman Podcast. |
-| [List Posts By Author](actions/list-posts-by-author.md) | GET | Retrieves posts from Lex Fridman Podcast by author. |
-| [List Posts By Category](actions/list-posts-by-category.md) | GET | Retrieves posts from Lex Fridman Podcast by category. |
-| [List Statuses](actions/list-statuses.md) | GET | Retrieves content statuses from Lex Fridman Podcast. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from Lex Fridman Podcast. |
-| [List Taxonomies](actions/list-taxonomies.md) | GET | Retrieves taxonomies from Lex Fridman Podcast. |
-| [Search Categories](actions/search-categories.md) | GET | Finds categories in Lex Fridman Podcast by search term. |
-| [Search Content](actions/search-content.md) | GET | Finds content in Lex Fridman Podcast by search term. |
-| [Search Pages](actions/search-pages.md) | GET | Finds pages in Lex Fridman Podcast by search term. |
-| [Search Posts](actions/search-posts.md) | GET | Finds posts in Lex Fridman Podcast by search term. |
-| [Search Tags](actions/search-tags.md) | GET | Finds tags in Lex Fridman Podcast by search term. |
-| [Search Terms](actions/search-terms.md) | GET | Finds terms in Lex Fridman Podcast by search term. |
+| [Get Category](actions/get-category.md) | read | Retrieves a category from Lex Fridman Podcast. |
+| [Get Content Type](actions/get-content-type.md) | read | Retrieves a content type from Lex Fridman Podcast. |
+| [Get OEmbed Embed](actions/get-oembed-embed.md) | read | Retrieves oEmbed data for a URL from Lex Fridman Podcast. |
+| [Get OEmbed Namespace Info](actions/get-oembed-namespace-info.md) | read | Retrieves oEmbed namespace details from Lex Fridman Podcast. |
+| [Get Page](actions/get-page.md) | read | Retrieves a page from Lex Fridman Podcast. |
+| [Get Post](actions/get-post.md) | read | Retrieves a post from Lex Fridman Podcast. |
+| [Get Site API Root](actions/get-site-api-root.md) | read | Retrieves site API root details from Lex Fridman Podcast. |
+| [Get Status](actions/get-status.md) | read | Retrieves a content status from Lex Fridman Podcast. |
+| [Get Taxonomy](actions/get-taxonomy.md) | read | Retrieves a taxonomy from Lex Fridman Podcast. |
+| [Get WordPress Namespace Info](actions/get-wordpress-namespace-info.md) | read | Retrieves WordPress namespace details from Lex Fridman Podcast. |
+| [List Blocks](actions/list-blocks.md) | read | Retrieves blocks from Lex Fridman Podcast. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from Lex Fridman Podcast. |
+| [List Comments](actions/list-comments.md) | read | Retrieves comments from Lex Fridman Podcast. |
+| [List Content Types](actions/list-content-types.md) | read | Retrieves content types from Lex Fridman Podcast. |
+| [List Navigation Menus](actions/list-navigation-menus.md) | read | Retrieves navigation menus from Lex Fridman Podcast. |
+| [List Pages](actions/list-pages.md) | read | Retrieves pages from Lex Fridman Podcast. |
+| [List Pattern Categories](actions/list-pattern-categories.md) | read | Retrieves pattern categories from Lex Fridman Podcast. |
+| [List Posts](actions/list-posts.md) | read | Retrieves posts from Lex Fridman Podcast. |
+| [List Posts By Author](actions/list-posts-by-author.md) | read | Retrieves posts from Lex Fridman Podcast by author. |
+| [List Posts By Category](actions/list-posts-by-category.md) | read | Retrieves posts from Lex Fridman Podcast by category. |
+| [List Statuses](actions/list-statuses.md) | read | Retrieves content statuses from Lex Fridman Podcast. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from Lex Fridman Podcast. |
+| [List Taxonomies](actions/list-taxonomies.md) | read | Retrieves taxonomies from Lex Fridman Podcast. |
+| [Search Categories](actions/search-categories.md) | read | Finds categories in Lex Fridman Podcast by search term. |
+| [Search Content](actions/search-content.md) | read | Finds content in Lex Fridman Podcast by search term. |
+| [Search Pages](actions/search-pages.md) | read | Finds pages in Lex Fridman Podcast by search term. |
+| [Search Posts](actions/search-posts.md) | read | Finds posts in Lex Fridman Podcast by search term. |
+| [Search Tags](actions/search-tags.md) | read | Finds tags in Lex Fridman Podcast by search term. |
+| [Search Terms](actions/search-terms.md) | read | Finds terms in Lex Fridman Podcast by search term. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Media](actions/get-media.md) | GET | Retrieves a media item from Lex Fridman Podcast. |
-| [List Media](actions/list-media.md) | GET | Retrieves media items from Lex Fridman Podcast. |
-| [Search Media](actions/search-media.md) | GET | Finds media items in Lex Fridman Podcast by search term. |
+| [Get Media](actions/get-media.md) | read | Retrieves a media item from Lex Fridman Podcast. |
+| [List Media](actions/list-media.md) | read | Retrieves media items from Lex Fridman Podcast. |
+| [Search Media](actions/search-media.md) | read | Finds media items in Lex Fridman Podcast by search term. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Lex Fridman Podcast. |
-| [Search Users](actions/search-users.md) | GET | Finds users in Lex Fridman Podcast by search term. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Lex Fridman Podcast. |
+| [Search Users](actions/search-users.md) | read | Finds users in Lex Fridman Podcast by search term. |
 

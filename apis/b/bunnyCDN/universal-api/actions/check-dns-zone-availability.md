@@ -3,25 +3,27 @@
 Checks DNS zone availability in BunnyCDN.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/check-dns-zone-availability
+POST https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/check-dns-zone-availability/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BunnyCDN `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BunnyCDN `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/check-dns-zone-availability" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/check-dns-zone-availability/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/check-dns-zone-availability', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/check-dns-zone-availability/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bunnyCDN
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

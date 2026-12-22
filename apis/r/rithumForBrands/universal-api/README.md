@@ -11,70 +11,77 @@ Rithum for Brands was formerly know as ChannelAdvisor. Connect with more consume
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Profiles](actions/list-profiles.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rithumForBrands/latest/actions/list-profiles?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rithumForBrands/actions/list-profiles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Fulfillment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Fulfillments](actions/get-order-fulfillments.md) | GET | Retrieve all fulfillments for a specified order. |
-| [List Fulfillments](actions/list-fulfillments.md) | GET | Retrieve existing Fulfillments. |
+| [Get Order Fulfillments](actions/get-order-fulfillments.md) | read | Retrieve all fulfillments for a specified order. |
+| [List Fulfillments](actions/list-fulfillments.md) | read | Retrieve existing Fulfillments. |
 
 ### Inventories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Product Quantity](actions/delete-product-quantity.md) | DELETE | Remove all Quantity for a Product at a specified Distribution Center. |
-| [List Product Quantities](actions/list-product-quantities.md) | GET | Retrieve Quantities for a specified Product at all Distribution Centers. |
-| [Update Product Quantity](actions/update-product-quantity.md) | PUT | Update Product Quantity at one or more Distribution Centers. |
+| [Delete Product Quantity](actions/delete-product-quantity.md) | delete | Remove all Quantity for a Product at a specified Distribution Center. |
+| [List Product Quantities](actions/list-product-quantities.md) | read | Retrieve Quantities for a specified Product at all Distribution Centers. |
+| [Update Product Quantity](actions/update-product-quantity.md) | update | Update Product Quantity at one or more Distribution Centers. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Product Export Status](actions/check-product-export-status.md) | GET |  |
-| [Check Product Upload Status](actions/check-product-upload-status.md) | GET |  |
-| [Create a Product](actions/create-a-product.md) | POST |  |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Order Items](actions/list-order-items.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [Start Product Export](actions/start-product-export.md) | POST |  |
-| [Upload Product File](actions/upload-product-file.md) | POST | Should send a XML template to bulk update items |
+| [Check Product Export Status](actions/check-product-export-status.md) | read |  |
+| [Check Product Upload Status](actions/check-product-upload-status.md) | read |  |
+| [Create a Product](actions/create-a-product.md) | create |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Order Items](actions/list-order-items.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
+| [Start Product Export](actions/start-product-export.md) | create |  |
+| [Upload Product File](actions/upload-product-file.md) | create | Should send a XML template to bulk update items |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Profiles](actions/list-profiles.md) | GET |  |
+| [List Profiles](actions/list-profiles.md) | read |  |
 
 ### Sales Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Item Fulfilment](actions/create-item-fulfilment.md) | POST | Create Item fullfilment |
-| [Create Order](actions/create-order.md) | POST |  |
-| [Get Order](actions/get-order.md) | GET |  |
-| [List Orders](actions/list-orders.md) | GET |  |
-| [Mark Order Exported](actions/post-order-exported.md) | GET | Mark an Order as Exported. |
-| [Mark Order Not Exported](actions/post-order-not-exported.md) | GET | Mark an order as not exported. |
-| [Ship Order](actions/ship-order.md) | PUT | Mark an entire order as shipped or partially shipped. |
-| [Update Item Fullfilment](actions/update-item-fullfilment.md) | PUT | Update Item fullfilment |
-| [Update Order](actions/update-order.md) | PUT | Update an Order |
+| [Create Item Fulfilment](actions/create-item-fulfilment.md) | create | Create Item fullfilment |
+| [Create Order](actions/create-order.md) | create |  |
+| [Get Order](actions/get-order.md) | read |  |
+| [List Orders](actions/list-orders.md) | read |  |
+| [Mark Order Exported](actions/post-order-exported.md) | read | Mark an Order as Exported. |
+| [Mark Order Not Exported](actions/post-order-not-exported.md) | read | Mark an order as not exported. |
+| [Ship Order](actions/ship-order.md) | update | Mark an entire order as shipped or partially shipped. |
+| [Update Item Fullfilment](actions/update-item-fullfilment.md) | update | Update Item fullfilment |
+| [Update Order](actions/update-order.md) | update | Update an Order |
 
 ### Selling Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sites](actions/list-sites.md) | GET |  |
+| [List Sites](actions/list-sites.md) | read |  |
 

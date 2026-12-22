@@ -3,33 +3,37 @@
 Previews an existing order update in Ventrata.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/ventrata/latest/actions/preview-order-update
+POST https://connect.mindcloud.co/v2/universal/apps/ventrata/actions/preview-order-update/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ventrata `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ventrata `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ventrata/latest/actions/preview-order-update" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ventrata/actions/preview-order-update/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ventrata/latest/actions/preview-order-update', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ventrata/actions/preview-order-update/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "orderId": "string"
+    arguments: {
+      "orderId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

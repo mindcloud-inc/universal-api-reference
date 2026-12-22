@@ -11,50 +11,57 @@ Fund climate action and report environmental impact
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Total Number of Trees](actions/get-total-number-of-trees.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ecologi/latest/actions/get-total-number-of-trees?connectionId=$CONNECTION_ID&username=business-name" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ecologi/actions/get-total-number-of-trees/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "username": "business-name"
+  }
+}'
 ```
 
 ## Actions (9)
 
 ### Carbon Avoidance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Total Tonnes of CO2e Avoided](actions/get-total-tonnes-of-co2e-avoided.md) | GET | Retrieves total CO2e avoided from Ecologi. |
-| [Purchase Carbon Avoidance](actions/purchase-carbon-avoidance.md) | POST | Purchases carbon avoidance through Ecologi. |
+| [Get Total Tonnes of CO2e Avoided](actions/get-total-tonnes-of-co2e-avoided.md) | read | Retrieves total CO2e avoided from Ecologi. |
+| [Purchase Carbon Avoidance](actions/purchase-carbon-avoidance.md) | create | Purchases carbon avoidance through Ecologi. |
 
 ### Carbon Removal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Total Tonnes of CO2e Removed](actions/get-total-tonnes-of-co2e-removed.md) | GET | Retrieves total CO2e removed from Ecologi. |
-| [Purchase Carbon Removals](actions/purchase-carbon-removals.md) | POST | Purchases carbon removals through Ecologi. |
+| [Get Total Tonnes of CO2e Removed](actions/get-total-tonnes-of-co2e-removed.md) | read | Retrieves total CO2e removed from Ecologi. |
+| [Purchase Carbon Removals](actions/purchase-carbon-removals.md) | create | Purchases carbon removals through Ecologi. |
 
 ### Habitat Restoration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Total Habitat Restored](actions/get-total-habitat-restored.md) | GET | Retrieves total habitat restored from Ecologi. |
-| [Purchase Habitat Restoration](actions/purchase-habitat-restoration.md) | POST | Purchases habitat restoration through Ecologi. |
+| [Get Total Habitat Restored](actions/get-total-habitat-restored.md) | read | Retrieves total habitat restored from Ecologi. |
+| [Purchase Habitat Restoration](actions/purchase-habitat-restoration.md) | create | Purchases habitat restoration through Ecologi. |
 
 ### Impact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Total Impact](actions/get-total-impact.md) | GET | Retrieves total impact from Ecologi. |
+| [Get Total Impact](actions/get-total-impact.md) | read | Retrieves total impact from Ecologi. |
 
 ### Trees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Total Number of Trees](actions/get-total-number-of-trees.md) | GET | Retrieves total trees planted from Ecologi. |
-| [Purchase Trees](actions/purchase-trees.md) | POST | Purchases trees through Ecologi. |
+| [Get Total Number of Trees](actions/get-total-number-of-trees.md) | read | Retrieves total trees planted from Ecologi. |
+| [Purchase Trees](actions/purchase-trees.md) | create | Purchases trees through Ecologi. |
 

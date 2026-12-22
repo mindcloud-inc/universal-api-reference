@@ -3,30 +3,32 @@
 Creates a new reservation in Starfish.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/starfish/latest/actions/create-reservation
+POST https://connect.mindcloud.co/v2/universal/apps/starfish/actions/create-reservation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Starfish `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Starfish `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/starfish/latest/actions/create-reservation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/starfish/actions/create-reservation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accommodationId": 1,
-  "arrival": "string",
-  "departure": "string",
-  "persons": 1,
-  "lastName": "Chen",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accommodationId": 1,
+    "arrival": "string",
+    "departure": "string",
+    "persons": 1,
+    "lastName": "Chen",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/starfish/latest/actions/create-reservation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/starfish/actions/create-reservation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/starfish
   },
   body: JSON.stringify({
     connectionId,
-    "accommodationId": 1,
-    "arrival": "string",
-    "departure": "string",
-    "persons": 1,
-    "lastName": "Chen",
-    "email": "ava@example.com"
+    arguments: {
+      "accommodationId": 1,
+      "arrival": "string",
+      "departure": "string",
+      "persons": 1,
+      "lastName": "Chen",
+      "email": "ava@example.com"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

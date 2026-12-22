@@ -11,54 +11,59 @@ Save, organize, and read articles with Instapaper
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Credentials](actions/verify-credentials.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/instapaper/latest/actions/verify-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instapaper/actions/verify-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Bookmark](actions/add-bookmark.md) | POST |  |
-| [Archive Bookmark](actions/archive-bookmark.md) | PUT |  |
-| [Delete Bookmark](actions/delete-bookmark.md) | DELETE |  |
-| [Get Bookmark Text](actions/get-bookmark-text.md) | GET |  |
-| [List Bookmarks](actions/list-bookmarks.md) | GET |  |
-| [Move Bookmark](actions/move-bookmark.md) | PUT |  |
-| [Star Bookmark](actions/star-bookmark.md) | PUT |  |
-| [Unarchive Bookmark](actions/unarchive-bookmark.md) | PUT |  |
-| [Unstar Bookmark](actions/unstar-bookmark.md) | PUT |  |
-| [Update Bookmark Read Progress](actions/update-bookmark-read-progress.md) | PUT |  |
+| [Add Bookmark](actions/add-bookmark.md) | create |  |
+| [Archive Bookmark](actions/archive-bookmark.md) | update |  |
+| [Delete Bookmark](actions/delete-bookmark.md) | delete |  |
+| [Get Bookmark Text](actions/get-bookmark-text.md) | read |  |
+| [List Bookmarks](actions/list-bookmarks.md) | read |  |
+| [Move Bookmark](actions/move-bookmark.md) | update |  |
+| [Star Bookmark](actions/star-bookmark.md) | update |  |
+| [Unarchive Bookmark](actions/unarchive-bookmark.md) | update |  |
+| [Unstar Bookmark](actions/unstar-bookmark.md) | update |  |
+| [Update Bookmark Read Progress](actions/update-bookmark-read-progress.md) | update |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST |  |
-| [Delete Folder](actions/delete-folder.md) | DELETE |  |
-| [List Folders](actions/list-folders.md) | GET |  |
-| [Reorder Folders](actions/reorder-folders.md) | PUT |  |
+| [Create Folder](actions/create-folder.md) | create |  |
+| [Delete Folder](actions/delete-folder.md) | delete |  |
+| [List Folders](actions/list-folders.md) | read |  |
+| [Reorder Folders](actions/reorder-folders.md) | update |  |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bookmark Highlight](actions/create-bookmark-highlight.md) | POST |  |
-| [Delete Highlight](actions/delete-highlight.md) | DELETE |  |
-| [List Bookmark Highlights](actions/list-bookmark-highlights.md) | GET |  |
+| [Create Bookmark Highlight](actions/create-bookmark-highlight.md) | create |  |
+| [Delete Highlight](actions/delete-highlight.md) | delete |  |
+| [List Bookmark Highlights](actions/list-bookmark-highlights.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Credentials](actions/verify-credentials.md) | GET |  |
+| [Verify Credentials](actions/verify-credentials.md) | read |  |
 

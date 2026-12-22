@@ -3,45 +3,23 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/reply/latest/actions/create-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/reply/actions/create-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Reply `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Reply `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/reply/latest/actions/create-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reply/actions/create-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailAccounts[]": [
-    "ava@example.com"
-  ],
-  "name": "Ava Chen",
-  "settings.dailyThrottling": 1,
-  "settings.daysToFinishProspect": 1,
-  "settings.disableOpensTracking": true,
-  "settings.emailsCountPerDay": 1,
-  "settings.emailSendingDelaySeconds": 1,
-  "settings.enableLinksTracking": true,
-  "settings.repliesHandlingType": "string",
-  "steps[].inMinutesCount": 1,
-  "steps[].number": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/reply/latest/actions/create-campaign', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
-    "emailAccounts[]": ["ava@example.com"],
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailAccounts[]": [
+      "ava@example.com"
+    ],
     "name": "Ava Chen",
     "settings.dailyThrottling": 1,
     "settings.daysToFinishProspect": 1,
@@ -52,6 +30,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/reply/la
     "settings.repliesHandlingType": "string",
     "steps[].inMinutesCount": 1,
     "steps[].number": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reply/actions/create-campaign/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "emailAccounts[]": ["ava@example.com"],
+      "name": "Ava Chen",
+      "settings.dailyThrottling": 1,
+      "settings.daysToFinishProspect": 1,
+      "settings.disableOpensTracking": true,
+      "settings.emailsCountPerDay": 1,
+      "settings.emailSendingDelaySeconds": 1,
+      "settings.enableLinksTracking": true,
+      "settings.repliesHandlingType": "string",
+      "steps[].inMinutesCount": 1,
+      "steps[].number": 1
+    }
   })
 });
 
@@ -60,7 +64,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

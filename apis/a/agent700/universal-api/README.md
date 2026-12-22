@@ -11,256 +11,261 @@ Agent700 is an AgentOS platform for building, deploying, automating, and scaling
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Agents](actions/list-agents.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agent700/latest/actions/list-agents?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agent700/actions/list-agents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (80)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agent](actions/create-agent.md) | POST |  |
-| [Delete Agent](actions/delete-agent.md) | DELETE |  |
-| [Get Agent by ID](actions/get-agent-details.md) | GET |  |
-| [List Agents](actions/list-agents.md) | GET |  |
-| [Duplicate Agent](actions/update-agent.md) | PUT |  |
+| [Create Agent](actions/create-agent.md) | create |  |
+| [Delete Agent](actions/delete-agent.md) | delete |  |
+| [Get Agent by ID](actions/get-agent-details.md) | read |  |
+| [List Agents](actions/list-agents.md) | read |  |
+| [Duplicate Agent](actions/update-agent.md) | update |  |
 
 ### Agent Mcp Health
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [MCP Health for Agent](actions/m-cp-health-for-agent.md) | GET |  |
+| [MCP Health for Agent](actions/m-cp-health-for-agent.md) | read |  |
 
 ### Agent Mcp Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read MCP Resource for Agent](actions/read-mcp-resource-for-agent.md) | GET |  |
+| [Read MCP Resource for Agent](actions/read-mcp-resource-for-agent.md) | read |  |
 
 ### Agent Mcp Server
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add MCP Server to Agent](actions/add-mcp-server-to-agent.md) | POST |  |
-| [Configure Public MCP Servers for Agent](actions/configure-public-mcp-servers-for-agent.md) | PUT |  |
-| [List MCP Servers for Agent](actions/list-mcp-servers-for-agent.md) | GET |  |
-| [Remove MCP Server from Agent](actions/remove-mcp-server-from-agent.md) | DELETE |  |
-| [Restart MCP Server for Agent](actions/restart-mcp-server-for-agent.md) | PUT |  |
-| [Toggle MCP Server Enabled State for Agent](actions/toggle-mcp-server-enabled-state-for-agent.md) | PUT |  |
+| [Add MCP Server to Agent](actions/add-mcp-server-to-agent.md) | create |  |
+| [Configure Public MCP Servers for Agent](actions/configure-public-mcp-servers-for-agent.md) | update |  |
+| [List MCP Servers for Agent](actions/list-mcp-servers-for-agent.md) | read |  |
+| [Remove MCP Server from Agent](actions/remove-mcp-server-from-agent.md) | delete |  |
+| [Restart MCP Server for Agent](actions/restart-mcp-server-for-agent.md) | update |  |
+| [Toggle MCP Server Enabled State for Agent](actions/toggle-mcp-server-enabled-state-for-agent.md) | update |  |
 
 ### Agent Mcp Tool Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Call MCP Tool for Agent](actions/call-mcp-tool-for-agent.md) | POST |  |
+| [Call MCP Tool for Agent](actions/call-mcp-tool-for-agent.md) | create |  |
 
 ### Agent Mcp Tool Definition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get MCP Tool Definitions for Agent](actions/get-mcp-tool-definitions-for-agent.md) | GET |  |
+| [Get MCP Tool Definitions for Agent](actions/get-mcp-tool-definitions-for-agent.md) | read |  |
 
 ### Agent Sharing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agent Sharing Info](actions/get-agent-sharing-info.md) | GET |  |
-| [Update Agent Sharing](actions/update-agent-sharing.md) | POST |  |
+| [Get Agent Sharing Info](actions/get-agent-sharing-info.md) | read |  |
+| [Update Agent Sharing](actions/update-agent-sharing.md) | create |  |
 
 ### Alignment Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Construct Alignment JSON](actions/construct-alignment-json.md) | GET |  |
-| [Construct Alignment JSON by Pattern](actions/construct-alignment-json-by-pattern.md) | GET |  |
-| [Create or Update Alignment Data](actions/create-or-update-alignment-data.md) | PUT |  |
-| [Delete Alignment Data](actions/delete-alignment-data.md) | DELETE |  |
-| [Get Alignment Data by Key](actions/get-alignment-data-by-key.md) | GET |  |
-| [List Alignment Data](actions/list-alignment-data.md) | GET |  |
-| [List Alignment Data Key-Value Pairs by Pattern](actions/list-alignment-data-key-value-pairs-by-pattern.md) | GET |  |
-| [Update or Rename Alignment Data](actions/update-or-rename-alignment-data.md) | PUT |  |
+| [Construct Alignment JSON](actions/construct-alignment-json.md) | read |  |
+| [Construct Alignment JSON by Pattern](actions/construct-alignment-json-by-pattern.md) | read |  |
+| [Create or Update Alignment Data](actions/create-or-update-alignment-data.md) | update |  |
+| [Delete Alignment Data](actions/delete-alignment-data.md) | delete |  |
+| [Get Alignment Data by Key](actions/get-alignment-data-by-key.md) | read |  |
+| [List Alignment Data](actions/list-alignment-data.md) | read |  |
+| [List Alignment Data Key-Value Pairs by Pattern](actions/list-alignment-data-key-value-pairs-by-pattern.md) | read |  |
+| [Update or Rename Alignment Data](actions/update-or-rename-alignment-data.md) | update |  |
 
 ### App Password
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [App Password Login](actions/app-password-login.md) | POST |  |
-| [Create App Password](actions/create-app-password.md) | POST |  |
-| [Delete App Password](actions/delete-app-password.md) | DELETE |  |
-| [List App Passwords](actions/list-app-passwords.md) | GET |  |
+| [App Password Login](actions/app-password-login.md) | create |  |
+| [Create App Password](actions/create-app-password.md) | create |  |
+| [Delete App Password](actions/delete-app-password.md) | delete |  |
+| [List App Passwords](actions/list-app-passwords.md) | read |  |
 
 ### Billing Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Billing Logs](actions/get-user-billing-logs.md) | GET |  |
+| [Get User Billing Logs](actions/get-user-billing-logs.md) | read |  |
 
 ### Chat Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chat Completion](actions/chat-completion.md) | GET |  |
-| [Chat Streaming (SSE)](actions/chat-streaming-sse.md) | GET |  |
+| [Chat Completion](actions/chat-completion.md) | read |  |
+| [Chat Streaming (SSE)](actions/chat-streaming-sse.md) | read |  |
 
 ### Document Parse
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Parse Document](actions/parse-document.md) | GET |  |
+| [Parse Document](actions/parse-document.md) | read |  |
 
 ### Mcp Capability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Discover MCP Server Capabilities](actions/discover-mcp-server-capabilities.md) | GET |  |
+| [Discover MCP Server Capabilities](actions/discover-mcp-server-capabilities.md) | read |  |
 
 ### Mcp Health
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [MCP Health](actions/m-cp-health.md) | GET |  |
+| [MCP Health](actions/m-cp-health.md) | read |  |
 
 ### Mcp Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read MCP Resource](actions/read-mcp-resource.md) | GET |  |
+| [Read MCP Resource](actions/read-mcp-resource.md) | read |  |
 
 ### Mcp Server
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add MCP Server with Validation](actions/add-mcp-server-with-validation.md) | POST |  |
-| [Bulk Add MCP Servers](actions/bulk-add-mcp-servers.md) | POST |  |
-| [Delete MCP Server](actions/delete-mcp-server.md) | DELETE |  |
-| [List MCP Servers](actions/list-mcp-servers.md) | GET |  |
-| [Register MCP Server](actions/register-mcp-server.md) | POST |  |
-| [Test MCP Server Connection](actions/test-mcp-server-connection.md) | POST |  |
-| [Toggle MCP Server Enabled State](actions/toggle-mcp-server-enabled-state.md) | PUT |  |
+| [Add MCP Server with Validation](actions/add-mcp-server-with-validation.md) | create |  |
+| [Bulk Add MCP Servers](actions/bulk-add-mcp-servers.md) | create |  |
+| [Delete MCP Server](actions/delete-mcp-server.md) | delete |  |
+| [List MCP Servers](actions/list-mcp-servers.md) | read |  |
+| [Register MCP Server](actions/register-mcp-server.md) | create |  |
+| [Test MCP Server Connection](actions/test-mcp-server-connection.md) | create |  |
+| [Toggle MCP Server Enabled State](actions/toggle-mcp-server-enabled-state.md) | update |  |
 
 ### Mcp Server Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export MCP Server Configs](actions/export-mcp-server-configs.md) | GET |  |
+| [Export MCP Server Configs](actions/export-mcp-server-configs.md) | read |  |
 
 ### Mcp Server Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate MCP Server URL](actions/validate-mcp-server-url.md) | GET |  |
+| [Validate MCP Server URL](actions/validate-mcp-server-url.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Organization](actions/create-organization.md) | POST |  |
-| [Get Organization Billing Logs](actions/get-organization-billing-logs.md) | GET |  |
-| [List My Organizations](actions/list-my-organizations.md) | GET |  |
+| [Create Organization](actions/create-organization.md) | create |  |
+| [Get Organization Billing Logs](actions/get-organization-billing-logs.md) | read |  |
+| [List My Organizations](actions/list-my-organizations.md) | read |  |
 
 ### Organization Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User to Organization](actions/add-user-to-organization.md) | POST |  |
-| [List Organization Members](actions/list-organization-members.md) | GET |  |
-| [Remove User from Organization](actions/remove-user-from-organization.md) | DELETE |  |
+| [Add User to Organization](actions/add-user-to-organization.md) | create |  |
+| [List Organization Members](actions/list-organization-members.md) | read |  |
+| [Remove User from Organization](actions/remove-user-from-organization.md) | delete |  |
 
 ### Password Reset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Complete Password Reset](actions/complete-password-reset.md) | PUT |  |
-| [Request Password Reset](actions/request-password-reset.md) | PUT |  |
+| [Complete Password Reset](actions/complete-password-reset.md) | update |  |
+| [Request Password Reset](actions/request-password-reset.md) | update |  |
 
 ### Qa Sheet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create QA Sheet](actions/create-qa-sheet.md) | POST |  |
-| [Delete QA Sheet](actions/delete-qa-sheet.md) | DELETE |  |
-| [Get QA Sheet](actions/get-qa-sheet.md) | GET |  |
-| [List QA Sheets for Agent](actions/list-qa-sheets-for-agent.md) | GET |  |
-| [Update QA Sheet (New Revision)](actions/update-qa-sheet-new-revision.md) | PUT |  |
+| [Create QA Sheet](actions/create-qa-sheet.md) | create |  |
+| [Delete QA Sheet](actions/delete-qa-sheet.md) | delete |  |
+| [Get QA Sheet](actions/get-qa-sheet.md) | read |  |
+| [List QA Sheets for Agent](actions/list-qa-sheets-for-agent.md) | read |  |
+| [Update QA Sheet (New Revision)](actions/update-qa-sheet-new-revision.md) | update |  |
 
 ### Rating
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Rating](actions/create-rating.md) | POST |  |
-| [List Ratings for Agent](actions/list-ratings-for-agent.md) | GET |  |
-| [Update Rating](actions/update-rating.md) | PUT |  |
+| [Create Rating](actions/create-rating.md) | create |  |
+| [List Ratings for Agent](actions/list-ratings-for-agent.md) | read |  |
+| [Update Rating](actions/update-rating.md) | update |  |
 
 ### Rating Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Ratings as CSV](actions/export-ratings-as-csv.md) | GET |  |
+| [Export Ratings as CSV](actions/export-ratings-as-csv.md) | read |  |
 
 ### Realtime Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Socket.IO WebSocket Realtime API](actions/socket-io-web-socket-realtime-api.md) | GET |  |
+| [Socket.IO WebSocket Realtime API](actions/socket-io-web-socket-realtime-api.md) | read |  |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Complete Email-Based Password Setup](actions/complete-email-based-password-setup.md) | PUT |  |
-| [Email/Password Signup](actions/email-password-signup.md) | POST |  |
-| [Reset Password (Authenticated)](actions/reset-password-authenticated.md) | PUT |  |
+| [Complete Email-Based Password Setup](actions/complete-email-based-password-setup.md) | update |  |
+| [Email/Password Signup](actions/email-password-signup.md) | create |  |
+| [Reset Password (Authenticated)](actions/reset-password-authenticated.md) | update |  |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Email/Password Login](actions/email-password-login.md) | POST |  |
-| [Google OAuth Callback (Token-Based)](actions/google-o-auth-callback-token-based.md) | POST |  |
-| [JWT Heartbeat](actions/j-wt-heartbeat.md) | GET |  |
-| [Logout](actions/logout.md) | DELETE |  |
-| [Refresh Access Token](actions/refresh-access-token.md) | PUT |  |
-| [Start Google OAuth Login](actions/start-google-o-auth-login.md) | GET |  |
+| [Email/Password Login](actions/email-password-login.md) | create |  |
+| [Google OAuth Callback (Token-Based)](actions/google-o-auth-callback-token-based.md) | create |  |
+| [JWT Heartbeat](actions/j-wt-heartbeat.md) | read |  |
+| [Logout](actions/logout.md) | delete |  |
+| [Refresh Access Token](actions/refresh-access-token.md) | update |  |
+| [Start Google OAuth Login](actions/start-google-o-auth-login.md) | read |  |
 
 ### Streaming Health
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [SSE Streaming Health](actions/s-se-streaming-health.md) | GET |  |
+| [SSE Streaming Health](actions/s-se-streaming-health.md) | read |  |
 
 ### Streaming Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Streaming Statistics](actions/streaming-statistics.md) | GET |  |
+| [Streaming Statistics](actions/streaming-statistics.md) | read |  |
 
 ### Url Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch URL Metadata](actions/fetch-url-metadata.md) | GET |  |
+| [Fetch URL Metadata](actions/fetch-url-metadata.md) | read |  |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workflow](actions/create-workflow.md) | POST |  |
-| [Get Workflow by ID](actions/get-workflow-by-id.md) | GET |  |
-| [List Workflows](actions/list-workflows.md) | GET |  |
-| [Update Workflow (New Revision)](actions/update-workflow-new-revision.md) | PUT |  |
+| [Create Workflow](actions/create-workflow.md) | create |  |
+| [Get Workflow by ID](actions/get-workflow-by-id.md) | read |  |
+| [List Workflows](actions/list-workflows.md) | read |  |
+| [Update Workflow (New Revision)](actions/update-workflow-new-revision.md) | update |  |
 
 ### Workflow Revision
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow Revision by ID](actions/get-workflow-revision-by-id.md) | GET |  |
+| [Get Workflow Revision by ID](actions/get-workflow-revision-by-id.md) | read |  |
 

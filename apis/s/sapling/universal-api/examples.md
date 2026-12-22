@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Sapling connection described in [au
 Retrieves custom dictionary entries from Sapling.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sapling/latest/actions/list-dictionary-entries?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sapling/actions/list-dictionary-entries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sapling/latest/actions/list-dictionary-entries?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sapling/actions/list-dictionary-entries/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,29 +56,33 @@ See the full [List Dictionary Entries action reference](actions/list-dictionary-
 Records an accepted autocomplete completion in Sapling.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sapling/latest/actions/accept-completion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sapling/actions/accept-completion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "completionId": "string",
-  "query": "string",
-  "completion": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "completionId": "string",
+    "query": "string",
+    "completion": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sapling/latest/actions/accept-completion', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sapling/actions/accept-completion/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "completionId": "string",
-    "query": "string",
-    "completion": "string"
+    arguments: {
+      "completionId": "string",
+      "query": "string",
+      "completion": "string"
+    }
   })
 });
 

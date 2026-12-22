@@ -3,35 +3,39 @@
 Updates an existing standard entity in Sprinklr.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/sprinklr/latest/actions/update-standard-entity
+POST https://connect.mindcloud.co/v2/universal/apps/sprinklr/actions/update-standard-entity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sprinklr `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sprinklr `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sprinklr/latest/actions/update-standard-entity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sprinklr/actions/update-standard-entity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entityId": "string",
-  "entityType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entityId": "string",
+    "entityType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sprinklr/latest/actions/update-standard-entity', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sprinklr/actions/update-standard-entity/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "entityId": "string",
-    "entityType": "string"
+    arguments: {
+      "entityId": "string",
+      "entityType": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

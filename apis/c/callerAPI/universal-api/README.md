@@ -11,34 +11,39 @@ Look up phone reputation, porting, identity, and spam reports
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Balance and Email](actions/get-balance-and-email.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/callerAPI/latest/actions/get-balance-and-email?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callerAPI/actions/get-balance-and-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance and Email](actions/get-balance-and-email.md) | GET | Retrieves account balance and email from CallerAPI. |
+| [Get Balance and Email](actions/get-balance-and-email.md) | read | Retrieves account balance and email from CallerAPI. |
 
 ### Phone Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup Spam Score and HLR](actions/lookup-spam-score-and-hlr.md) | GET | Retrieves spam score and HLR data from CallerAPI. |
+| [Lookup Spam Score and HLR](actions/lookup-spam-score-and-hlr.md) | read | Retrieves spam score and HLR data from CallerAPI. |
 
 ### Webhook Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | GET | Retrieves webhook subscriptions from CallerAPI. |
+| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | read | Retrieves webhook subscriptions from CallerAPI. |
 

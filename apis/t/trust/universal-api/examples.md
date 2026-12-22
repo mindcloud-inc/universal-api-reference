@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Trust connection described in [auth
 Retrieves workspaces from Trust.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trust/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trust/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/trust/latest/actions/list-workspaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trust/actions/list-workspaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,27 +62,31 @@ See the full [List Workspaces action reference](actions/list-workspaces.md), or 
 Assigns a testimonial to a Trust widget.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/trust/latest/actions/assign-testimonial-to-widget" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trust/actions/assign-testimonial-to-widget/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "widgetId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "widgetId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trust/latest/actions/assign-testimonial-to-widget', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trust/actions/assign-testimonial-to-widget/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "widgetId": "string"
+    arguments: {
+      "id": "string",
+      "widgetId": "string"
+    }
   })
 });
 

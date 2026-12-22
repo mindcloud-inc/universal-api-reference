@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Mews connection described in [authe
 Retrieves enterprise configuration from Mews.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mews/latest/actions/get-configuration?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mews/actions/get-configuration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mews/latest/actions/get-configuration?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mews/actions/get-configuration/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,18 +57,20 @@ See the full [Get Configuration action reference](actions/get-configuration.md),
 Creates a new task in Mews.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mews/latest/actions/add-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mews/actions/add-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "deadlineUtc": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "deadlineUtc": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mews/latest/actions/add-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mews/actions/add-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mews/lat
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "deadlineUtc": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "name": "Ava Chen",
+      "deadlineUtc": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 

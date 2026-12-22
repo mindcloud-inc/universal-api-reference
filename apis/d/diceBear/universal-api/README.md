@@ -11,64 +11,71 @@ Generate DiceBear 10.x avatars. Public API use is non-commercial; SVG is 50 rps 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Avatar Metadata](actions/get-avatar-metadata.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/diceBear/latest/actions/get-avatar-metadata?connectionId=$CONNECTION_ID&styleName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/diceBear/actions/get-avatar-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "styleName": "Ava Chen"
+  }
+}'
 ```
 
 ## Actions (23)
 
 ### Avatar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Adventurer Avatar](actions/generate-adventurer-avatar.md) | GET |  |
-| [Generate Adventurer Neutral Avatar](actions/generate-adventurer-neutral-avatar.md) | GET |  |
-| [Generate Avataaars Avatar](actions/generate-avataaars-avatar.md) | GET |  |
-| [Generate Avataaars Neutral Avatar](actions/generate-avataaars-neutral-avatar.md) | GET |  |
-| [Generate Avatar Image](actions/generate-avatar-image.md) | GET |  |
-| [Generate Bottts Avatar](actions/generate-bottts-avatar.md) | GET |  |
-| [Generate Bottts Neutral Avatar](actions/generate-bottts-neutral-avatar.md) | GET |  |
-| [Generate Icons Avatar](actions/generate-icons-avatar.md) | GET |  |
-| [Generate Identicon Avatar](actions/generate-identicon-avatar.md) | GET |  |
-| [Generate Initials Avatar](actions/generate-initials-avatar.md) | GET |  |
-| [Generate Lorelei Avatar](actions/generate-lorelei-avatar.md) | GET |  |
-| [Generate Lorelei Neutral Avatar](actions/generate-lorelei-neutral-avatar.md) | GET |  |
-| [Generate Open Peeps Avatar](actions/generate-open-peeps-avatar.md) | GET |  |
-| [Generate Personas Avatar](actions/generate-personas-avatar.md) | GET |  |
-| [Generate Pixel Art Avatar](actions/generate-pixel-art-avatar.md) | GET |  |
-| [Generate Pixel Art Neutral Avatar](actions/generate-pixel-art-neutral-avatar.md) | GET |  |
-| [Generate Rings Avatar](actions/generate-rings-avatar.md) | GET |  |
-| [Generate Shapes Avatar](actions/generate-shapes-avatar.md) | GET |  |
-| [Generate Thumbs Avatar](actions/generate-thumbs-avatar.md) | GET |  |
+| [Generate Adventurer Avatar](actions/generate-adventurer-avatar.md) | read |  |
+| [Generate Adventurer Neutral Avatar](actions/generate-adventurer-neutral-avatar.md) | read |  |
+| [Generate Avataaars Avatar](actions/generate-avataaars-avatar.md) | read |  |
+| [Generate Avataaars Neutral Avatar](actions/generate-avataaars-neutral-avatar.md) | read |  |
+| [Generate Avatar Image](actions/generate-avatar-image.md) | read |  |
+| [Generate Bottts Avatar](actions/generate-bottts-avatar.md) | read |  |
+| [Generate Bottts Neutral Avatar](actions/generate-bottts-neutral-avatar.md) | read |  |
+| [Generate Icons Avatar](actions/generate-icons-avatar.md) | read |  |
+| [Generate Identicon Avatar](actions/generate-identicon-avatar.md) | read |  |
+| [Generate Initials Avatar](actions/generate-initials-avatar.md) | read |  |
+| [Generate Lorelei Avatar](actions/generate-lorelei-avatar.md) | read |  |
+| [Generate Lorelei Neutral Avatar](actions/generate-lorelei-neutral-avatar.md) | read |  |
+| [Generate Open Peeps Avatar](actions/generate-open-peeps-avatar.md) | read |  |
+| [Generate Personas Avatar](actions/generate-personas-avatar.md) | read |  |
+| [Generate Pixel Art Avatar](actions/generate-pixel-art-avatar.md) | read |  |
+| [Generate Pixel Art Neutral Avatar](actions/generate-pixel-art-neutral-avatar.md) | read |  |
+| [Generate Rings Avatar](actions/generate-rings-avatar.md) | read |  |
+| [Generate Shapes Avatar](actions/generate-shapes-avatar.md) | read |  |
+| [Generate Thumbs Avatar](actions/generate-thumbs-avatar.md) | read |  |
 
 ### Avatar Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Avatar Metadata](actions/get-avatar-metadata.md) | GET |  |
+| [Get Avatar Metadata](actions/get-avatar-metadata.md) | read |  |
 
 ### Avatar Style Catalog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Avatar Styles](actions/list-avatar-styles.md) | GET |  |
+| [List Avatar Styles](actions/list-avatar-styles.md) | read |  |
 
 ### Avatar Style Options
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Style Options](actions/get-style-options.md) | GET |  |
+| [Get Style Options](actions/get-style-options.md) | read |  |
 
 ### Style Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Style Definition](actions/get-style-definition.md) | GET |  |
+| [Get Style Definition](actions/get-style-definition.md) | read |  |
 

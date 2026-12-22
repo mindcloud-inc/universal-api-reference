@@ -3,35 +3,39 @@
 Updates custom scoring for a PromptLayer evaluation.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/configure-custom-scoring
+POST https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/configure-custom-scoring/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PromptLayer Run Agent `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PromptLayer Run Agent `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/configure-custom-scoring" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/configure-custom-scoring/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reportId": "45405",
-  "column_names[]": "Human Rating 2 Updated"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reportId": "45405",
+    "column_names[]": "Human Rating 2 Updated"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/configure-custom-scoring', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/configure-custom-scoring/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "reportId": "45405",
-    "column_names[]": "Human Rating 2 Updated"
+    arguments: {
+      "reportId": "45405",
+      "column_names[]": "Human Rating 2 Updated"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and turboSMTP connection described in [
 Retrieves available countries from your turboSMTP account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/turboSMTP/latest/actions/list-countries?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/turboSMTP/actions/list-countries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/turboSMTP/latest/actions/list-countries?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/turboSMTP/actions/list-countries/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,18 +61,20 @@ See the full [List Countries action reference](actions/list-countries.md), or [t
 Creates a new alert in turboSMTP.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/turboSMTP/latest/actions/create-alert" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/turboSMTP/actions/create-alert/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "turbosmtp-alert-attempt2@example.com",
-  "percentage": "80"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "turbosmtp-alert-attempt2@example.com",
+    "percentage": "80"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/turboSMTP/latest/actions/create-alert', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/turboSMTP/actions/create-alert/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/turboSMT
   },
   body: JSON.stringify({
     connectionId,
-    "email": "turbosmtp-alert-attempt2@example.com",
-    "percentage": "80"
+    arguments: {
+      "email": "turbosmtp-alert-attempt2@example.com",
+      "percentage": "80"
+    }
   })
 });
 

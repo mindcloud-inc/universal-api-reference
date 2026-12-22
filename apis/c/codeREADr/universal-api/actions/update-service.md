@@ -3,33 +3,37 @@
 Updates an existing scanning service in CodeREADr.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/codeREADr/latest/actions/update-service
+POST https://connect.mindcloud.co/v2/universal/apps/codeREADr/actions/update-service/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CodeREADr `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CodeREADr `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/codeREADr/latest/actions/update-service" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/codeREADr/actions/update-service/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "serviceId": "2231648"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "serviceId": "2231648"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/codeREADr/latest/actions/update-service', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/codeREADr/actions/update-service/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "serviceId": "2231648"
+    arguments: {
+      "serviceId": "2231648"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

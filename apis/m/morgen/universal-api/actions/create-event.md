@@ -3,29 +3,31 @@
 Creates an event in Morgen.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/morgen/latest/actions/create-event
+POST https://connect.mindcloud.co/v2/universal/apps/morgen/actions/create-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Morgen `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Morgen `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/morgen/latest/actions/create-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/morgen/actions/create-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "start": "2026-03-21T14:00:00",
-  "duration": "PT30M",
-  "timeZone": "America/Argentina/Buenos_Aires",
-  "showWithoutTime": "false"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "start": "2026-03-21T14:00:00",
+    "duration": "PT30M",
+    "timeZone": "America/Argentina/Buenos_Aires",
+    "showWithoutTime": "false"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/morgen/latest/actions/create-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/morgen/actions/create-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/morgen/l
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "start": "2026-03-21T14:00:00",
-    "duration": "PT30M",
-    "timeZone": "America/Argentina/Buenos_Aires",
-    "showWithoutTime": "false"
+    arguments: {
+      "title": "string",
+      "start": "2026-03-21T14:00:00",
+      "duration": "PT30M",
+      "timeZone": "America/Argentina/Buenos_Aires",
+      "showWithoutTime": "false"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates a reaction on a post in XenForo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/xenForo/latest/actions/react-to-post
+POST https://connect.mindcloud.co/v2/universal/apps/xenForo/actions/react-to-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a XenForo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a XenForo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xenForo/latest/actions/react-to-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xenForo/actions/react-to-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "456",
-  "reactionId": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "456",
+    "reactionId": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xenForo/latest/actions/react-to-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xenForo/actions/react-to-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xenForo/
   },
   body: JSON.stringify({
     connectionId,
-    "id": "456",
-    "reactionId": "1"
+    arguments: {
+      "id": "456",
+      "reactionId": "1"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

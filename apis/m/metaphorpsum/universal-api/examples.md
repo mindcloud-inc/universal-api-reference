@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Metaphorpsum connection described i
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/metaphorpsum/latest/actions/get-metaphor-paragraphs?connectionId=$CONNECTION_ID&paragraphCount=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/metaphorpsum/actions/get-metaphor-paragraphs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "paragraphCount": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "paragraphCount": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/metaphorpsum/latest/actions/get-metaphor-paragraphs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/metaphorpsum/actions/get-metaphor-paragraphs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "paragraphCount": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();

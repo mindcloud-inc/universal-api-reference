@@ -11,31 +11,38 @@ Filestack File API integration for uploading, retrieving metadata for, overwriti
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get File Metadata](actions/get-file-metadata.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/filestack/latest/actions/get-file-metadata?connectionId=$CONNECTION_ID&handle=DCL5K46FS3OIxb5iuKby" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filestack/actions/get-file-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "handle": "DCL5K46FS3OIxb5iuKby"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete File](actions/delete-file.md) | DELETE | Deletes an existing file from Filestack. |
-| [Get File Metadata](actions/get-file-metadata.md) | GET | Retrieves file metadata from Filestack. |
-| [Store File From URL](actions/store-file-from-url.md) | POST | Creates a new file in Filestack from a URL. |
+| [Delete File](actions/delete-file.md) | delete | Deletes an existing file from Filestack. |
+| [Get File Metadata](actions/get-file-metadata.md) | read | Retrieves file metadata from Filestack. |
+| [Store File From URL](actions/store-file-from-url.md) | create | Creates a new file in Filestack from a URL. |
 
 ### Workflow Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow Status](actions/get-workflow-status.md) | GET | Retrieves workflow status from Filestack. |
-| [Run Workflow On File](actions/run-workflow-on-file.md) | POST | Runs a workflow on a file in Filestack. |
+| [Get Workflow Status](actions/get-workflow-status.md) | read | Retrieves workflow status from Filestack. |
+| [Run Workflow On File](actions/run-workflow-on-file.md) | create | Runs a workflow on a file in Filestack. |
 

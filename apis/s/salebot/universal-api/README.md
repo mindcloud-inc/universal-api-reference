@@ -11,62 +11,67 @@ Manage Salebot CRM clients, variables, deals, callbacks, and messaging workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Clients](actions/list-clients.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salebot/latest/actions/list-clients?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salebot/actions/list-clients/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Channels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connected Channels](actions/list-connected-channels.md) | GET |  |
+| [List Connected Channels](actions/list-connected-channels.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find All Client IDs by Variable](actions/find-all-client-ids-by-variable.md) | GET |  |
-| [Find Client ID by Variable](actions/find-client-id-by-variable.md) | GET |  |
-| [Find Client IDs by Platform ID](actions/find-client-ids-by-platform-id.md) | GET |  |
-| [Find Client IDs by Several Variables](actions/find-client-ids-by-several-variables.md) | GET |  |
-| [Find Clients](actions/find-clients.md) | GET |  |
-| [Find Latest Client ID by Variable](actions/find-latest-client-id-by-variable.md) | GET |  |
-| [Get Variables](actions/get-variables.md) | GET |  |
-| [List Clients](actions/list-clients.md) | GET |  |
-| [Resolve Online Chat Client](actions/resolve-online-chat-client.md) | GET |  |
-| [Save Variables](actions/save-variables.md) | PUT |  |
+| [Find All Client IDs by Variable](actions/find-all-client-ids-by-variable.md) | read |  |
+| [Find Client ID by Variable](actions/find-client-id-by-variable.md) | read |  |
+| [Find Client IDs by Platform ID](actions/find-client-ids-by-platform-id.md) | read |  |
+| [Find Client IDs by Several Variables](actions/find-client-ids-by-several-variables.md) | read |  |
+| [Find Clients](actions/find-clients.md) | read |  |
+| [Find Latest Client ID by Variable](actions/find-latest-client-id-by-variable.md) | read |  |
+| [Get Variables](actions/get-variables.md) | read |  |
+| [List Clients](actions/list-clients.md) | read |  |
+| [Resolve Online Chat Client](actions/resolve-online-chat-client.md) | read |  |
+| [Save Variables](actions/save-variables.md) | update |  |
 
 ### Deals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST |  |
-| [Get Current Order ID](actions/get-current-order-id.md) | GET |  |
-| [Get Order State](actions/get-order-state.md) | GET |  |
-| [Get Order Variables](actions/get-order-variables.md) | GET |  |
-| [List Orders](actions/list-orders.md) | GET |  |
-| [Move Order to Next State](actions/move-order-to-next-state.md) | PUT |  |
-| [Set Order Variables](actions/set-order-variables.md) | PUT |  |
+| [Create Order](actions/create-order.md) | create |  |
+| [Get Current Order ID](actions/get-current-order-id.md) | read |  |
+| [Get Order State](actions/get-order-state.md) | read |  |
+| [Get Order Variables](actions/get-order-variables.md) | read |  |
+| [List Orders](actions/list-orders.md) | read |  |
+| [Move Order to Next State](actions/move-order-to-next-state.md) | update |  |
+| [Set Order Variables](actions/set-order-variables.md) | update |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clear Message History](actions/clear-message-history.md) | DELETE |  |
-| [Get Message History](actions/get-message-history.md) | GET |  |
-| [List Bot Messages](actions/list-bot-messages.md) | GET |  |
-| [Send Broadcast](actions/send-broadcast.md) | POST |  |
-| [Send Callback by Platform ID](actions/send-callback-by-platform-id.md) | POST |  |
-| [Send Message](actions/send-message.md) | POST |  |
-| [Trigger Callback](actions/trigger-callback.md) | POST |  |
-| [Trigger Email Callback](actions/trigger-email-callback.md) | POST |  |
+| [Clear Message History](actions/clear-message-history.md) | delete |  |
+| [Get Message History](actions/get-message-history.md) | read |  |
+| [List Bot Messages](actions/list-bot-messages.md) | read |  |
+| [Send Broadcast](actions/send-broadcast.md) | create |  |
+| [Send Callback by Platform ID](actions/send-callback-by-platform-id.md) | create |  |
+| [Send Message](actions/send-message.md) | create |  |
+| [Trigger Callback](actions/trigger-callback.md) | create |  |
+| [Trigger Email Callback](actions/trigger-email-callback.md) | create |  |
 

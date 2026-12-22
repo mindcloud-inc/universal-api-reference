@@ -3,37 +3,41 @@
 Updates an agent profile document in Veracity Learning by merging content.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/veracityLearning/latest/actions/merge-agent-profile-document
+POST https://connect.mindcloud.co/v2/universal/apps/veracityLearning/actions/merge-agent-profile-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Veracity Learning `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Veracity Learning `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/veracityLearning/latest/actions/merge-agent-profile-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veracityLearning/actions/merge-agent-profile-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agent": {},
-  "profileId": "string",
-  "document": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agent": {},
+    "profileId": "string",
+    "document": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/veracityLearning/latest/actions/merge-agent-profile-document', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veracityLearning/actions/merge-agent-profile-document/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "agent": {},
-    "profileId": "string",
-    "document": {}
+    arguments: {
+      "agent": {},
+      "profileId": "string",
+      "document": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

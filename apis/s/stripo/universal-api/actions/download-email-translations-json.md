@@ -3,29 +3,42 @@
 Downloads email translations as a JSON file from Stripo.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/stripo/latest/actions/download-email-translations-json
+POST https://connect.mindcloud.co/v2/universal/apps/stripo/actions/download-email-translations-json/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stripo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stripo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stripo/latest/actions/download-email-translations-json?connectionId=$CONNECTION_ID&id=1&targetLanguages%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stripo/actions/download-email-translations-json/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1,
+    "targetLanguages[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "1",
-  "targetLanguages[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/stripo/latest/actions/download-email-translations-json?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stripo/actions/download-email-translations-json/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1,
+      "targetLanguages[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

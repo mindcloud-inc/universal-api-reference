@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/uploadToURL/latest/actions/publish-html
+POST https://connect.mindcloud.co/v2/universal/apps/uploadToURL/actions/publish-html/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Upload to URL `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Upload to URL `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uploadToURL/latest/actions/publish-html" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uploadToURL/actions/publish-html/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "htmlCode": "string",
-  "pagePath": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "htmlCode": "string",
+    "pagePath": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uploadToURL/latest/actions/publish-html', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uploadToURL/actions/publish-html/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uploadTo
   },
   body: JSON.stringify({
     connectionId,
-    "htmlCode": "string",
-    "pagePath": "string"
+    arguments: {
+      "htmlCode": "string",
+      "pagePath": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

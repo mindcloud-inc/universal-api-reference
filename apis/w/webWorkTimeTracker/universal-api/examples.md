@@ -7,21 +7,30 @@ These examples use the MindCloud API key and WebWork Time Tracker connection des
 Retrieves workspaces from WebWork Time Tracker.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webWorkTimeTracker/latest/actions/list-workspaces?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webWorkTimeTracker/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/webWorkTimeTracker/latest/actions/list-workspaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webWorkTimeTracker/actions/list-workspaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,27 +64,31 @@ See the full [List Workspaces action reference](actions/list-workspaces.md), or 
 Approves a time request in WebWork Time Tracker.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/webWorkTimeTracker/latest/actions/approve-time-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webWorkTimeTracker/actions/approve-time-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "timeRequestId": "string",
-  "workspaceId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "timeRequestId": "string",
+    "workspaceId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webWorkTimeTracker/latest/actions/approve-time-request', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webWorkTimeTracker/actions/approve-time-request/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "timeRequestId": "string",
-    "workspaceId": 1
+    arguments: {
+      "timeRequestId": "string",
+      "workspaceId": 1
+    }
   })
 });
 

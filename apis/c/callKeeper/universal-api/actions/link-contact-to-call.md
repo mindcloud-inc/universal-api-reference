@@ -3,35 +3,39 @@
 Updates a call in CallKeeper by linking a contact.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/callKeeper/latest/actions/link-contact-to-call
+POST https://connect.mindcloud.co/v2/universal/apps/callKeeper/actions/link-contact-to-call/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CallKeeper `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CallKeeper `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/callKeeper/latest/actions/link-contact-to-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callKeeper/actions/link-contact-to-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "callId": "string",
-  "contactId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "callId": "string",
+    "contactId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/callKeeper/latest/actions/link-contact-to-call', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callKeeper/actions/link-contact-to-call/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "callId": "string",
-    "contactId": "string"
+    arguments: {
+      "callId": "string",
+      "contactId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

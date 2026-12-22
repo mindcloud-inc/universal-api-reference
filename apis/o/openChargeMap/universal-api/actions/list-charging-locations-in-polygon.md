@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openChargeMap/latest/actions/list-charging-locations-in-polygon
+POST https://connect.mindcloud.co/v2/universal/apps/openChargeMap/actions/list-charging-locations-in-polygon/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Open Charge Map `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Open Charge Map `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openChargeMap/latest/actions/list-charging-locations-in-polygon?connectionId=$CONNECTION_ID&polygon=owweF~txjV%3Foe%60%40nnT%3F%3Fne%60%40" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openChargeMap/actions/list-charging-locations-in-polygon/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "polygon": "owweF~txjV?oe`@nnT??ne`@"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "polygon": "owweF~txjV?oe`@nnT??ne`@"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openChargeMap/latest/actions/list-charging-locations-in-polygon?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openChargeMap/actions/list-charging-locations-in-polygon/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "polygon": "owweF~txjV?oe`@nnT??ne`@"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

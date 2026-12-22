@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Twitch connection described in [aut
 Retrieves channel stream schedules from Twitch.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/twitch/latest/actions/get-channel-stream-schedule?connectionId=$CONNECTION_ID&broadcasterId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/twitch/actions/get-channel-stream-schedule/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "broadcasterId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "broadcasterId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/twitch/latest/actions/get-channel-stream-schedule?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/twitch/actions/get-channel-stream-schedule/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "broadcasterId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,20 +71,22 @@ See the full [Get Channel Stream Schedule action reference](actions/get-channel-
 Creates a stream schedule segment in Twitch.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/twitch/latest/actions/create-channel-stream-schedule-segment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/twitch/actions/create-channel-stream-schedule-segment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "broadcasterId": "string",
-  "startTime": "string",
-  "timezone": "string",
-  "duration": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "broadcasterId": "string",
+    "startTime": "string",
+    "timezone": "string",
+    "duration": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/twitch/latest/actions/create-channel-stream-schedule-segment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/twitch/actions/create-channel-stream-schedule-segment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -82,10 +94,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/twitch/l
   },
   body: JSON.stringify({
     connectionId,
-    "broadcasterId": "string",
-    "startTime": "string",
-    "timezone": "string",
-    "duration": 1
+    arguments: {
+      "broadcasterId": "string",
+      "startTime": "string",
+      "timezone": "string",
+      "duration": 1
+    }
   })
 });
 

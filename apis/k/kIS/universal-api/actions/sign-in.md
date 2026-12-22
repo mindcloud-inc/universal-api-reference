@@ -3,28 +3,38 @@
 Signs in to the KIS API.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/kIS/latest/actions/sign-in
+POST https://connect.mindcloud.co/v2/universal/apps/kIS/actions/sign-in/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KIS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KIS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kIS/latest/actions/sign-in?connectionId=$CONNECTION_ID&appToken=%7B%7Bcredentials.appToken%7D%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kIS/actions/sign-in/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appToken": "{{credentials.appToken}}"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "appToken": "{{credentials.appToken}}"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kIS/latest/actions/sign-in?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kIS/actions/sign-in/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "appToken": "{{credentials.appToken}}"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

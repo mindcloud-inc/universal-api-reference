@@ -3,37 +3,41 @@
 Updates an existing person in Blueink.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/blueink/latest/actions/update-person
+POST https://connect.mindcloud.co/v2/universal/apps/blueink/actions/update-person/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Blueink `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Blueink `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/blueink/latest/actions/update-person" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blueink/actions/update-person/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "personId": "string",
-  "channels[].kind": "string",
-  "channels[].email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "personId": "string",
+    "channels[].kind": "string",
+    "channels[].email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blueink/latest/actions/update-person', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blueink/actions/update-person/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "personId": "string",
-    "channels[].kind": "string",
-    "channels[].email": "ava@example.com"
+    arguments: {
+      "personId": "string",
+      "channels[].kind": "string",
+      "channels[].email": "ava@example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

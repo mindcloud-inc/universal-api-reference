@@ -3,29 +3,40 @@
 Retrieves money movement groups for a month in YNAB.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ynab/latest/actions/list-month-money-movement-groups
+POST https://connect.mindcloud.co/v2/universal/apps/ynab/actions/list-month-money-movement-groups/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a YNAB `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a YNAB `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ynab/latest/actions/list-month-money-movement-groups?connectionId=$CONNECTION_ID&planId=string&month=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ynab/actions/list-month-money-movement-groups/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "planId": "string",
+    "month": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "planId": "string",
-  "month": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ynab/latest/actions/list-month-money-movement-groups?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ynab/actions/list-month-money-movement-groups/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "planId": "string",
+      "month": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

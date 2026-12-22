@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/textToPdf/latest/actions/convert-text-to-pdf": {
+    "/v2/universal/apps/textToPdf/actions/convert-text-to-pdf/run": {
       "post": {
         "operationId": "textToPdf.convert-text-to-pdf",
         "summary": "Convert Text to PDF",
@@ -40,33 +40,41 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "arguments",
-                  "arguments.text",
-                  "arguments.fileType"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
                   "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Tool input arguments object."
-                  },
-                  "arguments.text": {
-                    "type": "string",
-                    "description": "The complete plain text or Markdown content to convert to PDF."
-                  },
-                  "arguments.fileType": {
-                    "type": "string",
-                    "description": "Input text format. Accepted values are txt and markdown.",
-                    "enum": [
-                      "Markdown",
-                      "Plain text"
+                    "required": [
+                      "arguments",
+                      "arguments.text",
+                      "arguments.fileType"
                     ],
-                    "default": "txt"
+                    "properties": {
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Tool input arguments object."
+                      },
+                      "arguments.text": {
+                        "type": "string",
+                        "description": "The complete plain text or Markdown content to convert to PDF."
+                      },
+                      "arguments.fileType": {
+                        "type": "string",
+                        "description": "Input text format. Accepted values are txt and markdown.",
+                        "enum": [
+                          "Markdown",
+                          "Plain text"
+                        ],
+                        "default": "txt"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -83,8 +91,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -143,122 +150,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/textToPdf/latest/actions/delete-async-job": {
-      "delete": {
+    "/v2/universal/apps/textToPdf/actions/delete-async-job/run": {
+      "post": {
         "operationId": "textToPdf.delete-async-job",
         "summary": "Delete Async Job",
         "description": "Deletes an asynchronous job from Text to PDF.",
@@ -270,38 +189,45 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "arguments",
-            "in": "query",
-            "required": true,
-            "description": "Tool input arguments object.",
-            "schema": {
-              "type": "object",
-              "additionalProperties": true,
-              "description": "Tool input arguments object."
-            }
-          },
-          {
-            "name": "arguments.jobId",
-            "in": "query",
-            "required": true,
-            "description": "Unique asynchronous conversion job id to delete.",
-            "schema": {
-              "type": "string",
-              "description": "Unique asynchronous conversion job id to delete."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "arguments",
+                      "arguments.jobId"
+                    ],
+                    "properties": {
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Tool input arguments object."
+                      },
+                      "arguments.jobId": {
+                        "type": "string",
+                        "description": "Unique asynchronous conversion job id to delete."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -311,8 +237,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -361,122 +286,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/textToPdf/latest/actions/delete-file": {
-      "delete": {
+    "/v2/universal/apps/textToPdf/actions/delete-file/run": {
+      "post": {
         "operationId": "textToPdf.delete-file",
         "summary": "Delete File",
         "description": "Deletes a file from Text to PDF by file ID.",
@@ -488,38 +325,45 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "arguments",
-            "in": "query",
-            "required": true,
-            "description": "Tool input arguments object.",
-            "schema": {
-              "type": "object",
-              "additionalProperties": true,
-              "description": "Tool input arguments object."
-            }
-          },
-          {
-            "name": "arguments.fileId",
-            "in": "query",
-            "required": true,
-            "description": "Unique file id to delete from temporary storage.",
-            "schema": {
-              "type": "string",
-              "description": "Unique file id to delete from temporary storage."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "arguments",
+                      "arguments.fileId"
+                    ],
+                    "properties": {
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Tool input arguments object."
+                      },
+                      "arguments.fileId": {
+                        "type": "string",
+                        "description": "Unique file id to delete from temporary storage."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -529,8 +373,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -579,122 +422,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/textToPdf/latest/actions/download-file": {
-      "get": {
+    "/v2/universal/apps/textToPdf/actions/download-file/run": {
+      "post": {
         "operationId": "textToPdf.download-file",
         "summary": "Download File",
         "description": "Retrieves a file from Text to PDF by file ID.",
@@ -706,63 +461,59 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "arguments",
-            "in": "query",
-            "required": true,
-            "description": "Tool input arguments object.",
-            "schema": {
-              "type": "object",
-              "additionalProperties": true,
-              "description": "Tool input arguments object."
-            }
-          },
-          {
-            "name": "arguments.fileId",
-            "in": "query",
-            "required": true,
-            "description": "Unique file id returned from upload or conversion.",
-            "schema": {
-              "type": "string",
-              "description": "Unique file id returned from upload or conversion."
-            }
-          },
-          {
-            "name": "arguments.download",
-            "in": "query",
-            "required": false,
-            "description": "Download behavior: attachment or inline.",
-            "schema": {
-              "type": "string",
-              "description": "Download behavior: attachment or inline.",
-              "enum": [
-                "Attachment",
-                "Inline"
-              ],
-              "default": "attachment",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "arguments",
+                      "arguments.fileId"
+                    ],
+                    "properties": {
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Tool input arguments object."
+                      },
+                      "arguments.fileId": {
+                        "type": "string",
+                        "description": "Unique file id returned from upload or conversion."
+                      },
+                      "arguments.download": {
+                        "type": "string",
+                        "description": "Download behavior: attachment or inline.",
+                        "enum": [
+                          "Attachment",
+                          "Inline"
+                        ],
+                        "default": "attachment",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -772,8 +523,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -832,121 +582,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/textToPdf/latest/actions/start-async-conversion": {
+    "/v2/universal/apps/textToPdf/actions/start-async-conversion/run": {
       "post": {
         "operationId": "textToPdf.start-async-conversion",
         "summary": "Start Async Conversion",
@@ -966,44 +628,52 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "arguments",
-                  "arguments.fromFormat",
-                  "arguments.toFormat",
-                  "arguments.file"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
                   "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Tool input arguments object."
-                  },
-                  "arguments.fromFormat": {
-                    "type": "string",
-                    "description": "Source file format, such as txt, docx, or html."
-                  },
-                  "arguments.toFormat": {
-                    "type": "string",
-                    "description": "Target output format, such as pdf.",
-                    "default": "pdf"
-                  },
-                  "arguments.file": {
-                    "type": "string",
-                    "description": "Public file URL or file content to convert."
-                  },
-                  "arguments.jobId": {
-                    "type": "string",
-                    "description": "Optional custom 32-character lowercase alphanumeric job id.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "arguments.webhook": {
-                    "type": "string",
-                    "description": "Optional callback URL for conversion completion notification.",
-                    "x-mindcloud-advanced": true
+                    "required": [
+                      "arguments",
+                      "arguments.fromFormat",
+                      "arguments.toFormat",
+                      "arguments.file"
+                    ],
+                    "properties": {
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Tool input arguments object."
+                      },
+                      "arguments.fromFormat": {
+                        "type": "string",
+                        "description": "Source file format, such as txt, docx, or html."
+                      },
+                      "arguments.toFormat": {
+                        "type": "string",
+                        "description": "Target output format, such as pdf.",
+                        "default": "pdf"
+                      },
+                      "arguments.file": {
+                        "type": "string",
+                        "description": "Public file URL or file content to convert."
+                      },
+                      "arguments.jobId": {
+                        "type": "string",
+                        "description": "Optional custom 32-character lowercase alphanumeric job id.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "arguments.webhook": {
+                        "type": "string",
+                        "description": "Optional callback URL for conversion completion notification.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1020,8 +690,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1066,121 +735,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/textToPdf/latest/actions/upload-file-to-convert-api": {
+    "/v2/universal/apps/textToPdf/actions/upload-file-to-convert-api/run": {
       "post": {
         "operationId": "textToPdf.upload-file-to-convert-api",
         "summary": "Upload File to ConvertAPI",
@@ -1199,46 +780,49 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "connectionId"
-                ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
                   "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Tool input arguments object."
-                  },
-                  "arguments.url": {
-                    "type": "string",
-                    "description": "Remote file URL to upload to ConvertAPI server."
-                  },
-                  "arguments.file": {
-                    "type": "string",
-                    "description": "MindCloud file object to upload to ConvertAPI server."
-                  },
-                  "arguments.fileId": {
-                    "type": "string",
-                    "description": "Optional custom lowercase alphanumeric id for the uploaded file.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "arguments.filename": {
-                    "type": "string",
-                    "description": "Optional filename override for the uploaded file.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "arguments.headerName": {
-                    "type": "string",
-                    "description": "Optional header name for fetching a protected remote URL.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "arguments.headerValue": {
-                    "type": "string",
-                    "description": "Optional header value for fetching a protected remote URL.",
-                    "x-mindcloud-advanced": true
+                    "properties": {
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Tool input arguments object."
+                      },
+                      "arguments.url": {
+                        "type": "string",
+                        "description": "Remote file URL to upload to ConvertAPI server."
+                      },
+                      "arguments.file": {
+                        "type": "string",
+                        "description": "MindCloud file object to upload to ConvertAPI server."
+                      },
+                      "arguments.fileId": {
+                        "type": "string",
+                        "description": "Optional custom lowercase alphanumeric id for the uploaded file.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "arguments.filename": {
+                        "type": "string",
+                        "description": "Optional filename override for the uploaded file.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "arguments.headerName": {
+                        "type": "string",
+                        "description": "Optional header name for fetching a protected remote URL.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "arguments.headerValue": {
+                        "type": "string",
+                        "description": "Optional header value for fetching a protected remote URL.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1255,8 +839,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1317,122 +900,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

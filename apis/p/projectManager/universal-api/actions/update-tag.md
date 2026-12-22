@@ -3,33 +3,37 @@
 Updates an existing tag in ProjectManager.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/update-tag
+POST https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/update-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProjectManager `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProjectManager `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/update-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/update-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tagId": "66666666-6666-6666-6666-666666666666"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tagId": "66666666-6666-6666-6666-666666666666"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/update-tag', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/update-tag/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "tagId": "66666666-6666-6666-6666-666666666666"
+    arguments: {
+      "tagId": "66666666-6666-6666-6666-666666666666"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

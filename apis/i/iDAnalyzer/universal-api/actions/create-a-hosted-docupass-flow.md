@@ -3,27 +3,29 @@
 Creates a hosted Docupass flow in ID Analyzer.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/iDAnalyzer/latest/actions/create-a-hosted-docupass-flow
+POST https://connect.mindcloud.co/v2/universal/apps/iDAnalyzer/actions/create-a-hosted-docupass-flow/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ID Analyzer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ID Analyzer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/iDAnalyzer/latest/actions/create-a-hosted-docupass-flow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iDAnalyzer/actions/create-a-hosted-docupass-flow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mode": "1",
-  "profile": "string",
-  "version": "3"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mode": "1",
+    "profile": "string",
+    "version": "3"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/iDAnalyzer/latest/actions/create-a-hosted-docupass-flow', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iDAnalyzer/actions/create-a-hosted-docupass-flow/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/iDAnalyz
   },
   body: JSON.stringify({
     connectionId,
-    "mode": "1",
-    "profile": "string",
-    "version": "3"
+    arguments: {
+      "mode": "1",
+      "profile": "string",
+      "version": "3"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Handelsregister AI connection descr
 Finds organizations in Handelsregister AI by search query.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/search-organizations?connectionId=$CONNECTION_ID&q=BMW%20AG" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/search-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "BMW AG"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "q": "BMW AG"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/search-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/search-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "q": "BMW AG"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +61,19 @@ See the full [Search Organizations action reference](actions/search-organization
 Creates a new API token in Handelsregister AI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/create-api-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/create-api-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tokenName": "codex-temp-token"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tokenName": "codex-temp-token"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/create-api-token', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/create-api-token/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +81,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/handelsr
   },
   body: JSON.stringify({
     connectionId,
-    "tokenName": "codex-temp-token"
+    arguments: {
+      "tokenName": "codex-temp-token"
+    }
   })
 });
 

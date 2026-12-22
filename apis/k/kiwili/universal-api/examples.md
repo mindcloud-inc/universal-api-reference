@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Kiwili connection described in [aut
 Retrieves all enterprise records from Kiwili.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kiwili/latest/actions/list-enterprises?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiwili/actions/list-enterprises/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kiwili/latest/actions/list-enterprises?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiwili/actions/list-enterprises/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,19 +56,21 @@ See the full [List Enterprises action reference](actions/list-enterprises.md), o
 Creates a new contact in Kiwili.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kiwili/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiwili/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "EnterpriseId": 1,
-  "FirstName": "Ava",
-  "LastName": "Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "EnterpriseId": 1,
+    "FirstName": "Ava",
+    "LastName": "Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kiwili/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiwili/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,9 +78,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiwili/l
   },
   body: JSON.stringify({
     connectionId,
-    "EnterpriseId": 1,
-    "FirstName": "Ava",
-    "LastName": "Chen"
+    arguments: {
+      "EnterpriseId": 1,
+      "FirstName": "Ava",
+      "LastName": "Chen"
+    }
   })
 });
 

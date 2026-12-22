@@ -3,38 +3,20 @@
 Creates a new organization event in Eventbrite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eventbrite/latest/actions/create-organization-event
+POST https://connect.mindcloud.co/v2/universal/apps/eventbrite/actions/create-organization-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Eventbrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Eventbrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eventbrite/latest/actions/create-organization-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventbrite/actions/create-organization-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event.currency": "string",
-  "event.end.timezone": "string",
-  "event.end.utc": "string",
-  "event.name.html": "Ava Chen",
-  "event.start.timezone": "string",
-  "event.start.utc": "string",
-  "organizationId": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eventbrite/latest/actions/create-organization-event', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "event.currency": "string",
     "event.end.timezone": "string",
     "event.end.utc": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eventbri
     "event.start.timezone": "string",
     "event.start.utc": "string",
     "organizationId": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventbrite/actions/create-organization-event/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "event.currency": "string",
+      "event.end.timezone": "string",
+      "event.end.utc": "string",
+      "event.name.html": "Ava Chen",
+      "event.start.timezone": "string",
+      "event.start.utc": "string",
+      "organizationId": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

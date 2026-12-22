@@ -11,36 +11,41 @@ Manage your Lnk.Bio profile, Lnks, and groups through the official Lnk.Bio API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Basic Profile Info](actions/retrieve-basic-profile-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lnkBio/latest/actions/retrieve-basic-profile-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lnkBio/actions/retrieve-basic-profile-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lnk Groups](actions/list-lnk-groups.md) | GET | Retrieves Lnk groups from Lnk.Bio. |
+| [List Lnk Groups](actions/list-lnk-groups.md) | read | Retrieves Lnk groups from Lnk.Bio. |
 
 ### Lnk
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lnk](actions/create-lnk.md) | POST | Creates a new Lnk in Lnk.Bio. |
-| [Delete Lnk](actions/delete-lnk.md) | DELETE | Deletes an existing Lnk from Lnk.Bio. |
-| [List Lnks](actions/list-lnks.md) | GET | Retrieves current Lnks from Lnk.Bio. |
+| [Create Lnk](actions/create-lnk.md) | create | Creates a new Lnk in Lnk.Bio. |
+| [Delete Lnk](actions/delete-lnk.md) | delete | Deletes an existing Lnk from Lnk.Bio. |
+| [List Lnks](actions/list-lnks.md) | read | Retrieves current Lnks from Lnk.Bio. |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Basic Profile Info](actions/retrieve-basic-profile-info.md) | GET | Retrieves the authenticated user's profile from Lnk.Bio. |
+| [Retrieve Basic Profile Info](actions/retrieve-basic-profile-info.md) | read | Retrieves the authenticated user's profile from Lnk.Bio. |
 

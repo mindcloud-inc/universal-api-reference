@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Companies House connection describe
 Retrieves a company profile from Companies House.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/companiesHouse/latest/actions/get-company-profile?connectionId=$CONNECTION_ID&companyNumber=00000006" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/companiesHouse/actions/get-company-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyNumber": "00000006"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "companyNumber": "00000006"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/companiesHouse/latest/actions/get-company-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/companiesHouse/actions/get-company-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyNumber": "00000006"
+    }
+  })
 });
 
 const { success, data } = await response.json();

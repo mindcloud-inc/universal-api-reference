@@ -3,27 +3,29 @@
 Creates a Flux image-to-image task in PiAPI/Flux.1.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIFlux1/latest/actions/create-flux-image-to-image-task
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIFlux1/actions/create-flux-image-to-image-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/Flux.1 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/Flux.1 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIFlux1/latest/actions/create-flux-image-to-image-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIFlux1/actions/create-flux-image-to-image-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "string",
-  "input.prompt": "string",
-  "input.image": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "string",
+    "input.prompt": "string",
+    "input.image": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIFlux1/latest/actions/create-flux-image-to-image-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIFlux1/actions/create-flux-image-to-image-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIFlu
   },
   body: JSON.stringify({
     connectionId,
-    "model": "string",
-    "input.prompt": "string",
-    "input.image": "string"
+    arguments: {
+      "model": "string",
+      "input.prompt": "string",
+      "input.image": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

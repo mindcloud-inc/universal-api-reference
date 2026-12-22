@@ -7,19 +7,26 @@ These examples use the MindCloud API key and CastingWords connection described i
 Retrieves prepay balance from CastingWords.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/castingWords/latest/actions/get-prepay-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/castingWords/actions/get-prepay-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/castingWords/latest/actions/get-prepay-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/castingWords/actions/get-prepay-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,25 +53,29 @@ See the full [Get Prepay Balance action reference](actions/get-prepay-balance.md
 Updates a CastingWords order to add extra editing.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/castingWords/latest/actions/add-extra-editing-upgrade" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/castingWords/actions/add-extra-editing-upgrade/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "audiofile_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audiofile_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/castingWords/latest/actions/add-extra-editing-upgrade', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/castingWords/actions/add-extra-editing-upgrade/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "audiofile_id": "string"
+    arguments: {
+      "audiofile_id": "string"
+    }
   })
 });
 

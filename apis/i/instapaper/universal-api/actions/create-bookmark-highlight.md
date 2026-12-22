@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/instapaper/latest/actions/create-bookmark-highlight
+POST https://connect.mindcloud.co/v2/universal/apps/instapaper/actions/create-bookmark-highlight/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Instapaper `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Instapaper `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/instapaper/latest/actions/create-bookmark-highlight" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instapaper/actions/create-bookmark-highlight/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bookmarkId": "string",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bookmarkId": "string",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/instapaper/latest/actions/create-bookmark-highlight', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instapaper/actions/create-bookmark-highlight/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/instapap
   },
   body: JSON.stringify({
     connectionId,
-    "bookmarkId": "string",
-    "text": "string"
+    arguments: {
+      "bookmarkId": "string",
+      "text": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

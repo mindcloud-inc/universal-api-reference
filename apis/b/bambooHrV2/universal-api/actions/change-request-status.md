@@ -3,33 +3,37 @@
 Updates a time off request status in BambooHR.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/bambooHrV2/latest/actions/change-request-status
+POST https://connect.mindcloud.co/v2/universal/apps/bambooHrV2/actions/change-request-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BambooHR `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BambooHR `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/bambooHrV2/latest/actions/change-request-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bambooHrV2/actions/change-request-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "requestId": "12345"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestId": "12345"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bambooHrV2/latest/actions/change-request-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bambooHrV2/actions/change-request-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "requestId": "12345"
+    arguments: {
+      "requestId": "12345"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

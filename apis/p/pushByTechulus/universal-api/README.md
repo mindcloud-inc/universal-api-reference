@@ -11,20 +11,22 @@ Send push notifications to linked devices and teams through Techulus Push using 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Invite User to Team](actions/invite-user-to-team.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pushByTechulus/latest/actions/invite-user-to-team" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushByTechulus/actions/invite-user-to-team/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "team": "string",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "team": "string",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
@@ -32,18 +34,18 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/pushByTechulus/latest/ac
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Notification](actions/send-notification.md) | POST |  |
-| [Send Notification Async](actions/send-notification-async.md) | POST |  |
-| [Send Notification to Device Group](actions/send-notification-to-device-group.md) | POST |  |
-| [Send Notification via GET](actions/send-notification-via-get.md) | POST |  |
-| [Send Notification via Path API Key](actions/send-notification-via-path-api-key.md) | POST |  |
+| [Send Notification](actions/send-notification.md) | create |  |
+| [Send Notification Async](actions/send-notification-async.md) | create |  |
+| [Send Notification to Device Group](actions/send-notification-to-device-group.md) | create |  |
+| [Send Notification via GET](actions/send-notification-via-get.md) | create |  |
+| [Send Notification via Path API Key](actions/send-notification-via-path-api-key.md) | create |  |
 
 ### Team Invite
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Invite or Team Member](actions/delete-invite-or-team-member.md) | DELETE |  |
-| [Invite User to Team](actions/invite-user-to-team.md) | POST |  |
+| [Delete Invite or Team Member](actions/delete-invite-or-team-member.md) | delete |  |
+| [Invite User to Team](actions/invite-user-to-team.md) | create |  |
 

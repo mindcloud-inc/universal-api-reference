@@ -3,28 +3,38 @@
 Retrieves Morningmate projects for a participant.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/morningmate/latest/actions/search-participating-projects
+POST https://connect.mindcloud.co/v2/universal/apps/morningmate/actions/search-participating-projects/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Morningmate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Morningmate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/morningmate/latest/actions/search-participating-projects?connectionId=$CONNECTION_ID&participantId=apps%40mindcloud.co" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/morningmate/actions/search-participating-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "participantId": "apps@mindcloud.co"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "participantId": "apps@mindcloud.co"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/morningmate/latest/actions/search-participating-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/morningmate/actions/search-participating-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "participantId": "apps@mindcloud.co"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

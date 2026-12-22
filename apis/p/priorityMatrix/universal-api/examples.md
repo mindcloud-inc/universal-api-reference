@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Priority Matrix connection describe
 Retrieves the current Priority Matrix user profile.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/priorityMatrix/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/priorityMatrix/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/priorityMatrix/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/priorityMatrix/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Creates a new comment on a Priority Matrix item.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/priorityMatrix/latest/actions/add-item-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/priorityMatrix/actions/add-item-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "item": "string",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "item": "string",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/priorityMatrix/latest/actions/add-item-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/priorityMatrix/actions/add-item-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/priority
   },
   body: JSON.stringify({
     connectionId,
-    "item": "string",
-    "text": "string"
+    arguments: {
+      "item": "string",
+      "text": "string"
+    }
   })
 });
 

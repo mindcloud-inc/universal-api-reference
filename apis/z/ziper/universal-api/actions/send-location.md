@@ -3,27 +3,29 @@
 Sends a WhatsApp location message with Ziper.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ziper/latest/actions/send-location
+POST https://connect.mindcloud.co/v2/universal/apps/ziper/actions/send-location/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ziper `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ziper `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ziper/latest/actions/send-location" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ziper/actions/send-location/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "number": "string",
-  "location.degreesLatitude": 1,
-  "location.degreesLongitude": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "number": "string",
+    "location.degreesLatitude": 1,
+    "location.degreesLongitude": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ziper/latest/actions/send-location', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ziper/actions/send-location/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ziper/la
   },
   body: JSON.stringify({
     connectionId,
-    "number": "string",
-    "location.degreesLatitude": 1,
-    "location.degreesLongitude": 1
+    arguments: {
+      "number": "string",
+      "location.degreesLatitude": 1,
+      "location.degreesLongitude": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

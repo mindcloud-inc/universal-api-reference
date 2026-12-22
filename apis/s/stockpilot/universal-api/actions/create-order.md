@@ -3,48 +3,20 @@
 Creates a new order in Stockpilot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/stockpilot/latest/actions/create-order
+POST https://connect.mindcloud.co/v2/universal/apps/stockpilot/actions/create-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stockpilot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stockpilot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stockpilot/latest/actions/create-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stockpilot/actions/create-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "billing": {},
-  "billing.firstname": "Ava",
-  "billing.lastname": "Chen",
-  "billing.zipcode": "string",
-  "billing.country": "string",
-  "shipping": {},
-  "shipping.firstname": "Ava",
-  "shipping.lastname": "Chen",
-  "shipping.zipcode": "string",
-  "shipping.country": "string",
-  "customerEmail": "ava@example.com",
-  "line_items[]": [
-    {}
-  ],
-  "line_items[].product_id": "string",
-  "line_items[].price": "string",
-  "line_items[].quantity": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stockpilot/latest/actions/create-order', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "billing": {},
     "billing.firstname": "Ava",
     "billing.lastname": "Chen",
@@ -56,10 +28,42 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stockpil
     "shipping.zipcode": "string",
     "shipping.country": "string",
     "customerEmail": "ava@example.com",
-    "line_items[]": [{}],
+    "line_items[]": [
+      {}
+    ],
     "line_items[].product_id": "string",
     "line_items[].price": "string",
     "line_items[].quantity": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stockpilot/actions/create-order/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "billing": {},
+      "billing.firstname": "Ava",
+      "billing.lastname": "Chen",
+      "billing.zipcode": "string",
+      "billing.country": "string",
+      "shipping": {},
+      "shipping.firstname": "Ava",
+      "shipping.lastname": "Chen",
+      "shipping.zipcode": "string",
+      "shipping.country": "string",
+      "customerEmail": "ava@example.com",
+      "line_items[]": [{}],
+      "line_items[].product_id": "string",
+      "line_items[].price": "string",
+      "line_items[].quantity": 1
+    }
   })
 });
 
@@ -68,7 +72,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 Creates a new ingress in LiveKit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/liveKit/latest/actions/create-ingress
+POST https://connect.mindcloud.co/v2/universal/apps/liveKit/actions/create-ingress/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LiveKit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LiveKit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/liveKit/latest/actions/create-ingress" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/liveKit/actions/create-ingress/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inputType": "string",
-  "roomName": "Ava Chen",
-  "participantIdentity": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inputType": "string",
+    "roomName": "Ava Chen",
+    "participantIdentity": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/liveKit/latest/actions/create-ingress', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/liveKit/actions/create-ingress/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/liveKit/
   },
   body: JSON.stringify({
     connectionId,
-    "inputType": "string",
-    "roomName": "Ava Chen",
-    "participantIdentity": "string"
+    arguments: {
+      "inputType": "string",
+      "roomName": "Ava Chen",
+      "participantIdentity": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

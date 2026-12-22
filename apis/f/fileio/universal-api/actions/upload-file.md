@@ -3,25 +3,27 @@
 Uploads a file to File.io.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fileio/latest/actions/upload-file
+POST https://connect.mindcloud.co/v2/universal/apps/fileio/actions/upload-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a File.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a File.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fileio/latest/actions/upload-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fileio/actions/upload-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fileio/latest/actions/upload-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fileio/actions/upload-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fileio/l
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string"
+    arguments: {
+      "file": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

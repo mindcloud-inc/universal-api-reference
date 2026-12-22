@@ -3,29 +3,31 @@
 Creates a new app field in Clappia.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clappia/latest/actions/add-field
+POST https://connect.mindcloud.co/v2/universal/apps/clappia/actions/add-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clappia `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clappia `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clappia/latest/actions/add-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clappia/actions/add-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "string",
-  "sectionIndex": 1,
-  "fieldIndex": 1,
-  "fieldType": "string",
-  "label": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string",
+    "sectionIndex": 1,
+    "fieldIndex": 1,
+    "fieldType": "string",
+    "label": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clappia/latest/actions/add-field', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clappia/actions/add-field/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clappia/
   },
   body: JSON.stringify({
     connectionId,
-    "appId": "string",
-    "sectionIndex": 1,
-    "fieldIndex": 1,
-    "fieldType": "string",
-    "label": "string"
+    arguments: {
+      "appId": "string",
+      "sectionIndex": 1,
+      "fieldIndex": 1,
+      "fieldType": "string",
+      "label": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

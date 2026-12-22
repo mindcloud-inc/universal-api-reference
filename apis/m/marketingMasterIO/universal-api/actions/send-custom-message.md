@@ -3,26 +3,28 @@
 Sends a custom message to a subscriber in Marketing Master IO.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/marketingMasterIO/latest/actions/send-custom-message
+POST https://connect.mindcloud.co/v2/universal/apps/marketingMasterIO/actions/send-custom-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Marketing Master IO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Marketing Master IO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/marketingMasterIO/latest/actions/send-custom-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/marketingMasterIO/actions/send-custom-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "message": {},
-  "subscriber_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "message": {},
+    "subscriber_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/marketingMasterIO/latest/actions/send-custom-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/marketingMasterIO/actions/send-custom-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/marketin
   },
   body: JSON.stringify({
     connectionId,
-    "message": {},
-    "subscriber_id": "string"
+    arguments: {
+      "message": {},
+      "subscriber_id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

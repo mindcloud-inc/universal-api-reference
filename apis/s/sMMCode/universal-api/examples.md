@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SMMCode connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMMCode/latest/actions/list-services?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMMCode/actions/list-services/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sMMCode/latest/actions/list-services?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMMCode/actions/list-services/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +59,21 @@ See the full [List Services action reference](actions/list-services.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sMMCode/latest/actions/add-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMMCode/actions/add-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "service": "string",
-  "link": "https://example.com",
-  "quantity": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "service": "string",
+    "link": "https://example.com",
+    "quantity": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sMMCode/latest/actions/add-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMMCode/actions/add-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sMMCode/
   },
   body: JSON.stringify({
     connectionId,
-    "service": "string",
-    "link": "https://example.com",
-    "quantity": 1
+    arguments: {
+      "service": "string",
+      "link": "https://example.com",
+      "quantity": 1
+    }
   })
 });
 

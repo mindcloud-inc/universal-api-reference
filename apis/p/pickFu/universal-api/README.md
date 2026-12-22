@@ -11,57 +11,64 @@ Build and manage PickFu surveys, audience targeting traits, projects, tags, play
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Surveys](actions/list-surveys.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pickFu/latest/actions/list-surveys?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pickFu/actions/list-surveys/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (16)
 
 ### Audiences
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Reporting Traits](actions/get-reporting-traits.md) | GET |  |
-| [Get Targeting Traits](actions/get-targeting-traits.md) | GET |  |
+| [Get Reporting Traits](actions/get-reporting-traits.md) | read |  |
+| [Get Targeting Traits](actions/get-targeting-traits.md) | read |  |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Survey](actions/create-survey.md) | POST |  |
-| [Delete Survey](actions/delete-survey.md) | DELETE |  |
-| [Get Survey](actions/get-survey.md) | GET |  |
-| [Get Survey Responses](actions/get-survey-responses.md) | GET |  |
-| [List Surveys](actions/list-surveys.md) | GET |  |
-| [Update Survey](actions/update-survey.md) | PUT |  |
+| [Create Survey](actions/create-survey.md) | create |  |
+| [Delete Survey](actions/delete-survey.md) | delete |  |
+| [Get Survey](actions/get-survey.md) | read |  |
+| [Get Survey Responses](actions/get-survey-responses.md) | read |  |
+| [List Surveys](actions/list-surveys.md) | read |  |
+| [Update Survey](actions/update-survey.md) | update |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
-| [Update Project](actions/update-project.md) | PUT |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
+| [Update Project](actions/update-project.md) | update |  |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST |  |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [Create Tag](actions/create-tag.md) | create |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Playbooks](actions/list-playbooks.md) | GET |  |
-| [Search Help Articles](actions/search-help-articles.md) | GET |  |
+| [List Playbooks](actions/list-playbooks.md) | read |  |
+| [Search Help Articles](actions/search-help-articles.md) | read |  |
 

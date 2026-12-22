@@ -7,19 +7,26 @@ These examples use the MindCloud API key and BoardCRM connection described in [a
 Retrieves custom deal fields from BoardCRM.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/boardCRM/latest/actions/list-deal-fields?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boardCRM/actions/list-deal-fields/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/boardCRM/latest/actions/list-deal-fields?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/boardCRM/actions/list-deal-fields/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -243,31 +250,35 @@ See the full [List Deal Fields action reference](actions/list-deal-fields.md), o
 Moves deals between columns in BoardCRM.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/boardCRM/latest/actions/change-deal-column" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boardCRM/actions/change-deal-column/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "columnIdFrom": 1,
-  "columnIdTo": 1,
-  "ids[]": [
-    1
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "columnIdFrom": 1,
+    "columnIdTo": 1,
+    "ids[]": [
+      1
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/boardCRM/latest/actions/change-deal-column', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/boardCRM/actions/change-deal-column/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "columnIdFrom": 1,
-    "columnIdTo": 1,
-    "ids[]": [1]
+    arguments: {
+      "columnIdFrom": 1,
+      "columnIdTo": 1,
+      "ids[]": [1]
+    }
   })
 });
 

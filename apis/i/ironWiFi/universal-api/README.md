@@ -11,172 +11,179 @@ Manage IronWiFi users, vouchers, captive portals, access infrastructure, and rep
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ironWiFi/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ironWiFi/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (26)
 
 ### Access_point
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Access Points](actions/list-access-points.md) | GET | Retrieves access points from IronWiFi. |
+| [List Access Points](actions/list-access-points.md) | read | Retrieves access points from IronWiFi. |
 
 ### Accounting_report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Accounting Report](actions/get-accounting-report.md) | GET | Retrieves RADIUS accounting logs from IronWiFi. |
+| [Get Accounting Report](actions/get-accounting-report.md) | read | Retrieves RADIUS accounting logs from IronWiFi. |
 
 ### Attribute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Attributes](actions/list-attributes.md) | GET | Retrieves attributes for a specific table from IronWiFi. |
+| [List Attributes](actions/list-attributes.md) | read | Retrieves attributes for a specific table from IronWiFi. |
 
 ### Authentication_report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authentication Report](actions/get-authentication-report.md) | GET | Retrieves RADIUS authentication logs from IronWiFi. |
+| [Get Authentication Report](actions/get-authentication-report.md) | read | Retrieves RADIUS authentication logs from IronWiFi. |
 
 ### Captive_portal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Captive Portals](actions/list-captive-portals.md) | GET | Retrieves captive portals from IronWiFi. |
+| [List Captive Portals](actions/list-captive-portals.md) | read | Retrieves captive portals from IronWiFi. |
 
 ### Configuration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Configurations](actions/list-configurations.md) | GET | Retrieves configurations from IronWiFi. |
+| [List Configurations](actions/list-configurations.md) | read | Retrieves configurations from IronWiFi. |
 
 ### Connector
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connectors](actions/list-connectors.md) | GET | Retrieves connectors from IronWiFi. |
+| [List Connectors](actions/list-connectors.md) | read | Retrieves connectors from IronWiFi. |
 
 ### Device
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Devices](actions/list-devices.md) | GET | Retrieves devices from IronWiFi. |
+| [List Devices](actions/list-devices.md) | read | Retrieves devices from IronWiFi. |
 
 ### Employee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employees](actions/list-employees.md) | GET | Retrieves employees from IronWiFi. |
+| [List Employees](actions/list-employees.md) | read | Retrieves employees from IronWiFi. |
 
 ### Fleet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fleets](actions/list-fleets.md) | GET | Retrieves fleets from IronWiFi. |
+| [List Fleets](actions/list-fleets.md) | read | Retrieves fleets from IronWiFi. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Groups](actions/list-groups.md) | GET | Retrieves groups from IronWiFi. |
+| [List Groups](actions/list-groups.md) | read | Retrieves groups from IronWiFi. |
 
 ### Guest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Guests](actions/list-guests.md) | GET | Retrieves guests from IronWiFi. |
+| [List Guests](actions/list-guests.md) | read | Retrieves guests from IronWiFi. |
 
 ### Guest_profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Guest Profiles](actions/list-guest-profiles.md) | GET | Retrieves guest profiles from IronWiFi. |
+| [List Guest Profiles](actions/list-guest-profiles.md) | read | Retrieves guest profiles from IronWiFi. |
 
 ### Network
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Networks](actions/list-networks.md) | GET | Retrieves networks from IronWiFi. |
+| [List Networks](actions/list-networks.md) | read | Retrieves networks from IronWiFi. |
 
 ### Organization_unit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organization Units](actions/list-organization-units.md) | GET | Retrieves organization units from IronWiFi. |
+| [List Organization Units](actions/list-organization-units.md) | read | Retrieves organization units from IronWiFi. |
 
 ### Organization_unit_group_mapping
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Org Unit Group Mappings](actions/list-org-unit-group-mappings.md) | GET | Retrieves organization unit group mappings from IronWiFi. |
+| [List Org Unit Group Mappings](actions/list-org-unit-group-mappings.md) | read | Retrieves organization unit group mappings from IronWiFi. |
 
 ### Shared_file
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Shared Files](actions/list-shared-files.md) | GET | Retrieves shared files from IronWiFi. |
+| [List Shared Files](actions/list-shared-files.md) | read | Retrieves shared files from IronWiFi. |
 
 ### Tariff
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tariffs](actions/list-tariffs.md) | GET | Retrieves tariffs from IronWiFi. |
+| [List Tariffs](actions/list-tariffs.md) | read | Retrieves tariffs from IronWiFi. |
 
 ### Tariff_group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tariff Groups](actions/list-tariff-groups.md) | GET | Retrieves tariff groups from IronWiFi. |
+| [List Tariff Groups](actions/list-tariff-groups.md) | read | Retrieves tariff groups from IronWiFi. |
 
 ### Theme
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Themes](actions/list-themes.md) | GET | Retrieves themes from IronWiFi. |
+| [List Themes](actions/list-themes.md) | read | Retrieves themes from IronWiFi. |
 
 ### Translation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Translations](actions/list-translations.md) | GET | Retrieves translations from IronWiFi. |
+| [List Translations](actions/list-translations.md) | read | Retrieves translations from IronWiFi. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from IronWiFi. |
+| [List Users](actions/list-users.md) | read | Retrieves users from IronWiFi. |
 
 ### Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Variables](actions/list-variables.md) | GET | Retrieves variables from IronWiFi. |
+| [List Variables](actions/list-variables.md) | read | Retrieves variables from IronWiFi. |
 
 ### Vehicle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Vehicles](actions/list-vehicles.md) | GET | Retrieves vehicles from IronWiFi. |
+| [List Vehicles](actions/list-vehicles.md) | read | Retrieves vehicles from IronWiFi. |
 
 ### Venue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Venues](actions/list-venues.md) | GET | Retrieves venues from IronWiFi. |
+| [List Venues](actions/list-venues.md) | read | Retrieves venues from IronWiFi. |
 
 ### Voucher
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Vouchers](actions/list-vouchers.md) | GET | Retrieves vouchers from IronWiFi. |
+| [List Vouchers](actions/list-vouchers.md) | read | Retrieves vouchers from IronWiFi. |
 

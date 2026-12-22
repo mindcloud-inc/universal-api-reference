@@ -3,31 +3,33 @@
 Creates a new account custom field in Chatrace.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chatrace/latest/actions/create-account-custom-field
+POST https://connect.mindcloud.co/v2/universal/apps/chatrace/actions/create-account-custom-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chatrace `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chatrace `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatrace/latest/actions/create-account-custom-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatrace/actions/create-account-custom-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatrace/latest/actions/create-account-custom-field', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatrace/actions/create-account-custom-field/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

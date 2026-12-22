@@ -3,28 +3,30 @@
 Creates an SMS conversation in WotNot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/start-sms-conversation
+POST https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/start-sms-conversation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WotNot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WotNot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/start-sms-conversation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/start-sms-conversation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "string",
-  "to.phone": "string",
-  "message.text": "string",
-  "assignee": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "string",
+    "to.phone": "string",
+    "message.text": "string",
+    "assignee": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/start-sms-conversation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/start-sms-conversation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wotNot/l
   },
   body: JSON.stringify({
     connectionId,
-    "from": "string",
-    "to.phone": "string",
-    "message.text": "string",
-    "assignee": "string"
+    arguments: {
+      "from": "string",
+      "to.phone": "string",
+      "message.text": "string",
+      "assignee": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

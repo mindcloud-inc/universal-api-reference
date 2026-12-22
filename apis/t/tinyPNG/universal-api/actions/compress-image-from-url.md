@@ -3,25 +3,27 @@
 Compresses an image from a URL with TinyPNG.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/tinyPNG/latest/actions/compress-image-from-url
+POST https://connect.mindcloud.co/v2/universal/apps/tinyPNG/actions/compress-image-from-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TinyPNG `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TinyPNG `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tinyPNG/latest/actions/compress-image-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tinyPNG/actions/compress-image-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageUrl": "https://tinypng.com/images/panda-happy.png"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageUrl": "https://tinypng.com/images/panda-happy.png"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tinyPNG/latest/actions/compress-image-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tinyPNG/actions/compress-image-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tinyPNG/
   },
   body: JSON.stringify({
     connectionId,
-    "imageUrl": "https://tinypng.com/images/panda-happy.png"
+    arguments: {
+      "imageUrl": "https://tinypng.com/images/panda-happy.png"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

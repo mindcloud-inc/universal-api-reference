@@ -3,27 +3,29 @@
 Creates a new certificate-action link in 4HSE.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hSE/latest/actions/create-certificate-action-link
+POST https://connect.mindcloud.co/v2/universal/apps/hSE/actions/create-certificate-action-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 4HSE `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 4HSE `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hSE/latest/actions/create-certificate-action-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hSE/actions/create-certificate-action-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "certificateId": "string",
-  "actionId": "string",
-  "tenantId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "certificateId": "string",
+    "actionId": "string",
+    "tenantId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hSE/latest/actions/create-certificate-action-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hSE/actions/create-certificate-action-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hSE/late
   },
   body: JSON.stringify({
     connectionId,
-    "certificateId": "string",
-    "actionId": "string",
-    "tenantId": "string"
+    arguments: {
+      "certificateId": "string",
+      "actionId": "string",
+      "tenantId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,70 +11,75 @@ Manage Atlas campaigns, calls, bookings, and knowledge files
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Campaigns](actions/list-campaigns.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/atlasAIRevenueEngine/latest/actions/list-campaigns?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atlasAIRevenueEngine/actions/list-campaigns/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Call Bookings](actions/list-call-bookings.md) | GET |  |
-| [List Campaign Bookings](actions/list-campaign-bookings.md) | GET |  |
+| [List Call Bookings](actions/list-call-bookings.md) | read |  |
+| [List Campaign Bookings](actions/list-campaign-bookings.md) | read |  |
 
 ### Call Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Call Record](actions/delete-call-record.md) | DELETE |  |
-| [Get Call Record](actions/get-call-record.md) | GET |  |
-| [List Call Records](actions/list-call-records.md) | GET |  |
+| [Delete Call Record](actions/delete-call-record.md) | delete |  |
+| [Get Call Record](actions/get-call-record.md) | read |  |
+| [List Call Records](actions/list-call-records.md) | read |  |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Campaign](actions/delete-campaign.md) | DELETE |  |
-| [Get Campaign](actions/get-campaign.md) | GET |  |
-| [List Campaigns](actions/list-campaigns.md) | GET |  |
-| [List Knowledge Base File Linked Campaigns](actions/list-knowledge-base-file-linked-campaigns.md) | GET |  |
-| [Set Campaign Status](actions/set-campaign-status.md) | PUT |  |
-| [Update Campaign](actions/update-campaign.md) | PUT |  |
+| [Delete Campaign](actions/delete-campaign.md) | delete |  |
+| [Get Campaign](actions/get-campaign.md) | read |  |
+| [List Campaigns](actions/list-campaigns.md) | read |  |
+| [List Knowledge Base File Linked Campaigns](actions/list-knowledge-base-file-linked-campaigns.md) | read |  |
+| [Set Campaign Status](actions/set-campaign-status.md) | update |  |
+| [Update Campaign](actions/update-campaign.md) | update |  |
 
 ### Knowledge Base File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Knowledge Base File to Collection](actions/add-knowledge-base-file-to-collection.md) | POST |  |
-| [Attach Knowledge Base File to Campaign](actions/attach-knowledge-base-file-to-campaign.md) | POST |  |
-| [Delete Knowledge Base File](actions/delete-knowledge-base-file.md) | DELETE |  |
-| [Detach Knowledge Base File from Campaign](actions/detach-knowledge-base-file-from-campaign.md) | DELETE |  |
-| [List Campaign Knowledge Base Files](actions/list-campaign-knowledge-base-files.md) | GET |  |
-| [List Knowledge Base Files](actions/list-knowledge-base-files.md) | GET |  |
-| [Remove Knowledge Base File from Collection](actions/remove-knowledge-base-file-from-collection.md) | DELETE |  |
-| [Upload Knowledge Base File](actions/upload-knowledge-base-file.md) | POST |  |
-| [Upload Knowledge from URL](actions/upload-knowledge-from-url.md) | POST |  |
+| [Add Knowledge Base File to Collection](actions/add-knowledge-base-file-to-collection.md) | create |  |
+| [Attach Knowledge Base File to Campaign](actions/attach-knowledge-base-file-to-campaign.md) | create |  |
+| [Delete Knowledge Base File](actions/delete-knowledge-base-file.md) | delete |  |
+| [Detach Knowledge Base File from Campaign](actions/detach-knowledge-base-file-from-campaign.md) | delete |  |
+| [List Campaign Knowledge Base Files](actions/list-campaign-knowledge-base-files.md) | read |  |
+| [List Knowledge Base Files](actions/list-knowledge-base-files.md) | read |  |
+| [Remove Knowledge Base File from Collection](actions/remove-knowledge-base-file-from-collection.md) | delete |  |
+| [Upload Knowledge Base File](actions/upload-knowledge-base-file.md) | create |  |
+| [Upload Knowledge from URL](actions/upload-knowledge-from-url.md) | create |  |
 
 ### Scheduled Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scheduled Call](actions/create-scheduled-call.md) | POST |  |
-| [List Scheduled Calls](actions/list-scheduled-calls.md) | GET |  |
+| [Create Scheduled Call](actions/create-scheduled-call.md) | create |  |
+| [List Scheduled Calls](actions/list-scheduled-calls.md) | read |  |
 
 ### Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Statistics](actions/get-campaign-statistics.md) | GET |  |
-| [List Campaign Overview Statistics](actions/list-campaign-overview-statistics.md) | GET |  |
+| [Get Campaign Statistics](actions/get-campaign-statistics.md) | read |  |
+| [List Campaign Overview Statistics](actions/list-campaign-overview-statistics.md) | read |  |
 

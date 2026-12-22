@@ -3,25 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rocketadmin/latest/actions/add-table-row
+POST https://connect.mindcloud.co/v2/universal/apps/rocketadmin/actions/add-table-row/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rocketadmin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rocketadmin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rocketadmin/latest/actions/add-table-row" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rocketadmin/actions/add-table-row/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "string",
-  "tableName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "connectionId": "string",
+    "tableName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rocketadmin/latest/actions/add-table-row', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rocketadmin/actions/add-table-row/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rocketad
   },
   body: JSON.stringify({
     connectionId,
-    "connectionId": "string",
-    "tableName": "Ava Chen"
+    arguments: {
+      "connectionId": "string",
+      "tableName": "Ava Chen"
+    }
   })
 });
 
@@ -39,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

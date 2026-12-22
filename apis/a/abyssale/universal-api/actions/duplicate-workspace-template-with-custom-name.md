@@ -3,27 +3,29 @@
 Duplicates a workspace template into an Abyssale project with a custom name.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/duplicate-workspace-template-with-custom-name
+POST https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/duplicate-workspace-template-with-custom-name/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Abyssale `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Abyssale `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/duplicate-workspace-template-with-custom-name" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/duplicate-workspace-template-with-custom-name/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyTemplateId": "0c967bd0-4137-4690-ad70-249aa021c68b",
-  "name": "My Custom Template",
-  "project_id": "d59adee9-4867-11f0-96f2-0a00d9eb8f78"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyTemplateId": "0c967bd0-4137-4690-ad70-249aa021c68b",
+    "name": "My Custom Template",
+    "project_id": "d59adee9-4867-11f0-96f2-0a00d9eb8f78"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/duplicate-workspace-template-with-custom-name', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/duplicate-workspace-template-with-custom-name/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/abyssale
   },
   body: JSON.stringify({
     connectionId,
-    "companyTemplateId": "0c967bd0-4137-4690-ad70-249aa021c68b",
-    "name": "My Custom Template",
-    "project_id": "d59adee9-4867-11f0-96f2-0a00d9eb8f78"
+    arguments: {
+      "companyTemplateId": "0c967bd0-4137-4690-ad70-249aa021c68b",
+      "name": "My Custom Template",
+      "project_id": "d59adee9-4867-11f0-96f2-0a00d9eb8f78"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,67 +11,74 @@ Manage WooCommerce products, orders, customers, and store settings
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wooCommerce/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wooCommerce/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (26)
 
 ### Coupon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Coupon](actions/create-coupon.md) | POST | Creates a new coupon in WooCommerce. |
-| [Delete Coupon](actions/delete-coupon.md) | DELETE | Deletes an existing coupon from WooCommerce. |
-| [List Coupons](actions/list-coupons.md) | GET | Retrieves coupons from WooCommerce. |
-| [Retrieve Coupon](actions/retrieve-coupon.md) | GET | Retrieves a coupon from WooCommerce. |
-| [Update Coupon](actions/update-coupon.md) | PUT | Updates an existing coupon in WooCommerce. |
+| [Create Coupon](actions/create-coupon.md) | create | Creates a new coupon in WooCommerce. |
+| [Delete Coupon](actions/delete-coupon.md) | delete | Deletes an existing coupon from WooCommerce. |
+| [List Coupons](actions/list-coupons.md) | read | Retrieves coupons from WooCommerce. |
+| [Retrieve Coupon](actions/retrieve-coupon.md) | read | Retrieves a coupon from WooCommerce. |
+| [Update Coupon](actions/update-coupon.md) | update | Updates an existing coupon in WooCommerce. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in WooCommerce. |
-| [Delete Customer](actions/delete-customer.md) | DELETE | Deletes an existing customer from WooCommerce. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from WooCommerce. |
-| [Retrieve Customer](actions/retrieve-customer.md) | GET | Retrieves a customer from WooCommerce. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in WooCommerce. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in WooCommerce. |
+| [Delete Customer](actions/delete-customer.md) | delete | Deletes an existing customer from WooCommerce. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from WooCommerce. |
+| [Retrieve Customer](actions/retrieve-customer.md) | read | Retrieves a customer from WooCommerce. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in WooCommerce. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in WooCommerce. |
-| [Create Order Note](actions/create-order-note.md) | PUT | Creates an order note in WooCommerce. |
-| [Delete Order](actions/delete-order.md) | DELETE | Deletes an existing order from WooCommerce. |
-| [Get Order Note](actions/get-order-note.md) | GET |  |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from WooCommerce. |
-| [Retrieve Order](actions/retrieve-order.md) | GET | Retrieves an order from WooCommerce. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in WooCommerce. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in WooCommerce. |
+| [Create Order Note](actions/create-order-note.md) | update | Creates an order note in WooCommerce. |
+| [Delete Order](actions/delete-order.md) | delete | Deletes an existing order from WooCommerce. |
+| [Get Order Note](actions/get-order-note.md) | read |  |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from WooCommerce. |
+| [Retrieve Order](actions/retrieve-order.md) | read | Retrieves an order from WooCommerce. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in WooCommerce. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in WooCommerce. |
-| [Delete Product](actions/delete-product.md) | DELETE | Deletes an existing product from WooCommerce. |
-| [Duplicate Product](actions/duplicate-product.md) | POST | Creates a duplicate product in WooCommerce. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from WooCommerce. |
-| [Retrieve Product](actions/retrieve-product.md) | GET | Retrieves a product from WooCommerce. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in WooCommerce. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in WooCommerce. |
+| [Delete Product](actions/delete-product.md) | delete | Deletes an existing product from WooCommerce. |
+| [Duplicate Product](actions/duplicate-product.md) | create | Creates a duplicate product in WooCommerce. |
+| [List Products](actions/list-products.md) | read | Retrieves products from WooCommerce. |
+| [Retrieve Product](actions/retrieve-product.md) | read | Retrieves a product from WooCommerce. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in WooCommerce. |
 
 ### Product Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product Category](actions/create-product-category.md) | POST | Creates a new product category in WooCommerce. |
-| [List Product Categories](actions/list-product-categories.md) | GET | Retrieves product categories from WooCommerce. |
-| [Retrieve Product Category](actions/retrieve-product-category.md) | GET | Retrieves a product category from WooCommerce. |
+| [Create Product Category](actions/create-product-category.md) | create | Creates a new product category in WooCommerce. |
+| [List Product Categories](actions/list-product-categories.md) | read | Retrieves product categories from WooCommerce. |
+| [Retrieve Product Category](actions/retrieve-product-category.md) | read | Retrieves a product category from WooCommerce. |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Teach 'n Go connection described in
 Retrieves students from Teach 'n Go.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/teachNGo/latest/actions/list-students?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teachNGo/actions/list-students/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/teachNGo/latest/actions/list-students?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teachNGo/actions/list-students/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -88,19 +95,21 @@ See the full [List Students action reference](actions/list-students.md), or [try
 Creates a student note in Teach 'n Go.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/teachNGo/latest/actions/add-student-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teachNGo/actions/add-student-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "studentId": "string",
-  "visibility": "string",
-  "note": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "studentId": "string",
+    "visibility": "string",
+    "note": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/teachNGo/latest/actions/add-student-note', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teachNGo/actions/add-student-note/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -108,9 +117,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/teachNGo
   },
   body: JSON.stringify({
     connectionId,
-    "studentId": "string",
-    "visibility": "string",
-    "note": "string"
+    arguments: {
+      "studentId": "string",
+      "visibility": "string",
+      "note": "string"
+    }
   })
 });
 

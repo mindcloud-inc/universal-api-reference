@@ -3,38 +3,20 @@
 Creates a new long-text question in an Optform form.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/optform/latest/actions/add-long-text-question
+POST https://connect.mindcloud.co/v2/universal/apps/optform/actions/add-long-text-question/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Optform `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Optform `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/optform/latest/actions/add-long-text-question" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/optform/actions/add-long-text-question/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "1",
-  "sortOrder": "1",
-  "formId": "string",
-  "userId": "string",
-  "title": "string",
-  "question": "string",
-  "content": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/optform/latest/actions/add-long-text-question', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "id": "1",
     "sortOrder": "1",
     "formId": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/optform/
     "title": "string",
     "question": "string",
     "content": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/optform/actions/add-long-text-question/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "1",
+      "sortOrder": "1",
+      "formId": "string",
+      "userId": "string",
+      "title": "string",
+      "question": "string",
+      "content": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

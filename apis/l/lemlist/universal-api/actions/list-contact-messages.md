@@ -3,28 +3,38 @@
 Retrieves contact messages from lemlist inbox.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/list-contact-messages
+POST https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/list-contact-messages/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a lemlist `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a lemlist `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/list-contact-messages?connectionId=$CONNECTION_ID&contactId=ctc_yHXD3NWjPg7Z9MuWZ" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/list-contact-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "ctc_yHXD3NWjPg7Z9MuWZ"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "contactId": "ctc_yHXD3NWjPg7Z9MuWZ"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/list-contact-messages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/list-contact-messages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "contactId": "ctc_yHXD3NWjPg7Z9MuWZ"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

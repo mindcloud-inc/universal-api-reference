@@ -11,84 +11,89 @@ Manage AI chatbots, contacts, conversations, and knowledge base content
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Settings](actions/list-settings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatling/latest/actions/list-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatling/actions/list-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Ai Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List AI Languages](actions/list-ai-languages.md) | GET | Retrieves AI languages from Chatling. |
+| [List AI Languages](actions/list-ai-languages.md) | read | Retrieves AI languages from Chatling. |
 
 ### Ai Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List AI Models](actions/list-ai-models.md) | GET | Retrieves AI models from Chatling. |
+| [List AI Models](actions/list-ai-models.md) | read | Retrieves AI models from Chatling. |
 
 ### Chatbot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Duplicate Chatbot](actions/duplicate-chatbot.md) | POST | Creates a duplicate chatbot in Chatling. |
-| [List Chatbots](actions/list-chatbots.md) | GET | Retrieves chatbots from Chatling. |
-| [Retrieve Chatbot](actions/retrieve-chatbot.md) | GET | Retrieves a chatbot from Chatling. |
-| [Update Chatbot Settings](actions/update-chatbot-settings.md) | PUT | Updates chatbot settings in Chatling. |
+| [Duplicate Chatbot](actions/duplicate-chatbot.md) | create | Creates a duplicate chatbot in Chatling. |
+| [List Chatbots](actions/list-chatbots.md) | read | Retrieves chatbots from Chatling. |
+| [Retrieve Chatbot](actions/retrieve-chatbot.md) | read | Retrieves a chatbot from Chatling. |
+| [Update Chatbot Settings](actions/update-chatbot-settings.md) | update | Updates chatbot settings in Chatling. |
 
 ### Chatbot Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chatbot Templates](actions/list-chatbot-templates.md) | GET | Retrieves chatbot templates from Chatling. |
+| [List Chatbot Templates](actions/list-chatbot-templates.md) | read | Retrieves chatbot templates from Chatling. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Chatling. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Chatling. |
-| [Retrieve Contact](actions/retrieve-contact.md) | GET | Retrieves a contact from Chatling. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Chatling. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from Chatling. |
+| [Retrieve Contact](actions/retrieve-contact.md) | read | Retrieves a contact from Chatling. |
 
 ### Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chat With Knowledge Base AI](actions/chat-with-knowledge-base-ai.md) | GET | Chats with Chatling's knowledge base AI. |
-| [List Conversations](actions/list-conversations.md) | GET | Retrieves conversations from Chatling. |
-| [Retrieve Conversation](actions/retrieve-conversation.md) | GET | Retrieves a conversation from Chatling. |
-| [Update Conversation](actions/update-conversation.md) | PUT | Updates an existing conversation in Chatling. |
+| [Chat With Knowledge Base AI](actions/chat-with-knowledge-base-ai.md) | read | Chats with Chatling's knowledge base AI. |
+| [List Conversations](actions/list-conversations.md) | read | Retrieves conversations from Chatling. |
+| [Retrieve Conversation](actions/retrieve-conversation.md) | read | Retrieves a conversation from Chatling. |
+| [Update Conversation](actions/update-conversation.md) | update | Updates an existing conversation in Chatling. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Conversation Messages](actions/list-conversation-messages.md) | GET | Retrieves conversation messages from Chatling. |
-| [Rate AI Answer](actions/rate-ai-answer.md) | PUT | Rates an AI answer in Chatling. |
+| [List Conversation Messages](actions/list-conversation-messages.md) | read | Retrieves conversation messages from Chatling. |
+| [Rate AI Answer](actions/rate-ai-answer.md) | update | Rates an AI answer in Chatling. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get AI Credits Usage](actions/get-ai-credits-usage.md) | GET | Retrieves AI credits usage from Chatling. |
-| [Get Chatbots Usage](actions/get-chatbots-usage.md) | GET | Retrieves chatbot usage from Chatling. |
-| [Get Email Credits Usage](actions/get-email-credits-usage.md) | GET | Retrieves email credits usage from Chatling. |
-| [Get Knowledge Base Usage](actions/get-knowledge-base-usage.md) | GET | Retrieves knowledge base usage from Chatling. |
-| [Get User Seats Usage](actions/get-user-seats-usage.md) | GET | Retrieves user seats usage from Chatling. |
+| [Get AI Credits Usage](actions/get-ai-credits-usage.md) | read | Retrieves AI credits usage from Chatling. |
+| [Get Chatbots Usage](actions/get-chatbots-usage.md) | read | Retrieves chatbot usage from Chatling. |
+| [Get Email Credits Usage](actions/get-email-credits-usage.md) | read | Retrieves email credits usage from Chatling. |
+| [Get Knowledge Base Usage](actions/get-knowledge-base-usage.md) | read | Retrieves knowledge base usage from Chatling. |
+| [Get User Seats Usage](actions/get-user-seats-usage.md) | read | Retrieves user seats usage from Chatling. |
 
 ### Project Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Settings](actions/list-settings.md) | GET | Retrieves project settings from Chatling. |
-| [Update Settings](actions/update-settings.md) | PUT | Updates project settings in Chatling. |
+| [List Settings](actions/list-settings.md) | read | Retrieves project settings from Chatling. |
+| [Update Settings](actions/update-settings.md) | update | Updates project settings in Chatling. |
 

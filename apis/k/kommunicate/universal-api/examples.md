@@ -7,20 +7,32 @@ These examples use the MindCloud API key and Kommunicate connection described in
 Retrieves user details from Kommunicate.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kommunicate/latest/actions/get-user-detail?connectionId=$CONNECTION_ID&userIdList%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kommunicate/actions/get-user-detail/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userIdList[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userIdList[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kommunicate/latest/actions/get-user-detail?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kommunicate/actions/get-user-detail/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userIdList[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,29 +69,33 @@ See the full [Get User Detail action reference](actions/get-user-detail.md), or 
 Updates a conversation assignee in Kommunicate.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/kommunicate/latest/actions/change-conversation-assignee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kommunicate/actions/change-conversation-assignee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupId": "string",
-  "assignee": "string",
-  "ofUserId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": "string",
+    "assignee": "string",
+    "ofUserId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kommunicate/latest/actions/change-conversation-assignee', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kommunicate/actions/change-conversation-assignee/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "groupId": "string",
-    "assignee": "string",
-    "ofUserId": "string"
+    arguments: {
+      "groupId": "string",
+      "assignee": "string",
+      "ofUserId": "string"
+    }
   })
 });
 

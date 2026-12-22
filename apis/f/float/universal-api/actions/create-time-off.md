@@ -3,28 +3,30 @@
 Creates a new time off entry in Float.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/float/latest/actions/create-time-off
+POST https://connect.mindcloud.co/v2/universal/apps/float/actions/create-time-off/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Float `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Float `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/float/latest/actions/create-time-off" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/float/actions/create-time-off/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "timeoffTypeId": 1,
-  "startDate": "string",
-  "endDate": "string",
-  "peopleIds": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "timeoffTypeId": 1,
+    "startDate": "string",
+    "endDate": "string",
+    "peopleIds": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/float/latest/actions/create-time-off', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/float/actions/create-time-off/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/float/la
   },
   body: JSON.stringify({
     connectionId,
-    "timeoffTypeId": 1,
-    "startDate": "string",
-    "endDate": "string",
-    "peopleIds": 1
+    arguments: {
+      "timeoffTypeId": 1,
+      "startDate": "string",
+      "endDate": "string",
+      "peopleIds": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

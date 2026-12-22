@@ -3,28 +3,38 @@
 Finds card names in Scryfall by fuzzy text match.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/scryfall/latest/actions/autocomplete-card-names
+POST https://connect.mindcloud.co/v2/universal/apps/scryfall/actions/autocomplete-card-names/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Scryfall `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Scryfall `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scryfall/latest/actions/autocomplete-card-names?connectionId=$CONNECTION_ID&q=lightning" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scryfall/actions/autocomplete-card-names/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "lightning"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "q": "lightning"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scryfall/latest/actions/autocomplete-card-names?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scryfall/actions/autocomplete-card-names/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "q": "lightning"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

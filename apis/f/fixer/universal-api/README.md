@@ -11,37 +11,42 @@ Get live and historical foreign exchange rates, convert amounts, and inspect cur
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Supported Symbols](actions/list-supported-symbols.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fixer/latest/actions/list-supported-symbols?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fixer/actions/list-supported-symbols/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Currency Symbol
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Symbols](actions/list-supported-symbols.md) | GET | Retrieves supported currency symbols from Fixer. |
+| [List Supported Symbols](actions/list-supported-symbols.md) | read | Retrieves supported currency symbols from Fixer. |
 
 ### Exchange Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Amount](actions/convert-amount.md) | GET | Converts an amount between currencies in Fixer. |
-| [Get Historical Exchange Rates](actions/get-historical-exchange-rates.md) | GET | Retrieves historical exchange rates from Fixer by date. |
-| [Get Latest Exchange Rates](actions/get-latest-exchange-rates.md) | GET | Retrieves latest exchange rates from Fixer. |
-| [Get Time Series Rates](actions/get-time-series-rates.md) | GET | Retrieves time-series exchange rates from Fixer. |
+| [Convert Amount](actions/convert-amount.md) | read | Converts an amount between currencies in Fixer. |
+| [Get Historical Exchange Rates](actions/get-historical-exchange-rates.md) | read | Retrieves historical exchange rates from Fixer by date. |
+| [Get Latest Exchange Rates](actions/get-latest-exchange-rates.md) | read | Retrieves latest exchange rates from Fixer. |
+| [Get Time Series Rates](actions/get-time-series-rates.md) | read | Retrieves time-series exchange rates from Fixer. |
 
 ### Exchange Rate Fluctuation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Fluctuation Rates](actions/get-fluctuation-rates.md) | GET | Retrieves exchange rate fluctuations from Fixer. |
+| [Get Fluctuation Rates](actions/get-fluctuation-rates.md) | read | Retrieves exchange rate fluctuations from Fixer. |
 

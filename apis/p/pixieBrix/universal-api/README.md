@@ -11,105 +11,110 @@ Build and manage PixieBrix teams, packages, deployments, databases, records, and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Health Check](actions/health-check.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pixieBrix/latest/actions/health-check?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pixieBrix/actions/health-check/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Database Asset](actions/get-database-asset.md) | GET | Retrieves a database asset from PixieBrix. |
-| [List Database Assets](actions/list-database-assets.md) | GET | Retrieves assets from a PixieBrix database. |
+| [Get Database Asset](actions/get-database-asset.md) | read | Retrieves a database asset from PixieBrix. |
+| [List Database Assets](actions/list-database-assets.md) | read | Retrieves assets from a PixieBrix database. |
 
 ### Database Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Database Record](actions/create-database-record.md) | POST | Creates a database record in PixieBrix, merging by key if needed. |
-| [Get Database Record](actions/get-database-record.md) | GET | Retrieves a record from a PixieBrix database. |
-| [List Database Records](actions/list-database-records.md) | GET | Retrieves records from a PixieBrix database. |
-| [Update Database Record](actions/update-database-record.md) | PUT | Updates a database record in PixieBrix, creating it if needed. |
+| [Create Database Record](actions/create-database-record.md) | create | Creates a database record in PixieBrix, merging by key if needed. |
+| [Get Database Record](actions/get-database-record.md) | read | Retrieves a record from a PixieBrix database. |
+| [List Database Records](actions/list-database-records.md) | read | Retrieves records from a PixieBrix database. |
+| [Update Database Record](actions/update-database-record.md) | update | Updates a database record in PixieBrix, creating it if needed. |
 
 ### Databases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Database](actions/get-database.md) | GET | Retrieves a database from PixieBrix. |
-| [List Databases](actions/list-databases.md) | GET | Retrieves databases from a PixieBrix organization. |
+| [Get Database](actions/get-database.md) | read | Retrieves a database from PixieBrix. |
+| [List Databases](actions/list-databases.md) | read | Retrieves databases from a PixieBrix organization. |
 
 ### Deployment Error
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Deployment Errors](actions/list-deployment-errors.md) | GET | Retrieves recent deployment errors from PixieBrix. |
+| [List Deployment Errors](actions/list-deployment-errors.md) | read | Retrieves recent deployment errors from PixieBrix. |
 
 ### Deployments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deployment](actions/get-deployment.md) | GET | Retrieves a deployment from PixieBrix. |
-| [List Deployments](actions/list-deployments.md) | GET | Retrieves deployments from a PixieBrix organization. |
+| [Get Deployment](actions/get-deployment.md) | read | Retrieves a deployment from PixieBrix. |
+| [List Deployments](actions/list-deployments.md) | read | Retrieves deployments from a PixieBrix organization. |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group](actions/get-group.md) | GET | Retrieves a group from PixieBrix. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves groups in a PixieBrix organization. |
+| [Get Group](actions/get-group.md) | read | Retrieves a group from PixieBrix. |
+| [List Groups](actions/list-groups.md) | read | Retrieves groups in a PixieBrix organization. |
 
 ### Memberships
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organization Memberships](actions/list-organization-memberships.md) | GET | Retrieves memberships for an organization in PixieBrix. |
+| [List Organization Memberships](actions/list-organization-memberships.md) | read | Retrieves memberships for an organization in PixieBrix. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET | Retrieves an organization from PixieBrix. |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves the current user's organizations from PixieBrix. |
+| [Get Organization](actions/get-organization.md) | read | Retrieves an organization from PixieBrix. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves the current user's organizations from PixieBrix. |
 
 ### Package
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Package](actions/get-package.md) | GET | Retrieves a package from PixieBrix. |
-| [List Packages](actions/list-packages.md) | GET | Retrieves packages from a PixieBrix organization. |
+| [Get Package](actions/get-package.md) | read | Retrieves a package from PixieBrix. |
+| [List Packages](actions/list-packages.md) | read | Retrieves packages from a PixieBrix organization. |
 
 ### Package Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Package Versions](actions/list-package-versions.md) | GET | Retrieves versions for a PixieBrix package. |
+| [List Package Versions](actions/list-package-versions.md) | read | Retrieves versions for a PixieBrix package. |
 
 ### Registry Brick
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Registry Brick](actions/get-registry-brick.md) | GET | Retrieves a brick package from the PixieBrix registry. |
-| [List Registry Bricks](actions/list-registry-bricks.md) | GET | Retrieves brick packages from the PixieBrix registry. |
+| [Get Registry Brick](actions/get-registry-brick.md) | read | Retrieves a brick package from the PixieBrix registry. |
+| [List Registry Bricks](actions/list-registry-bricks.md) | read | Retrieves brick packages from the PixieBrix registry. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health Check](actions/health-check.md) | GET | Retrieves the PixieBrix API health status. |
+| [Health Check](actions/health-check.md) | read | Retrieves the PixieBrix API health status. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from PixieBrix. |
-| [Get Organization Member](actions/get-organization-member.md) | GET | Retrieves an organization member from PixieBrix. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from PixieBrix. |
+| [Get Organization Member](actions/get-organization-member.md) | read | Retrieves an organization member from PixieBrix. |
 

@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/valyu/latest/actions/create-contents-job
+POST https://connect.mindcloud.co/v2/universal/apps/valyu/actions/create-contents-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Valyu `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Valyu `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/valyu/latest/actions/create-contents-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/valyu/actions/create-contents-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "urls[]": "Add one or more HTTPS URLs"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "urls[]": "Add one or more HTTPS URLs"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/valyu/latest/actions/create-contents-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/valyu/actions/create-contents-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/valyu/la
   },
   body: JSON.stringify({
     connectionId,
-    "urls[]": "Add one or more HTTPS URLs"
+    arguments: {
+      "urls[]": "Add one or more HTTPS URLs"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

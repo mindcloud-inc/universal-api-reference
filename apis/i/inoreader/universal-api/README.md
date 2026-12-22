@@ -11,59 +11,64 @@ Read and manage Inoreader subscriptions, streams, tags, unread counts, and artic
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Information](actions/get-user-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/inoreader/latest/actions/get-user-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inoreader/actions/get-user-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Stream Contents](actions/list-stream-contents.md) | GET | Retrieves contents from a specific Inoreader stream. |
-| [List Stream Item IDs](actions/list-stream-item-ids.md) | GET | Retrieves item IDs from an Inoreader stream. |
-| [Mark Stream As Read](actions/mark-stream-as-read.md) | PUT | Marks an Inoreader stream as read. |
-| [Update Article Tags](actions/update-article-tags.md) | PUT | Updates article tags in Inoreader. |
+| [List Stream Contents](actions/list-stream-contents.md) | read | Retrieves contents from a specific Inoreader stream. |
+| [List Stream Item IDs](actions/list-stream-item-ids.md) | read | Retrieves item IDs from an Inoreader stream. |
+| [Mark Stream As Read](actions/mark-stream-as-read.md) | update | Marks an Inoreader stream as read. |
+| [Update Article Tags](actions/update-article-tags.md) | update | Updates article tags in Inoreader. |
 
 ### Stream Preference
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Stream Preferences](actions/list-stream-preferences.md) | GET | Retrieves stream preferences from Inoreader. |
+| [List Stream Preferences](actions/list-stream-preferences.md) | read | Retrieves stream preferences from Inoreader. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Feed](actions/add-feed.md) | POST | Adds a new feed subscription in Inoreader. |
-| [List Feeds](actions/list-feeds.md) | GET | Retrieves feed subscriptions from Inoreader. |
-| [Update Feed](actions/update-feed.md) | PUT | Updates an existing feed subscription in Inoreader. |
+| [Add Feed](actions/add-feed.md) | create | Adds a new feed subscription in Inoreader. |
+| [List Feeds](actions/list-feeds.md) | read | Retrieves feed subscriptions from Inoreader. |
+| [Update Feed](actions/update-feed.md) | update | Updates an existing feed subscription in Inoreader. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Tag](actions/delete-tag.md) | DELETE | Deletes an existing tag from Inoreader. |
-| [List Folders and Tags](actions/list-folders-and-tags.md) | GET | Retrieves folders and tags from Inoreader. |
-| [Rename Tag](actions/rename-tag.md) | PUT | Renames an existing tag in Inoreader. |
+| [Delete Tag](actions/delete-tag.md) | delete | Deletes an existing tag from Inoreader. |
+| [List Folders and Tags](actions/list-folders-and-tags.md) | read | Retrieves folders and tags from Inoreader. |
+| [Rename Tag](actions/rename-tag.md) | update | Renames an existing tag in Inoreader. |
 
 ### Unread Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Unread Counters](actions/list-unread-counters.md) | GET | Retrieves unread counters from Inoreader. |
+| [List Unread Counters](actions/list-unread-counters.md) | read | Retrieves unread counters from Inoreader. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Information](actions/get-user-information.md) | GET | Retrieves the current user information from Inoreader. |
+| [Get User Information](actions/get-user-information.md) | read | Retrieves the current user information from Inoreader. |
 

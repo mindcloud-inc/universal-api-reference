@@ -3,28 +3,38 @@
 Deletes an existing contact from Sendblue.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/delete-contact
+POST https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/delete-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sendblue `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sendblue `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/delete-contact?connectionId=$CONNECTION_ID&phoneNumber=%2B14155550123" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/delete-contact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phoneNumber": "+14155550123"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "phoneNumber": "+14155550123"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/delete-contact?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/delete-contact/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "phoneNumber": "+14155550123"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

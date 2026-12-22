@@ -11,45 +11,52 @@ Create, manage, and track branded short links with click analytics, redirects, a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Links](actions/list-links.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkly/latest/actions/list-links?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkly/actions/list-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (9)
 
 ### Click
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Click Analytics](actions/get-click-analytics.md) | GET | Retrieves click analytics from Linkly. |
+| [Get Click Analytics](actions/get-click-analytics.md) | read | Retrieves click analytics from Linkly. |
 
 ### Click Counter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Click Counts Grouped By Dimension](actions/get-click-counts-grouped-by-dimension.md) | GET | Retrieves click counts by dimension from Linkly. |
+| [Get Click Counts Grouped By Dimension](actions/get-click-counts-grouped-by-dimension.md) | read | Retrieves click counts by dimension from Linkly. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Link](actions/create-link.md) | POST | Creates a new link in Linkly. |
-| [Delete Link](actions/delete-link.md) | DELETE | Deletes an existing link from Linkly. |
-| [Export Links](actions/export-links.md) | GET | Retrieves a link export from Linkly. |
-| [Get Link](actions/get-link.md) | GET | Retrieves a link from Linkly. |
-| [List Links](actions/list-links.md) | GET | Retrieves links from Linkly. |
-| [Update Link](actions/update-link.md) | PUT | Updates an existing link in Linkly. |
+| [Create Link](actions/create-link.md) | create | Creates a new link in Linkly. |
+| [Delete Link](actions/delete-link.md) | delete | Deletes an existing link from Linkly. |
+| [Export Links](actions/export-links.md) | read | Retrieves a link export from Linkly. |
+| [Get Link](actions/get-link.md) | read | Retrieves a link from Linkly. |
+| [List Links](actions/list-links.md) | read | Retrieves links from Linkly. |
+| [Update Link](actions/update-link.md) | update | Updates an existing link in Linkly. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves workspaces from Linkly. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves workspaces from Linkly. |
 

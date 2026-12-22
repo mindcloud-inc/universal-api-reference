@@ -3,33 +3,37 @@
 Puts a subscription on hold in Billwerkplus.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/billwerkplus/latest/actions/put-subscription-on-hold
+POST https://connect.mindcloud.co/v2/universal/apps/billwerkplus/actions/put-subscription-on-hold/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Billwerkplus `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Billwerkplus `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/billwerkplus/latest/actions/put-subscription-on-hold" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billwerkplus/actions/put-subscription-on-hold/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "handle": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "handle": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/billwerkplus/latest/actions/put-subscription-on-hold', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billwerkplus/actions/put-subscription-on-hold/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "handle": "string"
+    arguments: {
+      "handle": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

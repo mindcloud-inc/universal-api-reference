@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Lnk.Bio connection described in [au
 Retrieves the authenticated user's profile from Lnk.Bio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lnkBio/latest/actions/retrieve-basic-profile-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lnkBio/actions/retrieve-basic-profile-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lnkBio/latest/actions/retrieve-basic-profile-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lnkBio/actions/retrieve-basic-profile-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,18 +61,20 @@ See the full [Retrieve Basic Profile Info action reference](actions/retrieve-bas
 Creates a new Lnk in Lnk.Bio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lnkBio/latest/actions/create-lnk" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lnkBio/actions/create-lnk/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "link": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "link": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lnkBio/latest/actions/create-lnk', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lnkBio/actions/create-lnk/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lnkBio/l
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "link": "https://example.com"
+    arguments: {
+      "title": "string",
+      "link": "https://example.com"
+    }
   })
 });
 

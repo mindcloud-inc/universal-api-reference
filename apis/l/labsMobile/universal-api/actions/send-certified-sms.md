@@ -3,29 +3,31 @@
 Sends a certified SMS message with LabsMobile.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/labsMobile/latest/actions/send-certified-sms
+POST https://connect.mindcloud.co/v2/universal/apps/labsMobile/actions/send-certified-sms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LabsMobile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LabsMobile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/labsMobile/latest/actions/send-certified-sms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/labsMobile/actions/send-certified-sms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "crt": "string",
-  "message": "string",
-  "recipient[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "crt": "string",
+    "message": "string",
+    "recipient[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/labsMobile/latest/actions/send-certified-sms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/labsMobile/actions/send-certified-sms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/labsMobi
   },
   body: JSON.stringify({
     connectionId,
-    "crt": "string",
-    "message": "string",
-    "recipient[]": [{}]
+    arguments: {
+      "crt": "string",
+      "message": "string",
+      "recipient[]": [{}]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,35 +3,39 @@
 Adds page numbers to a PDF in Encodian.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/encodian/latest/actions/pdf-add-page-numbers
+POST https://connect.mindcloud.co/v2/universal/apps/encodian/actions/pdf-add-page-numbers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/encodian/latest/actions/pdf-add-page-numbers" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodian/actions/pdf-add-page-numbers/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filename": "Ava Chen",
-  "fileContent": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "Ava Chen",
+    "fileContent": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian/latest/actions/pdf-add-page-numbers', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodian/actions/pdf-add-page-numbers/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "filename": "Ava Chen",
-    "fileContent": "string"
+    arguments: {
+      "filename": "Ava Chen",
+      "fileContent": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

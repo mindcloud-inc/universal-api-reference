@@ -7,21 +7,30 @@ These examples use the MindCloud API key and MoySklad connection described in [a
 Retrieves products from MoySklad.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/list-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/list-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,17 +66,19 @@ See the full [List products action reference](actions/list-products.md), or [try
 Creates a counterparty in MoySklad.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/create-counterparty" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/create-counterparty/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/create-counterparty', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/create-counterparty/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,7 +86,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/moySklad
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

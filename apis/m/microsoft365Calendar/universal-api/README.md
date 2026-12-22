@@ -11,34 +11,39 @@ Access Microsoft 365 calendar data through Microsoft Graph, including calendars,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Calendars](actions/list-calendars.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoft365Calendar/latest/actions/list-calendars?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Calendar/actions/list-calendars/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Calendars
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Calendars](actions/list-calendars.md) | GET | Retrieves calendars from Microsoft 365 Calendar. |
+| [List Calendars](actions/list-calendars.md) | read | Retrieves calendars from Microsoft 365 Calendar. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Accept Event](actions/accept-event.md) | PUT | Accepts an event invitation in Microsoft 365 Calendar. |
-| [Create Event](actions/create-event2.md) | POST | Create a new event in Microsoft 365 Calendar. |
-| [Delete Event](actions/delete-event.md) | DELETE | Deletes an existing event from Microsoft 365 Calendar. |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from Microsoft 365 Calendar. |
-| [List Calendar View](actions/list-calendar-view.md) | GET | Retrieves events from Microsoft 365 Calendar for a time range. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from Microsoft 365 Calendar. |
-| [Update Event](actions/update-event.md) | PUT | Updates an existing event in Microsoft 365 Calendar. |
+| [Accept Event](actions/accept-event.md) | update | Accepts an event invitation in Microsoft 365 Calendar. |
+| [Create Event](actions/create-event2.md) | create | Create a new event in Microsoft 365 Calendar. |
+| [Delete Event](actions/delete-event.md) | delete | Deletes an existing event from Microsoft 365 Calendar. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from Microsoft 365 Calendar. |
+| [List Calendar View](actions/list-calendar-view.md) | read | Retrieves events from Microsoft 365 Calendar for a time range. |
+| [List Events](actions/list-events.md) | read | Retrieves events from Microsoft 365 Calendar. |
+| [Update Event](actions/update-event.md) | update | Updates an existing event in Microsoft 365 Calendar. |
 

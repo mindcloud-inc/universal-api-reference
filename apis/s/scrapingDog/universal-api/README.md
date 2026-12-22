@@ -11,196 +11,201 @@ ScrapingDog helps agents scrape webpages, search SERPs, and extract structured r
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Details](actions/get-account-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapingDog/latest/actions/get-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapingDog/actions/get-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Details](actions/get-account-details.md) | GET | Retrieves account details from ScrapingDog. |
+| [Get Account Details](actions/get-account-details.md) | read | Retrieves account details from ScrapingDog. |
 
 ### Ai Overview
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Google AI Overview](actions/get-google-ai-overview.md) | GET | Retrieves Google AI Overview results through ScrapingDog. |
+| [Get Google AI Overview](actions/get-google-ai-overview.md) | read | Retrieves Google AI Overview results through ScrapingDog. |
 
 ### Ai Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Google AI Mode](actions/get-google-ai-mode.md) | GET | Retrieves Google AI Mode results through ScrapingDog. |
+| [Get Google AI Mode](actions/get-google-ai-mode.md) | read | Retrieves Google AI Mode results through ScrapingDog. |
 
 ### Author
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Google Scholar Author](actions/get-google-scholar-author.md) | GET | Retrieves Google Scholar author details through ScrapingDog. |
+| [Get Google Scholar Author](actions/get-google-scholar-author.md) | read | Retrieves Google Scholar author details through ScrapingDog. |
 
 ### Citation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Google Scholar Author Citation](actions/get-google-scholar-author-citation.md) | GET | Retrieves Google Scholar author citations through ScrapingDog. |
-| [Get Google Scholar Citation Formats](actions/get-google-scholar-citation-formats.md) | GET | Retrieves Google Scholar citation formats through ScrapingDog. |
+| [Get Google Scholar Author Citation](actions/get-google-scholar-author-citation.md) | read | Retrieves Google Scholar author citations through ScrapingDog. |
+| [Get Google Scholar Citation Formats](actions/get-google-scholar-citation-formats.md) | read | Retrieves Google Scholar citation formats through ScrapingDog. |
 
 ### Finance Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Google Finance](actions/get-google-finance.md) | GET | Retrieves Google Finance data through ScrapingDog. |
+| [Get Google Finance](actions/get-google-finance.md) | read | Retrieves Google Finance data through ScrapingDog. |
 
 ### Flight
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Flights](actions/search-google-flights.md) | GET | Retrieves Google Flights search results through ScrapingDog. |
+| [Search Google Flights](actions/search-google-flights.md) | read | Retrieves Google Flights search results through ScrapingDog. |
 
 ### Headline
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Google News Headlines](actions/get-google-news-headlines.md) | GET | Retrieves Google News headlines through ScrapingDog. |
+| [Get Google News Headlines](actions/get-google-news-headlines.md) | read | Retrieves Google News headlines through ScrapingDog. |
 
 ### Hotel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Hotels](actions/search-google-hotels.md) | GET | Retrieves Google Hotels search results through ScrapingDog. |
+| [Search Google Hotels](actions/search-google-hotels.md) | read | Retrieves Google Hotels search results through ScrapingDog. |
 
 ### Image Match
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Lens](actions/search-google-lens.md) | GET | Retrieves Google Lens results through ScrapingDog. |
+| [Search Google Lens](actions/search-google-lens.md) | read | Retrieves Google Lens results through ScrapingDog. |
 
 ### Image Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Images](actions/search-google-images.md) | GET | Retrieves Google Images search results through ScrapingDog. |
+| [Search Google Images](actions/search-google-images.md) | read | Retrieves Google Images search results through ScrapingDog. |
 
 ### Job Posting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Jobs](actions/search-google-jobs.md) | GET | Retrieves Google Jobs search results through ScrapingDog. |
+| [Search Google Jobs](actions/search-google-jobs.md) | read | Retrieves Google Jobs search results through ScrapingDog. |
 
 ### News Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google News](actions/search-google-news.md) | GET | Retrieves Google News search results through ScrapingDog. |
+| [Search Google News](actions/search-google-news.md) | read | Retrieves Google News search results through ScrapingDog. |
 
 ### Photo
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Google Maps Photos](actions/list-google-maps-photos.md) | GET | Retrieves Google Maps photos through ScrapingDog. |
+| [List Google Maps Photos](actions/list-google-maps-photos.md) | read | Retrieves Google Maps photos through ScrapingDog. |
 
 ### Place
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Google Maps Place Details](actions/get-google-maps-place-details.md) | GET | Retrieves Google Maps place details through ScrapingDog. |
-| [Search Google Local](actions/search-google-local.md) | GET | Retrieves Google Local search results through ScrapingDog. |
-| [Search Google Maps](actions/search-google-maps.md) | GET | Retrieves Google Maps search results through ScrapingDog. |
+| [Get Google Maps Place Details](actions/get-google-maps-place-details.md) | read | Retrieves Google Maps place details through ScrapingDog. |
+| [Search Google Local](actions/search-google-local.md) | read | Retrieves Google Local search results through ScrapingDog. |
+| [Search Google Maps](actions/search-google-maps.md) | read | Retrieves Google Maps search results through ScrapingDog. |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Google Maps Posts](actions/list-google-maps-posts.md) | GET | Retrieves Google Maps posts through ScrapingDog. |
+| [List Google Maps Posts](actions/list-google-maps-posts.md) | read | Retrieves Google Maps posts through ScrapingDog. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Amazon Product](actions/get-amazon-product.md) | GET | Retrieves Amazon product details through ScrapingDog. |
-| [Get Google Product](actions/get-google-product.md) | GET | Retrieves Google product details through ScrapingDog. |
-| [Search Amazon](actions/search-amazon.md) | GET | Retrieves Amazon search results through ScrapingDog. |
-| [Search Google Shopping](actions/search-google-shopping.md) | GET | Retrieves Google Shopping search results through ScrapingDog. |
+| [Get Amazon Product](actions/get-amazon-product.md) | read | Retrieves Amazon product details through ScrapingDog. |
+| [Get Google Product](actions/get-google-product.md) | read | Retrieves Google product details through ScrapingDog. |
+| [Search Amazon](actions/search-amazon.md) | read | Retrieves Amazon search results through ScrapingDog. |
+| [Search Google Shopping](actions/search-google-shopping.md) | read | Retrieves Google Shopping search results through ScrapingDog. |
 
 ### Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Amazon Reviews](actions/list-amazon-reviews.md) | GET | Retrieves Amazon product reviews through ScrapingDog. |
-| [List Google Maps Reviews](actions/list-google-maps-reviews.md) | GET | Retrieves Google Maps reviews through ScrapingDog. |
+| [List Amazon Reviews](actions/list-amazon-reviews.md) | read | Retrieves Amazon product reviews through ScrapingDog. |
+| [List Google Maps Reviews](actions/list-google-maps-reviews.md) | read | Retrieves Google Maps reviews through ScrapingDog. |
 
 ### Scholar Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Scholar Profiles](actions/search-google-scholar-profiles.md) | GET | Retrieves Google Scholar profiles through ScrapingDog. |
+| [Search Google Scholar Profiles](actions/search-google-scholar-profiles.md) | read | Retrieves Google Scholar profiles through ScrapingDog. |
 
 ### Scholar Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Scholar](actions/search-google-scholar.md) | GET | Retrieves Google Scholar search results through ScrapingDog. |
+| [Search Google Scholar](actions/search-google-scholar.md) | read | Retrieves Google Scholar search results through ScrapingDog. |
 
 ### Screenshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Capture Screenshot](actions/capture-screenshot.md) | GET | Captures a webpage screenshot through ScrapingDog. |
+| [Capture Screenshot](actions/capture-screenshot.md) | read | Captures a webpage screenshot through ScrapingDog. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run Universal Search](actions/run-universal-search.md) | GET | Retrieves universal search results through ScrapingDog. |
-| [Search Bing](actions/search-bing.md) | GET | Retrieves Bing search results through ScrapingDog. |
-| [Search DuckDuckGo](actions/search-duck-duck-go.md) | GET | Retrieves DuckDuckGo search results through ScrapingDog. |
-| [Search Google](actions/search-google.md) | GET | Retrieves Google search results through ScrapingDog. |
+| [Run Universal Search](actions/run-universal-search.md) | read | Retrieves universal search results through ScrapingDog. |
+| [Search Bing](actions/search-bing.md) | read | Retrieves Bing search results through ScrapingDog. |
+| [Search DuckDuckGo](actions/search-duck-duck-go.md) | read | Retrieves DuckDuckGo search results through ScrapingDog. |
+| [Search Google](actions/search-google.md) | read | Retrieves Google search results through ScrapingDog. |
 
 ### Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Autocomplete Google](actions/autocomplete-google.md) | GET | Retrieves Google autocomplete suggestions through ScrapingDog. |
-| [Autocomplete Google Trends](actions/autocomplete-google-trends.md) | GET | Retrieves Google Trends autocomplete suggestions through ScrapingDog. |
+| [Autocomplete Google](actions/autocomplete-google.md) | read | Retrieves Google autocomplete suggestions through ScrapingDog. |
+| [Autocomplete Google Trends](actions/autocomplete-google-trends.md) | read | Retrieves Google Trends autocomplete suggestions through ScrapingDog. |
 
 ### Transcript
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get YouTube Transcripts](actions/get-you-tube-transcripts.md) | GET | Retrieves YouTube transcripts through ScrapingDog. |
+| [Get YouTube Transcripts](actions/get-you-tube-transcripts.md) | read | Retrieves YouTube transcripts through ScrapingDog. |
 
 ### Trend
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Google Trends Trending Now](actions/list-google-trends-trending-now.md) | GET | Retrieves trending-now topics from Google Trends through ScrapingDog. |
+| [List Google Trends Trending Now](actions/list-google-trends-trending-now.md) | read | Retrieves trending-now topics from Google Trends through ScrapingDog. |
 
 ### Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search YouTube](actions/search-you-tube.md) | GET | Retrieves YouTube search results through ScrapingDog. |
+| [Search YouTube](actions/search-you-tube.md) | read | Retrieves YouTube search results through ScrapingDog. |
 
 ### Video Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Videos](actions/search-google-videos.md) | GET | Retrieves Google Videos search results through ScrapingDog. |
+| [Search Google Videos](actions/search-google-videos.md) | read | Retrieves Google Videos search results through ScrapingDog. |
 
 ### Web Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Post Through Scrape](actions/post-through-scrape.md) | GET | Sends a POST request through ScrapingDog. |
-| [Scrape Web Page](actions/scrape-web-page.md) | GET | Retrieves webpage content through ScrapingDog. |
+| [Post Through Scrape](actions/post-through-scrape.md) | read | Sends a POST request through ScrapingDog. |
+| [Scrape Web Page](actions/scrape-web-page.md) | read | Retrieves webpage content through ScrapingDog. |
 

@@ -11,32 +11,37 @@ Query assistants and review Alltius chat sessions and reports
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Connection](actions/verify-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/alltius/latest/actions/verify-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/alltius/actions/verify-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Conversations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ask Assistant](actions/ask-assistant.md) | GET | Submits a user query to an Alltius assistant. |
-| [Delete User Chat Sessions](actions/delete-user-chat-sessions.md) | DELETE | Deletes chat sessions for an Alltius user. |
-| [Get Chat History](actions/get-chat-history.md) | GET | Retrieves chat history for an Alltius session. |
-| [Get Chat Sessions By User](actions/get-chat-sessions-by-user.md) | GET | Retrieves chat sessions for an Alltius user. |
+| [Ask Assistant](actions/ask-assistant.md) | read | Submits a user query to an Alltius assistant. |
+| [Delete User Chat Sessions](actions/delete-user-chat-sessions.md) | delete | Deletes chat sessions for an Alltius user. |
+| [Get Chat History](actions/get-chat-history.md) | read | Retrieves chat history for an Alltius session. |
+| [Get Chat Sessions By User](actions/get-chat-sessions-by-user.md) | read | Retrieves chat sessions for an Alltius user. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Rate Response](actions/rate-response.md) | PUT | Updates feedback for an Alltius assistant response. |
-| [Verify Connection](actions/verify-connection.md) | GET | Submits a test prompt to verify an Alltius connection. |
+| [Rate Response](actions/rate-response.md) | update | Updates feedback for an Alltius assistant response. |
+| [Verify Connection](actions/verify-connection.md) | read | Submits a test prompt to verify an Alltius connection. |
 

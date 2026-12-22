@@ -3,33 +3,37 @@
 Updates current agent settings in CustomGPT.ai.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/customGPTai/latest/actions/update-agent-settings
+POST https://connect.mindcloud.co/v2/universal/apps/customGPTai/actions/update-agent-settings/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CustomGPT.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CustomGPT.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/customGPTai/latest/actions/update-agent-settings" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customGPTai/actions/update-agent-settings/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/customGPTai/latest/actions/update-agent-settings', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customGPTai/actions/update-agent-settings/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": 1
+    arguments: {
+      "projectId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

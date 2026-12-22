@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Agent Mail connection described in 
 Retrieves inboxes from AgentMail for the authenticated account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agentMail/latest/actions/list-inboxes?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agentMail/actions/list-inboxes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agentMail/latest/actions/list-inboxes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agentMail/actions/list-inboxes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,23 +63,25 @@ See the full [List Inboxes action reference](actions/list-inboxes.md), or [try i
 Creates a new inbox in AgentMail.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/agentMail/latest/actions/create-inbox" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agentMail/actions/create-inbox/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agentMail/latest/actions/create-inbox', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agentMail/actions/create-inbox/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

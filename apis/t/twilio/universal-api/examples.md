@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Twilio connection described in [aut
 Retrieves messages from Twilio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/twilio/latest/actions/list-messages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/twilio/actions/list-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/twilio/latest/actions/list-messages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/twilio/actions/list-messages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -67,17 +76,19 @@ See the full [List Messages action reference](actions/list-messages.md), or [try
 Creates a new messaging service in Twilio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/twilio/latest/actions/create-messaging-service" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/twilio/actions/create-messaging-service/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "friendlyName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "friendlyName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/twilio/latest/actions/create-messaging-service', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/twilio/actions/create-messaging-service/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -85,7 +96,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/twilio/l
   },
   body: JSON.stringify({
     connectionId,
-    "friendlyName": "Ava Chen"
+    arguments: {
+      "friendlyName": "Ava Chen"
+    }
   })
 });
 

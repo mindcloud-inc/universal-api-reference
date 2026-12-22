@@ -3,37 +3,41 @@
 Adds a tag to links in bulk in Short.io.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/shortio/latest/actions/add-single-tag-to-links-in-bulk
+POST https://connect.mindcloud.co/v2/universal/apps/shortio/actions/add-single-tag-to-links-in-bulk/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Short.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Short.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/shortio/latest/actions/add-single-tag-to-links-in-bulk" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortio/actions/add-single-tag-to-links-in-bulk/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tag": "string",
-  "linkIds[]": [
-    "https://example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tag": "string",
+    "linkIds[]": [
+      "https://example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shortio/latest/actions/add-single-tag-to-links-in-bulk', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shortio/actions/add-single-tag-to-links-in-bulk/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "tag": "string",
-    "linkIds[]": ["https://example.com"]
+    arguments: {
+      "tag": "string",
+      "linkIds[]": ["https://example.com"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

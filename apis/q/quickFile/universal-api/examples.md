@@ -7,19 +7,26 @@ These examples use the MindCloud API key and QuickFile connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quickFile/latest/actions/get-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickFile/actions/get-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quickFile/latest/actions/get-account-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quickFile/actions/get-account-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,17 +67,19 @@ See the full [Get Account Details action reference](actions/get-account-details.
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quickFile/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickFile/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quickFile/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quickFile/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,7 +87,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quickFil
   },
   body: JSON.stringify({
     connectionId,
-    "companyName": "Ava Chen"
+    arguments: {
+      "companyName": "Ava Chen"
+    }
   })
 });
 

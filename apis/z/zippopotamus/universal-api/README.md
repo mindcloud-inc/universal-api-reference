@@ -11,24 +11,32 @@ Look up postal codes, places, and nearby locations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Nearby Places by Postal Code](actions/list-nearby-places-by-postal-code.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zippopotamus/latest/actions/list-nearby-places-by-postal-code?connectionId=$CONNECTION_ID&country=US&postalcode=90210" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zippopotamus/actions/list-nearby-places-by-postal-code/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "country": "US",
+    "postalcode": "90210"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Nearby Places by Postal Code](actions/list-nearby-places-by-postal-code.md) | GET | Retrieves nearby places in Zippopotamus by postal code. |
-| [List Postal Codes by Place](actions/list-postal-codes-by-place.md) | GET | Retrieves postal codes in Zippopotamus by place name. |
-| [Look Up Places by Postal Code](actions/lookup-places-by-postal-code.md) | GET | Retrieves places in Zippopotamus by postal code. |
+| [List Nearby Places by Postal Code](actions/list-nearby-places-by-postal-code.md) | read | Retrieves nearby places in Zippopotamus by postal code. |
+| [List Postal Codes by Place](actions/list-postal-codes-by-place.md) | read | Retrieves postal codes in Zippopotamus by place name. |
+| [Look Up Places by Postal Code](actions/lookup-places-by-postal-code.md) | read | Retrieves places in Zippopotamus by postal code. |
 

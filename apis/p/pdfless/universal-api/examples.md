@@ -7,17 +7,19 @@ These examples use the MindCloud API key and Pdfless connection described in [au
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pdfless/latest/actions/generate-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pdfless/actions/generate-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pdfless/latest/actions/generate-pdf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pdfless/actions/generate-pdf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pdfless/
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "string"
+    arguments: {
+      "templateId": "string"
+    }
   })
 });
 

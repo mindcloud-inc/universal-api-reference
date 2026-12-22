@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Pledge connection described in [aut
 Retrieves organizations from Pledge.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pledge/latest/actions/list-organizations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pledge/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pledge/latest/actions/list-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pledge/actions/list-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,21 +73,23 @@ See the full [List Organizations action reference](actions/list-organizations.md
 Creates a donation in Pledge.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pledge/latest/actions/create-donation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pledge/actions/create-donation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "amount": "string",
-  "organizationId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "amount": "string",
+    "organizationId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pledge/latest/actions/create-donation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pledge/actions/create-donation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -86,11 +97,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pledge/l
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "amount": "string",
-    "organizationId": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "amount": "string",
+      "organizationId": "string"
+    }
   })
 });
 

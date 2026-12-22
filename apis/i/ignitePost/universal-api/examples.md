@@ -7,19 +7,26 @@ These examples use the MindCloud API key and IgnitePost connection described in 
 Tests your IgnitePost authentication and returns your account email.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ignitePost/latest/actions/authenticate?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ignitePost/actions/authenticate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ignitePost/latest/actions/authenticate?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ignitePost/actions/authenticate/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,30 +53,12 @@ See the full [Authenticate action reference](actions/authenticate.md), or [try i
 Creates a new order in IgnitePost.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ignitePost/latest/actions/create-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ignitePost/actions/create-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "font": "string",
-  "message": "string",
-  "image": "string",
-  "recipientAddressOne": "string",
-  "recipientCity": "string",
-  "recipientState": "string",
-  "recipientZip": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ignitePost/latest/actions/create-order', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "font": "string",
     "message": "string",
     "image": "string",
@@ -77,6 +66,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ignitePo
     "recipientCity": "string",
     "recipientState": "string",
     "recipientZip": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ignitePost/actions/create-order/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "font": "string",
+      "message": "string",
+      "image": "string",
+      "recipientAddressOne": "string",
+      "recipientCity": "string",
+      "recipientState": "string",
+      "recipientZip": "string"
+    }
   })
 });
 

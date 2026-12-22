@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Vadivelu HTTP codes connection desc
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vadiveluHTTPCodes/latest/actions/get-gif-status-code-image?connectionId=$CONNECTION_ID&statusCode=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vadiveluHTTPCodes/actions/get-gif-status-code-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "statusCode": "0"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "statusCode": "0"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vadiveluHTTPCodes/latest/actions/get-gif-status-code-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vadiveluHTTPCodes/actions/get-gif-status-code-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "statusCode": "0"
+    }
+  })
 });
 
 const { success, data } = await response.json();

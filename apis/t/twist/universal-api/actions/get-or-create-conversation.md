@@ -3,26 +3,28 @@
 Finds a Twist conversation, or creates one if needed.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/twist/latest/actions/get-or-create-conversation
+POST https://connect.mindcloud.co/v2/universal/apps/twist/actions/get-or-create-conversation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Twist `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Twist `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/twist/latest/actions/get-or-create-conversation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/twist/actions/get-or-create-conversation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userIds": "string",
-  "workspaceId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userIds": "string",
+    "workspaceId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/twist/latest/actions/get-or-create-conversation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/twist/actions/get-or-create-conversation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/twist/la
   },
   body: JSON.stringify({
     connectionId,
-    "userIds": "string",
-    "workspaceId": 1
+    arguments: {
+      "userIds": "string",
+      "workspaceId": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

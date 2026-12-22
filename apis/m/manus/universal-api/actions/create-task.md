@@ -3,26 +3,28 @@
 Creates a new task in Manus.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/manus/latest/actions/create-task
+POST https://connect.mindcloud.co/v2/universal/apps/manus/actions/create-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Manus `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Manus `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/manus/latest/actions/create-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/manus/actions/create-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prompt": "string",
-  "agentProfile": "manus-1.6"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prompt": "string",
+    "agentProfile": "manus-1.6"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/manus/latest/actions/create-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/manus/actions/create-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/manus/la
   },
   body: JSON.stringify({
     connectionId,
-    "prompt": "string",
-    "agentProfile": "manus-1.6"
+    arguments: {
+      "prompt": "string",
+      "agentProfile": "manus-1.6"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Sender connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sender/latest/actions/list-fields?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sender/actions/list-fields/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sender/latest/actions/list-fields?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sender/actions/list-fields/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,27 +68,31 @@ See the full [List Fields action reference](actions/list-fields.md), or [try it 
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sender/latest/actions/add-subscriber-to-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sender/actions/add-subscriber-to-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupId": "grp_123",
-  "subscribers[]": "user@example.com,another@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": "grp_123",
+    "subscribers[]": "user@example.com,another@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sender/latest/actions/add-subscriber-to-group', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sender/actions/add-subscriber-to-group/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "groupId": "grp_123",
-    "subscribers[]": "user@example.com,another@example.com"
+    arguments: {
+      "groupId": "grp_123",
+      "subscribers[]": "user@example.com,another@example.com"
+    }
   })
 });
 

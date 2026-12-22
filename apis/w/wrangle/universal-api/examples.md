@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Wrangle connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wrangle/latest/actions/get-inboxes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wrangle/actions/get-inboxes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wrangle/latest/actions/get-inboxes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wrangle/actions/get-inboxes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,19 +71,21 @@ See the full [Get Inboxes action reference](actions/get-inboxes.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wrangle/latest/actions/create-ticket" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wrangle/actions/create-ticket/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Quarterly access request",
-  "inboxId": "inbox_uuid",
-  "requesterId": "U12345678"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Quarterly access request",
+    "inboxId": "inbox_uuid",
+    "requesterId": "U12345678"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wrangle/latest/actions/create-ticket', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wrangle/actions/create-ticket/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -84,9 +93,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wrangle/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Quarterly access request",
-    "inboxId": "inbox_uuid",
-    "requesterId": "U12345678"
+    arguments: {
+      "name": "Quarterly access request",
+      "inboxId": "inbox_uuid",
+      "requesterId": "U12345678"
+    }
   })
 });
 

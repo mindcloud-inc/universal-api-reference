@@ -11,33 +11,40 @@ Query Pydantic Logfire project data with SQL through the Logfire Query API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Run Query](actions/run-query.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/logfire/latest/actions/run-query?connectionId=$CONNECTION_ID&sql=SELECT%20start_timestamp%2C%20message%20FROM%20records%20LIMIT%2010" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logfire/actions/run-query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sql": "SELECT start_timestamp, message FROM records LIMIT 10"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Metrics](actions/list-metrics.md) | GET | Retrieves metrics from Logfire. |
+| [List Metrics](actions/list-metrics.md) | read | Retrieves metrics from Logfire. |
 
 ### Queries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Exceptions](actions/list-exceptions.md) | GET | Retrieves exceptions from Logfire. |
-| [List Recent Logs](actions/list-recent-logs.md) | GET | Retrieves recent logs from Logfire. |
-| [List Recent Records](actions/list-recent-records.md) | GET | Retrieves recent records from Logfire. |
-| [List Recent Spans](actions/list-recent-spans.md) | GET | Retrieves recent spans from Logfire. |
-| [List Warnings And Errors](actions/list-warnings-and-errors.md) | GET | Retrieves warnings and errors from Logfire. |
-| [Run Query](actions/run-query.md) | GET | Runs a query against Logfire data. |
+| [List Exceptions](actions/list-exceptions.md) | read | Retrieves exceptions from Logfire. |
+| [List Recent Logs](actions/list-recent-logs.md) | read | Retrieves recent logs from Logfire. |
+| [List Recent Records](actions/list-recent-records.md) | read | Retrieves recent records from Logfire. |
+| [List Recent Spans](actions/list-recent-spans.md) | read | Retrieves recent spans from Logfire. |
+| [List Warnings And Errors](actions/list-warnings-and-errors.md) | read | Retrieves warnings and errors from Logfire. |
+| [Run Query](actions/run-query.md) | read | Runs a query against Logfire data. |
 

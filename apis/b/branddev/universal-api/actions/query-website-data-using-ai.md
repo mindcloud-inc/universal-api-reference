@@ -3,29 +3,42 @@
 Retrieves website answers using AI in Brand.dev.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/branddev/latest/actions/query-website-data-using-ai
+POST https://connect.mindcloud.co/v2/universal/apps/branddev/actions/query-website-data-using-ai/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Brand.dev `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Brand.dev `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/branddev/latest/actions/query-website-data-using-ai?connectionId=$CONNECTION_ID&dataToExtract%5B%5D=%5Bobject%20Object%5D&domain=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/branddev/actions/query-website-data-using-ai/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataToExtract[]": [
+      {}
+    ],
+    "domain": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "dataToExtract[]": "[object Object]",
-  "domain": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/branddev/latest/actions/query-website-data-using-ai?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/branddev/actions/query-website-data-using-ai/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "dataToExtract[]": [{}],
+      "domain": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

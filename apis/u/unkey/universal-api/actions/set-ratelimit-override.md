@@ -3,39 +3,43 @@
 Sets a rate limit override in Unkey.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/unkey/latest/actions/set-ratelimit-override
+POST https://connect.mindcloud.co/v2/universal/apps/unkey/actions/set-ratelimit-override/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unkey `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unkey `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/unkey/latest/actions/set-ratelimit-override" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unkey/actions/set-ratelimit-override/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "duration": 1,
-  "identifier": "string",
-  "limit": 1,
-  "namespace": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "duration": 1,
+    "identifier": "string",
+    "limit": 1,
+    "namespace": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unkey/latest/actions/set-ratelimit-override', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unkey/actions/set-ratelimit-override/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "duration": 1,
-    "identifier": "string",
-    "limit": 1,
-    "namespace": "Ava Chen"
+    arguments: {
+      "duration": 1,
+      "identifier": "string",
+      "limit": 1,
+      "namespace": "Ava Chen"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

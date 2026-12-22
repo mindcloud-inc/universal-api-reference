@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Smartsheet connection described in 
 Retrieves a row from a Smartsheet sheet.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/get-row?connectionId=$CONNECTION_ID&sheetId=1&rowId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/get-row/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sheetId": 1,
+    "rowId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sheetId": "1",
-  "rowId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/get-row?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/get-row/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sheetId": 1,
+      "rowId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -62,21 +73,23 @@ See the full [Get Row action reference](actions/get-row.md), or [try it interact
 Copies rows to another sheet in Smartsheet.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/copy-rows" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/copy-rows/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sheetId": 1,
-  "rowIds[]": [
-    1
-  ],
-  "to": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sheetId": 1,
+    "rowIds[]": [
+      1
+    ],
+    "to": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/copy-rows', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/copy-rows/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -84,9 +97,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartShe
   },
   body: JSON.stringify({
     connectionId,
-    "sheetId": 1,
-    "rowIds[]": [1],
-    "to": {}
+    arguments: {
+      "sheetId": 1,
+      "rowIds[]": [1],
+      "to": {}
+    }
   })
 });
 

@@ -11,33 +11,40 @@ LionWheel Delivery lets teams create, look up, route, and manage delivery tasks 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Find Tasks by Order ID](actions/find-tasks-by-order-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lionWheelDelivery/latest/actions/find-tasks-by-order-id?connectionId=$CONNECTION_ID&orderId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lionWheelDelivery/actions/find-tasks-by-order-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": "string"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Appointments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Visit](actions/get-visit.md) | GET | Retrieves a visit from LionWheel Delivery. |
-| [Update Visit](actions/update-visit.md) | PUT | Updates an existing visit in LionWheel Delivery. |
+| [Get Visit](actions/get-visit.md) | read | Retrieves a visit from LionWheel Delivery. |
+| [Update Visit](actions/update-visit.md) | update | Updates an existing visit in LionWheel Delivery. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in LionWheel Delivery. |
-| [Find Tasks by Order ID](actions/find-tasks-by-order-id.md) | GET | Finds tasks in LionWheel Delivery by order ID. |
-| [Find Tasks by Phone](actions/find-tasks-by-phone.md) | GET | Finds tasks in LionWheel Delivery by phone number. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from LionWheel Delivery. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in LionWheel Delivery. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in LionWheel Delivery. |
+| [Find Tasks by Order ID](actions/find-tasks-by-order-id.md) | read | Finds tasks in LionWheel Delivery by order ID. |
+| [Find Tasks by Phone](actions/find-tasks-by-phone.md) | read | Finds tasks in LionWheel Delivery by phone number. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from LionWheel Delivery. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in LionWheel Delivery. |
 

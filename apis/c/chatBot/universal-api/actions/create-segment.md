@@ -3,25 +3,27 @@
 Creates a new user segment in ChatBot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chatBot/latest/actions/create-segment
+POST https://connect.mindcloud.co/v2/universal/apps/chatBot/actions/create-segment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChatBot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChatBot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatBot/latest/actions/create-segment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatBot/actions/create-segment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Codex Test Segment 2026-03-18"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Codex Test Segment 2026-03-18"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatBot/latest/actions/create-segment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatBot/actions/create-segment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chatBot/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Codex Test Segment 2026-03-18"
+    arguments: {
+      "name": "Codex Test Segment 2026-03-18"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and WaiverForever connection described 
 Retrieves user info from WaiverForever.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/get-user-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/get-user-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,25 +53,29 @@ See the full [Get User Info action reference](actions/get-user-info.md), or [try
 Accepts a waiver in WaiverForever.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/accept-waiver" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/accept-waiver/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "waiverId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "waiverId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/accept-waiver', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/accept-waiver/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "waiverId": "string"
+    arguments: {
+      "waiverId": "string"
+    }
   })
 });
 

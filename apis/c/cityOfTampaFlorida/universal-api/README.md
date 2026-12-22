@@ -11,121 +11,128 @@ Browse Tampa events, news, meetings, and public service feeds
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Collection](actions/get-collection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cityOfTampaFlorida/latest/actions/get-collection?connectionId=$CONNECTION_ID&collectionId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cityOfTampaFlorida/actions/get-collection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collectionId": "string"
+  }
+}'
 ```
 
 ## Actions (20)
 
 ### Calendar Feed Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Calendar Feed Items](actions/list-calendar-feed-items.md) | GET | Retrieves calendar feed items from City of Tampa, Florida. |
+| [List Calendar Feed Items](actions/list-calendar-feed-items.md) | read | Retrieves calendar feed items from City of Tampa, Florida. |
 
 ### Collection Aggregation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection Aggregations](actions/get-collection-aggregations.md) | GET | Retrieves collection aggregations from City of Tampa, Florida. |
+| [Get Collection Aggregations](actions/get-collection-aggregations.md) | read | Retrieves collection aggregations from City of Tampa, Florida. |
 
 ### Collection Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection Item](actions/get-collection-item.md) | GET | Retrieves a collection item from City of Tampa, Florida. |
-| [List Collection Items](actions/list-collection-items.md) | GET | Retrieves collection items from City of Tampa, Florida. |
+| [Get Collection Item](actions/get-collection-item.md) | read | Retrieves a collection item from City of Tampa, Florida. |
+| [List Collection Items](actions/list-collection-items.md) | read | Retrieves collection items from City of Tampa, Florida. |
 
 ### Connected Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connected Records](actions/list-connected-records.md) | GET | Retrieves connected records from City of Tampa, Florida. |
+| [List Connected Records](actions/list-connected-records.md) | read | Retrieves connected records from City of Tampa, Florida. |
 
 ### Construction Project News Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Construction Project News Feed Items](actions/list-construction-project-news-feed-items.md) | GET | Retrieves construction project news feed items from City of Tampa, Florida. |
+| [List Construction Project News Feed Items](actions/list-construction-project-news-feed-items.md) | read | Retrieves construction project news feed items from City of Tampa, Florida. |
 
 ### Contract Administration News Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contract Administration News Feed Items](actions/list-contract-administration-news-feed-items.md) | GET | Retrieves contract administration news feed items from City of Tampa, Florida. |
+| [List Contract Administration News Feed Items](actions/list-contract-administration-news-feed-items.md) | read | Retrieves contract administration news feed items from City of Tampa, Florida. |
 
 ### Data Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection](actions/get-collection.md) | GET | Retrieves a data collection from City of Tampa, Florida. |
-| [List Data Collections](actions/list-data-collections.md) | GET | Retrieves data collections from City of Tampa, Florida. |
+| [Get Collection](actions/get-collection.md) | read | Retrieves a data collection from City of Tampa, Florida. |
+| [List Data Collections](actions/list-data-collections.md) | read | Retrieves data collections from City of Tampa, Florida. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Events](actions/list-all-events.md) | GET | Retrieves all events from City of Tampa, Florida. |
-| [List Events By Type](actions/list-events-by-type.md) | GET | Retrieves events by type from City of Tampa, Florida. |
+| [List All Events](actions/list-all-events.md) | read | Retrieves all events from City of Tampa, Florida. |
+| [List Events By Type](actions/list-events-by-type.md) | read | Retrieves events by type from City of Tampa, Florida. |
 
 ### Event Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Types](actions/list-event-types.md) | GET | Retrieves event types from City of Tampa, Florida. |
+| [List Event Types](actions/list-event-types.md) | read | Retrieves event types from City of Tampa, Florida. |
 
 ### Job Opening
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Job Openings](actions/list-job-openings.md) | GET | Retrieves job openings from City of Tampa, Florida. |
+| [List Job Openings](actions/list-job-openings.md) | read | Retrieves job openings from City of Tampa, Florida. |
 
 ### News Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List News Feed Items](actions/list-news-feed-items.md) | GET | Retrieves news feed items from City of Tampa, Florida. |
+| [List News Feed Items](actions/list-news-feed-items.md) | read | Retrieves news feed items from City of Tampa, Florida. |
 
 ### Police Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Police Events](actions/list-police-events.md) | GET | Retrieves police events from City of Tampa, Florida. |
+| [List Police Events](actions/list-police-events.md) | read | Retrieves police events from City of Tampa, Florida. |
 
 ### Police News Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Police News Feed Items](actions/list-police-news-feed-items.md) | GET | Retrieves police news feed items from City of Tampa, Florida. |
+| [List Police News Feed Items](actions/list-police-news-feed-items.md) | read | Retrieves police news feed items from City of Tampa, Florida. |
 
 ### Queryable Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection Queryables](actions/get-collection-queryables.md) | GET | Retrieves collection queryable fields from City of Tampa, Florida. |
+| [Get Collection Queryables](actions/get-collection-queryables.md) | read | Retrieves collection queryable fields from City of Tampa, Florida. |
 
 ### Related Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Related Records](actions/list-related-records.md) | GET | Retrieves related records from City of Tampa, Florida. |
+| [List Related Records](actions/list-related-records.md) | read | Retrieves related records from City of Tampa, Florida. |
 
 ### Search Api Capability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Search API Conformance](actions/get-search-api-conformance.md) | GET | Retrieves Search API conformance details from City of Tampa, Florida. |
+| [Get Search API Conformance](actions/get-search-api-conformance.md) | read | Retrieves Search API conformance details from City of Tampa, Florida. |
 
 ### Search Catalog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Search Catalog](actions/get-search-catalog.md) | GET | Retrieves the search catalog from City of Tampa, Florida. |
+| [Get Search Catalog](actions/get-search-catalog.md) | read | Retrieves the search catalog from City of Tampa, Florida. |
 

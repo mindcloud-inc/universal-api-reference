@@ -7,21 +7,30 @@ These examples use the MindCloud API key and PromptLayer Run Agent connection de
 Retrieves a list of workflows from PromptLayer.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/list-agents?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/list-agents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/list-agents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/list-agents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,31 +53,35 @@ See the full [List Agents action reference](actions/list-agents.md), or [try it 
 Adds a column to a PromptLayer evaluation pipeline.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/add-column-to-evaluation-pipeline" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/add-column-to-evaluation-pipeline/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reportId": "45405",
-  "columnType": "HUMAN",
-  "name": "Human Rating 2",
-  "configuration": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reportId": "45405",
+    "columnType": "HUMAN",
+    "name": "Human Rating 2",
+    "configuration": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/add-column-to-evaluation-pipeline', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/add-column-to-evaluation-pipeline/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "reportId": "45405",
-    "columnType": "HUMAN",
-    "name": "Human Rating 2",
-    "configuration": "[object Object]"
+    arguments: {
+      "reportId": "45405",
+      "columnType": "HUMAN",
+      "name": "Human Rating 2",
+      "configuration": "[object Object]"
+    }
   })
 });
 

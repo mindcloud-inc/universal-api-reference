@@ -11,79 +11,84 @@ Manage students, classes, attendance, payments, and prospects
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Students](actions/list-students.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/teachNGo/latest/actions/list-students?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teachNGo/actions/list-students/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Student Behaviours](actions/list-student-behaviours.md) | GET | Retrieves student behaviour records from Teach 'n Go. |
+| [List Student Behaviours](actions/list-student-behaviours.md) | read | Retrieves student behaviour records from Teach 'n Go. |
 
 ### Appointments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lessons](actions/list-lessons.md) | GET | Retrieves lessons from a Teach 'n Go course. |
+| [List Lessons](actions/list-lessons.md) | read | Retrieves lessons from a Teach 'n Go course. |
 
 ### Attendance Records
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Student Attendance](actions/list-student-attendance.md) | GET | Retrieves student attendance records from Teach 'n Go. |
+| [List Student Attendance](actions/list-student-attendance.md) | read | Retrieves student attendance records from Teach 'n Go. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Student](actions/create-student.md) | POST | Creates a new student in Teach 'n Go. |
-| [List Students](actions/list-students.md) | GET | Retrieves students from Teach 'n Go. |
+| [Create Student](actions/create-student.md) | create | Creates a new student in Teach 'n Go. |
+| [List Students](actions/list-students.md) | read | Retrieves students from Teach 'n Go. |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Receipts](actions/list-receipts.md) | GET | Retrieves receipts from Teach 'n Go. |
+| [List Receipts](actions/list-receipts.md) | read | Retrieves receipts from Teach 'n Go. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Courses](actions/list-courses.md) | GET | Retrieves courses from Teach 'n Go. |
+| [List Courses](actions/list-courses.md) | read | Retrieves courses from Teach 'n Go. |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Prospect](actions/create-prospect.md) | POST | Creates a new prospect in Teach 'n Go. |
-| [List Prospects](actions/list-prospects.md) | GET | Retrieves prospects from Teach 'n Go. |
+| [Create Prospect](actions/create-prospect.md) | create | Creates a new prospect in Teach 'n Go. |
+| [List Prospects](actions/list-prospects.md) | read | Retrieves prospects from Teach 'n Go. |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Student Note](actions/add-student-note.md) | POST | Creates a student note in Teach 'n Go. |
+| [Add Student Note](actions/add-student-note.md) | create | Creates a student note in Teach 'n Go. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrol Prospect in Lesson](actions/enrol-prospect-in-lesson.md) | POST | Enrols a prospect in a Teach 'n Go lesson. |
-| [Enroll Student in Class](actions/enroll-student-in-class.md) | POST | Enrolls a student in a Teach 'n Go class. |
+| [Enrol Prospect in Lesson](actions/enrol-prospect-in-lesson.md) | create | Enrols a prospect in a Teach 'n Go lesson. |
+| [Enroll Student in Class](actions/enroll-student-in-class.md) | create | Enrolls a student in a Teach 'n Go class. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payments from Teach 'n Go. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payments from Teach 'n Go. |
 

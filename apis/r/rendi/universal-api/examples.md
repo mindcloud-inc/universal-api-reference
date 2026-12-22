@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Rendi connection described in [auth
 Retrieves submitted FFmpeg commands from Rendi.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rendi/latest/actions/list-f-fmpeg-commands?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rendi/actions/list-f-fmpeg-commands/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rendi/latest/actions/list-f-fmpeg-commands?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rendi/actions/list-f-fmpeg-commands/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,19 +66,21 @@ See the full [List FFmpeg Commands action reference](actions/list-f-fmpeg-comman
 Submits an FFmpeg command for processing in Rendi.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rendi/latest/actions/run-f-fmpeg-command" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rendi/actions/run-f-fmpeg-command/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ffmpegCommand": "-i {{in_1}} -vf scale=1280:720 {{out_1}}",
-  "inputFiles": "[object Object]",
-  "outputFiles": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ffmpegCommand": "-i {{in_1}} -vf scale=1280:720 {{out_1}}",
+    "inputFiles": "[object Object]",
+    "outputFiles": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rendi/latest/actions/run-f-fmpeg-command', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rendi/actions/run-f-fmpeg-command/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,9 +88,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rendi/la
   },
   body: JSON.stringify({
     connectionId,
-    "ffmpegCommand": "-i {{in_1}} -vf scale=1280:720 {{out_1}}",
-    "inputFiles": "[object Object]",
-    "outputFiles": "[object Object]"
+    arguments: {
+      "ffmpegCommand": "-i {{in_1}} -vf scale=1280:720 {{out_1}}",
+      "inputFiles": "[object Object]",
+      "outputFiles": "[object Object]"
+    }
   })
 });
 

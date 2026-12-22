@@ -11,73 +11,78 @@ Manage KanbanFlow boards, tasks, users, and webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get board](actions/get-board.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kanbanFlow/latest/actions/get-board?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kanbanFlow/actions/get-board/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (22)
 
 ### Boards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get board](actions/get-board.md) | GET | Retrieves the structure of a KanbanFlow board. |
+| [Get board](actions/get-board.md) | read | Retrieves the structure of a KanbanFlow board. |
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add comment](actions/add-comment.md) | POST | Creates a new comment on a KanbanFlow task. |
-| [Delete comment](actions/delete-comment.md) | DELETE | Deletes an existing comment from a KanbanFlow task. |
-| [Get comments](actions/get-comments.md) | GET | Retrieves all comments for a KanbanFlow task. |
-| [Update comment](actions/update-comment.md) | PUT | Updates an existing comment on a KanbanFlow task. |
+| [Add comment](actions/add-comment.md) | create | Creates a new comment on a KanbanFlow task. |
+| [Delete comment](actions/delete-comment.md) | delete | Deletes an existing comment from a KanbanFlow task. |
+| [Get comments](actions/get-comments.md) | read | Retrieves all comments for a KanbanFlow task. |
+| [Update comment](actions/update-comment.md) | update | Updates an existing comment on a KanbanFlow task. |
 
 ### Labels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create label](actions/create-label.md) | POST | Creates a new label on a KanbanFlow task. |
-| [Delete label](actions/delete-label.md) | DELETE | Deletes an existing label from a KanbanFlow task. |
-| [Update label](actions/update-label.md) | PUT | Updates an existing label on a KanbanFlow task. |
+| [Create label](actions/create-label.md) | create | Creates a new label on a KanbanFlow task. |
+| [Delete label](actions/delete-label.md) | delete | Deletes an existing label from a KanbanFlow task. |
+| [Update label](actions/update-label.md) | update | Updates an existing label on a KanbanFlow task. |
 
 ### Subtasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create subtask](actions/create-subtask.md) | POST | Creates a new subtask in KanbanFlow. |
-| [Delete subtask](actions/delete-subtask.md) | DELETE | Deletes an existing subtask from KanbanFlow. |
-| [Update subtask](actions/update-subtask.md) | PUT | Updates an existing subtask in KanbanFlow. |
+| [Create subtask](actions/create-subtask.md) | create | Creates a new subtask in KanbanFlow. |
+| [Delete subtask](actions/delete-subtask.md) | delete | Deletes an existing subtask from KanbanFlow. |
+| [Update subtask](actions/update-subtask.md) | update | Updates an existing subtask in KanbanFlow. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create task](actions/create-task.md) | POST | Creates a new task in KanbanFlow. |
-| [Delete task](actions/delete-task.md) | DELETE | Deletes an existing task from KanbanFlow. |
-| [Get task by ID](actions/get-task-by-id.md) | GET | Retrieves a task from KanbanFlow by ID. |
-| [Get tasks by column](actions/get-tasks-by-column.md) | GET | Retrieves tasks from a KanbanFlow column. |
-| [Update task](actions/update-task.md) | PUT | Updates an existing task in KanbanFlow. |
+| [Create task](actions/create-task.md) | create | Creates a new task in KanbanFlow. |
+| [Delete task](actions/delete-task.md) | delete | Deletes an existing task from KanbanFlow. |
+| [Get task by ID](actions/get-task-by-id.md) | read | Retrieves a task from KanbanFlow by ID. |
+| [Get tasks by column](actions/get-tasks-by-column.md) | read | Retrieves tasks from a KanbanFlow column. |
+| [Update task](actions/update-task.md) | update | Updates an existing task in KanbanFlow. |
 
 ### Timesheet Entries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add manual time entry](actions/add-manual-time-entry.md) | POST | Creates a new manual time entry in KanbanFlow. |
-| [Delete manual time entry](actions/delete-manual-time-entry.md) | DELETE | Deletes an existing manual time entry from KanbanFlow. |
-| [Get board time entries](actions/get-board-time-entries.md) | GET | Retrieves board time entries from KanbanFlow for a time period. |
-| [Get manual time entries](actions/get-manual-time-entries.md) | GET | Retrieves all manual time entries for a KanbanFlow task. |
-| [Update manual time entry](actions/update-manual-time-entry.md) | PUT | Updates an existing manual time entry in KanbanFlow. |
+| [Add manual time entry](actions/add-manual-time-entry.md) | create | Creates a new manual time entry in KanbanFlow. |
+| [Delete manual time entry](actions/delete-manual-time-entry.md) | delete | Deletes an existing manual time entry from KanbanFlow. |
+| [Get board time entries](actions/get-board-time-entries.md) | read | Retrieves board time entries from KanbanFlow for a time period. |
+| [Get manual time entries](actions/get-manual-time-entries.md) | read | Retrieves all manual time entries for a KanbanFlow task. |
+| [Update manual time entry](actions/update-manual-time-entry.md) | update | Updates an existing manual time entry in KanbanFlow. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get users](actions/get-users.md) | GET | Retrieves all users on a KanbanFlow board. |
+| [Get users](actions/get-users.md) | read | Retrieves all users on a KanbanFlow board. |
 

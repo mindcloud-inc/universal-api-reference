@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Curator connection described in [au
 Retrieves feeds from Curator.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/curator/latest/actions/list-feeds?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/curator/actions/list-feeds/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/curator/latest/actions/list-feeds?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/curator/actions/list-feeds/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,31 +65,12 @@ See the full [List Feeds action reference](actions/list-feeds.md), or [try it in
 Creates an ad or custom post in Curator.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/curator/latest/actions/create-ad" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/curator/actions/create-ad/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "feedId": "string",
-  "networkId": 1,
-  "name": "Ava Chen",
-  "positionStart": 1,
-  "positionRepeats": true,
-  "text": "string",
-  "status": "string",
-  "clickAction": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/curator/latest/actions/create-ad', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "feedId": "string",
     "networkId": 1,
     "name": "Ava Chen",
@@ -91,6 +79,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/curator/
     "text": "string",
     "status": "string",
     "clickAction": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/curator/actions/create-ad/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "feedId": "string",
+      "networkId": 1,
+      "name": "Ava Chen",
+      "positionStart": 1,
+      "positionRepeats": true,
+      "text": "string",
+      "status": "string",
+      "clickAction": "string"
+    }
   })
 });
 

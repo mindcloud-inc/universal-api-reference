@@ -3,31 +3,33 @@
 Creates a todo in a Morningmate project.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/morningmate/latest/actions/create-todo
+POST https://connect.mindcloud.co/v2/universal/apps/morningmate/actions/create-todo/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Morningmate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Morningmate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/morningmate/latest/actions/create-todo" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/morningmate/actions/create-todo/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": 1,
-  "registerId": "string",
-  "title": "string",
-  "todoList[]": [
-    {}
-  ],
-  "todoList[].contents": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "registerId": "string",
+    "title": "string",
+    "todoList[]": [
+      {}
+    ],
+    "todoList[].contents": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/morningmate/latest/actions/create-todo', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/morningmate/actions/create-todo/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/morningm
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": 1,
-    "registerId": "string",
-    "title": "string",
-    "todoList[]": [{}],
-    "todoList[].contents": "string"
+    arguments: {
+      "projectId": 1,
+      "registerId": "string",
+      "title": "string",
+      "todoList[]": [{}],
+      "todoList[].contents": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

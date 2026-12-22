@@ -11,70 +11,75 @@ Lumin: Create, edit, sign, and manage documents and agreements
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Information](actions/get-user-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lumin/latest/actions/get-user-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lumin/actions/get-user-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST |  |
+| [Create Document](actions/create-document.md) | create |  |
 
 ### Signature Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Signature Request](actions/cancel-signature-request.md) | DELETE |  |
-| [Get Signature Request](actions/get-signature-request.md) | GET |  |
-| [Send Reminder Emails](actions/send-reminder-emails.md) | PUT |  |
-| [Send Signature Request](actions/send-signature-request.md) | POST |  |
-| [Update Signature Request](actions/update-signature-request.md) | PUT |  |
+| [Cancel Signature Request](actions/cancel-signature-request.md) | delete |  |
+| [Get Signature Request](actions/get-signature-request.md) | read |  |
+| [Send Reminder Emails](actions/send-reminder-emails.md) | update |  |
+| [Send Signature Request](actions/send-signature-request.md) | create |  |
+| [Update Signature Request](actions/update-signature-request.md) | update |  |
 
 ### Signature Request File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download File](actions/download-file.md) | GET |  |
-| [Download File As File URL](actions/download-file-as-file-url.md) | GET |  |
-| [Get Signature Request File](actions/get-signature-request-file.md) | GET |  |
+| [Download File](actions/download-file.md) | read |  |
+| [Download File As File URL](actions/download-file-as-file-url.md) | read |  |
+| [Get Signature Request File](actions/get-signature-request-file.md) | read |  |
 
 ### Signing Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Signing Link](actions/get-signing-link.md) | GET |  |
+| [Get Signing Link](actions/get-signing-link.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [List Templates](actions/list-templates.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Information](actions/get-user-information.md) | GET |  |
+| [Get User Information](actions/get-user-information.md) | read |  |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workspace Information](actions/get-workspace-information.md) | GET |  |
+| [Get Workspace Information](actions/get-workspace-information.md) | read |  |
 
 ### Workspace Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspace Members](actions/list-workspace-members.md) | GET |  |
+| [List Workspace Members](actions/list-workspace-members.md) | read |  |
 

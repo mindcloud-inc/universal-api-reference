@@ -11,33 +11,38 @@ Generate Luma videos and manage PiAPI video-generation tasks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get PiAPI Account Info](actions/get-piapi-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPILumaUnofficial/latest/actions/get-piapi-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPILumaUnofficial/actions/get-piapi-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Luma Task](actions/cancel-luma-task.md) | DELETE | Cancels an existing Luma task in PiAPI. |
-| [Cancel Luma Tasks](actions/cancel-luma-tasks.md) | DELETE | Cancels Luma tasks in PiAPI created before a timestamp. |
-| [Create Luma Task](actions/create-luma-task.md) | POST | Creates a new Luma task in PiAPI. |
-| [Get Luma Task](actions/get-luma-task.md) | GET | Retrieves a Luma task from PiAPI. |
-| [List PiAPI Luma Task History](actions/list-piapi-luma-task-history.md) | GET | Retrieves Luma task history from PiAPI. |
+| [Cancel Luma Task](actions/cancel-luma-task.md) | delete | Cancels an existing Luma task in PiAPI. |
+| [Cancel Luma Tasks](actions/cancel-luma-tasks.md) | delete | Cancels Luma tasks in PiAPI created before a timestamp. |
+| [Create Luma Task](actions/create-luma-task.md) | create | Creates a new Luma task in PiAPI. |
+| [Get Luma Task](actions/get-luma-task.md) | read | Retrieves a Luma task from PiAPI. |
+| [List PiAPI Luma Task History](actions/list-piapi-luma-task-history.md) | read | Retrieves Luma task history from PiAPI. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get PiAPI Account Info](actions/get-piapi-account-info.md) | GET | Retrieves connected account details from PiAPI. |
-| [Get PiAPI Active Tasks](actions/list-piapi-active-tasks.md) | GET | Retrieves active task counts from PiAPI. |
+| [Get PiAPI Account Info](actions/get-piapi-account-info.md) | read | Retrieves connected account details from PiAPI. |
+| [Get PiAPI Active Tasks](actions/list-piapi-active-tasks.md) | read | Retrieves active task counts from PiAPI. |
 

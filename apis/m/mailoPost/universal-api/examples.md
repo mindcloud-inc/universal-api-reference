@@ -7,19 +7,26 @@ These examples use the MindCloud API key and MailoPost connection described in [
 Retrieves account balance details from MailoPost.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailoPost/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailoPost/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mailoPost/latest/actions/get-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailoPost/actions/get-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,19 +61,21 @@ See the full [Get Balance action reference](actions/get-balance.md), or [try it 
 Creates a new campaign in MailoPost.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailoPost/latest/actions/create-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailoPost/actions/create-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fromEmail": "ava@example.com",
-  "subject": "string",
-  "html": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fromEmail": "ava@example.com",
+    "subject": "string",
+    "html": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailoPost/latest/actions/create-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailoPost/actions/create-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,9 +83,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mailoPos
   },
   body: JSON.stringify({
     connectionId,
-    "fromEmail": "ava@example.com",
-    "subject": "string",
-    "html": "string"
+    arguments: {
+      "fromEmail": "ava@example.com",
+      "subject": "string",
+      "html": "string"
+    }
   })
 });
 

@@ -3,26 +3,28 @@
 Obtains an access token from Aqara Home for SG.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/aqaraHomeForSG/latest/actions/get-access-token
+POST https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForSG/actions/get-access-token/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Aqara Home for SG `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Aqara Home for SG `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aqaraHomeForSG/latest/actions/get-access-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForSG/actions/get-access-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "authCode": "string",
-  "account": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "authCode": "string",
+    "account": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aqaraHomeForSG/latest/actions/get-access-token', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForSG/actions/get-access-token/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aqaraHom
   },
   body: JSON.stringify({
     connectionId,
-    "authCode": "string",
-    "account": "string"
+    arguments: {
+      "authCode": "string",
+      "account": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,22 +11,27 @@ Run PDF4me document conversion, OCR, metadata extraction, generation, and PDF pr
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate Credentials](actions/validate-credentials.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDF4meConnect/latest/actions/validate-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDF4meConnect/actions/validate-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Credentials](actions/validate-credentials.md) | GET |  |
+| [Validate Credentials](actions/validate-credentials.md) | read |  |
 

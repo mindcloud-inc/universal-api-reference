@@ -11,103 +11,108 @@ Access DataForB2B's real-time company, people, enrichment, typeahead, webhook, a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves account details from DataForB2B. |
+| [Get Account](actions/get-account.md) | read | Retrieves account details from DataForB2B. |
 
 ### Agentic Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Agentic Search](actions/agentic-search.md) | GET | Searches DataForB2B with a prompt. |
+| [Agentic Search](actions/agentic-search.md) | read | Searches DataForB2B with a prompt. |
 
 ### Category Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Categories Typeahead](actions/categories-typeahead.md) | GET | Retrieves category suggestions from DataForB2B. |
+| [Categories Typeahead](actions/categories-typeahead.md) | read | Retrieves category suggestions from DataForB2B. |
 
 ### Company Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Companies](actions/search-companies.md) | GET | Searches for companies in DataForB2B. |
+| [Search Companies](actions/search-companies.md) | read | Searches for companies in DataForB2B. |
 
 ### Company Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Companies Typeahead](actions/companies-typeahead.md) | GET | Retrieves company suggestions from DataForB2B. |
+| [Companies Typeahead](actions/companies-typeahead.md) | read | Retrieves company suggestions from DataForB2B. |
 
 ### Enriched Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich Company](actions/enrich-company.md) | GET | Retrieves enriched company data from DataForB2B. |
+| [Enrich Company](actions/enrich-company.md) | read | Retrieves enriched company data from DataForB2B. |
 
 ### Enriched Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich Profile](actions/enrich-profile.md) | GET | Retrieves enriched profile data from DataForB2B. |
+| [Enrich Profile](actions/enrich-profile.md) | read | Retrieves enriched profile data from DataForB2B. |
 
 ### Filter Translation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Text To Filters](actions/text-to-filters.md) | GET | Converts text into DataForB2B search filters. |
+| [Text To Filters](actions/text-to-filters.md) | read | Converts text into DataForB2B search filters. |
 
 ### Industry Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Industries Typeahead](actions/industries-typeahead.md) | GET | Retrieves industry suggestions from DataForB2B. |
+| [Industries Typeahead](actions/industries-typeahead.md) | read | Retrieves industry suggestions from DataForB2B. |
 
 ### Location Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Locations Typeahead](actions/locations-typeahead.md) | GET | Retrieves location suggestions from DataForB2B. |
+| [Locations Typeahead](actions/locations-typeahead.md) | read | Retrieves location suggestions from DataForB2B. |
 
 ### Monitored Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Profiles To Monitor](actions/add-profiles-to-monitor.md) | PUT | Adds profiles to monitoring in DataForB2B. |
-| [Remove Profiles From Monitoring](actions/remove-profiles-from-monitoring.md) | DELETE | Removes profiles from monitoring in DataForB2B. |
+| [Add Profiles To Monitor](actions/add-profiles-to-monitor.md) | update | Adds profiles to monitoring in DataForB2B. |
+| [Remove Profiles From Monitoring](actions/remove-profiles-from-monitoring.md) | delete | Removes profiles from monitoring in DataForB2B. |
 
 ### Person Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search People](actions/search-people.md) | GET | Searches for people in DataForB2B. |
+| [Search People](actions/search-people.md) | read | Searches for people in DataForB2B. |
 
 ### Webhook Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhook Events](actions/list-webhook-events.md) | GET | Retrieves webhook events from DataForB2B. |
+| [List Webhook Events](actions/list-webhook-events.md) | read | Retrieves webhook events from DataForB2B. |
 
 ### Webhook Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Subscription](actions/create-webhook-subscription.md) | POST | Creates a webhook subscription in DataForB2B. |
-| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | DELETE | Deletes a webhook subscription from DataForB2B. |
-| [Get Webhook Subscription](actions/get-webhook-subscription.md) | GET | Retrieves a webhook subscription from DataForB2B. |
+| [Create Webhook Subscription](actions/create-webhook-subscription.md) | create | Creates a webhook subscription in DataForB2B. |
+| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | delete | Deletes a webhook subscription from DataForB2B. |
+| [Get Webhook Subscription](actions/get-webhook-subscription.md) | read | Retrieves a webhook subscription from DataForB2B. |
 

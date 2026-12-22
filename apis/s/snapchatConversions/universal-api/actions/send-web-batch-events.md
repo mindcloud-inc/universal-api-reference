@@ -3,29 +3,31 @@
 Creates a batch of web conversion events in Snapchat Conversions.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/snapchatConversions/latest/actions/send-web-batch-events
+POST https://connect.mindcloud.co/v2/universal/apps/snapchatConversions/actions/send-web-batch-events/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Snapchat Conversions `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Snapchat Conversions `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/snapchatConversions/latest/actions/send-web-batch-events" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snapchatConversions/actions/send-web-batch-events/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "pixelId": "string",
-  "data": {},
-  "data[].eventName": "Ava Chen",
-  "data[].eventTime": 1,
-  "data[].eventSourceUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pixelId": "string",
+    "data": {},
+    "data[].eventName": "Ava Chen",
+    "data[].eventTime": 1,
+    "data[].eventSourceUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/snapchatConversions/latest/actions/send-web-batch-events', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/snapchatConversions/actions/send-web-batch-events/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/snapchat
   },
   body: JSON.stringify({
     connectionId,
-    "pixelId": "string",
-    "data": {},
-    "data[].eventName": "Ava Chen",
-    "data[].eventTime": 1,
-    "data[].eventSourceUrl": "https://example.com"
+    arguments: {
+      "pixelId": "string",
+      "data": {},
+      "data[].eventName": "Ava Chen",
+      "data[].eventTime": 1,
+      "data[].eventSourceUrl": "https://example.com"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

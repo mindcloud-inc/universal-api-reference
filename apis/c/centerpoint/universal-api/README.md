@@ -11,262 +11,269 @@ Centerpoint through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Properties](actions/list-properties.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/centerpoint/latest/actions/list-properties?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/centerpoint/actions/list-properties/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (66)
 
 ### Budget Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Budget Entries](actions/list-budget-entries.md) | GET |  |
+| [List Budget Entries](actions/list-budget-entries.md) | read |  |
 
 ### Budget Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Budget Type](actions/get-budget-type.md) | GET |  |
-| [List Budget Types](actions/list-budget-types.md) | GET |  |
+| [Get Budget Type](actions/get-budget-type.md) | read |  |
+| [List Budget Types](actions/list-budget-types.md) | read |  |
 
 ### Building
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Building](actions/get-building.md) | GET |  |
+| [Get Building](actions/get-building.md) | read |  |
 
 ### Building Division
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Building Division](actions/get-building-division.md) | GET |  |
+| [Get Building Division](actions/get-building-division.md) | read |  |
 
 ### Building Outline
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Building Outline](actions/get-building-outline.md) | GET |  |
+| [Get Building Outline](actions/get-building-outline.md) | read |  |
 
 ### Building Photo
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Building Photo](actions/get-building-photo.md) | GET |  |
+| [Get Building Photo](actions/get-building-photo.md) | read |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Company](actions/update-company.md) | PUT |  |
+| [Update Company](actions/update-company.md) | update |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST |  |
-| [Get Company](actions/get-single-company.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
+| [Create Company](actions/create-company.md) | create |  |
+| [Get Company](actions/get-single-company.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
 
 ### Cost Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Cost Code](actions/get-cost-code.md) | GET |  |
-| [List Cost Codes](actions/list-cost-codes.md) | GET |  |
+| [Get Cost Code](actions/get-cost-code.md) | read |  |
+| [List Cost Codes](actions/list-cost-codes.md) | read |  |
 
 ### Employee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Employee](actions/get-employee.md) | GET |  |
-| [List Employees](actions/list-employees.md) | GET |  |
+| [Get Employee](actions/get-employee.md) | read |  |
+| [List Employees](actions/list-employees.md) | read |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get File](actions/get-file.md) | GET |  |
-| [List Files](actions/list-files.md) | GET |  |
+| [Get File](actions/get-file.md) | read |  |
+| [List Files](actions/list-files.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create File](actions/create-file.md) | POST |  |
-| [Create File Upload](actions/create-file-upload.md) | POST |  |
+| [Create File](actions/create-file.md) | create |  |
+| [Create File Upload](actions/create-file-upload.md) | create |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Invoice](actions/update-invoice.md) | PUT |  |
+| [Update Invoice](actions/update-invoice.md) | update |  |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Productions With Domain Production Only](actions/list-productions-with-domain-production-only.md) | GET |  |
+| [List Productions With Domain Production Only](actions/list-productions-with-domain-production-only.md) | read |  |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Location](actions/get-location.md) | GET |  |
-| [List Locations](actions/list-locations.md) | GET |  |
+| [Get Location](actions/get-location.md) | read |  |
+| [List Locations](actions/list-locations.md) | read |  |
 
 ### Material
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Material](actions/get-material.md) | GET |  |
-| [List Materials](actions/list-materials.md) | GET |  |
+| [Get Material](actions/get-material.md) | read |  |
+| [List Materials](actions/list-materials.md) | read |  |
 
 ### Model File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Model Files](actions/list-model-files.md) | GET |  |
+| [List Model Files](actions/list-model-files.md) | read |  |
 
 ### Opportunity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Opportunity](actions/create-opportunity.md) | POST |  |
-| [Get Opportunity](actions/get-opportunity.md) | GET |  |
-| [List Opportunities](actions/list-opportunities.md) | GET |  |
+| [Create Opportunity](actions/create-opportunity.md) | create |  |
+| [Get Opportunity](actions/get-opportunity.md) | read |  |
+| [List Opportunities](actions/list-opportunities.md) | read |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
 
 ### Product Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Template](actions/get-product-template.md) | GET |  |
-| [List Product Templates](actions/list-product-templates.md) | GET |  |
+| [Get Product Template](actions/get-product-template.md) | read |  |
+| [List Product Templates](actions/list-product-templates.md) | read |  |
 
 ### Product Template Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Product Template Tags](actions/list-product-template-tags.md) | GET |  |
+| [List Product Template Tags](actions/list-product-template-tags.md) | read |  |
 
 ### Production
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Production](actions/get-single-production.md) | GET |  |
-| [List Productions](actions/list-productions.md) | GET |  |
+| [Get Production](actions/get-single-production.md) | read |  |
+| [List Productions](actions/list-productions.md) | read |  |
 
 ### Production Day
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Production Day](actions/get-production-day.md) | GET |  |
-| [List Production Days](actions/list-production-days.md) | GET |  |
+| [Get Production Day](actions/get-production-day.md) | read |  |
+| [List Production Days](actions/list-production-days.md) | read |  |
 
 ### Production Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Production Item](actions/get-production-item.md) | GET |  |
-| [List Production Items](actions/list-production-items.md) | GET |  |
+| [Get Production Item](actions/get-production-item.md) | read |  |
+| [List Production Items](actions/list-production-items.md) | read |  |
 
 ### Production Material
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Production Materials](actions/list-production-materials.md) | GET |  |
-| [List Production Materials by Production](actions/list-production-materials-by-production.md) | GET |  |
+| [List Production Materials](actions/list-production-materials.md) | read |  |
+| [List Production Materials by Production](actions/list-production-materials-by-production.md) | read |  |
 
 ### Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Property](actions/create-property.md) | POST |  |
-| [Get Property](actions/get-single-property.md) | GET |  |
-| [List Properties](actions/list-properties.md) | GET |  |
-| [Update Property](actions/update-property.md) | PUT |  |
+| [Create Property](actions/create-property.md) | create |  |
+| [Get Property](actions/get-single-property.md) | read |  |
+| [List Properties](actions/list-properties.md) | read |  |
+| [Update Property](actions/update-property.md) | update |  |
 
 ### Purchase Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Production Purchase Orders](actions/list-production-purchase-orders.md) | GET |  |
-| [List Purchase Orders](actions/list-purchase-orders.md) | GET |  |
+| [List Production Purchase Orders](actions/list-production-purchase-orders.md) | read |  |
+| [List Purchase Orders](actions/list-purchase-orders.md) | read |  |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Service](actions/get-service.md) | GET |  |
-| [List Services](actions/list-services.md) | GET |  |
+| [Get Service](actions/get-service.md) | read |  |
+| [List Services](actions/list-services.md) | read |  |
 
 ### Service Agreement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Service Agreement](actions/get-service-agreement.md) | GET |  |
-| [List Service Agreements](actions/list-service-agreements.md) | GET |  |
+| [Get Service Agreement](actions/get-service-agreement.md) | read |  |
+| [List Service Agreements](actions/list-service-agreements.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Task](actions/get-task.md) | GET |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
 
 ### Tax Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tax Code](actions/get-tax-code.md) | GET |  |
-| [List Tax Codes](actions/list-tax-codes.md) | GET |  |
+| [Get Tax Code](actions/get-tax-code.md) | read |  |
+| [List Tax Codes](actions/list-tax-codes.md) | read |  |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transaction](actions/create-transaction.md) | POST |  |
+| [Create Transaction](actions/create-transaction.md) | create |  |
 
 ### Warranty
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Warranty](actions/get-warranty.md) | GET |  |
-| [List Warranties](actions/list-warranties.md) | GET |  |
+| [Get Warranty](actions/get-warranty.md) | read |  |
+| [List Warranties](actions/list-warranties.md) | read |  |
 
 ### Work Time Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Work Time Entry](actions/get-work-time-entry.md) | GET |  |
-| [List Work Time Entries](actions/list-work-time-entries.md) | GET |  |
+| [Get Work Time Entry](actions/get-work-time-entry.md) | read |  |
+| [List Work Time Entries](actions/list-work-time-entries.md) | read |  |
 

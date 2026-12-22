@@ -3,28 +3,30 @@
 Creates a new phase in Float.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/float/latest/actions/create-phase
+POST https://connect.mindcloud.co/v2/universal/apps/float/actions/create-phase/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Float `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Float `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/float/latest/actions/create-phase" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/float/actions/create-phase/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "endDate": "2026-03-18",
-  "name": "Discovery",
-  "projectId": "11207922",
-  "startDate": "2026-03-17"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "endDate": "2026-03-18",
+    "name": "Discovery",
+    "projectId": "11207922",
+    "startDate": "2026-03-17"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/float/latest/actions/create-phase', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/float/actions/create-phase/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/float/la
   },
   body: JSON.stringify({
     connectionId,
-    "endDate": "2026-03-18",
-    "name": "Discovery",
-    "projectId": "11207922",
-    "startDate": "2026-03-17"
+    arguments: {
+      "endDate": "2026-03-18",
+      "name": "Discovery",
+      "projectId": "11207922",
+      "startDate": "2026-03-17"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

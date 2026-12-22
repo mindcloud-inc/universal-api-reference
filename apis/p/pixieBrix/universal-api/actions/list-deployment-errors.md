@@ -3,28 +3,38 @@
 Retrieves recent deployment errors from PixieBrix.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pixieBrix/latest/actions/list-deployment-errors
+POST https://connect.mindcloud.co/v2/universal/apps/pixieBrix/actions/list-deployment-errors/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PixieBrix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PixieBrix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pixieBrix/latest/actions/list-deployment-errors?connectionId=$CONNECTION_ID&deploymentPk=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pixieBrix/actions/list-deployment-errors/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "deploymentPk": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "deploymentPk": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pixieBrix/latest/actions/list-deployment-errors?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pixieBrix/actions/list-deployment-errors/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "deploymentPk": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

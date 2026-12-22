@@ -11,106 +11,111 @@ RegFox is an event registration and ticketing platform for forms, orders, regist
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Ping](actions/ping.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/regFox/latest/actions/ping?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/regFox/actions/ping/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Coupon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Coupon](actions/create-coupon.md) | POST | Creates a coupon in the RegFox account. |
-| [Delete Coupon](actions/delete-coupon.md) | DELETE | Deletes an existing coupon from the RegFox account. |
-| [Get Coupon](actions/get-coupon.md) | GET | Retrieves coupon details from the RegFox account. |
-| [List Form Coupons](actions/list-form-coupons.md) | GET | Retrieves coupons for a RegFox form. |
-| [List Global Coupons](actions/list-global-coupons.md) | GET | Retrieves global coupons from the RegFox account. |
-| [Update Coupon](actions/update-coupon.md) | PUT | Updates an existing coupon in the RegFox account. |
+| [Create Coupon](actions/create-coupon.md) | create | Creates a coupon in the RegFox account. |
+| [Delete Coupon](actions/delete-coupon.md) | delete | Deletes an existing coupon from the RegFox account. |
+| [Get Coupon](actions/get-coupon.md) | read | Retrieves coupon details from the RegFox account. |
+| [List Form Coupons](actions/list-form-coupons.md) | read | Retrieves coupons for a RegFox form. |
+| [List Global Coupons](actions/list-global-coupons.md) | read | Retrieves global coupons from the RegFox account. |
+| [Update Coupon](actions/update-coupon.md) | update | Updates an existing coupon in the RegFox account. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves customer details from the RegFox account. |
-| [Search Customers](actions/search-customers.md) | GET | Finds matching customers in the RegFox account. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves customer details from the RegFox account. |
+| [Search Customers](actions/search-customers.md) | read | Finds matching customers in the RegFox account. |
 
 ### Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping](actions/ping.md) | GET | Retrieves the RegFox API healthcheck response. |
+| [Ping](actions/ping.md) | read | Retrieves the RegFox API healthcheck response. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form](actions/get-form.md) | GET | Retrieves form details from the RegFox account. |
-| [List Forms](actions/list-forms.md) | GET | Retrieves forms from the RegFox account. |
+| [Get Form](actions/get-form.md) | read | Retrieves form details from the RegFox account. |
+| [List Forms](actions/list-forms.md) | read | Retrieves forms from the RegFox account. |
 
 ### Inventory Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Inventory](actions/list-form-inventory.md) | GET | Retrieves inventory items for a RegFox form. |
+| [List Form Inventory](actions/list-form-inventory.md) | read | Retrieves inventory items for a RegFox form. |
 
 ### Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Membership](actions/get-membership.md) | GET | Retrieves membership details from the RegFox account. |
-| [Search Memberships](actions/search-memberships.md) | GET | Finds matching memberships in the RegFox account. |
+| [Get Membership](actions/get-membership.md) | read | Retrieves membership details from the RegFox account. |
+| [Search Memberships](actions/search-memberships.md) | read | Finds matching memberships in the RegFox account. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order](actions/get-order.md) | GET | Retrieves order details from the RegFox account. |
-| [Search Orders](actions/search-orders.md) | GET | Finds matching orders in the RegFox account. |
+| [Get Order](actions/get-order.md) | read | Retrieves order details from the RegFox account. |
+| [Search Orders](actions/search-orders.md) | read | Finds matching orders in the RegFox account. |
 
 ### Registrant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check In Registrant](actions/check-in-registrant.md) | PUT | Checks in a registrant in the RegFox account. |
-| [Get Registrant](actions/get-registrant.md) | GET | Retrieves registrant details from the RegFox account. |
-| [Search Registrants](actions/search-registrants.md) | GET | Finds matching registrants in the RegFox account. |
+| [Check In Registrant](actions/check-in-registrant.md) | update | Checks in a registrant in the RegFox account. |
+| [Get Registrant](actions/get-registrant.md) | read | Retrieves registrant details from the RegFox account. |
+| [Search Registrants](actions/search-registrants.md) | read | Finds matching registrants in the RegFox account. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subscription](actions/get-subscription.md) | GET | Retrieves subscription details from the RegFox account. |
-| [Search Subscriptions](actions/search-subscriptions.md) | GET | Finds matching subscriptions in the RegFox account. |
+| [Get Subscription](actions/get-subscription.md) | read | Retrieves subscription details from the RegFox account. |
+| [Search Subscriptions](actions/search-subscriptions.md) | read | Finds matching subscriptions in the RegFox account. |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ticket](actions/get-ticket.md) | GET | Retrieves ticket details from the RegFox account. |
-| [Search Tickets](actions/search-tickets.md) | GET | Finds matching tickets in the RegFox account. |
+| [Get Ticket](actions/get-ticket.md) | read | Retrieves ticket details from the RegFox account. |
+| [Search Tickets](actions/search-tickets.md) | read | Finds matching tickets in the RegFox account. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves transaction details from the RegFox account. |
-| [Search Transactions](actions/search-transactions.md) | GET | Finds matching transactions in the RegFox account. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves transaction details from the RegFox account. |
+| [Search Transactions](actions/search-transactions.md) | read | Finds matching transactions in the RegFox account. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a webhook in the RegFox account. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from the RegFox account. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves webhook details from the RegFox account. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from the RegFox account. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in the RegFox account. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a webhook in the RegFox account. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from the RegFox account. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves webhook details from the RegFox account. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from the RegFox account. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in the RegFox account. |
 

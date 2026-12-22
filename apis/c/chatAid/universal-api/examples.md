@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Chat Aid connection described in [a
 Submits a question to Chat Aid for asynchronous completion.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatAid/latest/actions/submit-question?connectionId=$CONNECTION_ID&prompt=What%20is%20our%20refund%20policy%3F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatAid/actions/submit-question/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prompt": "What is our refund policy?"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "prompt": "What is our refund policy?"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chatAid/latest/actions/submit-question?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatAid/actions/submit-question/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "prompt": "What is our refund policy?"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +61,19 @@ See the full [Submit Question action reference](actions/submit-question.md), or 
 Uploads new custom sources to Chat Aid.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatAid/latest/actions/upload-custom-sources" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatAid/actions/upload-custom-sources/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "files": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "files": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatAid/latest/actions/upload-custom-sources', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatAid/actions/upload-custom-sources/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +81,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chatAid/
   },
   body: JSON.stringify({
     connectionId,
-    "files": "string"
+    arguments: {
+      "files": "string"
+    }
   })
 });
 

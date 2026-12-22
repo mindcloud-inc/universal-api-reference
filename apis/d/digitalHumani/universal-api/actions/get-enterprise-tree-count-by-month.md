@@ -3,28 +3,38 @@
 Retrieves an enterprise's monthly tree count from Digital Humani.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/digitalHumani/latest/actions/get-enterprise-tree-count-by-month
+POST https://connect.mindcloud.co/v2/universal/apps/digitalHumani/actions/get-enterprise-tree-count-by-month/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Digital Humani `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Digital Humani `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/digitalHumani/latest/actions/get-enterprise-tree-count-by-month?connectionId=$CONNECTION_ID&month=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digitalHumani/actions/get-enterprise-tree-count-by-month/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "month": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "month": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/digitalHumani/latest/actions/get-enterprise-tree-count-by-month?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/digitalHumani/actions/get-enterprise-tree-count-by-month/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "month": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

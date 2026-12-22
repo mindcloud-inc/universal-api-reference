@@ -10,34 +10,39 @@ Track mining coin, hardware, and pool data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Coins](actions/list-coins.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/minerstat/latest/actions/list-coins?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/minerstat/actions/list-coins/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Coin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Coins](actions/list-coins.md) | GET | Retrieves coins from the Minerstat catalog. |
+| [List Coins](actions/list-coins.md) | read | Retrieves coins from the Minerstat catalog. |
 
 ### Hardware
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Hardware](actions/list-hardware.md) | GET | Retrieves mining hardware from the Minerstat catalog. |
+| [List Hardware](actions/list-hardware.md) | read | Retrieves mining hardware from the Minerstat catalog. |
 
 ### Pool
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pools](actions/list-pools.md) | GET | Retrieves mining pools from the Minerstat catalog. |
+| [List Pools](actions/list-pools.md) | read | Retrieves mining pools from the Minerstat catalog. |
 

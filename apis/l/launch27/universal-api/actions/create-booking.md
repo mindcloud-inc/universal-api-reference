@@ -3,43 +3,20 @@
 Creates a new booking in Launch27.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/launch27/latest/actions/create-booking
+POST https://connect.mindcloud.co/v2/universal/apps/launch27/actions/create-booking/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Launch27 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Launch27 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/launch27/latest/actions/create-booking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/launch27/actions/create-booking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "user": {},
-  "address": "string",
-  "city": "string",
-  "state": "string",
-  "zip": "string",
-  "phone": "string",
-  "location_id": 1,
-  "frequency_id": 1,
-  "service_date": "string",
-  "arrival_window": 1,
-  "services": {},
-  "payment_method": "cash"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/launch27/latest/actions/create-booking', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "user": {},
     "address": "string",
     "city": "string",
@@ -52,6 +29,33 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/launch27
     "arrival_window": 1,
     "services": {},
     "payment_method": "cash"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/launch27/actions/create-booking/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "user": {},
+      "address": "string",
+      "city": "string",
+      "state": "string",
+      "zip": "string",
+      "phone": "string",
+      "location_id": 1,
+      "frequency_id": 1,
+      "service_date": "string",
+      "arrival_window": 1,
+      "services": {},
+      "payment_method": "cash"
+    }
   })
 });
 
@@ -60,7 +64,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

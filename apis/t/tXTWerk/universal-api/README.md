@@ -11,39 +11,47 @@ Analyze text for entities, tags, categories, dates, and measures
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Analyze Text](actions/analyze-text.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tXTWerk/latest/actions/analyze-text?connectionId=$CONNECTION_ID&text=string&services=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tXTWerk/actions/analyze-text/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string",
+    "services": "string"
+  }
+}'
 ```
 
 ## Actions (18)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Analyze Annotated Entities](actions/analyze-annotated-entities.md) | GET | Retrieves annotated entities from text in TXT Werk. |
-| [Analyze Entity Candidates](actions/analyze-entity-candidates.md) | GET | Retrieves entity candidates from text in TXT Werk. |
-| [Analyze HTML Article Authors](actions/analyze-html-article-authors.md) | GET | Retrieves article authors from HTML in TXT Werk. |
-| [Analyze HTML Article Bundle](actions/analyze-html-article-bundle.md) | GET | Analyzes an HTML article bundle in TXT Werk. |
-| [Analyze Metadata-Enriched Entities](actions/analyze-metadata-enriched-entities.md) | GET | Retrieves metadata-enriched entities from text in TXT Werk. |
-| [Analyze Named Entities](actions/analyze-named-entities.md) | GET | Retrieves named entities from text in TXT Werk. |
-| [Analyze Text](actions/analyze-text.md) | GET | Analyzes text content in TXT Werk. |
-| [Analyze Top Entities](actions/analyze-top-entities.md) | GET | Retrieves top entities from text in TXT Werk. |
-| [Analyze Weighted Document Bundle](actions/analyze-weighted-document-bundle.md) | GET | Analyzes a weighted document bundle in TXT Werk. |
-| [Classify Categories](actions/classify-categories.md) | GET | Retrieves categories from text in TXT Werk. |
-| [Extract Dates](actions/extract-dates.md) | GET | Retrieves dates from text in TXT Werk. |
-| [Extract Lexicon Entities](actions/extract-lexicon-entities.md) | GET | Retrieves lexicon entities from text in TXT Werk. |
-| [Extract Lexicon Tags](actions/extract-lexicon-tags.md) | GET | Retrieves lexicon tags from text in TXT Werk. |
-| [Extract Measures](actions/extract-measures.md) | GET | Retrieves measures from text in TXT Werk. |
-| [Extract NER Entities](actions/extract-ner-entities.md) | GET | Retrieves NER entities from text in TXT Werk. |
-| [Extract Tags](actions/extract-tags.md) | GET | Retrieves tags from text in TXT Werk. |
-| [Extract Tags With Title And Teaser](actions/extract-tags-with-title-and-teaser.md) | GET | Retrieves tags from text using title and teaser in TXT Werk. |
-| [Generate Fingerprints](actions/generate-fingerprints.md) | GET | Generates document fingerprints from text in TXT Werk. |
+| [Analyze Annotated Entities](actions/analyze-annotated-entities.md) | read | Retrieves annotated entities from text in TXT Werk. |
+| [Analyze Entity Candidates](actions/analyze-entity-candidates.md) | read | Retrieves entity candidates from text in TXT Werk. |
+| [Analyze HTML Article Authors](actions/analyze-html-article-authors.md) | read | Retrieves article authors from HTML in TXT Werk. |
+| [Analyze HTML Article Bundle](actions/analyze-html-article-bundle.md) | read | Analyzes an HTML article bundle in TXT Werk. |
+| [Analyze Metadata-Enriched Entities](actions/analyze-metadata-enriched-entities.md) | read | Retrieves metadata-enriched entities from text in TXT Werk. |
+| [Analyze Named Entities](actions/analyze-named-entities.md) | read | Retrieves named entities from text in TXT Werk. |
+| [Analyze Text](actions/analyze-text.md) | read | Analyzes text content in TXT Werk. |
+| [Analyze Top Entities](actions/analyze-top-entities.md) | read | Retrieves top entities from text in TXT Werk. |
+| [Analyze Weighted Document Bundle](actions/analyze-weighted-document-bundle.md) | read | Analyzes a weighted document bundle in TXT Werk. |
+| [Classify Categories](actions/classify-categories.md) | read | Retrieves categories from text in TXT Werk. |
+| [Extract Dates](actions/extract-dates.md) | read | Retrieves dates from text in TXT Werk. |
+| [Extract Lexicon Entities](actions/extract-lexicon-entities.md) | read | Retrieves lexicon entities from text in TXT Werk. |
+| [Extract Lexicon Tags](actions/extract-lexicon-tags.md) | read | Retrieves lexicon tags from text in TXT Werk. |
+| [Extract Measures](actions/extract-measures.md) | read | Retrieves measures from text in TXT Werk. |
+| [Extract NER Entities](actions/extract-ner-entities.md) | read | Retrieves NER entities from text in TXT Werk. |
+| [Extract Tags](actions/extract-tags.md) | read | Retrieves tags from text in TXT Werk. |
+| [Extract Tags With Title And Teaser](actions/extract-tags-with-title-and-teaser.md) | read | Retrieves tags from text using title and teaser in TXT Werk. |
+| [Generate Fingerprints](actions/generate-fingerprints.md) | read | Generates document fingerprints from text in TXT Werk. |
 

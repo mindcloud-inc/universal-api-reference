@@ -3,37 +3,41 @@
 Marks a product publish as failed in Printify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/printify/latest/actions/set-product-publish-failed
+POST https://connect.mindcloud.co/v2/universal/apps/printify/actions/set-product-publish-failed/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Printify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Printify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/printify/latest/actions/set-product-publish-failed" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printify/actions/set-product-publish-failed/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "product_id": "69d9640a80a288b139051dcc",
-  "shop_id": "27141936",
-  "reason": "Request timed out"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "product_id": "69d9640a80a288b139051dcc",
+    "shop_id": "27141936",
+    "reason": "Request timed out"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/printify/latest/actions/set-product-publish-failed', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printify/actions/set-product-publish-failed/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "product_id": "69d9640a80a288b139051dcc",
-    "shop_id": "27141936",
-    "reason": "Request timed out"
+    arguments: {
+      "product_id": "69d9640a80a288b139051dcc",
+      "shop_id": "27141936",
+      "reason": "Request timed out"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

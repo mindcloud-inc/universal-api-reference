@@ -7,21 +7,30 @@ These examples use the MindCloud API key and DocDroid connection described in [a
 Retrieves your uploaded documents from DocDroid.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docDroid/latest/actions/list-my-documents?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docDroid/actions/list-my-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/docDroid/latest/actions/list-my-documents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docDroid/actions/list-my-documents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -73,18 +82,20 @@ See the full [List My Documents action reference](actions/list-my-documents.md),
 Creates a new webhook in DocDroid.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docDroid/latest/actions/create-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docDroid/actions/create-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event": "document.created",
-  "targetUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "event": "document.created",
+    "targetUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docDroid/latest/actions/create-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docDroid/actions/create-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -92,8 +103,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docDroid
   },
   body: JSON.stringify({
     connectionId,
-    "event": "document.created",
-    "targetUrl": "https://example.com"
+    arguments: {
+      "event": "document.created",
+      "targetUrl": "https://example.com"
+    }
   })
 });
 

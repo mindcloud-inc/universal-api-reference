@@ -7,21 +7,30 @@ These examples use the MindCloud API key and SupportBee connection described in 
 Retrieves tickets from SupportBee.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/supportBee/latest/actions/list-tickets?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/supportBee/actions/list-tickets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/supportBee/latest/actions/list-tickets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/supportBee/actions/list-tickets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,27 +65,31 @@ See the full [List Tickets action reference](actions/list-tickets.md), or [try i
 Adds a label to a SupportBee ticket.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/supportBee/latest/actions/add-label-to-ticket" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/supportBee/actions/add-label-to-ticket/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ticketId": 1,
-  "labelName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ticketId": 1,
+    "labelName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/supportBee/latest/actions/add-label-to-ticket', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/supportBee/actions/add-label-to-ticket/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "ticketId": 1,
-    "labelName": "Ava Chen"
+    arguments: {
+      "ticketId": 1,
+      "labelName": "Ava Chen"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and WhatsScale connection described in 
 Retrieves your authentication details from WhatsScale.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whatsScale/latest/actions/test-authentication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whatsScale/actions/test-authentication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/whatsScale/latest/actions/test-authentication?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whatsScale/actions/test-authentication/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,27 +61,31 @@ See the full [Test Authentication action reference](actions/test-authentication.
 Adds a tag to an existing WhatsScale CRM contact.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/whatsScale/latest/actions/add-tag-to-crm-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whatsScale/actions/add-tag-to-crm-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "tag": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "tag": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/whatsScale/latest/actions/add-tag-to-crm-contact', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whatsScale/actions/add-tag-to-crm-contact/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "tag": "string"
+    arguments: {
+      "id": "string",
+      "tag": "string"
+    }
   })
 });
 

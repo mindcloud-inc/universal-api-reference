@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Microsoft 365 Calendar connection d
 Retrieves calendars from Microsoft 365 Calendar.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoft365Calendar/latest/actions/list-calendars?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Calendar/actions/list-calendars/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/microsoft365Calendar/latest/actions/list-calendars?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365Calendar/actions/list-calendars/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,25 +63,29 @@ See the full [List Calendars action reference](actions/list-calendars.md), or [t
 Accepts an event invitation in Microsoft 365 Calendar.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/microsoft365Calendar/latest/actions/accept-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Calendar/actions/accept-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventId": "AAMkAG..."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventId": "AAMkAG..."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoft365Calendar/latest/actions/accept-event', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365Calendar/actions/accept-event/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "eventId": "AAMkAG..."
+    arguments: {
+      "eventId": "AAMkAG..."
+    }
   })
 });
 

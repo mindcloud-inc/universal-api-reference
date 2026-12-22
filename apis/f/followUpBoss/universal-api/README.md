@@ -11,23 +11,30 @@ Manage real estate leads, tasks, appointments, and communication
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Events](actions/list-events.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/followUpBoss/latest/actions/list-events?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/followUpBoss/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (2)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET | Retrieves events from Follow Up Boss - Legacy. |
-| [List People](actions/list-people.md) | GET | Retrieves people from Follow Up Boss - Legacy. |
+| [List Events](actions/list-events.md) | read | Retrieves events from Follow Up Boss - Legacy. |
+| [List People](actions/list-people.md) | read | Retrieves people from Follow Up Boss - Legacy. |
 

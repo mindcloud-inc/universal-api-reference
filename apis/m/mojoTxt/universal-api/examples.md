@@ -7,23 +7,36 @@ These examples use the MindCloud API key and MojoTxt connection described in [au
 Retrieves a donation export from MojoTxt.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mojoTxt/latest/actions/export-donations?connectionId=$CONNECTION_ID&limit=25&offset=0&donationIdOrKeyword=string&phoneNumber=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mojoTxt/actions/export-donations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "donationIdOrKeyword": "string",
+    "phoneNumber": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "donationIdOrKeyword": "string",
-  "phoneNumber": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mojoTxt/latest/actions/export-donations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mojoTxt/actions/export-donations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "donationIdOrKeyword": "string",
+      "phoneNumber": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,18 +65,20 @@ See the full [Export Donations action reference](actions/export-donations.md), o
 Creates a donation keyword in MojoTxt.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mojoTxt/latest/actions/create-donation-keyword" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mojoTxt/actions/create-donation-keyword/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "keyword": "string",
-  "phoneNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "keyword": "string",
+    "phoneNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mojoTxt/latest/actions/create-donation-keyword', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mojoTxt/actions/create-donation-keyword/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mojoTxt/
   },
   body: JSON.stringify({
     connectionId,
-    "keyword": "string",
-    "phoneNumber": "string"
+    arguments: {
+      "keyword": "string",
+      "phoneNumber": "string"
+    }
   })
 });
 

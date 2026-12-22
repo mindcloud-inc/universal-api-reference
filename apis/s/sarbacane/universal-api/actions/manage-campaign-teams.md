@@ -3,31 +3,33 @@
 Updates campaign teams in your Sarbacane account.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/sarbacane/latest/actions/manage-campaign-teams
+POST https://connect.mindcloud.co/v2/universal/apps/sarbacane/actions/manage-campaign-teams/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sarbacane `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sarbacane `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sarbacane/latest/actions/manage-campaign-teams" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sarbacane/actions/manage-campaign-teams/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sarbacane/latest/actions/manage-campaign-teams', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sarbacane/actions/manage-campaign-teams/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

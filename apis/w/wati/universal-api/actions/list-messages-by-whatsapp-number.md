@@ -3,28 +3,38 @@
 Retrieves message history for a WhatsApp number from Wati.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/wati/latest/actions/list-messages-by-whatsapp-number
+POST https://connect.mindcloud.co/v2/universal/apps/wati/actions/list-messages-by-whatsapp-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wati `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wati `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wati/latest/actions/list-messages-by-whatsapp-number?connectionId=$CONNECTION_ID&whatsappNumber=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wati/actions/list-messages-by-whatsapp-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "whatsappNumber": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "whatsappNumber": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wati/latest/actions/list-messages-by-whatsapp-number?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wati/actions/list-messages-by-whatsapp-number/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "whatsappNumber": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

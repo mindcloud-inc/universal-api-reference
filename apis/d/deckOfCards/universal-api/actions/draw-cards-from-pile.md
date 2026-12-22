@@ -3,35 +3,39 @@
 Draws cards from a pile in Deck of Cards.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/deckOfCards/latest/actions/draw-cards-from-pile
+POST https://connect.mindcloud.co/v2/universal/apps/deckOfCards/actions/draw-cards-from-pile/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Deck of Cards `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Deck of Cards `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/deckOfCards/latest/actions/draw-cards-from-pile" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deckOfCards/actions/draw-cards-from-pile/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "deck_id": "string",
-  "pile_name": "discard"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "deck_id": "string",
+    "pile_name": "discard"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deckOfCards/latest/actions/draw-cards-from-pile', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deckOfCards/actions/draw-cards-from-pile/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "deck_id": "string",
-    "pile_name": "discard"
+    arguments: {
+      "deck_id": "string",
+      "pile_name": "discard"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

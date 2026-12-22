@@ -11,29 +11,36 @@ Send surveys and export customer and ratings data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Export Ratings](actions/export-ratings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/customerguru/latest/actions/export-ratings?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customerguru/actions/export-ratings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (3)
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Customers](actions/export-customers.md) | GET | Retrieves customers from Customer.guru. |
-| [Send Survey](actions/send-survey.md) | POST | Creates a new survey send request in Customer.guru. |
+| [Export Customers](actions/export-customers.md) | read | Retrieves customers from Customer.guru. |
+| [Send Survey](actions/send-survey.md) | create | Creates a new survey send request in Customer.guru. |
 
 ### Satisfaction Responses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Ratings](actions/export-ratings.md) | GET | Retrieves customer ratings from Customer.guru. |
+| [Export Ratings](actions/export-ratings.md) | read | Retrieves customer ratings from Customer.guru. |
 

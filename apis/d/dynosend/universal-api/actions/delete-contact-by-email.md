@@ -3,29 +3,40 @@
 Deletes a Dynosend contact by email address.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/delete-contact-by-email
+POST https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/delete-contact-by-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dynosend `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dynosend `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/delete-contact-by-email?connectionId=$CONNECTION_ID&audienceUid=string&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/delete-contact-by-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audienceUid": "string",
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "audienceUid": "string",
-  "email": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/delete-contact-by-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/delete-contact-by-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "audienceUid": "string",
+      "email": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Assigns a user or group to a space in Qlik.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/qlik/latest/actions/assign-space-member
+POST https://connect.mindcloud.co/v2/universal/apps/qlik/actions/assign-space-member/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Qlik `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Qlik `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qlik/latest/actions/assign-space-member" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qlik/actions/assign-space-member/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "spaceId": "65b8f2a1f4b0c2d3e4f56789",
-  "type": "user",
-  "roles[]": "consumer",
-  "assigneeId": "65b8f2a1f4b0c2d3e4f56789"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spaceId": "65b8f2a1f4b0c2d3e4f56789",
+    "type": "user",
+    "roles[]": "consumer",
+    "assigneeId": "65b8f2a1f4b0c2d3e4f56789"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qlik/latest/actions/assign-space-member', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qlik/actions/assign-space-member/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qlik/lat
   },
   body: JSON.stringify({
     connectionId,
-    "spaceId": "65b8f2a1f4b0c2d3e4f56789",
-    "type": "user",
-    "roles[]": "consumer",
-    "assigneeId": "65b8f2a1f4b0c2d3e4f56789"
+    arguments: {
+      "spaceId": "65b8f2a1f4b0c2d3e4f56789",
+      "type": "user",
+      "roles[]": "consumer",
+      "assigneeId": "65b8f2a1f4b0c2d3e4f56789"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

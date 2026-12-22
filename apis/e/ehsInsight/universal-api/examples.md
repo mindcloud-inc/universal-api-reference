@@ -7,20 +7,30 @@ These examples use the MindCloud API key and EHS Insight connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ehsInsight/latest/actions/get-attachment?connectionId=$CONNECTION_ID&rowUid=550e8400-e29b-41d4-a716-446655440000" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ehsInsight/actions/get-attachment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "rowUid": "550e8400-e29b-41d4-a716-446655440000"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "rowUid": "550e8400-e29b-41d4-a716-446655440000"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ehsInsight/latest/actions/get-attachment?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ehsInsight/actions/get-attachment/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "rowUid": "550e8400-e29b-41d4-a716-446655440000"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,17 +53,19 @@ See the full [Get Attachment action reference](actions/get-attachment.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ehsInsight/latest/actions/add-entity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ehsInsight/actions/add-entity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entityName": "Asset"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entityName": "Asset"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ehsInsight/latest/actions/add-entity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ehsInsight/actions/add-entity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ehsInsig
   },
   body: JSON.stringify({
     connectionId,
-    "entityName": "Asset"
+    arguments: {
+      "entityName": "Asset"
+    }
   })
 });
 

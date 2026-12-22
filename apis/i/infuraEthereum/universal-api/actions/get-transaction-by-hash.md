@@ -3,28 +3,38 @@
 Retrieves a transaction from Infura Ethereum by hash.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/infuraEthereum/latest/actions/get-transaction-by-hash
+POST https://connect.mindcloud.co/v2/universal/apps/infuraEthereum/actions/get-transaction-by-hash/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Infura Ethereum `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Infura Ethereum `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/infuraEthereum/latest/actions/get-transaction-by-hash?connectionId=$CONNECTION_ID&params%5B0%5D=0x714d09606652a43a4f47cf7f59b88659bdf54a4fa7eeb34a307fbc3671b46340" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/infuraEthereum/actions/get-transaction-by-hash/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "params[0]": "0x714d09606652a43a4f47cf7f59b88659bdf54a4fa7eeb34a307fbc3671b46340"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "params[0]": "0x714d09606652a43a4f47cf7f59b88659bdf54a4fa7eeb34a307fbc3671b46340"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/infuraEthereum/latest/actions/get-transaction-by-hash?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/infuraEthereum/actions/get-transaction-by-hash/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "params[0]": "0x714d09606652a43a4f47cf7f59b88659bdf54a4fa7eeb34a307fbc3671b46340"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

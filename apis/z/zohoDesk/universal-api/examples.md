@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zoho Desk connection described in [
 Retrieve the configuration details and permissions defined for the profile of the currently logged in user.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoDesk/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoDesk/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoDesk/latest/actions/get-my-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoDesk/actions/get-my-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -529,18 +536,20 @@ See the full [Get My Profile action reference](actions/get-my-profile.md), or [t
 This API adds a single tag or multiple tags to a ticket.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoDesk/latest/actions/associate-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoDesk/actions/associate-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ticketId": "string",
-  "tags": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ticketId": "string",
+    "tags": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoDesk/latest/actions/associate-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoDesk/actions/associate-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -548,8 +557,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoDesk
   },
   body: JSON.stringify({
     connectionId,
-    "ticketId": "string",
-    "tags": "string"
+    arguments: {
+      "ticketId": "string",
+      "tags": "string"
+    }
   })
 });
 

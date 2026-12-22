@@ -3,25 +3,27 @@
 Creates a flight alert listener in Airlabs.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/airlabs/latest/actions/create-flight-alert-listener
+POST https://connect.mindcloud.co/v2/universal/apps/airlabs/actions/create-flight-alert-listener/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Airlabs `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Airlabs `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/airlabs/latest/actions/create-flight-alert-listener" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airlabs/actions/create-flight-alert-listener/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "webhookUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhookUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/airlabs/latest/actions/create-flight-alert-listener', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airlabs/actions/create-flight-alert-listener/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/airlabs/
   },
   body: JSON.stringify({
     connectionId,
-    "webhookUrl": "https://example.com"
+    arguments: {
+      "webhookUrl": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

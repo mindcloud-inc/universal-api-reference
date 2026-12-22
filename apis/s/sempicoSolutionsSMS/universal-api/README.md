@@ -10,63 +10,68 @@ Sempico Solutions SMS provides REST API access for sending SMS messages, queryin
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Information](actions/get-account-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sempicoSolutionsSMS/latest/actions/get-account-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sempicoSolutionsSMS/actions/get-account-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Information](actions/get-account-information.md) | GET |  |
+| [Get Account Information](actions/get-account-information.md) | read |  |
 
 ### Blacklisted Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Numbers to Blacklist](actions/add-numbers-to-blacklist.md) | POST |  |
-| [Delete Blacklist Numbers](actions/delete-blacklist-numbers.md) | DELETE |  |
+| [Add Numbers to Blacklist](actions/add-numbers-to-blacklist.md) | create |  |
+| [Delete Blacklist Numbers](actions/delete-blacklist-numbers.md) | delete |  |
 
 ### Bulk Sms Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Bulk SMS](actions/send-bulk-sms.md) | POST |  |
+| [Send Bulk SMS](actions/send-bulk-sms.md) | create |  |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST |  |
-| [Delete Groups](actions/delete-groups.md) | DELETE |  |
-| [List Groups](actions/list-groups.md) | GET |  |
+| [Create Group](actions/create-group.md) | create |  |
+| [Delete Groups](actions/delete-groups.md) | delete |  |
+| [List Groups](actions/list-groups.md) | read |  |
 
 ### Group Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Numbers to Group](actions/add-numbers-to-group.md) | POST |  |
-| [Delete Group Numbers](actions/delete-group-numbers.md) | DELETE |  |
-| [Search Group Numbers](actions/search-group-numbers.md) | GET |  |
+| [Add Numbers to Group](actions/add-numbers-to-group.md) | create |  |
+| [Delete Group Numbers](actions/delete-group-numbers.md) | delete |  |
+| [Search Group Numbers](actions/search-group-numbers.md) | read |  |
 
 ### Sent Sms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Sent SMS](actions/search-sent-sms.md) | GET |  |
+| [Search Sent SMS](actions/search-sent-sms.md) | read |  |
 
 ### Sms Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send SMS](actions/send-sms.md) | POST |  |
+| [Send SMS](actions/send-sms.md) | create |  |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Jetbuilt connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jetbuilt/latest/actions/get-project-items?connectionId=$CONNECTION_ID&projectId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jetbuilt/actions/get-project-items/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/jetbuilt/latest/actions/get-project-items?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jetbuilt/actions/get-project-items/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -98,17 +108,19 @@ See the full [Get Project Items action reference](actions/get-project-items.md),
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jetbuilt/latest/actions/create-a-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jetbuilt/actions/create-a-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "productDatabaseId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "productDatabaseId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jetbuilt/latest/actions/create-a-product', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jetbuilt/actions/create-a-product/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -116,7 +128,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jetbuilt
   },
   body: JSON.stringify({
     connectionId,
-    "productDatabaseId": "string"
+    arguments: {
+      "productDatabaseId": "string"
+    }
   })
 });
 

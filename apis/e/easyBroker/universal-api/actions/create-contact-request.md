@@ -3,28 +3,30 @@
 Creates or updates a property contact request in EasyBroker.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/create-contact-request
+POST https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/create-contact-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EasyBroker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EasyBroker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/create-contact-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/create-contact-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "propertyId": "string",
-  "name": "Ava Chen",
-  "message": "string",
-  "source": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "propertyId": "string",
+    "name": "Ava Chen",
+    "message": "string",
+    "source": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/create-contact-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/create-contact-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/easyBrok
   },
   body: JSON.stringify({
     connectionId,
-    "propertyId": "string",
-    "name": "Ava Chen",
-    "message": "string",
-    "source": "string"
+    arguments: {
+      "propertyId": "string",
+      "name": "Ava Chen",
+      "message": "string",
+      "source": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

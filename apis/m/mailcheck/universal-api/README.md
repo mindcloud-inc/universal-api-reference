@@ -11,47 +11,52 @@ Verify email deliverability, run bulk email checks, analyze email authenticity, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailcheck/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailcheck/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET |  |
+| [Get Account](actions/get-account.md) | read |  |
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Rotate API Key](actions/rotate-api-key.md) | PUT |  |
+| [Rotate API Key](actions/rotate-api-key.md) | update |  |
 
 ### Authenticity Analysis
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email Authenticity](actions/verify-email-authenticity.md) | POST |  |
-| [Verify Raw Email Authenticity](actions/verify-raw-email-authenticity.md) | POST |  |
+| [Verify Email Authenticity](actions/verify-email-authenticity.md) | create |  |
+| [Verify Raw Email Authenticity](actions/verify-raw-email-authenticity.md) | create |  |
 
 ### Bulk Verification Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Verify Emails](actions/bulk-verify-emails.md) | POST |  |
+| [Bulk Verify Emails](actions/bulk-verify-emails.md) | create |  |
 
 ### Email Verification Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email](actions/verify-email.md) | POST |  |
+| [Verify Email](actions/verify-email.md) | create |  |
 

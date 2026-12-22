@@ -3,25 +3,27 @@
 Creates a new respondent in Evalandgo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/evalandgo/latest/actions/create-respondent
+POST https://connect.mindcloud.co/v2/universal/apps/evalandgo/actions/create-respondent/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Evalandgo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Evalandgo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/evalandgo/latest/actions/create-respondent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/evalandgo/actions/create-respondent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "questionnaire": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "questionnaire": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/evalandgo/latest/actions/create-respondent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/evalandgo/actions/create-respondent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/evalandg
   },
   body: JSON.stringify({
     connectionId,
-    "questionnaire": "string"
+    arguments: {
+      "questionnaire": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

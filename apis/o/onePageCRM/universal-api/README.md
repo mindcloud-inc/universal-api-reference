@@ -11,86 +11,91 @@ Track leads, manage contacts, and follow up on sales
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/onePageCRM/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onePageCRM/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Action](actions/create-action.md) | POST | Creates a new action in OnePageCRM. |
-| [Get Action](actions/get-action.md) | GET | Retrieves an action from OnePageCRM. |
-| [List Actions](actions/list-actions.md) | GET | Retrieves actions from OnePageCRM. |
-| [Mark Action as Done](actions/mark-action-as-done.md) | PUT | Marks an action as done in OnePageCRM. |
-| [Update Action](actions/update-action.md) | PUT | Updates an existing action in OnePageCRM. |
+| [Create Action](actions/create-action.md) | create | Creates a new action in OnePageCRM. |
+| [Get Action](actions/get-action.md) | read | Retrieves an action from OnePageCRM. |
+| [List Actions](actions/list-actions.md) | read | Retrieves actions from OnePageCRM. |
+| [Mark Action as Done](actions/mark-action-as-done.md) | update | Marks an action as done in OnePageCRM. |
+| [Update Action](actions/update-action.md) | update | Updates an existing action in OnePageCRM. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET | Retrieves a company from OnePageCRM. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves companies from OnePageCRM. |
-| [Update Company](actions/update-company.md) | PUT | Updates an existing company in OnePageCRM. |
+| [Get Company](actions/get-company.md) | read | Retrieves a company from OnePageCRM. |
+| [List Companies](actions/list-companies.md) | read | Retrieves companies from OnePageCRM. |
+| [Update Company](actions/update-company.md) | update | Updates an existing company in OnePageCRM. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change Contact Owner](actions/change-contact-owner.md) | PUT | Changes a contact's owner in OnePageCRM. |
-| [Change Contact Status](actions/change-contact-status.md) | PUT | Changes a contact's status in OnePageCRM. |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in OnePageCRM. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from OnePageCRM. |
-| [List Action Stream Contacts](actions/list-action-stream-contacts.md) | GET | Retrieves contacts from OnePageCRM prioritized by next action. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from OnePageCRM. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in OnePageCRM. |
+| [Change Contact Owner](actions/change-contact-owner.md) | update | Changes a contact's owner in OnePageCRM. |
+| [Change Contact Status](actions/change-contact-status.md) | update | Changes a contact's status in OnePageCRM. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in OnePageCRM. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from OnePageCRM. |
+| [List Action Stream Contacts](actions/list-action-stream-contacts.md) | read | Retrieves contacts from OnePageCRM prioritized by next action. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from OnePageCRM. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in OnePageCRM. |
 
 ### Deal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Deal](actions/create-deal.md) | POST | Creates a new deal in OnePageCRM. |
-| [Get Deal](actions/get-deal.md) | GET | Retrieves a deal from OnePageCRM. |
-| [List Deals](actions/list-deals.md) | GET | Retrieves deals from OnePageCRM. |
-| [Update Deal](actions/update-deal.md) | PUT | Updates an existing deal in OnePageCRM. |
+| [Create Deal](actions/create-deal.md) | create | Creates a new deal in OnePageCRM. |
+| [Get Deal](actions/get-deal.md) | read | Retrieves a deal from OnePageCRM. |
+| [List Deals](actions/list-deals.md) | read | Retrieves deals from OnePageCRM. |
+| [Update Deal](actions/update-deal.md) | update | Updates an existing deal in OnePageCRM. |
 
 ### Lead Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lead Sources](actions/list-lead-sources.md) | GET | Retrieves lead sources from OnePageCRM. |
+| [List Lead Sources](actions/list-lead-sources.md) | read | Retrieves lead sources from OnePageCRM. |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST | Creates a new note in OnePageCRM. |
-| [List Notes](actions/list-notes.md) | GET | Retrieves notes from OnePageCRM. |
+| [Create Note](actions/create-note.md) | create | Creates a new note in OnePageCRM. |
+| [List Notes](actions/list-notes.md) | read | Retrieves notes from OnePageCRM. |
 
 ### Pipeline
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pipelines](actions/list-pipelines.md) | GET | Retrieves pipelines from OnePageCRM. |
+| [List Pipelines](actions/list-pipelines.md) | read | Retrieves pipelines from OnePageCRM. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Statuses](actions/list-statuses.md) | GET | Retrieves statuses from OnePageCRM. |
+| [List Statuses](actions/list-statuses.md) | read | Retrieves statuses from OnePageCRM. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from OnePageCRM. |
+| [List Users](actions/list-users.md) | read | Retrieves users from OnePageCRM. |
 

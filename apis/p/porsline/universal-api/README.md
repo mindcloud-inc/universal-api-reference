@@ -11,92 +11,97 @@ Create surveys and forms, collect responses, and analyze results
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Folders](actions/list-folders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/porsline/latest/actions/list-folders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/porsline/actions/list-folders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Authentication Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Authentication Codes](actions/create-authentication-codes.md) | POST |  |
-| [Delete Authentication Codes](actions/delete-authentication-codes.md) | DELETE |  |
-| [List Survey Authentication Codes](actions/list-survey-authentication-codes.md) | GET |  |
+| [Create Authentication Codes](actions/create-authentication-codes.md) | create |  |
+| [Delete Authentication Codes](actions/delete-authentication-codes.md) | delete |  |
+| [List Survey Authentication Codes](actions/list-survey-authentication-codes.md) | read |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST |  |
-| [Delete Folder](actions/delete-folder.md) | DELETE |  |
-| [Get Folder](actions/get-folder.md) | GET |  |
-| [List Folders](actions/list-folders.md) | GET |  |
-| [Replace Folder](actions/replace-folder.md) | PUT |  |
-| [Update Folder](actions/update-folder.md) | PUT |  |
+| [Create Folder](actions/create-folder.md) | create |  |
+| [Delete Folder](actions/delete-folder.md) | delete |  |
+| [Get Folder](actions/get-folder.md) | read |  |
+| [List Folders](actions/list-folders.md) | read |  |
+| [Replace Folder](actions/replace-folder.md) | update |  |
+| [Update Folder](actions/update-folder.md) | update |  |
 
 ### Hidden Field Hash
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Hash Hidden Fields](actions/hash-hidden-fields.md) | POST |  |
+| [Hash Hidden Fields](actions/hash-hidden-fields.md) | create |  |
 
 ### Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Notification](actions/create-notification.md) | POST |  |
-| [Get Notification](actions/get-notification.md) | GET |  |
-| [List Notifications](actions/list-notifications.md) | GET |  |
-| [Update Notification](actions/update-notification.md) | PUT |  |
+| [Create Notification](actions/create-notification.md) | create |  |
+| [Get Notification](actions/get-notification.md) | read |  |
+| [List Notifications](actions/list-notifications.md) | read |  |
+| [Update Notification](actions/update-notification.md) | update |  |
 
 ### Question
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Question](actions/create-question.md) | POST |  |
-| [Delete Question](actions/delete-question.md) | DELETE |  |
-| [Get Question](actions/get-question.md) | GET |  |
-| [Update Question](actions/update-question.md) | PUT |  |
+| [Create Question](actions/create-question.md) | create |  |
+| [Delete Question](actions/delete-question.md) | delete |  |
+| [Get Question](actions/get-question.md) | read |  |
+| [Update Question](actions/update-question.md) | update |  |
 
 ### Survey
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Survey](actions/delete-survey.md) | DELETE |  |
-| [Retrieve Survey](actions/retrieve-survey.md) | GET |  |
+| [Delete Survey](actions/delete-survey.md) | delete |  |
+| [Retrieve Survey](actions/retrieve-survey.md) | read |  |
 
 ### Survey Response Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Survey Responses Export](actions/get-survey-responses-export.md) | GET |  |
+| [Get Survey Responses Export](actions/get-survey-responses-export.md) | read |  |
 
 ### Survey Response Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Survey Responses Results Table](actions/get-survey-responses-results-table.md) | GET |  |
+| [Get Survey Responses Results Table](actions/get-survey-responses-results-table.md) | read |  |
 
 ### Survey Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Survey Settings](actions/get-survey-settings.md) | GET |  |
-| [Update Survey Settings](actions/update-survey-settings.md) | PUT |  |
+| [Get Survey Settings](actions/get-survey-settings.md) | read |  |
+| [Update Survey Settings](actions/update-survey-settings.md) | update |  |
 
 ### Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Variables](actions/create-variables.md) | POST |  |
-| [List Survey Variables](actions/list-survey-variables.md) | GET |  |
+| [Create Variables](actions/create-variables.md) | create |  |
+| [List Survey Variables](actions/list-survey-variables.md) | read |  |
 

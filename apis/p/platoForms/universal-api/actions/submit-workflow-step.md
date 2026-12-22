@@ -3,29 +3,31 @@
 Creates a workflow step submission in PlatoForms.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/platoForms/latest/actions/submit-workflow-step
+POST https://connect.mindcloud.co/v2/universal/apps/platoForms/actions/submit-workflow-step/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PlatoForms `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PlatoForms `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/platoForms/latest/actions/submit-workflow-step" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/platoForms/actions/submit-workflow-step/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workflow_identifier": "string",
-  "previous_submission_identifier": "string",
-  "submit_data[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflow_identifier": "string",
+    "previous_submission_identifier": "string",
+    "submit_data[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/platoForms/latest/actions/submit-workflow-step', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/platoForms/actions/submit-workflow-step/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/platoFor
   },
   body: JSON.stringify({
     connectionId,
-    "workflow_identifier": "string",
-    "previous_submission_identifier": "string",
-    "submit_data[]": [{}]
+    arguments: {
+      "workflow_identifier": "string",
+      "previous_submission_identifier": "string",
+      "submit_data[]": [{}]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and y.gy connection described in [authe
 Retrieves short links from y.gy.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ygy/latest/actions/list-links?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ygy/actions/list-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ygy/latest/actions/list-links?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ygy/actions/list-links/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -72,17 +81,19 @@ See the full [List Links action reference](actions/list-links.md), or [try it in
 Creates a new short link in y.gy.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ygy/latest/actions/create-short-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ygy/actions/create-short-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "destinationUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "destinationUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ygy/latest/actions/create-short-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ygy/actions/create-short-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -90,7 +101,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ygy/late
   },
   body: JSON.stringify({
     connectionId,
-    "destinationUrl": "https://example.com"
+    arguments: {
+      "destinationUrl": "https://example.com"
+    }
   })
 });
 

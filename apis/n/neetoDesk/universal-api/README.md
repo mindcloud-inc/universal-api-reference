@@ -11,85 +11,92 @@ Manage NeetoDesk tickets, comments, reports, and team members
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Team Members](actions/list-team-members.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/neetoDesk/latest/actions/list-team-members?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neetoDesk/actions/list-team-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (19)
 
 ### Agent Performance Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agent Performance Report](actions/get-agent-performance-report.md) | GET |  |
+| [Get Agent Performance Report](actions/get-agent-performance-report.md) | read |  |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST |  |
-| [Get Comment](actions/get-comment.md) | GET |  |
-| [List Comments](actions/list-comments.md) | GET |  |
+| [Create Comment](actions/create-comment.md) | create |  |
+| [Get Comment](actions/get-comment.md) | read |  |
+| [List Comments](actions/list-comments.md) | read |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
+| [Create Customer](actions/create-customer.md) | create |  |
 
 ### Customer Satisfaction Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer Satisfaction Report](actions/get-customer-satisfaction-report.md) | GET |  |
+| [Get Customer Satisfaction Report](actions/get-customer-satisfaction-report.md) | read |  |
 
 ### Draft Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Draft Comment](actions/create-draft-comment.md) | POST |  |
+| [Create Draft Comment](actions/create-draft-comment.md) | create |  |
 
 ### Team Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Team Members](actions/add-team-members.md) | POST |  |
-| [Get Team Member Details](actions/get-team-member-details.md) | GET |  |
-| [List Team Members](actions/list-team-members.md) | GET |  |
-| [Remove Team Member](actions/remove-team-member.md) | DELETE |  |
-| [Update Team Member](actions/update-team-member.md) | PUT |  |
+| [Add Team Members](actions/add-team-members.md) | create |  |
+| [Get Team Member Details](actions/get-team-member-details.md) | read |  |
+| [List Team Members](actions/list-team-members.md) | read |  |
+| [Remove Team Member](actions/remove-team-member.md) | delete |  |
+| [Update Team Member](actions/update-team-member.md) | update |  |
 
 ### Team Performance Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Team Performance Report](actions/get-team-performance-report.md) | GET |  |
+| [Get Team Performance Report](actions/get-team-performance-report.md) | read |  |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ticket](actions/create-ticket.md) | POST |  |
-| [Get Ticket](actions/get-ticket.md) | GET |  |
-| [List Tickets](actions/list-tickets.md) | GET |  |
-| [Update Ticket](actions/update-ticket.md) | PUT |  |
+| [Create Ticket](actions/create-ticket.md) | create |  |
+| [Get Ticket](actions/get-ticket.md) | read |  |
+| [List Tickets](actions/list-tickets.md) | read |  |
+| [Update Ticket](actions/update-ticket.md) | update |  |
 
 ### Ticket Volume Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ticket Volume Report](actions/get-ticket-volume-report.md) | GET |  |
+| [Get Ticket Volume Report](actions/get-ticket-volume-report.md) | read |  |
 
 ### Ticket Volume Time Series
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ticket Volume Time Series](actions/get-ticket-volume-time-series.md) | GET |  |
+| [Get Ticket Volume Time Series](actions/get-ticket-volume-time-series.md) | read |  |
 

@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chatPDF/latest/actions/add-pdf-from-url
+POST https://connect.mindcloud.co/v2/universal/apps/chatPDF/actions/add-pdf-from-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChatPDF `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChatPDF `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatPDF/latest/actions/add-pdf-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatPDF/actions/add-pdf-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com/file.pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/file.pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatPDF/latest/actions/add-pdf-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatPDF/actions/add-pdf-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chatPDF/
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com/file.pdf"
+    arguments: {
+      "url": "https://example.com/file.pdf"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

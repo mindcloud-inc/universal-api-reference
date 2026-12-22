@@ -7,19 +7,26 @@ These examples use the MindCloud API key and TextingHouse connection described i
 Retrieves the current TextingHouse credit balance.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/textingHouse/latest/actions/get-credit-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/textingHouse/actions/get-credit-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/textingHouse/latest/actions/get-credit-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/textingHouse/actions/get-credit-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,18 +54,20 @@ See the full [Get Credit Balance action reference](actions/get-credit-balance.md
 Creates a commercial SMS in TextingHouse.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/textingHouse/latest/actions/send-commercial-sms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/textingHouse/actions/send-commercial-sms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "to": "33628000000",
-  "txt": "ACME: 20% off today. Reply STOP to opt out."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "to": "33628000000",
+    "txt": "ACME: 20% off today. Reply STOP to opt out."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/textingHouse/latest/actions/send-commercial-sms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/textingHouse/actions/send-commercial-sms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,8 +75,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/textingH
   },
   body: JSON.stringify({
     connectionId,
-    "to": "33628000000",
-    "txt": "ACME: 20% off today. Reply STOP to opt out."
+    arguments: {
+      "to": "33628000000",
+      "txt": "ACME: 20% off today. Reply STOP to opt out."
+    }
   })
 });
 

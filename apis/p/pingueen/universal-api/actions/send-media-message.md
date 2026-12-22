@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pingueen/latest/actions/send-media-message
+POST https://connect.mindcloud.co/v2/universal/apps/pingueen/actions/send-media-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pingueen `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pingueen `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pingueen/latest/actions/send-media-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pingueen/actions/send-media-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "client": "string",
-  "media": {},
-  "messageType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "client": "string",
+    "media": {},
+    "messageType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pingueen/latest/actions/send-media-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pingueen/actions/send-media-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pingueen
   },
   body: JSON.stringify({
     connectionId,
-    "client": "string",
-    "media": {},
-    "messageType": "string"
+    arguments: {
+      "client": "string",
+      "media": {},
+      "messageType": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

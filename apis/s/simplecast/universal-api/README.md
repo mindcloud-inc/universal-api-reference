@@ -10,338 +10,345 @@ Simplecast is a podcast hosting, distribution, and analytics platform. This app 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Podcasts](actions/list-podcasts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/simplecast/latest/actions/list-podcasts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simplecast/actions/list-podcasts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (62)
 
 ### Analytics Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Analytics Summary](actions/get-analytics-summary.md) | GET | Retrieves analytics summary data from Simplecast. |
+| [Get Analytics Summary](actions/get-analytics-summary.md) | read | Retrieves analytics summary data from Simplecast. |
 
 ### Application Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Application Analytics](actions/list-application-analytics.md) | GET | Retrieves application analytics from Simplecast. |
+| [List Application Analytics](actions/list-application-analytics.md) | read | Retrieves application analytics from Simplecast. |
 
 ### Author
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Author](actions/get-author.md) | GET | Retrieves an author from Simplecast by ID. |
+| [Get Author](actions/get-author.md) | read | Retrieves an author from Simplecast by ID. |
 
 ### Browser Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Browser Analytics](actions/list-browser-analytics.md) | GET | Retrieves browser analytics from Simplecast. |
+| [List Browser Analytics](actions/list-browser-analytics.md) | read | Retrieves browser analytics from Simplecast. |
 
 ### Campaign Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Analytics](actions/list-campaign-analytics.md) | GET | Retrieves campaign analytics from Simplecast. |
+| [List Campaign Analytics](actions/list-campaign-analytics.md) | read | Retrieves campaign analytics from Simplecast. |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from Simplecast. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from Simplecast. |
 
 ### Device Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Device Analytics](actions/list-device-analytics.md) | GET | Retrieves device analytics from Simplecast. |
+| [List Device Analytics](actions/list-device-analytics.md) | read | Retrieves device analytics from Simplecast. |
 
 ### Device Class Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Device Class Analytics](actions/list-device-class-analytics.md) | GET | Retrieves device class analytics from Simplecast. |
+| [List Device Class Analytics](actions/list-device-class-analytics.md) | read | Retrieves device class analytics from Simplecast. |
 
 ### Distribution Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Distribution Channel](actions/get-distribution-channel.md) | GET | Retrieves a distribution channel from Simplecast by ID. |
-| [List Distribution Channels](actions/list-distribution-channels.md) | GET | Retrieves distribution channels from Simplecast. |
+| [Get Distribution Channel](actions/get-distribution-channel.md) | read | Retrieves a distribution channel from Simplecast by ID. |
+| [List Distribution Channels](actions/list-distribution-channels.md) | read | Retrieves distribution channels from Simplecast. |
 
 ### Download Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Download Analytics](actions/list-download-analytics.md) | GET | Retrieves download analytics from Simplecast. |
+| [List Download Analytics](actions/list-download-analytics.md) | read | Retrieves download analytics from Simplecast. |
 
 ### Embed Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Embed Analytics](actions/get-embed-analytics.md) | GET | Retrieves embed analytics from Simplecast. |
+| [Get Embed Analytics](actions/get-embed-analytics.md) | read | Retrieves embed analytics from Simplecast. |
 
 ### Embed Completion Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Embed Average Completion](actions/get-embed-average-completion.md) | GET | Retrieves embed average completion analytics from Simplecast. |
+| [Get Embed Average Completion](actions/get-embed-average-completion.md) | read | Retrieves embed average completion analytics from Simplecast. |
 
 ### Embed Episode Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Embed Episode Analytics](actions/list-embed-episode-analytics.md) | GET | Retrieves embed episode analytics from Simplecast. |
+| [List Embed Episode Analytics](actions/list-embed-episode-analytics.md) | read | Retrieves embed episode analytics from Simplecast. |
 
 ### Embed Heatmap Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Embed Heatmap Analytics](actions/get-embed-heatmap-analytics.md) | GET | Retrieves embed heatmap analytics from Simplecast. |
+| [Get Embed Heatmap Analytics](actions/get-embed-heatmap-analytics.md) | read | Retrieves embed heatmap analytics from Simplecast. |
 
 ### Embed Listen Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Embed Listen Analytics](actions/list-embed-listen-analytics.md) | GET | Retrieves embed listen analytics from Simplecast. |
+| [List Embed Listen Analytics](actions/list-embed-listen-analytics.md) | read | Retrieves embed listen analytics from Simplecast. |
 
 ### Embed Location Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Embed Location Analytics](actions/list-embed-location-analytics.md) | GET | Retrieves embed location analytics from Simplecast. |
+| [List Embed Location Analytics](actions/list-embed-location-analytics.md) | read | Retrieves embed location analytics from Simplecast. |
 
 ### Embed Speed Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Embed Speed Analytics](actions/list-embed-speed-analytics.md) | GET | Retrieves embed playback speed analytics from Simplecast. |
+| [List Embed Speed Analytics](actions/list-embed-speed-analytics.md) | read | Retrieves embed playback speed analytics from Simplecast. |
 
 ### Episode
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Episode](actions/get-episode.md) | GET | Retrieves an episode from Simplecast by ID. |
-| [List Podcast Episodes](actions/list-podcast-episodes.md) | GET | Retrieves episodes for a podcast from Simplecast. |
+| [Get Episode](actions/get-episode.md) | read | Retrieves an episode from Simplecast by ID. |
+| [List Podcast Episodes](actions/list-podcast-episodes.md) | read | Retrieves episodes for a podcast from Simplecast. |
 
 ### Episode Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Episode Analytics](actions/list-episode-analytics.md) | GET | Retrieves episode analytics from Simplecast. |
+| [List Episode Analytics](actions/list-episode-analytics.md) | read | Retrieves episode analytics from Simplecast. |
 
 ### Episode Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Episode Audio](actions/upload-episode-audio.md) | POST | Uploads episode audio to Simplecast. |
+| [Upload Episode Audio](actions/upload-episode-audio.md) | create | Uploads episode audio to Simplecast. |
 
 ### Episode Author
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Episode Authors](actions/list-episode-authors.md) | GET | Retrieves authors for an episode from Simplecast. |
+| [List Episode Authors](actions/list-episode-authors.md) | read | Retrieves authors for an episode from Simplecast. |
 
 ### Episode Average Download Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Average Episode Downloads](actions/get-average-episode-downloads.md) | GET | Retrieves average episode downloads from Simplecast. |
+| [Get Average Episode Downloads](actions/get-average-episode-downloads.md) | read | Retrieves average episode downloads from Simplecast. |
 
 ### Episode Hours Listened Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Episode Hours Listened](actions/get-episode-hours-listened.md) | GET | Retrieves episode hours listened from Simplecast. |
+| [Get Episode Hours Listened](actions/get-episode-hours-listened.md) | read | Retrieves episode hours listened from Simplecast. |
 
 ### Episode Keyword
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Episode Keyword](actions/get-episode-keyword.md) | GET | Retrieves an episode keyword from Simplecast by ID. |
-| [List Episode Keywords](actions/list-episode-keywords.md) | GET | Retrieves keywords for an episode from Simplecast. |
+| [Get Episode Keyword](actions/get-episode-keyword.md) | read | Retrieves an episode keyword from Simplecast by ID. |
+| [List Episode Keywords](actions/list-episode-keywords.md) | read | Retrieves keywords for an episode from Simplecast. |
 
 ### Episode Listener Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Episode Listener Analytics](actions/list-episode-listener-analytics.md) | GET | Retrieves episode listener analytics from Simplecast. |
+| [List Episode Listener Analytics](actions/list-episode-listener-analytics.md) | read | Retrieves episode listener analytics from Simplecast. |
 
 ### Episode Marker
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Episode Marker](actions/get-episode-marker.md) | GET | Retrieves an episode marker from Simplecast by ID. |
-| [List Episode Markers](actions/list-episode-markers.md) | GET | Retrieves markers for an episode from Simplecast. |
+| [Get Episode Marker](actions/get-episode-marker.md) | read | Retrieves an episode marker from Simplecast by ID. |
+| [List Episode Markers](actions/list-episode-markers.md) | read | Retrieves markers for an episode from Simplecast. |
 
 ### Keyword
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Keyword](actions/get-keyword.md) | GET | Retrieves a keyword from Simplecast by ID. |
+| [Get Keyword](actions/get-keyword.md) | read | Retrieves a keyword from Simplecast by ID. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Link](actions/get-link.md) | GET | Retrieves a link from Simplecast by ID. |
+| [Get Link](actions/get-link.md) | read | Retrieves a link from Simplecast by ID. |
 
 ### Listener Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Listener Analytics](actions/list-listener-analytics.md) | GET | Retrieves listener analytics from Simplecast. |
+| [List Listener Analytics](actions/list-listener-analytics.md) | read | Retrieves listener analytics from Simplecast. |
 
 ### Listening Method Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Listening Method Analytics](actions/list-listening-method-analytics.md) | GET | Retrieves listening method analytics from Simplecast. |
+| [List Listening Method Analytics](actions/list-listening-method-analytics.md) | read | Retrieves listening method analytics from Simplecast. |
 
 ### Location Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Location Analytics](actions/list-location-analytics.md) | GET | Retrieves location analytics from Simplecast. |
+| [List Location Analytics](actions/list-location-analytics.md) | read | Retrieves location analytics from Simplecast. |
 
 ### Network Type Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Network Type Analytics](actions/list-network-type-analytics.md) | GET | Retrieves network type analytics from Simplecast. |
+| [List Network Type Analytics](actions/list-network-type-analytics.md) | read | Retrieves network type analytics from Simplecast. |
 
 ### Oembed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get OEmbed](actions/get-oembed.md) | GET | Retrieves oEmbed data from Simplecast. |
+| [Get OEmbed](actions/get-oembed.md) | read | Retrieves oEmbed data from Simplecast. |
 
 ### Operating System Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Operating System Analytics](actions/list-operating-system-analytics.md) | GET | Retrieves operating system analytics from Simplecast. |
+| [List Operating System Analytics](actions/list-operating-system-analytics.md) | read | Retrieves operating system analytics from Simplecast. |
 
 ### Podcast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Podcast](actions/get-podcast.md) | GET | Retrieves a podcast from Simplecast by ID. |
-| [List Podcasts](actions/list-podcasts.md) | GET | Retrieves podcasts from Simplecast. |
+| [Get Podcast](actions/get-podcast.md) | read | Retrieves a podcast from Simplecast by ID. |
+| [List Podcasts](actions/list-podcasts.md) | read | Retrieves podcasts from Simplecast. |
 
 ### Podcast Author
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Podcast Authors](actions/list-podcast-authors.md) | GET | Retrieves authors for a podcast from Simplecast. |
+| [List Podcast Authors](actions/list-podcast-authors.md) | read | Retrieves authors for a podcast from Simplecast. |
 
 ### Podcast Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Podcast Category](actions/get-podcast-category.md) | GET | Retrieves a podcast category from Simplecast by ID. |
-| [List Podcast Categories](actions/list-podcast-categories.md) | GET | Retrieves categories for a podcast from Simplecast. |
+| [Get Podcast Category](actions/get-podcast-category.md) | read | Retrieves a podcast category from Simplecast by ID. |
+| [List Podcast Categories](actions/list-podcast-categories.md) | read | Retrieves categories for a podcast from Simplecast. |
 
 ### Podcast Distribution Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Podcast Distribution Channel](actions/get-podcast-distribution-channel.md) | GET | Retrieves a podcast distribution channel from Simplecast by ID. |
-| [List Podcast Distribution Channels](actions/list-podcast-distribution-channels.md) | GET | Retrieves distribution channels for a podcast from Simplecast. |
+| [Get Podcast Distribution Channel](actions/get-podcast-distribution-channel.md) | read | Retrieves a podcast distribution channel from Simplecast by ID. |
+| [List Podcast Distribution Channels](actions/list-podcast-distribution-channels.md) | read | Retrieves distribution channels for a podcast from Simplecast. |
 
 ### Podcast Keyword
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Podcast Keyword](actions/get-podcast-keyword.md) | GET | Retrieves a podcast keyword from Simplecast by ID. |
-| [List Podcast Keywords](actions/list-podcast-keywords.md) | GET | Retrieves keywords for a podcast from Simplecast. |
+| [Get Podcast Keyword](actions/get-podcast-keyword.md) | read | Retrieves a podcast keyword from Simplecast by ID. |
+| [List Podcast Keywords](actions/list-podcast-keywords.md) | read | Retrieves keywords for a podcast from Simplecast. |
 
 ### Podcast Listener Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Podcast Listener Analytics](actions/list-podcast-listener-analytics.md) | GET | Retrieves podcast listener analytics from Simplecast. |
+| [List Podcast Listener Analytics](actions/list-podcast-listener-analytics.md) | read | Retrieves podcast listener analytics from Simplecast. |
 
 ### Podcast Rss Feed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Podcast RSS](actions/get-podcast-rss.md) | GET | Retrieves a podcast RSS feed from Simplecast. |
+| [Get Podcast RSS](actions/get-podcast-rss.md) | read | Retrieves a podcast RSS feed from Simplecast. |
 
 ### Podcast Subcategory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Podcast Subcategory](actions/get-podcast-subcategory.md) | GET | Retrieves a podcast subcategory from Simplecast by ID. |
-| [List Podcast Subcategories](actions/list-podcast-subcategories.md) | GET | Retrieves podcast subcategories from Simplecast. |
+| [Get Podcast Subcategory](actions/get-podcast-subcategory.md) | read | Retrieves a podcast subcategory from Simplecast by ID. |
+| [List Podcast Subcategories](actions/list-podcast-subcategories.md) | read | Retrieves podcast subcategories from Simplecast. |
 
 ### Provider Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Provider Analytics](actions/list-provider-analytics.md) | GET | Retrieves provider analytics from Simplecast. |
+| [List Provider Analytics](actions/list-provider-analytics.md) | read | Retrieves provider analytics from Simplecast. |
 
 ### Recent Listener Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Last 7 Days Listeners](actions/get-last-7-days-listeners.md) | GET | Retrieves last 7 days listener analytics from Simplecast. |
+| [Get Last 7 Days Listeners](actions/get-last-7-days-listeners.md) | read | Retrieves last 7 days listener analytics from Simplecast. |
 
 ### Season
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Season](actions/get-season.md) | GET | Retrieves a season from Simplecast by ID. |
-| [List Podcast Seasons](actions/list-podcast-seasons.md) | GET | Retrieves seasons for a podcast from Simplecast. |
+| [Get Season](actions/get-season.md) | read | Retrieves a season from Simplecast by ID. |
+| [List Podcast Seasons](actions/list-podcast-seasons.md) | read | Retrieves seasons for a podcast from Simplecast. |
 
 ### Season Episode
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Season Episodes](actions/list-season-episodes.md) | GET | Retrieves episodes for a season from Simplecast. |
+| [List Season Episodes](actions/list-season-episodes.md) | read | Retrieves episodes for a season from Simplecast. |
 
 ### Technology Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Technology Analytics](actions/get-technology-analytics.md) | GET | Retrieves technology analytics from Simplecast. |
+| [Get Technology Analytics](actions/get-technology-analytics.md) | read | Retrieves technology analytics from Simplecast. |
 
 ### Time Of Week Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Time Of Week Analytics](actions/get-time-of-week-analytics.md) | GET | Retrieves time-of-week analytics from Simplecast. |
+| [Get Time Of Week Analytics](actions/get-time-of-week-analytics.md) | read | Retrieves time-of-week analytics from Simplecast. |
 
 ### Timezone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Timezones](actions/list-timezones.md) | GET | Retrieves timezones from Simplecast. |
+| [List Timezones](actions/list-timezones.md) | read | Retrieves timezones from Simplecast. |
 
 ### Top Episode Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Top Episodes](actions/list-top-episodes.md) | GET | Retrieves top episodes from Simplecast analytics. |
+| [List Top Episodes](actions/list-top-episodes.md) | read | Retrieves top episodes from Simplecast analytics. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Simplecast. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Simplecast. |
 
 ### Web Player Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Web Player Analytics](actions/list-web-player-analytics.md) | GET | Retrieves web player analytics from Simplecast. |
+| [List Web Player Analytics](actions/list-web-player-analytics.md) | read | Retrieves web player analytics from Simplecast. |
 

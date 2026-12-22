@@ -3,29 +3,40 @@
 Retrieves metric settings for a Galileo log stream.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/galileo/latest/actions/get-log-stream-metric-settings
+POST https://connect.mindcloud.co/v2/universal/apps/galileo/actions/get-log-stream-metric-settings/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Galileo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Galileo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/galileo/latest/actions/get-log-stream-metric-settings?connectionId=$CONNECTION_ID&logStreamId=string&projectId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/galileo/actions/get-log-stream-metric-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "logStreamId": "string",
+    "projectId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "logStreamId": "string",
-  "projectId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/galileo/latest/actions/get-log-stream-metric-settings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/galileo/actions/get-log-stream-metric-settings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "logStreamId": "string",
+      "projectId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

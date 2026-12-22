@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Trackabi connection described in [a
 Retrieves company details from Trackabi.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trackabi/latest/actions/get-company-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trackabi/actions/get-company-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/trackabi/latest/actions/get-company-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trackabi/actions/get-company-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,31 +57,35 @@ See the full [Get Company Details action reference](actions/get-company-details.
 Assigns members to a project in Trackabi.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/trackabi/latest/actions/assign-project-members" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trackabi/actions/assign-project-members/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": 1,
-  "[]": [
-    {}
-  ],
-  "[].memberId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "[]": [
+      {}
+    ],
+    "[].memberId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trackabi/latest/actions/assign-project-members', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trackabi/actions/assign-project-members/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": 1,
-    "[]": [{}],
-    "[].memberId": 1
+    arguments: {
+      "projectId": 1,
+      "[]": [{}],
+      "[].memberId": 1
+    }
   })
 });
 

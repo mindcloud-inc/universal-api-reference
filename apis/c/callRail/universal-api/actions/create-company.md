@@ -3,27 +3,29 @@
 Creates a company in CallRail.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/callRail/latest/actions/create-company
+POST https://connect.mindcloud.co/v2/universal/apps/callRail/actions/create-company/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CallRail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CallRail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/callRail/latest/actions/create-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callRail/actions/create-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "account_id": "string",
-  "name": "Ava Chen",
-  "time_zone": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account_id": "string",
+    "name": "Ava Chen",
+    "time_zone": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/callRail/latest/actions/create-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callRail/actions/create-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/callRail
   },
   body: JSON.stringify({
     connectionId,
-    "account_id": "string",
-    "name": "Ava Chen",
-    "time_zone": "string"
+    arguments: {
+      "account_id": "string",
+      "name": "Ava Chen",
+      "time_zone": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

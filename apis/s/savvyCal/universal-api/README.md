@@ -11,68 +11,73 @@ Schedule meetings, manage booking links, webhooks, and workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/savvyCal/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/savvyCal/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (22)
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Event](actions/cancel-event.md) | PUT |  |
-| [Create Event](actions/create-event.md) | POST |  |
-| [Get Event](actions/get-event.md) | GET |  |
-| [List Events](actions/list-events.md) | GET |  |
+| [Cancel Event](actions/cancel-event.md) | update |  |
+| [Create Event](actions/create-event.md) | create |  |
+| [Get Event](actions/get-event.md) | read |  |
+| [List Events](actions/list-events.md) | read |  |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Personal Scheduling Link](actions/create-personal-scheduling-link.md) | POST |  |
-| [Create Scope Scheduling Link](actions/create-scope-scheduling-link.md) | POST |  |
-| [Delete Scheduling Link](actions/delete-scheduling-link.md) | DELETE |  |
-| [Duplicate Scheduling Link](actions/duplicate-scheduling-link.md) | POST |  |
-| [Get Scheduling Link](actions/get-scheduling-link.md) | GET |  |
-| [List Available Time Slots](actions/list-available-time-slots.md) | GET |  |
-| [List Scheduling Links](actions/list-scheduling-links.md) | GET |  |
-| [Toggle Scheduling Link](actions/toggle-scheduling-link.md) | PUT |  |
-| [Update Scheduling Link](actions/update-scheduling-link.md) | PUT |  |
+| [Create Personal Scheduling Link](actions/create-personal-scheduling-link.md) | create |  |
+| [Create Scope Scheduling Link](actions/create-scope-scheduling-link.md) | create |  |
+| [Delete Scheduling Link](actions/delete-scheduling-link.md) | delete |  |
+| [Duplicate Scheduling Link](actions/duplicate-scheduling-link.md) | create |  |
+| [Get Scheduling Link](actions/get-scheduling-link.md) | read |  |
+| [List Available Time Slots](actions/list-available-time-slots.md) | read |  |
+| [List Scheduling Links](actions/list-scheduling-links.md) | read |  |
+| [Toggle Scheduling Link](actions/toggle-scheduling-link.md) | update |  |
+| [Update Scheduling Link](actions/update-scheduling-link.md) | update |  |
 
 ### Timezone Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Time Zone](actions/get-time-zone.md) | GET |  |
-| [List Time Zones](actions/list-time-zones.md) | GET |  |
+| [Get Time Zone](actions/get-time-zone.md) | read |  |
+| [List Time Zones](actions/list-time-zones.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workflow Rules](actions/list-workflow-rules.md) | GET |  |
-| [List Workflows](actions/list-workflows.md) | GET |  |
+| [List Workflow Rules](actions/list-workflow-rules.md) | read |  |
+| [List Workflows](actions/list-workflows.md) | read |  |
 

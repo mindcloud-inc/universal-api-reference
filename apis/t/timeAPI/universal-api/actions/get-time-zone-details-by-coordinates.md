@@ -3,29 +3,40 @@
 Retrieves time zone details by coordinates from TimeAPI.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/timeAPI/latest/actions/get-time-zone-details-by-coordinates
+POST https://connect.mindcloud.co/v2/universal/apps/timeAPI/actions/get-time-zone-details-by-coordinates/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TimeAPI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TimeAPI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timeAPI/latest/actions/get-time-zone-details-by-coordinates?connectionId=$CONNECTION_ID&latitude=52.3667&longitude=4.8945" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timeAPI/actions/get-time-zone-details-by-coordinates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "latitude": "52.3667",
+    "longitude": "4.8945"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "latitude": "52.3667",
-  "longitude": "4.8945"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/timeAPI/latest/actions/get-time-zone-details-by-coordinates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timeAPI/actions/get-time-zone-details-by-coordinates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "latitude": "52.3667",
+      "longitude": "4.8945"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

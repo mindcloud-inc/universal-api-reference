@@ -3,35 +3,39 @@
 Updates an existing preview in Bump.sh.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/bumpsh/latest/actions/update-preview
+POST https://connect.mindcloud.co/v2/universal/apps/bumpsh/actions/update-preview/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bump.sh `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bump.sh `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/bumpsh/latest/actions/update-preview" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bumpsh/actions/update-preview/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "definition": "string",
-  "preview_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "definition": "string",
+    "preview_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bumpsh/latest/actions/update-preview', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bumpsh/actions/update-preview/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "definition": "string",
-    "preview_id": "string"
+    arguments: {
+      "definition": "string",
+      "preview_id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/byteplantAddressValidator/latest/actions/get-address-details": {
-      "get": {
+    "/v2/universal/apps/byteplantAddressValidator/actions/get-address-details/run": {
+      "post": {
         "operationId": "byteplantAddressValidator.get-address-details",
         "summary": "Get Address Details",
         "description": "Retrieves address details from Byteplant Address Validator by suggestion ID.",
@@ -33,58 +33,53 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "in": "query",
-            "required": true,
-            "description": "Address id returned by Search Address Suggestions.",
-            "schema": {
-              "type": "string",
-              "description": "Address id returned by Search Address Suggestions."
-            }
-          },
-          {
-            "name": "geocoding",
-            "in": "query",
-            "required": false,
-            "description": "Include latitude and longitude in the response.",
-            "schema": {
-              "type": "boolean",
-              "description": "Include latitude and longitude in the response.",
-              "default": false
-            }
-          },
-          {
-            "name": "timeout",
-            "in": "query",
-            "required": false,
-            "description": "Request timeout in seconds.",
-            "schema": {
-              "type": "number",
-              "description": "Request timeout in seconds.",
-              "default": 10
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "id"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Address id returned by Search Address Suggestions."
+                      },
+                      "geocoding": {
+                        "type": "boolean",
+                        "description": "Include latitude and longitude in the response.",
+                        "default": false
+                      },
+                      "timeout": {
+                        "type": "number",
+                        "description": "Request timeout in seconds.",
+                        "default": 10
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -94,8 +89,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -174,122 +168,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/byteplantAddressValidator/latest/actions/search-address-suggestions": {
-      "get": {
+    "/v2/universal/apps/byteplantAddressValidator/actions/search-address-suggestions/run": {
+      "post": {
         "operationId": "byteplantAddressValidator.search-address-suggestions",
         "summary": "Search Address Suggestions",
         "description": "Finds address suggestions in Byteplant Address Validator.",
@@ -301,88 +207,66 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "query",
-            "in": "query",
-            "required": true,
-            "description": "Freeform address text to match against Byteplant suggestions.",
-            "schema": {
-              "type": "string",
-              "description": "Freeform address text to match against Byteplant suggestions."
-            }
-          },
-          {
-            "name": "countryCode",
-            "in": "query",
-            "required": true,
-            "description": "Two-letter ISO 3166-1 country code. Use XX for international.",
-            "schema": {
-              "type": "string",
-              "description": "Two-letter ISO 3166-1 country code. Use XX for international."
-            }
-          },
-          {
-            "name": "matchLevel",
-            "in": "query",
-            "required": false,
-            "description": "Optional suggestion granularity: locality, street, building, or subbuilding.",
-            "schema": {
-              "type": "string",
-              "description": "Optional suggestion granularity: locality, street, building, or subbuilding."
-            }
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "Output language for countries with multiple postal languages.",
-            "schema": {
-              "type": "string",
-              "description": "Output language for countries with multiple postal languages."
-            }
-          },
-          {
-            "name": "maxResults",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of suggestions to return.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum number of suggestions to return.",
-              "default": 5
-            }
-          },
-          {
-            "name": "timeout",
-            "in": "query",
-            "required": false,
-            "description": "Request timeout in seconds.",
-            "schema": {
-              "type": "number",
-              "description": "Request timeout in seconds.",
-              "default": 10
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "query",
+                      "countryCode"
+                    ],
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "Freeform address text to match against Byteplant suggestions."
+                      },
+                      "countryCode": {
+                        "type": "string",
+                        "description": "Two-letter ISO 3166-1 country code. Use XX for international."
+                      },
+                      "matchLevel": {
+                        "type": "string",
+                        "description": "Optional suggestion granularity: locality, street, building, or subbuilding."
+                      },
+                      "locale": {
+                        "type": "string",
+                        "description": "Output language for countries with multiple postal languages."
+                      },
+                      "maxResults": {
+                        "type": "number",
+                        "description": "Maximum number of suggestions to return.",
+                        "default": 5
+                      },
+                      "timeout": {
+                        "type": "number",
+                        "description": "Request timeout in seconds.",
+                        "default": 10
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -392,8 +276,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -428,121 +311,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/byteplantAddressValidator/latest/actions/start-bulk-address-validation": {
+    "/v2/universal/apps/byteplantAddressValidator/actions/start-bulk-address-validation/run": {
       "post": {
         "operationId": "byteplantAddressValidator.start-bulk-address-validation",
         "summary": "Start Bulk Address Validation",
@@ -562,47 +357,55 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "addressesCsv"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "addressesCsv": {
-                    "type": "string",
-                    "description": "CSV content with address rows for bulk validation."
-                  },
-                  "countryCode": {
-                    "type": "string",
-                    "description": "Optional two-letter ISO 3166-1 country code. Use XX for international."
-                  },
-                  "geocoding": {
-                    "type": "boolean",
-                    "description": "Include latitude and longitude in bulk validation results.",
-                    "default": false
-                  },
-                  "outputCharset": {
-                    "type": "string",
-                    "description": "Output character set.",
-                    "default": "utf-8"
-                  },
-                  "locale": {
-                    "type": "string",
-                    "description": "Output language for countries with multiple postal languages."
-                  },
-                  "taskName": {
-                    "type": "string",
-                    "description": "Optional name for the bulk validation task."
-                  },
-                  "notifyEmail": {
-                    "type": "string",
-                    "description": "Optional email address to receive task completion notifications."
-                  },
-                  "notifyUrl": {
-                    "type": "string",
-                    "description": "Optional URL to receive task completion notifications."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "addressesCsv"
+                    ],
+                    "properties": {
+                      "addressesCsv": {
+                        "type": "string",
+                        "description": "CSV content with address rows for bulk validation."
+                      },
+                      "countryCode": {
+                        "type": "string",
+                        "description": "Optional two-letter ISO 3166-1 country code. Use XX for international."
+                      },
+                      "geocoding": {
+                        "type": "boolean",
+                        "description": "Include latitude and longitude in bulk validation results.",
+                        "default": false
+                      },
+                      "outputCharset": {
+                        "type": "string",
+                        "description": "Output character set.",
+                        "default": "utf-8"
+                      },
+                      "locale": {
+                        "type": "string",
+                        "description": "Output language for countries with multiple postal languages."
+                      },
+                      "taskName": {
+                        "type": "string",
+                        "description": "Optional name for the bulk validation task."
+                      },
+                      "notifyEmail": {
+                        "type": "string",
+                        "description": "Optional email address to receive task completion notifications."
+                      },
+                      "notifyUrl": {
+                        "type": "string",
+                        "description": "Optional URL to receive task completion notifications."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -619,8 +422,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -655,122 +457,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/byteplantAddressValidator/latest/actions/verify-address": {
-      "get": {
+    "/v2/universal/apps/byteplantAddressValidator/actions/verify-address/run": {
+      "post": {
         "operationId": "byteplantAddressValidator.verify-address",
         "summary": "Verify Address",
         "description": "Retrieves address validation results from Byteplant Address Validator.",
@@ -782,139 +496,87 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "streetAddress",
-            "in": "query",
-            "required": true,
-            "description": "Street, house number, or complete address.",
-            "schema": {
-              "type": "string",
-              "description": "Street, house number, or complete address."
-            }
-          },
-          {
-            "name": "countryCode",
-            "in": "query",
-            "required": true,
-            "description": "Two-letter ISO 3166-1 country code. Use XX for international.",
-            "schema": {
-              "type": "string",
-              "description": "Two-letter ISO 3166-1 country code. Use XX for international."
-            }
-          },
-          {
-            "name": "city",
-            "in": "query",
-            "required": false,
-            "description": "City or locality.",
-            "schema": {
-              "type": "string",
-              "description": "City or locality."
-            }
-          },
-          {
-            "name": "state",
-            "in": "query",
-            "required": false,
-            "description": "State or province.",
-            "schema": {
-              "type": "string",
-              "description": "State or province."
-            }
-          },
-          {
-            "name": "postalCode",
-            "in": "query",
-            "required": false,
-            "description": "ZIP or postal code.",
-            "schema": {
-              "type": "string",
-              "description": "ZIP or postal code."
-            }
-          },
-          {
-            "name": "streetNumber",
-            "in": "query",
-            "required": false,
-            "description": "House number or building number, when separate from the street address.",
-            "schema": {
-              "type": "string",
-              "description": "House number or building number, when separate from the street address."
-            }
-          },
-          {
-            "name": "additionalAddressInfo",
-            "in": "query",
-            "required": false,
-            "description": "Building, unit, apartment, floor, or other extra address details.",
-            "schema": {
-              "type": "string",
-              "description": "Building, unit, apartment, floor, or other extra address details."
-            }
-          },
-          {
-            "name": "geocoding",
-            "in": "query",
-            "required": false,
-            "description": "Include latitude and longitude in the response.",
-            "schema": {
-              "type": "boolean",
-              "description": "Include latitude and longitude in the response.",
-              "default": false
-            }
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "Output language for countries with multiple postal languages.",
-            "schema": {
-              "type": "string",
-              "description": "Output language for countries with multiple postal languages."
-            }
-          },
-          {
-            "name": "outputCharset",
-            "in": "query",
-            "required": false,
-            "description": "Output character set.",
-            "schema": {
-              "type": "string",
-              "description": "Output character set.",
-              "default": "utf-8"
-            }
-          },
-          {
-            "name": "timeout",
-            "in": "query",
-            "required": false,
-            "description": "Request timeout in seconds.",
-            "schema": {
-              "type": "number",
-              "description": "Request timeout in seconds.",
-              "default": 10
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "streetAddress",
+                      "countryCode"
+                    ],
+                    "properties": {
+                      "streetAddress": {
+                        "type": "string",
+                        "description": "Street, house number, or complete address."
+                      },
+                      "countryCode": {
+                        "type": "string",
+                        "description": "Two-letter ISO 3166-1 country code. Use XX for international."
+                      },
+                      "city": {
+                        "type": "string",
+                        "description": "City or locality."
+                      },
+                      "state": {
+                        "type": "string",
+                        "description": "State or province."
+                      },
+                      "postalCode": {
+                        "type": "string",
+                        "description": "ZIP or postal code."
+                      },
+                      "streetNumber": {
+                        "type": "string",
+                        "description": "House number or building number, when separate from the street address."
+                      },
+                      "additionalAddressInfo": {
+                        "type": "string",
+                        "description": "Building, unit, apartment, floor, or other extra address details."
+                      },
+                      "geocoding": {
+                        "type": "boolean",
+                        "description": "Include latitude and longitude in the response.",
+                        "default": false
+                      },
+                      "locale": {
+                        "type": "string",
+                        "description": "Output language for countries with multiple postal languages."
+                      },
+                      "outputCharset": {
+                        "type": "string",
+                        "description": "Output character set.",
+                        "default": "utf-8"
+                      },
+                      "timeout": {
+                        "type": "number",
+                        "description": "Request timeout in seconds.",
+                        "default": 10
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -924,8 +586,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1028,122 +689,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

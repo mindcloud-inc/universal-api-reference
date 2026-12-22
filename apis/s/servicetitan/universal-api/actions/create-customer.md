@@ -3,52 +3,22 @@
 Creates a new customer in ServiceTitan.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/create-customer
+POST https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/create-customer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ServiceTitan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ServiceTitan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "address.street": "string",
-  "locations[].address.street": "string",
-  "locations[].name": "Ava Chen",
-  "name": "Ava Chen",
-  "locations[].address": {},
-  "locations[].contacts[].value": "string",
-  "address.city": "string",
-  "locations[].address.city": "string",
-  "locations[].contacts[].type": "string",
-  "address.state": "string",
-  "locations[].address.zip": "string",
-  "address.zip": "string",
-  "locations[]": [
-    {}
-  ],
-  "locations[].address.state": "string",
-  "address": {},
-  "address.country": "string",
-  "locations[].address.country": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/create-customer', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "address.street": "string",
     "locations[].address.street": "string",
     "locations[].name": "Ava Chen",
@@ -61,11 +31,45 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/servicet
     "address.state": "string",
     "locations[].address.zip": "string",
     "address.zip": "string",
-    "locations[]": [{}],
+    "locations[]": [
+      {}
+    ],
     "locations[].address.state": "string",
     "address": {},
     "address.country": "string",
     "locations[].address.country": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/create-customer/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "address.street": "string",
+      "locations[].address.street": "string",
+      "locations[].name": "Ava Chen",
+      "name": "Ava Chen",
+      "locations[].address": {},
+      "locations[].contacts[].value": "string",
+      "address.city": "string",
+      "locations[].address.city": "string",
+      "locations[].contacts[].type": "string",
+      "address.state": "string",
+      "locations[].address.zip": "string",
+      "address.zip": "string",
+      "locations[]": [{}],
+      "locations[].address.state": "string",
+      "address": {},
+      "address.country": "string",
+      "locations[].address.country": "string"
+    }
   })
 });
 
@@ -74,7 +78,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

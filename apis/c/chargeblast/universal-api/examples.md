@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Chargeblast connection described in
 Retrieves alerts from Chargeblast.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chargeblast/latest/actions/fetch-alerts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargeblast/actions/fetch-alerts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chargeblast/latest/actions/fetch-alerts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chargeblast/actions/fetch-alerts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,18 +62,20 @@ See the full [Fetch Alerts action reference](actions/fetch-alerts.md), or [try i
 Uploads IP data to Chargeblast.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chargeblast/latest/actions/upload-ip-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargeblast/actions/upload-ip-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "ip": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "ip": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chargeblast/latest/actions/upload-ip-data', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chargeblast/actions/upload-ip-data/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,8 +83,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chargebl
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "ip": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "ip": "string"
+    }
   })
 });
 

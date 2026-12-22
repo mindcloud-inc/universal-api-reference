@@ -3,28 +3,38 @@
 Deletes an existing meeting from Cisco Webex Meetings.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/delete-meeting
+POST https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/delete-meeting/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cisco Webex Meetings `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cisco Webex Meetings `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/delete-meeting?connectionId=$CONNECTION_ID&meetingId=25bbf831-5be9-4c25-b4b0-9b592c8a086b" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/delete-meeting/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "meetingId": "25bbf831-5be9-4c25-b4b0-9b592c8a086b"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "meetingId": "25bbf831-5be9-4c25-b4b0-9b592c8a086b"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/delete-meeting?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/delete-meeting/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "meetingId": "25bbf831-5be9-4c25-b4b0-9b592c8a086b"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

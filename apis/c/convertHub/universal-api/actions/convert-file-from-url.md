@@ -3,26 +3,28 @@
 Creates a file conversion job from a URL in ConvertHub.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/convert-file-from-url
+POST https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/convert-file-from-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ConvertHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ConvertHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/convert-file-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/convert-file-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileUrl": "https://example.com/sample.pdf",
-  "targetFormat": "pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileUrl": "https://example.com/sample.pdf",
+    "targetFormat": "pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/convert-file-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/convert-file-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/convertH
   },
   body: JSON.stringify({
     connectionId,
-    "fileUrl": "https://example.com/sample.pdf",
-    "targetFormat": "pdf"
+    arguments: {
+      "fileUrl": "https://example.com/sample.pdf",
+      "targetFormat": "pdf"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

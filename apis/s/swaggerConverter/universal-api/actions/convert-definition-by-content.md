@@ -3,25 +3,27 @@
 Creates a converted OpenAPI document in Swagger Converter from input content.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/swaggerConverter/latest/actions/convert-definition-by-content
+POST https://connect.mindcloud.co/v2/universal/apps/swaggerConverter/actions/convert-definition-by-content/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Swagger Converter `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Swagger Converter `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/swaggerConverter/latest/actions/convert-definition-by-content" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/swaggerConverter/actions/convert-definition-by-content/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "specification": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "specification": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/swaggerConverter/latest/actions/convert-definition-by-content', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/swaggerConverter/actions/convert-definition-by-content/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/swaggerC
   },
   body: JSON.stringify({
     connectionId,
-    "specification": {}
+    arguments: {
+      "specification": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

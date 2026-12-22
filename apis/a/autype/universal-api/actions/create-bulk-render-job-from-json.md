@@ -3,29 +3,31 @@
 Creates a bulk render job from JSON in Autype.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/autype/latest/actions/create-bulk-render-job-from-json
+POST https://connect.mindcloud.co/v2/universal/apps/autype/actions/create-bulk-render-job-from-json/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Autype `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Autype `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/autype/latest/actions/create-bulk-render-job-from-json" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/autype/actions/create-bulk-render-job-from-json/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string",
-  "format": "string",
-  "items[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string",
+    "format": "string",
+    "items[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/autype/latest/actions/create-bulk-render-job-from-json', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/autype/actions/create-bulk-render-job-from-json/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/autype/l
   },
   body: JSON.stringify({
     connectionId,
-    "documentId": "string",
-    "format": "string",
-    "items[]": [{}]
+    arguments: {
+      "documentId": "string",
+      "format": "string",
+      "items[]": [{}]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

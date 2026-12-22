@@ -3,31 +3,46 @@
 Retrieves item availability from HirePOS for a date range.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/hirePOS/latest/actions/get-availability
+POST https://connect.mindcloud.co/v2/universal/apps/hirePOS/actions/get-availability/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HirePOS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HirePOS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hirePOS/latest/actions/get-availability?connectionId=$CONNECTION_ID&dateFrom=2026-05-07T12%3A00%3A00.000Z&dateTo=2026-05-07T12%3A00%3A00.000Z&items%5B%5D=%5Bobject%20Object%5D&items%5B%5D.websiteCode=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hirePOS/actions/get-availability/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dateFrom": "2026-05-07T12:00:00.000Z",
+    "dateTo": "2026-05-07T12:00:00.000Z",
+    "items[]": [
+      {}
+    ],
+    "items[].websiteCode": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "dateFrom": "2026-05-07T12:00:00.000Z",
-  "dateTo": "2026-05-07T12:00:00.000Z",
-  "items[]": "[object Object]",
-  "items[].websiteCode": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hirePOS/latest/actions/get-availability?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hirePOS/actions/get-availability/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "dateFrom": "2026-05-07T12:00:00.000Z",
+      "dateTo": "2026-05-07T12:00:00.000Z",
+      "items[]": [{}],
+      "items[].websiteCode": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

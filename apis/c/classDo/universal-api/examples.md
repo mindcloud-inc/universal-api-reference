@@ -7,20 +7,30 @@ These examples use the MindCloud API key and ClassDo connection described in [au
 Retrieves a list of rooms from ClassDo.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/classDo/latest/actions/list-rooms?connectionId=$CONNECTION_ID&query=query%20ListRooms%20%7B%20viewer%20%7B%20rooms(input%3A%20%7B%20first%3A%2020%2C%20orderBy%3A%20createdAt_DESC%20%7D)%20%7B%20edges%20%7B%20node%20%7B%20id%20name%20%7D%20%7D%20%7D%20%7D%20%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/classDo/actions/list-rooms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query ListRooms { viewer { rooms(input: { first: 20, orderBy: createdAt_DESC }) { edges { node { id name } } } } }"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query ListRooms { viewer { rooms(input: { first: 20, orderBy: createdAt_DESC }) { edges { node { id name } } } } }"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/classDo/latest/actions/list-rooms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/classDo/actions/list-rooms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query ListRooms { viewer { rooms(input: { first: 20, orderBy: createdAt_DESC }) { edges { node { id name } } } } }"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,17 +75,19 @@ See the full [List Rooms action reference](actions/list-rooms.md), or [try it in
 Adds members to a room in ClassDo.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/classDo/latest/actions/add-room-members" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/classDo/actions/add-room-members/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": "mutation AddRoomMembers { addRoomMembers(data: { roomId: \"ROOM_ID\", userIds: [\"USER_ID\"] }) { id } }"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "mutation AddRoomMembers { addRoomMembers(data: { roomId: \"ROOM_ID\", userIds: [\"USER_ID\"] }) { id } }"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/classDo/latest/actions/add-room-members', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/classDo/actions/add-room-members/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,7 +95,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/classDo/
   },
   body: JSON.stringify({
     connectionId,
-    "query": "mutation AddRoomMembers { addRoomMembers(data: { roomId: \"ROOM_ID\", userIds: [\"USER_ID\"] }) { id } }"
+    arguments: {
+      "query": "mutation AddRoomMembers { addRoomMembers(data: { roomId: \"ROOM_ID\", userIds: [\"USER_ID\"] }) { id } }"
+    }
   })
 });
 

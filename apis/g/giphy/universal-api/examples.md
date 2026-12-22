@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Giphy connection described in [auth
 Retrieves a random ID from Giphy.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/giphy/latest/actions/get-random-id?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/giphy/actions/get-random-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/giphy/latest/actions/get-random-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/giphy/actions/get-random-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,20 +53,22 @@ See the full [Get Random ID action reference](actions/get-random-id.md), or [try
 Registers a GIF or sticker interaction in Giphy analytics.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/giphy/latest/actions/register-content-action" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/giphy/actions/register-content-action/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "analyticsResponsePayload": "string",
-  "actionType": "string",
-  "randomId": "string",
-  "ts": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "analyticsResponsePayload": "string",
+    "actionType": "string",
+    "randomId": "string",
+    "ts": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/giphy/latest/actions/register-content-action', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/giphy/actions/register-content-action/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,10 +76,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/giphy/la
   },
   body: JSON.stringify({
     connectionId,
-    "analyticsResponsePayload": "string",
-    "actionType": "string",
-    "randomId": "string",
-    "ts": 1
+    arguments: {
+      "analyticsResponsePayload": "string",
+      "actionType": "string",
+      "randomId": "string",
+      "ts": 1
+    }
   })
 });
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Docutray connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docutray/latest/actions/list-document-types?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docutray/actions/list-document-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/docutray/latest/actions/list-document-types?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docutray/actions/list-document-types/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,20 +65,22 @@ See the full [List Document Types action reference](actions/list-document-types.
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docutray/latest/actions/bulk-upload-knowledge-base-documents" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docutray/actions/bulk-upload-knowledge-base-documents/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "documents[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "documents[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docutray/latest/actions/bulk-upload-knowledge-base-documents', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docutray/actions/bulk-upload-knowledge-base-documents/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,8 +88,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docutray
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "documents[]": [{}]
+    arguments: {
+      "id": "string",
+      "documents[]": [{}]
+    }
   })
 });
 

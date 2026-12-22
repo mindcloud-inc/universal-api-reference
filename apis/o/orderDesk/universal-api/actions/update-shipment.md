@@ -3,37 +3,41 @@
 Updates an existing shipment in Order Desk.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/orderDesk/latest/actions/update-shipment
+POST https://connect.mindcloud.co/v2/universal/apps/orderDesk/actions/update-shipment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Order Desk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Order Desk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/orderDesk/latest/actions/update-shipment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orderDesk/actions/update-shipment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": "string",
-  "shipmentId": "string",
-  "trackingNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": "string",
+    "shipmentId": "string",
+    "trackingNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/orderDesk/latest/actions/update-shipment', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/orderDesk/actions/update-shipment/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "orderId": "string",
-    "shipmentId": "string",
-    "trackingNumber": "string"
+    arguments: {
+      "orderId": "string",
+      "shipmentId": "string",
+      "trackingNumber": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

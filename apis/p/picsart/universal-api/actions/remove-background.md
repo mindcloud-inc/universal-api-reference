@@ -3,25 +3,27 @@
 Creates a background-removed image in Picsart.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/picsart/latest/actions/remove-background
+POST https://connect.mindcloud.co/v2/universal/apps/picsart/actions/remove-background/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Picsart `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Picsart `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/picsart/latest/actions/remove-background" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/picsart/actions/remove-background/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/picsart/latest/actions/remove-background', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/picsart/actions/remove-background/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/picsart/
   },
   body: JSON.stringify({
     connectionId,
-    "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png"
+    arguments: {
+      "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

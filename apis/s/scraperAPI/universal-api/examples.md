@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ScraperAPI connection described in 
 Retrieves DataPipeline projects from ScraperAPI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scraperAPI/latest/actions/list-data-pipeline-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scraperAPI/actions/list-data-pipeline-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scraperAPI/latest/actions/list-data-pipeline-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scraperAPI/actions/list-data-pipeline-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,21 +61,23 @@ See the full [List DataPipeline Projects action reference](actions/list-data-pip
 Creates an Amazon offers DataPipeline project in ScraperAPI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scraperAPI/latest/actions/create-amazon-offers-data-pipeline-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scraperAPI/actions/create-amazon-offers-data-pipeline-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Amazon Offers Project",
-  "projectInput": {},
-  "projectInput.list[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Amazon Offers Project",
+    "projectInput": {},
+    "projectInput.list[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scraperAPI/latest/actions/create-amazon-offers-data-pipeline-project', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scraperAPI/actions/create-amazon-offers-data-pipeline-project/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,9 +85,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scraperA
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Amazon Offers Project",
-    "projectInput": {},
-    "projectInput.list[]": ["string"]
+    arguments: {
+      "name": "Amazon Offers Project",
+      "projectInput": {},
+      "projectInput.list[]": ["string"]
+    }
   })
 });
 

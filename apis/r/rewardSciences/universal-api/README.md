@@ -11,61 +11,68 @@ Reward Sciences helps teams run loyalty and rewards programs through a REST API 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Reward Categories](actions/list-reward-categories.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rewardSciences/latest/actions/list-reward-categories?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rewardSciences/actions/list-reward-categories/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (10)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Activity](actions/track-activity.md) | POST |  |
+| [Track Activity](actions/track-activity.md) | create |  |
 
 ### Reward
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Reward](actions/get-reward.md) | GET |  |
-| [List Rewards](actions/list-rewards.md) | GET |  |
+| [Get Reward](actions/get-reward.md) | read |  |
+| [List Rewards](actions/list-rewards.md) | read |  |
 
 ### Reward Bid
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bid On Reward](actions/bid-on-reward.md) | POST |  |
+| [Bid On Reward](actions/bid-on-reward.md) | create |  |
 
 ### Reward Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reward Categories](actions/list-reward-categories.md) | GET |  |
+| [List Reward Categories](actions/list-reward-categories.md) | read |  |
 
 ### Reward Redemption
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Redeem Reward](actions/redeem-reward.md) | POST |  |
+| [Redeem Reward](actions/redeem-reward.md) | create |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User By External Identity](actions/create-user-by-external-identity.md) | POST |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [Get User By External Identity](actions/get-user-by-external-identity.md) | GET |  |
+| [Create User By External Identity](actions/create-user-by-external-identity.md) | create |  |
+| [Get User](actions/get-user.md) | read |  |
+| [Get User By External Identity](actions/get-user-by-external-identity.md) | read |  |
 
 ### User Identity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign External Identity To User](actions/assign-external-identity-to-user.md) | POST |  |
+| [Assign External Identity To User](actions/assign-external-identity-to-user.md) | create |  |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and GorillaDesk connection described in
 Retrieves company details from GorillaDesk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gorillaDesk/latest/actions/retrieve-company?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gorillaDesk/actions/retrieve-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gorillaDesk/latest/actions/retrieve-company?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gorillaDesk/actions/retrieve-company/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,22 +65,24 @@ See the full [Retrieve Company action reference](actions/retrieve-company.md), o
 Creates a new customer in GorillaDesk.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gorillaDesk/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gorillaDesk/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Ava",
-  "location": {},
-  "location.addressLine1": "string",
-  "location.city": "string",
-  "location.state": "string",
-  "location.zip": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava",
+    "location": {},
+    "location.addressLine1": "string",
+    "location.city": "string",
+    "location.state": "string",
+    "location.zip": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gorillaDesk/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gorillaDesk/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,12 +90,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gorillaD
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "Ava",
-    "location": {},
-    "location.addressLine1": "string",
-    "location.city": "string",
-    "location.state": "string",
-    "location.zip": "string"
+    arguments: {
+      "firstName": "Ava",
+      "location": {},
+      "location.addressLine1": "string",
+      "location.city": "string",
+      "location.state": "string",
+      "location.zip": "string"
+    }
   })
 });
 

@@ -3,31 +3,44 @@
 Retrieves extract security rules for a Sisense dimension.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/sisense/latest/actions/get-extract-security-rules-for-dimension
+POST https://connect.mindcloud.co/v2/universal/apps/sisense/actions/get-extract-security-rules-for-dimension/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sisense `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sisense `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sisense/latest/actions/get-extract-security-rules-for-dimension?connectionId=$CONNECTION_ID&server=string&elasticube=string&table=string&column=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sisense/actions/get-extract-security-rules-for-dimension/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "server": "string",
+    "elasticube": "string",
+    "table": "string",
+    "column": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "server": "string",
-  "elasticube": "string",
-  "table": "string",
-  "column": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sisense/latest/actions/get-extract-security-rules-for-dimension?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sisense/actions/get-extract-security-rules-for-dimension/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "server": "string",
+      "elasticube": "string",
+      "table": "string",
+      "column": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

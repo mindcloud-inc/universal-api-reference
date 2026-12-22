@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Jira Software Cloud connection desc
 Retrieves accessible Jira Software Cloud sites for this token.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/accessible-resources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/accessible-resources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/accessible-resources?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/accessible-resources/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +59,21 @@ See the full [Accessible Resources action reference](actions/accessible-resource
 Creates a new comment in Jira Software Cloud.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/add-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/add-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "cloudId": "string",
-  "issueIdOrKey": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {},
+    "cloudId": "string",
+    "issueIdOrKey": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/add-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/add-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jiraSoft
   },
   body: JSON.stringify({
     connectionId,
-    "body": {},
-    "cloudId": "string",
-    "issueIdOrKey": "string"
+    arguments: {
+      "body": {},
+      "cloudId": "string",
+      "issueIdOrKey": "string"
+    }
   })
 });
 

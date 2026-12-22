@@ -3,25 +3,27 @@
 Creates a new webhook in Poof.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/poof/latest/actions/receive-notifications
+POST https://connect.mindcloud.co/v2/universal/apps/poof/actions/receive-notifications/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Poof `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Poof `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/poof/latest/actions/receive-notifications" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/poof/actions/receive-notifications/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://www.poof.io/example_route"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://www.poof.io/example_route"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/poof/latest/actions/receive-notifications', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/poof/actions/receive-notifications/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/poof/lat
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://www.poof.io/example_route"
+    arguments: {
+      "url": "https://www.poof.io/example_route"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

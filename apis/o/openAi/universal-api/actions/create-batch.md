@@ -3,27 +3,29 @@
 Creates a batch in Open AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/openAi/latest/actions/create-batch
+POST https://connect.mindcloud.co/v2/universal/apps/openAi/actions/create-batch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Open AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Open AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openAi/latest/actions/create-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openAi/actions/create-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input_file_id": "string",
-  "endpoint": "/v1/responses",
-  "completion_window": "24h"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input_file_id": "string",
+    "endpoint": "/v1/responses",
+    "completion_window": "24h"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openAi/latest/actions/create-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openAi/actions/create-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openAi/l
   },
   body: JSON.stringify({
     connectionId,
-    "input_file_id": "string",
-    "endpoint": "/v1/responses",
-    "completion_window": "24h"
+    arguments: {
+      "input_file_id": "string",
+      "endpoint": "/v1/responses",
+      "completion_window": "24h"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

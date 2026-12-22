@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/housecallPro/latest/actions/get-estimate
+POST https://connect.mindcloud.co/v2/universal/apps/housecallPro/actions/get-estimate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Housecall Pro `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Housecall Pro `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/housecallPro/latest/actions/get-estimate?connectionId=$CONNECTION_ID&estimateId=csr_48c56f1d6e304fd3bd64069968d58d3b" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/housecallPro/actions/get-estimate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "estimateId": "csr_48c56f1d6e304fd3bd64069968d58d3b"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "estimateId": "csr_48c56f1d6e304fd3bd64069968d58d3b"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/housecallPro/latest/actions/get-estimate?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/housecallPro/actions/get-estimate/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "estimateId": "csr_48c56f1d6e304fd3bd64069968d58d3b"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,86 +11,91 @@ Send SMS campaigns, manage contacts, and track delivery performance
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Details](actions/get-user-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSEdge/latest/actions/get-user-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSEdge/actions/get-user-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Automation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Automations](actions/get-automations.md) | GET | Retrieves automation records and details from SMSEdge. |
+| [Get Automations](actions/get-automations.md) | read | Retrieves automation records and details from SMSEdge. |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaigns](actions/get-campaigns.md) | GET | Retrieves campaign records and details from SMSEdge. |
+| [Get Campaigns](actions/get-campaigns.md) | read | Retrieves campaign records and details from SMSEdge. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in a SMSEdge list. |
-| [Delete Contacts](actions/delete-contacts.md) | DELETE | Deletes contacts from a SMSEdge list. |
-| [Get Contacts](actions/get-contacts.md) | GET | Retrieves contact records and details from SMSEdge. |
-| [Get Unsubscribed Numbers](actions/get-unsubscribed-numbers.md) | GET | Retrieves unsubscribed phone numbers from SMSEdge. |
-| [Resubscribe Number](actions/resubscribe-number.md) | DELETE | Resubscribes a phone number in SMSEdge. |
-| [Unsubscribe Number](actions/unsubscribe-number.md) | POST | Unsubscribes a phone number in SMSEdge. |
-| [Verify Number Format](actions/verify-number-format.md) | GET | Verifies phone number format in SMSEdge. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in a SMSEdge list. |
+| [Delete Contacts](actions/delete-contacts.md) | delete | Deletes contacts from a SMSEdge list. |
+| [Get Contacts](actions/get-contacts.md) | read | Retrieves contact records and details from SMSEdge. |
+| [Get Unsubscribed Numbers](actions/get-unsubscribed-numbers.md) | read | Retrieves unsubscribed phone numbers from SMSEdge. |
+| [Resubscribe Number](actions/resubscribe-number.md) | delete | Resubscribes a phone number in SMSEdge. |
+| [Unsubscribe Number](actions/unsubscribe-number.md) | create | Unsubscribes a phone number in SMSEdge. |
+| [Verify Number Format](actions/verify-number-format.md) | read | Verifies phone number format in SMSEdge. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Countries](actions/get-countries.md) | GET | Retrieves country reference data from SMSEdge. |
+| [Get Countries](actions/get-countries.md) | read | Retrieves country reference data from SMSEdge. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List](actions/create-list.md) | POST | Creates a new list in SMSEdge. |
-| [Delete List](actions/delete-list.md) | DELETE | Deletes an existing list from SMSEdge. |
-| [Get List Details](actions/get-list-details.md) | GET | Retrieves details for a list in SMSEdge. |
-| [Get Lists](actions/get-lists.md) | GET | Retrieves lists and their details from SMSEdge. |
+| [Create List](actions/create-list.md) | create | Creates a new list in SMSEdge. |
+| [Delete List](actions/delete-list.md) | delete | Deletes an existing list from SMSEdge. |
+| [Get List Details](actions/get-list-details.md) | read | Retrieves details for a list in SMSEdge. |
+| [Get Lists](actions/get-lists.md) | read | Retrieves lists and their details from SMSEdge. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Analyze SMS Text](actions/analyze-sms-text.md) | GET | Analyzes SMS text before sending in SMSEdge. |
-| [Get SMS Message Details](actions/get-sms-message-details.md) | GET | Retrieves sent SMS details from SMSEdge. |
+| [Analyze SMS Text](actions/analyze-sms-text.md) | read | Analyzes SMS text before sending in SMSEdge. |
+| [Get SMS Message Details](actions/get-sms-message-details.md) | read | Retrieves sent SMS details from SMSEdge. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sending Reports](actions/get-sending-reports.md) | GET | Retrieves SMS sending reports from SMSEdge. |
+| [Get Sending Reports](actions/get-sending-reports.md) | read | Retrieves SMS sending reports from SMSEdge. |
 
 ### Route
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Routes](actions/get-routes.md) | GET | Retrieves available routing options from SMSEdge. |
+| [Get Routes](actions/get-routes.md) | read | Retrieves available routing options from SMSEdge. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get HTTP Status Codes](actions/get-http-status-codes.md) | GET | Retrieves HTTP status codes from SMSEdge. |
+| [Get HTTP Status Codes](actions/get-http-status-codes.md) | read | Retrieves HTTP status codes from SMSEdge. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Details](actions/get-user-details.md) | GET | Retrieves API user details from SMSEdge. |
+| [Get User Details](actions/get-user-details.md) | read | Retrieves API user details from SMSEdge. |
 

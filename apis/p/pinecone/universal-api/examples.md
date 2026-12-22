@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Pinecone connection described in [a
 Retrieves details for a backup from Pinecone.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/describe-backup?connectionId=$CONNECTION_ID&backupId=bbe4c309-c63e-4770-8550-b18ee77b87bd" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/describe-backup/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "backupId": "bbe4c309-c63e-4770-8550-b18ee77b87bd"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "backupId": "bbe4c309-c63e-4770-8550-b18ee77b87bd"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/describe-backup?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/describe-backup/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "backupId": "bbe4c309-c63e-4770-8550-b18ee77b87bd"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,25 +69,29 @@ See the full [Describe Backup action reference](actions/describe-backup.md), or 
 Updates an existing index in Pinecone.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/configure-index" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/configure-index/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "indexName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "indexName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/configure-index', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/configure-index/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "indexName": "Ava Chen"
+    arguments: {
+      "indexName": "Ava Chen"
+    }
   })
 });
 

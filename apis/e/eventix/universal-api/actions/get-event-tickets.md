@@ -3,29 +3,40 @@
 Retrieves ticket types for an Eventix event.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/eventix/latest/actions/get-event-tickets
+POST https://connect.mindcloud.co/v2/universal/apps/eventix/actions/get-event-tickets/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Eventix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Eventix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eventix/latest/actions/get-event-tickets?connectionId=$CONNECTION_ID&guid=event-guid&type=normal" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventix/actions/get-event-tickets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "guid": "event-guid",
+    "type": "normal"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "guid": "event-guid",
-  "type": "normal"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eventix/latest/actions/get-event-tickets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventix/actions/get-event-tickets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "guid": "event-guid",
+      "type": "normal"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Sends a structure run event to Griptape.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/griptape/latest/actions/send-structure-run-event
+POST https://connect.mindcloud.co/v2/universal/apps/griptape/actions/send-structure-run-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Griptape `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Griptape `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/griptape/latest/actions/send-structure-run-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/griptape/actions/send-structure-run-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "structureRunId": "string",
-  "payload": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "structureRunId": "string",
+    "payload": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/griptape/latest/actions/send-structure-run-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/griptape/actions/send-structure-run-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/griptape
   },
   body: JSON.stringify({
     connectionId,
-    "structureRunId": "string",
-    "payload": {}
+    arguments: {
+      "structureRunId": "string",
+      "payload": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,52 +11,57 @@ Manage Zenclass schools, students, enrollments, and access links
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get school](actions/get-school.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zenclass/latest/actions/get-school?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zenclass/actions/get-school/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Auto Login Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create auto login link](actions/create-auto-login-link.md) | POST | Creates a one-click login link in Zenclass. |
+| [Create auto login link](actions/create-auto-login-link.md) | create | Creates a one-click login link in Zenclass. |
 
 ### Course Access
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change course tariff](actions/change-course-tariff.md) | PUT | Updates a student's course tariff in Zenclass. |
-| [Change course validity](actions/change-course-validity.md) | PUT | Updates a student's course access end date in Zenclass. |
-| [Confirm course application](actions/confirm-course-application.md) | PUT | Confirms a student's application to a Zenclass course. |
-| [Decline course application](actions/decline-course-application.md) | PUT | Declines a student's application to a Zenclass course. |
-| [Enroll student in course](actions/enroll-student-in-course.md) | POST | Enrolls an existing student in a Zenclass course. |
-| [Expel student from course](actions/expel-student-from-course.md) | PUT | Expels a student from a Zenclass course. |
-| [Grant full course access](actions/grant-full-course-access.md) | PUT | Grants a student full access to a Zenclass course. |
-| [Reinstate student to course](actions/reinstate-student-to-course.md) | PUT | Reinstates a student in a Zenclass course. |
-| [Reset course tariff](actions/reset-course-tariff.md) | PUT | Resets a student's course tariff in Zenclass. |
+| [Change course tariff](actions/change-course-tariff.md) | update | Updates a student's course tariff in Zenclass. |
+| [Change course validity](actions/change-course-validity.md) | update | Updates a student's course access end date in Zenclass. |
+| [Confirm course application](actions/confirm-course-application.md) | update | Confirms a student's application to a Zenclass course. |
+| [Decline course application](actions/decline-course-application.md) | update | Declines a student's application to a Zenclass course. |
+| [Enroll student in course](actions/enroll-student-in-course.md) | create | Enrolls an existing student in a Zenclass course. |
+| [Expel student from course](actions/expel-student-from-course.md) | update | Expels a student from a Zenclass course. |
+| [Grant full course access](actions/grant-full-course-access.md) | update | Grants a student full access to a Zenclass course. |
+| [Reinstate student to course](actions/reinstate-student-to-course.md) | update | Reinstates a student in a Zenclass course. |
+| [Reset course tariff](actions/reset-course-tariff.md) | update | Resets a student's course tariff in Zenclass. |
 
 ### School
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get school](actions/get-school.md) | GET | Retrieves your school details from Zenclass. |
+| [Get school](actions/get-school.md) | read | Retrieves your school details from Zenclass. |
 
 ### Student
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create student](actions/create-student.md) | POST | Creates a new student profile in Zenclass. |
-| [Delete student](actions/delete-student.md) | DELETE | Deletes an existing student profile from Zenclass. |
-| [Expel student from school](actions/expel-student-from-school.md) | PUT | Expels a student from your Zenclass school. |
-| [Reinstate student to school](actions/reinstate-student-to-school.md) | PUT | Reinstates a student in your Zenclass school. |
-| [Update student](actions/update-student.md) | PUT | Updates an existing student profile in Zenclass. |
+| [Create student](actions/create-student.md) | create | Creates a new student profile in Zenclass. |
+| [Delete student](actions/delete-student.md) | delete | Deletes an existing student profile from Zenclass. |
+| [Expel student from school](actions/expel-student-from-school.md) | update | Expels a student from your Zenclass school. |
+| [Reinstate student to school](actions/reinstate-student-to-school.md) | update | Reinstates a student in your Zenclass school. |
+| [Update student](actions/update-student.md) | update | Updates an existing student profile in Zenclass. |
 

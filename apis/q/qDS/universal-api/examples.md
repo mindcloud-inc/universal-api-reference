@@ -7,19 +7,26 @@ These examples use the MindCloud API key and QDS connection described in [authen
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/qDS/latest/actions/list-roles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qDS/actions/list-roles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/qDS/latest/actions/list-roles?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qDS/actions/list-roles/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,17 +62,19 @@ See the full [List Roles action reference](actions/list-roles.md), or [try it in
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qDS/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qDS/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "client.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "client.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qDS/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qDS/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,7 +82,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qDS/late
   },
   body: JSON.stringify({
     connectionId,
-    "client.name": "Ava Chen"
+    arguments: {
+      "client.name": "Ava Chen"
+    }
   })
 });
 

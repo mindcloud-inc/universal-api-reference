@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rithumDSCOV2/latest/actions/create-invoice-small-batch
+POST https://connect.mindcloud.co/v2/universal/apps/rithumDSCOV2/actions/create-invoice-small-batch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rithum DSCO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rithum DSCO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rithumDSCOV2/latest/actions/create-invoice-small-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rithumDSCOV2/actions/create-invoice-small-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "invoices[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "invoices[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rithumDSCOV2/latest/actions/create-invoice-small-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rithumDSCOV2/actions/create-invoice-small-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rithumDS
   },
   body: JSON.stringify({
     connectionId,
-    "invoices[]": [{}]
+    arguments: {
+      "invoices[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

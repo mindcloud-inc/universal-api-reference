@@ -3,35 +3,39 @@
 Schedules a campaign in Moosend.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/moosend/latest/actions/schedule-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/moosend/actions/schedule-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Moosend `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Moosend `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/moosend/latest/actions/schedule-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moosend/actions/schedule-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "string",
-  "dateTime": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "string",
+    "dateTime": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moosend/latest/actions/schedule-campaign', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moosend/actions/schedule-campaign/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": "string",
-    "dateTime": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "campaignId": "string",
+      "dateTime": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

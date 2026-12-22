@@ -10,393 +10,398 @@ ServiceTitan is a cloud-based software platform for home and commercial service 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Activity Codes](actions/list-activity-codes.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/list-activity-codes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/list-activity-codes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (147)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Access Token](actions/get-access-token.md) | GET |  |
+| [Get Access Token](actions/get-access-token.md) | read |  |
 
 ### Accounting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create GL Account](actions/create-gl-account.md) | POST | Creates a new General Ledger account |
-| [Create Payment](actions/create-payment.md) | POST | Creates a new payment in ServiceTitan. |
-| [Get GL Account Types](actions/get-gl-account-types.md) | GET | Retrieves General Ledger account types that match the given criteria |
-| [Get GL Accounts](actions/get-gl-accounts.md) | GET | Retrieves General Ledger accounts that match the given criteria |
-| [Get Payment Types](actions/get-payment-types.md) | GET |  |
-| [Get Payments](actions/get-payments.md) | GET | Gets a paginated list of payments |
-| [Get Well-Known GL Accounts](actions/get-well-known-gl-accounts.md) | GET | Retrieves the tenant's well-known General Ledger accounts (CreditCardPayable, UncategorizedExpense), resolved by the authoritative… |
-| [Update GL Account](actions/update-gl-account.md) | PUT | Updates General Ledger account. |
-| [Update Payment](actions/update-payment.md) | PUT | Updates an existing payment in ServiceTitan. |
-| [Update Payment Status](actions/update-payment-status.md) | PUT | Updates a payment status in ServiceTitan. |
-| [Writeback Invoice as Exported](actions/writeback-invoice-as-exported.md) | PUT |  |
+| [Create GL Account](actions/create-gl-account.md) | create | Creates a new General Ledger account |
+| [Create Payment](actions/create-payment.md) | create | Creates a new payment in ServiceTitan. |
+| [Get GL Account Types](actions/get-gl-account-types.md) | read | Retrieves General Ledger account types that match the given criteria |
+| [Get GL Accounts](actions/get-gl-accounts.md) | read | Retrieves General Ledger accounts that match the given criteria |
+| [Get Payment Types](actions/get-payment-types.md) | read |  |
+| [Get Payments](actions/get-payments.md) | read | Gets a paginated list of payments |
+| [Get Well-Known GL Accounts](actions/get-well-known-gl-accounts.md) | read | Retrieves the tenant's well-known General Ledger accounts (CreditCardPayable, UncategorizedExpense), resolved by the authoritative… |
+| [Update GL Account](actions/update-gl-account.md) | update | Updates General Ledger account. |
+| [Update Payment](actions/update-payment.md) | update | Updates an existing payment in ServiceTitan. |
+| [Update Payment Status](actions/update-payment-status.md) | update | Updates a payment status in ServiceTitan. |
+| [Writeback Invoice as Exported](actions/writeback-invoice-as-exported.md) | update |  |
 
 ### Ap Bill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Mark AP Bills as Exported](actions/mark-ap-bills-as-exported.md) | PUT |  |
-| [Update AP Bill Custom Fields](actions/update-ap-bill-custom-fields.md) | PUT |  |
+| [Mark AP Bills as Exported](actions/mark-ap-bills-as-exported.md) | update |  |
+| [Update AP Bill Custom Fields](actions/update-ap-bill-custom-fields.md) | update |  |
 
 ### Ap Credit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Mark AP Credits as Exported](actions/mark-ap-credits-as-exported.md) | PUT | Marks the specified AP credits as exported in ServiceTitan. |
+| [Mark AP Credits as Exported](actions/mark-ap-credits-as-exported.md) | update | Marks the specified AP credits as exported in ServiceTitan. |
 
 ### Appointment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Appointment Assignments](actions/get-appointment-assignments.md) | GET |  |
-| [Get Appointment by Id](actions/get-appointment-by-id.md) | GET | Retrieves an appointment from ServiceTitan by ID. |
-| [Get Appointments](actions/get-appointments.md) | GET |  |
+| [Get Appointment Assignments](actions/get-appointment-assignments.md) | read |  |
+| [Get Appointment by Id](actions/get-appointment-by-id.md) | read | Retrieves an appointment from ServiceTitan by ID. |
+| [Get Appointments](actions/get-appointments.md) | read |  |
 
 ### Bills
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List AP Bills](actions/list-ap-bills.md) | GET | Lists AP bills with line items and accounting details. Filter by bill type, sync status, and creation or modification dates. |
+| [List AP Bills](actions/list-ap-bills.md) | read | Lists AP bills with line items and accounting details. Filter by bill type, sync status, and creation or modification dates. |
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Booking](actions/create-booking.md) | POST |  |
-| [Get Booking Providers](actions/get-booking-providers.md) | GET |  |
-| [Get Bookings](actions/get-bookings.md) | GET |  |
+| [Create Booking](actions/create-booking.md) | create |  |
+| [Get Booking Providers](actions/get-booking-providers.md) | read |  |
+| [Get Bookings](actions/get-bookings.md) | read |  |
 
 ### Credit Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vendor AP Credits](actions/get-vendor-ap-credits.md) | GET | Retrieves vendor bills from ServiceTitan. |
+| [Get Vendor AP Credits](actions/get-vendor-ap-credits.md) | read | Retrieves vendor bills from ServiceTitan. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer Contact](actions/create-customer-contact.md) | POST | Creates a new customer contact in ServiceTitan. |
+| [Create Customer Contact](actions/create-customer-contact.md) | create | Creates a new customer contact in ServiceTitan. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in ServiceTitan. |
-| [Get Custom Fields For Customer](actions/get-custom-fields-by-customer.md) | GET | Retrieves customer custom fields from ServiceTitan. |
-| [Get Custom Fields For Job](actions/get-custom-fields-for-job.md) | GET | Retrieves job custom fields from ServiceTitan. |
-| [Get Customer By Id](actions/get-customer-by-id.md) | GET |  |
-| [Get Customers](actions/get-customers.md) | GET |  |
-| [List Customer Contact](actions/list-customer-contact.md) | GET | Retrieves contacts from ServiceTitan for a customer. |
-| [List Customers Contacts](actions/list-customers-contacts.md) | GET | Retrieves customer contacts from ServiceTitan. |
-| [List Customers With External Data](actions/list-customers-with-external-data.md) | GET |  |
-| [Update Costumer](actions/update-costumer.md) | PUT | Updates an existing customer in ServiceTitan. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in ServiceTitan. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in ServiceTitan. |
+| [Get Custom Fields For Customer](actions/get-custom-fields-by-customer.md) | read | Retrieves customer custom fields from ServiceTitan. |
+| [Get Custom Fields For Job](actions/get-custom-fields-for-job.md) | read | Retrieves job custom fields from ServiceTitan. |
+| [Get Customer By Id](actions/get-customer-by-id.md) | read |  |
+| [Get Customers](actions/get-customers.md) | read |  |
+| [List Customer Contact](actions/list-customer-contact.md) | read | Retrieves contacts from ServiceTitan for a customer. |
+| [List Customers Contacts](actions/list-customers-contacts.md) | read | Retrieves customer contacts from ServiceTitan. |
+| [List Customers With External Data](actions/list-customers-with-external-data.md) | read |  |
+| [Update Costumer](actions/update-costumer.md) | update | Updates an existing customer in ServiceTitan. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in ServiceTitan. |
 
 ### Deposits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Deposits](actions/list-deposits.md) | GET | Retrieves bank deposits and their accounting details from ServiceTitan. |
+| [List Deposits](actions/list-deposits.md) | read | Retrieves bank deposits and their accounting details from ServiceTitan. |
 
 ### Discount And Fees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Discount and Fees](actions/get-discount-and-fees.md) | GET | Retrieves pricebook discounts and fees from ServiceTitan. |
+| [Get Discount and Fees](actions/get-discount-and-fees.md) | read | Retrieves pricebook discounts and fees from ServiceTitan. |
 
 ### Employee Payroll Runs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Gross Pay Items](actions/list-gross-pay-items.md) | GET | Retrieves gross pay items from ServiceTitan. |
+| [List Gross Pay Items](actions/list-gross-pay-items.md) | read | Retrieves gross pay items from ServiceTitan. |
 
 ### Estimates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Estimate](actions/create-estimate.md) | POST |  |
-| [Get Estimate](actions/get-estimate.md) | GET | Retrieve a ServiceTitan estimate by its required Estimate ID, including status, project and job references, totals, and line-item details. |
-| [Get Estimates](actions/get-estimates.md) | GET | Retrieve paginated ServiceTitan estimates with project, job, creation and modification date filters, including estimate line items. |
+| [Create Estimate](actions/create-estimate.md) | create |  |
+| [Get Estimate](actions/get-estimate.md) | read | Retrieve a ServiceTitan estimate by its required Estimate ID, including status, project and job references, totals, and line-item details. |
+| [Get Estimates](actions/get-estimates.md) | read | Retrieve paginated ServiceTitan estimates with project, job, creation and modification date filters, including estimate line items. |
 
 ### Form Submissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Forms Submissions](actions/get-forms-submissions.md) | GET |  |
+| [Get Forms Submissions](actions/get-forms-submissions.md) | read |  |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Forms](actions/get-forms.md) | GET |  |
+| [Get Forms](actions/get-forms.md) | read |  |
 
 ### Inventories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vendor Bills](actions/get-vendor-bills.md) | GET | Retrieves vendor bills from ServiceTitan. |
+| [Get Vendor Bills](actions/get-vendor-bills.md) | read | Retrieves vendor bills from ServiceTitan. |
 
 ### Inventory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Adjustments](actions/export-adjustments.md) | GET |  |
-| [Export Purchase Orders](actions/export-purchase-orders.md) | GET |  |
-| [Export Returns](actions/export-returns.md) | GET |  |
-| [Export Transfers](actions/export-transfers.md) | GET |  |
-| [Get Item Receipts](actions/get-item-receipts.md) | GET |  |
-| [Get Purchase Orders](actions/get-purchase-orders.md) | GET |  |
-| [Get Returns](actions/get-returns.md) | GET |  |
-| [List Vendors](actions/get-vendors.md) | GET | Retrieves vendors from ServiceTitan. |
-| [List Purchase Order Types](actions/list-purchase-order-types.md) | GET | Retrieves purchase order types from ServiceTitan. |
-| [Add Vendor](actions/post-vendor.md) | POST |  |
-| [Update Vendor](actions/update-vendor.md) | PUT |  |
+| [Export Adjustments](actions/export-adjustments.md) | read |  |
+| [Export Purchase Orders](actions/export-purchase-orders.md) | read |  |
+| [Export Returns](actions/export-returns.md) | read |  |
+| [Export Transfers](actions/export-transfers.md) | read |  |
+| [Get Item Receipts](actions/get-item-receipts.md) | read |  |
+| [Get Purchase Orders](actions/get-purchase-orders.md) | read |  |
+| [Get Returns](actions/get-returns.md) | read |  |
+| [List Vendors](actions/get-vendors.md) | read | Retrieves vendors from ServiceTitan. |
+| [List Purchase Order Types](actions/list-purchase-order-types.md) | read | Retrieves purchase order types from ServiceTitan. |
+| [Add Vendor](actions/post-vendor.md) | create |  |
+| [Update Vendor](actions/update-vendor.md) | update |  |
 
 ### Inventory Adjustments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inventory Adjustments](actions/list-inventory-adjustments.md) | GET | Retrieves inventory adjustments from ServiceTitan. |
+| [List Inventory Adjustments](actions/list-inventory-adjustments.md) | read | Retrieves inventory adjustments from ServiceTitan. |
 
 ### Inventory Transfer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transfers](actions/get-transfers.md) | GET | Get inventory transfers, including lookup by up to 50 IDs, with job links, item quantities and costs. |
+| [Get Transfers](actions/get-transfers.md) | read | Get inventory transfers, including lookup by up to 50 IDs, with job links, item quantities and costs. |
 
 ### Invoice Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Invoice Item](actions/delete-invoice-item.md) | DELETE |  |
+| [Delete Invoice Item](actions/delete-invoice-item.md) | delete |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Adjustment Invoice](actions/create-adjustment-invoice.md) | POST |  |
-| [Get Invoices](actions/get-invoices.md) | GET | Retrieves invoices from ServiceTitan. |
-| [Get Invoices By Job Id](actions/get-invoices-by-job-id.md) | GET | Retrieves invoices from ServiceTitan by job ID. |
-| [Mark Invoice as Exported](actions/mark-invoice-as-exported.md) | PUT | Update Invoice record. |
-| [Update Invoice](actions/update-invoice.md) | PUT |  |
-| [Update Invoice Items](actions/update-invoice-items.md) | PUT |  |
+| [Create Adjustment Invoice](actions/create-adjustment-invoice.md) | create |  |
+| [Get Invoices](actions/get-invoices.md) | read | Retrieves invoices from ServiceTitan. |
+| [Get Invoices By Job Id](actions/get-invoices-by-job-id.md) | read | Retrieves invoices from ServiceTitan by job ID. |
+| [Mark Invoice as Exported](actions/mark-invoice-as-exported.md) | update | Update Invoice record. |
+| [Update Invoice](actions/update-invoice.md) | update |  |
+| [Update Invoice Items](actions/update-invoice-items.md) | update |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job Note](actions/create-job-note.md) | POST |  |
-| [Export Job Notes](actions/export-job-notes.md) | GET |  |
-| [Get Job Notes](actions/get-job-notes.md) | GET |  |
-| [Get Report Category Reports](actions/get-report-category-reports.md) | POST |  |
-| [Update Job](actions/update-job.md) | PUT | Updates an existing job in ServiceTitan. |
-| [Upload Job Attachment](actions/upload-job-attachment.md) | POST | https://developer.servicetitan.io/docs/apis/tenant-forms-v2/endpoints/Jobs_CreateAttachment |
+| [Create Job Note](actions/create-job-note.md) | create |  |
+| [Export Job Notes](actions/export-job-notes.md) | read |  |
+| [Get Job Notes](actions/get-job-notes.md) | read |  |
+| [Get Report Category Reports](actions/get-report-category-reports.md) | create |  |
+| [Update Job](actions/update-job.md) | update | Updates an existing job in ServiceTitan. |
+| [Upload Job Attachment](actions/upload-job-attachment.md) | create | https://developer.servicetitan.io/docs/apis/tenant-forms-v2/endpoints/Jobs_CreateAttachment |
 
 ### Job Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Call Reasons](actions/job-booking-get-call-reasons.md) | GET |  |
+| [Get Call Reasons](actions/job-booking-get-call-reasons.md) | read |  |
 
 ### Job Planning
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST |  |
-| [Create Project](actions/create-project.md) | POST |  |
-| [Create Project Note](actions/create-project-note.md) | POST |  |
-| [Get Job Types](actions/get-job-types.md) | GET |  |
-| [Get Projects](actions/get-projects.md) | GET |  |
-| [Get Job](actions/job-planning-get-job.md) | GET |  |
-| [Get Jobs](actions/job-planning-get-jobs.md) | GET |  |
+| [Create Job](actions/create-job.md) | create |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [Create Project Note](actions/create-project-note.md) | create |  |
+| [Get Job Types](actions/get-job-types.md) | read |  |
+| [Get Projects](actions/get-projects.md) | read |  |
+| [Get Job](actions/job-planning-get-job.md) | read |  |
+| [Get Jobs](actions/job-planning-get-jobs.md) | read |  |
 
 ### Journal Entries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Journal Entries](actions/get-journal-entries.md) | GET | Gets a list of journal entries. |
-| [Get Journal Entries Details](actions/get-journal-entries-details.md) | GET | Gets a list of journal entry items aggregated by account, business unit, transaction and pricebook item. |
-| [Get Journal Entries Summary](actions/get-journal-entries-summary.md) | GET | Gets a list of journal entry items aggregated by account and business unit. |
-| [Update Journal Entry Sync Status](actions/update-journal-entry-sync-status.md) | PUT | Updates the sync status of a journal entry, for example marking it Synced after exporting it to an accounting system. |
+| [Get Journal Entries](actions/get-journal-entries.md) | read | Gets a list of journal entries. |
+| [Get Journal Entries Details](actions/get-journal-entries-details.md) | read | Gets a list of journal entry items aggregated by account, business unit, transaction and pricebook item. |
+| [Get Journal Entries Summary](actions/get-journal-entries-summary.md) | read | Gets a list of journal entry items aggregated by account and business unit. |
+| [Update Journal Entry Sync Status](actions/update-journal-entry-sync-status.md) | update | Updates the sync status of a journal entry, for example marking it Synced after exporting it to an accounting system. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Location](actions/create-location.md) | POST |  |
-| [Get Location By Id](actions/get-location-by-id.md) | GET | Retrieves a location from ServiceTitan by ID. |
-| [Get Locations](actions/get-locations.md) | GET |  |
+| [Create Location](actions/create-location.md) | create |  |
+| [Get Location By Id](actions/get-location-by-id.md) | read | Retrieves a location from ServiceTitan by ID. |
+| [Get Locations](actions/get-locations.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Location Tags](actions/update-location-tags.md) | PUT |  |
+| [Update Location Tags](actions/update-location-tags.md) | update |  |
 
 ### Marketing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaigns](actions/get-campaigns.md) | GET | Gets a paginated list of campaigns |
+| [Get Campaigns](actions/get-campaigns.md) | read | Gets a paginated list of campaigns |
 
 ### Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer Membership](actions/create-customer-membership.md) | POST | Creates a customer membership sale in ServiceTitan. |
-| [List Memberships](actions/list-memberships.md) | GET | Retrieves customer memberships from ServiceTitan. |
-| [Update Customer Membership](actions/update-customer-membership.md) | PUT | Updates an existing customer membership in ServiceTitan. |
+| [Create Customer Membership](actions/create-customer-membership.md) | create | Creates a customer membership sale in ServiceTitan. |
+| [List Memberships](actions/list-memberships.md) | read | Retrieves customer memberships from ServiceTitan. |
+| [Update Customer Membership](actions/update-customer-membership.md) | update | Updates an existing customer membership in ServiceTitan. |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Lead Notes](actions/get-lead-notes.md) | GET | Retrieves lead notes from ServiceTitan. |
+| [Get Lead Notes](actions/get-lead-notes.md) | read | Retrieves lead notes from ServiceTitan. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Customer Tag](actions/add-customer-tag.md) | POST |  |
-| [Get AP Credits](actions/get-ap-credits.md) | GET | Retrieves AP credits from ServiceTitan. |
-| [Get Credit Memo](actions/get-credit-memo.md) | GET |  |
-| [Get Payment Terms](actions/get-payment-terms.md) | GET | Retrieves payment terms from ServiceTitan. |
-| [Get Tax Zones](actions/get-tax-zones.md) | GET | Retrieves tax zones from ServiceTitan. |
-| [Get Technician Payroll Settings](actions/get-technician-payroll-settings.md) | GET | Retrieves payroll settings from ServiceTitan for a technician. |
-| [List Payroll by Employee ID](actions/list-payroll-by-employee-id.md) | GET | Retrieves payrolls from ServiceTitan for an employee. |
-| [List Payroll by Technician ID](actions/list-payroll-by-technician-id.md) | GET | Retrieves payrolls from ServiceTitan for a technician. |
-| [Update Employee Payroll Settings](actions/update-employee-payroll-settings.md) | PUT | Updates the employee payroll settings |
-| [Update Technician Payroll Settings](actions/update-technician-payroll-settings.md) | PUT |  |
+| [Add Customer Tag](actions/add-customer-tag.md) | create |  |
+| [Get AP Credits](actions/get-ap-credits.md) | read | Retrieves AP credits from ServiceTitan. |
+| [Get Credit Memo](actions/get-credit-memo.md) | read |  |
+| [Get Payment Terms](actions/get-payment-terms.md) | read | Retrieves payment terms from ServiceTitan. |
+| [Get Tax Zones](actions/get-tax-zones.md) | read | Retrieves tax zones from ServiceTitan. |
+| [Get Technician Payroll Settings](actions/get-technician-payroll-settings.md) | read | Retrieves payroll settings from ServiceTitan for a technician. |
+| [List Payroll by Employee ID](actions/list-payroll-by-employee-id.md) | read | Retrieves payrolls from ServiceTitan for an employee. |
+| [List Payroll by Technician ID](actions/list-payroll-by-technician-id.md) | read | Retrieves payrolls from ServiceTitan for a technician. |
+| [Update Employee Payroll Settings](actions/update-employee-payroll-settings.md) | update | Updates the employee payroll settings |
+| [Update Technician Payroll Settings](actions/update-technician-payroll-settings.md) | update |  |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Payment Custom Fields](actions/new-action2.md) | PUT |  |
+| [Update Payment Custom Fields](actions/new-action2.md) | update |  |
 
 ### Payroll Adjustment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payroll Adjustment](actions/create-payroll-adjustment.md) | POST |  |
-| [Get Payroll Adjustment By Id](actions/get-payroll-adjustment-by-id.md) | GET | Retrieves a payroll adjustment from ServiceTitan by ID. |
-| [Get Payroll Adjustments](actions/get-payroll-adjustments.md) | GET | Retrieves payroll adjustments from ServiceTitan. |
+| [Create Payroll Adjustment](actions/create-payroll-adjustment.md) | create |  |
+| [Get Payroll Adjustment By Id](actions/get-payroll-adjustment-by-id.md) | read | Retrieves a payroll adjustment from ServiceTitan by ID. |
+| [Get Payroll Adjustments](actions/get-payroll-adjustments.md) | read | Retrieves payroll adjustments from ServiceTitan. |
 
 ### Payroll Runs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payroll](actions/list-payroll.md) | GET | Retrieves payrolls from ServiceTitan. |
+| [List Payroll](actions/list-payroll.md) | read | Retrieves payrolls from ServiceTitan. |
 
 ### Pricebook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Equipment by Id](actions/get-equipment-by-id.md) | GET |  |
-| [Get Equipments](actions/get-equipments.md) | GET | Retrieves pricebook equipment from ServiceTitan. |
-| [Get Material by Id](actions/get-material-by-id.md) | GET |  |
-| [Get Materials](actions/get-materials.md) | GET | Retrieves pricebook materials from ServiceTitan. |
-| [Get Services by Id](actions/get-service-by-id.md) | GET |  |
-| [Get Services](actions/get-services.md) | GET |  |
+| [Get Equipment by Id](actions/get-equipment-by-id.md) | read |  |
+| [Get Equipments](actions/get-equipments.md) | read | Retrieves pricebook equipment from ServiceTitan. |
+| [Get Material by Id](actions/get-material-by-id.md) | read |  |
+| [Get Materials](actions/get-materials.md) | read | Retrieves pricebook materials from ServiceTitan. |
+| [Get Services by Id](actions/get-service-by-id.md) | read |  |
+| [Get Services](actions/get-services.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Project Notes](actions/export-project-notes.md) | GET |  |
-| [Get Project](actions/get-project.md) | GET |  |
-| [Get Project Notes](actions/get-project-notes.md) | GET |  |
-| [Get Project Statuses](actions/get-project-statuses.md) | GET | Retrieves project statuses from ServiceTitan. |
-| [Get Project Sub Statuses](actions/get-project-sub-statuses.md) | GET | Retrieves project substatuses from ServiceTitan. |
-| [Get Project Types](actions/get-project-types.md) | GET |  |
+| [Export Project Notes](actions/export-project-notes.md) | read |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [Get Project Notes](actions/get-project-notes.md) | read |  |
+| [Get Project Statuses](actions/get-project-statuses.md) | read | Retrieves project statuses from ServiceTitan. |
+| [Get Project Sub Statuses](actions/get-project-sub-statuses.md) | read | Retrieves project substatuses from ServiceTitan. |
+| [Get Project Types](actions/get-project-types.md) | read |  |
 
 ### Purchase Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Purchase Order](actions/update-purchase-order.md) | PUT |  |
+| [Update Purchase Order](actions/update-purchase-order.md) | update |  |
 
 ### Purchase Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Purchase Order Custom Fields](actions/update-purchase-order-custom-fields.md) | PUT |  |
+| [Update Purchase Order Custom Fields](actions/update-purchase-order-custom-fields.md) | update |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Report](actions/get-report.md) | GET | Retrieves a report definition from ServiceTitan. |
-| [Get Report Data](actions/get-report-data.md) | GET | Retrieves report data from ServiceTitan. |
-| [List Dynamic Set Values](actions/list-dynamic-set-values.md) | GET | Retrieves dynamic set values from ServiceTitan. |
-| [List Report Categories](actions/list-report-categories.md) | GET | Retrieves report categories from ServiceTitan. |
-| [List Reports](actions/list-reports.md) | GET | Retrieves reports from ServiceTitan by category. |
+| [Get Report](actions/get-report.md) | read | Retrieves a report definition from ServiceTitan. |
+| [Get Report Data](actions/get-report-data.md) | read | Retrieves report data from ServiceTitan. |
+| [List Dynamic Set Values](actions/list-dynamic-set-values.md) | read | Retrieves dynamic set values from ServiceTitan. |
+| [List Report Categories](actions/list-report-categories.md) | read | Retrieves report categories from ServiceTitan. |
+| [List Reports](actions/list-reports.md) | read | Retrieves reports from ServiceTitan by category. |
 
 ### Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Business Units](actions/get-business-units.md) | GET |  |
-| [Get Employees](actions/get-employees.md) | GET |  |
-| [Update Employee](actions/update-employee.md) | PUT | Updates an existing employee in ServiceTitan. |
+| [Get Business Units](actions/get-business-units.md) | read |  |
+| [Get Employees](actions/get-employees.md) | read |  |
+| [Update Employee](actions/update-employee.md) | update | Updates an existing employee in ServiceTitan. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Get Task Management Data](actions/create-task-management-data.md) | GET |  |
-| [Get Tasks](actions/get-tasks.md) | GET |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Get Task Management Data](actions/create-task-management-data.md) | read |  |
+| [Get Tasks](actions/get-tasks.md) | read |  |
 
 ### Technician
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Technician](actions/create-technician.md) | POST |  |
-| [Get Technicians](actions/get-technicians.md) | GET | Retrieves technicians from ServiceTitan. |
-| [Technician Account Action](actions/technician-account-action.md) | PUT |  |
-| [Update Technician](actions/update-technician.md) | PUT |  |
+| [Create Technician](actions/create-technician.md) | create |  |
+| [Get Technicians](actions/get-technicians.md) | read | Retrieves technicians from ServiceTitan. |
+| [Technician Account Action](actions/technician-account-action.md) | update |  |
+| [Update Technician](actions/update-technician.md) | update |  |
 
 ### Technician Skill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Technician Skills](actions/assign-technician-skills.md) | PUT |  |
-| [Create Technician Skill](actions/create-technician-skill.md) | POST |  |
-| [Delete Technician Skill](actions/delete-technician-skill.md) | DELETE |  |
-| [Get Technician Skill](actions/get-technician-skill.md) | GET |  |
-| [List Technician Skills](actions/list-technician-skills.md) | GET |  |
+| [Assign Technician Skills](actions/assign-technician-skills.md) | update |  |
+| [Create Technician Skill](actions/create-technician-skill.md) | create |  |
+| [Delete Technician Skill](actions/delete-technician-skill.md) | delete |  |
+| [Get Technician Skill](actions/get-technician-skill.md) | read |  |
+| [List Technician Skills](actions/list-technician-skills.md) | read |  |
 
 ### Timesheets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Activities](actions/list-activities.md) | GET | Retrieves activities from ServiceTitan. |
-| [List Activity Categories](actions/list-activity-categories.md) | GET | Retrieves activity categories from ServiceTitan. |
-| [List Activity Codes](actions/list-activity-codes.md) | GET | Retrieves activity codes from ServiceTitan. |
-| [List Activity Types](actions/list-activity-types.md) | GET | Retrieves activity types from ServiceTitan. |
-| [List Non-Job Payroll Timesheets](actions/list-non-job-payroll-timesheets.md) | GET | Retrieves non-job payroll timesheets from ServiceTitan. |
-| [List Payroll Timesheets](actions/list-payroll-timesheets.md) | GET | Retrieves payroll job timesheets from ServiceTitan. |
-| [List Timesheet Codes](actions/list-timesheet-codes.md) | GET | Retrieves timesheet codes from ServiceTitan. |
+| [List Activities](actions/list-activities.md) | read | Retrieves activities from ServiceTitan. |
+| [List Activity Categories](actions/list-activity-categories.md) | read | Retrieves activity categories from ServiceTitan. |
+| [List Activity Codes](actions/list-activity-codes.md) | read | Retrieves activity codes from ServiceTitan. |
+| [List Activity Types](actions/list-activity-types.md) | read | Retrieves activity types from ServiceTitan. |
+| [List Non-Job Payroll Timesheets](actions/list-non-job-payroll-timesheets.md) | read | Retrieves non-job payroll timesheets from ServiceTitan. |
+| [List Payroll Timesheets](actions/list-payroll-timesheets.md) | read | Retrieves payroll job timesheets from ServiceTitan. |
+| [List Timesheet Codes](actions/list-timesheet-codes.md) | read | Retrieves timesheet codes from ServiceTitan. |
 
 ### Vendors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Vendor Custom Fields](actions/new-action1.md) | PUT |  |
+| [Update Vendor Custom Fields](actions/new-action1.md) | update |  |
 

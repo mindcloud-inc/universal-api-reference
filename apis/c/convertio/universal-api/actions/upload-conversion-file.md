@@ -3,37 +3,41 @@
 Uploads a file for a conversion in Convertio.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/convertio/latest/actions/upload-conversion-file
+POST https://connect.mindcloud.co/v2/universal/apps/convertio/actions/upload-conversion-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Convertio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Convertio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/convertio/latest/actions/upload-conversion-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convertio/actions/upload-conversion-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filename": "Ava Chen",
-  "id": "string",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "Ava Chen",
+    "id": "string",
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/convertio/latest/actions/upload-conversion-file', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convertio/actions/upload-conversion-file/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "filename": "Ava Chen",
-    "id": "string",
-    "file": "string"
+    arguments: {
+      "filename": "Ava Chen",
+      "id": "string",
+      "file": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

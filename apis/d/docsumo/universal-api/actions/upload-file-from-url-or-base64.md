@@ -3,25 +3,27 @@
 Uploads a document to Docsumo from a URL or Base64.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docsumo/latest/actions/upload-file-from-url-or-base64
+POST https://connect.mindcloud.co/v2/universal/apps/docsumo/actions/upload-file-from-url-or-base64/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Docsumo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Docsumo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docsumo/latest/actions/upload-file-from-url-or-base64" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docsumo/actions/upload-file-from-url-or-base64/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docsumo/latest/actions/upload-file-from-url-or-base64', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docsumo/actions/upload-file-from-url-or-base64/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docsumo/
   },
   body: JSON.stringify({
     connectionId,
-    "type": "string"
+    arguments: {
+      "type": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,40 @@
 Retrieves a fact table filter from GrowthBook.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/get-fact-table-filter
+POST https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/get-fact-table-filter/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GrowthBook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GrowthBook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/get-fact-table-filter?connectionId=$CONNECTION_ID&factTableId=fact_table_1&id=prj_19g6smo332up7" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/get-fact-table-filter/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "factTableId": "fact_table_1",
+    "id": "prj_19g6smo332up7"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "factTableId": "fact_table_1",
-  "id": "prj_19g6smo332up7"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/get-fact-table-filter?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/get-fact-table-filter/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "factTableId": "fact_table_1",
+      "id": "prj_19g6smo332up7"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,106 +11,111 @@ Vadoo AI API for generating videos, captions, clips, podcasts, and AI character 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get my balance](actions/get-my-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vadootv/latest/actions/get-my-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vadootv/actions/get-my-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Ai Character
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all characters](actions/get-all-characters.md) | GET | Retrieves AI characters from Vadootv. |
+| [Get all characters](actions/get-all-characters.md) | read | Retrieves AI characters from Vadootv. |
 
 ### Ai Clips Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create AI clips](actions/create-ai-clips.md) | POST | Creates an AI clips job in Vadootv. |
+| [Create AI clips](actions/create-ai-clips.md) | create | Creates an AI clips job in Vadootv. |
 
 ### Ai Podcast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate podcast](actions/generate-podcast.md) | POST | Creates an AI podcast in Vadootv. |
+| [Generate podcast](actions/generate-podcast.md) | create | Creates an AI podcast in Vadootv. |
 
 ### Ai Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate video](actions/generate-video.md) | POST | Creates an AI video in Vadootv. |
+| [Generate video](actions/generate-video.md) | create | Creates an AI video in Vadootv. |
 
 ### Background Music
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get background music](actions/get-background-music.md) | GET | Retrieves available background music tracks from Vadootv. |
+| [Get background music](actions/get-background-music.md) | read | Retrieves available background music tracks from Vadootv. |
 
 ### Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get my balance](actions/get-my-balance.md) | GET | Retrieves your current credit balance from Vadootv. |
+| [Get my balance](actions/get-my-balance.md) | read | Retrieves your current credit balance from Vadootv. |
 
 ### Captioned Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add captions](actions/add-captions.md) | POST | Creates a captioned video in Vadootv. |
+| [Add captions](actions/add-captions.md) | create | Creates a captioned video in Vadootv. |
 
 ### Character Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get character image](actions/get-character-image.md) | GET | Retrieves a generated character image URL from Vadootv. |
+| [Get character image](actions/get-character-image.md) | read | Retrieves a generated character image URL from Vadootv. |
 
 ### Character Image Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate character image](actions/generate-character-image.md) | POST | Creates a character image in Vadootv. |
+| [Generate character image](actions/generate-character-image.md) | create | Creates a character image in Vadootv. |
 
 ### Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get languages](actions/get-languages.md) | GET | Retrieves supported languages from Vadootv. |
+| [Get languages](actions/get-languages.md) | read | Retrieves supported languages from Vadootv. |
 
 ### Style
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get styles](actions/get-styles.md) | GET | Retrieves available video styles from Vadootv. |
+| [Get styles](actions/get-styles.md) | read | Retrieves available video styles from Vadootv. |
 
 ### Theme
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get themes](actions/get-themes.md) | GET | Retrieves available caption themes from Vadootv. |
+| [Get themes](actions/get-themes.md) | read | Retrieves available caption themes from Vadootv. |
 
 ### Topic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get topics](actions/get-topics.md) | GET | Retrieves available video topics from Vadootv. |
+| [Get topics](actions/get-topics.md) | read | Retrieves available video topics from Vadootv. |
 
 ### Video Render
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get video URL](actions/get-video-url.md) | GET | Retrieves a generated video URL from Vadootv. |
+| [Get video URL](actions/get-video-url.md) | read | Retrieves a generated video URL from Vadootv. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get voices](actions/get-voices.md) | GET | Retrieves available AI voices from Vadootv. |
+| [Get voices](actions/get-voices.md) | read | Retrieves available AI voices from Vadootv. |
 

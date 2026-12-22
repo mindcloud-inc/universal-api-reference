@@ -11,82 +11,87 @@ Manage boards, tasks, subtasks, comments, attachments, and time tracking
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kanbanTool/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kanbanTool/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Attachment](actions/create-attachment.md) | POST |  |
-| [Detach Attachment](actions/detach-attachment.md) | DELETE |  |
-| [Set Attachment Mode](actions/set-attachment-mode.md) | PUT |  |
+| [Create Attachment](actions/create-attachment.md) | create |  |
+| [Detach Attachment](actions/detach-attachment.md) | delete |  |
+| [Set Attachment Mode](actions/set-attachment-mode.md) | update |  |
 
 ### Board
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Board](actions/get-board.md) | GET |  |
-| [Get Board Details](actions/get-board-details.md) | GET |  |
+| [Get Board](actions/get-board.md) | read |  |
+| [Get Board Details](actions/get-board-details.md) | read |  |
 
 ### Changelog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Board Changelogs](actions/list-board-changelogs.md) | GET |  |
+| [List Board Changelogs](actions/list-board-changelogs.md) | read |  |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST |  |
-| [Delete Comment](actions/delete-comment.md) | DELETE |  |
+| [Create Comment](actions/create-comment.md) | create |  |
+| [Delete Comment](actions/delete-comment.md) | delete |  |
 
 ### Subtask
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subtask](actions/create-subtask.md) | POST |  |
-| [Delete Subtask](actions/delete-subtask.md) | DELETE |  |
-| [Reorder Subtasks](actions/reorder-subtasks.md) | PUT |  |
-| [Update Subtask](actions/update-subtask.md) | PUT |  |
+| [Create Subtask](actions/create-subtask.md) | create |  |
+| [Delete Subtask](actions/delete-subtask.md) | delete |  |
+| [Reorder Subtasks](actions/reorder-subtasks.md) | update |  |
+| [Update Subtask](actions/update-subtask.md) | update |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Task](actions/archive-task.md) | PUT |  |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Delete Task](actions/delete-task.md) | PUT |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [Get Task Details](actions/get-task-details.md) | GET |  |
-| [Restore Task](actions/restore-task.md) | PUT |  |
-| [Search Tasks](actions/search-tasks.md) | GET |  |
-| [Unarchive Task](actions/unarchive-task.md) | PUT |  |
-| [Update Task](actions/update-task.md) | PUT |  |
+| [Archive Task](actions/archive-task.md) | update |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Delete Task](actions/delete-task.md) | update |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [Get Task Details](actions/get-task-details.md) | read |  |
+| [Restore Task](actions/restore-task.md) | update |  |
+| [Search Tasks](actions/search-tasks.md) | read |  |
+| [Unarchive Task](actions/unarchive-task.md) | update |  |
+| [Update Task](actions/update-task.md) | update |  |
 
 ### Time Tracker
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Time Tracker](actions/create-time-tracker.md) | POST |  |
-| [Delete Time Tracker](actions/delete-time-tracker.md) | DELETE |  |
-| [Update Time Tracker](actions/update-time-tracker.md) | PUT |  |
+| [Create Time Tracker](actions/create-time-tracker.md) | create |  |
+| [Delete Time Tracker](actions/delete-time-tracker.md) | delete |  |
+| [Update Time Tracker](actions/update-time-tracker.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
 

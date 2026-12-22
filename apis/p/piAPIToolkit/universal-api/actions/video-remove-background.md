@@ -3,25 +3,27 @@
 Creates a video background-removal task in PiAPI/Toolkit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIToolkit/latest/actions/video-remove-background
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIToolkit/actions/video-remove-background/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/Toolkit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/Toolkit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIToolkit/latest/actions/video-remove-background" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIToolkit/actions/video-remove-background/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "videoUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "videoUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIToolkit/latest/actions/video-remove-background', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIToolkit/actions/video-remove-background/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIToo
   },
   body: JSON.stringify({
     connectionId,
-    "videoUrl": "https://example.com"
+    arguments: {
+      "videoUrl": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

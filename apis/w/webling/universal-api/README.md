@@ -10,97 +10,102 @@ Manage club members, finances, events, and communication
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webling/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webling/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Articles](actions/list-articles.md) | GET |  |
+| [List Articles](actions/list-articles.md) | read |  |
 
 ### Changes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Changes After Revision](actions/get-changes-after-revision.md) | GET |  |
-| [Get Changes Since Timestamp](actions/get-changes-since-timestamp.md) | GET |  |
+| [Get Changes After Revision](actions/get-changes-after-revision.md) | read |  |
+| [Get Changes Since Timestamp](actions/get-changes-since-timestamp.md) | read |  |
 
 ### Current User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 
 ### Debitor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Debitors](actions/list-debitors.md) | GET |  |
+| [List Debitors](actions/list-debitors.md) | read |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST |  |
-| [Delete Document](actions/delete-document.md) | DELETE |  |
-| [Get Document](actions/get-document.md) | GET |  |
-| [Get Document Content](actions/get-document-content.md) | GET |  |
-| [List Documents](actions/list-documents.md) | GET |  |
-| [Update Document](actions/update-document.md) | PUT |  |
+| [Create Document](actions/create-document.md) | create |  |
+| [Delete Document](actions/delete-document.md) | delete |  |
+| [Get Document](actions/get-document.md) | read |  |
+| [Get Document Content](actions/get-document-content.md) | read |  |
+| [List Documents](actions/list-documents.md) | read |  |
+| [Update Document](actions/update-document.md) | update |  |
 
 ### Document Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Documentgroup](actions/create-documentgroup.md) | POST |  |
-| [Get Documentgroup](actions/get-documentgroup.md) | GET |  |
-| [List Documentgroups](actions/list-documentgroups.md) | GET |  |
+| [Create Documentgroup](actions/create-documentgroup.md) | create |  |
+| [Get Documentgroup](actions/get-documentgroup.md) | read |  |
+| [List Documentgroups](actions/list-documentgroups.md) | read |  |
 
 ### Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Entries](actions/list-entries.md) | GET |  |
+| [List Entries](actions/list-entries.md) | read |  |
 
 ### Entry Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Entrygroups](actions/list-entrygroups.md) | GET |  |
+| [List Entrygroups](actions/list-entrygroups.md) | read |  |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Members](actions/list-members.md) | GET |  |
+| [List Members](actions/list-members.md) | read |  |
 
 ### Member Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Membergroup](actions/create-membergroup.md) | POST |  |
-| [List Membergroups](actions/list-membergroups.md) | GET |  |
+| [Create Membergroup](actions/create-membergroup.md) | create |  |
+| [List Membergroups](actions/list-membergroups.md) | read |  |
 
 ### Revision
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Revision](actions/get-current-revision.md) | GET |  |
+| [Get Current Revision](actions/get-current-revision.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET |  |
+| [List Users](actions/list-users.md) | read |  |
 

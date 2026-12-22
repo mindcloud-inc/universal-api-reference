@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Teachlr Organizations connection de
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/teachlrOrganizations/latest/actions/get-user-by-email?connectionId=$CONNECTION_ID&email=apps%40mindcloud.co" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teachlrOrganizations/actions/get-user-by-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "apps@mindcloud.co"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "apps@mindcloud.co"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/teachlrOrganizations/latest/actions/get-user-by-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teachlrOrganizations/actions/get-user-by-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "apps@mindcloud.co"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -81,22 +91,24 @@ See the full [Get User by Email action reference](actions/get-user-by-email.md),
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/teachlrOrganizations/latest/actions/create-meeting" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teachlrOrganizations/actions/create-meeting/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "apps@mindcloud.co",
-  "topic": "MindCloud Test Meeting",
-  "date": "2026-04-03",
-  "time": "10:00",
-  "duration": "30",
-  "timezone": "America/Sao_Paulo"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "apps@mindcloud.co",
+    "topic": "MindCloud Test Meeting",
+    "date": "2026-04-03",
+    "time": "10:00",
+    "duration": "30",
+    "timezone": "America/Sao_Paulo"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/teachlrOrganizations/latest/actions/create-meeting', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teachlrOrganizations/actions/create-meeting/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -104,12 +116,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/teachlrO
   },
   body: JSON.stringify({
     connectionId,
-    "email": "apps@mindcloud.co",
-    "topic": "MindCloud Test Meeting",
-    "date": "2026-04-03",
-    "time": "10:00",
-    "duration": "30",
-    "timezone": "America/Sao_Paulo"
+    arguments: {
+      "email": "apps@mindcloud.co",
+      "topic": "MindCloud Test Meeting",
+      "date": "2026-04-03",
+      "time": "10:00",
+      "duration": "30",
+      "timezone": "America/Sao_Paulo"
+    }
   })
 });
 

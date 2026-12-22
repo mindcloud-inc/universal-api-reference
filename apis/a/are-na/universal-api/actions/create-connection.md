@@ -3,29 +3,31 @@
 Creates a new connection in Are.na.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/are-na/latest/actions/create-connection
+POST https://connect.mindcloud.co/v2/universal/apps/are-na/actions/create-connection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Are.na `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Are.na `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/are-na/latest/actions/create-connection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/are-na/actions/create-connection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channel_ids[]": [
-    1
-  ],
-  "connectable_id": 1,
-  "connectable_type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channel_ids[]": [
+      1
+    ],
+    "connectable_id": 1,
+    "connectable_type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/are-na/latest/actions/create-connection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/are-na/actions/create-connection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/are-na/l
   },
   body: JSON.stringify({
     connectionId,
-    "channel_ids[]": [1],
-    "connectable_id": 1,
-    "connectable_type": "string"
+    arguments: {
+      "channel_ids[]": [1],
+      "connectable_id": 1,
+      "connectable_type": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

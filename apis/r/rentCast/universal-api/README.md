@@ -11,56 +11,61 @@ Search property records, valuations, listings, and market statistics
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Random Property Records](actions/list-random-property-records.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rentCast/latest/actions/list-random-property-records?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rentCast/actions/list-random-property-records/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Market Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Market Statistics](actions/get-market-statistics.md) | GET | Retrieves market statistics from RentCast for a ZIP code. |
+| [Get Market Statistics](actions/get-market-statistics.md) | read | Retrieves market statistics from RentCast for a ZIP code. |
 
 ### Property Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Property Record by ID](actions/get-property-record-by-id.md) | GET | Retrieves a property record from RentCast by ID. |
-| [List Random Property Records](actions/list-random-property-records.md) | GET | Retrieves random property records from RentCast. |
-| [Search Property Records](actions/search-property-records.md) | GET | Finds property records in RentCast by address or area. |
+| [Get Property Record by ID](actions/get-property-record-by-id.md) | read | Retrieves a property record from RentCast by ID. |
+| [List Random Property Records](actions/list-random-property-records.md) | read | Retrieves random property records from RentCast. |
+| [Search Property Records](actions/search-property-records.md) | read | Finds property records in RentCast by address or area. |
 
 ### Rent Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Rent Estimate](actions/get-rent-estimate.md) | GET | Retrieves a rent estimate from RentCast. |
+| [Get Rent Estimate](actions/get-rent-estimate.md) | read | Retrieves a rent estimate from RentCast. |
 
 ### Rental Listing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Rental Listing by ID](actions/get-rental-listing-by-id.md) | GET | Retrieves a rental listing from RentCast by ID. |
-| [Search Rental Listings](actions/search-rental-listings.md) | GET | Finds rental listings in RentCast by address or area. |
+| [Get Rental Listing by ID](actions/get-rental-listing-by-id.md) | read | Retrieves a rental listing from RentCast by ID. |
+| [Search Rental Listings](actions/search-rental-listings.md) | read | Finds rental listings in RentCast by address or area. |
 
 ### Sale Listing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sale Listing by ID](actions/get-sale-listing-by-id.md) | GET | Retrieves a sale listing from RentCast by ID. |
-| [Search Sale Listings](actions/search-sale-listings.md) | GET | Finds sale listings in RentCast by address or area. |
+| [Get Sale Listing by ID](actions/get-sale-listing-by-id.md) | read | Retrieves a sale listing from RentCast by ID. |
+| [Search Sale Listings](actions/search-sale-listings.md) | read | Finds sale listings in RentCast by address or area. |
 
 ### Value Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Value Estimate](actions/get-value-estimate.md) | GET | Retrieves a property value estimate from RentCast. |
+| [Get Value Estimate](actions/get-value-estimate.md) | read | Retrieves a property value estimate from RentCast. |
 

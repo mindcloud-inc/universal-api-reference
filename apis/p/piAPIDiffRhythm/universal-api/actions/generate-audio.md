@@ -3,26 +3,28 @@
 Creates a DiffRhythm audio task in PiAPI/DiffRhythm.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIDiffRhythm/latest/actions/generate-audio
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIDiffRhythm/actions/generate-audio/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/DiffRhythm `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/DiffRhythm `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIDiffRhythm/latest/actions/generate-audio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIDiffRhythm/actions/generate-audio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskType": "txt2audio-base",
-  "input.lyrics": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskType": "txt2audio-base",
+    "input.lyrics": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIDiffRhythm/latest/actions/generate-audio', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIDiffRhythm/actions/generate-audio/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIDif
   },
   body: JSON.stringify({
     connectionId,
-    "taskType": "txt2audio-base",
-    "input.lyrics": "string"
+    arguments: {
+      "taskType": "txt2audio-base",
+      "input.lyrics": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

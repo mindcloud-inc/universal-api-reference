@@ -3,25 +3,27 @@
 Creates brand voice content in 1minAI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/minAI/latest/actions/generate-brand-voice-content
+POST https://connect.mindcloud.co/v2/universal/apps/minAI/actions/generate-brand-voice-content/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 1minAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 1minAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/minAI/latest/actions/generate-brand-voice-content" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/minAI/actions/generate-brand-voice-content/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prompt": "Write homepage copy for a modern SaaS brand"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prompt": "Write homepage copy for a modern SaaS brand"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/minAI/latest/actions/generate-brand-voice-content', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/minAI/actions/generate-brand-voice-content/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/minAI/la
   },
   body: JSON.stringify({
     connectionId,
-    "prompt": "Write homepage copy for a modern SaaS brand"
+    arguments: {
+      "prompt": "Write homepage copy for a modern SaaS brand"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

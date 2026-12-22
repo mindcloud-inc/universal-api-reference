@@ -3,26 +3,28 @@
 Creates a new field in a LEADTEX list schema.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lEADTEX/latest/actions/add-list-schema-field
+POST https://connect.mindcloud.co/v2/universal/apps/lEADTEX/actions/add-list-schema-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LEADTEX `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LEADTEX `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lEADTEX/latest/actions/add-list-schema-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lEADTEX/actions/add-list-schema-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "field": {},
-  "schema_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "field": {},
+    "schema_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lEADTEX/latest/actions/add-list-schema-field', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lEADTEX/actions/add-list-schema-field/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lEADTEX/
   },
   body: JSON.stringify({
     connectionId,
-    "field": {},
-    "schema_id": "string"
+    arguments: {
+      "field": {},
+      "schema_id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

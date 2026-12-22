@@ -11,40 +11,45 @@ Biyo POS is a point-of-sale platform with an API-key-based dashboard integration
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Categories](actions/list-categories.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/biyoPOS/latest/actions/list-categories?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/biyoPOS/actions/list-categories/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Retrieves category records from Biyo POS. |
+| [List Categories](actions/list-categories.md) | read | Retrieves category records from Biyo POS. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customer records from Biyo POS. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customer records from Biyo POS. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Orders](actions/list-orders.md) | GET | Retrieves order records from Biyo POS. |
+| [List Orders](actions/list-orders.md) | read | Retrieves order records from Biyo POS. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET | Retrieves product records from Biyo POS. |
+| [List Products](actions/list-products.md) | read | Retrieves product records from Biyo POS. |
 

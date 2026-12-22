@@ -3,25 +3,27 @@
 Creates a model in BigML.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-model
+POST https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-model/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BigML `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BigML `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-model" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-model/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "datasetId": "dataset/69cd1234abcd1234abcd1234"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datasetId": "dataset/69cd1234abcd1234abcd1234"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-model', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-model/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bigML/la
   },
   body: JSON.stringify({
     connectionId,
-    "datasetId": "dataset/69cd1234abcd1234abcd1234"
+    arguments: {
+      "datasetId": "dataset/69cd1234abcd1234abcd1234"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

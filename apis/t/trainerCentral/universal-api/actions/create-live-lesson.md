@@ -3,30 +3,32 @@
 Creates a live lesson in TrainerCentral.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/trainerCentral/latest/actions/create-live-lesson
+POST https://connect.mindcloud.co/v2/universal/apps/trainerCentral/actions/create-live-lesson/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TrainerCentral `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TrainerCentral `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/trainerCentral/latest/actions/create-live-lesson" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trainerCentral/actions/create-live-lesson/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "session.name": "Ava Chen",
-  "session.courseId": "string",
-  "session.sectionId": "string",
-  "session.scheduledTime": 1,
-  "session.scheduledEndTime": 1,
-  "session.timezone": "UTC"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "session.name": "Ava Chen",
+    "session.courseId": "string",
+    "session.sectionId": "string",
+    "session.scheduledTime": 1,
+    "session.scheduledEndTime": 1,
+    "session.timezone": "UTC"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trainerCentral/latest/actions/create-live-lesson', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trainerCentral/actions/create-live-lesson/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/trainerC
   },
   body: JSON.stringify({
     connectionId,
-    "session.name": "Ava Chen",
-    "session.courseId": "string",
-    "session.sectionId": "string",
-    "session.scheduledTime": 1,
-    "session.scheduledEndTime": 1,
-    "session.timezone": "UTC"
+    arguments: {
+      "session.name": "Ava Chen",
+      "session.courseId": "string",
+      "session.sectionId": "string",
+      "session.scheduledTime": 1,
+      "session.scheduledEndTime": 1,
+      "session.timezone": "UTC"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

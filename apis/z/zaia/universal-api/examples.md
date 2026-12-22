@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Zaia connection described in [authe
 Retrieves agents from your Zaia workspace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zaia/latest/actions/list-agents?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zaia/actions/list-agents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zaia/latest/actions/list-agents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zaia/actions/list-agents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,19 +64,21 @@ See the full [List Agents action reference](actions/list-agents.md), or [try it 
 Creates a new tag in Zaia.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zaia/latest/actions/create-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zaia/actions/create-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "color": "0",
-  "description": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "color": "0",
+    "description": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zaia/latest/actions/create-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zaia/actions/create-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,9 +86,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zaia/lat
   },
   body: JSON.stringify({
     connectionId,
-    "color": "0",
-    "description": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "color": "0",
+      "description": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

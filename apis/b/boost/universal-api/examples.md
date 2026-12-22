@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Boost connection described in [auth
 Retrieves an activity type from Boost by ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/boost/latest/actions/get-activity?connectionId=$CONNECTION_ID&activityId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boost/actions/get-activity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activityId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "activityId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/boost/latest/actions/get-activity?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/boost/actions/get-activity/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "activityId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();

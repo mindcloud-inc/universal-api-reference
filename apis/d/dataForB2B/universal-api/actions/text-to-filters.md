@@ -3,29 +3,40 @@
 Converts text into DataForB2B search filters.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/text-to-filters
+POST https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/text-to-filters/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DataForB2B `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DataForB2B `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/text-to-filters?connectionId=$CONNECTION_ID&query=software%20engineers%20in%20San%20Francisco&category=people" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/text-to-filters/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "software engineers in San Francisco",
+    "category": "people"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "software engineers in San Francisco",
-  "category": "people"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/text-to-filters?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/text-to-filters/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "software engineers in San Francisco",
+      "category": "people"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

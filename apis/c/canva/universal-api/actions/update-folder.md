@@ -3,35 +3,39 @@
 Updates an existing folder in Canva.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/canva/latest/actions/update-folder
+POST https://connect.mindcloud.co/v2/universal/apps/canva/actions/update-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Canva `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Canva `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/canva/latest/actions/update-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/canva/actions/update-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "folderId": "FAHDrkEuHo0",
-  "name": "MC Stage3 Source Folder 2203 Updated"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "folderId": "FAHDrkEuHo0",
+    "name": "MC Stage3 Source Folder 2203 Updated"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/canva/latest/actions/update-folder', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/canva/actions/update-folder/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "folderId": "FAHDrkEuHo0",
-    "name": "MC Stage3 Source Folder 2203 Updated"
+    arguments: {
+      "folderId": "FAHDrkEuHo0",
+      "name": "MC Stage3 Source Folder 2203 Updated"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

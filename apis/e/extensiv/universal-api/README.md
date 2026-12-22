@@ -11,39 +11,46 @@ Extensiv Order Manager, formerly Skubana, manages ecommerce orders, shipments, i
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Orders](actions/list-orders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/extensiv/latest/actions/list-orders?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/extensiv/actions/list-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (8)
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Product Listings](actions/list-product-listings.md) | GET | Retrieves product listings from Extensiv Order Manager. |
+| [List Product Listings](actions/list-product-listings.md) | read | Retrieves product listings from Extensiv Order Manager. |
 
 ### Purchase Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates orders in Extensiv Order Manager. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Extensiv Order Manager. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Extensiv Order Manager. |
-| [Update Orders](actions/update-orders.md) | POST | Updates orders in Extensiv Order Manager. |
+| [Create Order](actions/create-order.md) | create | Creates orders in Extensiv Order Manager. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Extensiv Order Manager. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Extensiv Order Manager. |
+| [Update Orders](actions/update-orders.md) | create | Updates orders in Extensiv Order Manager. |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create External Shipment](actions/create-external-shipment.md) | POST | Creates an external shipment in Extensiv Order Manager. |
-| [Create Standard Shipment](actions/create-standard-shipment.md) | POST | Creates a standard shipment in Extensiv Order Manager. |
-| [List Shipments](actions/list-shipments.md) | GET | Retrieves shipments from Extensiv Order Manager. |
+| [Create External Shipment](actions/create-external-shipment.md) | create | Creates an external shipment in Extensiv Order Manager. |
+| [Create Standard Shipment](actions/create-standard-shipment.md) | create | Creates a standard shipment in Extensiv Order Manager. |
+| [List Shipments](actions/list-shipments.md) | read | Retrieves shipments from Extensiv Order Manager. |
 

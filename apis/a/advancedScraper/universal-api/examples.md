@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Advanced Scraper connection describ
 Retrieves scraped data from a remote URL in Advanced Scraper.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/advancedScraper/latest/actions/scrape-url?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/advancedScraper/actions/scrape-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/advancedScraper/latest/actions/scrape-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/advancedScraper/actions/scrape-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();

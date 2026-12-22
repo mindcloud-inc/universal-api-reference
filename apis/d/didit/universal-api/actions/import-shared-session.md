@@ -3,27 +3,29 @@
 Imports a shared session into Didit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/didit/latest/actions/import-shared-session
+POST https://connect.mindcloud.co/v2/universal/apps/didit/actions/import-shared-session/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Didit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Didit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/didit/latest/actions/import-shared-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/didit/actions/import-shared-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "shareToken": "string",
-  "trustReview": true,
-  "workflowId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "shareToken": "string",
+    "trustReview": true,
+    "workflowId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/didit/latest/actions/import-shared-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/didit/actions/import-shared-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/didit/la
   },
   body: JSON.stringify({
     connectionId,
-    "shareToken": "string",
-    "trustReview": true,
-    "workflowId": "string"
+    arguments: {
+      "shareToken": "string",
+      "trustReview": true,
+      "workflowId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

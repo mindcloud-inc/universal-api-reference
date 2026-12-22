@@ -3,28 +3,38 @@
 Retrieves a simulated email verification result from QuickEmailVerification.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/quickEmailVerification/latest/actions/verify-email-in-sandbox-mode
+POST https://connect.mindcloud.co/v2/universal/apps/quickEmailVerification/actions/verify-email-in-sandbox-mode/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QuickEmailVerification `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QuickEmailVerification `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quickEmailVerification/latest/actions/verify-email-in-sandbox-mode?connectionId=$CONNECTION_ID&email=safe-to-send%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickEmailVerification/actions/verify-email-in-sandbox-mode/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "safe-to-send@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "safe-to-send@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quickEmailVerification/latest/actions/verify-email-in-sandbox-mode?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quickEmailVerification/actions/verify-email-in-sandbox-mode/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "safe-to-send@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

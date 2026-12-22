@@ -11,67 +11,72 @@ Create, track, and manage branded links and QR codes
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Authenticated User](actions/get-authenticated-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shortPen/latest/actions/get-authenticated-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortPen/actions/get-authenticated-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Authenticated User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authenticated User](actions/get-authenticated-user.md) | GET | Retrieves authenticated user details from ShortPen. |
+| [Get Authenticated User](actions/get-authenticated-user.md) | read | Retrieves authenticated user details from ShortPen. |
 
 ### Click Analytics Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Click Analytics](actions/list-click-analytics.md) | GET | Retrieves click analytics from ShortPen for a date range. |
-| [List Link Click Analytics](actions/list-link-click-analytics.md) | GET | Retrieves click analytics for one ShortPen link by date range. |
+| [List Click Analytics](actions/list-click-analytics.md) | read | Retrieves click analytics from ShortPen for a date range. |
+| [List Link Click Analytics](actions/list-link-click-analytics.md) | read | Retrieves click analytics for one ShortPen link by date range. |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Domains](actions/list-domains.md) | GET | Retrieves available short-link domains from ShortPen. |
+| [List Domains](actions/list-domains.md) | read | Retrieves available short-link domains from ShortPen. |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Folders](actions/list-folders.md) | GET | Retrieves folders from ShortPen for a specific workspace. |
+| [List Folders](actions/list-folders.md) | read | Retrieves folders from ShortPen for a specific workspace. |
 
 ### Health Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check API Health](actions/check-api-health.md) | GET | Checks connectivity to the ShortPen API. |
+| [Check API Health](actions/check-api-health.md) | read | Checks connectivity to the ShortPen API. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Link](actions/create-link.md) | POST | Creates a new link in ShortPen. |
-| [List Links](actions/list-links.md) | GET | Retrieves links from ShortPen for a specific workspace. |
-| [Update Link](actions/update-link.md) | PUT | Updates an existing link in ShortPen. |
+| [Create Link](actions/create-link.md) | create | Creates a new link in ShortPen. |
+| [List Links](actions/list-links.md) | read | Retrieves links from ShortPen for a specific workspace. |
+| [Update Link](actions/update-link.md) | update | Updates an existing link in ShortPen. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET | Retrieves authenticated organization details from ShortPen. |
+| [Get Organization](actions/get-organization.md) | read | Retrieves authenticated organization details from ShortPen. |
 
 ### Pixel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pixels](actions/list-pixels.md) | GET | Retrieves available tracking pixels from ShortPen. |
+| [List Pixels](actions/list-pixels.md) | read | Retrieves available tracking pixels from ShortPen. |
 

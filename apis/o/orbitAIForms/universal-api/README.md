@@ -11,96 +11,103 @@ Create forms, manage submissions, schedule meetings, and run sequences
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Forms](actions/list-forms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/orbitAIForms/latest/actions/list-forms?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orbitAIForms/actions/list-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (30)
 
 ### Appointment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Meeting](actions/create-meeting.md) | POST |  |
+| [Create Meeting](actions/create-meeting.md) | create |  |
 
 ### Availability Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Availability Schedule](actions/get-availability-schedule.md) | GET |  |
-| [List Availability Schedules](actions/list-availability-schedules.md) | GET |  |
+| [Get Availability Schedule](actions/get-availability-schedule.md) | read |  |
+| [List Availability Schedules](actions/list-availability-schedules.md) | read |  |
 
 ### Calendar Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Time Slots](actions/list-available-time-slots.md) | GET |  |
+| [List Available Time Slots](actions/list-available-time-slots.md) | read |  |
 
 ### Event Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scheduling Page Event Type](actions/create-scheduling-page-event-type.md) | POST |  |
-| [Delete Scheduling Page Event Type](actions/delete-scheduling-page-event-type.md) | DELETE |  |
-| [Get Scheduling Page Event Type](actions/get-scheduling-page-event-type.md) | GET |  |
-| [List Scheduling Page Event Types](actions/list-scheduling-page-event-types.md) | GET |  |
-| [Update Scheduling Page Event Type](actions/update-scheduling-page-event-type.md) | PUT |  |
+| [Create Scheduling Page Event Type](actions/create-scheduling-page-event-type.md) | create |  |
+| [Delete Scheduling Page Event Type](actions/delete-scheduling-page-event-type.md) | delete |  |
+| [Get Scheduling Page Event Type](actions/get-scheduling-page-event-type.md) | read |  |
+| [List Scheduling Page Event Types](actions/list-scheduling-page-event-types.md) | read |  |
+| [Update Scheduling Page Event Type](actions/update-scheduling-page-event-type.md) | update |  |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Form](actions/create-form.md) | POST |  |
-| [Delete Form](actions/delete-form.md) | DELETE |  |
-| [Get Form](actions/get-form.md) | GET |  |
-| [List Forms](actions/list-forms.md) | GET |  |
-| [Update Form](actions/update-form.md) | PUT |  |
+| [Create Form](actions/create-form.md) | create |  |
+| [Delete Form](actions/delete-form.md) | delete |  |
+| [Get Form](actions/get-form.md) | read |  |
+| [List Forms](actions/list-forms.md) | read |  |
+| [Update Form](actions/update-form.md) | update |  |
 
 ### Form Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Submissions](actions/list-form-submissions.md) | GET |  |
+| [List Form Submissions](actions/list-form-submissions.md) | read |  |
 
 ### Meeting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Meeting](actions/get-meeting.md) | GET |  |
-| [List Meetings](actions/list-meetings.md) | GET |  |
-| [Update Meeting](actions/update-meeting.md) | PUT |  |
+| [Get Meeting](actions/get-meeting.md) | read |  |
+| [List Meetings](actions/list-meetings.md) | read |  |
+| [Update Meeting](actions/update-meeting.md) | update |  |
 
 ### Scheduling Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scheduling Page](actions/create-scheduling-page.md) | POST |  |
-| [Delete Scheduling Page](actions/delete-scheduling-page.md) | DELETE |  |
-| [Get Scheduling Page](actions/get-scheduling-page.md) | GET |  |
-| [List Scheduling Pages](actions/list-scheduling-pages.md) | GET |  |
-| [Update Scheduling Page](actions/update-scheduling-page.md) | PUT |  |
+| [Create Scheduling Page](actions/create-scheduling-page.md) | create |  |
+| [Delete Scheduling Page](actions/delete-scheduling-page.md) | delete |  |
+| [Get Scheduling Page](actions/get-scheduling-page.md) | read |  |
+| [List Scheduling Pages](actions/list-scheduling-pages.md) | read |  |
+| [Update Scheduling Page](actions/update-scheduling-page.md) | update |  |
 
 ### Sequence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sequence](actions/create-sequence.md) | POST |  |
-| [Delete Sequence](actions/delete-sequence.md) | DELETE |  |
-| [Get Sequence](actions/get-sequence.md) | GET |  |
-| [List Sequences](actions/list-sequences.md) | GET |  |
-| [Update Sequence](actions/update-sequence.md) | PUT |  |
+| [Create Sequence](actions/create-sequence.md) | create |  |
+| [Delete Sequence](actions/delete-sequence.md) | delete |  |
+| [Get Sequence](actions/get-sequence.md) | read |  |
+| [List Sequences](actions/list-sequences.md) | read |  |
+| [Update Sequence](actions/update-sequence.md) | update |  |
 
 ### Sequence Enrollment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact to Sequence](actions/add-contact-to-sequence.md) | POST |  |
-| [Remove Contact from Sequence](actions/remove-contact-from-sequence.md) | DELETE |  |
+| [Add Contact to Sequence](actions/add-contact-to-sequence.md) | create |  |
+| [Remove Contact from Sequence](actions/remove-contact-from-sequence.md) | delete |  |
 

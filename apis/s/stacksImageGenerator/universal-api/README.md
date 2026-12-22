@@ -11,32 +11,37 @@ Generate images and train image generation models with the 88stacks API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Models](actions/list-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stacksImageGenerator/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stacksImageGenerator/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Image](actions/create-image.md) | POST | Creates images in 88stacks Image Generator from a prompt. |
-| [List Invokes](actions/list-invokes.md) | GET | Retrieves image generation requests for a model in 88stacks Image Generator. |
+| [Create Image](actions/create-image.md) | create | Creates images in 88stacks Image Generator from a prompt. |
+| [List Invokes](actions/list-invokes.md) | read | Retrieves image generation requests for a model in 88stacks Image Generator. |
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Model](actions/create-model.md) | POST | Creates a new image generation model in 88stacks Image Generator. |
-| [Get Model](actions/get-model.md) | GET | Retrieves an image generation model from 88stacks Image Generator. |
-| [List Models](actions/list-models.md) | GET | Retrieves image generation models from 88stacks Image Generator. |
-| [Update Model](actions/update-model.md) | PUT | Updates an existing image generation model in 88stacks Image Generator. |
+| [Create Model](actions/create-model.md) | create | Creates a new image generation model in 88stacks Image Generator. |
+| [Get Model](actions/get-model.md) | read | Retrieves an image generation model from 88stacks Image Generator. |
+| [List Models](actions/list-models.md) | read | Retrieves image generation models from 88stacks Image Generator. |
+| [Update Model](actions/update-model.md) | update | Updates an existing image generation model in 88stacks Image Generator. |
 

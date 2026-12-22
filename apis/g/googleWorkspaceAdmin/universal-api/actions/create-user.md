@@ -3,28 +3,30 @@
 Creates a new user in Google Workspace Admin.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleWorkspaceAdmin/latest/actions/create-user
+POST https://connect.mindcloud.co/v2/universal/apps/googleWorkspaceAdmin/actions/create-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Workspace Admin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Workspace Admin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleWorkspaceAdmin/latest/actions/create-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleWorkspaceAdmin/actions/create-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "primaryEmail": "ava@example.com",
-  "password": "string",
-  "name.givenName": "Ava Chen",
-  "name.familyName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "primaryEmail": "ava@example.com",
+    "password": "string",
+    "name.givenName": "Ava Chen",
+    "name.familyName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleWorkspaceAdmin/latest/actions/create-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleWorkspaceAdmin/actions/create-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleWo
   },
   body: JSON.stringify({
     connectionId,
-    "primaryEmail": "ava@example.com",
-    "password": "string",
-    "name.givenName": "Ava Chen",
-    "name.familyName": "Ava Chen"
+    arguments: {
+      "primaryEmail": "ava@example.com",
+      "password": "string",
+      "name.givenName": "Ava Chen",
+      "name.familyName": "Ava Chen"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

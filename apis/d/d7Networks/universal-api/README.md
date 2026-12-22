@@ -11,83 +11,88 @@ D7 Networks provides APIs for SMS, OTP verification, WhatsApp, Viber, and number
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get SMS Pricing](actions/get-sms-pricing.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/d7Networks/latest/actions/get-sms-pricing?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/d7Networks/actions/get-sms-pricing/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send SMS](actions/send-sms.md) | POST | Sends an SMS message with D7 Networks. |
+| [Send SMS](actions/send-sms.md) | create | Sends an SMS message with D7 Networks. |
 
 ### Otp
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Resend OTP](actions/resend-otp.md) | POST | Resends a one-time password with D7 Networks. |
-| [Send OTP](actions/send-otp.md) | POST | Sends a one-time password with D7 Networks. |
+| [Resend OTP](actions/resend-otp.md) | create | Resends a one-time password with D7 Networks. |
+| [Send OTP](actions/send-otp.md) | create | Sends a one-time password with D7 Networks. |
 
 ### Otp Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get OTP Status](actions/get-otp-status.md) | GET | Retrieves OTP verification status from D7 Networks. |
+| [Get OTP Status](actions/get-otp-status.md) | read | Retrieves OTP verification status from D7 Networks. |
 
 ### Otp Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify OTP](actions/verify-otp.md) | POST | Verifies a one-time password with D7 Networks. |
+| [Verify OTP](actions/verify-otp.md) | create | Verifies a one-time password with D7 Networks. |
 
 ### Phone Number Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Number Lookup Status](actions/get-number-lookup-status.md) | GET | Retrieves number lookup status from D7 Networks. |
+| [Get Number Lookup Status](actions/get-number-lookup-status.md) | read | Retrieves number lookup status from D7 Networks. |
 
 ### Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SMS Pricing](actions/get-sms-pricing.md) | GET | Retrieves SMS pricing details from D7 Networks. |
+| [Get SMS Pricing](actions/get-sms-pricing.md) | read | Retrieves SMS pricing details from D7 Networks. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SMS Message Status](actions/get-sms-message-status.md) | GET | Retrieves SMS delivery status from D7 Networks. |
+| [Get SMS Message Status](actions/get-sms-message-status.md) | read | Retrieves SMS delivery status from D7 Networks. |
 
 ### Viber Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Viber Message](actions/send-viber-message.md) | POST | Sends a Viber message with D7 Networks. |
+| [Send Viber Message](actions/send-viber-message.md) | create | Sends a Viber message with D7 Networks. |
 
 ### Viber Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Viber Message Status](actions/get-viber-message-status.md) | GET | Retrieves Viber message status from D7 Networks. |
+| [Get Viber Message Status](actions/get-viber-message-status.md) | read | Retrieves Viber message status from D7 Networks. |
 
 ### Whatsapp Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send WhatsApp Text Message](actions/send-whats-app-text-message.md) | POST | Sends a WhatsApp text message with D7 Networks. |
+| [Send WhatsApp Text Message](actions/send-whats-app-text-message.md) | create | Sends a WhatsApp text message with D7 Networks. |
 
 ### Whatsapp Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get WhatsApp Message Status](actions/get-whats-app-message-status.md) | GET | Retrieves WhatsApp message status from D7 Networks. |
+| [Get WhatsApp Message Status](actions/get-whats-app-message-status.md) | read | Retrieves WhatsApp message status from D7 Networks. |
 

@@ -11,136 +11,141 @@ Use the Nango HTTP API to manage integrations, connections, syncs, actions, prox
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Integrations](actions/list-integrations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nango/latest/actions/list-integrations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nango/actions/list-integrations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (50)
 
 ### Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trigger Action](actions/trigger-action.md) | POST |  |
+| [Trigger Action](actions/trigger-action.md) | create |  |
 
 ### Action Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Async Action Result](actions/get-async-action-result.md) | GET |  |
+| [Get Async Action Result](actions/get-async-action-result.md) | read |  |
 
 ### Connect Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Connect Session](actions/create-connect-session.md) | POST |  |
-| [Create Reconnect Session](actions/create-reconnect-session.md) | POST |  |
-| [Delete Connect Session](actions/delete-connect-session.md) | DELETE |  |
-| [Get Connect Session](actions/get-connect-session.md) | GET |  |
+| [Create Connect Session](actions/create-connect-session.md) | create |  |
+| [Create Reconnect Session](actions/create-reconnect-session.md) | create |  |
+| [Delete Connect Session](actions/delete-connect-session.md) | delete |  |
+| [Get Connect Session](actions/get-connect-session.md) | read |  |
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Connection (Deprecated)](actions/delete-connection-deprecated.md) | DELETE |  |
-| [Get Connection With Credentials (Deprecated)](actions/get-connection-deprecated.md) | GET |  |
-| [Import Connection (Deprecated)](actions/import-connection-deprecated.md) | POST |  |
-| [List Connections (Deprecated)](actions/list-connections-deprecated.md) | GET |  |
-| [Patch Connection](actions/patch-connection.md) | PUT |  |
-| [Set Connection Metadata](actions/set-connection-metadata.md) | POST |  |
-| [Set Connection Metadata Bulk (Deprecated)](actions/set-connection-metadata-bulk-deprecated.md) | POST |  |
-| [Set Connections Metadata](actions/set-connections-metadata.md) | POST |  |
-| [Update Connection Metadata](actions/update-connection-metadata.md) | PUT |  |
-| [Update Connection Metadata Bulk (Deprecated)](actions/update-connection-metadata-bulk-deprecated.md) | PUT |  |
-| [Update Connections Metadata](actions/update-connections-metadata.md) | PUT |  |
+| [Delete Connection (Deprecated)](actions/delete-connection-deprecated.md) | delete |  |
+| [Get Connection With Credentials (Deprecated)](actions/get-connection-deprecated.md) | read |  |
+| [Import Connection (Deprecated)](actions/import-connection-deprecated.md) | create |  |
+| [List Connections (Deprecated)](actions/list-connections-deprecated.md) | read |  |
+| [Patch Connection](actions/patch-connection.md) | update |  |
+| [Set Connection Metadata](actions/set-connection-metadata.md) | create |  |
+| [Set Connection Metadata Bulk (Deprecated)](actions/set-connection-metadata-bulk-deprecated.md) | create |  |
+| [Set Connections Metadata](actions/set-connections-metadata.md) | create |  |
+| [Update Connection Metadata](actions/update-connection-metadata.md) | update |  |
+| [Update Connection Metadata Bulk (Deprecated)](actions/update-connection-metadata-bulk-deprecated.md) | update |  |
+| [Update Connections Metadata](actions/update-connections-metadata.md) | update |  |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Connection](actions/delete-connection.md) | DELETE |  |
-| [Get Connection](actions/get-connection.md) | GET |  |
-| [Import Connection](actions/import-connection.md) | POST |  |
-| [List Connections](actions/list-connections.md) | GET |  |
+| [Delete Connection](actions/delete-connection.md) | delete |  |
+| [Get Connection](actions/get-connection.md) | read |  |
+| [Import Connection](actions/import-connection.md) | create |  |
+| [List Connections](actions/list-connections.md) | read |  |
 
 ### Environment Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Environment Variables](actions/list-environment-variables.md) | GET |  |
+| [List Environment Variables](actions/list-environment-variables.md) | read |  |
 
 ### Integration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Integration (Config)](actions/create-integration-config.md) | POST |  |
-| [Delete Integration (Config)](actions/delete-integration-config.md) | DELETE |  |
-| [Get Integration (Config)](actions/get-integration-config.md) | GET |  |
-| [List Integrations (Config)](actions/list-integrations-config.md) | GET |  |
-| [Update Integration (Config)](actions/update-integration-config.md) | PUT |  |
+| [Create Integration (Config)](actions/create-integration-config.md) | create |  |
+| [Delete Integration (Config)](actions/delete-integration-config.md) | delete |  |
+| [Get Integration (Config)](actions/get-integration-config.md) | read |  |
+| [List Integrations (Config)](actions/list-integrations-config.md) | read |  |
+| [Update Integration (Config)](actions/update-integration-config.md) | update |  |
 
 ### Integration Functions Config
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Integration Functions Config](actions/get-integration-functions-config.md) | GET |  |
+| [Get Integration Functions Config](actions/get-integration-functions-config.md) | read |  |
 
 ### Integrations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Integration](actions/create-integration.md) | POST |  |
-| [Delete Integration](actions/delete-integration.md) | DELETE |  |
-| [Get Integration](actions/get-integration.md) | GET |  |
-| [List Integrations](actions/list-integrations.md) | GET |  |
-| [Update Integration](actions/update-integration.md) | PUT |  |
+| [Create Integration](actions/create-integration.md) | create |  |
+| [Delete Integration](actions/delete-integration.md) | delete |  |
+| [Get Integration](actions/get-integration.md) | read |  |
+| [List Integrations](actions/list-integrations.md) | read |  |
+| [Update Integration](actions/update-integration.md) | update |  |
 
 ### Provider
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Provider](actions/get-provider.md) | GET |  |
-| [List Providers](actions/list-providers.md) | GET |  |
+| [Get Provider](actions/get-provider.md) | read |  |
+| [List Providers](actions/list-providers.md) | read |  |
 
 ### Proxy Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Proxy DELETE](actions/proxy-delete.md) | DELETE |  |
-| [Proxy GET](actions/proxy-get.md) | GET |  |
-| [Proxy PATCH](actions/proxy-patch.md) | PUT |  |
-| [Proxy POST](actions/proxy-post.md) | POST |  |
-| [Proxy PUT](actions/proxy-put.md) | PUT |  |
+| [Proxy DELETE](actions/proxy-delete.md) | delete |  |
+| [Proxy GET](actions/proxy-get.md) | read |  |
+| [Proxy PATCH](actions/proxy-patch.md) | update |  |
+| [Proxy POST](actions/proxy-post.md) | create |  |
+| [Proxy PUT](actions/proxy-put.md) | update |  |
 
 ### Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Records](actions/get-records.md) | GET |  |
-| [Get Sync Records](actions/get-sync-records.md) | GET |  |
-| [Prune Records](actions/prune-records.md) | PUT |  |
+| [Get Records](actions/get-records.md) | read |  |
+| [Get Sync Records](actions/get-sync-records.md) | read |  |
+| [Prune Records](actions/prune-records.md) | update |  |
 
 ### Sync
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sync Status](actions/get-sync-status.md) | GET |  |
-| [Pause Sync](actions/pause-sync.md) | PUT |  |
-| [Start Sync](actions/start-sync.md) | POST |  |
-| [Trigger Sync](actions/trigger-sync.md) | POST |  |
-| [Update Connection Frequency](actions/update-connection-frequency.md) | PUT |  |
+| [Get Sync Status](actions/get-sync-status.md) | read |  |
+| [Pause Sync](actions/pause-sync.md) | update |  |
+| [Start Sync](actions/start-sync.md) | create |  |
+| [Trigger Sync](actions/trigger-sync.md) | create |  |
+| [Update Connection Frequency](actions/update-connection-frequency.md) | update |  |
 
 ### Sync Variant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sync Variant](actions/create-sync-variant.md) | POST |  |
-| [Delete Sync Variant](actions/delete-sync-variant.md) | DELETE |  |
+| [Create Sync Variant](actions/create-sync-variant.md) | create |  |
+| [Delete Sync Variant](actions/delete-sync-variant.md) | delete |  |
 

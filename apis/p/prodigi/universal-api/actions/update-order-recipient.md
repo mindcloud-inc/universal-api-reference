@@ -3,41 +3,45 @@
 Updates recipient details for a Prodigi order.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/prodigi/latest/actions/update-order-recipient
+POST https://connect.mindcloud.co/v2/universal/apps/prodigi/actions/update-order-recipient/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Prodigi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Prodigi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/prodigi/latest/actions/update-order-recipient" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prodigi/actions/update-order-recipient/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prodigiOrderId": "string",
-  "name": "Mr. Jeff Testing",
-  "email": "jeff.testing@example.com",
-  "phoneNumber": "123456780",
-  "address": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prodigiOrderId": "string",
+    "name": "Mr. Jeff Testing",
+    "email": "jeff.testing@example.com",
+    "phoneNumber": "123456780",
+    "address": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/prodigi/latest/actions/update-order-recipient', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prodigi/actions/update-order-recipient/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "prodigiOrderId": "string",
-    "name": "Mr. Jeff Testing",
-    "email": "jeff.testing@example.com",
-    "phoneNumber": "123456780",
-    "address": "[object Object]"
+    arguments: {
+      "prodigiOrderId": "string",
+      "name": "Mr. Jeff Testing",
+      "email": "jeff.testing@example.com",
+      "phoneNumber": "123456780",
+      "address": "[object Object]"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

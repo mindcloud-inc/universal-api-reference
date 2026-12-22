@@ -11,71 +11,76 @@ Find people, companies, emails, and social profile data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Usage](actions/get-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reverseContact/latest/actions/get-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reverseContact/actions/get-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Person Comments](actions/fetch-person-comments.md) | GET |  |
-| [Fetch Post Comments](actions/fetch-post-comments.md) | GET |  |
+| [Fetch Person Comments](actions/fetch-person-comments.md) | read |  |
+| [Fetch Post Comments](actions/fetch-post-comments.md) | read |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Company Profile Status](actions/check-company-profile-status.md) | GET |  |
-| [Fetch Company Posts](actions/fetch-company-posts.md) | GET |  |
-| [Fetch Company Profile](actions/fetch-company-profile.md) | GET |  |
-| [Fetch Company Profile Live](actions/fetch-company-profile-live.md) | GET |  |
-| [Resolve Company From Domain](actions/resolve-company-from-domain.md) | GET |  |
-| [Search Companies](actions/search-companies.md) | GET |  |
+| [Check Company Profile Status](actions/check-company-profile-status.md) | read |  |
+| [Fetch Company Posts](actions/fetch-company-posts.md) | read |  |
+| [Fetch Company Profile](actions/fetch-company-profile.md) | read |  |
+| [Fetch Company Profile Live](actions/fetch-company-profile-live.md) | read |  |
+| [Resolve Company From Domain](actions/resolve-company-from-domain.md) | read |  |
+| [Search Companies](actions/search-companies.md) | read |  |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Professional Email](actions/find-professional-email.md) | GET |  |
-| [Verify Email](actions/verify-email.md) | GET |  |
+| [Find Professional Email](actions/find-professional-email.md) | read |  |
+| [Verify Email](actions/verify-email.md) | read |  |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Person Profile Status](actions/check-person-profile-status.md) | GET |  |
-| [Fetch Person Profile](actions/fetch-person-profile.md) | GET |  |
-| [Fetch Person Profile Live](actions/fetch-person-profile-live.md) | GET |  |
-| [Resolve Person From Email](actions/resolve-person-from-email.md) | GET |  |
-| [Resolve Person From Name](actions/resolve-person-from-name.md) | GET |  |
-| [Search Persons](actions/search-persons.md) | GET |  |
+| [Check Person Profile Status](actions/check-person-profile-status.md) | read |  |
+| [Fetch Person Profile](actions/fetch-person-profile.md) | read |  |
+| [Fetch Person Profile Live](actions/fetch-person-profile-live.md) | read |  |
+| [Resolve Person From Email](actions/resolve-person-from-email.md) | read |  |
+| [Resolve Person From Name](actions/resolve-person-from-name.md) | read |  |
+| [Search Persons](actions/search-persons.md) | read |  |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Person Posts](actions/fetch-person-posts.md) | GET |  |
-| [Fetch Post Details](actions/fetch-post-details.md) | GET |  |
+| [Fetch Person Posts](actions/fetch-person-posts.md) | read |  |
+| [Fetch Post Details](actions/fetch-post-details.md) | read |  |
 
 ### Reaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Person Reactions](actions/fetch-person-reactions.md) | GET |  |
+| [Fetch Person Reactions](actions/fetch-person-reactions.md) | read |  |
 
 ### Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage](actions/get-usage.md) | GET |  |
+| [Get Usage](actions/get-usage.md) | read |  |
 

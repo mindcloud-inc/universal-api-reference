@@ -11,86 +11,91 @@ Listclean helps validate individual email addresses, verify email batches, manag
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Remaining Credits](actions/get-remaining-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/listclean/latest/actions/get-remaining-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/listclean/actions/get-remaining-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Account Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Profile](actions/get-account-profile.md) | GET | Retrieves account profile details from Listclean. |
-| [Update Account Profile](actions/update-account-profile.md) | PUT | Updates account profile details in Listclean. |
+| [Get Account Profile](actions/get-account-profile.md) | read | Retrieves account profile details from Listclean. |
+| [Update Account Profile](actions/update-account-profile.md) | update | Updates account profile details in Listclean. |
 
 ### Batch Email Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Batch Of Emails](actions/verify-batch-of-emails.md) | POST | Verifies up to 3,000 email addresses in Listclean. |
+| [Verify Batch Of Emails](actions/verify-batch-of-emails.md) | create | Verifies up to 3,000 email addresses in Listclean. |
 
 ### Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Remaining Credits](actions/get-remaining-credits.md) | GET | Retrieves remaining account credits from Listclean. |
+| [Get Remaining Credits](actions/get-remaining-credits.md) | read | Retrieves remaining account credits from Listclean. |
 
 ### Csv Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List CSV Uploads](actions/list-csv-uploads.md) | GET | Retrieves saved CSV uploads from Listclean. |
-| [Start Upload](actions/start-upload.md) | POST | Starts a CSV upload in Listclean. |
+| [List CSV Uploads](actions/list-csv-uploads.md) | read | Retrieves saved CSV uploads from Listclean. |
+| [Start Upload](actions/start-upload.md) | create | Starts a CSV upload in Listclean. |
 
 ### Csv Upload Chunk
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Chunk](actions/upload-chunk.md) | PUT | Uploads a CSV chunk to Listclean. |
+| [Upload Chunk](actions/upload-chunk.md) | update | Uploads a CSV chunk to Listclean. |
 
 ### Csv Upload Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Upload Status](actions/get-upload-status.md) | GET | Retrieves CSV upload status from Listclean. |
+| [Get Upload Status](actions/get-upload-status.md) | read | Retrieves CSV upload status from Listclean. |
 
 ### Email Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email Address](actions/verify-email-address.md) | GET | Retrieves an email verification result from Listclean. |
+| [Verify Email Address](actions/verify-email-address.md) | read | Retrieves an email verification result from Listclean. |
 
 ### List Results Csv
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download List Results As CSV](actions/download-list-results-as-csv.md) | GET | Retrieves verification list results as a CSV file from Listclean. |
+| [Download List Results As CSV](actions/download-list-results-as-csv.md) | read | Retrieves verification list results as a CSV file from Listclean. |
 
 ### List Results Json
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download List Results As JSON](actions/download-list-results-as-json.md) | GET | Retrieves verification list results as JSON from Listclean. |
+| [Download List Results As JSON](actions/download-list-results-as-json.md) | read | Retrieves verification list results as JSON from Listclean. |
 
 ### Verification List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete List](actions/delete-list.md) | DELETE | Deletes a verification list from Listclean. |
-| [Get List Information](actions/get-list-information.md) | GET | Retrieves verification list details from Listclean. |
-| [List All Verification Lists](actions/list-all-verification-lists.md) | GET | Retrieves all verification lists from Listclean. |
+| [Delete List](actions/delete-list.md) | delete | Deletes a verification list from Listclean. |
+| [Get List Information](actions/get-list-information.md) | read | Retrieves verification list details from Listclean. |
+| [List All Verification Lists](actions/list-all-verification-lists.md) | read | Retrieves all verification lists from Listclean. |
 
 ### Verification Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Verification Logs](actions/get-verification-logs.md) | GET | Retrieves email verification logs from Listclean. |
+| [Get Verification Logs](actions/get-verification-logs.md) | read | Retrieves email verification logs from Listclean. |
 

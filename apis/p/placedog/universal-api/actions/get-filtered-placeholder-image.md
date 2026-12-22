@@ -3,30 +3,42 @@
 Retrieves a filtered placeholder dog image from Placedog.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/placedog/latest/actions/get-filtered-placeholder-image
+POST https://connect.mindcloud.co/v2/universal/apps/placedog/actions/get-filtered-placeholder-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Placedog `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Placedog `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/placedog/latest/actions/get-filtered-placeholder-image?connectionId=$CONNECTION_ID&width=1&height=1&filter=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placedog/actions/get-filtered-placeholder-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "width": 1,
+    "height": 1,
+    "filter": "0"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "width": "1",
-  "height": "1",
-  "filter": "0"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/placedog/latest/actions/get-filtered-placeholder-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/placedog/actions/get-filtered-placeholder-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "width": 1,
+      "height": 1,
+      "filter": "0"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

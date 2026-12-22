@@ -3,35 +3,39 @@
 Closes a QWIC conversation.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/qWIC/latest/actions/close-conversation
+POST https://connect.mindcloud.co/v2/universal/apps/qWIC/actions/close-conversation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QWIC `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QWIC `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/qWIC/latest/actions/close-conversation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qWIC/actions/close-conversation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "conversation_id": "string",
-  "user.by": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conversation_id": "string",
+    "user.by": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qWIC/latest/actions/close-conversation', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qWIC/actions/close-conversation/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "conversation_id": "string",
-    "user.by": "string"
+    arguments: {
+      "conversation_id": "string",
+      "user.by": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

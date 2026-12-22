@@ -3,29 +3,31 @@
 Creates a BNB test payment in Becon.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/becon/latest/actions/create-bnb-test-payment
+POST https://connect.mindcloud.co/v2/universal/apps/becon/actions/create-bnb-test-payment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Becon `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Becon `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/becon/latest/actions/create-bnb-test-payment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/becon/actions/create-bnb-test-payment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "address": "bnb1grrr33t34bc",
-  "currency_id": "6",
-  "store_id": "216",
-  "sum": "string",
-  "transaction_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "bnb1grrr33t34bc",
+    "currency_id": "6",
+    "store_id": "216",
+    "sum": "string",
+    "transaction_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/becon/latest/actions/create-bnb-test-payment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/becon/actions/create-bnb-test-payment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/becon/la
   },
   body: JSON.stringify({
     connectionId,
-    "address": "bnb1grrr33t34bc",
-    "currency_id": "6",
-    "store_id": "216",
-    "sum": "string",
-    "transaction_id": "string"
+    arguments: {
+      "address": "bnb1grrr33t34bc",
+      "currency_id": "6",
+      "store_id": "216",
+      "sum": "string",
+      "transaction_id": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

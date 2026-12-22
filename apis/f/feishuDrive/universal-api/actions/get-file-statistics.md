@@ -3,29 +3,40 @@
 Retrieves file statistics from Feishu Drive.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/feishuDrive/latest/actions/get-file-statistics
+POST https://connect.mindcloud.co/v2/universal/apps/feishuDrive/actions/get-file-statistics/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Feishu Drive `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Feishu Drive `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/feishuDrive/latest/actions/get-file-statistics?connectionId=$CONNECTION_ID&fileToken=string&fileType=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feishuDrive/actions/get-file-statistics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileToken": "string",
+    "fileType": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fileToken": "string",
-  "fileType": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/feishuDrive/latest/actions/get-file-statistics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feishuDrive/actions/get-file-statistics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fileToken": "string",
+      "fileType": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

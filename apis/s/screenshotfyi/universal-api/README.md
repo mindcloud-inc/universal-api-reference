@@ -11,22 +11,29 @@ Capture premium-quality screenshots of public web pages with a single REST API c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Take Screenshot](actions/take-screenshot.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/screenshotfyi/latest/actions/take-screenshot?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/screenshotfyi/actions/take-screenshot/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Screenshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Take Screenshot](actions/take-screenshot.md) | GET |  |
+| [Take Screenshot](actions/take-screenshot.md) | read |  |
 

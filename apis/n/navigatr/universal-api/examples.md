@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Navigatr connection described in [a
 Retrieves user details from Navigatr.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/navigatr/latest/actions/get-user-detail?connectionId=$CONNECTION_ID&userId=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/navigatr/actions/get-user-detail/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "0"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userId": "0"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/navigatr/latest/actions/get-user-detail?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/navigatr/actions/get-user-detail/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "0"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -3,30 +3,32 @@
 Creates a new expense in FreshBooks for an account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/freshBooks/latest/actions/create-expense
+POST https://connect.mindcloud.co/v2/universal/apps/freshBooks/actions/create-expense/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FreshBooks `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FreshBooks `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/freshBooks/latest/actions/create-expense" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freshBooks/actions/create-expense/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "expense.amount.amount": "string",
-  "expense.amount.code": "string",
-  "expense.categoryid": 1,
-  "expense.date": "string",
-  "expense.staffid": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "expense.amount.amount": "string",
+    "expense.amount.code": "string",
+    "expense.categoryid": 1,
+    "expense.date": "string",
+    "expense.staffid": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/freshBooks/latest/actions/create-expense', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/freshBooks/actions/create-expense/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/freshBoo
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "string",
-    "expense.amount.amount": "string",
-    "expense.amount.code": "string",
-    "expense.categoryid": 1,
-    "expense.date": "string",
-    "expense.staffid": 1
+    arguments: {
+      "accountId": "string",
+      "expense.amount.amount": "string",
+      "expense.amount.code": "string",
+      "expense.categoryid": 1,
+      "expense.date": "string",
+      "expense.staffid": 1
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

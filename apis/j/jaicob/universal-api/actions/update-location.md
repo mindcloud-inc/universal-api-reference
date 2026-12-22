@@ -3,39 +3,20 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/update-location
+POST https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/update-location/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jaicob `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jaicob `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/update-location" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/update-location/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "addressLine1": "string",
-  "postcode": "string",
-  "city": "string",
-  "country": "string",
-  "state": "string",
-  "isHeadQuarter": true,
-  "name": "Ava Chen"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/update-location', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "id": "string",
     "addressLine1": "string",
     "postcode": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jaicob/l
     "state": "string",
     "isHeadQuarter": true,
     "name": "Ava Chen"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/update-location/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string",
+      "addressLine1": "string",
+      "postcode": "string",
+      "city": "string",
+      "country": "string",
+      "state": "string",
+      "isHeadQuarter": true,
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

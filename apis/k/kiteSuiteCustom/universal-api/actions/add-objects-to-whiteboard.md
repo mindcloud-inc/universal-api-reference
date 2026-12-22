@@ -3,52 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/add-objects-to-whiteboard
+POST https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/add-objects-to-whiteboard/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kite Suite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kite Suite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/add-objects-to-whiteboard" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/add-objects-to-whiteboard/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "board": "string",
-  "body": {},
-  "type": "string",
-  "name": "Ava Chen",
-  "top": 1,
-  "left": 1,
-  "width": 1,
-  "height": 1,
-  "fill": "string",
-  "angle": 1,
-  "path": "string",
-  "startNode": "string",
-  "endNode": "string",
-  "textValue": "string",
-  "scaleX": 1,
-  "scaleY": 1,
-  "style": {},
-  "textStyle": {},
-  "imagePath": "string",
-  "item": "string",
-  "id": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/add-objects-to-whiteboard', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "board": "string",
     "body": {},
     "type": "string",
@@ -70,6 +38,42 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuit
     "imagePath": "string",
     "item": "string",
     "id": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/add-objects-to-whiteboard/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "board": "string",
+      "body": {},
+      "type": "string",
+      "name": "Ava Chen",
+      "top": 1,
+      "left": 1,
+      "width": 1,
+      "height": 1,
+      "fill": "string",
+      "angle": 1,
+      "path": "string",
+      "startNode": "string",
+      "endNode": "string",
+      "textValue": "string",
+      "scaleX": 1,
+      "scaleY": 1,
+      "style": {},
+      "textStyle": {},
+      "imagePath": "string",
+      "item": "string",
+      "id": "string"
+    }
   })
 });
 
@@ -78,7 +82,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

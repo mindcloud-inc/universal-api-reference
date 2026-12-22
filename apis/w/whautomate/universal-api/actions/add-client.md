@@ -3,26 +3,28 @@
 Creates a new client in Whautomate.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/whautomate/latest/actions/add-client
+POST https://connect.mindcloud.co/v2/universal/apps/whautomate/actions/add-client/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Whautomate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Whautomate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/whautomate/latest/actions/add-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whautomate/actions/add-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fullName": "Ava Chen",
-  "primaryLocation": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fullName": "Ava Chen",
+    "primaryLocation": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/whautomate/latest/actions/add-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whautomate/actions/add-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/whautoma
   },
   body: JSON.stringify({
     connectionId,
-    "fullName": "Ava Chen",
-    "primaryLocation": {}
+    arguments: {
+      "fullName": "Ava Chen",
+      "primaryLocation": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

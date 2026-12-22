@@ -3,28 +3,38 @@
 Retrieves a shareholders list document from Handelsregister AI.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/download-shareholders-list-document
+POST https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/download-shareholders-list-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Handelsregister AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Handelsregister AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/download-shareholders-list-document?connectionId=$CONNECTION_ID&companyId=20a1510e88cd2e9b166db4d0bc5d563d" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/download-shareholders-list-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "20a1510e88cd2e9b166db4d0bc5d563d"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "companyId": "20a1510e88cd2e9b166db4d0bc5d563d"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/download-shareholders-list-document?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/download-shareholders-list-document/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyId": "20a1510e88cd2e9b166db4d0bc5d563d"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

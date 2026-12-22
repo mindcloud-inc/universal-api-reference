@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Leap connection described in [authe
 Retrieves company trade records from Leap.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leap/latest/actions/list-company-trades?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leap/actions/list-company-trades/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leap/latest/actions/list-company-trades?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leap/actions/list-company-trades/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [List Company Trades action reference](actions/list-company-trades.
 Creates a new note for a job in Leap.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leap/latest/actions/add-job-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leap/actions/add-job-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jobId": 1,
-  "note": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": 1,
+    "note": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leap/latest/actions/add-job-note', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leap/actions/add-job-note/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leap/lat
   },
   body: JSON.stringify({
     connectionId,
-    "jobId": 1,
-    "note": "string"
+    arguments: {
+      "jobId": 1,
+      "note": "string"
+    }
   })
 });
 

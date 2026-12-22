@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Modusign connection described in [a
 Retrieves current user details from Modusign.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/modusign/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/modusign/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/modusign/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/modusign/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,29 +55,33 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Adds a label to a document in Modusign.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/modusign/latest/actions/add-document-label" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/modusign/actions/add-document-label/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string",
-  "labelIds[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string",
+    "labelIds[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/modusign/latest/actions/add-document-label', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/modusign/actions/add-document-label/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "documentId": "string",
-    "labelIds[]": ["string"]
+    arguments: {
+      "documentId": "string",
+      "labelIds[]": ["string"]
+    }
   })
 });
 

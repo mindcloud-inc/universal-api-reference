@@ -3,30 +3,42 @@
 Retrieves monitors for a CBSA from EPA AQS.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/environmentalProtectionAgency/latest/actions/get-monitors-by-cbsa
+POST https://connect.mindcloud.co/v2/universal/apps/environmentalProtectionAgency/actions/get-monitors-by-cbsa/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Environmental Protection Agency `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Environmental Protection Agency `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/environmentalProtectionAgency/latest/actions/get-monitors-by-cbsa?connectionId=$CONNECTION_ID&bdate=20170101&edate=20171231&cbsa=16740" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/environmentalProtectionAgency/actions/get-monitors-by-cbsa/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bdate": "20170101",
+    "edate": "20171231",
+    "cbsa": "16740"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "bdate": "20170101",
-  "edate": "20171231",
-  "cbsa": "16740"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/environmentalProtectionAgency/latest/actions/get-monitors-by-cbsa?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/environmentalProtectionAgency/actions/get-monitors-by-cbsa/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "bdate": "20170101",
+      "edate": "20171231",
+      "cbsa": "16740"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

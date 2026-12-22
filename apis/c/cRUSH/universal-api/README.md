@@ -11,59 +11,64 @@ Capture, organize, and analyze voice notes with CRUSH AI
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List API Tokens](actions/list-api-tokens.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cRUSH/latest/actions/list-api-tokens?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cRUSH/actions/list-api-tokens/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Api Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List API Tokens](actions/list-api-tokens.md) | GET |  |
+| [List API Tokens](actions/list-api-tokens.md) | read |  |
 
 ### Audio Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Audio Download URL](actions/get-audio-download-url.md) | GET |  |
+| [Get Audio Download URL](actions/get-audio-download-url.md) | read |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Folders](actions/list-folders.md) | GET |  |
+| [List Folders](actions/list-folders.md) | read |  |
 
 ### Folder Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Folder Metadata](actions/list-folder-metadata.md) | GET |  |
+| [List Folder Metadata](actions/list-folder-metadata.md) | read |  |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Note](actions/get-note.md) | GET |  |
-| [List Notes](actions/list-notes.md) | GET |  |
+| [Get Note](actions/get-note.md) | read |  |
+| [List Notes](actions/list-notes.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### User Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Profile](actions/get-user-profile.md) | GET |  |
+| [Get User Profile](actions/get-user-profile.md) | read |  |
 

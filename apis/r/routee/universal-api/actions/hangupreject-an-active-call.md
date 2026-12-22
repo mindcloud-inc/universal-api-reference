@@ -3,35 +3,39 @@
 Hangs up or rejects an active call in Routee.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/routee/latest/actions/hangupreject-an-active-call
+POST https://connect.mindcloud.co/v2/universal/apps/routee/actions/hangupreject-an-active-call/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Routee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Routee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/routee/latest/actions/hangupreject-an-active-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/routee/actions/hangupreject-an-active-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messageId": "string",
-  "action": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messageId": "string",
+    "action": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/routee/latest/actions/hangupreject-an-active-call', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/routee/actions/hangupreject-an-active-call/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "messageId": "string",
-    "action": "string"
+    arguments: {
+      "messageId": "string",
+      "action": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

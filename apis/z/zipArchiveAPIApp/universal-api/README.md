@@ -11,28 +11,35 @@ Create and extract ZIP archives from files and URLs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Extract ZIP Archive](actions/extract-zip-archive.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zipArchiveAPIApp/latest/actions/extract-zip-archive?connectionId=$CONNECTION_ID&file=https%3A%2F%2Fgithub.com%2Fgithubtraining%2Fhellogitworld%2Farchive%2Frefs%2Fheads%2Fmaster.zip" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zipArchiveAPIApp/actions/extract-zip-archive/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "https://github.com/githubtraining/hellogitworld/archive/refs/heads/master.zip"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Archive Contents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract ZIP Archive](actions/extract-zip-archive.md) | GET | Extracts a ZIP archive in Zip Archive API app. |
+| [Extract ZIP Archive](actions/extract-zip-archive.md) | read | Extracts a ZIP archive in Zip Archive API app. |
 
 ### Zip Archive
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create ZIP Archive](actions/create-zip-archive.md) | POST | Creates a ZIP archive in Zip Archive API app. |
+| [Create ZIP Archive](actions/create-zip-archive.md) | create | Creates a ZIP archive in Zip Archive API app. |
 

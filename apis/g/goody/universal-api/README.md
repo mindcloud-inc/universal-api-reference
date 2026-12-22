@@ -11,91 +11,96 @@ Goody Commerce API wrapper for catalog, pricing, order batch, order, payment met
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goody/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goody/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Card
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cards](actions/list-cards.md) | GET | Retrieves active cards from Goody. |
+| [List Cards](actions/list-cards.md) | read | Retrieves active cards from Goody. |
 
 ### Current User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Goody. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Goody. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Order](actions/cancel-order.md) | PUT | Cancels an order in Goody. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Goody. |
-| [List Order Batch Orders](actions/list-order-batch-orders.md) | GET | Retrieves orders for an order batch in Goody. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Goody. |
-| [Update Order Expiration](actions/update-order-expiration.md) | PUT | Updates an order's expiration in Goody. |
+| [Cancel Order](actions/cancel-order.md) | update | Cancels an order in Goody. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Goody. |
+| [List Order Batch Orders](actions/list-order-batch-orders.md) | read | Retrieves orders for an order batch in Goody. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Goody. |
+| [Update Order Expiration](actions/update-order-expiration.md) | update | Updates an order's expiration in Goody. |
 
 ### Order Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Activities](actions/list-order-activities.md) | GET | Retrieves order activities from Goody. |
+| [List Order Activities](actions/list-order-activities.md) | read | Retrieves order activities from Goody. |
 
 ### Order Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order Batch](actions/create-order-batch.md) | POST | Creates a new order batch in Goody. |
-| [Get Order Batch](actions/get-order-batch.md) | GET | Retrieves an order batch from Goody. |
-| [List Order Batches](actions/list-order-batches.md) | GET | Retrieves order batches from Goody. |
+| [Create Order Batch](actions/create-order-batch.md) | create | Creates a new order batch in Goody. |
+| [Get Order Batch](actions/get-order-batch.md) | read | Retrieves an order batch from Goody. |
+| [List Order Batches](actions/list-order-batches.md) | read | Retrieves order batches from Goody. |
 
 ### Order Batch Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Order Batch Price](actions/calculate-order-batch-price.md) | GET | Calculates an order batch price in Goody. |
+| [Calculate Order Batch Price](actions/calculate-order-batch-price.md) | read | Calculates an order batch price in Goody. |
 
 ### Order Batch Recipient
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Batch Recipients](actions/list-order-batch-recipients.md) | GET | Retrieves recipients for an order batch in Goody. |
+| [List Order Batch Recipients](actions/list-order-batch-recipients.md) | read | Retrieves recipients for an order batch in Goody. |
 
 ### Payment Method
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Commerce User Payment Method](actions/create-commerce-user-payment-method.md) | POST | Creates a commerce user payment method in Goody. |
-| [List Payment Methods](actions/list-payment-methods.md) | GET | Retrieves payment methods from Goody. |
+| [Create Commerce User Payment Method](actions/create-commerce-user-payment-method.md) | create | Creates a commerce user payment method in Goody. |
+| [List Payment Methods](actions/list-payment-methods.md) | read | Retrieves payment methods from Goody. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET | Retrieves a specific product from Goody. |
-| [List Products](actions/list-products.md) | GET | Retrieves active products from Goody. |
+| [Get Product](actions/get-product.md) | read | Retrieves a specific product from Goody. |
+| [List Products](actions/list-products.md) | read | Retrieves active products from Goody. |
 
 ### Webhook Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a webhook endpoint in Goody. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes a webhook endpoint from Goody. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a webhook endpoint in Goody. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes a webhook endpoint from Goody. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves workspaces from Goody. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves workspaces from Goody. |
 

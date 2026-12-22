@@ -3,28 +3,30 @@
 Creates a broadcast campaign in Bento Now.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/create-broadcasts
+POST https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/create-broadcasts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bento Now `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bento Now `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/create-broadcasts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/create-broadcasts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "broadcasts[].content": "string",
-  "broadcasts[].name": "Ava Chen",
-  "broadcasts[].subject": "string",
-  "broadcasts[].type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "broadcasts[].content": "string",
+    "broadcasts[].name": "Ava Chen",
+    "broadcasts[].subject": "string",
+    "broadcasts[].type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/create-broadcasts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/create-broadcasts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bentoNow
   },
   body: JSON.stringify({
     connectionId,
-    "broadcasts[].content": "string",
-    "broadcasts[].name": "Ava Chen",
-    "broadcasts[].subject": "string",
-    "broadcasts[].type": "string"
+    arguments: {
+      "broadcasts[].content": "string",
+      "broadcasts[].name": "Ava Chen",
+      "broadcasts[].subject": "string",
+      "broadcasts[].type": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

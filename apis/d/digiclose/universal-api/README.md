@@ -11,90 +11,95 @@ Manage contacts, pipelines, tasks, and deals in Digiclose
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/digiclose/latest/actions/list-contacts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digiclose/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Contact Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact Field Definitions](actions/get-contact-field-definitions.md) | GET |  |
+| [Get Contact Field Definitions](actions/get-contact-field-definitions.md) | read |  |
 
 ### Contact Notice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contact Notices](actions/list-contact-notices.md) | GET |  |
+| [List Contact Notices](actions/list-contact-notices.md) | read |  |
 
 ### Deal Phase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pipeline Deal Phases](actions/list-pipeline-deal-phases.md) | GET |  |
+| [List Pipeline Deal Phases](actions/list-pipeline-deal-phases.md) | read |  |
 
 ### Pipeline
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Pipeline](actions/get-pipeline.md) | GET |  |
-| [List Pipelines](actions/list-pipelines.md) | GET |  |
+| [Get Pipeline](actions/get-pipeline.md) | read |  |
+| [List Pipelines](actions/list-pipelines.md) | read |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [List Recent Products](actions/list-recent-products.md) | GET |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
+| [List Recent Products](actions/list-recent-products.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [List Contact Tasks](actions/list-contact-tasks.md) | GET |  |
-| [List Recent Tasks](actions/list-recent-tasks.md) | GET |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [List Contact Tasks](actions/list-contact-tasks.md) | read |  |
+| [List Recent Tasks](actions/list-recent-tasks.md) | read |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
 
 ### Task Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task Category](actions/create-task-category.md) | POST |  |
-| [List Task Categories](actions/list-task-categories.md) | GET |  |
+| [Create Task Category](actions/create-task-category.md) | create |  |
+| [List Task Categories](actions/list-task-categories.md) | read |  |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Team](actions/create-team.md) | POST |  |
-| [Get Team](actions/get-team.md) | GET |  |
-| [List Teams](actions/list-teams.md) | GET |  |
+| [Create Team](actions/create-team.md) | create |  |
+| [Get Team](actions/get-team.md) | read |  |
+| [List Teams](actions/list-teams.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET |  |
+| [List Users](actions/list-users.md) | read |  |
 

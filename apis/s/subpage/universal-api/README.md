@@ -11,40 +11,45 @@ Create and manage business blogs, help centers, roadmaps, and careers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Profile](actions/get-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/subpage/latest/actions/get-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/subpage/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List New Articles](actions/list-new-articles.md) | GET |  |
+| [List New Articles](actions/list-new-articles.md) | read |  |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List New Leads](actions/list-new-leads.md) | GET |  |
+| [List New Leads](actions/list-new-leads.md) | read |  |
 
 ### Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Trigger Notifications](actions/list-trigger-notifications.md) | GET |  |
+| [List Trigger Notifications](actions/list-trigger-notifications.md) | read |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile](actions/get-profile.md) | GET |  |
+| [Get Profile](actions/get-profile.md) | read |  |
 

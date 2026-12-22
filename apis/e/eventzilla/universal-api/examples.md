@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Eventzilla connection described in 
 Retrieves events from Eventzilla.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eventzilla/latest/actions/list-events?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventzilla/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eventzilla/latest/actions/list-events?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventzilla/actions/list-events/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -72,29 +81,33 @@ See the full [List Events action reference](actions/list-events.md), or [try it 
 Cancels an event order in Eventzilla.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/eventzilla/latest/actions/cancel-event-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventzilla/actions/cancel-event-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "checkoutId": 1,
-  "eventId": 1,
-  "comments": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "checkoutId": 1,
+    "eventId": 1,
+    "comments": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eventzilla/latest/actions/cancel-event-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventzilla/actions/cancel-event-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "checkoutId": 1,
-    "eventId": 1,
-    "comments": "string"
+    arguments: {
+      "checkoutId": 1,
+      "eventId": 1,
+      "comments": "string"
+    }
   })
 });
 

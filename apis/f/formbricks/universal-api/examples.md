@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Formbricks connection described in 
 Retrieves the current user from Formbricks.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/formbricks/latest/actions/get-me?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formbricks/actions/get-me/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/formbricks/latest/actions/get-me?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formbricks/actions/get-me/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,20 +68,22 @@ See the full [Get Me action reference](actions/get-me.md), or [try it interactiv
 Creates a new client response in Formbricks.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/formbricks/latest/actions/create-client-response" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formbricks/actions/create-client-response/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "environmentId": "string",
-  "surveyId": "string",
-  "finished": true,
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "environmentId": "string",
+    "surveyId": "string",
+    "finished": true,
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/formbricks/latest/actions/create-client-response', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formbricks/actions/create-client-response/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -82,10 +91,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/formbric
   },
   body: JSON.stringify({
     connectionId,
-    "environmentId": "string",
-    "surveyId": "string",
-    "finished": true,
-    "data": {}
+    arguments: {
+      "environmentId": "string",
+      "surveyId": "string",
+      "finished": true,
+      "data": {}
+    }
   })
 });
 

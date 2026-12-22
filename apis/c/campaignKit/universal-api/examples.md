@@ -7,20 +7,32 @@ These examples use the MindCloud API key and CampaignKit connection described in
 Validates one or more email addresses in CampaignKit.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/campaignKit/latest/actions/validate-emails?connectionId=$CONNECTION_ID&emails%5B%5D=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/campaignKit/actions/validate-emails/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails[]": [
+      "ava@example.com"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "emails[]": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/campaignKit/latest/actions/validate-emails?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/campaignKit/actions/validate-emails/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "emails[]": ["ava@example.com"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,17 +64,19 @@ See the full [Validate Emails action reference](actions/validate-emails.md), or 
 Creates a bulk email validation job in CampaignKit.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/campaignKit/latest/actions/create-validation-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/campaignKit/actions/create-validation-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "source": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "source": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/campaignKit/latest/actions/create-validation-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/campaignKit/actions/create-validation-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,7 +84,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/campaign
   },
   body: JSON.stringify({
     connectionId,
-    "source": "0"
+    arguments: {
+      "source": "0"
+    }
   })
 });
 

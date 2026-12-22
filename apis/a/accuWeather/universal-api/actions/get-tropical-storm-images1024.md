@@ -3,29 +3,40 @@
 Retrieves 1024px radar and satellite imagery from AccuWeather.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/get-tropical-storm-images1024
+POST https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/get-tropical-storm-images1024/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AccuWeather `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AccuWeather `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/get-tropical-storm-images1024?connectionId=$CONNECTION_ID&locationKey=349727&resolution=1024x1024" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/get-tropical-storm-images1024/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "locationKey": "349727",
+    "resolution": "1024x1024"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "locationKey": "349727",
-  "resolution": "1024x1024"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/get-tropical-storm-images1024?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/get-tropical-storm-images1024/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "locationKey": "349727",
+      "resolution": "1024x1024"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

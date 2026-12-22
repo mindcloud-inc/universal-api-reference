@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zoho Mail connection described in [
 Retrieves all mail accounts from Zoho Mail.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoMail/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoMail/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoMail/latest/actions/list-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoMail/actions/list-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -104,27 +111,31 @@ See the full [List Accounts action reference](actions/list-accounts.md), or [try
 Applies labels to emails in Zoho Mail.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoMail/latest/actions/apply-labels-to-emails" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoMail/actions/apply-labels-to-emails/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "labelId[]": "31321431, 222667888"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "labelId[]": "31321431, 222667888"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoMail/latest/actions/apply-labels-to-emails', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoMail/actions/apply-labels-to-emails/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "string",
-    "labelId[]": "31321431, 222667888"
+    arguments: {
+      "accountId": "string",
+      "labelId[]": "31321431, 222667888"
+    }
   })
 });
 

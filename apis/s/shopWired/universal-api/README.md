@@ -11,131 +11,136 @@ Build e-commerce automations for ShopWired stores, including products, orders, c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve business details](actions/get-business.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shopWired/latest/actions/get-business?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shopWired/actions/get-business/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a specific category](actions/get-category-by-id.md) | GET | Retrieves a category from ShopWired by ID. |
-| [Get total category count](actions/get-category-count.md) | GET | Retrieves the total category count from ShopWired. |
-| [List categories](actions/list-categories.md) | GET | Retrieves categories from ShopWired. |
+| [Get a specific category](actions/get-category-by-id.md) | read | Retrieves a category from ShopWired by ID. |
+| [Get total category count](actions/get-category-count.md) | read | Retrieves the total category count from ShopWired. |
+| [List categories](actions/list-categories.md) | read | Retrieves categories from ShopWired. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve business details](actions/get-business.md) | GET | Retrieves business details from ShopWired. |
+| [Retrieve business details](actions/get-business.md) | read | Retrieves business details from ShopWired. |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List product customisation fields](actions/list-product-customization-fields.md) | GET | Retrieves customisation fields for a product from ShopWired. |
+| [List product customisation fields](actions/list-product-customization-fields.md) | read | Retrieves customisation fields for a product from ShopWired. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a specific customer](actions/get-customer-by-id.md) | GET | Retrieves a customer from ShopWired by ID. |
-| [Get total customer count](actions/get-customer-count.md) | GET | Retrieves the total customer count from ShopWired. |
-| [List customers](actions/list-customers.md) | GET | Retrieves customers from ShopWired. |
+| [Get a specific customer](actions/get-customer-by-id.md) | read | Retrieves a customer from ShopWired by ID. |
+| [Get total customer count](actions/get-customer-count.md) | read | Retrieves the total customer count from ShopWired. |
+| [List customers](actions/list-customers.md) | read | Retrieves customers from ShopWired. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List product images](actions/list-product-images.md) | GET | Retrieves images for a product from ShopWired. |
+| [List product images](actions/list-product-images.md) | read | Retrieves images for a product from ShopWired. |
 
 ### Inventory Levels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve stock quantity](actions/get-stock.md) | GET | Retrieves stock quantities from ShopWired by SKU. |
+| [Retrieve stock quantity](actions/get-stock.md) | read | Retrieves stock quantities from ShopWired by SKU. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a specific country](actions/get-country-by-id.md) | GET | Retrieves a country from ShopWired by ID. |
-| [List countries](actions/list-countries.md) | GET | Retrieves countries from ShopWired. |
+| [Get a specific country](actions/get-country-by-id.md) | read | Retrieves a country from ShopWired by ID. |
+| [List countries](actions/list-countries.md) | read | Retrieves countries from ShopWired. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get an incomplete order by ID](actions/get-incomplete-order.md) | GET | Retrieves an incomplete order from ShopWired by ID. |
-| [Get total incomplete order count](actions/get-incomplete-order-count.md) | GET | Retrieves the total incomplete order count from ShopWired. |
-| [Get an order by ID](actions/get-order.md) | GET | Retrieves an order from ShopWired by ID. |
-| [Get order count](actions/get-order-count.md) | GET | Retrieves the total order count from ShopWired. |
-| [List incomplete orders](actions/list-incomplete-orders.md) | GET | Retrieves incomplete orders from ShopWired. |
-| [List orders](actions/list-orders.md) | GET | Retrieves orders from ShopWired. |
-| [Search for orders](actions/search-orders.md) | GET | Finds orders in ShopWired by keyword. |
+| [Get an incomplete order by ID](actions/get-incomplete-order.md) | read | Retrieves an incomplete order from ShopWired by ID. |
+| [Get total incomplete order count](actions/get-incomplete-order-count.md) | read | Retrieves the total incomplete order count from ShopWired. |
+| [Get an order by ID](actions/get-order.md) | read | Retrieves an order from ShopWired by ID. |
+| [Get order count](actions/get-order-count.md) | read | Retrieves the total order count from ShopWired. |
+| [List incomplete orders](actions/list-incomplete-orders.md) | read | Retrieves incomplete orders from ShopWired. |
+| [List orders](actions/list-orders.md) | read | Retrieves orders from ShopWired. |
+| [Search for orders](actions/search-orders.md) | read | Finds orders in ShopWired by keyword. |
 
 ### Payment Methods
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List external payment methods](actions/list-payment-methods.md) | GET | Retrieves external payment methods from ShopWired. |
+| [List external payment methods](actions/list-payment-methods.md) | read | Retrieves external payment methods from ShopWired. |
 
 ### Product Variants
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a specific product variation](actions/get-product-variation-by-id.md) | GET | Retrieves a product variation from ShopWired by ID. |
-| [List product variations](actions/list-product-variations.md) | GET | Retrieves variations for a product from ShopWired. |
+| [Get a specific product variation](actions/get-product-variation-by-id.md) | read | Retrieves a product variation from ShopWired by ID. |
+| [List product variations](actions/list-product-variations.md) | read | Retrieves variations for a product from ShopWired. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a single product](actions/get-product-by-id.md) | GET | Retrieves a product from ShopWired by ID. |
-| [List products](actions/list-products.md) | GET | Retrieves products from ShopWired. |
-| [Search products](actions/search-products.md) | GET | Finds products in ShopWired by keyword. |
+| [Get a single product](actions/get-product-by-id.md) | read | Retrieves a product from ShopWired by ID. |
+| [List products](actions/list-products.md) | read | Retrieves products from ShopWired. |
+| [Search products](actions/search-products.md) | read | Finds products in ShopWired by keyword. |
 
 ### Satisfaction Responses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List product reviews](actions/list-product-reviews.md) | GET | Retrieves reviews for a product from ShopWired. |
+| [List product reviews](actions/list-product-reviews.md) | read | Retrieves reviews for a product from ShopWired. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List order statuses](actions/list-order-statuses.md) | GET | Retrieves order statuses from ShopWired. |
+| [List order statuses](actions/list-order-statuses.md) | read | Retrieves order statuses from ShopWired. |
 
 ### Subscribers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a specific newsletter subscriber](actions/get-newsletter-subscriber.md) | GET | Retrieves a newsletter subscriber from ShopWired by ID. |
-| [List newsletter subscribers](actions/list-newsletter-subscribers.md) | GET | Retrieves newsletter subscribers from ShopWired. |
+| [Get a specific newsletter subscriber](actions/get-newsletter-subscriber.md) | read | Retrieves a newsletter subscriber from ShopWired by ID. |
+| [List newsletter subscribers](actions/list-newsletter-subscribers.md) | read | Retrieves newsletter subscribers from ShopWired. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a specific brand](actions/get-brand-by-id.md) | GET | Retrieves a brand from ShopWired by ID. |
-| [Get total brand count](actions/get-brand-count.md) | GET | Retrieves the total brand count from ShopWired. |
-| [Get total filter group count](actions/get-filter-group-count.md) | GET | Retrieves the total filter group count from ShopWired. |
-| [Get a product choice](actions/get-product-choice.md) | GET | Retrieves a product choice from ShopWired by ID. |
-| [Get a product option](actions/get-product-option-by-id.md) | GET | Retrieves a product option from ShopWired by ID. |
-| [List active brands](actions/list-brands.md) | GET | Retrieves active brands from ShopWired. |
-| [List business features](actions/list-business-features.md) | GET | Retrieves enabled business features from ShopWired. |
-| [List filter groups](actions/list-filter-groups.md) | GET | Retrieves filter groups from ShopWired. |
-| [List product choices](actions/list-product-choices.md) | GET | Retrieves choices for a product from ShopWired. |
-| [List product extras](actions/list-product-extras.md) | GET | Retrieves extras for a product from ShopWired. |
-| [List product options](actions/list-product-options.md) | GET | Retrieves options for a product from ShopWired. |
+| [Get a specific brand](actions/get-brand-by-id.md) | read | Retrieves a brand from ShopWired by ID. |
+| [Get total brand count](actions/get-brand-count.md) | read | Retrieves the total brand count from ShopWired. |
+| [Get total filter group count](actions/get-filter-group-count.md) | read | Retrieves the total filter group count from ShopWired. |
+| [Get a product choice](actions/get-product-choice.md) | read | Retrieves a product choice from ShopWired by ID. |
+| [Get a product option](actions/get-product-option-by-id.md) | read | Retrieves a product option from ShopWired by ID. |
+| [List active brands](actions/list-brands.md) | read | Retrieves active brands from ShopWired. |
+| [List business features](actions/list-business-features.md) | read | Retrieves enabled business features from ShopWired. |
+| [List filter groups](actions/list-filter-groups.md) | read | Retrieves filter groups from ShopWired. |
+| [List product choices](actions/list-product-choices.md) | read | Retrieves choices for a product from ShopWired. |
+| [List product extras](actions/list-product-extras.md) | read | Retrieves extras for a product from ShopWired. |
+| [List product options](actions/list-product-options.md) | read | Retrieves options for a product from ShopWired. |
 

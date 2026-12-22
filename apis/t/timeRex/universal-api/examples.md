@@ -7,20 +7,30 @@ These examples use the MindCloud API key and TimeRex connection described in [au
 Retrieves a calendar by ID from TimeRex.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timeRex/latest/actions/get-calendar?connectionId=$CONNECTION_ID&calendarId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timeRex/actions/get-calendar/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "calendarId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "calendarId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/timeRex/latest/actions/get-calendar?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timeRex/actions/get-calendar/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "calendarId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

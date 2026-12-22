@@ -3,33 +3,37 @@
 Create, update, or delete promotional prices for multiple SKUs.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/walmart/latest/actions/bulk-update-promotional-price
+POST https://connect.mindcloud.co/v2/universal/apps/walmart/actions/bulk-update-promotional-price/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Walmart `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Walmart `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/walmart/latest/actions/bulk-update-promotional-price" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/walmart/actions/bulk-update-promotional-price/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "feedType": "PRICE_AND_PROMOTION"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "feedType": "PRICE_AND_PROMOTION"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/walmart/latest/actions/bulk-update-promotional-price', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/walmart/actions/bulk-update-promotional-price/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "feedType": "PRICE_AND_PROMOTION"
+    arguments: {
+      "feedType": "PRICE_AND_PROMOTION"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Creates a new invitation in SweetProcess.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sweetProcess/latest/actions/create-invitation
+POST https://connect.mindcloud.co/v2/universal/apps/sweetProcess/actions/create-invitation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SweetProcess `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SweetProcess `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sweetProcess/latest/actions/create-invitation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sweetProcess/actions/create-invitation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "invitations[].contentType": "team",
-  "invitations[].permission": "view",
-  "invitations[].objectId": 1,
-  "invitations[].toUserId": "https://www.sweetprocess.com/api/v1/users/32010/"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "invitations[].contentType": "team",
+    "invitations[].permission": "view",
+    "invitations[].objectId": 1,
+    "invitations[].toUserId": "https://www.sweetprocess.com/api/v1/users/32010/"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sweetProcess/latest/actions/create-invitation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sweetProcess/actions/create-invitation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sweetPro
   },
   body: JSON.stringify({
     connectionId,
-    "invitations[].contentType": "team",
-    "invitations[].permission": "view",
-    "invitations[].objectId": 1,
-    "invitations[].toUserId": "https://www.sweetprocess.com/api/v1/users/32010/"
+    arguments: {
+      "invitations[].contentType": "team",
+      "invitations[].permission": "view",
+      "invitations[].objectId": 1,
+      "invitations[].toUserId": "https://www.sweetprocess.com/api/v1/users/32010/"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

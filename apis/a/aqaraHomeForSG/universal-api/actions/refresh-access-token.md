@@ -3,33 +3,37 @@
 Refreshes access and refresh tokens in Aqara Home for SG.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/aqaraHomeForSG/latest/actions/refresh-access-token
+POST https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForSG/actions/refresh-access-token/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Aqara Home for SG `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Aqara Home for SG `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/aqaraHomeForSG/latest/actions/refresh-access-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForSG/actions/refresh-access-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "refreshToken": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "refreshToken": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aqaraHomeForSG/latest/actions/refresh-access-token', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForSG/actions/refresh-access-token/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "refreshToken": "string"
+    arguments: {
+      "refreshToken": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

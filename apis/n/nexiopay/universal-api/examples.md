@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Nexiopay connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nexiopay/latest/actions/who-am-i?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nexiopay/actions/who-am-i/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nexiopay/latest/actions/who-am-i?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nexiopay/actions/who-am-i/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,27 +66,31 @@ See the full [Who am I action reference](actions/who-am-i.md), or [try it intera
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/nexiopay/latest/actions/capture-a-transaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nexiopay/actions/capture-a-transaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nexiopay/latest/actions/capture-a-transaction', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nexiopay/actions/capture-a-transaction/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "data": {}
+    arguments: {
+      "id": "string",
+      "data": {}
+    }
   })
 });
 

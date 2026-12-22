@@ -3,26 +3,28 @@
 Creates a new notes feed item in ReleaseNotes.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/releaseNotes/latest/actions/add-to-notes-feed
+POST https://connect.mindcloud.co/v2/universal/apps/releaseNotes/actions/add-to-notes-feed/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ReleaseNotes `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ReleaseNotes `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/releaseNotes/latest/actions/add-to-notes-feed" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/releaseNotes/actions/add-to-notes-feed/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "11233",
-  "notes": "Released a small dashboard performance improvement and filter fix."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "11233",
+    "notes": "Released a small dashboard performance improvement and filter fix."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/releaseNotes/latest/actions/add-to-notes-feed', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/releaseNotes/actions/add-to-notes-feed/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/releaseN
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "11233",
-    "notes": "Released a small dashboard performance improvement and filter fix."
+    arguments: {
+      "projectId": "11233",
+      "notes": "Released a small dashboard performance improvement and filter fix."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

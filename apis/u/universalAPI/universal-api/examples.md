@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Universal API connection described 
 Retrieves a list of consumers from Universal API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/universalAPI/latest/actions/list-consumers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/universalAPI/actions/list-consumers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/universalAPI/latest/actions/list-consumers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/universalAPI/actions/list-consumers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,23 +59,25 @@ See the full [List Consumers action reference](actions/list-consumers.md), or [t
 Authenticates with Universal API and retrieves an access token.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/universalAPI/latest/actions/authenticate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/universalAPI/actions/authenticate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/universalAPI/latest/actions/authenticate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/universalAPI/actions/authenticate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

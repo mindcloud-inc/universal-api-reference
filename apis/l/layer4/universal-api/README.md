@@ -10,70 +10,77 @@ Create tokens, manage wallets, and store immutable records
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Wallets](actions/list-wallets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/layer4/latest/actions/list-wallets?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/layer4/actions/list-wallets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (14)
 
 ### Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Record](actions/create-record.md) | POST | Creates a new record in a Layer4 bucket. |
-| [Get Record](actions/get-record.md) | GET | Retrieves a record from a Layer4 bucket. |
-| [List Records](actions/list-records.md) | GET | Retrieves records from a Layer4 bucket. |
+| [Create Record](actions/create-record.md) | create | Creates a new record in a Layer4 bucket. |
+| [Get Record](actions/get-record.md) | read | Retrieves a record from a Layer4 bucket. |
+| [List Records](actions/list-records.md) | read | Retrieves records from a Layer4 bucket. |
 
 ### Record Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Async Create Record](actions/async-create-record.md) | POST | Creates a new record asynchronously in a Layer4 bucket. |
-| [Get Record Request](actions/get-record-request.md) | GET | Retrieves a record request from a Layer4 bucket. |
+| [Async Create Record](actions/async-create-record.md) | create | Creates a new record asynchronously in a Layer4 bucket. |
+| [Get Record Request](actions/get-record-request.md) | read | Retrieves a record request from a Layer4 bucket. |
 
 ### Recordrequest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Record Requests](actions/list-record-requests.md) | GET | Retrieves record requests from a Layer4 bucket. |
+| [List Record Requests](actions/list-record-requests.md) | read | Retrieves record requests from a Layer4 bucket. |
 
 ### Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Token](actions/create-token.md) | POST | Creates a new token in a Layer4 bucket. |
-| [Get Token](actions/get-token.md) | GET | Retrieves a token from a Layer4 bucket. |
-| [List Tokens](actions/list-tokens.md) | GET | Retrieves tokens from a Layer4 bucket. |
+| [Create Token](actions/create-token.md) | create | Creates a new token in a Layer4 bucket. |
+| [Get Token](actions/get-token.md) | read | Retrieves a token from a Layer4 bucket. |
+| [List Tokens](actions/list-tokens.md) | read | Retrieves tokens from a Layer4 bucket. |
 
 ### Tokenmetadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Token Metadata](actions/get-token-metadata.md) | GET | Retrieves the metadata of a Layer4 token. |
+| [Get Token Metadata](actions/get-token-metadata.md) | read | Retrieves the metadata of a Layer4 token. |
 
 ### Tokenrequest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Token Request](actions/get-token-request.md) | GET | Retrieves a token request from a Layer4 bucket. |
-| [List Token Requests](actions/list-token-requests.md) | GET | Retrieves token requests from a Layer4 bucket. |
+| [Get Token Request](actions/get-token-request.md) | read | Retrieves a token request from a Layer4 bucket. |
+| [List Token Requests](actions/list-token-requests.md) | read | Retrieves token requests from a Layer4 bucket. |
 
 ### Tokensupply
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Token Supply](actions/get-token-supply.md) | GET | Retrieves the supply of a Layer4 token. |
+| [Get Token Supply](actions/get-token-supply.md) | read | Retrieves the supply of a Layer4 token. |
 
 ### Wallet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Wallets](actions/list-wallets.md) | GET | Retrieves wallets from Layer4. |
+| [List Wallets](actions/list-wallets.md) | read | Retrieves wallets from Layer4. |
 

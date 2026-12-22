@@ -11,24 +11,31 @@ Accept payments and verify transaction status with aamarPay
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Transaction](actions/search-transaction.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aamarPay/latest/actions/search-transaction?connectionId=$CONNECTION_ID&requestId=1231231773" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aamarPay/actions/search-transaction/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestId": "1231231773"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Initiate Payment (Form Data)](actions/initiate-payment-form-data.md) | POST | Creates a payment request in aamarPay using form data. |
-| [Initiate Payment (JSON)](actions/initiate-payment-json.md) | POST | Creates a payment request in aamarPay using JSON. |
-| [Search Transaction](actions/search-transaction.md) | GET | Retrieves transaction details from aamarPay by merchant transaction ID. |
+| [Initiate Payment (Form Data)](actions/initiate-payment-form-data.md) | create | Creates a payment request in aamarPay using form data. |
+| [Initiate Payment (JSON)](actions/initiate-payment-json.md) | create | Creates a payment request in aamarPay using JSON. |
+| [Search Transaction](actions/search-transaction.md) | read | Retrieves transaction details from aamarPay by merchant transaction ID. |
 

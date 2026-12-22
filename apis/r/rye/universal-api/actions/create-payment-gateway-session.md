@@ -3,25 +3,27 @@
 Creates a payment gateway session in Rye.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rye/latest/actions/create-payment-gateway-session
+POST https://connect.mindcloud.co/v2/universal/apps/rye/actions/create-payment-gateway-session/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rye `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rye `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rye/latest/actions/create-payment-gateway-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rye/actions/create-payment-gateway-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "gateway": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "gateway": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rye/latest/actions/create-payment-gateway-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rye/actions/create-payment-gateway-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rye/late
   },
   body: JSON.stringify({
     connectionId,
-    "gateway": "string"
+    arguments: {
+      "gateway": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

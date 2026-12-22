@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zenclass connection described in [a
 Retrieves your school details from Zenclass.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zenclass/latest/actions/get-school?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zenclass/actions/get-school/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zenclass/latest/actions/get-school?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zenclass/actions/get-school/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,29 +56,33 @@ See the full [Get school action reference](actions/get-school.md), or [try it in
 Updates a student's course tariff in Zenclass.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zenclass/latest/actions/change-course-tariff" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zenclass/actions/change-course-tariff/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "courseId": "string",
-  "email": "ava@example.com",
-  "tariffId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "courseId": "string",
+    "email": "ava@example.com",
+    "tariffId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zenclass/latest/actions/change-course-tariff', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zenclass/actions/change-course-tariff/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "courseId": "string",
-    "email": "ava@example.com",
-    "tariffId": "string"
+    arguments: {
+      "courseId": "string",
+      "email": "ava@example.com",
+      "tariffId": "string"
+    }
   })
 });
 

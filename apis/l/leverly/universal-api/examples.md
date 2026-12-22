@@ -7,18 +7,20 @@ These examples use the MindCloud API key and Leverly connection described in [au
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leverly/latest/actions/create-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leverly/actions/create-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Ava",
-  "phone1": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava",
+    "phone1": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leverly/latest/actions/create-call', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leverly/actions/create-call/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -26,8 +28,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leverly/
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "Ava",
-    "phone1": "string"
+    arguments: {
+      "firstName": "Ava",
+      "phone1": "string"
+    }
   })
 });
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Thinkific connection described in [
 Retrieves user records from Thinkific.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/thinkific/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/thinkific/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/thinkific/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/thinkific/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,22 +60,24 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Creates a new course review in Thinkific.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/thinkific/latest/actions/create-course-review" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/thinkific/actions/create-course-review/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "approved": true,
-  "courseId": 1,
-  "rating": 1,
-  "reviewText": "string",
-  "title": "string",
-  "userId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "approved": true,
+    "courseId": 1,
+    "rating": 1,
+    "reviewText": "string",
+    "title": "string",
+    "userId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/thinkific/latest/actions/create-course-review', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/thinkific/actions/create-course-review/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,12 +85,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/thinkifi
   },
   body: JSON.stringify({
     connectionId,
-    "approved": true,
-    "courseId": 1,
-    "rating": 1,
-    "reviewText": "string",
-    "title": "string",
-    "userId": 1
+    arguments: {
+      "approved": true,
+      "courseId": 1,
+      "rating": 1,
+      "reviewText": "string",
+      "title": "string",
+      "userId": 1
+    }
   })
 });
 

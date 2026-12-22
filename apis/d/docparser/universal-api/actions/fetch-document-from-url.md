@@ -3,26 +3,28 @@
 Fetches a document from a URL into a Docparser parser.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docparser/latest/actions/fetch-document-from-url
+POST https://connect.mindcloud.co/v2/universal/apps/docparser/actions/fetch-document-from-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Docparser `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Docparser `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docparser/latest/actions/fetch-document-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docparser/actions/fetch-document-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "parserId": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parserId": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docparser/latest/actions/fetch-document-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docparser/actions/fetch-document-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docparse
   },
   body: JSON.stringify({
     connectionId,
-    "parserId": "string",
-    "url": "https://example.com"
+    arguments: {
+      "parserId": "string",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

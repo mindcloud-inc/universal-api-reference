@@ -3,41 +3,45 @@
 Updates an existing project allocation in Meisterplan.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/meisterplan/latest/actions/update-allocation
+POST https://connect.mindcloud.co/v2/universal/apps/meisterplan/actions/update-allocation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Meisterplan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Meisterplan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/meisterplan/latest/actions/update-allocation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/meisterplan/actions/update-allocation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "scenarioId": "string",
-  "projectId": "string",
-  "allocationId": "string",
-  "segments[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "scenarioId": "string",
+    "projectId": "string",
+    "allocationId": "string",
+    "segments[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/meisterplan/latest/actions/update-allocation', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/meisterplan/actions/update-allocation/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "scenarioId": "string",
-    "projectId": "string",
-    "allocationId": "string",
-    "segments[]": [{}]
+    arguments: {
+      "scenarioId": "string",
+      "projectId": "string",
+      "allocationId": "string",
+      "segments[]": [{}]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

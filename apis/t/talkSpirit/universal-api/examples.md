@@ -7,17 +7,19 @@ These examples use the MindCloud API key and talkSpirit connection described in 
 Creates a new post in talkSpirit via incoming webhook.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/talkSpirit/latest/actions/send-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/talkSpirit/actions/send-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/talkSpirit/latest/actions/send-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/talkSpirit/actions/send-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/talkSpir
   },
   body: JSON.stringify({
     connectionId,
-    "content": "string"
+    arguments: {
+      "content": "string"
+    }
   })
 });
 

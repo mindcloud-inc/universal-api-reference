@@ -3,39 +3,43 @@
 Updates an existing account in 123FormBuilder.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/formBuild/latest/actions/update-account
+POST https://connect.mindcloud.co/v2/universal/apps/formBuild/actions/update-account/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 123FormBuild `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 123FormBuild `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/formBuild/latest/actions/update-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formBuild/actions/update-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": 1,
-  "email": "ava@example.com",
-  "password": "string",
-  "passwordRepeat": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": 1,
+    "email": "ava@example.com",
+    "password": "string",
+    "passwordRepeat": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/formBuild/latest/actions/update-account', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formBuild/actions/update-account/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "userId": 1,
-    "email": "ava@example.com",
-    "password": "string",
-    "passwordRepeat": "string"
+    arguments: {
+      "userId": 1,
+      "email": "ava@example.com",
+      "password": "string",
+      "passwordRepeat": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

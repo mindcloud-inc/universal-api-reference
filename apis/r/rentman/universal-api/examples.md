@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Rentman connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rentman/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rentman/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rentman/latest/actions/list-contacts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rentman/actions/list-contacts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -120,18 +129,20 @@ See the full [List Contacts action reference](actions/list-contacts.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rentman/latest/actions/create-appointment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rentman/actions/create-appointment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "start": "2026-05-07T12:00:00.000Z",
-  "end": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "start": "2026-05-07T12:00:00.000Z",
+    "end": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rentman/latest/actions/create-appointment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rentman/actions/create-appointment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -139,8 +150,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rentman/
   },
   body: JSON.stringify({
     connectionId,
-    "start": "2026-05-07T12:00:00.000Z",
-    "end": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "start": "2026-05-07T12:00:00.000Z",
+      "end": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 

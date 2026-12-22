@@ -11,116 +11,121 @@ Easymailing is an email marketing platform for managing audiences, subscribers, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Subscription](actions/get-my-subscription.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/easymailing/latest/actions/get-my-subscription?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easymailing/actions/get-my-subscription/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Member Activities](actions/list-member-activities.md) | GET | Retrieves member activities from Easymailing. |
+| [List Member Activities](actions/list-member-activities.md) | read | Retrieves member activities from Easymailing. |
 
 ### Audiences
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Audience](actions/get-audience.md) | GET | Retrieves an audience from Easymailing. |
-| [List Audiences](actions/list-audiences.md) | GET | Retrieves audiences from Easymailing. |
+| [Get Audience](actions/get-audience.md) | read | Retrieves an audience from Easymailing. |
+| [List Audiences](actions/list-audiences.md) | read | Retrieves audiences from Easymailing. |
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign](actions/get-campaign.md) | GET | Retrieves a campaign from Easymailing. |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaigns from Easymailing. |
+| [Get Campaign](actions/get-campaign.md) | read | Retrieves a campaign from Easymailing. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaigns from Easymailing. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Audience Member](actions/get-audience-member.md) | GET | Retrieves an audience member from Easymailing. |
-| [List Audience Members](actions/list-audience-members.md) | GET | Retrieves audience members from Easymailing. |
-| [Search Members](actions/search-members.md) | GET | Finds members in Easymailing by search query. |
+| [Get Audience Member](actions/get-audience-member.md) | read | Retrieves an audience member from Easymailing. |
+| [List Audience Members](actions/list-audience-members.md) | read | Retrieves audience members from Easymailing. |
+| [Search Members](actions/search-members.md) | read | Finds members in Easymailing by search query. |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Condition Field](actions/get-condition-field.md) | GET | Retrieves a condition field from Easymailing. |
-| [Get Custom Field](actions/get-custom-field.md) | GET | Retrieves a custom field from Easymailing. |
-| [List Condition Fields](actions/list-condition-fields.md) | GET | Retrieves condition fields from Easymailing. |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves custom fields from Easymailing. |
+| [Get Condition Field](actions/get-condition-field.md) | read | Retrieves a condition field from Easymailing. |
+| [Get Custom Field](actions/get-custom-field.md) | read | Retrieves a custom field from Easymailing. |
+| [List Condition Fields](actions/list-condition-fields.md) | read | Retrieves condition fields from Easymailing. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves custom fields from Easymailing. |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subscription Form](actions/get-subscription-form.md) | GET | Retrieves a subscription form from Easymailing. |
-| [Get Subscription Form Publishing Info](actions/get-subscription-form-publishing-info.md) | GET | Retrieves subscription form publishing info from Easymailing. |
-| [List Subscription Forms](actions/list-subscription-forms.md) | GET | Retrieves subscription forms from Easymailing. |
+| [Get Subscription Form](actions/get-subscription-form.md) | read | Retrieves a subscription form from Easymailing. |
+| [Get Subscription Form Publishing Info](actions/get-subscription-form-publishing-info.md) | read | Retrieves subscription form publishing info from Easymailing. |
+| [List Subscription Forms](actions/list-subscription-forms.md) | read | Retrieves subscription forms from Easymailing. |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group](actions/get-group.md) | GET | Retrieves a group from Easymailing. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves groups from Easymailing. |
+| [Get Group](actions/get-group.md) | read | Retrieves a group from Easymailing. |
+| [List Groups](actions/list-groups.md) | read | Retrieves groups from Easymailing. |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET | Retrieves an invoice from Easymailing. |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from Easymailing. |
+| [Get Invoice](actions/get-invoice.md) | read | Retrieves an invoice from Easymailing. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from Easymailing. |
 
 ### Issues
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Support Tickets](actions/list-support-tickets.md) | GET | Retrieves support tickets from Easymailing. |
+| [List Support Tickets](actions/list-support-tickets.md) | read | Retrieves support tickets from Easymailing. |
 
 ### Journeys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Automation](actions/get-automation.md) | GET | Retrieves an automation from Easymailing. |
-| [List Automations](actions/list-automations.md) | GET | Retrieves automations from Easymailing. |
+| [Get Automation](actions/get-automation.md) | read | Retrieves an automation from Easymailing. |
+| [List Automations](actions/list-automations.md) | read | Retrieves automations from Easymailing. |
 
 ### Queues
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Automation Queue](actions/get-automation-queue.md) | GET | Retrieves an automation queue from Easymailing. |
-| [List Automation Queues](actions/list-automation-queues.md) | GET | Retrieves automation queues from Easymailing. |
+| [Get Automation Queue](actions/get-automation-queue.md) | read | Retrieves an automation queue from Easymailing. |
+| [List Automation Queues](actions/list-automation-queues.md) | read | Retrieves automation queues from Easymailing. |
 
 ### Segments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Segment](actions/get-segment.md) | GET | Retrieves a segment from Easymailing. |
-| [List Segments](actions/list-segments.md) | GET | Retrieves segments from Easymailing. |
+| [Get Segment](actions/get-segment.md) | read | Retrieves a segment from Easymailing. |
+| [List Segments](actions/list-segments.md) | read | Retrieves segments from Easymailing. |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Subscription](actions/get-my-subscription.md) | GET | Retrieves your subscription from Easymailing. |
+| [Get My Subscription](actions/get-my-subscription.md) | read | Retrieves your subscription from Easymailing. |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET | Retrieves a template from Easymailing. |
-| [Get Template Schema](actions/get-template-schema.md) | GET | Retrieves the template schema from Easymailing. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from Easymailing. |
+| [Get Template](actions/get-template.md) | read | Retrieves a template from Easymailing. |
+| [Get Template Schema](actions/get-template-schema.md) | read | Retrieves the template schema from Easymailing. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from Easymailing. |
 

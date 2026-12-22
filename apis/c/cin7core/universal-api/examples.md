@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Cin7 Core connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/get-sale?connectionId=$CONNECTION_ID&ID=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/get-sale/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ID": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "ID": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/get-sale?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/get-sale/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "ID": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -399,17 +409,19 @@ See the full [Get Sale action reference](actions/get-sale.md), or [try it intera
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/create-carrier" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/create-carrier/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "Description": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "Description": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/create-carrier', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/create-carrier/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -417,7 +429,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cin7core
   },
   body: JSON.stringify({
     connectionId,
-    "Description": "string"
+    arguments: {
+      "Description": "string"
+    }
   })
 });
 

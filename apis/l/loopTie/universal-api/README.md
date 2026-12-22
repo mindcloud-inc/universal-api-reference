@@ -11,81 +11,86 @@ Loop & Tie is a corporate gifting platform API for managing teams, collections, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Teams](actions/list-teams.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/loopTie/latest/actions/list-teams?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loopTie/actions/list-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Design](actions/create-design.md) | POST | Creates a new design in Loop & Tie. |
-| [List Designs](actions/list-designs.md) | GET | Retrieves designs for a Loop & Tie team. |
-| [List Logos](actions/list-logos.md) | GET | Retrieves logos for a Loop & Tie team. |
-| [Upload Logo](actions/upload-logo.md) | POST | Creates a new logo in Loop & Tie. |
+| [Create Design](actions/create-design.md) | create | Creates a new design in Loop & Tie. |
+| [List Designs](actions/list-designs.md) | read | Retrieves designs for a Loop & Tie team. |
+| [List Logos](actions/list-logos.md) | read | Retrieves logos for a Loop & Tie team. |
+| [Upload Logo](actions/upload-logo.md) | create | Creates a new logo in Loop & Tie. |
 
 ### Catalogs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Packaging Bundles](actions/list-packaging-bundles.md) | GET | Retrieves packaging bundles for a Loop & Tie team. |
+| [List Packaging Bundles](actions/list-packaging-bundles.md) | read | Retrieves packaging bundles for a Loop & Tie team. |
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collections](actions/list-collections.md) | GET | Retrieves product collections for a Loop & Tie team. |
+| [List Collections](actions/list-collections.md) | read | Retrieves product collections for a Loop & Tie team. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Messages](actions/list-messages.md) | GET | Retrieves gift messages for a Loop & Tie team. |
+| [List Messages](actions/list-messages.md) | read | Retrieves gift messages for a Loop & Tie team. |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Schedulers](actions/list-schedulers.md) | GET | Retrieves schedulers for a Loop & Tie team. |
+| [List Schedulers](actions/list-schedulers.md) | read | Retrieves schedulers for a Loop & Tie team. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET | Retrieves teams available in Loop & Tie. |
+| [List Teams](actions/list-teams.md) | read | Retrieves teams available in Loop & Tie. |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates for a Loop & Tie team. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates for a Loop & Tie team. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Create Gifts](actions/bulk-create-gifts.md) | POST | Creates multiple gifts at once in Loop & Tie. |
-| [Cancel Gift](actions/cancel-gift.md) | DELETE | Cancels an unredeemed gift in Loop & Tie. |
-| [Create Gift](actions/create-gift.md) | POST | Creates a new gift in Loop & Tie. |
-| [Get Gift](actions/get-gift.md) | GET | Retrieves a gift from Loop & Tie. |
-| [List Gifts](actions/list-gifts.md) | GET | Retrieves gifts sent by a Loop & Tie team. |
-| [List Surveys](actions/list-surveys.md) | GET | Retrieves surveys for a Loop & Tie team. |
-| [Preview Gifts](actions/preview-gifts.md) | POST | Creates gift preview links in Loop & Tie. |
+| [Bulk Create Gifts](actions/bulk-create-gifts.md) | create | Creates multiple gifts at once in Loop & Tie. |
+| [Cancel Gift](actions/cancel-gift.md) | delete | Cancels an unredeemed gift in Loop & Tie. |
+| [Create Gift](actions/create-gift.md) | create | Creates a new gift in Loop & Tie. |
+| [Get Gift](actions/get-gift.md) | read | Retrieves a gift from Loop & Tie. |
+| [List Gifts](actions/list-gifts.md) | read | Retrieves gifts sent by a Loop & Tie team. |
+| [List Surveys](actions/list-surveys.md) | read | Retrieves surveys for a Loop & Tie team. |
+| [Preview Gifts](actions/preview-gifts.md) | create | Creates gift preview links in Loop & Tie. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Loop & Tie. |
-| [Delete Webhook By URL](actions/delete-webhook-by-url.md) | DELETE | Deletes a webhook from Loop & Tie by URL. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhook URLs for a Loop & Tie team. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Loop & Tie. |
+| [Delete Webhook By URL](actions/delete-webhook-by-url.md) | delete | Deletes a webhook from Loop & Tie by URL. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhook URLs for a Loop & Tie team. |
 

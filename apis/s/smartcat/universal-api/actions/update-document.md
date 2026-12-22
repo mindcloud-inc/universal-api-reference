@@ -3,37 +3,41 @@
 Updates an existing document in Smartcat.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/update-document
+POST https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/update-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smartcat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smartcat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/update-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/update-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "abc_9",
-  "request": "[object Object]",
-  "FILE": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "abc_9",
+    "request": "[object Object]",
+    "FILE": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/update-document', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/update-document/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "documentId": "abc_9",
-    "request": "[object Object]",
-    "FILE": "string"
+    arguments: {
+      "documentId": "abc_9",
+      "request": "[object Object]",
+      "FILE": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,91 +11,96 @@ Manage payments, subscriptions, and billing data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Event Types](actions/list-event-types.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/paddle/latest/actions/list-event-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paddle/actions/list-event-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Paddle. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Paddle. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves a list of customers from Paddle. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Paddle. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Paddle. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Paddle. |
+| [List Customers](actions/list-customers.md) | read | Retrieves a list of customers from Paddle. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Paddle. |
 
 ### Discounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Discount](actions/create-discount.md) | POST | Creates a new discount in Paddle. |
-| [Get Discount](actions/get-discount.md) | GET | Retrieves a discount from Paddle. |
-| [List Discounts](actions/list-discounts.md) | GET | Retrieves a list of discounts from Paddle. |
-| [Update Discount](actions/update-discount.md) | PUT | Updates an existing discount in Paddle. |
+| [Create Discount](actions/create-discount.md) | create | Creates a new discount in Paddle. |
+| [Get Discount](actions/get-discount.md) | read | Retrieves a discount from Paddle. |
+| [List Discounts](actions/list-discounts.md) | read | Retrieves a list of discounts from Paddle. |
+| [Update Discount](actions/update-discount.md) | update | Updates an existing discount in Paddle. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Types](actions/list-event-types.md) | GET | Retrieves a list of event types from Paddle. |
+| [List Event Types](actions/list-event-types.md) | read | Retrieves a list of event types from Paddle. |
 
 ### Notifications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Notification Setting](actions/create-notification-setting.md) | POST | Creates a notification setting in Paddle. |
-| [List Notification Settings](actions/list-notification-settings.md) | GET | Retrieves a list of notification settings from Paddle. |
-| [List Notifications](actions/list-notifications.md) | GET | Retrieves a list of notifications from Paddle. |
+| [Create Notification Setting](actions/create-notification-setting.md) | create | Creates a notification setting in Paddle. |
+| [List Notification Settings](actions/list-notification-settings.md) | read | Retrieves a list of notification settings from Paddle. |
+| [List Notifications](actions/list-notifications.md) | read | Retrieves a list of notifications from Paddle. |
 
 ### Prices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Price](actions/create-price.md) | POST | Creates a new price in Paddle. |
-| [Get Price](actions/get-price.md) | GET | Retrieves a price from Paddle. |
-| [List Prices](actions/list-prices.md) | GET | Retrieves a list of prices from Paddle. |
-| [Preview Prices](actions/preview-prices.md) | GET | Retrieves a pricing preview from Paddle. |
-| [Update Price](actions/update-price.md) | PUT | Updates an existing price in Paddle. |
+| [Create Price](actions/create-price.md) | create | Creates a new price in Paddle. |
+| [Get Price](actions/get-price.md) | read | Retrieves a price from Paddle. |
+| [List Prices](actions/list-prices.md) | read | Retrieves a list of prices from Paddle. |
+| [Preview Prices](actions/preview-prices.md) | read | Retrieves a pricing preview from Paddle. |
+| [Update Price](actions/update-price.md) | update | Updates an existing price in Paddle. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in Paddle. |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Paddle. |
-| [List Products](actions/list-products.md) | GET | Retrieves a list of products from Paddle. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in Paddle. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in Paddle. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Paddle. |
+| [List Products](actions/list-products.md) | read | Retrieves a list of products from Paddle. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in Paddle. |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer Portal Session](actions/create-customer-portal-session.md) | POST | Creates a customer portal session in Paddle. |
+| [Create Customer Portal Session](actions/create-customer-portal-session.md) | create | Creates a customer portal session in Paddle. |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Subscription](actions/cancel-subscription.md) | PUT | Cancels an existing subscription in Paddle. |
-| [Get Subscription](actions/get-subscription.md) | GET | Retrieves a subscription from Paddle. |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves a list of subscriptions from Paddle. |
-| [Update Subscription](actions/update-subscription.md) | PUT | Updates an existing subscription in Paddle. |
+| [Cancel Subscription](actions/cancel-subscription.md) | update | Cancels an existing subscription in Paddle. |
+| [Get Subscription](actions/get-subscription.md) | read | Retrieves a subscription from Paddle. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves a list of subscriptions from Paddle. |
+| [Update Subscription](actions/update-subscription.md) | update | Updates an existing subscription in Paddle. |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transaction](actions/create-transaction.md) | POST | Creates a new transaction in Paddle. |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves a transaction from Paddle. |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves a list of transactions from Paddle. |
-| [Update Transaction](actions/update-transaction.md) | PUT | Updates an existing transaction in Paddle. |
+| [Create Transaction](actions/create-transaction.md) | create | Creates a new transaction in Paddle. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves a transaction from Paddle. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves a list of transactions from Paddle. |
+| [Update Transaction](actions/update-transaction.md) | update | Updates an existing transaction in Paddle. |
 

@@ -11,22 +11,27 @@ Manage Microsoft Intune device, app, configuration, and policy resources through
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftIntune/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftIntune/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET | Retrieves the signed-in user profile from Microsoft Intune. |
+| [Get My Profile](actions/get-my-profile.md) | read | Retrieves the signed-in user profile from Microsoft Intune. |
 

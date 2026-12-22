@@ -3,31 +3,33 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/invoiceBerry/latest/actions/create-expense-vendor
+POST https://connect.mindcloud.co/v2/universal/apps/invoiceBerry/actions/create-expense-vendor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InvoiceBerry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InvoiceBerry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/invoiceBerry/latest/actions/create-expense-vendor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invoiceBerry/actions/create-expense-vendor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/invoiceBerry/latest/actions/create-expense-vendor', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/invoiceBerry/actions/create-expense-vendor/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

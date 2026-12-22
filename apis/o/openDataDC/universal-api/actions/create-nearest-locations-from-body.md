@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/create-nearest-locations-from-body
+POST https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/create-nearest-locations-from-body/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Open Data DC `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Open Data DC `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/create-nearest-locations-from-body" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/create-nearest-locations-from-body/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "latlong": "string",
-  "count": 1,
-  "geo": "false"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "latlong": "string",
+    "count": 1,
+    "geo": "false"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/create-nearest-locations-from-body', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/create-nearest-locations-from-body/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openData
   },
   body: JSON.stringify({
     connectionId,
-    "latlong": "string",
-    "count": 1,
-    "geo": "false"
+    arguments: {
+      "latlong": "string",
+      "count": 1,
+      "geo": "false"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

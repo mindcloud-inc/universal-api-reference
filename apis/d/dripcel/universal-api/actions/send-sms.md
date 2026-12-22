@@ -3,31 +3,33 @@
 Creates a single SMS send in Dripcel.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dripcel/latest/actions/send-sms
+POST https://connect.mindcloud.co/v2/universal/apps/dripcel/actions/send-sms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dripcel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dripcel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dripcel/latest/actions/send-sms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dripcel/actions/send-sms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dripcel/latest/actions/send-sms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dripcel/actions/send-sms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

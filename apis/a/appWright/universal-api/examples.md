@@ -7,20 +7,30 @@ These examples use the MindCloud API key and AppWright connection described in [
 Retrieves AppWright data with a SQL select query.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/appWright/latest/actions/search-sql?connectionId=$CONNECTION_ID&SQL=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appWright/actions/search-sql/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "SQL": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "SQL": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/appWright/latest/actions/search-sql?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appWright/actions/search-sql/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "SQL": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,17 +53,19 @@ See the full [Search SQL action reference](actions/search-sql.md), or [try it in
 Creates a new job in AppWright.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/appWright/latest/actions/create-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appWright/actions/create-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cmd": "awCreateJob"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cmd": "awCreateJob"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/appWright/latest/actions/create-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appWright/actions/create-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/appWrigh
   },
   body: JSON.stringify({
     connectionId,
-    "cmd": "awCreateJob"
+    arguments: {
+      "cmd": "awCreateJob"
+    }
   })
 });
 

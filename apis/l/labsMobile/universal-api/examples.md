@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LabsMobile connection described in 
 Retrieves your LabsMobile account balance.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/labsMobile/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/labsMobile/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/labsMobile/latest/actions/get-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/labsMobile/actions/get-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [Get Balance action reference](actions/get-balance.md), or [try it 
 Resends an OTP code with LabsMobile.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/labsMobile/latest/actions/resend-otp-code" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/labsMobile/actions/resend-otp-code/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "phoneNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phoneNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/labsMobile/latest/actions/resend-otp-code', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/labsMobile/actions/resend-otp-code/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/labsMobi
   },
   body: JSON.stringify({
     connectionId,
-    "phoneNumber": "string"
+    arguments: {
+      "phoneNumber": "string"
+    }
   })
 });
 

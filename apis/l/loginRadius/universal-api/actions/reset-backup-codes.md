@@ -3,33 +3,37 @@
 Resets MFA backup codes in LoginRadius.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/reset-backup-codes
+POST https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/reset-backup-codes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LoginRadius `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LoginRadius `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/reset-backup-codes" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/reset-backup-codes/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accessToken": "seeded-access-token"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accessToken": "seeded-access-token"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/reset-backup-codes', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/reset-backup-codes/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "accessToken": "seeded-access-token"
+    arguments: {
+      "accessToken": "seeded-access-token"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Voucherify connection described in 
 Retrieves a list of products from Voucherify.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/voucherify/latest/actions/list-products?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voucherify/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/voucherify/latest/actions/list-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voucherify/actions/list-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +58,20 @@ See the full [List Products action reference](actions/list-products.md), or [try
 Creates a new category in Voucherify.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voucherify/latest/actions/create-category" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voucherify/actions/create-category/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hierarchy": 1,
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hierarchy": 1,
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voucherify/latest/actions/create-category', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voucherify/actions/create-category/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +79,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voucheri
   },
   body: JSON.stringify({
     connectionId,
-    "hierarchy": 1,
-    "name": "Ava Chen"
+    arguments: {
+      "hierarchy": 1,
+      "name": "Ava Chen"
+    }
   })
 });
 

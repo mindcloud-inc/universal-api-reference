@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/permitio/latest/actions/create-role
+POST https://connect.mindcloud.co/v2/universal/apps/permitio/actions/create-role/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Permit.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Permit.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/permitio/latest/actions/create-role" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/permitio/actions/create-role/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projId": "string",
-  "envId": "string",
-  "key": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projId": "string",
+    "envId": "string",
+    "key": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/permitio/latest/actions/create-role', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/permitio/actions/create-role/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/permitio
   },
   body: JSON.stringify({
     connectionId,
-    "projId": "string",
-    "envId": "string",
-    "key": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "projId": "string",
+      "envId": "string",
+      "key": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,41 +3,45 @@
 Updates a survey text variable value in BlockSurvey.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/blockSurvey/latest/actions/update-survey-text-variable-value
+POST https://connect.mindcloud.co/v2/universal/apps/blockSurvey/actions/update-survey-text-variable-value/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BlockSurvey `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BlockSurvey `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/blockSurvey/latest/actions/update-survey-text-variable-value" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blockSurvey/actions/update-survey-text-variable-value/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "surveyId": "string",
-  "textVariableFlag": true,
-  "textVariableName": "Ava Chen",
-  "textVariableValue": "string",
-  "teamId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "surveyId": "string",
+    "textVariableFlag": true,
+    "textVariableName": "Ava Chen",
+    "textVariableValue": "string",
+    "teamId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blockSurvey/latest/actions/update-survey-text-variable-value', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blockSurvey/actions/update-survey-text-variable-value/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "surveyId": "string",
-    "textVariableFlag": true,
-    "textVariableName": "Ava Chen",
-    "textVariableValue": "string",
-    "teamId": "string"
+    arguments: {
+      "surveyId": "string",
+      "textVariableFlag": true,
+      "textVariableName": "Ava Chen",
+      "textVariableValue": "string",
+      "teamId": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

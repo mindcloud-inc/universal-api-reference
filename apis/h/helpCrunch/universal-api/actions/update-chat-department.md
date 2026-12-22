@@ -3,35 +3,39 @@
 Updates a chat's department in HelpCrunch.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/helpCrunch/latest/actions/update-chat-department
+POST https://connect.mindcloud.co/v2/universal/apps/helpCrunch/actions/update-chat-department/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HelpCrunch `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HelpCrunch `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/helpCrunch/latest/actions/update-chat-department" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/helpCrunch/actions/update-chat-department/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "department": 1,
-  "id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "department": 1,
+    "id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/helpCrunch/latest/actions/update-chat-department', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/helpCrunch/actions/update-chat-department/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "department": 1,
-    "id": 1
+    arguments: {
+      "department": 1,
+      "id": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

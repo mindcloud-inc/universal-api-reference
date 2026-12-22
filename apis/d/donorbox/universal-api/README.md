@@ -11,58 +11,65 @@ Donorbox: Manage campaigns, donors, plans, and donation records
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Campaigns](actions/list-campaigns.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/donorbox/latest/actions/list-campaigns?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/donorbox/actions/list-campaigns/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (7)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaigns from Donorbox. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaigns from Donorbox. |
 
 ### Donation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Donations](actions/list-donations.md) | GET | Retrieves donations from Donorbox. |
+| [List Donations](actions/list-donations.md) | read | Retrieves donations from Donorbox. |
 
 ### Donor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Donors](actions/list-donors.md) | GET | Retrieves donors from Donorbox. |
+| [List Donors](actions/list-donors.md) | read | Retrieves donors from Donorbox. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET | Retrieves events from Donorbox. |
+| [List Events](actions/list-events.md) | read | Retrieves events from Donorbox. |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Plans](actions/list-plans.md) | GET | Retrieves plans from Donorbox. |
+| [List Plans](actions/list-plans.md) | read | Retrieves plans from Donorbox. |
 
 ### Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Purchases](actions/list-purchases.md) | GET | Retrieves event ticket purchases from Donorbox. |
+| [List Purchases](actions/list-purchases.md) | read | Retrieves event ticket purchases from Donorbox. |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tickets](actions/list-tickets.md) | GET | Retrieves tickets from Donorbox. |
+| [List Tickets](actions/list-tickets.md) | read | Retrieves tickets from Donorbox. |
 

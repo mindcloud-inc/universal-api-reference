@@ -11,24 +11,29 @@ Dropcontact integration for contact enrichment and webhook subscription manageme
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits Left](actions/get-credits-left.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dropcontact/latest/actions/get-credits-left?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dropcontact/actions/get-credits-left/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich Contacts](actions/enrich-contacts.md) | POST | Creates a contact enrichment request in Dropcontact. |
-| [Get Credits Left](actions/get-credits-left.md) | GET | Retrieves remaining credits from Dropcontact. |
-| [Get Enrichment Request](actions/get-enrichment-request.md) | GET | Retrieves contact enrichment results from Dropcontact. |
+| [Enrich Contacts](actions/enrich-contacts.md) | create | Creates a contact enrichment request in Dropcontact. |
+| [Get Credits Left](actions/get-credits-left.md) | read | Retrieves remaining credits from Dropcontact. |
+| [Get Enrichment Request](actions/get-enrichment-request.md) | read | Retrieves contact enrichment results from Dropcontact. |
 

@@ -3,32 +3,46 @@
 Retrieves the latest Tron payment address from Becon.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/becon/latest/actions/get-current-tron-address
+POST https://connect.mindcloud.co/v2/universal/apps/becon/actions/get-current-tron-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Becon `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Becon `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/becon/latest/actions/get-current-tron-address?connectionId=$CONNECTION_ID&chain=tron&external_id=string&origin_amount=string&origin_currency=string&payment_currency=USDT" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/becon/actions/get-current-tron-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chain": "tron",
+    "external_id": "string",
+    "origin_amount": "string",
+    "origin_currency": "string",
+    "payment_currency": "USDT"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "chain": "tron",
-  "external_id": "string",
-  "origin_amount": "string",
-  "origin_currency": "string",
-  "payment_currency": "USDT"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/becon/latest/actions/get-current-tron-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/becon/actions/get-current-tron-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "chain": "tron",
+      "external_id": "string",
+      "origin_amount": "string",
+      "origin_currency": "string",
+      "payment_currency": "USDT"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

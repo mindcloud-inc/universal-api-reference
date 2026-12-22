@@ -3,33 +3,37 @@
 Stops an existing environment in Cloud CLI.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/stop-environment
+POST https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/stop-environment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cloud CLI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cloud CLI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/stop-environment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/stop-environment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "46ce370c-f611-40e0-9764-ed0032dc76fa"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "46ce370c-f611-40e0-9764-ed0032dc76fa"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/stop-environment', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/stop-environment/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "46ce370c-f611-40e0-9764-ed0032dc76fa"
+    arguments: {
+      "id": "46ce370c-f611-40e0-9764-ed0032dc76fa"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

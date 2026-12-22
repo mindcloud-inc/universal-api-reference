@@ -11,42 +11,47 @@ Build conversational forms and surveys, collect responses, and connect Rowform d
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test Authentication](actions/test-authentication.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rowform/latest/actions/test-authentication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rowform/actions/test-authentication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forms](actions/list-forms.md) | GET | Retrieves forms from Rowform. |
+| [List Forms](actions/list-forms.md) | read | Retrieves forms from Rowform. |
 
 ### Form Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form Responses](actions/get-form-responses.md) | GET | Retrieves form responses from Rowform. |
+| [Get Form Responses](actions/get-form-responses.md) | read | Retrieves form responses from Rowform. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Authentication](actions/test-authentication.md) | GET | Retrieves API key validation details from Rowform. |
+| [Test Authentication](actions/test-authentication.md) | read | Retrieves API key validation details from Rowform. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhook subscriptions from Rowform. |
-| [Subscribe Webhook](actions/subscribe-webhook.md) | POST | Creates a webhook subscription in Rowform. |
-| [Unsubscribe Webhook](actions/unsubscribe-webhook.md) | DELETE | Deletes a webhook subscription from Rowform. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhook subscriptions from Rowform. |
+| [Subscribe Webhook](actions/subscribe-webhook.md) | create | Creates a webhook subscription in Rowform. |
+| [Unsubscribe Webhook](actions/unsubscribe-webhook.md) | delete | Deletes a webhook subscription from Rowform. |
 

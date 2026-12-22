@@ -3,35 +3,39 @@
 Updates an existing job in Detrack by D.O. number.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/detrack/latest/actions/update-job-by-do-number
+POST https://connect.mindcloud.co/v2/universal/apps/detrack/actions/update-job-by-do-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Detrack `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Detrack `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/detrack/latest/actions/update-job-by-do-number" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/detrack/actions/update-job-by-do-number/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "doNumber": "string",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "doNumber": "string",
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/detrack/latest/actions/update-job-by-do-number', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/detrack/actions/update-job-by-do-number/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "doNumber": "string",
-    "data": {}
+    arguments: {
+      "doNumber": "string",
+      "data": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

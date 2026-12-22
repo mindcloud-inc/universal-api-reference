@@ -3,26 +3,28 @@
 Uploads a document to a Rossum queue.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rossum/latest/actions/create-upload
+POST https://connect.mindcloud.co/v2/universal/apps/rossum/actions/create-upload/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rossum `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rossum `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rossum/latest/actions/create-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rossum/actions/create-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "queue": 1,
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "queue": 1,
+    "content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rossum/latest/actions/create-upload', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rossum/actions/create-upload/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rossum/l
   },
   body: JSON.stringify({
     connectionId,
-    "queue": 1,
-    "content": "string"
+    arguments: {
+      "queue": 1,
+      "content": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

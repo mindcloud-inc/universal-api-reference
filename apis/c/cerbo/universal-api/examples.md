@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Cerbo connection described in [auth
 Retrieves user records from Cerbo.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,19 +73,21 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Adds a patient health maintenance reading in Cerbo.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/add-patient-health-maintenance-reading" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/add-patient-health-maintenance-reading/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "patient_id": 1,
-  "health_maintenance_id": 1,
-  "date": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "patient_id": 1,
+    "health_maintenance_id": 1,
+    "date": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/add-patient-health-maintenance-reading', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/add-patient-health-maintenance-reading/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -84,9 +95,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cerbo/la
   },
   body: JSON.stringify({
     connectionId,
-    "patient_id": 1,
-    "health_maintenance_id": 1,
-    "date": "string"
+    arguments: {
+      "patient_id": 1,
+      "health_maintenance_id": 1,
+      "date": "string"
+    }
   })
 });
 

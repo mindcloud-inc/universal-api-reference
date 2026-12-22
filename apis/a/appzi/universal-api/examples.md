@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Appzi connection described in [auth
 Retrieves portal survey configurations from Appzi.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/appzi/latest/actions/list-portal-survey-configurations?connectionId=$CONNECTION_ID&portalToken=fYbQ6" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appzi/actions/list-portal-survey-configurations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "portalToken": "fYbQ6"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "portalToken": "fYbQ6"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/appzi/latest/actions/list-portal-survey-configurations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appzi/actions/list-portal-survey-configurations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "portalToken": "fYbQ6"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,23 +53,25 @@ See the full [List Portal Survey Configurations action reference](actions/list-p
 Generates Appzi custom feedback data settings.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/appzi/latest/actions/add-custom-feedback-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appzi/actions/add-custom-feedback-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/appzi/latest/actions/add-custom-feedback-data', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appzi/actions/add-custom-feedback-data/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

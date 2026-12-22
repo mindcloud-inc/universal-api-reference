@@ -3,27 +3,29 @@
 Creates a new contact in Whautomate.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/whautomate/latest/actions/add-contact
+POST https://connect.mindcloud.co/v2/universal/apps/whautomate/actions/add-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Whautomate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Whautomate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/whautomate/latest/actions/add-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whautomate/actions/add-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "location": {},
-  "name": "Ava Chen",
-  "phoneNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "location": {},
+    "name": "Ava Chen",
+    "phoneNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/whautomate/latest/actions/add-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whautomate/actions/add-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/whautoma
   },
   body: JSON.stringify({
     connectionId,
-    "location": {},
-    "name": "Ava Chen",
-    "phoneNumber": "string"
+    arguments: {
+      "location": {},
+      "name": "Ava Chen",
+      "phoneNumber": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

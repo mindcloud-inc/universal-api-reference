@@ -3,29 +3,31 @@
 Sets a task's parent in Asana.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/set-the-parent-of-a-task
+POST https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/set-the-parent-of-a-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/set-the-parent-of-a-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/set-the-parent-of-a-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dataInsertAfter": "string",
-  "dataInsertBefore": "string",
-  "dataParent": "string",
-  "taskGid": "string",
-  "data.parent": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataInsertAfter": "string",
+    "dataInsertBefore": "string",
+    "dataParent": "string",
+    "taskGid": "string",
+    "data.parent": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/set-the-parent-of-a-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/set-the-parent-of-a-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew
   },
   body: JSON.stringify({
     connectionId,
-    "dataInsertAfter": "string",
-    "dataInsertBefore": "string",
-    "dataParent": "string",
-    "taskGid": "string",
-    "data.parent": "string"
+    arguments: {
+      "dataInsertAfter": "string",
+      "dataInsertBefore": "string",
+      "dataParent": "string",
+      "taskGid": "string",
+      "data.parent": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

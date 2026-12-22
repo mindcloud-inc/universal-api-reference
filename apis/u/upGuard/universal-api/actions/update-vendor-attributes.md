@@ -3,33 +3,37 @@
 Updates attributes for a vendor in UpGuard.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/upGuard/latest/actions/update-vendor-attributes
+POST https://connect.mindcloud.co/v2/universal/apps/upGuard/actions/update-vendor-attributes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UpGuard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UpGuard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/upGuard/latest/actions/update-vendor-attributes" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upGuard/actions/update-vendor-attributes/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "vendorPrimaryHostname": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vendorPrimaryHostname": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upGuard/latest/actions/update-vendor-attributes', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upGuard/actions/update-vendor-attributes/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "vendorPrimaryHostname": "Ava Chen"
+    arguments: {
+      "vendorPrimaryHostname": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Creates a campaign in Zoho Campaigns.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoCampaigns/latest/actions/create-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/zohoCampaigns/actions/create-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Campaigns `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Campaigns `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoCampaigns/latest/actions/create-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCampaigns/actions/create-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignName": "MindCloud Stage 3 Campaign",
-  "fromEmail": "gabrielrodrigues@mindcloud.co",
-  "subject": "MindCloud Stage 3 Subject",
-  "listDetails": "{3zd640b3cb30d7b8c0f065b2367cf90e3edd95bbab504ab6d5954d005b40879657:[]}"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignName": "MindCloud Stage 3 Campaign",
+    "fromEmail": "gabrielrodrigues@mindcloud.co",
+    "subject": "MindCloud Stage 3 Subject",
+    "listDetails": "{3zd640b3cb30d7b8c0f065b2367cf90e3edd95bbab504ab6d5954d005b40879657:[]}"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCampaigns/latest/actions/create-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCampaigns/actions/create-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCamp
   },
   body: JSON.stringify({
     connectionId,
-    "campaignName": "MindCloud Stage 3 Campaign",
-    "fromEmail": "gabrielrodrigues@mindcloud.co",
-    "subject": "MindCloud Stage 3 Subject",
-    "listDetails": "{3zd640b3cb30d7b8c0f065b2367cf90e3edd95bbab504ab6d5954d005b40879657:[]}"
+    arguments: {
+      "campaignName": "MindCloud Stage 3 Campaign",
+      "fromEmail": "gabrielrodrigues@mindcloud.co",
+      "subject": "MindCloud Stage 3 Subject",
+      "listDetails": "{3zd640b3cb30d7b8c0f065b2367cf90e3edd95bbab504ab6d5954d005b40879657:[]}"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

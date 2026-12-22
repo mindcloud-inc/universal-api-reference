@@ -3,31 +3,33 @@
 Creates a new document for a dispute in OPN.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/oPN/latest/actions/create-dispute-document
+POST https://connect.mindcloud.co/v2/universal/apps/oPN/actions/create-dispute-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OPN `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OPN `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oPN/latest/actions/create-dispute-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oPN/actions/create-dispute-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oPN/latest/actions/create-dispute-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oPN/actions/create-dispute-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

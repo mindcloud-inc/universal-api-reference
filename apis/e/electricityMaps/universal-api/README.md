@@ -11,61 +11,68 @@ Electricity Maps provides real-time, historical, and forecasted electricity and 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Latest Carbon Intensity](actions/get-latest-carbon-intensity.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/electricityMaps/latest/actions/get-latest-carbon-intensity?connectionId=$CONNECTION_ID&zone=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/electricityMaps/actions/get-latest-carbon-intensity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "zone": "string"
+  }
+}'
 ```
 
 ## Actions (30)
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Zone](actions/get-zone.md) | GET |  |
-| [List Data Centers](actions/list-data-centers.md) | GET |  |
-| [List Zones](actions/list-zones.md) | GET |  |
+| [Get Zone](actions/get-zone.md) | read |  |
+| [List Data Centers](actions/list-data-centers.md) | read |  |
+| [List Zones](actions/list-zones.md) | read |  |
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Carbon Free Energy Forecast](actions/get-carbon-free-energy-forecast.md) | GET |  |
-| [Get Carbon Free Energy History](actions/get-carbon-free-energy-history.md) | GET |  |
-| [Get Carbon Intensity Forecast](actions/get-carbon-intensity-forecast.md) | GET |  |
-| [Get Carbon Intensity History](actions/get-carbon-intensity-history.md) | GET |  |
-| [Get Electricity Mix Forecast](actions/get-electricity-mix-forecast.md) | GET |  |
-| [Get Electricity Mix History](actions/get-electricity-mix-history.md) | GET |  |
-| [Get Fossil Carbon Intensity Forecast](actions/get-fossil-carbon-intensity-forecast.md) | GET |  |
-| [Get Fossil Carbon Intensity History](actions/get-fossil-carbon-intensity-history.md) | GET |  |
-| [Get Latest Carbon Free Energy](actions/get-latest-carbon-free-energy.md) | GET |  |
-| [Get Latest Carbon Intensity](actions/get-latest-carbon-intensity.md) | GET |  |
-| [Get Latest Electricity Flows](actions/get-latest-electricity-flows.md) | GET |  |
-| [Get Latest Electricity Mix](actions/get-latest-electricity-mix.md) | GET |  |
-| [Get Latest Fossil Carbon Intensity](actions/get-latest-fossil-carbon-intensity.md) | GET |  |
-| [Get Latest Renewable Energy](actions/get-latest-renewable-energy.md) | GET |  |
-| [Get Past Carbon Free Energy](actions/get-past-carbon-free-energy.md) | GET |  |
-| [Get Past Carbon Intensity](actions/get-past-carbon-intensity.md) | GET |  |
-| [Get Past Electricity Mix](actions/get-past-electricity-mix.md) | GET |  |
-| [Get Past Fossil Carbon Intensity](actions/get-past-fossil-carbon-intensity.md) | GET |  |
-| [Get Past Range Carbon Free Energy](actions/get-past-range-carbon-free-energy.md) | GET |  |
-| [Get Past Range Carbon Intensity](actions/get-past-range-carbon-intensity.md) | GET |  |
-| [Get Past Range Electricity Mix](actions/get-past-range-electricity-mix.md) | GET |  |
-| [Get Past Range Fossil Carbon Intensity](actions/get-past-range-fossil-carbon-intensity.md) | GET |  |
-| [Get Past Range Renewable Energy](actions/get-past-range-renewable-energy.md) | GET |  |
-| [Get Past Renewable Energy](actions/get-past-renewable-energy.md) | GET |  |
-| [Get Renewable Energy Forecast](actions/get-renewable-energy-forecast.md) | GET |  |
-| [Get Renewable Energy History](actions/get-renewable-energy-history.md) | GET |  |
+| [Get Carbon Free Energy Forecast](actions/get-carbon-free-energy-forecast.md) | read |  |
+| [Get Carbon Free Energy History](actions/get-carbon-free-energy-history.md) | read |  |
+| [Get Carbon Intensity Forecast](actions/get-carbon-intensity-forecast.md) | read |  |
+| [Get Carbon Intensity History](actions/get-carbon-intensity-history.md) | read |  |
+| [Get Electricity Mix Forecast](actions/get-electricity-mix-forecast.md) | read |  |
+| [Get Electricity Mix History](actions/get-electricity-mix-history.md) | read |  |
+| [Get Fossil Carbon Intensity Forecast](actions/get-fossil-carbon-intensity-forecast.md) | read |  |
+| [Get Fossil Carbon Intensity History](actions/get-fossil-carbon-intensity-history.md) | read |  |
+| [Get Latest Carbon Free Energy](actions/get-latest-carbon-free-energy.md) | read |  |
+| [Get Latest Carbon Intensity](actions/get-latest-carbon-intensity.md) | read |  |
+| [Get Latest Electricity Flows](actions/get-latest-electricity-flows.md) | read |  |
+| [Get Latest Electricity Mix](actions/get-latest-electricity-mix.md) | read |  |
+| [Get Latest Fossil Carbon Intensity](actions/get-latest-fossil-carbon-intensity.md) | read |  |
+| [Get Latest Renewable Energy](actions/get-latest-renewable-energy.md) | read |  |
+| [Get Past Carbon Free Energy](actions/get-past-carbon-free-energy.md) | read |  |
+| [Get Past Carbon Intensity](actions/get-past-carbon-intensity.md) | read |  |
+| [Get Past Electricity Mix](actions/get-past-electricity-mix.md) | read |  |
+| [Get Past Fossil Carbon Intensity](actions/get-past-fossil-carbon-intensity.md) | read |  |
+| [Get Past Range Carbon Free Energy](actions/get-past-range-carbon-free-energy.md) | read |  |
+| [Get Past Range Carbon Intensity](actions/get-past-range-carbon-intensity.md) | read |  |
+| [Get Past Range Electricity Mix](actions/get-past-range-electricity-mix.md) | read |  |
+| [Get Past Range Fossil Carbon Intensity](actions/get-past-range-fossil-carbon-intensity.md) | read |  |
+| [Get Past Range Renewable Energy](actions/get-past-range-renewable-energy.md) | read |  |
+| [Get Past Renewable Energy](actions/get-past-renewable-energy.md) | read |  |
+| [Get Renewable Energy Forecast](actions/get-renewable-energy-forecast.md) | read |  |
+| [Get Renewable Energy History](actions/get-renewable-energy-history.md) | read |  |
 
 ### Queries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Updated Since](actions/get-updated-since.md) | GET |  |
+| [Get Updated Since](actions/get-updated-since.md) | read |  |
 

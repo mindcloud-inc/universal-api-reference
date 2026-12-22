@@ -3,26 +3,28 @@
 Creates personalized videos in Hippo Video.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hippoVideo/latest/actions/generate-personalized-videos
+POST https://connect.mindcloud.co/v2/universal/apps/hippoVideo/actions/generate-personalized-videos/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hippo Video `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hippo Video `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hippoVideo/latest/actions/generate-personalized-videos" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hippoVideo/actions/generate-personalized-videos/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "videoId": 1,
-  "mergeFields": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "videoId": 1,
+    "mergeFields": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hippoVideo/latest/actions/generate-personalized-videos', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hippoVideo/actions/generate-personalized-videos/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hippoVid
   },
   body: JSON.stringify({
     connectionId,
-    "videoId": 1,
-    "mergeFields": "string"
+    arguments: {
+      "videoId": 1,
+      "mergeFields": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,53 +11,58 @@ Create, manage, and analyze Spotlightr/vooPlayer videos, projects, player settin
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vooplayer/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vooplayer/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Vooplayer. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from your Vooplayer account. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Vooplayer. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from your Vooplayer account. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Global Search](actions/global-search.md) | GET | Finds matching records across your Vooplayer account. |
+| [Global Search](actions/global-search.md) | read | Finds matching records across your Vooplayer account. |
 
 ### Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Video](actions/create-video.md) | POST | Creates a new video in Vooplayer. |
-| [Delete Videos](actions/delete-videos.md) | DELETE | Deletes one or more videos from Vooplayer. |
-| [Get Video Metrics](actions/get-video-metrics.md) | GET | Retrieves video analytics data from Vooplayer. |
-| [List Videos](actions/list-videos.md) | GET | Retrieves videos from Vooplayer by video or project. |
-| [Set Video Source](actions/set-video-source.md) | PUT | Updates a video's source URL in Vooplayer. |
-| [Update Video Player Settings](actions/update-video-player-settings.md) | PUT | Updates video player settings in Vooplayer. |
+| [Create Video](actions/create-video.md) | create | Creates a new video in Vooplayer. |
+| [Delete Videos](actions/delete-videos.md) | delete | Deletes one or more videos from Vooplayer. |
+| [Get Video Metrics](actions/get-video-metrics.md) | read | Retrieves video analytics data from Vooplayer. |
+| [List Videos](actions/list-videos.md) | read | Retrieves videos from Vooplayer by video or project. |
+| [Set Video Source](actions/set-video-source.md) | update | Updates a video's source URL in Vooplayer. |
+| [Update Video Player Settings](actions/update-video-player-settings.md) | update | Updates video player settings in Vooplayer. |
 
 ### Video View
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Video Views](actions/get-video-views.md) | GET | Retrieves video view records from Vooplayer. |
+| [Get Video Views](actions/get-video-views.md) | read | Retrieves video view records from Vooplayer. |
 
 ### Whitelisted Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Whitelisted Domain](actions/add-whitelisted-domain.md) | POST | Creates a whitelisted domain in Vooplayer. |
-| [List Whitelisted Domains](actions/list-whitelisted-domains.md) | GET | Retrieves whitelisted domains from your Vooplayer account. |
+| [Add Whitelisted Domain](actions/add-whitelisted-domain.md) | create | Creates a whitelisted domain in Vooplayer. |
+| [List Whitelisted Domains](actions/list-whitelisted-domains.md) | read | Retrieves whitelisted domains from your Vooplayer account. |
 

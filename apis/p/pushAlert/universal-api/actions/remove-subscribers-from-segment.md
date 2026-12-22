@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/pushAlert/latest/actions/remove-subscribers-from-segment
+POST https://connect.mindcloud.co/v2/universal/apps/pushAlert/actions/remove-subscribers-from-segment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PushAlert `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PushAlert `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pushAlert/latest/actions/remove-subscribers-from-segment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushAlert/actions/remove-subscribers-from-segment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "segId": "string",
-  "subscribers": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "segId": "string",
+    "subscribers": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pushAlert/latest/actions/remove-subscribers-from-segment', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pushAlert/actions/remove-subscribers-from-segment/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "segId": "string",
-    "subscribers": "string"
+    arguments: {
+      "segId": "string",
+      "subscribers": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

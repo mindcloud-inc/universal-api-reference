@@ -3,31 +3,33 @@
 Creates a user in Auth0 Management API.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/auth0ManagementAPI/latest/actions/create-user
+POST https://connect.mindcloud.co/v2/universal/apps/auth0ManagementAPI/actions/create-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Auth0 Management `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Auth0 Management `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/auth0ManagementAPI/latest/actions/create-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/auth0ManagementAPI/actions/create-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/auth0ManagementAPI/latest/actions/create-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/auth0ManagementAPI/actions/create-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

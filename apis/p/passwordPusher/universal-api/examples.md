@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Password Pusher connection describe
 Retrieves a list of workspaces from Password Pusher.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/list-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/list-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [List Accounts action reference](actions/list-accounts.md), or [try
 Creates a secure push in Password Pusher.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/create-push" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/create-push/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "push.payload": "temporary onboarding password"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "push.payload": "temporary onboarding password"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/create-push', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/create-push/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/password
   },
   body: JSON.stringify({
     connectionId,
-    "push.payload": "temporary onboarding password"
+    arguments: {
+      "push.payload": "temporary onboarding password"
+    }
   })
 });
 

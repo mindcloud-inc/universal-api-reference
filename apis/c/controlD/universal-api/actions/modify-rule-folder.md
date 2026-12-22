@@ -3,39 +3,43 @@
 Updates a rule folder in Control D.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/controlD/latest/actions/modify-rule-folder
+POST https://connect.mindcloud.co/v2/universal/apps/controlD/actions/modify-rule-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Control D `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Control D `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/controlD/latest/actions/modify-rule-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/controlD/actions/modify-rule-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "profileId": "string",
-  "folder": "string",
-  "do": 1,
-  "status": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileId": "string",
+    "folder": "string",
+    "do": 1,
+    "status": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/controlD/latest/actions/modify-rule-folder', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/controlD/actions/modify-rule-folder/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "profileId": "string",
-    "folder": "string",
-    "do": 1,
-    "status": 1
+    arguments: {
+      "profileId": "string",
+      "folder": "string",
+      "do": 1,
+      "status": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

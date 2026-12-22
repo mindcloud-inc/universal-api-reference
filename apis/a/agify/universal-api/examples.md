@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Agify connection described in [auth
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agify/latest/actions/predict-age?connectionId=$CONNECTION_ID&name=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agify/actions/predict-age/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "name": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agify/latest/actions/predict-age?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agify/actions/predict-age/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();

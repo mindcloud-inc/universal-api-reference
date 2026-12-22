@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SeaX connection described in [authe
 Retrieves API keys from the current SeaX workspace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/seaX/latest/actions/list-api-keys?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seaX/actions/list-api-keys/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/seaX/latest/actions/list-api-keys?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seaX/actions/list-api-keys/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,23 +56,25 @@ See the full [List API Keys action reference](actions/list-api-keys.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/seaX/latest/actions/callback-auto-dialer-campaign-execution" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seaX/actions/callback-auto-dialer-campaign-execution/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/seaX/latest/actions/callback-auto-dialer-campaign-execution', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seaX/actions/callback-auto-dialer-campaign-execution/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and EasyContent connection described in
 Checks an EasyContent API key and returns its project.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/easyContent/latest/actions/check-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyContent/actions/check-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/easyContent/latest/actions/check-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/easyContent/actions/check-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,29 +55,33 @@ See the full [Check API Key action reference](actions/check-api-key.md), or [try
 Updates assignees or due dates for an EasyContent item.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/easyContent/latest/actions/change-content-item-assignees-and-due-dates" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyContent/actions/change-content-item-assignees-and-due-dates/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": 1,
-  "articleId": 1,
-  "statusId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "articleId": 1,
+    "statusId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/easyContent/latest/actions/change-content-item-assignees-and-due-dates', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/easyContent/actions/change-content-item-assignees-and-due-dates/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": 1,
-    "articleId": 1,
-    "statusId": 1
+    arguments: {
+      "projectId": 1,
+      "articleId": 1,
+      "statusId": 1
+    }
   })
 });
 

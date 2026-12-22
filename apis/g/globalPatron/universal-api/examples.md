@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Global Patron connection described 
 Lists accessible forms in Global Patron.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/globalPatron/latest/actions/list-accessible-forms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/globalPatron/actions/list-accessible-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/globalPatron/latest/actions/list-accessible-forms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/globalPatron/actions/list-accessible-forms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -69,19 +76,21 @@ See the full [List Accessible Forms action reference](actions/list-accessible-fo
 Adds a form submission webhook in Global Patron.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/globalPatron/latest/actions/add-form-submission-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/globalPatron/actions/add-form-submission-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string",
-  "webhookUrl": "https://example.com",
-  "webhookName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string",
+    "webhookUrl": "https://example.com",
+    "webhookName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/globalPatron/latest/actions/add-form-submission-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/globalPatron/actions/add-form-submission-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -89,9 +98,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/globalPa
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string",
-    "webhookUrl": "https://example.com",
-    "webhookName": "Ava Chen"
+    arguments: {
+      "formId": "string",
+      "webhookUrl": "https://example.com",
+      "webhookName": "Ava Chen"
+    }
   })
 });
 

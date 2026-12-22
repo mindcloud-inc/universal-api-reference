@@ -3,26 +3,28 @@
 Creates a batch enrichment job in Influencers.club from a CSV.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/influencersclub/latest/actions/create-enrichment-batch
+POST https://connect.mindcloud.co/v2/universal/apps/influencersclub/actions/create-enrichment-batch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Influencers.club `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Influencers.club `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/influencersclub/latest/actions/create-enrichment-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/influencersclub/actions/create-enrichment-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string",
-  "enrichmentMode": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string",
+    "enrichmentMode": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/influencersclub/latest/actions/create-enrichment-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/influencersclub/actions/create-enrichment-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/influenc
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string",
-    "enrichmentMode": "string"
+    arguments: {
+      "file": "string",
+      "enrichmentMode": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

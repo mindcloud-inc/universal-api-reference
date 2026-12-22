@@ -11,109 +11,114 @@ MRPeasy manufacturing ERP app draft scaffolded for one-shot validation. Basic au
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Customers](actions/list-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mrpeasy/latest/actions/list-customers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mrpeasy/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (38)
 
 ### Bom
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create BOM](actions/create-bom.md) | POST | Creates a new BOM in MRPeasy. |
-| [Delete BOM](actions/delete-bom.md) | DELETE | Deletes an existing BOM from MRPeasy. |
-| [Get BOM](actions/get-bom.md) | GET | Retrieves a BOM from MRPeasy. |
-| [List BOMs](actions/list-boms.md) | GET | Retrieves bills of materials from MRPeasy. |
-| [Update BOM](actions/update-bom.md) | PUT | Updates an existing BOM in MRPeasy. |
+| [Create BOM](actions/create-bom.md) | create | Creates a new BOM in MRPeasy. |
+| [Delete BOM](actions/delete-bom.md) | delete | Deletes an existing BOM from MRPeasy. |
+| [Get BOM](actions/get-bom.md) | read | Retrieves a BOM from MRPeasy. |
+| [List BOMs](actions/list-boms.md) | read | Retrieves bills of materials from MRPeasy. |
+| [Update BOM](actions/update-bom.md) | update | Updates an existing BOM in MRPeasy. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in MRPeasy. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from MRPeasy. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from MRPeasy. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in MRPeasy. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in MRPeasy. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from MRPeasy. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from MRPeasy. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in MRPeasy. |
 
 ### Customer Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer Order](actions/create-customer-order.md) | POST | Creates a new customer order in MRPeasy. |
-| [Get Customer Order](actions/get-customer-order.md) | GET | Retrieves a customer order from MRPeasy. |
-| [List Customer Orders](actions/list-customer-orders.md) | GET | Retrieves customer orders from MRPeasy. |
-| [Update Customer Order](actions/update-customer-order.md) | PUT | Updates an existing customer order in MRPeasy. |
+| [Create Customer Order](actions/create-customer-order.md) | create | Creates a new customer order in MRPeasy. |
+| [Get Customer Order](actions/get-customer-order.md) | read | Retrieves a customer order from MRPeasy. |
+| [List Customer Orders](actions/list-customer-orders.md) | read | Retrieves customer orders from MRPeasy. |
+| [Update Customer Order](actions/update-customer-order.md) | update | Updates an existing customer order in MRPeasy. |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Item](actions/create-item.md) | POST | Creates a new stock item in MRPeasy. |
-| [Delete Item](actions/delete-item.md) | DELETE | Deletes an existing stock item from MRPeasy. |
-| [Get Item](actions/get-item.md) | GET | Retrieves a stock item from MRPeasy. |
-| [List Items](actions/list-items.md) | GET | Retrieves stock items from MRPeasy. |
-| [Update Item](actions/update-item.md) | PUT | Updates an existing stock item in MRPeasy. |
+| [Create Item](actions/create-item.md) | create | Creates a new stock item in MRPeasy. |
+| [Delete Item](actions/delete-item.md) | delete | Deletes an existing stock item from MRPeasy. |
+| [Get Item](actions/get-item.md) | read | Retrieves a stock item from MRPeasy. |
+| [List Items](actions/list-items.md) | read | Retrieves stock items from MRPeasy. |
+| [Update Item](actions/update-item.md) | update | Updates an existing stock item in MRPeasy. |
 
 ### Manufacturing Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Manufacturing Order](actions/create-manufacturing-order.md) | POST | Creates a new manufacturing order in MRPeasy. |
-| [Delete Manufacturing Order](actions/delete-manufacturing-order.md) | DELETE | Cancels an existing manufacturing order in MRPeasy. |
-| [Get Manufacturing Order](actions/get-manufacturing-order.md) | GET | Retrieves a manufacturing order from MRPeasy. |
-| [List Manufacturing Orders](actions/list-manufacturing-orders.md) | GET | Retrieves manufacturing orders from MRPeasy. |
-| [Update Manufacturing Order](actions/update-manufacturing-order.md) | PUT | Updates an existing manufacturing order in MRPeasy. |
+| [Create Manufacturing Order](actions/create-manufacturing-order.md) | create | Creates a new manufacturing order in MRPeasy. |
+| [Delete Manufacturing Order](actions/delete-manufacturing-order.md) | delete | Cancels an existing manufacturing order in MRPeasy. |
+| [Get Manufacturing Order](actions/get-manufacturing-order.md) | read | Retrieves a manufacturing order from MRPeasy. |
+| [List Manufacturing Orders](actions/list-manufacturing-orders.md) | read | Retrieves manufacturing orders from MRPeasy. |
+| [Update Manufacturing Order](actions/update-manufacturing-order.md) | update | Updates an existing manufacturing order in MRPeasy. |
 
 ### Product Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Group](actions/get-product-group.md) | GET | Retrieves a product group from MRPeasy. |
-| [List Product Groups](actions/list-product-groups.md) | GET | Retrieves product groups from MRPeasy. |
+| [Get Product Group](actions/get-product-group.md) | read | Retrieves a product group from MRPeasy. |
+| [List Product Groups](actions/list-product-groups.md) | read | Retrieves product groups from MRPeasy. |
 
 ### Purchase Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Purchase Order](actions/get-purchase-order.md) | GET | Retrieves a purchase order from MRPeasy. |
-| [List Purchase Orders](actions/list-purchase-orders.md) | GET | Retrieves purchase orders from MRPeasy. |
+| [Get Purchase Order](actions/get-purchase-order.md) | read | Retrieves a purchase order from MRPeasy. |
+| [List Purchase Orders](actions/list-purchase-orders.md) | read | Retrieves purchase orders from MRPeasy. |
 
 ### Routing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Routing](actions/create-routing.md) | POST | Creates a new routing in MRPeasy. |
-| [Delete Routing](actions/delete-routing.md) | DELETE | Deletes an existing routing from MRPeasy. |
-| [Get Routing](actions/get-routing.md) | GET | Retrieves a routing from MRPeasy. |
-| [List Routings](actions/list-routings.md) | GET | Retrieves routings from MRPeasy. |
-| [Update Routing](actions/update-routing.md) | PUT | Updates an existing routing in MRPeasy. |
+| [Create Routing](actions/create-routing.md) | create | Creates a new routing in MRPeasy. |
+| [Delete Routing](actions/delete-routing.md) | delete | Deletes an existing routing from MRPeasy. |
+| [Get Routing](actions/get-routing.md) | read | Retrieves a routing from MRPeasy. |
+| [List Routings](actions/list-routings.md) | read | Retrieves routings from MRPeasy. |
+| [Update Routing](actions/update-routing.md) | update | Updates an existing routing in MRPeasy. |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Shipment](actions/get-shipment.md) | GET | Retrieves a shipment from MRPeasy. |
-| [List Shipments](actions/list-shipments.md) | GET | Retrieves shipments from MRPeasy. |
+| [Get Shipment](actions/get-shipment.md) | read | Retrieves a shipment from MRPeasy. |
+| [List Shipments](actions/list-shipments.md) | read | Retrieves shipments from MRPeasy. |
 
 ### Unit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Unit](actions/get-unit.md) | GET | Retrieves a unit from MRPeasy. |
-| [List Units](actions/list-units.md) | GET | Retrieves units from MRPeasy. |
+| [Get Unit](actions/get-unit.md) | read | Retrieves a unit from MRPeasy. |
+| [List Units](actions/list-units.md) | read | Retrieves units from MRPeasy. |
 
 ### Vendor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vendor](actions/get-vendor.md) | GET | Retrieves a vendor from MRPeasy. |
-| [List Vendors](actions/list-vendors.md) | GET | Retrieves vendors from MRPeasy. |
+| [Get Vendor](actions/get-vendor.md) | read | Retrieves a vendor from MRPeasy. |
+| [List Vendors](actions/list-vendors.md) | read | Retrieves vendors from MRPeasy. |
 

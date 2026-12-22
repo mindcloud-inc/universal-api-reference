@@ -3,25 +3,27 @@
 Generates an image with AI in RecurPost.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/recurPost/latest/actions/generate-image-with-ai
+POST https://connect.mindcloud.co/v2/universal/apps/recurPost/actions/generate-image-with-ai/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RecurPost `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RecurPost `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/recurPost/latest/actions/generate-image-with-ai" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recurPost/actions/generate-image-with-ai/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "promptText": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "promptText": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recurPost/latest/actions/generate-image-with-ai', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recurPost/actions/generate-image-with-ai/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/recurPos
   },
   body: JSON.stringify({
     connectionId,
-    "promptText": "string"
+    arguments: {
+      "promptText": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Is It Christmas? Universal API Authentication
 
-Every Is It Christmas? API request through MindCloud uses a MindCloud API key and the `connectionId` of a Is It Christmas? connection.
+Every Is It Christmas? API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Is It Christmas? connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every Is It Christmas? API request through MindCloud uses a MindCloud API key an
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [Is It Christmas? action](README.md#actions-1) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Is It Christmas? has a default connection or only one valid connection.

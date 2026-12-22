@@ -3,29 +3,40 @@
 Retrieves a specific block from a Feishu document.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/feishuDocument/latest/actions/get-block
+POST https://connect.mindcloud.co/v2/universal/apps/feishuDocument/actions/get-block/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Feishu Document `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Feishu Document `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/feishuDocument/latest/actions/get-block?connectionId=$CONNECTION_ID&blockId=string&documentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feishuDocument/actions/get-block/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "blockId": "string",
+    "documentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "blockId": "string",
-  "documentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/feishuDocument/latest/actions/get-block?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feishuDocument/actions/get-block/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "blockId": "string",
+      "documentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

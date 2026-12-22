@@ -3,27 +3,29 @@
 Trains a processor version in Google Cloud Document AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleCloudDocumentAI/latest/actions/train-processor-version
+POST https://connect.mindcloud.co/v2/universal/apps/googleCloudDocumentAI/actions/train-processor-version/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Cloud Document AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Cloud Document AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleCloudDocumentAI/latest/actions/train-processor-version" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleCloudDocumentAI/actions/train-processor-version/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "processorsId": "string",
-  "processorVersion": {},
-  "inputData": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "processorsId": "string",
+    "processorVersion": {},
+    "inputData": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleCloudDocumentAI/latest/actions/train-processor-version', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleCloudDocumentAI/actions/train-processor-version/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleCl
   },
   body: JSON.stringify({
     connectionId,
-    "processorsId": "string",
-    "processorVersion": {},
-    "inputData": {}
+    arguments: {
+      "processorsId": "string",
+      "processorVersion": {},
+      "inputData": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

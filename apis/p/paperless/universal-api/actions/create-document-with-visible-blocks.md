@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/paperless/latest/actions/create-document-with-visible-blocks
+POST https://connect.mindcloud.co/v2/universal/apps/paperless/actions/create-document-with-visible-blocks/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Paperless `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Paperless `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/paperless/latest/actions/create-document-with-visible-blocks" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paperless/actions/create-document-with-visible-blocks/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": 1,
-  "templateId": 1,
-  "name": "Ava Chen",
-  "blocks": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": 1,
+    "templateId": 1,
+    "name": "Ava Chen",
+    "blocks": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/paperless/latest/actions/create-document-with-visible-blocks', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paperless/actions/create-document-with-visible-blocks/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/paperles
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": 1,
-    "templateId": 1,
-    "name": "Ava Chen",
-    "blocks": {}
+    arguments: {
+      "workspaceId": 1,
+      "templateId": 1,
+      "name": "Ava Chen",
+      "blocks": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

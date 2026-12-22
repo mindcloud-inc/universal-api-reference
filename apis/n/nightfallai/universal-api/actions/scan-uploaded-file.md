@@ -3,26 +3,28 @@
 Scans an uploaded file with Nightfall.ai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nightfallai/latest/actions/scan-uploaded-file
+POST https://connect.mindcloud.co/v2/universal/apps/nightfallai/actions/scan-uploaded-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nightfall.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nightfall.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nightfallai/latest/actions/scan-uploaded-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nightfallai/actions/scan-uploaded-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileId": "string",
-  "policy": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileId": "string",
+    "policy": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nightfallai/latest/actions/scan-uploaded-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nightfallai/actions/scan-uploaded-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nightfal
   },
   body: JSON.stringify({
     connectionId,
-    "fileId": "string",
-    "policy": {}
+    arguments: {
+      "fileId": "string",
+      "policy": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

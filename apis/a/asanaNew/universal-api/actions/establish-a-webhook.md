@@ -3,27 +3,29 @@
 Creates a webhook in Asana.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/establish-a-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/establish-a-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/establish-a-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/establish-a-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dataFilters": "string",
-  "dataResource": "string",
-  "dataTarget": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataFilters": "string",
+    "dataResource": "string",
+    "dataTarget": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/establish-a-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/establish-a-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew
   },
   body: JSON.stringify({
     connectionId,
-    "dataFilters": "string",
-    "dataResource": "string",
-    "dataTarget": "string"
+    arguments: {
+      "dataFilters": "string",
+      "dataResource": "string",
+      "dataTarget": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

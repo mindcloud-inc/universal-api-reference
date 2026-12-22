@@ -3,40 +3,20 @@
 Creates a new on-call schedule in Pinghome.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-oncall-schedule
+POST https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-oncall-schedule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinghome `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinghome `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-oncall-schedule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-oncall-schedule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "teamId": "string",
-  "teamMemberId": "string",
-  "startDate": "string",
-  "endDate": "string",
-  "monthsOfYear": "string",
-  "weeksOfMonth": "string",
-  "weekDays": "string",
-  "startTime": "string",
-  "endTime": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-oncall-schedule', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "teamId": "string",
     "teamMemberId": "string",
     "startDate": "string",
@@ -46,6 +26,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome
     "weekDays": "string",
     "startTime": "string",
     "endTime": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-oncall-schedule/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "teamId": "string",
+      "teamMemberId": "string",
+      "startDate": "string",
+      "endDate": "string",
+      "monthsOfYear": "string",
+      "weeksOfMonth": "string",
+      "weekDays": "string",
+      "startTime": "string",
+      "endTime": "string"
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

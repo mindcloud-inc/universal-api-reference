@@ -11,96 +11,101 @@ Connect Printify personal access tokens to manage shops, catalog blueprints, pro
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Shops](actions/list-shops.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/printify/latest/actions/list-shops?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printify/actions/list-shops/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (35)
 
 ### Blueprint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blueprint](actions/get-blueprint.md) | GET | Retrieves a blueprint from Printify. |
+| [Get Blueprint](actions/get-blueprint.md) | read | Retrieves a blueprint from Printify. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Order](actions/cancel-order.md) | PUT | Cancels an unpaid order in Printify. |
-| [Send Order To Production](actions/send-order-to-production.md) | PUT | Sends an order to production in Printify. |
-| [Submit Express Order](actions/submit-express-order.md) | POST | Submits a Printify Express order. |
-| [Submit Order](actions/submit-order.md) | POST | Submits an order to Printify. |
+| [Cancel Order](actions/cancel-order.md) | update | Cancels an unpaid order in Printify. |
+| [Send Order To Production](actions/send-order-to-production.md) | update | Sends an order to production in Printify. |
+| [Submit Express Order](actions/submit-express-order.md) | create | Submits a Printify Express order. |
+| [Submit Order](actions/submit-order.md) | create | Submits an order to Printify. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a product in Printify. |
-| [Delete Product](actions/delete-product.md) | DELETE | Deletes a product from Printify. |
-| [Publish Product](actions/publish-product.md) | PUT | Publishes a product in Printify. |
-| [Set Product Publish Failed](actions/set-product-publish-failed.md) | PUT | Marks a product publish as failed in Printify. |
-| [Set Product Publish Succeeded](actions/set-product-publish-succeeded.md) | PUT | Marks a product publish as succeeded in Printify. |
-| [Unpublish Product](actions/unpublish-product.md) | PUT | Unpublishes a product in Printify. |
-| [Update Product](actions/update-product.md) | PUT | Updates a product in Printify. |
+| [Create Product](actions/create-product.md) | create | Creates a product in Printify. |
+| [Delete Product](actions/delete-product.md) | delete | Deletes a product from Printify. |
+| [Publish Product](actions/publish-product.md) | update | Publishes a product in Printify. |
+| [Set Product Publish Failed](actions/set-product-publish-failed.md) | update | Marks a product publish as failed in Printify. |
+| [Set Product Publish Succeeded](actions/set-product-publish-succeeded.md) | update | Marks a product publish as succeeded in Printify. |
+| [Unpublish Product](actions/unpublish-product.md) | update | Unpublishes a product in Printify. |
+| [Update Product](actions/update-product.md) | update | Updates a product in Printify. |
 
 ### Shippingquote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Order Shipping](actions/calculate-order-shipping.md) | GET | Calculates order shipping in Printify. |
+| [Calculate Order Shipping](actions/calculate-order-shipping.md) | read | Calculates order shipping in Printify. |
 
 ### Shop
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Disconnect Shop Connection](actions/disconnect-shop-connection.md) | DELETE | Disconnects a Printify shop connection. |
+| [Disconnect Shop Connection](actions/disconnect-shop-connection.md) | delete | Disconnects a Printify shop connection. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blueprint Shipping](actions/get-blueprint-shipping.md) | GET | Retrieves blueprint shipping details from Printify. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Printify. |
-| [Get Print Provider](actions/get-print-provider.md) | GET | Retrieves a print provider from Printify. |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Printify. |
-| [Get Product GPSR](actions/get-product-gpsr.md) | GET | Retrieves a product's GPSR information from Printify. |
-| [Get Upload](actions/get-upload.md) | GET | Retrieves an upload from Printify. |
-| [List Blueprint Print Providers](actions/list-blueprint-print-providers.md) | GET | Retrieves blueprint print providers from Printify. |
-| [List Blueprint Variants](actions/list-blueprint-variants.md) | GET | Retrieves blueprint variants from Printify. |
-| [List Blueprints](actions/list-blueprints.md) | GET | Retrieves blueprints from Printify. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from a Printify shop. |
-| [List Print Providers](actions/list-print-providers.md) | GET | Retrieves print providers from Printify. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from a Printify shop. |
-| [List Shops](actions/list-shops.md) | GET | Retrieves shops from Printify. |
-| [List Uploads](actions/list-uploads.md) | GET | Retrieves uploads from Printify. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from a Printify shop. |
+| [Get Blueprint Shipping](actions/get-blueprint-shipping.md) | read | Retrieves blueprint shipping details from Printify. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Printify. |
+| [Get Print Provider](actions/get-print-provider.md) | read | Retrieves a print provider from Printify. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Printify. |
+| [Get Product GPSR](actions/get-product-gpsr.md) | read | Retrieves a product's GPSR information from Printify. |
+| [Get Upload](actions/get-upload.md) | read | Retrieves an upload from Printify. |
+| [List Blueprint Print Providers](actions/list-blueprint-print-providers.md) | read | Retrieves blueprint print providers from Printify. |
+| [List Blueprint Variants](actions/list-blueprint-variants.md) | read | Retrieves blueprint variants from Printify. |
+| [List Blueprints](actions/list-blueprints.md) | read | Retrieves blueprints from Printify. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from a Printify shop. |
+| [List Print Providers](actions/list-print-providers.md) | read | Retrieves print providers from Printify. |
+| [List Products](actions/list-products.md) | read | Retrieves products from a Printify shop. |
+| [List Shops](actions/list-shops.md) | read | Retrieves shops from Printify. |
+| [List Uploads](actions/list-uploads.md) | read | Retrieves uploads from Printify. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from a Printify shop. |
 
 ### Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Upload](actions/archive-upload.md) | PUT | Archives an uploaded image in Printify. |
-| [Upload Image](actions/upload-image.md) | POST | Uploads an image to Printify. |
+| [Archive Upload](actions/archive-upload.md) | update | Archives an uploaded image in Printify. |
+| [Upload Image](actions/upload-image.md) | create | Uploads an image to Printify. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a webhook in Printify. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes a webhook from Printify. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates a webhook in Printify. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a webhook in Printify. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes a webhook from Printify. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates a webhook in Printify. |
 
 ### Webhooksimulation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Simulate Webhook](actions/simulate-webhook.md) | PUT | Simulates a webhook in Printify. |
+| [Simulate Webhook](actions/simulate-webhook.md) | update | Simulates a webhook in Printify. |
 

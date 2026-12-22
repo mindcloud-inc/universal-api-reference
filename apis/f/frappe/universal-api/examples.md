@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Frappe connection described in [aut
 Retrieves the logged-in user from Frappe.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/frappe/latest/actions/get-logged-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/frappe/actions/get-logged-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/frappe/latest/actions/get-logged-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/frappe/actions/get-logged-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,23 +53,25 @@ See the full [Get Logged User action reference](actions/get-logged-user.md), or 
 Adds a comment to a Frappe document.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/frappe/latest/actions/add-comment-to-document-v2" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/frappe/actions/add-comment-to-document-v2/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/frappe/latest/actions/add-comment-to-document-v2', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/frappe/actions/add-comment-to-document-v2/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

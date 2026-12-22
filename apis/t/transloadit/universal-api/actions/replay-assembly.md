@@ -3,25 +3,27 @@
 Replays an existing assembly in Transloadit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/transloadit/latest/actions/replay-assembly
+POST https://connect.mindcloud.co/v2/universal/apps/transloadit/actions/replay-assembly/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Transloadit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Transloadit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/transloadit/latest/actions/replay-assembly" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/transloadit/actions/replay-assembly/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "assemblyId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "assemblyId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/transloadit/latest/actions/replay-assembly', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/transloadit/actions/replay-assembly/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/transloa
   },
   body: JSON.stringify({
     connectionId,
-    "assemblyId": "string"
+    arguments: {
+      "assemblyId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

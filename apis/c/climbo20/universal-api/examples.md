@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Climbo 2.0 connection described in 
 Retrieves subscription plans from Climbo 2.0.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/climbo20/latest/actions/list-plans?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/climbo20/actions/list-plans/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/climbo20/latest/actions/list-plans?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/climbo20/actions/list-plans/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +58,20 @@ See the full [List Plans action reference](actions/list-plans.md), or [try it in
 Creates a new client in Climbo 2.0.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/climbo20/latest/actions/add-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/climbo20/actions/add-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "planId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "planId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/climbo20/latest/actions/add-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/climbo20/actions/add-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +79,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/climbo20
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "planId": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "planId": "string"
+    }
   })
 });
 

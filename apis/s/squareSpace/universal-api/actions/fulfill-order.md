@@ -3,45 +3,49 @@
 Updates order fulfillments in Squarespace.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/fulfill-order
+POST https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/fulfill-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SquareSpace `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SquareSpace `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/fulfill-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/fulfill-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "shipments[]": [
-    {}
-  ],
-  "shipments[].carrierName": "Ava Chen",
-  "shipments[].service": "string",
-  "shipments[].shipDate": "string",
-  "shipments[].trackingNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "shipments[]": [
+      {}
+    ],
+    "shipments[].carrierName": "Ava Chen",
+    "shipments[].service": "string",
+    "shipments[].shipDate": "string",
+    "shipments[].trackingNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/fulfill-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/fulfill-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "shipments[]": [{}],
-    "shipments[].carrierName": "Ava Chen",
-    "shipments[].service": "string",
-    "shipments[].shipDate": "string",
-    "shipments[].trackingNumber": "string"
+    arguments: {
+      "id": "string",
+      "shipments[]": [{}],
+      "shipments[].carrierName": "Ava Chen",
+      "shipments[].service": "string",
+      "shipments[].shipDate": "string",
+      "shipments[].trackingNumber": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

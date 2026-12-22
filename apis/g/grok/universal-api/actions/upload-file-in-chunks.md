@@ -3,26 +3,28 @@
 Uploads file chunks to an existing Grok upload.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/grok/latest/actions/upload-file-in-chunks
+POST https://connect.mindcloud.co/v2/universal/apps/grok/actions/upload-file-in-chunks/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Grok `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Grok `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/grok/latest/actions/upload-file-in-chunks" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/grok/actions/upload-file-in-chunks/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileId": "string",
-  "chunk": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileId": "string",
+    "chunk": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/grok/latest/actions/upload-file-in-chunks', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/grok/actions/upload-file-in-chunks/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/grok/lat
   },
   body: JSON.stringify({
     connectionId,
-    "fileId": "string",
-    "chunk": "string"
+    arguments: {
+      "fileId": "string",
+      "chunk": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

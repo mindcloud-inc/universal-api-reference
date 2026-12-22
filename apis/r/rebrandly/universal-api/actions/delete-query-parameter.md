@@ -3,29 +3,40 @@
 Deletes a query parameter from a template in Rebrandly.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/delete-query-parameter
+POST https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/delete-query-parameter/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rebrandly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rebrandly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/delete-query-parameter?connectionId=$CONNECTION_ID&templateId=93a7720c6c684c2d91e3522d5672d7b5&paramId=ff4cd13109d34a4b92a4f28d0e4f8cff" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/delete-query-parameter/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
+    "paramId": "ff4cd13109d34a4b92a4f28d0e4f8cff"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
-  "paramId": "ff4cd13109d34a4b92a4f28d0e4f8cff"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/delete-query-parameter?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/delete-query-parameter/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
+      "paramId": "ff4cd13109d34a4b92a4f28d0e4f8cff"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,55 +11,60 @@ Manage UptimeRobot monitors, alerts, maintenance windows, and status pages
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Details](actions/get-account-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uptimeRobot/latest/actions/get-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uptimeRobot/actions/get-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Details](actions/get-account-details.md) | GET | Retrieves account details and monitor counts from UptimeRobot. |
+| [Get Account Details](actions/get-account-details.md) | read | Retrieves account details and monitor counts from UptimeRobot. |
 
 ### Alert Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Alert Contacts](actions/get-alert-contacts.md) | GET | Retrieves alert contacts and details from UptimeRobot. |
-| [Update Alert Contact](actions/update-alert-contact.md) | PUT | Updates an existing alert contact in UptimeRobot. |
+| [Get Alert Contacts](actions/get-alert-contacts.md) | read | Retrieves alert contacts and details from UptimeRobot. |
+| [Update Alert Contact](actions/update-alert-contact.md) | update | Updates an existing alert contact in UptimeRobot. |
 
 ### Maintenance Window
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Maintenance Window](actions/create-maintenance-window.md) | POST | Creates a new maintenance window in UptimeRobot. |
-| [Delete Maintenance Window](actions/delete-maintenance-window.md) | DELETE | Deletes an existing maintenance window from UptimeRobot. |
-| [Get Maintenance Windows](actions/get-maintenance-windows.md) | GET | Retrieves maintenance windows and details from UptimeRobot. |
-| [Update Maintenance Window](actions/update-maintenance-window.md) | PUT | Updates an existing maintenance window in UptimeRobot. |
+| [Create Maintenance Window](actions/create-maintenance-window.md) | create | Creates a new maintenance window in UptimeRobot. |
+| [Delete Maintenance Window](actions/delete-maintenance-window.md) | delete | Deletes an existing maintenance window from UptimeRobot. |
+| [Get Maintenance Windows](actions/get-maintenance-windows.md) | read | Retrieves maintenance windows and details from UptimeRobot. |
+| [Update Maintenance Window](actions/update-maintenance-window.md) | update | Updates an existing maintenance window in UptimeRobot. |
 
 ### Monitor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Monitor](actions/create-monitor.md) | POST | Creates a new monitor in UptimeRobot. |
-| [Delete Monitor](actions/delete-monitor.md) | DELETE | Deletes an existing monitor from UptimeRobot. |
-| [Get Monitors](actions/get-monitors.md) | GET | Retrieves monitors and monitoring details from UptimeRobot. |
-| [Reset Monitor](actions/reset-monitor.md) | PUT | Resets an existing monitor's stats and response times in UptimeRobot. |
-| [Update Monitor](actions/update-monitor.md) | PUT | Updates an existing monitor in UptimeRobot. |
+| [Create Monitor](actions/create-monitor.md) | create | Creates a new monitor in UptimeRobot. |
+| [Delete Monitor](actions/delete-monitor.md) | delete | Deletes an existing monitor from UptimeRobot. |
+| [Get Monitors](actions/get-monitors.md) | read | Retrieves monitors and monitoring details from UptimeRobot. |
+| [Reset Monitor](actions/reset-monitor.md) | update | Resets an existing monitor's stats and response times in UptimeRobot. |
+| [Update Monitor](actions/update-monitor.md) | update | Updates an existing monitor in UptimeRobot. |
 
 ### Public Status Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Public Status Pages](actions/get-public-status-pages.md) | GET | Retrieves public status pages from UptimeRobot. |
-| [Update Public Status Page](actions/update-public-status-page.md) | PUT | Updates an existing public status page in UptimeRobot. |
+| [Get Public Status Pages](actions/get-public-status-pages.md) | read | Retrieves public status pages from UptimeRobot. |
+| [Update Public Status Page](actions/update-public-status-page.md) | update | Updates an existing public status page in UptimeRobot. |
 

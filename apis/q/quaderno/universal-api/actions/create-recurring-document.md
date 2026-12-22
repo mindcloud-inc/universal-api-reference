@@ -3,27 +3,29 @@
 Creates a recurring billing document in Quaderno.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/quaderno/latest/actions/create-recurring-document
+POST https://connect.mindcloud.co/v2/universal/apps/quaderno/actions/create-recurring-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Quaderno `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Quaderno `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quaderno/latest/actions/create-recurring-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quaderno/actions/create-recurring-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contact.first_name": "Stage3",
-  "items[].description": "Monthly advisory service",
-  "items[].unit_price": "49.99"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contact.first_name": "Stage3",
+    "items[].description": "Monthly advisory service",
+    "items[].unit_price": "49.99"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quaderno/latest/actions/create-recurring-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quaderno/actions/create-recurring-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quaderno
   },
   body: JSON.stringify({
     connectionId,
-    "contact.first_name": "Stage3",
-    "items[].description": "Monthly advisory service",
-    "items[].unit_price": "49.99"
+    arguments: {
+      "contact.first_name": "Stage3",
+      "items[].description": "Monthly advisory service",
+      "items[].unit_price": "49.99"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

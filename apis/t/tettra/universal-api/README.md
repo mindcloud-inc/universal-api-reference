@@ -11,49 +11,54 @@ Search, create, and manage Tettra knowledge pages and categories
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Pages](actions/search-pages.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tettra/latest/actions/search-pages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tettra/actions/search-pages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Category](actions/create-category.md) | POST | Creates a new category in Tettra. |
+| [Create Category](actions/create-category.md) | create | Creates a new category in Tettra. |
 
 ### Category Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Category Items](actions/list-category-items.md) | GET | Retrieves category items from Tettra. |
+| [List Category Items](actions/list-category-items.md) | read | Retrieves category items from Tettra. |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page](actions/create-page.md) | POST | Creates a new page in Tettra. |
-| [Search Pages](actions/search-pages.md) | GET | Finds pages in Tettra by search term. |
-| [Update Page](actions/update-page.md) | PUT | Updates an existing page in Tettra. |
+| [Create Page](actions/create-page.md) | create | Creates a new page in Tettra. |
+| [Search Pages](actions/search-pages.md) | read | Finds pages in Tettra by search term. |
+| [Update Page](actions/update-page.md) | update | Updates an existing page in Tettra. |
 
 ### Question
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Question](actions/create-question.md) | POST | Creates a new question in Tettra. |
+| [Create Question](actions/create-question.md) | create | Creates a new question in Tettra. |
 
 ### Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Suggest New Page](actions/suggest-new-page.md) | POST | Creates a new page suggestion in Tettra. |
-| [Suggest Page Update](actions/suggest-page-update.md) | POST | Creates a page update suggestion in Tettra. |
+| [Suggest New Page](actions/suggest-new-page.md) | create | Creates a new page suggestion in Tettra. |
+| [Suggest Page Update](actions/suggest-page-update.md) | create | Creates a page update suggestion in Tettra. |
 

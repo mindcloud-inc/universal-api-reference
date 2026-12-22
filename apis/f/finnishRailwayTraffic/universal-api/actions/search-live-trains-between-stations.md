@@ -3,29 +3,40 @@
 Finds live trains between stations in Finnish Railway Traffic.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/finnishRailwayTraffic/latest/actions/search-live-trains-between-stations
+POST https://connect.mindcloud.co/v2/universal/apps/finnishRailwayTraffic/actions/search-live-trains-between-stations/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Finnish Railway Traffic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Finnish Railway Traffic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/finnishRailwayTraffic/latest/actions/search-live-trains-between-stations?connectionId=$CONNECTION_ID&departureStation=HKI&arrivalStation=TPE" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finnishRailwayTraffic/actions/search-live-trains-between-stations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "departureStation": "HKI",
+    "arrivalStation": "TPE"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "departureStation": "HKI",
-  "arrivalStation": "TPE"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/finnishRailwayTraffic/latest/actions/search-live-trains-between-stations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/finnishRailwayTraffic/actions/search-live-trains-between-stations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "departureStation": "HKI",
+      "arrivalStation": "TPE"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

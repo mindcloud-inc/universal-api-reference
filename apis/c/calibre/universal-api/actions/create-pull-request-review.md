@@ -3,29 +3,31 @@
 Creates a new pull request review in Calibre.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/calibre/latest/actions/create-pull-request-review
+POST https://connect.mindcloud.co/v2/universal/apps/calibre/actions/create-pull-request-review/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calibre `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calibre `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/calibre/latest/actions/create-pull-request-review" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calibre/actions/create-pull-request-review/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.site": "string",
-  "variables.title": "string",
-  "variables.sha": "string",
-  "variables.branch": "string",
-  "variables.url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.site": "string",
+    "variables.title": "string",
+    "variables.sha": "string",
+    "variables.branch": "string",
+    "variables.url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/calibre/latest/actions/create-pull-request-review', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calibre/actions/create-pull-request-review/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/calibre/
   },
   body: JSON.stringify({
     connectionId,
-    "variables.site": "string",
-    "variables.title": "string",
-    "variables.sha": "string",
-    "variables.branch": "string",
-    "variables.url": "https://example.com"
+    arguments: {
+      "variables.site": "string",
+      "variables.title": "string",
+      "variables.sha": "string",
+      "variables.branch": "string",
+      "variables.url": "https://example.com"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

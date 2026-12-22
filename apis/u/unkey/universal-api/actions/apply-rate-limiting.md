@@ -3,31 +3,44 @@
 Applies a rate limit check in Unkey.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/unkey/latest/actions/apply-rate-limiting
+POST https://connect.mindcloud.co/v2/universal/apps/unkey/actions/apply-rate-limiting/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unkey `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unkey `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/unkey/latest/actions/apply-rate-limiting?connectionId=$CONNECTION_ID&duration=1&identifier=string&limit=1&namespace=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unkey/actions/apply-rate-limiting/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "duration": 1,
+    "identifier": "string",
+    "limit": 1,
+    "namespace": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "duration": "1",
-  "identifier": "string",
-  "limit": "1",
-  "namespace": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/unkey/latest/actions/apply-rate-limiting?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unkey/actions/apply-rate-limiting/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "duration": 1,
+      "identifier": "string",
+      "limit": 1,
+      "namespace": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

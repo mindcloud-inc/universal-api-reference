@@ -11,66 +11,73 @@ Search German companies and retrieve company, financial, and event data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Lookup Companies](actions/lookup-companies.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/implisenseAPI/latest/actions/lookup-companies?connectionId=$CONNECTION_ID&query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/implisenseAPI/actions/lookup-companies/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "string"
+  }
+}'
 ```
 
 ## Actions (15)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Data](actions/get-company-data.md) | GET | Retrieves company data from Implisense API. |
-| [Get Company Data By Lookup](actions/get-company-data-by-lookup.md) | GET | Finds company data in Implisense API by lookup. |
-| [Lookup Companies](actions/lookup-companies.md) | GET | Finds companies in Implisense API by known attributes. |
-| [Search Companies](actions/search-companies.md) | GET | Finds companies in Implisense API with filters and facets. |
+| [Get Company Data](actions/get-company-data.md) | read | Retrieves company data from Implisense API. |
+| [Get Company Data By Lookup](actions/get-company-data-by-lookup.md) | read | Finds company data in Implisense API by lookup. |
+| [Lookup Companies](actions/lookup-companies.md) | read | Finds companies in Implisense API by known attributes. |
+| [Search Companies](actions/search-companies.md) | read | Finds companies in Implisense API with filters and facets. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Events](actions/get-company-events.md) | GET | Retrieves company events from Implisense API. |
-| [Get Company Events By Lookup](actions/get-company-events-by-lookup.md) | GET | Finds company events in Implisense API by lookup. |
+| [Get Company Events](actions/get-company-events.md) | read | Retrieves company events from Implisense API. |
+| [Get Company Events By Lookup](actions/get-company-events-by-lookup.md) | read | Finds company events in Implisense API by lookup. |
 
 ### Financial Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Financials Availability](actions/get-company-financials-availability.md) | GET | Retrieves available financial years from Implisense API. |
-| [Get Company Financials Availability By Lookup](actions/get-company-financials-availability-by-lookup.md) | GET | Finds available financial years in Implisense API by lookup. |
+| [Get Company Financials Availability](actions/get-company-financials-availability.md) | read | Retrieves available financial years from Implisense API. |
+| [Get Company Financials Availability By Lookup](actions/get-company-financials-availability-by-lookup.md) | read | Finds available financial years in Implisense API by lookup. |
 
 ### Financials
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Financials](actions/get-company-financials.md) | GET | Retrieves company financials from Implisense API. |
-| [Get Company Financials By Lookup](actions/get-company-financials-by-lookup.md) | GET | Finds company financials in Implisense API by lookup. |
+| [Get Company Financials](actions/get-company-financials.md) | read | Retrieves company financials from Implisense API. |
+| [Get Company Financials By Lookup](actions/get-company-financials-by-lookup.md) | read | Finds company financials in Implisense API by lookup. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Jobs](actions/get-company-jobs.md) | GET | Retrieves company jobs from Implisense API. |
-| [Get Company Jobs By Lookup](actions/get-company-jobs-by-lookup.md) | GET | Finds company jobs in Implisense API by lookup. |
+| [Get Company Jobs](actions/get-company-jobs.md) | read | Retrieves company jobs from Implisense API. |
+| [Get Company Jobs By Lookup](actions/get-company-jobs-by-lookup.md) | read | Finds company jobs in Implisense API by lookup. |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company People](actions/get-company-people.md) | GET | Retrieves company people from Implisense API. |
-| [Get Company People By Lookup](actions/get-company-people-by-lookup.md) | GET | Finds company people in Implisense API by lookup. |
+| [Get Company People](actions/get-company-people.md) | read | Retrieves company people from Implisense API. |
+| [Get Company People By Lookup](actions/get-company-people-by-lookup.md) | read | Finds company people in Implisense API by lookup. |
 
 ### Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Suggestions](actions/get-suggestions.md) | GET | Finds suggestions in Implisense API by prefix. |
+| [Get Suggestions](actions/get-suggestions.md) | read | Finds suggestions in Implisense API by prefix. |
 

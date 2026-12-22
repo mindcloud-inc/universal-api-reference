@@ -7,19 +7,26 @@ These examples use the MindCloud API key and KiteSuite connection described in [
 Retrieves workspace roles from KiteSuite.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kiteSuite/latest/actions/list-workspace-roles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuite/actions/list-workspace-roles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kiteSuite/latest/actions/list-workspace-roles?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuite/actions/list-workspace-roles/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -436,21 +443,23 @@ See the full [List Workspace Roles action reference](actions/list-workspace-role
 Adds a member to a project in KiteSuite.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kiteSuite/latest/actions/add-project-member" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuite/actions/add-project-member/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectID": "string",
-  "members[]": [
-    "string"
-  ],
-  "roleID": "e.g. 69d3e6b9353b6b2d2a539a11"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectID": "string",
+    "members[]": [
+      "string"
+    ],
+    "roleID": "e.g. 69d3e6b9353b6b2d2a539a11"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuite/latest/actions/add-project-member', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuite/actions/add-project-member/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -458,9 +467,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuit
   },
   body: JSON.stringify({
     connectionId,
-    "projectID": "string",
-    "members[]": ["string"],
-    "roleID": "e.g. 69d3e6b9353b6b2d2a539a11"
+    arguments: {
+      "projectID": "string",
+      "members[]": ["string"],
+      "roleID": "e.g. 69d3e6b9353b6b2d2a539a11"
+    }
   })
 });
 

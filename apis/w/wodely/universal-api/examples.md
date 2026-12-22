@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Wodely connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wodely/latest/actions/list-drivers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wodely/actions/list-drivers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wodely/latest/actions/list-drivers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wodely/actions/list-drivers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -67,27 +74,31 @@ See the full [List Drivers action reference](actions/list-drivers.md), or [try i
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/wodely/latest/actions/assign-tasks-to-driver-in-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wodely/actions/assign-tasks-to-driver-in-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "assignments[].taskGuid": "DD2A6408A6",
-  "assignments[].driverUserId": "driver@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "assignments[].taskGuid": "DD2A6408A6",
+    "assignments[].driverUserId": "driver@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wodely/latest/actions/assign-tasks-to-driver-in-batch', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wodely/actions/assign-tasks-to-driver-in-batch/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "assignments[].taskGuid": "DD2A6408A6",
-    "assignments[].driverUserId": "driver@example.com"
+    arguments: {
+      "assignments[].taskGuid": "DD2A6408A6",
+      "assignments[].driverUserId": "driver@example.com"
+    }
   })
 });
 

@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/superOpsIT/latest/actions/create-site
+POST https://connect.mindcloud.co/v2/universal/apps/superOpsIT/actions/create-site/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SuperOps IT `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SuperOps IT `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/superOpsIT/latest/actions/create-site" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superOpsIT/actions/create-site/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "working24x7": true,
-  "timezoneCode": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "working24x7": true,
+    "timezoneCode": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/superOpsIT/latest/actions/create-site', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/superOpsIT/actions/create-site/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/superOps
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "working24x7": true,
-    "timezoneCode": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "working24x7": true,
+      "timezoneCode": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

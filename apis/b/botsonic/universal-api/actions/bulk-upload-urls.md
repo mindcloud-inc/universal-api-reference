@@ -3,25 +3,27 @@
 Uploads multiple URLs as bot data in Botsonic.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/botsonic/latest/actions/bulk-upload-urls
+POST https://connect.mindcloud.co/v2/universal/apps/botsonic/actions/bulk-upload-urls/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Botsonic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Botsonic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botsonic/latest/actions/bulk-upload-urls" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botsonic/actions/bulk-upload-urls/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "urls[]": "https://example.com/help/article"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "urls[]": "https://example.com/help/article"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botsonic/latest/actions/bulk-upload-urls', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botsonic/actions/bulk-upload-urls/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/botsonic
   },
   body: JSON.stringify({
     connectionId,
-    "urls[]": "https://example.com/help/article"
+    arguments: {
+      "urls[]": "https://example.com/help/article"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,31 @@
 Creates a new post in Typlog.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/typlog/latest/actions/create-post
+POST https://connect.mindcloud.co/v2/universal/apps/typlog/actions/create-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Typlog `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Typlog `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/typlog/latest/actions/create-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/typlog/actions/create-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "siteId": "4863",
-  "title": "My First Post",
-  "slug": "my-first-post",
-  "lang": "en",
-  "format": "markdown"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "siteId": "4863",
+    "title": "My First Post",
+    "slug": "my-first-post",
+    "lang": "en",
+    "format": "markdown"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/typlog/latest/actions/create-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/typlog/actions/create-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/typlog/l
   },
   body: JSON.stringify({
     connectionId,
-    "siteId": "4863",
-    "title": "My First Post",
-    "slug": "my-first-post",
-    "lang": "en",
-    "format": "markdown"
+    arguments: {
+      "siteId": "4863",
+      "title": "My First Post",
+      "slug": "my-first-post",
+      "lang": "en",
+      "format": "markdown"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

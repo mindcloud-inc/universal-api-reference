@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Deel connection described in [authe
 Retrieves a paginated list of contracts from Deel.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/deel/latest/actions/list-contracts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deel/actions/list-contracts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/deel/latest/actions/list-contracts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deel/actions/list-contracts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,23 +55,25 @@ See the full [List Contracts action reference](actions/list-contracts.md), or [t
 Creates a contract adjustment in Deel.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deel/latest/actions/create-contract-adjustment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deel/actions/create-contract-adjustment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deel/latest/actions/create-contract-adjustment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deel/actions/create-contract-adjustment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

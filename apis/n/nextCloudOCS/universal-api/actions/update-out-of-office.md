@@ -3,41 +3,45 @@
 Updates out-of-office settings in Next Cloud OCS.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/update-out-of-office
+POST https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/update-out-of-office/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Next Cloud OCS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Next Cloud OCS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/update-out-of-office" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/update-out-of-office/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstDay": "string",
-  "lastDay": "string",
-  "message": "string",
-  "status": "string",
-  "userId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstDay": "string",
+    "lastDay": "string",
+    "message": "string",
+    "status": "string",
+    "userId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/update-out-of-office', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/update-out-of-office/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "firstDay": "string",
-    "lastDay": "string",
-    "message": "string",
-    "status": "string",
-    "userId": "string"
+    arguments: {
+      "firstDay": "string",
+      "lastDay": "string",
+      "message": "string",
+      "status": "string",
+      "userId": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

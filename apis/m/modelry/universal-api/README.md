@@ -11,64 +11,69 @@ Manage product assets, modeling requests, and embeds
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Workspaces](actions/list-workspaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/modelry/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/modelry/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product Asset](actions/create-product-asset.md) | POST |  |
-| [Delete Product Asset](actions/delete-product-asset.md) | DELETE |  |
-| [Download Product Assets](actions/download-product-assets.md) | GET |  |
+| [Create Product Asset](actions/create-product-asset.md) | create |  |
+| [Delete Product Asset](actions/delete-product-asset.md) | delete |  |
+| [Download Product Assets](actions/download-product-assets.md) | read |  |
 
 ### Embed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product Embed](actions/create-product-embed.md) | POST |  |
-| [Delete Product Embed](actions/delete-product-embed.md) | DELETE |  |
-| [Get Product Embed](actions/get-product-embed.md) | GET |  |
-| [List Product Embeds](actions/list-product-embeds.md) | GET |  |
-| [Publish Product Embed](actions/publish-product-embed.md) | PUT |  |
+| [Create Product Embed](actions/create-product-embed.md) | create |  |
+| [Delete Product Embed](actions/delete-product-embed.md) | delete |  |
+| [Get Product Embed](actions/get-product-embed.md) | read |  |
+| [List Product Embeds](actions/list-product-embeds.md) | read |  |
+| [Publish Product Embed](actions/publish-product-embed.md) | update |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Blob](actions/create-blob.md) | POST |  |
-| [Upload File](actions/upload-file.md) | POST |  |
+| [Create Blob](actions/create-blob.md) | create |  |
+| [Upload File](actions/upload-file.md) | create |  |
 
 ### Modeling Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Modeling Request](actions/create-modeling-request.md) | POST |  |
-| [List Modeling Requests](actions/list-modeling-requests.md) | GET |  |
+| [Create Modeling Request](actions/create-modeling-request.md) | create |  |
+| [List Modeling Requests](actions/list-modeling-requests.md) | read |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Delete Product](actions/delete-product.md) | DELETE |  |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Delete Product](actions/delete-product.md) | delete |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspaces](actions/list-workspaces.md) | GET |  |
+| [List Workspaces](actions/list-workspaces.md) | read |  |
 

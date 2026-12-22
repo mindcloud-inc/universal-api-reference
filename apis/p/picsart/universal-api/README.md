@@ -11,82 +11,87 @@ Create, edit, and transform images with AI
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits Balance](actions/get-credits-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/picsart/latest/actions/get-credits-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/picsart/actions/get-credits-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Ai Effect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get AI Effect Names](actions/get-ai-effect-names.md) | GET | Retrieves supported AI effect names from Picsart. |
+| [Get AI Effect Names](actions/get-ai-effect-names.md) | read | Retrieves supported AI effect names from Picsart. |
 
 ### Background Removal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove Background](actions/remove-background.md) | POST | Creates a background-removed image in Picsart. |
+| [Remove Background](actions/remove-background.md) | create | Creates a background-removed image in Picsart. |
 
 ### Blend
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Blend Images](actions/blend-images.md) | POST | Creates a blended image in Picsart. |
+| [Blend Images](actions/blend-images.md) | create | Creates a blended image in Picsart. |
 
 ### Color Transfer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Transfer Image Colors](actions/transfer-image-colors.md) | POST | Creates an image with transferred colors in Picsart. |
+| [Transfer Image Colors](actions/transfer-image-colors.md) | create | Creates an image with transferred colors in Picsart. |
 
 ### Credits Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credits Balance](actions/get-credits-balance.md) | GET | Retrieves your remaining Picsart credits balance. |
+| [Get Credits Balance](actions/get-credits-balance.md) | read | Retrieves your remaining Picsart credits balance. |
 
 ### Effect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Effect Names](actions/get-effect-names.md) | GET | Retrieves supported effect names from Picsart. |
+| [Get Effect Names](actions/get-effect-names.md) | read | Retrieves supported effect names from Picsart. |
 
 ### Image Adjustment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Adjust Image](actions/adjust-image.md) | POST | Creates an adjusted image in Picsart. |
+| [Adjust Image](actions/adjust-image.md) | create | Creates an adjusted image in Picsart. |
 
 ### Image Edit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Edit Image](actions/edit-image.md) | POST | Creates an edited image in Picsart. |
+| [Edit Image](actions/edit-image.md) | create | Creates an edited image in Picsart. |
 
 ### Style Transfer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Transfer Image Style](actions/transfer-image-style.md) | POST | Creates an image with transferred style in Picsart. |
+| [Transfer Image Style](actions/transfer-image-style.md) | create | Creates an image with transferred style in Picsart. |
 
 ### Upscale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upscale Image](actions/upscale-image.md) | POST | Creates an upscaled image in Picsart. |
+| [Upscale Image](actions/upscale-image.md) | create | Creates an upscaled image in Picsart. |
 
 ### Vectorizer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Vectorize Image](actions/vectorize-image.md) | POST | Creates an SVG image from a raster image in Picsart. |
+| [Vectorize Image](actions/vectorize-image.md) | create | Creates an SVG image from a raster image in Picsart. |
 

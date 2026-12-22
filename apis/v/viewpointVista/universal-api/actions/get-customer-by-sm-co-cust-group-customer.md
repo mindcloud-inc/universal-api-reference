@@ -3,30 +3,42 @@
 Represents Info, Contacts and Notes tabs data found in Viewpoint® Vista™ SM Customer program.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/get-customer-by-sm-co-cust-group-customer
+POST https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/get-customer-by-sm-co-cust-group-customer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Viewpoint Vista `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Viewpoint Vista `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/get-customer-by-sm-co-cust-group-customer?connectionId=$CONNECTION_ID&SMCo=string&CustGroup=string&Customer=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/get-customer-by-sm-co-cust-group-customer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "SMCo": "string",
+    "CustGroup": "string",
+    "Customer": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "SMCo": "string",
-  "CustGroup": "string",
-  "Customer": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/get-customer-by-sm-co-cust-group-customer?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/get-customer-by-sm-co-cust-group-customer/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "SMCo": "string",
+      "CustGroup": "string",
+      "Customer": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

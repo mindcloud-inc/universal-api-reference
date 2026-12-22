@@ -7,23 +7,36 @@ These examples use the MindCloud API key and Pipedream Utils connection describe
 Adds or subtracts time from a date in Pipedream Utils.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pipedreamUtils/latest/actions/add-subtract-time?connectionId=$CONNECTION_ID&inputDate=string&operation=string&duration=string&outputFormat=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipedreamUtils/actions/add-subtract-time/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inputDate": "string",
+    "operation": "string",
+    "duration": "string",
+    "outputFormat": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "inputDate": "string",
-  "operation": "string",
-  "duration": "string",
-  "outputFormat": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pipedreamUtils/latest/actions/add-subtract-time?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipedreamUtils/actions/add-subtract-time/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "inputDate": "string",
+      "operation": "string",
+      "duration": "string",
+      "outputFormat": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,19 +59,21 @@ See the full [Formatting - [Date/Time] Add/Subtract Time action reference](actio
 Adds files to /tmp in Pipedream Utils.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pipedreamUtils/latest/actions/add-files-to-tmp" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipedreamUtils/actions/add-files-to-tmp/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "files[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "files[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pipedreamUtils/latest/actions/add-files-to-tmp', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipedreamUtils/actions/add-files-to-tmp/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +81,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pipedrea
   },
   body: JSON.stringify({
     connectionId,
-    "files[]": ["string"]
+    arguments: {
+      "files[]": ["string"]
+    }
   })
 });
 

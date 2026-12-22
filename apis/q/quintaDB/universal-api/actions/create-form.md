@@ -3,26 +3,28 @@
 Creates a new form in QuintaDB.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/quintaDB/latest/actions/create-form
+POST https://connect.mindcloud.co/v2/universal/apps/quintaDB/actions/create-form/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QuintaDB `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QuintaDB `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quintaDB/latest/actions/create-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quintaDB/actions/create-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "app_id": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "app_id": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quintaDB/latest/actions/create-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quintaDB/actions/create-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quintaDB
   },
   body: JSON.stringify({
     connectionId,
-    "app_id": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "app_id": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

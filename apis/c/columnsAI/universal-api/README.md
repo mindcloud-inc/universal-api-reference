@@ -11,34 +11,41 @@ Create, publish, and download Columns visualizations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Visual Template](actions/get-visual-template.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/columnsAI/latest/actions/get-visual-template?connectionId=$CONNECTION_ID&id=U6tALuJ3cTdPFw" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/columnsAI/actions/get-visual-template/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "U6tALuJ3cTdPFw"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Graph
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Publish Graph](actions/publish-graph.md) | POST | Publishes a graph to Columns AI. |
+| [Publish Graph](actions/publish-graph.md) | create | Publishes a graph to Columns AI. |
 
 ### Graph Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Graph Image](actions/download-graph-image.md) | GET | Downloads a graph image from Columns AI by visual ID. |
+| [Download Graph Image](actions/download-graph-image.md) | read | Downloads a graph image from Columns AI by visual ID. |
 
 ### Visual Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Visual Template](actions/get-visual-template.md) | GET | Retrieves a visual template from Columns AI by visual ID. |
+| [Get Visual Template](actions/get-visual-template.md) | read | Retrieves a visual template from Columns AI by visual ID. |
 

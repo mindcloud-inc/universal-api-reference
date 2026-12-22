@@ -3,28 +3,38 @@
 Retrieves designs from Abyssale by category.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/list-designs-by-category
+POST https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/list-designs-by-category/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Abyssale `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Abyssale `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/list-designs-by-category?connectionId=$CONNECTION_ID&category_id=%3Ccategory%20uuid%3E" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/list-designs-by-category/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "category_id": "<category uuid>"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "category_id": "<category uuid>"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/list-designs-by-category?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/list-designs-by-category/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "category_id": "<category uuid>"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Cognito Forms connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cognitoForms/latest/actions/list-forms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cognitoForms/actions/list-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cognitoForms/latest/actions/list-forms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cognitoForms/actions/list-forms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [List Forms action reference](actions/list-forms.md), or [try it in
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cognitoForms/latest/actions/create-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cognitoForms/actions/create-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cognitoForms/latest/actions/create-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cognitoForms/actions/create-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cognitoF
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string"
+    arguments: {
+      "formId": "string"
+    }
   })
 });
 

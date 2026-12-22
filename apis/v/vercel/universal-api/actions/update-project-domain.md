@@ -3,35 +3,39 @@
 Updates an existing project domain in Vercel.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/vercel/latest/actions/update-project-domain
+POST https://connect.mindcloud.co/v2/universal/apps/vercel/actions/update-project-domain/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vercel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vercel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/vercel/latest/actions/update-project-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vercel/actions/update-project-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "idOrName": "prj_1234567890",
-  "domain": "mindcloud-vercel-stage3.example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idOrName": "prj_1234567890",
+    "domain": "mindcloud-vercel-stage3.example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vercel/latest/actions/update-project-domain', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vercel/actions/update-project-domain/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "idOrName": "prj_1234567890",
-    "domain": "mindcloud-vercel-stage3.example.com"
+    arguments: {
+      "idOrName": "prj_1234567890",
+      "domain": "mindcloud-vercel-stage3.example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

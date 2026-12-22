@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/kanbanTool/latest/actions/set-attachment-mode
+POST https://connect.mindcloud.co/v2/universal/apps/kanbanTool/actions/set-attachment-mode/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kanban Tool `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kanban Tool `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/kanbanTool/latest/actions/set-attachment-mode" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kanbanTool/actions/set-attachment-mode/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "attachmentId": 1,
-  "attachable": "Task#200000",
-  "mode": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "attachmentId": 1,
+    "attachable": "Task#200000",
+    "mode": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kanbanTool/latest/actions/set-attachment-mode', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kanbanTool/actions/set-attachment-mode/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "attachmentId": 1,
-    "attachable": "Task#200000",
-    "mode": "1"
+    arguments: {
+      "attachmentId": 1,
+      "attachable": "Task#200000",
+      "mode": "1"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

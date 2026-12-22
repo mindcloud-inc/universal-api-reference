@@ -3,31 +3,33 @@
 Creates a keyword criterion in Google Ads.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/add-keyword-criterion
+POST https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/add-keyword-criterion/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Ads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Ads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/add-keyword-criterion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/add-keyword-criterion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": "1234567890",
-  "operations[].create.adGroup": "string",
-  "operations[].create.keyword.matchType": "BROAD",
-  "operations[].create.keyword.text": "string",
-  "operations[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "1234567890",
+    "operations[].create.adGroup": "string",
+    "operations[].create.keyword.matchType": "BROAD",
+    "operations[].create.keyword.text": "string",
+    "operations[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/add-keyword-criterion', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/add-keyword-criterion/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleAd
   },
   body: JSON.stringify({
     connectionId,
-    "customerId": "1234567890",
-    "operations[].create.adGroup": "string",
-    "operations[].create.keyword.matchType": "BROAD",
-    "operations[].create.keyword.text": "string",
-    "operations[]": [{}]
+    arguments: {
+      "customerId": "1234567890",
+      "operations[].create.adGroup": "string",
+      "operations[].create.keyword.matchType": "BROAD",
+      "operations[].create.keyword.text": "string",
+      "operations[]": [{}]
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

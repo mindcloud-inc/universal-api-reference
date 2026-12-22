@@ -7,21 +7,30 @@ These examples use the MindCloud API key and GrowthBook connection described in 
 Retrieves projects from your GrowthBook organization.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/list-projects?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,20 +65,22 @@ See the full [Get all projects action reference](actions/list-projects.md), or [
 Adds a target rule to a GrowthBook ramp schedule.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/add-target-ramp-schedule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/add-target-ramp-schedule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "prj_19g6smo332up7",
-  "featureId": "sample_id_1",
-  "ruleId": "rule_1",
-  "environment": "production"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "prj_19g6smo332up7",
+    "featureId": "sample_id_1",
+    "ruleId": "rule_1",
+    "environment": "production"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/add-target-ramp-schedule', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/add-target-ramp-schedule/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,10 +88,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/growthBo
   },
   body: JSON.stringify({
     connectionId,
-    "id": "prj_19g6smo332up7",
-    "featureId": "sample_id_1",
-    "ruleId": "rule_1",
-    "environment": "production"
+    arguments: {
+      "id": "prj_19g6smo332up7",
+      "featureId": "sample_id_1",
+      "ruleId": "rule_1",
+      "environment": "production"
+    }
   })
 });
 

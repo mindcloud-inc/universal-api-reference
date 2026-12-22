@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ActiveMerge connection described in
 Retrieves remaining user credits from ActiveMerge.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/activeMerge/latest/actions/get-user-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/activeMerge/actions/get-user-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/activeMerge/latest/actions/get-user-credits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/activeMerge/actions/get-user-credits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +55,21 @@ See the full [Get User Credits action reference](actions/get-user-credits.md), o
 Generates a document from a template in ActiveMerge.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/activeMerge/latest/actions/generate-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/activeMerge/actions/generate-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": "[object Object]",
-  "format": "pdf",
-  "templateId": "tmpl_123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": "[object Object]",
+    "format": "pdf",
+    "templateId": "tmpl_123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/activeMerge/latest/actions/generate-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/activeMerge/actions/generate-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +77,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/activeMe
   },
   body: JSON.stringify({
     connectionId,
-    "data": "[object Object]",
-    "format": "pdf",
-    "templateId": "tmpl_123"
+    arguments: {
+      "data": "[object Object]",
+      "format": "pdf",
+      "templateId": "tmpl_123"
+    }
   })
 });
 

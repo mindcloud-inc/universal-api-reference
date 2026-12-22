@@ -11,19 +11,21 @@ Log, filter, and manage event data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Log Event](actions/log-event.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eventLogCentral/latest/actions/log-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventLogCentral/actions/log-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "string"
+  }
 }'
 ```
 
@@ -31,7 +33,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/eventLogCentral/latest/a
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Log Event](actions/log-event.md) | POST | Creates an event in EventLogCentral. |
+| [Log Event](actions/log-event.md) | create | Creates an event in EventLogCentral. |
 

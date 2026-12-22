@@ -3,37 +3,41 @@
 Updates an existing SMS template in AvoSMS.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/avoSMS/latest/actions/update-sms-template
+POST https://connect.mindcloud.co/v2/universal/apps/avoSMS/actions/update-sms-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AvoSMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AvoSMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/avoSMS/latest/actions/update-sms-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/avoSMS/actions/update-sms-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "modelId": "69cc2dbd29f21",
-  "modelName": "MindCloud Template Updated",
-  "modelContent": "MindCloud stage 3 test updated"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "modelId": "69cc2dbd29f21",
+    "modelName": "MindCloud Template Updated",
+    "modelContent": "MindCloud stage 3 test updated"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/avoSMS/latest/actions/update-sms-template', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/avoSMS/actions/update-sms-template/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "modelId": "69cc2dbd29f21",
-    "modelName": "MindCloud Template Updated",
-    "modelContent": "MindCloud stage 3 test updated"
+    arguments: {
+      "modelId": "69cc2dbd29f21",
+      "modelName": "MindCloud Template Updated",
+      "modelContent": "MindCloud stage 3 test updated"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

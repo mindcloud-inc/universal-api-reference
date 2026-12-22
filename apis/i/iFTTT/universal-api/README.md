@@ -11,22 +11,27 @@ Manage IFTTT connections and run queries and actions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Service and User](actions/get-current-service-and-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iFTTT/latest/actions/get-current-service-and-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iFTTT/actions/get-current-service-and-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Service User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Service and User](actions/get-current-service-and-user.md) | GET |  |
+| [Get Current Service and User](actions/get-current-service-and-user.md) | read |  |
 

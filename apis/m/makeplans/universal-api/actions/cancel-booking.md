@@ -3,33 +3,37 @@
 Cancels an existing booking in Makeplans.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/makeplans/latest/actions/cancel-booking
+POST https://connect.mindcloud.co/v2/universal/apps/makeplans/actions/cancel-booking/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Makeplans `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Makeplans `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/makeplans/latest/actions/cancel-booking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/makeplans/actions/cancel-booking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bookingId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bookingId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/makeplans/latest/actions/cancel-booking', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/makeplans/actions/cancel-booking/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "bookingId": 1
+    arguments: {
+      "bookingId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

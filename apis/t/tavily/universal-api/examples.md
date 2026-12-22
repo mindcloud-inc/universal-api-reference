@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Tavily connection described in [aut
 Finds web search results in Tavily by query.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tavily/latest/actions/search-web?connectionId=$CONNECTION_ID&query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tavily/actions/search-web/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tavily/latest/actions/search-web?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tavily/actions/search-web/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,17 +71,19 @@ See the full [Search Web action reference](actions/search-web.md), or [try it in
 Creates a research task in Tavily.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tavily/latest/actions/create-research-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tavily/actions/create-research-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tavily/latest/actions/create-research-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tavily/actions/create-research-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,7 +91,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tavily/l
   },
   body: JSON.stringify({
     connectionId,
-    "input": "string"
+    arguments: {
+      "input": "string"
+    }
   })
 });
 

@@ -3,29 +3,40 @@
 Compares Excel spreadsheets in Diffchecker using standard values from data URLs.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/diffchecker/latest/actions/compare-excel-spreadsheets-standard-data-urls
+POST https://connect.mindcloud.co/v2/universal/apps/diffchecker/actions/compare-excel-spreadsheets-standard-data-urls/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Diffchecker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Diffchecker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/diffchecker/latest/actions/compare-excel-spreadsheets-standard-data-urls?connectionId=$CONNECTION_ID&leftSpreadsheet=string&rightSpreadsheet=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/diffchecker/actions/compare-excel-spreadsheets-standard-data-urls/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "leftSpreadsheet": "string",
+    "rightSpreadsheet": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "leftSpreadsheet": "string",
-  "rightSpreadsheet": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/diffchecker/latest/actions/compare-excel-spreadsheets-standard-data-urls?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/diffchecker/actions/compare-excel-spreadsheets-standard-data-urls/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "leftSpreadsheet": "string",
+      "rightSpreadsheet": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

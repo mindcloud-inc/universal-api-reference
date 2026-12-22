@@ -3,25 +3,27 @@
 Creates new links in Raven Tools.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/create-links
+POST https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/create-links/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Raven Tools `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Raven Tools `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/create-links" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/create-links/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "link": "JSON array of Raven link objects"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "link": "JSON array of Raven link objects"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/create-links', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/create-links/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ravenToo
   },
   body: JSON.stringify({
     connectionId,
-    "link": "JSON array of Raven link objects"
+    arguments: {
+      "link": "JSON array of Raven link objects"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

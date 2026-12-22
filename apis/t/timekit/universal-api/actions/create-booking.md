@@ -3,39 +3,20 @@
 Creates a new booking in Timekit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/timekit/latest/actions/create-booking
+POST https://connect.mindcloud.co/v2/universal/apps/timekit/actions/create-booking/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timekit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timekit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/timekit/latest/actions/create-booking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timekit/actions/create-booking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customer": {},
-  "description": "string",
-  "end": "string",
-  "graph": "string",
-  "resourceId": "string",
-  "start": "string",
-  "what": "string",
-  "where": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/timekit/latest/actions/create-booking', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "customer": {},
     "description": "string",
     "end": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/timekit/
     "start": "string",
     "what": "string",
     "where": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timekit/actions/create-booking/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customer": {},
+      "description": "string",
+      "end": "string",
+      "graph": "string",
+      "resourceId": "string",
+      "start": "string",
+      "what": "string",
+      "where": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

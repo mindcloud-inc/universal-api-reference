@@ -3,39 +3,20 @@
 Creates a new warehouse in Dukaan.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/create-warehouse
+POST https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/create-warehouse/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dukaan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dukaan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/create-warehouse" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/create-warehouse/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Main Warehouse",
-  "contactPersonName": "Suresh",
-  "mobileNumber": "9999999991",
-  "pincode": "560103",
-  "addressLine1": "Warehouse address",
-  "city": "Bangalore",
-  "state": "Karnataka",
-  "country": "in"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/create-warehouse', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "name": "Main Warehouse",
     "contactPersonName": "Suresh",
     "mobileNumber": "9999999991",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dukaan/l
     "city": "Bangalore",
     "state": "Karnataka",
     "country": "in"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/create-warehouse/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "Main Warehouse",
+      "contactPersonName": "Suresh",
+      "mobileNumber": "9999999991",
+      "pincode": "560103",
+      "addressLine1": "Warehouse address",
+      "city": "Bangalore",
+      "state": "Karnataka",
+      "country": "in"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

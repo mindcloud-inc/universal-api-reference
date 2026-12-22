@@ -3,29 +3,31 @@
 Creates a custom event in DMSales.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dMSales/latest/actions/add-custom-event
+POST https://connect.mindcloud.co/v2/universal/apps/dMSales/actions/add-custom-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DMSales `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DMSales `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dMSales/latest/actions/add-custom-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dMSales/actions/add-custom-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "mindcloud_test_event",
-  "custom": {
-    "source": "mindcloud",
-    "purpose": "wizard-validation"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "mindcloud_test_event",
+    "custom": {
+      "source": "mindcloud",
+      "purpose": "wizard-validation"
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dMSales/latest/actions/add-custom-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dMSales/actions/add-custom-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,8 +35,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dMSales/
   },
   body: JSON.stringify({
     connectionId,
-    "type": "mindcloud_test_event",
-    "custom": {"source":"mindcloud","purpose":"wizard-validation"}
+    arguments: {
+      "type": "mindcloud_test_event",
+      "custom": {"source":"mindcloud","purpose":"wizard-validation"}
+    }
   })
 });
 
@@ -43,7 +47,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

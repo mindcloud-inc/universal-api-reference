@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bigcommerce/latest/actions/create-product-metafield
+POST https://connect.mindcloud.co/v2/universal/apps/bigcommerce/actions/create-product-metafield/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BigCommerce `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BigCommerce `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bigcommerce/latest/actions/create-product-metafield" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigcommerce/actions/create-product-metafield/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "productId": "string",
-  "key": "string",
-  "value": "string",
-  "namespace": "Ava Chen",
-  "permissionSet": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "productId": "string",
+    "key": "string",
+    "value": "string",
+    "namespace": "Ava Chen",
+    "permissionSet": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bigcommerce/latest/actions/create-product-metafield', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigcommerce/actions/create-product-metafield/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bigcomme
   },
   body: JSON.stringify({
     connectionId,
-    "productId": "string",
-    "key": "string",
-    "value": "string",
-    "namespace": "Ava Chen",
-    "permissionSet": "string"
+    arguments: {
+      "productId": "string",
+      "key": "string",
+      "value": "string",
+      "namespace": "Ava Chen",
+      "permissionSet": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

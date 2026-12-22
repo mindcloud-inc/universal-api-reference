@@ -7,17 +7,19 @@ These examples use the MindCloud API key and Honeybadger connection described in
 Reports a check-in to Honeybadger by ID.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/honeybadger/latest/actions/ping-check-in" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/honeybadger/actions/ping-check-in/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "checkInId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "checkInId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/honeybadger/latest/actions/ping-check-in', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/honeybadger/actions/ping-check-in/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/honeybad
   },
   body: JSON.stringify({
     connectionId,
-    "checkInId": "string"
+    arguments: {
+      "checkInId": "string"
+    }
   })
 });
 

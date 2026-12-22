@@ -7,17 +7,19 @@ These examples use the MindCloud API key and Formspark connection described in [
 Creates a Formspark form submission from a JSON payload.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/formspark/latest/actions/submit-form-json" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formspark/actions/submit-form-json/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "your-form-id"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "your-form-id"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/formspark/latest/actions/submit-form-json', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formspark/actions/submit-form-json/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/formspar
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "your-form-id"
+    arguments: {
+      "formId": "your-form-id"
+    }
   })
 });
 

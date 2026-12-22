@@ -7,19 +7,26 @@ These examples use the MindCloud API key and HeadshotPro connection described in
 Retrieves organization details from HeadshotPro.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/headshotPro/latest/actions/get-organization?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/headshotPro/actions/get-organization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/headshotPro/latest/actions/get-organization?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/headshotPro/actions/get-organization/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,27 +54,31 @@ See the full [Get Organization action reference](actions/get-organization.md), o
 Adds members to a team in HeadshotPro.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/headshotPro/latest/actions/add-members-to-team" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/headshotPro/actions/add-members-to-team/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "teamId": "string",
-  "emails": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": "string",
+    "emails": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/headshotPro/latest/actions/add-members-to-team', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/headshotPro/actions/add-members-to-team/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "teamId": "string",
-    "emails": "ava@example.com"
+    arguments: {
+      "teamId": "string",
+      "emails": "ava@example.com"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LaGrowthMachine connection describe
 Retrieves members from LaGrowthMachine.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/laGrowthMachine/latest/actions/list-members?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/laGrowthMachine/actions/list-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/laGrowthMachine/latest/actions/list-members?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/laGrowthMachine/actions/list-members/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +55,21 @@ See the full [List Members action reference](actions/list-members.md), or [try i
 Creates an audience in LaGrowthMachine from a LinkedIn URL.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/laGrowthMachine/latest/actions/create-audience-from-linked-in-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/laGrowthMachine/actions/create-audience-from-linked-in-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "audience": "string",
-  "identityId": "string",
-  "linkedinUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audience": "string",
+    "identityId": "string",
+    "linkedinUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/laGrowthMachine/latest/actions/create-audience-from-linked-in-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/laGrowthMachine/actions/create-audience-from-linked-in-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +77,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/laGrowth
   },
   body: JSON.stringify({
     connectionId,
-    "audience": "string",
-    "identityId": "string",
-    "linkedinUrl": "https://example.com"
+    arguments: {
+      "audience": "string",
+      "identityId": "string",
+      "linkedinUrl": "https://example.com"
+    }
   })
 });
 

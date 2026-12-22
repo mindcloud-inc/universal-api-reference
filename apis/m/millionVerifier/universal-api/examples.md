@@ -7,19 +7,26 @@ These examples use the MindCloud API key and MillionVerifier connection describe
 Retrieves available API credits from MillionVerifier.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/millionVerifier/latest/actions/get-api-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/millionVerifier/actions/get-api-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/millionVerifier/latest/actions/get-api-credits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/millionVerifier/actions/get-api-credits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,25 +56,29 @@ See the full [Get API Credits action reference](actions/get-api-credits.md), or 
 Stops a verification file in MillionVerifier.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/millionVerifier/latest/actions/stop-verification-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/millionVerifier/actions/stop-verification-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/millionVerifier/latest/actions/stop-verification-file', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/millionVerifier/actions/stop-verification-file/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "fileId": 1
+    arguments: {
+      "fileId": 1
+    }
   })
 });
 

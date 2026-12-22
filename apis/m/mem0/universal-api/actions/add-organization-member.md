@@ -3,25 +3,27 @@
 Adds a member to an organization in Mem0.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mem0/latest/actions/add-organization-member
+POST https://connect.mindcloud.co/v2/universal/apps/mem0/actions/add-organization-member/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mem0 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mem0 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mem0/latest/actions/add-organization-member" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mem0/actions/add-organization-member/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "org_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "org_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mem0/latest/actions/add-organization-member', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mem0/actions/add-organization-member/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mem0/lat
   },
   body: JSON.stringify({
     connectionId,
-    "org_id": "string"
+    arguments: {
+      "org_id": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

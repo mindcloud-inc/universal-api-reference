@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Customers.ai connection described i
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/customersai/latest/actions/list-contact-ids?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customersai/actions/list-contact-ids/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/customersai/latest/actions/list-contact-ids?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customersai/actions/list-contact-ids/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [List Contact IDs action reference](actions/list-contact-ids.md), o
 Creates an SMS contact in Customers.ai, or updates an existing match.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/customersai/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customersai/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "phone": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phone": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/customersai/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customersai/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/customer
   },
   body: JSON.stringify({
     connectionId,
-    "phone": "string"
+    arguments: {
+      "phone": "string"
+    }
   })
 });
 

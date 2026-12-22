@@ -3,33 +3,35 @@
 Creates a new form action in your Form.io project.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/formio/latest/actions/create-form-action
+POST https://connect.mindcloud.co/v2/universal/apps/formio/actions/create-form-action/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Form.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Form.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/formio/latest/actions/create-form-action" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formio/actions/create-form-action/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string",
-  "title": "string",
-  "name": "Ava Chen",
-  "handler[]": [
-    "string"
-  ],
-  "method[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string",
+    "title": "string",
+    "name": "Ava Chen",
+    "handler[]": [
+      "string"
+    ],
+    "method[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/formio/latest/actions/create-form-action', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formio/actions/create-form-action/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -37,11 +39,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/formio/l
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string",
-    "title": "string",
-    "name": "Ava Chen",
-    "handler[]": ["string"],
-    "method[]": ["string"]
+    arguments: {
+      "formId": "string",
+      "title": "string",
+      "name": "Ava Chen",
+      "handler[]": ["string"],
+      "method[]": ["string"]
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

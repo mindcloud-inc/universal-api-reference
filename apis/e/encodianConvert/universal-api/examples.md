@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Encodian - Convert connection descr
 Retrieves an operation status from Encodian - Convert.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/conversion-get-operation-status?connectionId=$CONNECTION_ID&operationId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/conversion-get-operation-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "operationId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "operationId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/conversion-get-operation-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/conversion-get-operation-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "operationId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,21 +65,23 @@ See the full [Get an Operation Status action reference](actions/conversion-get-o
 Creates a converted file from a CAD file in Encodian - Convert.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-cad" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-cad/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "outputFormatParameter": "string",
-  "outputFilename": "Ava Chen",
-  "fileName": "Ava Chen",
-  "fileContent": "string",
-  "outputFormat": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "outputFormatParameter": "string",
+    "outputFilename": "Ava Chen",
+    "fileName": "Ava Chen",
+    "fileContent": "string",
+    "outputFormat": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-cad', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-cad/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,11 +89,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "outputFormatParameter": "string",
-    "outputFilename": "Ava Chen",
-    "fileName": "Ava Chen",
-    "fileContent": "string",
-    "outputFormat": "string"
+    arguments: {
+      "outputFormatParameter": "string",
+      "outputFilename": "Ava Chen",
+      "fileName": "Ava Chen",
+      "fileContent": "string",
+      "outputFormat": "string"
+    }
   })
 });
 

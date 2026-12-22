@@ -26,3 +26,4 @@
 | `Vendor_Cr_Memo_No` | body | `string` | no | — |
 | `Applies_to_Doc_Type` | body | `string` | no | — |
 | `Applies_to_Doc_No` | body | `string` | no | — |
+| `No` | body | `string` | no | — |

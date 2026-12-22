@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Mifiel connection described in [aut
 Retrieves webhook endpoint records from Mifiel.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mifiel/latest/actions/list-webhooks?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mifiel/actions/list-webhooks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mifiel/latest/actions/list-webhooks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mifiel/actions/list-webhooks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [List Webhooks action reference](actions/list-webhooks.md), or [try
 Creates a new document in Mifiel.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mifiel/latest/actions/create-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mifiel/actions/create-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string",
-  "signatories[].email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string",
+    "signatories[].email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mifiel/latest/actions/create-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mifiel/actions/create-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mifiel/l
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string",
-    "signatories[].email": "ava@example.com"
+    arguments: {
+      "file": "string",
+      "signatories[].email": "ava@example.com"
+    }
   })
 });
 

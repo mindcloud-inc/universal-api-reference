@@ -11,50 +11,55 @@ Create and share calendar links, subscription calendars, and RSVPs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/calendarLink/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendarLink/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collections](actions/list-collections.md) | GET | Retrieves collections from a CalendarLink organization. |
+| [List Collections](actions/list-collections.md) | read | Retrieves collections from a CalendarLink organization. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from a CalendarLink organization. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from a CalendarLink organization. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from a CalendarLink organization. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from a CalendarLink organization. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in a CalendarLink organization. |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from a CalendarLink organization. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from a CalendarLink organization. |
-| [List Past Events](actions/list-past-events.md) | GET | Retrieves past events from a CalendarLink organization. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in a CalendarLink organization. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from a CalendarLink organization. |
+| [List Events](actions/list-events.md) | read | Retrieves events from a CalendarLink organization. |
+| [List Past Events](actions/list-past-events.md) | read | Retrieves past events from a CalendarLink organization. |
 
 ### Event Registration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Registrations](actions/list-event-registrations.md) | GET | Retrieves event registrations from a CalendarLink event. |
+| [List Event Registrations](actions/list-event-registrations.md) | read | Retrieves event registrations from a CalendarLink event. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from CalendarLink. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from CalendarLink. |
 

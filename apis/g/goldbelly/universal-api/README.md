@@ -11,51 +11,56 @@ Goldbelly 3PL API wrapper for orders, tracking, product inventory, subproduct in
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goldbelly/latest/actions/list-products?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goldbelly/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Gift Card
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Gift Card](actions/create-gift-card.md) | POST |  |
-| [Debit Gift Card](actions/debit-gift-card.md) | PUT |  |
-| [Get Gift Card](actions/get-gift-card.md) | GET |  |
+| [Create Gift Card](actions/create-gift-card.md) | create |  |
+| [Debit Gift Card](actions/debit-gift-card.md) | update |  |
+| [Get Gift Card](actions/get-gift-card.md) | read |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Update Orders](actions/bulk-update-orders.md) | PUT |  |
-| [List Orders](actions/list-orders.md) | GET |  |
+| [Bulk Update Orders](actions/bulk-update-orders.md) | update |  |
+| [List Orders](actions/list-orders.md) | read |  |
 
 ### Product Variants
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Update Subproducts](actions/bulk-update-subproducts.md) | PUT |  |
-| [List Subproducts](actions/list-subproducts.md) | GET |  |
+| [Bulk Update Subproducts](actions/bulk-update-subproducts.md) | update |  |
+| [List Subproducts](actions/list-subproducts.md) | read |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Update Products](actions/bulk-update-products.md) | PUT |  |
-| [List Products](actions/list-products.md) | GET |  |
+| [Bulk Update Products](actions/bulk-update-products.md) | update |  |
+| [List Products](actions/list-products.md) | read |  |
 
 ### Tracking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tracking](actions/get-tracking.md) | GET |  |
+| [Get Tracking](actions/get-tracking.md) | read |  |
 

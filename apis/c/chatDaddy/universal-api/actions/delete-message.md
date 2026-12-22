@@ -3,30 +3,42 @@
 Deletes an existing message from ChatDaddy.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/delete-message
+POST https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/delete-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChatDaddy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChatDaddy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/delete-message?connectionId=$CONNECTION_ID&accountId=acc_9d2c3b61-174e-42c5-be_0804&chatId=sample-chat-id&id=sample-message-id" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/delete-message/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "acc_9d2c3b61-174e-42c5-be_0804",
+    "chatId": "sample-chat-id",
+    "id": "sample-message-id"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accountId": "acc_9d2c3b61-174e-42c5-be_0804",
-  "chatId": "sample-chat-id",
-  "id": "sample-message-id"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/delete-message?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/delete-message/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountId": "acc_9d2c3b61-174e-42c5-be_0804",
+      "chatId": "sample-chat-id",
+      "id": "sample-message-id"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

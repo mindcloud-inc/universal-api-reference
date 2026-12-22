@@ -3,28 +3,30 @@
 Creates a commerce user payment method in Goody.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/goody/latest/actions/create-commerce-user-payment-method
+POST https://connect.mindcloud.co/v2/universal/apps/goody/actions/create-commerce-user-payment-method/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Goody `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Goody `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goody/latest/actions/create-commerce-user-payment-method" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goody/actions/create-commerce-user-payment-method/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cardholderName": "Ava Chen",
-  "commerceEndUserId": "string",
-  "interimCardKey": "string",
-  "billingAddress": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cardholderName": "Ava Chen",
+    "commerceEndUserId": "string",
+    "interimCardKey": "string",
+    "billingAddress": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goody/latest/actions/create-commerce-user-payment-method', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goody/actions/create-commerce-user-payment-method/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goody/la
   },
   body: JSON.stringify({
     connectionId,
-    "cardholderName": "Ava Chen",
-    "commerceEndUserId": "string",
-    "interimCardKey": "string",
-    "billingAddress": {}
+    arguments: {
+      "cardholderName": "Ava Chen",
+      "commerceEndUserId": "string",
+      "interimCardKey": "string",
+      "billingAddress": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

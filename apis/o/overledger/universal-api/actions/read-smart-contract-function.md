@@ -3,30 +3,45 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/overledger/latest/actions/read-smart-contract-function
+POST https://connect.mindcloud.co/v2/universal/apps/overledger/actions/read-smart-contract-function/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Overledger `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Overledger `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/overledger/latest/actions/read-smart-contract-function?connectionId=$CONNECTION_ID&location=%5Bobject%20Object%5D&functionName=Ava%20Chen&smartContractId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/overledger/actions/read-smart-contract-function/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "location": {
+      "network": "ethereum sepolia testnet",
+      "technology": "ethereum"
+    },
+    "functionName": "Ava Chen",
+    "smartContractId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "location": "[object Object]",
-  "functionName": "Ava Chen",
-  "smartContractId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/overledger/latest/actions/read-smart-contract-function?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/overledger/actions/read-smart-contract-function/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "location": {"network":"ethereum sepolia testnet","technology":"ethereum"},
+      "functionName": "Ava Chen",
+      "smartContractId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +49,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

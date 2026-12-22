@@ -3,31 +3,44 @@
 Retrieves a query plan from Firebolt.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/explain-query
+POST https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/explain-query/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Firebolt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Firebolt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/explain-query?connectionId=$CONNECTION_ID&engineUrl=account-1-mindcloud.api.us-east-1.app.firebolt.io&engineName=mc_fb_act_20260422_engine&database=mc_fb_act_20260422_db&statement=SELECT%20*%20FROM%20mc_stage3_20260422_table1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/explain-query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engineUrl": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+    "engineName": "mc_fb_act_20260422_engine",
+    "database": "mc_fb_act_20260422_db",
+    "statement": "SELECT * FROM mc_stage3_20260422_table1"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "engineUrl": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
-  "engineName": "mc_fb_act_20260422_engine",
-  "database": "mc_fb_act_20260422_db",
-  "statement": "SELECT * FROM mc_stage3_20260422_table1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/explain-query?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/explain-query/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "engineUrl": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+      "engineName": "mc_fb_act_20260422_engine",
+      "database": "mc_fb_act_20260422_db",
+      "statement": "SELECT * FROM mc_stage3_20260422_table1"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

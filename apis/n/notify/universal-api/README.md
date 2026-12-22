@@ -11,67 +11,72 @@ Send web push notifications to Notify channels, inspect channel metadata and rec
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Channel Info](actions/get-current-channel-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/notify/latest/actions/get-current-channel-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/notify/actions/get-current-channel-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### API Keys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel Public Key](actions/get-channel-public-key.md) | GET | Retrieves the channel public key from Notify. |
-| [Get Current Channel Public Key](actions/get-current-channel-public-key.md) | GET | Retrieves the current channel public key from Notify. |
+| [Get Channel Public Key](actions/get-channel-public-key.md) | read | Retrieves the channel public key from Notify. |
+| [Get Current Channel Public Key](actions/get-current-channel-public-key.md) | read | Retrieves the current channel public key from Notify. |
 
 ### Channels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Channel](actions/create-channel.md) | POST | Creates a new channel in Notify. |
-| [Get Channel Info](actions/get-channel-info.md) | GET | Retrieves channel details from Notify. |
-| [Get Current Channel Info](actions/get-current-channel-info.md) | GET | Retrieves current channel details from Notify. |
+| [Create Channel](actions/create-channel.md) | create | Creates a new channel in Notify. |
+| [Get Channel Info](actions/get-channel-info.md) | read | Retrieves channel details from Notify. |
+| [Get Current Channel Info](actions/get-current-channel-info.md) | read | Retrieves current channel details from Notify. |
 
 ### Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel Endpoint URL](actions/get-channel-endpoint-url.md) | GET | Retrieves the channel endpoint URL from Notify. |
-| [Get Channel Page URL](actions/get-channel-page-url.md) | GET | Retrieves the channel page URL from Notify. |
-| [Get Channel URLs](actions/get-channel-ur-ls.md) | GET | Retrieves channel URLs from Notify. |
-| [Get Current Channel Endpoint URL](actions/get-current-channel-endpoint-url.md) | GET | Retrieves the current channel endpoint URL from Notify. |
-| [Get Current Channel Page URL](actions/get-current-channel-page-url.md) | GET | Retrieves the current channel page URL from Notify. |
-| [Get Current Channel URLs](actions/get-current-channel-ur-ls.md) | GET | Retrieves current channel URLs from Notify. |
+| [Get Channel Endpoint URL](actions/get-channel-endpoint-url.md) | read | Retrieves the channel endpoint URL from Notify. |
+| [Get Channel Page URL](actions/get-channel-page-url.md) | read | Retrieves the channel page URL from Notify. |
+| [Get Channel URLs](actions/get-channel-ur-ls.md) | read | Retrieves channel URLs from Notify. |
+| [Get Current Channel Endpoint URL](actions/get-current-channel-endpoint-url.md) | read | Retrieves the current channel endpoint URL from Notify. |
+| [Get Current Channel Page URL](actions/get-current-channel-page-url.md) | read | Retrieves the current channel page URL from Notify. |
+| [Get Current Channel URLs](actions/get-current-channel-ur-ls.md) | read | Retrieves current channel URLs from Notify. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel QR Code](actions/get-channel-qr-code.md) | GET | Retrieves the channel QR code from Notify. |
-| [Get Current Channel QR Code](actions/get-current-channel-qr-code.md) | GET | Retrieves the current channel QR code from Notify. |
+| [Get Channel QR Code](actions/get-channel-qr-code.md) | read | Retrieves the channel QR code from Notify. |
+| [Get Current Channel QR Code](actions/get-current-channel-qr-code.md) | read | Retrieves the current channel QR code from Notify. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Latest Channel Message](actions/get-latest-channel-message.md) | GET | Retrieves the latest channel message from Notify. |
-| [Get Latest Current Channel Message](actions/get-latest-current-channel-message.md) | GET | Retrieves the latest current channel message from Notify. |
-| [List Channel Messages](actions/list-channel-messages.md) | GET | Retrieves channel messages from Notify. |
-| [List Current Channel Messages](actions/list-current-channel-messages.md) | GET | Retrieves current channel messages from Notify. |
+| [Get Latest Channel Message](actions/get-latest-channel-message.md) | read | Retrieves the latest channel message from Notify. |
+| [Get Latest Current Channel Message](actions/get-latest-current-channel-message.md) | read | Retrieves the latest current channel message from Notify. |
+| [List Channel Messages](actions/list-channel-messages.md) | read | Retrieves channel messages from Notify. |
+| [List Current Channel Messages](actions/list-current-channel-messages.md) | read | Retrieves current channel messages from Notify. |
 
 ### Notifications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Channel Delivery Results](actions/list-channel-delivery-results.md) | GET | Retrieves channel delivery results from Notify. |
-| [List Current Channel Delivery Results](actions/list-current-channel-delivery-results.md) | GET | Retrieves current channel delivery results from Notify. |
-| [Send Channel Message](actions/send-channel-message.md) | POST | Creates a new message in a Notify channel. |
-| [Send Current Channel Message](actions/send-current-channel-message.md) | POST | Creates a new message in the current Notify channel. |
+| [List Channel Delivery Results](actions/list-channel-delivery-results.md) | read | Retrieves channel delivery results from Notify. |
+| [List Current Channel Delivery Results](actions/list-current-channel-delivery-results.md) | read | Retrieves current channel delivery results from Notify. |
+| [Send Channel Message](actions/send-channel-message.md) | create | Creates a new message in a Notify channel. |
+| [Send Current Channel Message](actions/send-current-channel-message.md) | create | Creates a new message in the current Notify channel. |
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Firebase connection described in [a
 Retrieves Firebase projects.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/firebase/latest/actions/list-firebase-projects?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebase/actions/list-firebase-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/firebase/latest/actions/list-firebase-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebase/actions/list-firebase-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,17 +64,19 @@ See the full [List Firebase Projects action reference](actions/list-firebase-pro
 Adds Firebase to a Google Cloud project.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/firebase/latest/actions/add-firebase-to-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebase/actions/add-firebase-to-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/firebase/latest/actions/add-firebase-to-project', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebase/actions/add-firebase-to-project/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,7 +84,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/firebase
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string"
+    arguments: {
+      "projectId": "string"
+    }
   })
 });
 

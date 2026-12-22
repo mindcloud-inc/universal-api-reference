@@ -7,22 +7,36 @@ These examples use the MindCloud API key and GoAffPro connection described in [a
 Retrieves a list of affiliates from GoAffPro.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goAffPro/latest/actions/list-affiliates?connectionId=$CONNECTION_ID&limit=25&offset=0&fields%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goAffPro/actions/list-affiliates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fields[]": [
+      "string"
+    ]
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "fields[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/goAffPro/latest/actions/list-affiliates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goAffPro/actions/list-affiliates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fields[]": ["string"]
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -76,17 +90,19 @@ See the full [List Affiliates action reference](actions/list-affiliates.md), or 
 Creates a new affiliate in GoAffPro.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goAffPro/latest/actions/create-affiliate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goAffPro/actions/create-affiliate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goAffPro/latest/actions/create-affiliate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goAffPro/actions/create-affiliate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -94,7 +110,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goAffPro
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com"
+    arguments: {
+      "email": "ava@example.com"
+    }
   })
 });
 

@@ -3,30 +3,44 @@
 Searches a Deepset pipeline with one or more queries.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/deepset/latest/actions/search-pipeline
+POST https://connect.mindcloud.co/v2/universal/apps/deepset/actions/search-pipeline/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Deepset `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Deepset `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/deepset/latest/actions/search-pipeline?connectionId=$CONNECTION_ID&queries%5B%5D=string&workspaceName=Ava%20Chen&pipelineName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepset/actions/search-pipeline/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "queries[]": [
+      "string"
+    ],
+    "workspaceName": "Ava Chen",
+    "pipelineName": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "queries[]": "string",
-  "workspaceName": "Ava Chen",
-  "pipelineName": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/deepset/latest/actions/search-pipeline?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deepset/actions/search-pipeline/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "queries[]": ["string"],
+      "workspaceName": "Ava Chen",
+      "pipelineName": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

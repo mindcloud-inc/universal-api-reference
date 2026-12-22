@@ -7,21 +7,30 @@ These examples use the MindCloud API key and HelpCrunch connection described in 
 Retrieves a list of customers from HelpCrunch.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/helpCrunch/latest/actions/list-customers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/helpCrunch/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/helpCrunch/latest/actions/list-customers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/helpCrunch/actions/list-customers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -72,18 +81,20 @@ See the full [List Customers action reference](actions/list-customers.md), or [t
 Creates a new customer event in HelpCrunch.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/helpCrunch/latest/actions/add-customer-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/helpCrunch/actions/add-customer-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customer": 1,
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customer": 1,
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/helpCrunch/latest/actions/add-customer-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/helpCrunch/actions/add-customer-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -91,8 +102,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/helpCrun
   },
   body: JSON.stringify({
     connectionId,
-    "customer": 1,
-    "name": "Ava Chen"
+    arguments: {
+      "customer": 1,
+      "name": "Ava Chen"
+    }
   })
 });
 

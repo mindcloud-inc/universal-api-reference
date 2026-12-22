@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Otiom connection described in [auth
 Retrieves patients from Otiom.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/otiom/latest/actions/list-patients?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/otiom/actions/list-patients/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/otiom/latest/actions/list-patients?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/otiom/actions/list-patients/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -70,17 +77,19 @@ See the full [List Patients action reference](actions/list-patients.md), or [try
 Creates a new geofence in Otiom.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/otiom/latest/actions/create-geofence" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/otiom/actions/create-geofence/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "points": "12.5683,55.6761,12.5684,55.6761,12.5683,55.6762"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "points": "12.5683,55.6761,12.5684,55.6761,12.5683,55.6762"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/otiom/latest/actions/create-geofence', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/otiom/actions/create-geofence/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -88,7 +97,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/otiom/la
   },
   body: JSON.stringify({
     connectionId,
-    "points": "12.5683,55.6761,12.5684,55.6761,12.5683,55.6762"
+    arguments: {
+      "points": "12.5683,55.6761,12.5684,55.6761,12.5683,55.6762"
+    }
   })
 });
 

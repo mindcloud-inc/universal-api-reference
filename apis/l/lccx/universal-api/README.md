@@ -11,64 +11,69 @@ Create, manage, and measure short links with lc.cx
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lccx/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lccx/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves account details from lc.cx. |
+| [Get Account](actions/get-account.md) | read | Retrieves account details from lc.cx. |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Domain](actions/get-domain.md) | GET | Retrieves a branded domain from lc.cx. |
-| [List Domains](actions/list-domains.md) | GET | Retrieves branded domains from lc.cx. |
+| [Get Domain](actions/get-domain.md) | read | Retrieves a branded domain from lc.cx. |
+| [List Domains](actions/list-domains.md) | read | Retrieves branded domains from lc.cx. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Short Link](actions/create-short-link.md) | POST | Creates a new short link in lc.cx. |
-| [Delete Link](actions/delete-link.md) | DELETE | Deletes an existing short link from lc.cx. |
-| [Find Link By Path And Domain](actions/find-link-by-path-and-domain.md) | GET | Finds a short link in lc.cx by path and domain. |
-| [Get Link](actions/get-link.md) | GET | Retrieves a short link from lc.cx. |
-| [List Links](actions/list-links.md) | GET | Retrieves the latest short links from lc.cx. |
-| [Update Link](actions/update-link.md) | PUT | Updates an existing short link in lc.cx. |
+| [Create Short Link](actions/create-short-link.md) | create | Creates a new short link in lc.cx. |
+| [Delete Link](actions/delete-link.md) | delete | Deletes an existing short link from lc.cx. |
+| [Find Link By Path And Domain](actions/find-link-by-path-and-domain.md) | read | Finds a short link in lc.cx by path and domain. |
+| [Get Link](actions/get-link.md) | read | Retrieves a short link from lc.cx. |
+| [List Links](actions/list-links.md) | read | Retrieves the latest short links from lc.cx. |
+| [Update Link](actions/update-link.md) | update | Updates an existing short link in lc.cx. |
 
 ### Linkstatistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Link Click Statistics](actions/get-link-click-statistics.md) | GET | Retrieves click statistics for a short link in lc.cx. |
+| [Get Link Click Statistics](actions/get-link-click-statistics.md) | read | Retrieves click statistics for a short link in lc.cx. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tags](actions/create-tags.md) | POST | Creates one or more tags in lc.cx. |
-| [Delete Tag](actions/delete-tag.md) | DELETE | Deletes an existing tag from lc.cx. |
-| [Delete Tags in Bulk](actions/delete-tags-in-bulk.md) | DELETE | Deletes tags in bulk from lc.cx. |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a tag from lc.cx. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from lc.cx. |
-| [Update Tag](actions/update-tag.md) | PUT | Updates an existing tag in lc.cx. |
-| [Update Tags in Bulk](actions/update-tags-in-bulk.md) | PUT | Updates tags in bulk in lc.cx. |
+| [Create Tags](actions/create-tags.md) | create | Creates one or more tags in lc.cx. |
+| [Delete Tag](actions/delete-tag.md) | delete | Deletes an existing tag from lc.cx. |
+| [Delete Tags in Bulk](actions/delete-tags-in-bulk.md) | delete | Deletes tags in bulk from lc.cx. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a tag from lc.cx. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from lc.cx. |
+| [Update Tag](actions/update-tag.md) | update | Updates an existing tag in lc.cx. |
+| [Update Tags in Bulk](actions/update-tags-in-bulk.md) | update | Updates tags in bulk in lc.cx. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves workspaces and branded domains from lc.cx. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves workspaces and branded domains from lc.cx. |
 

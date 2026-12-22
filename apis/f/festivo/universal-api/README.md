@@ -11,28 +11,33 @@ Festivo provides a public holidays API for retrieving country holiday calendars,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Available Countries](actions/list-available-countries.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/festivo/latest/actions/list-available-countries?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/festivo/actions/list-available-countries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Countries](actions/list-available-countries.md) | GET | Retrieves available country codes from Festivo. |
+| [List Available Countries](actions/list-available-countries.md) | read | Retrieves available country codes from Festivo. |
 
 ### Public Holiday
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Holidays](actions/list-public-holidays.md) | GET | Retrieves public holidays for a country and year from Festivo. |
+| [List Public Holidays](actions/list-public-holidays.md) | read | Retrieves public holidays for a country and year from Festivo. |
 

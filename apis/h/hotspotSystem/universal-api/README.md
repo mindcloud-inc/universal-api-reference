@@ -11,75 +11,80 @@ Cloud-based hotspot management platform for guest Wi-Fi operations, locations, v
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Credentials](actions/verify-credentials.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hotspotSystem/latest/actions/verify-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hotspotSystem/actions/verify-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET | Retrieves the resource owner's customers from HotspotSystem. |
-| [List Customers by Location](actions/list-customers-by-location.md) | GET | Retrieves customers at a specific location from HotspotSystem. |
+| [List Customers](actions/list-customers.md) | read | Retrieves the resource owner's customers from HotspotSystem. |
+| [List Customers by Location](actions/list-customers-by-location.md) | read | Retrieves customers at a specific location from HotspotSystem. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Locations](actions/list-locations.md) | GET | Retrieves the resource owner's locations from HotspotSystem. |
+| [List Locations](actions/list-locations.md) | read | Retrieves the resource owner's locations from HotspotSystem. |
 
 ### Location Option
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Location Options](actions/list-location-options.md) | GET | Retrieves the resource owner's locations as options from HotspotSystem. |
+| [List Location Options](actions/list-location-options.md) | read | Retrieves the resource owner's locations as options from HotspotSystem. |
 
 ### Mac Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List MAC Transactions](actions/list-mac-transactions.md) | GET | Retrieves the resource owner's MAC transactions from HotspotSystem. |
-| [List MAC Transactions by Location](actions/list-mac-transactions-by-location.md) | GET | Retrieves MAC transactions at a specific location from HotspotSystem. |
+| [List MAC Transactions](actions/list-mac-transactions.md) | read | Retrieves the resource owner's MAC transactions from HotspotSystem. |
+| [List MAC Transactions by Location](actions/list-mac-transactions-by-location.md) | read | Retrieves MAC transactions at a specific location from HotspotSystem. |
 
 ### Owner
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Credentials](actions/verify-credentials.md) | GET | Verifies HotspotSystem credentials and retrieves owner details. |
+| [Verify Credentials](actions/verify-credentials.md) | read | Verifies HotspotSystem credentials and retrieves owner details. |
 
 ### Paid Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Paid Transactions](actions/list-paid-transactions.md) | GET | Retrieves the resource owner's paid transactions from HotspotSystem. |
+| [List Paid Transactions](actions/list-paid-transactions.md) | read | Retrieves the resource owner's paid transactions from HotspotSystem. |
 
 ### Social Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Social Transactions](actions/list-social-transactions.md) | GET | Retrieves the resource owner's social transactions from HotspotSystem. |
-| [List Social Transactions by Location](actions/list-social-transactions-by-location.md) | GET | Retrieves social transactions at a specific location from HotspotSystem. |
+| [List Social Transactions](actions/list-social-transactions.md) | read | Retrieves the resource owner's social transactions from HotspotSystem. |
+| [List Social Transactions by Location](actions/list-social-transactions-by-location.md) | read | Retrieves social transactions at a specific location from HotspotSystem. |
 
 ### Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscribers](actions/list-subscribers.md) | GET | Retrieves the resource owner's subscribers from HotspotSystem. |
-| [List Subscribers by Location](actions/list-subscribers-by-location.md) | GET | Retrieves subscribers at a specific location from HotspotSystem. |
+| [List Subscribers](actions/list-subscribers.md) | read | Retrieves the resource owner's subscribers from HotspotSystem. |
+| [List Subscribers by Location](actions/list-subscribers-by-location.md) | read | Retrieves subscribers at a specific location from HotspotSystem. |
 
 ### Voucher Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Voucher Transactions](actions/list-voucher-transactions.md) | GET | Retrieves the resource owner's voucher transactions from HotspotSystem. |
-| [List Voucher Transactions by Location](actions/list-voucher-transactions-by-location.md) | GET | Retrieves voucher transactions at a specific location from HotspotSystem. |
+| [List Voucher Transactions](actions/list-voucher-transactions.md) | read | Retrieves the resource owner's voucher transactions from HotspotSystem. |
+| [List Voucher Transactions by Location](actions/list-voucher-transactions-by-location.md) | read | Retrieves voucher transactions at a specific location from HotspotSystem. |
 

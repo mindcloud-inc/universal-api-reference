@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Worldwide Bank Holidays connection 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/worldwideBankHolidays/latest/actions/check-today-public-holiday?connectionId=$CONNECTION_ID&countryCode=US" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/worldwideBankHolidays/actions/check-today-public-holiday/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "countryCode": "US"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "countryCode": "US"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/worldwideBankHolidays/latest/actions/check-today-public-holiday?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/worldwideBankHolidays/actions/check-today-public-holiday/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "countryCode": "US"
+    }
+  })
 });
 
 const { success, data } = await response.json();

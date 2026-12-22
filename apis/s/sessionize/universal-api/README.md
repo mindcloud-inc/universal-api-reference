@@ -10,46 +10,53 @@ Read public Sessionize event schedules, sessions, speakers, rooms, categories, a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get All Event Data](actions/get-all-event-data.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sessionize/latest/actions/get-all-event-data?connectionId=$CONNECTION_ID&endpointId=jl4ktls0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sessionize/actions/get-all-event-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "endpointId": "jl4ktls0"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Event Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Event Data](actions/get-all-event-data.md) | GET | Retrieves all event data from Sessionize. |
+| [Get All Event Data](actions/get-all-event-data.md) | read | Retrieves all event data from Sessionize. |
 
 ### Schedule Day
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Schedule Days](actions/list-schedule-days.md) | GET | Retrieves event schedule days from Sessionize. |
+| [List Schedule Days](actions/list-schedule-days.md) | read | Retrieves event schedule days from Sessionize. |
 
 ### Session Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Session Groups](actions/list-session-groups.md) | GET | Retrieves grouped event sessions from Sessionize. |
+| [List Session Groups](actions/list-session-groups.md) | read | Retrieves grouped event sessions from Sessionize. |
 
 ### Speaker
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Speakers](actions/list-speakers.md) | GET | Retrieves event speaker profiles from Sessionize. |
+| [List Speakers](actions/list-speakers.md) | read | Retrieves event speaker profiles from Sessionize. |
 
 ### Speaker Wall Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Speaker Wall](actions/list-speaker-wall.md) | GET | Retrieves speaker wall profiles from Sessionize. |
+| [List Speaker Wall](actions/list-speaker-wall.md) | read | Retrieves speaker wall profiles from Sessionize. |
 

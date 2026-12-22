@@ -3,27 +3,29 @@
 Creates a new lead in Jaldi.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/jaldi/latest/actions/create-lead
+POST https://connect.mindcloud.co/v2/universal/apps/jaldi/actions/create-lead/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jaldi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jaldi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jaldi/latest/actions/create-lead" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jaldi/actions/create-lead/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "string",
-  "firstName": "Ava",
-  "phone": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "string",
+    "firstName": "Ava",
+    "phone": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jaldi/latest/actions/create-lead', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jaldi/actions/create-lead/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jaldi/la
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": "string",
-    "firstName": "Ava",
-    "phone": "string"
+    arguments: {
+      "campaignId": "string",
+      "firstName": "Ava",
+      "phone": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

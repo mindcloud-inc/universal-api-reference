@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Wrike connection described in [auth
 Finds tasks in Wrike.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wrike/latest/actions/list-tasks?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wrike/actions/list-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wrike/latest/actions/list-tasks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wrike/actions/list-tasks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,18 +65,20 @@ See the full [List Tasks action reference](actions/list-tasks.md), or [try it in
 Creates a new folder in a Wrike folder.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wrike/latest/actions/create-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wrike/actions/create-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "folderId": "string",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "folderId": "string",
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wrike/latest/actions/create-folder', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wrike/actions/create-folder/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wrike/la
   },
   body: JSON.stringify({
     connectionId,
-    "folderId": "string",
-    "title": "string"
+    arguments: {
+      "folderId": "string",
+      "title": "string"
+    }
   })
 });
 

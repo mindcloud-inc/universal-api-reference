@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Senja connection described in [auth
 Retrieves testimonials from your Senja project.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/senja/latest/actions/list-testimonials?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/senja/actions/list-testimonials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/senja/latest/actions/list-testimonials?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/senja/actions/list-testimonials/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +60,19 @@ See the full [List Testimonials action reference](actions/list-testimonials.md),
 Creates a testimonial in your Senja project.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/senja/latest/actions/create-testimonial" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/senja/actions/create-testimonial/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/senja/latest/actions/create-testimonial', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/senja/actions/create-testimonial/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/senja/la
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

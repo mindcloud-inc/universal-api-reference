@@ -11,76 +11,81 @@ Read-only wrapper for the Dropmark Feed API, covering activity feeds and collect
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Activity](actions/get-activity.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dropmark/latest/actions/get-activity?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dropmark/actions/get-activity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity](actions/get-activity.md) | GET |  |
+| [Get Activity](actions/get-activity.md) | read |  |
 
 ### Activity Feed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity Feed](actions/get-activity-feed.md) | GET |  |
+| [Get Activity Feed](actions/get-activity-feed.md) | read |  |
 
 ### Activity Rss
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity RSS](actions/get-activity-rss.md) | GET |  |
+| [Get Activity RSS](actions/get-activity-rss.md) | read |  |
 
 ### Activity Xml
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity XML](actions/get-activity-xml.md) | GET |  |
+| [Get Activity XML](actions/get-activity-xml.md) | read |  |
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection](actions/get-collection.md) | GET |  |
+| [Get Collection](actions/get-collection.md) | read |  |
 
 ### Collection Csv
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection CSV](actions/get-collection-csv.md) | GET |  |
+| [Get Collection CSV](actions/get-collection-csv.md) | read |  |
 
 ### Collection Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection Export](actions/get-collection-export.md) | GET |  |
+| [Get Collection Export](actions/get-collection-export.md) | read |  |
 
 ### Collection Pls
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection PLS](actions/get-collection-pls.md) | GET |  |
+| [Get Collection PLS](actions/get-collection-pls.md) | read |  |
 
 ### Collection Rss
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection RSS](actions/get-collection-rss.md) | GET |  |
+| [Get Collection RSS](actions/get-collection-rss.md) | read |  |
 
 ### Collection Xml
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection XML](actions/get-collection-xml.md) | GET |  |
+| [Get Collection XML](actions/get-collection-xml.md) | read |  |
 

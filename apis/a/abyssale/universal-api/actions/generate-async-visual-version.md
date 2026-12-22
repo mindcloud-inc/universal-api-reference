@@ -3,30 +3,32 @@
 Generates a visual variation asynchronously in Abyssale.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/generate-async-visual-version
+POST https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/generate-async-visual-version/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Abyssale `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Abyssale `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/generate-async-visual-version" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/generate-async-visual-version/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "design_id": "string",
-  "original_visual_id": "string",
-  "elements": {},
-  "template_format_names[]": [
-    "Ava Chen"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "design_id": "string",
+    "original_visual_id": "string",
+    "elements": {},
+    "template_format_names[]": [
+      "Ava Chen"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/generate-async-visual-version', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/generate-async-visual-version/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/abyssale
   },
   body: JSON.stringify({
     connectionId,
-    "design_id": "string",
-    "original_visual_id": "string",
-    "elements": {},
-    "template_format_names[]": ["Ava Chen"]
+    arguments: {
+      "design_id": "string",
+      "original_visual_id": "string",
+      "elements": {},
+      "template_format_names[]": ["Ava Chen"]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

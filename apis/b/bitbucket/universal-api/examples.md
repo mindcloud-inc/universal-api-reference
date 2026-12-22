@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Bitbucket connection described in [
 Retrieves a workspace from Bitbucket.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bitbucket/latest/actions/get-workspace?connectionId=$CONNECTION_ID&workspace=mindcloudbitbucket20260409" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bitbucket/actions/get-workspace/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspace": "mindcloudbitbucket20260409"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workspace": "mindcloudbitbucket20260409"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bitbucket/latest/actions/get-workspace?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bitbucket/actions/get-workspace/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspace": "mindcloudbitbucket20260409"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,19 +60,21 @@ See the full [Get Workspace action reference](actions/get-workspace.md), or [try
 Creates or updates a repository in Bitbucket.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bitbucket/latest/actions/create-or-update-repository" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bitbucket/actions/create-or-update-repository/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspace": "string",
-  "repo_slug": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspace": "string",
+    "repo_slug": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bitbucket/latest/actions/create-or-update-repository', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bitbucket/actions/create-or-update-repository/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,9 +82,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bitbucke
   },
   body: JSON.stringify({
     connectionId,
-    "workspace": "string",
-    "repo_slug": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "workspace": "string",
+      "repo_slug": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

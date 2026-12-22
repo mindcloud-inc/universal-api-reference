@@ -3,40 +3,20 @@
 Creates a shipping quote in XPS Ship.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/xPSShip/latest/actions/create-quote
+POST https://connect.mindcloud.co/v2/universal/apps/xPSShip/actions/create-quote/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a XPS Ship `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a XPS Ship `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xPSShip/latest/actions/create-quote" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xPSShip/actions/create-quote/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "senderCountry": "string",
-  "senderZip": "string",
-  "receiverCountry": "string",
-  "receiverZip": "string",
-  "weightUnit": "string",
-  "dimUnit": "string",
-  "currency": "string",
-  "customsCurrency": "string",
-  "pieces": {}
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xPSShip/latest/actions/create-quote', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "senderCountry": "string",
     "senderZip": "string",
     "receiverCountry": "string",
@@ -46,6 +26,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xPSShip/
     "currency": "string",
     "customsCurrency": "string",
     "pieces": {}
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xPSShip/actions/create-quote/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "senderCountry": "string",
+      "senderZip": "string",
+      "receiverCountry": "string",
+      "receiverZip": "string",
+      "weightUnit": "string",
+      "dimUnit": "string",
+      "currency": "string",
+      "customsCurrency": "string",
+      "pieces": {}
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

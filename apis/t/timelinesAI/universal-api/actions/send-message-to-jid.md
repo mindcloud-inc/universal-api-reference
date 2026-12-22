@@ -3,25 +3,27 @@
 Creates a WhatsApp message in TimelinesAI by JID.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/timelinesAI/latest/actions/send-message-to-jid
+POST https://connect.mindcloud.co/v2/universal/apps/timelinesAI/actions/send-message-to-jid/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TimelinesAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TimelinesAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/timelinesAI/latest/actions/send-message-to-jid" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timelinesAI/actions/send-message-to-jid/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/timelinesAI/latest/actions/send-message-to-jid', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timelinesAI/actions/send-message-to-jid/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/timeline
   },
   body: JSON.stringify({
     connectionId,
-    "jid": "string"
+    arguments: {
+      "jid": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

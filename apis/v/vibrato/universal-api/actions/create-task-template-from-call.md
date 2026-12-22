@@ -3,25 +3,27 @@
 Creates a task template from a Vibrato call.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vibrato/latest/actions/create-task-template-from-call
+POST https://connect.mindcloud.co/v2/universal/apps/vibrato/actions/create-task-template-from-call/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vibrato `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vibrato `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vibrato/latest/actions/create-task-template-from-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vibrato/actions/create-task-template-from-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "callId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "callId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vibrato/latest/actions/create-task-template-from-call', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vibrato/actions/create-task-template-from-call/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vibrato/
   },
   body: JSON.stringify({
     connectionId,
-    "callId": 1
+    arguments: {
+      "callId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

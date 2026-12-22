@@ -3,29 +3,40 @@
 Retrieves 5-minute prices from ComEd for a time range.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/comEd/latest/actions/get5-minute-prices-by-time-range
+POST https://connect.mindcloud.co/v2/universal/apps/comEd/actions/get5-minute-prices-by-time-range/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ComEd `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ComEd `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/comEd/latest/actions/get5-minute-prices-by-time-range?connectionId=$CONNECTION_ID&dateStart=202604200000&dateEnd=202604200100" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/comEd/actions/get5-minute-prices-by-time-range/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dateStart": "202604200000",
+    "dateEnd": "202604200100"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "dateStart": "202604200000",
-  "dateEnd": "202604200100"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/comEd/latest/actions/get5-minute-prices-by-time-range?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/comEd/actions/get5-minute-prices-by-time-range/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "dateStart": "202604200000",
+      "dateEnd": "202604200100"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

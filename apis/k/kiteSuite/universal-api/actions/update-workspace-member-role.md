@@ -3,35 +3,39 @@
 Updates a workspace member role in KiteSuite.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/kiteSuite/latest/actions/update-workspace-member-role
+POST https://connect.mindcloud.co/v2/universal/apps/kiteSuite/actions/update-workspace-member-role/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KiteSuite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KiteSuite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/kiteSuite/latest/actions/update-workspace-member-role" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuite/actions/update-workspace-member-role/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "roleID": "e.g. 69cfacd46d907abc77fcc550"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "roleID": "e.g. 69cfacd46d907abc77fcc550"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuite/latest/actions/update-workspace-member-role', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuite/actions/update-workspace-member-role/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "roleID": "e.g. 69cfacd46d907abc77fcc550"
+    arguments: {
+      "id": "string",
+      "roleID": "e.g. 69cfacd46d907abc77fcc550"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

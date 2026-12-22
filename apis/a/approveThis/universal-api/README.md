@@ -11,36 +11,41 @@ Manage approval templates, workflows, and approval decisions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Workflows](actions/list-workflows.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/approveThis/latest/actions/list-workflows?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/approveThis/actions/list-workflows/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST | Creates a new approval template in ApproveThis. |
-| [Delete Template](actions/delete-template.md) | DELETE | Deletes an approval template from ApproveThis by slug. |
-| [Generate Template](actions/generate-template.md) | POST | Creates an approval template from JSON data in ApproveThis. |
-| [Get Template](actions/get-template.md) | GET | Retrieves an approval template from ApproveThis by slug. |
-| [List Template Fields](actions/list-template-fields.md) | GET | Retrieves fields for an approval template in ApproveThis. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves approval templates from your ApproveThis workspace. |
-| [Update Template](actions/update-template.md) | PUT | Updates an existing approval template in ApproveThis. |
+| [Create Template](actions/create-template.md) | create | Creates a new approval template in ApproveThis. |
+| [Delete Template](actions/delete-template.md) | delete | Deletes an approval template from ApproveThis by slug. |
+| [Generate Template](actions/generate-template.md) | create | Creates an approval template from JSON data in ApproveThis. |
+| [Get Template](actions/get-template.md) | read | Retrieves an approval template from ApproveThis by slug. |
+| [List Template Fields](actions/list-template-fields.md) | read | Retrieves fields for an approval template in ApproveThis. |
+| [List Templates](actions/list-templates.md) | read | Retrieves approval templates from your ApproveThis workspace. |
+| [Update Template](actions/update-template.md) | update | Updates an existing approval template in ApproveThis. |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workflow](actions/create-workflow.md) | POST | Creates a workflow from an ApproveThis template. |
-| [Get Workflow](actions/get-workflow.md) | GET | Retrieves a workflow from ApproveThis by ID. |
-| [List Workflows](actions/list-workflows.md) | GET | Retrieves approval workflows from your ApproveThis workspace. |
+| [Create Workflow](actions/create-workflow.md) | create | Creates a workflow from an ApproveThis template. |
+| [Get Workflow](actions/get-workflow.md) | read | Retrieves a workflow from ApproveThis by ID. |
+| [List Workflows](actions/list-workflows.md) | read | Retrieves approval workflows from your ApproveThis workspace. |
 

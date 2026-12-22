@@ -3,26 +3,28 @@
 Creates a new promotion in Fourthwall.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/create-promotion
+POST https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/create-promotion/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fourthwall `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fourthwall `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/create-promotion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/create-promotion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "MEMBERSHIPS_MULTI",
-  "discount": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "MEMBERSHIPS_MULTI",
+    "discount": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/create-promotion', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/create-promotion/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fourthwa
   },
   body: JSON.stringify({
     connectionId,
-    "type": "MEMBERSHIPS_MULTI",
-    "discount": {}
+    arguments: {
+      "type": "MEMBERSHIPS_MULTI",
+      "discount": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

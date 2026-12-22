@@ -11,48 +11,53 @@ Verify individual emails, upload and manage Bouncify bulk verification jobs, and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credit Balance](actions/get-credit-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bouncify/latest/actions/get-credit-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bouncify/actions/get-credit-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Account Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credit Balance](actions/get-credit-balance.md) | GET | Retrieves credit balance information from Bouncify. |
+| [Get Credit Balance](actions/get-credit-balance.md) | read | Retrieves credit balance information from Bouncify. |
 
 ### Bulk Job Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Job Status](actions/check-job-status.md) | GET | Retrieves bulk email list job status from Bouncify. |
+| [Check Job Status](actions/check-job-status.md) | read | Retrieves bulk email list job status from Bouncify. |
 
 ### Bulk Verification Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Bulk Email List](actions/delete-bulk-email-list.md) | DELETE | Deletes a bulk email list from Bouncify. |
-| [Start Verifying Bulk List](actions/start-verifying-bulk-list.md) | PUT | Starts verifying a bulk email list in Bouncify. |
-| [Upload Bulk Email List](actions/upload-bulk-email-list.md) | POST | Uploads a bulk email list to Bouncify. |
+| [Delete Bulk Email List](actions/delete-bulk-email-list.md) | delete | Deletes a bulk email list from Bouncify. |
+| [Start Verifying Bulk List](actions/start-verifying-bulk-list.md) | update | Starts verifying a bulk email list in Bouncify. |
+| [Upload Bulk Email List](actions/upload-bulk-email-list.md) | create | Uploads a bulk email list to Bouncify. |
 
 ### Bulk Verification Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Verification Result](actions/download-verification-result.md) | GET | Downloads a bulk verification result from Bouncify. |
+| [Download Verification Result](actions/download-verification-result.md) | read | Downloads a bulk verification result from Bouncify. |
 
 ### Email Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Email](actions/validate-email.md) | GET | Validates an email address with Bouncify. |
+| [Validate Email](actions/validate-email.md) | read | Validates an email address with Bouncify. |
 

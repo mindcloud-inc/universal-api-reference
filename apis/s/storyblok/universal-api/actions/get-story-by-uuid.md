@@ -3,28 +3,38 @@
 Retrieves a Storyblok story by UUID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/storyblok/latest/actions/get-story-by-uuid
+POST https://connect.mindcloud.co/v2/universal/apps/storyblok/actions/get-story-by-uuid/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Storyblok `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Storyblok `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/storyblok/latest/actions/get-story-by-uuid?connectionId=$CONNECTION_ID&storyId=5bc3a004-367a-4a89-a4bf-5330441590ff" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/storyblok/actions/get-story-by-uuid/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "storyId": "5bc3a004-367a-4a89-a4bf-5330441590ff"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "storyId": "5bc3a004-367a-4a89-a4bf-5330441590ff"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/storyblok/latest/actions/get-story-by-uuid?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/storyblok/actions/get-story-by-uuid/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "storyId": "5bc3a004-367a-4a89-a4bf-5330441590ff"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

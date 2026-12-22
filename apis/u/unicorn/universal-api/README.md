@@ -11,25 +11,32 @@ Unicorn Platform is an AI website builder that helps founders quickly create web
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Blog Posts](actions/list-blog-posts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/unicorn/latest/actions/list-blog-posts?connectionId=$CONNECTION_ID&subdomain=your-blog-subdomain" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unicorn/actions/list-blog-posts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subdomain": "your-blog-subdomain"
+  }
+}'
 ```
 
 ## Actions (4)
 
 ### Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Blog Post](actions/create-blog-post.md) | POST | Creates a blog post in Unicorn. |
-| [Delete Blog Post](actions/delete-blog-post.md) | DELETE | Deletes an existing blog post from Unicorn. |
-| [List Blog Posts](actions/list-blog-posts.md) | GET | Retrieves published blog posts from Unicorn. |
-| [Update Blog Post](actions/update-blog-post.md) | PUT | Updates an existing blog post in Unicorn. |
+| [Create Blog Post](actions/create-blog-post.md) | create | Creates a blog post in Unicorn. |
+| [Delete Blog Post](actions/delete-blog-post.md) | delete | Deletes an existing blog post from Unicorn. |
+| [List Blog Posts](actions/list-blog-posts.md) | read | Retrieves published blog posts from Unicorn. |
+| [Update Blog Post](actions/update-blog-post.md) | update | Updates an existing blog post in Unicorn. |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Zip Archive API app connection desc
 Extracts a ZIP archive in Zip Archive API app.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zipArchiveAPIApp/latest/actions/extract-zip-archive?connectionId=$CONNECTION_ID&file=https%3A%2F%2Fgithub.com%2Fgithubtraining%2Fhellogitworld%2Farchive%2Frefs%2Fheads%2Fmaster.zip" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zipArchiveAPIApp/actions/extract-zip-archive/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "https://github.com/githubtraining/hellogitworld/archive/refs/heads/master.zip"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "file": "https://github.com/githubtraining/hellogitworld/archive/refs/heads/master.zip"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zipArchiveAPIApp/latest/actions/extract-zip-archive?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zipArchiveAPIApp/actions/extract-zip-archive/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "file": "https://github.com/githubtraining/hellogitworld/archive/refs/heads/master.zip"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,23 +64,25 @@ See the full [Extract ZIP Archive action reference](actions/extract-zip-archive.
 Creates a ZIP archive in Zip Archive API app.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zipArchiveAPIApp/latest/actions/create-zip-archive" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zipArchiveAPIApp/actions/create-zip-archive/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zipArchiveAPIApp/latest/actions/create-zip-archive', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zipArchiveAPIApp/actions/create-zip-archive/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

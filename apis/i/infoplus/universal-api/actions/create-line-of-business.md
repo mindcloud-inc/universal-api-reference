@@ -3,31 +3,33 @@
 Creates a new line of business in Infoplus.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/infoplus/latest/actions/create-line-of-business
+POST https://connect.mindcloud.co/v2/universal/apps/infoplus/actions/create-line-of-business/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Infoplus `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Infoplus `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/infoplus/latest/actions/create-line-of-business" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/infoplus/actions/create-line-of-business/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/infoplus/latest/actions/create-line-of-business', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/infoplus/actions/create-line-of-business/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

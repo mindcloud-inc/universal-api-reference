@@ -3,26 +3,28 @@
 Creates a webhook subscription in Referral Rock.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/referralRock/latest/actions/create-hook
+POST https://connect.mindcloud.co/v2/universal/apps/referralRock/actions/create-hook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Referral Rock `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Referral Rock `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/referralRock/latest/actions/create-hook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/referralRock/actions/create-hook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetUrl": "https://example.com",
-  "event": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetUrl": "https://example.com",
+    "event": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/referralRock/latest/actions/create-hook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/referralRock/actions/create-hook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/referral
   },
   body: JSON.stringify({
     connectionId,
-    "targetUrl": "https://example.com",
-    "event": "string"
+    arguments: {
+      "targetUrl": "https://example.com",
+      "event": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

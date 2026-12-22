@@ -11,54 +11,59 @@ Manage secrets and app configuration
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dopplerFarhanLatif/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dopplerFarhanLatif/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Audit Logs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Config Log](actions/get-config-log.md) | GET | Retrieves a config log from Doppler. |
-| [List Config Logs](actions/list-config-logs.md) | GET | Retrieves config logs from Doppler. |
+| [Get Config Log](actions/get-config-log.md) | read | Retrieves a config log from Doppler. |
+| [List Config Logs](actions/list-config-logs.md) | read | Retrieves config logs from Doppler. |
 
 ### Config
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Config](actions/get-config.md) | GET | Retrieves config details from Doppler. |
-| [List Configs](actions/list-configs.md) | GET | Retrieves configs from a Doppler project. |
+| [Get Config](actions/get-config.md) | read | Retrieves config details from Doppler. |
+| [List Configs](actions/list-configs.md) | read | Retrieves configs from a Doppler project. |
 
 ### Environment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Environments](actions/list-environments.md) | GET | Retrieves environments from a Doppler project. |
+| [List Environments](actions/list-environments.md) | read | Retrieves environments from a Doppler project. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves project details from Doppler. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Doppler. |
+| [Get Project](actions/get-project.md) | read | Retrieves project details from Doppler. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Doppler. |
 
 ### Secrets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Secret](actions/delete-secret.md) | DELETE | Deletes an existing secret from a Doppler config. |
-| [Get Secret](actions/get-secret.md) | GET | Retrieves a secret from a Doppler config. |
-| [List Secret Names](actions/list-secret-names.md) | GET | Retrieves secret names from a Doppler config. |
-| [List Secrets](actions/list-secrets.md) | GET | Retrieves secrets from a Doppler config. |
-| [Update Secret Note](actions/update-secret-note.md) | PUT | Updates a secret note in Doppler. |
-| [Update Secrets](actions/update-secrets.md) | PUT | Updates or creates secrets in a Doppler config. |
+| [Delete Secret](actions/delete-secret.md) | delete | Deletes an existing secret from a Doppler config. |
+| [Get Secret](actions/get-secret.md) | read | Retrieves a secret from a Doppler config. |
+| [List Secret Names](actions/list-secret-names.md) | read | Retrieves secret names from a Doppler config. |
+| [List Secrets](actions/list-secrets.md) | read | Retrieves secrets from a Doppler config. |
+| [Update Secret Note](actions/update-secret-note.md) | update | Updates a secret note in Doppler. |
+| [Update Secrets](actions/update-secrets.md) | update | Updates or creates secrets in a Doppler config. |
 

@@ -3,29 +3,40 @@
 Deletes existing view records from Caspio.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/caspio/latest/actions/delete-view-records
+POST https://connect.mindcloud.co/v2/universal/apps/caspio/actions/delete-view-records/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Caspio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Caspio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/caspio/latest/actions/delete-view-records?connectionId=$CONNECTION_ID&viewName=Ava%20Chen&where=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/caspio/actions/delete-view-records/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "viewName": "Ava Chen",
+    "where": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "viewName": "Ava Chen",
-  "where": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/caspio/latest/actions/delete-view-records?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/caspio/actions/delete-view-records/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "viewName": "Ava Chen",
+      "where": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

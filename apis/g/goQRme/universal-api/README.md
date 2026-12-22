@@ -11,23 +11,28 @@ Create and scan QR codes with goQR.me
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Read QR Code](actions/read-qr-code.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goQRme/latest/actions/read-qr-code?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goQRme/actions/read-qr-code/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Qr Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create QR Code](actions/create-qr-code.md) | POST | Creates a QR code with goQR.me. |
-| [Read QR Code](actions/read-qr-code.md) | GET | Reads a QR code with goQR.me. |
+| [Create QR Code](actions/create-qr-code.md) | create | Creates a QR code with goQR.me. |
+| [Read QR Code](actions/read-qr-code.md) | read | Reads a QR code with goQR.me. |
 

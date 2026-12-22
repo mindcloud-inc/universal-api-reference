@@ -3,25 +3,27 @@
 Creates a page update suggestion in Tettra.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/tettra/latest/actions/suggest-page-update
+POST https://connect.mindcloud.co/v2/universal/apps/tettra/actions/suggest-page-update/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Tettra `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Tettra `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tettra/latest/actions/suggest-page-update" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tettra/actions/suggest-page-update/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "pageId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pageId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tettra/latest/actions/suggest-page-update', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tettra/actions/suggest-page-update/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tettra/l
   },
   body: JSON.stringify({
     connectionId,
-    "pageId": 1
+    arguments: {
+      "pageId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,37 +3,41 @@
 Updates cached content expiration in Google AI Studio.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/update-cached-content
+POST https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/update-cached-content/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google AI Studio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google AI Studio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/update-cached-content" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/update-cached-content/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cachedContentId": "cachedContents/abc123",
-  "updateMask": "ttl",
-  "ttl": "7200s"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cachedContentId": "cachedContents/abc123",
+    "updateMask": "ttl",
+    "ttl": "7200s"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/update-cached-content', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/update-cached-content/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "cachedContentId": "cachedContents/abc123",
-    "updateMask": "ttl",
-    "ttl": "7200s"
+    arguments: {
+      "cachedContentId": "cachedContents/abc123",
+      "updateMask": "ttl",
+      "ttl": "7200s"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

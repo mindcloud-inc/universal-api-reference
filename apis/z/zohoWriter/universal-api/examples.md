@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Zoho Writer connection described in
 Retrieves documents from Zoho Writer.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoWriter/latest/actions/list-documents?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoWriter/actions/list-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoWriter/latest/actions/list-documents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoWriter/actions/list-documents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,17 +66,19 @@ See the full [List Documents action reference](actions/list-documents.md), or [t
 Combines documents and delivers them via webhook in Zoho Writer.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoWriter/latest/actions/combine-and-deliver-via-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoWriter/actions/combine-and-deliver-via-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "webhook": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhook": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoWriter/latest/actions/combine-and-deliver-via-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoWriter/actions/combine-and-deliver-via-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,7 +86,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoWrit
   },
   body: JSON.stringify({
     connectionId,
-    "webhook": "string"
+    arguments: {
+      "webhook": "string"
+    }
   })
 });
 

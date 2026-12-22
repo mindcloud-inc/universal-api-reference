@@ -3,28 +3,38 @@
 Deletes a file from Google AI Studio.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/delete-file
+POST https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/delete-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google AI Studio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google AI Studio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/delete-file?connectionId=$CONNECTION_ID&fileId=files%2Fabc-123" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/delete-file/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileId": "files/abc-123"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fileId": "files/abc-123"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/delete-file?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/delete-file/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fileId": "files/abc-123"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

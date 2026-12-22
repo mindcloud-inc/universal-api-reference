@@ -3,25 +3,27 @@
 Creates a new work type in Envoice.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/envoice/latest/actions/create-work-type
+POST https://connect.mindcloud.co/v2/universal/apps/envoice/actions/create-work-type/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Envoice `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Envoice `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/envoice/latest/actions/create-work-type" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/envoice/actions/create-work-type/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/envoice/latest/actions/create-work-type', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/envoice/actions/create-work-type/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/envoice/
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string"
+    arguments: {
+      "title": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

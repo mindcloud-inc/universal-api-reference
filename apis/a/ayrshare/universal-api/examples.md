@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Ayrshare connection described in [a
 Retrieves user profile details from Ayrshare.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ayrshare/latest/actions/get-user-profile-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ayrshare/actions/get-user-profile-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ayrshare/latest/actions/get-user-profile-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ayrshare/actions/get-user-profile-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,20 +68,22 @@ See the full [Get User Profile Details action reference](actions/get-user-profil
 Creates a new RSS feed in Ayrshare.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ayrshare/latest/actions/add-rss-feed" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ayrshare/actions/add-rss-feed/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com",
-  "platforms[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com",
+    "platforms[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ayrshare/latest/actions/add-rss-feed', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ayrshare/actions/add-rss-feed/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -82,8 +91,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ayrshare
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com",
-    "platforms[]": ["string"]
+    arguments: {
+      "url": "https://example.com",
+      "platforms[]": ["string"]
+    }
   })
 });
 

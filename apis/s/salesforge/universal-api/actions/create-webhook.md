@@ -3,28 +3,30 @@
 Creates a webhook in Salesforge.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/create-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/create-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Salesforge `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Salesforge `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/create-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/create-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
-  "name": "Stage 3 Reply Webhook",
-  "type": "email_replied",
-  "url": "https://example.com/salesforge-stage3-webhook"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
+    "name": "Stage 3 Reply Webhook",
+    "type": "email_replied",
+    "url": "https://example.com/salesforge-stage3-webhook"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/create-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/create-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salesfor
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
-    "name": "Stage 3 Reply Webhook",
-    "type": "email_replied",
-    "url": "https://example.com/salesforge-stage3-webhook"
+    arguments: {
+      "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
+      "name": "Stage 3 Reply Webhook",
+      "type": "email_replied",
+      "url": "https://example.com/salesforge-stage3-webhook"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

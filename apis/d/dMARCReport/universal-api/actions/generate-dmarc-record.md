@@ -3,27 +3,29 @@
 Generates a DMARC record for a domain in DMARC Report.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dMARCReport/latest/actions/generate-dmarc-record
+POST https://connect.mindcloud.co/v2/universal/apps/dMARCReport/actions/generate-dmarc-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DMARC Report `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DMARC Report `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dMARCReport/latest/actions/generate-dmarc-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dMARCReport/actions/generate-dmarc-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "domainId": "string",
-  "p": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "domainId": "string",
+    "p": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dMARCReport/latest/actions/generate-dmarc-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dMARCReport/actions/generate-dmarc-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dMARCRep
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "string",
-    "domainId": "string",
-    "p": "string"
+    arguments: {
+      "accountId": "string",
+      "domainId": "string",
+      "p": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

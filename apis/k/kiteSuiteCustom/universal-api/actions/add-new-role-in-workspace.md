@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/add-new-role-in-workspace
+POST https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/add-new-role-in-workspace/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kite Suite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kite Suite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/add-new-role-in-workspace" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/add-new-role-in-workspace/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "roleName": "Ava Chen",
-  "workspace": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {},
+    "roleName": "Ava Chen",
+    "workspace": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/add-new-role-in-workspace', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/add-new-role-in-workspace/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuit
   },
   body: JSON.stringify({
     connectionId,
-    "body": {},
-    "roleName": "Ava Chen",
-    "workspace": "string"
+    arguments: {
+      "body": {},
+      "roleName": "Ava Chen",
+      "workspace": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

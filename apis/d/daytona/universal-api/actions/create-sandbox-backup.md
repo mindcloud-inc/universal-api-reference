@@ -3,25 +3,27 @@
 Creates a sandbox backup in Daytona.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/daytona/latest/actions/create-sandbox-backup
+POST https://connect.mindcloud.co/v2/universal/apps/daytona/actions/create-sandbox-backup/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Daytona `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Daytona `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/daytona/latest/actions/create-sandbox-backup" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/daytona/actions/create-sandbox-backup/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sandboxIdOrName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sandboxIdOrName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/daytona/latest/actions/create-sandbox-backup', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/daytona/actions/create-sandbox-backup/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/daytona/
   },
   body: JSON.stringify({
     connectionId,
-    "sandboxIdOrName": "Ava Chen"
+    arguments: {
+      "sandboxIdOrName": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

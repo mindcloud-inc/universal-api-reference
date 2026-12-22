@@ -11,36 +11,43 @@ Manage MarketTime orders, inventory, customers, items, and shipments
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Item Inventory](actions/get-item-inventory.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/marketTime/latest/actions/get-item-inventory?connectionId=$CONNECTION_ID&itemId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/marketTime/actions/get-item-inventory/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "itemId": 1
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Items by Item ID](actions/list-items-by-item-id.md) | GET |  |
+| [List Items by Item ID](actions/list-items-by-item-id.md) | read |  |
 
 ### Item Inventory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Item Inventory](actions/get-item-inventory.md) | GET |  |
-| [List Item Inventory](actions/list-item-inventory.md) | GET |  |
-| [Update Item Inventory](actions/update-item-inventory.md) | PUT |  |
+| [Get Item Inventory](actions/get-item-inventory.md) | read |  |
+| [List Item Inventory](actions/list-item-inventory.md) | read |  |
+| [Update Item Inventory](actions/update-item-inventory.md) | update |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Pull Orders](actions/pull-orders.md) | GET |  |
+| [Pull Orders](actions/pull-orders.md) | read |  |
 

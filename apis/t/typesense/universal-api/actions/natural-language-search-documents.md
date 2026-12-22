@@ -3,32 +3,44 @@
 Finds documents in Typesense using natural language search.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/typesense/latest/actions/natural-language-search-documents
+POST https://connect.mindcloud.co/v2/universal/apps/typesense/actions/natural-language-search-documents/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Typesense `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Typesense `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [filtering](../filtering.md) (`where`), [sorting](../sorting.md) (`sort`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/typesense/latest/actions/natural-language-search-documents?connectionId=$CONNECTION_ID&collection=string&nlQuery=string&queryBy=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/typesense/actions/natural-language-search-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collection": "string",
+    "nlQuery": "string",
+    "queryBy": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "collection": "string",
-  "nlQuery": "string",
-  "queryBy": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/typesense/latest/actions/natural-language-search-documents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/typesense/actions/natural-language-search-documents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "collection": "string",
+      "nlQuery": "string",
+      "queryBy": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

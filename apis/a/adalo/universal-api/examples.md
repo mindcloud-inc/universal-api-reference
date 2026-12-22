@@ -7,23 +7,36 @@ These examples use the MindCloud API key and Adalo connection described in [auth
 Retrieves records from a specific Adalo collection.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/adalo/latest/actions/list-collection-records?connectionId=$CONNECTION_ID&limit=25&offset=0&appId=string&collectionId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/adalo/actions/list-collection-records/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string",
+    "collectionId": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "appId": "string",
-  "collectionId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/adalo/latest/actions/list-collection-records?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/adalo/actions/list-collection-records/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "appId": "string",
+      "collectionId": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();

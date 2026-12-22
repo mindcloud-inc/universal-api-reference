@@ -11,99 +11,106 @@ Manage newsletter sponsorships, ad inventory, reporting, and advertiser portals
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Publications](actions/list-publications.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sponsy/latest/actions/list-publications?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sponsy/actions/list-publications/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (23)
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a customer in Sponsy. |
-| [Delete Customer](actions/delete-customer.md) | DELETE | Deletes a customer from Sponsy. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Sponsy. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Sponsy. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates a customer in Sponsy. |
+| [Create Customer](actions/create-customer.md) | create | Creates a customer in Sponsy. |
+| [Delete Customer](actions/delete-customer.md) | delete | Deletes a customer from Sponsy. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Sponsy. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Sponsy. |
+| [Update Customer](actions/update-customer.md) | update | Updates a customer in Sponsy. |
 
 ### Customer Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customer Contacts](actions/list-customer-contacts.md) | GET | Retrieves customer contacts from Sponsy. |
+| [List Customer Contacts](actions/list-customer-contacts.md) | read | Retrieves customer contacts from Sponsy. |
 
 ### Customer Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer Metrics](actions/get-customer-metrics.md) | GET | Retrieves customer metrics from Sponsy. |
+| [Get Customer Metrics](actions/get-customer-metrics.md) | read | Retrieves customer metrics from Sponsy. |
 
 ### Placement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Publication Placements](actions/list-publication-placements.md) | GET | Retrieves publication placements from Sponsy. |
+| [List Publication Placements](actions/list-publication-placements.md) | read | Retrieves publication placements from Sponsy. |
 
 ### Publication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Publication](actions/get-publication.md) | GET | Retrieves a publication from Sponsy. |
-| [List Publications](actions/list-publications.md) | GET | Retrieves publications from Sponsy. |
+| [Get Publication](actions/get-publication.md) | read | Retrieves a publication from Sponsy. |
+| [List Publications](actions/list-publications.md) | read | Retrieves publications from Sponsy. |
 
 ### Publication Placement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Publication Placement](actions/get-publication-placement.md) | GET | Retrieves a publication placement from Sponsy. |
+| [Get Publication Placement](actions/get-publication-placement.md) | read | Retrieves a publication placement from Sponsy. |
 
 ### Publication Slot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Publication Slot](actions/create-publication-slot.md) | POST | Creates a publication slot in Sponsy. |
-| [Get Publication Slot](actions/get-publication-slot.md) | GET | Retrieves a publication slot from Sponsy. |
-| [List Customer Slots](actions/list-customer-slots.md) | GET | Retrieves customer slots from Sponsy. |
+| [Create Publication Slot](actions/create-publication-slot.md) | create | Creates a publication slot in Sponsy. |
+| [Get Publication Slot](actions/get-publication-slot.md) | read | Retrieves a publication slot from Sponsy. |
+| [List Customer Slots](actions/list-customer-slots.md) | read | Retrieves customer slots from Sponsy. |
 
 ### Publication Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Publication Status](actions/get-publication-status.md) | GET | Retrieves a publication status from Sponsy. |
+| [Get Publication Status](actions/get-publication-status.md) | read | Retrieves a publication status from Sponsy. |
 
 ### Slot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Publication Slots](actions/list-publication-slots.md) | GET | Retrieves publication slots from Sponsy. |
+| [List Publication Slots](actions/list-publication-slots.md) | read | Retrieves publication slots from Sponsy. |
 
 ### Slot Update Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Publication Slot Price](actions/update-publication-slot-price.md) | PUT | Updates a publication slot price in Sponsy. |
+| [Update Publication Slot Price](actions/update-publication-slot-price.md) | update | Updates a publication slot price in Sponsy. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Publication Statuses](actions/list-publication-statuses.md) | GET | Retrieves publication statuses from Sponsy. |
+| [List Publication Statuses](actions/list-publication-statuses.md) | read | Retrieves publication statuses from Sponsy. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a tag in Sponsy. |
-| [Delete Tag](actions/delete-tag.md) | DELETE | Deletes a tag from Sponsy. |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a tag from Sponsy. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from Sponsy. |
-| [Update Tag](actions/update-tag.md) | PUT | Updates a tag in Sponsy. |
+| [Create Tag](actions/create-tag.md) | create | Creates a tag in Sponsy. |
+| [Delete Tag](actions/delete-tag.md) | delete | Deletes a tag from Sponsy. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a tag from Sponsy. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from Sponsy. |
+| [Update Tag](actions/update-tag.md) | update | Updates a tag in Sponsy. |
 

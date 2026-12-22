@@ -7,33 +7,35 @@ These examples use the MindCloud API key and Cronfree Time Scheduler connection 
 Creates a new schedule in Cronfree Time Scheduler.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cronfreeTimeScheduler/latest/actions/create-schedule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cronfreeTimeScheduler/actions/create-schedule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hookUrl": "https://example.com",
-  "wdays[]": [
-    "string"
-  ],
-  "months[]": [
-    "string"
-  ],
-  "mdays[]": [
-    "string"
-  ],
-  "hours[]": [
-    "string"
-  ],
-  "minutes[]": [
-    "string"
-  ],
-  "timezone": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hookUrl": "https://example.com",
+    "wdays[]": [
+      "string"
+    ],
+    "months[]": [
+      "string"
+    ],
+    "mdays[]": [
+      "string"
+    ],
+    "hours[]": [
+      "string"
+    ],
+    "minutes[]": [
+      "string"
+    ],
+    "timezone": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cronfreeTimeScheduler/latest/actions/create-schedule', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cronfreeTimeScheduler/actions/create-schedule/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -41,13 +43,15 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cronfree
   },
   body: JSON.stringify({
     connectionId,
-    "hookUrl": "https://example.com",
-    "wdays[]": ["string"],
-    "months[]": ["string"],
-    "mdays[]": ["string"],
-    "hours[]": ["string"],
-    "minutes[]": ["string"],
-    "timezone": "string"
+    arguments: {
+      "hookUrl": "https://example.com",
+      "wdays[]": ["string"],
+      "months[]": ["string"],
+      "mdays[]": ["string"],
+      "hours[]": ["string"],
+      "minutes[]": ["string"],
+      "timezone": "string"
+    }
   })
 });
 

@@ -3,25 +3,27 @@
 Creates a company search job in profileAPI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/profileAPI/latest/actions/create-company-find-job
+POST https://connect.mindcloud.co/v2/universal/apps/profileAPI/actions/create-company-find-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a profileAPI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a profileAPI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/profileAPI/latest/actions/create-company-find-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/profileAPI/actions/create-company-find-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filters": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filters": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/profileAPI/latest/actions/create-company-find-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/profileAPI/actions/create-company-find-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/profileA
   },
   body: JSON.stringify({
     connectionId,
-    "filters": "[object Object]"
+    arguments: {
+      "filters": "[object Object]"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

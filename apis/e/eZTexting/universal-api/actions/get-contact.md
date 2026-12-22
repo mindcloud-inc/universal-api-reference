@@ -3,28 +3,38 @@
 Retrieves a contact from EZ Texting by phone number.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/eZTexting/latest/actions/get-contact
+POST https://connect.mindcloud.co/v2/universal/apps/eZTexting/actions/get-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EZ Texting `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EZ Texting `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eZTexting/latest/actions/get-contact?connectionId=$CONNECTION_ID&phoneNumber=(737)%20337-8315" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eZTexting/actions/get-contact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phoneNumber": "(737) 337-8315"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "phoneNumber": "(737) 337-8315"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eZTexting/latest/actions/get-contact?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eZTexting/actions/get-contact/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "phoneNumber": "(737) 337-8315"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

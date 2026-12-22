@@ -11,151 +11,158 @@ Manage contacts, matters, tasks, notes, and calendar entries
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clio/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clio/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (35)
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity](actions/get-activity.md) | GET | Retrieves an activity from Clio Manage by activity ID. |
-| [List Activities](actions/list-activities.md) | GET | Retrieves activities from your Clio Manage account. |
+| [Get Activity](actions/get-activity.md) | read | Retrieves an activity from Clio Manage by activity ID. |
+| [List Activities](actions/list-activities.md) | read | Retrieves activities from your Clio Manage account. |
 
 ### Activity Description
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity Description](actions/get-activity-description.md) | GET | Retrieves an activity description from Clio Manage by ID. |
-| [List Activity Descriptions](actions/list-activity-descriptions.md) | GET | Retrieves activity descriptions from Clio Manage. |
+| [Get Activity Description](actions/get-activity-description.md) | read | Retrieves an activity description from Clio Manage by ID. |
+| [List Activity Descriptions](actions/list-activity-descriptions.md) | read | Retrieves activity descriptions from Clio Manage. |
 
 ### Activity Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity Rate](actions/get-activity-rate.md) | GET | Retrieves an activity rate from Clio Manage by ID. |
-| [List Activity Rates](actions/list-activity-rates.md) | GET | Retrieves activity rates from Clio Manage. |
+| [Get Activity Rate](actions/get-activity-rate.md) | read | Retrieves an activity rate from Clio Manage by ID. |
+| [List Activity Rates](actions/list-activity-rates.md) | read | Retrieves activity rates from Clio Manage. |
 
 ### Allocation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Allocations](actions/list-allocations.md) | GET | Retrieves allocations from your Clio Manage account. |
+| [List Allocations](actions/list-allocations.md) | read | Retrieves allocations from your Clio Manage account. |
 
 ### Calendar Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calendar Entry](actions/get-calendar-entry.md) | GET | Retrieves a calendar entry from Clio Manage by entry ID. |
-| [List Calendar Entries](actions/list-calendar-entries.md) | GET | Retrieves calendar entries from Clio Manage. |
+| [Get Calendar Entry](actions/get-calendar-entry.md) | read | Retrieves a calendar entry from Clio Manage by entry ID. |
+| [List Calendar Entries](actions/list-calendar-entries.md) | read | Retrieves calendar entries from Clio Manage. |
 
 ### Calendar Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Calendar Entry](actions/create-calendar-entry.md) | POST | Creates a new calendar entry in Clio Manage. |
+| [Create Calendar Entry](actions/create-calendar-entry.md) | create | Creates a new calendar entry in Clio Manage. |
 
 ### Calendars
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calendar](actions/get-calendar.md) | GET | Retrieves a calendar from Clio Manage by calendar ID. |
-| [List Calendars](actions/list-calendars.md) | GET | Retrieves calendars from your Clio Manage account. |
+| [Get Calendar](actions/get-calendar.md) | read | Retrieves a calendar from Clio Manage by calendar ID. |
+| [List Calendars](actions/list-calendars.md) | read | Retrieves calendars from your Clio Manage account. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Clio Manage by contact ID. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from your Clio Manage account. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Clio Manage by contact ID. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from your Clio Manage account. |
 
 ### Email Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contact Email Addresses](actions/list-contact-email-addresses.md) | GET | Retrieves email addresses for a contact in Clio Manage. |
+| [List Contact Email Addresses](actions/list-contact-email-addresses.md) | read | Retrieves email addresses for a contact in Clio Manage. |
 
 ### Matter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Matter](actions/create-matter.md) | POST | Creates a new matter in Clio Manage. |
-| [Get Matter](actions/get-matter.md) | GET | Retrieves a matter from Clio Manage by matter ID. |
-| [List Matters](actions/list-matters.md) | GET | Retrieves matters from your Clio Manage account. |
-| [Update Matter](actions/update-matter.md) | PUT | Updates a matter in Clio Manage by matter ID. |
+| [Create Matter](actions/create-matter.md) | create | Creates a new matter in Clio Manage. |
+| [Get Matter](actions/get-matter.md) | read | Retrieves a matter from Clio Manage by matter ID. |
+| [List Matters](actions/list-matters.md) | read | Retrieves matters from your Clio Manage account. |
+| [Update Matter](actions/update-matter.md) | update | Updates a matter in Clio Manage by matter ID. |
 
 ### Matter Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Matter Contacts](actions/list-matter-contacts.md) | GET | Retrieves contacts for a matter in Clio Manage. |
+| [List Matter Contacts](actions/list-matter-contacts.md) | read | Retrieves contacts for a matter in Clio Manage. |
 
 ### Matter Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Matter Note](actions/create-matter-note.md) | POST | Creates a new matter note in Clio Manage. |
+| [Create Matter Note](actions/create-matter-note.md) | create | Creates a new matter note in Clio Manage. |
 
 ### Matter Stage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Matter Stages](actions/list-matter-stages.md) | GET | Retrieves matter stages from Clio Manage. |
+| [List Matter Stages](actions/list-matter-stages.md) | read | Retrieves matter stages from Clio Manage. |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Note](actions/get-note.md) | GET | Retrieves a note from Clio Manage by note ID. |
-| [List Notes](actions/list-notes.md) | GET | Retrieves notes from your Clio Manage account. |
+| [Get Note](actions/get-note.md) | read | Retrieves a note from Clio Manage by note ID. |
+| [List Notes](actions/list-notes.md) | read | Retrieves notes from your Clio Manage account. |
 
 ### Person Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person Contact](actions/create-person-contact.md) | POST | Creates a new person contact in Clio Manage. |
-| [Update Person Contact](actions/update-person-contact.md) | PUT | Updates a person contact in Clio Manage by contact ID. |
+| [Create Person Contact](actions/create-person-contact.md) | create | Creates a new person contact in Clio Manage. |
+| [Update Person Contact](actions/update-person-contact.md) | update | Updates a person contact in Clio Manage by contact ID. |
 
 ### Phone Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contact Phone Numbers](actions/list-contact-phone-numbers.md) | GET | Retrieves phone numbers for a contact in Clio Manage. |
+| [List Contact Phone Numbers](actions/list-contact-phone-numbers.md) | read | Retrieves phone numbers for a contact in Clio Manage. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in Clio Manage. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from Clio Manage by task ID. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves tasks from your Clio Manage account. |
-| [Update Task](actions/update-task.md) | PUT | Updates a task in Clio Manage by task ID. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in Clio Manage. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from Clio Manage by task ID. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves tasks from your Clio Manage account. |
+| [Update Task](actions/update-task.md) | update | Updates a task in Clio Manage by task ID. |
 
 ### Time Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Time Entry](actions/create-time-entry.md) | POST | Creates a new time entry in Clio Manage. |
+| [Create Time Entry](actions/create-time-entry.md) | create | Creates a new time entry in Clio Manage. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Activity Description](actions/create-activity-description.md) | POST | Creates a new activity description in Clio Manage. |
-| [Create Activity Rate](actions/create-activity-rate.md) | POST | Creates a new activity rate in Clio Manage. |
+| [Create Activity Description](actions/create-activity-description.md) | create | Creates a new activity description in Clio Manage. |
+| [Create Activity Rate](actions/create-activity-rate.md) | create | Creates a new activity rate in Clio Manage. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Clio Manage. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Clio Manage. |
 

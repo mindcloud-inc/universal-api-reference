@@ -3,27 +3,29 @@
 Starts a Twilio call to a Hamsa voice agent.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/call-voice-agent-via-twilio
+POST https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/call-voice-agent-via-twilio/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hamsa `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hamsa `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/call-voice-agent-via-twilio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/call-voice-agent-via-twilio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "toNumber": "string",
-  "twilioPhoneNumber": "string",
-  "voiceAgentId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "toNumber": "string",
+    "twilioPhoneNumber": "string",
+    "voiceAgentId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/call-voice-agent-via-twilio', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/call-voice-agent-via-twilio/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/la
   },
   body: JSON.stringify({
     connectionId,
-    "toNumber": "string",
-    "twilioPhoneNumber": "string",
-    "voiceAgentId": "string"
+    arguments: {
+      "toNumber": "string",
+      "twilioPhoneNumber": "string",
+      "voiceAgentId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates a new file in Google Drive.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleDrive/latest/actions/create-file
+POST https://connect.mindcloud.co/v2/universal/apps/googleDrive/actions/create-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Drive `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Drive `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleDrive/latest/actions/create-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleDrive/actions/create-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "fileType": "Choose a file type"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "fileType": "Choose a file type"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleDrive/latest/actions/create-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleDrive/actions/create-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleDr
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "fileType": "Choose a file type"
+    arguments: {
+      "name": "Ava Chen",
+      "fileType": "Choose a file type"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

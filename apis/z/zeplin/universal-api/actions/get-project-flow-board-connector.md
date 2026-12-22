@@ -3,30 +3,42 @@
 Retrieves a project flow board connector from Zeplin.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/get-project-flow-board-connector
+POST https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/get-project-flow-board-connector/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zeplin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zeplin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/get-project-flow-board-connector?connectionId=$CONNECTION_ID&projectId=string&flowBoardId=string&connectorId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/get-project-flow-board-connector/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "flowBoardId": "string",
+    "connectorId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "string",
-  "flowBoardId": "string",
-  "connectorId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/get-project-flow-board-connector?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/get-project-flow-board-connector/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "string",
+      "flowBoardId": "string",
+      "connectorId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

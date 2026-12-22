@@ -3,28 +3,30 @@
 Creates a new build in Buildkite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/create-build
+POST https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/create-build/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Buildkite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Buildkite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/create-build" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/create-build/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "branch": "string",
-  "commit": "string",
-  "organization": "string",
-  "pipeline": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "branch": "string",
+    "commit": "string",
+    "organization": "string",
+    "pipeline": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/create-build', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/create-build/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/buildkit
   },
   body: JSON.stringify({
     connectionId,
-    "branch": "string",
-    "commit": "string",
-    "organization": "string",
-    "pipeline": "string"
+    arguments: {
+      "branch": "string",
+      "commit": "string",
+      "organization": "string",
+      "pipeline": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

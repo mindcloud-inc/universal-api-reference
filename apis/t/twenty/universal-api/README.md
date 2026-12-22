@@ -11,96 +11,101 @@ Manage customer data, workflows, tasks, and dashboards in Twenty
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List People](actions/list-people.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/twenty/latest/actions/list-people?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/twenty/actions/list-people/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST |  |
-| [Delete Company](actions/delete-company.md) | DELETE |  |
-| [Get Company](actions/get-company.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
-| [Update Company](actions/update-company.md) | PUT |  |
+| [Create Company](actions/create-company.md) | create |  |
+| [Delete Company](actions/delete-company.md) | delete |  |
+| [Get Company](actions/get-company.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
+| [Update Company](actions/update-company.md) | update |  |
 
 ### Dashboards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dashboard](actions/create-dashboard.md) | POST |  |
-| [Delete Dashboard](actions/delete-dashboard.md) | DELETE |  |
-| [Get Dashboard](actions/get-dashboard.md) | GET |  |
-| [List Dashboards](actions/list-dashboards.md) | GET |  |
-| [Update Dashboard](actions/update-dashboard.md) | PUT |  |
+| [Create Dashboard](actions/create-dashboard.md) | create |  |
+| [Delete Dashboard](actions/delete-dashboard.md) | delete |  |
+| [Get Dashboard](actions/get-dashboard.md) | read |  |
+| [List Dashboards](actions/list-dashboards.md) | read |  |
+| [Update Dashboard](actions/update-dashboard.md) | update |  |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST |  |
-| [Delete Note](actions/delete-note.md) | DELETE |  |
-| [Get Note](actions/get-note.md) | GET |  |
-| [List Notes](actions/list-notes.md) | GET |  |
-| [Update Note](actions/update-note.md) | PUT |  |
+| [Create Note](actions/create-note.md) | create |  |
+| [Delete Note](actions/delete-note.md) | delete |  |
+| [Get Note](actions/get-note.md) | read |  |
+| [List Notes](actions/list-notes.md) | read |  |
+| [Update Note](actions/update-note.md) | update |  |
 
 ### Object Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Object Metadata](actions/create-object-metadata.md) | POST |  |
-| [Delete Object Metadata](actions/delete-object-metadata.md) | DELETE |  |
-| [Get Object Metadata](actions/get-object-metadata.md) | GET |  |
-| [List Object Metadata](actions/list-object-metadata.md) | GET |  |
-| [Update Object Metadata](actions/update-object-metadata.md) | PUT |  |
+| [Create Object Metadata](actions/create-object-metadata.md) | create |  |
+| [Delete Object Metadata](actions/delete-object-metadata.md) | delete |  |
+| [Get Object Metadata](actions/get-object-metadata.md) | read |  |
+| [List Object Metadata](actions/list-object-metadata.md) | read |  |
+| [Update Object Metadata](actions/update-object-metadata.md) | update |  |
 
 ### Opportunities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Opportunity](actions/create-opportunity.md) | POST |  |
-| [Delete Opportunity](actions/delete-opportunity.md) | DELETE |  |
-| [Get Opportunity](actions/get-opportunity.md) | GET |  |
-| [List Opportunities](actions/list-opportunities.md) | GET |  |
-| [Update Opportunity](actions/update-opportunity.md) | PUT |  |
+| [Create Opportunity](actions/create-opportunity.md) | create |  |
+| [Delete Opportunity](actions/delete-opportunity.md) | delete |  |
+| [Get Opportunity](actions/get-opportunity.md) | read |  |
+| [List Opportunities](actions/list-opportunities.md) | read |  |
+| [Update Opportunity](actions/update-opportunity.md) | update |  |
 
 ### People
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person](actions/create-person.md) | POST |  |
-| [Delete Person](actions/delete-person.md) | DELETE |  |
-| [Get Person](actions/get-person.md) | GET |  |
-| [List People](actions/list-people.md) | GET |  |
-| [Update Person](actions/update-person.md) | PUT |  |
+| [Create Person](actions/create-person.md) | create |  |
+| [Delete Person](actions/delete-person.md) | delete |  |
+| [Get Person](actions/get-person.md) | read |  |
+| [List People](actions/list-people.md) | read |  |
+| [Update Person](actions/update-person.md) | update |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Delete Task](actions/delete-task.md) | DELETE |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
-| [Update Task](actions/update-task.md) | PUT |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Delete Task](actions/delete-task.md) | delete |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
+| [Update Task](actions/update-task.md) | update |  |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workflow](actions/create-workflow.md) | POST |  |
-| [Delete Workflow](actions/delete-workflow.md) | DELETE |  |
-| [Get Workflow](actions/get-workflow.md) | GET |  |
-| [List Workflows](actions/list-workflows.md) | GET |  |
-| [Update Workflow](actions/update-workflow.md) | PUT |  |
+| [Create Workflow](actions/create-workflow.md) | create |  |
+| [Delete Workflow](actions/delete-workflow.md) | delete |  |
+| [Get Workflow](actions/get-workflow.md) | read |  |
+| [List Workflows](actions/list-workflows.md) | read |  |
+| [Update Workflow](actions/update-workflow.md) | update |  |
 

@@ -3,25 +3,27 @@
 Creates a new funnel in Ablefy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ablefy/latest/actions/create-funnel
+POST https://connect.mindcloud.co/v2/universal/apps/ablefy/actions/create-funnel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ablefy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ablefy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ablefy/latest/actions/create-funnel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ablefy/actions/create-funnel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "funnelNodeAttributes": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "funnelNodeAttributes": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ablefy/latest/actions/create-funnel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ablefy/actions/create-funnel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ablefy/l
   },
   body: JSON.stringify({
     connectionId,
-    "funnelNodeAttributes": {}
+    arguments: {
+      "funnelNodeAttributes": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Leiga connection described in [auth
 Retrieves a list of projects from Leiga.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leiga/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leiga/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leiga/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leiga/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,19 +56,21 @@ See the full [List Projects action reference](actions/list-projects.md), or [try
 Creates an issue relation in Leiga.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leiga/latest/actions/add-issue-relation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leiga/actions/add-issue-relation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "issueId": 1,
-  "linkedIssueId": 1,
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "issueId": 1,
+    "linkedIssueId": 1,
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leiga/latest/actions/add-issue-relation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leiga/actions/add-issue-relation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,9 +78,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leiga/la
   },
   body: JSON.stringify({
     connectionId,
-    "issueId": 1,
-    "linkedIssueId": 1,
-    "type": "string"
+    arguments: {
+      "issueId": 1,
+      "linkedIssueId": 1,
+      "type": "string"
+    }
   })
 });
 

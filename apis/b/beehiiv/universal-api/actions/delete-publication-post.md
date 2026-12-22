@@ -3,29 +3,40 @@
 Deletes a publication post from Beehiiv.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/delete-publication-post
+POST https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/delete-publication-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Beehiiv `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Beehiiv `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/delete-publication-post?connectionId=$CONNECTION_ID&publicationId=string&postId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/delete-publication-post/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "publicationId": "string",
+    "postId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "publicationId": "string",
-  "postId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/delete-publication-post?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/delete-publication-post/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "publicationId": "string",
+      "postId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

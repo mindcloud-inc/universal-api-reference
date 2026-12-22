@@ -3,27 +3,29 @@
 Creates multiple new links in Linkbreakers.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/linkbreakers/latest/actions/create-multiple-links
+POST https://connect.mindcloud.co/v2/universal/apps/linkbreakers/actions/create-multiple-links/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Linkbreakers `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Linkbreakers `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linkbreakers/latest/actions/create-multiple-links" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkbreakers/actions/create-multiple-links/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "links[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "links[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkbreakers/latest/actions/create-multiple-links', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkbreakers/actions/create-multiple-links/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/linkbrea
   },
   body: JSON.stringify({
     connectionId,
-    "links[]": [{}]
+    arguments: {
+      "links[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

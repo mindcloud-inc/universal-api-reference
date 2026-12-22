@@ -3,29 +3,40 @@
 Queries a knowledge base in Griptape.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/griptape/latest/actions/query-knowledge-base
+POST https://connect.mindcloud.co/v2/universal/apps/griptape/actions/query-knowledge-base/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Griptape `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Griptape `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/griptape/latest/actions/query-knowledge-base?connectionId=$CONNECTION_ID&knowledgeBaseId=string&query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/griptape/actions/query-knowledge-base/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "knowledgeBaseId": "string",
+    "query": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "knowledgeBaseId": "string",
-  "query": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/griptape/latest/actions/query-knowledge-base?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/griptape/actions/query-knowledge-base/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "knowledgeBaseId": "string",
+      "query": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,40 @@
 Finds a short link in lc.cx by path and domain.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/lccx/latest/actions/find-link-by-path-and-domain
+POST https://connect.mindcloud.co/v2/universal/apps/lccx/actions/find-link-by-path-and-domain/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a lc.cx `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a lc.cx `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lccx/latest/actions/find-link-by-path-and-domain?connectionId=$CONNECTION_ID&path=string&domainId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lccx/actions/find-link-by-path-and-domain/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "path": "string",
+    "domainId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "path": "string",
-  "domainId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lccx/latest/actions/find-link-by-path-and-domain?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lccx/actions/find-link-by-path-and-domain/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "path": "string",
+      "domainId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

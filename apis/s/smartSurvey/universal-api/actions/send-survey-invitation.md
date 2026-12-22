@@ -3,27 +3,29 @@
 Sends a SmartSurvey invitation to one recipient.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smartSurvey/latest/actions/send-survey-invitation
+POST https://connect.mindcloud.co/v2/universal/apps/smartSurvey/actions/send-survey-invitation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SmartSurvey `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SmartSurvey `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartSurvey/latest/actions/send-survey-invitation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSurvey/actions/send-survey-invitation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "surveyId": 1,
-  "invitationId": 1,
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "surveyId": 1,
+    "invitationId": 1,
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSurvey/latest/actions/send-survey-invitation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSurvey/actions/send-survey-invitation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSur
   },
   body: JSON.stringify({
     connectionId,
-    "surveyId": 1,
-    "invitationId": 1,
-    "name": "Ava Chen"
+    arguments: {
+      "surveyId": 1,
+      "invitationId": 1,
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

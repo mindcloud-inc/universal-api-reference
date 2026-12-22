@@ -3,31 +3,44 @@
 Retrieves verified phone number details in Namsor by country.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/namsor/latest/actions/format-phone-number-geo
+POST https://connect.mindcloud.co/v2/universal/apps/namsor/actions/format-phone-number-geo/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Namsor `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Namsor `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/namsor/latest/actions/format-phone-number-geo?connectionId=$CONNECTION_ID&countryIso2=string&firstName=Ava&lastName=Chen&phoneNumber=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/namsor/actions/format-phone-number-geo/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "countryIso2": "string",
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "phoneNumber": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "countryIso2": "string",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "phoneNumber": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/namsor/latest/actions/format-phone-number-geo?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/namsor/actions/format-phone-number-geo/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "countryIso2": "string",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "phoneNumber": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/runSignup/latest/actions/manage-race-group-and-team-types
+POST https://connect.mindcloud.co/v2/universal/apps/runSignup/actions/manage-race-group-and-team-types/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RunSignup `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RunSignup `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/runSignup/latest/actions/manage-race-group-and-team-types" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/runSignup/actions/manage-race-group-and-team-types/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "raceId": "string",
-  "raceEventDaysId": 1,
-  "request": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "raceId": "string",
+    "raceEventDaysId": 1,
+    "request": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/runSignup/latest/actions/manage-race-group-and-team-types', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/runSignup/actions/manage-race-group-and-team-types/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "raceId": "string",
-    "raceEventDaysId": 1,
-    "request": "string"
+    arguments: {
+      "raceId": "string",
+      "raceEventDaysId": 1,
+      "request": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

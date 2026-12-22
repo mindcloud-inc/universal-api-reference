@@ -7,22 +7,34 @@ These examples use the MindCloud API key and Paylocity connection described in [
 Retrieves the list of employees of a company
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/paylocity/latest/actions/list-employees?connectionId=$CONNECTION_ID&limit=25&offset=0&companyId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paylocity/actions/list-employees/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "companyId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/paylocity/latest/actions/list-employees?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paylocity/actions/list-employees/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyId": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -45,17 +57,19 @@ See the full [List Employees action reference](actions/list-employees.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/paylocity/latest/actions/create-employee-punch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paylocity/actions/create-employee-punch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/paylocity/latest/actions/create-employee-punch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paylocity/actions/create-employee-punch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,7 +77,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/paylocit
   },
   body: JSON.stringify({
     connectionId,
-    "companyId": "string"
+    arguments: {
+      "companyId": "string"
+    }
   })
 });
 

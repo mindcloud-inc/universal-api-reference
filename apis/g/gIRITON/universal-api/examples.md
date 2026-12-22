@@ -7,19 +7,26 @@ These examples use the MindCloud API key and GIRITON connection described in [au
 Retrieves available attendance activities from GIRITON.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gIRITON/latest/actions/list-attendance-activities?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gIRITON/actions/list-attendance-activities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gIRITON/latest/actions/list-attendance-activities?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gIRITON/actions/list-attendance-activities/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -80,18 +87,20 @@ See the full [List Attendance Activities action reference](actions/list-attendan
 Creates a new vacation entry in GIRITON.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gIRITON/latest/actions/add-vacation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gIRITON/actions/add-vacation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dateFrom": "string",
-  "dateTo": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dateFrom": "string",
+    "dateTo": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gIRITON/latest/actions/add-vacation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gIRITON/actions/add-vacation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -99,8 +108,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gIRITON/
   },
   body: JSON.stringify({
     connectionId,
-    "dateFrom": "string",
-    "dateTo": "string"
+    arguments: {
+      "dateFrom": "string",
+      "dateTo": "string"
+    }
   })
 });
 

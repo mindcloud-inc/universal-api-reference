@@ -3,28 +3,38 @@
 Makes an authenticated raw GraphQL request to Rasayel.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/rasayel/latest/actions/graph-ql-query
+POST https://connect.mindcloud.co/v2/universal/apps/rasayel/actions/graph-ql-query/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rasayel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rasayel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rasayel/latest/actions/graph-ql-query?connectionId=$CONNECTION_ID&query=query%20GetApp%20%7B%20app%20%7B%20id%20displayName%20%7D%20%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rasayel/actions/graph-ql-query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query GetApp { app { id displayName } }"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query GetApp { app { id displayName } }"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rasayel/latest/actions/graph-ql-query?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rasayel/actions/graph-ql-query/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query GetApp { app { id displayName } }"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

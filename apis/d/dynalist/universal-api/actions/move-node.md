@@ -3,39 +3,43 @@
 Moves a document node in Dynalist.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/dynalist/latest/actions/move-node
+POST https://connect.mindcloud.co/v2/universal/apps/dynalist/actions/move-node/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dynalist `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dynalist `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dynalist/latest/actions/move-node" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynalist/actions/move-node/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileId": "string",
-  "nodeId": "string",
-  "parentId": "string",
-  "index": "-1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileId": "string",
+    "nodeId": "string",
+    "parentId": "string",
+    "index": "-1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dynalist/latest/actions/move-node', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynalist/actions/move-node/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "fileId": "string",
-    "nodeId": "string",
-    "parentId": "string",
-    "index": "-1"
+    arguments: {
+      "fileId": "string",
+      "nodeId": "string",
+      "parentId": "string",
+      "index": "-1"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Adds a user to a MemberVault product, creating them if needed.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/memberVault/latest/actions/add-user-to-product
+POST https://connect.mindcloud.co/v2/universal/apps/memberVault/actions/add-user-to-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MemberVault `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MemberVault `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/memberVault/latest/actions/add-user-to-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/memberVault/actions/add-user-to-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "courseKey": "string",
-  "email": "ava@example.com",
-  "firstName": "Ava",
-  "lastName": "Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "courseKey": "string",
+    "email": "ava@example.com",
+    "firstName": "Ava",
+    "lastName": "Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/memberVault/latest/actions/add-user-to-product', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/memberVault/actions/add-user-to-product/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/memberVa
   },
   body: JSON.stringify({
     connectionId,
-    "courseKey": "string",
-    "email": "ava@example.com",
-    "firstName": "Ava",
-    "lastName": "Chen"
+    arguments: {
+      "courseKey": "string",
+      "email": "ava@example.com",
+      "firstName": "Ava",
+      "lastName": "Chen"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

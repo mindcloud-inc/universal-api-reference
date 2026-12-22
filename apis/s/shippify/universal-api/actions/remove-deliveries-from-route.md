@@ -3,37 +3,41 @@
 Removes deliveries from an existing route in Shippify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/shippify/latest/actions/remove-deliveries-from-route
+POST https://connect.mindcloud.co/v2/universal/apps/shippify/actions/remove-deliveries-from-route/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shippify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shippify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/shippify/latest/actions/remove-deliveries-from-route" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shippify/actions/remove-deliveries-from-route/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "routeId": "string",
-  "deliveries[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "routeId": "string",
+    "deliveries[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shippify/latest/actions/remove-deliveries-from-route', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shippify/actions/remove-deliveries-from-route/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "routeId": "string",
-    "deliveries[]": ["string"]
+    arguments: {
+      "routeId": "string",
+      "deliveries[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

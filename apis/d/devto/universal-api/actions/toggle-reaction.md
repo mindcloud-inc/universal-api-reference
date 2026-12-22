@@ -3,37 +3,41 @@
 Toggles the authenticated user's reaction to an article, comment, or user in Dev.to.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/devto/latest/actions/toggle-reaction
+POST https://connect.mindcloud.co/v2/universal/apps/devto/actions/toggle-reaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dev.to `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dev.to `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/devto/latest/actions/toggle-reaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/devto/actions/toggle-reaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "category": "0",
-  "reactableId": 1,
-  "reactableType": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "category": "0",
+    "reactableId": 1,
+    "reactableType": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/devto/latest/actions/toggle-reaction', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/devto/actions/toggle-reaction/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "category": "0",
-    "reactableId": 1,
-    "reactableType": "0"
+    arguments: {
+      "category": "0",
+      "reactableId": 1,
+      "reactableType": "0"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

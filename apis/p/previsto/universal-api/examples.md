@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Previsto connection described in [a
 Retrieves organizations from Previsto.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/previsto/latest/actions/list-organizations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/previsto/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/previsto/latest/actions/list-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/previsto/actions/list-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -75,19 +84,21 @@ See the full [List Organizations action reference](actions/list-organizations.md
 Creates a new assignment in Previsto.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/previsto/latest/actions/create-assignment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/previsto/actions/create-assignment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactId": "string",
-  "accountId": "string",
-  "location": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "string",
+    "accountId": "string",
+    "location": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/previsto/latest/actions/create-assignment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/previsto/actions/create-assignment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -95,9 +106,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/previsto
   },
   body: JSON.stringify({
     connectionId,
-    "contactId": "string",
-    "accountId": "string",
-    "location": "string"
+    arguments: {
+      "contactId": "string",
+      "accountId": "string",
+      "location": "string"
+    }
   })
 });
 

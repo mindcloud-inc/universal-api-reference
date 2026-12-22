@@ -11,62 +11,67 @@ Programmatic access to the imgix Management API for sources, assets, reports, pu
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sources](actions/list-sources.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/imgix/latest/actions/list-sources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imgix/actions/list-sources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Asset From Origin](actions/add-asset-from-origin.md) | POST | Adds an asset from origin to imgix. |
-| [Get Asset](actions/get-asset.md) | GET | Retrieves an asset from an imgix source. |
-| [List Assets](actions/list-assets.md) | GET | Retrieves assets from an imgix source. |
-| [Overwrite Uploaded Asset](actions/overwrite-uploaded-asset.md) | PUT | Overwrites an uploaded asset in an imgix source. |
-| [Publish Asset](actions/publish-asset.md) | PUT | Publishes an asset in imgix. |
-| [Refresh Asset](actions/refresh-asset.md) | PUT | Refreshes an asset in imgix from origin. |
-| [Unpublish Asset](actions/unpublish-asset.md) | DELETE | Unpublishes an asset in imgix. |
-| [Update Asset](actions/update-asset.md) | PUT | Updates an asset in imgix. |
-| [Upload Asset](actions/upload-asset.md) | POST | Uploads an asset to an imgix source. |
+| [Add Asset From Origin](actions/add-asset-from-origin.md) | create | Adds an asset from origin to imgix. |
+| [Get Asset](actions/get-asset.md) | read | Retrieves an asset from an imgix source. |
+| [List Assets](actions/list-assets.md) | read | Retrieves assets from an imgix source. |
+| [Overwrite Uploaded Asset](actions/overwrite-uploaded-asset.md) | update | Overwrites an uploaded asset in an imgix source. |
+| [Publish Asset](actions/publish-asset.md) | update | Publishes an asset in imgix. |
+| [Refresh Asset](actions/refresh-asset.md) | update | Refreshes an asset in imgix from origin. |
+| [Unpublish Asset](actions/unpublish-asset.md) | delete | Unpublishes an asset in imgix. |
+| [Update Asset](actions/update-asset.md) | update | Updates an asset in imgix. |
+| [Upload Asset](actions/upload-asset.md) | create | Uploads an asset to an imgix source. |
 
 ### Purge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Purge](actions/create-purge.md) | DELETE | Purges an asset from the imgix cache. |
-| [Purge Sub-image](actions/purge-sub-image.md) | DELETE | Purges a sub-image from the imgix cache. |
+| [Create Purge](actions/create-purge.md) | delete | Purges an asset from the imgix cache. |
+| [Purge Sub-image](actions/purge-sub-image.md) | delete | Purges a sub-image from the imgix cache. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Report](actions/get-report.md) | GET | Retrieves a report from imgix. |
-| [List Reports](actions/list-reports.md) | GET | Retrieves reports from imgix. |
+| [Get Report](actions/get-report.md) | read | Retrieves a report from imgix. |
+| [List Reports](actions/list-reports.md) | read | Retrieves reports from imgix. |
 
 ### Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Source](actions/create-source.md) | POST | Creates a source in imgix. |
-| [Get Source](actions/get-source.md) | GET | Retrieves a source from imgix. |
-| [List Sources](actions/list-sources.md) | GET | Retrieves sources from imgix. |
-| [Update Source](actions/update-source.md) | PUT | Updates a source in imgix. |
+| [Create Source](actions/create-source.md) | create | Creates a source in imgix. |
+| [Get Source](actions/get-source.md) | read | Retrieves a source from imgix. |
+| [List Sources](actions/list-sources.md) | read | Retrieves sources from imgix. |
+| [Update Source](actions/update-source.md) | update | Updates a source in imgix. |
 
 ### Upload Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Upload Session](actions/cancel-upload-session.md) | DELETE | Cancels an upload session in imgix. |
-| [Close Upload Session](actions/close-upload-session.md) | PUT |  |
-| [Get Upload Session](actions/get-upload-session.md) | GET | Retrieves an upload session from imgix. |
-| [Open Upload Session](actions/open-upload-session.md) | POST | Opens an upload session in imgix. |
+| [Cancel Upload Session](actions/cancel-upload-session.md) | delete | Cancels an upload session in imgix. |
+| [Close Upload Session](actions/close-upload-session.md) | update |  |
+| [Get Upload Session](actions/get-upload-session.md) | read | Retrieves an upload session from imgix. |
+| [Open Upload Session](actions/open-upload-session.md) | create | Opens an upload session in imgix. |
 

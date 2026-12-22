@@ -3,26 +3,28 @@
 Creates a reply post in XenForo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/xenForo/latest/actions/add-thread-reply
+POST https://connect.mindcloud.co/v2/universal/apps/xenForo/actions/add-thread-reply/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a XenForo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a XenForo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xenForo/latest/actions/add-thread-reply" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xenForo/actions/add-thread-reply/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "threadId": "123",
-  "message": "Thanks for the update."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "threadId": "123",
+    "message": "Thanks for the update."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xenForo/latest/actions/add-thread-reply', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xenForo/actions/add-thread-reply/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xenForo/
   },
   body: JSON.stringify({
     connectionId,
-    "threadId": "123",
-    "message": "Thanks for the update."
+    arguments: {
+      "threadId": "123",
+      "message": "Thanks for the update."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

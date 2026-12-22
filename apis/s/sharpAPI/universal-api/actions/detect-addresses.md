@@ -3,25 +3,27 @@
 Creates an address detection job in SharpAPI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/detect-addresses
+POST https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/detect-addresses/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SharpAPI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SharpAPI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/detect-addresses" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/detect-addresses/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "Ship the order to 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "Ship the order to 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/detect-addresses', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/detect-addresses/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sharpAPI
   },
   body: JSON.stringify({
     connectionId,
-    "content": "Ship the order to 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States."
+    arguments: {
+      "content": "Ship the order to 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States."
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

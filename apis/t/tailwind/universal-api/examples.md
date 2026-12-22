@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Tailwind connection described in [a
 Retrieves Pinterest accounts from Tailwind.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tailwind/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tailwind/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tailwind/latest/actions/list-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tailwind/actions/list-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,18 +60,20 @@ See the full [List Accounts action reference](actions/list-accounts.md), or [try
 Creates a new post in Tailwind.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tailwind/latest/actions/create-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tailwind/actions/create-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "mediaUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "mediaUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tailwind/latest/actions/create-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tailwind/actions/create-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,8 +81,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tailwind
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "string",
-    "mediaUrl": "https://example.com"
+    arguments: {
+      "accountId": "string",
+      "mediaUrl": "https://example.com"
+    }
   })
 });
 

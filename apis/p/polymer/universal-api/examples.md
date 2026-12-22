@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Polymer connection described in [au
 Retrieves a candidate from Polymer.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/polymer/latest/actions/get-candidate?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/polymer/actions/get-candidate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/polymer/latest/actions/get-candidate?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/polymer/actions/get-candidate/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,23 +49,25 @@ See the full [Get Candidate action reference](actions/get-candidate.md), or [try
 Applies a candidate to a job in Polymer.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/polymer/latest/actions/apply-for-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/polymer/actions/apply-for-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/polymer/latest/actions/apply-for-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/polymer/actions/apply-for-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,30 +3,42 @@
 Validates a bulk sending CSV for a template in Xodo Sign.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/xodoSign/latest/actions/validate-bulk-sending-csv
+POST https://connect.mindcloud.co/v2/universal/apps/xodoSign/actions/validate-bulk-sending-csv/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Xodo Sign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Xodo Sign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xodoSign/latest/actions/validate-bulk-sending-csv?connectionId=$CONNECTION_ID&business_id=string&templateHash=string&csv_with_bulk_data=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xodoSign/actions/validate-bulk-sending-csv/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "business_id": "string",
+    "templateHash": "string",
+    "csv_with_bulk_data": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "business_id": "string",
-  "templateHash": "string",
-  "csv_with_bulk_data": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/xodoSign/latest/actions/validate-bulk-sending-csv?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xodoSign/actions/validate-bulk-sending-csv/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "business_id": "string",
+      "templateHash": "string",
+      "csv_with_bulk_data": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

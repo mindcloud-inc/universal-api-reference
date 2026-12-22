@@ -7,19 +7,26 @@ These examples use the MindCloud API key and BuildBetter connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/buildBetter/latest/actions/list-recent-calls?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildBetter/actions/list-recent-calls/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/buildBetter/latest/actions/list-recent-calls?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/buildBetter/actions/list-recent-calls/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +58,19 @@ See the full [List Recent Calls action reference](actions/list-recent-calls.md),
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/buildBetter/latest/actions/create-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildBetter/actions/create-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Example Corp"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Example Corp"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/buildBetter/latest/actions/create-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/buildBetter/actions/create-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +78,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/buildBet
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Example Corp"
+    arguments: {
+      "name": "Example Corp"
+    }
   })
 });
 

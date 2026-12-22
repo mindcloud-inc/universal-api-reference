@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/jobber/latest/actions/create-job-lines
+POST https://connect.mindcloud.co/v2/universal/apps/jobber/actions/create-job-lines/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jobber `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jobber `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jobber/latest/actions/create-job-lines" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jobber/actions/create-job-lines/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jobId": "string",
-  "lineItems": "[{\"name\":\"Labor\",\"quantity\":1,\"unitPrice\":100}]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "string",
+    "lineItems": "[{\"name\":\"Labor\",\"quantity\":1,\"unitPrice\":100}]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jobber/latest/actions/create-job-lines', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jobber/actions/create-job-lines/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jobber/l
   },
   body: JSON.stringify({
     connectionId,
-    "jobId": "string",
-    "lineItems": "[{\"name\":\"Labor\",\"quantity\":1,\"unitPrice\":100}]"
+    arguments: {
+      "jobId": "string",
+      "lineItems": "[{\"name\":\"Labor\",\"quantity\":1,\"unitPrice\":100}]"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

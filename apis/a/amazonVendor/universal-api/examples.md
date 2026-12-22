@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Amazon Vendor connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/amazonVendor/latest/actions/get-direct-fulfillment-packing-slip?connectionId=$CONNECTION_ID&purchaseOrderNumber=e.g.%20UvgABdBjQ" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amazonVendor/actions/get-direct-fulfillment-packing-slip/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "purchaseOrderNumber": "e.g. UvgABdBjQ"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "purchaseOrderNumber": "e.g. UvgABdBjQ"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/amazonVendor/latest/actions/get-direct-fulfillment-packing-slip?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amazonVendor/actions/get-direct-fulfillment-packing-slip/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "purchaseOrderNumber": "e.g. UvgABdBjQ"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,19 +53,21 @@ See the full [Get Direct Fulfillment Packing Slip action reference](actions/get-
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/amazonVendor/latest/actions/create-direct-fulfillment-shipping-labels" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amazonVendor/actions/create-direct-fulfillment-shipping-labels/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "purchaseOrderNumber": "string",
-  "sellingParty": {},
-  "shipFromParty": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "purchaseOrderNumber": "string",
+    "sellingParty": {},
+    "shipFromParty": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/amazonVendor/latest/actions/create-direct-fulfillment-shipping-labels', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amazonVendor/actions/create-direct-fulfillment-shipping-labels/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,9 +75,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/amazonVe
   },
   body: JSON.stringify({
     connectionId,
-    "purchaseOrderNumber": "string",
-    "sellingParty": {},
-    "shipFromParty": {}
+    arguments: {
+      "purchaseOrderNumber": "string",
+      "sellingParty": {},
+      "shipFromParty": {}
+    }
   })
 });
 

@@ -3,28 +3,38 @@
 Retrieves TikTok shop data from Crawlbase.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-tiktok-shop
+POST https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-tiktok-shop/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crawlbase `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crawlbase `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-tiktok-shop?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fwww.tiktok.com%2Fshop%2Fstore%2Fmedcursor%2F7495198098029185725" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-tiktok-shop/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://www.tiktok.com/shop/store/medcursor/7495198098029185725"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://www.tiktok.com/shop/store/medcursor/7495198098029185725"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-tiktok-shop?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-tiktok-shop/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://www.tiktok.com/shop/store/medcursor/7495198098029185725"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

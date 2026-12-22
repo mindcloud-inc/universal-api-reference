@@ -11,52 +11,57 @@ Generate PDFs and images, manage templates, and merge PDFs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Query Account Information](actions/query-account-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aPITemplate/latest/actions/query-account-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPITemplate/actions/query-account-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Account Information](actions/query-account-information.md) | GET | Retrieves account information from API Template. |
+| [Query Account Information](actions/query-account-information.md) | read | Retrieves account information from API Template. |
 
 ### Generated Object
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Object](actions/delete-object.md) | DELETE | Deletes an existing generated object from API Template. |
-| [List Generated Objects](actions/list-generated-objects.md) | GET | Retrieves generated objects from API Template. |
+| [Delete Object](actions/delete-object.md) | delete | Deletes an existing generated object from API Template. |
+| [List Generated Objects](actions/list-generated-objects.md) | read | Retrieves generated objects from API Template. |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Image](actions/create-image.md) | POST | Creates an image in API Template. |
+| [Create Image](actions/create-image.md) | create | Creates an image in API Template. |
 
 ### Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create PDF](actions/create-pdf.md) | POST | Creates a PDF in API Template. |
-| [Create PDF From HTML](actions/create-pdf-from-html.md) | POST | Creates a PDF from HTML in API Template. |
-| [Create PDF From URL](actions/create-pdf-from-url.md) | POST | Creates a PDF from a URL in API Template. |
-| [Merge PDFs](actions/merge-pdfs.md) | POST | Creates a merged PDF from multiple PDFs in API Template. |
+| [Create PDF](actions/create-pdf.md) | create | Creates a PDF in API Template. |
+| [Create PDF From HTML](actions/create-pdf-from-html.md) | create | Creates a PDF from HTML in API Template. |
+| [Create PDF From URL](actions/create-pdf-from-url.md) | create | Creates a PDF from a URL in API Template. |
+| [Merge PDFs](actions/merge-pdfs.md) | create | Creates a merged PDF from multiple PDFs in API Template. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET | Retrieves a PDF template from API Template. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from API Template. |
-| [Update PDF Template](actions/update-pdf-template.md) | PUT | Updates an existing PDF template in API Template. |
+| [Get Template](actions/get-template.md) | read | Retrieves a PDF template from API Template. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from API Template. |
+| [Update PDF Template](actions/update-pdf-template.md) | update | Updates an existing PDF template in API Template. |
 

@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/goCanvas/latest/actions/add-user-to-department
+POST https://connect.mindcloud.co/v2/universal/apps/goCanvas/actions/add-user-to-department/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GoCanvas `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GoCanvas `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goCanvas/latest/actions/add-user-to-department" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goCanvas/actions/add-user-to-department/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "departmentId": 1,
-  "userId": 1,
-  "departmentRole": "department_admin"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "departmentId": 1,
+    "userId": 1,
+    "departmentRole": "department_admin"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goCanvas/latest/actions/add-user-to-department', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goCanvas/actions/add-user-to-department/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goCanvas
   },
   body: JSON.stringify({
     connectionId,
-    "departmentId": 1,
-    "userId": 1,
-    "departmentRole": "department_admin"
+    arguments: {
+      "departmentId": 1,
+      "userId": 1,
+      "departmentRole": "department_admin"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

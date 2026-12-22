@@ -11,62 +11,67 @@ Yanado helps teams manage tasks, email workflows, statuses, users, comments, and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users From Team](actions/list-users-from-team.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/yanado/latest/actions/list-users-from-team?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yanado/actions/list-users-from-team/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Comments](actions/list-comments.md) | GET | Retrieves comments from Yanado. |
+| [List Comments](actions/list-comments.md) | read | Retrieves comments from Yanado. |
 
 ### Email Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tasks With Emails Attached](actions/list-tasks-with-emails-attached.md) | GET | Retrieves tasks with attached emails from Yanado. |
+| [List Tasks With Emails Attached](actions/list-tasks-with-emails-attached.md) | read | Retrieves tasks with attached emails from Yanado. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lists](actions/list-lists.md) | GET | Retrieves lists from Yanado. |
+| [List Lists](actions/list-lists.md) | read | Retrieves lists from Yanado. |
 
 ### Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notifications](actions/list-notifications.md) | GET | Retrieves notifications from Yanado by type. |
+| [List Notifications](actions/list-notifications.md) | read | Retrieves notifications from Yanado by type. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Statuses From List](actions/list-statuses-from-list.md) | GET | Retrieves statuses from a Yanado list. |
+| [List Statuses From List](actions/list-statuses-from-list.md) | read | Retrieves statuses from a Yanado list. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in Yanado. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from Yanado. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves tasks from Yanado. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in Yanado. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in Yanado. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from Yanado. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves tasks from Yanado. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in Yanado. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users From List](actions/list-users-from-list.md) | GET | Retrieves users from a Yanado list. |
-| [List Users From Team](actions/list-users-from-team.md) | GET | Retrieves users from a Yanado team. |
+| [List Users From List](actions/list-users-from-list.md) | read | Retrieves users from a Yanado list. |
+| [List Users From Team](actions/list-users-from-team.md) | read | Retrieves users from a Yanado team. |
 

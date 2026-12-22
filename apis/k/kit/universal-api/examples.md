@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Kit connection described in [authen
 Retrieves a broadcast record from Kit.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kit/latest/actions/get-broadcast?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kit/actions/get-broadcast/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kit/latest/actions/get-broadcast?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kit/actions/get-broadcast/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,18 +57,20 @@ See the full [Get Broadcast action reference](actions/get-broadcast.md), or [try
 Adds an existing subscriber to a Kit form.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kit/latest/actions/add-subscriber-to-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kit/actions/add-subscriber-to-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "12345",
-  "emailAddress": "subscriber@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "12345",
+    "emailAddress": "subscriber@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kit/latest/actions/add-subscriber-to-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kit/actions/add-subscriber-to-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kit/late
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "12345",
-    "emailAddress": "subscriber@example.com"
+    arguments: {
+      "formId": "12345",
+      "emailAddress": "subscriber@example.com"
+    }
   })
 });
 

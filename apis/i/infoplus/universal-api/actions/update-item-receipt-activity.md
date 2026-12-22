@@ -3,31 +3,33 @@
 Updates an existing item receipt activity in Infoplus.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/infoplus/latest/actions/update-item-receipt-activity
+POST https://connect.mindcloud.co/v2/universal/apps/infoplus/actions/update-item-receipt-activity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Infoplus `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Infoplus `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/infoplus/latest/actions/update-item-receipt-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/infoplus/actions/update-item-receipt-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/infoplus/latest/actions/update-item-receipt-activity', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/infoplus/actions/update-item-receipt-activity/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

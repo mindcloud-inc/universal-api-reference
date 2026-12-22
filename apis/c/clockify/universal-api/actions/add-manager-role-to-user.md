@@ -3,28 +3,30 @@
 Adds the manager role to a user in Clockify.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clockify/latest/actions/add-manager-role-to-user
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/add-manager-role-to-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/add-manager-role-to-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/add-manager-role-to-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": "string",
-  "userId": "string",
-  "entityId": "string",
-  "role": "PROJECT_MANAGER"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string",
+    "userId": "string",
+    "entityId": "string",
+    "role": "PROJECT_MANAGER"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clockify/latest/actions/add-manager-role-to-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/add-manager-role-to-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clockify
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": "string",
-    "userId": "string",
-    "entityId": "string",
-    "role": "PROJECT_MANAGER"
+    arguments: {
+      "workspaceId": "string",
+      "userId": "string",
+      "entityId": "string",
+      "role": "PROJECT_MANAGER"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,59 +11,64 @@ iLoveSign lets you create, send, and manage electronic signature requests throug
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Tasks](actions/list-tasks.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iLoveSign/latest/actions/list-tasks?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iLoveSign/actions/list-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate Project](actions/authenticate-project.md) | POST |  |
+| [Authenticate Project](actions/authenticate-project.md) | create |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Audit](actions/download-audit.md) | GET |  |
-| [Download Original Files](actions/download-original-files.md) | GET |  |
-| [Download Signed Files](actions/download-signed-files.md) | GET |  |
-| [Remove Uploaded File](actions/remove-uploaded-file.md) | DELETE |  |
-| [Upload File From URL](actions/upload-file-from-url.md) | POST |  |
+| [Download Audit](actions/download-audit.md) | read |  |
+| [Download Original Files](actions/download-original-files.md) | read |  |
+| [Download Signed Files](actions/download-signed-files.md) | read |  |
+| [Remove Uploaded File](actions/remove-uploaded-file.md) | delete |  |
+| [Upload File From URL](actions/upload-file-from-url.md) | create |  |
 
 ### Signature Requests
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Signature Status](actions/get-signature-status.md) | GET |  |
-| [Increase Expiration Days](actions/increase-expiration-days.md) | PUT |  |
-| [List Signatures](actions/list-signatures.md) | GET |  |
-| [Send Reminder](actions/send-reminder.md) | PUT |  |
-| [Void Signature](actions/void-signature.md) | PUT |  |
+| [Get Signature Status](actions/get-signature-status.md) | read |  |
+| [Increase Expiration Days](actions/increase-expiration-days.md) | update |  |
+| [List Signatures](actions/list-signatures.md) | read |  |
+| [Send Reminder](actions/send-reminder.md) | update |  |
+| [Void Signature](actions/void-signature.md) | update |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Connect Task](actions/connect-task.md) | POST |  |
-| [Delete Task](actions/delete-task.md) | DELETE |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
-| [Start Sign Task](actions/start-sign-task.md) | POST |  |
+| [Connect Task](actions/connect-task.md) | create |  |
+| [Delete Task](actions/delete-task.md) | delete |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
+| [Start Sign Task](actions/start-sign-task.md) | create |  |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fix Receiver Email](actions/fix-receiver-email.md) | PUT |  |
-| [Fix Signer Phone](actions/fix-signer-phone.md) | PUT |  |
-| [Get Receiver Info](actions/get-receiver-info.md) | GET |  |
+| [Fix Receiver Email](actions/fix-receiver-email.md) | update |  |
+| [Fix Signer Phone](actions/fix-signer-phone.md) | update |  |
+| [Get Receiver Info](actions/get-receiver-info.md) | read |  |
 

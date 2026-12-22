@@ -3,28 +3,40 @@
 Finds talent photos in Casting42 by talent tag.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/casting42/latest/actions/search-talent-photos
+POST https://connect.mindcloud.co/v2/universal/apps/casting42/actions/search-talent-photos/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Casting42 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Casting42 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/casting42/latest/actions/search-talent-photos?connectionId=$CONNECTION_ID&talentTags%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/casting42/actions/search-talent-photos/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "talentTags[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "talentTags[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/casting42/latest/actions/search-talent-photos?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/casting42/actions/search-talent-photos/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "talentTags[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

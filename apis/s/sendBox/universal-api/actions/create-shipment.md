@@ -3,42 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/create-shipment
+POST https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/create-shipment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SendBox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SendBox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/create-shipment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/create-shipment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channel_code": "api",
-  "destination": {},
-  "incoming_option": "string",
-  "items": {},
-  "origin": {},
-  "package_type": "string",
-  "pickup_date": "2026-05-07T12:00:00.000Z",
-  "region": "string",
-  "service_code": "string",
-  "total_value": 1,
-  "weight": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/create-shipment', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "channel_code": "api",
     "destination": {},
     "incoming_option": "string",
@@ -50,6 +28,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendBox/
     "service_code": "string",
     "total_value": 1,
     "weight": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/create-shipment/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "channel_code": "api",
+      "destination": {},
+      "incoming_option": "string",
+      "items": {},
+      "origin": {},
+      "package_type": "string",
+      "pickup_date": "2026-05-07T12:00:00.000Z",
+      "region": "string",
+      "service_code": "string",
+      "total_value": 1,
+      "weight": 1
+    }
   })
 });
 
@@ -58,7 +62,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

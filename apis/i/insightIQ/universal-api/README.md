@@ -11,199 +11,206 @@ Creator intelligence API for work-platform connections, creator discovery, publi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Work Platforms](actions/list-work-platforms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/list-work-platforms?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/list-work-platforms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (38)
 
 ### Connection Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Connection Link](actions/create-connection-link.md) | POST | Creates a new connection link in InsightIQ. |
+| [Create Connection Link](actions/create-connection-link.md) | create | Creates a new connection link in InsightIQ. |
 
 ### Content Comments Fetch Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Async Content Comments Fetch](actions/create-async-content-comments-fetch.md) | POST | Creates an async content comments fetch request in InsightIQ. |
+| [Create Async Content Comments Fetch](actions/create-async-content-comments-fetch.md) | create | Creates an async content comments fetch request in InsightIQ. |
 
 ### Content Comments Fetch Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Async Content Comments Fetch](actions/get-async-content-comments-fetch.md) | GET | Retrieves an async content comments result from InsightIQ. |
+| [Get Async Content Comments Fetch](actions/get-async-content-comments-fetch.md) | read | Retrieves an async content comments result from InsightIQ. |
 
 ### Creator Brand
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Creator Brands](actions/list-creator-brands.md) | GET | Retrieves available creator brands from InsightIQ. |
+| [List Creator Brands](actions/list-creator-brands.md) | read | Retrieves available creator brands from InsightIQ. |
 
 ### Creator Contact Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Creator Contact Info](actions/get-creator-contact-info.md) | GET | Retrieves creator contact information from InsightIQ. |
+| [Get Creator Contact Info](actions/get-creator-contact-info.md) | read | Retrieves creator contact information from InsightIQ. |
 
 ### Creator Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Public Creator Content](actions/fetch-public-creator-content.md) | GET | Retrieves public creator content from InsightIQ. |
+| [Fetch Public Creator Content](actions/fetch-public-creator-content.md) | read | Retrieves public creator content from InsightIQ. |
 
 ### Creator Interest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Creator Interests](actions/list-creator-interests.md) | GET | Retrieves available creator interests from InsightIQ. |
+| [List Creator Interests](actions/list-creator-interests.md) | read | Retrieves available creator interests from InsightIQ. |
 
 ### Creator Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Creator Languages](actions/list-creator-languages.md) | GET | Retrieves available creator languages from InsightIQ. |
+| [List Creator Languages](actions/list-creator-languages.md) | read | Retrieves available creator languages from InsightIQ. |
 
 ### Creator Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Creator Locations](actions/list-creator-locations.md) | GET | Finds creator locations in InsightIQ by substring. |
+| [List Creator Locations](actions/list-creator-locations.md) | read | Finds creator locations in InsightIQ by substring. |
 
 ### Creator Profile Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Creator Profile Analytics](actions/get-creator-profile-analytics.md) | GET | Retrieves creator profile analytics from InsightIQ. |
+| [Get Creator Profile Analytics](actions/get-creator-profile-analytics.md) | read | Retrieves creator profile analytics from InsightIQ. |
 
 ### Creator Profile Analytics Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Async Creator Profile Analytics](actions/get-async-creator-profile-analytics.md) | GET | Retrieves an async creator analytics result from InsightIQ. |
+| [Get Async Creator Profile Analytics](actions/get-async-creator-profile-analytics.md) | read | Retrieves an async creator analytics result from InsightIQ. |
 
 ### Creator Profile Analytics Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Async Creator Profile Analytics](actions/create-async-creator-profile-analytics.md) | POST | Creates an async creator analytics request in InsightIQ. |
+| [Create Async Creator Profile Analytics](actions/create-async-creator-profile-analytics.md) | create | Creates an async creator analytics request in InsightIQ. |
 
 ### Creator Topic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Creator Topics](actions/search-creator-topics.md) | GET | Finds creator topics in InsightIQ by keyword. |
+| [Search Creator Topics](actions/search-creator-topics.md) | read | Finds creator topics in InsightIQ by keyword. |
 
 ### Creator Topic Relevance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Creator Topic Relevance](actions/get-creator-topic-relevance.md) | GET | Retrieves creator topic relevance from InsightIQ. |
+| [Get Creator Topic Relevance](actions/get-creator-topic-relevance.md) | read | Retrieves creator topic relevance from InsightIQ. |
 
 ### Education Degree
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Professional Education Degrees](actions/list-professional-education-degrees.md) | GET | Finds education degrees in InsightIQ by substring. |
+| [List Professional Education Degrees](actions/list-professional-education-degrees.md) | read | Finds education degrees in InsightIQ by substring. |
 
 ### Education Institute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Professional Education Institutes](actions/list-professional-education-institutes.md) | GET | Finds education institutes in InsightIQ by substring. |
+| [List Professional Education Institutes](actions/list-professional-education-institutes.md) | read | Finds education institutes in InsightIQ by substring. |
 
 ### Flagging Criteria
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Flagging Criteria](actions/list-flagging-criteria.md) | GET | Retrieves available flagging criteria from InsightIQ. |
+| [List Flagging Criteria](actions/list-flagging-criteria.md) | read | Retrieves available flagging criteria from InsightIQ. |
 
 ### Media Safety Screening
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Media Safety Screening](actions/create-media-safety-screening.md) | POST | Creates a media safety screening in InsightIQ. |
-| [Get Media Safety Screening](actions/get-media-safety-screening.md) | GET | Retrieves a media safety screening from InsightIQ. |
+| [Create Media Safety Screening](actions/create-media-safety-screening.md) | create | Creates a media safety screening in InsightIQ. |
+| [Get Media Safety Screening](actions/get-media-safety-screening.md) | read | Retrieves a media safety screening from InsightIQ. |
 
 ### Professional Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Professional Companies](actions/list-professional-companies.md) | GET | Finds professional companies in InsightIQ by substring. |
+| [List Professional Companies](actions/list-professional-companies.md) | read | Finds professional companies in InsightIQ by substring. |
 
 ### Professional Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Professional Locations](actions/list-professional-locations.md) | GET | Finds professional locations in InsightIQ by substring. |
+| [List Professional Locations](actions/list-professional-locations.md) | read | Finds professional locations in InsightIQ by substring. |
 
 ### Professional Topic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Professional Topics](actions/list-professional-topics.md) | GET | Finds professional topics in InsightIQ by keyword. |
+| [List Professional Topics](actions/list-professional-topics.md) | read | Finds professional topics in InsightIQ by keyword. |
 
 ### Sdk Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create SDK Token](actions/create-sdk-token.md) | POST | Creates a new SDK token in InsightIQ. |
+| [Create SDK Token](actions/create-sdk-token.md) | create | Creates a new SDK token in InsightIQ. |
 
 ### Talks About Topic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Professional Talks About](actions/list-professional-talks-about.md) | GET | Finds talks-about topics in InsightIQ by substring. |
+| [List Professional Talks About](actions/list-professional-talks-about.md) | read | Finds talks-about topics in InsightIQ by substring. |
 
 ### Trending Creator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trending Creators](actions/get-trending-creators.md) | GET | Retrieves current trending creators from InsightIQ. |
+| [Get Trending Creators](actions/get-trending-creators.md) | read | Retrieves current trending creators from InsightIQ. |
 
 ### Trending Hashtag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trending Hashtags](actions/get-trending-hashtags.md) | GET | Retrieves current trending hashtags from InsightIQ. |
+| [Get Trending Hashtags](actions/get-trending-hashtags.md) | read | Retrieves current trending hashtags from InsightIQ. |
 
 ### Trending Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trending Videos](actions/get-trending-videos.md) | GET | Retrieves current trending videos from InsightIQ. |
+| [Get Trending Videos](actions/get-trending-videos.md) | read | Retrieves current trending videos from InsightIQ. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in InsightIQ. |
-| [Get User](actions/get-user.md) | GET | Retrieves a single user from InsightIQ. |
-| [Get User By External ID](actions/get-user-by-external-id.md) | GET | Finds a user in InsightIQ by external ID. |
-| [List Users](actions/list-users.md) | GET | Retrieves a list of users from InsightIQ. |
+| [Create User](actions/create-user.md) | create | Creates a new user in InsightIQ. |
+| [Get User](actions/get-user.md) | read | Retrieves a single user from InsightIQ. |
+| [Get User By External ID](actions/get-user-by-external-id.md) | read | Finds a user in InsightIQ by external ID. |
+| [List Users](actions/list-users.md) | read | Retrieves a list of users from InsightIQ. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in InsightIQ. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from InsightIQ. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a single webhook from InsightIQ. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves a list of webhooks from InsightIQ. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in InsightIQ. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in InsightIQ. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from InsightIQ. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a single webhook from InsightIQ. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves a list of webhooks from InsightIQ. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in InsightIQ. |
 
 ### Work Platform
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Work Platform](actions/get-work-platform.md) | GET | Retrieves a work platform from InsightIQ. |
-| [List Work Platforms](actions/list-work-platforms.md) | GET | Retrieves available work platforms from InsightIQ. |
+| [Get Work Platform](actions/get-work-platform.md) | read | Retrieves a work platform from InsightIQ. |
+| [List Work Platforms](actions/list-work-platforms.md) | read | Retrieves available work platforms from InsightIQ. |
 

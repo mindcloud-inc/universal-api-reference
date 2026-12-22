@@ -3,32 +3,44 @@
 Retrieves categories for a WordPress sync from InflatableOffice.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/inflatableOffice/latest/actions/list-categories-by-word-press-sync
+POST https://connect.mindcloud.co/v2/universal/apps/inflatableOffice/actions/list-categories-by-word-press-sync/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InflatableOffice `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InflatableOffice `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/inflatableOffice/latest/actions/list-categories-by-word-press-sync?connectionId=$CONNECTION_ID&limit=25&offset=0&wordpressSyncId=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inflatableOffice/actions/list-categories-by-word-press-sync/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "wordpressSyncId": "0"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "wordpressSyncId": "0"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/inflatableOffice/latest/actions/list-categories-by-word-press-sync?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inflatableOffice/actions/list-categories-by-word-press-sync/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "wordpressSyncId": "0"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

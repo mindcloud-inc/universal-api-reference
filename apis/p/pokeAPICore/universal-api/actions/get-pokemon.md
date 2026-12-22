@@ -3,28 +3,38 @@
 Retrieves a Pokemon from PokeAPI Core.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pokeAPICore/latest/actions/get-pokemon
+POST https://connect.mindcloud.co/v2/universal/apps/pokeAPICore/actions/get-pokemon/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PokeAPI Core `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PokeAPI Core `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pokeAPICore/latest/actions/get-pokemon?connectionId=$CONNECTION_ID&idOrName=ditto" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pokeAPICore/actions/get-pokemon/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idOrName": "ditto"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "idOrName": "ditto"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pokeAPICore/latest/actions/get-pokemon?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pokeAPICore/actions/get-pokemon/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "idOrName": "ditto"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

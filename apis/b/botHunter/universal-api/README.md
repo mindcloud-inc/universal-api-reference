@@ -11,39 +11,46 @@ Build and manage BotHunter chatbot workflows, users, and variables for Telegram,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Community Variable](actions/get-community-variable.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/get-community-variable?connectionId=$CONNECTION_ID&varId=607d97c6a01c6a25972ed95e" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/get-community-variable/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "varId": "607d97c6a01c6a25972ed95e"
+  }
+}'
 ```
 
 ## Actions (8)
 
 ### Bot User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User To Bot](actions/add-user-to-bot.md) | POST | Creates a BotHunter bot enrollment for a user in a specified channel. |
-| [Remove User From Bot](actions/remove-user-from-bot.md) | DELETE | Deletes a BotHunter bot enrollment for a user in a specified channel. |
+| [Add User To Bot](actions/add-user-to-bot.md) | create | Creates a BotHunter bot enrollment for a user in a specified channel. |
+| [Remove User From Bot](actions/remove-user-from-bot.md) | delete | Deletes a BotHunter bot enrollment for a user in a specified channel. |
 
 ### Community Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clear Community Variable](actions/clear-community-variable.md) | DELETE | Deletes the value of a BotHunter community variable. |
-| [Get Community Variable](actions/get-community-variable.md) | GET | Retrieves a BotHunter community variable value. |
-| [Set Community Variable](actions/set-community-variable.md) | PUT | Updates a BotHunter community variable value. |
+| [Clear Community Variable](actions/clear-community-variable.md) | delete | Deletes the value of a BotHunter community variable. |
+| [Get Community Variable](actions/get-community-variable.md) | read | Retrieves a BotHunter community variable value. |
+| [Set Community Variable](actions/set-community-variable.md) | update | Updates a BotHunter community variable value. |
 
 ### User Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clear User Variable](actions/clear-user-variable.md) | DELETE | Deletes the value of a BotHunter user variable. |
-| [Get User Variable](actions/get-user-variable.md) | GET | Retrieves a BotHunter user variable value. |
-| [Set User Variable](actions/set-user-variable.md) | PUT | Updates a BotHunter user variable value. |
+| [Clear User Variable](actions/clear-user-variable.md) | delete | Deletes the value of a BotHunter user variable. |
+| [Get User Variable](actions/get-user-variable.md) | read | Retrieves a BotHunter user variable value. |
+| [Set User Variable](actions/set-user-variable.md) | update | Updates a BotHunter user variable value. |
 

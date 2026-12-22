@@ -11,25 +11,30 @@ Retrieve NASA astronomy images and metadata
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Today's Astronomy Picture](actions/get-todays-astronomy-picture.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aPOD/latest/actions/get-todays-astronomy-picture?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPOD/actions/get-todays-astronomy-picture/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Astronomy Picture
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Astronomy Picture by Date](actions/get-astronomy-picture-by-date.md) | GET | Retrieves an APOD entry from NASA by date. |
-| [Get Random Astronomy Pictures](actions/get-random-astronomy-pictures.md) | GET | Retrieves random APOD entries from NASA. |
-| [Get Today's Astronomy Picture](actions/get-todays-astronomy-picture.md) | GET | Retrieves today's APOD entry from NASA. |
-| [List Astronomy Pictures by Date Range](actions/list-astronomy-pictures-by-date-range.md) | GET | Retrieves APOD entries from NASA by date range. |
+| [Get Astronomy Picture by Date](actions/get-astronomy-picture-by-date.md) | read | Retrieves an APOD entry from NASA by date. |
+| [Get Random Astronomy Pictures](actions/get-random-astronomy-pictures.md) | read | Retrieves random APOD entries from NASA. |
+| [Get Today's Astronomy Picture](actions/get-todays-astronomy-picture.md) | read | Retrieves today's APOD entry from NASA. |
+| [List Astronomy Pictures by Date Range](actions/list-astronomy-pictures-by-date-range.md) | read | Retrieves APOD entries from NASA by date range. |
 

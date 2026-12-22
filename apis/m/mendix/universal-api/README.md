@@ -11,50 +11,57 @@ Mendix is a low-code application development and deployment platform. This conne
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mendix/latest/actions/list-projects?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mendix/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (14)
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Creation Job](actions/get-project-creation-job.md) | GET | Retrieves a project creation job status from Mendix. |
+| [Get Project Creation Job](actions/get-project-creation-job.md) | read | Retrieves a project creation job status from Mendix. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Mendix and returns a job. |
-| [Delete Project](actions/delete-project.md) | DELETE | Deletes an existing project from Mendix. |
-| [Get Project](actions/get-project.md) | GET | Retrieves full project details from Mendix. |
-| [List Account Projects](actions/list-account-projects.md) | GET | Retrieves company-owned projects for an account in Mendix. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves company-owned projects from Mendix. |
-| [List User Projects](actions/list-user-projects.md) | GET | Retrieves a user's project memberships from Mendix. |
-| [Update Project Categories](actions/update-project-categories.md) | PUT | Updates project category assignments in Mendix. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Mendix and returns a job. |
+| [Delete Project](actions/delete-project.md) | delete | Deletes an existing project from Mendix. |
+| [Get Project](actions/get-project.md) | read | Retrieves full project details from Mendix. |
+| [List Account Projects](actions/list-account-projects.md) | read | Retrieves company-owned projects for an account in Mendix. |
+| [List Projects](actions/list-projects.md) | read | Retrieves company-owned projects from Mendix. |
+| [List User Projects](actions/list-user-projects.md) | read | Retrieves a user's project memberships from Mendix. |
+| [Update Project Categories](actions/update-project-categories.md) | update | Updates project category assignments in Mendix. |
 
 ### Roles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Role](actions/get-project-role.md) | GET | Retrieves a project role from Mendix. |
-| [List Account Project Roles](actions/list-account-project-roles.md) | GET | Retrieves project roles for an account in Mendix. |
+| [Get Project Role](actions/get-project-role.md) | read | Retrieves a project role from Mendix. |
+| [List Account Project Roles](actions/list-account-project-roles.md) | read | Retrieves project roles for an account in Mendix. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Project Member](actions/add-project-member.md) | POST | Adds a project team member in Mendix or sends an invitation. |
-| [List Project Members](actions/list-project-members.md) | GET | Retrieves project team members from Mendix. |
-| [Remove Project Member](actions/remove-project-member.md) | DELETE | Removes a project team member from Mendix. |
-| [Update Project Member](actions/update-project-member.md) | PUT | Updates a project team member in Mendix. |
+| [Add Project Member](actions/add-project-member.md) | create | Adds a project team member in Mendix or sends an invitation. |
+| [List Project Members](actions/list-project-members.md) | read | Retrieves project team members from Mendix. |
+| [Remove Project Member](actions/remove-project-member.md) | delete | Removes a project team member from Mendix. |
+| [Update Project Member](actions/update-project-member.md) | update | Updates a project team member in Mendix. |
 

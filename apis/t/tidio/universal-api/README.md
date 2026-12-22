@@ -11,96 +11,103 @@ Manage contacts, tickets, products, and Lyro support workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Contact Messages [Plus plan]](actions/get-contact-messages-plus-plan.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tidio/latest/actions/get-contact-messages-plus-plan?connectionId=$CONNECTION_ID&contactId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tidio/actions/get-contact-messages-plus-plan/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "string"
+  }
+}'
 ```
 
 ## Actions (25)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contacts [Plus plan]](actions/list-contacts-plus-plan.md) | GET | Retrieves contacts from the Tidio workspace. |
+| [List Contacts [Plus plan]](actions/list-contacts-plus-plan.md) | read | Retrieves contacts from the Tidio workspace. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact [Plus plan]](actions/create-contact-plus-plan.md) | POST | Creates a contact in the Tidio workspace. |
-| [Create Multiple Contacts [Plus plan]](actions/create-multiple-contacts-plus-plan.md) | POST | Creates multiple contacts in the Tidio workspace. |
-| [Delete Contact [Plus plan]](actions/delete-contact-plus-plan.md) | DELETE | Deletes a contact from the Tidio workspace. |
-| [Get Contact [Plus plan]](actions/get-contact-plus-plan.md) | GET | Retrieves a contact from the Tidio workspace. |
-| [Update Contact Properties [Plus plan]](actions/update-contact-properties-plus-plan.md) | PUT | Updates a contact in the Tidio workspace. |
-| [Update Multiple Contacts [Plus plan]](actions/update-multiple-contacts-plus-plan.md) | PUT | Updates multiple contacts in the Tidio workspace. |
+| [Create Contact [Plus plan]](actions/create-contact-plus-plan.md) | create | Creates a contact in the Tidio workspace. |
+| [Create Multiple Contacts [Plus plan]](actions/create-multiple-contacts-plus-plan.md) | create | Creates multiple contacts in the Tidio workspace. |
+| [Delete Contact [Plus plan]](actions/delete-contact-plus-plan.md) | delete | Deletes a contact from the Tidio workspace. |
+| [Get Contact [Plus plan]](actions/get-contact-plus-plan.md) | read | Retrieves a contact from the Tidio workspace. |
+| [Update Contact Properties [Plus plan]](actions/update-contact-properties-plus-plan.md) | update | Updates a contact in the Tidio workspace. |
+| [Update Multiple Contacts [Plus plan]](actions/update-multiple-contacts-plus-plan.md) | update | Updates multiple contacts in the Tidio workspace. |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contact Properties [Plus plan]](actions/list-contact-properties-plus-plan.md) | GET | Retrieves custom contact properties from Tidio. |
+| [List Contact Properties [Plus plan]](actions/list-contact-properties-plus-plan.md) | read | Retrieves custom contact properties from Tidio. |
 
 ### Data Sources
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Website as Lyro Data Source [Plus plan]](actions/add-website-as-lyro-data-source-plus-plan.md) | POST | Adds a website as a Lyro data source in Tidio. |
-| [Create Lyro QA Data Source [Plus plan]](actions/create-lyro-qa-data-source-plus-plan.md) | POST | Creates a Lyro QA data source in Tidio. |
-| [Upsert Lyro Data Source [Plus plan]](actions/upsert-lyro-data-source-plus-plan.md) | PUT | Upserts a Lyro website data source in Tidio. |
+| [Add Website as Lyro Data Source [Plus plan]](actions/add-website-as-lyro-data-source-plus-plan.md) | create | Adds a website as a Lyro data source in Tidio. |
+| [Create Lyro QA Data Source [Plus plan]](actions/create-lyro-qa-data-source-plus-plan.md) | create | Creates a Lyro QA data source in Tidio. |
+| [Upsert Lyro Data Source [Plus plan]](actions/upsert-lyro-data-source-plus-plan.md) | update | Upserts a Lyro website data source in Tidio. |
 
 ### Departments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Departments [Plus plan]](actions/list-departments-plus-plan.md) | GET | Retrieves departments from the Tidio workspace. |
+| [List Departments [Plus plan]](actions/list-departments-plus-plan.md) | read | Retrieves departments from the Tidio workspace. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact Messages [Plus plan]](actions/get-contact-messages-plus-plan.md) | GET | Retrieves messages for a contact from Tidio. |
-| [Reply to Ticket [Plus plan]](actions/reply-to-ticket-plus-plan.md) | POST | Replies to a ticket in the Tidio workspace. |
+| [Get Contact Messages [Plus plan]](actions/get-contact-messages-plus-plan.md) | read | Retrieves messages for a contact from Tidio. |
+| [Reply to Ticket [Plus plan]](actions/reply-to-ticket-plus-plan.md) | create | Replies to a ticket in the Tidio workspace. |
 
 ### Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Viewed Pages History [Plus plan]](actions/get-viewed-pages-history-plus-plan.md) | GET | Retrieves viewed page history for a contact in Tidio. |
+| [Get Viewed Pages History [Plus plan]](actions/get-viewed-pages-history-plus-plan.md) | read | Retrieves viewed page history for a contact in Tidio. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Product](actions/delete-product.md) | DELETE | Deletes a product from the Tidio product catalog. |
-| [Upsert Products](actions/upsert-products.md) | PUT | Upserts products in the Tidio product catalog. |
+| [Delete Product](actions/delete-product.md) | delete | Deletes a product from the Tidio product catalog. |
+| [Upsert Products](actions/upsert-products.md) | update | Upserts products in the Tidio product catalog. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Info [Plus plan]](actions/get-project-info-plus-plan.md) | GET | Retrieves project information from the Tidio workspace. |
+| [Get Project Info [Plus plan]](actions/get-project-info-plus-plan.md) | read | Retrieves project information from the Tidio workspace. |
 
 ### Tickets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ask Lyro [Plus plan]](actions/ask-lyro-plus-plan.md) | POST | Asks Lyro to answer a ticket in Tidio. |
-| [Create Ticket (As Contact) [Plus plan]](actions/create-ticket-as-contact-plus-plan.md) | POST | Creates a ticket as a contact in Tidio. |
-| [Delete Ticket [Plus plan]](actions/delete-ticket-plus-plan.md) | DELETE | Deletes a ticket from the Tidio workspace. |
-| [Get Ticket Details [Plus plan]](actions/get-ticket-details-plus-plan.md) | GET | Retrieves ticket details from the Tidio workspace. |
-| [List Tickets [Plus plan]](actions/list-tickets-plus-plan.md) | GET | Retrieves tickets from the Tidio workspace. |
-| [Update Ticket [Plus plan]](actions/update-ticket-plus-plan.md) | PUT | Updates a ticket in the Tidio workspace. |
+| [Ask Lyro [Plus plan]](actions/ask-lyro-plus-plan.md) | create | Asks Lyro to answer a ticket in Tidio. |
+| [Create Ticket (As Contact) [Plus plan]](actions/create-ticket-as-contact-plus-plan.md) | create | Creates a ticket as a contact in Tidio. |
+| [Delete Ticket [Plus plan]](actions/delete-ticket-plus-plan.md) | delete | Deletes a ticket from the Tidio workspace. |
+| [Get Ticket Details [Plus plan]](actions/get-ticket-details-plus-plan.md) | read | Retrieves ticket details from the Tidio workspace. |
+| [List Tickets [Plus plan]](actions/list-tickets-plus-plan.md) | read | Retrieves tickets from the Tidio workspace. |
+| [Update Ticket [Plus plan]](actions/update-ticket-plus-plan.md) | update | Updates a ticket in the Tidio workspace. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Operators [Plus plan]](actions/list-operators-plus-plan.md) | GET | Retrieves operators from the Tidio workspace. |
+| [List Operators [Plus plan]](actions/list-operators-plus-plan.md) | read | Retrieves operators from the Tidio workspace. |
 

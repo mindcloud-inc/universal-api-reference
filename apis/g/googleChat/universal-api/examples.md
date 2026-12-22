@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Google Chat connection described in
 Retrieves Google Chat spaces the caller is a member of.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleChat/latest/actions/list-spaces?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleChat/actions/list-spaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleChat/latest/actions/list-spaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleChat/actions/list-spaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,18 +67,20 @@ See the full [List Spaces action reference](actions/list-spaces.md), or [try it 
 Creates a message in a Google Chat space.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleChat/latest/actions/create-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleChat/actions/create-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "space": "4Oe1TyAAAAE",
-  "text": "Hello from MindCloud"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "space": "4Oe1TyAAAAE",
+    "text": "Hello from MindCloud"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleChat/latest/actions/create-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleChat/actions/create-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,8 +88,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleCh
   },
   body: JSON.stringify({
     connectionId,
-    "space": "4Oe1TyAAAAE",
-    "text": "Hello from MindCloud"
+    arguments: {
+      "space": "4Oe1TyAAAAE",
+      "text": "Hello from MindCloud"
+    }
   })
 });
 

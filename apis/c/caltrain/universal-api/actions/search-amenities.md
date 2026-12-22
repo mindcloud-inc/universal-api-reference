@@ -3,31 +3,44 @@
 Finds Caltrain amenities within map bounds.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/caltrain/latest/actions/search-amenities
+POST https://connect.mindcloud.co/v2/universal/apps/caltrain/actions/search-amenities/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Caltrain `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Caltrain `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/caltrain/latest/actions/search-amenities?connectionId=$CONNECTION_ID&west=-122.40&south=37.75&east=-122.38&north=37.77" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/caltrain/actions/search-amenities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "west": "-122.40",
+    "south": "37.75",
+    "east": "-122.38",
+    "north": "37.77"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "west": "-122.40",
-  "south": "37.75",
-  "east": "-122.38",
-  "north": "37.77"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/caltrain/latest/actions/search-amenities?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/caltrain/actions/search-amenities/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "west": "-122.40",
+      "south": "37.75",
+      "east": "-122.38",
+      "north": "37.77"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates a document assigned to you in Eversign.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eversign/latest/actions/create-my-action-document
+POST https://connect.mindcloud.co/v2/universal/apps/eversign/actions/create-my-action-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Eversign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Eversign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eversign/latest/actions/create-my-action-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eversign/actions/create-my-action-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "files[0].file_id": "string",
-  "files[0].fileId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "files[0].file_id": "string",
+    "files[0].fileId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eversign/latest/actions/create-my-action-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eversign/actions/create-my-action-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eversign
   },
   body: JSON.stringify({
     connectionId,
-    "files[0].file_id": "string",
-    "files[0].fileId": "string"
+    arguments: {
+      "files[0].file_id": "string",
+      "files[0].fileId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

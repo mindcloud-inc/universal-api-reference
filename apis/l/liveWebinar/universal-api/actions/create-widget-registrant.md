@@ -3,25 +3,27 @@
 Creates a widget registrant in LiveWebinar.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/liveWebinar/latest/actions/create-widget-registrant
+POST https://connect.mindcloud.co/v2/universal/apps/liveWebinar/actions/create-widget-registrant/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LiveWebinar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LiveWebinar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/liveWebinar/latest/actions/create-widget-registrant" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/liveWebinar/actions/create-widget-registrant/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "widgetId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "widgetId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/liveWebinar/latest/actions/create-widget-registrant', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/liveWebinar/actions/create-widget-registrant/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/liveWebi
   },
   body: JSON.stringify({
     connectionId,
-    "widgetId": "string"
+    arguments: {
+      "widgetId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

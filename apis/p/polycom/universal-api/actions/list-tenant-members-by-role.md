@@ -3,30 +3,42 @@
 Lists tenant members in Poly Lens for a selected role.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/polycom/latest/actions/list-tenant-members-by-role
+POST https://connect.mindcloud.co/v2/universal/apps/polycom/actions/list-tenant-members-by-role/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Polycom `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Polycom `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/polycom/latest/actions/list-tenant-members-by-role?connectionId=$CONNECTION_ID&query=query%20ListTenantMembersByRole(%24params%3A%20UserSearchParams!)%20%7B%20users(params%3A%20%24params)%20%7B%20edges%20%7B%20node%20%7B%20user_id%20email%20email_verified%20last_ip%20logins_count%20last_login%20%7D%20%7D%20%7D%20%7D&variables.params.grants%5B0%5D.resourceId=500c2d28-df9c-491a-84d7-a02ff4b2036d&variables.params.grants%5B0%5D.roles=admin" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/polycom/actions/list-tenant-members-by-role/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query ListTenantMembersByRole($params: UserSearchParams!) { users(params: $params) { edges { node { user_id email email_verified last_ip logins_count last_login } } } }",
+    "variables.params.grants[0].resourceId": "500c2d28-df9c-491a-84d7-a02ff4b2036d",
+    "variables.params.grants[0].roles": "admin"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query ListTenantMembersByRole($params: UserSearchParams!) { users(params: $params) { edges { node { user_id email email_verified last_ip logins_count last_login } } } }",
-  "variables.params.grants[0].resourceId": "500c2d28-df9c-491a-84d7-a02ff4b2036d",
-  "variables.params.grants[0].roles": "admin"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/polycom/latest/actions/list-tenant-members-by-role?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/polycom/actions/list-tenant-members-by-role/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query ListTenantMembersByRole($params: UserSearchParams!) { users(params: $params) { edges { node { user_id email email_verified last_ip logins_count last_login } } } }",
+      "variables.params.grants[0].resourceId": "500c2d28-df9c-491a-84d7-a02ff4b2036d",
+      "variables.params.grants[0].roles": "admin"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

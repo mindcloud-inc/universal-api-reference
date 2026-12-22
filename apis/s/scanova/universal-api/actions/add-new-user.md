@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/scanova/latest/actions/add-new-user
+POST https://connect.mindcloud.co/v2/universal/apps/scanova/actions/add-new-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Scanova `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Scanova `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scanova/latest/actions/add-new-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scanova/actions/add-new-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "email": "ava@example.com",
-  "accessLevel": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "email": "ava@example.com",
+    "accessLevel": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scanova/latest/actions/add-new-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scanova/actions/add-new-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scanova/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "email": "ava@example.com",
-    "accessLevel": "1"
+    arguments: {
+      "name": "Ava Chen",
+      "email": "ava@example.com",
+      "accessLevel": "1"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

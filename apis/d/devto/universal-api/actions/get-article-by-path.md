@@ -3,29 +3,40 @@
 Retrieves a published Dev.to article by username and slug path.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/devto/latest/actions/get-article-by-path
+POST https://connect.mindcloud.co/v2/universal/apps/devto/actions/get-article-by-path/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dev.to `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dev.to `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/devto/latest/actions/get-article-by-path?connectionId=$CONNECTION_ID&username=Ava%20Chen&slug=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/devto/actions/get-article-by-path/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "username": "Ava Chen",
+    "slug": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "username": "Ava Chen",
-  "slug": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/devto/latest/actions/get-article-by-path?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/devto/actions/get-article-by-path/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "username": "Ava Chen",
+      "slug": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

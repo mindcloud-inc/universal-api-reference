@@ -3,28 +3,30 @@
 Imports a backup into a Cloud 66 stack.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cloud66/latest/actions/import-backup
+POST https://connect.mindcloud.co/v2/universal/apps/cloud66/actions/import-backup/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cloud 66 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cloud 66 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cloud66/latest/actions/import-backup" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloud66/actions/import-backup/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "stackId": "string",
-  "group": 1,
-  "dbType": "string",
-  "remoteUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "stackId": "string",
+    "group": 1,
+    "dbType": "string",
+    "remoteUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloud66/latest/actions/import-backup', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloud66/actions/import-backup/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cloud66/
   },
   body: JSON.stringify({
     connectionId,
-    "stackId": "string",
-    "group": 1,
-    "dbType": "string",
-    "remoteUrl": "https://example.com"
+    arguments: {
+      "stackId": "string",
+      "group": 1,
+      "dbType": "string",
+      "remoteUrl": "https://example.com"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

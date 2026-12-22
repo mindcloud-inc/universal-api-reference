@@ -3,27 +3,29 @@
 Creates a credential template in Crossmint.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/create-credential-template
+POST https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/create-credential-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crossmint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crossmint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/create-credential-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/create-credential-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "metadata": "[object Object]",
-  "chain": "polygon",
-  "credentials": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "metadata": "[object Object]",
+    "chain": "polygon",
+    "credentials": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/create-credential-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/create-credential-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/crossmin
   },
   body: JSON.stringify({
     connectionId,
-    "metadata": "[object Object]",
-    "chain": "polygon",
-    "credentials": "[object Object]"
+    arguments: {
+      "metadata": "[object Object]",
+      "chain": "polygon",
+      "credentials": "[object Object]"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

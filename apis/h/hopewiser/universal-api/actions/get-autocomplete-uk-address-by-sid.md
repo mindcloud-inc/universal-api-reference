@@ -3,29 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/hopewiser/latest/actions/get-autocomplete-uk-address-by-sid
+POST https://connect.mindcloud.co/v2/universal/apps/hopewiser/actions/get-autocomplete-uk-address-by-sid/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hopewiser `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hopewiser `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hopewiser/latest/actions/get-autocomplete-uk-address-by-sid?connectionId=$CONNECTION_ID&maf=uk-rm-paf-mr&addressSid=00000000000%24%40sid%5ETHR697289" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hopewiser/actions/get-autocomplete-uk-address-by-sid/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "maf": "uk-rm-paf-mr",
+    "addressSid": "00000000000$@sid^THR697289"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "maf": "uk-rm-paf-mr",
-  "addressSid": "00000000000$@sid^THR697289"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hopewiser/latest/actions/get-autocomplete-uk-address-by-sid?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hopewiser/actions/get-autocomplete-uk-address-by-sid/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "maf": "uk-rm-paf-mr",
+      "addressSid": "00000000000$@sid^THR697289"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

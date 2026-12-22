@@ -5,27 +5,29 @@ This API is currently exclusive to the following markets: US, UK, ES, IE.
 This API is for sellers who fulfill orders through their own selected/preferred logistics carrier, and allows sellers to upload valid package information (items in packages, shipping provider information, and tracking number) orders/order line items to TikTok Shop. Use Get Shipping Providers API to retrieve the shipping_provider_id for shipping providers.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/mark-package-as-shipped
+POST https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/mark-package-as-shipped/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TikTok Shop `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TikTok Shop `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/mark-package-as-shipped" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/mark-package-as-shipped/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "order_id": "string",
-  "shipping_provider_id": "string",
-  "shop_cipher": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "order_id": "string",
+    "shipping_provider_id": "string",
+    "shop_cipher": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/mark-package-as-shipped', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/mark-package-as-shipped/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tikTokSh
   },
   body: JSON.stringify({
     connectionId,
-    "order_id": "string",
-    "shipping_provider_id": "string",
-    "shop_cipher": "string"
+    arguments: {
+      "order_id": "string",
+      "shipping_provider_id": "string",
+      "shop_cipher": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

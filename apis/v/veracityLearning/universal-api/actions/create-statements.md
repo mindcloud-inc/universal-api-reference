@@ -3,27 +3,29 @@
 Creates one or more statements in Veracity Learning.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/veracityLearning/latest/actions/create-statements
+POST https://connect.mindcloud.co/v2/universal/apps/veracityLearning/actions/create-statements/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Veracity Learning `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Veracity Learning `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/veracityLearning/latest/actions/create-statements" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veracityLearning/actions/create-statements/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "statements[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "statements[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/veracityLearning/latest/actions/create-statements', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veracityLearning/actions/create-statements/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/veracity
   },
   body: JSON.stringify({
     connectionId,
-    "statements[]": [{}]
+    arguments: {
+      "statements[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

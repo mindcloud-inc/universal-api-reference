@@ -3,37 +3,41 @@
 Adds roles to a user group in Frontegg.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/add-roles-to-group
+POST https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/add-roles-to-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Frontegg `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Frontegg `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/add-roles-to-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/add-roles-to-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupId": "string",
-  "roleIds[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": "string",
+    "roleIds[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/add-roles-to-group', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/add-roles-to-group/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "groupId": "string",
-    "roleIds[]": ["string"]
+    arguments: {
+      "groupId": "string",
+      "roleIds[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

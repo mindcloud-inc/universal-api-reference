@@ -3,31 +3,33 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nvoip/latest/actions/send-voice-blast
+POST https://connect.mindcloud.co/v2/universal/apps/nvoip/actions/send-voice-blast/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nvoip `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nvoip `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nvoip/latest/actions/send-voice-blast" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nvoip/actions/send-voice-blast/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "audios[]": [
-    {}
-  ],
-  "audios[].audio": "string",
-  "audios[].positionAudio": 1,
-  "called": "string",
-  "caller": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audios[]": [
+      {}
+    ],
+    "audios[].audio": "string",
+    "audios[].positionAudio": 1,
+    "called": "string",
+    "caller": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nvoip/latest/actions/send-voice-blast', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nvoip/actions/send-voice-blast/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nvoip/la
   },
   body: JSON.stringify({
     connectionId,
-    "audios[]": [{}],
-    "audios[].audio": "string",
-    "audios[].positionAudio": 1,
-    "called": "string",
-    "caller": "string"
+    arguments: {
+      "audios[]": [{}],
+      "audios[].audio": "string",
+      "audios[].positionAudio": 1,
+      "called": "string",
+      "caller": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

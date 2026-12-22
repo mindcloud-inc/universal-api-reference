@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Yutori connection described in [aut
 Retrieves the current Yutori API health status.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/yutori/latest/actions/get-health?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yutori/actions/get-health/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/yutori/latest/actions/get-health?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yutori/actions/get-health/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,20 +53,22 @@ See the full [Get Health action reference](actions/get-health.md), or [try it in
 Creates email subscriptions for a scout in Yutori.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/yutori/latest/actions/bulk-subscribe-to-scout" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yutori/actions/bulk-subscribe-to-scout/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "scoutId": "string",
-  "emails[]": [
-    "ava@example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "scoutId": "string",
+    "emails[]": [
+      "ava@example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/yutori/latest/actions/bulk-subscribe-to-scout', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yutori/actions/bulk-subscribe-to-scout/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/yutori/l
   },
   body: JSON.stringify({
     connectionId,
-    "scoutId": "string",
-    "emails[]": ["ava@example.com"]
+    arguments: {
+      "scoutId": "string",
+      "emails[]": ["ava@example.com"]
+    }
   })
 });
 

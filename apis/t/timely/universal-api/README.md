@@ -11,111 +11,116 @@ The Timely API allows you to integrate time tracking into your applications and 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Token Info](actions/get-current-token-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timely/latest/actions/get-current-token-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timely/actions/get-current-token-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Token Info](actions/get-current-token-info.md) | GET | Retrieves details about the current OAuth access token from Timely. |
+| [Get Current Token Info](actions/get-current-token-info.md) | read | Retrieves details about the current OAuth access token from Timely. |
 
 ### Client Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST | Creates a client in Timely. |
-| [Get Client](actions/get-client.md) | GET | Retrieves a client from Timely. |
-| [List Clients](actions/list-clients.md) | GET | Retrieves clients from Timely. |
-| [Update Client](actions/update-client.md) | PUT | Updates an existing client in Timely. |
+| [Create Client](actions/create-client.md) | create | Creates a client in Timely. |
+| [Get Client](actions/get-client.md) | read | Retrieves a client from Timely. |
+| [List Clients](actions/list-clients.md) | read | Retrieves clients from Timely. |
+| [Update Client](actions/update-client.md) | update | Updates an existing client in Timely. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a project in Timely. |
-| [Delete Project](actions/delete-project.md) | DELETE | Deletes an existing project from Timely. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Timely. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Timely. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Timely. |
+| [Create Project](actions/create-project.md) | create | Creates a project in Timely. |
+| [Delete Project](actions/delete-project.md) | delete | Deletes an existing project from Timely. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Timely. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Timely. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Timely. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Filter Reports](actions/filter-reports.md) | GET | Retrieves filtered reports from Timely. |
-| [Get Report Totals](actions/get-report-totals.md) | GET | Retrieves report totals from Timely. |
+| [Filter Reports](actions/filter-reports.md) | read | Retrieves filtered reports from Timely. |
+| [Get Report Totals](actions/get-report-totals.md) | read | Retrieves report totals from Timely. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a tag in Timely. |
-| [Delete Tag](actions/delete-tag.md) | DELETE | Deletes an existing tag from Timely. |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a tag from Timely. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from Timely. |
-| [Update Tag](actions/update-tag.md) | PUT | Updates an existing tag in Timely. |
+| [Create Tag](actions/create-tag.md) | create | Creates a tag in Timely. |
+| [Delete Tag](actions/delete-tag.md) | delete | Deletes an existing tag from Timely. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a tag from Timely. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from Timely. |
+| [Update Tag](actions/update-tag.md) | update | Updates an existing tag in Timely. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a task in Timely. |
-| [Delete Task](actions/delete-task.md) | DELETE | Deletes an existing task from Timely. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from Timely. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves tasks from Timely. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in Timely. |
+| [Create Task](actions/create-task.md) | create | Creates a task in Timely. |
+| [Delete Task](actions/delete-task.md) | delete | Deletes an existing task from Timely. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from Timely. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves tasks from Timely. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in Timely. |
 
 ### Task Summary Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Task Summaries](actions/list-task-summaries.md) | GET | Retrieves task summaries from Timely. |
+| [List Task Summaries](actions/list-task-summaries.md) | read | Retrieves task summaries from Timely. |
 
 ### Time Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Time Entry](actions/create-time-entry.md) | POST | Creates a time entry in Timely. |
-| [Delete Time Entry](actions/delete-time-entry.md) | DELETE | Deletes an existing time entry from Timely. |
-| [Get Time Entry](actions/get-time-entry.md) | GET | Retrieves a time entry from Timely. |
-| [List Time Entries](actions/list-time-entries.md) | GET | Retrieves time entries from Timely. |
-| [Start Time Entry Timer](actions/start-time-entry-timer.md) | PUT | Starts the timer for an existing time entry in Timely. |
-| [Stop Time Entry Timer](actions/stop-time-entry-timer.md) | PUT | Stops the timer for an existing time entry in Timely. |
-| [Update Time Entry](actions/update-time-entry.md) | PUT | Updates an existing time entry in Timely. |
+| [Create Time Entry](actions/create-time-entry.md) | create | Creates a time entry in Timely. |
+| [Delete Time Entry](actions/delete-time-entry.md) | delete | Deletes an existing time entry from Timely. |
+| [Get Time Entry](actions/get-time-entry.md) | read | Retrieves a time entry from Timely. |
+| [List Time Entries](actions/list-time-entries.md) | read | Retrieves time entries from Timely. |
+| [Start Time Entry Timer](actions/start-time-entry-timer.md) | update | Starts the timer for an existing time entry in Timely. |
+| [Stop Time Entry Timer](actions/stop-time-entry-timer.md) | update | Stops the timer for an existing time entry in Timely. |
+| [Update Time Entry](actions/update-time-entry.md) | update | Updates an existing time entry in Timely. |
 
 ### Time Entry Import Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Import Time Entries](actions/bulk-import-time-entries.md) | POST | Creates a bulk import job for time entries in Timely. |
+| [Bulk Import Time Entries](actions/bulk-import-time-entries.md) | create | Creates a bulk import job for time entries in Timely. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Timely. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Timely. |
-| [Invite User](actions/invite-user.md) | POST | Invites a user to Timely. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Timely. |
-| [Search Users](actions/search-users.md) | GET | Finds users in Timely. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in Timely. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Timely. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Timely. |
+| [Invite User](actions/invite-user.md) | create | Invites a user to Timely. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Timely. |
+| [Search Users](actions/search-users.md) | read | Finds users in Timely. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in Timely. |
 
 ### Webhook Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a webhook in Timely. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from Timely. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Timely. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a webhook in Timely. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from Timely. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Timely. |
 

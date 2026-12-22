@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/moceanAPI/latest/actions/send-sms-with-delivery-report
+POST https://connect.mindcloud.co/v2/universal/apps/moceanAPI/actions/send-sms-with-delivery-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mocean API `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mocean API `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/moceanAPI/latest/actions/send-sms-with-delivery-report" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moceanAPI/actions/send-sms-with-delivery-report/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recipient": "string",
-  "sender": "string",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recipient": "string",
+    "sender": "string",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moceanAPI/latest/actions/send-sms-with-delivery-report', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moceanAPI/actions/send-sms-with-delivery-report/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/moceanAP
   },
   body: JSON.stringify({
     connectionId,
-    "recipient": "string",
-    "sender": "string",
-    "text": "string"
+    arguments: {
+      "recipient": "string",
+      "sender": "string",
+      "text": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

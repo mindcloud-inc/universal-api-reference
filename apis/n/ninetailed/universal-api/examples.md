@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Ninetailed connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ninetailed/latest/actions/list-organization-spaces?connectionId=$CONNECTION_ID&organizationId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ninetailed/actions/list-organization-spaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "organizationId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ninetailed/latest/actions/list-organization-spaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ninetailed/actions/list-organization-spaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "organizationId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,31 +58,35 @@ See the full [List Organization Spaces action reference](actions/list-organizati
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ninetailed/latest/actions/activate-content-type" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ninetailed/actions/activate-content-type/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "spaceId": "string",
-  "environmentId": "string",
-  "contentTypeId": "string",
-  "contentfulVersion": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spaceId": "string",
+    "environmentId": "string",
+    "contentTypeId": "string",
+    "contentfulVersion": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ninetailed/latest/actions/activate-content-type', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ninetailed/actions/activate-content-type/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "spaceId": "string",
-    "environmentId": "string",
-    "contentTypeId": "string",
-    "contentfulVersion": 1
+    arguments: {
+      "spaceId": "string",
+      "environmentId": "string",
+      "contentTypeId": "string",
+      "contentfulVersion": 1
+    }
   })
 });
 

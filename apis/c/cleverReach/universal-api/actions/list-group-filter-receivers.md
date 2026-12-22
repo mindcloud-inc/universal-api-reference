@@ -3,29 +3,40 @@
 Retrieves group filter receivers from CleverReach.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/cleverReach/latest/actions/list-group-filter-receivers
+POST https://connect.mindcloud.co/v2/universal/apps/cleverReach/actions/list-group-filter-receivers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CleverReach `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CleverReach `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cleverReach/latest/actions/list-group-filter-receivers?connectionId=$CONNECTION_ID&groupId=string&filterId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cleverReach/actions/list-group-filter-receivers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": "string",
+    "filterId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "groupId": "string",
-  "filterId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cleverReach/latest/actions/list-group-filter-receivers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cleverReach/actions/list-group-filter-receivers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "groupId": "string",
+      "filterId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

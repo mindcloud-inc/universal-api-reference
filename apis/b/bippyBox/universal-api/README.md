@@ -11,28 +11,33 @@ BippyBox lets users retrieve account-linked BippyBox data and trigger connected 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Data](actions/get-user-data.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bippyBox/latest/actions/get-user-data?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bippyBox/actions/get-user-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Data](actions/get-user-data.md) | GET | Retrieves BippyBox account data, devices, colors, and audio files. |
+| [Get User Data](actions/get-user-data.md) | read | Retrieves BippyBox account data, devices, colors, and audio files. |
 
 ### Device
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trigger BippyBox](actions/trigger-bippybox.md) | POST | Triggers a BippyBox device with audio and color. |
+| [Trigger BippyBox](actions/trigger-bippybox.md) | create | Triggers a BippyBox device with audio and color. |
 

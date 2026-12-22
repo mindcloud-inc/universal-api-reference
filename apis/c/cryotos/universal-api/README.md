@@ -11,81 +11,86 @@ Cryotos is a maintenance, asset, and field service operations platform for work 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cryotos/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cryotos/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Authentication Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate](actions/authenticate.md) | GET |  |
+| [Authenticate](actions/authenticate.md) | read |  |
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow Template Category Counts By Type](actions/get-workflow-template-category-counts-by-type.md) | GET |  |
-| [List Workflow Template Categories](actions/list-workflow-template-categories.md) | GET |  |
-| [Search Workflow Template Categories](actions/search-workflow-template-categories.md) | GET |  |
+| [Get Workflow Template Category Counts By Type](actions/get-workflow-template-category-counts-by-type.md) | read |  |
+| [List Workflow Template Categories](actions/list-workflow-template-categories.md) | read |  |
+| [Search Workflow Template Categories](actions/search-workflow-template-categories.md) | read |  |
 
 ### Current Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Organization](actions/get-current-organization.md) | GET |  |
+| [Get Current Organization](actions/get-current-organization.md) | read |  |
 
 ### Current User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 
 ### Email Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Email Template](actions/get-email-template.md) | GET |  |
-| [List Email Templates](actions/list-email-templates.md) | GET |  |
-| [Search Email Templates](actions/search-email-templates.md) | GET |  |
+| [Get Email Template](actions/get-email-template.md) | read |  |
+| [List Email Templates](actions/list-email-templates.md) | read |  |
+| [Search Email Templates](actions/search-email-templates.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Aisles](actions/list-aisles.md) | GET |  |
-| [List Bin Locations](actions/list-bin-locations.md) | GET |  |
-| [List Bins](actions/list-bins.md) | GET |  |
-| [List Racks](actions/list-racks.md) | GET |  |
-| [List Shelves](actions/list-shelves.md) | GET |  |
+| [List Aisles](actions/list-aisles.md) | read |  |
+| [List Bin Locations](actions/list-bin-locations.md) | read |  |
+| [List Bins](actions/list-bins.md) | read |  |
+| [List Racks](actions/list-racks.md) | read |  |
+| [List Shelves](actions/list-shelves.md) | read |  |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Email Broadcast Schedules](actions/list-email-broadcast-schedules.md) | GET |  |
+| [List Email Broadcast Schedules](actions/list-email-broadcast-schedules.md) | read |  |
 
 ### Service Requests
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Requests](actions/list-requests.md) | GET |  |
+| [List Requests](actions/list-requests.md) | read |  |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET |  |
-| [List Public Templates](actions/list-public-templates.md) | GET |  |
-| [List Template Histories By Workflow ID](actions/list-template-histories-by-workflow-id.md) | GET |  |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [Get Template](actions/get-template.md) | read |  |
+| [List Public Templates](actions/list-public-templates.md) | read |  |
+| [List Template Histories By Workflow ID](actions/list-template-histories-by-workflow-id.md) | read |  |
+| [List Templates](actions/list-templates.md) | read |  |
 

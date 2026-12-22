@@ -11,25 +11,32 @@ API-first link shortener for creating short links, listing links, and retrieving
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Links](actions/list-links.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tny/latest/actions/list-links?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tny/actions/list-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (4)
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Create Short Links](actions/bulk-create-short-links.md) | POST | Creates multiple shortened links in Tny. |
-| [Create Short Link](actions/create-short-link.md) | POST | Creates a shortened link in Tny. |
-| [Get Link Analytics](actions/get-link-analytics.md) | GET | Retrieves analytics for a short link from Tny. |
-| [List Links](actions/list-links.md) | GET | Retrieves short links from Tny. |
+| [Bulk Create Short Links](actions/bulk-create-short-links.md) | create | Creates multiple shortened links in Tny. |
+| [Create Short Link](actions/create-short-link.md) | create | Creates a shortened link in Tny. |
+| [Get Link Analytics](actions/get-link-analytics.md) | read | Retrieves analytics for a short link from Tny. |
+| [List Links](actions/list-links.md) | read | Retrieves short links from Tny. |
 

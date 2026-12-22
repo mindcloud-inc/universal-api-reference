@@ -3,33 +3,37 @@
 Updates multiple existing cases in FuseDesk.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/fuseDesk/latest/actions/bulk-update-cases
+POST https://connect.mindcloud.co/v2/universal/apps/fuseDesk/actions/bulk-update-cases/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FuseDesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FuseDesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/fuseDesk/latest/actions/bulk-update-cases" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fuseDesk/actions/bulk-update-cases/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "caseIds": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "caseIds": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fuseDesk/latest/actions/bulk-update-cases', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fuseDesk/actions/bulk-update-cases/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "caseIds": "string"
+    arguments: {
+      "caseIds": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,39 +11,44 @@ HackMD is a collaborative markdown note-taking and documentation platform.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hackMD/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hackMD/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST |  |
-| [Delete Note](actions/delete-note.md) | DELETE |  |
-| [Get Note](actions/get-note.md) | GET |  |
-| [List Note History](actions/list-note-history.md) | GET |  |
-| [List Notes](actions/list-notes.md) | GET |  |
-| [Update Note](actions/update-note.md) | PUT |  |
+| [Create Note](actions/create-note.md) | create |  |
+| [Delete Note](actions/delete-note.md) | delete |  |
+| [Get Note](actions/get-note.md) | read |  |
+| [List Note History](actions/list-note-history.md) | read |  |
+| [List Notes](actions/list-notes.md) | read |  |
+| [Update Note](actions/update-note.md) | update |  |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET |  |
+| [List Teams](actions/list-teams.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 

@@ -3,28 +3,38 @@
 Retrieves a render's status from Creatomate.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/creatomate/latest/actions/get-render-status
+POST https://connect.mindcloud.co/v2/universal/apps/creatomate/actions/get-render-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Creatomate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Creatomate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/creatomate/latest/actions/get-render-status?connectionId=$CONNECTION_ID&renderId=c4f6d4f1-7a4e-4b67-9f90-3fc76f3c7d0e" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/creatomate/actions/get-render-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "renderId": "c4f6d4f1-7a4e-4b67-9f90-3fc76f3c7d0e"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "renderId": "c4f6d4f1-7a4e-4b67-9f90-3fc76f3c7d0e"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/creatomate/latest/actions/get-render-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/creatomate/actions/get-render-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "renderId": "c4f6d4f1-7a4e-4b67-9f90-3fc76f3c7d0e"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

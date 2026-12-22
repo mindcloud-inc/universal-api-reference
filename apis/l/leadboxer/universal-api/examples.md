@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Leadboxer connection described in [
 Retrieves custom tracking domains for a dataset in Leadboxer.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/get-custom-tracking-domain?connectionId=$CONNECTION_ID&datasetId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/get-custom-tracking-domain/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datasetId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "datasetId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/get-custom-tracking-domain?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/get-custom-tracking-domain/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "datasetId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,18 +53,20 @@ See the full [Get Custom Tracking Domain action reference](actions/get-custom-tr
 Creates a custom tracking domain in Leadboxer and starts certificate generation.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/add-custom-tracking-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/add-custom-tracking-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ctd": "string",
-  "datasetId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ctd": "string",
+    "datasetId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/add-custom-tracking-domain', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/add-custom-tracking-domain/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leadboxe
   },
   body: JSON.stringify({
     connectionId,
-    "ctd": "string",
-    "datasetId": "string"
+    arguments: {
+      "ctd": "string",
+      "datasetId": "string"
+    }
   })
 });
 

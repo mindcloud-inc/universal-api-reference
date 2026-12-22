@@ -7,18 +7,20 @@ These examples use the MindCloud API key and Uchat connection described in [auth
 Sends an array-wrapped message payload to a Uchat plugin.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uchat/latest/actions/send-plugin-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uchat/actions/send-plugin-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "payload[]": "123456789123",
-  "pluginId": "youtube"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "payload[]": "123456789123",
+    "pluginId": "youtube"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uchat/latest/actions/send-plugin-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uchat/actions/send-plugin-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -26,8 +28,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uchat/la
   },
   body: JSON.stringify({
     connectionId,
-    "payload[]": "123456789123",
-    "pluginId": "youtube"
+    arguments: {
+      "payload[]": "123456789123",
+      "pluginId": "youtube"
+    }
   })
 });
 

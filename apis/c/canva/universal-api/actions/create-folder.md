@@ -3,26 +3,28 @@
 Creates a new folder in Canva.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/canva/latest/actions/create-folder
+POST https://connect.mindcloud.co/v2/universal/apps/canva/actions/create-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Canva `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Canva `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/canva/latest/actions/create-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/canva/actions/create-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "My awesome holiday",
-  "parentFolderId": "root"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "My awesome holiday",
+    "parentFolderId": "root"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/canva/latest/actions/create-folder', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/canva/actions/create-folder/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/canva/la
   },
   body: JSON.stringify({
     connectionId,
-    "name": "My awesome holiday",
-    "parentFolderId": "root"
+    arguments: {
+      "name": "My awesome holiday",
+      "parentFolderId": "root"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

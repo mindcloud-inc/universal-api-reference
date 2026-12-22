@@ -3,27 +3,29 @@
 Creates a new postback in Rakuten Advertising.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rakutenAdvertising/latest/actions/create-postback
+POST https://connect.mindcloud.co/v2/universal/apps/rakutenAdvertising/actions/create-postback/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rakuten Advertising `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rakuten Advertising `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rakutenAdvertising/latest/actions/create-postback" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rakutenAdvertising/actions/create-postback/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "isActive": "true",
-  "sid": "4693234",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "isActive": "true",
+    "sid": "4693234",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rakutenAdvertising/latest/actions/create-postback', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rakutenAdvertising/actions/create-postback/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rakutenA
   },
   body: JSON.stringify({
     connectionId,
-    "isActive": "true",
-    "sid": "4693234",
-    "url": "https://example.com"
+    arguments: {
+      "isActive": "true",
+      "sid": "4693234",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

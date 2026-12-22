@@ -11,32 +11,39 @@ Extract document data, submit jobs, and retrieve results
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Job Status](actions/get-job-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docuProx/latest/actions/get-job-status?connectionId=$CONNECTION_ID&jobId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docuProx/actions/get-job-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "string"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Process Document](actions/process-document.md) | POST |  |
-| [Process Document Binary Upload](actions/process-document-binary-upload.md) | POST |  |
-| [Process Document with Agent](actions/process-document-with-agent.md) | POST |  |
+| [Process Document](actions/process-document.md) | create |  |
+| [Process Document Binary Upload](actions/process-document-binary-upload.md) | create |  |
+| [Process Document with Agent](actions/process-document-with-agent.md) | create |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Processing Job](actions/create-processing-job.md) | POST |  |
-| [Get Job Status](actions/get-job-status.md) | GET |  |
-| [Retrieve Job Results](actions/retrieve-job-results.md) | GET |  |
+| [Create Processing Job](actions/create-processing-job.md) | create |  |
+| [Get Job Status](actions/get-job-status.md) | read |  |
+| [Retrieve Job Results](actions/retrieve-job-results.md) | read |  |
 

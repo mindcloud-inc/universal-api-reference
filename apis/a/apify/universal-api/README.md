@@ -11,115 +11,120 @@ Connect Apify to list and manage actors, tasks, runs, datasets, key-value stores
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Private User Data](actions/get-private-user-data.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/apify/latest/actions/get-private-user-data?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apify/actions/get-private-user-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Account Limit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Limits](actions/get-account-limits.md) | GET | Retrieves account limits from Apify. |
+| [Get Account Limits](actions/get-account-limits.md) | read | Retrieves account limits from Apify. |
 
 ### Actor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Actor](actions/get-actor.md) | GET | Retrieves an actor from Apify. |
-| [List Actors](actions/list-actors.md) | GET | Retrieves actors from Apify. |
+| [Get Actor](actions/get-actor.md) | read | Retrieves an actor from Apify. |
+| [List Actors](actions/list-actors.md) | read | Retrieves actors from Apify. |
 
 ### Actor Build
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Actor Build](actions/get-actor-build.md) | GET | Retrieves an actor build from Apify. |
-| [List Actor Builds](actions/list-actor-builds.md) | GET | Retrieves actor builds for an Apify actor. |
+| [Get Actor Build](actions/get-actor-build.md) | read | Retrieves an actor build from Apify. |
+| [List Actor Builds](actions/list-actor-builds.md) | read | Retrieves actor builds for an Apify actor. |
 
 ### Actor Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Actor Run](actions/get-actor-run.md) | GET | Retrieves an actor run from Apify. |
-| [Get Last Actor Run](actions/get-last-actor-run.md) | GET | Retrieves the last run for an Apify actor. |
-| [List Actor Runs](actions/list-actor-runs.md) | GET | Retrieves actor runs for an Apify actor. |
+| [Get Actor Run](actions/get-actor-run.md) | read | Retrieves an actor run from Apify. |
+| [Get Last Actor Run](actions/get-last-actor-run.md) | read | Retrieves the last run for an Apify actor. |
+| [List Actor Runs](actions/list-actor-runs.md) | read | Retrieves actor runs for an Apify actor. |
 
 ### Actor Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Actor Task](actions/get-actor-task.md) | GET | Retrieves an actor task from Apify. |
-| [List Actor Tasks](actions/list-actor-tasks.md) | GET | Retrieves actor tasks from Apify. |
+| [Get Actor Task](actions/get-actor-task.md) | read | Retrieves an actor task from Apify. |
+| [List Actor Tasks](actions/list-actor-tasks.md) | read | Retrieves actor tasks from Apify. |
 
 ### Actor Task Input
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Actor Task Input](actions/get-actor-task-input.md) | GET | Retrieves input for an Apify actor task. |
+| [Get Actor Task Input](actions/get-actor-task-input.md) | read | Retrieves input for an Apify actor task. |
 
 ### Actor Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Actor Versions](actions/list-actor-versions.md) | GET | Retrieves actor versions for an Apify actor. |
+| [List Actor Versions](actions/list-actor-versions.md) | read | Retrieves actor versions for an Apify actor. |
 
 ### Dataset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dataset](actions/get-dataset.md) | GET | Retrieves a dataset from Apify. |
-| [List Datasets](actions/list-datasets.md) | GET | Retrieves datasets from Apify. |
+| [Get Dataset](actions/get-dataset.md) | read | Retrieves a dataset from Apify. |
+| [List Datasets](actions/list-datasets.md) | read | Retrieves datasets from Apify. |
 
 ### Dataset Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dataset Items](actions/get-dataset-items.md) | GET | Retrieves items from an Apify dataset. |
+| [Get Dataset Items](actions/get-dataset-items.md) | read | Retrieves items from an Apify dataset. |
 
 ### Dataset Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dataset Statistics](actions/get-dataset-statistics.md) | GET | Retrieves statistics for an Apify dataset. |
+| [Get Dataset Statistics](actions/get-dataset-statistics.md) | read | Retrieves statistics for an Apify dataset. |
 
 ### Key-value Store
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Key-Value Store](actions/get-key-value-store.md) | GET | Retrieves a key-value store from Apify. |
-| [List Key-Value Stores](actions/list-key-value-stores.md) | GET | Retrieves key-value stores from Apify. |
+| [Get Key-Value Store](actions/get-key-value-store.md) | read | Retrieves a key-value store from Apify. |
+| [List Key-Value Stores](actions/list-key-value-stores.md) | read | Retrieves key-value stores from Apify. |
 
 ### Monthly Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Monthly Usage](actions/get-monthly-usage.md) | GET | Retrieves monthly usage from Apify. |
+| [Get Monthly Usage](actions/get-monthly-usage.md) | read | Retrieves monthly usage from Apify. |
 
 ### Request Queue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Request Queue](actions/get-request-queue.md) | GET | Retrieves a request queue from Apify. |
-| [List Request Queues](actions/list-request-queues.md) | GET | Retrieves request queues from Apify. |
+| [Get Request Queue](actions/get-request-queue.md) | read | Retrieves a request queue from Apify. |
+| [List Request Queues](actions/list-request-queues.md) | read | Retrieves request queues from Apify. |
 
 ### Task Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Last Actor Task Run](actions/get-last-actor-task-run.md) | GET | Retrieves the last run for an Apify actor task. |
-| [List Actor Task Runs](actions/list-actor-task-runs.md) | GET | Retrieves runs for an Apify actor task. |
+| [Get Last Actor Task Run](actions/get-last-actor-task-run.md) | read | Retrieves the last run for an Apify actor task. |
+| [List Actor Task Runs](actions/list-actor-task-runs.md) | read | Retrieves runs for an Apify actor task. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Private User Data](actions/get-private-user-data.md) | GET | Retrieves private user data from Apify. |
+| [Get Private User Data](actions/get-private-user-data.md) | read | Retrieves private user data from Apify. |
 

@@ -11,42 +11,47 @@ Store, manage, and collaborate on documents in customizable rooms
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oNLYOFFICEDocSpace/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oNLYOFFICEDocSpace/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get File Settings](actions/get-file-settings.md) | GET | Retrieves file settings from ONLYOFFICE DocSpace. |
+| [Get File Settings](actions/get-file-settings.md) | read | Retrieves file settings from ONLYOFFICE DocSpace. |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Documents Section](actions/get-my-documents-section.md) | GET | Retrieves your My Documents section from ONLYOFFICE DocSpace. |
+| [Get My Documents Section](actions/get-my-documents-section.md) | read | Retrieves your My Documents section from ONLYOFFICE DocSpace. |
 
 ### Portal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Portal Capabilities](actions/get-portal-capabilities.md) | GET | Retrieves portal capabilities from ONLYOFFICE DocSpace. |
-| [Get Portal Information](actions/get-portal-information.md) | GET | Retrieves portal information from ONLYOFFICE DocSpace. |
-| [Get Portal Settings](actions/get-portal-settings.md) | GET | Retrieves portal settings from ONLYOFFICE DocSpace. |
+| [Get Portal Capabilities](actions/get-portal-capabilities.md) | read | Retrieves portal capabilities from ONLYOFFICE DocSpace. |
+| [Get Portal Information](actions/get-portal-information.md) | read | Retrieves portal information from ONLYOFFICE DocSpace. |
+| [Get Portal Settings](actions/get-portal-settings.md) | read | Retrieves portal settings from ONLYOFFICE DocSpace. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET | Retrieves your profile from ONLYOFFICE DocSpace. |
+| [Get My Profile](actions/get-my-profile.md) | read | Retrieves your profile from ONLYOFFICE DocSpace. |
 

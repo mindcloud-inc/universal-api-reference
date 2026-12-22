@@ -3,25 +3,27 @@
 Creates a new data collection question in CodeREADr.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/codeREADr/latest/actions/create-question
+POST https://connect.mindcloud.co/v2/universal/apps/codeREADr/actions/create-question/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CodeREADr `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CodeREADr `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/codeREADr/latest/actions/create-question" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/codeREADr/actions/create-question/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "questionText": "Did you arrive on time?"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "questionText": "Did you arrive on time?"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/codeREADr/latest/actions/create-question', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/codeREADr/actions/create-question/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/codeREAD
   },
   body: JSON.stringify({
     connectionId,
-    "questionText": "Did you arrive on time?"
+    arguments: {
+      "questionText": "Did you arrive on time?"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

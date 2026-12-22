@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PiAPI/Skyreels connection described
 Retrieves information about your PiAPI account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPISkyreels/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPISkyreels/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/piAPISkyreels/latest/actions/get-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPISkyreels/actions/get-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,18 +71,20 @@ See the full [Get Account Info action reference](actions/get-account-info.md), o
 Creates a new Skyreels task in PiAPI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPISkyreels/latest/actions/create-skyreels-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPISkyreels/actions/create-skyreels-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.prompt": "FPS-24, gentle camera move over a portrait photo",
-  "input.image": "https://example.com/source-image.png"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.prompt": "FPS-24, gentle camera move over a portrait photo",
+    "input.image": "https://example.com/source-image.png"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPISkyreels/latest/actions/create-skyreels-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPISkyreels/actions/create-skyreels-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,8 +92,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPISky
   },
   body: JSON.stringify({
     connectionId,
-    "input.prompt": "FPS-24, gentle camera move over a portrait photo",
-    "input.image": "https://example.com/source-image.png"
+    arguments: {
+      "input.prompt": "FPS-24, gentle camera move over a portrait photo",
+      "input.image": "https://example.com/source-image.png"
+    }
   })
 });
 

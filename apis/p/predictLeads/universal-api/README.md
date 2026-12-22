@@ -11,93 +11,98 @@ Find company signals, job openings, technologies, and business connections
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve API Subscription Information](actions/retrieve-api-subscription-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/predictLeads/latest/actions/retrieve-api-subscription-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/predictLeads/actions/retrieve-api-subscription-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (27)
 
 ### Api Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve API Subscription Information](actions/retrieve-api-subscription-information.md) | GET | Retrieves API subscription details from the PredictLeads API. |
+| [Retrieve API Subscription Information](actions/retrieve-api-subscription-information.md) | read | Retrieves API subscription details from the PredictLeads API. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Financing Events](actions/list-company-financing-events.md) | GET | Retrieves financing events for a PredictLeads company. |
-| [List Company Technologies](actions/list-company-technologies.md) | GET | Retrieves technologies used by a PredictLeads company. |
-| [List Company Website Evolution](actions/list-company-website-evolution.md) | GET | Retrieves website evolution for a PredictLeads company. |
-| [List Followed Companies](actions/list-followed-companies.md) | GET | Retrieves followed companies from the PredictLeads API. |
-| [List Technology Companies](actions/list-technology-companies.md) | GET | Retrieves companies using a technology from PredictLeads. |
+| [List Company Financing Events](actions/list-company-financing-events.md) | read | Retrieves financing events for a PredictLeads company. |
+| [List Company Technologies](actions/list-company-technologies.md) | read | Retrieves technologies used by a PredictLeads company. |
+| [List Company Website Evolution](actions/list-company-website-evolution.md) | read | Retrieves website evolution for a PredictLeads company. |
+| [List Followed Companies](actions/list-followed-companies.md) | read | Retrieves followed companies from the PredictLeads API. |
+| [List Technology Companies](actions/list-technology-companies.md) | read | Retrieves companies using a technology from PredictLeads. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET | Retrieves a company from the PredictLeads API. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves companies from the PredictLeads API. |
-| [List Portfolio Companies](actions/list-portfolio-companies.md) | GET | Retrieves portfolio companies from the PredictLeads API. |
-| [List Similar Companies](actions/list-similar-companies.md) | GET | Retrieves similar companies from the PredictLeads API. |
+| [Get Company](actions/get-company.md) | read | Retrieves a company from the PredictLeads API. |
+| [List Companies](actions/list-companies.md) | read | Retrieves companies from the PredictLeads API. |
+| [List Portfolio Companies](actions/list-portfolio-companies.md) | read | Retrieves portfolio companies from the PredictLeads API. |
+| [List Similar Companies](actions/list-similar-companies.md) | read | Retrieves similar companies from the PredictLeads API. |
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Connections](actions/list-company-connections.md) | GET | Retrieves company connections from the PredictLeads API. |
+| [List Company Connections](actions/list-company-connections.md) | read | Retrieves company connections from the PredictLeads API. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get News Event](actions/get-news-event.md) | GET | Retrieves a news event from the PredictLeads API. |
-| [List Company News Events](actions/list-company-news-events.md) | GET | Retrieves news events for a PredictLeads company. |
-| [List Financing Events](actions/list-financing-events.md) | GET | Retrieves financing events from the PredictLeads API. |
-| [List News Events](actions/list-news-events.md) | GET | Retrieves news events from the PredictLeads API. |
+| [Get News Event](actions/get-news-event.md) | read | Retrieves a news event from the PredictLeads API. |
+| [List Company News Events](actions/list-company-news-events.md) | read | Retrieves news events for a PredictLeads company. |
+| [List Financing Events](actions/list-financing-events.md) | read | Retrieves financing events from the PredictLeads API. |
+| [List News Events](actions/list-news-events.md) | read | Retrieves news events from the PredictLeads API. |
 
 ### Job Postings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Startup Platform Posts](actions/list-startup-platform-posts.md) | GET | Retrieves startup platform posts from the PredictLeads API. |
+| [List Startup Platform Posts](actions/list-startup-platform-posts.md) | read | Retrieves startup platform posts from the PredictLeads API. |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job Opening](actions/get-job-opening.md) | GET | Retrieves a job opening from the PredictLeads API. |
-| [List Company Job Openings](actions/list-company-job-openings.md) | GET | Retrieves job openings for a PredictLeads company. |
-| [List Job Openings](actions/list-job-openings.md) | GET | Retrieves job openings from the PredictLeads API. |
+| [Get Job Opening](actions/get-job-opening.md) | read | Retrieves a job opening from the PredictLeads API. |
+| [List Company Job Openings](actions/list-company-job-openings.md) | read | Retrieves job openings for a PredictLeads company. |
+| [List Job Openings](actions/list-job-openings.md) | read | Retrieves job openings from the PredictLeads API. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Follow Company](actions/follow-company.md) | POST | Follows a company in the PredictLeads API. |
-| [Get Technology](actions/get-technology.md) | GET | Retrieves a technology from the PredictLeads API. |
-| [List Technologies](actions/list-technologies.md) | GET | Retrieves tracked technologies from the PredictLeads API. |
-| [Unfollow Company](actions/unfollow-company.md) | DELETE | Unfollows a company in the PredictLeads API. |
+| [Follow Company](actions/follow-company.md) | create | Follows a company in the PredictLeads API. |
+| [Get Technology](actions/get-technology.md) | read | Retrieves a technology from the PredictLeads API. |
+| [List Technologies](actions/list-technologies.md) | read | Retrieves tracked technologies from the PredictLeads API. |
+| [Unfollow Company](actions/unfollow-company.md) | delete | Unfollows a company in the PredictLeads API. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from the PredictLeads API. |
-| [List Company Products](actions/list-company-products.md) | GET | Retrieves products for a PredictLeads company. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from the PredictLeads API. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from the PredictLeads API. |
+| [List Company Products](actions/list-company-products.md) | read | Retrieves products for a PredictLeads company. |
+| [List Products](actions/list-products.md) | read | Retrieves products from the PredictLeads API. |
 
 ### Repositories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company GitHub Repositories](actions/list-company-git-hub-repositories.md) | GET | Retrieves GitHub repositories for a PredictLeads company. |
+| [List Company GitHub Repositories](actions/list-company-git-hub-repositories.md) | read | Retrieves GitHub repositories for a PredictLeads company. |
 

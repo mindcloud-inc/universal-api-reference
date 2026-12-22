@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/send-a-transactional-email-using-a-template
+POST https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/send-a-transactional-email-using-a-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Maildrip `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Maildrip `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/send-a-transactional-email-using-a-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/send-a-transactional-email-using-a-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailId": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailId": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/send-a-transactional-email-using-a-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/send-a-transactional-email-using-a-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/maildrip
   },
   body: JSON.stringify({
     connectionId,
-    "emailId": "ava@example.com"
+    arguments: {
+      "emailId": "ava@example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

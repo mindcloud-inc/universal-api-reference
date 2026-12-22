@@ -9,22 +9,27 @@ Retrieve the next MCU production and its following production from the public MC
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Next MCU Production](actions/get-next-mcu-production.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mCUCountdown/latest/actions/get-next-mcu-production?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mCUCountdown/actions/get-next-mcu-production/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Mcu Production
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Next MCU Production](actions/get-next-mcu-production.md) | GET |  |
+| [Get Next MCU Production](actions/get-next-mcu-production.md) | read |  |
 

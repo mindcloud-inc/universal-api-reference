@@ -11,78 +11,83 @@ CloudContactAI lets you manage clients, contacts, campaigns, collection settings
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudContactAI/latest/actions/list-contacts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudContactAI/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (37)
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign](actions/create-campaign.md) | POST |  |
-| [Create Client Campaign](actions/create-client-campaign.md) | POST |  |
-| [Create Collection Campaign](actions/create-collection-campaign.md) | POST |  |
-| [Create Direct Campaign](actions/create-direct-campaign.md) | POST |  |
-| [Delete Campaign by ID](actions/delete-campaign-by-id.md) | DELETE |  |
-| [List Campaigns](actions/list-campaigns.md) | GET |  |
-| [List Client Campaigns](actions/list-client-campaigns.md) | GET |  |
-| [Requeue Campaign](actions/requeue-campaign.md) | PUT |  |
-| [Send Campaign Messages](actions/send-campaign-messages.md) | POST |  |
-| [Update Client Campaign](actions/update-client-campaign.md) | PUT |  |
+| [Create Campaign](actions/create-campaign.md) | create |  |
+| [Create Client Campaign](actions/create-client-campaign.md) | create |  |
+| [Create Collection Campaign](actions/create-collection-campaign.md) | create |  |
+| [Create Direct Campaign](actions/create-direct-campaign.md) | create |  |
+| [Delete Campaign by ID](actions/delete-campaign-by-id.md) | delete |  |
+| [List Campaigns](actions/list-campaigns.md) | read |  |
+| [List Client Campaigns](actions/list-client-campaigns.md) | read |  |
+| [Requeue Campaign](actions/requeue-campaign.md) | update |  |
+| [Send Campaign Messages](actions/send-campaign-messages.md) | create |  |
+| [Update Client Campaign](actions/update-client-campaign.md) | update |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST |  |
-| [Delete Client by ID](actions/delete-client-by-id.md) | DELETE |  |
-| [Get Client by ID](actions/get-client-by-id.md) | GET |  |
-| [List Clients](actions/list-clients.md) | GET |  |
-| [Patch Client by ID](actions/patch-client-by-id.md) | PUT |  |
-| [Update Client by ID](actions/update-client-by-id.md) | PUT |  |
+| [Create Client](actions/create-client.md) | create |  |
+| [Delete Client by ID](actions/delete-client-by-id.md) | delete |  |
+| [Get Client by ID](actions/get-client-by-id.md) | read |  |
+| [List Clients](actions/list-clients.md) | read |  |
+| [Patch Client by ID](actions/patch-client-by-id.md) | update |  |
+| [Update Client by ID](actions/update-client-by-id.md) | update |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Create Contacts](actions/batch-create-contacts.md) | POST |  |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact by ID](actions/delete-contact-by-id.md) | DELETE |  |
-| [Get Contact by ID](actions/get-contact-by-id.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [List Contacts with Email](actions/list-contacts-with-email.md) | GET |  |
-| [List Contacts with Phone](actions/list-contacts-with-phone.md) | GET |  |
-| [List Contacts without Call Record](actions/list-contacts-without-call-record.md) | GET |  |
-| [Update Contact by ID](actions/update-contact-by-id.md) | PUT |  |
+| [Batch Create Contacts](actions/batch-create-contacts.md) | create |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact by ID](actions/delete-contact-by-id.md) | delete |  |
+| [Get Contact by ID](actions/get-contact-by-id.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [List Contacts with Email](actions/list-contacts-with-email.md) | read |  |
+| [List Contacts with Phone](actions/list-contacts-with-phone.md) | read |  |
+| [List Contacts without Call Record](actions/list-contacts-without-call-record.md) | read |  |
+| [Update Contact by ID](actions/update-contact-by-id.md) | update |  |
 
 ### Engagements
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Contact Message](actions/get-campaign-contact-message.md) | GET |  |
-| [Get Message by ID](actions/get-message-by-id.md) | GET |  |
-| [List Incoming Messages](actions/list-incoming-messages.md) | GET |  |
-| [List Messages by Campaign](actions/list-messages-by-campaign.md) | GET |  |
-| [List Messages by Contact](actions/list-messages-by-contact.md) | GET |  |
-| [List Sent Messages](actions/list-sent-messages.md) | GET |  |
-| [Send Contact Message](actions/send-contact-message.md) | POST |  |
+| [Get Campaign Contact Message](actions/get-campaign-contact-message.md) | read |  |
+| [Get Message by ID](actions/get-message-by-id.md) | read |  |
+| [List Incoming Messages](actions/list-incoming-messages.md) | read |  |
+| [List Messages by Campaign](actions/list-messages-by-campaign.md) | read |  |
+| [List Messages by Contact](actions/list-messages-by-contact.md) | read |  |
+| [List Sent Messages](actions/list-sent-messages.md) | read |  |
+| [Send Contact Message](actions/send-contact-message.md) | create |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Message Stats](actions/get-campaign-message-stats.md) | GET |  |
-| [Get Collection Client Settings](actions/get-collection-client-settings.md) | GET |  |
-| [Get Collection Debtor by Track ID](actions/get-collection-debtor-by-track-id.md) | GET |  |
-| [Get Contact Call Record](actions/get-contact-call-record.md) | GET |  |
-| [Update Collection Client Settings](actions/update-collection-client-settings.md) | PUT |  |
+| [Get Campaign Message Stats](actions/get-campaign-message-stats.md) | read |  |
+| [Get Collection Client Settings](actions/get-collection-client-settings.md) | read |  |
+| [Get Collection Debtor by Track ID](actions/get-collection-debtor-by-track-id.md) | read |  |
+| [Get Contact Call Record](actions/get-contact-call-record.md) | read |  |
+| [Update Collection Client Settings](actions/update-collection-client-settings.md) | update |  |
 

@@ -11,127 +11,132 @@ Project management for engineering and product teams with spaces, boards, pages,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Account](actions/get-my-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/superthread/latest/actions/get-my-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superthread/actions/get-my-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (41)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Account](actions/get-my-account.md) | GET |  |
-| [Update My Account](actions/update-my-account.md) | PUT |  |
+| [Get My Account](actions/get-my-account.md) | read |  |
+| [Update My Account](actions/update-my-account.md) | update |  |
 
 ### Board
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Board](actions/create-board.md) | POST |  |
-| [Get Board](actions/get-board.md) | GET |  |
-| [List Boards](actions/list-boards.md) | GET |  |
-| [Update Board](actions/update-board.md) | PUT |  |
+| [Create Board](actions/create-board.md) | create |  |
+| [Get Board](actions/get-board.md) | read |  |
+| [List Boards](actions/list-boards.md) | read |  |
+| [Update Board](actions/update-board.md) | update |  |
 
 ### Card
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Card](actions/archive-card.md) | PUT |  |
-| [Create Card](actions/create-card.md) | POST |  |
-| [Get Card](actions/get-card.md) | GET |  |
-| [Replace Card Description](actions/replace-card-description.md) | PUT |  |
-| [Update Card Property](actions/update-card-property.md) | PUT |  |
+| [Archive Card](actions/archive-card.md) | update |  |
+| [Create Card](actions/create-card.md) | create |  |
+| [Get Card](actions/get-card.md) | read |  |
+| [Replace Card Description](actions/replace-card-description.md) | update |  |
+| [Update Card Property](actions/update-card-property.md) | update |  |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST |  |
-| [Get Comment](actions/get-comment.md) | GET |  |
-| [List Comments for a Resource](actions/list-comments-for-a-resource.md) | GET |  |
-| [Reply to Comment](actions/reply-to-comment.md) | POST |  |
+| [Create Comment](actions/create-comment.md) | create |  |
+| [Get Comment](actions/get-comment.md) | read |  |
+| [List Comments for a Resource](actions/list-comments-for-a-resource.md) | read |  |
+| [Reply to Comment](actions/reply-to-comment.md) | create |  |
 
 ### Comment Reply
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Replies to a Comment](actions/list-replies-to-a-comment.md) | GET |  |
+| [List Replies to a Comment](actions/list-replies-to-a-comment.md) | read |  |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List](actions/create-list.md) | POST |  |
-| [Update List](actions/update-list.md) | PUT |  |
+| [Create List](actions/create-list.md) | create |  |
+| [Update List](actions/update-list.md) | update |  |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Members](actions/list-team-members.md) | GET |  |
+| [List Team Members](actions/list-team-members.md) | read |  |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST |  |
-| [Get Note](actions/get-note.md) | GET |  |
-| [List Notes](actions/list-notes.md) | GET |  |
+| [Create Note](actions/create-note.md) | create |  |
+| [Get Note](actions/get-note.md) | read |  |
+| [List Notes](actions/list-notes.md) | read |  |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page](actions/create-page.md) | POST |  |
-| [Get Page](actions/get-page.md) | GET |  |
-| [List Pages](actions/list-pages.md) | GET |  |
-| [Replace Page Content](actions/replace-page-content.md) | PUT |  |
-| [Update Page Property](actions/update-page-property.md) | PUT |  |
+| [Create Page](actions/create-page.md) | create |  |
+| [Get Page](actions/get-page.md) | read |  |
+| [List Pages](actions/list-pages.md) | read |  |
+| [Replace Page Content](actions/replace-page-content.md) | update |  |
+| [Update Page Property](actions/update-page-property.md) | update |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Project](actions/archive-project.md) | PUT |  |
-| [Create Project](actions/create-project.md) | POST |  |
-| [List Projects](actions/list-projects.md) | GET |  |
-| [Update Project](actions/update-project.md) | PUT |  |
+| [Archive Project](actions/archive-project.md) | update |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [List Projects](actions/list-projects.md) | read |  |
+| [Update Project](actions/update-project.md) | update |  |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Results](actions/search-results.md) | GET |  |
+| [Search Results](actions/search-results.md) | read |  |
 
 ### Space
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Member to Space](actions/add-member-to-space.md) | PUT |  |
-| [Create Space](actions/create-space.md) | POST |  |
-| [Get Space](actions/get-space.md) | GET |  |
-| [List Spaces](actions/list-spaces.md) | GET |  |
-| [Update Space](actions/update-space.md) | PUT |  |
+| [Add Member to Space](actions/add-member-to-space.md) | update |  |
+| [Create Space](actions/create-space.md) | create |  |
+| [Get Space](actions/get-space.md) | read |  |
+| [List Spaces](actions/list-spaces.md) | read |  |
+| [Update Space](actions/update-space.md) | update |  |
 
 ### Sprint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sprint](actions/create-sprint.md) | POST |  |
-| [Get Sprint](actions/get-sprint.md) | GET |  |
-| [List Sprints](actions/list-sprints.md) | GET |  |
+| [Create Sprint](actions/create-sprint.md) | create |  |
+| [Get Sprint](actions/get-sprint.md) | read |  |
+| [List Sprints](actions/list-sprints.md) | read |  |
 
 ### Sprint Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sprint Settings](actions/get-sprint-settings.md) | GET |  |
+| [Get Sprint Settings](actions/get-sprint-settings.md) | read |  |
 

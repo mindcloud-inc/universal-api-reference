@@ -11,34 +11,39 @@ Build AI-powered popups and widgets to increase onsite engagement, capture leads
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify API Key](actions/verify-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/poper/latest/actions/verify-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/poper/actions/verify-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Authenticated User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify API Key](actions/verify-api-key.md) | GET | Verifies a Poper API key and retrieves the account email. |
+| [Verify API Key](actions/verify-api-key.md) | read | Verifies a Poper API key and retrieves the account email. |
 
 ### Popup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Popups](actions/list-popups.md) | GET | Retrieves all popups from your Poper account. |
+| [List Popups](actions/list-popups.md) | read | Retrieves all popups from your Poper account. |
 
 ### Popup Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Popup Responses](actions/list-popup-responses.md) | GET | Retrieves responses for a specific Poper popup. |
+| [List Popup Responses](actions/list-popup-responses.md) | read | Retrieves responses for a specific Poper popup. |
 

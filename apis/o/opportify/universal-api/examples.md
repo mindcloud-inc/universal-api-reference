@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Opportify connection described in [
 Analyzes an email address in Opportify for deliverability and risk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/opportify/latest/actions/analyze-email?connectionId=$CONNECTION_ID&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/opportify/actions/analyze-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/opportify/latest/actions/analyze-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/opportify/actions/analyze-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,19 +70,21 @@ See the full [Analyze Email action reference](actions/analyze-email.md), or [try
 Creates an asynchronous email analysis job in Opportify.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/opportify/latest/actions/batch-analyze-emails" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/opportify/actions/batch-analyze-emails/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emails[]": [
-    "ava@example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails[]": [
+      "ava@example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/opportify/latest/actions/batch-analyze-emails', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/opportify/actions/batch-analyze-emails/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,7 +92,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/opportif
   },
   body: JSON.stringify({
     connectionId,
-    "emails[]": ["ava@example.com"]
+    arguments: {
+      "emails[]": ["ava@example.com"]
+    }
   })
 });
 

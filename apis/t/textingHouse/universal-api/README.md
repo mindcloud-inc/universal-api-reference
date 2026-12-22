@@ -11,32 +11,37 @@ Send SMS, track delivery, and monitor TextingHouse credit balance
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credit Balance](actions/get-credit-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/textingHouse/latest/actions/get-credit-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/textingHouse/actions/get-credit-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SMS Status By API Message ID](actions/get-sms-status-by-api-message-id.md) | GET | Retrieves TextingHouse SMS status by API message ID. |
-| [Get SMS Status By Client Message ID](actions/get-sms-status-by-client-message-id.md) | GET | Retrieves TextingHouse SMS status by client message ID. |
-| [Send Commercial SMS](actions/send-commercial-sms.md) | POST | Creates a commercial SMS in TextingHouse. |
-| [Send Service SMS](actions/send-service-sms.md) | POST | Creates a service SMS in TextingHouse. |
-| [Send Test SMS To 999](actions/send-test-sms-to999.md) | POST | Creates a test SMS to 999 in TextingHouse. |
+| [Get SMS Status By API Message ID](actions/get-sms-status-by-api-message-id.md) | read | Retrieves TextingHouse SMS status by API message ID. |
+| [Get SMS Status By Client Message ID](actions/get-sms-status-by-client-message-id.md) | read | Retrieves TextingHouse SMS status by client message ID. |
+| [Send Commercial SMS](actions/send-commercial-sms.md) | create | Creates a commercial SMS in TextingHouse. |
+| [Send Service SMS](actions/send-service-sms.md) | create | Creates a service SMS in TextingHouse. |
+| [Send Test SMS To 999](actions/send-test-sms-to999.md) | create | Creates a test SMS to 999 in TextingHouse. |
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credit Balance](actions/get-credit-balance.md) | GET | Retrieves the current TextingHouse credit balance. |
+| [Get Credit Balance](actions/get-credit-balance.md) | read | Retrieves the current TextingHouse credit balance. |
 

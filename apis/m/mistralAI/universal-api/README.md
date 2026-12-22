@@ -11,93 +11,98 @@ Generate, classify, transcribe, and extract content with Mistral AI
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Models](actions/list-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mistralAI/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mistralAI/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (22)
 
 ### Agent Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Agents Completion](actions/agents-completion.md) | POST | Creates an agent completion in Mistral AI. |
+| [Agents Completion](actions/agents-completion.md) | create | Creates an agent completion in Mistral AI. |
 
 ### Batch Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Batch Job](actions/cancel-batch-job.md) | PUT | Cancels an existing batch job in Mistral AI. |
-| [Create Batch Job](actions/create-batch-job.md) | POST | Creates a new batch job in Mistral AI. |
-| [Get Batch Job](actions/get-batch-job.md) | GET | Retrieves batch job details from Mistral AI. |
-| [List Batch Jobs](actions/list-batch-jobs.md) | GET | Retrieves batch jobs from Mistral AI. |
+| [Cancel Batch Job](actions/cancel-batch-job.md) | update | Cancels an existing batch job in Mistral AI. |
+| [Create Batch Job](actions/create-batch-job.md) | create | Creates a new batch job in Mistral AI. |
+| [Get Batch Job](actions/get-batch-job.md) | read | Retrieves batch job details from Mistral AI. |
+| [List Batch Jobs](actions/list-batch-jobs.md) | read | Retrieves batch jobs from Mistral AI. |
 
 ### Chat Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chat Completion](actions/chat-completion.md) | POST | Creates a chat completion in Mistral AI. |
+| [Chat Completion](actions/chat-completion.md) | create | Creates a chat completion in Mistral AI. |
 
 ### Chat Moderation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chat Moderations](actions/chat-moderations.md) | POST | Creates chat moderation results in Mistral AI. |
+| [Chat Moderations](actions/chat-moderations.md) | create | Creates chat moderation results in Mistral AI. |
 
 ### Embedding
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Embeddings](actions/embeddings.md) | POST | Creates text embeddings in Mistral AI. |
+| [Embeddings](actions/embeddings.md) | create | Creates text embeddings in Mistral AI. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete File](actions/delete-file.md) | DELETE | Deletes an existing file from Mistral AI. |
-| [Download File](actions/download-file.md) | GET | Retrieves file content from Mistral AI. |
-| [Get Signed URL](actions/get-signed-url.md) | GET | Retrieves a signed file URL from Mistral AI. |
-| [List Files](actions/list-files.md) | GET | Retrieves available files from Mistral AI. |
-| [Retrieve File](actions/retrieve-file.md) | GET | Retrieves file details from Mistral AI. |
-| [Upload File](actions/upload-file.md) | POST | Uploads a new file to Mistral AI. |
+| [Delete File](actions/delete-file.md) | delete | Deletes an existing file from Mistral AI. |
+| [Download File](actions/download-file.md) | read | Retrieves file content from Mistral AI. |
+| [Get Signed URL](actions/get-signed-url.md) | read | Retrieves a signed file URL from Mistral AI. |
+| [List Files](actions/list-files.md) | read | Retrieves available files from Mistral AI. |
+| [Retrieve File](actions/retrieve-file.md) | read | Retrieves file details from Mistral AI. |
+| [Upload File](actions/upload-file.md) | create | Uploads a new file to Mistral AI. |
 
 ### Fim Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [FIM Completion](actions/fim-completion.md) | POST | Creates a fill-in-the-middle completion in Mistral AI. |
+| [FIM Completion](actions/fim-completion.md) | create | Creates a fill-in-the-middle completion in Mistral AI. |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Fine Tuned Model](actions/delete-fine-tuned-model.md) | DELETE | Deletes an existing fine-tuned model from Mistral AI. |
-| [List Models](actions/list-models.md) | GET | Retrieves available models from Mistral AI. |
-| [Retrieve Model](actions/retrieve-model.md) | GET | Retrieves model details from Mistral AI. |
-| [Update Fine Tuned Model](actions/update-fine-tuned-model.md) | PUT | Updates an existing fine-tuned model in Mistral AI. |
+| [Delete Fine Tuned Model](actions/delete-fine-tuned-model.md) | delete | Deletes an existing fine-tuned model from Mistral AI. |
+| [List Models](actions/list-models.md) | read | Retrieves available models from Mistral AI. |
+| [Retrieve Model](actions/retrieve-model.md) | read | Retrieves model details from Mistral AI. |
+| [Update Fine Tuned Model](actions/update-fine-tuned-model.md) | update | Updates an existing fine-tuned model in Mistral AI. |
 
 ### Moderation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Moderations](actions/moderations.md) | POST | Creates text moderation results in Mistral AI. |
+| [Moderations](actions/moderations.md) | create | Creates text moderation results in Mistral AI. |
 
 ### Ocr Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [OCR](actions/ocr.md) | POST | Creates OCR results for a document in Mistral AI. |
+| [OCR](actions/ocr.md) | create | Creates OCR results for a document in Mistral AI. |
 
 ### Transcription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transcription](actions/create-transcription.md) | POST | Creates an audio transcription in Mistral AI. |
+| [Create Transcription](actions/create-transcription.md) | create | Creates an audio transcription in Mistral AI. |
 

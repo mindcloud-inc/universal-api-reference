@@ -7,19 +7,26 @@ These examples use the MindCloud API key and 1Shot connection described in [auth
 Retrieves supported blockchain networks from 1Shot API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneShot/latest/actions/list-chains?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneShot/actions/list-chains/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneShot/latest/actions/list-chains?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneShot/actions/list-chains/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,22 +61,24 @@ See the full [List Chains action reference](actions/list-chains.md), or [try it 
 Creates a new contract event in 1Shot API.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oneShot/latest/actions/create-contract-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneShot/actions/create-contract-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "businessId": "string",
-  "chainId": 1,
-  "contractAddress": "string",
-  "name": "Ava Chen",
-  "description": "string",
-  "eventName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "businessId": "string",
+    "chainId": 1,
+    "contractAddress": "string",
+    "name": "Ava Chen",
+    "description": "string",
+    "eventName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneShot/latest/actions/create-contract-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneShot/actions/create-contract-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,12 +86,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oneShot/
   },
   body: JSON.stringify({
     connectionId,
-    "businessId": "string",
-    "chainId": 1,
-    "contractAddress": "string",
-    "name": "Ava Chen",
-    "description": "string",
-    "eventName": "Ava Chen"
+    arguments: {
+      "businessId": "string",
+      "chainId": 1,
+      "contractAddress": "string",
+      "name": "Ava Chen",
+      "description": "string",
+      "eventName": "Ava Chen"
+    }
   })
 });
 

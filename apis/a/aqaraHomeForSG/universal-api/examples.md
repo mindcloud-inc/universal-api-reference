@@ -7,18 +7,20 @@ These examples use the MindCloud API key and Aqara Home for SG connection descri
 Obtains an access token from Aqara Home for SG.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aqaraHomeForSG/latest/actions/get-access-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForSG/actions/get-access-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "authCode": "string",
-  "account": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "authCode": "string",
+    "account": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aqaraHomeForSG/latest/actions/get-access-token', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForSG/actions/get-access-token/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -26,8 +28,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aqaraHom
   },
   body: JSON.stringify({
     connectionId,
-    "authCode": "string",
-    "account": "string"
+    arguments: {
+      "authCode": "string",
+      "account": "string"
+    }
   })
 });
 

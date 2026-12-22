@@ -3,37 +3,41 @@
 Removes contacts from an existing SureContact list.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/sureContact/latest/actions/remove-contacts-from-list
+POST https://connect.mindcloud.co/v2/universal/apps/sureContact/actions/remove-contacts-from-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SureContact `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SureContact `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sureContact/latest/actions/remove-contacts-from-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sureContact/actions/remove-contacts-from-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactUuids[]": [
-    "string"
-  ],
-  "listUuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactUuids[]": [
+      "string"
+    ],
+    "listUuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sureContact/latest/actions/remove-contacts-from-list', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sureContact/actions/remove-contacts-from-list/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "contactUuids[]": ["string"],
-    "listUuid": "string"
+    arguments: {
+      "contactUuids[]": ["string"],
+      "listUuid": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

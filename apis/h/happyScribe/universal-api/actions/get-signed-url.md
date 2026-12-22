@@ -3,28 +3,38 @@
 Retrieves a signed upload URL from HappyScribe.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/get-signed-url
+POST https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/get-signed-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HappyScribe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HappyScribe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/get-signed-url?connectionId=$CONNECTION_ID&filename=my_media.mp3" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/get-signed-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "my_media.mp3"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filename": "my_media.mp3"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/get-signed-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/get-signed-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filename": "my_media.mp3"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

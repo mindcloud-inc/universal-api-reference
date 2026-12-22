@@ -3,26 +3,28 @@
 Adds a member to a BugHerd project.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bugHerd/latest/actions/add-project-member
+POST https://connect.mindcloud.co/v2/universal/apps/bugHerd/actions/add-project-member/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BugHerd `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BugHerd `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bugHerd/latest/actions/add-project-member" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bugHerd/actions/add-project-member/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "project_id": "511891",
-  "user_id": "591329"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project_id": "511891",
+    "user_id": "591329"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bugHerd/latest/actions/add-project-member', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bugHerd/actions/add-project-member/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bugHerd/
   },
   body: JSON.stringify({
     connectionId,
-    "project_id": "511891",
-    "user_id": "591329"
+    arguments: {
+      "project_id": "511891",
+      "user_id": "591329"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

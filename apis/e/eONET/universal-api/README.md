@@ -11,68 +11,73 @@ Track near real-time natural events and related imagery metadata from NASA's EON
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Events](actions/list-events.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eONET/latest/actions/list-events?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eONET/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Atom Event Feed Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Atom Event Feed Items](actions/list-atom-event-feed-items.md) | GET | Retrieves Atom event feed items from EONET. |
+| [List Atom Event Feed Items](actions/list-atom-event-feed-items.md) | read | Retrieves Atom event feed items from EONET. |
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from EONET. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from EONET. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from EONET. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from EONET. |
-| [List Events for Category](actions/list-events-for-category.md) | GET | Retrieves events for a category from EONET. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from EONET. |
+| [List Events](actions/list-events.md) | read | Retrieves events from EONET. |
+| [List Events for Category](actions/list-events-for-category.md) | read | Retrieves events for a category from EONET. |
 
 ### Geojson Event Feature
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List GeoJSON Event Features](actions/list-geojson-event-features.md) | GET | Retrieves GeoJSON event features from EONET. |
-| [List GeoJSON Event Features for Event](actions/list-geojson-event-features-for-event.md) | GET | Retrieves GeoJSON event features for an event from EONET. |
+| [List GeoJSON Event Features](actions/list-geojson-event-features.md) | read | Retrieves GeoJSON event features from EONET. |
+| [List GeoJSON Event Features for Event](actions/list-geojson-event-features-for-event.md) | read | Retrieves GeoJSON event features for an event from EONET. |
 
 ### Layer Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Layers](actions/list-layers.md) | GET | Retrieves layers from EONET. |
-| [List Layers for Category](actions/list-layers-for-category.md) | GET | Retrieves layers for a category from EONET. |
+| [List Layers](actions/list-layers.md) | read | Retrieves layers from EONET. |
+| [List Layers for Category](actions/list-layers-for-category.md) | read | Retrieves layers for a category from EONET. |
 
 ### Magnitude
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Magnitudes](actions/list-magnitudes.md) | GET | Retrieves magnitudes from EONET. |
+| [List Magnitudes](actions/list-magnitudes.md) | read | Retrieves magnitudes from EONET. |
 
 ### Rss Event Feed Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List RSS Event Feed Items](actions/list-rss-event-feed-items.md) | GET | Retrieves RSS event feed items from EONET. |
+| [List RSS Event Feed Items](actions/list-rss-event-feed-items.md) | read | Retrieves RSS event feed items from EONET. |
 
 ### Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sources](actions/list-sources.md) | GET | Retrieves sources from EONET. |
+| [List Sources](actions/list-sources.md) | read | Retrieves sources from EONET. |
 

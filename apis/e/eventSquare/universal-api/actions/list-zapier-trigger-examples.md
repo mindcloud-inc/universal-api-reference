@@ -3,28 +3,38 @@
 Retrieves Zapier trigger examples from EventSquare.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/eventSquare/latest/actions/list-zapier-trigger-examples
+POST https://connect.mindcloud.co/v2/universal/apps/eventSquare/actions/list-zapier-trigger-examples/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EventSquare `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EventSquare `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eventSquare/latest/actions/list-zapier-trigger-examples?connectionId=$CONNECTION_ID&type=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventSquare/actions/list-zapier-trigger-examples/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "0"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "type": "0"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eventSquare/latest/actions/list-zapier-trigger-examples?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventSquare/actions/list-zapier-trigger-examples/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "type": "0"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

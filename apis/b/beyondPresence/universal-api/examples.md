@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Beyond Presence connection describe
 Verifies a Beyond Presence API key.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/beyondPresence/latest/actions/verify-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beyondPresence/actions/verify-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/beyondPresence/latest/actions/verify-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beyondPresence/actions/verify-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,19 +49,21 @@ See the full [Verify API Key action reference](actions/verify-api-key.md), or [t
 Creates a new agent in Beyond Presence.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/beyondPresence/latest/actions/create-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beyondPresence/actions/create-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "avatarId": "string",
-  "name": "Ava Chen",
-  "systemPrompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "avatarId": "string",
+    "name": "Ava Chen",
+    "systemPrompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/beyondPresence/latest/actions/create-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beyondPresence/actions/create-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,9 +71,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/beyondPr
   },
   body: JSON.stringify({
     connectionId,
-    "avatarId": "string",
-    "name": "Ava Chen",
-    "systemPrompt": "string"
+    arguments: {
+      "avatarId": "string",
+      "name": "Ava Chen",
+      "systemPrompt": "string"
+    }
   })
 });
 

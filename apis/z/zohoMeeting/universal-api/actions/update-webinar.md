@@ -3,35 +3,39 @@
 Updates an existing webinar in Zoho Meeting.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zohoMeeting/latest/actions/update-webinar
+POST https://connect.mindcloud.co/v2/universal/apps/zohoMeeting/actions/update-webinar/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Meeting `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Meeting `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoMeeting/latest/actions/update-webinar" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoMeeting/actions/update-webinar/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "{{credentials.organizationId}}",
-  "webinarKey": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "{{credentials.organizationId}}",
+    "webinarKey": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoMeeting/latest/actions/update-webinar', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoMeeting/actions/update-webinar/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "{{credentials.organizationId}}",
-    "webinarKey": "string"
+    arguments: {
+      "organizationId": "{{credentials.organizationId}}",
+      "webinarKey": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

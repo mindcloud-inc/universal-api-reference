@@ -3,29 +3,40 @@
 Deletes a Send-To request from Skribble.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/skribble/latest/actions/delete-send-to
+POST https://connect.mindcloud.co/v2/universal/apps/skribble/actions/delete-send-to/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Skribble `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Skribble `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/skribble/latest/actions/delete-send-to?connectionId=$CONNECTION_ID&accessCode=string&sendToId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/skribble/actions/delete-send-to/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accessCode": "string",
+    "sendToId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accessCode": "string",
-  "sendToId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/skribble/latest/actions/delete-send-to?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/skribble/actions/delete-send-to/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accessCode": "string",
+      "sendToId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

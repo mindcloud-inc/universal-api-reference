@@ -3,34 +3,36 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/shopify/latest/actions/create-order-fulfillment-graph-ql
+POST https://connect.mindcloud.co/v2/universal/apps/shopify/actions/create-order-fulfillment-graph-ql/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shopify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shopify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shopify/latest/actions/create-order-fulfillment-graph-ql" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shopify/actions/create-order-fulfillment-graph-ql/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.fulfillment.lineItemsByFulfillmentOrder[]": [
-    {}
-  ],
-  "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderId": "gid://shopify/FulfillmentOrder/10079785100",
-  "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[]": [
-    {}
-  ],
-  "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[].id": "gid://shopify/FulfillmentOrderLineItem/123456789",
-  "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[].quantity": "1",
-  "variables.fulfillment.trackingInfo.number": "1Z999AA10123456784"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.fulfillment.lineItemsByFulfillmentOrder[]": [
+      {}
+    ],
+    "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderId": "gid://shopify/FulfillmentOrder/10079785100",
+    "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[]": [
+      {}
+    ],
+    "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[].id": "gid://shopify/FulfillmentOrderLineItem/123456789",
+    "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[].quantity": "1",
+    "variables.fulfillment.trackingInfo.number": "1Z999AA10123456784"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shopify/latest/actions/create-order-fulfillment-graph-ql', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shopify/actions/create-order-fulfillment-graph-ql/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -38,12 +40,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/shopify/
   },
   body: JSON.stringify({
     connectionId,
-    "variables.fulfillment.lineItemsByFulfillmentOrder[]": [{}],
-    "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderId": "gid://shopify/FulfillmentOrder/10079785100",
-    "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[]": [{}],
-    "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[].id": "gid://shopify/FulfillmentOrderLineItem/123456789",
-    "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[].quantity": "1",
-    "variables.fulfillment.trackingInfo.number": "1Z999AA10123456784"
+    arguments: {
+      "variables.fulfillment.lineItemsByFulfillmentOrder[]": [{}],
+      "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderId": "gid://shopify/FulfillmentOrder/10079785100",
+      "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[]": [{}],
+      "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[].id": "gid://shopify/FulfillmentOrderLineItem/123456789",
+      "variables.fulfillment.lineItemsByFulfillmentOrder[].fulfillmentOrderLineItems[].quantity": "1",
+      "variables.fulfillment.trackingInfo.number": "1Z999AA10123456784"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

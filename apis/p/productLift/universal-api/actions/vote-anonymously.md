@@ -3,31 +3,33 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/productLift/latest/actions/vote-anonymously
+POST https://connect.mindcloud.co/v2/universal/apps/productLift/actions/vote-anonymously/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProductLift `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProductLift `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/productLift/latest/actions/vote-anonymously" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productLift/actions/vote-anonymously/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/productLift/latest/actions/vote-anonymously', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/productLift/actions/vote-anonymously/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

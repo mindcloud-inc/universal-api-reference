@@ -3,28 +3,38 @@
 Extracts text from an image with Plate Recognizer OCR.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/platerecognizer/latest/actions/extract-text-from-image
+POST https://connect.mindcloud.co/v2/universal/apps/platerecognizer/actions/extract-text-from-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Platerecognizer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Platerecognizer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/platerecognizer/latest/actions/extract-text-from-image?connectionId=$CONNECTION_ID&type=odometer" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/platerecognizer/actions/extract-text-from-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "odometer"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "type": "odometer"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/platerecognizer/latest/actions/extract-text-from-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/platerecognizer/actions/extract-text-from-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "type": "odometer"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

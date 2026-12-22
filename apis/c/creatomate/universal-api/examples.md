@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Creatomate connection described in 
 Retrieves a render's status from Creatomate.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/creatomate/latest/actions/get-render-status?connectionId=$CONNECTION_ID&renderId=c4f6d4f1-7a4e-4b67-9f90-3fc76f3c7d0e" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/creatomate/actions/get-render-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "renderId": "c4f6d4f1-7a4e-4b67-9f90-3fc76f3c7d0e"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "renderId": "c4f6d4f1-7a4e-4b67-9f90-3fc76f3c7d0e"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/creatomate/latest/actions/get-render-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/creatomate/actions/get-render-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "renderId": "c4f6d4f1-7a4e-4b67-9f90-3fc76f3c7d0e"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -66,19 +76,21 @@ See the full [Get Render Status action reference](actions/get-render-status.md),
 Creates a concatenated video render in Creatomate.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/creatomate/latest/actions/concatenate-multiple-videos" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/creatomate/actions/concatenate-multiple-videos/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "videoUrls[]": [
-    "https://example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "videoUrls[]": [
+      "https://example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/creatomate/latest/actions/concatenate-multiple-videos', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/creatomate/actions/concatenate-multiple-videos/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -86,7 +98,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/creatoma
   },
   body: JSON.stringify({
     connectionId,
-    "videoUrls[]": ["https://example.com"]
+    arguments: {
+      "videoUrls[]": ["https://example.com"]
+    }
   })
 });
 

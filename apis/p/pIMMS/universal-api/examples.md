@@ -7,20 +7,30 @@ These examples use the MindCloud API key and PIMMS connection described in [auth
 Retrieves a QR code image from PIMMS.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pIMMS/latest/actions/retrieve-qr-code?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pIMMS/actions/retrieve-qr-code/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pIMMS/latest/actions/retrieve-qr-code?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pIMMS/actions/retrieve-qr-code/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +60,19 @@ See the full [Retrieve QR Code action reference](actions/retrieve-qr-code.md), o
 Creates a new deep link in PIMMS.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pIMMS/latest/actions/create-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pIMMS/actions/create-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pIMMS/latest/actions/create-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pIMMS/actions/create-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pIMMS/la
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com"
+    arguments: {
+      "url": "https://example.com"
+    }
   })
 });
 

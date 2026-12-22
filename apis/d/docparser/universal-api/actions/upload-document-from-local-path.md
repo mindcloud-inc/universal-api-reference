@@ -3,26 +3,28 @@
 Uploads a local document to a Docparser parser.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docparser/latest/actions/upload-document-from-local-path
+POST https://connect.mindcloud.co/v2/universal/apps/docparser/actions/upload-document-from-local-path/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Docparser `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Docparser `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docparser/latest/actions/upload-document-from-local-path" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docparser/actions/upload-document-from-local-path/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "parserId": "string",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parserId": "string",
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docparser/latest/actions/upload-document-from-local-path', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docparser/actions/upload-document-from-local-path/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docparse
   },
   body: JSON.stringify({
     connectionId,
-    "parserId": "string",
-    "file": "string"
+    arguments: {
+      "parserId": "string",
+      "file": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

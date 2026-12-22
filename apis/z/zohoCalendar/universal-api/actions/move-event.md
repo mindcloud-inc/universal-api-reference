@@ -3,37 +3,41 @@
 Moves an event to another calendar in Zoho Calendar.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zohoCalendar/latest/actions/move-event
+POST https://connect.mindcloud.co/v2/universal/apps/zohoCalendar/actions/move-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Calendar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Calendar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoCalendar/latest/actions/move-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCalendar/actions/move-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "calendarUid": "string",
-  "eventUid": "string",
-  "destinationCalendarUid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "calendarUid": "string",
+    "eventUid": "string",
+    "destinationCalendarUid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCalendar/latest/actions/move-event', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCalendar/actions/move-event/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "calendarUid": "string",
-    "eventUid": "string",
-    "destinationCalendarUid": "string"
+    arguments: {
+      "calendarUid": "string",
+      "eventUid": "string",
+      "destinationCalendarUid": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

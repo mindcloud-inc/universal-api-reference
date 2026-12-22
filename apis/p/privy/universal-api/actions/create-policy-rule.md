@@ -3,25 +3,27 @@
 Creates a new rule for a Privy policy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/privy/latest/actions/create-policy-rule
+POST https://connect.mindcloud.co/v2/universal/apps/privy/actions/create-policy-rule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Privy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Privy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/privy/latest/actions/create-policy-rule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/privy/actions/create-policy-rule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "policyId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "policyId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/privy/latest/actions/create-policy-rule', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/privy/actions/create-policy-rule/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/privy/la
   },
   body: JSON.stringify({
     connectionId,
-    "policyId": "string"
+    arguments: {
+      "policyId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

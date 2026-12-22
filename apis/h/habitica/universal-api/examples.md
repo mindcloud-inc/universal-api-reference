@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Habitica connection described in [a
 Retrieves the current user from Habitica.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/habitica/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/habitica/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/habitica/latest/actions/get-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/habitica/actions/get-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,18 +64,20 @@ See the full [Get User action reference](actions/get-user.md), or [try it intera
 Adds a checklist item to a Habitica task.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/habitica/latest/actions/add-checklist-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/habitica/actions/add-checklist-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": "string",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/habitica/latest/actions/add-checklist-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/habitica/actions/add-checklist-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,8 +85,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/habitica
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": "string",
-    "text": "string"
+    arguments: {
+      "taskId": "string",
+      "text": "string"
+    }
   })
 });
 

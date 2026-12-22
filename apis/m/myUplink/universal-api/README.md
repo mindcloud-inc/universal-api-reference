@@ -11,29 +11,34 @@ Control and monitor myUplink-connected heating and indoor climate systems throug
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test Authorized API Availability](actions/test-authorized-api-availability.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/myUplink/latest/actions/test-authorized-api-availability?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/myUplink/actions/test-authorized-api-availability/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test API Availability](actions/test-api-availability.md) | GET | Tests public API availability in myUplink. |
-| [Test Authorized API Availability](actions/test-authorized-api-availability.md) | GET | Tests authorized API availability in myUplink. |
+| [Test API Availability](actions/test-api-availability.md) | read | Tests public API availability in myUplink. |
+| [Test Authorized API Availability](actions/test-authorized-api-availability.md) | read | Tests authorized API availability in myUplink. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Systems](actions/get-my-systems.md) | GET | Retrieves systems for the authenticated myUplink user. |
+| [Get My Systems](actions/get-my-systems.md) | read | Retrieves systems for the authenticated myUplink user. |
 

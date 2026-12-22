@@ -3,29 +3,40 @@
 Deletes a document loader and chunks from FlowiseAI.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/delete-document-store-loader
+POST https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/delete-document-store-loader/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FlowiseAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FlowiseAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/delete-document-store-loader?connectionId=$CONNECTION_ID&loaderId=string&storeId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/delete-document-store-loader/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "loaderId": "string",
+    "storeId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "loaderId": "string",
-  "storeId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/delete-document-store-loader?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/delete-document-store-loader/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "loaderId": "string",
+      "storeId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

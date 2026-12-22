@@ -3,37 +3,41 @@
 Updates an existing webhook in Fourthwall.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/update-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/update-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fourthwall `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fourthwall `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/update-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/update-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "webhookConfigurationId": "string",
-  "url": "https://example.com",
-  "allowedTypes[]": "CART_ABANDONED_1H"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhookConfigurationId": "string",
+    "url": "https://example.com",
+    "allowedTypes[]": "CART_ABANDONED_1H"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/update-webhook', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/update-webhook/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "webhookConfigurationId": "string",
-    "url": "https://example.com",
-    "allowedTypes[]": "CART_ABANDONED_1H"
+    arguments: {
+      "webhookConfigurationId": "string",
+      "url": "https://example.com",
+      "allowedTypes[]": "CART_ABANDONED_1H"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

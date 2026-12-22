@@ -3,25 +3,27 @@
 Creates a WAV conversion job in Eranol.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eranol/latest/actions/convert-audio-to-wav
+POST https://connect.mindcloud.co/v2/universal/apps/eranol/actions/convert-audio-to-wav/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Eranol `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Eranol `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eranol/latest/actions/convert-audio-to-wav" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eranol/actions/convert-audio-to-wav/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eranol/latest/actions/convert-audio-to-wav', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eranol/actions/convert-audio-to-wav/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eranol/l
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+    arguments: {
+      "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

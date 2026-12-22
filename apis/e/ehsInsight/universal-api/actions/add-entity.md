@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ehsInsight/latest/actions/add-entity
+POST https://connect.mindcloud.co/v2/universal/apps/ehsInsight/actions/add-entity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EHS Insight `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EHS Insight `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ehsInsight/latest/actions/add-entity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ehsInsight/actions/add-entity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entityName": "Asset"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entityName": "Asset"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ehsInsight/latest/actions/add-entity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ehsInsight/actions/add-entity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ehsInsig
   },
   body: JSON.stringify({
     connectionId,
-    "entityName": "Asset"
+    arguments: {
+      "entityName": "Asset"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,38 @@
 Retrieves a Harry Potter character by ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/harryPotter/latest/actions/get-character-by-id
+POST https://connect.mindcloud.co/v2/universal/apps/harryPotter/actions/get-character-by-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Harry Potter `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Harry Potter `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/harryPotter/latest/actions/get-character-by-id?connectionId=$CONNECTION_ID&id=e.g.%209e3f7ce4-b9a7-4244-b709-dae5c1f1d4a8" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harryPotter/actions/get-character-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "e.g. 9e3f7ce4-b9a7-4244-b709-dae5c1f1d4a8"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "e.g. 9e3f7ce4-b9a7-4244-b709-dae5c1f1d4a8"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/harryPotter/latest/actions/get-character-by-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/harryPotter/actions/get-character-by-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "e.g. 9e3f7ce4-b9a7-4244-b709-dae5c1f1d4a8"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

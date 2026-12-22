@@ -11,56 +11,61 @@ Create and manage Colossyan video-generation jobs, generated videos, avatars, vo
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Voices](actions/list-voices.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/colossyan/latest/actions/list-voices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/colossyan/actions/list-voices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Avatar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Avatar](actions/create-avatar.md) | POST | Creates a new avatar in Colossyan. |
-| [List Avatars](actions/list-avatars.md) | GET | Retrieves available avatars from Colossyan. |
+| [Create Avatar](actions/create-avatar.md) | create | Creates a new avatar in Colossyan. |
+| [List Avatars](actions/list-avatars.md) | read | Retrieves available avatars from Colossyan. |
 
 ### Draft
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Draft From Knowledge](actions/generate-draft-from-knowledge.md) | POST | Creates a draft from structured knowledge in Colossyan. |
+| [Generate Draft From Knowledge](actions/generate-draft-from-knowledge.md) | create | Creates a draft from structured knowledge in Colossyan. |
 
 ### Generated Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Generated Video](actions/delete-generated-video.md) | DELETE | Deletes a generated video from Colossyan. |
-| [Retrieve Generated Video](actions/retrieve-generated-video.md) | GET | Retrieves a generated video from Colossyan. |
+| [Delete Generated Video](actions/delete-generated-video.md) | delete | Deletes a generated video from Colossyan. |
+| [Retrieve Generated Video](actions/retrieve-generated-video.md) | read | Retrieves a generated video from Colossyan. |
 
 ### Template Video Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Video From Template](actions/create-video-from-template.md) | POST | Creates a video generation job from a Colossyan template. |
+| [Create Video From Template](actions/create-video-from-template.md) | create | Creates a video generation job from a Colossyan template. |
 
 ### Video Generation Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Video Generation Job](actions/create-video-generation-job.md) | POST | Creates a new video generation job in Colossyan. |
-| [Delete Video Generation Job](actions/delete-video-generation-job.md) | DELETE | Deletes a video generation job from Colossyan. |
-| [Retrieve Video Generation Job](actions/retrieve-video-generation-job.md) | GET | Retrieves a video generation job from Colossyan. |
+| [Create Video Generation Job](actions/create-video-generation-job.md) | create | Creates a new video generation job in Colossyan. |
+| [Delete Video Generation Job](actions/delete-video-generation-job.md) | delete | Deletes a video generation job from Colossyan. |
+| [Retrieve Video Generation Job](actions/retrieve-video-generation-job.md) | read | Retrieves a video generation job from Colossyan. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Voices](actions/list-voices.md) | GET | Retrieves available voices from Colossyan. |
+| [List Voices](actions/list-voices.md) | read | Retrieves available voices from Colossyan. |
 

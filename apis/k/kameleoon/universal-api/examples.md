@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Kameleoon connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kameleoon/latest/actions/get-all-accounts?connectionId=$CONNECTION_ID&paramsIo=page%3D1%2C%20perPage%3D20" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kameleoon/actions/get-all-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "paramsIo": "page=1, perPage=20"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "paramsIo": "page=1, perPage=20"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kameleoon/latest/actions/get-all-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kameleoon/actions/get-all-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "paramsIo": "page=1, perPage=20"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,21 +68,23 @@ See the full [Get all accounts action reference](actions/get-all-accounts.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kameleoon/latest/actions/create-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kameleoon/actions/create-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "password": "string",
-  "passwordConfirm": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "password": "string",
+    "passwordConfirm": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kameleoon/latest/actions/create-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kameleoon/actions/create-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,11 +92,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kameleoo
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "password": "string",
-    "passwordConfirm": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "password": "string",
+      "passwordConfirm": "string"
+    }
   })
 });
 

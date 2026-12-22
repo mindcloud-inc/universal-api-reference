@@ -3,26 +3,28 @@
 Creates a new company in Upnify.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-company
+POST https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-company/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Upnify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Upnify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "empresa": "string",
-  "tkIndustria": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "empresa": "string",
+    "tkIndustria": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/l
   },
   body: JSON.stringify({
     connectionId,
-    "empresa": "string",
-    "tkIndustria": "string"
+    arguments: {
+      "empresa": "string",
+      "tkIndustria": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

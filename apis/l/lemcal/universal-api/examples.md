@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Lemcal connection described in [aut
 Retrieves the authenticated user from Lemcal.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lemcal/latest/actions/validate-authentication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lemcal/actions/validate-authentication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lemcal/latest/actions/validate-authentication?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lemcal/actions/validate-authentication/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [Validate Authentication action reference](actions/validate-authent
 Creates a new hook in Lemcal.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lemcal/latest/actions/create-hook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lemcal/actions/create-hook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lemcal/latest/actions/create-hook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lemcal/actions/create-hook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lemcal/l
   },
   body: JSON.stringify({
     connectionId,
-    "targetUrl": "https://example.com"
+    arguments: {
+      "targetUrl": "https://example.com"
+    }
   })
 });
 

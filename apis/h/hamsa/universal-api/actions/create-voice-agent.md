@@ -3,25 +3,27 @@
 Creates a new voice agent in Hamsa.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/create-voice-agent
+POST https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/create-voice-agent/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hamsa `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hamsa `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/create-voice-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/create-voice-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/create-voice-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/create-voice-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/la
   },
   body: JSON.stringify({
     connectionId,
-    "agentName": "Ava Chen"
+    arguments: {
+      "agentName": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

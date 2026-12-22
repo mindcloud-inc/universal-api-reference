@@ -3,27 +3,29 @@
 Creates an interaction response in Discord.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/discord/latest/actions/create-interaction-response
+POST https://connect.mindcloud.co/v2/universal/apps/discord/actions/create-interaction-response/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Discord `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Discord `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/discord/latest/actions/create-interaction-response" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/discord/actions/create-interaction-response/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "interactionId": "123456789012345678",
-  "interactionToken": "interaction-token",
-  "type": "4"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "interactionId": "123456789012345678",
+    "interactionToken": "interaction-token",
+    "type": "4"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/discord/latest/actions/create-interaction-response', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/discord/actions/create-interaction-response/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/discord/
   },
   body: JSON.stringify({
     connectionId,
-    "interactionId": "123456789012345678",
-    "interactionToken": "interaction-token",
-    "type": "4"
+    arguments: {
+      "interactionId": "123456789012345678",
+      "interactionToken": "interaction-token",
+      "type": "4"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

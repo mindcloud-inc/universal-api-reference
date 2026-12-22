@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pPMExpress/latest/actions/get-resource-work-week-hours
+POST https://connect.mindcloud.co/v2/universal/apps/pPMExpress/actions/get-resource-work-week-hours/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PPM Express `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PPM Express `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pPMExpress/latest/actions/get-resource-work-week-hours?connectionId=$CONNECTION_ID&id=f13a87b7-d7b2-4ee8-a530-3b7c954502dc" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pPMExpress/actions/get-resource-work-week-hours/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "f13a87b7-d7b2-4ee8-a530-3b7c954502dc"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "f13a87b7-d7b2-4ee8-a530-3b7c954502dc"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pPMExpress/latest/actions/get-resource-work-week-hours?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pPMExpress/actions/get-resource-work-week-hours/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "f13a87b7-d7b2-4ee8-a530-3b7c954502dc"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

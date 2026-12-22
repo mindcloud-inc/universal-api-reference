@@ -3,27 +3,29 @@
 Creates a design export job in Canva.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/canva/latest/actions/create-design-export-job
+POST https://connect.mindcloud.co/v2/universal/apps/canva/actions/create-design-export-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Canva `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Canva `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/canva/latest/actions/create-design-export-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/canva/actions/create-design-export-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "designId": "DAVZr1z5464",
-  "format": {},
-  "format.type": "gif"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "designId": "DAVZr1z5464",
+    "format": {},
+    "format.type": "gif"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/canva/latest/actions/create-design-export-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/canva/actions/create-design-export-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/canva/la
   },
   body: JSON.stringify({
     connectionId,
-    "designId": "DAVZr1z5464",
-    "format": {},
-    "format.type": "gif"
+    arguments: {
+      "designId": "DAVZr1z5464",
+      "format": {},
+      "format.type": "gif"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

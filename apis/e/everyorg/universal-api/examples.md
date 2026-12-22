@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Every.org connection described in [
 Retrieves details about a nonprofit from Every.org.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/everyorg/latest/actions/get-nonprofit?connectionId=$CONNECTION_ID&identifier=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/everyorg/actions/get-nonprofit/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "identifier": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/everyorg/latest/actions/get-nonprofit?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/everyorg/actions/get-nonprofit/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "identifier": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -88,30 +98,12 @@ See the full [Get Nonprofit action reference](actions/get-nonprofit.md), or [try
 Creates a new fundraiser in Every.org.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/everyorg/latest/actions/create-fundraiser" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/everyorg/actions/create-fundraiser/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "nonprofitId": "string",
-  "title": "string",
-  "description": "string",
-  "goal": 1,
-  "raisedOffline": 1,
-  "startDate": "string",
-  "endDate": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/everyorg/latest/actions/create-fundraiser', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "nonprofitId": "string",
     "title": "string",
     "description": "string",
@@ -119,6 +111,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/everyorg
     "raisedOffline": 1,
     "startDate": "string",
     "endDate": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/everyorg/actions/create-fundraiser/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "nonprofitId": "string",
+      "title": "string",
+      "description": "string",
+      "goal": 1,
+      "raisedOffline": 1,
+      "startDate": "string",
+      "endDate": "string"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Neon connection described in [authe
 Retrieves current user details from Neon.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/neon/latest/actions/get-current-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neon/actions/get-current-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/neon/latest/actions/get-current-user-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neon/actions/get-current-user-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,27 +68,31 @@ See the full [Retrieve current user details action reference](actions/get-curren
 Accepts a project transfer request in Neon.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/neon/latest/actions/accept-project-transfer-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neon/actions/accept-project-transfer-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "project_id": "string",
-  "request_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project_id": "string",
+    "request_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/neon/latest/actions/accept-project-transfer-request', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neon/actions/accept-project-transfer-request/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "project_id": "string",
-    "request_id": "string"
+    arguments: {
+      "project_id": "string",
+      "request_id": "string"
+    }
   })
 });
 

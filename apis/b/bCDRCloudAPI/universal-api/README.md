@@ -11,40 +11,45 @@ Cloud-based BDRShield management console for backup, recovery, reporting, and in
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Portal Server](actions/get-portal-server.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bCDRCloudAPI/latest/actions/get-portal-server?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bCDRCloudAPI/actions/get-portal-server/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Config Values
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Config Values](actions/get-config-values.md) | GET |  |
+| [Get Config Values](actions/get-config-values.md) | read |  |
 
 ### Notifications Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Notifications Count](actions/get-notifications-count.md) | GET |  |
+| [Get Notifications Count](actions/get-notifications-count.md) | read |  |
 
 ### Portal Server
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Portal Server](actions/get-portal-server.md) | GET |  |
+| [Get Portal Server](actions/get-portal-server.md) | read |  |
 
 ### Product Labels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Labels](actions/get-product-labels.md) | GET |  |
+| [Get Product Labels](actions/get-product-labels.md) | read |  |
 

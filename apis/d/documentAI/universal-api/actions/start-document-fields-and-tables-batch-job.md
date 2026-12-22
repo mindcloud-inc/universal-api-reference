@@ -3,25 +3,27 @@
 Creates a document extraction batch job in Document AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/documentAI/latest/actions/start-document-fields-and-tables-batch-job
+POST https://connect.mindcloud.co/v2/universal/apps/documentAI/actions/start-document-fields-and-tables-batch-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Document AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Document AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/documentAI/latest/actions/start-document-fields-and-tables-batch-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documentAI/actions/start-document-fields-and-tables-batch-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "InputFile": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "InputFile": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/documentAI/latest/actions/start-document-fields-and-tables-batch-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documentAI/actions/start-document-fields-and-tables-batch-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/document
   },
   body: JSON.stringify({
     connectionId,
-    "InputFile": "string"
+    arguments: {
+      "InputFile": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

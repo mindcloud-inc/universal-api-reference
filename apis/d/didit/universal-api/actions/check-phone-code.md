@@ -3,26 +3,28 @@
 Checks a phone verification code in Didit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/didit/latest/actions/check-phone-code
+POST https://connect.mindcloud.co/v2/universal/apps/didit/actions/check-phone-code/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Didit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Didit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/didit/latest/actions/check-phone-code" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/didit/actions/check-phone-code/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "code": "string",
-  "phoneNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "code": "string",
+    "phoneNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/didit/latest/actions/check-phone-code', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/didit/actions/check-phone-code/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/didit/la
   },
   body: JSON.stringify({
     connectionId,
-    "code": "string",
-    "phoneNumber": "string"
+    arguments: {
+      "code": "string",
+      "phoneNumber": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

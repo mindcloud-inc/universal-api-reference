@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Quilia connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quilia/latest/actions/get-current-api-key-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quilia/actions/get-current-api-key-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quilia/latest/actions/get-current-api-key-information?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quilia/actions/get-current-api-key-information/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [Get Current API Key Information action reference](actions/get-curr
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quilia/latest/actions/create-appointment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quilia/actions/create-appointment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "caseId": "string",
-  "start": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "caseId": "string",
+    "start": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quilia/latest/actions/create-appointment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quilia/actions/create-appointment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quilia/l
   },
   body: JSON.stringify({
     connectionId,
-    "caseId": "string",
-    "start": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "caseId": "string",
+      "start": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 

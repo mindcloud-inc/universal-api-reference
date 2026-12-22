@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Recommand connection described in [
 Validates the current Recommand API credentials.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/recommand/latest/actions/verify-authentication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recommand/actions/verify-authentication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/recommand/latest/actions/verify-authentication?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recommand/actions/verify-authentication/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,27 +53,31 @@ See the full [Verify Authentication action reference](actions/verify-authenticat
 Assigns a label to a Recommand document.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/recommand/latest/actions/assign-label-to-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recommand/actions/assign-label-to-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentid": "string",
-  "labelid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentid": "string",
+    "labelid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recommand/latest/actions/assign-label-to-document', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recommand/actions/assign-label-to-document/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "documentid": "string",
-    "labelid": "string"
+    arguments: {
+      "documentid": "string",
+      "labelid": "string"
+    }
   })
 });
 

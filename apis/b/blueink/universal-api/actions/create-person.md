@@ -3,26 +3,28 @@
 Creates a new person in Blueink.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/blueink/latest/actions/create-person
+POST https://connect.mindcloud.co/v2/universal/apps/blueink/actions/create-person/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Blueink `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Blueink `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/blueink/latest/actions/create-person" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blueink/actions/create-person/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channels[].kind": "string",
-  "channels[].email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channels[].kind": "string",
+    "channels[].email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blueink/latest/actions/create-person', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blueink/actions/create-person/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/blueink/
   },
   body: JSON.stringify({
     connectionId,
-    "channels[].kind": "string",
-    "channels[].email": "ava@example.com"
+    arguments: {
+      "channels[].kind": "string",
+      "channels[].email": "ava@example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,49 +11,54 @@ Agendor CRM API integration for people, organizations, deals, and account action
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agendor/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agendor/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Organization](actions/create-organization.md) | POST | Creates a new organization in Agendor. |
-| [Delete Organization](actions/delete-organization.md) | DELETE | Deletes an existing organization from Agendor. |
-| [Get Organization](actions/get-organization.md) | GET | Retrieves an organization from Agendor by ID. |
-| [List Organizations](actions/list-organizations.md) | GET | Finds organizations in Agendor by search filters. |
-| [Update Organization](actions/update-organization.md) | PUT | Updates an existing organization in Agendor. |
+| [Create Organization](actions/create-organization.md) | create | Creates a new organization in Agendor. |
+| [Delete Organization](actions/delete-organization.md) | delete | Deletes an existing organization from Agendor. |
+| [Get Organization](actions/get-organization.md) | read | Retrieves an organization from Agendor by ID. |
+| [List Organizations](actions/list-organizations.md) | read | Finds organizations in Agendor by search filters. |
+| [Update Organization](actions/update-organization.md) | update | Updates an existing organization in Agendor. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person](actions/create-person.md) | POST | Creates a new person in Agendor. |
-| [Delete Person](actions/delete-person.md) | DELETE | Deletes an existing person from Agendor. |
-| [Get Person](actions/get-person.md) | GET | Retrieves a person from Agendor by ID. |
-| [List People](actions/list-people.md) | GET | Finds people in Agendor by search filters. |
-| [Update Person](actions/update-person.md) | PUT | Updates an existing person in Agendor. |
+| [Create Person](actions/create-person.md) | create | Creates a new person in Agendor. |
+| [Delete Person](actions/delete-person.md) | delete | Deletes an existing person from Agendor. |
+| [Get Person](actions/get-person.md) | read | Retrieves a person from Agendor by ID. |
+| [List People](actions/list-people.md) | read | Finds people in Agendor by search filters. |
+| [Update Person](actions/update-person.md) | update | Updates an existing person in Agendor. |
 
 ### Opportunities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Deal For Organization](actions/create-deal-for-organization.md) | POST | Creates a new deal for an organization in Agendor. |
-| [Create Deal For Person](actions/create-deal-for-person.md) | POST | Creates a new deal for a person in Agendor. |
+| [Create Deal For Organization](actions/create-deal-for-organization.md) | create | Creates a new deal for an organization in Agendor. |
+| [Create Deal For Person](actions/create-deal-for-person.md) | create | Creates a new deal for a person in Agendor. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the authenticated user from Agendor. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the authenticated user from Agendor. |
 

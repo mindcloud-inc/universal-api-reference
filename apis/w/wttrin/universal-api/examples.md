@@ -7,20 +7,30 @@ These examples use the MindCloud API key and wttr.in connection described in [au
 Retrieves full weather forecast JSON from wttr.in.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wttrin/latest/actions/get-weather-forecast-json?connectionId=$CONNECTION_ID&location=London" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wttrin/actions/get-weather-forecast-json/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "location": "London"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "location": "London"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wttrin/latest/actions/get-weather-forecast-json?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wttrin/actions/get-weather-forecast-json/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "location": "London"
+    }
+  })
 });
 
 const { success, data } = await response.json();

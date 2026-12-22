@@ -3,27 +3,29 @@
 Creates an SMS or MMS message in JustCall.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/justCall/latest/actions/send-sms-mms
+POST https://connect.mindcloud.co/v2/universal/apps/justCall/actions/send-sms-mms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a JustCall `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a JustCall `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/justCall/latest/actions/send-sms-mms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/justCall/actions/send-sms-mms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "justcallNumber": "string",
-  "body": "string",
-  "contactNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "justcallNumber": "string",
+    "body": "string",
+    "contactNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/justCall/latest/actions/send-sms-mms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/justCall/actions/send-sms-mms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/justCall
   },
   body: JSON.stringify({
     connectionId,
-    "justcallNumber": "string",
-    "body": "string",
-    "contactNumber": "string"
+    arguments: {
+      "justcallNumber": "string",
+      "body": "string",
+      "contactNumber": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

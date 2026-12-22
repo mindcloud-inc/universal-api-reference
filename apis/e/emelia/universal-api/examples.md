@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Emelia connection described in [aut
 Retrieves user account data from Emelia.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emelia/latest/actions/get-user-data?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emelia/actions/get-user-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/emelia/latest/actions/get-user-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emelia/actions/get-user-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,18 +63,20 @@ See the full [Get User Data action reference](actions/get-user-data.md), or [try
 Adds a contact to a campaign in Emelia.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/emelia/latest/actions/add-contact-to-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emelia/actions/add-contact-to-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contact": "string",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contact": "string",
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/emelia/latest/actions/add-contact-to-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emelia/actions/add-contact-to-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,8 +84,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/emelia/l
   },
   body: JSON.stringify({
     connectionId,
-    "contact": "string",
-    "id": "string"
+    arguments: {
+      "contact": "string",
+      "id": "string"
+    }
   })
 });
 

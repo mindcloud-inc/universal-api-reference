@@ -11,115 +11,120 @@ Your end-to-end solution for tax compliance. Make tax calculation faster, easier
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test Connection](actions/test-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/avalara/latest/actions/test-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/avalara/actions/test-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Code Types
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tax Code Types](actions/list-tax-code-types.md) | GET |  |
+| [List Tax Code Types](actions/list-tax-code-types.md) | read |  |
 
 ### Company Infos
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET |  |
-| [Query Companies](actions/query-companies.md) | GET |  |
+| [Get Company](actions/get-company.md) | read |  |
+| [Query Companies](actions/query-companies.md) | read |  |
 
 ### Countries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET |  |
+| [List Countries](actions/list-countries.md) | read |  |
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET |  |
+| [List Currencies](actions/list-currencies.md) | read |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [Query Customers](actions/query-customers.md) | GET |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [Query Customers](actions/query-customers.md) | read |  |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Item](actions/get-item.md) | GET |  |
-| [List Items By Company](actions/list-items-by-company.md) | GET |  |
+| [Get Item](actions/get-item.md) | read |  |
+| [List Items By Company](actions/list-items-by-company.md) | read |  |
 
 ### Jurisdictions Hierarchy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Jurisdictions Hierarchy](actions/list-jurisdictions-hierarchy.md) | GET |  |
+| [List Jurisdictions Hierarchy](actions/list-jurisdictions-hierarchy.md) | read |  |
 
 ### Nexus
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Nexus](actions/get-nexus.md) | GET |  |
-| [List Nexus By Company](actions/list-nexus-by-company.md) | GET |  |
+| [Get Nexus](actions/get-nexus.md) | read |  |
+| [List Nexus By Company](actions/list-nexus-by-company.md) | read |  |
 
 ### Parameters
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Parameters](actions/list-parameters.md) | GET |  |
+| [List Parameters](actions/list-parameters.md) | read |  |
 
 ### Ping
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Connection](actions/test-connection.md) | GET |  |
+| [Test Connection](actions/test-connection.md) | read |  |
 
 ### Tax Authority Types
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tax Authority Types](actions/list-tax-authority-types.md) | GET |  |
+| [List Tax Authority Types](actions/list-tax-authority-types.md) | read |  |
 
 ### Tax Rates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tax Code](actions/get-tax-code.md) | GET |  |
-| [List Tax Codes By Company](actions/list-tax-codes-by-company.md) | GET |  |
-| [Query Tax Codes](actions/query-tax-codes.md) | GET |  |
+| [Get Tax Code](actions/get-tax-code.md) | read |  |
+| [List Tax Codes By Company](actions/list-tax-codes-by-company.md) | read |  |
+| [Query Tax Codes](actions/query-tax-codes.md) | read |  |
 
 ### Tax Rules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tax Rules](actions/list-tax-rules.md) | GET |  |
+| [List Tax Rules](actions/list-tax-rules.md) | read |  |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transaction](actions/create-transaction.md) | POST |  |
-| [Get Transaction By Code](actions/get-transaction-by-code.md) | GET |  |
-| [Get Transaction By Id](actions/get-transaction-by-id.md) | GET |  |
-| [List Transactions By Company](actions/list-transactions-by-company.md) | GET |  |
+| [Create Transaction](actions/create-transaction.md) | create |  |
+| [Get Transaction By Code](actions/get-transaction-by-code.md) | read |  |
+| [Get Transaction By Id](actions/get-transaction-by-id.md) | read |  |
+| [List Transactions By Company](actions/list-transactions-by-company.md) | read |  |
 
 ### Use Codes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Entity Use Codes](actions/list-entity-use-codes.md) | GET |  |
+| [List Entity Use Codes](actions/list-entity-use-codes.md) | read |  |
 

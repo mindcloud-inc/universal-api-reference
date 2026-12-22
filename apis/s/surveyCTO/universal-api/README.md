@@ -11,22 +11,29 @@ Collect, manage, and export survey and field data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Datasets](actions/list-datasets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/surveyCTO/latest/actions/list-datasets?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/surveyCTO/actions/list-datasets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (1)
 
 ### Datasets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Datasets](actions/list-datasets.md) | GET | Retrieves all available datasets from SurveyCTO. |
+| [List Datasets](actions/list-datasets.md) | read | Retrieves all available datasets from SurveyCTO. |
 

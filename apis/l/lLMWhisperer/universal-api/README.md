@@ -11,42 +11,47 @@ LLMWhisperer extracts text and document structure from PDFs, scans, images, Offi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Usage Metrics](actions/get-usage-metrics.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lLMWhisperer/latest/actions/get-usage-metrics?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lLMWhisperer/actions/get-usage-metrics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage Metrics](actions/get-usage-metrics.md) | GET | Retrieves account usage metrics from LLMWhisperer. |
-| [Get Usage Stats](actions/get-usage-stats.md) | GET | Retrieves tagged usage statistics from LLMWhisperer. |
+| [Get Usage Metrics](actions/get-usage-metrics.md) | read | Retrieves account usage metrics from LLMWhisperer. |
+| [Get Usage Stats](actions/get-usage-stats.md) | read | Retrieves tagged usage statistics from LLMWhisperer. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Extraction Details](actions/get-extraction-details.md) | GET | Retrieves details for an LLMWhisperer extraction job. |
-| [Get Extraction Status](actions/get-extraction-status.md) | GET | Retrieves the status of an LLMWhisperer extraction job. |
-| [Get Highlight Lines](actions/get-highlight-lines.md) | GET | Retrieves highlight line metadata from an LLMWhisperer extraction job. |
-| [Retrieve Extracted Text](actions/retrieve-extracted-text.md) | GET | Retrieves extracted text from an LLMWhisperer extraction job. |
-| [Start Extraction From URL](actions/start-extraction.md) | POST | Starts a document extraction job in LLMWhisperer from a URL. |
+| [Get Extraction Details](actions/get-extraction-details.md) | read | Retrieves details for an LLMWhisperer extraction job. |
+| [Get Extraction Status](actions/get-extraction-status.md) | read | Retrieves the status of an LLMWhisperer extraction job. |
+| [Get Highlight Lines](actions/get-highlight-lines.md) | read | Retrieves highlight line metadata from an LLMWhisperer extraction job. |
+| [Retrieve Extracted Text](actions/retrieve-extracted-text.md) | read | Retrieves extracted text from an LLMWhisperer extraction job. |
+| [Start Extraction From URL](actions/start-extraction.md) | create | Starts a document extraction job in LLMWhisperer from a URL. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Webhook Endpoint](actions/delete-webhook-endpoint.md) | DELETE | Deletes an existing webhook endpoint from LLMWhisperer. |
-| [Get Webhook Details](actions/get-webhook-details.md) | GET | Retrieves a webhook endpoint from LLMWhisperer by name. |
-| [Register Webhook Endpoint](actions/register-webhook-endpoint.md) | POST | Registers a webhook endpoint in LLMWhisperer. |
-| [Update Webhook Endpoint](actions/update-webhook-endpoint.md) | PUT | Updates an existing webhook endpoint in LLMWhisperer. |
+| [Delete Webhook Endpoint](actions/delete-webhook-endpoint.md) | delete | Deletes an existing webhook endpoint from LLMWhisperer. |
+| [Get Webhook Details](actions/get-webhook-details.md) | read | Retrieves a webhook endpoint from LLMWhisperer by name. |
+| [Register Webhook Endpoint](actions/register-webhook-endpoint.md) | create | Registers a webhook endpoint in LLMWhisperer. |
+| [Update Webhook Endpoint](actions/update-webhook-endpoint.md) | update | Updates an existing webhook endpoint in LLMWhisperer. |
 

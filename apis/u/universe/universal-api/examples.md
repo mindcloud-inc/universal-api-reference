@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Universe connection described in [a
 Retrieves the authenticated viewer from Universe.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-viewer?connectionId=$CONNECTION_ID&query=query%20%7B%20viewer%20%7B%20id%20firstName%20lastName%20memberships%20%7B%20nodes%20%7B%20id%20owner%20%7B%20id%20name%20%7D%20%7D%20%7D%20%7D%20%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-viewer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query { viewer { id firstName lastName memberships { nodes { id owner { id name } } } } }"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query { viewer { id firstName lastName memberships { nodes { id owner { id name } } } } }"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-viewer?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-viewer/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query { viewer { id firstName lastName memberships { nodes { id owner { id name } } } } }"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,25 +53,29 @@ See the full [Get Viewer action reference](actions/get-viewer.md), or [try it in
 Checks in a specific Universe order item.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/universe/latest/actions/check-in-order-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/universe/actions/check-in-order-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": "mutation CheckInOrderItem($input: OrderItemCheckInInput!) {\n  orderItemCheckIn(input: $input) {\n    errors\n    orderItem {\n      id\n      checkInState\n      state\n      qrCode\n    }\n  }\n}"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "mutation CheckInOrderItem($input: OrderItemCheckInInput!) {\n  orderItemCheckIn(input: $input) {\n    errors\n    orderItem {\n      id\n      checkInState\n      state\n      qrCode\n    }\n  }\n}"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/universe/latest/actions/check-in-order-item', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/universe/actions/check-in-order-item/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "query": "mutation CheckInOrderItem($input: OrderItemCheckInInput!) {\n  orderItemCheckIn(input: $input) {\n    errors\n    orderItem {\n      id\n      checkInState\n      state\n      qrCode\n    }\n  }\n}"
+    arguments: {
+      "query": "mutation CheckInOrderItem($input: OrderItemCheckInInput!) {\n  orderItemCheckIn(input: $input) {\n    errors\n    orderItem {\n      id\n      checkInState\n      state\n      qrCode\n    }\n  }\n}"
+    }
   })
 });
 

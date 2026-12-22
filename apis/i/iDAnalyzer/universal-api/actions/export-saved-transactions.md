@@ -3,25 +3,27 @@
 Creates a saved transaction export in ID Analyzer.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/iDAnalyzer/latest/actions/export-saved-transactions
+POST https://connect.mindcloud.co/v2/universal/apps/iDAnalyzer/actions/export-saved-transactions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ID Analyzer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ID Analyzer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/iDAnalyzer/latest/actions/export-saved-transactions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iDAnalyzer/actions/export-saved-transactions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "exportType": "json"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "exportType": "json"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/iDAnalyzer/latest/actions/export-saved-transactions', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iDAnalyzer/actions/export-saved-transactions/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/iDAnalyz
   },
   body: JSON.stringify({
     connectionId,
-    "exportType": "json"
+    arguments: {
+      "exportType": "json"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

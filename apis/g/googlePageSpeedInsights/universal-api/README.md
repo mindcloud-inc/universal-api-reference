@@ -11,22 +11,29 @@ Analyze web page performance with Google PageSpeed Insights and Lighthouse data,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Analyze Page Speed](actions/analyze-page-speed.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googlePageSpeedInsights/latest/actions/analyze-page-speed?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fweb.dev%2F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googlePageSpeedInsights/actions/analyze-page-speed/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://web.dev/"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Pagespeed Analysis
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Analyze Page Speed](actions/analyze-page-speed.md) | GET | Retrieves a Google PageSpeed Insights report for a URL. |
+| [Analyze Page Speed](actions/analyze-page-speed.md) | read | Retrieves a Google PageSpeed Insights report for a URL. |
 

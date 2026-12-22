@@ -10,158 +10,163 @@ Access public sports data from TheSportsDB, including leagues, teams, players, e
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List All Sports](actions/list-all-sports.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/theSportsDB/latest/actions/list-all-sports?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/theSportsDB/actions/list-all-sports/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (37)
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Countries](actions/list-all-countries.md) | GET | Retrieves all supported countries from TheSportsDB. |
+| [List All Countries](actions/list-all-countries.md) | read | Retrieves all supported countries from TheSportsDB. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from TheSportsDB by ID. |
-| [List Events By Day](actions/list-events-by-day.md) | GET | Retrieves events in TheSportsDB for a specific day. |
-| [List League Season Events](actions/list-league-season-events.md) | GET | Retrieves league events in TheSportsDB by season. |
-| [List Next League Events](actions/list-next-league-events.md) | GET | Retrieves upcoming events for a league in TheSportsDB. |
-| [List Next Team Events](actions/list-next-team-events.md) | GET | Retrieves upcoming events for a team in TheSportsDB. |
-| [List Previous League Events](actions/list-previous-league-events.md) | GET | Retrieves recent events for a league in TheSportsDB. |
-| [List Previous Team Events](actions/list-previous-team-events.md) | GET | Retrieves recent events for a team in TheSportsDB. |
-| [Search Events](actions/search-events.md) | GET | Finds events in TheSportsDB by event name. |
-| [Search Events By Filename](actions/search-events-by-filename.md) | GET | Finds events in TheSportsDB by event filename. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from TheSportsDB by ID. |
+| [List Events By Day](actions/list-events-by-day.md) | read | Retrieves events in TheSportsDB for a specific day. |
+| [List League Season Events](actions/list-league-season-events.md) | read | Retrieves league events in TheSportsDB by season. |
+| [List Next League Events](actions/list-next-league-events.md) | read | Retrieves upcoming events for a league in TheSportsDB. |
+| [List Next Team Events](actions/list-next-team-events.md) | read | Retrieves upcoming events for a team in TheSportsDB. |
+| [List Previous League Events](actions/list-previous-league-events.md) | read | Retrieves recent events for a league in TheSportsDB. |
+| [List Previous Team Events](actions/list-previous-team-events.md) | read | Retrieves recent events for a team in TheSportsDB. |
+| [Search Events](actions/search-events.md) | read | Finds events in TheSportsDB by event name. |
+| [Search Events By Filename](actions/search-events-by-filename.md) | read | Finds events in TheSportsDB by event filename. |
 
 ### Event Highlight
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Highlights By Day](actions/list-event-highlights-by-day.md) | GET | Retrieves event highlights in TheSportsDB for a specific day. |
+| [List Event Highlights By Day](actions/list-event-highlights-by-day.md) | read | Retrieves event highlights in TheSportsDB for a specific day. |
 
 ### Event Lineup Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Lineup](actions/list-event-lineup.md) | GET | Retrieves event lineups from TheSportsDB by event ID. |
+| [List Event Lineup](actions/list-event-lineup.md) | read | Retrieves event lineups from TheSportsDB by event ID. |
 
 ### Event Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Results](actions/list-event-results.md) | GET | Retrieves event results from TheSportsDB by event ID. |
+| [List Event Results](actions/list-event-results.md) | read | Retrieves event results from TheSportsDB by event ID. |
 
 ### Event Statistic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Statistics](actions/list-event-statistics.md) | GET | Retrieves event statistics from TheSportsDB by event ID. |
+| [List Event Statistics](actions/list-event-statistics.md) | read | Retrieves event statistics from TheSportsDB by event ID. |
 
 ### Event Timeline Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Timeline](actions/list-event-timeline.md) | GET | Retrieves event timeline entries from TheSportsDB by event ID. |
+| [List Event Timeline](actions/list-event-timeline.md) | read | Retrieves event timeline entries from TheSportsDB by event ID. |
 
 ### Former Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Player Former Teams](actions/list-player-former-teams.md) | GET | Retrieves former teams for a player in TheSportsDB. |
+| [List Player Former Teams](actions/list-player-former-teams.md) | read | Retrieves former teams for a player in TheSportsDB. |
 
 ### League
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get League](actions/get-league.md) | GET | Retrieves a league from TheSportsDB by ID. |
-| [List All Leagues](actions/list-all-leagues.md) | GET | Retrieves all leagues listed in TheSportsDB. |
-| [List Leagues By Country And Sport](actions/list-leagues-by-country-and-sport.md) | GET | Retrieves leagues in TheSportsDB by country and sport. |
+| [Get League](actions/get-league.md) | read | Retrieves a league from TheSportsDB by ID. |
+| [List All Leagues](actions/list-all-leagues.md) | read | Retrieves all leagues listed in TheSportsDB. |
+| [List Leagues By Country And Sport](actions/list-leagues-by-country-and-sport.md) | read | Retrieves leagues in TheSportsDB by country and sport. |
 
 ### League Table Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get League Table](actions/get-league-table.md) | GET | Retrieves a league table from TheSportsDB by league and season. |
+| [Get League Table](actions/get-league-table.md) | read | Retrieves a league table from TheSportsDB by league and season. |
 
 ### Player
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Player](actions/get-player.md) | GET | Retrieves a player from TheSportsDB by ID. |
-| [List Team Players](actions/list-team-players.md) | GET | Retrieves players for a team in TheSportsDB. |
-| [Search Players](actions/search-players.md) | GET | Finds players in TheSportsDB by player name. |
+| [Get Player](actions/get-player.md) | read | Retrieves a player from TheSportsDB by ID. |
+| [List Team Players](actions/list-team-players.md) | read | Retrieves players for a team in TheSportsDB. |
+| [Search Players](actions/search-players.md) | read | Finds players in TheSportsDB by player name. |
 
 ### Player Contract
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Player Contracts](actions/list-player-contracts.md) | GET | Retrieves player contracts from TheSportsDB by player ID. |
+| [List Player Contracts](actions/list-player-contracts.md) | read | Retrieves player contracts from TheSportsDB by player ID. |
 
 ### Player Honour
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Player Honours](actions/list-player-honours.md) | GET | Retrieves player honours from TheSportsDB by player ID. |
+| [List Player Honours](actions/list-player-honours.md) | read | Retrieves player honours from TheSportsDB by player ID. |
 
 ### Player Milestone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Player Milestones](actions/list-player-milestones.md) | GET | Retrieves player milestones from TheSportsDB by player ID. |
+| [List Player Milestones](actions/list-player-milestones.md) | read | Retrieves player milestones from TheSportsDB by player ID. |
 
 ### Player Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Player Results](actions/list-player-results.md) | GET | Retrieves player results from TheSportsDB by player ID. |
+| [List Player Results](actions/list-player-results.md) | read | Retrieves player results from TheSportsDB by player ID. |
 
 ### Season
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List League Seasons](actions/list-league-seasons.md) | GET | Retrieves league seasons from TheSportsDB by league ID. |
+| [List League Seasons](actions/list-league-seasons.md) | read | Retrieves league seasons from TheSportsDB by league ID. |
 
 ### Sport
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Sports](actions/list-all-sports.md) | GET | Retrieves all sport categories from TheSportsDB. |
+| [List All Sports](actions/list-all-sports.md) | read | Retrieves all sport categories from TheSportsDB. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Team](actions/get-team.md) | GET | Retrieves a team from TheSportsDB by ID. |
-| [List Teams By League Name](actions/list-teams-by-league-name.md) | GET | Retrieves teams in TheSportsDB by league name. |
-| [List Teams By Sport And Country](actions/list-teams-by-sport-and-country.md) | GET | Retrieves teams in TheSportsDB by sport and country. |
-| [Search Teams](actions/search-teams.md) | GET | Finds teams in TheSportsDB by team name. |
+| [Get Team](actions/get-team.md) | read | Retrieves a team from TheSportsDB by ID. |
+| [List Teams By League Name](actions/list-teams-by-league-name.md) | read | Retrieves teams in TheSportsDB by league name. |
+| [List Teams By Sport And Country](actions/list-teams-by-sport-and-country.md) | read | Retrieves teams in TheSportsDB by sport and country. |
+| [Search Teams](actions/search-teams.md) | read | Finds teams in TheSportsDB by team name. |
 
 ### Team Equipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Team Equipment](actions/get-team-equipment.md) | GET | Retrieves team equipment from TheSportsDB by team ID. |
+| [Get Team Equipment](actions/get-team-equipment.md) | read | Retrieves team equipment from TheSportsDB by team ID. |
 
 ### Tv Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List TV Events](actions/list-tv-events.md) | GET | Retrieves televised events in TheSportsDB for a specific day. |
+| [List TV Events](actions/list-tv-events.md) | read | Retrieves televised events in TheSportsDB for a specific day. |
 
 ### Venue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Venue](actions/get-venue.md) | GET | Retrieves a venue from TheSportsDB by ID. |
-| [Search Venues](actions/search-venues.md) | GET | Finds venues in TheSportsDB by venue name. |
+| [Get Venue](actions/get-venue.md) | read | Retrieves a venue from TheSportsDB by ID. |
+| [Search Venues](actions/search-venues.md) | read | Finds venues in TheSportsDB by venue name. |
 

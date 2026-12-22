@@ -3,35 +3,39 @@
 Unsubscribes a subscriber from a list in SendMails.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/sendMails/latest/actions/unsubscribe-subscriber
+POST https://connect.mindcloud.co/v2/universal/apps/sendMails/actions/unsubscribe-subscriber/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SendMails `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SendMails `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sendMails/latest/actions/unsubscribe-subscriber" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendMails/actions/unsubscribe-subscriber/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listUid": "string",
-  "uid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listUid": "string",
+    "uid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendMails/latest/actions/unsubscribe-subscriber', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendMails/actions/unsubscribe-subscriber/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "listUid": "string",
-    "uid": "string"
+    arguments: {
+      "listUid": "string",
+      "uid": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

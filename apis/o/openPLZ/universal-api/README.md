@@ -10,155 +10,164 @@ Public street, postal code, locality, and administrative directory API for Austr
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Full Text Search Austria](actions/full-text-search-austria.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openPLZ/latest/actions/full-text-search-austria?connectionId=$CONNECTION_ID&limit=25&offset=0&searchTerm=Wien%20Stephansplatz" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openPLZ/actions/full-text-search-austria/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "searchTerm": "Wien Stephansplatz"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Austrian Address Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Full Text Search Austria](actions/full-text-search-austria.md) | GET |  |
+| [Full Text Search Austria](actions/full-text-search-austria.md) | read |  |
 
 ### Austrian District
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Austrian Districts by Federal Province](actions/list-austrian-districts-by-federal-province.md) | GET |  |
+| [List Austrian Districts by Federal Province](actions/list-austrian-districts-by-federal-province.md) | read |  |
 
 ### Austrian Federal Province
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Austrian Federal Provinces](actions/list-austrian-federal-provinces.md) | GET |  |
+| [List Austrian Federal Provinces](actions/list-austrian-federal-provinces.md) | read |  |
 
 ### Austrian Locality
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Austrian Localities](actions/search-austrian-localities.md) | GET |  |
+| [Search Austrian Localities](actions/search-austrian-localities.md) | read |  |
 
 ### Austrian Municipality
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Austrian Municipalities by Federal Province](actions/list-austrian-municipalities-by-federal-province.md) | GET |  |
+| [List Austrian Municipalities by Federal Province](actions/list-austrian-municipalities-by-federal-province.md) | read |  |
 
 ### Austrian Street
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Austrian Streets](actions/search-austrian-streets.md) | GET |  |
+| [Search Austrian Streets](actions/search-austrian-streets.md) | read |  |
 
 ### German Address Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Full Text Search Germany](actions/full-text-search-germany.md) | GET |  |
+| [Full Text Search Germany](actions/full-text-search-germany.md) | read |  |
 
 ### German District
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List German Districts by Federal State](actions/list-german-districts-by-federal-state.md) | GET |  |
+| [List German Districts by Federal State](actions/list-german-districts-by-federal-state.md) | read |  |
 
 ### German Federal State
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List German Federal States](actions/list-german-federal-states.md) | GET |  |
+| [List German Federal States](actions/list-german-federal-states.md) | read |  |
 
 ### German Government Region
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List German Government Regions by Federal State](actions/list-german-government-regions-by-federal-state.md) | GET |  |
+| [List German Government Regions by Federal State](actions/list-german-government-regions-by-federal-state.md) | read |  |
 
 ### German Locality
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search German Localities](actions/search-german-localities.md) | GET |  |
+| [Search German Localities](actions/search-german-localities.md) | read |  |
 
 ### German Municipality
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List German Municipalities by Federal State](actions/list-german-municipalities-by-federal-state.md) | GET |  |
+| [List German Municipalities by Federal State](actions/list-german-municipalities-by-federal-state.md) | read |  |
 
 ### German Street
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search German Streets](actions/search-german-streets.md) | GET |  |
+| [Search German Streets](actions/search-german-streets.md) | read |  |
 
 ### Liechtenstein Address Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Full Text Search Liechtenstein](actions/full-text-search-liechtenstein.md) | GET |  |
+| [Full Text Search Liechtenstein](actions/full-text-search-liechtenstein.md) | read |  |
 
 ### Liechtenstein Commune
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Liechtenstein Communes](actions/list-liechtenstein-communes.md) | GET |  |
+| [List Liechtenstein Communes](actions/list-liechtenstein-communes.md) | read |  |
 
 ### Liechtenstein Locality
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Liechtenstein Localities](actions/search-liechtenstein-localities.md) | GET |  |
+| [Search Liechtenstein Localities](actions/search-liechtenstein-localities.md) | read |  |
 
 ### Liechtenstein Street
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Liechtenstein Streets](actions/search-liechtenstein-streets.md) | GET |  |
+| [Search Liechtenstein Streets](actions/search-liechtenstein-streets.md) | read |  |
 
 ### Swiss Address Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Full Text Search Switzerland](actions/full-text-search-switzerland.md) | GET |  |
+| [Full Text Search Switzerland](actions/full-text-search-switzerland.md) | read |  |
 
 ### Swiss Canton
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Swiss Cantons](actions/list-swiss-cantons.md) | GET |  |
+| [List Swiss Cantons](actions/list-swiss-cantons.md) | read |  |
 
 ### Swiss Commune
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Swiss Communes by Canton](actions/list-swiss-communes-by-canton.md) | GET |  |
+| [List Swiss Communes by Canton](actions/list-swiss-communes-by-canton.md) | read |  |
 
 ### Swiss District
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Swiss Districts by Canton](actions/list-swiss-districts-by-canton.md) | GET |  |
+| [List Swiss Districts by Canton](actions/list-swiss-districts-by-canton.md) | read |  |
 
 ### Swiss Locality
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Swiss Localities by Canton](actions/list-swiss-localities-by-canton.md) | GET |  |
-| [Search Swiss Localities](actions/search-swiss-localities.md) | GET |  |
+| [List Swiss Localities by Canton](actions/list-swiss-localities-by-canton.md) | read |  |
+| [Search Swiss Localities](actions/search-swiss-localities.md) | read |  |
 
 ### Swiss Street
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Swiss Streets](actions/search-swiss-streets.md) | GET |  |
+| [Search Swiss Streets](actions/search-swiss-streets.md) | read |  |
 

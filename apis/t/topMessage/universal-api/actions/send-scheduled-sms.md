@@ -3,30 +3,32 @@
 Creates a scheduled SMS message in TopMessage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/topMessage/latest/actions/send-scheduled-sms
+POST https://connect.mindcloud.co/v2/universal/apps/topMessage/actions/send-scheduled-sms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TopMessage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TopMessage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/topMessage/latest/actions/send-scheduled-sms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/topMessage/actions/send-scheduled-sms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "string",
-  "to[]": [
-    "string"
-  ],
-  "text": "string",
-  "schedule": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "string",
+    "to[]": [
+      "string"
+    ],
+    "text": "string",
+    "schedule": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/topMessage/latest/actions/send-scheduled-sms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/topMessage/actions/send-scheduled-sms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/topMessa
   },
   body: JSON.stringify({
     connectionId,
-    "from": "string",
-    "to[]": ["string"],
-    "text": "string",
-    "schedule": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "from": "string",
+      "to[]": ["string"],
+      "text": "string",
+      "schedule": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

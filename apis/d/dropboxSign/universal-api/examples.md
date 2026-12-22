@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Dropbox Sign connection described i
 Retrieves your Dropbox Sign account settings.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dropboxSign/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dropboxSign/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dropboxSign/latest/actions/get-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dropboxSign/actions/get-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,40 +71,15 @@ See the full [Get Account action reference](actions/get-account.md), or [try it 
 Creates a template in Dropbox Sign.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dropboxSign/latest/actions/create-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dropboxSign/actions/create-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file_urls[]": [
-    "https://example.com"
-  ],
-  "title": "string",
-  "signer_roles[].name": "Ava Chen",
-  "signer_roles[].order": 1,
-  "form_fields_per_document[].document_index": 1,
-  "form_fields_per_document[].api_id": "string",
-  "form_fields_per_document[].type": "string",
-  "form_fields_per_document[].required": true,
-  "form_fields_per_document[].signer": "string",
-  "form_fields_per_document[].width": 1,
-  "form_fields_per_document[].height": 1,
-  "form_fields_per_document[].x": 1,
-  "form_fields_per_document[].y": 1,
-  "form_fields_per_document[].page": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dropboxSign/latest/actions/create-template', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
-    "file_urls[]": ["https://example.com"],
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file_urls[]": [
+      "https://example.com"
+    ],
     "title": "string",
     "signer_roles[].name": "Ava Chen",
     "signer_roles[].order": 1,
@@ -111,6 +93,35 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dropboxS
     "form_fields_per_document[].x": 1,
     "form_fields_per_document[].y": 1,
     "form_fields_per_document[].page": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dropboxSign/actions/create-template/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "file_urls[]": ["https://example.com"],
+      "title": "string",
+      "signer_roles[].name": "Ava Chen",
+      "signer_roles[].order": 1,
+      "form_fields_per_document[].document_index": 1,
+      "form_fields_per_document[].api_id": "string",
+      "form_fields_per_document[].type": "string",
+      "form_fields_per_document[].required": true,
+      "form_fields_per_document[].signer": "string",
+      "form_fields_per_document[].width": 1,
+      "form_fields_per_document[].height": 1,
+      "form_fields_per_document[].x": 1,
+      "form_fields_per_document[].y": 1,
+      "form_fields_per_document[].page": 1
+    }
   })
 });
 

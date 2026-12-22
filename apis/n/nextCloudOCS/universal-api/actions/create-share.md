@@ -3,27 +3,29 @@
 Creates a new share in Next Cloud OCS.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/create-share
+POST https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/create-share/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Next Cloud OCS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Next Cloud OCS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/create-share" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/create-share/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "path": "string",
-  "shareType": 1,
-  "shareWith": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "path": "string",
+    "shareType": 1,
+    "shareWith": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/create-share', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/create-share/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nextClou
   },
   body: JSON.stringify({
     connectionId,
-    "path": "string",
-    "shareType": 1,
-    "shareWith": "string"
+    arguments: {
+      "path": "string",
+      "shareType": 1,
+      "shareWith": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

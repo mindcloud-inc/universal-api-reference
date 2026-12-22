@@ -3,46 +3,20 @@
 Updates an existing form in OpnForm.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/opnForm/latest/actions/update-form
+POST https://connect.mindcloud.co/v2/universal/apps/opnForm/actions/update-form/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpnForm `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpnForm `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/opnForm/latest/actions/update-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/opnForm/actions/update-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1,
-  "title": "string",
-  "visibility": "string",
-  "language": "string",
-  "theme": "string",
-  "presentationStyle": "string",
-  "width": "string",
-  "size": "string",
-  "borderRadius": "string",
-  "darkMode": "string",
-  "color": "string",
-  "uppercaseLabels": true,
-  "noBranding": true,
-  "transparentBackground": true,
-  "properties": {}
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/opnForm/latest/actions/update-form', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "id": 1,
     "title": "string",
     "visibility": "string",
@@ -58,6 +32,36 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/opnForm/
     "noBranding": true,
     "transparentBackground": true,
     "properties": {}
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/opnForm/actions/update-form/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1,
+      "title": "string",
+      "visibility": "string",
+      "language": "string",
+      "theme": "string",
+      "presentationStyle": "string",
+      "width": "string",
+      "size": "string",
+      "borderRadius": "string",
+      "darkMode": "string",
+      "color": "string",
+      "uppercaseLabels": true,
+      "noBranding": true,
+      "transparentBackground": true,
+      "properties": {}
+    }
   })
 });
 
@@ -66,7 +70,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

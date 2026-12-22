@@ -11,60 +11,65 @@ Create, manage, and analyze Linkila short links, domains, filters, redirection s
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Filters](actions/list-filters.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkila/latest/actions/list-filters?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkila/actions/list-filters/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Access Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Access Log](actions/get-access-log.md) | GET | Retrieves access log entries from Linkila. |
+| [Get Access Log](actions/get-access-log.md) | read | Retrieves access log entries from Linkila. |
 
 ### Analytics Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Analytics By Interval](actions/count-analytics-by-interval.md) | GET | Retrieves Linkila analytics counts by time interval. |
+| [Count Analytics By Interval](actions/count-analytics-by-interval.md) | read | Retrieves Linkila analytics counts by time interval. |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Domains](actions/list-domains.md) | GET | Retrieves configured link domains from Linkila. |
+| [List Domains](actions/list-domains.md) | read | Retrieves configured link domains from Linkila. |
 
 ### Filter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Filters](actions/list-filters.md) | GET | Retrieves saved filters from Linkila. |
+| [List Filters](actions/list-filters.md) | read | Retrieves saved filters from Linkila. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Edit Link](actions/edit-link.md) | PUT | Updates an existing link in Linkila. |
-| [List Links](actions/list-links.md) | GET | Retrieves saved links from Linkila. |
-| [Quick Generate Link](actions/quick-generate-link.md) | POST | Creates a new link and short URL in Linkila. |
+| [Edit Link](actions/edit-link.md) | update | Updates an existing link in Linkila. |
+| [List Links](actions/list-links.md) | read | Retrieves saved links from Linkila. |
+| [Quick Generate Link](actions/quick-generate-link.md) | create | Creates a new link and short URL in Linkila. |
 
 ### Redirection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Redirection](actions/get-redirection.md) | GET | Retrieves a destination URL from Linkila and logs access. |
+| [Get Redirection](actions/get-redirection.md) | read | Retrieves a destination URL from Linkila and logs access. |
 
 ### Redirection Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Redirection Session](actions/create-redirection-session.md) | POST | Creates a redirection session in Linkila. |
+| [Create Redirection Session](actions/create-redirection-session.md) | create | Creates a redirection session in Linkila. |
 

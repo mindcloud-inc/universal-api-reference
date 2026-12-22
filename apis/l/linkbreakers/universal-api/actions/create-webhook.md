@@ -3,26 +3,28 @@
 Creates a new webhook in Linkbreakers.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/linkbreakers/latest/actions/create-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/linkbreakers/actions/create-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Linkbreakers `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Linkbreakers `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linkbreakers/latest/actions/create-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkbreakers/actions/create-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "endpointUrl": "https://example.com",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "endpointUrl": "https://example.com",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkbreakers/latest/actions/create-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkbreakers/actions/create-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/linkbrea
   },
   body: JSON.stringify({
     connectionId,
-    "endpointUrl": "https://example.com",
-    "name": "Ava Chen"
+    arguments: {
+      "endpointUrl": "https://example.com",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

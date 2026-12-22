@@ -3,25 +3,27 @@
 Creates a new API token in Handelsregister AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/create-api-token
+POST https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/create-api-token/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Handelsregister AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Handelsregister AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/create-api-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/create-api-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tokenName": "codex-temp-token"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tokenName": "codex-temp-token"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/create-api-token', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/create-api-token/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/handelsr
   },
   body: JSON.stringify({
     connectionId,
-    "tokenName": "codex-temp-token"
+    arguments: {
+      "tokenName": "codex-temp-token"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

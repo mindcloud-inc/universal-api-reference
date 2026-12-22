@@ -3,37 +3,41 @@
 Updates a plan in Baremetrics.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/baremetrics/latest/actions/update-plan
+POST https://connect.mindcloud.co/v2/universal/apps/baremetrics/actions/update-plan/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Baremetrics `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Baremetrics `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/baremetrics/latest/actions/update-plan" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/baremetrics/actions/update-plan/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "planOid": "plan_1",
-  "sourceId": "source_1",
-  "name": "Example Name"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "planOid": "plan_1",
+    "sourceId": "source_1",
+    "name": "Example Name"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/baremetrics/latest/actions/update-plan', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/baremetrics/actions/update-plan/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "planOid": "plan_1",
-    "sourceId": "source_1",
-    "name": "Example Name"
+    arguments: {
+      "planOid": "plan_1",
+      "sourceId": "source_1",
+      "name": "Example Name"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

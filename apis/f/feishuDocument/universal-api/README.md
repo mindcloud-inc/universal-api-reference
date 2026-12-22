@@ -11,42 +11,50 @@ Build, read, and inspect Feishu documents through the Lark Open Platform Docx AP
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Block](actions/get-block.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/feishuDocument/latest/actions/get-block?connectionId=$CONNECTION_ID&blockId=string&documentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feishuDocument/actions/get-block/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "blockId": "string",
+    "documentId": "string"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tenant Access Token](actions/get-tenant-access-token.md) | POST | Retrieves a tenant access token from Feishu. |
+| [Get Tenant Access Token](actions/get-tenant-access-token.md) | create | Retrieves a tenant access token from Feishu. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST | Creates a new document in Feishu Docs. |
+| [Create Document](actions/create-document.md) | create | Creates a new document in Feishu Docs. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document](actions/get-document.md) | GET | Retrieves document details from Feishu Docs. |
-| [Get Raw Document Content](actions/get-raw-document-content.md) | GET | Retrieves raw text content from a Feishu document. |
+| [Get Document](actions/get-document.md) | read | Retrieves document details from Feishu Docs. |
+| [Get Raw Document Content](actions/get-raw-document-content.md) | read | Retrieves raw text content from a Feishu document. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Block](actions/get-block.md) | GET | Retrieves a specific block from a Feishu document. |
-| [List Document Blocks](actions/list-document-blocks.md) | GET | Retrieves all blocks from a Feishu document. |
+| [Get Block](actions/get-block.md) | read | Retrieves a specific block from a Feishu document. |
+| [List Document Blocks](actions/list-document-blocks.md) | read | Retrieves all blocks from a Feishu document. |
 

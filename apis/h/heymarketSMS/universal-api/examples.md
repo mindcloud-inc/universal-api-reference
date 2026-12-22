@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Heymarket SMS connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/heymarketSMS/latest/actions/get-contact?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/heymarketSMS/actions/get-contact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/heymarketSMS/latest/actions/get-contact?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/heymarketSMS/actions/get-contact/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,19 +70,21 @@ See the full [Get Contact action reference](actions/get-contact.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/heymarketSMS/latest/actions/batch-create-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/heymarketSMS/actions/batch-create-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contacts[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contacts[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/heymarketSMS/latest/actions/batch-create-contacts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/heymarketSMS/actions/batch-create-contacts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,7 +92,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/heymarke
   },
   body: JSON.stringify({
     connectionId,
-    "contacts[]": [{}]
+    arguments: {
+      "contacts[]": [{}]
+    }
   })
 });
 

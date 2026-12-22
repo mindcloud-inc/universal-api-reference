@@ -11,20 +11,22 @@ Mapsly offers write-focused API endpoints for creating, updating, and deleting e
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Upsert Record Using GET](actions/upsert-record-using-get.md):
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mapsly/latest/actions/upsert-record-using-get" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mapsly/actions/upsert-record-using-get/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entity": "string",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entity": "string",
+    "id": "string"
+  }
 }'
 ```
 
@@ -32,12 +34,12 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/mapsly/latest/actions/ups
 
 ### Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Record Using GET](actions/delete-record-using-get.md) | DELETE | Deletes a record from Mapsly using GET. |
-| [Delete Record Using POST](actions/delete-record-using-post.md) | DELETE | Deletes a record from Mapsly using POST. |
-| [Delete Records](actions/delete-records.md) | DELETE | Deletes records from Mapsly. |
-| [Upsert Record Using GET](actions/upsert-record-using-get.md) | PUT | Creates or updates a record in Mapsly using GET. |
-| [Upsert Record Using POST](actions/upsert-record-using-post.md) | PUT | Creates or updates a record in Mapsly using POST. |
-| [Upsert Records](actions/upsert-records.md) | PUT | Creates or updates records in Mapsly. |
+| [Delete Record Using GET](actions/delete-record-using-get.md) | delete | Deletes a record from Mapsly using GET. |
+| [Delete Record Using POST](actions/delete-record-using-post.md) | delete | Deletes a record from Mapsly using POST. |
+| [Delete Records](actions/delete-records.md) | delete | Deletes records from Mapsly. |
+| [Upsert Record Using GET](actions/upsert-record-using-get.md) | update | Creates or updates a record in Mapsly using GET. |
+| [Upsert Record Using POST](actions/upsert-record-using-post.md) | update | Creates or updates a record in Mapsly using POST. |
+| [Upsert Records](actions/upsert-records.md) | update | Creates or updates records in Mapsly. |
 

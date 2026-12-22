@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SafetyCulture connection described 
 Retrieves groups and organizations from SafetyCulture.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/safetyCulture/latest/actions/list-groups-and-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/safetyCulture/actions/list-groups-and-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/safetyCulture/latest/actions/list-groups-and-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/safetyCulture/actions/list-groups-and-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,18 +55,20 @@ See the full [List Groups and Organizations action reference](actions/list-group
 Creates an issue timeline comment in SafetyCulture.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/safetyCulture/latest/actions/add-comment-to-issue-timeline" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/safetyCulture/actions/add-comment-to-issue-timeline/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": "string",
-  "comment": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string",
+    "comment": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/safetyCulture/latest/actions/add-comment-to-issue-timeline', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/safetyCulture/actions/add-comment-to-issue-timeline/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/safetyCu
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": "string",
-    "comment": "string"
+    arguments: {
+      "taskId": "string",
+      "comment": "string"
+    }
   })
 });
 

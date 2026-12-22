@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Abstract Holidays connection descri
 Retrieves holidays from Abstract Holidays for a country and date.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abstractHolidays/latest/actions/get-holidays?connectionId=$CONNECTION_ID&country=US" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abstractHolidays/actions/get-holidays/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "country": "US"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "country": "US"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/abstractHolidays/latest/actions/get-holidays?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abstractHolidays/actions/get-holidays/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "country": "US"
+    }
+  })
 });
 
 const { success, data } = await response.json();

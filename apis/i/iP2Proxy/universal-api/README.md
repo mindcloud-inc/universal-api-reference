@@ -11,28 +11,33 @@ Detect proxies and inspect IP intelligence for IP addresses
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Proxy Lookup](actions/get-proxy-lookup.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iP2Proxy/latest/actions/get-proxy-lookup?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iP2Proxy/actions/get-proxy-lookup/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Remaining Credits](actions/get-remaining-credits.md) | GET | Retrieves remaining web service credits from IP2Proxy. |
+| [Get Remaining Credits](actions/get-remaining-credits.md) | read | Retrieves remaining web service credits from IP2Proxy. |
 
 ### Ip Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Proxy Lookup](actions/get-proxy-lookup.md) | GET | Retrieves proxy details for an IP address from IP2Proxy. |
+| [Get Proxy Lookup](actions/get-proxy-lookup.md) | read | Retrieves proxy details for an IP address from IP2Proxy. |
 

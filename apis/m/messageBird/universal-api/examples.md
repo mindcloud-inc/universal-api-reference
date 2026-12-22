@@ -7,20 +7,30 @@ These examples use the MindCloud API key and MessageBird connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/messageBird/latest/actions/list-workspace-channels?connectionId=$CONNECTION_ID&workspaceId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/messageBird/actions/list-workspace-channels/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workspaceId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/messageBird/latest/actions/list-workspace-channels?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/messageBird/actions/list-workspace-channels/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +60,19 @@ See the full [List Workspace Channels action reference](actions/list-workspace-c
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/messageBird/latest/actions/add-allowblock-rules-in-bulk" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/messageBird/actions/add-allowblock-rules-in-bulk/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/messageBird/latest/actions/add-allowblock-rules-in-bulk', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/messageBird/actions/add-allowblock-rules-in-bulk/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/messageB
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": "string"
+    arguments: {
+      "workspaceId": "string"
+    }
   })
 });
 

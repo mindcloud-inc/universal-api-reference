@@ -11,121 +11,126 @@ HappyDesk is a helpdesk and ticketing platform for customer and employee support
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company Settings](actions/get-company-settings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/happyDesk/latest/actions/get-company-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happyDesk/actions/get-company-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Settings](actions/get-company-settings.md) | GET |  |
+| [Get Company Settings](actions/get-company-settings.md) | read |  |
 
 ### Current User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 
 ### Issue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Issues](actions/get-issues.md) | GET |  |
+| [Get Issues](actions/get-issues.md) | read |  |
 
 ### Issue Category Tree
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Nested Issue Categories](actions/get-nested-issue-categories.md) | GET |  |
+| [Get Nested Issue Categories](actions/get-nested-issue-categories.md) | read |  |
 
 ### Issue Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Issue Channels](actions/get-issue-channels.md) | GET |  |
+| [Get Issue Channels](actions/get-issue-channels.md) | read |  |
 
 ### Issue Priority
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Issue Priorities](actions/get-issue-priorities.md) | GET |  |
+| [Get Issue Priorities](actions/get-issue-priorities.md) | read |  |
 
 ### Issue Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Issue Statuses](actions/get-issue-statuses.md) | GET |  |
+| [Get Issue Statuses](actions/get-issue-statuses.md) | read |  |
 
 ### Issue Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Issue Templates](actions/get-issue-templates.md) | GET |  |
+| [Get Issue Templates](actions/get-issue-templates.md) | read |  |
 
 ### Issue Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Issue Types](actions/get-issue-types.md) | GET |  |
+| [Get Issue Types](actions/get-issue-types.md) | read |  |
 
 ### Knowledge Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Knowledge Categories](actions/get-all-knowledge-categories.md) | GET |  |
-| [Get Knowledge Categories](actions/get-knowledge-categories.md) | GET |  |
+| [Get All Knowledge Categories](actions/get-all-knowledge-categories.md) | read |  |
+| [Get Knowledge Categories](actions/get-knowledge-categories.md) | read |  |
 
 ### Knowledge Instruction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Knowledge Instructions](actions/get-all-knowledge-instructions.md) | GET |  |
-| [Get Knowledge Instructions](actions/get-knowledge-instructions.md) | GET |  |
+| [Get All Knowledge Instructions](actions/get-all-knowledge-instructions.md) | read |  |
+| [Get Knowledge Instructions](actions/get-knowledge-instructions.md) | read |  |
 
 ### Knowledge Section
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Knowledge Sections](actions/get-all-knowledge-sections.md) | GET |  |
-| [Get Knowledge Sections](actions/get-knowledge-sections.md) | GET |  |
+| [Get All Knowledge Sections](actions/get-all-knowledge-sections.md) | read |  |
+| [Get Knowledge Sections](actions/get-knowledge-sections.md) | read |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Schedules](actions/get-schedules.md) | GET |  |
+| [Get Schedules](actions/get-schedules.md) | read |  |
 
 ### System Environment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get System Environments](actions/get-system-environments.md) | GET |  |
+| [Get System Environments](actions/get-system-environments.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Users](actions/get-users.md) | GET |  |
+| [Get Users](actions/get-users.md) | read |  |
 
 ### User Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Company](actions/get-user-company.md) | GET |  |
+| [Get User Company](actions/get-user-company.md) | read |  |
 
 ### User Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Groups](actions/get-user-groups.md) | GET |  |
+| [Get User Groups](actions/get-user-groups.md) | read |  |
 

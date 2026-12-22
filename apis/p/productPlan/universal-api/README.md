@@ -11,136 +11,141 @@ ProductPlan is product management and roadmap software for managing roadmaps, di
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Status](actions/get-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/productPlan/latest/actions/get-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productPlan/actions/get-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Backlog Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bar](actions/get-bar.md) | GET | Retrieves a bar from ProductPlan. |
-| [List Child Bars](actions/list-child-bars.md) | GET | Lists child bars for a bar in ProductPlan. |
-| [List Roadmap Bars](actions/list-roadmap-bars.md) | GET | Lists bars for a roadmap in ProductPlan. |
-| [List Roadmap Lanes](actions/list-roadmap-lanes.md) | GET | Lists lanes for a roadmap in ProductPlan. |
+| [Get Bar](actions/get-bar.md) | read | Retrieves a bar from ProductPlan. |
+| [List Child Bars](actions/list-child-bars.md) | read | Lists child bars for a bar in ProductPlan. |
+| [List Roadmap Bars](actions/list-roadmap-bars.md) | read | Lists bars for a roadmap in ProductPlan. |
+| [List Roadmap Lanes](actions/list-roadmap-lanes.md) | read | Lists lanes for a roadmap in ProductPlan. |
 
 ### Checklists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Checklist Section](actions/get-checklist-section.md) | GET | Retrieves a checklist section from ProductPlan. |
-| [List Checklist Sections](actions/list-checklist-sections.md) | GET | Lists checklist sections for a launch in ProductPlan. |
+| [Get Checklist Section](actions/get-checklist-section.md) | read | Retrieves a checklist section from ProductPlan. |
+| [List Checklist Sections](actions/list-checklist-sections.md) | read | Lists checklist sections for a launch in ProductPlan. |
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bar Comments](actions/list-bar-comments.md) | GET | Lists comments for a bar in ProductPlan. |
+| [List Bar Comments](actions/list-bar-comments.md) | read | Lists comments for a bar in ProductPlan. |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bar Connections](actions/list-bar-connections.md) | GET | Lists connections for a bar in ProductPlan. |
+| [List Bar Connections](actions/list-bar-connections.md) | read | Lists connections for a bar in ProductPlan. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET | Lists customers associated with ProductPlan discovery ideas. |
+| [List Customers](actions/list-customers.md) | read | Lists customers associated with ProductPlan discovery ideas. |
 
 ### Feature Requests
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Idea](actions/get-idea.md) | GET | Retrieves an idea from ProductPlan. |
-| [List Ideas](actions/list-ideas.md) | GET | Lists all ideas accessible in ProductPlan. |
+| [Get Idea](actions/get-idea.md) | read | Retrieves an idea from ProductPlan. |
+| [List Ideas](actions/list-ideas.md) | read | Lists all ideas accessible in ProductPlan. |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Idea Form](actions/get-idea-form.md) | GET | Retrieves an idea form from ProductPlan. |
-| [List Idea Forms](actions/list-idea-forms.md) | GET | Lists idea forms in ProductPlan. |
+| [Get Idea Form](actions/get-idea-form.md) | read | Retrieves an idea form from ProductPlan. |
+| [List Idea Forms](actions/list-idea-forms.md) | read | Lists idea forms in ProductPlan. |
 
 ### Key Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Key Result](actions/get-key-result.md) | GET | Retrieves a key result from ProductPlan. |
-| [List Key Results](actions/list-key-results.md) | GET | Lists key results for an objective in ProductPlan. |
+| [Get Key Result](actions/get-key-result.md) | read | Retrieves a key result from ProductPlan. |
+| [List Key Results](actions/list-key-results.md) | read | Lists key results for an objective in ProductPlan. |
 
 ### Labels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET | Lists tags associated with ProductPlan discovery ideas. |
+| [List Tags](actions/list-tags.md) | read | Lists tags associated with ProductPlan discovery ideas. |
 
 ### Milestones
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Roadmap Milestones](actions/list-roadmap-milestones.md) | GET | Lists milestones for a roadmap in ProductPlan. |
+| [List Roadmap Milestones](actions/list-roadmap-milestones.md) | read | Lists milestones for a roadmap in ProductPlan. |
 
 ### Objectives
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Objective](actions/get-objective.md) | GET | Retrieves an objective from ProductPlan. |
-| [List Objectives](actions/list-objectives.md) | GET | Lists all objectives accessible in ProductPlan. |
+| [Get Objective](actions/get-objective.md) | read | Retrieves an objective from ProductPlan. |
+| [List Objectives](actions/list-objectives.md) | read | Lists all objectives accessible in ProductPlan. |
 
 ### Opportunities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Opportunity](actions/get-opportunity.md) | GET | Retrieves an opportunity from ProductPlan. |
-| [List Opportunities](actions/list-opportunities.md) | GET | Lists all opportunities accessible in ProductPlan. |
+| [Get Opportunity](actions/get-opportunity.md) | read | Retrieves an opportunity from ProductPlan. |
+| [List Opportunities](actions/list-opportunities.md) | read | Lists all opportunities accessible in ProductPlan. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Roadmap](actions/get-roadmap.md) | GET | Retrieves a roadmap from ProductPlan. |
-| [List Roadmaps](actions/list-roadmaps.md) | GET | Lists all roadmaps accessible in ProductPlan. |
+| [Get Roadmap](actions/get-roadmap.md) | read | Retrieves a roadmap from ProductPlan. |
+| [List Roadmaps](actions/list-roadmaps.md) | read | Lists all roadmaps accessible in ProductPlan. |
 
 ### Releases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Launch](actions/get-launch.md) | GET | Retrieves a launch from ProductPlan. |
-| [List Launches](actions/list-launches.md) | GET | Lists all launches in ProductPlan. |
+| [Get Launch](actions/get-launch.md) | read | Retrieves a launch from ProductPlan. |
+| [List Launches](actions/list-launches.md) | read | Lists all launches in ProductPlan. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Status](actions/get-status.md) | GET | Retrieves application status details from ProductPlan. |
+| [Get Status](actions/get-status.md) | read | Retrieves application status details from ProductPlan. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from ProductPlan. |
-| [List Tasks](actions/list-tasks.md) | GET | Lists tasks for a launch in ProductPlan. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from ProductPlan. |
+| [List Tasks](actions/list-tasks.md) | read | Lists tasks for a launch in ProductPlan. |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET | Lists all teams in ProductPlan. |
+| [List Teams](actions/list-teams.md) | read | Lists all teams in ProductPlan. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Lists all users in ProductPlan. |
+| [List Users](actions/list-users.md) | read | Lists all users in ProductPlan. |
 

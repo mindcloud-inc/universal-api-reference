@@ -3,28 +3,38 @@
 Retrieves a single document from GoodDay.work.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/goodDaywork/latest/actions/get-document
+POST https://connect.mindcloud.co/v2/universal/apps/goodDaywork/actions/get-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GoodDay.work `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GoodDay.work `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goodDaywork/latest/actions/get-document?connectionId=$CONNECTION_ID&documentId=DOCUMENT-ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goodDaywork/actions/get-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "DOCUMENT-ID"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "documentId": "DOCUMENT-ID"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/goodDaywork/latest/actions/get-document?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goodDaywork/actions/get-document/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentId": "DOCUMENT-ID"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

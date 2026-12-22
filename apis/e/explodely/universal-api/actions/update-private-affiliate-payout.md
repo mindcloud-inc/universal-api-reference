@@ -3,37 +3,41 @@
 Updates a private affiliate payout in Explodely.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/explodely/latest/actions/update-private-affiliate-payout
+POST https://connect.mindcloud.co/v2/universal/apps/explodely/actions/update-private-affiliate-payout/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Explodely `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Explodely `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/explodely/latest/actions/update-private-affiliate-payout" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/explodely/actions/update-private-affiliate-payout/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "affiliateUsername": "affiliate_username",
-  "productId": "allproducts",
-  "commission": "25"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "affiliateUsername": "affiliate_username",
+    "productId": "allproducts",
+    "commission": "25"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/explodely/latest/actions/update-private-affiliate-payout', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/explodely/actions/update-private-affiliate-payout/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "affiliateUsername": "affiliate_username",
-    "productId": "allproducts",
-    "commission": "25"
+    arguments: {
+      "affiliateUsername": "affiliate_username",
+      "productId": "allproducts",
+      "commission": "25"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

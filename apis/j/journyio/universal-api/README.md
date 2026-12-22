@@ -10,86 +10,91 @@ Sync users, accounts, and events with Journy.io
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate API Key](actions/validate-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/journyio/latest/actions/validate-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/journyio/actions/validate-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Account](actions/create-or-update-account.md) | PUT |  |
-| [Delete Account](actions/delete-account.md) | DELETE |  |
+| [Create or Update Account](actions/create-or-update-account.md) | update |  |
+| [Delete Account](actions/delete-account.md) | delete |  |
 
 ### Account Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Users to Account](actions/add-users-to-account.md) | PUT |  |
-| [Remove Users from Account](actions/remove-users-from-account.md) | DELETE |  |
+| [Add Users to Account](actions/add-users-to-account.md) | update |  |
+| [Remove Users from Account](actions/remove-users-from-account.md) | delete |  |
 
 ### Account Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Properties](actions/list-account-properties.md) | GET |  |
+| [List Account Properties](actions/list-account-properties.md) | read |  |
 
 ### Account Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Segments](actions/list-account-segments.md) | GET |  |
+| [List Account Segments](actions/list-account-segments.md) | read |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET |  |
-| [Track Event](actions/track-event.md) | POST |  |
+| [List Events](actions/list-events.md) | read |  |
+| [Track Event](actions/track-event.md) | create |  |
 
 ### Tracking Snippet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tracking Snippet](actions/get-tracking-snippet.md) | GET |  |
+| [Get Tracking Snippet](actions/get-tracking-snippet.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update User](actions/create-or-update-user.md) | PUT |  |
-| [Delete User](actions/delete-user.md) | DELETE |  |
+| [Create or Update User](actions/create-or-update-user.md) | update |  |
+| [Delete User](actions/delete-user.md) | delete |  |
 
 ### User Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Properties](actions/list-user-properties.md) | GET |  |
+| [List User Properties](actions/list-user-properties.md) | read |  |
 
 ### User Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Segments](actions/list-user-segments.md) | GET |  |
+| [List User Segments](actions/list-user-segments.md) | read |  |
 
 ### Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate API Key](actions/validate-api-key.md) | GET |  |
+| [Validate API Key](actions/validate-api-key.md) | read |  |
 
 ### Web Activity Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Link Web Activity to User](actions/link-web-activity-to-user.md) | POST |  |
+| [Link Web Activity to User](actions/link-web-activity-to-user.md) | create |  |
 

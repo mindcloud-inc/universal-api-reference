@@ -3,39 +3,20 @@
 Creates a subscription in Payrexx.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/create-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/create-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Payrexx `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Payrexx `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/create-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/create-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": 1,
-  "psp": 1,
-  "amount": 1,
-  "currency": "string",
-  "purpose": "string",
-  "paymentInterval": "string",
-  "period": "string",
-  "cancellationInterval": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/create-subscription', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "userId": 1,
     "psp": 1,
     "amount": 1,
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/payrexx/
     "paymentInterval": "string",
     "period": "string",
     "cancellationInterval": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/create-subscription/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": 1,
+      "psp": 1,
+      "amount": 1,
+      "currency": "string",
+      "purpose": "string",
+      "paymentInterval": "string",
+      "period": "string",
+      "cancellationInterval": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

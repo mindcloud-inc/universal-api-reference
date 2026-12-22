@@ -3,33 +3,37 @@
 Updates an existing project in ProjectManager.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/update-project
+POST https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/update-project/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProjectManager `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProjectManager `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/update-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/update-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "11111111-1111-1111-1111-111111111111"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "11111111-1111-1111-1111-111111111111"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/update-project', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/update-project/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "11111111-1111-1111-1111-111111111111"
+    arguments: {
+      "projectId": "11111111-1111-1111-1111-111111111111"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

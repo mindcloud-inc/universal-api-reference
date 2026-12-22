@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/kanbanTool/latest/actions/reorder-subtasks
+POST https://connect.mindcloud.co/v2/universal/apps/kanbanTool/actions/reorder-subtasks/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kanban Tool `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kanban Tool `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/kanbanTool/latest/actions/reorder-subtasks" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kanbanTool/actions/reorder-subtasks/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": "500000",
-  "ids": "600000,600001,600002"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "500000",
+    "ids": "600000,600001,600002"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kanbanTool/latest/actions/reorder-subtasks', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kanbanTool/actions/reorder-subtasks/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": "500000",
-    "ids": "600000,600001,600002"
+    arguments: {
+      "taskId": "500000",
+      "ids": "600000,600001,600002"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

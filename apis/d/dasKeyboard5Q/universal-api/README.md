@@ -11,34 +11,41 @@ Control Das Keyboard 5Q Q Cloud keyboard signals, including creating, listing, r
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Signals](actions/list-signals.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dasKeyboard5Q/latest/actions/list-signals?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dasKeyboard5Q/actions/list-signals/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (8)
 
 ### Signal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Signal](actions/create-signal.md) | POST | Creates a signal in Das Keyboard 5Q. |
-| [Delete Signal](actions/delete-signal.md) | DELETE | Deletes a signal from Das Keyboard 5Q. |
-| [Delete Signal By Zone](actions/delete-signal-by-zone.md) | DELETE | Deletes a signal by zone ID from Das Keyboard 5Q. |
-| [Get Signal By Zone](actions/get-signal-by-zone.md) | GET | Retrieves a signal by zone ID from Das Keyboard 5Q. |
-| [List Device Shadow Signals](actions/list-device-shadow-signals.md) | GET | Retrieves shadow signals for a device from Das Keyboard 5Q. |
-| [List Shadow Signals](actions/list-shadow-signals.md) | GET | Retrieves shadow signals from Das Keyboard 5Q. |
-| [List Signals](actions/list-signals.md) | GET | Retrieves signals from Das Keyboard 5Q. |
+| [Create Signal](actions/create-signal.md) | create | Creates a signal in Das Keyboard 5Q. |
+| [Delete Signal](actions/delete-signal.md) | delete | Deletes a signal from Das Keyboard 5Q. |
+| [Delete Signal By Zone](actions/delete-signal-by-zone.md) | delete | Deletes a signal by zone ID from Das Keyboard 5Q. |
+| [Get Signal By Zone](actions/get-signal-by-zone.md) | read | Retrieves a signal by zone ID from Das Keyboard 5Q. |
+| [List Device Shadow Signals](actions/list-device-shadow-signals.md) | read | Retrieves shadow signals for a device from Das Keyboard 5Q. |
+| [List Shadow Signals](actions/list-shadow-signals.md) | read | Retrieves shadow signals from Das Keyboard 5Q. |
+| [List Signals](actions/list-signals.md) | read | Retrieves signals from Das Keyboard 5Q. |
 
 ### Signal Color
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Signal Color By Zone](actions/get-signal-color-by-zone.md) | GET | Retrieves a signal color by zone ID from Das Keyboard 5Q. |
+| [Get Signal Color By Zone](actions/get-signal-color-by-zone.md) | read | Retrieves a signal color by zone ID from Das Keyboard 5Q. |
 

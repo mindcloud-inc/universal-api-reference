@@ -10,72 +10,77 @@ White Swan is a digital insurance brokerage platform for partners. Use it to sta
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Account Users](actions/list-account-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whiteSwan/latest/actions/list-account-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whiteSwan/actions/list-account-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Account User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Users](actions/list-account-users.md) | GET | Retrieves account users from White Swan. |
+| [List Account Users](actions/list-account-users.md) | read | Retrieves account users from White Swan. |
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Start Application](actions/start-application.md) | POST | Starts an application for a White Swan personal plan. |
+| [Start Application](actions/start-application.md) | create | Starts an application for a White Swan personal plan. |
 
 ### Case Party
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Case Party](actions/add-case-party.md) | POST | Adds a case party to a White Swan case. |
+| [Add Case Party](actions/add-case-party.md) | create | Adds a case party to a White Swan case. |
 
 ### Earnings Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Earnings Events](actions/list-earnings-events.md) | GET | Retrieves earnings events from White Swan. |
+| [List Earnings Events](actions/list-earnings-events.md) | read | Retrieves earnings events from White Swan. |
 
 ### Personal Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Personal Plans](actions/list-personal-plans.md) | GET | Retrieves personal plans from White Swan. |
+| [List Personal Plans](actions/list-personal-plans.md) | read | Retrieves personal plans from White Swan. |
 
 ### Plan Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Plan Requests](actions/list-plan-requests.md) | GET | Retrieves plan requests from White Swan. |
-| [Start Personal Plan Request](actions/start-personal-plan-request.md) | POST | Starts a personal plan request in White Swan. |
-| [Submit Complete Plan Request](actions/submit-complete-plan-request.md) | POST | Submits a complete personal plan request in White Swan. |
+| [List Plan Requests](actions/list-plan-requests.md) | read | Retrieves plan requests from White Swan. |
+| [Start Personal Plan Request](actions/start-personal-plan-request.md) | create | Starts a personal plan request in White Swan. |
+| [Submit Complete Plan Request](actions/submit-complete-plan-request.md) | create | Submits a complete personal plan request in White Swan. |
 
 ### Policy Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Policy Search](actions/policy-search.md) | GET | Retrieves a White Swan policy search by ID. |
+| [Policy Search](actions/policy-search.md) | read | Retrieves a White Swan policy search by ID. |
 
 ### Pre-fill Information
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Pre-Fill Information](actions/create-pre-fill-information.md) | POST | Creates application pre-fill information in White Swan. |
+| [Create Pre-Fill Information](actions/create-pre-fill-information.md) | create | Creates application pre-fill information in White Swan. |
 
 ### Referred Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Referred Clients](actions/list-referred-clients.md) | GET | Retrieves referred clients from White Swan. |
+| [List Referred Clients](actions/list-referred-clients.md) | read | Retrieves referred clients from White Swan. |
 

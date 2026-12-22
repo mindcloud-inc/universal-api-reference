@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/salesflare/latest/actions/create-opportunity
+POST https://connect.mindcloud.co/v2/universal/apps/salesflare/actions/create-opportunity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Salesflare `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Salesflare `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salesflare/latest/actions/create-opportunity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesflare/actions/create-opportunity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "account": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesflare/latest/actions/create-opportunity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesflare/actions/create-opportunity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salesfla
   },
   body: JSON.stringify({
     connectionId,
-    "account": 1
+    arguments: {
+      "account": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

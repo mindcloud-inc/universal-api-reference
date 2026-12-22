@@ -11,38 +11,43 @@ GetTranscribe API wrapper for managing video transcriptions, folders, and user a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Folders](actions/list-folders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/getTranscribe/latest/actions/list-folders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/getTranscribe/actions/list-folders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST | Creates a folder in GetTranscribe. |
-| [List Folders](actions/list-folders.md) | GET | Retrieves folders from GetTranscribe. |
-| [Update Folder](actions/update-folder.md) | PUT | Updates a folder in GetTranscribe. |
+| [Create Folder](actions/create-folder.md) | create | Creates a folder in GetTranscribe. |
+| [List Folders](actions/list-folders.md) | read | Retrieves folders from GetTranscribe. |
+| [Update Folder](actions/update-folder.md) | update | Updates a folder in GetTranscribe. |
 
 ### Transcription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transcription](actions/create-transcription.md) | POST | Creates a transcription in GetTranscribe from a video URL. |
-| [Get Transcription](actions/get-transcription.md) | GET | Retrieves a transcription from GetTranscribe by ID. |
-| [List Transcriptions](actions/list-transcriptions.md) | GET | Retrieves transcriptions from GetTranscribe by filters. |
+| [Create Transcription](actions/create-transcription.md) | create | Creates a transcription in GetTranscribe from a video URL. |
+| [Get Transcription](actions/get-transcription.md) | read | Retrieves a transcription from GetTranscribe by ID. |
+| [List Transcriptions](actions/list-transcriptions.md) | read | Retrieves transcriptions from GetTranscribe by filters. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET | Retrieves user account details from GetTranscribe. |
+| [Get User Info](actions/get-user-info.md) | read | Retrieves user account details from GetTranscribe. |
 

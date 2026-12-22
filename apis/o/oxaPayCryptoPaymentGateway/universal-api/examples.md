@@ -7,19 +7,26 @@ These examples use the MindCloud API key and OxaPay Crypto Payment Gateway conne
 Retrieves payments from OxaPay.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oxaPayCryptoPaymentGateway/latest/actions/list-payments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oxaPayCryptoPaymentGateway/actions/list-payments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oxaPayCryptoPaymentGateway/latest/actions/list-payments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oxaPayCryptoPaymentGateway/actions/list-payments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -74,18 +81,20 @@ See the full [List Payments action reference](actions/list-payments.md), or [try
 Creates a new invoice in OxaPay.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oxaPayCryptoPaymentGateway/latest/actions/generate-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oxaPayCryptoPaymentGateway/actions/generate-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "amount": 1,
-  "currency": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "amount": 1,
+    "currency": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oxaPayCryptoPaymentGateway/latest/actions/generate-invoice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oxaPayCryptoPaymentGateway/actions/generate-invoice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -93,8 +102,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oxaPayCr
   },
   body: JSON.stringify({
     connectionId,
-    "amount": 1,
-    "currency": "string"
+    arguments: {
+      "amount": 1,
+      "currency": "string"
+    }
   })
 });
 

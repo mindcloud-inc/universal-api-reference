@@ -11,50 +11,57 @@ Postmaster+ provides team-scoped email deliverability monitoring, email intellig
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Domains](actions/retrieve-domains.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/postmaster/latest/actions/retrieve-domains?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postmaster/actions/retrieve-domains/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (14)
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Single Email](actions/delete-single-email.md) | DELETE | Deletes single email intelligence from Postmaster+. |
-| [Retrieve Single Email](actions/retrieve-single-email.md) | GET | Retrieves single email intelligence from Postmaster+. |
-| [Scan Single Email](actions/scan-single-email.md) | POST | Scans a single email in Postmaster+. |
+| [Delete Single Email](actions/delete-single-email.md) | delete | Deletes single email intelligence from Postmaster+. |
+| [Retrieve Single Email](actions/retrieve-single-email.md) | read | Retrieves single email intelligence from Postmaster+. |
+| [Scan Single Email](actions/scan-single-email.md) | create | Scans a single email in Postmaster+. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Screenshot](actions/get-screenshot.md) | GET | Retrieves a screenshot from the Postmaster+ API. |
-| [List Screenshots](actions/list-screenshots.md) | GET | Retrieves screenshots from the Postmaster+ API. |
-| [Take Screenshot](actions/take-screenshot.md) | POST | Takes a screenshot with the Postmaster+ API. |
+| [Get Screenshot](actions/get-screenshot.md) | read | Retrieves a screenshot from the Postmaster+ API. |
+| [List Screenshots](actions/list-screenshots.md) | read | Retrieves screenshots from the Postmaster+ API. |
+| [Take Screenshot](actions/take-screenshot.md) | create | Takes a screenshot with the Postmaster+ API. |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Blocklist Scan Status](actions/retrieve-blocklist-scan-status.md) | GET | Retrieves blocklist scan status from Postmaster+. |
-| [Start Blocklist Scan](actions/start-blocklist-scan.md) | POST | Starts a blocklist scan in Postmaster+. |
+| [Retrieve Blocklist Scan Status](actions/retrieve-blocklist-scan-status.md) | read | Retrieves blocklist scan status from Postmaster+. |
+| [Start Blocklist Scan](actions/start-blocklist-scan.md) | create | Starts a blocklist scan in Postmaster+. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Domain](actions/retrieve-domain.md) | GET | Retrieves domain details from the Postmaster+ API. |
-| [Retrieve Domain Feed](actions/retrieve-domain-feed.md) | GET | Retrieves feed items for a domain in Postmaster+. |
-| [Retrieve Domains](actions/retrieve-domains.md) | GET | Retrieves available domains from the Postmaster+ API. |
-| [Retrieve IPs](actions/retrieve-i-ps.md) | GET | Retrieves IP records from the Postmaster+ API. |
-| [Retrieve IP](actions/retrieve-ip.md) | GET | Retrieves IP details from the Postmaster+ API. |
-| [Retrieve IP Feed](actions/retrieve-ip-feed.md) | GET | Retrieves feed items for an IP in Postmaster+. |
+| [Retrieve Domain](actions/retrieve-domain.md) | read | Retrieves domain details from the Postmaster+ API. |
+| [Retrieve Domain Feed](actions/retrieve-domain-feed.md) | read | Retrieves feed items for a domain in Postmaster+. |
+| [Retrieve Domains](actions/retrieve-domains.md) | read | Retrieves available domains from the Postmaster+ API. |
+| [Retrieve IPs](actions/retrieve-i-ps.md) | read | Retrieves IP records from the Postmaster+ API. |
+| [Retrieve IP](actions/retrieve-ip.md) | read | Retrieves IP details from the Postmaster+ API. |
+| [Retrieve IP Feed](actions/retrieve-ip-feed.md) | read | Retrieves feed items for an IP in Postmaster+. |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and SatisMeter connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/satisMeter/latest/actions/get-project?connectionId=$CONNECTION_ID&projectId=61fce0adea447e24ec27d606" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/satisMeter/actions/get-project/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "61fce0adea447e24ec27d606"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "61fce0adea447e24ec27d606"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/satisMeter/latest/actions/get-project?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/satisMeter/actions/get-project/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "61fce0adea447e24ec27d606"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +58,21 @@ See the full [Get Project action reference](actions/get-project.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/satisMeter/latest/actions/insert-nps-survey-response" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/satisMeter/actions/insert-nps-survey-response/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "writeKey": "string",
-  "userId": "string",
-  "score": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "writeKey": "string",
+    "userId": "string",
+    "score": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/satisMeter/latest/actions/insert-nps-survey-response', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/satisMeter/actions/insert-nps-survey-response/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +80,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/satisMet
   },
   body: JSON.stringify({
     connectionId,
-    "writeKey": "string",
-    "userId": "string",
-    "score": 1
+    arguments: {
+      "writeKey": "string",
+      "userId": "string",
+      "score": 1
+    }
   })
 });
 

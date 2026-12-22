@@ -11,59 +11,64 @@ Generate speech, clone voices, and create music
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Voices](actions/list-voices.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/verbatik/latest/actions/list-voices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verbatik/actions/list-voices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Audio File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Audio](actions/upload-audio.md) | POST | Uploads audio for Verbatik voice cloning. |
+| [Upload Audio](actions/upload-audio.md) | create | Uploads audio for Verbatik voice cloning. |
 
 ### Custom Voice Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Voice Speech](actions/create-custom-voice-speech.md) | POST | Creates speech from a cloned voice in Verbatik. |
+| [Create Custom Voice Speech](actions/create-custom-voice-speech.md) | create | Creates speech from a cloned voice in Verbatik. |
 
 ### Designed Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Voice Design](actions/create-voice-design.md) | POST | Creates a designed voice in Verbatik. |
+| [Create Voice Design](actions/create-voice-design.md) | create | Creates a designed voice in Verbatik. |
 
 ### Music Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Music](actions/create-music.md) | POST | Creates music audio from text in Verbatik. |
+| [Create Music](actions/create-music.md) | create | Creates music audio from text in Verbatik. |
 
 ### Speech Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Speech](actions/create-speech.md) | POST | Creates speech audio from text in Verbatik. |
+| [Create Speech](actions/create-speech.md) | create | Creates speech audio from text in Verbatik. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List My Voices](actions/list-my-voices.md) | GET | Retrieves your cloned voices from Verbatik. |
-| [List Voices](actions/list-voices.md) | GET | Retrieves a list of voices from Verbatik. |
+| [List My Voices](actions/list-my-voices.md) | read | Retrieves your cloned voices from Verbatik. |
+| [List Voices](actions/list-voices.md) | read | Retrieves a list of voices from Verbatik. |
 
 ### Voice Clone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Voice Clone](actions/create-voice-clone.md) | POST | Creates a cloned voice in Verbatik. |
+| [Create Voice Clone](actions/create-voice-clone.md) | create | Creates a cloned voice in Verbatik. |
 

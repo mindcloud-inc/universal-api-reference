@@ -3,29 +3,31 @@
 Creates an API visitor file upload response in WotNot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/send-api-visitor-file-upload-response
+POST https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/send-api-visitor-file-upload-response/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WotNot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WotNot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/send-api-visitor-file-upload-response" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/send-api-visitor-file-upload-response/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "conversationId": "string",
-  "message.data.files[0].filename": "Ava Chen",
-  "message.data.files[0].link": "https://example.com",
-  "message.data.files[0].mime_type": "string",
-  "message.data.files[0].extension": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conversationId": "string",
+    "message.data.files[0].filename": "Ava Chen",
+    "message.data.files[0].link": "https://example.com",
+    "message.data.files[0].mime_type": "string",
+    "message.data.files[0].extension": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/send-api-visitor-file-upload-response', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/send-api-visitor-file-upload-response/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wotNot/l
   },
   body: JSON.stringify({
     connectionId,
-    "conversationId": "string",
-    "message.data.files[0].filename": "Ava Chen",
-    "message.data.files[0].link": "https://example.com",
-    "message.data.files[0].mime_type": "string",
-    "message.data.files[0].extension": "string"
+    arguments: {
+      "conversationId": "string",
+      "message.data.files[0].filename": "Ava Chen",
+      "message.data.files[0].link": "https://example.com",
+      "message.data.files[0].mime_type": "string",
+      "message.data.files[0].extension": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

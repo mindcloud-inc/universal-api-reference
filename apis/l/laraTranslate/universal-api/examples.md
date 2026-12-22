@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Lara Translate connection described
 Retrieves supported languages from Lara Translate.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/laraTranslate/latest/actions/list-supported-languages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/laraTranslate/actions/list-supported-languages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/laraTranslate/latest/actions/list-supported-languages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/laraTranslate/actions/list-supported-languages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,21 +53,23 @@ See the full [List supported languages action reference](actions/list-supported-
 Adds a translation unit to a Lara Translate memory.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/laraTranslate/latest/actions/add-translation-unit-to-memory" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/laraTranslate/actions/add-translation-unit-to-memory/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "mem_123",
-  "source": "en-US",
-  "target": "it-IT",
-  "sentence": "string",
-  "translation": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "mem_123",
+    "source": "en-US",
+    "target": "it-IT",
+    "sentence": "string",
+    "translation": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/laraTranslate/latest/actions/add-translation-unit-to-memory', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/laraTranslate/actions/add-translation-unit-to-memory/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,11 +77,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/laraTran
   },
   body: JSON.stringify({
     connectionId,
-    "id": "mem_123",
-    "source": "en-US",
-    "target": "it-IT",
-    "sentence": "string",
-    "translation": "string"
+    arguments: {
+      "id": "mem_123",
+      "source": "en-US",
+      "target": "it-IT",
+      "sentence": "string",
+      "translation": "string"
+    }
   })
 });
 

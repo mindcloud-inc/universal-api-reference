@@ -3,30 +3,44 @@
 Generates a personalized CardClan card URL without sending email.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/cardClan/latest/actions/get-card-url
+POST https://connect.mindcloud.co/v2/universal/apps/cardClan/actions/get-card-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CardClan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CardClan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cardClan/latest/actions/get-card-url?connectionId=$CONNECTION_ID&card=string&integrationId=string&mergeTags%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cardClan/actions/get-card-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "card": "string",
+    "integrationId": "string",
+    "mergeTags[]": [
+      {}
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "card": "string",
-  "integrationId": "string",
-  "mergeTags[]": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cardClan/latest/actions/get-card-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cardClan/actions/get-card-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "card": "string",
+      "integrationId": "string",
+      "mergeTags[]": [{}]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

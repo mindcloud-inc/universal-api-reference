@@ -3,41 +3,45 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/payTabs/latest/actions/refund-transaction
+POST https://connect.mindcloud.co/v2/universal/apps/payTabs/actions/refund-transaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PayTabs `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PayTabs `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/payTabs/latest/actions/refund-transaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payTabs/actions/refund-transaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cart_id": "string",
-  "cart_currency": "string",
-  "cart_amount": 1,
-  "cart_description": "string",
-  "tran_ref": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cart_id": "string",
+    "cart_currency": "string",
+    "cart_amount": 1,
+    "cart_description": "string",
+    "tran_ref": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/payTabs/latest/actions/refund-transaction', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/payTabs/actions/refund-transaction/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "cart_id": "string",
-    "cart_currency": "string",
-    "cart_amount": 1,
-    "cart_description": "string",
-    "tran_ref": "string"
+    arguments: {
+      "cart_id": "string",
+      "cart_currency": "string",
+      "cart_amount": 1,
+      "cart_description": "string",
+      "tran_ref": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

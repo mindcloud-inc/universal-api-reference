@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LinkupAPI connection described in [
 Retrieves your current credits balance from LinkupAPI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkupAPI/latest/actions/get-credits-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkupAPI/actions/get-credits-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/linkupAPI/latest/actions/get-credits-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkupAPI/actions/get-credits-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,18 +53,20 @@ See the full [Get Credits Balance action reference](actions/get-credits-balance.
 Creates a new research task in LinkupAPI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linkupAPI/latest/actions/create-research-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkupAPI/actions/create-research-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "q": "string",
-  "outputType": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "string",
+    "outputType": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkupAPI/latest/actions/create-research-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkupAPI/actions/create-research-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/linkupAP
   },
   body: JSON.stringify({
     connectionId,
-    "q": "string",
-    "outputType": "0"
+    arguments: {
+      "q": "string",
+      "outputType": "0"
+    }
   })
 });
 

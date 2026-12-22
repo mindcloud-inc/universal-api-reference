@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Direct Mail Manager connection desc
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/directMailManager/latest/actions/list-mailing-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/directMailManager/actions/list-mailing-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/directMailManager/latest/actions/list-mailing-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/directMailManager/actions/list-mailing-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,23 +60,25 @@ See the full [List Mailing Lists action reference](actions/list-mailing-lists.md
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/directMailManager/latest/actions/attach-address-to-mailing-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/directMailManager/actions/attach-address-to-mailing-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/directMailManager/latest/actions/attach-address-to-mailing-list', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/directMailManager/actions/attach-address-to-mailing-list/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,35 +3,39 @@
 Updates Temp Stick display preferences for the current user.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/update-user-display-preferences
+POST https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/update-user-display-preferences/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Temp Stick `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Temp Stick `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/update-user-display-preferences" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/update-user-display-preferences/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "timezone": "America/New_York",
-  "tempPref": "F"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "timezone": "America/New_York",
+    "tempPref": "F"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/update-user-display-preferences', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/update-user-display-preferences/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "timezone": "America/New_York",
-    "tempPref": "F"
+    arguments: {
+      "timezone": "America/New_York",
+      "tempPref": "F"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,105 +11,110 @@ Create, fund, and manage escrow transactions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Customer](actions/get-current-customer.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/escrowcom/latest/actions/get-current-customer?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/escrowcom/actions/get-current-customer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Buyer Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Post Buyer Payment Details](actions/post-buyer-payment-details.md) | POST | Submits buyer payment details in Escrow.com. |
+| [Post Buyer Payment Details](actions/post-buyer-payment-details.md) | create | Submits buyer payment details in Escrow.com. |
 
 ### Check Details
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Check Details](actions/get-check-details.md) | GET | Retrieves check payment details from Escrow.com. |
+| [Get Check Details](actions/get-check-details.md) | read | Retrieves check payment details from Escrow.com. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Escrow.com. |
-| [Get Current Customer](actions/get-current-customer.md) | GET | Retrieves current customer details from Escrow.com. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Escrow.com. |
-| [Update Current Customer](actions/update-current-customer.md) | PUT | Updates the current customer in Escrow.com. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Escrow.com. |
+| [Get Current Customer](actions/get-current-customer.md) | read | Retrieves current customer details from Escrow.com. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Escrow.com. |
+| [Update Current Customer](actions/update-current-customer.md) | update | Updates the current customer in Escrow.com. |
 
 ### Disbursement Method
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction Disbursement Methods](actions/get-transaction-disbursement-methods.md) | GET | Retrieves transaction disbursement methods from Escrow.com. |
-| [Patch Transaction Disbursement Method](actions/patch-transaction-disbursement-method.md) | PUT | Updates a transaction disbursement method in Escrow.com. |
+| [Get Transaction Disbursement Methods](actions/get-transaction-disbursement-methods.md) | read | Retrieves transaction disbursement methods from Escrow.com. |
+| [Patch Transaction Disbursement Method](actions/patch-transaction-disbursement-method.md) | update | Updates a transaction disbursement method in Escrow.com. |
 
 ### Landing Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Milestone Item Web URL](actions/get-milestone-item-web-url.md) | GET | Retrieves a milestone item web URL from Escrow.com. |
-| [Get PayPal Landing URL](actions/get-paypal-landing-url.md) | GET | Retrieves a PayPal landing URL from Escrow.com. |
-| [Get Transaction Web URL](actions/get-transaction-web-url.md) | GET | Retrieves a transaction web URL from Escrow.com. |
+| [Get Milestone Item Web URL](actions/get-milestone-item-web-url.md) | read | Retrieves a milestone item web URL from Escrow.com. |
+| [Get PayPal Landing URL](actions/get-paypal-landing-url.md) | read | Retrieves a PayPal landing URL from Escrow.com. |
+| [Get Transaction Web URL](actions/get-transaction-web-url.md) | read | Retrieves a transaction web URL from Escrow.com. |
 
 ### Milestone Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Perform Milestone Item Action](actions/perform-milestone-item-action.md) | PUT | Performs a milestone item action in Escrow.com. |
+| [Perform Milestone Item Action](actions/perform-milestone-item-action.md) | update | Performs a milestone item action in Escrow.com. |
 
 ### Partner Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Partner Customers](actions/list-partner-customers.md) | GET | Retrieves partner customers from Escrow.com. |
+| [List Partner Customers](actions/list-partner-customers.md) | read | Retrieves partner customers from Escrow.com. |
 
 ### Partner Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Partner Report](actions/generate-partner-report.md) | POST | Creates a partner report in Escrow.com. |
+| [Generate Partner Report](actions/generate-partner-report.md) | create | Creates a partner report in Escrow.com. |
 
 ### Partner Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Partner Transactions](actions/list-partner-transactions.md) | GET | Retrieves partner transactions from Escrow.com. |
+| [List Partner Transactions](actions/list-partner-transactions.md) | read | Retrieves partner transactions from Escrow.com. |
 
 ### Payment Method
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction Payment Methods](actions/get-transaction-payment-methods.md) | GET | Retrieves transaction payment methods from Escrow.com. |
-| [Select Payment Method](actions/select-payment-method.md) | POST | Selects a transaction payment method in Escrow.com. |
+| [Get Transaction Payment Methods](actions/get-transaction-payment-methods.md) | read | Retrieves transaction payment methods from Escrow.com. |
+| [Select Payment Method](actions/select-payment-method.md) | create | Selects a transaction payment method in Escrow.com. |
 
 ### Timeline Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction Timeline Entries](actions/get-transaction-timeline-entries.md) | GET | Retrieves transaction timeline entries from Escrow.com. |
+| [Get Transaction Timeline Entries](actions/get-transaction-timeline-entries.md) | read | Retrieves transaction timeline entries from Escrow.com. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transaction](actions/create-transaction.md) | POST | Creates a new transaction in Escrow.com. |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves a transaction from Escrow.com. |
-| [Get Transaction by Reference](actions/get-transaction-by-reference.md) | GET | Retrieves a transaction from Escrow.com by reference. |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves transaction records from Escrow.com. |
-| [Perform Transaction Action](actions/perform-transaction-action.md) | PUT | Performs a transaction action in Escrow.com. |
+| [Create Transaction](actions/create-transaction.md) | create | Creates a new transaction in Escrow.com. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves a transaction from Escrow.com. |
+| [Get Transaction by Reference](actions/get-transaction-by-reference.md) | read | Retrieves a transaction from Escrow.com by reference. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves transaction records from Escrow.com. |
+| [Perform Transaction Action](actions/perform-transaction-action.md) | update | Performs a transaction action in Escrow.com. |
 
 ### Wire Transfer Details
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Wire Transfer Details](actions/get-wire-transfer-details.md) | GET | Retrieves wire transfer details from Escrow.com. |
+| [Get Wire Transfer Details](actions/get-wire-transfer-details.md) | read | Retrieves wire transfer details from Escrow.com. |
 

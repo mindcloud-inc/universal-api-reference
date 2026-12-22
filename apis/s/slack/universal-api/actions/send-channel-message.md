@@ -3,26 +3,28 @@
 Creates a new message in a Slack channel.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/slack/latest/actions/send-channel-message
+POST https://connect.mindcloud.co/v2/universal/apps/slack/actions/send-channel-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Slack `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Slack `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/slack/latest/actions/send-channel-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/slack/actions/send-channel-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channel": "string",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channel": "string",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/slack/latest/actions/send-channel-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/slack/actions/send-channel-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/slack/la
   },
   body: JSON.stringify({
     connectionId,
-    "channel": "string",
-    "text": "string"
+    arguments: {
+      "channel": "string",
+      "text": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

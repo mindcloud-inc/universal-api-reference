@@ -11,82 +11,87 @@ Manage jobs, clients, inventory, scheduling, and payments
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company Settings](actions/get-company-settings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/remOnline/latest/actions/get-company-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/remOnline/actions/get-company-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bookings](actions/list-bookings.md) | GET | Retrieves a list of bookings from RemOnline. |
+| [List Bookings](actions/list-bookings.md) | read | Retrieves a list of bookings from RemOnline. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Information](actions/get-company-information.md) | GET | Retrieves your company information from RemOnline. |
+| [Get Company Information](actions/get-company-information.md) | read | Retrieves your company information from RemOnline. |
 
 ### Company Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Settings](actions/get-company-settings.md) | GET | Retrieves your company settings from RemOnline. |
+| [Get Company Settings](actions/get-company-settings.md) | read | Retrieves your company settings from RemOnline. |
 
 ### Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Estimates](actions/list-estimates.md) | GET | Retrieves a list of estimates from RemOnline. |
+| [List Estimates](actions/list-estimates.md) | read | Retrieves a list of estimates from RemOnline. |
 
 ### Estimate Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Estimate Statuses](actions/list-estimate-statuses.md) | GET | Retrieves a list of estimate statuses from RemOnline. |
+| [List Estimate Statuses](actions/list-estimate-statuses.md) | read | Retrieves a list of estimate statuses from RemOnline. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves a list of invoices from RemOnline. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves a list of invoices from RemOnline. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Orders](actions/list-orders.md) | GET | Retrieves a list of orders from RemOnline. |
+| [List Orders](actions/list-orders.md) | read | Retrieves a list of orders from RemOnline. |
 
 ### Order Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Statuses](actions/list-order-statuses.md) | GET | Retrieves a list of order statuses from RemOnline. |
+| [List Order Statuses](actions/list-order-statuses.md) | read | Retrieves a list of order statuses from RemOnline. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Organization](actions/create-organization.md) | POST | Creates a new organization in RemOnline. |
-| [Get Organization By ID](actions/get-organization-by-id.md) | GET | Retrieves an organization from RemOnline by ID. |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves a list of organizations from RemOnline. |
-| [Update Organization](actions/update-organization.md) | PUT | Updates an existing organization in RemOnline. |
+| [Create Organization](actions/create-organization.md) | create | Creates a new organization in RemOnline. |
+| [Get Organization By ID](actions/get-organization-by-id.md) | read | Retrieves an organization from RemOnline by ID. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves a list of organizations from RemOnline. |
+| [Update Organization](actions/update-organization.md) | update | Updates an existing organization in RemOnline. |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person](actions/create-person.md) | POST | Creates a new person in RemOnline. |
-| [Get Person By ID](actions/get-person-by-id.md) | GET | Retrieves a person from RemOnline by ID. |
-| [List People](actions/list-people.md) | GET | Retrieves a list of people from RemOnline. |
-| [Update Person](actions/update-person.md) | PUT | Updates an existing person in RemOnline. |
+| [Create Person](actions/create-person.md) | create | Creates a new person in RemOnline. |
+| [Get Person By ID](actions/get-person-by-id.md) | read | Retrieves a person from RemOnline by ID. |
+| [List People](actions/list-people.md) | read | Retrieves a list of people from RemOnline. |
+| [Update Person](actions/update-person.md) | update | Updates an existing person in RemOnline. |
 

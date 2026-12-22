@@ -11,46 +11,54 @@ Detect AI text, plagiarism, facts, images, and text similarity
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Compare Text](actions/compare-text.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/winstonAI/latest/actions/compare-text?connectionId=$CONNECTION_ID&firstText=Text%20to%20compare%20against%20the%20second%20input&secondText=Second%20text%20to%20compare" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/winstonAI/actions/compare-text/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstText": "Text to compare against the second input",
+    "secondText": "Second text to compare"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Ai Image Detection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect AI Image](actions/detect-ai-image.md) | GET |  |
+| [Detect AI Image](actions/detect-ai-image.md) | read |  |
 
 ### Ai Text Detection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect AI Text](actions/detect-ai-text.md) | GET |  |
+| [Detect AI Text](actions/detect-ai-text.md) | read |  |
 
 ### Fact Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Facts](actions/check-facts.md) | GET |  |
+| [Check Facts](actions/check-facts.md) | read |  |
 
 ### Plagiarism Scan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Plagiarism](actions/check-plagiarism.md) | GET |  |
+| [Check Plagiarism](actions/check-plagiarism.md) | read |  |
 
 ### Text Comparison
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Compare Text](actions/compare-text.md) | GET |  |
+| [Compare Text](actions/compare-text.md) | read |  |
 

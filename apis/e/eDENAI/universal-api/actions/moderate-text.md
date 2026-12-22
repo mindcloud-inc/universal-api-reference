@@ -3,31 +3,33 @@
 Creates a text moderation request in EDEN AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eDENAI/latest/actions/moderate-text
+POST https://connect.mindcloud.co/v2/universal/apps/eDENAI/actions/moderate-text/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EDEN AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EDEN AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eDENAI/latest/actions/moderate-text" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eDENAI/actions/moderate-text/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eDENAI/latest/actions/moderate-text', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eDENAI/actions/moderate-text/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

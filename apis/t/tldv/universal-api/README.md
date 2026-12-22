@@ -11,36 +11,43 @@ Manage meetings, transcripts, highlights, and imports
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Meetings](actions/list-meetings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tldv/latest/actions/list-meetings?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tldv/actions/list-meetings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (5)
 
 ### Highlight
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Highlights](actions/get-highlights.md) | GET | Retrieves deprecated meeting highlights from tl:dv. |
+| [Get Highlights](actions/get-highlights.md) | read | Retrieves deprecated meeting highlights from tl:dv. |
 
 ### Meeting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Meeting](actions/get-meeting.md) | GET | Retrieves a meeting from tl:dv. |
-| [Import Meeting](actions/import-meeting.md) | POST | Imports a meeting into tl:dv from a URL. |
-| [List Meetings](actions/list-meetings.md) | GET | Retrieves meetings from tl:dv. |
+| [Get Meeting](actions/get-meeting.md) | read | Retrieves a meeting from tl:dv. |
+| [Import Meeting](actions/import-meeting.md) | create | Imports a meeting into tl:dv from a URL. |
+| [List Meetings](actions/list-meetings.md) | read | Retrieves meetings from tl:dv. |
 
 ### Transcript
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transcript](actions/get-transcript.md) | GET | Retrieves a meeting transcript from tl:dv. |
+| [Get Transcript](actions/get-transcript.md) | read | Retrieves a meeting transcript from tl:dv. |
 

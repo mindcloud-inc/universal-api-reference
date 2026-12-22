@@ -11,116 +11,121 @@ Manage jobs, clients, timesheets, quotes, and invoices
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/workflowMax/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/workflowMax/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Bills
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Purchase Order Bill](actions/create-purchase-order-bill.md) | POST |  |
-| [List Purchase Order Bills](actions/list-purchase-order-bills.md) | GET |  |
+| [Create Purchase Order Bill](actions/create-purchase-order-bill.md) | create |  |
+| [List Purchase Order Bills](actions/list-purchase-order-bills.md) | read |  |
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST |  |
-| [Get Client](actions/get-client.md) | GET |  |
-| [List Clients](actions/list-clients.md) | GET |  |
+| [Create Client](actions/create-client.md) | create |  |
+| [Get Client](actions/get-client.md) | read |  |
+| [List Clients](actions/list-clients.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Job Cost
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job Cost](actions/create-job-cost.md) | POST |  |
-| [List Job Costs](actions/list-job-costs.md) | GET |  |
-| [Update Job Cost](actions/update-job-cost.md) | PUT |  |
+| [Create Job Cost](actions/create-job-cost.md) | create |  |
+| [List Job Costs](actions/list-job-costs.md) | read |  |
+| [Update Job Cost](actions/update-job-cost.md) | update |  |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST |  |
-| [Delete Job](actions/delete-job.md) | DELETE |  |
-| [Get Job](actions/get-job.md) | GET |  |
-| [List Jobs](actions/list-jobs.md) | GET |  |
-| [Update Job](actions/update-job.md) | PUT |  |
+| [Create Job](actions/create-job.md) | create |  |
+| [Delete Job](actions/delete-job.md) | delete |  |
+| [Get Job](actions/get-job.md) | read |  |
+| [List Jobs](actions/list-jobs.md) | read |  |
+| [Update Job](actions/update-job.md) | update |  |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payments](actions/list-payments.md) | GET |  |
+| [List Payments](actions/list-payments.md) | read |  |
 
 ### Purchase Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Purchase Order](actions/create-purchase-order.md) | POST |  |
-| [Get Purchase Order](actions/get-purchase-order.md) | GET |  |
-| [List Purchase Orders](actions/list-purchase-orders.md) | GET |  |
+| [Create Purchase Order](actions/create-purchase-order.md) | create |  |
+| [Get Purchase Order](actions/get-purchase-order.md) | read |  |
+| [List Purchase Orders](actions/list-purchase-orders.md) | read |  |
 
 ### Quotes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job Quote](actions/create-job-quote.md) | POST |  |
-| [Get Quote](actions/get-quote.md) | GET |  |
-| [List Quotes](actions/list-quotes.md) | GET |  |
+| [Create Job Quote](actions/create-job-quote.md) | create |  |
+| [Get Quote](actions/get-quote.md) | read |  |
+| [List Quotes](actions/list-quotes.md) | read |  |
 
 ### Supplier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Supplier](actions/create-supplier.md) | POST |  |
-| [Get Supplier](actions/get-supplier.md) | GET |  |
-| [List Suppliers](actions/list-suppliers.md) | GET |  |
+| [Create Supplier](actions/create-supplier.md) | create |  |
+| [Get Supplier](actions/get-supplier.md) | read |  |
+| [List Suppliers](actions/list-suppliers.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job Task](actions/create-job-task.md) | POST |  |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Delete Job Task](actions/delete-job-task.md) | DELETE |  |
-| [Delete Task](actions/delete-task.md) | DELETE |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [List Job Tasks](actions/list-job-tasks.md) | GET |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
-| [Update Job Task](actions/update-job-task.md) | PUT |  |
-| [Update Task](actions/update-task.md) | PUT |  |
+| [Create Job Task](actions/create-job-task.md) | create |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Delete Job Task](actions/delete-job-task.md) | delete |  |
+| [Delete Task](actions/delete-task.md) | delete |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [List Job Tasks](actions/list-job-tasks.md) | read |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
+| [Update Job Task](actions/update-job-task.md) | update |  |
+| [Update Task](actions/update-task.md) | update |  |
 
 ### Timesheets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Timesheet](actions/create-timesheet.md) | POST |  |
-| [Delete Timesheet](actions/delete-timesheet.md) | DELETE |  |
-| [Get Timesheet](actions/get-timesheet.md) | GET |  |
-| [List Timesheets](actions/list-timesheets.md) | GET |  |
-| [Update Timesheet](actions/update-timesheet.md) | PUT |  |
+| [Create Timesheet](actions/create-timesheet.md) | create |  |
+| [Delete Timesheet](actions/delete-timesheet.md) | delete |  |
+| [Get Timesheet](actions/get-timesheet.md) | read |  |
+| [List Timesheets](actions/list-timesheets.md) | read |  |
+| [Update Timesheet](actions/update-timesheet.md) | update |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Linkbreakers connection described i
 Retrieves a list of links from Linkbreakers.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkbreakers/latest/actions/list-links?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkbreakers/actions/list-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/linkbreakers/latest/actions/list-links?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkbreakers/actions/list-links/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,17 +73,19 @@ See the full [List Links action reference](actions/list-links.md), or [try it in
 Creates a new directory in Linkbreakers.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linkbreakers/latest/actions/create-directory" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkbreakers/actions/create-directory/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkbreakers/latest/actions/create-directory', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkbreakers/actions/create-directory/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -82,7 +93,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/linkbrea
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

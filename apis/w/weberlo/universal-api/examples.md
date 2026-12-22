@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Weberlo connection described in [au
 Retrieves a list of websites from Weberlo.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/weberlo/latest/actions/list-websites?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weberlo/actions/list-websites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/weberlo/latest/actions/list-websites?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weberlo/actions/list-websites/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,20 +53,22 @@ See the full [List Websites action reference](actions/list-websites.md), or [try
 Creates an ad channel in Weberlo.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/weberlo/latest/actions/create-ad-channel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weberlo/actions/create-ad-channel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Meta Ads",
-  "icon": "https://example.com/ad-channel.png",
-  "adPlatform": "facebook",
-  "adAccountId": "1234567890"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Meta Ads",
+    "icon": "https://example.com/ad-channel.png",
+    "adPlatform": "facebook",
+    "adAccountId": "1234567890"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/weberlo/latest/actions/create-ad-channel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weberlo/actions/create-ad-channel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,10 +76,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/weberlo/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Meta Ads",
-    "icon": "https://example.com/ad-channel.png",
-    "adPlatform": "facebook",
-    "adAccountId": "1234567890"
+    arguments: {
+      "name": "Meta Ads",
+      "icon": "https://example.com/ad-channel.png",
+      "adPlatform": "facebook",
+      "adAccountId": "1234567890"
+    }
   })
 });
 

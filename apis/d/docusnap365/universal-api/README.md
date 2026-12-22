@@ -11,96 +11,101 @@ Access Docusnap365's IT inventory, infrastructure, and asset data through its RE
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sites](actions/list-sites.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docusnap365/latest/actions/list-sites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docusnap365/actions/list-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Data Details](actions/get-data-details.md) | GET |  |
-| [List Data](actions/list-data.md) | GET |  |
-| [List Data By Type](actions/list-data-by-type.md) | GET |  |
+| [Get Data Details](actions/get-data-details.md) | read |  |
+| [List Data](actions/list-data.md) | read |  |
+| [List Data By Type](actions/list-data-by-type.md) | read |  |
 
 ### Data Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Data Types](actions/list-data-types.md) | GET |  |
+| [List Data Types](actions/list-data-types.md) | read |  |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Domains](actions/list-domains.md) | GET |  |
+| [List Domains](actions/list-domains.md) | read |  |
 
 ### Network
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Network Details](actions/get-network-details.md) | GET |  |
-| [List Networks](actions/list-networks.md) | GET |  |
-| [List Networks By Type](actions/list-networks-by-type.md) | GET |  |
+| [Get Network Details](actions/get-network-details.md) | read |  |
+| [List Networks](actions/list-networks.md) | read |  |
+| [List Networks By Type](actions/list-networks-by-type.md) | read |  |
 
 ### Network Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Network Types](actions/list-network-types.md) | GET |  |
+| [List Network Types](actions/list-network-types.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
 
 ### Platform
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Platforms](actions/list-platforms.md) | GET |  |
+| [List Platforms](actions/list-platforms.md) | read |  |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Service Details](actions/get-service-details.md) | GET |  |
-| [List Services](actions/list-services.md) | GET |  |
-| [List Services By Type](actions/list-services-by-type.md) | GET |  |
+| [Get Service Details](actions/get-service-details.md) | read |  |
+| [List Services](actions/list-services.md) | read |  |
+| [List Services By Type](actions/list-services-by-type.md) | read |  |
 
 ### Service Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Service Types](actions/list-service-types.md) | GET |  |
+| [List Service Types](actions/list-service-types.md) | read |  |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sites](actions/list-sites.md) | GET |  |
+| [List Sites](actions/list-sites.md) | read |  |
 
 ### System
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get System Details](actions/get-system-details.md) | GET |  |
-| [List Systems](actions/list-systems.md) | GET |  |
-| [List Systems By Type](actions/list-systems-by-type.md) | GET |  |
+| [Get System Details](actions/get-system-details.md) | read |  |
+| [List Systems](actions/list-systems.md) | read |  |
+| [List Systems By Type](actions/list-systems-by-type.md) | read |  |
 
 ### System Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List System Types](actions/list-system-types.md) | GET |  |
+| [List System Types](actions/list-system-types.md) | read |  |
 

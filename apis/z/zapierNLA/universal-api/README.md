@@ -10,59 +10,64 @@ Zapier NLA exposes Zapier AI Actions so users can search available automations, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Connection](actions/check-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zapierNLA/latest/actions/check-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zapierNLA/actions/check-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Directory Actions](actions/list-directory-actions.md) | GET |  |
+| [List Directory Actions](actions/list-directory-actions.md) | read |  |
 
 ### Configuration Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Configuration Link](actions/get-configuration-link.md) | GET |  |
+| [Get Configuration Link](actions/get-configuration-link.md) | read |  |
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Connection](actions/check-connection.md) | GET |  |
+| [Check Connection](actions/check-connection.md) | read |  |
 
 ### Execution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Execute Dynamic Exposed Action](actions/execute-dynamic-exposed-action.md) | POST |  |
-| [Execute Exposed Action](actions/execute-exposed-action.md) | POST |  |
+| [Execute Dynamic Exposed Action](actions/execute-dynamic-exposed-action.md) | create |  |
+| [Execute Exposed Action](actions/execute-exposed-action.md) | create |  |
 
 ### Execution Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Execution Log](actions/get-execution-log.md) | GET |  |
+| [Get Execution Log](actions/get-execution-log.md) | read |  |
 
 ### Exposed Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Exposed Actions](actions/list-exposed-actions.md) | GET |  |
+| [List Exposed Actions](actions/list-exposed-actions.md) | read |  |
 
 ### Guided Recipe
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Guided Recipes](actions/list-guided-recipes.md) | GET |  |
+| [List Guided Recipes](actions/list-guided-recipes.md) | read |  |
 

@@ -11,71 +11,78 @@ Manage scheduling links, bookings, availabilities, and team members
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Bookings](actions/list-bookings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/list-bookings?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/list-bookings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (20)
 
 ### Available Slot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Slots](actions/list-available-slots.md) | GET | Finds available slots in NeetoCal for a scheduling link. |
+| [List Available Slots](actions/list-available-slots.md) | read | Finds available slots in NeetoCal for a scheduling link. |
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bookings](actions/list-bookings.md) | GET | Finds bookings in NeetoCal by filter criteria. |
+| [List Bookings](actions/list-bookings.md) | read | Finds bookings in NeetoCal by filter criteria. |
 
 ### Meeting Duration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Duration](actions/create-meeting-duration.md) | POST | Creates a new meeting duration in NeetoCal. |
-| [Delete Duration](actions/delete-meeting-duration.md) | DELETE | Deletes an existing meeting duration from NeetoCal. |
-| [Get Duration](actions/get-meeting-duration.md) | GET | Retrieves a meeting duration from NeetoCal. |
-| [List Durations for a Meeting](actions/list-meeting-durations.md) | GET | Retrieves meeting durations from NeetoCal for a scheduling link. |
-| [Update Duration](actions/update-meeting-duration.md) | PUT | Updates an existing meeting duration in NeetoCal. |
+| [Create Duration](actions/create-meeting-duration.md) | create | Creates a new meeting duration in NeetoCal. |
+| [Delete Duration](actions/delete-meeting-duration.md) | delete | Deletes an existing meeting duration from NeetoCal. |
+| [Get Duration](actions/get-meeting-duration.md) | read | Retrieves a meeting duration from NeetoCal. |
+| [List Durations for a Meeting](actions/list-meeting-durations.md) | read | Retrieves meeting durations from NeetoCal for a scheduling link. |
+| [Update Duration](actions/update-meeting-duration.md) | update | Updates an existing meeting duration in NeetoCal. |
 
 ### Meeting Place
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Place](actions/create-meeting-place.md) | POST | Creates a new meeting place in NeetoCal. |
-| [Delete Place](actions/delete-meeting-place.md) | DELETE | Deletes an existing meeting place from NeetoCal. |
-| [Get Place](actions/get-meeting-place.md) | GET | Retrieves a meeting place from NeetoCal. |
-| [List Places for a Meeting](actions/list-meeting-places.md) | GET | Retrieves meeting places from NeetoCal for a scheduling link. |
-| [Update Place](actions/update-meeting-place.md) | PUT | Updates an existing meeting place in NeetoCal. |
+| [Create Place](actions/create-meeting-place.md) | create | Creates a new meeting place in NeetoCal. |
+| [Delete Place](actions/delete-meeting-place.md) | delete | Deletes an existing meeting place from NeetoCal. |
+| [Get Place](actions/get-meeting-place.md) | read | Retrieves a meeting place from NeetoCal. |
+| [List Places for a Meeting](actions/list-meeting-places.md) | read | Retrieves meeting places from NeetoCal for a scheduling link. |
+| [Update Place](actions/update-meeting-place.md) | update | Updates an existing meeting place in NeetoCal. |
 
 ### One-time Scheduling Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create One-Time Scheduling Link](actions/create-one-time-scheduling-link.md) | POST | Creates a one-time scheduling link in NeetoCal. |
+| [Create One-Time Scheduling Link](actions/create-one-time-scheduling-link.md) | create | Creates a one-time scheduling link in NeetoCal. |
 
 ### Scheduling Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scheduling Link](actions/create-scheduling-link.md) | POST | Creates a new scheduling link in NeetoCal. |
-| [Delete Scheduling Link](actions/delete-scheduling-link.md) | DELETE | Deletes an existing scheduling link from NeetoCal. |
-| [Get Scheduling Link](actions/get-scheduling-link.md) | GET | Retrieves a scheduling link from NeetoCal. |
-| [List Scheduling Links](actions/list-scheduling-links.md) | GET | Finds scheduling links in NeetoCal by filter criteria. |
-| [Update Scheduling Link](actions/update-scheduling-link.md) | PUT | Updates an existing scheduling link in NeetoCal. |
+| [Create Scheduling Link](actions/create-scheduling-link.md) | create | Creates a new scheduling link in NeetoCal. |
+| [Delete Scheduling Link](actions/delete-scheduling-link.md) | delete | Deletes an existing scheduling link from NeetoCal. |
+| [Get Scheduling Link](actions/get-scheduling-link.md) | read | Retrieves a scheduling link from NeetoCal. |
+| [List Scheduling Links](actions/list-scheduling-links.md) | read | Finds scheduling links in NeetoCal by filter criteria. |
+| [Update Scheduling Link](actions/update-scheduling-link.md) | update | Updates an existing scheduling link in NeetoCal. |
 
 ### Team Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Team Member](actions/get-team-member.md) | GET | Retrieves a team member from NeetoCal. |
-| [List Team Members](actions/list-team-members.md) | GET | Retrieves team members from NeetoCal. |
+| [Get Team Member](actions/get-team-member.md) | read | Retrieves a team member from NeetoCal. |
+| [List Team Members](actions/list-team-members.md) | read | Retrieves team members from NeetoCal. |
 

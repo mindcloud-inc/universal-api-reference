@@ -3,28 +3,38 @@
 Deletes a fine-tuning job from Groq.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/groq/latest/actions/delete-fine-tuning
+POST https://connect.mindcloud.co/v2/universal/apps/groq/actions/delete-fine-tuning/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Groq `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Groq `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/groq/latest/actions/delete-fine-tuning?connectionId=$CONNECTION_ID&fineTuningId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/groq/actions/delete-fine-tuning/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fineTuningId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fineTuningId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/groq/latest/actions/delete-fine-tuning?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/groq/actions/delete-fine-tuning/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fineTuningId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

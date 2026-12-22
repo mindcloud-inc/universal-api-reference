@@ -3,26 +3,28 @@
 Imports transaction CSV data into Sales Cookie.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/salesCookie/latest/actions/import-transactions
+POST https://connect.mindcloud.co/v2/universal/apps/salesCookie/actions/import-transactions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sales Cookie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sales Cookie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salesCookie/latest/actions/import-transactions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesCookie/actions/import-transactions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transactionBatchId": "string",
-  "csvContent": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transactionBatchId": "string",
+    "csvContent": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesCookie/latest/actions/import-transactions', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesCookie/actions/import-transactions/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salesCoo
   },
   body: JSON.stringify({
     connectionId,
-    "transactionBatchId": "string",
-    "csvContent": "string"
+    arguments: {
+      "transactionBatchId": "string",
+      "csvContent": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

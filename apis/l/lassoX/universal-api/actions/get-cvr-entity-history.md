@@ -3,28 +3,38 @@
 Retrieves CVR entity history from Lasso X by Lasso ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/lassoX/latest/actions/get-cvr-entity-history
+POST https://connect.mindcloud.co/v2/universal/apps/lassoX/actions/get-cvr-entity-history/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lasso X `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lasso X `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lassoX/latest/actions/get-cvr-entity-history?connectionId=$CONNECTION_ID&lasso_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lassoX/actions/get-cvr-entity-history/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lasso_id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "lasso_id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lassoX/latest/actions/get-cvr-entity-history?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lassoX/actions/get-cvr-entity-history/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "lasso_id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

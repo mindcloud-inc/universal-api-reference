@@ -11,34 +11,39 @@ Build conversational campaigns and review captured leads
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify API Key](actions/verify-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/landrr/latest/actions/verify-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/landrr/actions/verify-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaign records from Landrr. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaign records from Landrr. |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify API Key](actions/verify-api-key.md) | GET | Retrieves API key verification details from Landrr. |
+| [Verify API Key](actions/verify-api-key.md) | read | Retrieves API key verification details from Landrr. |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Leads](actions/list-leads.md) | GET | Retrieves lead records from Landrr. |
+| [List Leads](actions/list-leads.md) | read | Retrieves lead records from Landrr. |
 

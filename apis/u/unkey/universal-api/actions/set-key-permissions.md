@@ -3,37 +3,41 @@
 Sets permissions for an existing API key in Unkey.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/unkey/latest/actions/set-key-permissions
+POST https://connect.mindcloud.co/v2/universal/apps/unkey/actions/set-key-permissions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unkey `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unkey `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/unkey/latest/actions/set-key-permissions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unkey/actions/set-key-permissions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "keyId": "string",
-  "permissions[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "keyId": "string",
+    "permissions[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unkey/latest/actions/set-key-permissions', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unkey/actions/set-key-permissions/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "keyId": "string",
-    "permissions[]": ["string"]
+    arguments: {
+      "keyId": "string",
+      "permissions[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

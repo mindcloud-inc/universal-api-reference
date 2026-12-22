@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/gateways-add-datasource-user
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/gateways-add-datasource-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Power BI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Power BI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/gateways-add-datasource-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/gateways-add-datasource-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "gatewayId": "string",
-  "datasourceId": "string",
-  "datasourceAccessRight": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "gatewayId": "string",
+    "datasourceId": "string",
+    "datasourceAccessRight": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/gateways-add-datasource-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/gateways-add-datasource-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
   },
   body: JSON.stringify({
     connectionId,
-    "gatewayId": "string",
-    "datasourceId": "string",
-    "datasourceAccessRight": {}
+    arguments: {
+      "gatewayId": "string",
+      "datasourceId": "string",
+      "datasourceAccessRight": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

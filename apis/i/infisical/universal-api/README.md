@@ -11,67 +11,74 @@ Manage secrets, certificates, and secure infrastructure access
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Folder By ID](actions/get-folder-by-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/infisical/latest/actions/get-folder-by-id?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/infisical/actions/get-folder-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ## Actions (21)
 
 ### Environments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Environment](actions/create-environment.md) | POST | Creates a new environment in an Infisical project. |
-| [Delete Environment](actions/delete-environment.md) | DELETE | Deletes an existing environment from an Infisical project. |
-| [Update Environment](actions/update-environment.md) | PUT | Updates an existing environment in an Infisical project. |
+| [Create Environment](actions/create-environment.md) | create | Creates a new environment in an Infisical project. |
+| [Delete Environment](actions/delete-environment.md) | delete | Deletes an existing environment from an Infisical project. |
+| [Update Environment](actions/update-environment.md) | update | Updates an existing environment in an Infisical project. |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST | Creates a new folder in an Infisical environment. |
-| [Delete Folder](actions/delete-folder.md) | DELETE | Deletes an existing folder from Infisical by ID or name. |
-| [Get Folder By ID](actions/get-folder-by-id.md) | GET | Retrieves a folder from Infisical by ID. |
-| [List Folders](actions/list-folders.md) | GET | Retrieves folders from a project environment in Infisical. |
+| [Create Folder](actions/create-folder.md) | create | Creates a new folder in an Infisical environment. |
+| [Delete Folder](actions/delete-folder.md) | delete | Deletes an existing folder from Infisical by ID or name. |
+| [Get Folder By ID](actions/get-folder-by-id.md) | read | Retrieves a folder from Infisical by ID. |
+| [List Folders](actions/list-folders.md) | read | Retrieves folders from a project environment in Infisical. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate](actions/authenticate.md) | POST | Authenticates with Infisical using Universal Auth. |
+| [Authenticate](actions/authenticate.md) | create | Authenticates with Infisical using Universal Auth. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Infisical. |
-| [Delete Project](actions/delete-project.md) | DELETE | Deletes an existing project from Infisical. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Infisical by ID. |
-| [Get Project By Slug](actions/get-project-by-slug.md) | GET | Retrieves a project from Infisical by slug. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves a list of projects from Infisical. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Infisical. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Infisical. |
+| [Delete Project](actions/delete-project.md) | delete | Deletes an existing project from Infisical. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Infisical by ID. |
+| [Get Project By Slug](actions/get-project-by-slug.md) | read | Retrieves a project from Infisical by slug. |
+| [List Projects](actions/list-projects.md) | read | Retrieves a list of projects from Infisical. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Infisical. |
 
 ### Secrets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Secret](actions/create-secret.md) | POST | Creates a new secret in a project environment in Infisical. |
-| [Delete Secret](actions/delete-secret.md) | DELETE | Deletes an existing secret from a project environment in Infisical. |
-| [List Secrets](actions/list-secrets.md) | GET | Retrieves secrets from a project environment in Infisical. |
-| [Retrieve Secret](actions/retrieve-secret.md) | GET | Retrieves a secret from a project environment in Infisical. |
-| [Update Secret](actions/update-secret.md) | PUT | Updates an existing secret in a project environment in Infisical. |
+| [Create Secret](actions/create-secret.md) | create | Creates a new secret in a project environment in Infisical. |
+| [Delete Secret](actions/delete-secret.md) | delete | Deletes an existing secret from a project environment in Infisical. |
+| [List Secrets](actions/list-secrets.md) | read | Retrieves secrets from a project environment in Infisical. |
+| [Retrieve Secret](actions/retrieve-secret.md) | read | Retrieves a secret from a project environment in Infisical. |
+| [Update Secret](actions/update-secret.md) | update | Updates an existing secret in a project environment in Infisical. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a new tag for a project in Infisical. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags for a project in Infisical. |
+| [Create Tag](actions/create-tag.md) | create | Creates a new tag for a project in Infisical. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags for a project in Infisical. |
 

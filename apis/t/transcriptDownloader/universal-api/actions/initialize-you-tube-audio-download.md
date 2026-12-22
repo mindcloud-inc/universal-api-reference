@@ -3,25 +3,27 @@
 Creates a YouTube audio download in Transcript Downloader.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/initialize-you-tube-audio-download
+POST https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/initialize-you-tube-audio-download/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Transcript Downloader `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Transcript Downloader `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/initialize-you-tube-audio-download" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/initialize-you-tube-audio-download/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "youtubeVideoId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "youtubeVideoId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/initialize-you-tube-audio-download', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/initialize-you-tube-audio-download/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/transcri
   },
   body: JSON.stringify({
     connectionId,
-    "youtubeVideoId": "string"
+    arguments: {
+      "youtubeVideoId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

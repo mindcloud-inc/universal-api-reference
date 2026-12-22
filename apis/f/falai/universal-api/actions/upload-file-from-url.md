@@ -3,26 +3,28 @@
 Creates a fal.ai storage file from a URL.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/falai/latest/actions/upload-file-from-url
+POST https://connect.mindcloud.co/v2/universal/apps/falai/actions/upload-file-from-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a fal.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a fal.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/falai/latest/actions/upload-file-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/falai/actions/upload-file-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/falai/latest/actions/upload-file-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/falai/actions/upload-file-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/falai/la
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string",
-    "url": "https://example.com"
+    arguments: {
+      "file": "string",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

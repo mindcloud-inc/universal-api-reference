@@ -7,19 +7,26 @@ These examples use the MindCloud API key and BuildChatbot connection described i
 Retrieves tenant bot records from BuildChatbot.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/buildChatbot/latest/actions/list-tenant-bots?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildChatbot/actions/list-tenant-bots/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/buildChatbot/latest/actions/list-tenant-bots?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/buildChatbot/actions/list-tenant-bots/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,23 +55,25 @@ See the full [List Tenant Bots action reference](actions/list-tenant-bots.md), o
 Creates a user in BuildChatbot via form signup.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/buildChatbot/latest/actions/create-user-via-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildChatbot/actions/create-user-via-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/buildChatbot/latest/actions/create-user-via-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/buildChatbot/actions/create-user-via-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

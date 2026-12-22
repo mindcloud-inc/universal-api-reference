@@ -11,32 +11,39 @@ Public Harry Potter API with character, house, student, staff, and spell lookup 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Character By ID](actions/get-character-by-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/harryPotter/latest/actions/get-character-by-id?connectionId=$CONNECTION_ID&id=e.g.%209e3f7ce4-b9a7-4244-b709-dae5c1f1d4a8" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harryPotter/actions/get-character-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "e.g. 9e3f7ce4-b9a7-4244-b709-dae5c1f1d4a8"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Character
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Character By ID](actions/get-character-by-id.md) | GET | Retrieves a Harry Potter character by ID. |
-| [List Characters](actions/list-characters.md) | GET | Retrieves Harry Potter characters. |
-| [List Characters By House](actions/list-characters-by-house.md) | GET | Retrieves Harry Potter characters by Hogwarts house. |
-| [List Staff](actions/list-staff.md) | GET | Retrieves Harry Potter staff characters. |
-| [List Students](actions/list-students.md) | GET | Retrieves Harry Potter student characters. |
+| [Get Character By ID](actions/get-character-by-id.md) | read | Retrieves a Harry Potter character by ID. |
+| [List Characters](actions/list-characters.md) | read | Retrieves Harry Potter characters. |
+| [List Characters By House](actions/list-characters-by-house.md) | read | Retrieves Harry Potter characters by Hogwarts house. |
+| [List Staff](actions/list-staff.md) | read | Retrieves Harry Potter staff characters. |
+| [List Students](actions/list-students.md) | read | Retrieves Harry Potter student characters. |
 
 ### Spell
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spells](actions/list-spells.md) | GET | Retrieves Harry Potter spells. |
+| [List Spells](actions/list-spells.md) | read | Retrieves Harry Potter spells. |
 

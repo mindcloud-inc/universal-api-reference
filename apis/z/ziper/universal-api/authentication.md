@@ -1,6 +1,6 @@
 # Ziper Universal API Authentication
 
-Every Ziper API request through MindCloud uses a MindCloud API key and the `connectionId` of a Ziper connection.
+Every Ziper API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Ziper connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every Ziper API request through MindCloud uses a MindCloud API key and the `conn
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [Ziper action](README.md#actions-7) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Ziper has a default connection or only one valid connection.

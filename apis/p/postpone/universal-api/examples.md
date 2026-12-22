@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Postpone connection described in [a
 Retrieves aggregate post metrics from Postpone.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/postpone/latest/actions/get-aggregate-post-metrics?connectionId=$CONNECTION_ID&variables.startDate=string&variables.endDate=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postpone/actions/get-aggregate-post-metrics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.startDate": "string",
+    "variables.endDate": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "variables.startDate": "string",
-  "variables.endDate": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/postpone/latest/actions/get-aggregate-post-metrics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postpone/actions/get-aggregate-post-metrics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "variables.startDate": "string",
+      "variables.endDate": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,21 +65,23 @@ See the full [Get Aggregate Post Metrics action reference](actions/get-aggregate
 Schedules a Bluesky post in Postpone.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postpone/latest/actions/schedule-bluesky-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postpone/actions/schedule-bluesky-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.input.username": "Ava Chen",
-  "variables.input.postAt": "string",
-  "variables.input.thread[].text": "string",
-  "variables.input.thread[].order": 1,
-  "variables.input.thread[].contentWarning": "NONE"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.input.username": "Ava Chen",
+    "variables.input.postAt": "string",
+    "variables.input.thread[].text": "string",
+    "variables.input.thread[].order": 1,
+    "variables.input.thread[].contentWarning": "NONE"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postpone/latest/actions/schedule-bluesky-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postpone/actions/schedule-bluesky-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,11 +89,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/postpone
   },
   body: JSON.stringify({
     connectionId,
-    "variables.input.username": "Ava Chen",
-    "variables.input.postAt": "string",
-    "variables.input.thread[].text": "string",
-    "variables.input.thread[].order": 1,
-    "variables.input.thread[].contentWarning": "NONE"
+    arguments: {
+      "variables.input.username": "Ava Chen",
+      "variables.input.postAt": "string",
+      "variables.input.thread[].text": "string",
+      "variables.input.thread[].order": 1,
+      "variables.input.thread[].contentWarning": "NONE"
+    }
   })
 });
 

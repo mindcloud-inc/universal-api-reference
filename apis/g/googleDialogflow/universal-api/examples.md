@@ -7,22 +7,34 @@ These examples use the MindCloud API key and Google Dialogflow connection descri
 Retrieves locations from Google Dialogflow.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/list-locations?connectionId=$CONNECTION_ID&limit=25&offset=0&name=projects%2Fmy-project" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/list-locations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "projects/my-project"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "name": "projects/my-project"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/list-locations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/list-locations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "projects/my-project"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,18 +64,20 @@ See the full [List Locations action reference](actions/list-locations.md), or [t
 Creates a new agent in Google Dialogflow.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/create-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/create-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "parent": "projects/my-project/locations/global",
-  "body": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parent": "projects/my-project/locations/global",
+    "body": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/create-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/create-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,8 +85,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleDi
   },
   body: JSON.stringify({
     connectionId,
-    "parent": "projects/my-project/locations/global",
-    "body": "[object Object]"
+    arguments: {
+      "parent": "projects/my-project/locations/global",
+      "body": "[object Object]"
+    }
   })
 });
 

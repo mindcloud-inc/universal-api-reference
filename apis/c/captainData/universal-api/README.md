@@ -11,44 +11,49 @@ Captain Data API integration for workspace quotas, people enrichment and search,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Quotas](actions/get-quotas.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/captainData/latest/actions/get-quotas?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/captainData/actions/get-quotas/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich Company](actions/enrich-company.md) | GET | Retrieves detailed company data from Captain Data by LinkedIn URL. |
-| [Find Company](actions/find-company.md) | GET | Finds a company in Captain Data by company name. |
-| [Search Companies](actions/search-companies.md) | GET | Finds companies in Captain Data by Sales Navigator query. |
+| [Enrich Company](actions/enrich-company.md) | read | Retrieves detailed company data from Captain Data by LinkedIn URL. |
+| [Find Company](actions/find-company.md) | read | Finds a company in Captain Data by company name. |
+| [Search Companies](actions/search-companies.md) | read | Finds companies in Captain Data by Sales Navigator query. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich People](actions/enrich-people.md) | GET | Retrieves detailed person data from Captain Data by LinkedIn URL. |
-| [Find People](actions/find-people.md) | GET | Finds a person in Captain Data by full name. |
-| [Search People](actions/search-people.md) | GET | Finds people in Captain Data by Sales Navigator query. |
+| [Enrich People](actions/enrich-people.md) | read | Retrieves detailed person data from Captain Data by LinkedIn URL. |
+| [Find People](actions/find-people.md) | read | Finds a person in Captain Data by full name. |
+| [Search People](actions/search-people.md) | read | Finds people in Captain Data by Sales Navigator query. |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Company Employees](actions/find-company-employees.md) | GET | Finds company employees in Captain Data by company UID. |
+| [Find Company Employees](actions/find-company-employees.md) | read | Finds company employees in Captain Data by company UID. |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Quotas](actions/get-quotas.md) | GET | Retrieves workspace quota details from Captain Data. |
+| [Get Quotas](actions/get-quotas.md) | read | Retrieves workspace quota details from Captain Data. |
 

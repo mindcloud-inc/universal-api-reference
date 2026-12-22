@@ -3,29 +3,40 @@
 Deletes a contact from an Emelia campaign by email.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/emelia/latest/actions/remove-contact-from-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/emelia/actions/remove-contact-from-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Emelia `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Emelia `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/emelia/latest/actions/remove-contact-from-campaign?connectionId=$CONNECTION_ID&email=ava%40example.com&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emelia/actions/remove-contact-from-campaign/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "ava@example.com",
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/emelia/latest/actions/remove-contact-from-campaign?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emelia/actions/remove-contact-from-campaign/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "ava@example.com",
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

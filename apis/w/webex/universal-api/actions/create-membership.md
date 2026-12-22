@@ -3,26 +3,28 @@
 Creates a new membership in Webex.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/webex/latest/actions/create-membership
+POST https://connect.mindcloud.co/v2/universal/apps/webex/actions/create-membership/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Webex `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Webex `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/webex/latest/actions/create-membership" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webex/actions/create-membership/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "roomId": "Y2lzY29zcGFyazovL3VzL1JPT00v...",
-  "personEmail": "apps@mindcloud.co"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "roomId": "Y2lzY29zcGFyazovL3VzL1JPT00v...",
+    "personEmail": "apps@mindcloud.co"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webex/latest/actions/create-membership', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webex/actions/create-membership/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/webex/la
   },
   body: JSON.stringify({
     connectionId,
-    "roomId": "Y2lzY29zcGFyazovL3VzL1JPT00v...",
-    "personEmail": "apps@mindcloud.co"
+    arguments: {
+      "roomId": "Y2lzY29zcGFyazovL3VzL1JPT00v...",
+      "personEmail": "apps@mindcloud.co"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

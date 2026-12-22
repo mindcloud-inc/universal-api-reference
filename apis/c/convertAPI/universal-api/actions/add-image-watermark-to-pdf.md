@@ -3,26 +3,28 @@
 Adds an image watermark to a PDF with ConvertAPI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/convertAPI/latest/actions/add-image-watermark-to-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/convertAPI/actions/add-image-watermark-to-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ConvertAPI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ConvertAPI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/convertAPI/latest/actions/add-image-watermark-to-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convertAPI/actions/add-image-watermark-to-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string",
-  "imageFile": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string",
+    "imageFile": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/convertAPI/latest/actions/add-image-watermark-to-pdf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convertAPI/actions/add-image-watermark-to-pdf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/convertA
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string",
-    "imageFile": "string"
+    arguments: {
+      "file": "string",
+      "imageFile": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

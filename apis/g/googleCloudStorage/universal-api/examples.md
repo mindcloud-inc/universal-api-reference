@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Google Cloud Storage connection des
 Retrieves a list of buckets from Google Cloud Storage.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleCloudStorage/latest/actions/list-buckets?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleCloudStorage/actions/list-buckets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleCloudStorage/latest/actions/list-buckets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleCloudStorage/actions/list-buckets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,22 +64,24 @@ See the full [List Buckets action reference](actions/list-buckets.md), or [try i
 Composes multiple objects into one in Google Cloud Storage.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleCloudStorage/latest/actions/compose-object" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleCloudStorage/actions/compose-object/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "destinationBucket": "string",
-  "destinationObject": "string",
-  "sourceObjects[]": [
-    {}
-  ],
-  "sourceObjects[].name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "destinationBucket": "string",
+    "destinationObject": "string",
+    "sourceObjects[]": [
+      {}
+    ],
+    "sourceObjects[].name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleCloudStorage/latest/actions/compose-object', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleCloudStorage/actions/compose-object/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,10 +89,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleCl
   },
   body: JSON.stringify({
     connectionId,
-    "destinationBucket": "string",
-    "destinationObject": "string",
-    "sourceObjects[]": [{}],
-    "sourceObjects[].name": "Ava Chen"
+    arguments: {
+      "destinationBucket": "string",
+      "destinationObject": "string",
+      "sourceObjects[]": [{}],
+      "sourceObjects[].name": "Ava Chen"
+    }
   })
 });
 

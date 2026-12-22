@@ -3,25 +3,27 @@
 Creates a new session in HoneyHive.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/start-session
+POST https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/start-session/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HoneyHive `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HoneyHive `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/start-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/start-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "session": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "session": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/start-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/start-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/honeyHiv
   },
   body: JSON.stringify({
     connectionId,
-    "session": {}
+    arguments: {
+      "session": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

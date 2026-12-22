@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Leadfeeder connection described in 
 Retrieves accounts the user can access in Leadfeeder.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadfeeder/latest/actions/get-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadfeeder/actions/get-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leadfeeder/latest/actions/get-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadfeeder/actions/get-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,19 +64,21 @@ See the full [Get Accounts action reference](actions/get-accounts.md), or [try i
 Creates a custom feed export request in Leadfeeder.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leadfeeder/latest/actions/request-feed-export" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadfeeder/actions/request-feed-export/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customFeedId": "all_leads",
-  "startDate": "2026-04-01",
-  "endDate": "2026-04-13"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customFeedId": "all_leads",
+    "startDate": "2026-04-01",
+    "endDate": "2026-04-13"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leadfeeder/latest/actions/request-feed-export', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadfeeder/actions/request-feed-export/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,9 +86,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leadfeed
   },
   body: JSON.stringify({
     connectionId,
-    "customFeedId": "all_leads",
-    "startDate": "2026-04-01",
-    "endDate": "2026-04-13"
+    arguments: {
+      "customFeedId": "all_leads",
+      "startDate": "2026-04-01",
+      "endDate": "2026-04-13"
+    }
   })
 });
 

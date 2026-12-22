@@ -3,26 +3,28 @@
 Creates a payment link in Fintoc.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fintoc/latest/actions/create-payment-link
+POST https://connect.mindcloud.co/v2/universal/apps/fintoc/actions/create-payment-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fintoc `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fintoc `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fintoc/latest/actions/create-payment-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fintoc/actions/create-payment-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "amount": "1000",
-  "currency": "MXN"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "amount": "1000",
+    "currency": "MXN"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fintoc/latest/actions/create-payment-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fintoc/actions/create-payment-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fintoc/l
   },
   body: JSON.stringify({
     connectionId,
-    "amount": "1000",
-    "currency": "MXN"
+    arguments: {
+      "amount": "1000",
+      "currency": "MXN"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Uploads campaign contacts to Let's Calendar from CSV or Excel.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/letsCalendar/latest/actions/upload-campaign-contacts
+POST https://connect.mindcloud.co/v2/universal/apps/letsCalendar/actions/upload-campaign-contacts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Let's Calendar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Let's Calendar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/letsCalendar/latest/actions/upload-campaign-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/letsCalendar/actions/upload-campaign-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "string",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "string",
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/letsCalendar/latest/actions/upload-campaign-contacts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/letsCalendar/actions/upload-campaign-contacts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/letsCale
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": "string",
-    "file": "string"
+    arguments: {
+      "campaignId": "string",
+      "file": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

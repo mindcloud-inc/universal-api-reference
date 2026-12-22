@@ -10,23 +10,30 @@ Official public open data from Rijksoverheid.nl, the central Dutch government in
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get School Holidays By School Year](actions/get-school-holidays-by-school-year.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rijksoverheid/latest/actions/get-school-holidays-by-school-year?connectionId=$CONNECTION_ID&schoolYear=2029-2030" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rijksoverheid/actions/get-school-holidays-by-school-year/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "schoolYear": "2029-2030"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### School Holiday
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get School Holidays By School Year](actions/get-school-holidays-by-school-year.md) | GET | Retrieves school holidays for a school year from Rijksoverheid. |
-| [List School Holidays](actions/list-school-holidays.md) | GET | Lists all school holidays from Rijksoverheid. |
+| [Get School Holidays By School Year](actions/get-school-holidays-by-school-year.md) | read | Retrieves school holidays for a school year from Rijksoverheid. |
+| [List School Holidays](actions/list-school-holidays.md) | read | Lists all school holidays from Rijksoverheid. |
 

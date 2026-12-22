@@ -7,19 +7,26 @@ These examples use the MindCloud API key and lemlist connection described in [au
 Retrieves your team credits from lemlist.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/get-team-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/get-team-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/get-team-credits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/get-team-credits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,17 +62,19 @@ See the full [Get Team Credits action reference](actions/get-team-credits.md), o
 Creates a new webhook in lemlist.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/add-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/add-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetUrl": "https://webhook.site/1d50ac35-2755-42cc-964c-9acbb4ebca30"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetUrl": "https://webhook.site/1d50ac35-2755-42cc-964c-9acbb4ebca30"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/add-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/add-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,7 +82,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lemlist/
   },
   body: JSON.stringify({
     connectionId,
-    "targetUrl": "https://webhook.site/1d50ac35-2755-42cc-964c-9acbb4ebca30"
+    arguments: {
+      "targetUrl": "https://webhook.site/1d50ac35-2755-42cc-964c-9acbb4ebca30"
+    }
   })
 });
 

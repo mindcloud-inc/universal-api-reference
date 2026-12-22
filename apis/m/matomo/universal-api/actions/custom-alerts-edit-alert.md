@@ -3,39 +3,60 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/matomo/latest/actions/custom-alerts-edit-alert
+POST https://connect.mindcloud.co/v2/universal/apps/matomo/actions/custom-alerts-edit-alert/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Matomo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Matomo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/matomo/latest/actions/custom-alerts-edit-alert?connectionId=$CONNECTION_ID&idAlert=string&name=Ava%20Chen&idSites=1&period=day&emailMe=ava%40example.com&additionalEmails=ava%40example.com&phoneNumbers=string&metric=string&metricCondition=string&metricValue=string&comparedTo=string&reportUniqueId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/matomo/actions/custom-alerts-edit-alert/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idAlert": "string",
+    "name": "Ava Chen",
+    "idSites": "1",
+    "period": "day",
+    "emailMe": "ava@example.com",
+    "additionalEmails": "ava@example.com",
+    "phoneNumbers": "string",
+    "metric": "string",
+    "metricCondition": "string",
+    "metricValue": "string",
+    "comparedTo": "string",
+    "reportUniqueId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "idAlert": "string",
-  "name": "Ava Chen",
-  "idSites": "1",
-  "period": "day",
-  "emailMe": "ava@example.com",
-  "additionalEmails": "ava@example.com",
-  "phoneNumbers": "string",
-  "metric": "string",
-  "metricCondition": "string",
-  "metricValue": "string",
-  "comparedTo": "string",
-  "reportUniqueId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/matomo/latest/actions/custom-alerts-edit-alert?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/matomo/actions/custom-alerts-edit-alert/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "idAlert": "string",
+      "name": "Ava Chen",
+      "idSites": "1",
+      "period": "day",
+      "emailMe": "ava@example.com",
+      "additionalEmails": "ava@example.com",
+      "phoneNumbers": "string",
+      "metric": "string",
+      "metricCondition": "string",
+      "metricValue": "string",
+      "comparedTo": "string",
+      "reportUniqueId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,7 +64,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

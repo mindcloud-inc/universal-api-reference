@@ -3,25 +3,27 @@
 Creates a new geofence in Otiom.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/otiom/latest/actions/create-geofence
+POST https://connect.mindcloud.co/v2/universal/apps/otiom/actions/create-geofence/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Otiom `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Otiom `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/otiom/latest/actions/create-geofence" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/otiom/actions/create-geofence/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "points": "12.5683,55.6761,12.5684,55.6761,12.5683,55.6762"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "points": "12.5683,55.6761,12.5684,55.6761,12.5683,55.6762"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/otiom/latest/actions/create-geofence', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/otiom/actions/create-geofence/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/otiom/la
   },
   body: JSON.stringify({
     connectionId,
-    "points": "12.5683,55.6761,12.5684,55.6761,12.5683,55.6762"
+    arguments: {
+      "points": "12.5683,55.6761,12.5684,55.6761,12.5683,55.6762"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

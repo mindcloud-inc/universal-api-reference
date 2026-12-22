@@ -11,131 +11,136 @@ Plan tasks, track habits, and manage goals with Marvin
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test Credentials](actions/test-credentials.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/amazingMarvin/latest/actions/test-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amazingMarvin/actions/test-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Retrieves all categories from Amazing Marvin. |
+| [List Categories](actions/list-categories.md) | read | Retrieves all categories from Amazing Marvin. |
 
 ### Child Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Child Items](actions/list-child-items.md) | GET | Retrieves open child tasks and projects from Amazing Marvin. |
+| [List Child Items](actions/list-child-items.md) | read | Retrieves open child tasks and projects from Amazing Marvin. |
 
 ### Credential Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Credentials](actions/test-credentials.md) | GET | Tests API credentials in Amazing Marvin. |
+| [Test Credentials](actions/test-credentials.md) | read | Tests API credentials in Amazing Marvin. |
 
 ### Due Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Due Items](actions/list-due-items.md) | GET | Retrieves open due tasks and projects from Amazing Marvin. |
+| [List Due Items](actions/list-due-items.md) | read | Retrieves open due tasks and projects from Amazing Marvin. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates an event in Amazing Marvin. |
+| [Create Event](actions/create-event.md) | create | Creates an event in Amazing Marvin. |
 
 ### Goals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Goals](actions/list-goals.md) | GET | Retrieves goals from Amazing Marvin. |
+| [List Goals](actions/list-goals.md) | read | Retrieves goals from Amazing Marvin. |
 
 ### Habit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Habit](actions/get-habit.md) | GET | Retrieves a habit and its history from Amazing Marvin. |
-| [Update Habit](actions/update-habit.md) | PUT | Updates habit history in Amazing Marvin. |
+| [Get Habit](actions/get-habit.md) | read | Retrieves a habit and its history from Amazing Marvin. |
+| [Update Habit](actions/update-habit.md) | update | Updates habit history in Amazing Marvin. |
 
 ### Habits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Habits](actions/list-habits.md) | GET | Retrieves habits and their history from Amazing Marvin. |
+| [List Habits](actions/list-habits.md) | read | Retrieves habits and their history from Amazing Marvin. |
 
 ### Kudos
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Kudos](actions/get-kudos.md) | GET | Retrieves kudos information from Amazing Marvin. |
+| [Get Kudos](actions/get-kudos.md) | read | Retrieves kudos information from Amazing Marvin. |
 
 ### Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Labels](actions/list-labels.md) | GET | Retrieves all labels from Amazing Marvin. |
+| [List Labels](actions/list-labels.md) | read | Retrieves all labels from Amazing Marvin. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a project in Amazing Marvin. |
+| [Create Project](actions/create-project.md) | create | Creates a project in Amazing Marvin. |
 
 ### Reminder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Reminders](actions/delete-reminders.md) | DELETE | Deletes reminders from Amazing Marvin. |
-| [Set Reminders](actions/set-reminders.md) | PUT | Sets one or more reminders in Amazing Marvin. |
+| [Delete Reminders](actions/delete-reminders.md) | delete | Deletes reminders from Amazing Marvin. |
+| [Set Reminders](actions/set-reminders.md) | update | Sets one or more reminders in Amazing Marvin. |
 
 ### Reward Points
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Claim Reward Points](actions/claim-reward-points.md) | PUT | Claims reward points in Amazing Marvin. |
-| [Spend Reward Points](actions/spend-reward-points.md) | PUT | Spends reward points in Amazing Marvin. |
-| [Unclaim Reward Points](actions/unclaim-reward-points.md) | PUT | Unclaims reward points in Amazing Marvin. |
+| [Claim Reward Points](actions/claim-reward-points.md) | update | Claims reward points in Amazing Marvin. |
+| [Spend Reward Points](actions/spend-reward-points.md) | update | Spends reward points in Amazing Marvin. |
+| [Unclaim Reward Points](actions/unclaim-reward-points.md) | update | Unclaims reward points in Amazing Marvin. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a task in Amazing Marvin. |
-| [Get Tracked Task](actions/get-tracked-task.md) | GET | Retrieves the tracked task from Amazing Marvin. |
-| [Mark Task Done](actions/mark-task-done.md) | PUT | Marks a task done in Amazing Marvin. |
-| [Track Task Time](actions/track-task-time.md) | PUT | Starts or stops task time tracking in Amazing Marvin. |
+| [Create Task](actions/create-task.md) | create | Creates a task in Amazing Marvin. |
+| [Get Tracked Task](actions/get-tracked-task.md) | read | Retrieves the tracked task from Amazing Marvin. |
+| [Mark Task Done](actions/mark-task-done.md) | update | Marks a task done in Amazing Marvin. |
+| [Track Task Time](actions/track-task-time.md) | update | Starts or stops task time tracking in Amazing Marvin. |
 
 ### Task Time Tracks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Task Time Tracks](actions/list-task-time-tracks.md) | GET | Retrieves task time tracks from Amazing Marvin. |
+| [List Task Time Tracks](actions/list-task-time-tracks.md) | read | Retrieves task time tracks from Amazing Marvin. |
 
 ### Time Blocks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Today Time Blocks](actions/list-today-time-blocks.md) | GET | Retrieves today's time blocks from Amazing Marvin. |
+| [List Today Time Blocks](actions/list-today-time-blocks.md) | read | Retrieves today's time blocks from Amazing Marvin. |
 
 ### Today Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Today Items](actions/list-today-items.md) | GET | Retrieves today's scheduled items from Amazing Marvin. |
+| [List Today Items](actions/list-today-items.md) | read | Retrieves today's scheduled items from Amazing Marvin. |
 
 ### User Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Information](actions/get-account-information.md) | GET | Retrieves account information from Amazing Marvin. |
+| [Get Account Information](actions/get-account-information.md) | read | Retrieves account information from Amazing Marvin. |
 

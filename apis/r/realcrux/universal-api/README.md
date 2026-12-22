@@ -10,31 +10,36 @@ Realcrux is a Sendcrux-powered cold email outreach and deliverability platform f
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Mail Lists](actions/list-mail-lists.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/realcrux/latest/actions/list-mail-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/realcrux/actions/list-mail-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Mail List](actions/get-mail-list.md) | GET |  |
-| [List Mail Lists](actions/list-mail-lists.md) | GET |  |
+| [Get Mail List](actions/get-mail-list.md) | read |  |
+| [List Mail Lists](actions/list-mail-lists.md) | read |  |
 
 ### Subscribers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Subscriber](actions/delete-subscriber.md) | DELETE |  |
-| [Find Subscriber By Email](actions/find-subscriber-by-email.md) | GET |  |
-| [Upsert Subscriber](actions/upsert-subscriber.md) | POST |  |
+| [Delete Subscriber](actions/delete-subscriber.md) | delete |  |
+| [Find Subscriber By Email](actions/find-subscriber-by-email.md) | read |  |
+| [Upsert Subscriber](actions/upsert-subscriber.md) | create |  |
 

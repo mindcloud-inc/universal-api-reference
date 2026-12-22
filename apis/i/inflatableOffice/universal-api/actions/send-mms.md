@@ -3,27 +3,29 @@
 Sends an MMS message from InflatableOffice.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/inflatableOffice/latest/actions/send-mms
+POST https://connect.mindcloud.co/v2/universal/apps/inflatableOffice/actions/send-mms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InflatableOffice `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InflatableOffice `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/inflatableOffice/latest/actions/send-mms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inflatableOffice/actions/send-mms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "toNumber": "+15554447777",
-  "text": "Hello world",
-  "media[]": "https://rental.software/users/demo/images/Castle_946814.jpg"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "toNumber": "+15554447777",
+    "text": "Hello world",
+    "media[]": "https://rental.software/users/demo/images/Castle_946814.jpg"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/inflatableOffice/latest/actions/send-mms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inflatableOffice/actions/send-mms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/inflatab
   },
   body: JSON.stringify({
     connectionId,
-    "toNumber": "+15554447777",
-    "text": "Hello world",
-    "media[]": "https://rental.software/users/demo/images/Castle_946814.jpg"
+    arguments: {
+      "toNumber": "+15554447777",
+      "text": "Hello world",
+      "media[]": "https://rental.software/users/demo/images/Castle_946814.jpg"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

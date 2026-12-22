@@ -3,25 +3,27 @@
 Creates a new address book in Click2Mail.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/click2Mail/latest/actions/create-address-book
+POST https://connect.mindcloud.co/v2/universal/apps/click2Mail/actions/create-address-book/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Click2Mail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Click2Mail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/click2Mail/latest/actions/create-address-book" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/click2Mail/actions/create-address-book/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "addressBookName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "addressBookName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/click2Mail/latest/actions/create-address-book', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/click2Mail/actions/create-address-book/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/click2Ma
   },
   body: JSON.stringify({
     connectionId,
-    "addressBookName": "Ava Chen"
+    arguments: {
+      "addressBookName": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

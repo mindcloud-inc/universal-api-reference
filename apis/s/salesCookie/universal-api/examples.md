@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Sales Cookie connection described i
 Retrieves calculation records from Sales Cookie.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesCookie/latest/actions/list-calculations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesCookie/actions/list-calculations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/salesCookie/latest/actions/list-calculations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesCookie/actions/list-calculations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -88,18 +95,20 @@ See the full [List Calculations action reference](actions/list-calculations.md),
 Adds a user to a team in Sales Cookie.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salesCookie/latest/actions/add-user-to-team" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesCookie/actions/add-user-to-team/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "systemUserId": "string",
-  "teamId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "systemUserId": "string",
+    "teamId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesCookie/latest/actions/add-user-to-team', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesCookie/actions/add-user-to-team/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -107,8 +116,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salesCoo
   },
   body: JSON.stringify({
     connectionId,
-    "systemUserId": "string",
-    "teamId": "string"
+    arguments: {
+      "systemUserId": "string",
+      "teamId": "string"
+    }
   })
 });
 

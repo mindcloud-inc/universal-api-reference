@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/ehsInsight/latest/actions/add-entity": {
+    "/v2/universal/apps/ehsInsight/actions/add-entity/run": {
       "post": {
         "operationId": "ehsInsight.add-entity",
         "summary": "Add Entity",
@@ -39,17 +39,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "entityName"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "entityName": {
-                    "type": "string",
-                    "default": "Asset"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "entityName"
+                    ],
+                    "properties": {
+                      "entityName": {
+                        "type": "string",
+                        "default": "Asset"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -66,8 +74,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -92,121 +99,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/create-business-entity": {
+    "/v2/universal/apps/ehsInsight/actions/create-business-entity/run": {
       "post": {
         "operationId": "ehsInsight.create-business-entity",
         "summary": "Create Business Entity",
@@ -224,90 +143,93 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "connectionId"
-                ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "title": {
-                    "type": "string"
-                  },
-                  "externalId": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "startDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "For sites with Business Entity Revisions disabled. Use the effective date on revisions when revisions are enabled.",
-                    "example": "2026-01-15"
-                  },
-                  "endDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-01-15",
-                    "x-mindcloud-advanced": true
-                  },
-                  "parentHierarchyUid": {
-                    "type": "string",
-                    "description": "For sites with revisions disabled; otherwise set the parent on each revision."
-                  },
-                  "type": {
-                    "type": "string",
-                    "description": "RowUID from the BusinessEntityType entity list."
-                  },
-                  "subType": {
-                    "type": "string",
-                    "description": "RowUID from the BusinessEntitySubType entity list."
-                  },
-                  "client": {
-                    "type": "string",
-                    "description": "Client reference, when supported by the site's Business Entity configuration.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "comments": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "latLong": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "externalId": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "startDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "For sites with Business Entity Revisions disabled. Use the effective date on revisions when revisions are enabled.",
+                        "example": "2026-01-15"
+                      },
+                      "endDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2026-01-15",
+                        "x-mindcloud-advanced": true
+                      },
+                      "parentHierarchyUid": {
+                        "type": "string",
+                        "description": "For sites with revisions disabled; otherwise set the parent on each revision."
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "RowUID from the BusinessEntityType entity list."
+                      },
+                      "subType": {
+                        "type": "string",
+                        "description": "RowUID from the BusinessEntitySubType entity list."
+                      },
+                      "client": {
+                        "type": "string",
+                        "description": "Client reference, when supported by the site's Business Entity configuration.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "comments": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "latLong": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "For sites with Business Entity Revisions enabled. Supply the revisions instead of the root Start Date, Parent Hierarchy UID, Type, Sub Type, and Client fields.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].effectiveDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2026-01-15",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].parentHierarchyUid": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].type": {
+                        "type": "string",
+                        "description": "RowUID from the BusinessEntityType entity list.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].subType": {
+                        "type": "string",
+                        "description": "RowUID from the BusinessEntitySubType entity list.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].client": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "For sites with Business Entity Revisions enabled. Supply the revisions instead of the root Start Date, Parent Hierarchy UID, Type, Sub Type, and Client fields.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].effectiveDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-01-15",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].parentHierarchyUid": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].type": {
-                    "type": "string",
-                    "description": "RowUID from the BusinessEntityType entity list.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].subType": {
-                    "type": "string",
-                    "description": "RowUID from the BusinessEntitySubType entity list.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].client": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -324,8 +246,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -350,121 +271,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/create-user-contact": {
+    "/v2/universal/apps/ehsInsight/actions/create-user-contact/run": {
       "post": {
         "operationId": "ehsInsight.create-user-contact",
         "summary": "Create User Contact",
@@ -482,108 +315,111 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "connectionId"
-                ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "userContactType": {
-                    "type": "string",
-                    "description": "Use User to create a login account or Contact to create a contact. Other types depend on your site's configuration.",
-                    "enum": [
-                      "Contact",
-                      "Device",
-                      "Guest",
-                      "Kiosk",
-                      "Template",
-                      "Unmanaged",
-                      "User"
-                    ],
-                    "default": "User"
-                  },
-                  "fullName": {
-                    "type": "string"
-                  },
-                  "isEnabled": {
-                    "type": "number"
-                  },
-                  "authProvider": {
-                    "type": "string",
-                    "description": "Authentication provider for a User account. API version 6 uses Password for password authentication."
-                  },
-                  "username": {
-                    "type": "string"
-                  },
-                  "emailAddress": {
-                    "type": "string"
-                  },
-                  "firstName": {
-                    "type": "string"
-                  },
-                  "lastName": {
-                    "type": "string"
-                  },
-                  "businessEntity": {
-                    "type": "string"
-                  },
-                  "employer": {
-                    "type": "string"
-                  },
-                  "position": {
-                    "type": "string"
-                  },
-                  "employeeId": {
-                    "type": "string"
-                  },
-                  "roleAssignmentType": {
-                    "type": "string",
-                    "description": "For users, use DirectAssignment with User Roles or SecurityGroups with Security Groups. Supply the matching role or group collection."
-                  },
-                  "userRoles[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "userRoles[].roleUid": {
-                    "type": "string"
-                  },
-                  "userRoles[].businessEntity": {
-                    "type": "string"
-                  },
-                  "securityGroups[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "securityGroups[].securityGroup": {
-                    "type": "string"
-                  },
-                  "securityGroups[].parameters[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "securityGroups[].parameters[].templateParameter": {
-                    "type": "string"
-                  },
-                  "securityGroups[].parameters[].businessEntities[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "securityGroups[].parameters[].businessEntities[].item": {
-                    "type": "string"
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "userContactType": {
+                        "type": "string",
+                        "description": "Use User to create a login account or Contact to create a contact. Other types depend on your site's configuration.",
+                        "enum": [
+                          "Contact",
+                          "Device",
+                          "Guest",
+                          "Kiosk",
+                          "Template",
+                          "Unmanaged",
+                          "User"
+                        ],
+                        "default": "User"
+                      },
+                      "fullName": {
+                        "type": "string"
+                      },
+                      "isEnabled": {
+                        "type": "number"
+                      },
+                      "authProvider": {
+                        "type": "string",
+                        "description": "Authentication provider for a User account. API version 6 uses Password for password authentication."
+                      },
+                      "username": {
+                        "type": "string"
+                      },
+                      "emailAddress": {
+                        "type": "string"
+                      },
+                      "firstName": {
+                        "type": "string"
+                      },
+                      "lastName": {
+                        "type": "string"
+                      },
+                      "businessEntity": {
+                        "type": "string"
+                      },
+                      "employer": {
+                        "type": "string"
+                      },
+                      "position": {
+                        "type": "string"
+                      },
+                      "employeeId": {
+                        "type": "string"
+                      },
+                      "roleAssignmentType": {
+                        "type": "string",
+                        "description": "For users, use DirectAssignment with User Roles or SecurityGroups with Security Groups. Supply the matching role or group collection."
+                      },
+                      "userRoles[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "userRoles[].roleUid": {
+                        "type": "string"
+                      },
+                      "userRoles[].businessEntity": {
+                        "type": "string"
+                      },
+                      "securityGroups[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "securityGroups[].securityGroup": {
+                        "type": "string"
+                      },
+                      "securityGroups[].parameters[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "securityGroups[].parameters[].templateParameter": {
+                        "type": "string"
+                      },
+                      "securityGroups[].parameters[].businessEntities[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "securityGroups[].parameters[].businessEntities[].item": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -600,8 +436,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -626,122 +461,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/delete-user-contact": {
-      "delete": {
+    "/v2/universal/apps/ehsInsight/actions/delete-user-contact/run": {
+      "post": {
         "operationId": "ehsInsight.delete-user-contact",
         "summary": "Delete User Contact",
         "externalDocs": {
@@ -752,28 +499,40 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "rowUid",
-            "in": "query",
-            "required": true,
-            "description": "The RowUID of the user or contact to delete. Obtain it from List User Contacts with Parameters or Get User Contact.",
-            "schema": {
-              "type": "string",
-              "description": "The RowUID of the user or contact to delete. Obtain it from List User Contacts with Parameters or Get User Contact.",
-              "example": "550e8400-e29b-41d4-a716-446655440000"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "rowUid"
+                    ],
+                    "properties": {
+                      "rowUid": {
+                        "type": "string",
+                        "description": "The RowUID of the user or contact to delete. Obtain it from List User Contacts with Parameters or Get User Contact.",
+                        "example": "550e8400-e29b-41d4-a716-446655440000"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -783,8 +542,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -809,122 +567,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/get-attachment": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/get-attachment/run": {
+      "post": {
         "operationId": "ehsInsight.get-attachment",
         "summary": "Get Attachment",
         "externalDocs": {
@@ -935,37 +605,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "rowUid",
-            "in": "query",
-            "required": true,
-            "description": "Identifier of the attachment to download.",
-            "schema": {
-              "type": "string",
-              "description": "Identifier of the attachment to download.",
-              "example": "550e8400-e29b-41d4-a716-446655440000"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "rowUid"
+                    ],
+                    "properties": {
+                      "rowUid": {
+                        "type": "string",
+                        "description": "Identifier of the attachment to download.",
+                        "example": "550e8400-e29b-41d4-a716-446655440000"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -975,8 +652,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1001,122 +677,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/get-business-entity": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/get-business-entity/run": {
+      "post": {
         "operationId": "ehsInsight.get-business-entity",
         "summary": "Get Business Entity",
         "externalDocs": {
@@ -1127,37 +715,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "rowUid",
-            "in": "query",
-            "required": true,
-            "description": "The RowUID of the Business Entity to fetch, including all revisions.",
-            "schema": {
-              "type": "string",
-              "description": "The RowUID of the Business Entity to fetch, including all revisions.",
-              "example": "550e8400-e29b-41d4-a716-446655440000"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "rowUid"
+                    ],
+                    "properties": {
+                      "rowUid": {
+                        "type": "string",
+                        "description": "The RowUID of the Business Entity to fetch, including all revisions.",
+                        "example": "550e8400-e29b-41d4-a716-446655440000"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1167,8 +762,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1193,122 +787,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/get-sds-community-attachment": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/get-sds-community-attachment/run": {
+      "post": {
         "operationId": "ehsInsight.get-sds-community-attachment",
         "summary": "Get SDS Community Attachment",
         "externalDocs": {
@@ -1319,37 +825,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "rowUid",
-            "in": "query",
-            "required": true,
-            "description": "Identifier of the SDS Community attachment to download. SDS means safety data sheet.",
-            "schema": {
-              "type": "string",
-              "description": "Identifier of the SDS Community attachment to download. SDS means safety data sheet.",
-              "example": "550e8400-e29b-41d4-a716-446655440000"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "rowUid"
+                    ],
+                    "properties": {
+                      "rowUid": {
+                        "type": "string",
+                        "description": "Identifier of the SDS Community attachment to download. SDS means safety data sheet.",
+                        "example": "550e8400-e29b-41d4-a716-446655440000"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1359,8 +872,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1385,122 +897,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/get-single-item": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/get-single-item/run": {
+      "post": {
         "operationId": "ehsInsight.get-single-item",
         "summary": "Get Single Item",
         "externalDocs": {
@@ -1511,44 +935,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "rowuid",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "default": "26686a13-5b64-4b0d-9376-91f36cb728ff"
-            }
-          },
-          {
-            "name": "entityName",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "default": "UserContact"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "rowuid",
+                      "entityName"
+                    ],
+                    "properties": {
+                      "rowuid": {
+                        "type": "string",
+                        "default": "26686a13-5b64-4b0d-9376-91f36cb728ff"
+                      },
+                      "entityName": {
+                        "type": "string",
+                        "default": "UserContact"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1558,8 +986,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1743,122 +1170,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/get-user-contact": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/get-user-contact/run": {
+      "post": {
         "operationId": "ehsInsight.get-user-contact",
         "summary": "Get User Contact",
         "externalDocs": {
@@ -1869,37 +1208,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "rowUid",
-            "in": "query",
-            "required": true,
-            "description": "The RowUID of the user or contact.",
-            "schema": {
-              "type": "string",
-              "description": "The RowUID of the user or contact.",
-              "example": "550e8400-e29b-41d4-a716-446655440000"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "rowUid"
+                    ],
+                    "properties": {
+                      "rowUid": {
+                        "type": "string",
+                        "description": "The RowUID of the user or contact.",
+                        "example": "550e8400-e29b-41d4-a716-446655440000"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1909,8 +1255,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1935,122 +1280,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/list-business-entities": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/list-business-entities/run": {
+      "post": {
         "operationId": "ehsInsight.list-business-entities",
         "summary": "List Business Entities",
         "externalDocs": {
@@ -2061,26 +1318,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2090,8 +1353,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2116,122 +1378,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/list-entities": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/list-entities/run": {
+      "post": {
         "operationId": "ehsInsight.list-entities",
         "summary": "List Entities",
         "externalDocs": {
@@ -2242,36 +1416,37 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "customparams",
-            "in": "query",
-            "required": false,
-            "description": "Optional provider-specific query string segment appended after the list route.",
-            "schema": {
-              "type": "string",
-              "description": "Optional provider-specific query string segment appended after the list route."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "customparams": {
+                        "type": "string",
+                        "description": "Optional provider-specific query string segment appended after the list route."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2281,8 +1456,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2307,122 +1481,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/list-entity-items": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/list-entity-items/run": {
+      "post": {
         "operationId": "ehsInsight.list-entity-items",
         "summary": "List Entity Items",
         "externalDocs": {
@@ -2433,81 +1519,69 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "entityName",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "default": "Asset"
-            }
-          },
-          {
-            "name": "queryParameters[]",
-            "in": "query",
-            "required": false,
-            "description": "Optional query parameters. Add one Field/Value row per query parameter. The Field dropdown suggests documented names; custom field names are also accepted.",
-            "schema": {
-              "type": "array",
-              "items": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
                 "type": "object",
-                "additionalProperties": true
-              },
-              "description": "Optional query parameters. Add one Field/Value row per query parameter. The Field dropdown suggests documented names; custom field names are also accepted."
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "queryParameters[].field",
-            "in": "query",
-            "required": false,
-            "description": "Select a documented query parameter or supply a custom field name.",
-            "schema": {
-              "type": "string",
-              "description": "Select a documented query parameter or supply a custom field name.",
-              "enum": [
-                "ChangeTokenAfter",
-                "ChangeTokenBefore",
-                "CreatedAfter",
-                "CreatedBefore",
-                "Fields",
-                "UpdatedAfter",
-                "UpdatedBefore"
-              ]
-            }
-          },
-          {
-            "name": "queryParameters[].value",
-            "in": "query",
-            "required": false,
-            "description": "Value for the selected query parameter. Use UTC date/time text for date parameters and comma-separated names for Fields.",
-            "schema": {
-              "type": "string",
-              "description": "Value for the selected query parameter. Use UTC date/time text for date parameters and comma-separated names for Fields.",
-              "example": "2016-01-01T00:00:00"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "entityName"
+                    ],
+                    "properties": {
+                      "entityName": {
+                        "type": "string",
+                        "default": "Asset"
+                      },
+                      "queryParameters[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Optional query parameters. Add one Field/Value row per query parameter. The Field dropdown suggests documented names; custom field names are also accepted."
+                      },
+                      "queryParameters[].field": {
+                        "type": "string",
+                        "description": "Select a documented query parameter or supply a custom field name.",
+                        "enum": [
+                          "ChangeTokenAfter",
+                          "ChangeTokenBefore",
+                          "CreatedAfter",
+                          "CreatedBefore",
+                          "Fields",
+                          "UpdatedAfter",
+                          "UpdatedBefore"
+                        ]
+                      },
+                      "queryParameters[].value": {
+                        "type": "string",
+                        "description": "Value for the selected query parameter. Use UTC date/time text for date parameters and comma-separated names for Fields.",
+                        "example": "2016-01-01T00:00:00"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2517,8 +1591,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2608,122 +1681,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/list-roles": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/list-roles/run": {
+      "post": {
         "operationId": "ehsInsight.list-roles",
         "summary": "List Roles",
         "externalDocs": {
@@ -2734,36 +1719,37 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "customparams",
-            "in": "query",
-            "required": false,
-            "description": "Optional provider-specific query string segment appended after the list route.",
-            "schema": {
-              "type": "string",
-              "description": "Optional provider-specific query string segment appended after the list route."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "customparams": {
+                        "type": "string",
+                        "description": "Optional provider-specific query string segment appended after the list route."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2773,8 +1759,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2799,122 +1784,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/list-user-contacts-with-parameters": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/list-user-contacts-with-parameters/run": {
+      "post": {
         "operationId": "ehsInsight.list-user-contacts-with-parameters",
         "summary": "List User Contacts with Parameters",
         "externalDocs": {
@@ -2925,98 +1822,72 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated root-level fields to return. Related captions may be requested with dot notation. This does not fetch the full record.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated root-level fields to return. Related captions may be requested with dot notation. This does not fetch the full record.",
-              "example": "UserContactNumber,FullName,UpdatedDtm"
-            }
-          },
-          {
-            "name": "updatedBefore",
-            "in": "query",
-            "required": false,
-            "description": "Return records modified before this UTC date/time.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Return records modified before this UTC date/time.",
-              "example": "2026-01-01T00:00:00Z"
-            }
-          },
-          {
-            "name": "updatedAfter",
-            "in": "query",
-            "required": false,
-            "description": "Return records modified after this UTC date/time.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Return records modified after this UTC date/time.",
-              "example": "2026-01-01T00:00:00Z"
-            }
-          },
-          {
-            "name": "createdBefore",
-            "in": "query",
-            "required": false,
-            "description": "Return records created before this UTC date/time.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Return records created before this UTC date/time.",
-              "example": "2026-01-01T00:00:00Z"
-            }
-          },
-          {
-            "name": "createdAfter",
-            "in": "query",
-            "required": false,
-            "description": "Return records created after this UTC date/time.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Return records created after this UTC date/time.",
-              "example": "2026-01-01T00:00:00Z"
-            }
-          },
-          {
-            "name": "changeTokenBefore",
-            "in": "query",
-            "required": false,
-            "description": "Return records with a change token before this token.",
-            "schema": {
-              "type": "string",
-              "description": "Return records with a change token before this token.",
-              "example": "20160412.2005544641"
-            }
-          },
-          {
-            "name": "changeTokenAfter",
-            "in": "query",
-            "required": false,
-            "description": "Return newer records ordered by change token ascending. Use the last returned token for the next call.",
-            "schema": {
-              "type": "string",
-              "description": "Return newer records ordered by change token ascending. Use the last returned token for the next call.",
-              "example": "20160412.2005544641"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "fields": {
+                        "type": "string",
+                        "description": "Comma-separated root-level fields to return. Related captions may be requested with dot notation. This does not fetch the full record.",
+                        "example": "UserContactNumber,FullName,UpdatedDtm"
+                      },
+                      "updatedBefore": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Return records modified before this UTC date/time.",
+                        "example": "2026-01-01T00:00:00Z"
+                      },
+                      "updatedAfter": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Return records modified after this UTC date/time.",
+                        "example": "2026-01-01T00:00:00Z"
+                      },
+                      "createdBefore": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Return records created before this UTC date/time.",
+                        "example": "2026-01-01T00:00:00Z"
+                      },
+                      "createdAfter": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Return records created after this UTC date/time.",
+                        "example": "2026-01-01T00:00:00Z"
+                      },
+                      "changeTokenBefore": {
+                        "type": "string",
+                        "description": "Return records with a change token before this token.",
+                        "example": "20160412.2005544641"
+                      },
+                      "changeTokenAfter": {
+                        "type": "string",
+                        "description": "Return newer records ordered by change token ascending. Use the last returned token for the next call.",
+                        "example": "20160412.2005544641"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3026,8 +1897,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3165,122 +2035,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/new-action1": {
-      "get": {
+    "/v2/universal/apps/ehsInsight/actions/new-action1/run": {
+      "post": {
         "operationId": "ehsInsight.new-action1",
         "summary": "Get Entity Schema",
         "externalDocs": {
@@ -3291,34 +2073,42 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "entityName",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "entityName"
+                    ],
+                    "properties": {
+                      "entityName": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3328,8 +2118,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3381,122 +2170,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/update-business-entity": {
-      "put": {
+    "/v2/universal/apps/ehsInsight/actions/update-business-entity/run": {
+      "post": {
         "operationId": "ehsInsight.update-business-entity",
         "summary": "Update Business Entity",
         "externalDocs": {
@@ -3514,103 +2215,111 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "rowUid",
-                  "changeToken"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "rowUid": {
-                    "type": "string",
-                    "description": "RowUID from Get Business Entity."
-                  },
-                  "changeToken": {
-                    "type": "string",
-                    "description": "Use the unchanged ChangeToken returned by Get Business Entity to protect against conflicting updates."
-                  },
-                  "title": {
-                    "type": "string"
-                  },
-                  "externalId": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "startDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "For sites with Business Entity Revisions disabled. Use the effective date on revisions when revisions are enabled.",
-                    "example": "2026-01-15"
-                  },
-                  "endDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-01-15"
-                  },
-                  "parentHierarchyUid": {
-                    "type": "string",
-                    "description": "For sites with revisions disabled; otherwise set the parent on each revision."
-                  },
-                  "type": {
-                    "type": "string",
-                    "description": "RowUID from the BusinessEntityType entity list."
-                  },
-                  "subType": {
-                    "type": "string",
-                    "description": "RowUID from the BusinessEntitySubType entity list."
-                  },
-                  "client": {
-                    "type": "string",
-                    "description": "Client reference, when supported by the site's Business Entity configuration.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "comments": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "latLong": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "rowUid",
+                      "changeToken"
+                    ],
+                    "properties": {
+                      "rowUid": {
+                        "type": "string",
+                        "description": "RowUID from Get Business Entity."
+                      },
+                      "changeToken": {
+                        "type": "string",
+                        "description": "Use the unchanged ChangeToken returned by Get Business Entity to protect against conflicting updates."
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "externalId": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "startDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "For sites with Business Entity Revisions disabled. Use the effective date on revisions when revisions are enabled.",
+                        "example": "2026-01-15"
+                      },
+                      "endDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2026-01-15"
+                      },
+                      "parentHierarchyUid": {
+                        "type": "string",
+                        "description": "For sites with revisions disabled; otherwise set the parent on each revision."
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "RowUID from the BusinessEntityType entity list."
+                      },
+                      "subType": {
+                        "type": "string",
+                        "description": "RowUID from the BusinessEntitySubType entity list."
+                      },
+                      "client": {
+                        "type": "string",
+                        "description": "Client reference, when supported by the site's Business Entity configuration.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "comments": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "latLong": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "For sites with Business Entity Revisions enabled. Supply the revisions instead of the root Start Date, Parent Hierarchy UID, Type, Sub Type, and Client fields.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].rowUid": {
+                        "type": "string",
+                        "description": "Preserve the RowUID of every existing revision returned by Get Business Entity.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].effectiveDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2026-01-15",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].parentHierarchyUid": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].type": {
+                        "type": "string",
+                        "description": "RowUID from the BusinessEntityType entity list.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].subType": {
+                        "type": "string",
+                        "description": "RowUID from the BusinessEntitySubType entity list.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "instanceHierarchyRevisionList[].client": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "For sites with Business Entity Revisions enabled. Supply the revisions instead of the root Start Date, Parent Hierarchy UID, Type, Sub Type, and Client fields.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].rowUid": {
-                    "type": "string",
-                    "description": "Preserve the RowUID of every existing revision returned by Get Business Entity.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].effectiveDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-01-15",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].parentHierarchyUid": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].type": {
-                    "type": "string",
-                    "description": "RowUID from the BusinessEntityType entity list.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].subType": {
-                    "type": "string",
-                    "description": "RowUID from the BusinessEntitySubType entity list.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "instanceHierarchyRevisionList[].client": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3627,8 +2336,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3653,122 +2361,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/update-entity": {
-      "put": {
+    "/v2/universal/apps/ehsInsight/actions/update-entity/run": {
+      "post": {
         "operationId": "ehsInsight.update-entity",
         "summary": "Update Entity",
         "externalDocs": {
@@ -3786,17 +2406,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "entityName"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "entityName": {
-                    "type": "string",
-                    "default": "Asset"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "entityName"
+                    ],
+                    "properties": {
+                      "entityName": {
+                        "type": "string",
+                        "default": "Asset"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3813,8 +2441,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3839,122 +2466,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/update-user-contact-complete-record": {
-      "put": {
+    "/v2/universal/apps/ehsInsight/actions/update-user-contact-complete-record/run": {
+      "post": {
         "operationId": "ehsInsight.update-user-contact-complete-record",
         "summary": "Update User Contact Complete Record",
         "externalDocs": {
@@ -3972,181 +2511,189 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "rowUid",
-                  "changeToken"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "rowUid": {
-                    "type": "string",
-                    "description": "RowUID from Get User Contact."
-                  },
-                  "changeToken": {
-                    "type": "string",
-                    "description": "Use the unchanged ChangeToken from the freshly fetched full record."
-                  },
-                  "userContactNumber": {
-                    "type": "string",
-                    "description": "Preserve the fetched value.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "userContactType": {
-                    "type": "string",
-                    "description": "Preserve the fetched value. Do not reset a user to Contact when an administrator has converted the record.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "fullName": {
-                    "type": "string"
-                  },
-                  "isEnabled": {
-                    "type": "number",
-                    "description": "Preserve the fetched numeric value unless changing enabled status intentionally."
-                  },
-                  "firstName": {
-                    "type": "string"
-                  },
-                  "lastName": {
-                    "type": "string"
-                  },
-                  "gender": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "birthDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-01-15",
-                    "x-mindcloud-advanced": true
-                  },
-                  "businessEntity": {
-                    "type": "string",
-                    "description": "RowUID of the business entity."
-                  },
-                  "employer": {
-                    "type": "string",
-                    "description": "RowUID from the Employer entity list."
-                  },
-                  "position": {
-                    "type": "string",
-                    "description": "RowUID from the Position entity list."
-                  },
-                  "employeeId": {
-                    "type": "string"
-                  },
-                  "hireDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-01-15",
-                    "x-mindcloud-advanced": true
-                  },
-                  "positionStartDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-01-15",
-                    "x-mindcloud-advanced": true
-                  },
-                  "industryStartDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-01-15",
-                    "x-mindcloud-advanced": true
-                  },
-                  "homeAddress": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "homeCity": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "homeState": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "homeZip": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "phoneNumber": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "authProvider": {
-                    "type": "string",
-                    "description": "Preserve the fetched authentication provider. API version 6 uses Password for password authentication.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "username": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "emailAddress": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "roleAssignmentType": {
-                    "type": "string",
-                    "description": "Preserve the fetched role assignment mode: DirectAssignment uses User Roles; SecurityGroups uses Security Groups.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "userRoles[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "rowUid",
+                      "changeToken"
+                    ],
+                    "properties": {
+                      "rowUid": {
+                        "type": "string",
+                        "description": "RowUID from Get User Contact."
+                      },
+                      "changeToken": {
+                        "type": "string",
+                        "description": "Use the unchanged ChangeToken from the freshly fetched full record."
+                      },
+                      "userContactNumber": {
+                        "type": "string",
+                        "description": "Preserve the fetched value.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "userContactType": {
+                        "type": "string",
+                        "description": "Preserve the fetched value. Do not reset a user to Contact when an administrator has converted the record.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "fullName": {
+                        "type": "string"
+                      },
+                      "isEnabled": {
+                        "type": "number",
+                        "description": "Preserve the fetched numeric value unless changing enabled status intentionally."
+                      },
+                      "firstName": {
+                        "type": "string"
+                      },
+                      "lastName": {
+                        "type": "string"
+                      },
+                      "gender": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "birthDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2026-01-15",
+                        "x-mindcloud-advanced": true
+                      },
+                      "businessEntity": {
+                        "type": "string",
+                        "description": "RowUID of the business entity."
+                      },
+                      "employer": {
+                        "type": "string",
+                        "description": "RowUID from the Employer entity list."
+                      },
+                      "position": {
+                        "type": "string",
+                        "description": "RowUID from the Position entity list."
+                      },
+                      "employeeId": {
+                        "type": "string"
+                      },
+                      "hireDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2026-01-15",
+                        "x-mindcloud-advanced": true
+                      },
+                      "positionStartDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2026-01-15",
+                        "x-mindcloud-advanced": true
+                      },
+                      "industryStartDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2026-01-15",
+                        "x-mindcloud-advanced": true
+                      },
+                      "homeAddress": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "homeCity": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "homeState": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "homeZip": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "phoneNumber": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "authProvider": {
+                        "type": "string",
+                        "description": "Preserve the fetched authentication provider. API version 6 uses Password for password authentication.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "username": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "emailAddress": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "roleAssignmentType": {
+                        "type": "string",
+                        "description": "Preserve the fetched role assignment mode: DirectAssignment uses User Roles; SecurityGroups uses Security Groups.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "userRoles[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Preserve the complete fetched direct-role assignments.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "userRoles[].roleUid": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "userRoles[].businessEntity": {
+                        "type": "string",
+                        "description": "Role-scoped Business Entity. Preserve null for roles that apply across all entities.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "securityGroups[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Preserve the complete fetched group assignments and parameters.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "securityGroups[].securityGroup": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "securityGroups[].parameters[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "x-mindcloud-advanced": true
+                      },
+                      "securityGroups[].parameters[].templateParameter": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "securityGroups[].parameters[].businessEntities[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "x-mindcloud-advanced": true
+                      },
+                      "securityGroups[].parameters[].businessEntities[].item": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "Preserve the complete fetched direct-role assignments.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "userRoles[].roleUid": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "userRoles[].businessEntity": {
-                    "type": "string",
-                    "description": "Role-scoped Business Entity. Preserve null for roles that apply across all entities.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "securityGroups[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "description": "Preserve the complete fetched group assignments and parameters.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "securityGroups[].securityGroup": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "securityGroups[].parameters[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "x-mindcloud-advanced": true
-                  },
-                  "securityGroups[].parameters[].templateParameter": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "securityGroups[].parameters[].businessEntities[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "x-mindcloud-advanced": true
-                  },
-                  "securityGroups[].parameters[].businessEntities[].item": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4163,8 +2710,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4189,121 +2735,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/ehsInsight/latest/actions/upload-attachment": {
+    "/v2/universal/apps/ehsInsight/actions/upload-attachment/run": {
       "post": {
         "operationId": "ehsInsight.upload-attachment",
         "summary": "Upload Attachment",
@@ -4321,33 +2779,36 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "connectionId"
-                ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "fileName": {
-                    "type": "string",
-                    "description": "File name including its extension, such as document.pdf.",
-                    "example": "document.pdf"
-                  },
-                  "fileBytesBase64": {
-                    "type": "string",
-                    "description": "The file contents encoded as Base64, a text representation of the file's bytes."
-                  },
-                  "contentType": {
-                    "type": "string",
-                    "description": "Optional media type, such as application/pdf. Inferred from the file name extension when omitted.",
-                    "example": "application/pdf",
-                    "x-mindcloud-advanced": true
-                  },
-                  "rowUid": {
-                    "type": "string",
-                    "description": "Optional and not recommended for normal uploads. Supply only when migrating identical attachments between sandbox and production; otherwise let EHS Insight generate the identifier.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "fileName": {
+                        "type": "string",
+                        "description": "File name including its extension, such as document.pdf.",
+                        "example": "document.pdf"
+                      },
+                      "fileBytesBase64": {
+                        "type": "string",
+                        "description": "The file contents encoded as Base64, a text representation of the file's bytes."
+                      },
+                      "contentType": {
+                        "type": "string",
+                        "description": "Optional media type, such as application/pdf. Inferred from the file name extension when omitted.",
+                        "example": "application/pdf",
+                        "x-mindcloud-advanced": true
+                      },
+                      "rowUid": {
+                        "type": "string",
+                        "description": "Optional and not recommended for normal uploads. Supply only when migrating identical attachments between sandbox and production; otherwise let EHS Insight generate the identifier.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4364,8 +2825,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4390,122 +2850,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

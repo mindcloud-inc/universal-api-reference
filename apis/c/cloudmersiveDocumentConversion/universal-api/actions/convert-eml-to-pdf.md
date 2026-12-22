@@ -3,28 +3,38 @@
 Converts an email EML file to PDF.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/cloudmersiveDocumentConversion/latest/actions/convert-eml-to-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/cloudmersiveDocumentConversion/actions/convert-eml-to-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cloudmersive Document Conversion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cloudmersive Document Conversion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudmersiveDocumentConversion/latest/actions/convert-eml-to-pdf?connectionId=$CONNECTION_ID&inputFile=RnJvbTogU2VuZGVyIDxzZW5kZXJAZXhhbXBsZS5jb20%2BDQpUbzogUmVjaXBpZW50IDxyZWNpcGllbnRAZXhhbXBsZS5jb20%2BDQpEYXRlOiBUdWUsIDA1IE1heSAyMDI2IDEyOjAwOjAwICswMDAwDQpTdWJqZWN0OiBDbG91ZG1lcnNpdmUgU2FtcGxlDQpNZXNzYWdlLUlEOiA8c2FtcGxlLTIwMjYwNTA1QGV4YW1wbGUuY29tPg0KTUlNRS1WZXJzaW9uOiAxLjANCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD0idXRmLTgiDQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiA3Yml0DQoNCkNsb3VkbWVyc2l2ZSBzYW1wbGUgZW1haWwgYm9keS4NCg%3D%3D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudmersiveDocumentConversion/actions/convert-eml-to-pdf/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inputFile": "RnJvbTogU2VuZGVyIDxzZW5kZXJAZXhhbXBsZS5jb20+DQpUbzogUmVjaXBpZW50IDxyZWNpcGllbnRAZXhhbXBsZS5jb20+DQpEYXRlOiBUdWUsIDA1IE1heSAyMDI2IDEyOjAwOjAwICswMDAwDQpTdWJqZWN0OiBDbG91ZG1lcnNpdmUgU2FtcGxlDQpNZXNzYWdlLUlEOiA8c2FtcGxlLTIwMjYwNTA1QGV4YW1wbGUuY29tPg0KTUlNRS1WZXJzaW9uOiAxLjANCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD0idXRmLTgiDQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiA3Yml0DQoNCkNsb3VkbWVyc2l2ZSBzYW1wbGUgZW1haWwgYm9keS4NCg=="
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "inputFile": "RnJvbTogU2VuZGVyIDxzZW5kZXJAZXhhbXBsZS5jb20+DQpUbzogUmVjaXBpZW50IDxyZWNpcGllbnRAZXhhbXBsZS5jb20+DQpEYXRlOiBUdWUsIDA1IE1heSAyMDI2IDEyOjAwOjAwICswMDAwDQpTdWJqZWN0OiBDbG91ZG1lcnNpdmUgU2FtcGxlDQpNZXNzYWdlLUlEOiA8c2FtcGxlLTIwMjYwNTA1QGV4YW1wbGUuY29tPg0KTUlNRS1WZXJzaW9uOiAxLjANCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD0idXRmLTgiDQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiA3Yml0DQoNCkNsb3VkbWVyc2l2ZSBzYW1wbGUgZW1haWwgYm9keS4NCg=="
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cloudmersiveDocumentConversion/latest/actions/convert-eml-to-pdf?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudmersiveDocumentConversion/actions/convert-eml-to-pdf/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "inputFile": "RnJvbTogU2VuZGVyIDxzZW5kZXJAZXhhbXBsZS5jb20+DQpUbzogUmVjaXBpZW50IDxyZWNpcGllbnRAZXhhbXBsZS5jb20+DQpEYXRlOiBUdWUsIDA1IE1heSAyMDI2IDEyOjAwOjAwICswMDAwDQpTdWJqZWN0OiBDbG91ZG1lcnNpdmUgU2FtcGxlDQpNZXNzYWdlLUlEOiA8c2FtcGxlLTIwMjYwNTA1QGV4YW1wbGUuY29tPg0KTUlNRS1WZXJzaW9uOiAxLjANCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD0idXRmLTgiDQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiA3Yml0DQoNCkNsb3VkbWVyc2l2ZSBzYW1wbGUgZW1haWwgYm9keS4NCg=="
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/mapsly/latest/actions/delete-record-using-get": {
-      "delete": {
+    "/v2/universal/apps/mapsly/actions/delete-record-using-get/run": {
+      "post": {
         "operationId": "mapsly.delete-record-using-get",
         "summary": "Delete Record Using GET",
         "description": "Deletes a record from Mapsly using GET.",
@@ -33,70 +33,59 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "entity",
-            "in": "query",
-            "required": true,
-            "description": "The Mapsly entity API name to target, such as Leads.",
-            "schema": {
-              "type": "string",
-              "description": "The Mapsly entity API name to target, such as Leads."
-            }
-          },
-          {
-            "name": "id",
-            "in": "query",
-            "required": true,
-            "description": "The record identifier to delete.",
-            "schema": {
-              "type": "string",
-              "description": "The record identifier to delete."
-            }
-          },
-          {
-            "name": "callbackUrl",
-            "in": "query",
-            "required": false,
-            "description": "Optional URL to receive async processing results.",
-            "schema": {
-              "type": "string",
-              "description": "Optional URL to receive async processing results.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "passthrough",
-            "in": "query",
-            "required": false,
-            "description": "Optional value echoed back in callback payloads.",
-            "schema": {
-              "type": "string",
-              "description": "Optional value echoed back in callback payloads.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "async",
-            "in": "query",
-            "required": false,
-            "description": "Queue the request instead of processing it synchronously.",
-            "schema": {
-              "type": "boolean",
-              "description": "Queue the request instead of processing it synchronously.",
-              "x-mindcloud-advanced": true
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "entity",
+                      "id"
+                    ],
+                    "properties": {
+                      "entity": {
+                        "type": "string",
+                        "description": "The Mapsly entity API name to target, such as Leads."
+                      },
+                      "id": {
+                        "type": "string",
+                        "description": "The record identifier to delete."
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL to receive async processing results.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "passthrough": {
+                        "type": "string",
+                        "description": "Optional value echoed back in callback payloads.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "Queue the request instead of processing it synchronously.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -106,8 +95,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -132,122 +120,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/mapsly/latest/actions/delete-record-using-post": {
-      "delete": {
+    "/v2/universal/apps/mapsly/actions/delete-record-using-post/run": {
+      "post": {
         "operationId": "mapsly.delete-record-using-post",
         "summary": "Delete Record Using POST",
         "description": "Deletes a record from Mapsly using POST.",
@@ -259,70 +159,59 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "entity",
-            "in": "query",
-            "required": true,
-            "description": "The Mapsly entity API name to target, such as Leads.",
-            "schema": {
-              "type": "string",
-              "description": "The Mapsly entity API name to target, such as Leads."
-            }
-          },
-          {
-            "name": "id",
-            "in": "query",
-            "required": true,
-            "description": "The record identifier to delete.",
-            "schema": {
-              "type": "string",
-              "description": "The record identifier to delete."
-            }
-          },
-          {
-            "name": "callbackUrl",
-            "in": "query",
-            "required": false,
-            "description": "Optional URL to receive async processing results.",
-            "schema": {
-              "type": "string",
-              "description": "Optional URL to receive async processing results.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "passthrough",
-            "in": "query",
-            "required": false,
-            "description": "Optional value echoed back in callback payloads.",
-            "schema": {
-              "type": "string",
-              "description": "Optional value echoed back in callback payloads.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "async",
-            "in": "query",
-            "required": false,
-            "description": "Queue the request instead of processing it synchronously.",
-            "schema": {
-              "type": "boolean",
-              "description": "Queue the request instead of processing it synchronously.",
-              "x-mindcloud-advanced": true
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "entity",
+                      "id"
+                    ],
+                    "properties": {
+                      "entity": {
+                        "type": "string",
+                        "description": "The Mapsly entity API name to target, such as Leads."
+                      },
+                      "id": {
+                        "type": "string",
+                        "description": "The record identifier to delete."
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL to receive async processing results.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "passthrough": {
+                        "type": "string",
+                        "description": "Optional value echoed back in callback payloads.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "Queue the request instead of processing it synchronously.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -332,8 +221,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -358,122 +246,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/mapsly/latest/actions/delete-records": {
-      "delete": {
+    "/v2/universal/apps/mapsly/actions/delete-records/run": {
+      "post": {
         "operationId": "mapsly.delete-records",
         "summary": "Delete Records",
         "description": "Deletes records from Mapsly.",
@@ -485,76 +285,63 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "entity",
-            "in": "query",
-            "required": true,
-            "description": "The Mapsly entity API name to target, such as Leads.",
-            "schema": {
-              "type": "string",
-              "description": "The Mapsly entity API name to target, such as Leads."
-            }
-          },
-          {
-            "name": "records[]",
-            "in": "query",
-            "required": true,
-            "description": "Array of record objects to delete.",
-            "schema": {
-              "type": "array",
-              "items": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
                 "type": "object",
-                "additionalProperties": true
-              },
-              "description": "Array of record objects to delete."
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "callbackUrl",
-            "in": "query",
-            "required": false,
-            "description": "Optional URL to receive async processing results.",
-            "schema": {
-              "type": "string",
-              "description": "Optional URL to receive async processing results.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "passthrough",
-            "in": "query",
-            "required": false,
-            "description": "Optional value echoed back in callback payloads.",
-            "schema": {
-              "type": "string",
-              "description": "Optional value echoed back in callback payloads.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "async",
-            "in": "query",
-            "required": false,
-            "description": "Queue the request instead of processing it synchronously.",
-            "schema": {
-              "type": "boolean",
-              "description": "Queue the request instead of processing it synchronously.",
-              "x-mindcloud-advanced": true
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "entity",
+                      "records[]"
+                    ],
+                    "properties": {
+                      "entity": {
+                        "type": "string",
+                        "description": "The Mapsly entity API name to target, such as Leads."
+                      },
+                      "records[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Array of record objects to delete."
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL to receive async processing results.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "passthrough": {
+                        "type": "string",
+                        "description": "Optional value echoed back in callback payloads.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "Queue the request instead of processing it synchronously.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -564,8 +351,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -590,122 +376,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/mapsly/latest/actions/upsert-record-using-get": {
-      "put": {
+    "/v2/universal/apps/mapsly/actions/upsert-record-using-get/run": {
+      "post": {
         "operationId": "mapsly.upsert-record-using-get",
         "summary": "Upsert Record Using GET",
         "description": "Creates or updates a record in Mapsly using GET.",
@@ -724,37 +422,45 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "entity",
-                  "id"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "entity": {
-                    "type": "string",
-                    "description": "The Mapsly entity API name to target, such as Leads."
-                  },
-                  "id": {
-                    "type": "string",
-                    "description": "The record identifier to insert or update."
-                  },
-                  "callbackUrl": {
-                    "type": "string",
-                    "description": "Optional URL to receive async processing results.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "passthrough": {
-                    "type": "string",
-                    "description": "Optional value echoed back in callback payloads.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "async": {
-                    "type": "boolean",
-                    "description": "Queue the request instead of processing it synchronously.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "entity",
+                      "id"
+                    ],
+                    "properties": {
+                      "entity": {
+                        "type": "string",
+                        "description": "The Mapsly entity API name to target, such as Leads."
+                      },
+                      "id": {
+                        "type": "string",
+                        "description": "The record identifier to insert or update."
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL to receive async processing results.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "passthrough": {
+                        "type": "string",
+                        "description": "Optional value echoed back in callback payloads.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "Queue the request instead of processing it synchronously.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -771,8 +477,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -797,122 +502,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/mapsly/latest/actions/upsert-record-using-post": {
-      "put": {
+    "/v2/universal/apps/mapsly/actions/upsert-record-using-post/run": {
+      "post": {
         "operationId": "mapsly.upsert-record-using-post",
         "summary": "Upsert Record Using POST",
         "description": "Creates or updates a record in Mapsly using POST.",
@@ -931,37 +548,45 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "entity",
-                  "id"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "entity": {
-                    "type": "string",
-                    "description": "The Mapsly entity API name to target, such as Leads."
-                  },
-                  "id": {
-                    "type": "string",
-                    "description": "The record identifier to insert or update."
-                  },
-                  "callbackUrl": {
-                    "type": "string",
-                    "description": "Optional URL to receive async processing results.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "passthrough": {
-                    "type": "string",
-                    "description": "Optional value echoed back in callback payloads.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "async": {
-                    "type": "boolean",
-                    "description": "Queue the request instead of processing it synchronously.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "entity",
+                      "id"
+                    ],
+                    "properties": {
+                      "entity": {
+                        "type": "string",
+                        "description": "The Mapsly entity API name to target, such as Leads."
+                      },
+                      "id": {
+                        "type": "string",
+                        "description": "The record identifier to insert or update."
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL to receive async processing results.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "passthrough": {
+                        "type": "string",
+                        "description": "Optional value echoed back in callback payloads.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "Queue the request instead of processing it synchronously.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -978,8 +603,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1004,122 +628,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/mapsly/latest/actions/upsert-records": {
-      "put": {
+    "/v2/universal/apps/mapsly/actions/upsert-records/run": {
+      "post": {
         "operationId": "mapsly.upsert-records",
         "summary": "Upsert Records",
         "description": "Creates or updates records in Mapsly.",
@@ -1138,41 +674,49 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "entity",
-                  "records[]"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "entity": {
-                    "type": "string",
-                    "description": "The Mapsly entity API name to target, such as Leads."
-                  },
-                  "records[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "entity",
+                      "records[]"
+                    ],
+                    "properties": {
+                      "entity": {
+                        "type": "string",
+                        "description": "The Mapsly entity API name to target, such as Leads."
+                      },
+                      "records[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Array of record objects to insert or update."
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL to receive async processing results.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "passthrough": {
+                        "type": "string",
+                        "description": "Optional value echoed back in callback payloads.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "Queue the request instead of processing it synchronously.",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "Array of record objects to insert or update."
-                  },
-                  "callbackUrl": {
-                    "type": "string",
-                    "description": "Optional URL to receive async processing results.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "passthrough": {
-                    "type": "string",
-                    "description": "Optional value echoed back in callback payloads.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "async": {
-                    "type": "boolean",
-                    "description": "Queue the request instead of processing it synchronously.",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1189,8 +733,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1215,122 +758,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

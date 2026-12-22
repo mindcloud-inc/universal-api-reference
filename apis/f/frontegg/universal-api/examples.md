@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Frontegg connection described in [a
 Retrieves identity management configuration from Frontegg.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/get-identity-management-configuration?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/get-identity-management-configuration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/get-identity-management-configuration?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/get-identity-management-configuration/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -70,29 +77,33 @@ See the full [Get Identity Management Configuration action reference](actions/ge
 Adds roles to a user group in Frontegg.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/add-roles-to-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/add-roles-to-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupId": "string",
-  "roleIds[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": "string",
+    "roleIds[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/add-roles-to-group', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/add-roles-to-group/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "groupId": "string",
-    "roleIds[]": ["string"]
+    arguments: {
+      "groupId": "string",
+      "roleIds[]": ["string"]
+    }
   })
 });
 

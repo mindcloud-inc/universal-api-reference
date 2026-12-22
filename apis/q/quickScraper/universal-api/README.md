@@ -11,28 +11,35 @@ Extract webpage HTML and parser-backed data through Quick Scraper's proxy-backed
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Parse URL](actions/parse-url.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quickScraper/latest/actions/parse-url?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickScraper/actions/parse-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Info](actions/get-account-info.md) | GET | Retrieves account details from Quick Scraper. |
+| [Get Account Info](actions/get-account-info.md) | read | Retrieves account details from Quick Scraper. |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Parse URL](actions/parse-url.md) | GET | Retrieves scraped page content from Quick Scraper. |
+| [Parse URL](actions/parse-url.md) | read | Retrieves scraped page content from Quick Scraper. |
 

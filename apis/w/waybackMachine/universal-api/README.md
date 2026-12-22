@@ -11,37 +11,44 @@ Find and inspect archived web page captures
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check URL Availability](actions/check-url-availability.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/waybackMachine/latest/actions/check-url-availability?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waybackMachine/actions/check-url-availability/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Archived Snapshot Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check URL Availability](actions/check-url-availability.md) | GET | Retrieves archived snapshot availability for a URL in Wayback Machine. |
-| [Get Closest Capture By Timestamp](actions/get-closest-capture-by-timestamp.md) | GET | Retrieves the closest archived capture to a timestamp in Wayback Machine. |
+| [Check URL Availability](actions/check-url-availability.md) | read | Retrieves archived snapshot availability for a URL in Wayback Machine. |
+| [Get Closest Capture By Timestamp](actions/get-closest-capture-by-timestamp.md) | read | Retrieves the closest archived capture to a timestamp in Wayback Machine. |
 
 ### Cdx Capture
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Latest CDX Capture](actions/get-latest-cdx-capture.md) | GET | Retrieves the latest archived capture from the Wayback Machine CDX index. |
-| [Get Oldest CDX Capture](actions/get-oldest-cdx-capture.md) | GET | Retrieves the oldest archived capture from the Wayback Machine CDX index. |
-| [Search CDX Captures](actions/search-cdx-captures.md) | GET | Finds archived captures in the Wayback Machine CDX index. |
+| [Get Latest CDX Capture](actions/get-latest-cdx-capture.md) | read | Retrieves the latest archived capture from the Wayback Machine CDX index. |
+| [Get Oldest CDX Capture](actions/get-oldest-cdx-capture.md) | read | Retrieves the oldest archived capture from the Wayback Machine CDX index. |
+| [Search CDX Captures](actions/search-cdx-captures.md) | read | Finds archived captures in the Wayback Machine CDX index. |
 
 ### Cdx Page Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CDX Page Count](actions/get-cdx-page-count.md) | GET | Retrieves the CDX result page count for a Wayback query. |
+| [Get CDX Page Count](actions/get-cdx-page-count.md) | read | Retrieves the CDX result page count for a Wayback query. |
 

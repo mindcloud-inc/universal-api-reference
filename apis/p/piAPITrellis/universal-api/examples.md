@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PiAPI/Trellis connection described 
 Retrieves your account information from PiAPI/Trellis.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPITrellis/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPITrellis/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/piAPITrellis/latest/actions/get-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPITrellis/actions/get-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -97,17 +104,19 @@ See the full [Get Account Info action reference](actions/get-account-info.md), o
 Creates a Trellis image-to-3D task in PiAPI/Trellis.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPITrellis/latest/actions/create-trellis-image-to-3d-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPITrellis/actions/create-trellis-image-to-3d-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.images[]": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.images[]": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPITrellis/latest/actions/create-trellis-image-to-3d-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPITrellis/actions/create-trellis-image-to-3d-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -115,7 +124,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPITre
   },
   body: JSON.stringify({
     connectionId,
-    "input.images[]": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg"
+    arguments: {
+      "input.images[]": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg"
+    }
   })
 });
 

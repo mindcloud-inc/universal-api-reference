@@ -11,99 +11,104 @@ DivvyHQ is a content planning and production workflow platform for marketing and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/divvyHQ/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/divvyHQ/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (33)
 
 ### Allowed Content Type In Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Allowed Content Types In Calendars](actions/list-allowed-content-types-in-calendars.md) | GET |  |
-| [Patch Allowed Content Type In Calendar](actions/patch-allowed-content-type-in-calendar.md) | PUT |  |
+| [List Allowed Content Types In Calendars](actions/list-allowed-content-types-in-calendars.md) | read |  |
+| [Patch Allowed Content Type In Calendar](actions/patch-allowed-content-type-in-calendar.md) | update |  |
 
 ### Calendar Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calendar Entry](actions/get-calendar-entry.md) | GET |  |
-| [List Calendar Entries](actions/list-calendar-entries.md) | GET |  |
-| [Search Calendar Entries](actions/search-calendar-entries.md) | GET |  |
+| [Get Calendar Entry](actions/get-calendar-entry.md) | read |  |
+| [List Calendar Entries](actions/list-calendar-entries.md) | read |  |
+| [Search Calendar Entries](actions/search-calendar-entries.md) | read |  |
 
 ### Calendars
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Simple Calendar](actions/create-simple-calendar.md) | POST |  |
-| [Get Base Calendar](actions/get-base-calendar.md) | GET |  |
-| [Get Simple Calendar](actions/get-simple-calendar.md) | GET |  |
-| [List Base Calendars](actions/list-base-calendars.md) | GET |  |
-| [Patch Simple Calendar](actions/patch-simple-calendar.md) | PUT |  |
-| [Update Simple Calendar](actions/update-simple-calendar.md) | PUT |  |
+| [Create Simple Calendar](actions/create-simple-calendar.md) | create |  |
+| [Get Base Calendar](actions/get-base-calendar.md) | read |  |
+| [Get Simple Calendar](actions/get-simple-calendar.md) | read |  |
+| [List Base Calendars](actions/list-base-calendars.md) | read |  |
+| [Patch Simple Calendar](actions/patch-simple-calendar.md) | update |  |
+| [Update Simple Calendar](actions/update-simple-calendar.md) | update |  |
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign](actions/create-campaign.md) | POST |  |
-| [Get Campaign](actions/get-campaign.md) | GET |  |
-| [List Campaigns](actions/list-campaigns.md) | GET |  |
-| [Patch Campaign](actions/patch-campaign.md) | PUT |  |
-| [Update Campaign](actions/update-campaign.md) | PUT |  |
+| [Create Campaign](actions/create-campaign.md) | create |  |
+| [Get Campaign](actions/get-campaign.md) | read |  |
+| [List Campaigns](actions/list-campaigns.md) | read |  |
+| [Patch Campaign](actions/patch-campaign.md) | update |  |
+| [Update Campaign](actions/update-campaign.md) | update |  |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Content Item](actions/create-content-item.md) | POST |  |
-| [Get Content Item](actions/get-content-item.md) | GET |  |
-| [List Content Items](actions/list-content-items.md) | GET |  |
-| [Patch Content Item](actions/patch-content-item.md) | PUT |  |
-| [Update Content Item](actions/update-content-item.md) | PUT |  |
+| [Create Content Item](actions/create-content-item.md) | create |  |
+| [Get Content Item](actions/get-content-item.md) | read |  |
+| [List Content Items](actions/list-content-items.md) | read |  |
+| [Patch Content Item](actions/patch-content-item.md) | update |  |
+| [Update Content Item](actions/update-content-item.md) | update |  |
 
 ### Parent Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Parent Calendar](actions/get-parent-calendar.md) | GET |  |
-| [List Parent Calendars](actions/list-parent-calendars.md) | GET |  |
+| [Get Parent Calendar](actions/get-parent-calendar.md) | read |  |
+| [List Parent Calendars](actions/list-parent-calendars.md) | read |  |
 
 ### Role In Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Role In Calendar](actions/get-role-in-calendar.md) | GET |  |
-| [List Roles In Calendars](actions/list-roles-in-calendars.md) | GET |  |
+| [Get Role In Calendar](actions/get-role-in-calendar.md) | read |  |
+| [List Roles In Calendars](actions/list-roles-in-calendars.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Production Task](actions/create-production-task.md) | POST |  |
-| [Get Production Task](actions/get-production-task.md) | GET |  |
-| [List Production Tasks](actions/list-production-tasks.md) | GET |  |
-| [Patch Production Task](actions/patch-production-task.md) | PUT |  |
-| [Update Production Task](actions/update-production-task.md) | PUT |  |
+| [Create Production Task](actions/create-production-task.md) | create |  |
+| [Get Production Task](actions/get-production-task.md) | read |  |
+| [List Production Tasks](actions/list-production-tasks.md) | read |  |
+| [Patch Production Task](actions/patch-production-task.md) | update |  |
+| [Update Production Task](actions/update-production-task.md) | update |  |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET |  |
+| [Get My Profile](actions/get-my-profile.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Team Member](actions/get-team-member.md) | GET |  |
-| [List Team Members](actions/list-team-members.md) | GET |  |
+| [Get Team Member](actions/get-team-member.md) | read |  |
+| [List Team Members](actions/list-team-members.md) | read |  |
 

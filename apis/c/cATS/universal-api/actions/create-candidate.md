@@ -3,26 +3,28 @@
 Creates a new candidate in CATS.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cATS/latest/actions/create-candidate
+POST https://connect.mindcloud.co/v2/universal/apps/cATS/actions/create-candidate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CATS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CATS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cATS/latest/actions/create-candidate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cATS/actions/create-candidate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "MindCloud",
-  "lastName": "Tester"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "MindCloud",
+    "lastName": "Tester"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cATS/latest/actions/create-candidate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cATS/actions/create-candidate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cATS/lat
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "MindCloud",
-    "lastName": "Tester"
+    arguments: {
+      "firstName": "MindCloud",
+      "lastName": "Tester"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,37 +3,41 @@
 Updates an existing context field in Unleash.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/unleash/latest/actions/updatecontextfieldforproject
+POST https://connect.mindcloud.co/v2/universal/apps/unleash/actions/updatecontextfieldforproject/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unleash `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unleash `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/unleash/latest/actions/updatecontextfieldforproject" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unleash/actions/updatecontextfieldforproject/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "body": {},
-  "contextField": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "body": {},
+    "contextField": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unleash/latest/actions/updatecontextfieldforproject', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unleash/actions/updatecontextfieldforproject/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "body": {},
-    "contextField": "string"
+    arguments: {
+      "projectId": "string",
+      "body": {},
+      "contextField": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

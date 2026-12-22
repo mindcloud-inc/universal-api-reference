@@ -7,20 +7,30 @@ These examples use the MindCloud API key and SEO GPT connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sEOGPT/latest/actions/generate-seo-title?connectionId=$CONNECTION_ID&kw=best%20running%20shoes" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sEOGPT/actions/generate-seo-title/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "kw": "best running shoes"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "kw": "best running shoes"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sEOGPT/latest/actions/generate-seo-title?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sEOGPT/actions/generate-seo-title/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "kw": "best running shoes"
+    }
+  })
 });
 
 const { success, data } = await response.json();

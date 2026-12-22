@@ -7,20 +7,30 @@ These examples use the MindCloud API key and ntfy connection described in [authe
 Retrieves cached messages from an ntfy topic.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ntfy/latest/actions/list-cached-topic-messages?connectionId=$CONNECTION_ID&topic=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ntfy/actions/list-cached-topic-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "topic": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "topic": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ntfy/latest/actions/list-cached-topic-messages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ntfy/actions/list-cached-topic-messages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "topic": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,23 +73,25 @@ See the full [List Cached Topic Messages action reference](actions/list-cached-t
 Publishes an ntfy notification from the Alertmanager template.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ntfy/latest/actions/publish-alertmanager-template-notification" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ntfy/actions/publish-alertmanager-template-notification/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ntfy/latest/actions/publish-alertmanager-template-notification', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ntfy/actions/publish-alertmanager-template-notification/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

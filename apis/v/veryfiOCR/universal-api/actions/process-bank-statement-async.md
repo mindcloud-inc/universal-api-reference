@@ -3,31 +3,33 @@
 Processes a bank statement asynchronously in Veryfi OCR.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/veryfiOCR/latest/actions/process-bank-statement-async
+POST https://connect.mindcloud.co/v2/universal/apps/veryfiOCR/actions/process-bank-statement-async/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Veryfi OCR `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Veryfi OCR `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/veryfiOCR/latest/actions/process-bank-statement-async" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veryfiOCR/actions/process-bank-statement-async/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/veryfiOCR/latest/actions/process-bank-statement-async', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veryfiOCR/actions/process-bank-statement-async/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

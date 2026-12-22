@@ -3,28 +3,30 @@
 Creates a conference participant registration in ClickMeeting.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clickMeeting/latest/actions/register-conference-participant
+POST https://connect.mindcloud.co/v2/universal/apps/clickMeeting/actions/register-conference-participant/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ClickMeeting `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ClickMeeting `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clickMeeting/latest/actions/register-conference-participant" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clickMeeting/actions/register-conference-participant/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "room_id": 1,
-  "first_name": "Ava",
-  "last_name": "Chen",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "room_id": 1,
+    "first_name": "Ava",
+    "last_name": "Chen",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clickMeeting/latest/actions/register-conference-participant', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clickMeeting/actions/register-conference-participant/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clickMee
   },
   body: JSON.stringify({
     connectionId,
-    "room_id": 1,
-    "first_name": "Ava",
-    "last_name": "Chen",
-    "email": "ava@example.com"
+    arguments: {
+      "room_id": 1,
+      "first_name": "Ava",
+      "last_name": "Chen",
+      "email": "ava@example.com"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,28 +11,35 @@ Motive fleet management endpoints for the Kendall job-backed data pulls: assets,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/motive/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/motive/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (7)
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List assets](actions/list-assets.md) | GET |  |
-| [List driver performance events](actions/list-driver-performance-events.md) | GET |  |
-| [List driver utilization](actions/list-driver-utilization.md) | GET |  |
-| [List scorecard summaries](actions/list-scorecard-summaries.md) | GET |  |
-| [List users](actions/list-users.md) | GET |  |
-| [List vehicle utilization](actions/list-vehicle-utilization.md) | GET |  |
-| [List vehicles](actions/list-vehicles.md) | GET |  |
+| [List assets](actions/list-assets.md) | read |  |
+| [List driver performance events](actions/list-driver-performance-events.md) | read |  |
+| [List driver utilization](actions/list-driver-utilization.md) | read |  |
+| [List scorecard summaries](actions/list-scorecard-summaries.md) | read |  |
+| [List users](actions/list-users.md) | read |  |
+| [List vehicle utilization](actions/list-vehicle-utilization.md) | read |  |
+| [List vehicles](actions/list-vehicles.md) | read |  |
 

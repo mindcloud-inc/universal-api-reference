@@ -3,35 +3,39 @@
 Updates an existing card in InstantCard by finalizing it.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/finalize-card
+POST https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/finalize-card/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InstantCard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InstantCard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/finalize-card" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/finalize-card/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": 1,
-  "id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": 1,
+    "id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/finalize-card', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/finalize-card/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": 1,
-    "id": 1
+    arguments: {
+      "organizationId": 1,
+      "id": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

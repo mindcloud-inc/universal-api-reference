@@ -7,19 +7,26 @@ These examples use the MindCloud API key and HoneyHive connection described in [
 Retrieves a list of projects from HoneyHive.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/get-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/get-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/get-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/get-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,22 +55,24 @@ See the full [Get Projects action reference](actions/get-projects.md), or [try i
 Adds datapoints to a dataset in HoneyHive.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/add-datapoints" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/add-datapoints/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "datasetId": "string",
-  "project": "string",
-  "data[]": [
-    {}
-  ],
-  "mapping": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datasetId": "string",
+    "project": "string",
+    "data[]": [
+      {}
+    ],
+    "mapping": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/add-datapoints', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/add-datapoints/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,10 +80,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/honeyHiv
   },
   body: JSON.stringify({
     connectionId,
-    "datasetId": "string",
-    "project": "string",
-    "data[]": [{}],
-    "mapping": {}
+    arguments: {
+      "datasetId": "string",
+      "project": "string",
+      "data[]": [{}],
+      "mapping": {}
+    }
   })
 });
 

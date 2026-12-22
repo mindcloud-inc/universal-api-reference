@@ -3,35 +3,39 @@
 Sets the default branch for a Bump.sh documentation.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/bumpsh/latest/actions/set-default-branch
+POST https://connect.mindcloud.co/v2/universal/apps/bumpsh/actions/set-default-branch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bump.sh `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bump.sh `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/bumpsh/latest/actions/set-default-branch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bumpsh/actions/set-default-branch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "doc_id_or_slug": "string",
-  "slug": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "doc_id_or_slug": "string",
+    "slug": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bumpsh/latest/actions/set-default-branch', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bumpsh/actions/set-default-branch/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "doc_id_or_slug": "string",
-    "slug": "string"
+    arguments: {
+      "doc_id_or_slug": "string",
+      "slug": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

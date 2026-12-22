@@ -3,29 +3,40 @@
 Retrieves a service operation from Solace PubSub+.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/solacePubSub/latest/actions/get-service-operation
+POST https://connect.mindcloud.co/v2/universal/apps/solacePubSub/actions/get-service-operation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Solace PubSub+ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Solace PubSub+ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/solacePubSub/latest/actions/get-service-operation?connectionId=$CONNECTION_ID&serviceId=string&operationId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/solacePubSub/actions/get-service-operation/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "serviceId": "string",
+    "operationId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "serviceId": "string",
-  "operationId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/solacePubSub/latest/actions/get-service-operation?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/solacePubSub/actions/get-service-operation/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "serviceId": "string",
+      "operationId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

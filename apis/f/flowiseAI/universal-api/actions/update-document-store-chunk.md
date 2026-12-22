@@ -3,37 +3,41 @@
 Updates a specific document chunk in FlowiseAI.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/update-document-store-chunk
+POST https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/update-document-store-chunk/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FlowiseAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FlowiseAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/update-document-store-chunk" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/update-document-store-chunk/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chunkId": "string",
-  "loaderId": "string",
-  "storeId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chunkId": "string",
+    "loaderId": "string",
+    "storeId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/update-document-store-chunk', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/update-document-store-chunk/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "chunkId": "string",
-    "loaderId": "string",
-    "storeId": "string"
+    arguments: {
+      "chunkId": "string",
+      "loaderId": "string",
+      "storeId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

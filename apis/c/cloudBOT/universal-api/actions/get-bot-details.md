@@ -3,29 +3,40 @@
 Retrieves bot details from Cloud BOT.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/cloudBOT/latest/actions/get-bot-details
+POST https://connect.mindcloud.co/v2/universal/apps/cloudBOT/actions/get-bot-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cloud BOT `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cloud BOT `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudBOT/latest/actions/get-bot-details?connectionId=$CONNECTION_ID&publicId=string&botId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudBOT/actions/get-bot-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "publicId": "string",
+    "botId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "publicId": "string",
-  "botId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cloudBOT/latest/actions/get-bot-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudBOT/actions/get-bot-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "publicId": "string",
+      "botId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Speech is Cheap connection describe
 Retrieves Speech is Cheap API health status.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/speechIsCheap/latest/actions/get-api-health?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/speechIsCheap/actions/get-api-health/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/speechIsCheap/latest/actions/get-api-health?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/speechIsCheap/actions/get-api-health/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,17 +53,19 @@ See the full [Get API Health action reference](actions/get-api-health.md), or [t
 Creates a new transcription job in Speech is Cheap.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/speechIsCheap/latest/actions/create-transcription-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/speechIsCheap/actions/create-transcription-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inputUrl": "https://example.com/audio-file.mp3"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inputUrl": "https://example.com/audio-file.mp3"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/speechIsCheap/latest/actions/create-transcription-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/speechIsCheap/actions/create-transcription-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -64,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/speechIs
   },
   body: JSON.stringify({
     connectionId,
-    "inputUrl": "https://example.com/audio-file.mp3"
+    arguments: {
+      "inputUrl": "https://example.com/audio-file.mp3"
+    }
   })
 });
 

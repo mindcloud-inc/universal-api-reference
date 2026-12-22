@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Odoo connection described in [authe
 Retrieves contacts from Odoo.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/odoo/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/odoo/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/odoo/latest/actions/list-contacts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/odoo/actions/list-contacts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +61,21 @@ See the full [List Contacts action reference](actions/list-contacts.md), or [try
 Creates new contacts in Odoo.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/odoo/latest/actions/create-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/odoo/actions/create-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "vals_list[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vals_list[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/odoo/latest/actions/create-contacts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/odoo/actions/create-contacts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,7 +83,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/odoo/lat
   },
   body: JSON.stringify({
     connectionId,
-    "vals_list[]": [{}]
+    arguments: {
+      "vals_list[]": [{}]
+    }
   })
 });
 

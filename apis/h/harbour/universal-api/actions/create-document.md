@@ -3,28 +3,30 @@
 Creates a new document in Harbour.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/harbour/latest/actions/create-document
+POST https://connect.mindcloud.co/v2/universal/apps/harbour/actions/create-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Harbour `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Harbour `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/harbour/latest/actions/create-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harbour/actions/create-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "files[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "files[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/harbour/latest/actions/create-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/harbour/actions/create-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/harbour/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "files[]": [{}]
+    arguments: {
+      "name": "Ava Chen",
+      "files[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

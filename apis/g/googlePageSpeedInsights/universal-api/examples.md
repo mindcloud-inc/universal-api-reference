@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Google PageSpeed Insights connectio
 Retrieves a Google PageSpeed Insights report for a URL.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googlePageSpeedInsights/latest/actions/analyze-page-speed?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fweb.dev%2F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googlePageSpeedInsights/actions/analyze-page-speed/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://web.dev/"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://web.dev/"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googlePageSpeedInsights/latest/actions/analyze-page-speed?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googlePageSpeedInsights/actions/analyze-page-speed/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://web.dev/"
+    }
+  })
 });
 
 const { success, data } = await response.json();

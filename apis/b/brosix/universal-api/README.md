@@ -11,19 +11,21 @@ Brosix: Send team chat notifications to users and chat rooms
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Send Message](actions/send-message.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/brosix/latest/actions/send-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brosix/actions/send-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "message": "MindCloud test message"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "message": "MindCloud test message"
+  }
 }'
 ```
 
@@ -31,7 +33,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/brosix/latest/actions/se
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Message](actions/send-message.md) | POST | Creates a new message in Brosix for a user or chat room. |
+| [Send Message](actions/send-message.md) | create | Creates a new message in Brosix for a user or chat room. |
 

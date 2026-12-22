@@ -11,22 +11,27 @@ Retrieve publicly available recall records from the U.S. Consumer Product Safety
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Recalls](actions/search-recalls.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cPSCRecallsRetrieval/latest/actions/search-recalls?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cPSCRecallsRetrieval/actions/search-recalls/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Recall
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Recalls](actions/search-recalls.md) | GET | Finds public product recalls in CPSC by search fields. |
+| [Search Recalls](actions/search-recalls.md) | read | Finds public product recalls in CPSC by search fields. |
 

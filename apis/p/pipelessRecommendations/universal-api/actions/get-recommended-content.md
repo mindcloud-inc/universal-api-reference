@@ -3,35 +3,52 @@
 Retrieves recommended content in Pipeless Recommendations.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/get-recommended-content
+POST https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/get-recommended-content/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pipeless Recommendations `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pipeless Recommendations `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/get-recommended-content?connectionId=$CONNECTION_ID&appId=1885&object.id=33&object.type=user&contentObjectType=company&primaryPositiveRelationshipType=liked&primaryNegativeRelationshipType=disliked&contentTaggedRelationshipType=categorizedIn&contentTagObjectType=category" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/get-recommended-content/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "1885",
+    "object.id": "33",
+    "object.type": "user",
+    "contentObjectType": "company",
+    "primaryPositiveRelationshipType": "liked",
+    "primaryNegativeRelationshipType": "disliked",
+    "contentTaggedRelationshipType": "categorizedIn",
+    "contentTagObjectType": "category"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "appId": "1885",
-  "object.id": "33",
-  "object.type": "user",
-  "contentObjectType": "company",
-  "primaryPositiveRelationshipType": "liked",
-  "primaryNegativeRelationshipType": "disliked",
-  "contentTaggedRelationshipType": "categorizedIn",
-  "contentTagObjectType": "category"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/get-recommended-content?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/get-recommended-content/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "appId": "1885",
+      "object.id": "33",
+      "object.type": "user",
+      "contentObjectType": "company",
+      "primaryPositiveRelationshipType": "liked",
+      "primaryNegativeRelationshipType": "disliked",
+      "contentTaggedRelationshipType": "categorizedIn",
+      "contentTagObjectType": "category"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -39,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

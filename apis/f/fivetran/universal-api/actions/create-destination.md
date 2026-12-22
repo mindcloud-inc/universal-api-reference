@@ -3,27 +3,29 @@
 Creates a new destination in your Fivetran account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fivetran/latest/actions/create-destination
+POST https://connect.mindcloud.co/v2/universal/apps/fivetran/actions/create-destination/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fivetran `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fivetran `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fivetran/latest/actions/create-destination" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fivetran/actions/create-destination/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupId": "string",
-  "service": "string",
-  "timeZoneOffset": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": "string",
+    "service": "string",
+    "timeZoneOffset": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fivetran/latest/actions/create-destination', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fivetran/actions/create-destination/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fivetran
   },
   body: JSON.stringify({
     connectionId,
-    "groupId": "string",
-    "service": "string",
-    "timeZoneOffset": "string"
+    arguments: {
+      "groupId": "string",
+      "service": "string",
+      "timeZoneOffset": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

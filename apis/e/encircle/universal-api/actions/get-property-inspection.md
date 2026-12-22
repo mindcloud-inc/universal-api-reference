@@ -3,28 +3,38 @@
 Retrieves a property inspection from Encircle by ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/encircle/latest/actions/get-property-inspection
+POST https://connect.mindcloud.co/v2/universal/apps/encircle/actions/get-property-inspection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encircle `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encircle `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/encircle/latest/actions/get-property-inspection?connectionId=$CONNECTION_ID&propertyInspectionId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encircle/actions/get-property-inspection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "propertyInspectionId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "propertyInspectionId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/encircle/latest/actions/get-property-inspection?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encircle/actions/get-property-inspection/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "propertyInspectionId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

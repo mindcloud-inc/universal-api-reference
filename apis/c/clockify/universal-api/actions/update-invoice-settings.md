@@ -3,52 +3,20 @@
 Updates workspace invoice settings in Clockify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/clockify/latest/actions/update-invoice-settings
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/update-invoice-settings/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/update-invoice-settings" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/update-invoice-settings/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": "string",
-  "labels": {},
-  "defaults.notes": "string",
-  "defaults.subject": "string",
-  "labels.amount": "string",
-  "labels.billFrom": "string",
-  "labels.billTo": "string",
-  "labels.description": "string",
-  "labels.discount": "string",
-  "labels.dueDate": "string",
-  "labels.issueDate": "string",
-  "labels.itemType": "string",
-  "labels.notes": "string",
-  "labels.paid": "string",
-  "labels.quantity": "string",
-  "labels.subtotal": "string",
-  "labels.tax": "string",
-  "labels.tax2": "string",
-  "labels.total": "string",
-  "labels.totalAmountDue": "string",
-  "labels.unitPrice": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clockify/latest/actions/update-invoice-settings', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "workspaceId": "string",
     "labels": {},
     "defaults.notes": "string",
@@ -70,6 +38,42 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clockify
     "labels.total": "string",
     "labels.totalAmountDue": "string",
     "labels.unitPrice": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/update-invoice-settings/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceId": "string",
+      "labels": {},
+      "defaults.notes": "string",
+      "defaults.subject": "string",
+      "labels.amount": "string",
+      "labels.billFrom": "string",
+      "labels.billTo": "string",
+      "labels.description": "string",
+      "labels.discount": "string",
+      "labels.dueDate": "string",
+      "labels.issueDate": "string",
+      "labels.itemType": "string",
+      "labels.notes": "string",
+      "labels.paid": "string",
+      "labels.quantity": "string",
+      "labels.subtotal": "string",
+      "labels.tax": "string",
+      "labels.tax2": "string",
+      "labels.total": "string",
+      "labels.totalAmountDue": "string",
+      "labels.unitPrice": "string"
+    }
   })
 });
 
@@ -78,7 +82,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

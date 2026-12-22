@@ -7,22 +7,34 @@ These examples use the MindCloud API key and Makeswift connection described in [
 Retrieves sites from Makeswift.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/makeswift/latest/actions/list-sites?connectionId=$CONNECTION_ID&limit=25&offset=0&workspaceId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/makeswift/actions/list-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "workspaceId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/makeswift/latest/actions/list-sites?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/makeswift/actions/list-sites/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceId": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,18 +65,20 @@ See the full [List Sites action reference](actions/list-sites.md), or [try it in
 Creates a new locale for a site in Makeswift.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/makeswift/latest/actions/create-locale" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/makeswift/actions/create-locale/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "siteId": "string",
-  "locale": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "siteId": "string",
+    "locale": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/makeswift/latest/actions/create-locale', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/makeswift/actions/create-locale/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/makeswif
   },
   body: JSON.stringify({
     connectionId,
-    "siteId": "string",
-    "locale": "string"
+    arguments: {
+      "siteId": "string",
+      "locale": "string"
+    }
   })
 });
 

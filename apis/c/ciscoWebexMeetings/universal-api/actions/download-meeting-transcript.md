@@ -3,28 +3,38 @@
 Retrieves a downloadable meeting transcript from Cisco Webex Meetings.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/download-meeting-transcript
+POST https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/download-meeting-transcript/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cisco Webex Meetings `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cisco Webex Meetings `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/download-meeting-transcript?connectionId=$CONNECTION_ID&transcriptId=d93cf026-739d-4c27-bc80-d2c4795560eb" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/download-meeting-transcript/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transcriptId": "d93cf026-739d-4c27-bc80-d2c4795560eb"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "transcriptId": "d93cf026-739d-4c27-bc80-d2c4795560eb"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/download-meeting-transcript?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/download-meeting-transcript/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "transcriptId": "d93cf026-739d-4c27-bc80-d2c4795560eb"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

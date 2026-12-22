@@ -11,95 +11,102 @@ Farmbrite is farm management software for livestock, crops, inventory, orders, t
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List tasks](actions/list-tasks.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/farmbrite/latest/actions/list-tasks?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/farmbrite/actions/list-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (39)
 
 ### Animals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create animal](actions/create-animal.md) | POST | Creates a new animal in Farmbrite. |
-| [Delete animal](actions/delete-animal.md) | DELETE | Deletes an existing animal from Farmbrite. |
-| [List animals](actions/list-animals.md) | GET | Retrieves a list of animals from Farmbrite. |
-| [Retrieve animal](actions/retrieve-animal.md) | GET | Retrieves a specific animal from Farmbrite. |
-| [Update animal](actions/update-animal.md) | PUT | Updates an existing animal in Farmbrite. |
+| [Create animal](actions/create-animal.md) | create | Creates a new animal in Farmbrite. |
+| [Delete animal](actions/delete-animal.md) | delete | Deletes an existing animal from Farmbrite. |
+| [List animals](actions/list-animals.md) | read | Retrieves a list of animals from Farmbrite. |
+| [Retrieve animal](actions/retrieve-animal.md) | read | Retrieves a specific animal from Farmbrite. |
+| [Update animal](actions/update-animal.md) | update | Updates an existing animal in Farmbrite. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create contact](actions/create-contact.md) | POST | Creates a new contact in Farmbrite. |
-| [Delete contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Farmbrite. |
-| [List contacts](actions/list-contacts.md) | GET | Retrieves a list of contacts from Farmbrite. |
-| [Retrieve contact](actions/retrieve-contact.md) | GET | Retrieves a specific contact from Farmbrite. |
-| [Update contact](actions/update-contact.md) | PUT | Updates an existing contact in Farmbrite. |
+| [Create contact](actions/create-contact.md) | create | Creates a new contact in Farmbrite. |
+| [Delete contact](actions/delete-contact.md) | delete | Deletes an existing contact from Farmbrite. |
+| [List contacts](actions/list-contacts.md) | read | Retrieves a list of contacts from Farmbrite. |
+| [Retrieve contact](actions/retrieve-contact.md) | read | Retrieves a specific contact from Farmbrite. |
+| [Update contact](actions/update-contact.md) | update | Updates an existing contact in Farmbrite. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create order](actions/create-order.md) | POST | Creates a new order in Farmbrite. |
-| [Delete order](actions/delete-order.md) | DELETE | Deletes an existing order from Farmbrite. |
-| [List orders](actions/list-orders.md) | GET | Retrieves a list of orders from Farmbrite. |
-| [Retrieve order](actions/retrieve-order.md) | GET | Retrieves a specific order from Farmbrite. |
+| [Create order](actions/create-order.md) | create | Creates a new order in Farmbrite. |
+| [Delete order](actions/delete-order.md) | delete | Deletes an existing order from Farmbrite. |
+| [List orders](actions/list-orders.md) | read | Retrieves a list of orders from Farmbrite. |
+| [Retrieve order](actions/retrieve-order.md) | read | Retrieves a specific order from Farmbrite. |
 
 ### Plots
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create plot](actions/create-plot.md) | POST | Creates a new plot in Farmbrite. |
-| [Delete plot](actions/delete-plot.md) | DELETE | Deletes an existing plot from Farmbrite. |
-| [List plots](actions/list-plots.md) | GET | Retrieves a list of plots from Farmbrite. |
-| [Retrieve plot](actions/retrieve-plot.md) | GET | Retrieves a specific plot from Farmbrite. |
-| [Update plot](actions/update-plot.md) | PUT | Updates an existing plot in Farmbrite. |
+| [Create plot](actions/create-plot.md) | create | Creates a new plot in Farmbrite. |
+| [Delete plot](actions/delete-plot.md) | delete | Deletes an existing plot from Farmbrite. |
+| [List plots](actions/list-plots.md) | read | Retrieves a list of plots from Farmbrite. |
+| [Retrieve plot](actions/retrieve-plot.md) | read | Retrieves a specific plot from Farmbrite. |
+| [Update plot](actions/update-plot.md) | update | Updates an existing plot in Farmbrite. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create product](actions/create-product.md) | POST | Creates a new product in Farmbrite. |
-| [Delete product](actions/delete-product.md) | DELETE | Deletes an existing product from Farmbrite. |
-| [List products](actions/list-products.md) | GET | Retrieves a list of products from Farmbrite. |
-| [Retrieve product](actions/retrieve-product.md) | GET | Retrieves a specific product from Farmbrite. |
-| [Update product](actions/update-product.md) | PUT | Updates an existing product in Farmbrite. |
+| [Create product](actions/create-product.md) | create | Creates a new product in Farmbrite. |
+| [Delete product](actions/delete-product.md) | delete | Deletes an existing product from Farmbrite. |
+| [List products](actions/list-products.md) | read | Retrieves a list of products from Farmbrite. |
+| [Retrieve product](actions/retrieve-product.md) | read | Retrieves a specific product from Farmbrite. |
+| [Update product](actions/update-product.md) | update | Updates an existing product in Farmbrite. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create task](actions/create-task.md) | POST | Creates a new task in Farmbrite. |
-| [Delete task](actions/delete-task.md) | DELETE | Deletes an existing task from Farmbrite. |
-| [List tasks](actions/list-tasks.md) | GET | Retrieves a list of tasks from Farmbrite. |
-| [Retrieve task](actions/retrieve-task.md) | GET | Retrieves a specific task from Farmbrite. |
-| [Update task](actions/update-task.md) | PUT | Updates an existing task in Farmbrite. |
+| [Create task](actions/create-task.md) | create | Creates a new task in Farmbrite. |
+| [Delete task](actions/delete-task.md) | delete | Deletes an existing task from Farmbrite. |
+| [List tasks](actions/list-tasks.md) | read | Retrieves a list of tasks from Farmbrite. |
+| [Retrieve task](actions/retrieve-task.md) | read | Retrieves a specific task from Farmbrite. |
+| [Update task](actions/update-task.md) | update | Updates an existing task in Farmbrite. |
 
 ### Tools
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create tool](actions/create-tool.md) | POST | Creates a new tool in Farmbrite. |
-| [Delete tool](actions/delete-tool.md) | DELETE | Deletes an existing tool from Farmbrite. |
-| [List tools](actions/list-tools.md) | GET | Retrieves a list of tools from Farmbrite. |
-| [Retrieve tool](actions/retrieve-tool.md) | GET | Retrieves a specific tool from Farmbrite. |
-| [Update tool](actions/update-tool.md) | PUT | Updates an existing tool in Farmbrite. |
+| [Create tool](actions/create-tool.md) | create | Creates a new tool in Farmbrite. |
+| [Delete tool](actions/delete-tool.md) | delete | Deletes an existing tool from Farmbrite. |
+| [List tools](actions/list-tools.md) | read | Retrieves a list of tools from Farmbrite. |
+| [Retrieve tool](actions/retrieve-tool.md) | read | Retrieves a specific tool from Farmbrite. |
+| [Update tool](actions/update-tool.md) | update | Updates an existing tool in Farmbrite. |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create transaction](actions/create-transaction.md) | POST | Creates a new transaction in Farmbrite. |
-| [Delete transaction](actions/delete-transaction.md) | DELETE | Deletes an existing transaction from Farmbrite. |
-| [List transactions](actions/list-transactions.md) | GET | Retrieves a list of transactions from Farmbrite. |
-| [Retrieve transaction](actions/retrieve-transaction.md) | GET | Retrieves a specific transaction from Farmbrite. |
-| [Update transaction](actions/update-transaction.md) | PUT | Updates an existing transaction in Farmbrite. |
+| [Create transaction](actions/create-transaction.md) | create | Creates a new transaction in Farmbrite. |
+| [Delete transaction](actions/delete-transaction.md) | delete | Deletes an existing transaction from Farmbrite. |
+| [List transactions](actions/list-transactions.md) | read | Retrieves a list of transactions from Farmbrite. |
+| [Retrieve transaction](actions/retrieve-transaction.md) | read | Retrieves a specific transaction from Farmbrite. |
+| [Update transaction](actions/update-transaction.md) | update | Updates an existing transaction in Farmbrite. |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and RICOH360 Tours connection described
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rICOH360Tours/latest/actions/get-team-by-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rICOH360Tours/actions/get-team-by-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rICOH360Tours/latest/actions/get-team-by-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rICOH360Tours/actions/get-team-by-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,23 +66,25 @@ See the full [Get Team By API Key action reference](actions/get-team-by-api-key.
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rICOH360Tours/latest/actions/apply-image-blur" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rICOH360Tours/actions/apply-image-blur/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rICOH360Tours/latest/actions/apply-image-blur', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rICOH360Tours/actions/apply-image-blur/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

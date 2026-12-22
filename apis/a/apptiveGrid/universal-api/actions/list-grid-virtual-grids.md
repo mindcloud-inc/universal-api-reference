@@ -3,30 +3,42 @@
 Retrieves virtual grids from an ApptiveGrid grid.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/apptiveGrid/latest/actions/list-grid-virtual-grids
+POST https://connect.mindcloud.co/v2/universal/apps/apptiveGrid/actions/list-grid-virtual-grids/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ApptiveGrid `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ApptiveGrid `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/apptiveGrid/latest/actions/list-grid-virtual-grids?connectionId=$CONNECTION_ID&gridId=string&spaceId=string&userId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apptiveGrid/actions/list-grid-virtual-grids/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "gridId": "string",
+    "spaceId": "string",
+    "userId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "gridId": "string",
-  "spaceId": "string",
-  "userId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/apptiveGrid/latest/actions/list-grid-virtual-grids?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apptiveGrid/actions/list-grid-virtual-grids/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "gridId": "string",
+      "spaceId": "string",
+      "userId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

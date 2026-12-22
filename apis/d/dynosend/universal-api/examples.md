@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Dynosend connection described in [a
 Checks whether a contact is blacklisted in Dynosend.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/check-blacklist?connectionId=$CONNECTION_ID&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/check-blacklist/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/check-blacklist?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/check-blacklist/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,29 +61,33 @@ See the full [Check Blacklist action reference](actions/check-blacklist.md), or 
 Adds tags to a Dynosend contact by email address.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/add-contact-tags-by-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/add-contact-tags-by-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "audienceUid": "string",
-  "email": "ava@example.com",
-  "tag": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audienceUid": "string",
+    "email": "ava@example.com",
+    "tag": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/add-contact-tags-by-email', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/add-contact-tags-by-email/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "audienceUid": "string",
-    "email": "ava@example.com",
-    "tag": "string"
+    arguments: {
+      "audienceUid": "string",
+      "email": "ava@example.com",
+      "tag": "string"
+    }
   })
 });
 

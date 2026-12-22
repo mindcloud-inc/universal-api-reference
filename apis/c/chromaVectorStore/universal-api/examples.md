@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Chroma Vector Store connection desc
 Retrieves user identity details from Chroma.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chromaVectorStore/latest/actions/get-user-identity?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chromaVectorStore/actions/get-user-identity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chromaVectorStore/latest/actions/get-user-identity?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chromaVectorStore/actions/get-user-identity/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,19 +57,21 @@ See the full [Get User Identity action reference](actions/get-user-identity.md),
 Creates a new collection in Chroma.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chromaVectorStore/latest/actions/create-collection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chromaVectorStore/actions/create-collection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "database": "string",
-  "name": "Ava Chen",
-  "tenant": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "database": "string",
+    "name": "Ava Chen",
+    "tenant": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chromaVectorStore/latest/actions/create-collection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chromaVectorStore/actions/create-collection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,9 +79,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chromaVe
   },
   body: JSON.stringify({
     connectionId,
-    "database": "string",
-    "name": "Ava Chen",
-    "tenant": "string"
+    arguments: {
+      "database": "string",
+      "name": "Ava Chen",
+      "tenant": "string"
+    }
   })
 });
 

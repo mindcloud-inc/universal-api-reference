@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mSSharePoint/latest/actions/create-upload-session
+POST https://connect.mindcloud.co/v2/universal/apps/mSSharePoint/actions/create-upload-session/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MS SharePoint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MS SharePoint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mSSharePoint/latest/actions/create-upload-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mSSharePoint/actions/create-upload-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "driveId": "string",
-  "parentItemId": "string",
-  "fileName": "largefile.dat"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "driveId": "string",
+    "parentItemId": "string",
+    "fileName": "largefile.dat"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mSSharePoint/latest/actions/create-upload-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mSSharePoint/actions/create-upload-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mSShareP
   },
   body: JSON.stringify({
     connectionId,
-    "driveId": "string",
-    "parentItemId": "string",
-    "fileName": "largefile.dat"
+    arguments: {
+      "driveId": "string",
+      "parentItemId": "string",
+      "fileName": "largefile.dat"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

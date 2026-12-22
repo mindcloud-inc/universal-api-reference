@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/pushByTechulus/latest/actions/delete-invite-or-team-member": {
-      "delete": {
+    "/v2/universal/apps/pushByTechulus/actions/delete-invite-or-team-member/run": {
+      "post": {
         "operationId": "pushByTechulus.delete-invite-or-team-member",
         "summary": "Delete Invite or Team Member",
         "externalDocs": {
@@ -32,37 +32,44 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "team",
-            "in": "query",
-            "required": true,
-            "description": "Team API key supplied from the connection Team credential.",
-            "schema": {
-              "type": "string",
-              "description": "Team API key supplied from the connection Team credential."
-            }
-          },
-          {
-            "name": "email",
-            "in": "query",
-            "required": true,
-            "description": "Email address of the invite or team member to remove.",
-            "schema": {
-              "type": "string",
-              "description": "Email address of the invite or team member to remove."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "team",
+                      "email"
+                    ],
+                    "properties": {
+                      "team": {
+                        "type": "string",
+                        "description": "Team API key supplied from the connection Team credential."
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "Email address of the invite or team member to remove."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -72,8 +79,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -108,121 +114,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/pushByTechulus/latest/actions/invite-user-to-team": {
+    "/v2/universal/apps/pushByTechulus/actions/invite-user-to-team/run": {
       "post": {
         "operationId": "pushByTechulus.invite-user-to-team",
         "summary": "Invite User to Team",
@@ -241,22 +159,30 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "team",
-                  "email"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "team": {
-                    "type": "string",
-                    "description": "Team API key supplied from the connection Team credential."
-                  },
-                  "email": {
-                    "type": "string",
-                    "description": "Email address of the user to invite to the team."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "team",
+                      "email"
+                    ],
+                    "properties": {
+                      "team": {
+                        "type": "string",
+                        "description": "Team API key supplied from the connection Team credential."
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "Email address of the user to invite to the team."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -273,8 +199,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -309,121 +234,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/pushByTechulus/latest/actions/send-notification": {
+    "/v2/universal/apps/pushByTechulus/actions/send-notification/run": {
       "post": {
         "operationId": "pushByTechulus.send-notification",
         "summary": "Send Notification",
@@ -442,46 +279,54 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "title",
-                  "body"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "title": {
-                    "type": "string",
-                    "description": "Notification title.",
-                    "default": "Test"
-                  },
-                  "body": {
-                    "type": "string",
-                    "description": "Notification body text.",
-                    "default": "Test"
-                  },
-                  "sound": {
-                    "type": "string",
-                    "description": "Optional notification sound. Valid values include default, arcade, correct, fail, harp, reveal, bubble, doorbell, flute, money, scifi, clear, elevator, guitar, and pop."
-                  },
-                  "channel": {
-                    "type": "string",
-                    "description": "Optional notification channel. Defaults to feed.",
-                    "default": "feed"
-                  },
-                  "link": {
-                    "type": "string",
-                    "description": "Optional notification link URL."
-                  },
-                  "image": {
-                    "type": "string",
-                    "description": "Optional notification image URL."
-                  },
-                  "timeSensitive": {
-                    "type": "boolean",
-                    "description": "Deliver immediately on iOS even during Do Not Disturb.",
-                    "default": false
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "title",
+                      "body"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "Notification title.",
+                        "default": "Test"
+                      },
+                      "body": {
+                        "type": "string",
+                        "description": "Notification body text.",
+                        "default": "Test"
+                      },
+                      "sound": {
+                        "type": "string",
+                        "description": "Optional notification sound. Valid values include default, arcade, correct, fail, harp, reveal, bubble, doorbell, flute, money, scifi, clear, elevator, guitar, and pop."
+                      },
+                      "channel": {
+                        "type": "string",
+                        "description": "Optional notification channel. Defaults to feed.",
+                        "default": "feed"
+                      },
+                      "link": {
+                        "type": "string",
+                        "description": "Optional notification link URL."
+                      },
+                      "image": {
+                        "type": "string",
+                        "description": "Optional notification image URL."
+                      },
+                      "timeSensitive": {
+                        "type": "boolean",
+                        "description": "Deliver immediately on iOS even during Do Not Disturb.",
+                        "default": false
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -498,8 +343,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -538,121 +382,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/pushByTechulus/latest/actions/send-notification-async": {
+    "/v2/universal/apps/pushByTechulus/actions/send-notification-async/run": {
       "post": {
         "operationId": "pushByTechulus.send-notification-async",
         "summary": "Send Notification Async",
@@ -671,44 +427,52 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "title",
-                  "body"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "title": {
-                    "type": "string",
-                    "description": "Notification title."
-                  },
-                  "body": {
-                    "type": "string",
-                    "description": "Notification body text."
-                  },
-                  "sound": {
-                    "type": "string",
-                    "description": "Optional notification sound."
-                  },
-                  "channel": {
-                    "type": "string",
-                    "description": "Optional notification channel.",
-                    "default": "feed"
-                  },
-                  "link": {
-                    "type": "string",
-                    "description": "Optional URL opened by the notification."
-                  },
-                  "image": {
-                    "type": "string",
-                    "description": "Optional image URL."
-                  },
-                  "timeSensitive": {
-                    "type": "boolean",
-                    "description": "Deliver immediately on iOS even during Do Not Disturb.",
-                    "default": false
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "title",
+                      "body"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "Notification title."
+                      },
+                      "body": {
+                        "type": "string",
+                        "description": "Notification body text."
+                      },
+                      "sound": {
+                        "type": "string",
+                        "description": "Optional notification sound."
+                      },
+                      "channel": {
+                        "type": "string",
+                        "description": "Optional notification channel.",
+                        "default": "feed"
+                      },
+                      "link": {
+                        "type": "string",
+                        "description": "Optional URL opened by the notification."
+                      },
+                      "image": {
+                        "type": "string",
+                        "description": "Optional image URL."
+                      },
+                      "timeSensitive": {
+                        "type": "boolean",
+                        "description": "Deliver immediately on iOS even during Do Not Disturb.",
+                        "default": false
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -725,8 +489,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -761,121 +524,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/pushByTechulus/latest/actions/send-notification-to-device-group": {
+    "/v2/universal/apps/pushByTechulus/actions/send-notification-to-device-group/run": {
       "post": {
         "operationId": "pushByTechulus.send-notification-to-device-group",
         "summary": "Send Notification to Device Group",
@@ -894,49 +569,57 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "groupId",
-                  "title",
-                  "body"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "groupId": {
-                    "type": "string",
-                    "description": "Device group ID."
-                  },
-                  "title": {
-                    "type": "string",
-                    "description": "Notification title."
-                  },
-                  "body": {
-                    "type": "string",
-                    "description": "Notification body text."
-                  },
-                  "sound": {
-                    "type": "string",
-                    "description": "Optional notification sound."
-                  },
-                  "channel": {
-                    "type": "string",
-                    "description": "Optional notification channel.",
-                    "default": "feed"
-                  },
-                  "link": {
-                    "type": "string",
-                    "description": "Optional URL opened by the notification."
-                  },
-                  "image": {
-                    "type": "string",
-                    "description": "Optional image URL."
-                  },
-                  "timeSensitive": {
-                    "type": "boolean",
-                    "description": "Deliver immediately on iOS even during Do Not Disturb.",
-                    "default": false
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "groupId",
+                      "title",
+                      "body"
+                    ],
+                    "properties": {
+                      "groupId": {
+                        "type": "string",
+                        "description": "Device group ID."
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Notification title."
+                      },
+                      "body": {
+                        "type": "string",
+                        "description": "Notification body text."
+                      },
+                      "sound": {
+                        "type": "string",
+                        "description": "Optional notification sound."
+                      },
+                      "channel": {
+                        "type": "string",
+                        "description": "Optional notification channel.",
+                        "default": "feed"
+                      },
+                      "link": {
+                        "type": "string",
+                        "description": "Optional URL opened by the notification."
+                      },
+                      "image": {
+                        "type": "string",
+                        "description": "Optional image URL."
+                      },
+                      "timeSensitive": {
+                        "type": "boolean",
+                        "description": "Deliver immediately on iOS even during Do Not Disturb.",
+                        "default": false
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -953,8 +636,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -993,121 +675,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/pushByTechulus/latest/actions/send-notification-via-get": {
+    "/v2/universal/apps/pushByTechulus/actions/send-notification-via-get/run": {
       "post": {
         "operationId": "pushByTechulus.send-notification-via-get",
         "summary": "Send Notification via GET",
@@ -1126,44 +720,52 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "title",
-                  "body"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "title": {
-                    "type": "string",
-                    "description": "Notification title."
-                  },
-                  "body": {
-                    "type": "string",
-                    "description": "Notification body text."
-                  },
-                  "sound": {
-                    "type": "string",
-                    "description": "Optional notification sound."
-                  },
-                  "channel": {
-                    "type": "string",
-                    "description": "Optional notification channel.",
-                    "default": "feed"
-                  },
-                  "link": {
-                    "type": "string",
-                    "description": "Optional URL opened by the notification."
-                  },
-                  "image": {
-                    "type": "string",
-                    "description": "Optional image URL."
-                  },
-                  "timeSensitive": {
-                    "type": "boolean",
-                    "description": "Deliver immediately on iOS even during Do Not Disturb.",
-                    "default": false
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "title",
+                      "body"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "Notification title."
+                      },
+                      "body": {
+                        "type": "string",
+                        "description": "Notification body text."
+                      },
+                      "sound": {
+                        "type": "string",
+                        "description": "Optional notification sound."
+                      },
+                      "channel": {
+                        "type": "string",
+                        "description": "Optional notification channel.",
+                        "default": "feed"
+                      },
+                      "link": {
+                        "type": "string",
+                        "description": "Optional URL opened by the notification."
+                      },
+                      "image": {
+                        "type": "string",
+                        "description": "Optional image URL."
+                      },
+                      "timeSensitive": {
+                        "type": "boolean",
+                        "description": "Deliver immediately on iOS even during Do Not Disturb.",
+                        "default": false
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1180,8 +782,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1220,121 +821,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/pushByTechulus/latest/actions/send-notification-via-path-api-key": {
+    "/v2/universal/apps/pushByTechulus/actions/send-notification-via-path-api-key/run": {
       "post": {
         "operationId": "pushByTechulus.send-notification-via-path-api-key",
         "summary": "Send Notification via Path API Key",
@@ -1353,44 +866,52 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "title",
-                  "body"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "title": {
-                    "type": "string",
-                    "description": "Notification title."
-                  },
-                  "body": {
-                    "type": "string",
-                    "description": "Notification body text."
-                  },
-                  "sound": {
-                    "type": "string",
-                    "description": "Optional notification sound."
-                  },
-                  "channel": {
-                    "type": "string",
-                    "description": "Optional notification channel.",
-                    "default": "feed"
-                  },
-                  "link": {
-                    "type": "string",
-                    "description": "Optional URL opened by the notification."
-                  },
-                  "image": {
-                    "type": "string",
-                    "description": "Optional image URL."
-                  },
-                  "timeSensitive": {
-                    "type": "boolean",
-                    "description": "Deliver immediately on iOS even during Do Not Disturb.",
-                    "default": false
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "title",
+                      "body"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "Notification title."
+                      },
+                      "body": {
+                        "type": "string",
+                        "description": "Notification body text."
+                      },
+                      "sound": {
+                        "type": "string",
+                        "description": "Optional notification sound."
+                      },
+                      "channel": {
+                        "type": "string",
+                        "description": "Optional notification channel.",
+                        "default": "feed"
+                      },
+                      "link": {
+                        "type": "string",
+                        "description": "Optional URL opened by the notification."
+                      },
+                      "image": {
+                        "type": "string",
+                        "description": "Optional image URL."
+                      },
+                      "timeSensitive": {
+                        "type": "boolean",
+                        "description": "Deliver immediately on iOS even during Do Not Disturb.",
+                        "default": false
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1407,8 +928,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1447,122 +967,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

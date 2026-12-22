@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ParseHub connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/parseHub/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/parseHub/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/parseHub/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/parseHub/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,25 +68,29 @@ See the full [List Projects action reference](actions/list-projects.md), or [try
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/parseHub/latest/actions/cancel-run" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/parseHub/actions/cancel-run/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "runToken": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "runToken": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/parseHub/latest/actions/cancel-run', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/parseHub/actions/cancel-run/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "runToken": "string"
+    arguments: {
+      "runToken": "string"
+    }
   })
 });
 

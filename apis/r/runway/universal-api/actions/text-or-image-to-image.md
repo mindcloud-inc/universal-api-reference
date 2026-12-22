@@ -3,30 +3,32 @@
 Creates an image generation task from text or images in Runway.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/runway/latest/actions/text-or-image-to-image
+POST https://connect.mindcloud.co/v2/universal/apps/runway/actions/text-or-image-to-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Runway `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Runway `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/runway/latest/actions/text-or-image-to-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/runway/actions/text-or-image-to-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "gen4_image_turbo",
-  "promptText": "string",
-  "ratio": "1024:1024",
-  "referenceImages[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "gen4_image_turbo",
+    "promptText": "string",
+    "ratio": "1024:1024",
+    "referenceImages[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/runway/latest/actions/text-or-image-to-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/runway/actions/text-or-image-to-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/runway/l
   },
   body: JSON.stringify({
     connectionId,
-    "model": "gen4_image_turbo",
-    "promptText": "string",
-    "ratio": "1024:1024",
-    "referenceImages[]": [{}]
+    arguments: {
+      "model": "gen4_image_turbo",
+      "promptText": "string",
+      "ratio": "1024:1024",
+      "referenceImages[]": [{}]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

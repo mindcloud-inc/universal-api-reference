@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Hippo Video connection described in
 Retrieves video categories from Hippo Video.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hippoVideo/latest/actions/list-video-categories?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hippoVideo/actions/list-video-categories/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hippoVideo/latest/actions/list-video-categories?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hippoVideo/actions/list-video-categories/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +58,20 @@ See the full [List Video Categories action reference](actions/list-video-categor
 Creates bulk personalized video tracking IDs in Hippo Video.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hippoVideo/latest/actions/generate-bulk-personalized-video-tracking-ids" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hippoVideo/actions/generate-bulk-personalized-video-tracking-ids/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "videoId": 1,
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "videoId": 1,
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hippoVideo/latest/actions/generate-bulk-personalized-video-tracking-ids', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hippoVideo/actions/generate-bulk-personalized-video-tracking-ids/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +79,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hippoVid
   },
   body: JSON.stringify({
     connectionId,
-    "videoId": 1,
-    "file": "string"
+    arguments: {
+      "videoId": 1,
+      "file": "string"
+    }
   })
 });
 

@@ -3,27 +3,29 @@
 Creates a filled PDF form from a template ID with webhook in DocMaker.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/fill-pdf-form-from-template-id-with-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/fill-pdf-form-from-template-id-with-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DocMaker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DocMaker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/fill-pdf-form-from-template-id-with-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/fill-pdf-form-from-template-id-with-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "templateId": "s-w9-templ",
-  "webhookUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "templateId": "s-w9-templ",
+    "webhookUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/fill-pdf-form-from-template-id-with-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/fill-pdf-form-from-template-id-with-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docMaker
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "templateId": "s-w9-templ",
-    "webhookUrl": "https://example.com"
+    arguments: {
+      "name": "Ava Chen",
+      "templateId": "s-w9-templ",
+      "webhookUrl": "https://example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

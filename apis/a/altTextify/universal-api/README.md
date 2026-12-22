@@ -11,26 +11,33 @@ AI-powered alt text generation service for images, with upload, retrieval, job l
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Images](actions/list-images.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/altTextify/latest/actions/list-images?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/altTextify/actions/list-images/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (5)
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Image](actions/delete-image.md) | DELETE | Deletes an image from AltTextify by asset ID. |
-| [Get Image](actions/get-image.md) | GET | Retrieves an image from AltTextify by asset ID. |
-| [List Images](actions/list-images.md) | GET | Retrieves all account images from AltTextify. |
-| [Upload Image From URL](actions/upload-image-from-url.md) | POST | Creates a new image in AltTextify from an image URL. |
-| [Upload Raw Image](actions/upload-raw-image.md) | POST | Creates a new image in AltTextify from base64 image data. |
+| [Delete Image](actions/delete-image.md) | delete | Deletes an image from AltTextify by asset ID. |
+| [Get Image](actions/get-image.md) | read | Retrieves an image from AltTextify by asset ID. |
+| [List Images](actions/list-images.md) | read | Retrieves all account images from AltTextify. |
+| [Upload Image From URL](actions/upload-image-from-url.md) | create | Creates a new image in AltTextify from an image URL. |
+| [Upload Raw Image](actions/upload-raw-image.md) | create | Creates a new image in AltTextify from base64 image data. |
 

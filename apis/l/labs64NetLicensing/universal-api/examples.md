@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Labs64 NetLicensing connection desc
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/labs64NetLicensing/latest/actions/list-licensees?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/labs64NetLicensing/actions/list-licensees/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/labs64NetLicensing/latest/actions/list-licensees?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/labs64NetLicensing/actions/list-licensees/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,23 +49,25 @@ See the full [List Licensees action reference](actions/list-licensees.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/labs64NetLicensing/latest/actions/create-bundle" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/labs64NetLicensing/actions/create-bundle/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/labs64NetLicensing/latest/actions/create-bundle', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/labs64NetLicensing/actions/create-bundle/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,28 +3,30 @@
 Reblogs a Tumblr post using NPF.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/reblog-post-npf
+POST https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/reblog-post-npf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Tumblr `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Tumblr `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/reblog-post-npf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/reblog-post-npf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "blogIdentifier": "mindcloudapps",
-  "parentTumblelogUuid": "t:D0BHH6KaTIoQrDUlPnShDA",
-  "parentPostId": "1772822948",
-  "reblogKey": "reblog-key-from-source-post"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "blogIdentifier": "mindcloudapps",
+    "parentTumblelogUuid": "t:D0BHH6KaTIoQrDUlPnShDA",
+    "parentPostId": "1772822948",
+    "reblogKey": "reblog-key-from-source-post"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/reblog-post-npf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/reblog-post-npf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tumblr/l
   },
   body: JSON.stringify({
     connectionId,
-    "blogIdentifier": "mindcloudapps",
-    "parentTumblelogUuid": "t:D0BHH6KaTIoQrDUlPnShDA",
-    "parentPostId": "1772822948",
-    "reblogKey": "reblog-key-from-source-post"
+    arguments: {
+      "blogIdentifier": "mindcloudapps",
+      "parentTumblelogUuid": "t:D0BHH6KaTIoQrDUlPnShDA",
+      "parentPostId": "1772822948",
+      "reblogKey": "reblog-key-from-source-post"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

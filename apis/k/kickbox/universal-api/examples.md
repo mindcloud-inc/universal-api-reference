@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Kickbox connection described in [au
 Verifies an email address with Kickbox.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kickbox/latest/actions/verify-email?connectionId=$CONNECTION_ID&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kickbox/actions/verify-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kickbox/latest/actions/verify-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kickbox/actions/verify-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,17 +69,19 @@ See the full [Verify Email action reference](actions/verify-email.md), or [try i
 Starts a batch email verification job in Kickbox.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kickbox/latest/actions/start-batch-verification" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kickbox/actions/start-batch-verification/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emails": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kickbox/latest/actions/start-batch-verification', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kickbox/actions/start-batch-verification/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,7 +89,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kickbox/
   },
   body: JSON.stringify({
     connectionId,
-    "emails": "ava@example.com"
+    arguments: {
+      "emails": "ava@example.com"
+    }
   })
 });
 

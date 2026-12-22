@@ -7,19 +7,26 @@ These examples use the MindCloud API key and RocketReach connection described in
 Retrieves person lookup status from RocketReach.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rocketReach/latest/actions/check-person-lookup-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rocketReach/actions/check-person-lookup-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rocketReach/latest/actions/check-person-lookup-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rocketReach/actions/check-person-lookup-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -89,23 +96,25 @@ See the full [Check Person Lookup Status action reference](actions/check-person-
 Creates a RocketReach bulk people lookup.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rocketReach/latest/actions/bulk-lookup-people" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rocketReach/actions/bulk-lookup-people/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rocketReach/latest/actions/bulk-lookup-people', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rocketReach/actions/bulk-lookup-people/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

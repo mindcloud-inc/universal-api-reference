@@ -3,28 +3,38 @@
 Retrieves historical exchange rates from Fixer by date.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/fixer/latest/actions/get-historical-exchange-rates
+POST https://connect.mindcloud.co/v2/universal/apps/fixer/actions/get-historical-exchange-rates/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fixer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fixer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fixer/latest/actions/get-historical-exchange-rates?connectionId=$CONNECTION_ID&date=YYYY-MM-DD" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fixer/actions/get-historical-exchange-rates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "date": "YYYY-MM-DD"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "date": "YYYY-MM-DD"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fixer/latest/actions/get-historical-exchange-rates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fixer/actions/get-historical-exchange-rates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "date": "YYYY-MM-DD"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

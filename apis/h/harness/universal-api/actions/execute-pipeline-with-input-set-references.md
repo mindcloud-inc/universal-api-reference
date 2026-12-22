@@ -3,26 +3,28 @@
 Executes a Harness pipeline with input set references.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/harness/latest/actions/execute-pipeline-with-input-set-references
+POST https://connect.mindcloud.co/v2/universal/apps/harness/actions/execute-pipeline-with-input-set-references/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Harness `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Harness `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/harness/latest/actions/execute-pipeline-with-input-set-references" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harness/actions/execute-pipeline-with-input-set-references/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inputSetIdentifier": "string",
-  "pipelineIdentifier": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inputSetIdentifier": "string",
+    "pipelineIdentifier": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/harness/latest/actions/execute-pipeline-with-input-set-references', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/harness/actions/execute-pipeline-with-input-set-references/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/harness/
   },
   body: JSON.stringify({
     connectionId,
-    "inputSetIdentifier": "string",
-    "pipelineIdentifier": "string"
+    arguments: {
+      "inputSetIdentifier": "string",
+      "pipelineIdentifier": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Uploads an asset to an imgix source.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/imgix/latest/actions/upload-asset
+POST https://connect.mindcloud.co/v2/universal/apps/imgix/actions/upload-asset/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a imgix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a imgix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/imgix/latest/actions/upload-asset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imgix/actions/upload-asset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "originPath": "string",
-  "sourceId": "69de49d580720625c04f9162"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "originPath": "string",
+    "sourceId": "69de49d580720625c04f9162"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/imgix/latest/actions/upload-asset', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/imgix/actions/upload-asset/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/imgix/la
   },
   body: JSON.stringify({
     connectionId,
-    "originPath": "string",
-    "sourceId": "69de49d580720625c04f9162"
+    arguments: {
+      "originPath": "string",
+      "sourceId": "69de49d580720625c04f9162"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

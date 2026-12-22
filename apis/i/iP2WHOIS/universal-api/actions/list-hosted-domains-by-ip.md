@@ -3,28 +3,38 @@
 Finds hosted domains in IP2WHOIS by IP address.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/iP2WHOIS/latest/actions/list-hosted-domains-by-ip
+POST https://connect.mindcloud.co/v2/universal/apps/iP2WHOIS/actions/list-hosted-domains-by-ip/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a IP2WHOIS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a IP2WHOIS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iP2WHOIS/latest/actions/list-hosted-domains-by-ip?connectionId=$CONNECTION_ID&ip=8.8.8.8" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iP2WHOIS/actions/list-hosted-domains-by-ip/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ip": "8.8.8.8"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "ip": "8.8.8.8"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/iP2WHOIS/latest/actions/list-hosted-domains-by-ip?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iP2WHOIS/actions/list-hosted-domains-by-ip/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "ip": "8.8.8.8"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

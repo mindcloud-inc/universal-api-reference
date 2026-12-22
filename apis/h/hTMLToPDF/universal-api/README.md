@@ -11,29 +11,34 @@ Convert HTML content or a public URL into PDF documents with the official HTML t
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate API Key](actions/validate-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hTMLToPDF/latest/actions/validate-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hTMLToPDF/actions/validate-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate API Key](actions/validate-api-key.md) | GET |  |
+| [Validate API Key](actions/validate-api-key.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate PDF from HTML](actions/generate-pdf-from-html.md) | POST |  |
-| [Generate PDF from URL](actions/generate-pdf-from-url.md) | POST |  |
+| [Generate PDF from HTML](actions/generate-pdf-from-html.md) | create |  |
+| [Generate PDF from URL](actions/generate-pdf-from-url.md) | create |  |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Userflow connection described in [a
 Retrieves a list of users from Userflow.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/userflow/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userflow/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/userflow/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/userflow/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -62,17 +69,19 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Creates or updates a group in Userflow.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/userflow/latest/actions/create-or-update-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userflow/actions/create-or-update-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/userflow/latest/actions/create-or-update-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/userflow/actions/create-or-update-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,7 +89,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/userflow
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

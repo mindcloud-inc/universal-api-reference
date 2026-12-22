@@ -7,21 +7,30 @@ These examples use the MindCloud API key and retailCRM connection described in [
 Retrieves users from retailCRM.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/retailCRM/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retailCRM/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/retailCRM/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/retailCRM/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,20 +73,22 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Creates a new customer in retailCRM.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/retailCRM/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retailCRM/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "site": "string",
-  "customer.externalId": "string",
-  "customer.firstName": "Ava",
-  "customer.phones[0].number": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "site": "string",
+    "customer.externalId": "string",
+    "customer.firstName": "Ava",
+    "customer.phones[0].number": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/retailCRM/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/retailCRM/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -85,10 +96,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/retailCR
   },
   body: JSON.stringify({
     connectionId,
-    "site": "string",
-    "customer.externalId": "string",
-    "customer.firstName": "Ava",
-    "customer.phones[0].number": "string"
+    arguments: {
+      "site": "string",
+      "customer.externalId": "string",
+      "customer.firstName": "Ava",
+      "customer.phones[0].number": "string"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Bento Now connection described in [
 Retrieves account tags from Bento Now.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/get-tags?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/get-tags/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/get-tags?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/get-tags/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,20 +60,22 @@ See the full [Get Tags action reference](actions/get-tags.md), or [try it intera
 Creates a broadcast campaign in Bento Now.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/create-broadcasts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/create-broadcasts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "broadcasts[].content": "string",
-  "broadcasts[].name": "Ava Chen",
-  "broadcasts[].subject": "string",
-  "broadcasts[].type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "broadcasts[].content": "string",
+    "broadcasts[].name": "Ava Chen",
+    "broadcasts[].subject": "string",
+    "broadcasts[].type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/create-broadcasts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/create-broadcasts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,10 +83,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bentoNow
   },
   body: JSON.stringify({
     connectionId,
-    "broadcasts[].content": "string",
-    "broadcasts[].name": "Ava Chen",
-    "broadcasts[].subject": "string",
-    "broadcasts[].type": "string"
+    arguments: {
+      "broadcasts[].content": "string",
+      "broadcasts[].name": "Ava Chen",
+      "broadcasts[].subject": "string",
+      "broadcasts[].type": "string"
+    }
   })
 });
 

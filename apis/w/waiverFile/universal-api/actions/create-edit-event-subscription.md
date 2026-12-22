@@ -3,25 +3,27 @@
 Creates an edit event subscription in WaiverFile.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/create-edit-event-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/create-edit-event-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WaiverFile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WaiverFile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/create-edit-event-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/create-edit-event-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/create-edit-event-subscription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/create-edit-event-subscription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/waiverFi
   },
   body: JSON.stringify({
     connectionId,
-    "targetUrl": "https://example.com"
+    arguments: {
+      "targetUrl": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

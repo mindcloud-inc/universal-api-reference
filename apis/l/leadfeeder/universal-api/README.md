@@ -11,59 +11,64 @@ Leadfeeder Web Visitors API for reading accounts, tracking setup, feeds, leads, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Accounts](actions/get-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadfeeder/latest/actions/get-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadfeeder/actions/get-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Lead Visits](actions/get-lead-visits.md) | GET | Retrieves visits for a lead in Leadfeeder by date range. |
-| [Get Visits](actions/get-visits.md) | GET | Retrieves visits for an account in Leadfeeder by date range. |
+| [Get Lead Visits](actions/get-lead-visits.md) | read | Retrieves visits for a lead in Leadfeeder by date range. |
+| [Get Visits](actions/get-visits.md) | read | Retrieves visits for an account in Leadfeeder by date range. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Feed Report](actions/download-feed-report.md) | GET | Retrieves a feed export report from Leadfeeder. |
+| [Download Feed Report](actions/download-feed-report.md) | read | Retrieves a feed export report from Leadfeeder. |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Leads For Custom Feed](actions/get-custom-feed-leads.md) | GET | Retrieves leads for a custom feed in Leadfeeder by date range. |
-| [Get Lead](actions/get-lead.md) | GET | Retrieves a specific lead from Leadfeeder. |
-| [Get Leads](actions/get-leads.md) | GET | Retrieves leads for an account in Leadfeeder by date range. |
+| [Get Leads For Custom Feed](actions/get-custom-feed-leads.md) | read | Retrieves leads for a custom feed in Leadfeeder by date range. |
+| [Get Lead](actions/get-lead.md) | read | Retrieves a specific lead from Leadfeeder. |
+| [Get Leads](actions/get-leads.md) | read | Retrieves leads for an account in Leadfeeder by date range. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Feed Export Status](actions/get-feed-export-status.md) | GET | Retrieves the status of a feed export in Leadfeeder. |
-| [Get Tracking Script](actions/get-tracking-script.md) | GET | Retrieves an account tracking script from Leadfeeder. |
-| [Request Feed Export](actions/request-feed-export.md) | POST | Creates a custom feed export request in Leadfeeder. |
+| [Get Feed Export Status](actions/get-feed-export-status.md) | read | Retrieves the status of a feed export in Leadfeeder. |
+| [Get Tracking Script](actions/get-tracking-script.md) | read | Retrieves an account tracking script from Leadfeeder. |
+| [Request Feed Export](actions/request-feed-export.md) | create | Creates a custom feed export request in Leadfeeder. |
 
 ### Views
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Custom Feed](actions/get-custom-feed.md) | GET | Retrieves a specific custom feed from Leadfeeder. |
-| [Get Custom Feeds](actions/get-custom-feeds.md) | GET | Retrieves custom feeds for an account in Leadfeeder. |
+| [Get Custom Feed](actions/get-custom-feed.md) | read | Retrieves a specific custom feed from Leadfeeder. |
+| [Get Custom Feeds](actions/get-custom-feeds.md) | read | Retrieves custom feeds for an account in Leadfeeder. |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves a specific account from Leadfeeder. |
-| [Get Accounts](actions/get-accounts.md) | GET | Retrieves accounts the user can access in Leadfeeder. |
+| [Get Account](actions/get-account.md) | read | Retrieves a specific account from Leadfeeder. |
+| [Get Accounts](actions/get-accounts.md) | read | Retrieves accounts the user can access in Leadfeeder. |
 

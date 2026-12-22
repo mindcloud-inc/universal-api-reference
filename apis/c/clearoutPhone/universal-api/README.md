@@ -11,46 +11,51 @@ Validate phone numbers worldwide and retrieve carrier, line type, location, and 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Available Credits](actions/get-available-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clearoutPhone/latest/actions/get-available-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clearoutPhone/actions/get-available-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Bulk Validation Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bulk Phone Number Validation](actions/create-bulk-phone-number-validation.md) | POST | Creates a bulk phone number validation job in ClearoutPhone. |
+| [Create Bulk Phone Number Validation](actions/create-bulk-phone-number-validation.md) | create | Creates a bulk phone number validation job in ClearoutPhone. |
 
 ### Bulk Validation Result File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Bulk Phone Number Validation Result](actions/download-bulk-phone-number-validation-result.md) | GET | Retrieves the result of a bulk validation job from ClearoutPhone. |
+| [Download Bulk Phone Number Validation Result](actions/download-bulk-phone-number-validation-result.md) | read | Retrieves the result of a bulk validation job from ClearoutPhone. |
 
 ### Bulk Validation Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bulk Phone Number Validation Progress Status](actions/get-bulk-phone-number-validation-progress-status.md) | GET | Retrieves the progress status of a bulk validation job in ClearoutPhone. |
+| [Get Bulk Phone Number Validation Progress Status](actions/get-bulk-phone-number-validation-progress-status.md) | read | Retrieves the progress status of a bulk validation job in ClearoutPhone. |
 
 ### Credits Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Available Credits](actions/get-available-credits.md) | GET | Retrieves the available credits from ClearoutPhone. |
+| [Get Available Credits](actions/get-available-credits.md) | read | Retrieves the available credits from ClearoutPhone. |
 
 ### Phone Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Phone Number Instantly](actions/validate-phone-number-instantly.md) | GET | Retrieves instant validation details for a phone number from ClearoutPhone. |
+| [Validate Phone Number Instantly](actions/validate-phone-number-instantly.md) | read | Retrieves instant validation details for a phone number from ClearoutPhone. |
 

@@ -11,37 +11,42 @@ Create DiffRhythm music-generation tasks, upload reference audio for style guida
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [PiAPI Account Info](actions/piapi-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPIDiffRhythm/latest/actions/piapi-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIDiffRhythm/actions/piapi-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [File Upload API](actions/file-upload-api.md) | POST | Creates a temporary file upload in PiAPI/DiffRhythm. |
+| [File Upload API](actions/file-upload-api.md) | create | Creates a temporary file upload in PiAPI/DiffRhythm. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [PiAPI Account Info](actions/piapi-account-info.md) | GET | Retrieves your account information from PiAPI/DiffRhythm. |
+| [PiAPI Account Info](actions/piapi-account-info.md) | read | Retrieves your account information from PiAPI/DiffRhythm. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Audio](actions/generate-audio.md) | POST | Creates a DiffRhythm audio task in PiAPI/DiffRhythm. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a DiffRhythm task from PiAPI/DiffRhythm. |
-| [Task List Info](actions/task-list-info.md) | GET | Retrieves active task information from PiAPI/DiffRhythm. |
-| [User Task History](actions/user-task-history.md) | GET | Retrieves your task history from PiAPI/DiffRhythm. |
+| [Generate Audio](actions/generate-audio.md) | create | Creates a DiffRhythm audio task in PiAPI/DiffRhythm. |
+| [Get Task](actions/get-task.md) | read | Retrieves a DiffRhythm task from PiAPI/DiffRhythm. |
+| [Task List Info](actions/task-list-info.md) | read | Retrieves active task information from PiAPI/DiffRhythm. |
+| [User Task History](actions/user-task-history.md) | read | Retrieves your task history from PiAPI/DiffRhythm. |
 

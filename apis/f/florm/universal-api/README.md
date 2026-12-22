@@ -11,123 +11,128 @@ Build, manage, analyze, and export Florm forms, responses, and workspace analyti
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/florm/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/florm/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (27)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Demo Token](actions/get-demo-token.md) | GET | Retrieves a demo access token from Florm. |
-| [Refresh Access Token](actions/refresh-access-token.md) | GET | Refreshes an access token in Florm. |
+| [Get Demo Token](actions/get-demo-token.md) | read | Retrieves a demo access token from Florm. |
+| [Refresh Access Token](actions/refresh-access-token.md) | read | Refreshes an access token in Florm. |
 
 ### Design Theme
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Design Themes](actions/list-public-design-themes.md) | GET | Retrieves public design themes from Florm. |
+| [List Public Design Themes](actions/list-public-design-themes.md) | read | Retrieves public design themes from Florm. |
 
 ### Export Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Form Analytics](actions/export-form-analytics.md) | POST | Creates an export task for Florm form analytics. |
-| [Export Form Answers](actions/export-form-answers.md) | POST | Creates an export task for Florm form answers. |
-| [Export Form Step Answers](actions/export-form-step-answers.md) | POST | Creates an export task for Florm form step answers. |
-| [Get Export Task](actions/get-export-task.md) | GET | Retrieves a specific Florm export task. |
+| [Export Form Analytics](actions/export-form-analytics.md) | create | Creates an export task for Florm form analytics. |
+| [Export Form Answers](actions/export-form-answers.md) | create | Creates an export task for Florm form answers. |
+| [Export Form Step Answers](actions/export-form-step-answers.md) | create | Creates an export task for Florm form step answers. |
+| [Get Export Task](actions/get-export-task.md) | read | Retrieves a specific Florm export task. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form QR Code](actions/get-form-qr-code.md) | GET | Retrieves a QR code for a Florm form. |
+| [Get Form QR Code](actions/get-form-qr-code.md) | read | Retrieves a QR code for a Florm form. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Copy Form](actions/copy-form.md) | POST | Creates a copy of a Florm form. |
-| [Create Form](actions/create-form.md) | POST | Creates a new form in Florm. |
-| [Delete Form](actions/delete-form.md) | DELETE | Deletes an existing form from Florm. |
-| [Get Form](actions/get-form.md) | GET | Retrieves a specific form from Florm. |
-| [List Forms](actions/list-forms.md) | GET | Retrieves forms from your Florm workspace. |
-| [Update Form](actions/update-form.md) | PUT | Updates an existing form in Florm. |
+| [Copy Form](actions/copy-form.md) | create | Creates a copy of a Florm form. |
+| [Create Form](actions/create-form.md) | create | Creates a new form in Florm. |
+| [Delete Form](actions/delete-form.md) | delete | Deletes an existing form from Florm. |
+| [Get Form](actions/get-form.md) | read | Retrieves a specific form from Florm. |
+| [List Forms](actions/list-forms.md) | read | Retrieves forms from your Florm workspace. |
+| [Update Form](actions/update-form.md) | update | Updates an existing form in Florm. |
 
 ### Form Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form Analytics](actions/get-form-analytics.md) | GET | Retrieves analytics for a Florm form. |
+| [Get Form Analytics](actions/get-form-analytics.md) | read | Retrieves analytics for a Florm form. |
 
 ### Form Analytics Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form Analytics Summary](actions/get-form-analytics-summary.md) | GET | Retrieves analytics summary for a Florm form. |
+| [Get Form Analytics Summary](actions/get-form-analytics-summary.md) | read | Retrieves analytics summary for a Florm form. |
 
 ### Form Answer List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Answers](actions/list-form-answers.md) | GET | Retrieves answers for a Florm form. |
+| [List Form Answers](actions/list-form-answers.md) | read | Retrieves answers for a Florm form. |
 
 ### Form Step Answer List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Step Answers](actions/list-form-step-answers.md) | GET | Retrieves answers for a Florm form step. |
+| [List Form Step Answers](actions/list-form-step-answers.md) | read | Retrieves answers for a Florm form step. |
 
 ### Magic Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Magic Link](actions/create-magic-link.md) | POST | Creates a login magic link in Florm. |
+| [Create Magic Link](actions/create-magic-link.md) | create | Creates a login magic link in Florm. |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Login With Magic Link](actions/login-with-magic-link.md) | GET | Logs into Florm with a magic link. |
-| [Logout](actions/logout.md) | DELETE | Logs out the current Florm session. |
+| [Login With Magic Link](actions/login-with-magic-link.md) | read | Logs into Florm with a magic link. |
+| [Logout](actions/logout.md) | delete | Logs out the current Florm session. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Healthcheck](actions/get-healthcheck.md) | GET | Retrieves the current Florm healthcheck status. |
+| [Get Healthcheck](actions/get-healthcheck.md) | read | Retrieves the current Florm healthcheck status. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Team](actions/get-my-team.md) | GET | Retrieves your current team from Florm. |
+| [Get My Team](actions/get-my-team.md) | read | Retrieves your current team from Florm. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET | Retrieves your user profile from Florm. |
-| [Update My Profile](actions/update-my-profile.md) | PUT | Updates your user profile in Florm. |
+| [Get My Profile](actions/get-my-profile.md) | read | Retrieves your user profile from Florm. |
+| [Update My Profile](actions/update-my-profile.md) | update | Updates your user profile in Florm. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Workspace](actions/get-my-workspace.md) | GET | Retrieves your private workspace from Florm. |
+| [Get My Workspace](actions/get-my-workspace.md) | read | Retrieves your private workspace from Florm. |
 
 ### Workspace Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workspace Metrics](actions/get-workspace-metrics.md) | GET | Retrieves metrics for a Florm workspace. |
+| [Get Workspace Metrics](actions/get-workspace-metrics.md) | read | Retrieves metrics for a Florm workspace. |
 

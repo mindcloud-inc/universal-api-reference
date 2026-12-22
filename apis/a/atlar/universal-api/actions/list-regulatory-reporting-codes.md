@@ -3,28 +3,38 @@
 Retrieves regulatory reporting codes from Atlar.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/atlar/latest/actions/list-regulatory-reporting-codes
+POST https://connect.mindcloud.co/v2/universal/apps/atlar/actions/list-regulatory-reporting-codes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Atlar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Atlar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/atlar/latest/actions/list-regulatory-reporting-codes?connectionId=$CONNECTION_ID&market=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atlar/actions/list-regulatory-reporting-codes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "market": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "market": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/atlar/latest/actions/list-regulatory-reporting-codes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/atlar/actions/list-regulatory-reporting-codes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "market": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

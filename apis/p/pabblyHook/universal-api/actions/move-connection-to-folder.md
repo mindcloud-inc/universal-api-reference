@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/pabblyHook/latest/actions/move-connection-to-folder
+POST https://connect.mindcloud.co/v2/universal/apps/pabblyHook/actions/move-connection-to-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pabbly Hook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pabbly Hook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pabblyHook/latest/actions/move-connection-to-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pabblyHook/actions/move-connection-to-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "connectionIds[]": "conn_4d2890e85bc340b3be31406456a1a7a6",
-  "fromFolderId": "664ef7516cf2e1f425971214",
-  "toFolderId": "664edfc3b2be40a4309362be"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "connectionIds[]": "conn_4d2890e85bc340b3be31406456a1a7a6",
+    "fromFolderId": "664ef7516cf2e1f425971214",
+    "toFolderId": "664edfc3b2be40a4309362be"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pabblyHook/latest/actions/move-connection-to-folder', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pabblyHook/actions/move-connection-to-folder/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "connectionIds[]": "conn_4d2890e85bc340b3be31406456a1a7a6",
-    "fromFolderId": "664ef7516cf2e1f425971214",
-    "toFolderId": "664edfc3b2be40a4309362be"
+    arguments: {
+      "connectionIds[]": "conn_4d2890e85bc340b3be31406456a1a7a6",
+      "fromFolderId": "664ef7516cf2e1f425971214",
+      "toFolderId": "664edfc3b2be40a4309362be"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

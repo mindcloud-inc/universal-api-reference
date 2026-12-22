@@ -3,30 +3,32 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pagePixels/latest/actions/create-website-domain-research-request
+POST https://connect.mindcloud.co/v2/universal/apps/pagePixels/actions/create-website-domain-research-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PagePixels `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PagePixels `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pagePixels/latest/actions/create-website-domain-research-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pagePixels/actions/create-website-domain-research-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domains[]": [
-    "string"
-  ],
-  "structures[0].data_type": "string",
-  "structures[0].data_field_name": "Ava Chen",
-  "structures[0].data_field_prompt_description": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domains[]": [
+      "string"
+    ],
+    "structures[0].data_type": "string",
+    "structures[0].data_field_name": "Ava Chen",
+    "structures[0].data_field_prompt_description": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pagePixels/latest/actions/create-website-domain-research-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pagePixels/actions/create-website-domain-research-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pagePixe
   },
   body: JSON.stringify({
     connectionId,
-    "domains[]": ["string"],
-    "structures[0].data_type": "string",
-    "structures[0].data_field_name": "Ava Chen",
-    "structures[0].data_field_prompt_description": "string"
+    arguments: {
+      "domains[]": ["string"],
+      "structures[0].data_type": "string",
+      "structures[0].data_field_name": "Ava Chen",
+      "structures[0].data_field_prompt_description": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

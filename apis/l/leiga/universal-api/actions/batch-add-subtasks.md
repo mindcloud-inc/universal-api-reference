@@ -3,25 +3,27 @@
 Creates multiple new subtasks in Leiga.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/leiga/latest/actions/batch-add-subtasks
+POST https://connect.mindcloud.co/v2/universal/apps/leiga/actions/batch-add-subtasks/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leiga `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leiga `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leiga/latest/actions/batch-add-subtasks" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leiga/actions/batch-add-subtasks/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "issueId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "issueId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leiga/latest/actions/batch-add-subtasks', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leiga/actions/batch-add-subtasks/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leiga/la
   },
   body: JSON.stringify({
     connectionId,
-    "issueId": 1
+    arguments: {
+      "issueId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

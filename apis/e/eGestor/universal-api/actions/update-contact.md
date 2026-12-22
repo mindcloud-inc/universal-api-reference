@@ -3,37 +3,41 @@
 Updates an existing contact in eGestor.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/eGestor/latest/actions/update-contact
+POST https://connect.mindcloud.co/v2/universal/apps/eGestor/actions/update-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a eGestor `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a eGestor `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/eGestor/latest/actions/update-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eGestor/actions/update-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "codigo": "1",
-  "nome": "MindCloud Stage3 Contact Updated",
-  "tipo[]": "cliente"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "codigo": "1",
+    "nome": "MindCloud Stage3 Contact Updated",
+    "tipo[]": "cliente"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eGestor/latest/actions/update-contact', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eGestor/actions/update-contact/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "codigo": "1",
-    "nome": "MindCloud Stage3 Contact Updated",
-    "tipo[]": "cliente"
+    arguments: {
+      "codigo": "1",
+      "nome": "MindCloud Stage3 Contact Updated",
+      "tipo[]": "cliente"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

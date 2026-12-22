@@ -3,35 +3,39 @@
 Updates a ticket group in Checkout Page.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/update-ticket-group
+POST https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/update-ticket-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Checkout Page `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Checkout Page `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/update-ticket-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/update-ticket-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "pageId": "string",
-  "ticketGroupId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pageId": "string",
+    "ticketGroupId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/update-ticket-group', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/update-ticket-group/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "pageId": "string",
-    "ticketGroupId": "string"
+    arguments: {
+      "pageId": "string",
+      "ticketGroupId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates a test webhook submission in Lulu.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lulu/latest/actions/test-webhook-submission
+POST https://connect.mindcloud.co/v2/universal/apps/lulu/actions/test-webhook-submission/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lulu `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lulu `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lulu/latest/actions/test-webhook-submission" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lulu/actions/test-webhook-submission/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "6b522ab9-31ec-4418-a904-95436160d4a8",
-  "topic": "PRINT_JOB_STATUS_CHANGED"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "6b522ab9-31ec-4418-a904-95436160d4a8",
+    "topic": "PRINT_JOB_STATUS_CHANGED"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lulu/latest/actions/test-webhook-submission', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lulu/actions/test-webhook-submission/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lulu/lat
   },
   body: JSON.stringify({
     connectionId,
-    "id": "6b522ab9-31ec-4418-a904-95436160d4a8",
-    "topic": "PRINT_JOB_STATUS_CHANGED"
+    arguments: {
+      "id": "6b522ab9-31ec-4418-a904-95436160d4a8",
+      "topic": "PRINT_JOB_STATUS_CHANGED"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

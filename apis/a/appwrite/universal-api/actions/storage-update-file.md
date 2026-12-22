@@ -3,35 +3,39 @@
 Updates the file in your Appwrite project.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/storage-update-file
+POST https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/storage-update-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Appwrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Appwrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/storage-update-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/storage-update-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bucketId": "string",
-  "fileId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bucketId": "string",
+    "fileId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/storage-update-file', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/storage-update-file/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "bucketId": "string",
-    "fileId": "string"
+    arguments: {
+      "bucketId": "string",
+      "fileId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

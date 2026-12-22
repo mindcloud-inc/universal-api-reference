@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Tny connection described in [authen
 Retrieves short links from Tny.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tny/latest/actions/list-links?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tny/actions/list-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tny/latest/actions/list-links?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tny/actions/list-links/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +62,19 @@ See the full [List Links action reference](actions/list-links.md), or [try it in
 Creates multiple shortened links in Tny.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tny/latest/actions/bulk-create-short-links" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tny/actions/bulk-create-short-links/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "links": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "links": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tny/latest/actions/bulk-create-short-links', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tny/actions/bulk-create-short-links/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +82,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tny/late
   },
   body: JSON.stringify({
     connectionId,
-    "links": {}
+    arguments: {
+      "links": {}
+    }
   })
 });
 

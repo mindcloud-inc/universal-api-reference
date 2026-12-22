@@ -11,69 +11,74 @@ Manage incidents, services, schedules, teams, and on-call operations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Abilities](actions/list-abilities.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pagerDuty/latest/actions/list-abilities?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pagerDuty/actions/list-abilities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Ability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Abilities](actions/list-abilities.md) | GET |  |
+| [List Abilities](actions/list-abilities.md) | read |  |
 
 ### Escalation Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Escalation Policies](actions/list-escalation-policies.md) | GET |  |
+| [List Escalation Policies](actions/list-escalation-policies.md) | read |  |
 
 ### Incident
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Incident](actions/create-incident.md) | POST |  |
-| [List Incidents](actions/list-incidents.md) | GET |  |
-| [Update Incident](actions/update-incident.md) | PUT |  |
+| [Create Incident](actions/create-incident.md) | create |  |
+| [List Incidents](actions/list-incidents.md) | read |  |
+| [Update Incident](actions/update-incident.md) | update |  |
 
 ### On-call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List On-Calls](actions/list-on-calls.md) | GET |  |
+| [List On-Calls](actions/list-on-calls.md) | read |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Schedules](actions/list-schedules.md) | GET |  |
+| [List Schedules](actions/list-schedules.md) | read |  |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Service](actions/create-service.md) | POST |  |
-| [Delete Service](actions/delete-service.md) | DELETE |  |
-| [List Services](actions/list-services.md) | GET |  |
-| [Update Service](actions/update-service.md) | PUT |  |
+| [Create Service](actions/create-service.md) | create |  |
+| [Delete Service](actions/delete-service.md) | delete |  |
+| [List Services](actions/list-services.md) | read |  |
+| [Update Service](actions/update-service.md) | update |  |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET |  |
+| [List Teams](actions/list-teams.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET |  |
+| [List Users](actions/list-users.md) | read |  |
 

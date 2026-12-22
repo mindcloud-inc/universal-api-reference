@@ -3,39 +3,43 @@
 Sends call commands to SignalWire calls.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/signalWire/latest/actions/send-call-commands
+POST https://connect.mindcloud.co/v2/universal/apps/signalWire/actions/send-call-commands/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SignalWire `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SignalWire `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/signalWire/latest/actions/send-call-commands" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signalWire/actions/send-call-commands/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "command": "string",
-  "params.from": "string",
-  "params.to": "string",
-  "params.url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "command": "string",
+    "params.from": "string",
+    "params.to": "string",
+    "params.url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signalWire/latest/actions/send-call-commands', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signalWire/actions/send-call-commands/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "command": "string",
-    "params.from": "string",
-    "params.to": "string",
-    "params.url": "https://example.com"
+    arguments: {
+      "command": "string",
+      "params.from": "string",
+      "params.to": "string",
+      "params.url": "https://example.com"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

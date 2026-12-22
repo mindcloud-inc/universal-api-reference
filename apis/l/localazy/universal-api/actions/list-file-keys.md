@@ -3,30 +3,42 @@
 Retrieves file keys for a project file in Localazy.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/localazy/latest/actions/list-file-keys
+POST https://connect.mindcloud.co/v2/universal/apps/localazy/actions/list-file-keys/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Localazy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Localazy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/localazy/latest/actions/list-file-keys?connectionId=$CONNECTION_ID&projectId=string&fileId=string&lang=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/localazy/actions/list-file-keys/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "fileId": "string",
+    "lang": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "string",
-  "fileId": "string",
-  "lang": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/localazy/latest/actions/list-file-keys?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/localazy/actions/list-file-keys/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "string",
+      "fileId": "string",
+      "lang": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 Creates a new source tag in DONNAJAMES Easy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dONNAJAMESEasy/latest/actions/create-source-tag
+POST https://connect.mindcloud.co/v2/universal/apps/dONNAJAMESEasy/actions/create-source-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DONNAJAMES Easy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DONNAJAMES Easy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dONNAJAMESEasy/latest/actions/create-source-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dONNAJAMESEasy/actions/create-source-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uuid": "string",
-  "name": "Ava Chen",
-  "color": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uuid": "string",
+    "name": "Ava Chen",
+    "color": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dONNAJAMESEasy/latest/actions/create-source-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dONNAJAMESEasy/actions/create-source-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dONNAJAM
   },
   body: JSON.stringify({
     connectionId,
-    "uuid": "string",
-    "name": "Ava Chen",
-    "color": "string"
+    arguments: {
+      "uuid": "string",
+      "name": "Ava Chen",
+      "color": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

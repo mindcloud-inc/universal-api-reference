@@ -11,136 +11,143 @@ Pinterest is a visual discovery and social commerce platform for creating and ma
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Boards](actions/list-boards.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pinterest/latest/actions/list-boards?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinterest/actions/list-boards/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Ad Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ad Account](actions/get-ad-account.md) | GET | Retrieves an ad account from Pinterest. |
-| [List Ad Accounts](actions/list-ad-accounts.md) | GET | Retrieves ad accounts from Pinterest. |
+| [Get Ad Account](actions/get-ad-account.md) | read | Retrieves an ad account from Pinterest. |
+| [List Ad Accounts](actions/list-ad-accounts.md) | read | Retrieves ad accounts from Pinterest. |
 
 ### Ad Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaigns from a Pinterest ad account. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaigns from a Pinterest ad account. |
 
 ### Ad Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ad Groups](actions/list-ad-groups.md) | GET | Retrieves ad groups from a Pinterest ad account. |
+| [List Ad Groups](actions/list-ad-groups.md) | read | Retrieves ad groups from a Pinterest ad account. |
 
 ### Ads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ads](actions/list-ads.md) | GET | Retrieves ads from a Pinterest ad account. |
+| [List Ads](actions/list-ads.md) | read | Retrieves ads from a Pinterest ad account. |
 
 ### Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Catalog Item Batch Status](actions/get-catalog-item-batch-status.md) | GET | Retrieves the status of a Pinterest catalog item batch. |
+| [Get Catalog Item Batch Status](actions/get-catalog-item-batch-status.md) | read | Retrieves the status of a Pinterest catalog item batch. |
 
 ### Board Section
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Board Section](actions/create-board-section.md) | POST | Creates a new board section in Pinterest. |
-| [Delete Board Section](actions/delete-board-section.md) | DELETE | Deletes an existing board section from Pinterest. |
-| [List Board Sections](actions/list-board-sections.md) | GET | Retrieves board sections from a Pinterest board. |
-| [Update Board Section](actions/update-board-section.md) | PUT | Updates an existing board section in Pinterest. |
+| [Create Board Section](actions/create-board-section.md) | create | Creates a new board section in Pinterest. |
+| [Delete Board Section](actions/delete-board-section.md) | delete | Deletes an existing board section from Pinterest. |
+| [List Board Sections](actions/list-board-sections.md) | read | Retrieves board sections from a Pinterest board. |
+| [Update Board Section](actions/update-board-section.md) | update | Updates an existing board section in Pinterest. |
 
 ### Boards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Board](actions/create-board.md) | POST | Creates a new board in Pinterest. |
-| [Delete Board](actions/delete-board.md) | DELETE | Deletes an existing board from Pinterest. |
-| [Get Board](actions/get-board.md) | GET | Retrieves a board from Pinterest. |
-| [List Boards](actions/list-boards.md) | GET | Retrieves the current user's boards from Pinterest. |
-| [Search Boards](actions/search-boards.md) | GET | Finds boards in Pinterest by search query. |
-| [Update Board](actions/update-board.md) | PUT | Updates an existing board in Pinterest. |
+| [Create Board](actions/create-board.md) | create | Creates a new board in Pinterest. |
+| [Delete Board](actions/delete-board.md) | delete | Deletes an existing board from Pinterest. |
+| [Get Board](actions/get-board.md) | read | Retrieves a board from Pinterest. |
+| [List Boards](actions/list-boards.md) | read | Retrieves the current user's boards from Pinterest. |
+| [Search Boards](actions/search-boards.md) | read | Finds boards in Pinterest by search query. |
+| [Update Board](actions/update-board.md) | update | Updates an existing board in Pinterest. |
 
 ### Catalogs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Catalog](actions/create-catalog.md) | POST | Creates a new catalog in Pinterest. |
-| [List Catalogs](actions/list-catalogs.md) | GET | Retrieves catalogs from Pinterest. |
-| [List Product Groups](actions/list-product-groups.md) | GET | Retrieves product groups from a Pinterest catalog. |
+| [Create Catalog](actions/create-catalog.md) | create | Creates a new catalog in Pinterest. |
+| [List Catalogs](actions/list-catalogs.md) | read | Retrieves catalogs from Pinterest. |
+| [List Product Groups](actions/list-product-groups.md) | read | Retrieves product groups from a Pinterest catalog. |
 
 ### Creative Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Pin](actions/create-pin.md) | POST | Creates a new pin in Pinterest. |
-| [Delete Pin](actions/delete-pin.md) | DELETE | Deletes an existing pin from Pinterest. |
-| [Get Pin](actions/get-pin.md) | GET | Retrieves a pin from Pinterest. |
-| [List Board Pins](actions/list-board-pins.md) | GET | Retrieves pins from a Pinterest board. |
-| [List Board Section Pins](actions/list-board-section-pins.md) | GET | Retrieves pins from a Pinterest board section. |
-| [List Pins](actions/list-pins.md) | GET | Retrieves the current user's pins from Pinterest. |
-| [Save Pin](actions/save-pin.md) | POST | Saves a pin to a Pinterest board or section. |
-| [Search Pins](actions/search-pins.md) | GET | Finds pins in Pinterest by search query. |
-| [Update Pin](actions/update-pin.md) | PUT | Updates an existing pin in Pinterest. |
+| [Create Pin](actions/create-pin.md) | create | Creates a new pin in Pinterest. |
+| [Delete Pin](actions/delete-pin.md) | delete | Deletes an existing pin from Pinterest. |
+| [Get Pin](actions/get-pin.md) | read | Retrieves a pin from Pinterest. |
+| [List Board Pins](actions/list-board-pins.md) | read | Retrieves pins from a Pinterest board. |
+| [List Board Section Pins](actions/list-board-section-pins.md) | read | Retrieves pins from a Pinterest board section. |
+| [List Pins](actions/list-pins.md) | read | Retrieves the current user's pins from Pinterest. |
+| [Save Pin](actions/save-pin.md) | create | Saves a pin to a Pinterest board or section. |
+| [Search Pins](actions/search-pins.md) | read | Finds pins in Pinterest by search query. |
+| [Update Pin](actions/update-pin.md) | update | Updates an existing pin in Pinterest. |
 
 ### Media Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Media Upload](actions/get-media-upload.md) | GET | Retrieves media upload details from Pinterest. |
-| [Register Media Upload](actions/register-media-upload.md) | POST | Registers a media upload with Pinterest. |
+| [Get Media Upload](actions/get-media-upload.md) | read | Retrieves media upload details from Pinterest. |
+| [Register Media Upload](actions/register-media-upload.md) | create | Registers a media upload with Pinterest. |
 
 ### Pin Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Top Pins Analytics](actions/get-top-pins-analytics.md) | GET | Retrieves top pin analytics from Pinterest. |
-| [Get Top Video Pins Analytics](actions/get-top-video-pins-analytics.md) | GET | Retrieves top video pin analytics from Pinterest. |
+| [Get Top Pins Analytics](actions/get-top-pins-analytics.md) | read | Retrieves top pin analytics from Pinterest. |
+| [Get Top Video Pins Analytics](actions/get-top-video-pins-analytics.md) | read | Retrieves top video pin analytics from Pinterest. |
 
 ### Pinterest Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Account Analytics](actions/get-user-account-analytics.md) | GET | Retrieves analytics for the current Pinterest user account. |
+| [Get User Account Analytics](actions/get-user-account-analytics.md) | read | Retrieves analytics for the current Pinterest user account. |
 
 ### Product Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Group](actions/get-product-group.md) | GET | Retrieves a product group from a Pinterest catalog. |
+| [Get Product Group](actions/get-product-group.md) | read | Retrieves a product group from a Pinterest catalog. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Catalog Items](actions/get-catalog-items.md) | GET | Retrieves catalog items from Pinterest. |
-| [List Products By Product Group](actions/list-products-by-product-group.md) | GET | Retrieves product pins from a Pinterest product group. |
-| [Operate On Product Pins](actions/operate-on-product-pins.md) | PUT | Operates on Pinterest catalog items in batch. |
+| [Get Catalog Items](actions/get-catalog-items.md) | read | Retrieves catalog items from Pinterest. |
+| [List Products By Product Group](actions/list-products-by-product-group.md) | read | Retrieves product pins from a Pinterest product group. |
+| [Operate On Product Pins](actions/operate-on-product-pins.md) | update | Operates on Pinterest catalog items in batch. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ad Account Analytics](actions/list-ad-account-analytics.md) | GET | Retrieves paid ad spend and click metrics for a Pinterest ad account. |
+| [List Ad Account Analytics](actions/list-ad-account-analytics.md) | read | Retrieves paid ad spend and click metrics for a Pinterest ad account. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Account](actions/get-user-account.md) | GET | Retrieves the current user account from Pinterest. |
-| [List Followers](actions/list-followers.md) | GET | Retrieves the current user's followers from Pinterest. |
+| [Get User Account](actions/get-user-account.md) | read | Retrieves the current user account from Pinterest. |
+| [List Followers](actions/list-followers.md) | read | Retrieves the current user's followers from Pinterest. |
 

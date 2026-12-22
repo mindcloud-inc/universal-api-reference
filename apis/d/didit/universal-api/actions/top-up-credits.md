@@ -3,25 +3,27 @@
 Creates a credit top-up request in Didit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/didit/latest/actions/top-up-credits
+POST https://connect.mindcloud.co/v2/universal/apps/didit/actions/top-up-credits/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Didit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Didit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/didit/latest/actions/top-up-credits" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/didit/actions/top-up-credits/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "amountInDollars": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "amountInDollars": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/didit/latest/actions/top-up-credits', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/didit/actions/top-up-credits/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/didit/la
   },
   body: JSON.stringify({
     connectionId,
-    "amountInDollars": 1
+    arguments: {
+      "amountInDollars": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

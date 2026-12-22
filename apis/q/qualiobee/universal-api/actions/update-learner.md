@@ -3,35 +3,39 @@
 Updates an existing learner in Qualiobee.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/qualiobee/latest/actions/update-learner
+POST https://connect.mindcloud.co/v2/universal/apps/qualiobee/actions/update-learner/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Qualiobee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Qualiobee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/qualiobee/latest/actions/update-learner" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qualiobee/actions/update-learner/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationUuid": "string",
-  "learnerUuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationUuid": "string",
+    "learnerUuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qualiobee/latest/actions/update-learner', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qualiobee/actions/update-learner/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "organizationUuid": "string",
-    "learnerUuid": "string"
+    arguments: {
+      "organizationUuid": "string",
+      "learnerUuid": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

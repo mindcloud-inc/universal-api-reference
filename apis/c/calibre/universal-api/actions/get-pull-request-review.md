@@ -3,29 +3,40 @@
 Retrieves a pull request review by branch from Calibre.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/calibre/latest/actions/get-pull-request-review
+POST https://connect.mindcloud.co/v2/universal/apps/calibre/actions/get-pull-request-review/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calibre `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calibre `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/calibre/latest/actions/get-pull-request-review?connectionId=$CONNECTION_ID&variables.site=string&variables.branch=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calibre/actions/get-pull-request-review/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.site": "string",
+    "variables.branch": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "variables.site": "string",
-  "variables.branch": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/calibre/latest/actions/get-pull-request-review?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calibre/actions/get-pull-request-review/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "variables.site": "string",
+      "variables.branch": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

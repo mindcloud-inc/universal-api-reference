@@ -3,29 +3,40 @@
 Retrieves a block from Infura Ethereum by hash.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/infuraEthereum/latest/actions/get-block-by-hash
+POST https://connect.mindcloud.co/v2/universal/apps/infuraEthereum/actions/get-block-by-hash/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Infura Ethereum `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Infura Ethereum `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/infuraEthereum/latest/actions/get-block-by-hash?connectionId=$CONNECTION_ID&params%5B0%5D=0x9fbe0dddf11177f92883a623873ff29e5d33c48b2d9ebdd110b4b962e1ad86ef&params%5B1%5D=false" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/infuraEthereum/actions/get-block-by-hash/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "params[0]": "0x9fbe0dddf11177f92883a623873ff29e5d33c48b2d9ebdd110b4b962e1ad86ef",
+    "params[1]": "false"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "params[0]": "0x9fbe0dddf11177f92883a623873ff29e5d33c48b2d9ebdd110b4b962e1ad86ef",
-  "params[1]": "false"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/infuraEthereum/latest/actions/get-block-by-hash?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/infuraEthereum/actions/get-block-by-hash/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "params[0]": "0x9fbe0dddf11177f92883a623873ff29e5d33c48b2d9ebdd110b4b962e1ad86ef",
+      "params[1]": "false"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

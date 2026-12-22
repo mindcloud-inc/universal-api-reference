@@ -3,27 +3,29 @@
 Creates a new activity in 5pm.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pm/latest/actions/create-activity
+POST https://connect.mindcloud.co/v2/universal/apps/pm/actions/create-activity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 5pm `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 5pm `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pm/latest/actions/create-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pm/actions/create-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "activity.taskId": "string",
-  "activity.text": "string",
-  "activity.type": "msg"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activity.taskId": "string",
+    "activity.text": "string",
+    "activity.type": "msg"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pm/latest/actions/create-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pm/actions/create-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pm/lates
   },
   body: JSON.stringify({
     connectionId,
-    "activity.taskId": "string",
-    "activity.text": "string",
-    "activity.type": "msg"
+    arguments: {
+      "activity.taskId": "string",
+      "activity.text": "string",
+      "activity.type": "msg"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

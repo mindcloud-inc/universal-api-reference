@@ -3,31 +3,33 @@
 Pings the Beamer API to verify connectivity.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/beamer/latest/actions/ping-api
+POST https://connect.mindcloud.co/v2/universal/apps/beamer/actions/ping-api/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Beamer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Beamer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/beamer/latest/actions/ping-api" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beamer/actions/ping-api/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/beamer/latest/actions/ping-api', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beamer/actions/ping-api/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

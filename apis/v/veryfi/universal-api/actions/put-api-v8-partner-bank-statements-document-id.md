@@ -3,58 +3,24 @@
 Updates an existing bank statement in Veryfi.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/put-api-v8-partner-bank-statements-document-id
+POST https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/put-api-v8-partner-bank-statements-document-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Veryfi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Veryfi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/put-api-v8-partner-bank-statements-document-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/put-api-v8-partner-bank-statements-document-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string",
-  "accounts[]": [
-    {}
-  ],
-  "accountHolderAddress": {},
-  "accountHolderName": {},
-  "accountNumber": {},
-  "accountType": {},
-  "accountVatNumber": {},
-  "bankAddress": {},
-  "bankName": {},
-  "bankVatNumber": {},
-  "bankWebsite": {},
-  "beginningBalance": {},
-  "currencyCode": {},
-  "dueDate": {},
-  "endingBalance": {},
-  "ibanNumber": {},
-  "minimumDue": {},
-  "periodEndDate": {},
-  "periodStartDate": {},
-  "routingNumber": {},
-  "statementDate": {},
-  "statementNumber": {},
-  "swift": {}
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/put-api-v8-partner-bank-statements-document-id', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "documentId": "string",
-    "accounts[]": [{}],
+    "accounts[]": [
+      {}
+    ],
     "accountHolderAddress": {},
     "accountHolderName": {},
     "accountNumber": {},
@@ -76,6 +42,44 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/veryfi/l
     "statementDate": {},
     "statementNumber": {},
     "swift": {}
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/put-api-v8-partner-bank-statements-document-id/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentId": "string",
+      "accounts[]": [{}],
+      "accountHolderAddress": {},
+      "accountHolderName": {},
+      "accountNumber": {},
+      "accountType": {},
+      "accountVatNumber": {},
+      "bankAddress": {},
+      "bankName": {},
+      "bankVatNumber": {},
+      "bankWebsite": {},
+      "beginningBalance": {},
+      "currencyCode": {},
+      "dueDate": {},
+      "endingBalance": {},
+      "ibanNumber": {},
+      "minimumDue": {},
+      "periodEndDate": {},
+      "periodStartDate": {},
+      "routingNumber": {},
+      "statementDate": {},
+      "statementNumber": {},
+      "swift": {}
+    }
   })
 });
 
@@ -84,7 +88,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Creates an AI-generated image in DeepAI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/deepAI/latest/actions/generate-image
+POST https://connect.mindcloud.co/v2/universal/apps/deepAI/actions/generate-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DeepAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DeepAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deepAI/latest/actions/generate-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepAI/actions/generate-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "A watercolor fox sitting in a forest"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "A watercolor fox sitting in a forest"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deepAI/latest/actions/generate-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deepAI/actions/generate-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deepAI/l
   },
   body: JSON.stringify({
     connectionId,
-    "text": "A watercolor fox sitting in a forest"
+    arguments: {
+      "text": "A watercolor fox sitting in a forest"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

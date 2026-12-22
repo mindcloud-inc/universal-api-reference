@@ -3,29 +3,40 @@
 Exports a SeekTable report in the requested format.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/seekTable/latest/actions/export-report
+POST https://connect.mindcloud.co/v2/universal/apps/seekTable/actions/export-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SeekTable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SeekTable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/seekTable/latest/actions/export-report?connectionId=$CONNECTION_ID&reportId=b1fcc6be555b4cca91843c86a414da77&format=csv" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seekTable/actions/export-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reportId": "b1fcc6be555b4cca91843c86a414da77",
+    "format": "csv"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "reportId": "b1fcc6be555b4cca91843c86a414da77",
-  "format": "csv"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/seekTable/latest/actions/export-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seekTable/actions/export-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "reportId": "b1fcc6be555b4cca91843c86a414da77",
+      "format": "csv"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

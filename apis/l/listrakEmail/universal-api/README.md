@@ -11,38 +11,45 @@ Manage contacts, campaigns, and email analytics
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get List](actions/get-list.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/listrakEmail/latest/actions/get-list?connectionId=$CONNECTION_ID&listID=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/listrakEmail/actions/get-list/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listID": "string"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get List](actions/get-list.md) | GET |  |
-| [List Lists](actions/list-lists.md) | GET |  |
+| [Get List](actions/get-list.md) | read |  |
+| [List Lists](actions/list-lists.md) | read |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Message](actions/get-message.md) | GET |  |
-| [Get Transactional Message](actions/get-transactional-message.md) | GET |  |
-| [List Messages](actions/list-messages.md) | GET |  |
-| [List Transactional Messages](actions/list-transactional-messages.md) | GET |  |
+| [Get Message](actions/get-message.md) | read |  |
+| [Get Transactional Message](actions/get-transactional-message.md) | read |  |
+| [List Messages](actions/list-messages.md) | read |  |
+| [List Transactional Messages](actions/list-transactional-messages.md) | read |  |
 
 ### Transactional Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Transactional Email](actions/send-transactional-email.md) | POST |  |
+| [Send Transactional Email](actions/send-transactional-email.md) | create |  |
 

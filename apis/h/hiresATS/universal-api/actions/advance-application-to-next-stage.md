@@ -3,33 +3,37 @@
 Advances an application to the next stage in 100Hires ATS.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/hiresATS/latest/actions/advance-application-to-next-stage
+POST https://connect.mindcloud.co/v2/universal/apps/hiresATS/actions/advance-application-to-next-stage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 100Hires ATS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 100Hires ATS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/hiresATS/latest/actions/advance-application-to-next-stage" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hiresATS/actions/advance-application-to-next-stage/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "4806315"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "4806315"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hiresATS/latest/actions/advance-application-to-next-stage', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hiresATS/actions/advance-application-to-next-stage/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "4806315"
+    arguments: {
+      "id": "4806315"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

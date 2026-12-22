@@ -3,33 +3,37 @@
 Cancels a leave request in Zoho People.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zohoPeople/latest/actions/cancel-leave-request
+POST https://connect.mindcloud.co/v2/universal/apps/zohoPeople/actions/cancel-leave-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho People `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho People `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoPeople/latest/actions/cancel-leave-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoPeople/actions/cancel-leave-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recordId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recordId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoPeople/latest/actions/cancel-leave-request', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoPeople/actions/cancel-leave-request/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "recordId": "string"
+    arguments: {
+      "recordId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

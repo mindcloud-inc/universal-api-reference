@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Go4Clients connection described in 
 Retrieves plan and wallet balances from Go4Clients.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/get-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/get-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,27 +54,31 @@ See the full [Get Balance action reference](actions/get-balance.md), or [try it 
 Adds calls to an existing Go4Clients voice campaign.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/add-calls-to-voice-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/add-calls-to-voice-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "voiceCampaignId": "69dd2799f931660008cdc96f",
-  "destinationsList[]": "573004445566"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "voiceCampaignId": "69dd2799f931660008cdc96f",
+    "destinationsList[]": "573004445566"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/add-calls-to-voice-campaign', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/add-calls-to-voice-campaign/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "voiceCampaignId": "69dd2799f931660008cdc96f",
-    "destinationsList[]": "573004445566"
+    arguments: {
+      "voiceCampaignId": "69dd2799f931660008cdc96f",
+      "destinationsList[]": "573004445566"
+    }
   })
 });
 

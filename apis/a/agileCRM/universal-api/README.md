@@ -11,58 +11,65 @@ Manage contacts, track deals, automate marketing, and support customers.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agileCRM/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agileCRM/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (17)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST | Creates a new company in Agile CRM. |
-| [Delete Company](actions/delete-company.md) | DELETE | Deletes an existing company from Agile CRM. |
-| [List Companies](actions/list-companies.md) | GET | Finds companies in Agile CRM by filters. |
-| [Update Company](actions/update-company.md) | PUT | Updates an existing company in Agile CRM. |
+| [Create Company](actions/create-company.md) | create | Creates a new company in Agile CRM. |
+| [Delete Company](actions/delete-company.md) | delete | Deletes an existing company from Agile CRM. |
+| [List Companies](actions/list-companies.md) | read | Finds companies in Agile CRM by filters. |
+| [Update Company](actions/update-company.md) | update | Updates an existing company in Agile CRM. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Agile CRM. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Agile CRM. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Agile CRM by ID. |
-| [List Contacts](actions/list-contacts.md) | GET | Finds contacts in Agile CRM by filters. |
-| [Search Contacts and Companies](actions/search-contacts-and-companies.md) | GET | Finds contacts and companies in Agile CRM. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Agile CRM. |
-| [Update Contact Tags](actions/update-contact-tags.md) | PUT | Updates tags for a contact in Agile CRM. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Agile CRM. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from Agile CRM. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Agile CRM by ID. |
+| [List Contacts](actions/list-contacts.md) | read | Finds contacts in Agile CRM by filters. |
+| [Search Contacts and Companies](actions/search-contacts-and-companies.md) | read | Finds contacts and companies in Agile CRM. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Agile CRM. |
+| [Update Contact Tags](actions/update-contact-tags.md) | update | Updates tags for a contact in Agile CRM. |
 
 ### Deals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Deal](actions/create-deal.md) | POST | Creates a new deal in Agile CRM. |
-| [Delete Deal](actions/delete-deal.md) | DELETE | Deletes an existing deal from Agile CRM. |
-| [List Deals](actions/list-deals.md) | GET | Finds deals in Agile CRM by filters. |
-| [Update Deal](actions/update-deal.md) | PUT | Updates an existing deal in Agile CRM. |
+| [Create Deal](actions/create-deal.md) | create | Creates a new deal in Agile CRM. |
+| [Delete Deal](actions/delete-deal.md) | delete | Deletes an existing deal from Agile CRM. |
+| [List Deals](actions/list-deals.md) | read | Finds deals in Agile CRM by filters. |
+| [Update Deal](actions/update-deal.md) | update | Updates an existing deal in Agile CRM. |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST | Creates a new note in Agile CRM. |
+| [Create Note](actions/create-note.md) | create | Creates a new note in Agile CRM. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in Agile CRM. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in Agile CRM. |
 

@@ -3,27 +3,29 @@
 Creates a batch of model events in HoneyHive.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/create-model-event-batch
+POST https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/create-model-event-batch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HoneyHive `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HoneyHive `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/create-model-event-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/create-model-event-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "modelEvents[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "modelEvents[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/create-model-event-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/create-model-event-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/honeyHiv
   },
   body: JSON.stringify({
     connectionId,
-    "modelEvents[]": [{}]
+    arguments: {
+      "modelEvents[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

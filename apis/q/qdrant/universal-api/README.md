@@ -11,22 +11,27 @@ Qdrant: Store, search, and manage vector collections
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Collections](actions/list-collections.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/qdrant/latest/actions/list-collections?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qdrant/actions/list-collections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collections](actions/list-collections.md) | GET | Retrieves all existing collections from Qdrant. |
+| [List Collections](actions/list-collections.md) | read | Retrieves all existing collections from Qdrant. |
 

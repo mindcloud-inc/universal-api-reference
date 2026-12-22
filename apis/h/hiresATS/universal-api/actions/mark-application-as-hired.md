@@ -3,33 +3,37 @@
 Marks an application as hired in 100Hires ATS.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/hiresATS/latest/actions/mark-application-as-hired
+POST https://connect.mindcloud.co/v2/universal/apps/hiresATS/actions/mark-application-as-hired/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 100Hires ATS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 100Hires ATS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/hiresATS/latest/actions/mark-application-as-hired" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hiresATS/actions/mark-application-as-hired/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "4804848"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "4804848"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hiresATS/latest/actions/mark-application-as-hired', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hiresATS/actions/mark-application-as-hired/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "4804848"
+    arguments: {
+      "id": "4804848"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

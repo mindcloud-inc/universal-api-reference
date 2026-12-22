@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/stiply/latest/actions/cancel-sign-request": {
-      "put": {
+    "/v2/universal/apps/stiply/actions/cancel-sign-request/run": {
+      "post": {
         "operationId": "stiply.cancel-sign-request",
         "summary": "Cancel Sign Request",
         "description": "Cancels an existing Stiply sign request.",
@@ -40,26 +40,34 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "signRequest",
-                  "notifySigners"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "signRequest": {
-                    "type": "number",
-                    "description": "Id of the signrequest."
-                  },
-                  "notifySigners": {
-                    "type": "boolean",
-                    "description": "Provide whether the signers needs to be informed about the cancelation of the sign request."
-                  },
-                  "cancellationMessage": {
-                    "type": "string",
-                    "description": "Optional message to show the signers."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest",
+                      "notifySigners"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      },
+                      "notifySigners": {
+                        "type": "boolean",
+                        "description": "Provide whether the signers needs to be informed about the cancelation of the sign request."
+                      },
+                      "cancellationMessage": {
+                        "type": "string",
+                        "description": "Optional message to show the signers."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -76,8 +84,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -102,122 +109,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/delete-sign-request": {
-      "delete": {
+    "/v2/universal/apps/stiply/actions/delete-sign-request/run": {
+      "post": {
         "operationId": "stiply.delete-sign-request",
         "summary": "Delete Sign Request",
         "description": "Deletes an existing sign request from Stiply.",
@@ -229,27 +148,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -259,8 +190,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -285,122 +215,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/download-proof-document": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/download-proof-document/run": {
+      "post": {
         "operationId": "stiply.download-proof-document",
         "summary": "Download Proof Document",
         "description": "Downloads the proof document for a completed Stiply sign request.",
@@ -412,36 +254,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -451,8 +300,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -477,122 +325,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/download-sign-request-document": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/download-sign-request-document/run": {
+      "post": {
         "operationId": "stiply.download-sign-request-document",
         "summary": "Download Sign Request Document",
         "description": "Downloads a Stiply sign request document as a PDF.",
@@ -604,46 +364,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "document",
-            "in": "query",
-            "required": true,
-            "description": "Id of the document.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the document."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest",
+                      "document"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      },
+                      "document": {
+                        "type": "number",
+                        "description": "Id of the document."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -653,8 +415,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -679,122 +440,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/download-sign-request-files": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/download-sign-request-files/run": {
+      "post": {
         "operationId": "stiply.download-sign-request-files",
         "summary": "Download Sign Request Files",
         "description": "Downloads Stiply sign request documents as a ZIP file.",
@@ -806,36 +479,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -845,8 +525,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -871,122 +550,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/download-signer-attachment": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/download-signer-attachment/run": {
+      "post": {
         "operationId": "stiply.download-signer-attachment",
         "summary": "Download Signer Attachment",
         "description": "Downloads a signer attachment from a Stiply sign request.",
@@ -998,46 +589,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "signerAttachment",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signer attachment.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signer attachment."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest",
+                      "signerAttachment"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      },
+                      "signerAttachment": {
+                        "type": "number",
+                        "description": "Id of the signer attachment."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1047,8 +640,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1073,122 +665,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/download-signer-attachments": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/download-signer-attachments/run": {
+      "post": {
         "operationId": "stiply.download-signer-attachments",
         "summary": "Download Signer Attachments",
         "description": "Downloads all attachments uploaded by a Stiply signer.",
@@ -1200,46 +704,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "signer",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signer.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signer."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest",
+                      "signer"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      },
+                      "signer": {
+                        "type": "number",
+                        "description": "Id of the signer."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1249,8 +755,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1275,122 +780,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/extend-sign-request-term": {
-      "put": {
+    "/v2/universal/apps/stiply/actions/extend-sign-request-term/run": {
+      "post": {
         "operationId": "stiply.extend-sign-request-term",
         "summary": "Extend Sign Request Term",
         "description": "Extends the term of a Stiply sign request.",
@@ -1409,26 +826,34 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "signRequest",
-                  "term"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "signRequest": {
-                    "type": "number",
-                    "description": "Id of the signrequest."
-                  },
-                  "term": {
-                    "type": "string",
-                    "description": "2 digit code representing the sign term (1d = one day, 2w = two weeks, 3m = three months).\nWhen omitted, the account's configured default term will be used."
-                  },
-                  "notifySigners": {
-                    "type": "boolean",
-                    "description": "Provide whether the signers needs to be informed about the extension of the term of the sign request."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest",
+                      "term"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      },
+                      "term": {
+                        "type": "string",
+                        "description": "2 digit code representing the sign term (1d = one day, 2w = two weeks, 3m = three months).\nWhen omitted, the account's configured default term will be used."
+                      },
+                      "notifySigners": {
+                        "type": "boolean",
+                        "description": "Provide whether the signers needs to be informed about the extension of the term of the sign request."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1445,8 +870,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1471,122 +895,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/get-sign-request": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/get-sign-request/run": {
+      "post": {
         "operationId": "stiply.get-sign-request",
         "summary": "Get Sign Request",
         "description": "Retrieves a sign request from Stiply by ID.",
@@ -1598,36 +934,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1637,8 +980,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1780,122 +1122,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/get-sign-request-by-external-key": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/get-sign-request-by-external-key/run": {
+      "post": {
         "operationId": "stiply.get-sign-request-by-external-key",
         "summary": "Get Sign Request by External Key",
         "description": "Retrieves a Stiply sign request by external key.",
@@ -1907,36 +1161,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "externalKey",
-            "in": "query",
-            "required": true,
-            "description": "External key.",
-            "schema": {
-              "type": "string",
-              "description": "External key."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "externalKey"
+                    ],
+                    "properties": {
+                      "externalKey": {
+                        "type": "string",
+                        "description": "External key."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1946,8 +1207,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2089,122 +1349,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/get-sign-request-by-key": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/get-sign-request-by-key/run": {
+      "post": {
         "operationId": "stiply.get-sign-request-by-key",
         "summary": "Get Sign Request by Key",
         "description": "Retrieves a Stiply sign request by key.",
@@ -2216,36 +1388,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequestKey",
-            "in": "query",
-            "required": true,
-            "description": "Key of the signrequest.",
-            "schema": {
-              "type": "string",
-              "description": "Key of the signrequest."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequestKey"
+                    ],
+                    "properties": {
+                      "signRequestKey": {
+                        "type": "string",
+                        "description": "Key of the signrequest."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2255,8 +1434,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2398,122 +1576,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/get-sign-request-signer": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/get-sign-request-signer/run": {
+      "post": {
         "operationId": "stiply.get-sign-request-signer",
         "summary": "Get Sign Request Signer",
         "description": "Retrieves a signer from a Stiply sign request.",
@@ -2525,46 +1615,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "signer",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signer.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signer."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest",
+                      "signer"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      },
+                      "signer": {
+                        "type": "number",
+                        "description": "Id of the signer."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2574,8 +1666,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2731,122 +1822,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/get-signer-attachment": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/get-signer-attachment/run": {
+      "post": {
         "operationId": "stiply.get-signer-attachment",
         "summary": "Get Signer Attachment",
         "description": "Retrieves a signer attachment from a Stiply sign request.",
@@ -2858,46 +1861,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "signerAttachment",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signer attachment.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signer attachment."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest",
+                      "signerAttachment"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      },
+                      "signerAttachment": {
+                        "type": "number",
+                        "description": "Id of the signer attachment."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2907,8 +1912,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2961,122 +1965,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/list-sign-request-documents": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/list-sign-request-documents/run": {
+      "post": {
         "operationId": "stiply.list-sign-request-documents",
         "summary": "List Sign Request Documents",
         "description": "Retrieves documents for a Stiply sign request.",
@@ -3088,36 +2004,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3127,8 +2050,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3181,122 +2103,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/list-sign-request-progress": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/list-sign-request-progress/run": {
+      "post": {
         "operationId": "stiply.list-sign-request-progress",
         "summary": "List Sign Request Progress",
         "description": "Retrieves progress entries for a Stiply sign request.",
@@ -3308,36 +2142,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3347,8 +2188,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3397,122 +2237,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/list-sign-request-signers": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/list-sign-request-signers/run": {
+      "post": {
         "operationId": "stiply.list-sign-request-signers",
         "summary": "List Sign Request Signers",
         "description": "Retrieves signers for a Stiply sign request.",
@@ -3524,36 +2276,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3563,8 +2322,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3629,122 +2387,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/list-sign-requests": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/list-sign-requests/run": {
+      "post": {
         "operationId": "stiply.list-sign-requests",
         "summary": "List Sign Requests",
         "description": "Retrieves sign requests available in Stiply.",
@@ -3756,65 +2426,51 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "description": "When provided, only sign requests with the provided status are fetched.",
-            "schema": {
-              "type": "string",
-              "description": "When provided, only sign requests with the provided status are fetched."
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of records to return.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Number of records to skip before returning results.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "required": false,
-            "description": "Fields to sort by, with an optional direction for each field.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "description": "When provided, only sign requests with the provided status are fetched."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum number of records to return."
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of records to skip before returning results."
+                  },
+                  "sort": {
+                    "type": "string",
+                    "description": "Comma-separated fields to sort by. Prefix a field with - for descending order."
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3824,8 +2480,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3914,122 +2569,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/list-signer-attachments": {
-      "get": {
+    "/v2/universal/apps/stiply/actions/list-signer-attachments/run": {
+      "post": {
         "operationId": "stiply.list-signer-attachments",
         "summary": "List Signer Attachments",
         "description": "Retrieves signer attachments for a Stiply sign request.",
@@ -4041,36 +2608,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "signRequest",
-            "in": "query",
-            "required": true,
-            "description": "Id of the signrequest.",
-            "schema": {
-              "type": "number",
-              "description": "Id of the signrequest."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -4080,8 +2654,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4126,121 +2699,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/send-sign-request": {
+    "/v2/universal/apps/stiply/actions/send-sign-request/run": {
       "post": {
         "operationId": "stiply.send-sign-request",
         "summary": "Send Sign Request",
@@ -4260,220 +2745,228 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "title",
-                  "fileUrls[]",
-                  "signers[]",
-                  "signers[].email",
-                  "signers[].attachments[].description",
-                  "signers[].emandate.instrumentCode",
-                  "signers[].emandate.sequenceType",
-                  "signers[].fields[].type",
-                  "attachments[].fileUrl",
-                  "attachments[].type"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "title": {
-                    "type": "string",
-                    "description": "The title of the sign request."
-                  },
-                  "subject": {
-                    "type": "string",
-                    "description": "The subject of the e-mail to the signers."
-                  },
-                  "message": {
-                    "type": "string",
-                    "description": "The message to be included in the e-mail to the signers.\nThe message can have some basic HTML tags.\nThe tags `<br>`, `<b>`, `<strong>`, `<i>`, `<em>`, `<u>`, `<a>`,\n`<ul>`, `<ol>`, `<li>`, `<p>`, `<h1-5>` are allowed.\nAlways use `<br>` for newlines."
-                  },
-                  "signingSequenceType": {
-                    "type": "string",
-                    "description": "Choose if all signers can sign in parallel or sequential."
-                  },
-                  "term": {
-                    "type": "string",
-                    "description": "2 digit code representing the sign term (1d = one day, 2w = two weeks, 3m = three months).\nWhen omitted, the account's configured default term will be used."
-                  },
-                  "externalKey": {
-                    "type": "string",
-                    "description": "A key for your internal use so you don't have to save the Stiply sign request key in your local database.\nHowever, your external key has to be unique."
-                  },
-                  "callBackUrl": {
-                    "type": "string",
-                    "description": "An URL to be called by Stiply when the last signer has signed the document.\nPlease note that `key={sign_request_key}`,`external_key={external_key}` and `sign_request_id={sign_request_id}`\nshall be added to the call back url querystring.\nThe URL will be called using a `GET` request.\nWhen the callback responses with an error status code,\nthe callback is retried 12 times using an exponential backoff algoritm."
-                  },
-                  "comment": {
-                    "type": "string",
-                    "description": "A comment for internal use."
-                  },
-                  "backgroundColorFields": {
-                    "type": "string",
-                    "description": "A background color for the fields that will be added to the documents.\n\nCurrently the following values are supported:\n\n- null: transparent background (default)\n- #ffffff: white background"
-                  },
-                  "accountId": {
-                    "type": "string",
-                    "description": "The id of the account to create the sign request in.\nThe user must have permissions in the provided account.\n\nWhen left empty, the default account of the user is used."
-                  },
-                  "fileUrls[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "signers[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "signers[].email": {
-                    "type": "string",
-                    "description": "The emailaddress of signer"
-                  },
-                  "signers[].name": {
-                    "type": "string",
-                    "description": "The name of the signer"
-                  },
-                  "signers[].role": {
-                    "type": "string",
-                    "description": "A signer can have different roles.\nRole is optional, but when provided can have the following values: ‘signer’, ‘approver’, ‘cc’, ‘dc’.\nWhen role is not provided the ‘signer’ role is used as default.\nWhen the value ‘signer’ is set, the signer will need to sign the document regularly.\nWhen the value ‘approver’ is set, the signer will need to approve the document without signing it.\nThe approver role is only allowed when the signrequest has ‘signing_sequence_type’ set on ‘sequential’.\nWhen the value cc is set, the signer will be notified about the progress of\nthe sign request and receive a copy of the signed documents.\nWhen the value dc is set, the signer will only receive the signed documents."
-                  },
-                  "signers[].allowAddFields": {
-                    "type": "boolean",
-                    "description": "When true, the signer is allowed to add signature fields by clicking on the document.\nPlease note that the sender is not required to add a signature field to the document\nwhen the signer is allowed to add fields. Can only be used in combination with role signer."
-                  },
-                  "signers[].authMethod": {
-                    "type": "string",
-                    "description": "Authentication method for signer.\n\n- `sms`: signer is identified by sending a SMS with a code to a phone number\n- `idin`: signer is identified by using the trusted login method of a Dutch bank (receiving initials, surname, date of birth)\n- `idincomplete`: same as idin, but receiving additional data if available (gender, address, email address, phone number)\n- `emandate`: signer is requested to provide an electronic payment mandate using a Dutch bank account\n\nWhen not provided, no identification of the signer will occur."
-                  },
-                  "signers[].invitationMethod": {
-                    "type": "string",
-                    "description": "By default Stiply sends an email to the signer with a link to sign the sign request.\nIf you would like to invite the signer yourself, you should set the invitation_method to `custom`.\nIn that case Stiply shall not send an email with the sign request to the signer.\n\nAfter sending the sign request use the\n[Get signers of the sign request](#tag/sign-requests/operation/GetSignRequestSigners) endpoint\nto get the sign requests's signers with sign link.\n\nUse the value `self` for the first signer to use the Stiply 'self signing' feature.\nFor more information on the 'self signing' feature, see our\n[article in the help center](https://help.stiply.com/nl/articles/260223-self-signing-zelf-ondertekenen-zonder-het-ondertekenproces-te-doorlopen).\n\nWhen this property is not provided, Stiply will send an email to the signer."
-                  },
-                  "signers[].phone": {
-                    "type": "string",
-                    "description": "Cellular phone number of the signer is required in case auth_method is set to sms."
-                  },
-                  "signers[].language": {
-                    "type": "string",
-                    "description": "The language in which the signer receives correspondence. The options are: `da`, `de`, `en`, `es`, `fr`, `it`, `nl`, `pl`, `sv`"
-                  },
-                  "signers[].subject": {
-                    "type": "string",
-                    "description": "You can send a specific message to a signer with a specific subject,\nthat overrules the sign_request subject in the mail to the signer."
-                  },
-                  "signers[].message": {
-                    "type": "string",
-                    "description": "You can send a specific message to a signer, that overrules the sign_request message in the mail to the signer.\nThe message can have some basic HTML tags.\nThe tags `<br>`, `<b>`, `<strong>`, `<i>`, `<em>`, `<u>`, `<a>`,\n`<ul>`, `<ol>`, `<li>`, `<p>`, `<h1-5>` are allowed.\nAlways use `<br>` for newlines."
-                  },
-                  "signers[].redirectUrl": {
-                    "type": "string",
-                    "description": "The URL where this signer is redirected to after signing the documents."
-                  },
-                  "signers[].attachmentMessage": {
-                    "type": "string",
-                    "description": "This is the main message you can add when requesting attachments back from the signer."
-                  },
-                  "signers[].attachments[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "description": "With this array you can ask the signer to sent some files back after signing."
-                  },
-                  "signers[].attachments[].description": {
-                    "type": "string",
-                    "description": "This will be the short description of this specific attachment you want to receive from the signer.\nThis could for example be a copy of a passport or a copy of their CV."
-                  },
-                  "signers[].attachments[].optional": {
-                    "type": "boolean",
-                    "description": "Mark the attachment optional. When the attachment is optional the signer is not required to\nprovide this attachment."
-                  },
-                  "signers[].emandate": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true
-                  },
-                  "signers[].emandate.emandateId": {
-                    "type": "string",
-                    "description": "Your own emandate identifier. If not set, Stiply will generate an emandate id for you."
-                  },
-                  "signers[].emandate.instrumentCode": {
-                    "type": "string",
-                    "description": "Type of emandate to request. Use CORE for default emandates, B2B for business to business emandates.\nCORE emandates have a refund risk of 56 days. Can be used for Consumer and Business debtors.\nB2B emandates don't have a refund risk period. Can only be used for Business debtors\nand are not supported by all banks."
-                  },
-                  "signers[].emandate.sequenceType": {
-                    "type": "string",
-                    "description": "Sequence type for the emandate. Use RCUR for a recurring emandate and OOFF for a one-off emandate."
-                  },
-                  "signers[].emandate.maxAmount": {
-                    "type": "string",
-                    "description": "The max amount of the emandate.\nMax amount is only used with a B2B emandate."
-                  },
-                  "signers[].fields[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                    "required": [
+                      "title",
+                      "fileUrls[]",
+                      "signers[]",
+                      "signers[].email",
+                      "signers[].attachments[].description",
+                      "signers[].emandate.instrumentCode",
+                      "signers[].emandate.sequenceType",
+                      "signers[].fields[].type",
+                      "attachments[].fileUrl",
+                      "attachments[].type"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "The title of the sign request."
+                      },
+                      "subject": {
+                        "type": "string",
+                        "description": "The subject of the e-mail to the signers."
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "The message to be included in the e-mail to the signers.\nThe message can have some basic HTML tags.\nThe tags `<br>`, `<b>`, `<strong>`, `<i>`, `<em>`, `<u>`, `<a>`,\n`<ul>`, `<ol>`, `<li>`, `<p>`, `<h1-5>` are allowed.\nAlways use `<br>` for newlines."
+                      },
+                      "signingSequenceType": {
+                        "type": "string",
+                        "description": "Choose if all signers can sign in parallel or sequential."
+                      },
+                      "term": {
+                        "type": "string",
+                        "description": "2 digit code representing the sign term (1d = one day, 2w = two weeks, 3m = three months).\nWhen omitted, the account's configured default term will be used."
+                      },
+                      "externalKey": {
+                        "type": "string",
+                        "description": "A key for your internal use so you don't have to save the Stiply sign request key in your local database.\nHowever, your external key has to be unique."
+                      },
+                      "callBackUrl": {
+                        "type": "string",
+                        "description": "An URL to be called by Stiply when the last signer has signed the document.\nPlease note that `key={sign_request_key}`,`external_key={external_key}` and `sign_request_id={sign_request_id}`\nshall be added to the call back url querystring.\nThe URL will be called using a `GET` request.\nWhen the callback responses with an error status code,\nthe callback is retried 12 times using an exponential backoff algoritm."
+                      },
+                      "comment": {
+                        "type": "string",
+                        "description": "A comment for internal use."
+                      },
+                      "backgroundColorFields": {
+                        "type": "string",
+                        "description": "A background color for the fields that will be added to the documents.\n\nCurrently the following values are supported:\n\n- null: transparent background (default)\n- #ffffff: white background"
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "The id of the account to create the sign request in.\nThe user must have permissions in the provided account.\n\nWhen left empty, the default account of the user is used."
+                      },
+                      "fileUrls[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "signers[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "signers[].email": {
+                        "type": "string",
+                        "description": "The emailaddress of signer"
+                      },
+                      "signers[].name": {
+                        "type": "string",
+                        "description": "The name of the signer"
+                      },
+                      "signers[].role": {
+                        "type": "string",
+                        "description": "A signer can have different roles.\nRole is optional, but when provided can have the following values: ‘signer’, ‘approver’, ‘cc’, ‘dc’.\nWhen role is not provided the ‘signer’ role is used as default.\nWhen the value ‘signer’ is set, the signer will need to sign the document regularly.\nWhen the value ‘approver’ is set, the signer will need to approve the document without signing it.\nThe approver role is only allowed when the signrequest has ‘signing_sequence_type’ set on ‘sequential’.\nWhen the value cc is set, the signer will be notified about the progress of\nthe sign request and receive a copy of the signed documents.\nWhen the value dc is set, the signer will only receive the signed documents."
+                      },
+                      "signers[].allowAddFields": {
+                        "type": "boolean",
+                        "description": "When true, the signer is allowed to add signature fields by clicking on the document.\nPlease note that the sender is not required to add a signature field to the document\nwhen the signer is allowed to add fields. Can only be used in combination with role signer."
+                      },
+                      "signers[].authMethod": {
+                        "type": "string",
+                        "description": "Authentication method for signer.\n\n- `sms`: signer is identified by sending a SMS with a code to a phone number\n- `idin`: signer is identified by using the trusted login method of a Dutch bank (receiving initials, surname, date of birth)\n- `idincomplete`: same as idin, but receiving additional data if available (gender, address, email address, phone number)\n- `emandate`: signer is requested to provide an electronic payment mandate using a Dutch bank account\n\nWhen not provided, no identification of the signer will occur."
+                      },
+                      "signers[].invitationMethod": {
+                        "type": "string",
+                        "description": "By default Stiply sends an email to the signer with a link to sign the sign request.\nIf you would like to invite the signer yourself, you should set the invitation_method to `custom`.\nIn that case Stiply shall not send an email with the sign request to the signer.\n\nAfter sending the sign request use the\n[Get signers of the sign request](#tag/sign-requests/operation/GetSignRequestSigners) endpoint\nto get the sign requests's signers with sign link.\n\nUse the value `self` for the first signer to use the Stiply 'self signing' feature.\nFor more information on the 'self signing' feature, see our\n[article in the help center](https://help.stiply.com/nl/articles/260223-self-signing-zelf-ondertekenen-zonder-het-ondertekenproces-te-doorlopen).\n\nWhen this property is not provided, Stiply will send an email to the signer."
+                      },
+                      "signers[].phone": {
+                        "type": "string",
+                        "description": "Cellular phone number of the signer is required in case auth_method is set to sms."
+                      },
+                      "signers[].language": {
+                        "type": "string",
+                        "description": "The language in which the signer receives correspondence. The options are: `da`, `de`, `en`, `es`, `fr`, `it`, `nl`, `pl`, `sv`"
+                      },
+                      "signers[].subject": {
+                        "type": "string",
+                        "description": "You can send a specific message to a signer with a specific subject,\nthat overrules the sign_request subject in the mail to the signer."
+                      },
+                      "signers[].message": {
+                        "type": "string",
+                        "description": "You can send a specific message to a signer, that overrules the sign_request message in the mail to the signer.\nThe message can have some basic HTML tags.\nThe tags `<br>`, `<b>`, `<strong>`, `<i>`, `<em>`, `<u>`, `<a>`,\n`<ul>`, `<ol>`, `<li>`, `<p>`, `<h1-5>` are allowed.\nAlways use `<br>` for newlines."
+                      },
+                      "signers[].redirectUrl": {
+                        "type": "string",
+                        "description": "The URL where this signer is redirected to after signing the documents."
+                      },
+                      "signers[].attachmentMessage": {
+                        "type": "string",
+                        "description": "This is the main message you can add when requesting attachments back from the signer."
+                      },
+                      "signers[].attachments[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "With this array you can ask the signer to sent some files back after signing."
+                      },
+                      "signers[].attachments[].description": {
+                        "type": "string",
+                        "description": "This will be the short description of this specific attachment you want to receive from the signer.\nThis could for example be a copy of a passport or a copy of their CV."
+                      },
+                      "signers[].attachments[].optional": {
+                        "type": "boolean",
+                        "description": "Mark the attachment optional. When the attachment is optional the signer is not required to\nprovide this attachment."
+                      },
+                      "signers[].emandate": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "signers[].emandate.emandateId": {
+                        "type": "string",
+                        "description": "Your own emandate identifier. If not set, Stiply will generate an emandate id for you."
+                      },
+                      "signers[].emandate.instrumentCode": {
+                        "type": "string",
+                        "description": "Type of emandate to request. Use CORE for default emandates, B2B for business to business emandates.\nCORE emandates have a refund risk of 56 days. Can be used for Consumer and Business debtors.\nB2B emandates don't have a refund risk period. Can only be used for Business debtors\nand are not supported by all banks."
+                      },
+                      "signers[].emandate.sequenceType": {
+                        "type": "string",
+                        "description": "Sequence type for the emandate. Use RCUR for a recurring emandate and OOFF for a one-off emandate."
+                      },
+                      "signers[].emandate.maxAmount": {
+                        "type": "string",
+                        "description": "The max amount of the emandate.\nMax amount is only used with a B2B emandate."
+                      },
+                      "signers[].fields[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Array with fields for the signer"
+                      },
+                      "signers[].fields[].name": {
+                        "type": "string",
+                        "description": "Name of the tag to search for in the documents.\nAll occurences of the tag `{{name}}` are replaced by a field of the provided type.\nWhen a name is provided, the page, x and y are ignored.\nThe occurences of the tag in the documents deteremine where the field will be placed."
+                      },
+                      "signers[].fields[].type": {
+                        "type": "string"
+                      },
+                      "signers[].fields[].fieldGroup": {
+                        "type": "string",
+                        "description": "When the type is `radio`, all radiobutton fields with the same group will belong together.\nMaking it required that you select one option within each group."
+                      },
+                      "signers[].fields[].width": {
+                        "type": "string",
+                        "description": "Width of the field. When not provided, the default width of the field type will be used."
+                      },
+                      "signers[].fields[].height": {
+                        "type": "string",
+                        "description": "Height of the field. When not provided, the default height of the field type will be used."
+                      },
+                      "signers[].fields[].document": {
+                        "type": "string",
+                        "description": "One based index of the document the field must be placed on.\nThis value is required when the field must be placed by coordinates."
+                      },
+                      "signers[].fields[].page": {
+                        "type": "string",
+                        "description": "Page the field must be placed on.\nThis value is required when the field must be placed by coordinates."
+                      },
+                      "signers[].fields[].x": {
+                        "type": "string",
+                        "description": "X-Position of the field\nThis value is required when the field must be placed by coordinates."
+                      },
+                      "signers[].fields[].y": {
+                        "type": "string",
+                        "description": "Y-Position of the field\nThis value is required when the field must be placed by coordinates."
+                      },
+                      "signers[].fields[].optional": {
+                        "type": "string",
+                        "description": "When true, the field is optional"
+                      },
+                      "attachments[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "attachments[].fileUrl": {
+                        "type": "string",
+                        "description": "Url of the attachment"
+                      },
+                      "attachments[].type": {
+                        "type": "string"
+                      }
                     },
-                    "description": "Array with fields for the signer"
-                  },
-                  "signers[].fields[].name": {
-                    "type": "string",
-                    "description": "Name of the tag to search for in the documents.\nAll occurences of the tag `{{name}}` are replaced by a field of the provided type.\nWhen a name is provided, the page, x and y are ignored.\nThe occurences of the tag in the documents deteremine where the field will be placed."
-                  },
-                  "signers[].fields[].type": {
-                    "type": "string"
-                  },
-                  "signers[].fields[].fieldGroup": {
-                    "type": "string",
-                    "description": "When the type is `radio`, all radiobutton fields with the same group will belong together.\nMaking it required that you select one option within each group."
-                  },
-                  "signers[].fields[].width": {
-                    "type": "string",
-                    "description": "Width of the field. When not provided, the default width of the field type will be used."
-                  },
-                  "signers[].fields[].height": {
-                    "type": "string",
-                    "description": "Height of the field. When not provided, the default height of the field type will be used."
-                  },
-                  "signers[].fields[].document": {
-                    "type": "string",
-                    "description": "One based index of the document the field must be placed on.\nThis value is required when the field must be placed by coordinates."
-                  },
-                  "signers[].fields[].page": {
-                    "type": "string",
-                    "description": "Page the field must be placed on.\nThis value is required when the field must be placed by coordinates."
-                  },
-                  "signers[].fields[].x": {
-                    "type": "string",
-                    "description": "X-Position of the field\nThis value is required when the field must be placed by coordinates."
-                  },
-                  "signers[].fields[].y": {
-                    "type": "string",
-                    "description": "Y-Position of the field\nThis value is required when the field must be placed by coordinates."
-                  },
-                  "signers[].fields[].optional": {
-                    "type": "string",
-                    "description": "When true, the field is optional"
-                  },
-                  "attachments[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "attachments[].fileUrl": {
-                    "type": "string",
-                    "description": "Url of the attachment"
-                  },
-                  "attachments[].type": {
-                    "type": "string"
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4490,8 +2983,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4633,122 +3125,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/stiply/latest/actions/send-sign-request-reminder": {
-      "put": {
+    "/v2/universal/apps/stiply/actions/send-sign-request-reminder/run": {
+      "post": {
         "operationId": "stiply.send-sign-request-reminder",
         "summary": "Send Sign Request Reminder",
         "description": "Sends a reminder for a Stiply sign request.",
@@ -4767,17 +3171,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "signRequest"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "signRequest": {
-                    "type": "number",
-                    "description": "Id of the signrequest."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "signRequest"
+                    ],
+                    "properties": {
+                      "signRequest": {
+                        "type": "number",
+                        "description": "Id of the signrequest."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4794,8 +3206,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4820,122 +3231,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

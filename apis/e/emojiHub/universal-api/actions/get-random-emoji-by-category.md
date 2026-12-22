@@ -3,28 +3,38 @@
 Retrieves a random emoji from a selected EmojiHub category.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/emojiHub/latest/actions/get-random-emoji-by-category
+POST https://connect.mindcloud.co/v2/universal/apps/emojiHub/actions/get-random-emoji-by-category/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EmojiHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EmojiHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emojiHub/latest/actions/get-random-emoji-by-category?connectionId=$CONNECTION_ID&category=activities" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emojiHub/actions/get-random-emoji-by-category/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "category": "activities"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "category": "activities"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/emojiHub/latest/actions/get-random-emoji-by-category?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emojiHub/actions/get-random-emoji-by-category/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "category": "activities"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

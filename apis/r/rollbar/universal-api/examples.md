@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Rollbar connection described in [au
 Retrieves an RQL job from Rollbar.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rollbar/latest/actions/check-rql-job?connectionId=$CONNECTION_ID&jobId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rollbar/actions/check-rql-job/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rollbar/latest/actions/check-rql-job?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rollbar/actions/check-rql-job/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,27 +58,31 @@ See the full [Check RQL Job action reference](actions/check-rql-job.md), or [try
 Assigns a team to a project in Rollbar.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rollbar/latest/actions/assign-team-to-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rollbar/actions/assign-team-to-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": 1,
-  "teamId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "teamId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rollbar/latest/actions/assign-team-to-project', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rollbar/actions/assign-team-to-project/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": 1,
-    "teamId": 1
+    arguments: {
+      "projectId": 1,
+      "teamId": 1
+    }
   })
 });
 

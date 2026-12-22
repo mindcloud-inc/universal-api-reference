@@ -7,22 +7,34 @@ These examples use the MindCloud API key and Dukaan connection described in [aut
 Retrieves products from a Dukaan store.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0&storeUuid=your-store-uuid" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "storeUuid": "your-store-uuid"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "storeUuid": "your-store-uuid"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/list-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/list-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "storeUuid": "your-store-uuid"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -68,20 +80,22 @@ See the full [List Products action reference](actions/list-products.md), or [try
 Adds a tag to a customer in Dukaan.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/add-customer-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/add-customer-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "storeUuid": "your-store-uuid",
-  "tag": "90198",
-  "objectId": "21881957",
-  "contentType": "storelead"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "storeUuid": "your-store-uuid",
+    "tag": "90198",
+    "objectId": "21881957",
+    "contentType": "storelead"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/add-customer-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/add-customer-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -89,10 +103,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dukaan/l
   },
   body: JSON.stringify({
     connectionId,
-    "storeUuid": "your-store-uuid",
-    "tag": "90198",
-    "objectId": "21881957",
-    "contentType": "storelead"
+    arguments: {
+      "storeUuid": "your-store-uuid",
+      "tag": "90198",
+      "objectId": "21881957",
+      "contentType": "storelead"
+    }
   })
 });
 

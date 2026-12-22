@@ -3,27 +3,29 @@
 Creates a new CRM ticket in ChatDaddy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/create-crm-ticket
+POST https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/create-crm-ticket/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChatDaddy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChatDaddy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/create-crm-ticket" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/create-crm-ticket/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "boardId": "sample-board-id",
-  "contactId": "sample-contact-id",
-  "title": "Test CRM Ticket"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "boardId": "sample-board-id",
+    "contactId": "sample-contact-id",
+    "title": "Test CRM Ticket"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/create-crm-ticket', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/create-crm-ticket/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chatDadd
   },
   body: JSON.stringify({
     connectionId,
-    "boardId": "sample-board-id",
-    "contactId": "sample-contact-id",
-    "title": "Test CRM Ticket"
+    arguments: {
+      "boardId": "sample-board-id",
+      "contactId": "sample-contact-id",
+      "title": "Test CRM Ticket"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

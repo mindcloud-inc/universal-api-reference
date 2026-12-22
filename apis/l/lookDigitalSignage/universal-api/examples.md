@@ -7,25 +7,29 @@ These examples use the MindCloud API key and Look Digital Signage connection des
 Triggers a configured action in Look Digital Signage.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/lookDigitalSignage/latest/actions/trigger-action" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lookDigitalSignage/actions/trigger-action/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "actionLink": "https://...your-look-action-link..."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "actionLink": "https://...your-look-action-link..."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lookDigitalSignage/latest/actions/trigger-action', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lookDigitalSignage/actions/trigger-action/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "actionLink": "https://...your-look-action-link..."
+    arguments: {
+      "actionLink": "https://...your-look-action-link..."
+    }
   })
 });
 

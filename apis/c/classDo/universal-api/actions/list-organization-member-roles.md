@@ -3,28 +3,38 @@
 Retrieves organization member roles from ClassDo.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/classDo/latest/actions/list-organization-member-roles
+POST https://connect.mindcloud.co/v2/universal/apps/classDo/actions/list-organization-member-roles/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ClassDo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ClassDo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/classDo/latest/actions/list-organization-member-roles?connectionId=$CONNECTION_ID&query=query%20ListOrganizationRoles%20%7B%20viewer%20%7B%20roles(input%3A%20%7B%20first%3A%2050%20%7D)%20%7B%20totalCount%20edges%20%7B%20node%20%7B%20id%20%7D%20%7D%20%7D%20%7D%20%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/classDo/actions/list-organization-member-roles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query ListOrganizationRoles { viewer { roles(input: { first: 50 }) { totalCount edges { node { id } } } } }"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query ListOrganizationRoles { viewer { roles(input: { first: 50 }) { totalCount edges { node { id } } } } }"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/classDo/latest/actions/list-organization-member-roles?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/classDo/actions/list-organization-member-roles/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query ListOrganizationRoles { viewer { roles(input: { first: 50 }) { totalCount edges { node { id } } } } }"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

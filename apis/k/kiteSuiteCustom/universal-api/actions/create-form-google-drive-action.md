@@ -3,41 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/create-form-google-drive-action
+POST https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/create-form-google-drive-action/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kite Suite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kite Suite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/create-form-google-drive-action" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/create-form-google-drive-action/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "form": "string",
-  "actionName": "Ava Chen",
-  "subFolderName": "Ava Chen",
-  "isCreateSubFolder": true,
-  "folderName": "Ava Chen",
-  "sendSubmissionFormat": "string",
-  "selectedFields[]": [
-    "string"
-  ]
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/create-form-google-drive-action', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "body": {},
     "form": "string",
     "actionName": "Ava Chen",
@@ -45,7 +24,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuit
     "isCreateSubFolder": true,
     "folderName": "Ava Chen",
     "sendSubmissionFormat": "string",
-    "selectedFields[]": ["string"]
+    "selectedFields[]": [
+      "string"
+    ]
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/create-form-google-drive-action/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "body": {},
+      "form": "string",
+      "actionName": "Ava Chen",
+      "subFolderName": "Ava Chen",
+      "isCreateSubFolder": true,
+      "folderName": "Ava Chen",
+      "sendSubmissionFormat": "string",
+      "selectedFields[]": ["string"]
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

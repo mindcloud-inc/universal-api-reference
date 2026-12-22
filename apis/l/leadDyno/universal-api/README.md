@@ -11,141 +11,146 @@ Manage affiliates, leads, commissions, purchases, and campaigns
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Total Lead Count](actions/retrieve-total-lead-count.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadDyno/latest/actions/retrieve-total-lead-count?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadDyno/actions/retrieve-total-lead-count/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Affiliate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve Affiliate](actions/approve-affiliate.md) | PUT | Approves an affiliate account in LeadDyno. |
-| [Archive Affiliate](actions/archive-affiliate.md) | PUT | Archives an affiliate account in LeadDyno. |
-| [Create Affiliate](actions/create-affiliate.md) | POST | Creates a new affiliate in LeadDyno. |
-| [List Affiliates](actions/list-affiliates.md) | GET | Retrieves affiliates from your LeadDyno account. |
-| [Reject Affiliate](actions/reject-affiliate.md) | PUT | Rejects an affiliate account in LeadDyno. |
-| [Retrieve Affiliate By Code](actions/retrieve-affiliate-by-code.md) | GET | Retrieves an affiliate from LeadDyno by affiliate code. |
-| [Retrieve Affiliate By Email](actions/retrieve-affiliate-by-email.md) | GET | Retrieves an affiliate from LeadDyno by email. |
-| [Retrieve Affiliate By ID](actions/retrieve-affiliate-by-id.md) | GET | Retrieves an affiliate from LeadDyno by ID. |
-| [Unarchive Affiliate](actions/unarchive-affiliate.md) | PUT | Unarchives an affiliate account in LeadDyno. |
-| [Update Affiliate](actions/update-affiliate.md) | PUT | Updates an existing affiliate in LeadDyno. |
+| [Approve Affiliate](actions/approve-affiliate.md) | update | Approves an affiliate account in LeadDyno. |
+| [Archive Affiliate](actions/archive-affiliate.md) | update | Archives an affiliate account in LeadDyno. |
+| [Create Affiliate](actions/create-affiliate.md) | create | Creates a new affiliate in LeadDyno. |
+| [List Affiliates](actions/list-affiliates.md) | read | Retrieves affiliates from your LeadDyno account. |
+| [Reject Affiliate](actions/reject-affiliate.md) | update | Rejects an affiliate account in LeadDyno. |
+| [Retrieve Affiliate By Code](actions/retrieve-affiliate-by-code.md) | read | Retrieves an affiliate from LeadDyno by affiliate code. |
+| [Retrieve Affiliate By Email](actions/retrieve-affiliate-by-email.md) | read | Retrieves an affiliate from LeadDyno by email. |
+| [Retrieve Affiliate By ID](actions/retrieve-affiliate-by-id.md) | read | Retrieves an affiliate from LeadDyno by ID. |
+| [Unarchive Affiliate](actions/unarchive-affiliate.md) | update | Unarchives an affiliate account in LeadDyno. |
+| [Update Affiliate](actions/update-affiliate.md) | update | Updates an existing affiliate in LeadDyno. |
 
 ### Affiliate Commission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Affiliate Commissions](actions/retrieve-affiliate-commissions.md) | GET | Retrieves commissions for a specific affiliate in LeadDyno. |
+| [Retrieve Affiliate Commissions](actions/retrieve-affiliate-commissions.md) | read | Retrieves commissions for a specific affiliate in LeadDyno. |
 
 ### Affiliate Commission Total
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Affiliate Commission Total](actions/retrieve-affiliate-commission-total.md) | GET | Retrieves commission totals for a specific affiliate in LeadDyno. |
+| [Retrieve Affiliate Commission Total](actions/retrieve-affiliate-commission-total.md) | read | Retrieves commission totals for a specific affiliate in LeadDyno. |
 
 ### Affiliate Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Affiliate Leads](actions/retrieve-affiliate-leads.md) | GET | Retrieves leads for a specific affiliate in LeadDyno. |
+| [Retrieve Affiliate Leads](actions/retrieve-affiliate-leads.md) | read | Retrieves leads for a specific affiliate in LeadDyno. |
 
 ### Affiliate Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Affiliate Purchases](actions/retrieve-affiliate-purchases.md) | GET | Retrieves purchases for a specific affiliate in LeadDyno. |
+| [Retrieve Affiliate Purchases](actions/retrieve-affiliate-purchases.md) | read | Retrieves purchases for a specific affiliate in LeadDyno. |
 
 ### Affiliate Sign-in Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Affiliate Sign-In Link](actions/generate-affiliate-sign-in-link.md) | GET | Generates a time-limited sign-in link for an affiliate in LeadDyno. |
+| [Generate Affiliate Sign-In Link](actions/generate-affiliate-sign-in-link.md) | read | Generates a time-limited sign-in link for an affiliate in LeadDyno. |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaigns from your LeadDyno account. |
-| [Retrieve Campaign By ID](actions/retrieve-campaign-by-id.md) | GET | Retrieves a campaign from LeadDyno by ID. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaigns from your LeadDyno account. |
+| [Retrieve Campaign By ID](actions/retrieve-campaign-by-id.md) | read | Retrieves a campaign from LeadDyno by ID. |
 
 ### Commission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Affiliate Commission](actions/create-affiliate-commission.md) | POST | Creates a new commission for an affiliate in LeadDyno. |
-| [List Commissions](actions/list-commissions.md) | GET | Retrieves commissions from your LeadDyno account. |
-| [Mark Commissions As Paid](actions/mark-commissions-as-paid.md) | PUT | Marks affiliate commissions as paid for a purchase in LeadDyno. |
+| [Create Affiliate Commission](actions/create-affiliate-commission.md) | create | Creates a new commission for an affiliate in LeadDyno. |
+| [List Commissions](actions/list-commissions.md) | read | Retrieves commissions from your LeadDyno account. |
+| [Mark Commissions As Paid](actions/mark-commissions-as-paid.md) | update | Marks affiliate commissions as paid for a purchase in LeadDyno. |
 
 ### Commission Totals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Commission Totals](actions/retrieve-commission-totals.md) | GET | Retrieves commission totals from your LeadDyno account. |
+| [Retrieve Commission Totals](actions/retrieve-commission-totals.md) | read | Retrieves commission totals from your LeadDyno account. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lead](actions/create-lead.md) | POST | Creates a new lead in LeadDyno. |
-| [List Leads](actions/list-leads.md) | GET | Retrieves leads from your LeadDyno account. |
-| [Retrieve Lead By Email](actions/retrieve-lead-by-email.md) | GET | Retrieves a lead from LeadDyno by email. |
-| [Retrieve Lead By ID](actions/retrieve-lead-by-id.md) | GET | Retrieves a lead from LeadDyno by ID. |
-| [Update Lead](actions/update-lead.md) | PUT | Updates an existing lead in LeadDyno. |
+| [Create Lead](actions/create-lead.md) | create | Creates a new lead in LeadDyno. |
+| [List Leads](actions/list-leads.md) | read | Retrieves leads from your LeadDyno account. |
+| [Retrieve Lead By Email](actions/retrieve-lead-by-email.md) | read | Retrieves a lead from LeadDyno by email. |
+| [Retrieve Lead By ID](actions/retrieve-lead-by-id.md) | read | Retrieves a lead from LeadDyno by ID. |
+| [Update Lead](actions/update-lead.md) | update | Updates an existing lead in LeadDyno. |
 
 ### Lead Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Total Lead Count](actions/retrieve-total-lead-count.md) | GET | Retrieves the total number of leads in LeadDyno. |
+| [Retrieve Total Lead Count](actions/retrieve-total-lead-count.md) | read | Retrieves the total number of leads in LeadDyno. |
 
 ### Lead Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Lead Purchases](actions/retrieve-lead-purchases.md) | GET | Retrieves purchases for a specific lead in LeadDyno. |
+| [Retrieve Lead Purchases](actions/retrieve-lead-purchases.md) | read | Retrieves purchases for a specific lead in LeadDyno. |
 
 ### Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve Purchase](actions/approve-purchase.md) | PUT | Approves a pending purchase in LeadDyno. |
-| [Create Purchase](actions/create-purchase.md) | POST | Creates a new purchase in LeadDyno. |
-| [List Purchases](actions/list-purchases.md) | GET | Retrieves purchases from your LeadDyno account. |
-| [Reject Purchase](actions/reject-purchase.md) | PUT | Rejects a pending purchase in LeadDyno. |
-| [Retrieve Purchase By Code](actions/retrieve-purchase-by-code.md) | GET | Retrieves a purchase from LeadDyno by purchase code. |
-| [Retrieve Purchase By ID](actions/retrieve-purchase-by-id.md) | GET | Retrieves a purchase from LeadDyno by ID. |
-| [Update Purchase](actions/update-purchase.md) | PUT | Updates an existing purchase in LeadDyno. |
+| [Approve Purchase](actions/approve-purchase.md) | update | Approves a pending purchase in LeadDyno. |
+| [Create Purchase](actions/create-purchase.md) | create | Creates a new purchase in LeadDyno. |
+| [List Purchases](actions/list-purchases.md) | read | Retrieves purchases from your LeadDyno account. |
+| [Reject Purchase](actions/reject-purchase.md) | update | Rejects a pending purchase in LeadDyno. |
+| [Retrieve Purchase By Code](actions/retrieve-purchase-by-code.md) | read | Retrieves a purchase from LeadDyno by purchase code. |
+| [Retrieve Purchase By ID](actions/retrieve-purchase-by-id.md) | read | Retrieves a purchase from LeadDyno by ID. |
+| [Update Purchase](actions/update-purchase.md) | update | Updates an existing purchase in LeadDyno. |
 
 ### Purchase Commission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Purchase Commissions](actions/retrieve-purchase-commissions.md) | GET | Retrieves commissions for a specific purchase in LeadDyno. |
+| [Retrieve Purchase Commissions](actions/retrieve-purchase-commissions.md) | read | Retrieves commissions for a specific purchase in LeadDyno. |
 
 ### Purchase Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Total Purchase Count](actions/retrieve-total-purchase-count.md) | GET | Retrieves the total number of purchases in LeadDyno. |
+| [Retrieve Total Purchase Count](actions/retrieve-total-purchase-count.md) | read | Retrieves the total number of purchases in LeadDyno. |
 
 ### Visitor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Visitor](actions/create-visitor.md) | POST | Creates a new visitor in LeadDyno. |
-| [List Visitors](actions/list-visitors.md) | GET | Retrieves visitors from your LeadDyno account. |
+| [Create Visitor](actions/create-visitor.md) | create | Creates a new visitor in LeadDyno. |
+| [List Visitors](actions/list-visitors.md) | read | Retrieves visitors from your LeadDyno account. |
 
 ### Visitor Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Total Visitor Count](actions/retrieve-total-visitor-count.md) | GET | Retrieves the total number of visitors in LeadDyno. |
+| [Retrieve Total Visitor Count](actions/retrieve-total-visitor-count.md) | read | Retrieves the total number of visitors in LeadDyno. |
 

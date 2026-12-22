@@ -7,20 +7,30 @@ These examples use the MindCloud API key and NASA APOD connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nASAAPOD/latest/actions/get-apod-date-range?connectionId=$CONNECTION_ID&start_date=2026-05-07T12%3A00%3A00.000Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nASAAPOD/actions/get-apod-date-range/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "start_date": "2026-05-07T12:00:00.000Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "start_date": "2026-05-07T12:00:00.000Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nASAAPOD/latest/actions/get-apod-date-range?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nASAAPOD/actions/get-apod-date-range/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "start_date": "2026-05-07T12:00:00.000Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();

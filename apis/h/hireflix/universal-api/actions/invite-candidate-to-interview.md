@@ -3,27 +3,29 @@
 Invites a candidate to an interview in Hireflix.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hireflix/latest/actions/invite-candidate-to-interview
+POST https://connect.mindcloud.co/v2/universal/apps/hireflix/actions/invite-candidate-to-interview/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hireflix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hireflix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hireflix/latest/actions/invite-candidate-to-interview" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hireflix/actions/invite-candidate-to-interview/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.input.positionId": "string",
-  "variables.input.candidate.firstName": "Ava",
-  "variables.input.candidate.email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.input.positionId": "string",
+    "variables.input.candidate.firstName": "Ava",
+    "variables.input.candidate.email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hireflix/latest/actions/invite-candidate-to-interview', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hireflix/actions/invite-candidate-to-interview/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hireflix
   },
   body: JSON.stringify({
     connectionId,
-    "variables.input.positionId": "string",
-    "variables.input.candidate.firstName": "Ava",
-    "variables.input.candidate.email": "ava@example.com"
+    arguments: {
+      "variables.input.positionId": "string",
+      "variables.input.candidate.firstName": "Ava",
+      "variables.input.candidate.email": "ava@example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

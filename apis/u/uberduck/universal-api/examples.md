@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Uberduck connection described in [a
 Retrieves available TTS models from Uberduck.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uberduck/latest/actions/get-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uberduck/actions/get-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uberduck/latest/actions/get-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uberduck/actions/get-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [Get Models action reference](actions/get-models.md), or [try it in
 Creates a zero-shot voice in Uberduck.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uberduck/latest/actions/instant-voice-clone" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uberduck/actions/instant-voice-clone/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "paths": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "paths": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uberduck/latest/actions/instant-voice-clone', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uberduck/actions/instant-voice-clone/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uberduck
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "paths": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "paths": "string"
+    }
   })
 });
 

@@ -11,31 +11,38 @@ Capture and inspect temporary HTTP request bins with the public PostBin API for 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Bin](actions/get-bin.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/postBin/latest/actions/get-bin?connectionId=$CONNECTION_ID&binId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postBin/actions/get-bin/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "binId": "string"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Bin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bin](actions/create-bin.md) | POST | Creates a new PostBin bin. |
-| [Delete Bin](actions/delete-bin.md) | DELETE | Deletes a PostBin bin and its requests. |
-| [Get Bin](actions/get-bin.md) | GET | Retrieves a PostBin bin by ID. |
+| [Create Bin](actions/create-bin.md) | create | Creates a new PostBin bin. |
+| [Delete Bin](actions/delete-bin.md) | delete | Deletes a PostBin bin and its requests. |
+| [Get Bin](actions/get-bin.md) | read | Retrieves a PostBin bin by ID. |
 
 ### Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Request](actions/get-request.md) | GET | Retrieves a stored request from a PostBin bin. |
-| [Shift Request](actions/shift-request.md) | GET | Retrieves and removes the oldest request from a PostBin bin. |
+| [Get Request](actions/get-request.md) | read | Retrieves a stored request from a PostBin bin. |
+| [Shift Request](actions/shift-request.md) | read | Retrieves and removes the oldest request from a PostBin bin. |
 

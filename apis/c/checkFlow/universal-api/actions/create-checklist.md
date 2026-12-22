@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/create-checklist
+POST https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/create-checklist/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CheckFlow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CheckFlow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/create-checklist" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/create-checklist/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateKey": "0e7ad584-7788-4ab1-95a6-ca0a5b444cbb",
-  "checklistName": "MindCloud API Smoke Test"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateKey": "0e7ad584-7788-4ab1-95a6-ca0a5b444cbb",
+    "checklistName": "MindCloud API Smoke Test"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/create-checklist', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/create-checklist/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/checkFlo
   },
   body: JSON.stringify({
     connectionId,
-    "templateKey": "0e7ad584-7788-4ab1-95a6-ca0a5b444cbb",
-    "checklistName": "MindCloud API Smoke Test"
+    arguments: {
+      "templateKey": "0e7ad584-7788-4ab1-95a6-ca0a5b444cbb",
+      "checklistName": "MindCloud API Smoke Test"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

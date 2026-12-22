@@ -3,27 +3,29 @@
 Creates a new webinar in Zoho Meeting.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoMeeting/latest/actions/create-webinar
+POST https://connect.mindcloud.co/v2/universal/apps/zohoMeeting/actions/create-webinar/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Meeting `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Meeting `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoMeeting/latest/actions/create-webinar" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoMeeting/actions/create-webinar/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "{{credentials.organizationId}}",
-  "topic": "string",
-  "startTime": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "{{credentials.organizationId}}",
+    "topic": "string",
+    "startTime": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoMeeting/latest/actions/create-webinar', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoMeeting/actions/create-webinar/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoMeet
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "{{credentials.organizationId}}",
-    "topic": "string",
-    "startTime": "string"
+    arguments: {
+      "organizationId": "{{credentials.organizationId}}",
+      "topic": "string",
+      "startTime": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

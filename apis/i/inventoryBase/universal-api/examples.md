@@ -7,19 +7,26 @@ These examples use the MindCloud API key and InventoryBase connection described 
 Retrieves the current user profile from InventoryBase.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/inventoryBase/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inventoryBase/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/inventoryBase/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inventoryBase/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,19 +63,21 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Creates a new client in InventoryBase.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/inventoryBase/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inventoryBase/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "email": "ava@example.com",
-  "address": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "email": "ava@example.com",
+    "address": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/inventoryBase/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inventoryBase/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,9 +85,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/inventor
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "email": "ava@example.com",
-    "address": {}
+    arguments: {
+      "name": "Ava Chen",
+      "email": "ava@example.com",
+      "address": {}
+    }
   })
 });
 

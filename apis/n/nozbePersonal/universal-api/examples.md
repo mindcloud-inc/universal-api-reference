@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Nozbe Personal connection described
 Retrieves accessible teams from Nozbe Personal.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nozbePersonal/latest/actions/list-teams?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nozbePersonal/actions/list-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nozbePersonal/latest/actions/list-teams?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nozbePersonal/actions/list-teams/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,18 +64,20 @@ See the full [List Teams action reference](actions/list-teams.md), or [try it in
 Creates a new comment in Nozbe Personal.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nozbePersonal/latest/actions/create-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nozbePersonal/actions/create-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": "string",
-  "taskId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": "string",
+    "taskId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nozbePersonal/latest/actions/create-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nozbePersonal/actions/create-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,8 +85,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nozbePer
   },
   body: JSON.stringify({
     connectionId,
-    "body": "string",
-    "taskId": "string"
+    arguments: {
+      "body": "string",
+      "taskId": "string"
+    }
   })
 });
 

@@ -11,34 +11,41 @@ Look up IP geolocation, domain WHOIS, and hosted domains by IP with IP2Location.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get IP Geolocation](actions/get-ip-geolocation.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iP2LocationioIPGeolocationAPI/latest/actions/get-ip-geolocation?connectionId=$CONNECTION_ID&ip=8.8.8.8" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iP2LocationioIPGeolocationAPI/actions/get-ip-geolocation/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ip": "8.8.8.8"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Hosted Domain Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Hosted Domains by IP](actions/list-hosted-domains-by-ip.md) | GET | Retrieves hosted domains from IP2Location.io by IP address. |
+| [List Hosted Domains by IP](actions/list-hosted-domains-by-ip.md) | read | Retrieves hosted domains from IP2Location.io by IP address. |
 
 ### Ip Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IP Geolocation](actions/get-ip-geolocation.md) | GET | Retrieves IP geolocation details from IP2Location.io. |
+| [Get IP Geolocation](actions/get-ip-geolocation.md) | read | Retrieves IP geolocation details from IP2Location.io. |
 
 ### Whois Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup Domain WHOIS](actions/lookup-domain-whois.md) | GET | Retrieves domain WHOIS details from IP2Location.io by domain name. |
+| [Lookup Domain WHOIS](actions/lookup-domain-whois.md) | read | Retrieves domain WHOIS details from IP2Location.io by domain name. |
 

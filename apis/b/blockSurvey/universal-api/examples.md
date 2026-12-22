@@ -7,20 +7,30 @@ These examples use the MindCloud API key and BlockSurvey connection described in
 Retrieves a survey cut off date from BlockSurvey.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/blockSurvey/latest/actions/get-survey-cut-off-date?connectionId=$CONNECTION_ID&surveyId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blockSurvey/actions/get-survey-cut-off-date/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "surveyId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "surveyId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/blockSurvey/latest/actions/get-survey-cut-off-date?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blockSurvey/actions/get-survey-cut-off-date/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "surveyId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,20 +58,22 @@ See the full [Get Survey Cut Off Date action reference](actions/get-survey-cut-o
 Creates a new contact in BlockSurvey.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/blockSurvey/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blockSurvey/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "teamId": "string",
-  "listId": "string",
-  "listPublicKey": "string",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": "string",
+    "listId": "string",
+    "listPublicKey": "string",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blockSurvey/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blockSurvey/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,10 +81,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/blockSur
   },
   body: JSON.stringify({
     connectionId,
-    "teamId": "string",
-    "listId": "string",
-    "listPublicKey": "string",
-    "email": "ava@example.com"
+    arguments: {
+      "teamId": "string",
+      "listId": "string",
+      "listPublicKey": "string",
+      "email": "ava@example.com"
+    }
   })
 });
 

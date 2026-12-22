@@ -3,30 +3,32 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoBackstage/latest/actions/create-session
+POST https://connect.mindcloud.co/v2/universal/apps/zohoBackstage/actions/create-session/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Backstage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Backstage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoBackstage/latest/actions/create-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoBackstage/actions/create-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "portalId": "string",
-  "eventId": "string",
-  "title": "string",
-  "track": "string",
-  "sessionType": "string",
-  "startTime": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "portalId": "string",
+    "eventId": "string",
+    "title": "string",
+    "track": "string",
+    "sessionType": "string",
+    "startTime": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoBackstage/latest/actions/create-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoBackstage/actions/create-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoBack
   },
   body: JSON.stringify({
     connectionId,
-    "portalId": "string",
-    "eventId": "string",
-    "title": "string",
-    "track": "string",
-    "sessionType": "string",
-    "startTime": "string"
+    arguments: {
+      "portalId": "string",
+      "eventId": "string",
+      "title": "string",
+      "track": "string",
+      "sessionType": "string",
+      "startTime": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

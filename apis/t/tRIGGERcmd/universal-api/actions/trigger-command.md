@@ -3,26 +3,28 @@
 Triggers a command on a computer in TRIGGERcmd.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/tRIGGERcmd/latest/actions/trigger-command
+POST https://connect.mindcloud.co/v2/universal/apps/tRIGGERcmd/actions/trigger-command/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TRIGGERcmd `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TRIGGERcmd `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tRIGGERcmd/latest/actions/trigger-command" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tRIGGERcmd/actions/trigger-command/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "computer": "string",
-  "trigger": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "computer": "string",
+    "trigger": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tRIGGERcmd/latest/actions/trigger-command', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tRIGGERcmd/actions/trigger-command/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tRIGGERc
   },
   body: JSON.stringify({
     connectionId,
-    "computer": "string",
-    "trigger": "string"
+    arguments: {
+      "computer": "string",
+      "trigger": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

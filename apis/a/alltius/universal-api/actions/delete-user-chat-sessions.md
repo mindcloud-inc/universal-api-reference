@@ -3,29 +3,40 @@
 Deletes chat sessions for an Alltius user.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/alltius/latest/actions/delete-user-chat-sessions
+POST https://connect.mindcloud.co/v2/universal/apps/alltius/actions/delete-user-chat-sessions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Alltius `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Alltius `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/alltius/latest/actions/delete-user-chat-sessions?connectionId=$CONNECTION_ID&uid=customer-123&sessionIds=session-1%2Csession-2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/alltius/actions/delete-user-chat-sessions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "customer-123",
+    "sessionIds": "session-1,session-2"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "uid": "customer-123",
-  "sessionIds": "session-1,session-2"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/alltius/latest/actions/delete-user-chat-sessions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/alltius/actions/delete-user-chat-sessions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "uid": "customer-123",
+      "sessionIds": "session-1,session-2"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

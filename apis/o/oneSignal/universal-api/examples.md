@@ -7,21 +7,30 @@ These examples use the MindCloud API key and OneSignal connection described in [
 Retrieves messages from OneSignal.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneSignal/latest/actions/list-messages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneSignal/actions/list-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneSignal/latest/actions/list-messages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneSignal/actions/list-messages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -183,29 +192,33 @@ See the full [List Messages action reference](actions/list-messages.md), or [try
 Creates or updates a user alias in OneSignal.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/oneSignal/latest/actions/create-or-update-alias" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneSignal/actions/create-or-update-alias/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "aliasId": "string",
-  "aliasLabel": "string",
-  "identity": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "aliasId": "string",
+    "aliasLabel": "string",
+    "identity": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneSignal/latest/actions/create-or-update-alias', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneSignal/actions/create-or-update-alias/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "aliasId": "string",
-    "aliasLabel": "string",
-    "identity": {}
+    arguments: {
+      "aliasId": "string",
+      "aliasLabel": "string",
+      "identity": {}
+    }
   })
 });
 

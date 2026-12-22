@@ -3,28 +3,38 @@
 Retrieves prediction columns for a NextBrain model.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/nextBrain/latest/actions/get-predict-columns
+POST https://connect.mindcloud.co/v2/universal/apps/nextBrain/actions/get-predict-columns/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NextBrain `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NextBrain `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nextBrain/latest/actions/get-predict-columns?connectionId=$CONNECTION_ID&modelId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextBrain/actions/get-predict-columns/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "modelId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "modelId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nextBrain/latest/actions/get-predict-columns?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextBrain/actions/get-predict-columns/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "modelId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

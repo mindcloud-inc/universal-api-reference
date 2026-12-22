@@ -10,88 +10,93 @@ Hopewiser provides cloud address lookup and validation APIs for UK and internati
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Master Address Files](actions/list-master-address-files.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hopewiser/latest/actions/list-master-address-files?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hopewiser/actions/list-master-address-files/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Address Output Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List UK Address Output Fields](actions/list-uk-address-output-fields.md) | GET |  |
+| [List UK Address Output Fields](actions/list-uk-address-output-fields.md) | read |  |
 
 ### Address Search Index
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List UK Address Search Indexes](actions/list-uk-address-search-indexes.md) | GET |  |
+| [List UK Address Search Indexes](actions/list-uk-address-search-indexes.md) | read |  |
 
 ### Address Service Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get UK Address Service Versions](actions/get-uk-address-service-versions.md) | GET |  |
+| [Get UK Address Service Versions](actions/get-uk-address-service-versions.md) | read |  |
 
 ### Autocomplete Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Autocomplete UK Address By SID](actions/get-autocomplete-uk-address-by-sid.md) | GET |  |
+| [Get Autocomplete UK Address By SID](actions/get-autocomplete-uk-address-by-sid.md) | read |  |
 
 ### Autocomplete Address Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Autocomplete UK Address](actions/autocomplete-uk-address.md) | GET |  |
+| [Autocomplete UK Address](actions/autocomplete-uk-address.md) | read |  |
 
 ### Autocomplete Master Address File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Autocomplete Master Address Files](actions/list-autocomplete-master-address-files.md) | GET |  |
+| [List Autocomplete Master Address Files](actions/list-autocomplete-master-address-files.md) | read |  |
 
 ### Autocomplete Output Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Autocomplete Output Fields](actions/list-autocomplete-output-fields.md) | GET |  |
+| [List Autocomplete Output Fields](actions/list-autocomplete-output-fields.md) | read |  |
 
 ### Autocomplete Service Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Autocomplete Service Versions](actions/get-autocomplete-service-versions.md) | GET |  |
+| [Get Autocomplete Service Versions](actions/get-autocomplete-service-versions.md) | read |  |
 
 ### International Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List International Countries](actions/list-international-countries.md) | GET |  |
+| [List International Countries](actions/list-international-countries.md) | read |  |
 
 ### Master Address File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Master Address Files](actions/list-master-address-files.md) | GET |  |
+| [List Master Address Files](actions/list-master-address-files.md) | read |  |
 
 ### Uk Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get UK Address By SID](actions/get-uk-address-by-sid.md) | GET |  |
+| [Get UK Address By SID](actions/get-uk-address-by-sid.md) | read |  |
 
 ### Uk Address Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search UK Address](actions/search-uk-address.md) | GET |  |
+| [Search UK Address](actions/search-uk-address.md) | read |  |
 

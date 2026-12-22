@@ -11,24 +11,31 @@ Validate email addresses and detect disposable or free providers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Free Email Provider](actions/check-free-email-provider.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailboxValidator/latest/actions/check-free-email-provider?connectionId=$CONNECTION_ID&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailboxValidator/actions/check-free-email-provider/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Email Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Disposable Email](actions/check-disposable-email.md) | GET |  |
-| [Check Free Email Provider](actions/check-free-email-provider.md) | GET |  |
-| [Validate Email Address](actions/validate-email-address.md) | GET |  |
+| [Check Disposable Email](actions/check-disposable-email.md) | read |  |
+| [Check Free Email Provider](actions/check-free-email-provider.md) | read |  |
+| [Validate Email Address](actions/validate-email-address.md) | read |  |
 

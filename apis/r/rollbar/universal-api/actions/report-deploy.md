@@ -3,26 +3,28 @@
 Creates a new deploy in Rollbar.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rollbar/latest/actions/report-deploy
+POST https://connect.mindcloud.co/v2/universal/apps/rollbar/actions/report-deploy/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rollbar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rollbar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rollbar/latest/actions/report-deploy" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rollbar/actions/report-deploy/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "environment": "string",
-  "revision": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "environment": "string",
+    "revision": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rollbar/latest/actions/report-deploy', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rollbar/actions/report-deploy/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rollbar/
   },
   body: JSON.stringify({
     connectionId,
-    "environment": "string",
-    "revision": "string"
+    arguments: {
+      "environment": "string",
+      "revision": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

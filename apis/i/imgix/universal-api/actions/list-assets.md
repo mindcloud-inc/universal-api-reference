@@ -3,30 +3,40 @@
 Retrieves assets from an imgix source.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/imgix/latest/actions/list-assets
+POST https://connect.mindcloud.co/v2/universal/apps/imgix/actions/list-assets/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a imgix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a imgix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [sorting](../sorting.md) (`sort`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/imgix/latest/actions/list-assets?connectionId=$CONNECTION_ID&sourceId=69de49d580720625c04f9162" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imgix/actions/list-assets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceId": "69de49d580720625c04f9162"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sourceId": "69de49d580720625c04f9162"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/imgix/latest/actions/list-assets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/imgix/actions/list-assets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sourceId": "69de49d580720625c04f9162"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,43 +11,50 @@ Verify emails, validate lists, and export verification results
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Single Email](actions/verify-single-email.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/verify550/latest/actions/verify-single-email?connectionId=$CONNECTION_ID&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verify550/actions/verify-single-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Single Email](actions/verify-single-email.md) | GET | Verifies a single email address with Verify550. |
+| [Verify Single Email](actions/verify-single-email.md) | read | Verifies a single email address with Verify550. |
 
 ### Export Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Verification Results](actions/download-verification-results.md) | GET | Downloads verification result files from Verify550. |
+| [Download Verification Results](actions/download-verification-results.md) | read | Downloads verification result files from Verify550. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Processed File](actions/download-processed-file.md) | GET | Downloads a processed file from Verify550. |
-| [Download Ready File](actions/download-ready-file.md) | GET | Downloads a ready verification file from Verify550. |
-| [Upload Bulk Email File](actions/upload-bulk-email-file.md) | POST | Uploads a bulk email file to Verify550. |
-| [Upload Bulk Phone File](actions/upload-bulk-phone-file.md) | POST | Uploads a bulk phone file to Verify550. |
+| [Download Processed File](actions/download-processed-file.md) | read | Downloads a processed file from Verify550. |
+| [Download Ready File](actions/download-ready-file.md) | read | Downloads a ready verification file from Verify550. |
+| [Upload Bulk Email File](actions/upload-bulk-email-file.md) | create | Uploads a bulk email file to Verify550. |
+| [Upload Bulk Phone File](actions/upload-bulk-phone-file.md) | create | Uploads a bulk phone file to Verify550. |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Verification Job](actions/get-verification-job.md) | GET | Retrieves a verification job from Verify550. |
+| [Get Verification Job](actions/get-verification-job.md) | read | Retrieves a verification job from Verify550. |
 

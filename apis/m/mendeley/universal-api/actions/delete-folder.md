@@ -3,28 +3,38 @@
 
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/mendeley/latest/actions/delete-folder
+POST https://connect.mindcloud.co/v2/universal/apps/mendeley/actions/delete-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mendeley `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mendeley `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/mendeley/latest/actions/delete-folder?connectionId=$CONNECTION_ID&id=ffb4e999-557c-40b7-8fc9-9b5d5c24847d" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mendeley/actions/delete-folder/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "ffb4e999-557c-40b7-8fc9-9b5d5c24847d"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "ffb4e999-557c-40b7-8fc9-9b5d5c24847d"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mendeley/latest/actions/delete-folder?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mendeley/actions/delete-folder/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "ffb4e999-557c-40b7-8fc9-9b5d5c24847d"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,64 +11,69 @@ Render videos, manage templates, and handle media assets with Shotstack
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Templates](actions/list-templates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shotstack/latest/actions/list-templates?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shotstack/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Asset](actions/delete-asset.md) | DELETE |  |
-| [Get Asset](actions/get-asset.md) | GET |  |
-| [Get Asset by Render ID](actions/get-asset-by-render-id.md) | GET |  |
-| [Transfer Asset](actions/transfer-asset.md) | POST |  |
+| [Delete Asset](actions/delete-asset.md) | delete |  |
+| [Get Asset](actions/get-asset.md) | read |  |
+| [Get Asset by Render ID](actions/get-asset-by-render-id.md) | read |  |
+| [Transfer Asset](actions/transfer-asset.md) | create |  |
 
 ### Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Inspect Media](actions/inspect-media.md) | GET |  |
+| [Inspect Media](actions/inspect-media.md) | read |  |
 
 ### Render Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Render Status](actions/get-render-status.md) | GET |  |
-| [Render Asset](actions/render-asset.md) | POST |  |
+| [Get Render Status](actions/get-render-status.md) | read |  |
+| [Render Asset](actions/render-asset.md) | create |  |
 
 ### Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Source](actions/delete-source.md) | DELETE |  |
-| [Fetch Source](actions/fetch-source.md) | POST |  |
-| [Get Source](actions/get-source.md) | GET |  |
-| [List Sources](actions/list-sources.md) | GET |  |
+| [Delete Source](actions/delete-source.md) | delete |  |
+| [Fetch Source](actions/fetch-source.md) | create |  |
+| [Get Source](actions/get-source.md) | read |  |
+| [List Sources](actions/list-sources.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST |  |
-| [Delete Template](actions/delete-template.md) | DELETE |  |
-| [List Templates](actions/list-templates.md) | GET |  |
-| [Render Template](actions/render-template.md) | POST |  |
-| [Retrieve Template](actions/retrieve-template.md) | GET |  |
-| [Update Template](actions/update-template.md) | PUT |  |
+| [Create Template](actions/create-template.md) | create |  |
+| [Delete Template](actions/delete-template.md) | delete |  |
+| [List Templates](actions/list-templates.md) | read |  |
+| [Render Template](actions/render-template.md) | create |  |
+| [Retrieve Template](actions/retrieve-template.md) | read |  |
+| [Update Template](actions/update-template.md) | update |  |
 
 ### Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Direct Upload](actions/direct-upload.md) | POST |  |
+| [Direct Upload](actions/direct-upload.md) | create |  |
 

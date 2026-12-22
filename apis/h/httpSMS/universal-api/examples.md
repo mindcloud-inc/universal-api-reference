@@ -7,23 +7,36 @@ These examples use the MindCloud API key and httpSMS connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/httpSMS/latest/actions/list-messages?connectionId=$CONNECTION_ID&limit=25&offset=0&owner=string&contact=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/httpSMS/actions/list-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "owner": "string",
+    "contact": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "owner": "string",
-  "contact": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/httpSMS/latest/actions/list-messages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/httpSMS/actions/list-messages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "owner": "string",
+      "contact": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();

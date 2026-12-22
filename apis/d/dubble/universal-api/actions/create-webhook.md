@@ -3,28 +3,30 @@
 Creates a new webhook in Dubble.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dubble/latest/actions/create-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/dubble/actions/create-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dubble `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dubble `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dubble/latest/actions/create-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dubble/actions/create-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetUrl": "https://example.com",
-  "triggers[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetUrl": "https://example.com",
+    "triggers[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dubble/latest/actions/create-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dubble/actions/create-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dubble/l
   },
   body: JSON.stringify({
     connectionId,
-    "targetUrl": "https://example.com",
-    "triggers[]": ["string"]
+    arguments: {
+      "targetUrl": "https://example.com",
+      "triggers[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates streaming speech audio from text in LMNT.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lMNT/latest/actions/generate-speech-bytes
+POST https://connect.mindcloud.co/v2/universal/apps/lMNT/actions/generate-speech-bytes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LMNT `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LMNT `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lMNT/latest/actions/generate-speech-bytes" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lMNT/actions/generate-speech-bytes/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "string",
-  "voice": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string",
+    "voice": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lMNT/latest/actions/generate-speech-bytes', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lMNT/actions/generate-speech-bytes/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lMNT/lat
   },
   body: JSON.stringify({
     connectionId,
-    "text": "string",
-    "voice": "string"
+    arguments: {
+      "text": "string",
+      "voice": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

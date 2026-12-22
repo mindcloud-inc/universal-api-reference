@@ -3,29 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/uKCheckVAT/latest/actions/check-vat-registration-with-reference-number
+POST https://connect.mindcloud.co/v2/universal/apps/uKCheckVAT/actions/check-vat-registration-with-reference-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UK Check VAT `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UK Check VAT `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uKCheckVAT/latest/actions/check-vat-registration-with-reference-number?connectionId=$CONNECTION_ID&targetVrn=553557881&requesterVrn=146295999727" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uKCheckVAT/actions/check-vat-registration-with-reference-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetVrn": "553557881",
+    "requesterVrn": "146295999727"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "targetVrn": "553557881",
-  "requesterVrn": "146295999727"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uKCheckVAT/latest/actions/check-vat-registration-with-reference-number?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uKCheckVAT/actions/check-vat-registration-with-reference-number/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "targetVrn": "553557881",
+      "requesterVrn": "146295999727"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

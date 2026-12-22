@@ -3,31 +3,33 @@
 Creates a new question in Bluebarry.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bluebarry/latest/actions/create-question
+POST https://connect.mindcloud.co/v2/universal/apps/bluebarry/actions/create-question/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bluebarry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bluebarry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bluebarry/latest/actions/create-question" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bluebarry/actions/create-question/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bluebarry/latest/actions/create-question', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bluebarry/actions/create-question/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and TikTok Shop connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/get-authorized-shops?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/get-authorized-shops/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/get-authorized-shops?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/get-authorized-shops/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,31 +58,35 @@ See the full [Get Authorized Shops action reference](actions/get-authorized-shop
 Use this API to cancel an order on behalf of a seller. In the US and UK markets, when an item is out of stock, partial cancellation on the single item level is supported by this API.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/cancel-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/cancel-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "skus.skuId": "string",
-  "orderId": "string",
-  "skus.quantity": 1,
-  "cancelReason": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "skus.skuId": "string",
+    "orderId": "string",
+    "skus.quantity": 1,
+    "cancelReason": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/cancel-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/cancel-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "skus.skuId": "string",
-    "orderId": "string",
-    "skus.quantity": 1,
-    "cancelReason": "string"
+    arguments: {
+      "skus.skuId": "string",
+      "orderId": "string",
+      "skus.quantity": 1,
+      "cancelReason": "string"
+    }
   })
 });
 

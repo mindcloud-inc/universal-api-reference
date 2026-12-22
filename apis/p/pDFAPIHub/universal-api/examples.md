@@ -7,20 +7,30 @@ These examples use the MindCloud API key and PDF API Hub connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFAPIHub/latest/actions/extract-text-from-url?connectionId=$CONNECTION_ID&fileUrl=https%3A%2F%2Fwww.adobe.com%2Fsupport%2Fproducts%2Fenterprise%2Fknowledgecenter%2Fmedia%2Fc4611_sample_explain.pdf" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFAPIHub/actions/extract-text-from-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileUrl": "https://www.adobe.com/support/products/enterprise/knowledgecenter/media/c4611_sample_explain.pdf"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fileUrl": "https://www.adobe.com/support/products/enterprise/knowledgecenter/media/c4611_sample_explain.pdf"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pDFAPIHub/latest/actions/extract-text-from-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFAPIHub/actions/extract-text-from-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fileUrl": "https://www.adobe.com/support/products/enterprise/knowledgecenter/media/c4611_sample_explain.pdf"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +61,19 @@ See the full [Extract Text From URL action reference](actions/extract-text-from-
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pDFAPIHub/latest/actions/fill-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFAPIHub/actions/fill-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFAPIHub/latest/actions/fill-pdf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFAPIHub/actions/fill-pdf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +81,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFAPIHu
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "string"
+    arguments: {
+      "templateId": "string"
+    }
   })
 });
 

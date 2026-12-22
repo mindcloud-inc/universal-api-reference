@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rillionPrime/latest/actions/create-payment-supplier-grouping
+POST https://connect.mindcloud.co/v2/universal/apps/rillionPrime/actions/create-payment-supplier-grouping/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rillion Prime Pay `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rillion Prime Pay `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rillionPrime/latest/actions/create-payment-supplier-grouping" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rillionPrime/actions/create-payment-supplier-grouping/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "supplierPaymentGrouping": "Bundle"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "supplierPaymentGrouping": "Bundle"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rillionPrime/latest/actions/create-payment-supplier-grouping', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rillionPrime/actions/create-payment-supplier-grouping/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rillionP
   },
   body: JSON.stringify({
     connectionId,
-    "supplierPaymentGrouping": "Bundle"
+    arguments: {
+      "supplierPaymentGrouping": "Bundle"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,165 +11,170 @@ Kiwili is an ERP and business management platform for small businesses, covering
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Enterprises](actions/list-enterprises.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kiwili/latest/actions/list-enterprises?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiwili/actions/list-enterprises/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (54)
 
 ### Accounting Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Accounting Code Details](actions/get-accounting-code-details.md) | GET | Retrieves details for an accounting code in Kiwili. |
-| [List Accounting Codes](actions/list-accounting-codes.md) | GET | Retrieves all accounting codes from Kiwili. |
+| [Get Accounting Code Details](actions/get-accounting-code-details.md) | read | Retrieves details for an accounting code in Kiwili. |
+| [List Accounting Codes](actions/list-accounting-codes.md) | read | Retrieves all accounting codes from Kiwili. |
 
 ### Bank Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bank Account Details](actions/get-bank-account-details.md) | GET | Retrieves details for a bank account in Kiwili. |
-| [List Bank Accounts](actions/list-bank-accounts.md) | GET | Retrieves all bank accounts from Kiwili. |
+| [Get Bank Account Details](actions/get-bank-account-details.md) | read | Retrieves details for a bank account in Kiwili. |
+| [List Bank Accounts](actions/list-bank-accounts.md) | read | Retrieves all bank accounts from Kiwili. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Details](actions/get-company-details.md) | GET | Retrieves details for a company in Kiwili. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves all company records from Kiwili. |
+| [Get Company Details](actions/get-company-details.md) | read | Retrieves details for a company in Kiwili. |
+| [List Companies](actions/list-companies.md) | read | Retrieves all company records from Kiwili. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Kiwili. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Kiwili. |
-| [Get Contact Details](actions/get-contact-details.md) | GET | Retrieves details for a contact in Kiwili. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves all contact records from Kiwili. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Kiwili. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Kiwili. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from Kiwili. |
+| [Get Contact Details](actions/get-contact-details.md) | read | Retrieves details for a contact in Kiwili. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves all contact records from Kiwili. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Kiwili. |
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Currency Details](actions/get-currency-details.md) | GET | Retrieves details for a currency in Kiwili. |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves all currency records from Kiwili. |
+| [Get Currency Details](actions/get-currency-details.md) | read | Retrieves details for a currency in Kiwili. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves all currency records from Kiwili. |
 
 ### Enterprise
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Enterprise](actions/create-enterprise.md) | POST | Creates a new enterprise in Kiwili. |
-| [Delete Enterprise](actions/delete-enterprise.md) | DELETE | Deletes an existing enterprise from Kiwili. |
-| [Get Enterprise Details](actions/get-enterprise-details.md) | GET | Retrieves details for an enterprise in Kiwili. |
-| [List Enterprises](actions/list-enterprises.md) | GET | Retrieves all enterprise records from Kiwili. |
-| [Update Enterprise](actions/update-enterprise.md) | PUT | Updates an existing enterprise in Kiwili. |
+| [Create Enterprise](actions/create-enterprise.md) | create | Creates a new enterprise in Kiwili. |
+| [Delete Enterprise](actions/delete-enterprise.md) | delete | Deletes an existing enterprise from Kiwili. |
+| [Get Enterprise Details](actions/get-enterprise-details.md) | read | Retrieves details for an enterprise in Kiwili. |
+| [List Enterprises](actions/list-enterprises.md) | read | Retrieves all enterprise records from Kiwili. |
+| [Update Enterprise](actions/update-enterprise.md) | update | Updates an existing enterprise in Kiwili. |
 
 ### Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Estimate Details](actions/get-estimate-details.md) | GET | Retrieves details for an estimate in Kiwili. |
-| [List Estimates](actions/list-estimates.md) | GET | Retrieves all estimate records from Kiwili. |
+| [Get Estimate Details](actions/get-estimate-details.md) | read | Retrieves details for an estimate in Kiwili. |
+| [List Estimates](actions/list-estimates.md) | read | Retrieves all estimate records from Kiwili. |
 
 ### Expense
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Expense Details](actions/get-expense-details.md) | GET | Retrieves details for an expense in Kiwili. |
-| [List Expenses](actions/list-expenses.md) | GET | Retrieves all expense records from Kiwili. |
+| [Get Expense Details](actions/get-expense-details.md) | read | Retrieves details for an expense in Kiwili. |
+| [List Expenses](actions/list-expenses.md) | read | Retrieves all expense records from Kiwili. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice Details](actions/get-invoice-details.md) | GET | Retrieves details for an invoice in Kiwili. |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves all invoice records from Kiwili. |
+| [Get Invoice Details](actions/get-invoice-details.md) | read | Retrieves details for an invoice in Kiwili. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves all invoice records from Kiwili. |
 
 ### Invoice Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice Payment Details](actions/get-invoice-payment-details.md) | GET | Retrieves details for an invoice payment in Kiwili. |
-| [List Invoice Payments](actions/list-invoice-payments.md) | GET | Retrieves all invoice payments from Kiwili. |
+| [Get Invoice Payment Details](actions/get-invoice-payment-details.md) | read | Retrieves details for an invoice payment in Kiwili. |
+| [List Invoice Payments](actions/list-invoice-payments.md) | read | Retrieves all invoice payments from Kiwili. |
 
 ### Payment Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payment Type Details](actions/get-payment-type-details.md) | GET | Retrieves details for a payment type in Kiwili. |
-| [List Payment Types](actions/list-payment-types.md) | GET | Retrieves all payment types from Kiwili. |
+| [Get Payment Type Details](actions/get-payment-type-details.md) | read | Retrieves details for a payment type in Kiwili. |
+| [List Payment Types](actions/list-payment-types.md) | read | Retrieves all payment types from Kiwili. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in Kiwili. |
-| [Delete Product](actions/delete-product.md) | DELETE | Deletes an existing product from Kiwili. |
-| [Get Product Details](actions/get-product-details.md) | GET | Retrieves details for a product in Kiwili. |
-| [List Products](actions/list-products.md) | GET | Retrieves all product records from Kiwili. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in Kiwili. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in Kiwili. |
+| [Delete Product](actions/delete-product.md) | delete | Deletes an existing product from Kiwili. |
+| [Get Product Details](actions/get-product-details.md) | read | Retrieves details for a product in Kiwili. |
+| [List Products](actions/list-products.md) | read | Retrieves all product records from Kiwili. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in Kiwili. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Kiwili. |
-| [Get Project Details](actions/get-project-details.md) | GET | Retrieves details for a project in Kiwili. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves all project records from Kiwili. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Kiwili. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Kiwili. |
+| [Get Project Details](actions/get-project-details.md) | read | Retrieves details for a project in Kiwili. |
+| [List Projects](actions/list-projects.md) | read | Retrieves all project records from Kiwili. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Kiwili. |
 
 ### Purchase Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Purchase Order Details](actions/get-purchase-order-details.md) | GET | Retrieves details for a purchase order in Kiwili. |
-| [List Purchase Orders](actions/list-purchase-orders.md) | GET | Retrieves all purchase orders from Kiwili. |
+| [Get Purchase Order Details](actions/get-purchase-order-details.md) | read | Retrieves details for a purchase order in Kiwili. |
+| [List Purchase Orders](actions/list-purchase-orders.md) | read | Retrieves all purchase orders from Kiwili. |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Service](actions/create-service.md) | POST | Creates a new service in Kiwili. |
-| [Delete Service](actions/delete-service.md) | DELETE | Deletes an existing service from Kiwili. |
-| [Get Service Details](actions/get-service-details.md) | GET | Retrieves details for a service in Kiwili. |
-| [List Services](actions/list-services.md) | GET | Retrieves all service records from Kiwili. |
-| [Update Service](actions/update-service.md) | PUT | Updates an existing service in Kiwili. |
+| [Create Service](actions/create-service.md) | create | Creates a new service in Kiwili. |
+| [Delete Service](actions/delete-service.md) | delete | Deletes an existing service from Kiwili. |
+| [Get Service Details](actions/get-service-details.md) | read | Retrieves details for a service in Kiwili. |
+| [List Services](actions/list-services.md) | read | Retrieves all service records from Kiwili. |
+| [Update Service](actions/update-service.md) | update | Updates an existing service in Kiwili. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in Kiwili. |
-| [Get Task Details](actions/get-task-details.md) | GET | Retrieves details for a task in Kiwili. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves all task records from Kiwili. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in Kiwili. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in Kiwili. |
+| [Get Task Details](actions/get-task-details.md) | read | Retrieves details for a task in Kiwili. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves all task records from Kiwili. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in Kiwili. |
 
 ### Tax Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tax Profile Details](actions/get-tax-profile-details.md) | GET | Retrieves details for a tax profile in Kiwili. |
-| [List Tax Profiles](actions/list-tax-profiles.md) | GET | Retrieves all tax profiles from Kiwili. |
+| [Get Tax Profile Details](actions/get-tax-profile-details.md) | read | Retrieves details for a tax profile in Kiwili. |
+| [List Tax Profiles](actions/list-tax-profiles.md) | read | Retrieves all tax profiles from Kiwili. |
 
 ### Time Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Time Entry Details](actions/get-time-entry-details.md) | GET | Retrieves details for a time entry in Kiwili. |
-| [List Time Entries](actions/list-time-entries.md) | GET | Retrieves all time entries from Kiwili. |
+| [Get Time Entry Details](actions/get-time-entry-details.md) | read | Retrieves details for a time entry in Kiwili. |
+| [List Time Entries](actions/list-time-entries.md) | read | Retrieves all time entries from Kiwili. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Details](actions/get-user-details.md) | GET | Retrieves details for a user in Kiwili. |
-| [List Users](actions/list-users.md) | GET | Retrieves all user records from Kiwili. |
+| [Get User Details](actions/get-user-details.md) | read | Retrieves details for a user in Kiwili. |
+| [List Users](actions/list-users.md) | read | Retrieves all user records from Kiwili. |
 

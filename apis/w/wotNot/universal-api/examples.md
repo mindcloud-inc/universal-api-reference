@@ -7,20 +7,30 @@ These examples use the MindCloud API key and WotNot connection described in [aut
 Retrieves bots from WotNot.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/list-bots?connectionId=$CONNECTION_ID&accountId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/list-bots/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accountId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/list-bots?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/list-bots/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,27 +60,31 @@ See the full [List Bots action reference](actions/list-bots.md), or [try it inte
 Adds a domain source to a WotNot knowledge base.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/add-knowledge-base-domain-source" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/add-knowledge-base-domain-source/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "knowledgeBaseId": 1,
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "knowledgeBaseId": 1,
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wotNot/latest/actions/add-knowledge-base-domain-source', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wotNot/actions/add-knowledge-base-domain-source/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "knowledgeBaseId": 1,
-    "url": "https://example.com"
+    arguments: {
+      "knowledgeBaseId": 1,
+      "url": "https://example.com"
+    }
   })
 });
 

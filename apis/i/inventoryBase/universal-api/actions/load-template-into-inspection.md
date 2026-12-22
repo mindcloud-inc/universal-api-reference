@@ -3,31 +3,33 @@
 Updates an inspection in InventoryBase by loading a template.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/inventoryBase/latest/actions/load-template-into-inspection
+POST https://connect.mindcloud.co/v2/universal/apps/inventoryBase/actions/load-template-into-inspection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InventoryBase `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InventoryBase `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/inventoryBase/latest/actions/load-template-into-inspection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inventoryBase/actions/load-template-into-inspection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/inventoryBase/latest/actions/load-template-into-inspection', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inventoryBase/actions/load-template-into-inspection/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

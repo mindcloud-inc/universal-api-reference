@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zoho Inventory connection described
 Retrieves organizations from Zoho Inventory.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/list-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/list-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/list-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,27 +64,31 @@ See the full [List Organizations action reference](actions/list-organizations.md
 Marks a sales order as confirmed in Zoho Inventory.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/confirm-sales-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/confirm-sales-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "salesOrderId": "string",
-  "organizationId": "{{credentials.organizationId}}"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "salesOrderId": "string",
+    "organizationId": "{{credentials.organizationId}}"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/confirm-sales-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/confirm-sales-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "salesOrderId": "string",
-    "organizationId": "{{credentials.organizationId}}"
+    arguments: {
+      "salesOrderId": "string",
+      "organizationId": "{{credentials.organizationId}}"
+    }
   })
 });
 

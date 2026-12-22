@@ -7,21 +7,30 @@ These examples use the MindCloud API key and CrewMem connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/crewMem/latest/actions/list-memory-jobs?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crewMem/actions/list-memory-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/crewMem/latest/actions/list-memory-jobs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crewMem/actions/list-memory-jobs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +61,21 @@ See the full [List Memory Jobs action reference](actions/list-memory-jobs.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/crewMem/latest/actions/add-memory" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crewMem/actions/add-memory/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "inputData": "string",
-  "teamName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "inputData": "string",
+    "teamName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/crewMem/latest/actions/add-memory', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crewMem/actions/add-memory/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +83,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/crewMem/
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "inputData": "string",
-    "teamName": "Ava Chen"
+    arguments: {
+      "email": "ava@example.com",
+      "inputData": "string",
+      "teamName": "Ava Chen"
+    }
   })
 });
 

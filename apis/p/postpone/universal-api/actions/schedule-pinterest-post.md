@@ -3,29 +3,31 @@
 Schedules a Pinterest post in Postpone.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/postpone/latest/actions/schedule-pinterest-post
+POST https://connect.mindcloud.co/v2/universal/apps/postpone/actions/schedule-pinterest-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Postpone `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Postpone `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postpone/latest/actions/schedule-pinterest-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postpone/actions/schedule-pinterest-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.input.username": "Ava Chen",
-  "variables.input.title": "string",
-  "variables.input.mediaUrl": "https://example.com",
-  "variables.input.boardId": "string",
-  "variables.input.submissions[].postAt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.input.username": "Ava Chen",
+    "variables.input.title": "string",
+    "variables.input.mediaUrl": "https://example.com",
+    "variables.input.boardId": "string",
+    "variables.input.submissions[].postAt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postpone/latest/actions/schedule-pinterest-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postpone/actions/schedule-pinterest-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/postpone
   },
   body: JSON.stringify({
     connectionId,
-    "variables.input.username": "Ava Chen",
-    "variables.input.title": "string",
-    "variables.input.mediaUrl": "https://example.com",
-    "variables.input.boardId": "string",
-    "variables.input.submissions[].postAt": "string"
+    arguments: {
+      "variables.input.username": "Ava Chen",
+      "variables.input.title": "string",
+      "variables.input.mediaUrl": "https://example.com",
+      "variables.input.boardId": "string",
+      "variables.input.submissions[].postAt": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

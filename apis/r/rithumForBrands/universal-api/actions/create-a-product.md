@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rithumForBrands/latest/actions/create-a-product
+POST https://connect.mindcloud.co/v2/universal/apps/rithumForBrands/actions/create-a-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rithum for Brands `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rithum for Brands `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rithumForBrands/latest/actions/create-a-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rithumForBrands/actions/create-a-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "profileID": 1,
-  "sku": "string",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileID": 1,
+    "sku": "string",
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rithumForBrands/latest/actions/create-a-product', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rithumForBrands/actions/create-a-product/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rithumFo
   },
   body: JSON.stringify({
     connectionId,
-    "profileID": 1,
-    "sku": "string",
-    "title": "string"
+    arguments: {
+      "profileID": 1,
+      "sku": "string",
+      "title": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

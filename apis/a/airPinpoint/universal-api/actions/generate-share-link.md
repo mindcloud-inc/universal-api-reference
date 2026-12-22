@@ -3,26 +3,28 @@
 Creates a temporary share link for a trackable in AirPinpoint.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/generate-share-link
+POST https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/generate-share-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AirPinpoint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AirPinpoint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/generate-share-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/generate-share-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hours": 1,
-  "trackableId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hours": 1,
+    "trackableId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/generate-share-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/generate-share-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/airPinpo
   },
   body: JSON.stringify({
     connectionId,
-    "hours": 1,
-    "trackableId": "string"
+    arguments: {
+      "hours": 1,
+      "trackableId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

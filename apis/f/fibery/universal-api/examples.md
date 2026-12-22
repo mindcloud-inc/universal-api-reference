@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Fibery connection described in [aut
 Retrieves a schema from Fibery.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fibery/latest/actions/get-schema?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fibery/actions/get-schema/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fibery/latest/actions/get-schema?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fibery/actions/get-schema/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -82,33 +89,37 @@ See the full [Get Schema action reference](actions/get-schema.md), or [try it in
 Adds collection items to an entity in Fibery.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/fibery/latest/actions/add-collection-items" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fibery/actions/add-collection-items/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "string",
-  "field": "string",
-  "entity": {},
-  "items[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "string",
+    "field": "string",
+    "entity": {},
+    "items[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fibery/latest/actions/add-collection-items', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fibery/actions/add-collection-items/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "type": "string",
-    "field": "string",
-    "entity": {},
-    "items[]": [{}]
+    arguments: {
+      "type": "string",
+      "field": "string",
+      "entity": {},
+      "items[]": [{}]
+    }
   })
 });
 

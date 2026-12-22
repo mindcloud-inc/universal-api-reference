@@ -3,43 +3,47 @@
 Updates an existing job in CATS.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/cATS/latest/actions/update-job
+POST https://connect.mindcloud.co/v2/universal/apps/cATS/actions/update-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CATS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CATS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cATS/latest/actions/update-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cATS/actions/update-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "16789175",
-  "title": "MindCloud Stage 3 Job Updated",
-  "companyId": "23102933",
-  "location.city": "Sao Paulo",
-  "location.state": "SP",
-  "location.postalCode": "01000-001"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cATS/latest/actions/update-job', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "id": "16789175",
     "title": "MindCloud Stage 3 Job Updated",
     "companyId": "23102933",
     "location.city": "Sao Paulo",
     "location.state": "SP",
     "location.postalCode": "01000-001"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cATS/actions/update-job/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "16789175",
+      "title": "MindCloud Stage 3 Job Updated",
+      "companyId": "23102933",
+      "location.city": "Sao Paulo",
+      "location.state": "SP",
+      "location.postalCode": "01000-001"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

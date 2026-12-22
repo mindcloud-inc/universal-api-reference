@@ -3,27 +3,29 @@
 Creates a document send job in WhatsScale.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/whatsScale/latest/actions/send-document
+POST https://connect.mindcloud.co/v2/universal/apps/whatsScale/actions/send-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WhatsScale `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WhatsScale `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/whatsScale/latest/actions/send-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whatsScale/actions/send-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatId": "string",
-  "file": "string",
-  "session": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatId": "string",
+    "file": "string",
+    "session": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/whatsScale/latest/actions/send-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whatsScale/actions/send-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/whatsSca
   },
   body: JSON.stringify({
     connectionId,
-    "chatId": "string",
-    "file": "string",
-    "session": "string"
+    arguments: {
+      "chatId": "string",
+      "file": "string",
+      "session": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

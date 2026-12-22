@@ -11,101 +11,108 @@ Paystack: Accept payments, manage customers, subscriptions, products, payment pa
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Transactions](actions/list-transactions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/paystack/latest/actions/list-transactions?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paystack/actions/list-transactions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (30)
 
 ### Bank
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Banks](actions/list-banks.md) | GET |  |
+| [List Banks](actions/list-banks.md) | read |  |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET |  |
+| [List Countries](actions/list-countries.md) | read |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [Fetch Customer](actions/fetch-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
-| [Whitelist/Blacklist Customer](actions/whitelist-blacklist-customer.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [Fetch Customer](actions/fetch-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
+| [Whitelist/Blacklist Customer](actions/whitelist-blacklist-customer.md) | update |  |
 
 ### Payment Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page](actions/create-page.md) | POST |  |
-| [Fetch Page](actions/fetch-page.md) | GET |  |
-| [List Pages](actions/list-pages.md) | GET |  |
+| [Create Page](actions/create-page.md) | create |  |
+| [Fetch Page](actions/fetch-page.md) | read |  |
+| [List Pages](actions/list-pages.md) | read |  |
 
 ### Payment Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment Request](actions/create-payment-request.md) | POST |  |
-| [Fetch Payment Request](actions/fetch-payment-request.md) | GET |  |
-| [List Payment Requests](actions/list-payment-requests.md) | GET |  |
+| [Create Payment Request](actions/create-payment-request.md) | create |  |
+| [Fetch Payment Request](actions/fetch-payment-request.md) | read |  |
+| [List Payment Requests](actions/list-payment-requests.md) | read |  |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Plan](actions/create-plan.md) | POST |  |
-| [Fetch Plan](actions/fetch-plan.md) | GET |  |
-| [List Plans](actions/list-plans.md) | GET |  |
-| [Update Plan](actions/update-plan.md) | PUT |  |
+| [Create Plan](actions/create-plan.md) | create |  |
+| [Fetch Plan](actions/fetch-plan.md) | read |  |
+| [List Plans](actions/list-plans.md) | read |  |
+| [Update Plan](actions/update-plan.md) | update |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Fetch Product](actions/fetch-product.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Fetch Product](actions/fetch-product.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscription](actions/create-subscription.md) | POST |  |
-| [Fetch Subscription](actions/fetch-subscription.md) | GET |  |
-| [List Subscriptions](actions/list-subscriptions.md) | GET |  |
+| [Create Subscription](actions/create-subscription.md) | create |  |
+| [Fetch Subscription](actions/fetch-subscription.md) | read |  |
+| [List Subscriptions](actions/list-subscriptions.md) | read |  |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Transaction](actions/fetch-transaction.md) | GET |  |
-| [Initialize Transaction](actions/initialize-transaction.md) | POST |  |
-| [List Transactions](actions/list-transactions.md) | GET |  |
-| [Verify Transaction](actions/verify-transaction.md) | GET |  |
+| [Fetch Transaction](actions/fetch-transaction.md) | read |  |
+| [Initialize Transaction](actions/initialize-transaction.md) | create |  |
+| [List Transactions](actions/list-transactions.md) | read |  |
+| [Verify Transaction](actions/verify-transaction.md) | read |  |
 
 ### Transaction Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Transactions](actions/export-transactions.md) | GET |  |
+| [Export Transactions](actions/export-transactions.md) | read |  |
 
 ### Transaction Totals Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction Totals](actions/get-transaction-totals.md) | GET |  |
+| [Get Transaction Totals](actions/get-transaction-totals.md) | read |  |
 

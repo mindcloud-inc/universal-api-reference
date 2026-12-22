@@ -7,17 +7,19 @@ These examples use the MindCloud API key and 1minAI connection described in [aut
 Creates an AI chat response in 1minAI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/minAI/latest/actions/chat-with-ai" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/minAI/actions/chat-with-ai/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prompt": "Explain quantum computing in simple terms"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prompt": "Explain quantum computing in simple terms"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/minAI/latest/actions/chat-with-ai', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/minAI/actions/chat-with-ai/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/minAI/la
   },
   body: JSON.stringify({
     connectionId,
-    "prompt": "Explain quantum computing in simple terms"
+    arguments: {
+      "prompt": "Explain quantum computing in simple terms"
+    }
   })
 });
 

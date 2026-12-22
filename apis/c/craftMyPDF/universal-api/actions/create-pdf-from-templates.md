@@ -3,27 +3,29 @@
 Creates a PDF from templates in CraftMyPDF.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/craftMyPDF/latest/actions/create-pdf-from-templates
+POST https://connect.mindcloud.co/v2/universal/apps/craftMyPDF/actions/create-pdf-from-templates/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CraftMyPDF `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CraftMyPDF `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/craftMyPDF/latest/actions/create-pdf-from-templates" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/craftMyPDF/actions/create-pdf-from-templates/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templates[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templates[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/craftMyPDF/latest/actions/create-pdf-from-templates', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/craftMyPDF/actions/create-pdf-from-templates/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/craftMyP
   },
   body: JSON.stringify({
     connectionId,
-    "templates[]": [{}]
+    arguments: {
+      "templates[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

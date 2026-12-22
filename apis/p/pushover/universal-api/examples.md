@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Pushover connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pushover/latest/actions/validate-user-or-group?connectionId=$CONNECTION_ID&user=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushover/actions/validate-user-or-group/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "user": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "user": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pushover/latest/actions/validate-user-or-group?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pushover/actions/validate-user-or-group/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "user": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,18 +65,20 @@ See the full [Validate User or Group action reference](actions/validate-user-or-
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pushover/latest/actions/add-user-to-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushover/actions/add-user-to-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "group": "string",
-  "user": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "group": "string",
+    "user": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pushover/latest/actions/add-user-to-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pushover/actions/add-user-to-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pushover
   },
   body: JSON.stringify({
     connectionId,
-    "group": "string",
-    "user": "string"
+    arguments: {
+      "group": "string",
+      "user": "string"
+    }
   })
 });
 

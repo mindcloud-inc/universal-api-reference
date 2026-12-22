@@ -7,19 +7,26 @@ These examples use the MindCloud API key and WatermarkRemover.io connection desc
 Checks object size in a file with WatermarkRemover.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/watermarkRemoverio/latest/actions/check-object-size?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/watermarkRemoverio/actions/check-object-size/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/watermarkRemoverio/latest/actions/check-object-size?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/watermarkRemoverio/actions/check-object-size/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,23 +56,25 @@ See the full [Check Object Size action reference](actions/check-object-size.md),
 Uploads an image to WatermarkRemover.io from a URL.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/watermarkRemoverio/latest/actions/upload-image-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/watermarkRemoverio/actions/upload-image-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/watermarkRemoverio/latest/actions/upload-image-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/watermarkRemoverio/actions/upload-image-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

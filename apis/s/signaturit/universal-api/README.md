@@ -11,73 +11,78 @@ Send, sign, and manage agreements and certified messages
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/signaturit/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signaturit/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Certified Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Certified Email](actions/get-certified-email.md) | GET | Retrieves a certified email from Signaturit. |
-| [List Certified Emails](actions/list-certified-emails.md) | GET | Retrieves certified emails from Signaturit. |
+| [Get Certified Email](actions/get-certified-email.md) | read | Retrieves a certified email from Signaturit. |
+| [List Certified Emails](actions/list-certified-emails.md) | read | Retrieves certified emails from Signaturit. |
 
 ### Certified Sms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Certified SMS](actions/list-certified-sms.md) | GET | Retrieves certified SMS messages from Signaturit. |
+| [List Certified SMS](actions/list-certified-sms.md) | read | Retrieves certified SMS messages from Signaturit. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Signaturit. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Signaturit. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Signaturit. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Signaturit. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Signaturit. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Signaturit. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from Signaturit. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Signaturit. |
 
 ### Credit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credits](actions/get-credits.md) | GET | Retrieves account credits from Signaturit. |
+| [Get Credits](actions/get-credits.md) | read | Retrieves account credits from Signaturit. |
 
 ### Event Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Hooks](actions/list-event-hooks.md) | GET | Retrieves event hooks from Signaturit. |
+| [List Event Hooks](actions/list-event-hooks.md) | read | Retrieves event hooks from Signaturit. |
 
 ### Signature
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Signature](actions/get-signature.md) | GET | Retrieves a signature from Signaturit. |
-| [List Signatures](actions/list-signatures.md) | GET | Retrieves signatures from Signaturit. |
+| [Get Signature](actions/get-signature.md) | read | Retrieves a signature from Signaturit. |
+| [List Signatures](actions/list-signatures.md) | read | Retrieves signatures from Signaturit. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscription](actions/create-subscription.md) | POST | Creates a new subscription in Signaturit. |
-| [Delete Subscription](actions/delete-subscription.md) | DELETE | Deletes an existing subscription from Signaturit. |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves subscriptions from Signaturit. |
-| [Update Subscription](actions/update-subscription.md) | PUT | Updates an existing subscription in Signaturit. |
+| [Create Subscription](actions/create-subscription.md) | create | Creates a new subscription in Signaturit. |
+| [Delete Subscription](actions/delete-subscription.md) | delete | Deletes an existing subscription from Signaturit. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves subscriptions from Signaturit. |
+| [Update Subscription](actions/update-subscription.md) | update | Updates an existing subscription in Signaturit. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from Signaturit. |
-| [List Templates V4](actions/list-templates-v4.md) | GET | Retrieves templates from Signaturit V4 API. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from Signaturit. |
+| [List Templates V4](actions/list-templates-v4.md) | read | Retrieves templates from Signaturit V4 API. |
 

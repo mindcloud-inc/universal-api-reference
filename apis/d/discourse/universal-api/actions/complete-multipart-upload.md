@@ -3,26 +3,28 @@
 Completes a multipart upload in Discourse.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/discourse/latest/actions/complete-multipart-upload
+POST https://connect.mindcloud.co/v2/universal/apps/discourse/actions/complete-multipart-upload/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Discourse `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Discourse `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/discourse/latest/actions/complete-multipart-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/discourse/actions/complete-multipart-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "parts": "string",
-  "unique_identifier": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parts": "string",
+    "unique_identifier": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/discourse/latest/actions/complete-multipart-upload', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/discourse/actions/complete-multipart-upload/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/discours
   },
   body: JSON.stringify({
     connectionId,
-    "parts": "string",
-    "unique_identifier": "string"
+    arguments: {
+      "parts": "string",
+      "unique_identifier": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

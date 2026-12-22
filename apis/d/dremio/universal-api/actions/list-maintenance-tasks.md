@@ -3,29 +3,40 @@
 Retrieves maintenance tasks from a Dremio project.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dremio/latest/actions/list-maintenance-tasks
+POST https://connect.mindcloud.co/v2/universal/apps/dremio/actions/list-maintenance-tasks/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dremio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dremio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dremio/latest/actions/list-maintenance-tasks?connectionId=$CONNECTION_ID&filter=type%3D%3D%22OPTIMIZE%22%26%26level%3D%3D%22TABLE%22&projectId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dremio/actions/list-maintenance-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filter": "type==\"OPTIMIZE\"&&level==\"TABLE\"",
+    "projectId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filter": "type==\"OPTIMIZE\"&&level==\"TABLE\"",
-  "projectId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dremio/latest/actions/list-maintenance-tasks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dremio/actions/list-maintenance-tasks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filter": "type==\"OPTIMIZE\"&&level==\"TABLE\"",
+      "projectId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

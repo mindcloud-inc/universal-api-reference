@@ -3,31 +3,33 @@
 Creates a new lock card in KeyVox.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/keyVox/latest/actions/create-lock-card
+POST https://connect.mindcloud.co/v2/universal/apps/keyVox/actions/create-lock-card/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KeyVox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KeyVox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/keyVox/latest/actions/create-lock-card" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/keyVox/actions/create-lock-card/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/keyVox/latest/actions/create-lock-card', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/keyVox/actions/create-lock-card/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

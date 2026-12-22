@@ -11,67 +11,74 @@ Geocodio provides geocoding, reverse geocoding, data append, list geocoding, and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Geocode Address](actions/geocode-address.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/geocodio/latest/actions/geocode-address?connectionId=$CONNECTION_ID&q=1109%20N%20Highland%20St%2C%20Arlington%20VA" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geocodio/actions/geocode-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "1109 N Highland St, Arlington VA"
+  }
+}'
 ```
 
 ## Actions (16)
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Geocode Addresses](actions/batch-geocode-addresses.md) | GET | Retrieves geocoding results from Geocodio for multiple addresses. |
-| [Batch Reverse Geocode Coordinates](actions/batch-reverse-geocode-coordinates.md) | GET | Retrieves address details from Geocodio for multiple coordinates. |
-| [Geocode Address](actions/geocode-address.md) | GET | Retrieves geocoding results from Geocodio for one address. |
-| [Reverse Geocode Coordinate](actions/reverse-geocode-coordinate.md) | GET | Retrieves address details from Geocodio for one coordinate. |
+| [Batch Geocode Addresses](actions/batch-geocode-addresses.md) | read | Retrieves geocoding results from Geocodio for multiple addresses. |
+| [Batch Reverse Geocode Coordinates](actions/batch-reverse-geocode-coordinates.md) | read | Retrieves address details from Geocodio for multiple coordinates. |
+| [Geocode Address](actions/geocode-address.md) | read | Retrieves geocoding results from Geocodio for one address. |
+| [Reverse Geocode Coordinate](actions/reverse-geocode-coordinate.md) | read | Retrieves address details from Geocodio for one coordinate. |
 
 ### Distance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Distance From Origin](actions/calculate-distance-from-origin.md) | GET | Retrieves distances from one origin in Geocodio. |
+| [Calculate Distance From Origin](actions/calculate-distance-from-origin.md) | read | Retrieves distances from one origin in Geocodio. |
 
 ### Distance Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Distance Job](actions/create-distance-job.md) | POST | Creates an asynchronous distance job in Geocodio. |
-| [Delete Distance Job](actions/delete-distance-job.md) | DELETE | Deletes an asynchronous distance job from Geocodio. |
-| [Get Distance Job](actions/get-distance-job.md) | GET | Retrieves an asynchronous distance job from Geocodio. |
-| [List Distance Jobs](actions/list-distance-jobs.md) | GET | Retrieves asynchronous distance jobs from Geocodio. |
+| [Create Distance Job](actions/create-distance-job.md) | create | Creates an asynchronous distance job in Geocodio. |
+| [Delete Distance Job](actions/delete-distance-job.md) | delete | Deletes an asynchronous distance job from Geocodio. |
+| [Get Distance Job](actions/get-distance-job.md) | read | Retrieves an asynchronous distance job from Geocodio. |
+| [List Distance Jobs](actions/list-distance-jobs.md) | read | Retrieves asynchronous distance jobs from Geocodio. |
 
 ### Distance Job Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Distance Job Results](actions/download-distance-job-results.md) | GET | Retrieves completed distance job results from Geocodio. |
+| [Download Distance Job Results](actions/download-distance-job-results.md) | read | Retrieves completed distance job results from Geocodio. |
 
 ### Distance Matrix
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Distance Matrix](actions/calculate-distance-matrix.md) | GET | Retrieves a distance matrix from Geocodio. |
+| [Calculate Distance Matrix](actions/calculate-distance-matrix.md) | read | Retrieves a distance matrix from Geocodio. |
 
 ### Geocoding List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Geocoding List](actions/create-geocoding-list.md) | POST | Creates a new geocoding list in Geocodio. |
-| [Delete Geocoding List](actions/delete-geocoding-list.md) | DELETE | Deletes an existing geocoding list from Geocodio. |
-| [Get Geocoding List](actions/get-geocoding-list.md) | GET | Retrieves geocoding list status from Geocodio. |
-| [List Geocoding Lists](actions/list-geocoding-lists.md) | GET | Retrieves geocoding lists from Geocodio. |
+| [Create Geocoding List](actions/create-geocoding-list.md) | create | Creates a new geocoding list in Geocodio. |
+| [Delete Geocoding List](actions/delete-geocoding-list.md) | delete | Deletes an existing geocoding list from Geocodio. |
+| [Get Geocoding List](actions/get-geocoding-list.md) | read | Retrieves geocoding list status from Geocodio. |
+| [List Geocoding Lists](actions/list-geocoding-lists.md) | read | Retrieves geocoding lists from Geocodio. |
 
 ### Geocoding List Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Geocoding List Results](actions/download-geocoding-list-results.md) | GET | Retrieves completed geocoding list results from Geocodio. |
+| [Download Geocoding List Results](actions/download-geocoding-list-results.md) | read | Retrieves completed geocoding list results from Geocodio. |
 

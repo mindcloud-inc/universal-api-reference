@@ -11,97 +11,102 @@ Create, sign, and manage digital waivers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Info](actions/get-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from WaiverForever. |
-| [Request Waiver](actions/request-waiver.md) | POST | Creates a waiver request link from a WaiverForever template. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from WaiverForever. |
+| [Request Waiver](actions/request-waiver.md) | create | Creates a waiver request link from a WaiverForever template. |
 
 ### Template Prefill Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Template Prefill Link](actions/generate-template-prefill-link.md) | POST | Creates a prefilled template link in WaiverForever. |
+| [Generate Template Prefill Link](actions/generate-template-prefill-link.md) | create | Creates a prefilled template link in WaiverForever. |
 
 ### Template Prefill Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template Prefill Schema](actions/get-template-prefill-schema.md) | GET | Retrieves a template prefill schema from WaiverForever. |
+| [Get Template Prefill Schema](actions/get-template-prefill-schema.md) | read | Retrieves a template prefill schema from WaiverForever. |
 
 ### Template Sample Waiver
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sample Waiver](actions/get-sample-waiver.md) | GET | Retrieves a sample waiver from a WaiverForever template. |
+| [Get Sample Waiver](actions/get-sample-waiver.md) | read | Retrieves a sample waiver from a WaiverForever template. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET | Retrieves user info from WaiverForever. |
+| [Get User Info](actions/get-user-info.md) | read | Retrieves user info from WaiverForever. |
 
 ### Waiver
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Accept Waiver](actions/accept-waiver.md) | PUT | Accepts a waiver in WaiverForever. |
-| [Get Signed Waiver](actions/get-signed-waiver.md) | GET | Retrieves a signed waiver from WaiverForever. |
-| [Get Tracking Waiver](actions/get-tracking-waiver.md) | GET | Retrieves a waiver from WaiverForever by tracking ID. |
-| [Update Waiver Note](actions/update-waiver-note.md) | PUT | Updates a waiver note in WaiverForever. |
+| [Accept Waiver](actions/accept-waiver.md) | update | Accepts a waiver in WaiverForever. |
+| [Get Signed Waiver](actions/get-signed-waiver.md) | read | Retrieves a signed waiver from WaiverForever. |
+| [Get Tracking Waiver](actions/get-tracking-waiver.md) | read | Retrieves a waiver from WaiverForever by tracking ID. |
+| [Update Waiver Note](actions/update-waiver-note.md) | update | Updates a waiver note in WaiverForever. |
 
 ### Waiver Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Waiver Request](actions/create-waiver-request.md) | POST | Creates a waiver request in WaiverForever. |
-| [Edit Waiver Request](actions/edit-waiver-request.md) | PUT | Updates a waiver request in WaiverForever. |
-| [Get Waiver Request](actions/get-waiver-request.md) | GET | Retrieves a waiver request from WaiverForever. |
-| [List Waiver Requests](actions/list-waiver-requests.md) | GET | Retrieves waiver requests from WaiverForever. |
+| [Create Waiver Request](actions/create-waiver-request.md) | create | Creates a waiver request in WaiverForever. |
+| [Edit Waiver Request](actions/edit-waiver-request.md) | update | Updates a waiver request in WaiverForever. |
+| [Get Waiver Request](actions/get-waiver-request.md) | read | Retrieves a waiver request from WaiverForever. |
+| [List Waiver Requests](actions/list-waiver-requests.md) | read | Retrieves waiver requests from WaiverForever. |
 
 ### Waiver Request Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Requests via Email](actions/send-requests-via-email.md) | POST | Sends waiver requests by email from WaiverForever. |
+| [Send Requests via Email](actions/send-requests-via-email.md) | create | Sends waiver requests by email from WaiverForever. |
 
 ### Waiver Request Prefill Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Waiver Request Prefill Schema](actions/get-waiver-request-prefill-schema.md) | GET | Retrieves a waiver request prefill schema from WaiverForever. |
+| [Get Waiver Request Prefill Schema](actions/get-waiver-request-prefill-schema.md) | read | Retrieves a waiver request prefill schema from WaiverForever. |
 
 ### Waiver Request Tracking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Waiver Request Tracking Info](actions/get-waiver-request-tracking-info.md) | GET | Retrieves waiver request tracking info from WaiverForever. |
+| [Get Waiver Request Tracking Info](actions/get-waiver-request-tracking-info.md) | read | Retrieves waiver request tracking info from WaiverForever. |
 
 ### Waiver Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Waivers](actions/search-waivers.md) | GET | Finds waivers in WaiverForever by search criteria. |
+| [Search Waivers](actions/search-waivers.md) | read | Finds waivers in WaiverForever by search criteria. |
 
 ### Webhook Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves webhook subscriptions from WaiverForever. |
-| [Subscribe an Event](actions/subscribe-an-event.md) | POST | Creates a webhook subscription in WaiverForever. |
-| [Unsubscribe an Event](actions/unsubscribe-an-event.md) | DELETE | Deletes a webhook subscription from WaiverForever. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves webhook subscriptions from WaiverForever. |
+| [Subscribe an Event](actions/subscribe-an-event.md) | create | Creates a webhook subscription in WaiverForever. |
+| [Unsubscribe an Event](actions/unsubscribe-an-event.md) | delete | Deletes a webhook subscription from WaiverForever. |
 

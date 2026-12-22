@@ -3,48 +3,20 @@
 Updates an existing opportunity in Upnify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/upnify/latest/actions/update-opportunity
+POST https://connect.mindcloud.co/v2/universal/apps/upnify/actions/update-opportunity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Upnify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Upnify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/upnify/latest/actions/update-opportunity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upnify/actions/update-opportunity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tkOportunidad": "string",
-  "tkFase": "string",
-  "tkLineaProducto": "string",
-  "tkMoneda": "string",
-  "tkCerteza": "string",
-  "concepto": "string",
-  "cierreEstimado": "2026-05-07T12:00:00.000Z",
-  "monto": 1,
-  "cantidad": 1,
-  "subtotal": 1,
-  "comision": 1,
-  "comisionMonto": 1,
-  "descuento": 1,
-  "descuentoPct": 1,
-  "impuestos": 1,
-  "impuestosRetenidos": 1,
-  "productos": {}
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/latest/actions/update-opportunity', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "tkOportunidad": "string",
     "tkFase": "string",
     "tkLineaProducto": "string",
@@ -62,6 +34,38 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/l
     "impuestos": 1,
     "impuestosRetenidos": 1,
     "productos": {}
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upnify/actions/update-opportunity/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "tkOportunidad": "string",
+      "tkFase": "string",
+      "tkLineaProducto": "string",
+      "tkMoneda": "string",
+      "tkCerteza": "string",
+      "concepto": "string",
+      "cierreEstimado": "2026-05-07T12:00:00.000Z",
+      "monto": 1,
+      "cantidad": 1,
+      "subtotal": 1,
+      "comision": 1,
+      "comisionMonto": 1,
+      "descuento": 1,
+      "descuentoPct": 1,
+      "impuestos": 1,
+      "impuestosRetenidos": 1,
+      "productos": {}
+    }
   })
 });
 
@@ -70,7 +74,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

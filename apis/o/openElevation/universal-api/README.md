@@ -11,23 +11,30 @@ Look up terrain elevation for geographic coordinates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Look Up Elevation](actions/look-up-elevation.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openElevation/latest/actions/look-up-elevation?connectionId=$CONNECTION_ID&locations=41.161758%2C-8.583933" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openElevation/actions/look-up-elevation/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "locations": "41.161758,-8.583933"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Elevation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Look Up Elevation](actions/look-up-elevation.md) | GET | Retrieves elevations from Open-Elevation for coordinates in the query string. |
-| [Look Up Elevations From Body](actions/look-up-elevations-from-body.md) | GET | Retrieves elevations from Open-Elevation for coordinates in the request body. |
+| [Look Up Elevation](actions/look-up-elevation.md) | read | Retrieves elevations from Open-Elevation for coordinates in the query string. |
+| [Look Up Elevations From Body](actions/look-up-elevations-from-body.md) | read | Retrieves elevations from Open-Elevation for coordinates in the request body. |
 

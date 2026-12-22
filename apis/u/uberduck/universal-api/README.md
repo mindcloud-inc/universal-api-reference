@@ -11,25 +11,30 @@ Generate text-to-speech audio, list voices, clone voices, and list speech models
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Models](actions/get-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uberduck/latest/actions/get-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uberduck/actions/get-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Models](actions/get-models.md) | GET | Retrieves available TTS models from Uberduck. |
-| [Instant Voice Clone](actions/instant-voice-clone.md) | POST | Creates a zero-shot voice in Uberduck. |
-| [List Voices](actions/list-voices.md) | GET | Retrieves available voice options from Uberduck. |
-| [Text To Speech](actions/text-to-speech.md) | POST | Creates speech audio in Uberduck from input text. |
+| [Get Models](actions/get-models.md) | read | Retrieves available TTS models from Uberduck. |
+| [Instant Voice Clone](actions/instant-voice-clone.md) | create | Creates a zero-shot voice in Uberduck. |
+| [List Voices](actions/list-voices.md) | read | Retrieves available voice options from Uberduck. |
+| [Text To Speech](actions/text-to-speech.md) | create | Creates speech audio in Uberduck from input text. |
 

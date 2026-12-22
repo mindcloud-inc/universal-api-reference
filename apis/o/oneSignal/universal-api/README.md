@@ -11,65 +11,72 @@ Send messages and manage users, segments, and templates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Messages](actions/list-messages.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneSignal/latest/actions/list-messages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneSignal/actions/list-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (19)
 
 ### Alias
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Alias](actions/create-or-update-alias.md) | PUT | Creates or updates a user alias in OneSignal. |
-| [Remove Alias](actions/remove-alias.md) | DELETE | Removes a user alias from OneSignal. |
+| [Create or Update Alias](actions/create-or-update-alias.md) | update | Creates or updates a user alias in OneSignal. |
+| [Remove Alias](actions/remove-alias.md) | delete | Removes a user alias from OneSignal. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Audience Activity CSV](actions/export-audience-activity-csv.md) | GET | Exports audience activity as CSV from OneSignal. |
-| [Get Message](actions/get-message.md) | GET | Retrieves message details from OneSignal. |
-| [List Messages](actions/list-messages.md) | GET | Retrieves messages from OneSignal. |
+| [Export Audience Activity CSV](actions/export-audience-activity-csv.md) | read | Exports audience activity as CSV from OneSignal. |
+| [Get Message](actions/get-message.md) | read | Retrieves message details from OneSignal. |
+| [List Messages](actions/list-messages.md) | read | Retrieves messages from OneSignal. |
 
 ### Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Segment](actions/get-segment.md) | GET | Retrieves segment details from OneSignal. |
-| [List Segments](actions/list-segments.md) | GET | Retrieves segments from OneSignal. |
+| [Get Segment](actions/get-segment.md) | read | Retrieves segment details from OneSignal. |
+| [List Segments](actions/list-segments.md) | read | Retrieves segments from OneSignal. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscription by Alias](actions/create-subscription-by-alias.md) | POST | Creates a subscription in OneSignal by alias. |
-| [Delete Subscription](actions/delete-subscription.md) | DELETE | Deletes a subscription from OneSignal. |
-| [Update Subscription by ID](actions/update-subscription-by-id.md) | PUT | Updates a subscription in OneSignal by ID. |
+| [Create Subscription by Alias](actions/create-subscription-by-alias.md) | create | Creates a subscription in OneSignal by alias. |
+| [Delete Subscription](actions/delete-subscription.md) | delete | Deletes a subscription from OneSignal. |
+| [Update Subscription by ID](actions/update-subscription-by-id.md) | update | Updates a subscription in OneSignal by ID. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST | Creates a template in OneSignal. |
-| [Delete Template](actions/delete-template.md) | DELETE | Deletes a template from OneSignal. |
-| [Get Template](actions/get-template.md) | GET | Retrieves template details from OneSignal. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from OneSignal. |
-| [Update Template](actions/update-template.md) | PUT | Updates an existing template in OneSignal. |
+| [Create Template](actions/create-template.md) | create | Creates a template in OneSignal. |
+| [Delete Template](actions/delete-template.md) | delete | Deletes a template from OneSignal. |
+| [Get Template](actions/get-template.md) | read | Retrieves template details from OneSignal. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from OneSignal. |
+| [Update Template](actions/update-template.md) | update | Updates an existing template in OneSignal. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a user in OneSignal. |
-| [Delete User](actions/delete-user.md) | DELETE | Deletes a user from OneSignal. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from OneSignal by alias. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in OneSignal. |
+| [Create User](actions/create-user.md) | create | Creates a user in OneSignal. |
+| [Delete User](actions/delete-user.md) | delete | Deletes a user from OneSignal. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from OneSignal by alias. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in OneSignal. |
 

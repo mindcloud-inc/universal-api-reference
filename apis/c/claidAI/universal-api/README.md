@@ -11,86 +11,91 @@ Generate, edit, and manage AI product images and videos
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Storage Types](actions/list-storage-types.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/claidAI/latest/actions/list-storage-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/claidAI/actions/list-storage-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Ai Fashion Model Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get AI Fashion Models Generation Result](actions/get-ai-fashion-models-generation-result.md) | GET | Retrieves an AI fashion model result from Claid AI. |
-| [Start AI Fashion Models](actions/start-ai-fashion-models.md) | POST | Starts AI fashion model generation in Claid AI. |
+| [Get AI Fashion Models Generation Result](actions/get-ai-fashion-models-generation-result.md) | read | Retrieves an AI fashion model result from Claid AI. |
+| [Start AI Fashion Models](actions/start-ai-fashion-models.md) | create | Starts AI fashion model generation in Claid AI. |
 
 ### Ai Image Edit Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get AI Edit Generation Result](actions/get-ai-edit-generation-result.md) | GET | Retrieves an AI image edit result from Claid AI. |
-| [Start AI Image Edit](actions/start-ai-image-edit.md) | POST | Starts an AI image edit in Claid AI. |
+| [Get AI Edit Generation Result](actions/get-ai-edit-generation-result.md) | read | Retrieves an AI image edit result from Claid AI. |
+| [Start AI Image Edit](actions/start-ai-image-edit.md) | create | Starts an AI image edit in Claid AI. |
 
 ### Batch Image Edit Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Batch Image Edit Results](actions/get-batch-image-edit-results.md) | GET | Retrieves batch image edit results from Claid AI. |
-| [Process Batch Image Edit](actions/process-batch-image-edit.md) | POST | Starts a batch image edit in Claid AI. |
+| [Get Batch Image Edit Results](actions/get-batch-image-edit-results.md) | read | Retrieves batch image edit results from Claid AI. |
+| [Process Batch Image Edit](actions/process-batch-image-edit.md) | create | Starts a batch image edit in Claid AI. |
 
 ### Generated Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Image](actions/generate-image.md) | POST | Creates a generated image in Claid AI. |
+| [Generate Image](actions/generate-image.md) | create | Creates a generated image in Claid AI. |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Edit Image](actions/edit-image.md) | POST | Creates an edited image in Claid AI. |
-| [Upload Image For Edit](actions/upload-image-for-edit.md) | POST | Creates an edited image in Claid AI from upload. |
+| [Edit Image](actions/edit-image.md) | create | Creates an edited image in Claid AI. |
+| [Upload Image For Edit](actions/upload-image-for-edit.md) | create | Creates an edited image in Claid AI from upload. |
 
 ### Image Edit Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Async Image Edit Result](actions/get-async-image-edit-result.md) | GET | Retrieves an asynchronous image edit result from Claid AI. |
-| [Start Async Image Edit](actions/start-async-image-edit.md) | POST | Starts an asynchronous image edit in Claid AI. |
+| [Get Async Image Edit Result](actions/get-async-image-edit-result.md) | read | Retrieves an asynchronous image edit result from Claid AI. |
+| [Start Async Image Edit](actions/start-async-image-edit.md) | create | Starts an asynchronous image edit in Claid AI. |
 
 ### Scene
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scene](actions/create-scene.md) | POST | Creates a scene in Claid AI. |
+| [Create Scene](actions/create-scene.md) | create | Creates a scene in Claid AI. |
 
 ### Storage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Storage](actions/create-storage.md) | POST | Creates a storage connector in Claid AI. |
-| [Delete Storage](actions/delete-storage.md) | DELETE | Deletes a storage connector from Claid AI by storage ID. |
-| [Get Storage](actions/get-storage.md) | GET | Retrieves a storage connector from Claid AI by storage ID. |
-| [List Storages](actions/list-storages.md) | GET | Retrieves connected storages from Claid AI. |
-| [Update Storage](actions/update-storage.md) | PUT | Updates a storage connector in Claid AI by storage ID. |
+| [Create Storage](actions/create-storage.md) | create | Creates a storage connector in Claid AI. |
+| [Delete Storage](actions/delete-storage.md) | delete | Deletes a storage connector from Claid AI by storage ID. |
+| [Get Storage](actions/get-storage.md) | read | Retrieves a storage connector from Claid AI by storage ID. |
+| [List Storages](actions/list-storages.md) | read | Retrieves connected storages from Claid AI. |
+| [Update Storage](actions/update-storage.md) | update | Updates a storage connector in Claid AI by storage ID. |
 
 ### Storage Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Storage Types](actions/list-storage-types.md) | GET | Retrieves supported storage types from Claid AI. |
+| [List Storage Types](actions/list-storage-types.md) | read | Retrieves supported storage types from Claid AI. |
 
 ### Video Generation Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Video Generation Status](actions/get-video-generation-status.md) | GET | Retrieves a video generation result from Claid AI. |
-| [Start Video Generation](actions/start-video-generation.md) | POST | Starts a video generation job in Claid AI. |
+| [Get Video Generation Status](actions/get-video-generation-status.md) | read | Retrieves a video generation result from Claid AI. |
+| [Start Video Generation](actions/start-video-generation.md) | create | Starts a video generation job in Claid AI. |
 

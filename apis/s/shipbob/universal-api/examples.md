@@ -7,21 +7,30 @@ These examples use the MindCloud API key and ShipBob connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shipbob/latest/actions/list-inventory-levels-by-location?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipbob/actions/list-inventory-levels-by-location/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shipbob/latest/actions/list-inventory-levels-by-location?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipbob/actions/list-inventory-levels-by-location/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,25 +72,27 @@ See the full [List Inventory Levels by Location action reference](actions/list-i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shipbob/latest/actions/create-return-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipbob/actions/create-return-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fulfillmentCenter": {},
-  "fulfillmentCenter.id": 1,
-  "inventory[]": [
-    {}
-  ],
-  "inventory[].id": 1,
-  "inventory[].quantity": 1,
-  "inventory[].requestedAction": "Default",
-  "referenceId": "RETURN101"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fulfillmentCenter": {},
+    "fulfillmentCenter.id": 1,
+    "inventory[]": [
+      {}
+    ],
+    "inventory[].id": 1,
+    "inventory[].quantity": 1,
+    "inventory[].requestedAction": "Default",
+    "referenceId": "RETURN101"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shipbob/latest/actions/create-return-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipbob/actions/create-return-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -89,13 +100,15 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/shipbob/
   },
   body: JSON.stringify({
     connectionId,
-    "fulfillmentCenter": {},
-    "fulfillmentCenter.id": 1,
-    "inventory[]": [{}],
-    "inventory[].id": 1,
-    "inventory[].quantity": 1,
-    "inventory[].requestedAction": "Default",
-    "referenceId": "RETURN101"
+    arguments: {
+      "fulfillmentCenter": {},
+      "fulfillmentCenter.id": 1,
+      "inventory[]": [{}],
+      "inventory[].id": 1,
+      "inventory[].quantity": 1,
+      "inventory[].requestedAction": "Default",
+      "referenceId": "RETURN101"
+    }
   })
 });
 

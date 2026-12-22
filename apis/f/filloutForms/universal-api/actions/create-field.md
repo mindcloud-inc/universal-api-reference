@@ -3,28 +3,30 @@
 Creates a field in Fillout.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/create-field
+POST https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/create-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fillout Forms `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fillout Forms `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/create-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/create-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "databaseId": "67ef4d500c50cce9",
-  "tableId": "t7nUTgYUjzF",
-  "type": "attachments",
-  "name": "Status"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "databaseId": "67ef4d500c50cce9",
+    "tableId": "t7nUTgYUjzF",
+    "type": "attachments",
+    "name": "Status"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/create-field', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/create-field/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/filloutF
   },
   body: JSON.stringify({
     connectionId,
-    "databaseId": "67ef4d500c50cce9",
-    "tableId": "t7nUTgYUjzF",
-    "type": "attachments",
-    "name": "Status"
+    arguments: {
+      "databaseId": "67ef4d500c50cce9",
+      "tableId": "t7nUTgYUjzF",
+      "type": "attachments",
+      "name": "Status"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

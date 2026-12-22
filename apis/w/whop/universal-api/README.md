@@ -11,99 +11,104 @@ Whop: Sell digital products, memberships, and community access
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Members](actions/list-members.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whop/latest/actions/list-members?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whop/actions/list-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Channels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forums](actions/list-forums.md) | GET | Retrieves forums from Whop for a company. |
-| [Retrieve Forum](actions/retrieve-forum.md) | GET | Retrieves forum details from the Whop platform. |
+| [List Forums](actions/list-forums.md) | read | Retrieves forums from Whop for a company. |
+| [Retrieve Forum](actions/retrieve-forum.md) | read | Retrieves forum details from the Whop platform. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Companies](actions/list-companies.md) | GET | Retrieves companies from the Whop platform. |
-| [Retrieve Company](actions/retrieve-company.md) | GET | Retrieves company details from the Whop platform. |
+| [List Companies](actions/list-companies.md) | read | Retrieves companies from the Whop platform. |
+| [Retrieve Company](actions/retrieve-company.md) | read | Retrieves company details from the Whop platform. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Leads](actions/list-leads.md) | GET | Retrieves leads from Whop for a company. |
-| [Retrieve Lead](actions/retrieve-lead.md) | GET | Retrieves lead details from the Whop platform. |
+| [List Leads](actions/list-leads.md) | read | Retrieves leads from Whop for a company. |
+| [Retrieve Lead](actions/retrieve-lead.md) | read | Retrieves lead details from the Whop platform. |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from Whop for a company. |
-| [Retrieve Invoice](actions/retrieve-invoice.md) | GET | Retrieves invoice details from the Whop platform. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from Whop for a company. |
+| [Retrieve Invoice](actions/retrieve-invoice.md) | read | Retrieves invoice details from the Whop platform. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Experiences](actions/list-experiences.md) | GET | Retrieves experiences from Whop for a company. |
-| [List Promo Codes](actions/list-promo-codes.md) | GET | Retrieves promo codes from Whop for a company. |
-| [Retrieve Experience](actions/retrieve-experience.md) | GET | Retrieves experience details from the Whop platform. |
-| [Retrieve Promo Code](actions/retrieve-promo-code.md) | GET | Retrieves promo code details from the Whop platform. |
+| [List Experiences](actions/list-experiences.md) | read | Retrieves experiences from Whop for a company. |
+| [List Promo Codes](actions/list-promo-codes.md) | read | Retrieves promo codes from Whop for a company. |
+| [Retrieve Experience](actions/retrieve-experience.md) | read | Retrieves experience details from the Whop platform. |
+| [Retrieve Promo Code](actions/retrieve-promo-code.md) | read | Retrieves promo code details from the Whop platform. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payments from Whop for a company. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payments from Whop for a company. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Whop for a company. |
-| [Retrieve Product](actions/retrieve-product.md) | GET | Retrieves product details from the Whop platform. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Whop for a company. |
+| [Retrieve Product](actions/retrieve-product.md) | read | Retrieves product details from the Whop platform. |
 
 ### Subscribers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Members](actions/list-members.md) | GET | Retrieves members from Whop for a company. |
-| [Retrieve Member](actions/retrieve-member.md) | GET | Retrieves member details from the Whop platform. |
+| [List Members](actions/list-members.md) | read | Retrieves members from Whop for a company. |
+| [Retrieve Member](actions/retrieve-member.md) | read | Retrieves member details from the Whop platform. |
 
 ### Subscription Plans
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Plans](actions/list-plans.md) | GET | Retrieves subscription plans from Whop for a company. |
-| [Retrieve Plan](actions/retrieve-plan.md) | GET | Retrieves plan details from the Whop platform. |
+| [List Plans](actions/list-plans.md) | read | Retrieves subscription plans from Whop for a company. |
+| [Retrieve Plan](actions/retrieve-plan.md) | read | Retrieves plan details from the Whop platform. |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Memberships](actions/list-memberships.md) | GET | Retrieves memberships from Whop for a company. |
-| [Retrieve Membership](actions/retrieve-membership.md) | GET | Retrieves membership details from the Whop platform. |
+| [List Memberships](actions/list-memberships.md) | read | Retrieves memberships from Whop for a company. |
+| [Retrieve Membership](actions/retrieve-membership.md) | read | Retrieves membership details from the Whop platform. |
 
 ### Threads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forum Posts](actions/list-forum-posts.md) | GET | Retrieves forum posts from the Whop platform. |
+| [List Forum Posts](actions/list-forum-posts.md) | read | Retrieves forum posts from the Whop platform. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get OAuth User Info](actions/get-oauth-user-info.md) | GET | Retrieves your OAuth user information from Whop. |
+| [Get OAuth User Info](actions/get-oauth-user-info.md) | read | Retrieves your OAuth user information from Whop. |
 

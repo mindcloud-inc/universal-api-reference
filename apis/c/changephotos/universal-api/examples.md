@@ -7,18 +7,20 @@ These examples use the MindCloud API key and change.photos connection described 
 Creates an image with adjusted quality in change.photos.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/changephotos/latest/actions/adjust-image-quality" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/changephotos/actions/adjust-image-quality/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com/photo.jpg",
-  "quality": "80"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/photo.jpg",
+    "quality": "80"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/changephotos/latest/actions/adjust-image-quality', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/changephotos/actions/adjust-image-quality/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -26,8 +28,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/changeph
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com/photo.jpg",
-    "quality": "80"
+    arguments: {
+      "url": "https://example.com/photo.jpg",
+      "quality": "80"
+    }
   })
 });
 

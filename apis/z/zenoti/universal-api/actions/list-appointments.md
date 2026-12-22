@@ -3,30 +3,42 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zenoti/latest/actions/list-appointments
+POST https://connect.mindcloud.co/v2/universal/apps/zenoti/actions/list-appointments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zenoti `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zenoti `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zenoti/latest/actions/list-appointments?connectionId=$CONNECTION_ID&centerId=string&startDate=2026-05-07T12%3A00%3A00.000Z&endDate=2026-05-07T12%3A00%3A00.000Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zenoti/actions/list-appointments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "centerId": "string",
+    "startDate": "2026-05-07T12:00:00.000Z",
+    "endDate": "2026-05-07T12:00:00.000Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "centerId": "string",
-  "startDate": "2026-05-07T12:00:00.000Z",
-  "endDate": "2026-05-07T12:00:00.000Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zenoti/latest/actions/list-appointments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zenoti/actions/list-appointments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "centerId": "string",
+      "startDate": "2026-05-07T12:00:00.000Z",
+      "endDate": "2026-05-07T12:00:00.000Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

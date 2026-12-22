@@ -3,28 +3,30 @@
 Creates a personalized short link in Hyperise.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hyperise/latest/actions/create-short-link
+POST https://connect.mindcloud.co/v2/universal/apps/hyperise/actions/create-short-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hyperise `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hyperise `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hyperise/latest/actions/create-short-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperise/actions/create-short-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "desc": "string",
-  "imageHash": "string",
-  "title": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "desc": "string",
+    "imageHash": "string",
+    "title": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperise/latest/actions/create-short-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperise/actions/create-short-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperise
   },
   body: JSON.stringify({
     connectionId,
-    "desc": "string",
-    "imageHash": "string",
-    "title": "string",
-    "url": "https://example.com"
+    arguments: {
+      "desc": "string",
+      "imageHash": "string",
+      "title": "string",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

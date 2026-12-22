@@ -3,33 +3,37 @@
 Updates explicit A1 ranges in Google Sheets.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/googleSheets/latest/actions/batch-update-spreadsheet-values
+POST https://connect.mindcloud.co/v2/universal/apps/googleSheets/actions/batch-update-spreadsheet-values/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Sheets `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Sheets `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/googleSheets/latest/actions/batch-update-spreadsheet-values" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleSheets/actions/batch-update-spreadsheet-values/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleSheets/latest/actions/batch-update-spreadsheet-values', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleSheets/actions/batch-update-spreadsheet-values/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID"
+    arguments: {
+      "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Creates an agent completion in Mistral AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mistralAI/latest/actions/agents-completion
+POST https://connect.mindcloud.co/v2/universal/apps/mistralAI/actions/agents-completion/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mistral AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mistral AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mistralAI/latest/actions/agents-completion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mistralAI/actions/agents-completion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "messages[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "messages[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mistralAI/latest/actions/agents-completion', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mistralAI/actions/agents-completion/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mistralA
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "messages[]": [{}]
+    arguments: {
+      "agentId": "string",
+      "messages[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

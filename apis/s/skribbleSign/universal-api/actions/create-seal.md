@@ -3,25 +3,27 @@
 Creates a new seal in Skribble Sign.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/skribbleSign/latest/actions/create-seal
+POST https://connect.mindcloud.co/v2/universal/apps/skribbleSign/actions/create-seal/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Skribble Sign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Skribble Sign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/skribbleSign/latest/actions/create-seal" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/skribbleSign/actions/create-seal/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/skribbleSign/latest/actions/create-seal', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/skribbleSign/actions/create-seal/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/skribble
   },
   body: JSON.stringify({
     connectionId,
-    "content": "string"
+    arguments: {
+      "content": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

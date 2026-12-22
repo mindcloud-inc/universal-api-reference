@@ -3,28 +3,30 @@
 Creates a new integration in Calibre.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/calibre/latest/actions/create-integration
+POST https://connect.mindcloud.co/v2/universal/apps/calibre/actions/create-integration/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calibre `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calibre `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/calibre/latest/actions/create-integration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calibre/actions/create-integration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.site": "string",
-  "variables.provider": "webhook",
-  "variables.url": "https://example.com/webhook",
-  "variables.event": "new_snapshot"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.site": "string",
+    "variables.provider": "webhook",
+    "variables.url": "https://example.com/webhook",
+    "variables.event": "new_snapshot"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/calibre/latest/actions/create-integration', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calibre/actions/create-integration/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/calibre/
   },
   body: JSON.stringify({
     connectionId,
-    "variables.site": "string",
-    "variables.provider": "webhook",
-    "variables.url": "https://example.com/webhook",
-    "variables.event": "new_snapshot"
+    arguments: {
+      "variables.site": "string",
+      "variables.provider": "webhook",
+      "variables.url": "https://example.com/webhook",
+      "variables.event": "new_snapshot"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

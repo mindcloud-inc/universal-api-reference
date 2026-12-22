@@ -11,101 +11,108 @@ Create, send, and analyze surveys and survey responses
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Organization](actions/get-organization.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/questionProSurveys/latest/actions/get-organization?connectionId=$CONNECTION_ID&organizationId=1234567" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/questionProSurveys/actions/get-organization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "1234567"
+  }
+}'
 ```
 
 ## Actions (25)
 
 ### Answer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Answer](actions/get-answer.md) | GET |  |
-| [Get Answers](actions/get-answers.md) | GET |  |
+| [Get Answer](actions/get-answer.md) | read |  |
+| [Get Answers](actions/get-answers.md) | read |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Folder](actions/get-folder.md) | GET |  |
-| [Get Folders](actions/get-folders.md) | GET |  |
+| [Get Folder](actions/get-folder.md) | read |  |
+| [Get Folders](actions/get-folders.md) | read |  |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Image](actions/get-image.md) | GET |  |
-| [Get Images](actions/get-images.md) | GET |  |
-| [Get User Image](actions/get-user-image.md) | GET |  |
-| [Get User Images](actions/get-user-images.md) | GET |  |
+| [Get Image](actions/get-image.md) | read |  |
+| [Get Images](actions/get-images.md) | read |  |
+| [Get User Image](actions/get-user-image.md) | read |  |
+| [Get User Images](actions/get-user-images.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET |  |
+| [Get Organization](actions/get-organization.md) | read |  |
 
 ### Question
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Question](actions/get-question.md) | GET |  |
-| [Get Questions](actions/get-questions.md) | GET |  |
+| [Get Question](actions/get-question.md) | read |  |
+| [Get Questions](actions/get-questions.md) | read |  |
 
 ### Question Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Question Statistics](actions/get-question-statistics.md) | GET |  |
+| [Get Question Statistics](actions/get-question-statistics.md) | read |  |
 
 ### Survey
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Folder Surveys](actions/get-folder-surveys.md) | GET |  |
-| [Get Survey](actions/get-survey.md) | GET |  |
-| [Get User Surveys](actions/get-user-surveys.md) | GET |  |
+| [Get Folder Surveys](actions/get-folder-surveys.md) | read |  |
+| [Get Survey](actions/get-survey.md) | read |  |
+| [Get User Surveys](actions/get-user-surveys.md) | read |  |
 
 ### Survey Authentication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Survey Authentication](actions/get-survey-authentication.md) | GET |  |
+| [Get Survey Authentication](actions/get-survey-authentication.md) | read |  |
 
 ### Survey Block
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Survey Block](actions/get-survey-block.md) | GET |  |
-| [Get Survey Blocks](actions/get-survey-blocks.md) | GET |  |
+| [Get Survey Block](actions/get-survey-block.md) | read |  |
+| [Get Survey Blocks](actions/get-survey-blocks.md) | read |  |
 
 ### Survey Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Response](actions/get-response.md) | GET |  |
-| [Get Response Filter](actions/get-response-filter.md) | GET |  |
-| [Get Responses](actions/get-responses.md) | GET |  |
+| [Get Response](actions/get-response.md) | read |  |
+| [Get Response Filter](actions/get-response-filter.md) | read |  |
+| [Get Responses](actions/get-responses.md) | read |  |
 
 ### Survey Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Survey Statistics](actions/get-survey-statistics.md) | GET |  |
+| [Get Survey Statistics](actions/get-survey-statistics.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Users from Organization](actions/get-all-users-from-organization.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [Search User](actions/search-user.md) | GET |  |
+| [Get All Users from Organization](actions/get-all-users-from-organization.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
+| [Search User](actions/search-user.md) | read |  |
 

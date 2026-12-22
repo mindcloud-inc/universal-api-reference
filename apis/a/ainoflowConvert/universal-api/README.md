@@ -11,30 +11,37 @@ Ainoflow Convert API wrapper for document processing, OCR, and audio transcripti
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Job Status](actions/get-job-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ainoflowConvert/latest/actions/get-job-status?connectionId=$CONNECTION_ID&jobId=00000000-0000-0000-0000-000000000000" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ainoflowConvert/actions/get-job-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "00000000-0000-0000-0000-000000000000"
+  }
+}'
 ```
 
 ## Actions (4)
 
 ### Conversion Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job Status](actions/get-job-status.md) | GET | Retrieves conversion job status and download URLs from Ainoflow Convert. |
+| [Get Job Status](actions/get-job-status.md) | read | Retrieves conversion job status and download URLs from Ainoflow Convert. |
 
 ### Conversion Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Submit Base64 Document](actions/submit-base64-document.md) | POST | Creates a conversion job in Ainoflow Convert from base64 content. |
-| [Submit External URL](actions/submit-external-url.md) | POST | Creates a conversion job in Ainoflow Convert from an external URL. |
-| [Submit File for Processing](actions/submit-file-for-processing.md) | POST | Creates a conversion job in Ainoflow Convert from an uploaded file. |
+| [Submit Base64 Document](actions/submit-base64-document.md) | create | Creates a conversion job in Ainoflow Convert from base64 content. |
+| [Submit External URL](actions/submit-external-url.md) | create | Creates a conversion job in Ainoflow Convert from an external URL. |
+| [Submit File for Processing](actions/submit-file-for-processing.md) | create | Creates a conversion job in Ainoflow Convert from an uploaded file. |
 

@@ -3,25 +3,27 @@
 Creates a customer in More Good Reviews.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/moreGoodReviews/latest/actions/create-or-update-customer
+POST https://connect.mindcloud.co/v2/universal/apps/moreGoodReviews/actions/create-or-update-customer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a More Good Reviews `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a More Good Reviews `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/moreGoodReviews/latest/actions/create-or-update-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moreGoodReviews/actions/create-or-update-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Ava"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moreGoodReviews/latest/actions/create-or-update-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moreGoodReviews/actions/create-or-update-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/moreGood
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "Ava"
+    arguments: {
+      "firstName": "Ava"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,106 +11,111 @@ Build, manage, and deploy AI agents, datasets, and conversations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Bots](actions/list-bots.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatBotKit/latest/actions/list-bots?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatBotKit/actions/list-bots/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Bot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bot](actions/create-bot.md) | POST |  |
-| [Delete Bot](actions/delete-bot.md) | DELETE |  |
-| [Fetch Bot](actions/fetch-bot.md) | GET |  |
-| [List Bots](actions/list-bots.md) | GET |  |
-| [Update Bot](actions/update-bot.md) | PUT |  |
+| [Create Bot](actions/create-bot.md) | create |  |
+| [Delete Bot](actions/delete-bot.md) | delete |  |
+| [Fetch Bot](actions/fetch-bot.md) | read |  |
+| [List Bots](actions/list-bots.md) | read |  |
+| [Update Bot](actions/update-bot.md) | update |  |
 
 ### Bot Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bot Session](actions/create-bot-session.md) | POST |  |
+| [Create Bot Session](actions/create-bot-session.md) | create |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Ensure Contact Existence](actions/ensure-contact-existence.md) | POST |  |
-| [Fetch Contact](actions/fetch-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Ensure Contact Existence](actions/ensure-contact-existence.md) | create |  |
+| [Fetch Contact](actions/fetch-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Complete Conversation Interaction](actions/complete-conversation-interaction.md) | POST |  |
-| [Create Conversation](actions/create-conversation.md) | POST |  |
-| [Delete Conversation](actions/delete-conversation.md) | DELETE |  |
-| [Fetch Conversation](actions/fetch-conversation.md) | GET |  |
-| [List Conversations](actions/list-conversations.md) | GET |  |
-| [Update Conversation](actions/update-conversation.md) | PUT |  |
+| [Complete Conversation Interaction](actions/complete-conversation-interaction.md) | create |  |
+| [Create Conversation](actions/create-conversation.md) | create |  |
+| [Delete Conversation](actions/delete-conversation.md) | delete |  |
+| [Fetch Conversation](actions/fetch-conversation.md) | read |  |
+| [List Conversations](actions/list-conversations.md) | read |  |
+| [Update Conversation](actions/update-conversation.md) | update |  |
 
 ### Conversation Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Dispatch Stateful Completion](actions/dispatch-stateful-completion.md) | POST |  |
+| [Dispatch Stateful Completion](actions/dispatch-stateful-completion.md) | create |  |
 
 ### Conversation Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Conversation Message](actions/create-conversation-message.md) | POST |  |
-| [Delete Conversation Message](actions/delete-conversation-message.md) | DELETE |  |
-| [Fetch Conversation Message](actions/fetch-conversation-message.md) | GET |  |
-| [List Conversation Messages](actions/list-conversation-messages.md) | GET |  |
-| [Send Conversation Message](actions/send-conversation-message.md) | POST |  |
-| [Update Conversation Message](actions/update-conversation-message.md) | PUT |  |
+| [Create Conversation Message](actions/create-conversation-message.md) | create |  |
+| [Delete Conversation Message](actions/delete-conversation-message.md) | delete |  |
+| [Fetch Conversation Message](actions/fetch-conversation-message.md) | read |  |
+| [List Conversation Messages](actions/list-conversation-messages.md) | read |  |
+| [Send Conversation Message](actions/send-conversation-message.md) | create |  |
+| [Update Conversation Message](actions/update-conversation-message.md) | update |  |
 
 ### Conversation Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Receive AI Response](actions/receive-ai-response.md) | POST |  |
+| [Receive AI Response](actions/receive-ai-response.md) | create |  |
 
 ### Dataset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dataset](actions/create-dataset.md) | POST |  |
-| [Delete Dataset](actions/delete-dataset.md) | DELETE |  |
-| [List Datasets](actions/list-datasets.md) | GET |  |
-| [Retrieve Dataset](actions/retrieve-dataset.md) | GET |  |
-| [Update Dataset](actions/update-dataset.md) | PUT |  |
+| [Create Dataset](actions/create-dataset.md) | create |  |
+| [Delete Dataset](actions/delete-dataset.md) | delete |  |
+| [List Datasets](actions/list-datasets.md) | read |  |
+| [Retrieve Dataset](actions/retrieve-dataset.md) | read |  |
+| [Update Dataset](actions/update-dataset.md) | update |  |
 
 ### Dataset Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dataset Record](actions/create-dataset-record.md) | POST |  |
-| [Delete Dataset Record](actions/delete-dataset-record.md) | DELETE |  |
-| [Fetch Dataset Record](actions/fetch-dataset-record.md) | GET |  |
-| [List Dataset Records](actions/list-dataset-records.md) | GET |  |
-| [Search Dataset](actions/search-dataset.md) | GET |  |
-| [Update Dataset Record](actions/update-dataset-record.md) | PUT |  |
+| [Create Dataset Record](actions/create-dataset-record.md) | create |  |
+| [Delete Dataset Record](actions/delete-dataset-record.md) | delete |  |
+| [Fetch Dataset Record](actions/fetch-dataset-record.md) | read |  |
+| [List Dataset Records](actions/list-dataset-records.md) | read |  |
+| [Search Dataset](actions/search-dataset.md) | read |  |
+| [Update Dataset Record](actions/update-dataset-record.md) | update |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Files](actions/list-files.md) | GET |  |
-| [Retrieve File Details](actions/retrieve-file-details.md) | GET |  |
-| [Upload File Content](actions/upload-file-content.md) | PUT |  |
+| [List Files](actions/list-files.md) | read |  |
+| [Retrieve File Details](actions/retrieve-file-details.md) | read |  |
+| [Upload File Content](actions/upload-file-content.md) | update |  |
 

@@ -9,24 +9,31 @@ Hyrule Compendium through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Entry](actions/get-entry.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hyruleCompendium/latest/actions/get-entry?connectionId=$CONNECTION_ID&entry=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyruleCompendium/actions/get-entry/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entry": "string"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Compendium Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Entry](actions/get-entry.md) | GET |  |
-| [List All Entries](actions/list-all-entries.md) | GET |  |
-| [List Entries by Category](actions/list-entries-by-category.md) | GET |  |
+| [Get Entry](actions/get-entry.md) | read |  |
+| [List All Entries](actions/list-all-entries.md) | read |  |
+| [List Entries by Category](actions/list-entries-by-category.md) | read |  |
 

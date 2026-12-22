@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Xano connection described in [authe
 Retrieves the authenticated user from Xano.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xano/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xano/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/xano/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xano/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,21 +62,23 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Creates a new API endpoint in Xano.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xano/latest/actions/create-api" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xano/actions/create-api/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "apigroup_id": 1,
-  "description": "string",
-  "name": "Ava Chen",
-  "verb": "string",
-  "workspace_id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "apigroup_id": 1,
+    "description": "string",
+    "name": "Ava Chen",
+    "verb": "string",
+    "workspace_id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xano/latest/actions/create-api', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xano/actions/create-api/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,11 +86,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xano/lat
   },
   body: JSON.stringify({
     connectionId,
-    "apigroup_id": 1,
-    "description": "string",
-    "name": "Ava Chen",
-    "verb": "string",
-    "workspace_id": 1
+    arguments: {
+      "apigroup_id": 1,
+      "description": "string",
+      "name": "Ava Chen",
+      "verb": "string",
+      "workspace_id": 1
+    }
   })
 });
 

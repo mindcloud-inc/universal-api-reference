@@ -11,144 +11,152 @@ WeBeHome is a smart home and security platform for monitoring locations, devices
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Customer Configuration](actions/get-customer-configuration.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/weBeHome/latest/actions/get-customer-configuration?connectionId=$CONNECTION_ID&HtmlTable=no&Heading=Yes" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weBeHome/actions/get-customer-configuration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "HtmlTable": "no",
+    "Heading": "Yes"
+  }
+}'
 ```
 
 ## Actions (88)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Device Token](actions/create-device-token.md) | POST |  |
-| [Delete Web Token](actions/delete-web-token.md) | DELETE |  |
-| [Login Account User](actions/login-account-user.md) | POST |  |
-| [Logout User Token](actions/logout-user-token.md) | DELETE |  |
+| [Create Device Token](actions/create-device-token.md) | create |  |
+| [Delete Web Token](actions/delete-web-token.md) | delete |  |
+| [Login Account User](actions/login-account-user.md) | create |  |
+| [Logout User Token](actions/logout-user-token.md) | delete |  |
 
 ### Actions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Action Set Auto Sun Device List](actions/get-action-set-auto-sun-device-list.md) | GET |  |
-| [Get Action Set Device List](actions/get-action-set-device-list.md) | GET |  |
-| [Get Action Set Light Sensor Device List](actions/get-action-set-light-sensor-device-list.md) | GET |  |
-| [Get Action Set Thermostat Device List](actions/get-action-set-thermostat-device-list.md) | GET |  |
-| [Get Heating Zone Related Door Windows](actions/get-heating-zone-related-door-windows.md) | GET |  |
-| [List Action Sets](actions/list-action-sets.md) | GET |  |
-| [Load Action](actions/load-action.md) | GET |  |
-| [Load Action Set](actions/load-action-set.md) | GET |  |
-| [Remove Action](actions/remove-action.md) | DELETE |  |
-| [Remove Action Set](actions/remove-action-set.md) | DELETE |  |
-| [Save Action](actions/save-action.md) | PUT |  |
-| [Save Action Set](actions/save-action-set.md) | PUT |  |
-| [Save Action Set Show In Main](actions/save-action-set-show-in-main.md) | PUT |  |
-| [Save Heating Zone Related Door Windows](actions/save-heating-zone-related-door-windows.md) | PUT |  |
-| [Start Scene Action Set](actions/start-scene-action-set.md) | PUT |  |
+| [Get Action Set Auto Sun Device List](actions/get-action-set-auto-sun-device-list.md) | read |  |
+| [Get Action Set Device List](actions/get-action-set-device-list.md) | read |  |
+| [Get Action Set Light Sensor Device List](actions/get-action-set-light-sensor-device-list.md) | read |  |
+| [Get Action Set Thermostat Device List](actions/get-action-set-thermostat-device-list.md) | read |  |
+| [Get Heating Zone Related Door Windows](actions/get-heating-zone-related-door-windows.md) | read |  |
+| [List Action Sets](actions/list-action-sets.md) | read |  |
+| [Load Action](actions/load-action.md) | read |  |
+| [Load Action Set](actions/load-action-set.md) | read |  |
+| [Remove Action](actions/remove-action.md) | delete |  |
+| [Remove Action Set](actions/remove-action-set.md) | delete |  |
+| [Save Action](actions/save-action.md) | update |  |
+| [Save Action Set](actions/save-action-set.md) | update |  |
+| [Save Action Set Show In Main](actions/save-action-set-show-in-main.md) | update |  |
+| [Save Heating Zone Related Door Windows](actions/save-heating-zone-related-door-windows.md) | update |  |
+| [Start Scene Action Set](actions/start-scene-action-set.md) | update |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create New Customer Token](actions/create-new-customer-token.md) | POST |  |
-| [Get Customer Configuration](actions/get-customer-configuration.md) | GET |  |
+| [Create New Customer Token](actions/create-new-customer-token.md) | create |  |
+| [Get Customer Configuration](actions/get-customer-configuration.md) | read |  |
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Device](actions/add-device.md) | POST |  |
-| [Add Device Event](actions/add-device-event.md) | POST |  |
-| [Cancel Device Add](actions/cancel-device-add.md) | DELETE |  |
-| [Cancel Device Remove](actions/cancel-device-remove.md) | DELETE |  |
-| [Change Device Status](actions/change-device-status.md) | PUT |  |
-| [Delete User Device](actions/delete-user-device.md) | DELETE |  |
-| [Get Base Unit Configuration](actions/get-base-unit-configuration.md) | GET |  |
-| [Get Device Status](actions/get-device-status.md) | GET |  |
-| [Load Device Advanced Settings](actions/load-device-advanced-settings.md) | GET |  |
-| [Remove Device](actions/remove-device.md) | DELETE |  |
-| [Save Device Advanced Settings](actions/save-device-advanced-settings.md) | PUT |  |
-| [Save Device Favorite](actions/save-device-favorite.md) | PUT |  |
-| [Save Device Relations](actions/save-device-relations.md) | PUT |  |
-| [Save Device Show In Main](actions/save-device-show-in-main.md) | PUT |  |
-| [Save User Device](actions/save-user-device.md) | PUT |  |
-| [Set Device Value](actions/set-device-value.md) | PUT |  |
-| [Set Switch Status](actions/set-switch-status.md) | PUT |  |
+| [Add Device](actions/add-device.md) | create |  |
+| [Add Device Event](actions/add-device-event.md) | create |  |
+| [Cancel Device Add](actions/cancel-device-add.md) | delete |  |
+| [Cancel Device Remove](actions/cancel-device-remove.md) | delete |  |
+| [Change Device Status](actions/change-device-status.md) | update |  |
+| [Delete User Device](actions/delete-user-device.md) | delete |  |
+| [Get Base Unit Configuration](actions/get-base-unit-configuration.md) | read |  |
+| [Get Device Status](actions/get-device-status.md) | read |  |
+| [Load Device Advanced Settings](actions/load-device-advanced-settings.md) | read |  |
+| [Remove Device](actions/remove-device.md) | delete |  |
+| [Save Device Advanced Settings](actions/save-device-advanced-settings.md) | update |  |
+| [Save Device Favorite](actions/save-device-favorite.md) | update |  |
+| [Save Device Relations](actions/save-device-relations.md) | update |  |
+| [Save Device Show In Main](actions/save-device-show-in-main.md) | update |  |
+| [Save User Device](actions/save-user-device.md) | update |  |
+| [Set Device Value](actions/set-device-value.md) | update |  |
+| [Set Switch Status](actions/set-switch-status.md) | update |  |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Data](actions/get-event-data.md) | GET |  |
-| [Get Reference Events](actions/get-reference-events.md) | GET |  |
+| [Get Event Data](actions/get-event-data.md) | read |  |
+| [Get Reference Events](actions/get-reference-events.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Arm Location Away](actions/arm-location-away.md) | PUT |  |
-| [Arm Location Home](actions/arm-location-home.md) | PUT |  |
-| [Clear Location Status](actions/clear-location-status.md) | PUT |  |
-| [Disarm Location](actions/disarm-location.md) | PUT |  |
-| [Get Location Connection Info](actions/get-location-connection-info.md) | GET |  |
-| [Get Location Device List](actions/get-location-device-list.md) | GET |  |
-| [Get Location Devices](actions/get-location-devices.md) | GET |  |
-| [Get Location Events](actions/get-location-events.md) | GET |  |
-| [Get Location Status](actions/get-location-status.md) | GET |  |
-| [Load Location](actions/load-location.md) | GET |  |
-| [Pair Location Gateway](actions/pair-location-gateway.md) | PUT |  |
-| [Register Location Webhook](actions/register-location-webhook.md) | POST |  |
-| [Request Location Permission](actions/request-location-permission.md) | POST |  |
-| [Save Location](actions/save-location.md) | PUT |  |
-| [Save Location Device List](actions/save-location-device-list.md) | PUT |  |
+| [Arm Location Away](actions/arm-location-away.md) | update |  |
+| [Arm Location Home](actions/arm-location-home.md) | update |  |
+| [Clear Location Status](actions/clear-location-status.md) | update |  |
+| [Disarm Location](actions/disarm-location.md) | update |  |
+| [Get Location Connection Info](actions/get-location-connection-info.md) | read |  |
+| [Get Location Device List](actions/get-location-device-list.md) | read |  |
+| [Get Location Devices](actions/get-location-devices.md) | read |  |
+| [Get Location Events](actions/get-location-events.md) | read |  |
+| [Get Location Status](actions/get-location-status.md) | read |  |
+| [Load Location](actions/load-location.md) | read |  |
+| [Pair Location Gateway](actions/pair-location-gateway.md) | update |  |
+| [Register Location Webhook](actions/register-location-webhook.md) | create |  |
+| [Request Location Permission](actions/request-location-permission.md) | create |  |
+| [Save Location](actions/save-location.md) | update |  |
+| [Save Location Device List](actions/save-location-device-list.md) | update |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change Group Status](actions/change-group-status.md) | PUT |  |
-| [Check Login Name Availability](actions/check-login-name-availability.md) | GET |  |
-| [Get Add Device Documentation Content](actions/get-add-device-documentation-content.md) | GET |  |
-| [Get Add Device Documentation List](actions/get-add-device-documentation-list.md) | GET |  |
-| [Get FAQ Article](actions/get-faq-article.md) | GET |  |
-| [Get FAQ Category Tree](actions/get-faq-category-tree.md) | GET |  |
-| [Get Measurement Data](actions/get-measurement-data.md) | GET |  |
-| [Get Remove Device Documentation Content](actions/get-remove-device-documentation-content.md) | GET |  |
-| [Initialize Video Support Session](actions/initialize-video-support-session.md) | POST |  |
-| [List Countries](actions/list-countries.md) | GET |  |
-| [List Geo Names](actions/list-geo-names.md) | GET |  |
-| [List Groups](actions/list-groups.md) | GET |  |
-| [List Time Zones](actions/list-time-zones.md) | GET |  |
-| [Load Group](actions/load-group.md) | GET |  |
-| [Load Terms Of Service](actions/load-terms-of-service.md) | GET |  |
-| [Poll Video Support For Other Part](actions/poll-video-support-for-other-part.md) | GET |  |
-| [Save Group](actions/save-group.md) | PUT |  |
-| [Send Contact Request](actions/send-contact-request.md) | POST |  |
-| [Track Analytics Event](actions/track-analytics-event.md) | POST |  |
+| [Change Group Status](actions/change-group-status.md) | update |  |
+| [Check Login Name Availability](actions/check-login-name-availability.md) | read |  |
+| [Get Add Device Documentation Content](actions/get-add-device-documentation-content.md) | read |  |
+| [Get Add Device Documentation List](actions/get-add-device-documentation-list.md) | read |  |
+| [Get FAQ Article](actions/get-faq-article.md) | read |  |
+| [Get FAQ Category Tree](actions/get-faq-category-tree.md) | read |  |
+| [Get Measurement Data](actions/get-measurement-data.md) | read |  |
+| [Get Remove Device Documentation Content](actions/get-remove-device-documentation-content.md) | read |  |
+| [Initialize Video Support Session](actions/initialize-video-support-session.md) | create |  |
+| [List Countries](actions/list-countries.md) | read |  |
+| [List Geo Names](actions/list-geo-names.md) | read |  |
+| [List Groups](actions/list-groups.md) | read |  |
+| [List Time Zones](actions/list-time-zones.md) | read |  |
+| [Load Group](actions/load-group.md) | read |  |
+| [Load Terms Of Service](actions/load-terms-of-service.md) | read |  |
+| [Poll Video Support For Other Part](actions/poll-video-support-for-other-part.md) | read |  |
+| [Save Group](actions/save-group.md) | update |  |
+| [Send Contact Request](actions/send-contact-request.md) | create |  |
+| [Track Analytics Event](actions/track-analytics-event.md) | create |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Accept User Terms Of Service](actions/accept-user-terms-of-service.md) | PUT |  |
-| [Change User Email And Password](actions/change-user-email-and-password.md) | PUT |  |
-| [Delete User](actions/delete-user.md) | DELETE |  |
-| [Dismiss User Message](actions/dismiss-user-message.md) | PUT |  |
-| [Get User Messages](actions/get-user-messages.md) | GET |  |
-| [Get User Notification List](actions/get-user-notification-list.md) | GET |  |
-| [Get User Roles](actions/get-user-roles.md) | GET |  |
-| [Invite User](actions/invite-user.md) | POST |  |
-| [List Users](actions/list-users-for-location.md) | GET |  |
-| [Load User](actions/load-user.md) | GET |  |
-| [Load User Terms Of Service](actions/load-user-terms-of-service.md) | GET |  |
-| [Revoke User Access](actions/revoke-user-access.md) | DELETE |  |
-| [Save User](actions/save-user.md) | PUT |  |
-| [Set User Notification](actions/set-user-notification.md) | PUT |  |
+| [Accept User Terms Of Service](actions/accept-user-terms-of-service.md) | update |  |
+| [Change User Email And Password](actions/change-user-email-and-password.md) | update |  |
+| [Delete User](actions/delete-user.md) | delete |  |
+| [Dismiss User Message](actions/dismiss-user-message.md) | update |  |
+| [Get User Messages](actions/get-user-messages.md) | read |  |
+| [Get User Notification List](actions/get-user-notification-list.md) | read |  |
+| [Get User Roles](actions/get-user-roles.md) | read |  |
+| [Invite User](actions/invite-user.md) | create |  |
+| [List Users](actions/list-users-for-location.md) | read |  |
+| [Load User](actions/load-user.md) | read |  |
+| [Load User Terms Of Service](actions/load-user-terms-of-service.md) | read |  |
+| [Revoke User Access](actions/revoke-user-access.md) | delete |  |
+| [Save User](actions/save-user.md) | update |  |
+| [Set User Notification](actions/set-user-notification.md) | update |  |
 

@@ -3,37 +3,41 @@
 Updates a data point in an Adafruit IO feed.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/adafruitIO/latest/actions/update-data-point
+POST https://connect.mindcloud.co/v2/universal/apps/adafruitIO/actions/update-data-point/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Adafruit IO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Adafruit IO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/adafruitIO/latest/actions/update-data-point" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/adafruitIO/actions/update-data-point/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "feedKey": "string",
-  "id": "string",
-  "value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "feedKey": "string",
+    "id": "string",
+    "value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/adafruitIO/latest/actions/update-data-point', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/adafruitIO/actions/update-data-point/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "feedKey": "string",
-    "id": "string",
-    "value": "string"
+    arguments: {
+      "feedKey": "string",
+      "id": "string",
+      "value": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

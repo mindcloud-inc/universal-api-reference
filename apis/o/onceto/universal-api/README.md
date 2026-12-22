@@ -11,38 +11,43 @@ Create short links and manage domains
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/onceto/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onceto/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Domain](actions/get-domain.md) | GET | Retrieves a domain from Once.to. |
-| [List Domains](actions/list-domains.md) | GET | Retrieves all domains from Once.to. |
-| [Update Domain Settings](actions/update-domain-settings.md) | PUT | Updates an existing domain in Once.to. |
+| [Get Domain](actions/get-domain.md) | read | Retrieves a domain from Once.to. |
+| [List Domains](actions/list-domains.md) | read | Retrieves all domains from Once.to. |
+| [Update Domain Settings](actions/update-domain-settings.md) | update | Updates an existing domain in Once.to. |
 
 ### Short Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Short Link](actions/create-short-link.md) | POST | Creates a new short link in Once.to. |
-| [Get Link](actions/get-link.md) | GET | Retrieves a short link from Once.to. |
-| [List Links](actions/list-links.md) | GET | Retrieves all short links from Once.to. |
+| [Create Short Link](actions/create-short-link.md) | create | Creates a new short link in Once.to. |
+| [Get Link](actions/get-link.md) | read | Retrieves a short link from Once.to. |
+| [List Links](actions/list-links.md) | read | Retrieves all short links from Once.to. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Once.to. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Once.to. |
 

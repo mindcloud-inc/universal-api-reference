@@ -11,23 +11,30 @@ Verify tax IDs, fetch GST records, and run KYC workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search GSTIN](actions/search-gstin.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sandbox/latest/actions/search-gstin?connectionId=$CONNECTION_ID&gstin=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sandbox/actions/search-gstin/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "gstin": "string"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate](actions/authenticate.md) | GET | Retrieves a JWT access token from Sandbox. |
-| [Search GSTIN](actions/search-gstin.md) | GET | Retrieves GST registration details from Sandbox by GSTIN. |
+| [Authenticate](actions/authenticate.md) | read | Retrieves a JWT access token from Sandbox. |
+| [Search GSTIN](actions/search-gstin.md) | read | Retrieves GST registration details from Sandbox by GSTIN. |
 

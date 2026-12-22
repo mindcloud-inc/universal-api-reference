@@ -3,29 +3,40 @@
 Retrieves an issue from Sentry IO.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/sentryIO/latest/actions/retrieve-issue
+POST https://connect.mindcloud.co/v2/universal/apps/sentryIO/actions/retrieve-issue/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sentry IO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sentry IO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sentryIO/latest/actions/retrieve-issue?connectionId=$CONNECTION_ID&organizationIdOrSlug=my-org&issueId=123456789" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sentryIO/actions/retrieve-issue/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationIdOrSlug": "my-org",
+    "issueId": "123456789"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "organizationIdOrSlug": "my-org",
-  "issueId": "123456789"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sentryIO/latest/actions/retrieve-issue?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sentryIO/actions/retrieve-issue/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "organizationIdOrSlug": "my-org",
+      "issueId": "123456789"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

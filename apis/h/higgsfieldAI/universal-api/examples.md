@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Higgsfield AI connection described 
 Retrieves a generation request status from Higgsfield AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/higgsfieldAI/latest/actions/get-request-status?connectionId=$CONNECTION_ID&requestId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/higgsfieldAI/actions/get-request-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "requestId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/higgsfieldAI/latest/actions/get-request-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/higgsfieldAI/actions/get-request-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "requestId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,25 +65,29 @@ See the full [Get Request Status action reference](actions/get-request-status.md
 Cancels a pending generation request in Higgsfield AI.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/higgsfieldAI/latest/actions/cancel-pending-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/higgsfieldAI/actions/cancel-pending-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "requestId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/higgsfieldAI/latest/actions/cancel-pending-request', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/higgsfieldAI/actions/cancel-pending-request/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "requestId": "string"
+    arguments: {
+      "requestId": "string"
+    }
   })
 });
 

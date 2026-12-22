@@ -7,20 +7,30 @@ These examples use the MindCloud API key and PoetryDB connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/poetryDB/latest/actions/get-poems-by-author?connectionId=$CONNECTION_ID&author=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/poetryDB/actions/get-poems-by-author/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "author": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "author": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/poetryDB/latest/actions/get-poems-by-author?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/poetryDB/actions/get-poems-by-author/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "author": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

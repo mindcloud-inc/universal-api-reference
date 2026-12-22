@@ -7,19 +7,26 @@ These examples use the MindCloud API key and BigCommerce (B2B) connection descri
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bigCommerceB2B/latest/actions/get-invoices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigCommerceB2B/actions/get-invoices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bigCommerceB2B/latest/actions/get-invoices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigCommerceB2B/actions/get-invoices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -123,17 +130,19 @@ See the full [Get invoices action reference](actions/get-invoices.md), or [try i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bigCommerceB2B/latest/actions/create-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigCommerceB2B/actions/create-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "invoiceNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "invoiceNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bigCommerceB2B/latest/actions/create-invoice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigCommerceB2B/actions/create-invoice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -141,7 +150,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bigComme
   },
   body: JSON.stringify({
     connectionId,
-    "invoiceNumber": "string"
+    arguments: {
+      "invoiceNumber": "string"
+    }
   })
 });
 

@@ -3,31 +3,33 @@
 Creates customized AI content in Hamsa.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/create-customized-ai-content
+POST https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/create-customized-ai-content/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hamsa `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hamsa `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/create-customized-ai-content" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/create-customized-ai-content/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "aiParts[]": [
-    {}
-  ],
-  "aiParts[].aiPart": "string",
-  "aiParts[].language": "string",
-  "aiParts[].prompt": "string",
-  "jobId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "aiParts[]": [
+      {}
+    ],
+    "aiParts[].aiPart": "string",
+    "aiParts[].language": "string",
+    "aiParts[].prompt": "string",
+    "jobId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/create-customized-ai-content', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/create-customized-ai-content/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,15 +37,17 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/la
   },
   body: JSON.stringify({
     connectionId,
-    "aiParts[]": [{}],
-    "aiParts[]": [{}],
-    "aiParts[].aiPart": "string",
-    "aiParts[].aiPart": "string",
-    "aiParts[].language": "string",
-    "aiParts[].language": "string",
-    "aiParts[].prompt": "string",
-    "aiParts[].prompt": "string",
-    "jobId": "string"
+    arguments: {
+      "aiParts[]": [{}],
+      "aiParts[]": [{}],
+      "aiParts[].aiPart": "string",
+      "aiParts[].aiPart": "string",
+      "aiParts[].language": "string",
+      "aiParts[].language": "string",
+      "aiParts[].prompt": "string",
+      "aiParts[].prompt": "string",
+      "jobId": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,53 +11,58 @@ Create and manage PiAPI Kling video, audio, avatar, motion-control, effects, and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Info](actions/get-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPIKling/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIKling/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Info](actions/get-account-info.md) | GET |  |
+| [Get Account Info](actions/get-account-info.md) | read |  |
 
 ### Cancellation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Task](actions/cancel-task.md) | DELETE |  |
-| [Cancel Tasks Before Timestamp](actions/cancel-tasks-before-timestamp.md) | DELETE |  |
+| [Cancel Task](actions/cancel-task.md) | delete |  |
+| [Cancel Tasks Before Timestamp](actions/cancel-tasks-before-timestamp.md) | delete |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Avatar Video](actions/generate-avatar-video.md) | POST |  |
-| [Generate Effects Video](actions/generate-effects-video.md) | POST |  |
-| [Generate Elements Video](actions/generate-elements-video.md) | POST |  |
-| [Generate Motion Control Video](actions/generate-motion-control-video.md) | POST |  |
-| [Generate Omni Video](actions/generate-omni-video.md) | POST |  |
-| [Generate Sound](actions/generate-sound.md) | POST |  |
-| [Generate Turbo Video](actions/generate-turbo-video.md) | POST |  |
-| [Generate Video from Image](actions/generate-video-from-image.md) | POST |  |
-| [Generate Video from Text](actions/generate-video-from-text.md) | POST |  |
-| [Generate Virtual Try-On](actions/generate-virtual-try-on.md) | POST |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [Lip Sync Video](actions/lip-sync-video.md) | POST |  |
-| [List Active Tasks](actions/list-active-tasks.md) | GET |  |
+| [Generate Avatar Video](actions/generate-avatar-video.md) | create |  |
+| [Generate Effects Video](actions/generate-effects-video.md) | create |  |
+| [Generate Elements Video](actions/generate-elements-video.md) | create |  |
+| [Generate Motion Control Video](actions/generate-motion-control-video.md) | create |  |
+| [Generate Omni Video](actions/generate-omni-video.md) | create |  |
+| [Generate Sound](actions/generate-sound.md) | create |  |
+| [Generate Turbo Video](actions/generate-turbo-video.md) | create |  |
+| [Generate Video from Image](actions/generate-video-from-image.md) | create |  |
+| [Generate Video from Text](actions/generate-video-from-text.md) | create |  |
+| [Generate Virtual Try-On](actions/generate-virtual-try-on.md) | create |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [Lip Sync Video](actions/lip-sync-video.md) | create |  |
+| [List Active Tasks](actions/list-active-tasks.md) | read |  |
 
 ### Task History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Task History](actions/list-user-task-history.md) | GET |  |
+| [List User Task History](actions/list-user-task-history.md) | read |  |
 

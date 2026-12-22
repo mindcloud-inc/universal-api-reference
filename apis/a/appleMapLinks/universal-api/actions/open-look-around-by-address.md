@@ -3,28 +3,38 @@
 Opens Apple Maps Look Around by address.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/appleMapLinks/latest/actions/open-look-around-by-address
+POST https://connect.mindcloud.co/v2/universal/apps/appleMapLinks/actions/open-look-around-by-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Apple Map Links `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Apple Map Links `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/appleMapLinks/latest/actions/open-look-around-by-address?connectionId=$CONNECTION_ID&address=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appleMapLinks/actions/open-look-around-by-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "address": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/appleMapLinks/latest/actions/open-look-around-by-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appleMapLinks/actions/open-look-around-by-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "address": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

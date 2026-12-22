@@ -3,25 +3,27 @@
 Creates an image from text in DeepImage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/text-to-image-generation
+POST https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/text-to-image-generation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DeepImage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DeepImage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/text-to-image-generation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/text-to-image-generation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "background.generate.description": "woman in a futuristic suit holding a gun in her hand, looking at the camera, cyberpunk art, neo-figurative, anime"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "background.generate.description": "woman in a futuristic suit holding a gun in her hand, looking at the camera, cyberpunk art, neo-figurative, anime"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/text-to-image-generation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/text-to-image-generation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImag
   },
   body: JSON.stringify({
     connectionId,
-    "background.generate.description": "woman in a futuristic suit holding a gun in her hand, looking at the camera, cyberpunk art, neo-figurative, anime"
+    arguments: {
+      "background.generate.description": "woman in a futuristic suit holding a gun in her hand, looking at the camera, cyberpunk art, neo-figurative, anime"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

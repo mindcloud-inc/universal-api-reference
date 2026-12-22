@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Orshot connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/orshot/latest/actions/get-profile-and-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orshot/actions/get-profile-and-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/orshot/latest/actions/get-profile-and-workspaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/orshot/actions/get-profile-and-workspaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +58,19 @@ See the full [Get Profile and Workspaces action reference](actions/get-profile-a
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/orshot/latest/actions/add-brand-color" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orshot/actions/add-brand-color/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/orshot/latest/actions/add-brand-color', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/orshot/actions/add-brand-color/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +78,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/orshot/l
   },
   body: JSON.stringify({
     connectionId,
-    "value": "string"
+    arguments: {
+      "value": "string"
+    }
   })
 });
 

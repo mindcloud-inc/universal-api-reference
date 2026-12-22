@@ -3,59 +3,63 @@
 Updates selected PDF pages with a watermark in Nutrient.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/nutrientWatermarkToPDF/latest/actions/add-page-range-watermark-to-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/nutrientWatermarkToPDF/actions/add-page-range-watermark-to-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nutrient - Watermark to PDF `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nutrient - Watermark to PDF `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/nutrientWatermarkToPDF/latest/actions/add-page-range-watermark-to-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nutrientWatermarkToPDF/actions/add-page-range-watermark-to-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "document": "string",
-  "instructions": {
-    "parts": [
-      {
-        "file": "document",
-        "pages": {
-          "end": 0,
-          "start": 0
-        },
-        "actions": [
-          {
-            "left": 0,
-            "text": "Confidential",
-            "type": "watermark",
-            "width": 250,
-            "bottom": "100%",
-            "height": 100,
-            "opacity": 0.4,
-            "fontSize": 36,
-            "fontColor": "#FF0000",
-            "fontFamily": "Helvetica"
-          }
-        ]
-      }
-    ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "document": "string",
+    "instructions": {
+      "parts": [
+        {
+          "file": "document",
+          "pages": {
+            "end": 0,
+            "start": 0
+          },
+          "actions": [
+            {
+              "left": 0,
+              "text": "Confidential",
+              "type": "watermark",
+              "width": 250,
+              "bottom": "100%",
+              "height": 100,
+              "opacity": 0.4,
+              "fontSize": 36,
+              "fontColor": "#FF0000",
+              "fontFamily": "Helvetica"
+            }
+          ]
+        }
+      ]
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nutrientWatermarkToPDF/latest/actions/add-page-range-watermark-to-pdf', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nutrientWatermarkToPDF/actions/add-page-range-watermark-to-pdf/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "document": "string",
-    "instructions": {"parts":[{"file":"document","pages":{"end":0,"start":0},"actions":[{"left":0,"text":"Confidential","type":"watermark","width":250,"bottom":"100%","height":100,"opacity":0.4,"fontSize":36,"fontColor":"#FF0000","fontFamily":"Helvetica"}]}]}
+    arguments: {
+      "document": "string",
+      "instructions": {"parts":[{"file":"document","pages":{"end":0,"start":0},"actions":[{"left":0,"text":"Confidential","type":"watermark","width":250,"bottom":"100%","height":100,"opacity":0.4,"fontSize":36,"fontColor":"#FF0000","fontFamily":"Helvetica"}]}]}
+    }
   })
 });
 
@@ -64,7 +68,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

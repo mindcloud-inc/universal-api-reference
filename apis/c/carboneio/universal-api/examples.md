@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Carbone.io connection described in 
 Retrieves templates from Carbone.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/carboneio/latest/actions/list-templates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/carboneio/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/carboneio/latest/actions/list-templates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/carboneio/actions/list-templates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,18 +70,20 @@ See the full [List Templates action reference](actions/list-templates.md), or [t
 Creates a converted document from uploaded templates in Carbone.io.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/carboneio/latest/actions/convert-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/carboneio/actions/convert-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": {},
-  "template": "PGh0bWw+PGJvZHk+SGVsbG8ge2QubmFtZX08L2JvZHk+PC9odG1sPg=="
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": {},
+    "template": "PGh0bWw+PGJvZHk+SGVsbG8ge2QubmFtZX08L2JvZHk+PC9odG1sPg=="
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/carboneio/latest/actions/convert-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/carboneio/actions/convert-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,8 +91,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/carbonei
   },
   body: JSON.stringify({
     connectionId,
-    "data": {},
-    "template": "PGh0bWw+PGJvZHk+SGVsbG8ge2QubmFtZX08L2JvZHk+PC9odG1sPg=="
+    arguments: {
+      "data": {},
+      "template": "PGh0bWw+PGJvZHk+SGVsbG8ge2QubmFtZX08L2JvZHk+PC9odG1sPg=="
+    }
   })
 });
 

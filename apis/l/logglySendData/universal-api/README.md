@@ -11,21 +11,23 @@ Send plaintext, JSON, and bulk log events to Loggly over the HTTP/S ingestion en
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Send Bulk Events](actions/send-bulk-events.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/logglySendData/latest/actions/send-bulk-events" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logglySendData/actions/send-bulk-events/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerToken": "123e4567-e89b-12d3-a456-426614174000",
-  "tagPath": "app/server",
-  "events": "first event line\\nsecond event line"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerToken": "123e4567-e89b-12d3-a456-426614174000",
+    "tagPath": "app/server",
+    "events": "first event line\\nsecond event line"
+  }
 }'
 ```
 
@@ -33,12 +35,12 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/logglySendData/latest/ac
 
 ### Log Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Bulk Events](actions/send-bulk-events.md) | POST | Creates bulk log events in Loggly. |
-| [Send JSON Event](actions/send-json-event.md) | POST | Creates a JSON log event in Loggly. |
-| [Send Multiline Event](actions/send-multiline-event.md) | POST | Creates a multiline log event in Loggly. |
-| [Send Plaintext Event](actions/send-plaintext-event.md) | POST | Creates a plain-text log event in Loggly. |
-| [Send Tracking Pixel Event](actions/send-tracking-pixel-event.md) | POST | Creates a tracking-pixel log event in Loggly. |
-| [Upload Log File](actions/upload-log-file.md) | POST | Uploads a log file to Loggly. |
+| [Send Bulk Events](actions/send-bulk-events.md) | create | Creates bulk log events in Loggly. |
+| [Send JSON Event](actions/send-json-event.md) | create | Creates a JSON log event in Loggly. |
+| [Send Multiline Event](actions/send-multiline-event.md) | create | Creates a multiline log event in Loggly. |
+| [Send Plaintext Event](actions/send-plaintext-event.md) | create | Creates a plain-text log event in Loggly. |
+| [Send Tracking Pixel Event](actions/send-tracking-pixel-event.md) | create | Creates a tracking-pixel log event in Loggly. |
+| [Upload Log File](actions/upload-log-file.md) | create | Uploads a log file to Loggly. |
 

@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/orimon/latest/actions/send-message": {
+    "/v2/universal/apps/orimon/actions/send-message/run": {
       "post": {
         "operationId": "orimon.send-message",
         "summary": "Send Message",
@@ -40,40 +40,48 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "info.tenantId",
-                  "info.psid",
-                  "message.payload.text",
-                  "message.id"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "info.tenantId": {
-                    "type": "string",
-                    "description": "The unique ID of the chatbot you want to message.",
-                    "example": "8c3a16ee-e978-4013-8209-9bea26d0c3e4",
-                    "default": "8c3a16ee-e978-4013-8209-9bea26d0c3e4"
-                  },
-                  "info.psid": {
-                    "type": "string",
-                    "description": "A unique session identifier for the end user; docs recommend a random value plus '_' plus the tenantId.",
-                    "example": "visitor-123_tenant-abc",
-                    "default": "mindcloud_orimon_session_8c3a16ee-e978-4013-8209-9bea26d0c3e4"
-                  },
-                  "message.payload.text": {
-                    "type": "string",
-                    "description": "The user message to send to the chatbot.",
-                    "example": "What is Orimon?",
-                    "default": "Hello from MindCloud"
-                  },
-                  "message.id": {
-                    "type": "string",
-                    "description": "A unique identifier for this input message.",
-                    "example": "msg-001",
-                    "default": "mindcloud-test-message-001"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "info.tenantId",
+                      "info.psid",
+                      "message.payload.text",
+                      "message.id"
+                    ],
+                    "properties": {
+                      "info.tenantId": {
+                        "type": "string",
+                        "description": "The unique ID of the chatbot you want to message.",
+                        "example": "8c3a16ee-e978-4013-8209-9bea26d0c3e4",
+                        "default": "8c3a16ee-e978-4013-8209-9bea26d0c3e4"
+                      },
+                      "info.psid": {
+                        "type": "string",
+                        "description": "A unique session identifier for the end user; docs recommend a random value plus '_' plus the tenantId.",
+                        "example": "visitor-123_tenant-abc",
+                        "default": "mindcloud_orimon_session_8c3a16ee-e978-4013-8209-9bea26d0c3e4"
+                      },
+                      "message.payload.text": {
+                        "type": "string",
+                        "description": "The user message to send to the chatbot.",
+                        "example": "What is Orimon?",
+                        "default": "Hello from MindCloud"
+                      },
+                      "message.id": {
+                        "type": "string",
+                        "description": "A unique identifier for this input message.",
+                        "example": "msg-001",
+                        "default": "mindcloud-test-message-001"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -90,8 +98,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -231,122 +238,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

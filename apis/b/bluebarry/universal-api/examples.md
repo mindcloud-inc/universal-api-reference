@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Bluebarry connection described in [
 Retrieves advisor entity records from Bluebarry.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bluebarry/latest/actions/list-advisors?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bluebarry/actions/list-advisors/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bluebarry/latest/actions/list-advisors?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bluebarry/actions/list-advisors/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -117,23 +126,25 @@ See the full [List Advisors action reference](actions/list-advisors.md), or [try
 Creates a new advisor in Bluebarry.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bluebarry/latest/actions/create-advisor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bluebarry/actions/create-advisor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bluebarry/latest/actions/create-advisor', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bluebarry/actions/create-advisor/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

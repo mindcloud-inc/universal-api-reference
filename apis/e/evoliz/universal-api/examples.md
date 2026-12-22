@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Evoliz connection described in [aut
 Retrieves an article from Evoliz.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/evoliz/latest/actions/get-article?connectionId=$CONNECTION_ID&articleId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/evoliz/actions/get-article/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "articleId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "articleId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/evoliz/latest/actions/get-article?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/evoliz/actions/get-article/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "articleId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,23 +75,25 @@ See the full [Get Article action reference](actions/get-article.md), or [try it 
 Creates a new client in Evoliz.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/evoliz/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/evoliz/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/evoliz/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/evoliz/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

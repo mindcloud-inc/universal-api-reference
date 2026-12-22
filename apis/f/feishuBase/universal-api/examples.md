@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Feishu Base connection described in
 Retrieves metadata for a Feishu Base app.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/feishuBase/latest/actions/get-app-info?connectionId=$CONNECTION_ID&appToken=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feishuBase/actions/get-app-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appToken": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "appToken": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/feishuBase/latest/actions/get-app-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feishuBase/actions/get-app-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "appToken": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and DataMerge connection described in [
 Retrieves your current credit balance from DataMerge.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataMerge/latest/actions/get-credits-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataMerge/actions/get-credits-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dataMerge/latest/actions/get-credits-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataMerge/actions/get-credits-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,27 +49,31 @@ See the full [Get Credits Balance action reference](actions/get-credits-balance.
 Adds companies or contacts to a DataMerge list.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dataMerge/latest/actions/add-items-to-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataMerge/actions/add-items-to-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "objectType": "string",
-  "list": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "objectType": "string",
+    "list": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataMerge/latest/actions/add-items-to-list', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataMerge/actions/add-items-to-list/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "objectType": "string",
-    "list": "string"
+    arguments: {
+      "objectType": "string",
+      "list": "string"
+    }
   })
 });
 

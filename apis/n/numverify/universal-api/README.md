@@ -11,28 +11,33 @@ Validate phone numbers and list supported countries worldwide
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Supported Countries](actions/list-supported-countries.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/numverify/latest/actions/list-supported-countries?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/numverify/actions/list-supported-countries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Countries](actions/list-supported-countries.md) | GET | Retrieves supported countries and dialing codes from Numverify. |
+| [List Supported Countries](actions/list-supported-countries.md) | read | Retrieves supported countries and dialing codes from Numverify. |
 
 ### Phone Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Phone Number](actions/validate-phone-number.md) | GET | Retrieves validation details for a phone number from Numverify. |
+| [Validate Phone Number](actions/validate-phone-number.md) | read | Retrieves validation details for a phone number from Numverify. |
 

@@ -3,25 +3,27 @@
 Submits content to Moderation API for moderation.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/moderationAPI/latest/actions/submit-content-for-moderation
+POST https://connect.mindcloud.co/v2/universal/apps/moderationAPI/actions/submit-content-for-moderation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Moderation API `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Moderation API `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/moderationAPI/latest/actions/submit-content-for-moderation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moderationAPI/actions/submit-content-for-moderation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moderationAPI/latest/actions/submit-content-for-moderation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moderationAPI/actions/submit-content-for-moderation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/moderati
   },
   body: JSON.stringify({
     connectionId,
-    "content": {}
+    arguments: {
+      "content": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

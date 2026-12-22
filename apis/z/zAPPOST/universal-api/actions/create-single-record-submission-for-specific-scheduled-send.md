@@ -3,29 +3,31 @@
 Creates a single-record submission for a specific scheduled send.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zAPPOST/latest/actions/create-single-record-submission-for-specific-scheduled-send
+POST https://connect.mindcloud.co/v2/universal/apps/zAPPOST/actions/create-single-record-submission-for-specific-scheduled-send/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ZAP POST `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ZAP POST `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zAPPOST/latest/actions/create-single-record-submission-for-specific-scheduled-send" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zAPPOST/actions/create-single-record-submission-for-specific-scheduled-send/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "string",
-  "scheduledSendDateId": "string",
-  "submissions[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "string",
+    "scheduledSendDateId": "string",
+    "submissions[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zAPPOST/latest/actions/create-single-record-submission-for-specific-scheduled-send', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zAPPOST/actions/create-single-record-submission-for-specific-scheduled-send/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zAPPOST/
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": "string",
-    "scheduledSendDateId": "string",
-    "submissions[]": [{}]
+    arguments: {
+      "campaignId": "string",
+      "scheduledSendDateId": "string",
+      "submissions[]": [{}]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

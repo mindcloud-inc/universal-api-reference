@@ -11,28 +11,33 @@ Send and manage SMS messages, replies, and delivery workflows through SMSPortal'
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Balance](actions/retrieve-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSPortal/latest/actions/retrieve-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSPortal/actions/retrieve-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Balance](actions/retrieve-balance.md) | GET |  |
+| [Retrieve Balance](actions/retrieve-balance.md) | read |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Messages](actions/send-messages.md) | POST |  |
+| [Send Messages](actions/send-messages.md) | create |  |
 

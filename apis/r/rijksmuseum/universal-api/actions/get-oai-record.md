@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/rijksmuseum/latest/actions/get-oai-record
+POST https://connect.mindcloud.co/v2/universal/apps/rijksmuseum/actions/get-oai-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rijksmuseum `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rijksmuseum `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rijksmuseum/latest/actions/get-oai-record?connectionId=$CONNECTION_ID&identifier=https%3A%2F%2Fid.rijksmuseum.nl%2F200107928" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rijksmuseum/actions/get-oai-record/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "https://id.rijksmuseum.nl/200107928"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "identifier": "https://id.rijksmuseum.nl/200107928"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rijksmuseum/latest/actions/get-oai-record?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rijksmuseum/actions/get-oai-record/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "identifier": "https://id.rijksmuseum.nl/200107928"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,33 +3,37 @@
 Updates an existing API webhook in Heyy.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/heyy/latest/actions/update-api-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/heyy/actions/update-api-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Heyy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Heyy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/heyy/latest/actions/update-api-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/heyy/actions/update-api-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "webhookId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhookId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/heyy/latest/actions/update-api-webhook', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/heyy/actions/update-api-webhook/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "webhookId": "string"
+    arguments: {
+      "webhookId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

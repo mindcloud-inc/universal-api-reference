@@ -3,29 +3,42 @@
 Removes members from a team in GrowthBook.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/remove-team-member
+POST https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/remove-team-member/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GrowthBook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GrowthBook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/remove-team-member?connectionId=$CONNECTION_ID&id=prj_19g6smo332up7&members=sample" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/remove-team-member/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "prj_19g6smo332up7",
+    "members": [
+      "sample"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "prj_19g6smo332up7",
-  "members": "sample"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/remove-team-member?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/remove-team-member/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "prj_19g6smo332up7",
+      "members": ["sample"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,35 +3,39 @@
 Marks affiliate commissions as paid for a purchase in LeadDyno.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/leadDyno/latest/actions/mark-commissions-as-paid
+POST https://connect.mindcloud.co/v2/universal/apps/leadDyno/actions/mark-commissions-as-paid/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LeadDyno `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LeadDyno `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/leadDyno/latest/actions/mark-commissions-as-paid" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadDyno/actions/mark-commissions-as-paid/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "affiliate_email": "ava@example.com",
-  "purchase_code": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "affiliate_email": "ava@example.com",
+    "purchase_code": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leadDyno/latest/actions/mark-commissions-as-paid', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadDyno/actions/mark-commissions-as-paid/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "affiliate_email": "ava@example.com",
-    "purchase_code": "string"
+    arguments: {
+      "affiliate_email": "ava@example.com",
+      "purchase_code": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

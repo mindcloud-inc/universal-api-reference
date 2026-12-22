@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-context-restriction
+POST https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-context-restriction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CircleCI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CircleCI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-context-restriction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-context-restriction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "restrictionType": "string",
-  "restrictionValue": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "restrictionType": "string",
+    "restrictionValue": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-context-restriction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-context-restriction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/circleCI
   },
   body: JSON.stringify({
     connectionId,
-    "restrictionType": "string",
-    "restrictionValue": "string"
+    arguments: {
+      "restrictionType": "string",
+      "restrictionValue": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

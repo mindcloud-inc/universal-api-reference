@@ -3,35 +3,39 @@
 Updates a claim note in Encircle.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/encircle/latest/actions/update-claim-note
+POST https://connect.mindcloud.co/v2/universal/apps/encircle/actions/update-claim-note/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encircle `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encircle `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/encircle/latest/actions/update-claim-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encircle/actions/update-claim-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "propertyClaimId": 1,
-  "noteId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "propertyClaimId": 1,
+    "noteId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encircle/latest/actions/update-claim-note', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encircle/actions/update-claim-note/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "propertyClaimId": 1,
-    "noteId": 1
+    arguments: {
+      "propertyClaimId": 1,
+      "noteId": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Creates a new preset in Auphonic.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/auphonic/latest/actions/create-preset
+POST https://connect.mindcloud.co/v2/universal/apps/auphonic/actions/create-preset/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Auphonic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Auphonic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/auphonic/latest/actions/create-preset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/auphonic/actions/create-preset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "presetName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "presetName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/auphonic/latest/actions/create-preset', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/auphonic/actions/create-preset/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/auphonic
   },
   body: JSON.stringify({
     connectionId,
-    "presetName": "Ava Chen"
+    arguments: {
+      "presetName": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

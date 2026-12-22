@@ -3,35 +3,39 @@
 Updates shared link settings in Dropbox.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/dropbox/latest/actions/update-shared-link-settings
+POST https://connect.mindcloud.co/v2/universal/apps/dropbox/actions/update-shared-link-settings/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dropbox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dropbox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dropbox/latest/actions/update-shared-link-settings" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dropbox/actions/update-shared-link-settings/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://www.dropbox.com/s/example/shared-file.txt?dl=0",
-  "settings.allowDownload": "false"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://www.dropbox.com/s/example/shared-file.txt?dl=0",
+    "settings.allowDownload": "false"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dropbox/latest/actions/update-shared-link-settings', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dropbox/actions/update-shared-link-settings/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://www.dropbox.com/s/example/shared-file.txt?dl=0",
-    "settings.allowDownload": "false"
+    arguments: {
+      "url": "https://www.dropbox.com/s/example/shared-file.txt?dl=0",
+      "settings.allowDownload": "false"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

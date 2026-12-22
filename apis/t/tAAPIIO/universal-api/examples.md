@@ -7,22 +7,34 @@ These examples use the MindCloud API key and TAAPI.IO connection described in [a
 Retrieves RSI indicator data from TAAPI.IO.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tAAPIIO/latest/actions/get-rsi?connectionId=$CONNECTION_ID&exchange=binance&symbol=BTC%2FUSDT&interval=1h" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tAAPIIO/actions/get-rsi/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "exchange": "binance",
+    "symbol": "BTC/USDT",
+    "interval": "1h"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "exchange": "binance",
-  "symbol": "BTC/USDT",
-  "interval": "1h"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tAAPIIO/latest/actions/get-rsi?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tAAPIIO/actions/get-rsi/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "exchange": "binance",
+      "symbol": "BTC/USDT",
+      "interval": "1h"
+    }
+  })
 });
 
 const { success, data } = await response.json();

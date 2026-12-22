@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Urban Dictionary connection describ
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/urbanDictionary/latest/actions/look-up-definitions?connectionId=$CONNECTION_ID&term=e.g.%2C%20yeet" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/urbanDictionary/actions/look-up-definitions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "term": "e.g., yeet"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "term": "e.g., yeet"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/urbanDictionary/latest/actions/look-up-definitions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/urbanDictionary/actions/look-up-definitions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "term": "e.g., yeet"
+    }
+  })
 });
 
 const { success, data } = await response.json();

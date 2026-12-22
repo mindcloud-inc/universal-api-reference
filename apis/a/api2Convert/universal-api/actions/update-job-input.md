@@ -3,37 +3,41 @@
 Updates an input file for a job in Api2Convert.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/api2Convert/latest/actions/update-job-input
+POST https://connect.mindcloud.co/v2/universal/apps/api2Convert/actions/update-job-input/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Api2Convert `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Api2Convert `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/api2Convert/latest/actions/update-job-input" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/api2Convert/actions/update-job-input/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jobId": "string",
-  "fileId": "string",
-  "credentialsPatch": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "string",
+    "fileId": "string",
+    "credentialsPatch": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/api2Convert/latest/actions/update-job-input', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/api2Convert/actions/update-job-input/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "jobId": "string",
-    "fileId": "string",
-    "credentialsPatch": {}
+    arguments: {
+      "jobId": "string",
+      "fileId": "string",
+      "credentialsPatch": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

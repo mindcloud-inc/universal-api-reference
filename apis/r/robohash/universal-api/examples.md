@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Robohash connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/robohash/latest/actions/generate-image?connectionId=$CONNECTION_ID&text=user%40example.com&format=png" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/robohash/actions/generate-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "user@example.com",
+    "format": "png"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "user@example.com",
-  "format": "png"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/robohash/latest/actions/generate-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/robohash/actions/generate-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "user@example.com",
+      "format": "png"
+    }
+  })
 });
 
 const { success, data } = await response.json();

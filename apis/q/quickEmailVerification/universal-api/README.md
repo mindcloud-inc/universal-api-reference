@@ -11,23 +11,30 @@ Email verification and bulk email list validation API for real-time checks, sand
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Email in Sandbox Mode](actions/verify-email-in-sandbox-mode.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quickEmailVerification/latest/actions/verify-email-in-sandbox-mode?connectionId=$CONNECTION_ID&email=safe-to-send%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickEmailVerification/actions/verify-email-in-sandbox-mode/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "safe-to-send@example.com"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email](actions/verify-email.md) | GET | Retrieves an email verification result from QuickEmailVerification. |
-| [Verify Email in Sandbox Mode](actions/verify-email-in-sandbox-mode.md) | GET | Retrieves a simulated email verification result from QuickEmailVerification. |
+| [Verify Email](actions/verify-email.md) | read | Retrieves an email verification result from QuickEmailVerification. |
+| [Verify Email in Sandbox Mode](actions/verify-email-in-sandbox-mode.md) | read | Retrieves a simulated email verification result from QuickEmailVerification. |
 

@@ -3,30 +3,42 @@
 Retrieves a broadcast from AWeber.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/aWeber/latest/actions/get-broadcast
+POST https://connect.mindcloud.co/v2/universal/apps/aWeber/actions/get-broadcast/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AWeber `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AWeber `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aWeber/latest/actions/get-broadcast?connectionId=$CONNECTION_ID&accountId=string&broadcastId=string&listId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aWeber/actions/get-broadcast/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "broadcastId": "string",
+    "listId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accountId": "string",
-  "broadcastId": "string",
-  "listId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aWeber/latest/actions/get-broadcast?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aWeber/actions/get-broadcast/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountId": "string",
+      "broadcastId": "string",
+      "listId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

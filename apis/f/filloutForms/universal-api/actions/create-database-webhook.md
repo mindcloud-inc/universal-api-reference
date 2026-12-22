@@ -3,27 +3,29 @@
 Creates a database webhook in Fillout.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/create-database-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/create-database-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fillout Forms `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fillout Forms `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/create-database-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/create-database-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "databaseId": "base_abc123",
-  "url": "https://your-server.com/webhooks/fillout",
-  "events[]": "record.created,record.updated"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "databaseId": "base_abc123",
+    "url": "https://your-server.com/webhooks/fillout",
+    "events[]": "record.created,record.updated"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/create-database-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/create-database-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/filloutF
   },
   body: JSON.stringify({
     connectionId,
-    "databaseId": "base_abc123",
-    "url": "https://your-server.com/webhooks/fillout",
-    "events[]": "record.created,record.updated"
+    arguments: {
+      "databaseId": "base_abc123",
+      "url": "https://your-server.com/webhooks/fillout",
+      "events[]": "record.created,record.updated"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

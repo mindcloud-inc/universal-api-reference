@@ -11,22 +11,29 @@ OneHash ERP wraps the OneHash Frappe/ERP REST API for customers, items, invoices
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Customers](actions/list-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneHashERP/latest/actions/list-customers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneHashERP/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (1)
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET | Retrieves a list of customers from OneHash ERP. |
+| [List Customers](actions/list-customers.md) | read | Retrieves a list of customers from OneHash ERP. |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Databricks connection described in 
 Retrieves workspaces from the Databricks account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/databricks/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/databricks/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/databricks/latest/actions/list-workspaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/databricks/actions/list-workspaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,21 +66,23 @@ See the full [List Workspaces action reference](actions/list-workspaces.md), or 
 Creates a new cluster in the Databricks workspace.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/databricks/latest/actions/create-cluster" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/databricks/actions/create-cluster/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cloneFrom.sourceClusterId": "string",
-  "initScripts": "string",
-  "sparkVersion": "string",
-  "sshPublicKeys": "string",
-  "workloadType.clients": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cloneFrom.sourceClusterId": "string",
+    "initScripts": "string",
+    "sparkVersion": "string",
+    "sshPublicKeys": "string",
+    "workloadType.clients": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/databricks/latest/actions/create-cluster', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/databricks/actions/create-cluster/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,11 +90,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/databric
   },
   body: JSON.stringify({
     connectionId,
-    "cloneFrom.sourceClusterId": "string",
-    "initScripts": "string",
-    "sparkVersion": "string",
-    "sshPublicKeys": "string",
-    "workloadType.clients": {}
+    arguments: {
+      "cloneFrom.sourceClusterId": "string",
+      "initScripts": "string",
+      "sparkVersion": "string",
+      "sshPublicKeys": "string",
+      "workloadType.clients": {}
+    }
   })
 });
 

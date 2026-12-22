@@ -11,29 +11,36 @@ Find company logos and brand data by domain, name, or ticker
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Company Domains](actions/search-company-domains.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/logodev/latest/actions/search-company-domains?connectionId=$CONNECTION_ID&q=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logodev/actions/search-company-domains/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "string"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Logo by Domain](actions/get-company-logo-by-domain.md) | GET | Retrieves a company logo from Logo.dev by domain. |
+| [Get Company Logo by Domain](actions/get-company-logo-by-domain.md) | read | Retrieves a company logo from Logo.dev by domain. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Describe Company](actions/describe-company.md) | GET | Retrieves company details from Logo.dev by domain. |
-| [Search Company Domains](actions/search-company-domains.md) | GET | Finds company domains in Logo.dev. |
+| [Describe Company](actions/describe-company.md) | read | Retrieves company details from Logo.dev by domain. |
+| [Search Company Domains](actions/search-company-domains.md) | read | Finds company domains in Logo.dev. |
 

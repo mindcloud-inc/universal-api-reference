@@ -3,29 +3,40 @@
 Deletes an existing video from Pirsonal.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/pirsonal/latest/actions/delete-video
+POST https://connect.mindcloud.co/v2/universal/apps/pirsonal/actions/delete-video/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pirsonal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pirsonal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/pirsonal/latest/actions/delete-video?connectionId=$CONNECTION_ID&videoID=string&removeFiles=false" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pirsonal/actions/delete-video/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "videoID": "string",
+    "removeFiles": "false"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "videoID": "string",
-  "removeFiles": "false"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pirsonal/latest/actions/delete-video?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pirsonal/actions/delete-video/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "videoID": "string",
+      "removeFiles": "false"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

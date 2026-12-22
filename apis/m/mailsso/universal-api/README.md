@@ -11,29 +11,36 @@ Validate email addresses and retrieve async bulk validation results
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate Email](actions/validate-email.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailsso/latest/actions/validate-email?connectionId=$CONNECTION_ID&email=user%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailsso/actions/validate-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "user@example.com"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Batch Validation Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Batch Validation Job](actions/create-batch-validation-job.md) | POST | Creates a new batch validation job in mails.so. |
-| [Retrieve Batch Validation Job](actions/retrieve-batch-validation-job.md) | GET | Retrieves a batch validation job from mails.so. |
+| [Create Batch Validation Job](actions/create-batch-validation-job.md) | create | Creates a new batch validation job in mails.so. |
+| [Retrieve Batch Validation Job](actions/retrieve-batch-validation-job.md) | read | Retrieves a batch validation job from mails.so. |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Email](actions/validate-email.md) | GET | Retrieves email validation results from mails.so. |
+| [Validate Email](actions/validate-email.md) | read | Retrieves email validation results from mails.so. |
 

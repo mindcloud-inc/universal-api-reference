@@ -3,31 +3,33 @@
 Starts a Shopify import job in Catalog Machine.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/catalogMachine/latest/actions/start-shopify-import
+POST https://connect.mindcloud.co/v2/universal/apps/catalogMachine/actions/start-shopify-import/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Catalog Machine `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Catalog Machine `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/catalogMachine/latest/actions/start-shopify-import" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/catalogMachine/actions/start-shopify-import/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/catalogMachine/latest/actions/start-shopify-import', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/catalogMachine/actions/start-shopify-import/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

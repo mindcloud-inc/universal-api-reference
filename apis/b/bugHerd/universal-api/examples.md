@@ -7,19 +7,26 @@ These examples use the MindCloud API key and BugHerd connection described in [au
 Retrieves organization details from BugHerd.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bugHerd/latest/actions/show-organization?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bugHerd/actions/show-organization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bugHerd/latest/actions/show-organization?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bugHerd/actions/show-organization/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [Show Organization action reference](actions/show-organization.md),
 Adds a client to a BugHerd project.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bugHerd/latest/actions/add-project-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bugHerd/actions/add-project-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "project_id": "511891"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project_id": "511891"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bugHerd/latest/actions/add-project-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bugHerd/actions/add-project-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bugHerd/
   },
   body: JSON.stringify({
     connectionId,
-    "project_id": "511891"
+    arguments: {
+      "project_id": "511891"
+    }
   })
 });
 

@@ -3,31 +3,33 @@
 Creates a new credit note in Lexware Office.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/create-credit-note
+POST https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/create-credit-note/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lexware Office `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lexware Office `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/create-credit-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/create-credit-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "voucherDate": "2026-05-07T12:00:00.000Z",
-  "address": {},
-  "lineItems[]": [
-    {}
-  ],
-  "totalPrice": {},
-  "taxConditions": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "voucherDate": "2026-05-07T12:00:00.000Z",
+    "address": {},
+    "lineItems[]": [
+      {}
+    ],
+    "totalPrice": {},
+    "taxConditions": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/create-credit-note', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/create-credit-note/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lexwareO
   },
   body: JSON.stringify({
     connectionId,
-    "voucherDate": "2026-05-07T12:00:00.000Z",
-    "address": {},
-    "lineItems[]": [{}],
-    "totalPrice": {},
-    "taxConditions": {}
+    arguments: {
+      "voucherDate": "2026-05-07T12:00:00.000Z",
+      "address": {},
+      "lineItems[]": [{}],
+      "totalPrice": {},
+      "taxConditions": {}
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

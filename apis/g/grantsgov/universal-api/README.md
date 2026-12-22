@@ -11,23 +11,30 @@ Search public federal grant opportunities and retrieve opportunity details throu
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Fetch Opportunity](actions/fetch-opportunity.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/grantsgov/latest/actions/fetch-opportunity?connectionId=$CONNECTION_ID&opportunityId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/grantsgov/actions/fetch-opportunity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "opportunityId": 1
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Opportunities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Opportunity](actions/fetch-opportunity.md) | GET | Retrieves grant opportunity details from Grants.gov by opportunity ID. |
-| [Search Opportunities](actions/search-opportunities.md) | GET | Finds grant opportunities in Grants.gov by public search filters. |
+| [Fetch Opportunity](actions/fetch-opportunity.md) | read | Retrieves grant opportunity details from Grants.gov by opportunity ID. |
+| [Search Opportunities](actions/search-opportunities.md) | read | Finds grant opportunities in Grants.gov by public search filters. |
 

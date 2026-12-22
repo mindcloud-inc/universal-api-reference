@@ -3,27 +3,29 @@
 Translates text between languages in TranslatePlus.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/translatePlus/latest/actions/translate-text
+POST https://connect.mindcloud.co/v2/universal/apps/translatePlus/actions/translate-text/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TranslatePlus `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TranslatePlus `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/translatePlus/latest/actions/translate-text" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/translatePlus/actions/translate-text/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "string",
-  "source": "string",
-  "target": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string",
+    "source": "string",
+    "target": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/translatePlus/latest/actions/translate-text', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/translatePlus/actions/translate-text/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/translat
   },
   body: JSON.stringify({
     connectionId,
-    "text": "string",
-    "source": "string",
-    "target": "string"
+    arguments: {
+      "text": "string",
+      "source": "string",
+      "target": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,66 +11,71 @@ Wikibot provides AI agents for support and sales, with API actions for asking th
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Agents](actions/list-agents.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wikibot/latest/actions/list-agents?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wikibot/actions/list-agents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Agents](actions/list-agents.md) | GET | Retrieves bot agents from Wikibot. |
+| [List Agents](actions/list-agents.md) | read | Retrieves bot agents from Wikibot. |
 
 ### Anonymized Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Anonymize Text](actions/anonymize-text.md) | POST | Anonymizes text in Wikibot. |
+| [Anonymize Text](actions/anonymize-text.md) | create | Anonymizes text in Wikibot. |
 
 ### Bot Answer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ask Question](actions/ask-question.md) | POST | Creates a bot answer in Wikibot. |
-| [Ask Question With Query Parameters](actions/ask-question-with-query-parameters.md) | GET | Retrieves a bot answer from Wikibot with query parameters. |
+| [Ask Question](actions/ask-question.md) | create | Creates a bot answer in Wikibot. |
+| [Ask Question With Query Parameters](actions/ask-question-with-query-parameters.md) | read | Retrieves a bot answer from Wikibot with query parameters. |
 
 ### Deanonymized Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Deanonymize Text](actions/deanonymize-text.md) | POST | Deanonymizes text in Wikibot. |
+| [Deanonymize Text](actions/deanonymize-text.md) | create | Deanonymizes text in Wikibot. |
 
 ### Knowledge Base
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Knowledge Base](actions/create-knowledge-base.md) | POST | Creates a new knowledge base in Wikibot. |
-| [Get Knowledge Base](actions/get-knowledge-base.md) | GET | Retrieves knowledge base details from Wikibot. |
+| [Create Knowledge Base](actions/create-knowledge-base.md) | create | Creates a new knowledge base in Wikibot. |
+| [Get Knowledge Base](actions/get-knowledge-base.md) | read | Retrieves knowledge base details from Wikibot. |
 
 ### Knowledge Base Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Knowledge Base](actions/search-knowledge-base.md) | GET | Finds knowledge base articles in Wikibot by search query. |
+| [Search Knowledge Base](actions/search-knowledge-base.md) | read | Finds knowledge base articles in Wikibot by search query. |
 
 ### Knowledge Base Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Knowledge Base Document](actions/upload-knowledge-base-document.md) | POST | Uploads a knowledge base document to Wikibot. |
+| [Upload Knowledge Base Document](actions/upload-knowledge-base-document.md) | create | Uploads a knowledge base document to Wikibot. |
 
 ### Webhook Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Set Webhook URL](actions/set-webhook-url.md) | PUT | Updates the webhook URL in Wikibot. |
+| [Set Webhook URL](actions/set-webhook-url.md) | update | Updates the webhook URL in Wikibot. |
 

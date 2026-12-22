@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Asana connection described in [auth
 Retrieves workspaces from Asana.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/get-multiple-workspaces?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/get-multiple-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/get-multiple-workspaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/get-multiple-workspaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,27 +59,31 @@ See the full [Get multiple workspaces action reference](actions/get-multiple-wor
 Adds a collaborator to a goal in Asana.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/add-a-collaborator-to-a-goal" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/add-a-collaborator-to-a-goal/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dataFollowers": "string",
-  "goalGid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataFollowers": "string",
+    "goalGid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/add-a-collaborator-to-a-goal', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/add-a-collaborator-to-a-goal/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "dataFollowers": "string",
-    "goalGid": "string"
+    arguments: {
+      "dataFollowers": "string",
+      "goalGid": "string"
+    }
   })
 });
 

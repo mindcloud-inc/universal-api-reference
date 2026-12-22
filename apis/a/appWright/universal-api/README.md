@@ -10,29 +10,36 @@ AppWright through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search SQL](actions/search-sql.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/appWright/latest/actions/search-sql?connectionId=$CONNECTION_ID&SQL=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appWright/actions/search-sql/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "SQL": "string"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search SQL](actions/search-sql.md) | GET | Retrieves AppWright data with a SQL select query. |
+| [Search SQL](actions/search-sql.md) | read | Retrieves AppWright data with a SQL select query. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST | Creates a new job in AppWright. |
-| [Update Task Date](actions/update-task-date.md) | PUT | Updates a job task due date in AppWright. |
+| [Create Job](actions/create-job.md) | create | Creates a new job in AppWright. |
+| [Update Task Date](actions/update-task-date.md) | update | Updates a job task due date in AppWright. |
 

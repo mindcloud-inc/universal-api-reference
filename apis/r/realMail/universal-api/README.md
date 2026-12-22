@@ -11,22 +11,29 @@ Validate email addresses with RealMail using their official verification API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate Email](actions/validate-email.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/realMail/latest/actions/validate-email?connectionId=$CONNECTION_ID&email=email%40domain.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/realMail/actions/validate-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "email@domain.com"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Email](actions/validate-email.md) | GET | Validates an email address with RealMail. |
+| [Validate Email](actions/validate-email.md) | read | Validates an email address with RealMail. |
 

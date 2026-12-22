@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/proxiedMail/latest/actions/list-received-email-links
+POST https://connect.mindcloud.co/v2/universal/apps/proxiedMail/actions/list-received-email-links/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProxiedMail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProxiedMail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/proxiedMail/latest/actions/list-received-email-links?connectionId=$CONNECTION_ID&proxyBindingId=1FA46A03-F100-0000-00000BAE" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proxiedMail/actions/list-received-email-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "proxyBindingId": "1FA46A03-F100-0000-00000BAE"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "proxyBindingId": "1FA46A03-F100-0000-00000BAE"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/proxiedMail/latest/actions/list-received-email-links?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/proxiedMail/actions/list-received-email-links/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "proxyBindingId": "1FA46A03-F100-0000-00000BAE"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

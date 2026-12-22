@@ -3,25 +3,27 @@
 Creates a new form in Basin.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/basin/latest/actions/create-form
+POST https://connect.mindcloud.co/v2/universal/apps/basin/actions/create-form/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Basin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Basin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/basin/latest/actions/create-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/basin/actions/create-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "form.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "form.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/basin/latest/actions/create-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/basin/actions/create-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/basin/la
   },
   body: JSON.stringify({
     connectionId,
-    "form.name": "Ava Chen"
+    arguments: {
+      "form.name": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

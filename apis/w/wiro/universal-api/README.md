@@ -11,39 +11,44 @@ Run Wiro AI models, inspect model schemas and pricing, manage task lifecycle, an
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Explore Models](actions/explore-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wiro/latest/actions/explore-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wiro/actions/explore-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload File](actions/upload-file.md) | POST | Uploads a file to Wiro. |
+| [Upload File](actions/upload-file.md) | create | Uploads a file to Wiro. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Task](actions/cancel-task.md) | PUT | Cancels a queued task in Wiro. |
-| [Get Task](actions/get-task.md) | GET | Retrieves the current status and output of a task from Wiro. |
-| [Kill Task](actions/kill-task.md) | PUT | Kills a running task in Wiro. |
-| [Run Model](actions/run-model.md) | POST | Starts an AI model run in Wiro and returns a task ID. |
+| [Cancel Task](actions/cancel-task.md) | update | Cancels a queued task in Wiro. |
+| [Get Task](actions/get-task.md) | read | Retrieves the current status and output of a task from Wiro. |
+| [Kill Task](actions/kill-task.md) | update | Kills a running task in Wiro. |
+| [Run Model](actions/run-model.md) | create | Starts an AI model run in Wiro and returns a task ID. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Explore Models](actions/explore-models.md) | GET | Retrieves curated AI model collections from Wiro. |
-| [Get Model Schema](actions/get-model-schema.md) | GET | Retrieves model parameters and details from Wiro. |
-| [Search Models](actions/search-models.md) | GET | Finds AI models in Wiro by keyword or category. |
+| [Explore Models](actions/explore-models.md) | read | Retrieves curated AI model collections from Wiro. |
+| [Get Model Schema](actions/get-model-schema.md) | read | Retrieves model parameters and details from Wiro. |
+| [Search Models](actions/search-models.md) | read | Finds AI models in Wiro by keyword or category. |
 

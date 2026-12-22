@@ -11,70 +11,75 @@ HRBLADE hiring platform API for jobs, candidates, responses, users, and company 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User](actions/get-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hRBLADE/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hRBLADE/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (19)
 
 ### Candidates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Invite Candidates By Email](actions/invite-candidates-by-email.md) | POST |  |
+| [Invite Candidates By Email](actions/invite-candidates-by-email.md) | create |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST |  |
-| [Get Company](actions/get-company.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
-| [Update Company](actions/update-company.md) | PUT |  |
+| [Create Company](actions/create-company.md) | create |  |
+| [Get Company](actions/get-company.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
+| [Update Company](actions/update-company.md) | update |  |
 
 ### Config
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Config](actions/get-config.md) | GET |  |
+| [Get Config](actions/get-config.md) | read |  |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST |  |
-| [Get Job](actions/get-job.md) | GET |  |
-| [List Jobs](actions/list-jobs.md) | GET |  |
-| [Remove Job](actions/remove-job.md) | DELETE |  |
-| [Update Job](actions/update-job.md) | PUT |  |
-| [Update Job Status](actions/update-job-status.md) | PUT |  |
+| [Create Job](actions/create-job.md) | create |  |
+| [Get Job](actions/get-job.md) | read |  |
+| [List Jobs](actions/list-jobs.md) | read |  |
+| [Remove Job](actions/remove-job.md) | delete |  |
+| [Update Job](actions/update-job.md) | update |  |
+| [Update Job Status](actions/update-job-status.md) | update |  |
 
 ### Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Response](actions/get-response.md) | GET |  |
-| [Update Response Rating](actions/update-response-rating.md) | PUT |  |
-| [Update Response Status](actions/update-response-status.md) | PUT |  |
+| [Get Response](actions/get-response.md) | read |  |
+| [Update Response Rating](actions/update-response-rating.md) | update |  |
+| [Update Response Status](actions/update-response-status.md) | update |  |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Login](actions/login.md) | POST |  |
+| [Login](actions/login.md) | create |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
-| [Update User Settings](actions/update-user-settings.md) | PUT |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
+| [Update User Settings](actions/update-user-settings.md) | update |  |
 

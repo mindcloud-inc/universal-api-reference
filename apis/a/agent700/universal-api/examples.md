@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Agent700 connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agent700/latest/actions/list-agents?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agent700/actions/list-agents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agent700/latest/actions/list-agents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agent700/actions/list-agents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,17 +49,19 @@ See the full [List Agents action reference](actions/list-agents.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/agent700/latest/actions/add-mcp-server-to-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agent700/actions/add-mcp-server-to-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agent700/latest/actions/add-mcp-server-to-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agent700/actions/add-mcp-server-to-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -60,7 +69,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/agent700
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string"
+    arguments: {
+      "agentId": "string"
+    }
   })
 });
 

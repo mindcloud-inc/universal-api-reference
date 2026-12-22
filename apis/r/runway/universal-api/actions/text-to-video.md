@@ -3,28 +3,30 @@
 Creates a video generation task from text in Runway.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/runway/latest/actions/text-to-video
+POST https://connect.mindcloud.co/v2/universal/apps/runway/actions/text-to-video/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Runway `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Runway `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/runway/latest/actions/text-to-video" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/runway/actions/text-to-video/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "duration": "5",
-  "model": "gen4.5",
-  "promptText": "string",
-  "ratio": "1280:720"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "duration": "5",
+    "model": "gen4.5",
+    "promptText": "string",
+    "ratio": "1280:720"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/runway/latest/actions/text-to-video', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/runway/actions/text-to-video/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/runway/l
   },
   body: JSON.stringify({
     connectionId,
-    "duration": "5",
-    "model": "gen4.5",
-    "promptText": "string",
-    "ratio": "1280:720"
+    arguments: {
+      "duration": "5",
+      "model": "gen4.5",
+      "promptText": "string",
+      "ratio": "1280:720"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

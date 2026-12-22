@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Mailchimp connection described in [
 Retrieves audiences from Mailchimp.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/list-audiences?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/list-audiences/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/list-audiences?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/list-audiences/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,36 +72,12 @@ See the full [List Audiences action reference](actions/list-audiences.md), or [t
 Creates a new audience in Mailchimp.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/add-audience" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/add-audience/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "permission_reminder": "string",
-  "email_type_option": true,
-  "contact": {},
-  "campaign_defaults": {},
-  "contact.company": "string",
-  "contact.address1": "string",
-  "contact.city": "string",
-  "contact.country": "string",
-  "campaign_defaults.from_name": "Ava Chen",
-  "campaign_defaults.from_email": "ava@example.com",
-  "campaign_defaults.subject": "string",
-  "campaign_defaults.language": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/add-audience', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "name": "Ava Chen",
     "permission_reminder": "string",
     "email_type_option": true,
@@ -106,6 +91,34 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mailChim
     "campaign_defaults.from_email": "ava@example.com",
     "campaign_defaults.subject": "string",
     "campaign_defaults.language": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/add-audience/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "Ava Chen",
+      "permission_reminder": "string",
+      "email_type_option": true,
+      "contact": {},
+      "campaign_defaults": {},
+      "contact.company": "string",
+      "contact.address1": "string",
+      "contact.city": "string",
+      "contact.country": "string",
+      "campaign_defaults.from_name": "Ava Chen",
+      "campaign_defaults.from_email": "ava@example.com",
+      "campaign_defaults.subject": "string",
+      "campaign_defaults.language": "string"
+    }
   })
 });
 

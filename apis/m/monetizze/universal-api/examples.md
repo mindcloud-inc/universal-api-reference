@@ -7,23 +7,36 @@ These examples use the MindCloud API key and Monetizze connection described in [
 Retrieves transparent checkout installment options from Monetizze.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/calculate-checkout-installments?connectionId=$CONNECTION_ID&ctk=string&reference=string&value=1&maxInstallments=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/calculate-checkout-installments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ctk": "string",
+    "reference": "string",
+    "value": 1,
+    "maxInstallments": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "ctk": "string",
-  "reference": "string",
-  "value": "1",
-  "maxInstallments": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/calculate-checkout-installments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/calculate-checkout-installments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "ctk": "string",
+      "reference": "string",
+      "value": 1,
+      "maxInstallments": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +64,19 @@ See the full [Calculate Checkout Installments action reference](actions/calculat
 Creates a transparent checkout order in Monetizze.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/process-transparent-checkout-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/process-transparent-checkout-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "payload": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "payload": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/process-transparent-checkout-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/process-transparent-checkout-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +84,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/monetizz
   },
   body: JSON.stringify({
     connectionId,
-    "payload": {}
+    arguments: {
+      "payload": {}
+    }
   })
 });
 

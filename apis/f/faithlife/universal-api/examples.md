@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Faithlife connection described in [
 Retrieves the current user from Faithlife.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/faithlife/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/faithlife/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/faithlife/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/faithlife/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,17 +61,19 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Accepts a group invite in Faithlife.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/faithlife/latest/actions/accept-invite-to-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/faithlife/actions/accept-invite-to-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inviteId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inviteId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/faithlife/latest/actions/accept-invite-to-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/faithlife/actions/accept-invite-to-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,7 +81,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/faithlif
   },
   body: JSON.stringify({
     connectionId,
-    "inviteId": "string"
+    arguments: {
+      "inviteId": "string"
+    }
   })
 });
 

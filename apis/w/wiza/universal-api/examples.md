@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Wiza connection described in [authe
 Retrieves your remaining Wiza credits.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wiza/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wiza/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wiza/latest/actions/get-credits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wiza/actions/get-credits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +58,19 @@ See the full [Get Credits action reference](actions/get-credits.md), or [try it 
 Continues a previous prospect search in Wiza.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wiza/latest/actions/continue-prospect-search" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wiza/actions/continue-prospect-search/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wiza/latest/actions/continue-prospect-search', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wiza/actions/continue-prospect-search/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +78,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wiza/lat
   },
   body: JSON.stringify({
     connectionId,
-    "id": 1
+    arguments: {
+      "id": 1
+    }
   })
 });
 

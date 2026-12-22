@@ -7,20 +7,30 @@ These examples use the MindCloud API key and DitLead connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ditLead/latest/actions/validate-api-key?connectionId=$CONNECTION_ID&keyType=platform" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ditLead/actions/validate-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "keyType": "platform"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "keyType": "platform"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ditLead/latest/actions/validate-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ditLead/actions/validate-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "keyType": "platform"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,27 +70,31 @@ See the full [Validate API Key action reference](actions/validate-api-key.md), o
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ditLead/latest/actions/add-contact-to-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ditLead/actions/add-contact-to-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactId": "string",
-  "listId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "string",
+    "listId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ditLead/latest/actions/add-contact-to-list', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ditLead/actions/add-contact-to-list/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "contactId": "string",
-    "listId": "string"
+    arguments: {
+      "contactId": "string",
+      "listId": "string"
+    }
   })
 });
 

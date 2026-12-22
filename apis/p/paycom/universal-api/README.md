@@ -11,47 +11,54 @@ Cloud-based human capital management (HCM) system that provides integrated payro
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Locations](actions/list-locations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/paycom/latest/actions/list-locations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paycom/actions/list-locations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (16)
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Employee](actions/get-employee.md) | GET |  |
-| [List Employee Changed](actions/list-employee.md) | GET |  |
-| [List Employees](actions/list-employees.md) | GET |  |
-| [List Employees Active](actions/list-employees-active.md) | GET |  |
+| [Get Employee](actions/get-employee.md) | read |  |
+| [List Employee Changed](actions/list-employee.md) | read |  |
+| [List Employees](actions/list-employees.md) | read |  |
+| [List Employees Active](actions/list-employees-active.md) | read |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Employee Custom Fields](actions/get-employee-custom-fields.md) | GET |  |
-| [Get Employee Effective Rate](actions/get-employee-effective-rate.md) | GET |  |
-| [Get Employee New Hire](actions/get-employee-new-hire.md) | GET |  |
-| [Get Employee Rate](actions/get-employee-rate.md) | GET |  |
-| [Get Employee Sensitive](actions/get-employee-sensitive.md) | GET |  |
-| [List Employee Changes](actions/list-employee-changes.md) | GET |  |
-| [List Employee ids](actions/list-employees-ids.md) | GET |  |
-| [List Employees Sensitive Changes](actions/list-employees-sensitive-changes.md) | GET |  |
-| [List Locations](actions/list-locations.md) | GET |  |
+| [Get Employee Custom Fields](actions/get-employee-custom-fields.md) | read |  |
+| [Get Employee Effective Rate](actions/get-employee-effective-rate.md) | read |  |
+| [Get Employee New Hire](actions/get-employee-new-hire.md) | read |  |
+| [Get Employee Rate](actions/get-employee-rate.md) | read |  |
+| [Get Employee Sensitive](actions/get-employee-sensitive.md) | read |  |
+| [List Employee Changes](actions/list-employee-changes.md) | read |  |
+| [List Employee ids](actions/list-employees-ids.md) | read |  |
+| [List Employees Sensitive Changes](actions/list-employees-sensitive-changes.md) | read |  |
+| [List Locations](actions/list-locations.md) | read |  |
 
 ### Timesheets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Clocked In/Out Status](actions/get-clocked-in-out-status.md) | GET |  |
-| [Get Punch Audit](actions/get-punch-audit.md) | GET | The Get method returns historical information for an employee's punches in a given date range. This method defaults to the current pay… |
-| [Get Punch History](actions/get-punch-history.md) | GET |  |
+| [Get Clocked In/Out Status](actions/get-clocked-in-out-status.md) | read |  |
+| [Get Punch Audit](actions/get-punch-audit.md) | read | The Get method returns historical information for an employee's punches in a given date range. This method defaults to the current pay… |
+| [Get Punch History](actions/get-punch-history.md) | read |  |
 

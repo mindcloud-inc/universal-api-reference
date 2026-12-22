@@ -3,27 +3,29 @@
 Invites a learner to multiple courses in EducateMe.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/educateMe/latest/actions/invite-learner-to-many-courses
+POST https://connect.mindcloud.co/v2/universal/apps/educateMe/actions/invite-learner-to-many-courses/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EducateMe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EducateMe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/educateMe/latest/actions/invite-learner-to-many-courses" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/educateMe/actions/invite-learner-to-many-courses/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "codex.learner.two.20260331@example.com",
-  "name": "Codex Learner Two",
-  "coursesIds[]": "cmnf0ayr5njie0874ac32t9st,cmnf0cazqnlbh0874pw6w1bs8"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "codex.learner.two.20260331@example.com",
+    "name": "Codex Learner Two",
+    "coursesIds[]": "cmnf0ayr5njie0874ac32t9st,cmnf0cazqnlbh0874pw6w1bs8"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/educateMe/latest/actions/invite-learner-to-many-courses', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/educateMe/actions/invite-learner-to-many-courses/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/educateM
   },
   body: JSON.stringify({
     connectionId,
-    "email": "codex.learner.two.20260331@example.com",
-    "name": "Codex Learner Two",
-    "coursesIds[]": "cmnf0ayr5njie0874ac32t9st,cmnf0cazqnlbh0874pw6w1bs8"
+    arguments: {
+      "email": "codex.learner.two.20260331@example.com",
+      "name": "Codex Learner Two",
+      "coursesIds[]": "cmnf0ayr5njie0874ac32t9st,cmnf0cazqnlbh0874pw6w1bs8"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

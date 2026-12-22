@@ -3,41 +3,22 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bigcommerce/latest/actions/create-customer-address
+POST https://connect.mindcloud.co/v2/universal/apps/bigcommerce/actions/create-customer-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BigCommerce `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BigCommerce `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bigcommerce/latest/actions/create-customer-address" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigcommerce/actions/create-customer-address/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "first_name": "Ava",
-  "last_name": "Chen",
-  "address1": "string",
-  "city": "string",
-  "state_or_province": "string",
-  "postal_code": "string",
-  "country_code": "string",
-  "customer_id": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bigcommerce/latest/actions/create-customer-address', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "first_name": "Ava",
     "last_name": "Chen",
     "address1": "string",
@@ -46,6 +27,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bigcomme
     "postal_code": "string",
     "country_code": "string",
     "customer_id": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigcommerce/actions/create-customer-address/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "first_name": "Ava",
+      "last_name": "Chen",
+      "address1": "string",
+      "city": "string",
+      "state_or_province": "string",
+      "postal_code": "string",
+      "country_code": "string",
+      "customer_id": "string"
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

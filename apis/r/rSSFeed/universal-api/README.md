@@ -11,22 +11,27 @@ Read and parse RSS 2.0 feeds from a user-supplied feed URL. RSS is a public XML 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Feed Items](actions/list-feed-items.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rSSFeed/latest/actions/list-feed-items?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rSSFeed/actions/list-feed-items/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Rss Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Feed Items](actions/list-feed-items.md) | GET | Retrieves items from the configured RSS feed. |
+| [List Feed Items](actions/list-feed-items.md) | read | Retrieves items from the configured RSS feed. |
 

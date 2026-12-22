@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleSearchConsole/latest/actions/submit-sitemap
+POST https://connect.mindcloud.co/v2/universal/apps/googleSearchConsole/actions/submit-sitemap/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Search Console `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Search Console `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleSearchConsole/latest/actions/submit-sitemap" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleSearchConsole/actions/submit-sitemap/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "siteUrl": "https://example.com",
-  "feedpath": "https://www.example.com/sitemap.xml"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "siteUrl": "https://example.com",
+    "feedpath": "https://www.example.com/sitemap.xml"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleSearchConsole/latest/actions/submit-sitemap', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleSearchConsole/actions/submit-sitemap/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleSe
   },
   body: JSON.stringify({
     connectionId,
-    "siteUrl": "https://example.com",
-    "feedpath": "https://www.example.com/sitemap.xml"
+    arguments: {
+      "siteUrl": "https://example.com",
+      "feedpath": "https://www.example.com/sitemap.xml"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

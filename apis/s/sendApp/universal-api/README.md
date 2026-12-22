@@ -11,36 +11,41 @@ Send WhatsApp text, media, template, and template-list operations through the Se
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Templates](actions/list-templates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendApp/latest/actions/list-templates?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendApp/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Media Message](actions/send-media-message.md) | POST |  |
-| [Send Template Message](actions/send-template-message.md) | POST |  |
-| [Send Text Message](actions/send-text-message.md) | POST |  |
+| [Send Media Message](actions/send-media-message.md) | create |  |
+| [Send Template Message](actions/send-template-message.md) | create |  |
+| [Send Text Message](actions/send-text-message.md) | create |  |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [List Templates](actions/list-templates.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health Check](actions/health-check.md) | GET |  |
+| [Health Check](actions/health-check.md) | read |  |
 

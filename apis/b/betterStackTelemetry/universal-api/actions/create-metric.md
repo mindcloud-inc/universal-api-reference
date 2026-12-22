@@ -3,27 +3,29 @@
 Creates a new metric in Better Stack Telemetry.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/betterStackTelemetry/latest/actions/create-metric
+POST https://connect.mindcloud.co/v2/universal/apps/betterStackTelemetry/actions/create-metric/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Better Stack Telemetry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Better Stack Telemetry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/betterStackTelemetry/latest/actions/create-metric" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/betterStackTelemetry/actions/create-metric/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceId": "string",
-  "name": "Ava Chen",
-  "sqlExpression": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceId": "string",
+    "name": "Ava Chen",
+    "sqlExpression": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/betterStackTelemetry/latest/actions/create-metric', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/betterStackTelemetry/actions/create-metric/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/betterSt
   },
   body: JSON.stringify({
     connectionId,
-    "sourceId": "string",
-    "name": "Ava Chen",
-    "sqlExpression": "string"
+    arguments: {
+      "sourceId": "string",
+      "name": "Ava Chen",
+      "sqlExpression": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

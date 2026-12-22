@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mSSharePoint/latest/actions/upload-bytes-to-upload-session
+POST https://connect.mindcloud.co/v2/universal/apps/mSSharePoint/actions/upload-bytes-to-upload-session/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MS SharePoint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MS SharePoint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mSSharePoint/latest/actions/upload-bytes-to-upload-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mSSharePoint/actions/upload-bytes-to-upload-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uploadUrl": "https://example.com",
-  "file": "string",
-  "contentRange": "bytes 0-327679/655360"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uploadUrl": "https://example.com",
+    "file": "string",
+    "contentRange": "bytes 0-327679/655360"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mSSharePoint/latest/actions/upload-bytes-to-upload-session', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mSSharePoint/actions/upload-bytes-to-upload-session/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "uploadUrl": "https://example.com",
-    "file": "string",
-    "contentRange": "bytes 0-327679/655360"
+    arguments: {
+      "uploadUrl": "https://example.com",
+      "file": "string",
+      "contentRange": "bytes 0-327679/655360"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

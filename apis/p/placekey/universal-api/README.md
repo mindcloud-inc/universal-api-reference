@@ -11,28 +11,33 @@ Placekey provides APIs for matching physical locations, addresses, and points of
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Placekey](actions/get-placekey.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/placekey/latest/actions/get-placekey?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placekey/actions/get-placekey/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Placekey Batch Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Placekeys](actions/get-placekeys.md) | GET | Retrieves Placekeys for multiple locations in Placekey. |
+| [Get Placekeys](actions/get-placekeys.md) | read | Retrieves Placekeys for multiple locations in Placekey. |
 
 ### Placekey Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Placekey](actions/get-placekey.md) | GET | Retrieves a Placekey for one location in Placekey. |
+| [Get Placekey](actions/get-placekey.md) | read | Retrieves a Placekey for one location in Placekey. |
 

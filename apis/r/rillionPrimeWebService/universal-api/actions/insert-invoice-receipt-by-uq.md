@@ -3,39 +3,20 @@
 Insert an invoice receipt identified by its unique key (company, supplier, supplier invoice number).
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/insert-invoice-receipt-by-uq
+POST https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/insert-invoice-receipt-by-uq/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rillion Prime Web Service `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rillion Prime Web Service `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/insert-invoice-receipt-by-uq" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/insert-invoice-receipt-by-uq/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "invoiceReceipt": {},
-  "invoiceReceipt.invoiceSeries": "string",
-  "invoiceReceipt.invoiceNo": 1,
-  "invoiceReceipt.status": 1,
-  "invoiceReceipt.queueStatus": 1,
-  "company": "string",
-  "supplier": "string",
-  "supplierInvoiceNo": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/insert-invoice-receipt-by-uq', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "invoiceReceipt": {},
     "invoiceReceipt.invoiceSeries": "string",
     "invoiceReceipt.invoiceNo": 1,
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rillionP
     "company": "string",
     "supplier": "string",
     "supplierInvoiceNo": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/insert-invoice-receipt-by-uq/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "invoiceReceipt": {},
+      "invoiceReceipt.invoiceSeries": "string",
+      "invoiceReceipt.invoiceNo": 1,
+      "invoiceReceipt.status": 1,
+      "invoiceReceipt.queueStatus": 1,
+      "company": "string",
+      "supplier": "string",
+      "supplierInvoiceNo": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

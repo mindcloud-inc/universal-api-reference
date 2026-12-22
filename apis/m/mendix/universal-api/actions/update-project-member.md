@@ -3,35 +3,39 @@
 Updates a project team member in Mendix.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mendix/latest/actions/update-project-member
+POST https://connect.mindcloud.co/v2/universal/apps/mendix/actions/update-project-member/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mendix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mendix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mendix/latest/actions/update-project-member" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mendix/actions/update-project-member/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "d92064a5-b1fd-4be4-97db-53fc90201d1c",
-  "userId": "6f173f40-9e5d-4be0-b698-9ab965c0a31d"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "d92064a5-b1fd-4be4-97db-53fc90201d1c",
+    "userId": "6f173f40-9e5d-4be0-b698-9ab965c0a31d"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mendix/latest/actions/update-project-member', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mendix/actions/update-project-member/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "d92064a5-b1fd-4be4-97db-53fc90201d1c",
-    "userId": "6f173f40-9e5d-4be0-b698-9ab965c0a31d"
+    arguments: {
+      "projectId": "d92064a5-b1fd-4be4-97db-53fc90201d1c",
+      "userId": "6f173f40-9e5d-4be0-b698-9ab965c0a31d"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

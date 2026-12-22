@@ -3,41 +3,43 @@
 Submits a signed transaction to Flow Blockchain.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/flowBlockchain/latest/actions/submit-signed-transaction
+POST https://connect.mindcloud.co/v2/universal/apps/flowBlockchain/actions/submit-signed-transaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Flow Blockchain `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Flow Blockchain `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/flowBlockchain/latest/actions/submit-signed-transaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowBlockchain/actions/submit-signed-transaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "arguments[]": [
-    "string"
-  ],
-  "authorizers[]": [
-    "string"
-  ],
-  "envelopeSignatures[]": [
-    {}
-  ],
-  "gasLimit": "string",
-  "payer": "string",
-  "payloadSignatures[]": [
-    {}
-  ],
-  "proposalKey": {},
-  "referenceBlockId": "string",
-  "script": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "arguments[]": [
+      "string"
+    ],
+    "authorizers[]": [
+      "string"
+    ],
+    "envelopeSignatures[]": [
+      {}
+    ],
+    "gasLimit": "string",
+    "payer": "string",
+    "payloadSignatures[]": [
+      {}
+    ],
+    "proposalKey": {},
+    "referenceBlockId": "string",
+    "script": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flowBlockchain/latest/actions/submit-signed-transaction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flowBlockchain/actions/submit-signed-transaction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -45,15 +47,17 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/flowBloc
   },
   body: JSON.stringify({
     connectionId,
-    "arguments[]": ["string"],
-    "authorizers[]": ["string"],
-    "envelopeSignatures[]": [{}],
-    "gasLimit": "string",
-    "payer": "string",
-    "payloadSignatures[]": [{}],
-    "proposalKey": {},
-    "referenceBlockId": "string",
-    "script": "string"
+    arguments: {
+      "arguments[]": ["string"],
+      "authorizers[]": ["string"],
+      "envelopeSignatures[]": [{}],
+      "gasLimit": "string",
+      "payer": "string",
+      "payloadSignatures[]": [{}],
+      "proposalKey": {},
+      "referenceBlockId": "string",
+      "script": "string"
+    }
   })
 });
 
@@ -62,7 +66,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

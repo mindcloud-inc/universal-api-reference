@@ -3,29 +3,31 @@
 Creates a new opportunity in DataCrush.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dataCrush/latest/actions/create-opportunity
+POST https://connect.mindcloud.co/v2/universal/apps/dataCrush/actions/create-opportunity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DataCrush `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DataCrush `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dataCrush/latest/actions/create-opportunity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataCrush/actions/create-opportunity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Renewal Opportunity",
-  "close_date": "string",
-  "amount": 1,
-  "account_key": "string",
-  "stage": "qualification"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Renewal Opportunity",
+    "close_date": "string",
+    "amount": 1,
+    "account_key": "string",
+    "stage": "qualification"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataCrush/latest/actions/create-opportunity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataCrush/actions/create-opportunity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dataCrus
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Renewal Opportunity",
-    "close_date": "string",
-    "amount": 1,
-    "account_key": "string",
-    "stage": "qualification"
+    arguments: {
+      "name": "Renewal Opportunity",
+      "close_date": "string",
+      "amount": 1,
+      "account_key": "string",
+      "stage": "qualification"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

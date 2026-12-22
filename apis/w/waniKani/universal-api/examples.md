@@ -7,19 +7,26 @@ These examples use the MindCloud API key and WaniKani connection described in [a
 Retrieves user information from WaniKani.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/waniKani/latest/actions/get-user-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waniKani/actions/get-user-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/waniKani/latest/actions/get-user-information?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waniKani/actions/get-user-information/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -67,17 +74,19 @@ See the full [Get User Information action reference](actions/get-user-informatio
 Creates a new study material in WaniKani.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/waniKani/latest/actions/create-study-material" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waniKani/actions/create-study-material/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "study_material.subject_id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "study_material.subject_id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/waniKani/latest/actions/create-study-material', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waniKani/actions/create-study-material/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -85,7 +94,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/waniKani
   },
   body: JSON.stringify({
     connectionId,
-    "study_material.subject_id": 1
+    arguments: {
+      "study_material.subject_id": 1
+    }
   })
 });
 

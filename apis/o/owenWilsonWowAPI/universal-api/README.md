@@ -10,36 +10,43 @@ Retrieve Owen Wilson wow records, chronological selections, and movie/director l
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Ordered Wow](actions/get-ordered-wow.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/owenWilsonWowAPI/latest/actions/get-ordered-wow?connectionId=$CONNECTION_ID&index=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/owenWilsonWowAPI/actions/get-ordered-wow/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "index": 1
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Director
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Wow Directors](actions/list-wow-directors.md) | GET |  |
+| [List Wow Directors](actions/list-wow-directors.md) | read |  |
 
 ### Movie
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Wow Movies](actions/list-wow-movies.md) | GET |  |
+| [List Wow Movies](actions/list-wow-movies.md) | read |  |
 
 ### Wow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ordered Wow](actions/get-ordered-wow.md) | GET |  |
-| [Get Ordered Wow Range](actions/get-ordered-wow-range.md) | GET |  |
-| [Get Random Wows](actions/get-random-wows.md) | GET |  |
+| [Get Ordered Wow](actions/get-ordered-wow.md) | read |  |
+| [Get Ordered Wow Range](actions/get-ordered-wow-range.md) | read |  |
+| [Get Random Wows](actions/get-random-wows.md) | read |  |
 

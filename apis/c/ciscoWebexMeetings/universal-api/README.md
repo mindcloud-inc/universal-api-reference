@@ -11,37 +11,42 @@ Schedule, manage, and review Webex meetings and recordings
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Meetings](actions/list-meetings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/list-meetings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/list-meetings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Meeting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create a Meeting](actions/create-meeting.md) | POST | Creates a new meeting in Cisco Webex Meetings. |
-| [Delete a Meeting](actions/delete-meeting.md) | DELETE | Deletes an existing meeting from Cisco Webex Meetings. |
-| [Delete a Summary](actions/delete-summary.md) | DELETE | Deletes an existing meeting summary from Cisco Webex Meetings. |
-| [Download a Meeting Transcript](actions/download-meeting-transcript.md) | GET | Retrieves a downloadable meeting transcript from Cisco Webex Meetings. |
-| [Get a Meeting](actions/get-meeting.md) | GET | Retrieves a meeting from Cisco Webex Meetings. |
-| [List Meeting Transcripts](actions/list-meeting-transcripts.md) | GET | Retrieves meeting transcripts from Cisco Webex Meetings. |
-| [List Meetings](actions/list-meetings.md) | GET | Retrieves meetings from Cisco Webex Meetings. |
-| [Update a Meeting](actions/update-meeting.md) | PUT | Updates an existing meeting in Cisco Webex Meetings. |
+| [Create a Meeting](actions/create-meeting.md) | create | Creates a new meeting in Cisco Webex Meetings. |
+| [Delete a Meeting](actions/delete-meeting.md) | delete | Deletes an existing meeting from Cisco Webex Meetings. |
+| [Delete a Summary](actions/delete-summary.md) | delete | Deletes an existing meeting summary from Cisco Webex Meetings. |
+| [Download a Meeting Transcript](actions/download-meeting-transcript.md) | read | Retrieves a downloadable meeting transcript from Cisco Webex Meetings. |
+| [Get a Meeting](actions/get-meeting.md) | read | Retrieves a meeting from Cisco Webex Meetings. |
+| [List Meeting Transcripts](actions/list-meeting-transcripts.md) | read | Retrieves meeting transcripts from Cisco Webex Meetings. |
+| [List Meetings](actions/list-meetings.md) | read | Retrieves meetings from Cisco Webex Meetings. |
+| [Update a Meeting](actions/update-meeting.md) | update | Updates an existing meeting in Cisco Webex Meetings. |
 
 ### Recording
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete a Recording](actions/delete-recording.md) | DELETE | Deletes an existing recording from Cisco Webex Meetings. |
-| [Get Recording Details](actions/get-recording-details.md) | GET | Retrieves recording details from Cisco Webex Meetings. |
-| [List Recordings](actions/list-recordings.md) | GET | Retrieves recordings from Cisco Webex Meetings. |
+| [Delete a Recording](actions/delete-recording.md) | delete | Deletes an existing recording from Cisco Webex Meetings. |
+| [Get Recording Details](actions/get-recording-details.md) | read | Retrieves recording details from Cisco Webex Meetings. |
+| [List Recordings](actions/list-recordings.md) | read | Retrieves recordings from Cisco Webex Meetings. |
 

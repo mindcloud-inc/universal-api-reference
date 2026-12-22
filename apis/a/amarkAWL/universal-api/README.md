@@ -9,50 +9,58 @@ Manage logistics orders, products, receipts, and suppliers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Order Info](actions/get-order-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/amarkAWL/latest/actions/get-order-info?connectionId=$CONNECTION_ID&orderNumber=string&orderId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amarkAWL/actions/get-order-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderNumber": "string",
+    "orderId": 1
+  }
+}'
 ```
 
 ## Actions (14)
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Order](actions/cancel-order.md) | DELETE |  |
-| [Create Order](actions/create-order.md) | POST |  |
-| [Get Order Info](actions/get-order-info.md) | GET |  |
+| [Cancel Order](actions/cancel-order.md) | delete |  |
+| [Create Order](actions/create-order.md) | create |  |
+| [Get Order Info](actions/get-order-info.md) | read |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Create Products](actions/bulk-create-products.md) | POST |  |
-| [Bulk Update Products](actions/bulk-update-products.md) | PUT |  |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Get Product Info](actions/get-product-info.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Bulk Create Products](actions/bulk-create-products.md) | create |  |
+| [Bulk Update Products](actions/bulk-update-products.md) | update |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Get Product Info](actions/get-product-info.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Receipt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Receipt](actions/create-receipt.md) | POST |  |
-| [Get Receipt Info](actions/get-receipt-info.md) | GET |  |
-| [Update Receipt](actions/update-receipt.md) | PUT |  |
+| [Create Receipt](actions/create-receipt.md) | create |  |
+| [Get Receipt Info](actions/get-receipt-info.md) | read |  |
+| [Update Receipt](actions/update-receipt.md) | update |  |
 
 ### Supplier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Supplier](actions/create-supplier.md) | POST |  |
-| [Get Supplier Info](actions/get-supplier-info.md) | GET |  |
-| [Update Supplier](actions/update-supplier.md) | PUT |  |
+| [Create Supplier](actions/create-supplier.md) | create |  |
+| [Get Supplier Info](actions/get-supplier-info.md) | read |  |
+| [Update Supplier](actions/update-supplier.md) | update |  |
 

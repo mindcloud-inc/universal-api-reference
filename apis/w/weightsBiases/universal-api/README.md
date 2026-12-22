@@ -10,150 +10,155 @@ Track, query, and manage W&B Weave traces, objects, tables, evaluations, feedbac
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Server Info](actions/get-server-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/weightsBiases/latest/actions/get-server-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weightsBiases/actions/get-server-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Alias
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Aliases](actions/list-aliases.md) | GET | Retrieves aliases from Weights & Biases. |
+| [List Aliases](actions/list-aliases.md) | read | Retrieves aliases from Weights & Biases. |
 
 ### Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Calls](actions/query-calls.md) | GET | Retrieves call records from Weights & Biases. |
-| [Read Call](actions/read-call.md) | GET | Retrieves a call record from Weights & Biases. |
+| [Query Calls](actions/query-calls.md) | read | Retrieves call records from Weights & Biases. |
+| [Read Call](actions/read-call.md) | read | Retrieves a call record from Weights & Biases. |
 
 ### Call Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calls Count](actions/get-calls-count.md) | GET | Retrieves call counts from Weights & Biases. |
+| [Get Calls Count](actions/get-calls-count.md) | read | Retrieves call counts from Weights & Biases. |
 
 ### Call Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Call Stats](actions/get-call-stats.md) | GET | Retrieves call statistics from Weights & Biases. |
+| [Get Call Stats](actions/get-call-stats.md) | read | Retrieves call statistics from Weights & Biases. |
 
 ### Call Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calls Usage](actions/get-calls-usage.md) | GET | Retrieves call usage metrics from Weights & Biases. |
+| [Get Calls Usage](actions/get-calls-usage.md) | read | Retrieves call usage metrics from Weights & Biases. |
 
 ### Caller Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Caller Location](actions/get-caller-location.md) | GET | Retrieves caller location details from Weights & Biases. |
+| [Get Caller Location](actions/get-caller-location.md) | read | Retrieves caller location details from Weights & Biases. |
 
 ### Cost
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Costs](actions/query-costs.md) | GET | Retrieves cost records from Weights & Biases. |
+| [Query Costs](actions/query-costs.md) | read | Retrieves cost records from Weights & Biases. |
 
 ### Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Feedback](actions/query-feedback.md) | GET | Retrieves feedback records from Weights & Biases. |
+| [Query Feedback](actions/query-feedback.md) | read | Retrieves feedback records from Weights & Biases. |
 
 ### Feedback Payload Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Feedback Payload Schema](actions/get-feedback-payload-schema.md) | GET | Retrieves feedback payload schema from Weights & Biases. |
+| [Get Feedback Payload Schema](actions/get-feedback-payload-schema.md) | read | Retrieves feedback payload schema from Weights & Biases. |
 
 ### Feedback Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Feedback Stats](actions/get-feedback-stats.md) | GET | Retrieves feedback statistics from Weights & Biases. |
+| [Get Feedback Stats](actions/get-feedback-stats.md) | read | Retrieves feedback statistics from Weights & Biases. |
 
 ### File Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get File Content](actions/get-file-content.md) | GET | Retrieves file content from Weights & Biases. |
+| [Get File Content](actions/get-file-content.md) | read | Retrieves file content from Weights & Biases. |
 
 ### Files Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Files Stats](actions/get-files-stats.md) | GET | Retrieves file storage statistics from Weights & Biases. |
+| [Get Files Stats](actions/get-files-stats.md) | read | Retrieves file storage statistics from Weights & Biases. |
 
 ### Health Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read Root](actions/read-root.md) | GET | Retrieves root health status from Weights & Biases. |
+| [Read Root](actions/read-root.md) | read | Retrieves root health status from Weights & Biases. |
 
 ### Object
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Objects](actions/query-objects.md) | GET | Retrieves object versions from Weights & Biases. |
-| [Read Object](actions/read-object.md) | GET | Retrieves an object version from Weights & Biases. |
+| [Query Objects](actions/query-objects.md) | read | Retrieves object versions from Weights & Biases. |
+| [Read Object](actions/read-object.md) | read | Retrieves an object version from Weights & Biases. |
 
 ### Project Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Projects Info](actions/get-projects-info.md) | GET | Retrieves project identifiers from Weights & Biases. |
+| [Get Projects Info](actions/get-projects-info.md) | read | Retrieves project identifiers from Weights & Biases. |
 
 ### Reference
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read Refs Batch](actions/read-refs-batch.md) | GET | Retrieves refs in batch from Weights & Biases. |
+| [Read Refs Batch](actions/read-refs-batch.md) | read | Retrieves refs in batch from Weights & Biases. |
 
 ### Server Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Server Info](actions/get-server-info.md) | GET | Retrieves trace server information from Weights & Biases. |
+| [Get Server Info](actions/get-server-info.md) | read | Retrieves trace server information from Weights & Biases. |
 
 ### Table Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Table](actions/query-table.md) | GET | Retrieves table rows from Weights & Biases. |
+| [Query Table](actions/query-table.md) | read | Retrieves table rows from Weights & Biases. |
 
 ### Table Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Table Stats](actions/get-table-stats.md) | GET | Retrieves table statistics from Weights & Biases. |
+| [Get Table Stats](actions/get-table-stats.md) | read | Retrieves table statistics from Weights & Biases. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from Weights & Biases. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from Weights & Biases. |
 
 ### Thread
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Threads](actions/query-threads.md) | GET | Retrieves threads from Weights & Biases. |
+| [Query Threads](actions/query-threads.md) | read | Retrieves threads from Weights & Biases. |
 
 ### Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read Version](actions/read-version.md) | GET | Retrieves the trace service version from Weights & Biases. |
+| [Read Version](actions/read-version.md) | read | Retrieves the trace service version from Weights & Biases. |
 

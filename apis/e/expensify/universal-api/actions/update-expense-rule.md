@@ -3,41 +3,45 @@
 Updates an existing expense rule in Expensify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/expensify/latest/actions/update-expense-rule
+POST https://connect.mindcloud.co/v2/universal/apps/expensify/actions/update-expense-rule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Expensify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Expensify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/expensify/latest/actions/update-expense-rule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/expensify/actions/update-expense-rule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "policyId": "BE9009315B111E6A",
-  "employeeEmail": "apps@mindcloud.co",
-  "ruleId": "999999",
-  "actionsJson": {
-    "defaultBillable": false
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "policyId": "BE9009315B111E6A",
+    "employeeEmail": "apps@mindcloud.co",
+    "ruleId": "999999",
+    "actionsJson": {
+      "defaultBillable": false
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/expensify/latest/actions/update-expense-rule', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/expensify/actions/update-expense-rule/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "policyId": "BE9009315B111E6A",
-    "employeeEmail": "apps@mindcloud.co",
-    "ruleId": "999999",
-    "actionsJson": {"defaultBillable":false}
+    arguments: {
+      "policyId": "BE9009315B111E6A",
+      "employeeEmail": "apps@mindcloud.co",
+      "ruleId": "999999",
+      "actionsJson": {"defaultBillable":false}
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

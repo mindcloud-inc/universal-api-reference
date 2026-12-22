@@ -11,85 +11,90 @@ Manage sites, contacts, chatbots, and customer conversations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cliengo/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cliengo/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact History](actions/get-contact-history.md) | GET |  |
+| [Get Contact History](actions/get-contact-history.md) | read |  |
 
 ### Chatbot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site Chatbot](actions/get-site-chatbot.md) | GET |  |
-| [List Chatbots](actions/list-chatbots.md) | GET |  |
+| [Get Site Chatbot](actions/get-site-chatbot.md) | read |  |
+| [List Chatbots](actions/list-chatbots.md) | read |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET |  |
+| [Get Account](actions/get-account.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact Tags](actions/add-contact-tags.md) | PUT |  |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
-| [Update Contact Status](actions/update-contact-status.md) | PUT |  |
+| [Add Contact Tags](actions/add-contact-tags.md) | update |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
+| [Update Contact Status](actions/update-contact-status.md) | update |  |
 
 ### Conversations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Site Conversations](actions/count-site-conversations.md) | GET |  |
-| [Create Conversation](actions/create-conversation.md) | POST |  |
-| [Get Conversation](actions/get-conversation.md) | GET |  |
-| [List Conversations](actions/list-conversations.md) | GET |  |
+| [Count Site Conversations](actions/count-site-conversations.md) | read |  |
+| [Create Conversation](actions/create-conversation.md) | create |  |
+| [Get Conversation](actions/get-conversation.md) | read |  |
+| [List Conversations](actions/list-conversations.md) | read |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact Message](actions/create-contact-message.md) | POST |  |
-| [List Contact Messages](actions/list-contact-messages.md) | GET |  |
-| [List Conversation Messages](actions/list-conversation-messages.md) | GET |  |
+| [Create Contact Message](actions/create-contact-message.md) | create |  |
+| [List Contact Messages](actions/list-contact-messages.md) | read |  |
+| [List Conversation Messages](actions/list-conversation-messages.md) | read |  |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact Note](actions/create-contact-note.md) | POST |  |
-| [List Contact Notes](actions/list-contact-notes.md) | GET |  |
+| [Create Contact Note](actions/create-contact-note.md) | create |  |
+| [List Contact Notes](actions/list-contact-notes.md) | read |  |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site](actions/get-site.md) | GET |  |
-| [List Sites](actions/list-sites.md) | GET |  |
+| [Get Site](actions/get-site.md) | read |  |
+| [List Sites](actions/list-sites.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 

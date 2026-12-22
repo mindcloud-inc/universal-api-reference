@@ -3,39 +3,20 @@
 Creates a new address in InstantCard.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/create-address
+POST https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/create-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InstantCard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InstantCard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/create-address" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/create-address/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "20003827",
-  "address1": "418 Highland Rd.",
-  "country": "USA",
-  "city": "Feasterville",
-  "state": "PA",
-  "zipCode": "19053",
-  "contactFullName": "MindCloud Address Bot",
-  "contactEmail": "api+address@instantcard.net"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/create-address', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "organizationId": "20003827",
     "address1": "418 Highland Rd.",
     "country": "USA",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/instantC
     "zipCode": "19053",
     "contactFullName": "MindCloud Address Bot",
     "contactEmail": "api+address@instantcard.net"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/create-address/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "organizationId": "20003827",
+      "address1": "418 Highland Rd.",
+      "country": "USA",
+      "city": "Feasterville",
+      "state": "PA",
+      "zipCode": "19053",
+      "contactFullName": "MindCloud Address Bot",
+      "contactEmail": "api+address@instantcard.net"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

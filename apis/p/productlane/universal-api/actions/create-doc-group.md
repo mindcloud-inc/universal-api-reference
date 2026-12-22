@@ -3,25 +3,27 @@
 Creates a doc group in your Productlane help center.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/productlane/latest/actions/create-doc-group
+POST https://connect.mindcloud.co/v2/universal/apps/productlane/actions/create-doc-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Productlane `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Productlane `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/productlane/latest/actions/create-doc-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productlane/actions/create-doc-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Stage 3 Docs Group"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Stage 3 Docs Group"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/productlane/latest/actions/create-doc-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/productlane/actions/create-doc-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/productl
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Stage 3 Docs Group"
+    arguments: {
+      "name": "Stage 3 Docs Group"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

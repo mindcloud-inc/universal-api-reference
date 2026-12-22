@@ -3,33 +3,46 @@
 Get all orders for a given date range (max 7 days)
 
 ```
-GET https://connect.mindcloud.co/v1/universal/xcelerator/latest/actions/get-all-orders
+POST https://connect.mindcloud.co/v2/universal/apps/xcelerator/actions/get-all-orders/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Xcelerator `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Xcelerator `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xcelerator/latest/actions/get-all-orders?connectionId=$CONNECTION_ID&limit=25&offset=0&fromDate=2026-05-07T12%3A00%3A00.000Z&toDate=2026-05-07T12%3A00%3A00.000Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xcelerator/actions/get-all-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fromDate": "2026-05-07T12:00:00.000Z",
+    "toDate": "2026-05-07T12:00:00.000Z"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "fromDate": "2026-05-07T12:00:00.000Z",
-  "toDate": "2026-05-07T12:00:00.000Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/xcelerator/latest/actions/get-all-orders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xcelerator/actions/get-all-orders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fromDate": "2026-05-07T12:00:00.000Z",
+      "toDate": "2026-05-07T12:00:00.000Z"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -37,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

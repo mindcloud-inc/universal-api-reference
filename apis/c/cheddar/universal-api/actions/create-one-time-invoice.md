@@ -3,29 +3,31 @@
 Creates a one-time invoice in Cheddar.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cheddar/latest/actions/create-one-time-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/cheddar/actions/create-one-time-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cheddar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cheddar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cheddar/latest/actions/create-one-time-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cheddar/actions/create-one-time-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerCode": "string",
-  "charges": {},
-  "charges[].chargeCode": "string",
-  "charges[].quantity": 1,
-  "charges[].eachAmount": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerCode": "string",
+    "charges": {},
+    "charges[].chargeCode": "string",
+    "charges[].quantity": 1,
+    "charges[].eachAmount": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cheddar/latest/actions/create-one-time-invoice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cheddar/actions/create-one-time-invoice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cheddar/
   },
   body: JSON.stringify({
     connectionId,
-    "customerCode": "string",
-    "charges": {},
-    "charges[].chargeCode": "string",
-    "charges[].quantity": 1,
-    "charges[].eachAmount": 1
+    arguments: {
+      "customerCode": "string",
+      "charges": {},
+      "charges[].chargeCode": "string",
+      "charges[].quantity": 1,
+      "charges[].eachAmount": 1
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

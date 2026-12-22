@@ -11,157 +11,162 @@ myHR is an HR management platform for employee data, leave, absences, expenses, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Employment Statuses](actions/list-employment-statuses.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/myHR/latest/actions/list-employment-statuses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/myHR/actions/list-employment-statuses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (41)
 
 ### Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Assets For Employee](actions/list-employee-assets-for-employee.md) | GET |  |
+| [List Employee Assets For Employee](actions/list-employee-assets-for-employee.md) | read |  |
 
 ### Bonus
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Bonuses For Employee](actions/list-employee-bonuses-for-employee.md) | GET |  |
+| [List Employee Bonuses For Employee](actions/list-employee-bonuses-for-employee.md) | read |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET |  |
+| [Get Company](actions/get-company.md) | read |  |
 
 ### Company Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Assets](actions/list-company-assets.md) | GET |  |
+| [List Company Assets](actions/list-company-assets.md) | read |  |
 
 ### Company Public Holiday
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Public Holidays](actions/list-company-public-holidays.md) | GET |  |
+| [List Company Public Holidays](actions/list-company-public-holidays.md) | read |  |
 
 ### Company Time Off Reason
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company Time Off Reason](actions/create-company-time-off-reason.md) | POST |  |
-| [List Company Time Off Reasons](actions/list-company-time-off-reasons.md) | GET |  |
-| [Update Company Time Off Reason](actions/update-company-time-off-reason.md) | PUT |  |
+| [Create Company Time Off Reason](actions/create-company-time-off-reason.md) | create |  |
+| [List Company Time Off Reasons](actions/list-company-time-off-reasons.md) | read |  |
+| [Update Company Time Off Reason](actions/update-company-time-off-reason.md) | update |  |
 
 ### Compensation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Compensations For Employee](actions/list-employee-compensations-for-employee.md) | GET |  |
+| [List Employee Compensations For Employee](actions/list-employee-compensations-for-employee.md) | read |  |
 
 ### Employee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Employee](actions/create-employee.md) | POST |  |
-| [Get Employee By Foreign Key](actions/get-employee-by-foreign-key.md) | GET |  |
-| [Get Employee By PID](actions/get-employee-by-pid.md) | GET |  |
-| [List Employees](actions/list-employees.md) | GET |  |
-| [Update Employee](actions/update-employee.md) | PUT |  |
+| [Create Employee](actions/create-employee.md) | create |  |
+| [Get Employee By Foreign Key](actions/get-employee-by-foreign-key.md) | read |  |
+| [Get Employee By PID](actions/get-employee-by-pid.md) | read |  |
+| [List Employees](actions/list-employees.md) | read |  |
+| [Update Employee](actions/update-employee.md) | update |  |
 
 ### Employee Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Employee Address](actions/create-employee-address.md) | POST |  |
-| [Get Current Employee Address](actions/get-current-employee-address.md) | GET |  |
-| [List Employee Addresses](actions/list-employee-addresses.md) | GET |  |
-| [Update Employee Address](actions/update-employee-address.md) | PUT |  |
+| [Create Employee Address](actions/create-employee-address.md) | create |  |
+| [Get Current Employee Address](actions/get-current-employee-address.md) | read |  |
+| [List Employee Addresses](actions/list-employee-addresses.md) | read |  |
+| [Update Employee Address](actions/update-employee-address.md) | update |  |
 
 ### Employee Skill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Skills For Employee](actions/list-employee-skills-for-employee.md) | GET |  |
+| [List Employee Skills For Employee](actions/list-employee-skills-for-employee.md) | read |  |
 
 ### Employee Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Activate Employee](actions/activate-employee.md) | PUT |  |
-| [Deactivate Employee](actions/deactivate-employee.md) | PUT |  |
-| [Get Current Employee Status](actions/get-current-employee-status.md) | GET |  |
-| [List Employee Statuses](actions/list-employee-statuses.md) | GET |  |
-| [Terminate Employee](actions/terminate-employee.md) | PUT |  |
+| [Activate Employee](actions/activate-employee.md) | update |  |
+| [Deactivate Employee](actions/deactivate-employee.md) | update |  |
+| [Get Current Employee Status](actions/get-current-employee-status.md) | read |  |
+| [List Employee Statuses](actions/list-employee-statuses.md) | read |  |
+| [Terminate Employee](actions/terminate-employee.md) | update |  |
 
 ### Employment Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employment Statuses](actions/list-employment-statuses.md) | GET |  |
+| [List Employment Statuses](actions/list-employment-statuses.md) | read |  |
 
 ### Expense Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Employee Expense Note](actions/get-employee-expense-note.md) | GET |  |
-| [List Employee Expense Notes](actions/list-employee-expense-notes.md) | GET |  |
+| [Get Employee Expense Note](actions/get-employee-expense-note.md) | read |  |
+| [List Employee Expense Notes](actions/list-employee-expense-notes.md) | read |  |
 
 ### Expense Note Expense
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Expense Note Expenses For Expense Note](actions/list-expense-note-expenses-for-expense-note.md) | GET |  |
+| [List Expense Note Expenses For Expense Note](actions/list-expense-note-expenses-for-expense-note.md) | read |  |
 
 ### Punch Clock Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Punch Clock Balance](actions/get-punch-clock-balance.md) | GET |  |
+| [Get Punch Clock Balance](actions/get-punch-clock-balance.md) | read |  |
 
 ### Punch Clock Clockin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Punch Clock Clockins](actions/list-punch-clock-clockins.md) | GET |  |
+| [List Punch Clock Clockins](actions/list-punch-clock-clockins.md) | read |  |
 
 ### Time Off Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Employee Time Off Request](actions/create-employee-time-off-request.md) | POST |  |
-| [Get Employee Time Off Request](actions/get-employee-time-off-request.md) | GET |  |
-| [List Employee Time Off Requests](actions/list-employee-time-off-requests.md) | GET |  |
-| [List Employee Time Off Requests For Employee](actions/list-employee-time-off-requests-for-employee.md) | GET |  |
-| [Move Employee Time Off Request To Trashbox](actions/move-employee-time-off-request-to-trashbox.md) | DELETE |  |
-| [Update Employee Time Off Request Status](actions/update-employee-time-off-request-status.md) | PUT |  |
+| [Create Employee Time Off Request](actions/create-employee-time-off-request.md) | create |  |
+| [Get Employee Time Off Request](actions/get-employee-time-off-request.md) | read |  |
+| [List Employee Time Off Requests](actions/list-employee-time-off-requests.md) | read |  |
+| [List Employee Time Off Requests For Employee](actions/list-employee-time-off-requests-for-employee.md) | read |  |
+| [Move Employee Time Off Request To Trashbox](actions/move-employee-time-off-request-to-trashbox.md) | delete |  |
+| [Update Employee Time Off Request Status](actions/update-employee-time-off-request-status.md) | update |  |
 
 ### Time Off Request Day
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Time Off Request Days](actions/list-employee-time-off-request-days.md) | GET |  |
-| [List Time Off Request Days For Employee](actions/list-time-off-request-days-for-employee.md) | GET |  |
-| [List Time Off Request Days For Request](actions/list-time-off-request-days-for-request.md) | GET |  |
+| [List Employee Time Off Request Days](actions/list-employee-time-off-request-days.md) | read |  |
+| [List Time Off Request Days For Employee](actions/list-time-off-request-days-for-employee.md) | read |  |
+| [List Time Off Request Days For Request](actions/list-time-off-request-days-for-request.md) | read |  |
 
 ### Time Off Request Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Employee Time Off Request Status](actions/get-employee-time-off-request-status.md) | GET |  |
+| [Get Employee Time Off Request Status](actions/get-employee-time-off-request-status.md) | read |  |
 
 ### Training Course
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Training Courses For Employee](actions/list-employee-training-courses-for-employee.md) | GET |  |
+| [List Employee Training Courses For Employee](actions/list-employee-training-courses-for-employee.md) | read |  |
 

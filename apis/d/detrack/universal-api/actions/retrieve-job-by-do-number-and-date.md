@@ -3,29 +3,40 @@
 Retrieves a job from Detrack by D.O. number and date.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/detrack/latest/actions/retrieve-job-by-do-number-and-date
+POST https://connect.mindcloud.co/v2/universal/apps/detrack/actions/retrieve-job-by-do-number-and-date/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Detrack `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Detrack `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/detrack/latest/actions/retrieve-job-by-do-number-and-date?connectionId=$CONNECTION_ID&doNumber=string&date=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/detrack/actions/retrieve-job-by-do-number-and-date/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "doNumber": "string",
+    "date": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "doNumber": "string",
-  "date": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/detrack/latest/actions/retrieve-job-by-do-number-and-date?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/detrack/actions/retrieve-job-by-do-number-and-date/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "doNumber": "string",
+      "date": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

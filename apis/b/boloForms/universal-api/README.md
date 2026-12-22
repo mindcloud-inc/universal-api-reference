@@ -11,40 +11,45 @@ Send, sign, and track documents with BoloSign by BoloForms using an API key plus
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Documents](actions/list-documents.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/boloForms/latest/actions/list-documents?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boloForms/actions/list-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Documents](actions/list-documents.md) | GET | Retrieves documents from BoloForms. |
+| [List Documents](actions/list-documents.md) | read | Retrieves documents from BoloForms. |
 
 ### Form Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form Responses](actions/get-form-responses.md) | GET | Retrieves responses from a BoloForms form. |
+| [Get Form Responses](actions/get-form-responses.md) | read | Retrieves responses from a BoloForms form. |
 
 ### Signature Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Template For Signing](actions/send-template-for-signing.md) | POST | Sends a BoloForms template for signing. |
+| [Send Template For Signing](actions/send-template-for-signing.md) | create | Sends a BoloForms template for signing. |
 
 ### Template Respondent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template Respondents](actions/get-template-respondents.md) | GET | Retrieves respondents for a BoloForms template. |
+| [Get Template Respondents](actions/get-template-respondents.md) | read | Retrieves respondents for a BoloForms template. |
 

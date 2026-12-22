@@ -3,27 +3,29 @@
 Creates a style check in Markup AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/markupAI/latest/actions/create-style-check
+POST https://connect.mindcloud.co/v2/universal/apps/markupAI/actions/create-style-check/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Markup AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Markup AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/markupAI/latest/actions/create-style-check" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/markupAI/actions/create-style-check/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dialect": "string",
-  "styleGuide": "string",
-  "fileUpload": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dialect": "string",
+    "styleGuide": "string",
+    "fileUpload": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/markupAI/latest/actions/create-style-check', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/markupAI/actions/create-style-check/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/markupAI
   },
   body: JSON.stringify({
     connectionId,
-    "dialect": "string",
-    "styleGuide": "string",
-    "fileUpload": "string"
+    arguments: {
+      "dialect": "string",
+      "styleGuide": "string",
+      "fileUpload": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

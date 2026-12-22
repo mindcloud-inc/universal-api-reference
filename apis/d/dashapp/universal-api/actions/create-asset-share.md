@@ -3,26 +3,28 @@
 Creates a new asset share in Dash.app.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/create-asset-share
+POST https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/create-asset-share/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dash.app `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dash.app `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/create-asset-share" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/create-asset-share/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "assetIds[]": "7af90a8b-7ccd-430f-a85d-e8614015bc47",
-  "expiry": "null"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "assetIds[]": "7af90a8b-7ccd-430f-a85d-e8614015bc47",
+    "expiry": "null"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/create-asset-share', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/create-asset-share/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dashapp/
   },
   body: JSON.stringify({
     connectionId,
-    "assetIds[]": "7af90a8b-7ccd-430f-a85d-e8614015bc47",
-    "expiry": "null"
+    arguments: {
+      "assetIds[]": "7af90a8b-7ccd-430f-a85d-e8614015bc47",
+      "expiry": "null"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

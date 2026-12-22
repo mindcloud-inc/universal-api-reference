@@ -3,28 +3,40 @@
 Removes profiles from monitoring in DataForB2B.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/remove-profiles-from-monitoring
+POST https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/remove-profiles-from-monitoring/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DataForB2B `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DataForB2B `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/remove-profiles-from-monitoring?connectionId=$CONNECTION_ID&profileIds=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fsatyanadella%2F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/remove-profiles-from-monitoring/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileIds": [
+      "https://www.linkedin.com/in/satyanadella/"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "profileIds": "https://www.linkedin.com/in/satyanadella/"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/remove-profiles-from-monitoring?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/remove-profiles-from-monitoring/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "profileIds": ["https://www.linkedin.com/in/satyanadella/"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

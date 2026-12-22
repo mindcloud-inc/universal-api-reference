@@ -3,25 +3,27 @@
 Sends a group message through Sendblue.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/send-group-message
+POST https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/send-group-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sendblue `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sendblue `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/send-group-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/send-group-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fromNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fromNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/send-group-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/send-group-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendblue
   },
   body: JSON.stringify({
     connectionId,
-    "fromNumber": "string"
+    arguments: {
+      "fromNumber": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

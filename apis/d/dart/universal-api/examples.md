@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Dart connection described in [authe
 Retrieves user space configuration details from Dart.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dart/latest/actions/get-user-space-configuration?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dart/actions/get-user-space-configuration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dart/latest/actions/get-user-space-configuration?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dart/actions/get-user-space-configuration/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -80,23 +87,25 @@ See the full [Get User Space Configuration action reference](actions/get-user-sp
 Adds a URL attachment to a Dart task.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dart/latest/actions/add-task-attachment-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dart/actions/add-task-attachment-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dart/latest/actions/add-task-attachment-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dart/actions/add-task-attachment-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

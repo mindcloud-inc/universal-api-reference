@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LeadDyno connection described in [a
 Retrieves the total number of leads in LeadDyno.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadDyno/latest/actions/retrieve-total-lead-count?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadDyno/actions/retrieve-total-lead-count/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leadDyno/latest/actions/retrieve-total-lead-count?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadDyno/actions/retrieve-total-lead-count/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,25 +53,29 @@ See the full [Retrieve Total Lead Count action reference](actions/retrieve-total
 Approves an affiliate account in LeadDyno.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/leadDyno/latest/actions/approve-affiliate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadDyno/actions/approve-affiliate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leadDyno/latest/actions/approve-affiliate', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadDyno/actions/approve-affiliate/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": 1
+    arguments: {
+      "id": 1
+    }
   })
 });
 

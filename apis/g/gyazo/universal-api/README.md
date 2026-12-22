@@ -11,33 +11,38 @@ Gyazo is an image and screen capture sharing service. Connect Gyazo to list, sea
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gyazo/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gyazo/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Image](actions/delete-image.md) | DELETE | Deletes an existing image from Gyazo. |
-| [Get Image](actions/get-image.md) | GET | Retrieves an image from Gyazo. |
-| [Get Image OEmbed](actions/get-image-o-embed.md) | GET | Retrieves oEmbed data for a Gyazo image. |
-| [List Images](actions/list-images.md) | GET | Retrieves images from Gyazo. |
-| [Search Images](actions/search-images.md) | GET | Finds images in Gyazo by search query. |
-| [Upload Image](actions/upload-image.md) | POST | Uploads a new image to Gyazo. |
+| [Delete Image](actions/delete-image.md) | delete | Deletes an existing image from Gyazo. |
+| [Get Image](actions/get-image.md) | read | Retrieves an image from Gyazo. |
+| [Get Image OEmbed](actions/get-image-o-embed.md) | read | Retrieves oEmbed data for a Gyazo image. |
+| [List Images](actions/list-images.md) | read | Retrieves images from Gyazo. |
+| [Search Images](actions/search-images.md) | read | Finds images in Gyazo by search query. |
+| [Upload Image](actions/upload-image.md) | create | Uploads a new image to Gyazo. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Gyazo. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Gyazo. |
 

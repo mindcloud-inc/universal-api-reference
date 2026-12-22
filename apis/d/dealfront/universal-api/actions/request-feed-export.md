@@ -3,28 +3,30 @@
 Creates a new feed export request in Dealfront.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dealfront/latest/actions/request-feed-export
+POST https://connect.mindcloud.co/v2/universal/apps/dealfront/actions/request-feed-export/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dealfront `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dealfront `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dealfront/latest/actions/request-feed-export" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dealfront/actions/request-feed-export/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": 1,
-  "customFeedId": "string",
-  "startDate": "string",
-  "endDate": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": 1,
+    "customFeedId": "string",
+    "startDate": "string",
+    "endDate": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dealfront/latest/actions/request-feed-export', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dealfront/actions/request-feed-export/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dealfron
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": 1,
-    "customFeedId": "string",
-    "startDate": "string",
-    "endDate": "string"
+    arguments: {
+      "accountId": 1,
+      "customFeedId": "string",
+      "startDate": "string",
+      "endDate": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

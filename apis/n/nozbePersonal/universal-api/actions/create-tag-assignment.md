@@ -3,26 +3,28 @@
 Creates a new tag assignment in Nozbe Personal.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nozbePersonal/latest/actions/create-tag-assignment
+POST https://connect.mindcloud.co/v2/universal/apps/nozbePersonal/actions/create-tag-assignment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nozbe Personal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nozbe Personal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nozbePersonal/latest/actions/create-tag-assignment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nozbePersonal/actions/create-tag-assignment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tagId": "WjCQV1u7QtKuXhnT",
-  "taskId": "Sh2usER2pcbcOtWT"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tagId": "WjCQV1u7QtKuXhnT",
+    "taskId": "Sh2usER2pcbcOtWT"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nozbePersonal/latest/actions/create-tag-assignment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nozbePersonal/actions/create-tag-assignment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nozbePer
   },
   body: JSON.stringify({
     connectionId,
-    "tagId": "WjCQV1u7QtKuXhnT",
-    "taskId": "Sh2usER2pcbcOtWT"
+    arguments: {
+      "tagId": "WjCQV1u7QtKuXhnT",
+      "taskId": "Sh2usER2pcbcOtWT"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

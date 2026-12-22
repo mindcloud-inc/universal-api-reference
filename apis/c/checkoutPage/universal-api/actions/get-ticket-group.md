@@ -3,29 +3,40 @@
 Retrieves a ticket group from Checkout Page.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/get-ticket-group
+POST https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/get-ticket-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Checkout Page `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Checkout Page `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/get-ticket-group?connectionId=$CONNECTION_ID&pageId=string&ticketGroupId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/get-ticket-group/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pageId": "string",
+    "ticketGroupId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "pageId": "string",
-  "ticketGroupId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/get-ticket-group?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/get-ticket-group/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "pageId": "string",
+      "ticketGroupId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

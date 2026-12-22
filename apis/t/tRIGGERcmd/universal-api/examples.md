@@ -7,19 +7,26 @@ These examples use the MindCloud API key and TRIGGERcmd connection described in 
 Retrieves a list of commands from TRIGGERcmd.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tRIGGERcmd/latest/actions/list-commands?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tRIGGERcmd/actions/list-commands/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tRIGGERcmd/latest/actions/list-commands?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tRIGGERcmd/actions/list-commands/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [List Commands action reference](actions/list-commands.md), or [try
 Triggers a command on a computer in TRIGGERcmd.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tRIGGERcmd/latest/actions/trigger-command" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tRIGGERcmd/actions/trigger-command/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "computer": "string",
-  "trigger": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "computer": "string",
+    "trigger": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tRIGGERcmd/latest/actions/trigger-command', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tRIGGERcmd/actions/trigger-command/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tRIGGERc
   },
   body: JSON.stringify({
     connectionId,
-    "computer": "string",
-    "trigger": "string"
+    arguments: {
+      "computer": "string",
+      "trigger": "string"
+    }
   })
 });
 

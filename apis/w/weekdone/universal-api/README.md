@@ -11,113 +11,118 @@ Weekdone is an OKR, weekly reporting, and team planning platform. This wrapper l
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company Info](actions/get-company-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/weekdone/latest/actions/get-company-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weekdone/actions/get-company-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (37)
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Types](actions/list-types.md) | GET | Lists item types in Weekdone. |
+| [List Types](actions/list-types.md) | read | Lists item types in Weekdone. |
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Item Comment](actions/add-item-comment.md) | POST | Creates a comment on an item in Weekdone. |
-| [Add Objective Comment](actions/add-objective-comment.md) | POST | Creates a comment on an objective in Weekdone. |
-| [Delete Item Comment](actions/delete-item-comment.md) | DELETE | Deletes a comment from an item in Weekdone. |
-| [Delete Objective Comment](actions/delete-objective-comment.md) | DELETE | Deletes a comment from an objective in Weekdone. |
-| [List Item Comments](actions/list-item-comments.md) | GET | Lists comments for an item in Weekdone. |
-| [List Objective Comments](actions/list-objective-comments.md) | GET | Lists comments for an objective in Weekdone. |
-| [Update Objective Comment](actions/update-objective-comment.md) | PUT | Updates an objective comment in Weekdone. |
+| [Add Item Comment](actions/add-item-comment.md) | create | Creates a comment on an item in Weekdone. |
+| [Add Objective Comment](actions/add-objective-comment.md) | create | Creates a comment on an objective in Weekdone. |
+| [Delete Item Comment](actions/delete-item-comment.md) | delete | Deletes a comment from an item in Weekdone. |
+| [Delete Objective Comment](actions/delete-objective-comment.md) | delete | Deletes a comment from an objective in Weekdone. |
+| [List Item Comments](actions/list-item-comments.md) | read | Lists comments for an item in Weekdone. |
+| [List Objective Comments](actions/list-objective-comments.md) | read | Lists comments for an objective in Weekdone. |
+| [Update Objective Comment](actions/update-objective-comment.md) | update | Updates an objective comment in Weekdone. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Info](actions/get-company-info.md) | GET | Retrieves company details from Weekdone. |
+| [Get Company Info](actions/get-company-info.md) | read | Retrieves company details from Weekdone. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Item](actions/assign-item.md) | PUT | Assigns an item to a user in Weekdone. |
-| [Create Item](actions/create-item.md) | POST | Creates a new item in Weekdone. |
-| [Delete Item](actions/delete-item.md) | DELETE | Deletes an existing item from Weekdone. |
-| [Search Items](actions/search-items.md) | GET | Finds items in Weekdone. |
-| [Sort Items](actions/sort-items.md) | PUT | Updates item order for a week in Weekdone. |
-| [Update Item](actions/update-item.md) | PUT | Updates an existing item in Weekdone. |
+| [Assign Item](actions/assign-item.md) | update | Assigns an item to a user in Weekdone. |
+| [Create Item](actions/create-item.md) | create | Creates a new item in Weekdone. |
+| [Delete Item](actions/delete-item.md) | delete | Deletes an existing item from Weekdone. |
+| [Search Items](actions/search-items.md) | read | Finds items in Weekdone. |
+| [Sort Items](actions/sort-items.md) | update | Updates item order for a week in Weekdone. |
+| [Update Item](actions/update-item.md) | update | Updates an existing item in Weekdone. |
 
 ### Key Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Objective Result](actions/add-objective-result.md) | POST | Creates a key result for an objective in Weekdone. |
-| [Delete Objective Result](actions/delete-objective-result.md) | DELETE | Deletes a key result from an objective in Weekdone. |
-| [Update Objective Result](actions/update-objective-result.md) | PUT | Updates a key result for an objective in Weekdone. |
+| [Add Objective Result](actions/add-objective-result.md) | create | Creates a key result for an objective in Weekdone. |
+| [Delete Objective Result](actions/delete-objective-result.md) | delete | Deletes a key result from an objective in Weekdone. |
+| [Update Objective Result](actions/update-objective-result.md) | update | Updates a key result for an objective in Weekdone. |
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create KPI](actions/create-kpi.md) | POST | Creates a new KPI in Weekdone. |
-| [Delete KPI](actions/delete-kpi.md) | DELETE | Deletes an existing KPI from Weekdone. |
-| [List KPIs](actions/list-kpis.md) | GET | Lists KPIs in Weekdone. |
-| [Update KPI](actions/update-kpi.md) | PUT | Updates an existing KPI in Weekdone. |
-| [Update KPI Value](actions/update-kpi-value.md) | PUT | Updates progress for a KPI in Weekdone. |
+| [Create KPI](actions/create-kpi.md) | create | Creates a new KPI in Weekdone. |
+| [Delete KPI](actions/delete-kpi.md) | delete | Deletes an existing KPI from Weekdone. |
+| [List KPIs](actions/list-kpis.md) | read | Lists KPIs in Weekdone. |
+| [Update KPI](actions/update-kpi.md) | update | Updates an existing KPI in Weekdone. |
+| [Update KPI Value](actions/update-kpi-value.md) | update | Updates progress for a KPI in Weekdone. |
 
 ### Objectives
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Objective](actions/create-objective.md) | POST | Creates a new objective in Weekdone. |
-| [Delete Objective](actions/delete-objective.md) | DELETE | Deletes an existing objective from Weekdone. |
-| [List Objectives](actions/list-objectives.md) | GET | Lists objectives in Weekdone. |
-| [Update Objective](actions/update-objective.md) | PUT | Updates an existing objective in Weekdone. |
+| [Create Objective](actions/create-objective.md) | create | Creates a new objective in Weekdone. |
+| [Delete Objective](actions/delete-objective.md) | delete | Deletes an existing objective from Weekdone. |
+| [List Objectives](actions/list-objectives.md) | read | Lists objectives in Weekdone. |
+| [Update Objective](actions/update-objective.md) | update | Updates an existing objective in Weekdone. |
 
 ### Reactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Item Like](actions/add-item-like.md) | POST | Creates a like for an item in Weekdone. |
-| [Delete Item Like](actions/delete-item-like.md) | DELETE | Deletes a like from an item in Weekdone. |
-| [List Item Likes](actions/list-item-likes.md) | GET | Lists likes for an item in Weekdone. |
+| [Add Item Like](actions/add-item-like.md) | create | Creates a like for an item in Weekdone. |
+| [Delete Item Like](actions/delete-item-like.md) | delete | Deletes a like from an item in Weekdone. |
+| [List Item Likes](actions/list-item-likes.md) | read | Lists likes for an item in Weekdone. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Report](actions/get-report.md) | GET | Retrieves the current report from Weekdone. |
+| [Get Report](actions/get-report.md) | read | Retrieves the current report from Weekdone. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a specific tag from Weekdone. |
-| [List Tags](actions/list-tags.md) | GET | Lists tags in Weekdone. |
-| [Update Tag Priority](actions/update-tag-priority.md) | PUT | Updates priority status for a tag in Weekdone. |
-| [Update Tag Status](actions/update-tag-status.md) | PUT | Updates status text for a tag in Weekdone. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a specific tag from Weekdone. |
+| [List Tags](actions/list-tags.md) | read | Lists tags in Weekdone. |
+| [Update Tag Priority](actions/update-tag-priority.md) | update | Updates priority status for a tag in Weekdone. |
+| [Update Tag Status](actions/update-tag-status.md) | update | Updates status text for a tag in Weekdone. |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET | Lists teams in Weekdone. |
+| [List Teams](actions/list-teams.md) | read | Lists teams in Weekdone. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Lists users in Weekdone. |
+| [List Users](actions/list-users.md) | read | Lists users in Weekdone. |
 

@@ -3,30 +3,42 @@
 Deletes flag level impact metric configuration from Unleash.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/unleash/latest/actions/deleteflagimpactmetricconfig
+POST https://connect.mindcloud.co/v2/universal/apps/unleash/actions/deleteflagimpactmetricconfig/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unleash `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unleash `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/unleash/latest/actions/deleteflagimpactmetricconfig?connectionId=$CONNECTION_ID&projectId=string&featureName=Ava%20Chen&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unleash/actions/deleteflagimpactmetricconfig/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "featureName": "Ava Chen",
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "string",
-  "featureName": "Ava Chen",
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/unleash/latest/actions/deleteflagimpactmetricconfig?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unleash/actions/deleteflagimpactmetricconfig/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "string",
+      "featureName": "Ava Chen",
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

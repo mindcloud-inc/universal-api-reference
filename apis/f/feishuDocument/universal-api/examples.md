@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Feishu Document connection describe
 Retrieves a specific block from a Feishu document.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/feishuDocument/latest/actions/get-block?connectionId=$CONNECTION_ID&blockId=string&documentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feishuDocument/actions/get-block/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "blockId": "string",
+    "documentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "blockId": "string",
-  "documentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/feishuDocument/latest/actions/get-block?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feishuDocument/actions/get-block/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "blockId": "string",
+      "documentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,23 +67,25 @@ See the full [Get Block action reference](actions/get-block.md), or [try it inte
 Creates a new document in Feishu Docs.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/feishuDocument/latest/actions/create-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feishuDocument/actions/create-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/feishuDocument/latest/actions/create-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feishuDocument/actions/create-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -7,17 +7,19 @@ These examples use the MindCloud API key and Bumpups connection described in [au
 Creates a condition assessment from a video in Bumpups.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bumpups/latest/actions/condition-assessment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bumpups/actions/condition-assessment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bumpups/latest/actions/condition-assessment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bumpups/actions/condition-assessment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bumpups/
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com"
+    arguments: {
+      "url": "https://example.com"
+    }
   })
 });
 

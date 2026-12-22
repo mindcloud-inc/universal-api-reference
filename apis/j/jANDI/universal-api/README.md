@@ -11,19 +11,21 @@ Send JANDI messages through incoming webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Send Incoming Webhook Message](actions/send-incoming-webhook-message.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jANDI/latest/actions/send-incoming-webhook-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jANDI/actions/send-incoming-webhook-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": "MindCloud test message"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": "MindCloud test message"
+  }
 }'
 ```
 
@@ -31,7 +33,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/jANDI/latest/actions/sen
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Incoming Webhook Message](actions/send-incoming-webhook-message.md) | POST |  |
+| [Send Incoming Webhook Message](actions/send-incoming-webhook-message.md) | create |  |
 

@@ -10,57 +10,62 @@ Control and manage LightwaveRF Smart Series power devices, structures, rooms, zo
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Structures](actions/list-structures.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lightwaveRFPower/latest/actions/list-structures?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lightwaveRFPower/actions/list-structures/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Device](actions/add-device.md) | POST | Creates a new device in LightwaveRF Power. |
-| [Add LinkPlus](actions/add-link-plus.md) | POST | Adds a Link Plus device in LightwaveRF Power. |
-| [Batch Read Features](actions/batch-read-features.md) | GET | Retrieves multiple features from LightwaveRF Power. |
-| [Batch Read Historical Data](actions/batch-read-historical-data.md) | GET | Retrieves historical data for multiple devices in LightwaveRF Power. |
-| [Batch Write Features](actions/batch-write-features.md) | PUT | Updates multiple features in LightwaveRF Power. |
-| [Delete Device](actions/delete-device.md) | DELETE | Deletes an existing device from LightwaveRF Power. |
-| [Get Feature](actions/get-feature.md) | GET | Retrieves a feature from LightwaveRF Power. |
-| [Read Historical Data](actions/read-historical-data.md) | GET | Retrieves historical data from LightwaveRF Power. |
-| [Set Feature](actions/set-feature.md) | PUT | Updates a feature in LightwaveRF Power. |
+| [Add Device](actions/add-device.md) | create | Creates a new device in LightwaveRF Power. |
+| [Add LinkPlus](actions/add-link-plus.md) | create | Adds a Link Plus device in LightwaveRF Power. |
+| [Batch Read Features](actions/batch-read-features.md) | read | Retrieves multiple features from LightwaveRF Power. |
+| [Batch Read Historical Data](actions/batch-read-historical-data.md) | read | Retrieves historical data for multiple devices in LightwaveRF Power. |
+| [Batch Write Features](actions/batch-write-features.md) | update | Updates multiple features in LightwaveRF Power. |
+| [Delete Device](actions/delete-device.md) | delete | Deletes an existing device from LightwaveRF Power. |
+| [Get Feature](actions/get-feature.md) | read | Retrieves a feature from LightwaveRF Power. |
+| [Read Historical Data](actions/read-historical-data.md) | read | Retrieves historical data from LightwaveRF Power. |
+| [Set Feature](actions/set-feature.md) | update | Updates a feature in LightwaveRF Power. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Room](actions/create-room.md) | POST | Creates a new room in LightwaveRF Power. |
-| [Create Zone](actions/create-zone.md) | POST | Creates a new zone in LightwaveRF Power. |
-| [Delete Room](actions/delete-room.md) | DELETE | Deletes an existing room from LightwaveRF Power. |
-| [Delete Zone](actions/delete-zone.md) | DELETE | Deletes an existing zone from LightwaveRF Power. |
-| [Get Favourite](actions/get-favourite.md) | GET | Retrieves a favourite from LightwaveRF Power. |
-| [Get Room](actions/get-room.md) | GET | Retrieves a room from LightwaveRF Power. |
-| [Get Structure](actions/get-structure.md) | GET | Retrieves a structure from LightwaveRF Power. |
-| [Get Zone](actions/get-zone.md) | GET | Retrieves a zone from LightwaveRF Power. |
-| [List Favourites](actions/list-favourites.md) | GET | Retrieves favourites from LightwaveRF Power. |
-| [List Hierarchy](actions/list-hierarchy.md) | GET | Retrieves the structure hierarchy from LightwaveRF Power. |
-| [List Rooms](actions/list-rooms.md) | GET | Retrieves rooms from LightwaveRF Power. |
-| [List Structures](actions/list-structures.md) | GET | Retrieves structures from LightwaveRF Power. |
-| [List Zones](actions/list-zones.md) | GET | Retrieves zones from LightwaveRF Power. |
-| [Update Favourite](actions/update-favourite.md) | PUT | Updates an existing favourite in LightwaveRF Power. |
-| [Update Room](actions/update-room.md) | PUT | Updates an existing room in LightwaveRF Power. |
-| [Update Zone](actions/update-zone.md) | PUT | Updates an existing zone in LightwaveRF Power. |
+| [Create Room](actions/create-room.md) | create | Creates a new room in LightwaveRF Power. |
+| [Create Zone](actions/create-zone.md) | create | Creates a new zone in LightwaveRF Power. |
+| [Delete Room](actions/delete-room.md) | delete | Deletes an existing room from LightwaveRF Power. |
+| [Delete Zone](actions/delete-zone.md) | delete | Deletes an existing zone from LightwaveRF Power. |
+| [Get Favourite](actions/get-favourite.md) | read | Retrieves a favourite from LightwaveRF Power. |
+| [Get Room](actions/get-room.md) | read | Retrieves a room from LightwaveRF Power. |
+| [Get Structure](actions/get-structure.md) | read | Retrieves a structure from LightwaveRF Power. |
+| [Get Zone](actions/get-zone.md) | read | Retrieves a zone from LightwaveRF Power. |
+| [List Favourites](actions/list-favourites.md) | read | Retrieves favourites from LightwaveRF Power. |
+| [List Hierarchy](actions/list-hierarchy.md) | read | Retrieves the structure hierarchy from LightwaveRF Power. |
+| [List Rooms](actions/list-rooms.md) | read | Retrieves rooms from LightwaveRF Power. |
+| [List Structures](actions/list-structures.md) | read | Retrieves structures from LightwaveRF Power. |
+| [List Zones](actions/list-zones.md) | read | Retrieves zones from LightwaveRF Power. |
+| [Update Favourite](actions/update-favourite.md) | update | Updates an existing favourite in LightwaveRF Power. |
+| [Update Room](actions/update-room.md) | update | Updates an existing room in LightwaveRF Power. |
+| [Update Zone](actions/update-zone.md) | update | Updates an existing zone in LightwaveRF Power. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET | Retrieves user info from LightwaveRF Power. |
+| [Get User Info](actions/get-user-info.md) | read | Retrieves user info from LightwaveRF Power. |
 

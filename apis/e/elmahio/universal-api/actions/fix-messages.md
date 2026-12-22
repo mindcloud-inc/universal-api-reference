@@ -3,35 +3,39 @@
 Marks messages as fixed in elmah.io.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/elmahio/latest/actions/fix-messages
+POST https://connect.mindcloud.co/v2/universal/apps/elmahio/actions/fix-messages/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a elmah.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a elmah.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/elmahio/latest/actions/fix-messages" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elmahio/actions/fix-messages/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "logId": "string",
-  "query": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "logId": "string",
+    "query": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/elmahio/latest/actions/fix-messages', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/elmahio/actions/fix-messages/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "logId": "string",
-    "query": "string"
+    arguments: {
+      "logId": "string",
+      "query": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

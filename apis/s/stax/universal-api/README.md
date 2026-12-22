@@ -11,167 +11,172 @@ Stax is a payments platform for processing merchant payments, customers, transac
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Customers](actions/list-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stax/latest/actions/list-customers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stax/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (41)
 
 ### Ach Rejection Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Statement ACH Rejections](actions/get-statement-ach-rejections.md) | GET | Retrieves statement ACH rejections from Stax. |
+| [Get Statement ACH Rejections](actions/get-statement-ach-rejections.md) | read | Retrieves statement ACH rejections from Stax. |
 
 ### Card Processing Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Statement Card Processing](actions/get-statement-card-processing.md) | GET | Retrieves statement card processing totals from Stax. |
+| [Get Statement Card Processing](actions/get-statement-card-processing.md) | read | Retrieves statement card processing totals from Stax. |
 
 ### Card Type Volume Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Statement Volumes by Card Type](actions/get-statement-volumes-by-card-type.md) | GET | Retrieves statement volumes by card type from Stax. |
+| [Get Statement Volumes by Card Type](actions/get-statement-volumes-by-card-type.md) | read | Retrieves statement volumes by card type from Stax. |
 
 ### Charge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Charge Payment Method](actions/charge-payment-method.md) | POST | Charges a payment method in Stax. |
+| [Charge Payment Method](actions/charge-payment-method.md) | create | Charges a payment method in Stax. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a customer in Stax. |
-| [Delete Customer](actions/delete-customer.md) | DELETE | Soft deletes a customer from Stax. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Stax. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates a customer in Stax. |
+| [Create Customer](actions/create-customer.md) | create | Creates a customer in Stax. |
+| [Delete Customer](actions/delete-customer.md) | delete | Soft deletes a customer from Stax. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Stax. |
+| [Update Customer](actions/update-customer.md) | update | Updates a customer in Stax. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Stax. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Stax. |
 
 ### Daily Sales
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Daily Sales](actions/get-daily-sales.md) | GET | Retrieves daily sales totals from Stax. |
+| [Get Daily Sales](actions/get-daily-sales.md) | read | Retrieves daily sales totals from Stax. |
 
 ### Deposit Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deposit Details](actions/get-deposit-details.md) | GET | Retrieves details for a deposit in Stax. |
-| [List Deposits](actions/list-deposits.md) | GET | Retrieves deposits from Stax. |
+| [Get Deposit Details](actions/get-deposit-details.md) | read | Retrieves details for a deposit in Stax. |
+| [List Deposits](actions/list-deposits.md) | read | Retrieves deposits from Stax. |
 
 ### Dispute Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Statement Disputes](actions/get-statement-disputes.md) | GET | Retrieves statement disputes from Stax. |
+| [Get Statement Disputes](actions/get-statement-disputes.md) | read | Retrieves statement disputes from Stax. |
 
 ### Funding Instructions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction Funding Instructions](actions/get-transaction-funding-instructions.md) | GET | Retrieves funding instructions for a transaction in Stax. |
+| [Get Transaction Funding Instructions](actions/get-transaction-funding-instructions.md) | read | Retrieves funding instructions for a transaction in Stax. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET | Retrieves an invoice from Stax. |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from Stax. |
+| [Get Invoice](actions/get-invoice.md) | read | Retrieves an invoice from Stax. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from Stax. |
 
 ### Merchant Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User and Team Info](actions/get-user-and-team-info.md) | GET | Retrieves your user and team details from Stax. |
+| [Get User and Team Info](actions/get-user-and-team-info.md) | read | Retrieves your user and team details from Stax. |
 
 ### Payment Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment Link](actions/create-payment-link.md) | POST | Creates a payment link in Stax. |
-| [Delete Payment Link](actions/delete-payment-link.md) | DELETE | Deletes a payment link from Stax. |
-| [Get Payment Link](actions/get-payment-link.md) | GET | Retrieves a payment link from Stax. |
-| [Get Payment Link Active Status](actions/get-payment-link-active-status.md) | GET | Retrieves a payment link's active status in Stax. |
-| [List Payment Links](actions/list-payment-links.md) | GET | Retrieves payment links from Stax. |
-| [Update Payment Link](actions/update-payment-link.md) | PUT | Updates or deactivates a payment link in Stax. |
+| [Create Payment Link](actions/create-payment-link.md) | create | Creates a payment link in Stax. |
+| [Delete Payment Link](actions/delete-payment-link.md) | delete | Deletes a payment link from Stax. |
+| [Get Payment Link](actions/get-payment-link.md) | read | Retrieves a payment link from Stax. |
+| [Get Payment Link Active Status](actions/get-payment-link-active-status.md) | read | Retrieves a payment link's active status in Stax. |
+| [List Payment Links](actions/list-payment-links.md) | read | Retrieves payment links from Stax. |
+| [Update Payment Link](actions/update-payment-link.md) | update | Updates or deactivates a payment link in Stax. |
 
 ### Payment Method
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Card Payment Method](actions/create-card-payment-method.md) | POST | Creates a card payment method in Stax. |
-| [Delete Payment Method](actions/delete-payment-method.md) | DELETE | Deletes a payment method from Stax. |
-| [Get Payment Method](actions/get-payment-method.md) | GET | Retrieves a payment method from Stax. |
-| [List Customer Payment Methods](actions/list-customer-payment-methods.md) | GET | Retrieves a customer's payment methods from Stax. |
-| [List Merchant Payment Methods](actions/list-merchant-payment-methods.md) | GET | Retrieves merchant payment methods from Stax. |
-| [Update Payment Method](actions/update-payment-method.md) | PUT | Updates a payment method in Stax. |
-| [Verify Payment Method](actions/verify-payment-method.md) | POST | Verifies a payment method in Stax. |
+| [Create Card Payment Method](actions/create-card-payment-method.md) | create | Creates a card payment method in Stax. |
+| [Delete Payment Method](actions/delete-payment-method.md) | delete | Deletes a payment method from Stax. |
+| [Get Payment Method](actions/get-payment-method.md) | read | Retrieves a payment method from Stax. |
+| [List Customer Payment Methods](actions/list-customer-payment-methods.md) | read | Retrieves a customer's payment methods from Stax. |
+| [List Merchant Payment Methods](actions/list-merchant-payment-methods.md) | read | Retrieves merchant payment methods from Stax. |
+| [Update Payment Method](actions/update-payment-method.md) | update | Updates a payment method in Stax. |
+| [Verify Payment Method](actions/verify-payment-method.md) | create | Verifies a payment method in Stax. |
 
 ### Refund Adjustment Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Statement Refunds and Adjustments](actions/get-statement-refunds-and-adjustments.md) | GET | Retrieves statement refunds and adjustments from Stax. |
+| [Get Statement Refunds and Adjustments](actions/get-statement-refunds-and-adjustments.md) | read | Retrieves statement refunds and adjustments from Stax. |
 
 ### Statement Fees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Statement Fees](actions/get-statement-fees.md) | GET | Retrieves statement fee details from Stax. |
+| [Get Statement Fees](actions/get-statement-fees.md) | read | Retrieves statement fee details from Stax. |
 
 ### Surcharge Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Review Transaction Surcharge](actions/review-transaction-surcharge.md) | GET | Calculates surcharge details for a transaction in Stax. |
+| [Review Transaction Surcharge](actions/review-transaction-surcharge.md) | read | Calculates surcharge details for a transaction in Stax. |
 
 ### Surcharging Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Statement Surcharging](actions/get-statement-surcharging.md) | GET | Retrieves statement surcharging totals from Stax. |
+| [Get Statement Surcharging](actions/get-statement-surcharging.md) | read | Retrieves statement surcharging totals from Stax. |
 
 ### Team Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Team Summary](actions/get-team-summary.md) | GET | Retrieves team summary statistics from Stax. |
+| [Get Team Summary](actions/get-team-summary.md) | read | Retrieves team summary statistics from Stax. |
 
 ### Team User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Users](actions/list-team-users.md) | GET | Retrieves team users from Stax. |
+| [List Team Users](actions/list-team-users.md) | read | Retrieves team users from Stax. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Capture Pre-Auth Transaction](actions/capture-pre-auth-transaction.md) | PUT | Captures a pre-authorized transaction in Stax. |
-| [Get Related Transactions](actions/get-related-transactions.md) | GET | Retrieves related transactions for a transaction in Stax. |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves a transaction from Stax. |
-| [Void or Refund Transaction](actions/void-or-refund-transaction.md) | POST | Voids or refunds a transaction in Stax. |
+| [Capture Pre-Auth Transaction](actions/capture-pre-auth-transaction.md) | update | Captures a pre-authorized transaction in Stax. |
+| [Get Related Transactions](actions/get-related-transactions.md) | read | Retrieves related transactions for a transaction in Stax. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves a transaction from Stax. |
+| [Void or Refund Transaction](actions/void-or-refund-transaction.md) | create | Voids or refunds a transaction in Stax. |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves transactions from Stax. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves transactions from Stax. |
 

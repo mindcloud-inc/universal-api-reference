@@ -3,28 +3,38 @@
 Retrieves a knowledge base from Ringg AI by ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ringgAI/latest/actions/get-knowledge-base-by-id
+POST https://connect.mindcloud.co/v2/universal/apps/ringgAI/actions/get-knowledge-base-by-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ringg AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ringg AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ringgAI/latest/actions/get-knowledge-base-by-id?connectionId=$CONNECTION_ID&kbId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ringgAI/actions/get-knowledge-base-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "kbId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "kbId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ringgAI/latest/actions/get-knowledge-base-by-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ringgAI/actions/get-knowledge-base-by-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "kbId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

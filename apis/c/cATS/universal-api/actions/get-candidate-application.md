@@ -3,28 +3,38 @@
 Retrieves a candidate application from CATS.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/cATS/latest/actions/get-candidate-application
+POST https://connect.mindcloud.co/v2/universal/apps/cATS/actions/get-candidate-application/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CATS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CATS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cATS/latest/actions/get-candidate-application?connectionId=$CONNECTION_ID&applicationId=288125" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cATS/actions/get-candidate-application/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "applicationId": "288125"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "applicationId": "288125"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cATS/latest/actions/get-candidate-application?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cATS/actions/get-candidate-application/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "applicationId": "288125"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

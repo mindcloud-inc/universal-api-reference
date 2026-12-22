@@ -3,27 +3,29 @@
 Creates a new time entry in Moxie.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/moxie/latest/actions/create-time-entry
+POST https://connect.mindcloud.co/v2/universal/apps/moxie/actions/create-time-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Moxie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Moxie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/moxie/latest/actions/create-time-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moxie/actions/create-time-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "timerStart": "2026-05-07T12:00:00.000Z",
-  "timerEnd": "2026-05-07T12:00:00.000Z",
-  "userEmail": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "timerStart": "2026-05-07T12:00:00.000Z",
+    "timerEnd": "2026-05-07T12:00:00.000Z",
+    "userEmail": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moxie/latest/actions/create-time-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moxie/actions/create-time-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/moxie/la
   },
   body: JSON.stringify({
     connectionId,
-    "timerStart": "2026-05-07T12:00:00.000Z",
-    "timerEnd": "2026-05-07T12:00:00.000Z",
-    "userEmail": "ava@example.com"
+    arguments: {
+      "timerStart": "2026-05-07T12:00:00.000Z",
+      "timerEnd": "2026-05-07T12:00:00.000Z",
+      "userEmail": "ava@example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

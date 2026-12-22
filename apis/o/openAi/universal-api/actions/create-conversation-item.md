@@ -3,37 +3,39 @@
 Creates items in a conversation in Open AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/openAi/latest/actions/create-conversation-item
+POST https://connect.mindcloud.co/v2/universal/apps/openAi/actions/create-conversation-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Open AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Open AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openAi/latest/actions/create-conversation-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openAi/actions/create-conversation-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "conversation_id": "string",
-  "items[]": [
-    {
-      "role": "user",
-      "type": "message",
-      "content": [
-        {
-          "text": "Hello from MindCloud.",
-          "type": "input_text"
-        }
-      ]
-    }
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conversation_id": "string",
+    "items[]": [
+      {
+        "role": "user",
+        "type": "message",
+        "content": [
+          {
+            "text": "Hello from MindCloud.",
+            "type": "input_text"
+          }
+        ]
+      }
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openAi/latest/actions/create-conversation-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openAi/actions/create-conversation-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -41,8 +43,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openAi/l
   },
   body: JSON.stringify({
     connectionId,
-    "conversation_id": "string",
-    "items[]": [{"role":"user","type":"message","content":[{"text":"Hello from MindCloud.","type":"input_text"}]}]
+    arguments: {
+      "conversation_id": "string",
+      "items[]": [{"role":"user","type":"message","content":[{"text":"Hello from MindCloud.","type":"input_text"}]}]
+    }
   })
 });
 
@@ -51,7 +55,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

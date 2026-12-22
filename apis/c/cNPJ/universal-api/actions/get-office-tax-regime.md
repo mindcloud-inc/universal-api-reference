@@ -3,28 +3,38 @@
 Retrieves office tax regime details from CNPJá.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/cNPJ/latest/actions/get-office-tax-regime
+POST https://connect.mindcloud.co/v2/universal/apps/cNPJ/actions/get-office-tax-regime/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CNPJá `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CNPJá `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cNPJ/latest/actions/get-office-tax-regime?connectionId=$CONNECTION_ID&taxId=37335118000180" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cNPJ/actions/get-office-tax-regime/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taxId": "37335118000180"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "taxId": "37335118000180"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cNPJ/latest/actions/get-office-tax-regime?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cNPJ/actions/get-office-tax-regime/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "taxId": "37335118000180"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

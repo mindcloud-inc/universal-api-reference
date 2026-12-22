@@ -7,20 +7,30 @@ These examples use the MindCloud API key and HappyScribe connection described in
 Retrieves a signed upload URL from HappyScribe.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/get-signed-url?connectionId=$CONNECTION_ID&filename=my_media.mp3" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/get-signed-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "my_media.mp3"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filename": "my_media.mp3"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/get-signed-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/get-signed-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filename": "my_media.mp3"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,25 +57,29 @@ See the full [Get Signed URL action reference](actions/get-signed-url.md), or [t
 Confirms an order in HappyScribe.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/confirm-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/confirm-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "49e1a97970944447b2dfe7ed5f00ce5a"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "49e1a97970944447b2dfe7ed5f00ce5a"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/confirm-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/confirm-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "49e1a97970944447b2dfe7ed5f00ce5a"
+    arguments: {
+      "id": "49e1a97970944447b2dfe7ed5f00ce5a"
+    }
   })
 });
 

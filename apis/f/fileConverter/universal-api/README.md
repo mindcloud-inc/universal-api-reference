@@ -8,22 +8,30 @@ Convert files to Base64, Binary, or raw string.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Convert File](actions/convert-file.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fileConverter/latest/actions/convert-file?connectionId=$CONNECTION_ID&file=string&outputFormat=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fileConverter/actions/convert-file/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string",
+    "outputFormat": "string"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert File](actions/convert-file.md) | GET | Convert a file to a specific format |
+| [Convert File](actions/convert-file.md) | read | Convert a file to a specific format |
 

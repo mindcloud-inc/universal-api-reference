@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Chatvolt AI connection described in
 Retrieves contacts from Chatvolt AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/contacts-get?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/contacts-get/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/contacts-get?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/contacts-get/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [List Contacts action reference](actions/contacts-get.md), or [try 
 Adds a whitelist number in Chatvolt AI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/agents-add-whitelist" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/agents-add-whitelist/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "whatsappNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "whatsappNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/agents-add-whitelist', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/agents-add-whitelist/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chatvolt
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "whatsappNumber": "string"
+    arguments: {
+      "agentId": "string",
+      "whatsappNumber": "string"
+    }
   })
 });
 

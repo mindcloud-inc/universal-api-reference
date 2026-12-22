@@ -3,35 +3,39 @@
 Updates an existing user in Five9.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/five9/latest/actions/update-user-info
+POST https://connect.mindcloud.co/v2/universal/apps/five9/actions/update-user-info/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Five9 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Five9 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/five9/latest/actions/update-user-info" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/five9/actions/update-user-info/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userUID": "string",
-  "domainID": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userUID": "string",
+    "domainID": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/five9/latest/actions/update-user-info', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/five9/actions/update-user-info/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "userUID": "string",
-    "domainID": "string"
+    arguments: {
+      "userUID": "string",
+      "domainID": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Creates a note in Attio.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/attio/latest/actions/create-note
+POST https://connect.mindcloud.co/v2/universal/apps/attio/actions/create-note/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Attio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Attio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/attio/latest/actions/create-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/attio/actions/create-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "parentObject": "people",
-  "parentRecordId": "891dcbfc-9141-415d-9b2a-2238a6cc012d",
-  "title": "Initial Prospecting Call Summary",
-  "content": "# Meeting Recap\\n\\n- Reviewed Q3 metrics\\n- Agreed next steps"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parentObject": "people",
+    "parentRecordId": "891dcbfc-9141-415d-9b2a-2238a6cc012d",
+    "title": "Initial Prospecting Call Summary",
+    "content": "# Meeting Recap\\n\\n- Reviewed Q3 metrics\\n- Agreed next steps"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/attio/latest/actions/create-note', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/attio/actions/create-note/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/attio/la
   },
   body: JSON.stringify({
     connectionId,
-    "parentObject": "people",
-    "parentRecordId": "891dcbfc-9141-415d-9b2a-2238a6cc012d",
-    "title": "Initial Prospecting Call Summary",
-    "content": "# Meeting Recap\\n\\n- Reviewed Q3 metrics\\n- Agreed next steps"
+    arguments: {
+      "parentObject": "people",
+      "parentRecordId": "891dcbfc-9141-415d-9b2a-2238a6cc012d",
+      "title": "Initial Prospecting Call Summary",
+      "content": "# Meeting Recap\\n\\n- Reviewed Q3 metrics\\n- Agreed next steps"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

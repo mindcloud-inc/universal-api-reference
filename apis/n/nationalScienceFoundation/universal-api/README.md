@@ -11,29 +11,36 @@ Search and retrieve public NSF award records, funding metadata, and project outc
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Awards](actions/search-awards.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nationalScienceFoundation/latest/actions/search-awards?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nationalScienceFoundation/actions/search-awards/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (3)
 
 ### Award
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Award](actions/get-award.md) | GET | Retrieves award information from National Science Foundation by ID. |
-| [Search Awards](actions/search-awards.md) | GET | Finds awards in National Science Foundation by search criteria. |
+| [Get Award](actions/get-award.md) | read | Retrieves award information from National Science Foundation by ID. |
+| [Search Awards](actions/search-awards.md) | read | Finds awards in National Science Foundation by search criteria. |
 
 ### Project Outcome Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Award Project Outcomes](actions/get-award-project-outcomes.md) | GET | Retrieves a project outcomes report from National Science Foundation. |
+| [Get Award Project Outcomes](actions/get-award-project-outcomes.md) | read | Retrieves a project outcomes report from National Science Foundation. |
 

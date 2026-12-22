@@ -11,69 +11,74 @@ Moorcheh provides REST APIs for namespaces, semantic search, text/vector data in
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Namespaces](actions/list-namespaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/moorcheh/latest/actions/list-namespaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moorcheh/actions/list-namespaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Answer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate AI Answer](actions/generate-ai-answer.md) | POST | Generates an AI answer in Moorcheh from your data. |
+| [Generate AI Answer](actions/generate-ai-answer.md) | create | Generates an AI answer in Moorcheh from your data. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Documents](actions/delete-documents.md) | DELETE | Deletes documents from a Moorcheh namespace by ID. |
-| [Get Documents](actions/get-documents.md) | GET | Retrieves specific documents from a Moorcheh namespace by ID. |
-| [Upload Text Data](actions/upload-text-data.md) | POST | Uploads text documents to a Moorcheh namespace. |
+| [Delete Documents](actions/delete-documents.md) | delete | Deletes documents from a Moorcheh namespace by ID. |
+| [Get Documents](actions/get-documents.md) | read | Retrieves specific documents from a Moorcheh namespace by ID. |
+| [Upload Text Data](actions/upload-text-data.md) | create | Uploads text documents to a Moorcheh namespace. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete File](actions/delete-file.md) | DELETE | Deletes files from a Moorcheh namespace in storage. |
+| [Delete File](actions/delete-file.md) | delete | Deletes files from a Moorcheh namespace in storage. |
 
 ### Namespace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Namespace](actions/create-namespace.md) | POST | Creates a new namespace in Moorcheh. |
-| [Delete Namespace](actions/delete-namespace.md) | DELETE | Deletes a namespace and its data from Moorcheh. |
-| [List Namespaces](actions/list-namespaces.md) | GET | Retrieves all namespaces in your Moorcheh account. |
+| [Create Namespace](actions/create-namespace.md) | create | Creates a new namespace in Moorcheh. |
+| [Delete Namespace](actions/delete-namespace.md) | delete | Deletes a namespace and its data from Moorcheh. |
+| [List Namespaces](actions/list-namespaces.md) | read | Retrieves all namespaces in your Moorcheh account. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search](actions/search.md) | GET | Finds relevant results in Moorcheh across selected namespaces. |
+| [Search](actions/search.md) | read | Finds relevant results in Moorcheh across selected namespaces. |
 
 ### Text Chunk
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Text Data](actions/fetch-text-data.md) | GET | Retrieves text chunks from a Moorcheh namespace with cursor pagination. |
+| [Fetch Text Data](actions/fetch-text-data.md) | read | Retrieves text chunks from a Moorcheh namespace with cursor pagination. |
 
 ### Upload Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Upload File URL](actions/get-upload-file-url.md) | POST | Generates a pre-signed file upload URL in Moorcheh. |
+| [Get Upload File URL](actions/get-upload-file-url.md) | create | Generates a pre-signed file upload URL in Moorcheh. |
 
 ### Vector
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Vectors](actions/delete-vectors.md) | DELETE | Deletes vectors from a Moorcheh namespace by ID. |
-| [Upload Vector Data](actions/upload-vector-data.md) | POST | Uploads vector data to a Moorcheh namespace. |
+| [Delete Vectors](actions/delete-vectors.md) | delete | Deletes vectors from a Moorcheh namespace by ID. |
+| [Upload Vector Data](actions/upload-vector-data.md) | create | Uploads vector data to a Moorcheh namespace. |
 

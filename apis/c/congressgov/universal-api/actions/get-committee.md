@@ -3,29 +3,40 @@
 Retrieves a committee from Congress.gov.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/congressgov/latest/actions/get-committee
+POST https://connect.mindcloud.co/v2/universal/apps/congressgov/actions/get-committee/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Congress.gov `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Congress.gov `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/congressgov/latest/actions/get-committee?connectionId=$CONNECTION_ID&chamber=house&committeeCode=hspw00" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/congressgov/actions/get-committee/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chamber": "house",
+    "committeeCode": "hspw00"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "chamber": "house",
-  "committeeCode": "hspw00"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/congressgov/latest/actions/get-committee?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/congressgov/actions/get-committee/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "chamber": "house",
+      "committeeCode": "hspw00"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

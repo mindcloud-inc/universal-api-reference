@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Nightfall.ai connection described i
 Retrieves violations from Nightfall.ai.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nightfallai/latest/actions/list-violations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nightfallai/actions/list-violations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nightfallai/latest/actions/list-violations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nightfallai/actions/list-violations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,27 +59,31 @@ See the full [List Violations action reference](actions/list-violations.md), or 
 Updates a finding annotation in Nightfall.ai.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/nightfallai/latest/actions/annotate-finding" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nightfallai/actions/annotate-finding/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "findingId": "string",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "findingId": "string",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nightfallai/latest/actions/annotate-finding', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nightfallai/actions/annotate-finding/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "findingId": "string",
-    "type": "string"
+    arguments: {
+      "findingId": "string",
+      "type": "string"
+    }
   })
 });
 

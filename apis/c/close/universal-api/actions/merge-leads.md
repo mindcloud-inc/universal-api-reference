@@ -3,26 +3,28 @@
 Merges two leads in Close.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/close/latest/actions/merge-leads
+POST https://connect.mindcloud.co/v2/universal/apps/close/actions/merge-leads/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Close `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Close `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/close/latest/actions/merge-leads" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/close/actions/merge-leads/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "destination": "string",
-  "source": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "destination": "string",
+    "source": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/close/latest/actions/merge-leads', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/close/actions/merge-leads/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/close/la
   },
   body: JSON.stringify({
     connectionId,
-    "destination": "string",
-    "source": "string"
+    arguments: {
+      "destination": "string",
+      "source": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,33 +3,37 @@
 Updates a storage connector in Claid AI by storage ID.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/claidAI/latest/actions/update-storage
+POST https://connect.mindcloud.co/v2/universal/apps/claidAI/actions/update-storage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Claid AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Claid AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/claidAI/latest/actions/update-storage" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/claidAI/actions/update-storage/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "storageId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "storageId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/claidAI/latest/actions/update-storage', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/claidAI/actions/update-storage/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "storageId": 1
+    arguments: {
+      "storageId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

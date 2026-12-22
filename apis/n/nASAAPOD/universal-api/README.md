@@ -11,29 +11,36 @@ Browse astronomy pictures with NASA APOD metadata.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get APOD Date Range](actions/get-apod-date-range.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nASAAPOD/latest/actions/get-apod-date-range?connectionId=$CONNECTION_ID&start_date=2026-05-07T12%3A00%3A00.000Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nASAAPOD/actions/get-apod-date-range/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "start_date": "2026-05-07T12:00:00.000Z"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Astronomy Picture
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Astronomy Picture of the Day](actions/get-astronomy-picture-of-the-day.md) | GET |  |
+| [Get Astronomy Picture of the Day](actions/get-astronomy-picture-of-the-day.md) | read |  |
 
 ### Astronomy Pictures
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get APOD Date Range](actions/get-apod-date-range.md) | GET |  |
-| [Get Random APODs](actions/get-random-apods.md) | GET |  |
+| [Get APOD Date Range](actions/get-apod-date-range.md) | read |  |
+| [Get Random APODs](actions/get-random-apods.md) | read |  |
 

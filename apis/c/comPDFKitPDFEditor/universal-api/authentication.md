@@ -1,6 +1,6 @@
 # ComPDFKit PDF Editor Universal API Authentication
 
-Every ComPDFKit PDF Editor API request through MindCloud uses a MindCloud API key and the `connectionId` of a ComPDFKit PDF Editor connection.
+Every ComPDFKit PDF Editor API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which ComPDFKit PDF Editor connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every ComPDFKit PDF Editor API request through MindCloud uses a MindCloud API ke
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [ComPDFKit PDF Editor action](README.md#actions-56) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when ComPDFKit PDF Editor has a default connection or only one valid connection.

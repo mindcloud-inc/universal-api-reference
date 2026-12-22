@@ -11,482 +11,487 @@ Manage members, forums, blogs, commerce, files, galleries, events, and other com
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Community Info](actions/get-community-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/invisionCommunity/latest/actions/get-community-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invisionCommunity/actions/get-community-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (116)
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Applications](actions/get-applications.md) | GET |  |
+| [Get Applications](actions/get-applications.md) | read |  |
 
 ### Assignment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Assignments](actions/list-assignments.md) | GET |  |
+| [List Assignments](actions/list-assignments.md) | read |  |
 
 ### Blog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blog](actions/get-blog.md) | GET |  |
-| [List Blogs](actions/list-blogs.md) | GET |  |
+| [Get Blog](actions/get-blog.md) | read |  |
+| [List Blogs](actions/list-blogs.md) | read |  |
 
 ### Blog Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blog Category](actions/get-blog-category.md) | GET |  |
-| [List Blog Categories](actions/list-blog-categories.md) | GET |  |
+| [Get Blog Category](actions/get-blog-category.md) | read |  |
+| [List Blog Categories](actions/list-blog-categories.md) | read |  |
 
 ### Blog Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blog Comment](actions/get-blog-comment.md) | GET |  |
-| [List Blog Comments](actions/list-blog-comments.md) | GET |  |
-| [List Blog Entry Comments](actions/list-blog-entry-comments.md) | GET |  |
+| [Get Blog Comment](actions/get-blog-comment.md) | read |  |
+| [List Blog Comments](actions/list-blog-comments.md) | read |  |
+| [List Blog Entry Comments](actions/list-blog-entry-comments.md) | read |  |
 
 ### Blog Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blog Entry](actions/get-blog-entry.md) | GET |  |
-| [List Blog Entries](actions/list-blog-entries.md) | GET |  |
+| [Get Blog Entry](actions/get-blog-entry.md) | read |  |
+| [List Blog Entries](actions/list-blog-entries.md) | read |  |
 
 ### Blog Entry Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blog Entry Category](actions/get-blog-entry-category.md) | GET |  |
-| [List Blog Entry Categories](actions/list-blog-entry-categories.md) | GET |  |
+| [Get Blog Entry Category](actions/get-blog-entry-category.md) | read |  |
+| [List Blog Entry Categories](actions/list-blog-entry-categories.md) | read |  |
 
 ### Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calendar](actions/get-calendar.md) | GET |  |
-| [List Calendars](actions/list-calendars.md) | GET |  |
+| [Get Calendar](actions/get-calendar.md) | read |  |
+| [List Calendars](actions/list-calendars.md) | read |  |
 
 ### Calendar Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calendar Comment](actions/get-calendar-comment.md) | GET |  |
-| [List Calendar Comments](actions/list-calendar-comments.md) | GET |  |
+| [Get Calendar Comment](actions/get-calendar-comment.md) | read |  |
+| [List Calendar Comments](actions/list-calendar-comments.md) | read |  |
 
 ### Calendar Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calendar Review](actions/get-calendar-review.md) | GET |  |
-| [List Calendar Reviews](actions/list-calendar-reviews.md) | GET |  |
+| [Get Calendar Review](actions/get-calendar-review.md) | read |  |
+| [List Calendar Reviews](actions/list-calendar-reviews.md) | read |  |
 
 ### Cloud Login Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Cloud Login Handler Member](actions/get-cloud-login-handler-member.md) | GET |  |
+| [Get Cloud Login Handler Member](actions/get-cloud-login-handler-member.md) | read |  |
 
 ### Club
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Club](actions/get-club.md) | GET |  |
-| [List Clubs](actions/list-clubs.md) | GET |  |
+| [Get Club](actions/get-club.md) | read |  |
+| [List Clubs](actions/list-clubs.md) | read |  |
 
 ### Club Content Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Club Content Types](actions/list-club-content-types.md) | GET |  |
+| [List Club Content Types](actions/list-club-content-types.md) | read |  |
 
 ### Club Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Club Member](actions/get-club-member.md) | GET |  |
-| [List Club Members](actions/list-club-members.md) | GET |  |
+| [Get Club Member](actions/get-club-member.md) | read |  |
+| [List Club Members](actions/list-club-members.md) | read |  |
 
 ### Club Node
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Club Nodes](actions/list-club-nodes.md) | GET |  |
+| [List Club Nodes](actions/list-club-nodes.md) | read |  |
 
 ### Cms Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CMS Category](actions/get-cms-category.md) | GET |  |
-| [List CMS Categories](actions/list-cms-categories.md) | GET |  |
+| [Get CMS Category](actions/get-cms-category.md) | read |  |
+| [List CMS Categories](actions/list-cms-categories.md) | read |  |
 
 ### Cms Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CMS Comment](actions/get-cms-comment.md) | GET |  |
-| [List CMS Comments](actions/list-cms-comments.md) | GET |  |
+| [Get CMS Comment](actions/get-cms-comment.md) | read |  |
+| [List CMS Comments](actions/list-cms-comments.md) | read |  |
 
 ### Cms Database
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CMS Database](actions/get-cms-database.md) | GET |  |
-| [List CMS Databases](actions/list-cms-databases.md) | GET |  |
+| [Get CMS Database](actions/get-cms-database.md) | read |  |
+| [List CMS Databases](actions/list-cms-databases.md) | read |  |
 
 ### Cms Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CMS Record](actions/get-cms-record.md) | GET |  |
-| [List CMS Records](actions/list-cms-records.md) | GET |  |
+| [Get CMS Record](actions/get-cms-record.md) | read |  |
+| [List CMS Records](actions/list-cms-records.md) | read |  |
 
 ### Cms Record Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List CMS Record Comments](actions/list-cms-record-comments.md) | GET |  |
+| [List CMS Record Comments](actions/list-cms-record-comments.md) | read |  |
 
 ### Cms Record Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List CMS Record Reviews](actions/list-cms-record-reviews.md) | GET |  |
+| [List CMS Record Reviews](actions/list-cms-record-reviews.md) | read |  |
 
 ### Cms Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CMS Review](actions/get-cms-review.md) | GET |  |
-| [List CMS Reviews](actions/list-cms-reviews.md) | GET |  |
+| [Get CMS Review](actions/get-cms-review.md) | read |  |
+| [List CMS Reviews](actions/list-cms-reviews.md) | read |  |
 
 ### Community
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Community Info](actions/get-community-info.md) | GET |  |
+| [Get Community Info](actions/get-community-info.md) | read |  |
 
 ### Content Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Content Items](actions/list-content-items.md) | GET |  |
+| [List Content Items](actions/list-content-items.md) | read |  |
 
 ### Converter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Converters](actions/list-converters.md) | GET |  |
+| [List Converters](actions/list-converters.md) | read |  |
 
 ### Course
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Course](actions/get-course.md) | GET |  |
-| [List Courses](actions/list-courses.md) | GET |  |
+| [Get Course](actions/get-course.md) | read |  |
+| [List Courses](actions/list-courses.md) | read |  |
 
 ### Download Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Download Category](actions/get-download-category.md) | GET |  |
-| [List Download Categories](actions/list-download-categories.md) | GET |  |
+| [Get Download Category](actions/get-download-category.md) | read |  |
+| [List Download Categories](actions/list-download-categories.md) | read |  |
 
 ### Download Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Download Comment](actions/get-download-comment.md) | GET |  |
-| [List Download Comments](actions/list-download-comments.md) | GET |  |
+| [Get Download Comment](actions/get-download-comment.md) | read |  |
+| [List Download Comments](actions/list-download-comments.md) | read |  |
 
 ### Download File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Download File](actions/get-download-file.md) | GET |  |
-| [List Download Files](actions/list-download-files.md) | GET |  |
+| [Get Download File](actions/get-download-file.md) | read |  |
+| [List Download Files](actions/list-download-files.md) | read |  |
 
 ### Download File Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Download File Comments](actions/list-download-file-comments.md) | GET |  |
+| [List Download File Comments](actions/list-download-file-comments.md) | read |  |
 
 ### Download File History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Download File History](actions/list-download-file-history.md) | GET |  |
+| [List Download File History](actions/list-download-file-history.md) | read |  |
 
 ### Download File Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Download File Reviews](actions/list-download-file-reviews.md) | GET |  |
+| [List Download File Reviews](actions/list-download-file-reviews.md) | read |  |
 
 ### Download Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Download Review](actions/get-download-review.md) | GET |  |
-| [List Download Reviews](actions/list-download-reviews.md) | GET |  |
+| [Get Download Review](actions/get-download-review.md) | read |  |
+| [List Download Reviews](actions/list-download-reviews.md) | read |  |
 
 ### Email Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Email](actions/get-my-email.md) | GET |  |
+| [Get My Email](actions/get-my-email.md) | read |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET |  |
-| [List Events](actions/list-events.md) | GET |  |
+| [Get Event](actions/get-event.md) | read |  |
+| [List Events](actions/list-events.md) | read |  |
 
 ### Event Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Comments](actions/list-event-comments.md) | GET |  |
+| [List Event Comments](actions/list-event-comments.md) | read |  |
 
 ### Event Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Reviews](actions/list-event-reviews.md) | GET |  |
+| [List Event Reviews](actions/list-event-reviews.md) | read |  |
 
 ### Event Rsvp
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event RSVP](actions/get-event-rsvp.md) | GET |  |
-| [List Event RSVPs](actions/list-event-rsvps.md) | GET |  |
+| [Get Event RSVP](actions/get-event-rsvp.md) | read |  |
+| [List Event RSVPs](actions/list-event-rsvps.md) | read |  |
 
 ### Featured Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Featured Content](actions/get-featured-content.md) | GET |  |
-| [List Featured Content](actions/list-featured-content.md) | GET |  |
+| [Get Featured Content](actions/get-featured-content.md) | read |  |
+| [List Featured Content](actions/list-featured-content.md) | read |  |
 
 ### Forum
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Forum](actions/get-forum.md) | GET |  |
-| [List Forums](actions/list-forums.md) | GET |  |
+| [Get Forum](actions/get-forum.md) | read |  |
+| [List Forums](actions/list-forums.md) | read |  |
 
 ### Gallery Album
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Gallery Album](actions/get-gallery-album.md) | GET |  |
-| [List Gallery Albums](actions/list-gallery-albums.md) | GET |  |
+| [Get Gallery Album](actions/get-gallery-album.md) | read |  |
+| [List Gallery Albums](actions/list-gallery-albums.md) | read |  |
 
 ### Gallery Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Gallery Category](actions/get-gallery-category.md) | GET |  |
-| [List Gallery Categories](actions/list-gallery-categories.md) | GET |  |
+| [Get Gallery Category](actions/get-gallery-category.md) | read |  |
+| [List Gallery Categories](actions/list-gallery-categories.md) | read |  |
 
 ### Gallery Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Gallery Comment](actions/get-gallery-comment.md) | GET |  |
-| [List Gallery Comments](actions/list-gallery-comments.md) | GET |  |
+| [Get Gallery Comment](actions/get-gallery-comment.md) | read |  |
+| [List Gallery Comments](actions/list-gallery-comments.md) | read |  |
 
 ### Gallery Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Gallery Review](actions/get-gallery-review.md) | GET |  |
-| [List Gallery Reviews](actions/list-gallery-reviews.md) | GET |  |
+| [Get Gallery Review](actions/get-gallery-review.md) | read |  |
+| [List Gallery Reviews](actions/list-gallery-reviews.md) | read |  |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group](actions/get-group.md) | GET |  |
-| [List Groups](actions/list-groups.md) | GET |  |
+| [Get Group](actions/get-group.md) | read |  |
+| [List Groups](actions/list-groups.md) | read |  |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Image](actions/get-image.md) | GET |  |
-| [List Images](actions/list-images.md) | GET |  |
+| [Get Image](actions/get-image.md) | read |  |
+| [List Images](actions/list-images.md) | read |  |
 
 ### Image Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Image Comments](actions/list-image-comments.md) | GET |  |
+| [List Image Comments](actions/list-image-comments.md) | read |  |
 
 ### Image Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Image Reviews](actions/list-image-reviews.md) | GET |  |
+| [List Image Reviews](actions/list-image-reviews.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### License Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get License Key](actions/get-license-key.md) | GET |  |
+| [Get License Key](actions/get-license-key.md) | read |  |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Member](actions/get-member.md) | GET |  |
-| [List Members](actions/list-members.md) | GET |  |
+| [Get Member](actions/get-member.md) | read |  |
+| [List Members](actions/list-members.md) | read |  |
 
 ### Member Follow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Member Follow](actions/get-member-follow.md) | GET |  |
-| [List Member Follows](actions/list-member-follows.md) | GET |  |
+| [Get Member Follow](actions/get-member-follow.md) | read |  |
+| [List Member Follows](actions/list-member-follows.md) | read |  |
 
 ### Member Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Member Messages](actions/list-member-messages.md) | GET |  |
+| [List Member Messages](actions/list-member-messages.md) | read |  |
 
 ### Member Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Member Notifications](actions/list-member-notifications.md) | GET |  |
+| [List Member Notifications](actions/list-member-notifications.md) | read |  |
 
 ### Member Warning
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Member Warning](actions/get-member-warning.md) | GET |  |
-| [List Member Warnings](actions/list-member-warnings.md) | GET |  |
+| [Get Member Warning](actions/get-member-warning.md) | read |  |
+| [List Member Warnings](actions/list-member-warnings.md) | read |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Message](actions/get-message.md) | GET |  |
-| [List Messages](actions/list-messages.md) | GET |  |
+| [Get Message](actions/get-message.md) | read |  |
+| [List Messages](actions/list-messages.md) | read |  |
 
 ### Message Reply
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Message Reply](actions/get-message-reply.md) | GET |  |
-| [List Message Replies](actions/list-message-replies.md) | GET |  |
+| [Get Message Reply](actions/get-message-reply.md) | read |  |
+| [List Message Replies](actions/list-message-replies.md) | read |  |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Post](actions/get-post.md) | GET |  |
-| [List Posts](actions/list-posts.md) | GET |  |
+| [Get Post](actions/get-post.md) | read |  |
+| [List Posts](actions/list-posts.md) | read |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET |  |
+| [Get My Profile](actions/get-my-profile.md) | read |  |
 
 ### Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Purchase](actions/get-purchase.md) | GET |  |
-| [List Purchases](actions/list-purchases.md) | GET |  |
+| [Get Purchase](actions/get-purchase.md) | read |  |
+| [List Purchases](actions/list-purchases.md) | read |  |
 
 ### Search Content Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Search Content Types](actions/list-search-content-types.md) | GET |  |
+| [List Search Content Types](actions/list-search-content-types.md) | read |  |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Content](actions/search-content.md) | GET |  |
+| [Search Content](actions/search-content.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tag](actions/get-tag.md) | GET |  |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [Get Tag](actions/get-tag.md) | read |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### Topic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Topic](actions/get-topic.md) | GET |  |
-| [List Topics](actions/list-topics.md) | GET |  |
+| [Get Topic](actions/get-topic.md) | read |  |
+| [List Topics](actions/list-topics.md) | read |  |
 
 ### Topic Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Topic Posts](actions/list-topic-posts.md) | GET |  |
+| [List Topic Posts](actions/list-topic-posts.md) | read |  |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction](actions/get-transaction.md) | GET |  |
-| [List Transactions](actions/list-transactions.md) | GET |  |
+| [Get Transaction](actions/get-transaction.md) | read |  |
+| [List Transactions](actions/list-transactions.md) | read |  |
 
 ### Venue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Venue](actions/get-venue.md) | GET |  |
-| [List Venues](actions/list-venues.md) | GET |  |
+| [Get Venue](actions/get-venue.md) | read |  |
+| [List Venues](actions/list-venues.md) | read |  |
 
 ### Warn Reason
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Warn Reason](actions/get-warn-reason.md) | GET |  |
-| [List Warn Reasons](actions/list-warn-reasons.md) | GET |  |
+| [Get Warn Reason](actions/get-warn-reason.md) | read |  |
+| [List Warn Reasons](actions/list-warn-reasons.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 
 ### Withdrawal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Withdrawal](actions/get-withdrawal.md) | GET |  |
-| [List Withdrawals](actions/list-withdrawals.md) | GET |  |
+| [Get Withdrawal](actions/get-withdrawal.md) | read |  |
+| [List Withdrawals](actions/list-withdrawals.md) | read |  |
 

@@ -11,34 +11,39 @@ Parse documents, extract structured data, and manage inbox schemas
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Inboxes](actions/list-inboxes.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airparser/latest/actions/list-inboxes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airparser/actions/list-inboxes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Extended Document Details](actions/get-extended-document-details.md) | GET | Retrieves extended document details from Airparser. |
-| [List Documents](actions/list-documents.md) | GET | Retrieves documents from an Airparser inbox. |
-| [Parse Document Async](actions/parse-document-async.md) | POST | Parses a document asynchronously in Airparser. |
-| [Parse Document Sync](actions/parse-document-sync.md) | POST | Parses a document synchronously in Airparser. |
+| [Get Extended Document Details](actions/get-extended-document-details.md) | read | Retrieves extended document details from Airparser. |
+| [List Documents](actions/list-documents.md) | read | Retrieves documents from an Airparser inbox. |
+| [Parse Document Async](actions/parse-document-async.md) | create | Parses a document asynchronously in Airparser. |
+| [Parse Document Sync](actions/parse-document-sync.md) | create | Parses a document synchronously in Airparser. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clone Extraction Schema](actions/clone-extraction-schema.md) | POST | Clones an extraction schema between Airparser inboxes. |
-| [Create Or Update Extraction Schema](actions/create-or-update-extraction-schema.md) | PUT | Creates or updates an extraction schema in Airparser. |
-| [Delete Inbox](actions/delete-inbox.md) | DELETE | Deletes an existing inbox from Airparser. |
-| [List Inboxes](actions/list-inboxes.md) | GET | Retrieves all inbox records from Airparser. |
+| [Clone Extraction Schema](actions/clone-extraction-schema.md) | create | Clones an extraction schema between Airparser inboxes. |
+| [Create Or Update Extraction Schema](actions/create-or-update-extraction-schema.md) | update | Creates or updates an extraction schema in Airparser. |
+| [Delete Inbox](actions/delete-inbox.md) | delete | Deletes an existing inbox from Airparser. |
+| [List Inboxes](actions/list-inboxes.md) | read | Retrieves all inbox records from Airparser. |
 

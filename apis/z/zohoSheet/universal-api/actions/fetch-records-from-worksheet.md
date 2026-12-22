@@ -3,29 +3,40 @@
 Retrieves records from a worksheet in Zoho Sheet.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/fetch-records-from-worksheet
+POST https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/fetch-records-from-worksheet/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Sheet `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Sheet `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/fetch-records-from-worksheet?connectionId=$CONNECTION_ID&resourceId=string&worksheetName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/fetch-records-from-worksheet/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "resourceId": "string",
+    "worksheetName": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "resourceId": "string",
-  "worksheetName": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/fetch-records-from-worksheet?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/fetch-records-from-worksheet/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "resourceId": "string",
+      "worksheetName": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

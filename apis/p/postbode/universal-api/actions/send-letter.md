@@ -3,30 +3,32 @@
 Creates and sends a letter from a Postbode mailbox.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/postbode/latest/actions/send-letter
+POST https://connect.mindcloud.co/v2/universal/apps/postbode/actions/send-letter/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Postbode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Postbode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postbode/latest/actions/send-letter" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postbode/actions/send-letter/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mailboxId": "155198",
-  "documents[]": [
-    {}
-  ],
-  "documents[].name": "letter.pdf",
-  "documents[].content": "Base64-encoded PDF"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mailboxId": "155198",
+    "documents[]": [
+      {}
+    ],
+    "documents[].name": "letter.pdf",
+    "documents[].content": "Base64-encoded PDF"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postbode/latest/actions/send-letter', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postbode/actions/send-letter/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/postbode
   },
   body: JSON.stringify({
     connectionId,
-    "mailboxId": "155198",
-    "documents[]": [{}],
-    "documents[].name": "letter.pdf",
-    "documents[].content": "Base64-encoded PDF"
+    arguments: {
+      "mailboxId": "155198",
+      "documents[]": [{}],
+      "documents[].name": "letter.pdf",
+      "documents[].content": "Base64-encoded PDF"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

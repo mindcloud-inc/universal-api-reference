@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Column connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/column/latest/actions/list-financial-institutions?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/column/actions/list-financial-institutions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/column/latest/actions/list-financial-institutions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/column/actions/list-financial-institutions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,25 +74,29 @@ See the full [List Financial Institutions action reference](actions/list-financi
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/column/latest/actions/cancel-ach-transfer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/column/actions/cancel-ach-transfer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "achTransferId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "achTransferId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/column/latest/actions/cancel-ach-transfer', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/column/actions/cancel-ach-transfer/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "achTransferId": "string"
+    arguments: {
+      "achTransferId": "string"
+    }
   })
 });
 

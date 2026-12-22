@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Refiner connection described in [au
 Retrieves information about your Refiner account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/refiner/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/refiner/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/refiner/latest/actions/get-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/refiner/actions/get-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [Get Account Info action reference](actions/get-account-info.md), o
 Adds a user to a manual segment in Refiner.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/refiner/latest/actions/add-user-to-segment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/refiner/actions/add-user-to-segment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "segmentUuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "segmentUuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/refiner/latest/actions/add-user-to-segment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/refiner/actions/add-user-to-segment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/refiner/
   },
   body: JSON.stringify({
     connectionId,
-    "segmentUuid": "string"
+    arguments: {
+      "segmentUuid": "string"
+    }
   })
 });
 

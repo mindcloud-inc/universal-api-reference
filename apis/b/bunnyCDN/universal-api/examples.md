@@ -7,19 +7,26 @@ These examples use the MindCloud API key and BunnyCDN connection described in [a
 Retrieves all pull zones from BunnyCDN.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/list-pull-zones?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/list-pull-zones/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/list-pull-zones?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/list-pull-zones/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,20 +55,22 @@ See the full [List Pull Zones action reference](actions/list-pull-zones.md), or 
 Adds a custom certificate to a BunnyCDN pull zone.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/add-custom-certificate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/add-custom-certificate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "hostname": "Ava Chen",
-  "certificate": "string",
-  "certificateKey": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "hostname": "Ava Chen",
+    "certificate": "string",
+    "certificateKey": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/add-custom-certificate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/add-custom-certificate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,10 +78,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bunnyCDN
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "hostname": "Ava Chen",
-    "certificate": "string",
-    "certificateKey": "string"
+    arguments: {
+      "id": "string",
+      "hostname": "Ava Chen",
+      "certificate": "string",
+      "certificateKey": "string"
+    }
   })
 });
 

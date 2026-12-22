@@ -11,138 +11,145 @@ Manage products, orders, customers, and inventory levels
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shopify/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shopify/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (27)
 
 ### Admin Graphql Api
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [GraphQL - Get Records (Paginated)](actions/graphql-get-records-paginated.md) | GET | Retrieves records from Shopify with paginated GraphQL queries. |
-| [GraphQL - Get Records (Unwrapped Edges)](actions/graphql-get-records-unwrapped-edges.md) | GET | Retrieves records from Shopify from nested GraphQL edges. |
+| [GraphQL - Get Records (Paginated)](actions/graphql-get-records-paginated.md) | read | Retrieves records from Shopify with paginated GraphQL queries. |
+| [GraphQL - Get Records (Unwrapped Edges)](actions/graphql-get-records-unwrapped-edges.md) | read | Retrieves records from Shopify from nested GraphQL edges. |
 
 ### Catalogs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Publication Channels](actions/list-publication-channels.md) | GET | Retrieves publication channels from Shopify. |
-| [List Selling Plan Groups](actions/list-selling-plan-groups.md) | GET | Retrieves selling plan groups from Shopify. |
+| [List Publication Channels](actions/list-publication-channels.md) | read | Retrieves publication channels from Shopify. |
+| [List Selling Plan Groups](actions/list-selling-plan-groups.md) | read | Retrieves selling plan groups from Shopify. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST |  |
-| [List Companies](actions/list-companies-graphql.md) | GET | Retrieves companies from Shopify with GraphQL. |
+| [Create Company](actions/create-company.md) | create |  |
+| [List Companies](actions/list-companies-graphql.md) | read | Retrieves companies from Shopify with GraphQL. |
 
 ### Company Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Customer to Company](actions/assign-customer-to-company.md) | PUT |  |
-| [Create Company Contact](actions/create-company-contact.md) | POST |  |
+| [Assign Customer to Company](actions/assign-customer-to-company.md) | update |  |
+| [Create Company Contact](actions/create-company-contact.md) | create |  |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Deleted Product Events](actions/list-deleted-product-events.md) | GET | Retrieves deleted product events from Shopify. |
+| [List Deleted Product Events](actions/list-deleted-product-events.md) | read | Retrieves deleted product events from Shopify. |
 
 ### Inventory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Start Inventory Bulk Export](actions/start-inventory-bulk-export.md) | GET |  |
+| [Start Inventory Bulk Export](actions/start-inventory-bulk-export.md) | read |  |
 
 ### Inventory Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inventory Bulk Export Status](actions/get-inventory-bulk-export-status.md) | GET |  |
+| [Get Inventory Bulk Export Status](actions/get-inventory-bulk-export-status.md) | read |  |
 
 ### Inventory Levels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Activate Inventory Item](actions/activate-inventory-item.md) | POST | Activates an inventory item in Shopify. |
+| [Activate Inventory Item](actions/activate-inventory-item.md) | create | Activates an inventory item in Shopify. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Locations](actions/list-locations.md) | GET | Retrieves locations from Shopify. |
+| [List Locations](actions/list-locations.md) | read | Retrieves locations from Shopify. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Tags to Order](actions/add-tags-to-order.md) | PUT |  |
+| [Add Tags to Order](actions/add-tags-to-order.md) | update |  |
 
 ### Order Fulfillment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order Fulfillment](actions/create-order-fulfillment-graph-ql.md) | POST |  |
+| [Create Order Fulfillment](actions/create-order-fulfillment-graph-ql.md) | create |  |
 
 ### Order Payment Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Payment Transactions](actions/get-order-transactions-graph-ql.md) | GET |  |
+| [List Order Payment Transactions](actions/get-order-transactions-graph-ql.md) | read |  |
 
 ### Price List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Price Lists](actions/list-price-lists.md) | GET |  |
-| [Set Fixed Price on Price List](actions/set-fixed-price-on-price-list.md) | PUT |  |
+| [List Price Lists](actions/list-price-lists.md) | read |  |
+| [Set Fixed Price on Price List](actions/set-fixed-price-on-price-list.md) | update |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Product](actions/create-or-update-product.md) | PUT |  |
+| [Create or Update Product](actions/create-or-update-product.md) | update |  |
 
 ### Product Variants
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Variant by SKU](actions/get-product-variant-by-sku.md) | GET | Finds product variants in Shopify by SKU. |
-| [List Product Variants](actions/list-product-variants.md) | GET | Retrieves product variants from Shopify. |
+| [Get Product Variant by SKU](actions/get-product-variant-by-sku.md) | read | Finds product variants in Shopify by SKU. |
+| [List Product Variants](actions/list-product-variants.md) | read | Retrieves product variants from Shopify. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Shopify with GraphQL. |
-| [Update Product (GraphQL)](actions/update-product-graphql.md) | PUT | Updates an existing product in Shopify. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Shopify with GraphQL. |
+| [Update Product (GraphQL)](actions/update-product-graphql.md) | update | Updates an existing product in Shopify. |
 
 ### Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers-graphql.md) | GET | Retrieves customers from Shopify with GraphQL. |
+| [List Customers](actions/list-customers-graphql.md) | read | Retrieves customers from Shopify with GraphQL. |
 
 ### Sales Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Orders](actions/list-all-orders-graphql.md) | GET | Retrieves orders from Shopify with GraphQL. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Shopify with GraphQL. |
+| [List All Orders](actions/list-all-orders-graphql.md) | read | Retrieves orders from Shopify with GraphQL. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Shopify with GraphQL. |
 
 ### Webhooks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Subscription (HTTP)](actions/create-webhook-subscription-http.md) | POST | Creates an HTTP webhook subscription in Shopify. |
+| [Create Webhook Subscription (HTTP)](actions/create-webhook-subscription-http.md) | create | Creates an HTTP webhook subscription in Shopify. |
 

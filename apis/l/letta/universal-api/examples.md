@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Letta connection described in [auth
 Retrieves a list of agents from Letta.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/letta/latest/actions/list-agents?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/letta/actions/list-agents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/letta/latest/actions/list-agents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/letta/actions/list-agents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,27 +61,31 @@ See the full [List Agents action reference](actions/list-agents.md), or [try it 
 Attaches a tool to an agent in Letta.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/letta/latest/actions/attach-tool-to-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/letta/actions/attach-tool-to-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "toolId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "toolId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/letta/latest/actions/attach-tool-to-agent', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/letta/actions/attach-tool-to-agent/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "toolId": "string"
+    arguments: {
+      "agentId": "string",
+      "toolId": "string"
+    }
   })
 });
 

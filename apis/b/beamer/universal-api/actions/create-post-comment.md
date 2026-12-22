@@ -3,26 +3,28 @@
 Creates a new post comment in Beamer.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/beamer/latest/actions/create-post-comment
+POST https://connect.mindcloud.co/v2/universal/apps/beamer/actions/create-post-comment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Beamer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Beamer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/beamer/latest/actions/create-post-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beamer/actions/create-post-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "postId": 1,
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "postId": 1,
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/beamer/latest/actions/create-post-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beamer/actions/create-post-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/beamer/l
   },
   body: JSON.stringify({
     connectionId,
-    "postId": 1,
-    "text": "string"
+    arguments: {
+      "postId": 1,
+      "text": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

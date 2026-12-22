@@ -11,30 +11,35 @@ Browse and export RÚIAN public registry data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get all layers and tables](actions/get-all-layers-and-tables.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rUIANAPI/latest/actions/get-all-layers-and-tables?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rUIANAPI/actions/get-all-layers-and-tables/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Services
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all layers and tables](actions/get-all-layers-and-tables.md) | GET | Retrieves layers and tables from RUIAN API. |
-| [Get layer details](actions/get-layer-details.md) | GET | Retrieves layer details from RUIAN API. |
-| [Get service details](actions/get-service-details.md) | GET | Retrieves service details from RUIAN API. |
+| [Get all layers and tables](actions/get-all-layers-and-tables.md) | read | Retrieves layers and tables from RUIAN API. |
+| [Get layer details](actions/get-layer-details.md) | read | Retrieves layer details from RUIAN API. |
+| [Get service details](actions/get-service-details.md) | read | Retrieves service details from RUIAN API. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query layer features](actions/query-layer-features.md) | GET | Retrieves layer features from RUIAN API. |
+| [Query layer features](actions/query-layer-features.md) | read | Retrieves layer features from RUIAN API. |
 

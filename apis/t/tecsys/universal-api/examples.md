@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Tecsys connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tecsys/latest/actions/search-customers?connectionId=$CONNECTION_ID&customer=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tecsys/actions/search-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customer": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "customer": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tecsys/latest/actions/search-customers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tecsys/actions/search-customers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customer": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,17 +66,19 @@ See the full [Search Customers action reference](actions/search-customers.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tecsys/latest/actions/create-or-update-staging-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tecsys/actions/create-or-update-staging-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dmsStgOrdWebBc": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dmsStgOrdWebBc": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tecsys/latest/actions/create-or-update-staging-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tecsys/actions/create-or-update-staging-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,7 +86,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tecsys/l
   },
   body: JSON.stringify({
     connectionId,
-    "dmsStgOrdWebBc": {}
+    arguments: {
+      "dmsStgOrdWebBc": {}
+    }
   })
 });
 

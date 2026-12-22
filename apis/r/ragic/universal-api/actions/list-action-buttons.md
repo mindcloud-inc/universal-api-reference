@@ -3,29 +3,40 @@
 Retrieves action buttons from Ragic.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ragic/latest/actions/list-action-buttons
+POST https://connect.mindcloud.co/v2/universal/apps/ragic/actions/list-action-buttons/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ragic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ragic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ragic/latest/actions/list-action-buttons?connectionId=$CONNECTION_ID&tabFolderPath=ragic-setup&sheetIndex=8" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ragic/actions/list-action-buttons/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tabFolderPath": "ragic-setup",
+    "sheetIndex": "8"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "tabFolderPath": "ragic-setup",
-  "sheetIndex": "8"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ragic/latest/actions/list-action-buttons?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ragic/actions/list-action-buttons/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "tabFolderPath": "ragic-setup",
+      "sheetIndex": "8"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

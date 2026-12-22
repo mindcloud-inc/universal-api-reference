@@ -3,29 +3,31 @@
 Creates a new experiment in GrowthBook.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/post-experiment
+POST https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/post-experiment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GrowthBook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GrowthBook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/post-experiment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/post-experiment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "trackingKey": "sample",
-  "name": "sample",
-  "variations[]": [
-    "sample"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "trackingKey": "sample",
+    "name": "sample",
+    "variations[]": [
+      "sample"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/post-experiment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/post-experiment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,10 +35,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/growthBo
   },
   body: JSON.stringify({
     connectionId,
-    "trackingKey": "sample",
-    "name": "sample",
-    "variations[]": ["sample"],
-    "variations[]": ["sample"]
+    arguments: {
+      "trackingKey": "sample",
+      "name": "sample",
+      "variations[]": ["sample"],
+      "variations[]": ["sample"]
+    }
   })
 });
 
@@ -45,7 +49,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

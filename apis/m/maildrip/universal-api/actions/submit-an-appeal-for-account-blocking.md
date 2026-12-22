@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/submit-an-appeal-for-account-blocking
+POST https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/submit-an-appeal-for-account-blocking/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Maildrip `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Maildrip `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/submit-an-appeal-for-account-blocking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/submit-an-appeal-for-account-blocking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reason": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reason": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/submit-an-appeal-for-account-blocking', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/submit-an-appeal-for-account-blocking/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/maildrip
   },
   body: JSON.stringify({
     connectionId,
-    "reason": "string"
+    arguments: {
+      "reason": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

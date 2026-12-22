@@ -3,28 +3,38 @@
 Removes a user from a manual segment in Refiner.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/refiner/latest/actions/remove-user-from-segment
+POST https://connect.mindcloud.co/v2/universal/apps/refiner/actions/remove-user-from-segment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Refiner `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Refiner `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/refiner/latest/actions/remove-user-from-segment?connectionId=$CONNECTION_ID&segmentUuid=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/refiner/actions/remove-user-from-segment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "segmentUuid": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "segmentUuid": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/refiner/latest/actions/remove-user-from-segment?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/refiner/actions/remove-user-from-segment/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "segmentUuid": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

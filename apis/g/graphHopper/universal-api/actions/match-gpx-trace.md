@@ -3,29 +3,40 @@
 Matches a GPX trace in GraphHopper.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/graphHopper/latest/actions/match-gpx-trace
+POST https://connect.mindcloud.co/v2/universal/apps/graphHopper/actions/match-gpx-trace/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GraphHopper `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GraphHopper `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/graphHopper/latest/actions/match-gpx-trace?connectionId=$CONNECTION_ID&gpx=string&profile=car" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/graphHopper/actions/match-gpx-trace/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "gpx": "string",
+    "profile": "car"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "gpx": "string",
-  "profile": "car"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/graphHopper/latest/actions/match-gpx-trace?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/graphHopper/actions/match-gpx-trace/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "gpx": "string",
+      "profile": "car"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

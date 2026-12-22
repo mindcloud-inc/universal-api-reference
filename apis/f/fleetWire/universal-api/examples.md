@@ -7,19 +7,26 @@ These examples use the MindCloud API key and FleetWire connection described in [
 Retrieves bookings from FleetWire.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fleetWire/latest/actions/list-bookings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetWire/actions/list-bookings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fleetWire/latest/actions/list-bookings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fleetWire/actions/list-bookings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,35 +57,12 @@ See the full [List Bookings action reference](actions/list-bookings.md), or [try
 Creates a new booking in FleetWire.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fleetWire/latest/actions/create-booking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetWire/actions/create-booking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "version": "v2",
-  "listingId": "string",
-  "start": "string",
-  "end": "string",
-  "customerFirstName": "Ava",
-  "customerLastName": "Chen",
-  "customerEmail": "ava@example.com",
-  "customerPhone": "string",
-  "isPrimaryCustomer": true,
-  "customerPhoneNumber": "string",
-  "agreeToTerms": true,
-  "customerDob": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetWire/latest/actions/create-booking', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "version": "v2",
     "listingId": "string",
     "start": "string",
@@ -91,6 +75,33 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetWir
     "customerPhoneNumber": "string",
     "agreeToTerms": true,
     "customerDob": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fleetWire/actions/create-booking/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "version": "v2",
+      "listingId": "string",
+      "start": "string",
+      "end": "string",
+      "customerFirstName": "Ava",
+      "customerLastName": "Chen",
+      "customerEmail": "ava@example.com",
+      "customerPhone": "string",
+      "isPrimaryCustomer": true,
+      "customerPhoneNumber": "string",
+      "agreeToTerms": true,
+      "customerDob": "string"
+    }
   })
 });
 

@@ -3,30 +3,42 @@
 Retrieves repository content from GitHub.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/gitHubUtils/latest/actions/get-repository-content
+POST https://connect.mindcloud.co/v2/universal/apps/gitHubUtils/actions/get-repository-content/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GitHub Utils `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GitHub Utils `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gitHubUtils/latest/actions/get-repository-content?connectionId=$CONNECTION_ID&owner=string&repo=string&path=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gitHubUtils/actions/get-repository-content/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "owner": "string",
+    "repo": "string",
+    "path": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "owner": "string",
-  "repo": "string",
-  "path": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gitHubUtils/latest/actions/get-repository-content?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gitHubUtils/actions/get-repository-content/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "owner": "string",
+      "repo": "string",
+      "path": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,46 +11,51 @@ BetterContact enriches contact and lead records with waterfall email and phone d
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Credit Balance](actions/check-credit-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/betterContact/latest/actions/check-credit-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/betterContact/actions/check-credit-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Credit Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Credit Balance](actions/check-credit-balance.md) | GET | Retrieves the current BetterContact credit balance and account email. |
+| [Check Credit Balance](actions/check-credit-balance.md) | read | Retrieves the current BetterContact credit balance and account email. |
 
 ### Enrichment Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Enrichment](actions/create-enrichment.md) | POST | Creates an asynchronous BetterContact contact enrichment request. |
+| [Create Enrichment](actions/create-enrichment.md) | create | Creates an asynchronous BetterContact contact enrichment request. |
 
 ### Enrichment Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Enrichment Results](actions/get-enrichment-results.md) | GET | Retrieves BetterContact enrichment results by request ID. |
+| [Get Enrichment Results](actions/get-enrichment-results.md) | read | Retrieves BetterContact enrichment results by request ID. |
 
 ### Lead Finder Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lead Finder Search](actions/create-lead-finder-search.md) | POST | Creates an asynchronous BetterContact lead finder search. |
+| [Create Lead Finder Search](actions/create-lead-finder-search.md) | create | Creates an asynchronous BetterContact lead finder search. |
 
 ### Lead Finder Search Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Lead Finder Search Results](actions/get-lead-finder-search-results.md) | GET | Retrieves BetterContact lead finder search results by request ID. |
+| [Get Lead Finder Search Results](actions/get-lead-finder-search-results.md) | read | Retrieves BetterContact lead finder search results by request ID. |
 

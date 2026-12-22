@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ProProfs Project connection describ
 Retrieves company details from ProProfs Project.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/proProfsProject/latest/actions/get-company?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proProfsProject/actions/get-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/proProfsProject/latest/actions/get-company?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/proProfsProject/actions/get-company/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -81,17 +88,19 @@ See the full [Get Company action reference](actions/get-company.md), or [try it 
 Creates a new client in ProProfs Project.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/proProfsProject/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proProfsProject/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "clientName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "clientName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/proProfsProject/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/proProfsProject/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -99,7 +108,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/proProfs
   },
   body: JSON.stringify({
     connectionId,
-    "clientName": "Ava Chen"
+    arguments: {
+      "clientName": "Ava Chen"
+    }
   })
 });
 

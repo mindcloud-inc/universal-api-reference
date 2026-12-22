@@ -11,172 +11,179 @@ Open railway traffic data for Finland from Fintraffic's Digitraffic service, inc
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get latest train by number](actions/get-latest-train-by-number.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/finnishRailwayTraffic/latest/actions/get-latest-train-by-number?connectionId=$CONNECTION_ID&trainNumber=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finnishRailwayTraffic/actions/get-latest-train-by-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "trainNumber": "1"
+  }
+}'
 ```
 
 ## Actions (31)
 
 ### Cause Category Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List cause category codes](actions/list-cause-category-codes.md) | GET | Retrieves cause category codes from Finnish Railway Traffic. |
+| [List cause category codes](actions/list-cause-category-codes.md) | read | Retrieves cause category codes from Finnish Railway Traffic. |
 
 ### Detailed Cause Category Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List detailed cause category codes](actions/list-detailed-cause-category-codes.md) | GET | Retrieves detailed cause category codes from Finnish Railway Traffic. |
+| [List detailed cause category codes](actions/list-detailed-cause-category-codes.md) | read | Retrieves detailed cause category codes from Finnish Railway Traffic. |
 
 ### Live Train
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List live trains](actions/list-live-trains.md) | GET | Retrieves live trains from Finnish Railway Traffic. |
-| [List live trains by station](actions/list-live-trains-by-station.md) | GET | Retrieves live trains for a station from Finnish Railway Traffic. |
-| [Search live trains between stations](actions/search-live-trains-between-stations.md) | GET | Finds live trains between stations in Finnish Railway Traffic. |
+| [List live trains](actions/list-live-trains.md) | read | Retrieves live trains from Finnish Railway Traffic. |
+| [List live trains by station](actions/list-live-trains-by-station.md) | read | Retrieves live trains for a station from Finnish Railway Traffic. |
+| [Search live trains between stations](actions/search-live-trains-between-stations.md) | read | Finds live trains between stations in Finnish Railway Traffic. |
 
 ### Passenger Information Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List active passenger information messages](actions/list-active-passenger-information-messages.md) | GET | Retrieves active passenger information messages from Finnish Railway Traffic. |
-| [List passenger information messages updated after date](actions/list-passenger-information-messages-updated-after-date.md) | GET | Retrieves passenger information messages updated after a date in Finnish Railway Traffic. |
+| [List active passenger information messages](actions/list-active-passenger-information-messages.md) | read | Retrieves active passenger information messages from Finnish Railway Traffic. |
+| [List passenger information messages updated after date](actions/list-passenger-information-messages-updated-after-date.md) | read | Retrieves passenger information messages updated after a date in Finnish Railway Traffic. |
 
 ### Railway Operator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List operators](actions/list-operators.md) | GET | Retrieves operators from Finnish Railway Traffic. |
+| [List operators](actions/list-operators.md) | read | Retrieves operators from Finnish Railway Traffic. |
 
 ### Railway Station
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List stations](actions/list-stations.md) | GET | Retrieves stations from Finnish Railway Traffic. |
+| [List stations](actions/list-stations.md) | read | Retrieves stations from Finnish Railway Traffic. |
 
 ### Railway Station Geojson
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List stations as GeoJSON](actions/list-stations-as-geojson.md) | GET | Retrieves stations as GeoJSON from Finnish Railway Traffic. |
+| [List stations as GeoJSON](actions/list-stations-as-geojson.md) | read | Retrieves stations as GeoJSON from Finnish Railway Traffic. |
 
 ### Routeset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List routesets updated after version](actions/list-routesets-updated-after-version.md) | GET | Retrieves routesets updated after a version in Finnish Railway Traffic. |
+| [List routesets updated after version](actions/list-routesets-updated-after-version.md) | read | Retrieves routesets updated after a version in Finnish Railway Traffic. |
 
 ### Third Cause Category Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List third cause category codes](actions/list-third-cause-category-codes.md) | GET | Retrieves third cause category codes from Finnish Railway Traffic. |
+| [List third cause category codes](actions/list-third-cause-category-codes.md) | read | Retrieves third cause category codes from Finnish Railway Traffic. |
 
 ### Timetable Period
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List timetable periods](actions/list-timetable-periods.md) | GET | Retrieves timetable periods from Finnish Railway Traffic. |
+| [List timetable periods](actions/list-timetable-periods.md) | read | Retrieves timetable periods from Finnish Railway Traffic. |
 
 ### Track Section
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List track sections](actions/list-track-sections.md) | GET | Retrieves track sections from Finnish Railway Traffic. |
+| [List track sections](actions/list-track-sections.md) | read | Retrieves track sections from Finnish Railway Traffic. |
 
 ### Trackwork Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List trackwork notifications](actions/list-trackwork-notifications.md) | GET | Retrieves trackwork notifications in JSON from Finnish Railway Traffic. |
+| [List trackwork notifications](actions/list-trackwork-notifications.md) | read | Retrieves trackwork notifications in JSON from Finnish Railway Traffic. |
 
 ### Trackwork Notification Geojson
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List trackwork notifications as GeoJSON](actions/list-trackwork-notifications-as-geojson.md) | GET | Retrieves trackwork notifications as GeoJSON from Finnish Railway Traffic. |
+| [List trackwork notifications as GeoJSON](actions/list-trackwork-notifications-as-geojson.md) | read | Retrieves trackwork notifications as GeoJSON from Finnish Railway Traffic. |
 
 ### Trackwork Notification Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List trackwork notification status](actions/list-trackwork-notification-status.md) | GET | Retrieves trackwork notification versions from Finnish Railway Traffic. |
+| [List trackwork notification status](actions/list-trackwork-notification-status.md) | read | Retrieves trackwork notification versions from Finnish Railway Traffic. |
 
 ### Traffic Restriction Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List traffic restriction notifications](actions/list-traffic-restriction-notifications.md) | GET | Retrieves traffic restriction notifications in JSON from Finnish Railway Traffic. |
+| [List traffic restriction notifications](actions/list-traffic-restriction-notifications.md) | read | Retrieves traffic restriction notifications in JSON from Finnish Railway Traffic. |
 
 ### Traffic Restriction Notification Geojson
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List traffic restriction notifications as GeoJSON](actions/list-traffic-restriction-notifications-as-geojson.md) | GET | Retrieves traffic restriction notifications as GeoJSON from Finnish Railway Traffic. |
+| [List traffic restriction notifications as GeoJSON](actions/list-traffic-restriction-notifications-as-geojson.md) | read | Retrieves traffic restriction notifications as GeoJSON from Finnish Railway Traffic. |
 
 ### Traffic Restriction Notification Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List traffic restriction notification status](actions/list-traffic-restriction-notification-status.md) | GET | Retrieves traffic restriction notification versions from Finnish Railway Traffic. |
+| [List traffic restriction notification status](actions/list-traffic-restriction-notification-status.md) | read | Retrieves traffic restriction notification versions from Finnish Railway Traffic. |
 
 ### Train
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get latest train by number](actions/get-latest-train-by-number.md) | GET | Retrieves the latest train by number from Finnish Railway Traffic. |
-| [List trains by departure date](actions/list-trains-by-departure-date.md) | GET | Retrieves trains by departure date from Finnish Railway Traffic. |
-| [List trains updated after version](actions/list-trains-updated-after-version.md) | GET | Retrieves trains updated after a version in Finnish Railway Traffic. |
+| [Get latest train by number](actions/get-latest-train-by-number.md) | read | Retrieves the latest train by number from Finnish Railway Traffic. |
+| [List trains by departure date](actions/list-trains-by-departure-date.md) | read | Retrieves trains by departure date from Finnish Railway Traffic. |
+| [List trains updated after version](actions/list-trains-updated-after-version.md) | read | Retrieves trains updated after a version in Finnish Railway Traffic. |
 
 ### Train Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List train categories](actions/list-train-categories.md) | GET | Retrieves train categories from Finnish Railway Traffic. |
+| [List train categories](actions/list-train-categories.md) | read | Retrieves train categories from Finnish Railway Traffic. |
 
 ### Train Composition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List compositions by departure date](actions/list-compositions-by-departure-date.md) | GET | Retrieves train compositions by departure date from Finnish Railway Traffic. |
-| [List compositions updated after version](actions/list-compositions-updated-after-version.md) | GET | Retrieves compositions updated after a version in Finnish Railway Traffic. |
+| [List compositions by departure date](actions/list-compositions-by-departure-date.md) | read | Retrieves train compositions by departure date from Finnish Railway Traffic. |
+| [List compositions updated after version](actions/list-compositions-updated-after-version.md) | read | Retrieves compositions updated after a version in Finnish Railway Traffic. |
 
 ### Train Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List latest train locations](actions/list-latest-train-locations.md) | GET | Retrieves latest train locations from Finnish Railway Traffic. |
+| [List latest train locations](actions/list-latest-train-locations.md) | read | Retrieves latest train locations from Finnish Railway Traffic. |
 
 ### Train Location Geojson
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List latest train locations as GeoJSON](actions/list-latest-train-locations-as-geojson.md) | GET | Retrieves latest train locations as GeoJSON from Finnish Railway Traffic. |
+| [List latest train locations as GeoJSON](actions/list-latest-train-locations-as-geojson.md) | read | Retrieves latest train locations as GeoJSON from Finnish Railway Traffic. |
 
 ### Train Running Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List train tracking messages updated after version](actions/list-train-tracking-messages-updated-after-version.md) | GET | Retrieves train tracking messages updated after a version in Finnish Railway Traffic. |
+| [List train tracking messages updated after version](actions/list-train-tracking-messages-updated-after-version.md) | read | Retrieves train tracking messages updated after a version in Finnish Railway Traffic. |
 
 ### Train Running Message Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List train running message rules](actions/list-train-running-message-rules.md) | GET | Retrieves train running message rules from Finnish Railway Traffic. |
+| [List train running message rules](actions/list-train-running-message-rules.md) | read | Retrieves train running message rules from Finnish Railway Traffic. |
 
 ### Train Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List train types](actions/list-train-types.md) | GET | Retrieves train types from Finnish Railway Traffic. |
+| [List train types](actions/list-train-types.md) | read | Retrieves train types from Finnish Railway Traffic. |
 

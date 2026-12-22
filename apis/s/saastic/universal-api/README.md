@@ -11,55 +11,60 @@ Saastic helps teams collect customer reviews, send review requests by email or S
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Customers](actions/list-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/saastic/latest/actions/list-customers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/saastic/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Charge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer Charge](actions/create-customer-charge.md) | POST | Creates a customer charge in Saastic. |
+| [Create Customer Charge](actions/create-customer-charge.md) | create | Creates a customer charge in Saastic. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Customer](actions/create-or-update-customer.md) | POST | Creates or updates a customer in Saastic. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Saastic. |
+| [Create or Update Customer](actions/create-or-update-customer.md) | create | Creates or updates a customer in Saastic. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Saastic. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Location](actions/create-location.md) | POST | Creates a new location in Saastic. |
-| [Update Location](actions/update-location.md) | PUT | Updates an existing location in Saastic. |
+| [Create Location](actions/create-location.md) | create | Creates a new location in Saastic. |
+| [Update Location](actions/update-location.md) | update | Updates an existing location in Saastic. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customer Messages](actions/list-customer-messages.md) | GET | Retrieves messages for a customer from Saastic. |
+| [List Customer Messages](actions/list-customer-messages.md) | read | Retrieves messages for a customer from Saastic. |
 
 ### Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customer Reviews](actions/list-customer-reviews.md) | GET | Retrieves reviews for a customer from Saastic. |
-| [List Reviews](actions/list-reviews.md) | GET | Retrieves reviews from Saastic. |
+| [List Customer Reviews](actions/list-customer-reviews.md) | read | Retrieves reviews for a customer from Saastic. |
+| [List Reviews](actions/list-reviews.md) | read | Retrieves reviews from Saastic. |
 
 ### Review Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Review Request](actions/create-review-request.md) | POST | Creates a review request in Saastic. |
+| [Create Review Request](actions/create-review-request.md) | create | Creates a review request in Saastic. |
 

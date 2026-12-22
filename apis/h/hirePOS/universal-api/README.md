@@ -11,89 +11,94 @@ Manage hire rentals, bookings, invoices, and equipment availability
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Authenticate](actions/authenticate.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hirePOS/latest/actions/authenticate?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hirePOS/actions/authenticate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Availability Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Availability](actions/get-availability.md) | GET | Retrieves item availability from HirePOS for a date range. |
+| [Get Availability](actions/get-availability.md) | read | Retrieves item availability from HirePOS for a date range. |
 
 ### Business
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate](actions/authenticate.md) | GET | Validates API credentials for a HirePOS account. |
+| [Authenticate](actions/authenticate.md) | read | Validates API credentials for a HirePOS account. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in HirePOS. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in HirePOS. |
 
 ### Dispatched Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Dispatched Today](actions/list-dispatched-today.md) | GET | Retrieves items dispatched today from HirePOS. |
+| [List Dispatched Today](actions/list-dispatched-today.md) | read | Retrieves items dispatched today from HirePOS. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Delivery Pickup Status](actions/get-delivery-pickup-status.md) | GET | Retrieves delivery and pickup status for an invoice from HirePOS. |
+| [Get Delivery Pickup Status](actions/get-delivery-pickup-status.md) | read | Retrieves delivery and pickup status for an invoice from HirePOS. |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Items](actions/list-items.md) | GET | Finds items in HirePOS by item search fields. |
+| [List Items](actions/list-items.md) | read | Finds items in HirePOS by item search fields. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lead](actions/create-lead.md) | POST | Creates a new lead in HirePOS. |
+| [Create Lead](actions/create-lead.md) | create | Creates a new lead in HirePOS. |
 
 ### Package
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Package](actions/get-package.md) | GET | Finds a package in HirePOS by package code. |
+| [Get Package](actions/get-package.md) | read | Finds a package in HirePOS by package code. |
 
 ### Returned Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Returned Today](actions/list-returned-today.md) | GET | Retrieves items returned today from HirePOS. |
+| [List Returned Today](actions/list-returned-today.md) | read | Retrieves items returned today from HirePOS. |
 
 ### Sales Stock Level
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sales Stock Levels](actions/list-sales-stock-levels.md) | GET | Retrieves sales stock levels from HirePOS as a CSV feed. |
+| [List Sales Stock Levels](actions/list-sales-stock-levels.md) | read | Retrieves sales stock levels from HirePOS as a CSV feed. |
 
 ### Website Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Website Booking](actions/create-website-booking.md) | POST | Creates a new website booking in HirePOS. |
-| [Get Website Booking](actions/get-website-booking.md) | GET | Retrieves a website booking from HirePOS by ID. |
+| [Create Website Booking](actions/create-website-booking.md) | create | Creates a new website booking in HirePOS. |
+| [Get Website Booking](actions/get-website-booking.md) | read | Retrieves a website booking from HirePOS by ID. |
 
 ### Website Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Last Website Order](actions/get-last-website-order.md) | GET | Retrieves a customer's last website order from HirePOS by email. |
+| [Get Last Website Order](actions/get-last-website-order.md) | read | Retrieves a customer's last website order from HirePOS by email. |
 

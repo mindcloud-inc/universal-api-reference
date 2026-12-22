@@ -3,31 +3,33 @@
 Creates a new email validation job from a file in Verifalia.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/verifalia/latest/actions/import-validation-file
+POST https://connect.mindcloud.co/v2/universal/apps/verifalia/actions/import-validation-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Verifalia `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Verifalia `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/verifalia/latest/actions/import-validation-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verifalia/actions/import-validation-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/verifalia/latest/actions/import-validation-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/verifalia/actions/import-validation-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

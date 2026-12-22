@@ -3,25 +3,27 @@
 Creates a new wallet in Poof.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/poof/latest/actions/create-a-wallet
+POST https://connect.mindcloud.co/v2/universal/apps/poof/actions/create-a-wallet/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Poof `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Poof `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/poof/latest/actions/create-a-wallet" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/poof/actions/create-a-wallet/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "currency": "polygon"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "currency": "polygon"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/poof/latest/actions/create-a-wallet', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/poof/actions/create-a-wallet/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/poof/lat
   },
   body: JSON.stringify({
     connectionId,
-    "currency": "polygon"
+    arguments: {
+      "currency": "polygon"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

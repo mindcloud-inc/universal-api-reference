@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Ambee connection described in [auth
 Retrieves location coordinates in Ambee by place name.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ambee/latest/actions/geocode-by-place?connectionId=$CONNECTION_ID&place=new%20york" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ambee/actions/geocode-by-place/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "place": "new york"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "place": "new york"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ambee/latest/actions/geocode-by-place?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ambee/actions/geocode-by-place/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "place": "new york"
+    }
+  })
 });
 
 const { success, data } = await response.json();

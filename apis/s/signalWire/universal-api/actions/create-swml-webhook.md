@@ -3,25 +3,27 @@
 Creates a new SWML webhook in SignalWire.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/signalWire/latest/actions/create-swml-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/signalWire/actions/create-swml-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SignalWire `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SignalWire `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/signalWire/latest/actions/create-swml-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signalWire/actions/create-swml-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "primaryRequestUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "primaryRequestUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signalWire/latest/actions/create-swml-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signalWire/actions/create-swml-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/signalWi
   },
   body: JSON.stringify({
     connectionId,
-    "primaryRequestUrl": "https://example.com"
+    arguments: {
+      "primaryRequestUrl": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

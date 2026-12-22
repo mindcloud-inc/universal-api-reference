@@ -11,140 +11,147 @@ Public cloud utility APIs for Microsoft Entra tenant information, identifier con
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check IP](actions/check-ip.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tophhieCloud/latest/actions/check-ip?connectionId=$CONNECTION_ID&ip=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tophhieCloud/actions/check-ip/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ip": "string"
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Apple Os Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Apple OS Version](actions/get-apple-os-version.md) | GET | Retrieves the latest Apple OS version for a device in Tophhie Cloud. |
+| [Get Apple OS Version](actions/get-apple-os-version.md) | read | Retrieves the latest Apple OS version for a device in Tophhie Cloud. |
 
 ### Blog Author
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Blog Authors](actions/list-blog-authors.md) | GET | Retrieves blog authors from Tophhie Cloud. |
+| [List Blog Authors](actions/list-blog-authors.md) | read | Retrieves blog authors from Tophhie Cloud. |
 
 ### Blog Information
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blog Info](actions/get-blog-info.md) | GET | Retrieves blog information from Tophhie Cloud. |
+| [Get Blog Info](actions/get-blog-info.md) | read | Retrieves blog information from Tophhie Cloud. |
 
 ### Blog Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blog Post](actions/get-blog-post.md) | GET | Retrieves a blog post from Tophhie Cloud. |
-| [List Blog Posts](actions/list-blog-posts.md) | GET | Retrieves blog posts from Tophhie Cloud. |
+| [Get Blog Post](actions/get-blog-post.md) | read | Retrieves a blog post from Tophhie Cloud. |
+| [List Blog Posts](actions/list-blog-posts.md) | read | Retrieves blog posts from Tophhie Cloud. |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Domain](actions/get-domain.md) | GET | Retrieves domain details from Tophhie Cloud. |
-| [List Domains](actions/list-domains.md) | GET | Retrieves domains from Tophhie Cloud. |
+| [Get Domain](actions/get-domain.md) | read | Retrieves domain details from Tophhie Cloud. |
+| [List Domains](actions/list-domains.md) | read | Retrieves domains from Tophhie Cloud. |
 
 ### Entra Id Conversion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Entra ID](actions/convert-entra-id.md) | GET | Converts an Entra ID object ID or SID in Tophhie Cloud. |
-| [Convert Entra IDs](actions/convert-entra-ids.md) | GET |  |
+| [Convert Entra ID](actions/convert-entra-id.md) | read | Converts an Entra ID object ID or SID in Tophhie Cloud. |
+| [Convert Entra IDs](actions/convert-entra-ids.md) | read |  |
 
 ### Entra Tenant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tenant Info](actions/get-tenant-info.md) | GET |  |
+| [Get Tenant Info](actions/get-tenant-info.md) | read |  |
 
 ### Guid
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate GUIDs](actions/generate-guids.md) | GET | Generates one or more GUIDs in Tophhie Cloud. |
+| [Generate GUIDs](actions/generate-guids.md) | read | Generates one or more GUIDs in Tophhie Cloud. |
 
 ### Ip Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check IP](actions/check-ip.md) | GET |  |
+| [Check IP](actions/check-ip.md) | read |  |
 
 ### Microsoft 365 Message Center Blog Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List M365 Message Center Blog Posts](actions/list-m365-message-center-blog-posts.md) | GET | Retrieves Microsoft 365 Message Center blog posts from Tophhie Cloud. |
+| [List M365 Message Center Blog Posts](actions/list-m365-message-center-blog-posts.md) | read | Retrieves Microsoft 365 Message Center blog posts from Tophhie Cloud. |
 
 ### Pds Accessibility Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get PDS Accessibility Score](actions/get-pds-accessibility-score.md) | GET |  |
+| [Get PDS Accessibility Score](actions/get-pds-accessibility-score.md) | read |  |
 
 ### Pds Blob Storage Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get PDS Blob Storage Stats](actions/get-pds-blob-storage-stats.md) | GET | Retrieves PDS blob storage stats from Tophhie Cloud. |
+| [Get PDS Blob Storage Stats](actions/get-pds-blob-storage-stats.md) | read | Retrieves PDS blob storage stats from Tophhie Cloud. |
 
 ### Pds Blob Storage Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get PDS Blob Storage Usage](actions/get-pds-blob-storage-usage.md) | GET | Retrieves PDS blob storage usage from Tophhie Cloud. |
-| [Get PDS Blob Storage Usage By DID](actions/get-pds-blob-storage-usage-by-did.md) | GET | Retrieves PDS blob storage usage by DID from Tophhie Cloud. |
+| [Get PDS Blob Storage Usage](actions/get-pds-blob-storage-usage.md) | read | Retrieves PDS blob storage usage from Tophhie Cloud. |
+| [Get PDS Blob Storage Usage By DID](actions/get-pds-blob-storage-usage-by-did.md) | read | Retrieves PDS blob storage usage by DID from Tophhie Cloud. |
 
 ### Pds Bluesky Heatmap
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get PDS Bluesky Heatmap](actions/get-pds-bluesky-heatmap.md) | GET | Retrieves PDS Bluesky heatmap data from Tophhie Cloud. |
+| [Get PDS Bluesky Heatmap](actions/get-pds-bluesky-heatmap.md) | read | Retrieves PDS Bluesky heatmap data from Tophhie Cloud. |
 
 ### Pds Handle Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify PDS Handle](actions/verify-pds-handle.md) | GET | Verifies PDS handle availability in Tophhie Cloud. |
+| [Verify PDS Handle](actions/verify-pds-handle.md) | read | Verifies PDS handle availability in Tophhie Cloud. |
 
 ### Pds Repository
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List PDS Repositories](actions/list-pds-repositories.md) | GET | Retrieves PDS repositories from Tophhie Cloud. |
+| [List PDS Repositories](actions/list-pds-repositories.md) | read | Retrieves PDS repositories from Tophhie Cloud. |
 
 ### Pds Tls Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check PDS TLS Domain](actions/check-pds-tls-domain.md) | GET | Verifies PDS TLS eligibility for a domain or handle in Tophhie Cloud. |
+| [Check PDS TLS Domain](actions/check-pds-tls-domain.md) | read | Verifies PDS TLS eligibility for a domain or handle in Tophhie Cloud. |
 
 ### Pds Uptime Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get PDS Uptime Stats](actions/get-pds-uptime-stats.md) | GET | Retrieves PDS uptime statistics from Tophhie Cloud. |
+| [Get PDS Uptime Stats](actions/get-pds-uptime-stats.md) | read | Retrieves PDS uptime statistics from Tophhie Cloud. |
 
 ### Redirect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Redirect](actions/get-redirect.md) | GET |  |
+| [Get Redirect](actions/get-redirect.md) | read |  |
 
 ### Timestamp Ticks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Timestamp Ticks](actions/generate-timestamp-ticks.md) | GET | Retrieves UTC timestamp ticks from Tophhie Cloud. |
+| [Generate Timestamp Ticks](actions/generate-timestamp-ticks.md) | read | Retrieves UTC timestamp ticks from Tophhie Cloud. |
 

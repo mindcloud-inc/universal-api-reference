@@ -11,31 +11,38 @@ Generate documents from Documint templates, list and manage templates, and merge
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Templates](actions/list-templates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/documint/latest/actions/list-templates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documint/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (5)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Merge Template](actions/merge-template.md) | POST | Creates a document from a template in Documint. |
+| [Merge Template](actions/merge-template.md) | create | Creates a document from a template in Documint. |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Template](actions/delete-template.md) | DELETE | Permanently deletes an existing template from Documint. |
-| [Get Template](actions/get-template.md) | GET | Retrieves a template from Documint by ID. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves a list of templates from Documint. |
-| [Update Template](actions/update-template.md) | PUT | Updates an existing template in Documint. |
+| [Delete Template](actions/delete-template.md) | delete | Permanently deletes an existing template from Documint. |
+| [Get Template](actions/get-template.md) | read | Retrieves a template from Documint by ID. |
+| [List Templates](actions/list-templates.md) | read | Retrieves a list of templates from Documint. |
+| [Update Template](actions/update-template.md) | update | Updates an existing template in Documint. |
 

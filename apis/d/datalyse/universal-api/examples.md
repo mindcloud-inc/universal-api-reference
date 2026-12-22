@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Datalyse connection described in [a
 Retrieves all company agents from Datalyse.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datalyse/latest/actions/get-all-agents?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datalyse/actions/get-all-agents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/datalyse/latest/actions/get-all-agents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datalyse/actions/get-all-agents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,27 +62,31 @@ See the full [Get All Agents action reference](actions/get-all-agents.md), or [t
 Adds a note to a company in Datalyse.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/datalyse/latest/actions/add-note-to-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datalyse/actions/add-note-to-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyLeadId": "string",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyLeadId": "string",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/datalyse/latest/actions/add-note-to-company', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datalyse/actions/add-note-to-company/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "companyLeadId": "string",
-    "text": "string"
+    arguments: {
+      "companyLeadId": "string",
+      "text": "string"
+    }
   })
 });
 

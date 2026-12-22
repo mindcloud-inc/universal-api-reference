@@ -3,29 +3,31 @@
 Creates a new view in Firebolt.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/create-view
+POST https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/create-view/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Firebolt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Firebolt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/create-view" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/create-view/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "engineUrl": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
-  "engineName": "mc_fb_act_20260422_engine",
-  "database": "mc_fb_act_20260422_db",
-  "viewName": "mc_stage3_20260422_view2",
-  "selectStatement": "SELECT 1 AS value"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engineUrl": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+    "engineName": "mc_fb_act_20260422_engine",
+    "database": "mc_fb_act_20260422_db",
+    "viewName": "mc_stage3_20260422_view2",
+    "selectStatement": "SELECT 1 AS value"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/create-view', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/create-view/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt
   },
   body: JSON.stringify({
     connectionId,
-    "engineUrl": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
-    "engineName": "mc_fb_act_20260422_engine",
-    "database": "mc_fb_act_20260422_db",
-    "viewName": "mc_stage3_20260422_view2",
-    "selectStatement": "SELECT 1 AS value"
+    arguments: {
+      "engineUrl": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+      "engineName": "mc_fb_act_20260422_engine",
+      "database": "mc_fb_act_20260422_db",
+      "viewName": "mc_stage3_20260422_view2",
+      "selectStatement": "SELECT 1 AS value"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,60 +11,68 @@ Track goals, analyze behavior, and run website experiments
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Project Goals](actions/get-project-goals.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/get-project-goals?connectionId=$CONNECTION_ID&portalName=Ava%20Chen&projectLinkname=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/get-project-goals/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "portalName": "Ava Chen",
+    "projectLinkname": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (19)
 
 ### Audience
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Predefined & Custom Audiences](actions/list-predefined-custom-audiences.md) | GET | Retrieves predefined and custom audiences from Zoho PageSense. |
-| [List Selected Audiences](actions/list-selected-audiences.md) | GET | Retrieves selected audiences from Zoho PageSense. |
-| [Update Experiment Audience](actions/update-experiment-audience.md) | PUT | Updates experiment audience settings in Zoho PageSense. |
+| [List Predefined & Custom Audiences](actions/list-predefined-custom-audiences.md) | read | Retrieves predefined and custom audiences from Zoho PageSense. |
+| [List Selected Audiences](actions/list-selected-audiences.md) | read | Retrieves selected audiences from Zoho PageSense. |
+| [Update Experiment Audience](actions/update-experiment-audience.md) | update | Updates experiment audience settings in Zoho PageSense. |
 
 ### Custom Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Event](actions/create-custom-event.md) | POST | Creates a custom event in Zoho PageSense. |
-| [List Custom Events](actions/list-custom-events.md) | GET | Retrieves custom events from Zoho PageSense. |
+| [Create Custom Event](actions/create-custom-event.md) | create | Creates a custom event in Zoho PageSense. |
+| [List Custom Events](actions/list-custom-events.md) | read | Retrieves custom events from Zoho PageSense. |
 
 ### Experiment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Experiment](actions/create-experiment.md) | POST | Creates an experiment in Zoho PageSense. |
-| [Get Experiment Details](actions/get-experiment-details.md) | GET | Retrieves experiment details from Zoho PageSense. |
-| [Publish Experiment](actions/publish-experiment.md) | PUT | Publishes an experiment in Zoho PageSense. |
-| [Update Experiment Variations](actions/update-experiment-variations.md) | PUT | Updates experiment variations in Zoho PageSense. |
+| [Create Experiment](actions/create-experiment.md) | create | Creates an experiment in Zoho PageSense. |
+| [Get Experiment Details](actions/get-experiment-details.md) | read | Retrieves experiment details from Zoho PageSense. |
+| [Publish Experiment](actions/publish-experiment.md) | update | Publishes an experiment in Zoho PageSense. |
+| [Update Experiment Variations](actions/update-experiment-variations.md) | update | Updates experiment variations in Zoho PageSense. |
 
 ### Goal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Goal for Experiment](actions/create-goal-for-experiment.md) | POST | Creates an experiment goal in Zoho PageSense. |
-| [Create Project Goal](actions/create-project-goal.md) | POST | Creates a project goal in Zoho PageSense. |
-| [Delete Goal for Experiment](actions/delete-goal-for-experiment.md) | DELETE | Deletes an experiment goal from Zoho PageSense. |
-| [Delete Project Goal](actions/delete-project-goal.md) | DELETE | Deletes a project goal from Zoho PageSense. |
-| [Get Project Goals](actions/get-project-goals.md) | GET | Retrieves project goals from Zoho PageSense. |
-| [Update Goal for Experiment](actions/update-goal-for-experiment.md) | PUT | Updates an experiment goal in Zoho PageSense. |
-| [Update Project Goal](actions/update-project-goal.md) | PUT | Updates an existing project goal in Zoho PageSense. |
+| [Create Goal for Experiment](actions/create-goal-for-experiment.md) | create | Creates an experiment goal in Zoho PageSense. |
+| [Create Project Goal](actions/create-project-goal.md) | create | Creates a project goal in Zoho PageSense. |
+| [Delete Goal for Experiment](actions/delete-goal-for-experiment.md) | delete | Deletes an experiment goal from Zoho PageSense. |
+| [Delete Project Goal](actions/delete-project-goal.md) | delete | Deletes a project goal from Zoho PageSense. |
+| [Get Project Goals](actions/get-project-goals.md) | read | Retrieves project goals from Zoho PageSense. |
+| [Update Goal for Experiment](actions/update-goal-for-experiment.md) | update | Updates an experiment goal in Zoho PageSense. |
+| [Update Project Goal](actions/update-project-goal.md) | update | Updates an existing project goal in Zoho PageSense. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Day-Wise Stats Reports](actions/day-wise-stats-reports.md) | GET | Retrieves day-wise stats reports from Zoho PageSense. |
-| [Individual Stats Report](actions/individual-stats-report.md) | GET | Retrieves an individual stats report from Zoho PageSense. |
-| [Total Stats Report](actions/total-stats-report.md) | GET | Retrieves a total stats report from Zoho PageSense. |
+| [Day-Wise Stats Reports](actions/day-wise-stats-reports.md) | read | Retrieves day-wise stats reports from Zoho PageSense. |
+| [Individual Stats Report](actions/individual-stats-report.md) | read | Retrieves an individual stats report from Zoho PageSense. |
+| [Total Stats Report](actions/total-stats-report.md) | read | Retrieves a total stats report from Zoho PageSense. |
 

@@ -11,86 +11,91 @@ Access Microsoft 365 Planner data through Microsoft Graph, including plans, buck
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoft365Planner/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Planner/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Microsoft 365 Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group](actions/get-group.md) | GET |  |
+| [Get Group](actions/get-group.md) | read |  |
 
 ### Microsoft 365 Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Groups](actions/list-groups.md) | GET |  |
+| [List Groups](actions/list-groups.md) | read |  |
 
 ### Planner Bucket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bucket](actions/create-bucket.md) | POST |  |
-| [Get Bucket](actions/get-bucket.md) | GET |  |
+| [Create Bucket](actions/create-bucket.md) | create |  |
+| [Get Bucket](actions/get-bucket.md) | read |  |
 
 ### Planner Buckets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Plan Buckets](actions/list-plan-buckets.md) | GET |  |
+| [List Plan Buckets](actions/list-plan-buckets.md) | read |  |
 
 ### Planner Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Plan](actions/create-plan.md) | POST |  |
-| [Get Plan](actions/get-plan.md) | GET |  |
+| [Create Plan](actions/create-plan.md) | create |  |
+| [Get Plan](actions/get-plan.md) | read |  |
 
 ### Planner Plan Details
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Plan Details](actions/get-plan-details.md) | GET |  |
+| [Get Plan Details](actions/get-plan-details.md) | read |  |
 
 ### Planner Plans
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Group Plans](actions/list-group-plans.md) | GET |  |
-| [List My Plans](actions/list-my-plans.md) | GET |  |
+| [List Group Plans](actions/list-group-plans.md) | read |  |
+| [List My Plans](actions/list-my-plans.md) | read |  |
 
 ### Planner Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Get Task](actions/get-task.md) | GET |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Get Task](actions/get-task.md) | read |  |
 
 ### Planner Task Details
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Task Details](actions/get-task-details.md) | GET |  |
+| [Get Task Details](actions/get-task-details.md) | read |  |
 
 ### Planner Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Plan Tasks](actions/list-plan-tasks.md) | GET |  |
+| [List Plan Tasks](actions/list-plan-tasks.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET |  |
+| [Get My Profile](actions/get-my-profile.md) | read |  |
 

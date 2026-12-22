@@ -7,20 +7,30 @@ These examples use the MindCloud API key and The Color connection described in [
 Generates a color scheme in The Color from a CMYK seed.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/theColor/latest/actions/generate-color-scheme-by-cmyk?connectionId=$CONNECTION_ID&cmyk=100%2C58%2C0%2C33" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/theColor/actions/generate-color-scheme-by-cmyk/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cmyk": "100,58,0,33"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "cmyk": "100,58,0,33"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/theColor/latest/actions/generate-color-scheme-by-cmyk?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/theColor/actions/generate-color-scheme-by-cmyk/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "cmyk": "100,58,0,33"
+    }
+  })
 });
 
 const { success, data } = await response.json();

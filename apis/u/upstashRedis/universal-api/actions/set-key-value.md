@@ -3,26 +3,28 @@
 Sets a key value in Upstash Redis.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/upstashRedis/latest/actions/set-key-value
+POST https://connect.mindcloud.co/v2/universal/apps/upstashRedis/actions/set-key-value/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Upstash Redis `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Upstash Redis `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/upstashRedis/latest/actions/set-key-value" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upstashRedis/actions/set-key-value/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "key": "string",
-  "value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "key": "string",
+    "value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upstashRedis/latest/actions/set-key-value', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upstashRedis/actions/set-key-value/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/upstashR
   },
   body: JSON.stringify({
     connectionId,
-    "key": "string",
-    "value": "string"
+    arguments: {
+      "key": "string",
+      "value": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

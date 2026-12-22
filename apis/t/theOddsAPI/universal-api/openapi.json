@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/theOddsAPI/latest/actions/get-event-markets": {
-      "get": {
+    "/v2/universal/apps/theOddsAPI/actions/get-event-markets/run": {
+      "post": {
         "operationId": "theOddsAPI.get-event-markets",
         "summary": "Get Event Markets",
         "description": "Retrieves markets for a specific event from The Odds API.",
@@ -33,76 +33,61 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "bookmakers",
-            "in": "query",
-            "required": false,
-            "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied.",
-            "schema": {
-              "type": "string",
-              "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied."
-            }
-          },
-          {
-            "name": "dateFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional timestamp format, unix or iso.",
-            "schema": {
-              "type": "string",
-              "description": "Optional timestamp format, unix or iso."
-            }
-          },
-          {
-            "name": "eventId",
-            "in": "query",
-            "required": true,
-            "description": "The event id returned by List Events.",
-            "schema": {
-              "type": "string",
-              "description": "The event id returned by List Events."
-            }
-          },
-          {
-            "name": "regions",
-            "in": "query",
-            "required": true,
-            "description": "Comma-separated regions to include, for example us or us,uk.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated regions to include, for example us or us,uk."
-            }
-          },
-          {
-            "name": "sport",
-            "in": "query",
-            "required": true,
-            "description": "The sport key returned by List Sports.",
-            "schema": {
-              "type": "string",
-              "description": "The sport key returned by List Sports."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "eventId",
+                      "regions",
+                      "sport"
+                    ],
+                    "properties": {
+                      "bookmakers": {
+                        "type": "string",
+                        "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied."
+                      },
+                      "dateFormat": {
+                        "type": "string",
+                        "description": "Optional timestamp format, unix or iso."
+                      },
+                      "eventId": {
+                        "type": "string",
+                        "description": "The event id returned by List Events."
+                      },
+                      "regions": {
+                        "type": "string",
+                        "description": "Comma-separated regions to include, for example us or us,uk."
+                      },
+                      "sport": {
+                        "type": "string",
+                        "description": "The sport key returned by List Sports."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -112,8 +97,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -165,122 +149,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/theOddsAPI/latest/actions/get-event-odds": {
-      "get": {
+    "/v2/universal/apps/theOddsAPI/actions/get-event-odds/run": {
+      "post": {
         "operationId": "theOddsAPI.get-event-odds",
         "summary": "Get Event Odds",
         "description": "Retrieves odds for a specific event from The Odds API.",
@@ -292,96 +188,69 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "bookmakers",
-            "in": "query",
-            "required": false,
-            "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied.",
-            "schema": {
-              "type": "string",
-              "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied."
-            }
-          },
-          {
-            "name": "dateFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional timestamp format, unix or iso.",
-            "schema": {
-              "type": "string",
-              "description": "Optional timestamp format, unix or iso."
-            }
-          },
-          {
-            "name": "eventId",
-            "in": "query",
-            "required": true,
-            "description": "The event id returned by List Events.",
-            "schema": {
-              "type": "string",
-              "description": "The event id returned by List Events."
-            }
-          },
-          {
-            "name": "markets",
-            "in": "query",
-            "required": false,
-            "description": "Optional comma-separated market keys.",
-            "schema": {
-              "type": "string",
-              "description": "Optional comma-separated market keys."
-            }
-          },
-          {
-            "name": "oddsFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional odds format such as american or decimal.",
-            "schema": {
-              "type": "string",
-              "description": "Optional odds format such as american or decimal."
-            }
-          },
-          {
-            "name": "regions",
-            "in": "query",
-            "required": true,
-            "description": "Comma-separated regions to include, for example us or us,uk.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated regions to include, for example us or us,uk."
-            }
-          },
-          {
-            "name": "sport",
-            "in": "query",
-            "required": true,
-            "description": "The sport key returned by List Sports.",
-            "schema": {
-              "type": "string",
-              "description": "The sport key returned by List Sports."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "eventId",
+                      "regions",
+                      "sport"
+                    ],
+                    "properties": {
+                      "bookmakers": {
+                        "type": "string",
+                        "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied."
+                      },
+                      "dateFormat": {
+                        "type": "string",
+                        "description": "Optional timestamp format, unix or iso."
+                      },
+                      "eventId": {
+                        "type": "string",
+                        "description": "The event id returned by List Events."
+                      },
+                      "markets": {
+                        "type": "string",
+                        "description": "Optional comma-separated market keys."
+                      },
+                      "oddsFormat": {
+                        "type": "string",
+                        "description": "Optional odds format such as american or decimal."
+                      },
+                      "regions": {
+                        "type": "string",
+                        "description": "Comma-separated regions to include, for example us or us,uk."
+                      },
+                      "sport": {
+                        "type": "string",
+                        "description": "The sport key returned by List Sports."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -391,8 +260,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -444,122 +312,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/theOddsAPI/latest/actions/get-historical-event-odds": {
-      "get": {
+    "/v2/universal/apps/theOddsAPI/actions/get-historical-event-odds/run": {
+      "post": {
         "operationId": "theOddsAPI.get-historical-event-odds",
         "summary": "Get Historical Event Odds",
         "description": "Retrieves historical odds for a specific event from The Odds API.",
@@ -571,106 +351,74 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "bookmakers",
-            "in": "query",
-            "required": false,
-            "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied.",
-            "schema": {
-              "type": "string",
-              "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied."
-            }
-          },
-          {
-            "name": "date",
-            "in": "query",
-            "required": true,
-            "description": "Historical snapshot timestamp in ISO 8601 format.",
-            "schema": {
-              "type": "string",
-              "description": "Historical snapshot timestamp in ISO 8601 format."
-            }
-          },
-          {
-            "name": "dateFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional timestamp format, unix or iso.",
-            "schema": {
-              "type": "string",
-              "description": "Optional timestamp format, unix or iso."
-            }
-          },
-          {
-            "name": "eventId",
-            "in": "query",
-            "required": true,
-            "description": "The event id returned by List Historical Events or the provider snapshot.",
-            "schema": {
-              "type": "string",
-              "description": "The event id returned by List Historical Events or the provider snapshot."
-            }
-          },
-          {
-            "name": "markets",
-            "in": "query",
-            "required": false,
-            "description": "Optional comma-separated market keys.",
-            "schema": {
-              "type": "string",
-              "description": "Optional comma-separated market keys."
-            }
-          },
-          {
-            "name": "oddsFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional odds format such as american or decimal.",
-            "schema": {
-              "type": "string",
-              "description": "Optional odds format such as american or decimal."
-            }
-          },
-          {
-            "name": "regions",
-            "in": "query",
-            "required": true,
-            "description": "Comma-separated regions to include, for example us or us,uk.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated regions to include, for example us or us,uk."
-            }
-          },
-          {
-            "name": "sport",
-            "in": "query",
-            "required": true,
-            "description": "The sport key returned by List Sports.",
-            "schema": {
-              "type": "string",
-              "description": "The sport key returned by List Sports."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "date",
+                      "eventId",
+                      "regions",
+                      "sport"
+                    ],
+                    "properties": {
+                      "bookmakers": {
+                        "type": "string",
+                        "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied."
+                      },
+                      "date": {
+                        "type": "string",
+                        "description": "Historical snapshot timestamp in ISO 8601 format."
+                      },
+                      "dateFormat": {
+                        "type": "string",
+                        "description": "Optional timestamp format, unix or iso."
+                      },
+                      "eventId": {
+                        "type": "string",
+                        "description": "The event id returned by List Historical Events or the provider snapshot."
+                      },
+                      "markets": {
+                        "type": "string",
+                        "description": "Optional comma-separated market keys."
+                      },
+                      "oddsFormat": {
+                        "type": "string",
+                        "description": "Optional odds format such as american or decimal."
+                      },
+                      "regions": {
+                        "type": "string",
+                        "description": "Comma-separated regions to include, for example us or us,uk."
+                      },
+                      "sport": {
+                        "type": "string",
+                        "description": "The sport key returned by List Sports."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -680,8 +428,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -721,122 +468,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/theOddsAPI/latest/actions/list-events": {
-      "get": {
+    "/v2/universal/apps/theOddsAPI/actions/list-events/run": {
+      "post": {
         "operationId": "theOddsAPI.list-events",
         "summary": "List Events",
         "description": "Retrieves sports events from The Odds API.",
@@ -848,46 +507,47 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "dateFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional timestamp format, unix or iso.",
-            "schema": {
-              "type": "string",
-              "description": "Optional timestamp format, unix or iso."
-            }
-          },
-          {
-            "name": "sport",
-            "in": "query",
-            "required": true,
-            "description": "The sport key returned by List Sports.",
-            "schema": {
-              "type": "string",
-              "description": "The sport key returned by List Sports."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "sport"
+                    ],
+                    "properties": {
+                      "dateFormat": {
+                        "type": "string",
+                        "description": "Optional timestamp format, unix or iso."
+                      },
+                      "sport": {
+                        "type": "string",
+                        "description": "The sport key returned by List Sports."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -897,8 +557,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -943,122 +602,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/theOddsAPI/latest/actions/list-historical-events": {
-      "get": {
+    "/v2/universal/apps/theOddsAPI/actions/list-historical-events/run": {
+      "post": {
         "operationId": "theOddsAPI.list-historical-events",
         "summary": "List Historical Events",
         "description": "Retrieves historical events from The Odds API.",
@@ -1070,46 +641,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "date",
-            "in": "query",
-            "required": true,
-            "description": "Historical snapshot timestamp in ISO 8601 format.",
-            "schema": {
-              "type": "string",
-              "description": "Historical snapshot timestamp in ISO 8601 format."
-            }
-          },
-          {
-            "name": "sport",
-            "in": "query",
-            "required": true,
-            "description": "The sport key returned by List Sports.",
-            "schema": {
-              "type": "string",
-              "description": "The sport key returned by List Sports."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "date",
+                      "sport"
+                    ],
+                    "properties": {
+                      "date": {
+                        "type": "string",
+                        "description": "Historical snapshot timestamp in ISO 8601 format."
+                      },
+                      "sport": {
+                        "type": "string",
+                        "description": "The sport key returned by List Sports."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1119,8 +692,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1163,122 +735,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/theOddsAPI/latest/actions/list-historical-odds": {
-      "get": {
+    "/v2/universal/apps/theOddsAPI/actions/list-historical-odds/run": {
+      "post": {
         "operationId": "theOddsAPI.list-historical-odds",
         "summary": "List Historical Odds",
         "description": "Retrieves historical odds from The Odds API.",
@@ -1290,96 +774,69 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "bookmakers",
-            "in": "query",
-            "required": false,
-            "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied.",
-            "schema": {
-              "type": "string",
-              "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied."
-            }
-          },
-          {
-            "name": "date",
-            "in": "query",
-            "required": true,
-            "description": "Historical snapshot timestamp in ISO 8601 format.",
-            "schema": {
-              "type": "string",
-              "description": "Historical snapshot timestamp in ISO 8601 format."
-            }
-          },
-          {
-            "name": "dateFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional timestamp format, unix or iso.",
-            "schema": {
-              "type": "string",
-              "description": "Optional timestamp format, unix or iso."
-            }
-          },
-          {
-            "name": "markets",
-            "in": "query",
-            "required": false,
-            "description": "Optional comma-separated market keys.",
-            "schema": {
-              "type": "string",
-              "description": "Optional comma-separated market keys."
-            }
-          },
-          {
-            "name": "oddsFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional odds format such as american or decimal.",
-            "schema": {
-              "type": "string",
-              "description": "Optional odds format such as american or decimal."
-            }
-          },
-          {
-            "name": "regions",
-            "in": "query",
-            "required": true,
-            "description": "Comma-separated regions to include, for example us or us,uk.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated regions to include, for example us or us,uk."
-            }
-          },
-          {
-            "name": "sport",
-            "in": "query",
-            "required": true,
-            "description": "The sport key returned by List Sports.",
-            "schema": {
-              "type": "string",
-              "description": "The sport key returned by List Sports."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "date",
+                      "regions",
+                      "sport"
+                    ],
+                    "properties": {
+                      "bookmakers": {
+                        "type": "string",
+                        "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied."
+                      },
+                      "date": {
+                        "type": "string",
+                        "description": "Historical snapshot timestamp in ISO 8601 format."
+                      },
+                      "dateFormat": {
+                        "type": "string",
+                        "description": "Optional timestamp format, unix or iso."
+                      },
+                      "markets": {
+                        "type": "string",
+                        "description": "Optional comma-separated market keys."
+                      },
+                      "oddsFormat": {
+                        "type": "string",
+                        "description": "Optional odds format such as american or decimal."
+                      },
+                      "regions": {
+                        "type": "string",
+                        "description": "Comma-separated regions to include, for example us or us,uk."
+                      },
+                      "sport": {
+                        "type": "string",
+                        "description": "The sport key returned by List Sports."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1389,8 +846,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1433,122 +889,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/theOddsAPI/latest/actions/list-odds": {
-      "get": {
+    "/v2/universal/apps/theOddsAPI/actions/list-odds/run": {
+      "post": {
         "operationId": "theOddsAPI.list-odds",
         "summary": "List Odds",
         "description": "Retrieves odds for sports events from The Odds API.",
@@ -1560,86 +928,64 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "bookmakers",
-            "in": "query",
-            "required": false,
-            "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied.",
-            "schema": {
-              "type": "string",
-              "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied."
-            }
-          },
-          {
-            "name": "dateFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional timestamp format, unix or iso.",
-            "schema": {
-              "type": "string",
-              "description": "Optional timestamp format, unix or iso."
-            }
-          },
-          {
-            "name": "markets",
-            "in": "query",
-            "required": false,
-            "description": "Optional comma-separated market keys such as h2h or spreads.",
-            "schema": {
-              "type": "string",
-              "description": "Optional comma-separated market keys such as h2h or spreads."
-            }
-          },
-          {
-            "name": "oddsFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional odds format such as american or decimal.",
-            "schema": {
-              "type": "string",
-              "description": "Optional odds format such as american or decimal."
-            }
-          },
-          {
-            "name": "regions",
-            "in": "query",
-            "required": true,
-            "description": "Comma-separated regions to include, for example us or us,uk.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated regions to include, for example us or us,uk."
-            }
-          },
-          {
-            "name": "sport",
-            "in": "query",
-            "required": true,
-            "description": "The sport key returned by List Sports.",
-            "schema": {
-              "type": "string",
-              "description": "The sport key returned by List Sports."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "regions",
+                      "sport"
+                    ],
+                    "properties": {
+                      "bookmakers": {
+                        "type": "string",
+                        "description": "Optional comma-separated bookmaker keys. Overrides regions when supplied."
+                      },
+                      "dateFormat": {
+                        "type": "string",
+                        "description": "Optional timestamp format, unix or iso."
+                      },
+                      "markets": {
+                        "type": "string",
+                        "description": "Optional comma-separated market keys such as h2h or spreads."
+                      },
+                      "oddsFormat": {
+                        "type": "string",
+                        "description": "Optional odds format such as american or decimal."
+                      },
+                      "regions": {
+                        "type": "string",
+                        "description": "Comma-separated regions to include, for example us or us,uk."
+                      },
+                      "sport": {
+                        "type": "string",
+                        "description": "The sport key returned by List Sports."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1649,8 +995,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1702,122 +1047,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/theOddsAPI/latest/actions/list-participants": {
-      "get": {
+    "/v2/universal/apps/theOddsAPI/actions/list-participants/run": {
+      "post": {
         "operationId": "theOddsAPI.list-participants",
         "summary": "List Participants",
         "description": "Retrieves participants for a sport from The Odds API.",
@@ -1829,36 +1086,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sport",
-            "in": "query",
-            "required": true,
-            "description": "The sport key returned by List Sports.",
-            "schema": {
-              "type": "string",
-              "description": "The sport key returned by List Sports."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "sport"
+                    ],
+                    "properties": {
+                      "sport": {
+                        "type": "string",
+                        "description": "The sport key returned by List Sports."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1868,8 +1132,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1902,122 +1165,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/theOddsAPI/latest/actions/list-scores": {
-      "get": {
+    "/v2/universal/apps/theOddsAPI/actions/list-scores/run": {
+      "post": {
         "operationId": "theOddsAPI.list-scores",
         "summary": "List Scores",
         "description": "Retrieves scores for sports events from The Odds API.",
@@ -2029,66 +1204,55 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "dateFormat",
-            "in": "query",
-            "required": false,
-            "description": "Optional timestamp format, unix or iso.",
-            "schema": {
-              "type": "string",
-              "description": "Optional timestamp format, unix or iso."
-            }
-          },
-          {
-            "name": "daysFrom",
-            "in": "query",
-            "required": false,
-            "description": "Optional number of days from now to include in scores.",
-            "schema": {
-              "type": "string",
-              "description": "Optional number of days from now to include in scores."
-            }
-          },
-          {
-            "name": "eventIds",
-            "in": "query",
-            "required": false,
-            "description": "Optional comma-separated event ids to filter scores.",
-            "schema": {
-              "type": "string",
-              "description": "Optional comma-separated event ids to filter scores."
-            }
-          },
-          {
-            "name": "sport",
-            "in": "query",
-            "required": true,
-            "description": "The sport key returned by List Sports.",
-            "schema": {
-              "type": "string",
-              "description": "The sport key returned by List Sports."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "sport"
+                    ],
+                    "properties": {
+                      "dateFormat": {
+                        "type": "string",
+                        "description": "Optional timestamp format, unix or iso."
+                      },
+                      "daysFrom": {
+                        "type": "string",
+                        "description": "Optional number of days from now to include in scores."
+                      },
+                      "eventIds": {
+                        "type": "string",
+                        "description": "Optional comma-separated event ids to filter scores."
+                      },
+                      "sport": {
+                        "type": "string",
+                        "description": "The sport key returned by List Sports."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2098,8 +1262,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2157,122 +1320,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/theOddsAPI/latest/actions/list-sports": {
-      "get": {
+    "/v2/universal/apps/theOddsAPI/actions/list-sports/run": {
+      "post": {
         "operationId": "theOddsAPI.list-sports",
         "summary": "List Sports",
         "description": "Retrieves supported sports from The Odds API.",
@@ -2284,36 +1359,37 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "all",
-            "in": "query",
-            "required": false,
-            "description": "Set true to include both in-season and out-of-season sports.",
-            "schema": {
-              "type": "boolean",
-              "description": "Set true to include both in-season and out-of-season sports."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "all": {
+                        "type": "boolean",
+                        "description": "Set true to include both in-season and out-of-season sports."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2323,8 +1399,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2369,122 +1444,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

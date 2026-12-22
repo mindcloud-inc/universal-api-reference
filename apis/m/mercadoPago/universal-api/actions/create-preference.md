@@ -3,30 +3,32 @@
 Creates a checkout preference in Mercado Pago.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mercadoPago/latest/actions/create-preference
+POST https://connect.mindcloud.co/v2/universal/apps/mercadoPago/actions/create-preference/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mercado Pago `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mercado Pago `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mercadoPago/latest/actions/create-preference" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mercadoPago/actions/create-preference/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "items[]": [
-    {}
-  ],
-  "items[].title": "string",
-  "items[].quantity": 1,
-  "items[].unit_price": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "items[]": [
+      {}
+    ],
+    "items[].title": "string",
+    "items[].quantity": 1,
+    "items[].unit_price": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mercadoPago/latest/actions/create-preference', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mercadoPago/actions/create-preference/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mercadoP
   },
   body: JSON.stringify({
     connectionId,
-    "items[]": [{}],
-    "items[].title": "string",
-    "items[].quantity": 1,
-    "items[].unit_price": 1
+    arguments: {
+      "items[]": [{}],
+      "items[].title": "string",
+      "items[].quantity": 1,
+      "items[].unit_price": 1
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

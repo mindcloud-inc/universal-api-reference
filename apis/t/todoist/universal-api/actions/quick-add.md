@@ -3,25 +3,27 @@
 Creates a task in Todoist from quick-add text.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/todoist/latest/actions/quick-add
+POST https://connect.mindcloud.co/v2/universal/apps/todoist/actions/quick-add/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Todoist `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Todoist `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/todoist/latest/actions/quick-add" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/todoist/actions/quick-add/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/todoist/latest/actions/quick-add', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/todoist/actions/quick-add/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/todoist/
   },
   body: JSON.stringify({
     connectionId,
-    "text": "string"
+    arguments: {
+      "text": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

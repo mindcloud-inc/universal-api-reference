@@ -3,28 +3,38 @@
 Retrieves a UTC ISO timestamp from N days ago in Pipedream Utils.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pipedreamUtils/latest/actions/get-iso-string-n-days-ago
+POST https://connect.mindcloud.co/v2/universal/apps/pipedreamUtils/actions/get-iso-string-n-days-ago/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pipedream Utils `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pipedream Utils `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pipedreamUtils/latest/actions/get-iso-string-n-days-ago?connectionId=$CONNECTION_ID&days=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipedreamUtils/actions/get-iso-string-n-days-ago/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "days": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "days": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pipedreamUtils/latest/actions/get-iso-string-n-days-ago?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipedreamUtils/actions/get-iso-string-n-days-ago/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "days": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,74 +11,79 @@ Userback is a product feedback and bug reporting platform for collecting, managi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/userback/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userback/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Feedback](actions/create-feedback.md) | POST | Creates a new feedback item in Userback. |
-| [Delete Feedback](actions/delete-feedback.md) | DELETE | Deletes a Userback feedback item. |
-| [Get Feedback](actions/get-feedback.md) | GET | Retrieves a Userback feedback item by ID. |
-| [List Feedbacks](actions/list-feedbacks.md) | GET | Lists the feedback items available in Userback. |
-| [Update Feedback](actions/update-feedback.md) | PUT | Updates a Userback feedback item. |
+| [Create Feedback](actions/create-feedback.md) | create | Creates a new feedback item in Userback. |
+| [Delete Feedback](actions/delete-feedback.md) | delete | Deletes a Userback feedback item. |
+| [Get Feedback](actions/get-feedback.md) | read | Retrieves a Userback feedback item by ID. |
+| [List Feedbacks](actions/list-feedbacks.md) | read | Lists the feedback items available in Userback. |
+| [Update Feedback](actions/update-feedback.md) | update | Updates a Userback feedback item. |
 
 ### Feedback Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Feedback Comment](actions/create-feedback-comment.md) | POST | Creates a comment on a Userback feedback item. |
-| [Delete Feedback Comment](actions/delete-feedback-comment.md) | DELETE | Deletes a Userback feedback comment. |
-| [Get Feedback Comment](actions/get-feedback-comment.md) | GET | Retrieves a Userback feedback comment by ID. |
-| [List Feedback Comments](actions/list-feedback-comments.md) | GET | Lists the comments for Userback feedback items. |
-| [Update Feedback Comment](actions/update-feedback-comment.md) | PUT | Updates a Userback feedback comment. |
+| [Create Feedback Comment](actions/create-feedback-comment.md) | create | Creates a comment on a Userback feedback item. |
+| [Delete Feedback Comment](actions/delete-feedback-comment.md) | delete | Deletes a Userback feedback comment. |
+| [Get Feedback Comment](actions/get-feedback-comment.md) | read | Retrieves a Userback feedback comment by ID. |
+| [List Feedback Comments](actions/list-feedback-comments.md) | read | Lists the comments for Userback feedback items. |
+| [Update Feedback Comment](actions/update-feedback-comment.md) | update | Updates a Userback feedback comment. |
 
 ### Feedback Screenshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Feedback Screenshot](actions/create-feedback-screenshot.md) | POST | Creates a screenshot for a Userback feedback item. |
+| [Create Feedback Screenshot](actions/create-feedback-screenshot.md) | create | Creates a screenshot for a Userback feedback item. |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Member](actions/get-member.md) | GET | Retrieves a Userback member by ID. |
-| [List Members](actions/list-members.md) | GET | Lists the members available in Userback. |
-| [Update Member](actions/update-member.md) | PUT | Updates a Userback member. |
+| [Get Member](actions/get-member.md) | read | Retrieves a Userback member by ID. |
+| [List Members](actions/list-members.md) | read | Lists the members available in Userback. |
+| [Update Member](actions/update-member.md) | update | Updates a Userback member. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a Userback project by ID. |
-| [List Projects](actions/list-projects.md) | GET | Lists the projects available in Userback. |
-| [Update Project](actions/update-project.md) | PUT | Updates a Userback project. |
+| [Get Project](actions/get-project.md) | read | Retrieves a Userback project by ID. |
+| [List Projects](actions/list-projects.md) | read | Lists the projects available in Userback. |
+| [Update Project](actions/update-project.md) | update | Updates a Userback project. |
 
 ### Session Recording
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Session Recording](actions/get-session-recording.md) | GET | Retrieves a Userback session recording by ID. |
-| [List Session Recordings](actions/list-session-recordings.md) | GET | Lists the session recordings available in Userback. |
+| [Get Session Recording](actions/get-session-recording.md) | read | Retrieves a Userback session recording by ID. |
+| [List Session Recordings](actions/list-session-recordings.md) | read | Lists the session recordings available in Userback. |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workflow](actions/create-workflow.md) | POST | Creates a new workflow in Userback. |
-| [Delete Workflow](actions/delete-workflow.md) | DELETE | Deletes a workflow from Userback. |
-| [List Workflows](actions/list-workflows.md) | GET | Lists the workflows available in Userback. |
-| [Update Workflow](actions/update-workflow.md) | PUT | Updates a workflow in Userback. |
+| [Create Workflow](actions/create-workflow.md) | create | Creates a new workflow in Userback. |
+| [Delete Workflow](actions/delete-workflow.md) | delete | Deletes a workflow from Userback. |
+| [List Workflows](actions/list-workflows.md) | read | Lists the workflows available in Userback. |
+| [Update Workflow](actions/update-workflow.md) | update | Updates a workflow in Userback. |
 

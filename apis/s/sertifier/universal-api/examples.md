@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Sertifier connection described in [
 Tests the current authentication setup for Sertifier.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sertifier/latest/actions/test-authentication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sertifier/actions/test-authentication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sertifier/latest/actions/test-authentication?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sertifier/actions/test-authentication/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,18 +54,20 @@ See the full [Test Authentication action reference](actions/test-authentication.
 Creates a new attribute in Sertifier.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sertifier/latest/actions/add-attribute" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sertifier/actions/add-attribute/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "type": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "type": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sertifier/latest/actions/add-attribute', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sertifier/actions/add-attribute/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,8 +75,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sertifie
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "type": "1"
+    arguments: {
+      "title": "string",
+      "type": "1"
+    }
   })
 });
 

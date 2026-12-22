@@ -11,130 +11,137 @@ Access HigherGov government market intelligence data, including opportunities, c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Agencies](actions/list-agencies.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/higherGov/latest/actions/list-agencies?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/higherGov/actions/list-agencies/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (19)
 
 ### Agency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Agencies](actions/list-agencies.md) | GET | Retrieves agencies from HigherGov. |
+| [List Agencies](actions/list-agencies.md) | read | Retrieves agencies from HigherGov. |
 
 ### Awardee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Awardees](actions/list-awardees.md) | GET | Retrieves awardees from HigherGov. |
+| [List Awardees](actions/list-awardees.md) | read | Retrieves awardees from HigherGov. |
 
 ### Awardee Partnership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Awardee Partnerships](actions/list-awardee-partnerships.md) | GET | Retrieves awardee partnerships from HigherGov. |
+| [List Awardee Partnerships](actions/list-awardee-partnerships.md) | read | Retrieves awardee partnerships from HigherGov. |
 
 ### Contract Vehicle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contract Vehicles](actions/list-contract-vehicles.md) | GET | Retrieves contract vehicles from HigherGov. |
+| [List Contract Vehicles](actions/list-contract-vehicles.md) | read | Retrieves contract vehicles from HigherGov. |
 
 ### Federal Contract
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Federal Contracts](actions/list-federal-contracts.md) | GET | Retrieves federal contract awards from HigherGov. |
+| [List Federal Contracts](actions/list-federal-contracts.md) | read | Retrieves federal contract awards from HigherGov. |
 
 ### Federal Grant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Federal Grants](actions/list-federal-grants.md) | GET | Retrieves federal grant awards from HigherGov. |
+| [List Federal Grants](actions/list-federal-grants.md) | read | Retrieves federal grant awards from HigherGov. |
 
 ### Grant Program
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Grant Programs](actions/list-grant-programs.md) | GET | Retrieves grant programs from HigherGov. |
+| [List Grant Programs](actions/list-grant-programs.md) | read | Retrieves grant programs from HigherGov. |
 
 ### Idv Award
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List IDV Awards](actions/list-idv-awards.md) | GET | Retrieves federal IDV awards from HigherGov. |
+| [List IDV Awards](actions/list-idv-awards.md) | read | Retrieves federal IDV awards from HigherGov. |
 
 ### Mentor Protege Relationship
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Mentor Protege Relationships](actions/list-mentor-protege-relationships.md) | GET | Retrieves mentor-protege relationships from HigherGov. |
+| [List Mentor Protege Relationships](actions/list-mentor-protege-relationships.md) | read | Retrieves mentor-protege relationships from HigherGov. |
 
 ### Naics Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List NAICS Codes](actions/list-naics-codes.md) | GET | Retrieves NAICS codes from HigherGov. |
+| [List NAICS Codes](actions/list-naics-codes.md) | read | Retrieves NAICS codes from HigherGov. |
 
 ### National Stock Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List NSNs](actions/list-nsns.md) | GET | Retrieves national stock numbers from HigherGov. |
+| [List NSNs](actions/list-nsns.md) | read | Retrieves national stock numbers from HigherGov. |
 
 ### Opportunity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Opportunities](actions/list-opportunities.md) | GET | Retrieves government opportunities from HigherGov. |
+| [List Opportunities](actions/list-opportunities.md) | read | Retrieves government opportunities from HigherGov. |
 
 ### Opportunity Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Opportunity Documents](actions/list-opportunity-documents.md) | GET | Retrieves opportunity documents from HigherGov. |
+| [List Opportunity Documents](actions/list-opportunity-documents.md) | read | Retrieves opportunity documents from HigherGov. |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List People](actions/list-people.md) | GET | Retrieves people from HigherGov. |
+| [List People](actions/list-people.md) | read | Retrieves people from HigherGov. |
 
 ### Psc Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List PSC Codes](actions/list-psc-codes.md) | GET | Retrieves PSC codes from HigherGov. |
+| [List PSC Codes](actions/list-psc-codes.md) | read | Retrieves PSC codes from HigherGov. |
 
 ### Pursuit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pursuits](actions/list-pursuits.md) | GET | Retrieves authenticated pursuits from HigherGov. |
+| [List Pursuits](actions/list-pursuits.md) | read | Retrieves authenticated pursuits from HigherGov. |
 
 ### State And Local Contract
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List State And Local Contracts](actions/list-state-and-local-contracts.md) | GET | Retrieves state and local contract awards from HigherGov. |
+| [List State And Local Contracts](actions/list-state-and-local-contracts.md) | read | Retrieves state and local contract awards from HigherGov. |
 
 ### Subcontract
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subcontracts](actions/list-subcontracts.md) | GET | Retrieves subcontract awards from HigherGov. |
+| [List Subcontracts](actions/list-subcontracts.md) | read | Retrieves subcontract awards from HigherGov. |
 
 ### Subgrant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subgrants](actions/list-subgrants.md) | GET | Retrieves subgrant awards from HigherGov. |
+| [List Subgrants](actions/list-subgrants.md) | read | Retrieves subgrant awards from HigherGov. |
 

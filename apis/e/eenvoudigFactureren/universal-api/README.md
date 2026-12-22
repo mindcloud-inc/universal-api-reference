@@ -11,156 +11,161 @@ EenvoudigFactureren provides invoicing, quotes, orders, customer, supplier, proj
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Account](actions/get-current-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eenvoudigFactureren/latest/actions/get-current-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eenvoudigFactureren/actions/get-current-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Account](actions/get-current-account.md) | GET | Retrieves the current account from EenvoudigFactureren. |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves accounts from EenvoudigFactureren. |
+| [Get Current Account](actions/get-current-account.md) | read | Retrieves the current account from EenvoudigFactureren. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves accounts from EenvoudigFactureren. |
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST | Creates a new client in EenvoudigFactureren. |
-| [Get Client](actions/get-client.md) | GET | Retrieves a client from EenvoudigFactureren. |
-| [List Clients](actions/list-clients.md) | GET | Retrieves clients from EenvoudigFactureren. |
-| [Update Client](actions/update-client.md) | PUT | Updates an existing client in EenvoudigFactureren. |
+| [Create Client](actions/create-client.md) | create | Creates a new client in EenvoudigFactureren. |
+| [Get Client](actions/get-client.md) | read | Retrieves a client from EenvoudigFactureren. |
+| [List Clients](actions/list-clients.md) | read | Retrieves clients from EenvoudigFactureren. |
+| [Update Client](actions/update-client.md) | update | Updates an existing client in EenvoudigFactureren. |
 
 ### Client Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Client Contacts](actions/list-client-contacts.md) | GET | Retrieves client contacts from EenvoudigFactureren. |
+| [List Client Contacts](actions/list-client-contacts.md) | read | Retrieves client contacts from EenvoudigFactureren. |
 
 ### Custom Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Custom Document](actions/get-custom-document.md) | GET | Retrieves a custom document from EenvoudigFactureren. |
-| [List Custom Documents](actions/list-custom-documents.md) | GET | Retrieves custom documents from EenvoudigFactureren. |
+| [Get Custom Document](actions/get-custom-document.md) | read | Retrieves a custom document from EenvoudigFactureren. |
+| [List Custom Documents](actions/list-custom-documents.md) | read | Retrieves custom documents from EenvoudigFactureren. |
 
 ### Delivery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Delivery](actions/get-delivery.md) | GET | Retrieves a delivery from EenvoudigFactureren. |
-| [List Deliveries](actions/list-deliveries.md) | GET | Retrieves deliveries from EenvoudigFactureren. |
+| [Get Delivery](actions/get-delivery.md) | read | Retrieves a delivery from EenvoudigFactureren. |
+| [List Deliveries](actions/list-deliveries.md) | read | Retrieves deliveries from EenvoudigFactureren. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST | Creates a new invoice in EenvoudigFactureren. |
-| [Get Invoice](actions/get-invoice.md) | GET | Retrieves an invoice from EenvoudigFactureren. |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from EenvoudigFactureren. |
-| [Update Invoice](actions/update-invoice.md) | PUT | Updates an existing invoice in EenvoudigFactureren. |
+| [Create Invoice](actions/create-invoice.md) | create | Creates a new invoice in EenvoudigFactureren. |
+| [Get Invoice](actions/get-invoice.md) | read | Retrieves an invoice from EenvoudigFactureren. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from EenvoudigFactureren. |
+| [Update Invoice](actions/update-invoice.md) | update | Updates an existing invoice in EenvoudigFactureren. |
 
 ### Invoice Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoice Items](actions/list-invoice-items.md) | GET | Retrieves invoice items from EenvoudigFactureren. |
+| [List Invoice Items](actions/list-invoice-items.md) | read | Retrieves invoice items from EenvoudigFactureren. |
 
 ### Invoice Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoice Payments](actions/list-invoice-payments.md) | GET | Retrieves invoice payments from EenvoudigFactureren. |
+| [List Invoice Payments](actions/list-invoice-payments.md) | read | Retrieves invoice payments from EenvoudigFactureren. |
 
 ### Invoice Remark
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoice Remarks](actions/list-invoice-remarks.md) | GET | Retrieves invoice remarks from EenvoudigFactureren. |
+| [List Invoice Remarks](actions/list-invoice-remarks.md) | read | Retrieves invoice remarks from EenvoudigFactureren. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in EenvoudigFactureren. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from EenvoudigFactureren. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from EenvoudigFactureren. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in EenvoudigFactureren. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in EenvoudigFactureren. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from EenvoudigFactureren. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from EenvoudigFactureren. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in EenvoudigFactureren. |
 
 ### Order Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Items](actions/list-order-items.md) | GET | Retrieves order items from EenvoudigFactureren. |
+| [List Order Items](actions/list-order-items.md) | read | Retrieves order items from EenvoudigFactureren. |
 
 ### Payment Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payment Request](actions/get-payment-request.md) | GET | Retrieves a payment request from EenvoudigFactureren. |
-| [List Payment Requests](actions/list-payment-requests.md) | GET | Retrieves payment requests from EenvoudigFactureren. |
+| [Get Payment Request](actions/get-payment-request.md) | read | Retrieves a payment request from EenvoudigFactureren. |
+| [List Payment Requests](actions/list-payment-requests.md) | read | Retrieves payment requests from EenvoudigFactureren. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from EenvoudigFactureren. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from EenvoudigFactureren. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from EenvoudigFactureren. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from EenvoudigFactureren. |
 
 ### Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Purchases](actions/list-purchases.md) | GET | Retrieves purchases from EenvoudigFactureren. |
+| [List Purchases](actions/list-purchases.md) | read | Retrieves purchases from EenvoudigFactureren. |
 
 ### Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Quote](actions/create-quote.md) | POST | Creates a new quote in EenvoudigFactureren. |
-| [Get Quote](actions/get-quote.md) | GET | Retrieves a quote from EenvoudigFactureren. |
-| [List Quotes](actions/list-quotes.md) | GET | Retrieves quotes from EenvoudigFactureren. |
-| [Update Quote](actions/update-quote.md) | PUT | Updates an existing quote in EenvoudigFactureren. |
+| [Create Quote](actions/create-quote.md) | create | Creates a new quote in EenvoudigFactureren. |
+| [Get Quote](actions/get-quote.md) | read | Retrieves a quote from EenvoudigFactureren. |
+| [List Quotes](actions/list-quotes.md) | read | Retrieves quotes from EenvoudigFactureren. |
+| [Update Quote](actions/update-quote.md) | update | Updates an existing quote in EenvoudigFactureren. |
 
 ### Quote Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Quote Items](actions/list-quote-items.md) | GET | Retrieves quote items from EenvoudigFactureren. |
+| [List Quote Items](actions/list-quote-items.md) | read | Retrieves quote items from EenvoudigFactureren. |
 
 ### Receipt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Receipt](actions/get-receipt.md) | GET | Retrieves a receipt from EenvoudigFactureren. |
-| [List Receipts](actions/list-receipts.md) | GET | Retrieves receipts from EenvoudigFactureren. |
+| [Get Receipt](actions/get-receipt.md) | read | Retrieves a receipt from EenvoudigFactureren. |
+| [List Receipts](actions/list-receipts.md) | read | Retrieves receipts from EenvoudigFactureren. |
 
 ### Stock Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stock Item](actions/get-stock-item.md) | GET | Retrieves a stock item from EenvoudigFactureren. |
-| [List Stock Items](actions/list-stock-items.md) | GET | Retrieves stock items from EenvoudigFactureren. |
+| [Get Stock Item](actions/get-stock-item.md) | read | Retrieves a stock item from EenvoudigFactureren. |
+| [List Stock Items](actions/list-stock-items.md) | read | Retrieves stock items from EenvoudigFactureren. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subscription](actions/get-subscription.md) | GET | Retrieves a subscription from EenvoudigFactureren. |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves subscriptions from EenvoudigFactureren. |
+| [Get Subscription](actions/get-subscription.md) | read | Retrieves a subscription from EenvoudigFactureren. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves subscriptions from EenvoudigFactureren. |
 
 ### Supplier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Suppliers](actions/list-suppliers.md) | GET | Retrieves suppliers from EenvoudigFactureren. |
+| [List Suppliers](actions/list-suppliers.md) | read | Retrieves suppliers from EenvoudigFactureren. |
 

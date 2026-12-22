@@ -3,29 +3,40 @@
 Retrieves a filled form from PdfFiller.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pdfFiller/latest/actions/get-filled-form
+POST https://connect.mindcloud.co/v2/universal/apps/pdfFiller/actions/get-filled-form/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PdfFiller `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PdfFiller `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pdfFiller/latest/actions/get-filled-form?connectionId=$CONNECTION_ID&linkToFillId=https%3A%2F%2Fexample.com&filledFormId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pdfFiller/actions/get-filled-form/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "linkToFillId": "https://example.com",
+    "filledFormId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "linkToFillId": "https://example.com",
-  "filledFormId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pdfFiller/latest/actions/get-filled-form?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pdfFiller/actions/get-filled-form/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "linkToFillId": "https://example.com",
+      "filledFormId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

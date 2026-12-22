@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Jobsoid connection described in [au
 Retrieves a published job from Jobsoid.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jobsoid/latest/actions/get-job?connectionId=$CONNECTION_ID&jobId=130458" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jobsoid/actions/get-job/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "130458"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "130458"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/jobsoid/latest/actions/get-job?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jobsoid/actions/get-job/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "130458"
+    }
+  })
 });
 
 const { success, data } = await response.json();

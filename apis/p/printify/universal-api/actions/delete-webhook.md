@@ -3,30 +3,42 @@
 Deletes a webhook from Printify.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/printify/latest/actions/delete-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/printify/actions/delete-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Printify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Printify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/printify/latest/actions/delete-webhook?connectionId=$CONNECTION_ID&host=example.com&shop_id=27141936&webhook_id=69d9636798c77b61480a2daa" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printify/actions/delete-webhook/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "host": "example.com",
+    "shop_id": "27141936",
+    "webhook_id": "69d9636798c77b61480a2daa"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "host": "example.com",
-  "shop_id": "27141936",
-  "webhook_id": "69d9636798c77b61480a2daa"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/printify/latest/actions/delete-webhook?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printify/actions/delete-webhook/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "host": "example.com",
+      "shop_id": "27141936",
+      "webhook_id": "69d9636798c77b61480a2daa"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

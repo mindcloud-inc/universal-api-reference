@@ -11,48 +11,53 @@ Monitor Vocal Video responses and published videos via webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vocalVideo/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vocalVideo/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves account details from Vocal Video. |
+| [Get Account](actions/get-account.md) | read | Retrieves account details from Vocal Video. |
 
 ### Reply
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Replies](actions/list-replies.md) | GET | Retrieves reply samples from Vocal Video. |
+| [List Replies](actions/list-replies.md) | read | Retrieves reply samples from Vocal Video. |
 
 ### Reply Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Subscribe to Replies](actions/subscribe-to-replies.md) | POST | Creates a reply webhook subscription in Vocal Video. |
-| [Unsubscribe from Replies](actions/unsubscribe-from-replies.md) | DELETE | Deletes a reply webhook subscription from Vocal Video. |
+| [Subscribe to Replies](actions/subscribe-to-replies.md) | create | Creates a reply webhook subscription in Vocal Video. |
+| [Unsubscribe from Replies](actions/unsubscribe-from-replies.md) | delete | Deletes a reply webhook subscription from Vocal Video. |
 
 ### Storyboard
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Storyboards](actions/list-storyboards.md) | GET | Retrieves storyboard samples from Vocal Video. |
+| [List Storyboards](actions/list-storyboards.md) | read | Retrieves storyboard samples from Vocal Video. |
 
 ### Storyboard Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Subscribe to Storyboards](actions/subscribe-to-storyboards.md) | POST | Creates a storyboard webhook subscription in Vocal Video. |
-| [Unsubscribe from Storyboards](actions/unsubscribe-from-storyboards.md) | DELETE | Deletes a storyboard webhook subscription from Vocal Video. |
+| [Subscribe to Storyboards](actions/subscribe-to-storyboards.md) | create | Creates a storyboard webhook subscription in Vocal Video. |
+| [Unsubscribe from Storyboards](actions/unsubscribe-from-storyboards.md) | delete | Deletes a storyboard webhook subscription from Vocal Video. |
 

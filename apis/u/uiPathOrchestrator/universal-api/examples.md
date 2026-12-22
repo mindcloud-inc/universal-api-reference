@@ -7,20 +7,30 @@ These examples use the MindCloud API key and UiPath Orchestrator connection desc
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uiPathOrchestrator/latest/actions/get-asset?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uiPathOrchestrator/actions/get-asset/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uiPathOrchestrator/latest/actions/get-asset?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uiPathOrchestrator/actions/get-asset/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,19 +64,21 @@ See the full [Get asset action reference](actions/get-asset.md), or [try it inte
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uiPathOrchestrator/latest/actions/create-asset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uiPathOrchestrator/actions/create-asset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "valueScope": "Global",
-  "valueType": "Text"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "valueScope": "Global",
+    "valueType": "Text"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uiPathOrchestrator/latest/actions/create-asset', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uiPathOrchestrator/actions/create-asset/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,9 +86,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uiPathOr
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "valueScope": "Global",
-    "valueType": "Text"
+    arguments: {
+      "name": "Ava Chen",
+      "valueScope": "Global",
+      "valueType": "Text"
+    }
   })
 });
 

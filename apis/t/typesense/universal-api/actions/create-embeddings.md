@@ -3,25 +3,27 @@
 Creates new vector embeddings in Typesense.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/typesense/latest/actions/create-embeddings
+POST https://connect.mindcloud.co/v2/universal/apps/typesense/actions/create-embeddings/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Typesense `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Typesense `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/typesense/latest/actions/create-embeddings" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/typesense/actions/create-embeddings/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "embeddingRequest": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "embeddingRequest": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/typesense/latest/actions/create-embeddings', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/typesense/actions/create-embeddings/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/typesens
   },
   body: JSON.stringify({
     connectionId,
-    "embeddingRequest": {}
+    arguments: {
+      "embeddingRequest": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

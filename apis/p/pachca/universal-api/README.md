@@ -10,115 +10,120 @@ Pachca is a corporate messenger API for workspace communication, employee manage
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get token info](actions/get-token-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pachca/latest/actions/get-token-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pachca/actions/get-token-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (29)
 
 ### Chat
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create chat](actions/create-chat.md) | POST |  |
-| [Get chat](actions/get-chat.md) | GET |  |
-| [List chats](actions/list-chats.md) | GET |  |
-| [Search chats](actions/search-chats.md) | GET |  |
+| [Create chat](actions/create-chat.md) | create |  |
+| [Get chat](actions/get-chat.md) | read |  |
+| [List chats](actions/list-chats.md) | read |  |
+| [Search chats](actions/search-chats.md) | read |  |
 
 ### Chat Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List chat members](actions/list-chat-members.md) | GET |  |
+| [List chat members](actions/list-chat-members.md) | read |  |
 
 ### Custom Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List custom properties](actions/list-custom-properties.md) | GET |  |
+| [List custom properties](actions/list-custom-properties.md) | read |  |
 
 ### Group Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get group tag](actions/get-group-tag.md) | GET |  |
-| [List group tags](actions/list-group-tags.md) | GET |  |
+| [Get group tag](actions/get-group-tag.md) | read |  |
+| [List group tags](actions/list-group-tags.md) | read |  |
 
 ### Group Tag User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List group tag users](actions/list-group-tag-users.md) | GET |  |
+| [List group tag users](actions/list-group-tag-users.md) | read |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create message](actions/create-message.md) | POST |  |
-| [Delete message](actions/delete-message.md) | DELETE |  |
-| [Get message](actions/get-message.md) | GET |  |
-| [List messages](actions/list-messages.md) | GET |  |
-| [Search messages](actions/search-messages.md) | GET |  |
-| [Update message](actions/update-message.md) | PUT |  |
+| [Create message](actions/create-message.md) | create |  |
+| [Delete message](actions/delete-message.md) | delete |  |
+| [Get message](actions/get-message.md) | read |  |
+| [List messages](actions/list-messages.md) | read |  |
+| [Search messages](actions/search-messages.md) | read |  |
+| [Update message](actions/update-message.md) | update |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get profile](actions/get-profile.md) | GET |  |
+| [Get profile](actions/get-profile.md) | read |  |
 
 ### Reaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List message reactions](actions/list-message-reactions.md) | GET |  |
+| [List message reactions](actions/list-message-reactions.md) | read |  |
 
 ### Read Member Id
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List message read member IDs](actions/list-message-read-member-ids.md) | GET |  |
+| [List message read member IDs](actions/list-message-read-member-ids.md) | read |  |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get profile status](actions/get-profile-status.md) | GET |  |
+| [Get profile status](actions/get-profile-status.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create task](actions/create-task.md) | POST |  |
-| [Delete task](actions/delete-task.md) | DELETE |  |
-| [Get task](actions/get-task.md) | GET |  |
-| [List tasks](actions/list-tasks.md) | GET |  |
-| [Update task](actions/update-task.md) | PUT |  |
+| [Create task](actions/create-task.md) | create |  |
+| [Delete task](actions/delete-task.md) | delete |  |
+| [Get task](actions/get-task.md) | read |  |
+| [List tasks](actions/list-tasks.md) | read |  |
+| [Update task](actions/update-task.md) | update |  |
 
 ### Thread
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get thread](actions/get-thread.md) | GET |  |
+| [Get thread](actions/get-thread.md) | read |  |
 
 ### Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get token info](actions/get-token-info.md) | GET |  |
+| [Get token info](actions/get-token-info.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get user](actions/get-user.md) | GET |  |
-| [List users](actions/list-users.md) | GET |  |
-| [Search users](actions/search-users.md) | GET |  |
+| [Get user](actions/get-user.md) | read |  |
+| [List users](actions/list-users.md) | read |  |
+| [Search users](actions/search-users.md) | read |  |
 

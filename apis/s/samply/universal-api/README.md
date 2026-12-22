@@ -11,100 +11,105 @@ Share audio projects, players, files, comments, and webhooks in Samply.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/samply/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/samply/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (34)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST |  |
-| [List Comments](actions/list-comments.md) | GET |  |
+| [Create Comment](actions/create-comment.md) | create |  |
+| [List Comments](actions/list-comments.md) | read |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete File](actions/delete-file.md) | DELETE |  |
-| [Get File](actions/get-file.md) | GET |  |
-| [Rename File](actions/rename-file.md) | PUT |  |
+| [Delete File](actions/delete-file.md) | delete |  |
+| [Get File](actions/get-file.md) | read |  |
+| [Rename File](actions/rename-file.md) | update |  |
 
 ### File Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get File Download URL](actions/get-file-download-url.md) | GET |  |
+| [Get File Download URL](actions/get-file-download-url.md) | read |  |
 
 ### File Upload Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request File Upload](actions/request-file-upload.md) | POST |  |
+| [Request File Upload](actions/request-file-upload.md) | create |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Items To Folder](actions/add-items-to-folder.md) | PUT |  |
-| [Create Folder](actions/create-folder.md) | POST |  |
-| [List Folders](actions/list-folders.md) | GET |  |
-| [Remove Items From Folder](actions/remove-items-from-folder.md) | PUT |  |
-| [Rename Folder](actions/rename-folder.md) | PUT |  |
+| [Add Items To Folder](actions/add-items-to-folder.md) | update |  |
+| [Create Folder](actions/create-folder.md) | create |  |
+| [List Folders](actions/list-folders.md) | read |  |
+| [Remove Items From Folder](actions/remove-items-from-folder.md) | update |  |
+| [Rename Folder](actions/rename-folder.md) | update |  |
 
 ### Player
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Player](actions/create-player.md) | POST |  |
-| [Create Private Player](actions/create-private-player.md) | POST |  |
-| [Create Public Player](actions/create-public-player.md) | POST |  |
-| [Disable Player Downloads (Tenant-Limited)](actions/disable-player-downloads.md) | PUT |  |
-| [Enable Player Downloads](actions/enable-player-downloads.md) | PUT |  |
-| [Get Player](actions/get-player.md) | GET |  |
-| [List Players](actions/list-players.md) | GET |  |
-| [Publish Player](actions/publish-player.md) | PUT |  |
-| [Rename Player](actions/rename-player.md) | PUT |  |
-| [Unpublish Player](actions/unpublish-player.md) | PUT |  |
-| [Update Player](actions/update-player.md) | PUT |  |
+| [Create Player](actions/create-player.md) | create |  |
+| [Create Private Player](actions/create-private-player.md) | create |  |
+| [Create Public Player](actions/create-public-player.md) | create |  |
+| [Disable Player Downloads (Tenant-Limited)](actions/disable-player-downloads.md) | update |  |
+| [Enable Player Downloads](actions/enable-player-downloads.md) | update |  |
+| [Get Player](actions/get-player.md) | read |  |
+| [List Players](actions/list-players.md) | read |  |
+| [Publish Player](actions/publish-player.md) | update |  |
+| [Rename Player](actions/rename-player.md) | update |  |
+| [Unpublish Player](actions/unpublish-player.md) | update |  |
+| [Update Player](actions/update-player.md) | update |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
-| [Rename Project](actions/rename-project.md) | PUT |  |
-| [Update Project](actions/update-project.md) | PUT |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
+| [Rename Project](actions/rename-project.md) | update |  |
+| [Update Project](actions/update-project.md) | update |  |
 
 ### Project Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Items](actions/list-project-items.md) | GET |  |
+| [List Project Items](actions/list-project-items.md) | read |  |
 
 ### Stack
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Items To Stack](actions/add-items-to-stack.md) | PUT |  |
-| [Create Stack](actions/create-stack.md) | POST |  |
-| [Remove Items From Stack](actions/remove-items-from-stack.md) | PUT |  |
-| [Rename Stack](actions/rename-stack.md) | PUT |  |
+| [Add Items To Stack](actions/add-items-to-stack.md) | update |  |
+| [Create Stack](actions/create-stack.md) | create |  |
+| [Remove Items From Stack](actions/remove-items-from-stack.md) | update |  |
+| [Rename Stack](actions/rename-stack.md) | update |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
 

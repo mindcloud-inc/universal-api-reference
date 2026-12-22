@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Notificações Inteligentes connect
 Retrieves integrations from Notificações Inteligentes.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/notificaesInteligentes/latest/actions/list-integrations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/notificaesInteligentes/actions/list-integrations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/notificaesInteligentes/latest/actions/list-integrations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/notificaesInteligentes/actions/list-integrations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,18 +57,20 @@ See the full [List Integrations action reference](actions/list-integrations.md),
 Creates a new integration in Notificações Inteligentes.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/notificaesInteligentes/latest/actions/create-integration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/notificaesInteligentes/actions/create-integration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "platform": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "platform": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/notificaesInteligentes/latest/actions/create-integration', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/notificaesInteligentes/actions/create-integration/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/notifica
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "platform": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "platform": "string"
+    }
   })
 });
 

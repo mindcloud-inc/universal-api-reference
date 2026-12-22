@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SureCart connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/retrieve-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/retrieve-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/retrieve-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/retrieve-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,25 +49,29 @@ See the full [Retrieve Account action reference](actions/retrieve-account.md), o
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/cancel-pause-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/cancel-pause-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "cc7985b7-6738-45e2-8910-146bc0582404"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "cc7985b7-6738-45e2-8910-146bc0582404"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/cancel-pause-subscription', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/cancel-pause-subscription/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "cc7985b7-6738-45e2-8910-146bc0582404"
+    arguments: {
+      "id": "cc7985b7-6738-45e2-8910-146bc0582404"
+    }
   })
 });
 

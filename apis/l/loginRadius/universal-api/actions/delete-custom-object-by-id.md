@@ -3,30 +3,42 @@
 Deletes an existing custom object from LoginRadius by ID.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/delete-custom-object-by-id
+POST https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/delete-custom-object-by-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LoginRadius `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LoginRadius `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/delete-custom-object-by-id?connectionId=$CONNECTION_ID&objectRecordId=record-1&accessToken=seeded-access-token&objectName=profileNote" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/delete-custom-object-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "objectRecordId": "record-1",
+    "accessToken": "seeded-access-token",
+    "objectName": "profileNote"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "objectRecordId": "record-1",
-  "accessToken": "seeded-access-token",
-  "objectName": "profileNote"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/delete-custom-object-by-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/delete-custom-object-by-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "objectRecordId": "record-1",
+      "accessToken": "seeded-access-token",
+      "objectName": "profileNote"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

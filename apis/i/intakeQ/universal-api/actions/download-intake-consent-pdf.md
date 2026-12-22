@@ -3,29 +3,40 @@
 Retrieves an intake consent PDF from IntakeQ.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/intakeQ/latest/actions/download-intake-consent-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/intakeQ/actions/download-intake-consent-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a IntakeQ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a IntakeQ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/intakeQ/latest/actions/download-intake-consent-pdf?connectionId=$CONNECTION_ID&intakeId=string&consentFormId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intakeQ/actions/download-intake-consent-pdf/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "intakeId": "string",
+    "consentFormId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "intakeId": "string",
-  "consentFormId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/intakeQ/latest/actions/download-intake-consent-pdf?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intakeQ/actions/download-intake-consent-pdf/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "intakeId": "string",
+      "consentFormId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

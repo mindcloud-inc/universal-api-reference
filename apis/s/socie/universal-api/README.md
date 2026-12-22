@@ -11,77 +11,84 @@ Socie is a community platform API for managing members, groups, additional field
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Members](actions/list-members.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/socie/latest/actions/list-members?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/socie/actions/list-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (26)
 
 ### Additional Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Additional Field](actions/add-additional-field.md) | POST |  |
-| [Delete Additional Field](actions/delete-additional-field.md) | DELETE |  |
-| [Get Additional Field](actions/get-additional-field.md) | GET |  |
-| [List Additional Fields](actions/list-additional-fields.md) | GET |  |
-| [Update Additional Field](actions/update-additional-field.md) | PUT |  |
+| [Add Additional Field](actions/add-additional-field.md) | create |  |
+| [Delete Additional Field](actions/delete-additional-field.md) | delete |  |
+| [Get Additional Field](actions/get-additional-field.md) | read |  |
+| [List Additional Fields](actions/list-additional-fields.md) | read |  |
+| [Update Additional Field](actions/update-additional-field.md) | update |  |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Group](actions/add-group.md) | POST |  |
-| [Delete Group](actions/delete-group.md) | DELETE |  |
-| [Get Group](actions/get-group.md) | GET |  |
-| [List Groups](actions/list-groups.md) | GET |  |
-| [Update Group](actions/update-group.md) | PUT |  |
+| [Add Group](actions/add-group.md) | create |  |
+| [Delete Group](actions/delete-group.md) | delete |  |
+| [Get Group](actions/get-group.md) | read |  |
+| [List Groups](actions/list-groups.md) | read |  |
+| [Update Group](actions/update-group.md) | update |  |
 
 ### Group Import
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trigger Importing Groups](actions/trigger-importing-groups.md) | POST |  |
+| [Trigger Importing Groups](actions/trigger-importing-groups.md) | create |  |
 
 ### Group Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Group Membership](actions/add-group-membership.md) | POST |  |
-| [Add Group Memberships in Bulk](actions/add-group-memberships-in-bulk.md) | POST |  |
-| [Delete Group Membership](actions/delete-group-membership.md) | DELETE |  |
-| [Get Group Membership](actions/get-group-membership.md) | GET |  |
-| [List Group Memberships](actions/list-group-memberships.md) | GET |  |
-| [Update Group Membership](actions/update-group-membership.md) | PUT |  |
-| [Update Group Memberships Order](actions/update-group-memberships-order.md) | PUT |  |
+| [Add Group Membership](actions/add-group-membership.md) | create |  |
+| [Add Group Memberships in Bulk](actions/add-group-memberships-in-bulk.md) | create |  |
+| [Delete Group Membership](actions/delete-group-membership.md) | delete |  |
+| [Get Group Membership](actions/get-group-membership.md) | read |  |
+| [List Group Memberships](actions/list-group-memberships.md) | read |  |
+| [Update Group Membership](actions/update-group-membership.md) | update |  |
+| [Update Group Memberships Order](actions/update-group-memberships-order.md) | update |  |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Member](actions/add-member.md) | POST |  |
-| [Add Members in Bulk](actions/add-members-in-bulk.md) | POST |  |
-| [Delete Member](actions/delete-member.md) | DELETE |  |
-| [Get Member](actions/get-member.md) | GET |  |
-| [List Members](actions/list-members.md) | GET |  |
-| [Update Member](actions/update-member.md) | PUT |  |
+| [Add Member](actions/add-member.md) | create |  |
+| [Add Members in Bulk](actions/add-members-in-bulk.md) | create |  |
+| [Delete Member](actions/delete-member.md) | delete |  |
+| [Get Member](actions/get-member.md) | read |  |
+| [List Members](actions/list-members.md) | read |  |
+| [Update Member](actions/update-member.md) | update |  |
 
 ### Member Import
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trigger Importing Members](actions/trigger-importing-members.md) | POST |  |
+| [Trigger Importing Members](actions/trigger-importing-members.md) | create |  |
 
 ### Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send or Schedule Notification](actions/send-or-schedule-notification.md) | POST |  |
+| [Send or Schedule Notification](actions/send-or-schedule-notification.md) | create |  |
 

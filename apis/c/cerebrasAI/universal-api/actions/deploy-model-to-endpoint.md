@@ -3,26 +3,28 @@
 Creates a model deployment to an endpoint in Cerebras AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cerebrasAI/latest/actions/deploy-model-to-endpoint
+POST https://connect.mindcloud.co/v2/universal/apps/cerebrasAI/actions/deploy-model-to-endpoint/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cerebras AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cerebras AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cerebrasAI/latest/actions/deploy-model-to-endpoint" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cerebrasAI/actions/deploy-model-to-endpoint/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "endpointId": "string",
-  "model": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "endpointId": "string",
+    "model": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cerebrasAI/latest/actions/deploy-model-to-endpoint', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cerebrasAI/actions/deploy-model-to-endpoint/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cerebras
   },
   body: JSON.stringify({
     connectionId,
-    "endpointId": "string",
-    "model": "string"
+    arguments: {
+      "endpointId": "string",
+      "model": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

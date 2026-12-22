@@ -11,110 +11,115 @@ Launch agents, manage scripts, and access PhantomBuster data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Branches](actions/list-branches.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/phantomBuster/latest/actions/list-branches?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/phantomBuster/actions/list-branches/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Agent](actions/delete-agent.md) | DELETE | Deletes an agent from PhantomBuster. |
-| [Get Agent](actions/get-agent.md) | GET | Retrieves an agent from PhantomBuster. |
-| [List Agents](actions/list-agents.md) | GET | Retrieves agents from PhantomBuster. |
-| [List Deleted Agents](actions/list-deleted-agents.md) | GET | Retrieves deleted agents from PhantomBuster. |
-| [Save Agent](actions/save-agent.md) | PUT | Updates an agent in PhantomBuster. |
-| [Stop Agent](actions/stop-agent.md) | PUT | Stops a running agent in PhantomBuster. |
+| [Delete Agent](actions/delete-agent.md) | delete | Deletes an agent from PhantomBuster. |
+| [Get Agent](actions/get-agent.md) | read | Retrieves an agent from PhantomBuster. |
+| [List Agents](actions/list-agents.md) | read | Retrieves agents from PhantomBuster. |
+| [List Deleted Agents](actions/list-deleted-agents.md) | read | Retrieves deleted agents from PhantomBuster. |
+| [Save Agent](actions/save-agent.md) | update | Updates an agent in PhantomBuster. |
+| [Stop Agent](actions/stop-agent.md) | update | Stops a running agent in PhantomBuster. |
 
 ### Agentgroup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Agent Groups](actions/get-organization-agent-groups.md) | GET | Retrieves organization agent groups from PhantomBuster. |
+| [Get Organization Agent Groups](actions/get-organization-agent-groups.md) | read | Retrieves organization agent groups from PhantomBuster. |
 
 ### Agentlaunch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Launch Agent](actions/launch-agent.md) | POST | Launches an agent in PhantomBuster. |
-| [Schedule Agent Launch](actions/schedule-agent-launch.md) | POST | Schedules an agent launch in PhantomBuster. |
+| [Launch Agent](actions/launch-agent.md) | create | Launches an agent in PhantomBuster. |
+| [Schedule Agent Launch](actions/schedule-agent-launch.md) | create | Schedules an agent launch in PhantomBuster. |
 
 ### Agentoutput
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agent Output](actions/get-agent-output.md) | GET | Retrieves agent output from PhantomBuster. |
+| [Get Agent Output](actions/get-agent-output.md) | read | Retrieves agent output from PhantomBuster. |
 
 ### Branch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Compare Branches](actions/compare-branches.md) | GET | Retrieves differences between branches in PhantomBuster. |
-| [List Branches](actions/list-branches.md) | GET | Retrieves branches from PhantomBuster. |
+| [Compare Branches](actions/compare-branches.md) | read | Retrieves differences between branches in PhantomBuster. |
+| [List Branches](actions/list-branches.md) | read | Retrieves branches from PhantomBuster. |
 
 ### Container
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Container](actions/get-container.md) | GET | Retrieves a container from PhantomBuster. |
-| [List Containers](actions/list-containers.md) | GET | Retrieves containers from PhantomBuster. |
-| [List Running Containers](actions/list-running-containers.md) | GET | Retrieves running containers from PhantomBuster. |
+| [Get Container](actions/get-container.md) | read | Retrieves a container from PhantomBuster. |
+| [List Containers](actions/list-containers.md) | read | Retrieves containers from PhantomBuster. |
+| [List Running Containers](actions/list-running-containers.md) | read | Retrieves running containers from PhantomBuster. |
 
 ### Containeroutput
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Container Output](actions/get-container-output.md) | GET | Retrieves container output from PhantomBuster. |
+| [Get Container Output](actions/get-container-output.md) | read | Retrieves container output from PhantomBuster. |
 
 ### Crmaccess
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization CRM Access](actions/get-organization-crm-access.md) | GET | Retrieves organization CRM access from PhantomBuster. |
+| [Get Organization CRM Access](actions/get-organization-crm-access.md) | read | Retrieves organization CRM access from PhantomBuster. |
 
 ### Crmresource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization CRM Resources](actions/get-organization-crm-resources.md) | GET | Retrieves organization CRM resources from PhantomBuster. |
+| [Get Organization CRM Resources](actions/get-organization-crm-resources.md) | read | Retrieves organization CRM resources from PhantomBuster. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IP Location](actions/get-ip-location.md) | GET | Retrieves IP location details from PhantomBuster. |
+| [Get IP Location](actions/get-ip-location.md) | read | Retrieves IP location details from PhantomBuster. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET | Retrieves organization details from PhantomBuster. |
+| [Get Organization](actions/get-organization.md) | read | Retrieves organization details from PhantomBuster. |
 
 ### Organizationresource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Resources](actions/get-organization-resources.md) | GET | Retrieves organization resources from PhantomBuster. |
+| [Get Organization Resources](actions/get-organization-resources.md) | read | Retrieves organization resources from PhantomBuster. |
 
 ### Script
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Script](actions/get-script.md) | GET | Retrieves a script from PhantomBuster. |
-| [List Scripts](actions/list-scripts.md) | GET | Retrieves scripts from PhantomBuster. |
+| [Get Script](actions/get-script.md) | read | Retrieves a script from PhantomBuster. |
+| [List Scripts](actions/list-scripts.md) | read | Retrieves scripts from PhantomBuster. |
 
 ### Scriptcode
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Script Code](actions/get-script-code.md) | GET | Retrieves script code from PhantomBuster. |
+| [Get Script Code](actions/get-script-code.md) | read | Retrieves script code from PhantomBuster. |
 

@@ -11,85 +11,90 @@ Mailrelay is an email marketing and transactional email platform for managing su
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Ping](actions/ping.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailrelay/latest/actions/ping?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailrelay/actions/ping/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign](actions/create-campaign.md) | POST | Creates a new campaign in Mailrelay. |
-| [Get Campaign](actions/get-campaign.md) | GET | Retrieves campaign details from your Mailrelay account. |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaigns from your Mailrelay account. |
-| [Send Campaign Test](actions/send-campaign-test.md) | POST | Sends a Mailrelay campaign to test email addresses. |
-| [Update Campaign](actions/update-campaign.md) | PUT | Updates an existing campaign in Mailrelay. |
+| [Create Campaign](actions/create-campaign.md) | create | Creates a new campaign in Mailrelay. |
+| [Get Campaign](actions/get-campaign.md) | read | Retrieves campaign details from your Mailrelay account. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaigns from your Mailrelay account. |
+| [Send Campaign Test](actions/send-campaign-test.md) | create | Sends a Mailrelay campaign to test email addresses. |
+| [Update Campaign](actions/update-campaign.md) | update | Updates an existing campaign in Mailrelay. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST | Creates a new subscriber group in Mailrelay. |
-| [Get Group](actions/get-group.md) | GET | Retrieves subscriber group details from Mailrelay. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves subscriber groups from your Mailrelay account. |
-| [Update Group](actions/update-group.md) | PUT | Updates an existing subscriber group in Mailrelay. |
+| [Create Group](actions/create-group.md) | create | Creates a new subscriber group in Mailrelay. |
+| [Get Group](actions/get-group.md) | read | Retrieves subscriber group details from Mailrelay. |
+| [List Groups](actions/list-groups.md) | read | Retrieves subscriber groups from your Mailrelay account. |
+| [Update Group](actions/update-group.md) | update | Updates an existing subscriber group in Mailrelay. |
 
 ### Package
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Package Info](actions/get-package-info.md) | GET | Retrieves package details from your Mailrelay account. |
+| [Get Package Info](actions/get-package-info.md) | read | Retrieves package details from your Mailrelay account. |
 
 ### Ping
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping](actions/ping.md) | GET | Retrieves API connectivity status from Mailrelay. |
+| [Ping](actions/ping.md) | read | Retrieves API connectivity status from Mailrelay. |
 
 ### Sender
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sender](actions/create-sender.md) | POST | Creates a new sender in Mailrelay. |
-| [List Senders](actions/list-senders.md) | GET | Retrieves sender profiles from your Mailrelay account. |
+| [Create Sender](actions/create-sender.md) | create | Creates a new sender in Mailrelay. |
+| [List Senders](actions/list-senders.md) | read | Retrieves sender profiles from your Mailrelay account. |
 
 ### Sent Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sent Campaign](actions/get-sent-campaign.md) | GET | Retrieves a sent campaign from Mailrelay. |
-| [List Sent Campaigns](actions/list-sent-campaigns.md) | GET | Retrieves sent campaigns from your Mailrelay account. |
-| [Send Campaign](actions/send-campaign.md) | POST | Sends a Mailrelay campaign to its selected audience. |
+| [Get Sent Campaign](actions/get-sent-campaign.md) | read | Retrieves a sent campaign from Mailrelay. |
+| [List Sent Campaigns](actions/list-sent-campaigns.md) | read | Retrieves sent campaigns from your Mailrelay account. |
+| [Send Campaign](actions/send-campaign.md) | create | Sends a Mailrelay campaign to its selected audience. |
 
 ### Sent Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Email](actions/send-email.md) | POST | Sends an email to one or more recipients through Mailrelay. |
+| [Send Email](actions/send-email.md) | create | Sends an email to one or more recipients through Mailrelay. |
 
 ### Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stats Summary](actions/get-stats-summary.md) | GET | Retrieves account stats summary from Mailrelay. |
+| [Get Stats Summary](actions/get-stats-summary.md) | read | Retrieves account stats summary from Mailrelay. |
 
 ### Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Update Subscribers](actions/bulk-update-subscribers.md) | PUT | Updates multiple subscriber records in Mailrelay. |
-| [Create Subscriber](actions/create-subscriber.md) | POST | Creates a new subscriber in Mailrelay. |
-| [Get Subscriber](actions/get-subscriber.md) | GET | Retrieves subscriber details from your Mailrelay account. |
-| [List Subscribers](actions/list-subscribers.md) | GET | Retrieves subscribers from your Mailrelay account. |
-| [Sync Subscriber](actions/sync-subscriber.md) | POST | Finds a subscriber in Mailrelay, or creates one if no match is found. |
-| [Update Subscriber](actions/update-subscriber.md) | PUT | Updates an existing subscriber in Mailrelay. |
+| [Bulk Update Subscribers](actions/bulk-update-subscribers.md) | update | Updates multiple subscriber records in Mailrelay. |
+| [Create Subscriber](actions/create-subscriber.md) | create | Creates a new subscriber in Mailrelay. |
+| [Get Subscriber](actions/get-subscriber.md) | read | Retrieves subscriber details from your Mailrelay account. |
+| [List Subscribers](actions/list-subscribers.md) | read | Retrieves subscribers from your Mailrelay account. |
+| [Sync Subscriber](actions/sync-subscriber.md) | create | Finds a subscriber in Mailrelay, or creates one if no match is found. |
+| [Update Subscriber](actions/update-subscriber.md) | update | Updates an existing subscriber in Mailrelay. |
 

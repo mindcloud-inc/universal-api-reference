@@ -7,21 +7,30 @@ These examples use the MindCloud API key and CallRail connection described in [a
 Retrieves accounts from CallRail.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/callRail/latest/actions/list-accounts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callRail/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/callRail/latest/actions/list-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callRail/actions/list-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,19 +66,21 @@ See the full [List Accounts action reference](actions/list-accounts.md), or [try
 Creates a company in CallRail.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/callRail/latest/actions/create-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callRail/actions/create-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "account_id": "string",
-  "name": "Ava Chen",
-  "time_zone": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account_id": "string",
+    "name": "Ava Chen",
+    "time_zone": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/callRail/latest/actions/create-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callRail/actions/create-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,9 +88,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/callRail
   },
   body: JSON.stringify({
     connectionId,
-    "account_id": "string",
-    "name": "Ava Chen",
-    "time_zone": "string"
+    arguments: {
+      "account_id": "string",
+      "name": "Ava Chen",
+      "time_zone": "string"
+    }
   })
 });
 

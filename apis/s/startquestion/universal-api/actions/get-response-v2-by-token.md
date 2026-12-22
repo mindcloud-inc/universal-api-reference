@@ -3,29 +3,40 @@
 Retrieves a survey response from Startquestion by token with the v2 results format.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/startquestion/latest/actions/get-response-v2-by-token
+POST https://connect.mindcloud.co/v2/universal/apps/startquestion/actions/get-response-v2-by-token/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Startquestion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Startquestion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/startquestion/latest/actions/get-response-v2-by-token?connectionId=$CONNECTION_ID&surveyId=1&token=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/startquestion/actions/get-response-v2-by-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "surveyId": 1,
+    "token": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "surveyId": "1",
-  "token": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/startquestion/latest/actions/get-response-v2-by-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/startquestion/actions/get-response-v2-by-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "surveyId": 1,
+      "token": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

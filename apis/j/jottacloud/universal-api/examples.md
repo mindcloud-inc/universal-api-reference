@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Jottacloud connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jottacloud/latest/actions/get-userinfo?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jottacloud/actions/get-userinfo/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/jottacloud/latest/actions/get-userinfo?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jottacloud/actions/get-userinfo/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [Get Userinfo action reference](actions/get-userinfo.md), or [try i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jottacloud/latest/actions/copy-path" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jottacloud/actions/copy-path/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from_path": "string",
-  "to_path": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from_path": "string",
+    "to_path": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jottacloud/latest/actions/copy-path', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jottacloud/actions/copy-path/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jottaclo
   },
   body: JSON.stringify({
     connectionId,
-    "from_path": "string",
-    "to_path": "string"
+    arguments: {
+      "from_path": "string",
+      "to_path": "string"
+    }
   })
 });
 

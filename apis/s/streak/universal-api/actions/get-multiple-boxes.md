@@ -3,29 +3,42 @@
 Retrieves multiple boxes from a Streak pipeline.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/streak/latest/actions/get-multiple-boxes
+POST https://connect.mindcloud.co/v2/universal/apps/streak/actions/get-multiple-boxes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Streak `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Streak `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/streak/latest/actions/get-multiple-boxes?connectionId=$CONNECTION_ID&pipelineKey=string&boxKeys%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/streak/actions/get-multiple-boxes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pipelineKey": "string",
+    "boxKeys[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "pipelineKey": "string",
-  "boxKeys[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/streak/latest/actions/get-multiple-boxes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/streak/actions/get-multiple-boxes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "pipelineKey": "string",
+      "boxKeys[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

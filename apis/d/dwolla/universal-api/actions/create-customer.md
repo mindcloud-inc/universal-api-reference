@@ -3,28 +3,30 @@
 Creates a new customer in Dwolla.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dwolla/latest/actions/create-customer
+POST https://connect.mindcloud.co/v2/universal/apps/dwolla/actions/create-customer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dwolla `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dwolla `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dwolla/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dwolla/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "email": "ava@example.com",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "email": "ava@example.com",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dwolla/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dwolla/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dwolla/l
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "email": "ava@example.com",
-    "type": "string"
+    arguments: {
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "email": "ava@example.com",
+      "type": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

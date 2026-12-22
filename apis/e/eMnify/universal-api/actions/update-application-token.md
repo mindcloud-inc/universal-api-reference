@@ -3,35 +3,39 @@
 Updates an existing application token in EMnify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/eMnify/latest/actions/update-application-token
+POST https://connect.mindcloud.co/v2/universal/apps/eMnify/actions/update-application-token/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EMnify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EMnify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/eMnify/latest/actions/update-application-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eMnify/actions/update-application-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "authToken": "Paste the auth_token from Retrieve Authentication Token",
-  "applicationTokenId": "15701"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "authToken": "Paste the auth_token from Retrieve Authentication Token",
+    "applicationTokenId": "15701"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eMnify/latest/actions/update-application-token', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eMnify/actions/update-application-token/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "authToken": "Paste the auth_token from Retrieve Authentication Token",
-    "applicationTokenId": "15701"
+    arguments: {
+      "authToken": "Paste the auth_token from Retrieve Authentication Token",
+      "applicationTokenId": "15701"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

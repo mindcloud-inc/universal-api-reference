@@ -7,21 +7,30 @@ These examples use the MindCloud API key and GitHub connection described in [aut
 Retrieves the authenticated user from GitHub.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/github/latest/actions/get-authenticated-user?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/github/actions/get-authenticated-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/github/latest/actions/get-authenticated-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/github/actions/get-authenticated-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,19 +53,21 @@ See the full [Get Authenticated User action reference](actions/get-authenticated
 Creates an issue in a GitHub repository.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/github/latest/actions/create-issue" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/github/actions/create-issue/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "owner": "string",
-  "repo": "string",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "owner": "string",
+    "repo": "string",
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/github/latest/actions/create-issue', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/github/actions/create-issue/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -64,9 +75,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/github/l
   },
   body: JSON.stringify({
     connectionId,
-    "owner": "string",
-    "repo": "string",
-    "title": "string"
+    arguments: {
+      "owner": "string",
+      "repo": "string",
+      "title": "string"
+    }
   })
 });
 

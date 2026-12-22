@@ -3,27 +3,29 @@
 Creates a conversation in SparrowDesk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sparrowDesk/latest/actions/create-conversation
+POST https://connect.mindcloud.co/v2/universal/apps/sparrowDesk/actions/create-conversation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SparrowDesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SparrowDesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sparrowDesk/latest/actions/create-conversation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sparrowDesk/actions/create-conversation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "description": "string",
-  "requestedBy": "string",
-  "subject": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "description": "string",
+    "requestedBy": "string",
+    "subject": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sparrowDesk/latest/actions/create-conversation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sparrowDesk/actions/create-conversation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sparrowD
   },
   body: JSON.stringify({
     connectionId,
-    "description": "string",
-    "requestedBy": "string",
-    "subject": "string"
+    arguments: {
+      "description": "string",
+      "requestedBy": "string",
+      "subject": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

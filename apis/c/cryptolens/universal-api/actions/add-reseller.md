@@ -3,31 +3,33 @@
 Creates a new reseller in Cryptolens.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cryptolens/latest/actions/add-reseller
+POST https://connect.mindcloud.co/v2/universal/apps/cryptolens/actions/add-reseller/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cryptolens `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cryptolens `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cryptolens/latest/actions/add-reseller" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cryptolens/actions/add-reseller/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cryptolens/latest/actions/add-reseller', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cryptolens/actions/add-reseller/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,33 +3,37 @@
 Confirms an order in HappyScribe.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/confirm-order
+POST https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/confirm-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HappyScribe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HappyScribe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/confirm-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/confirm-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "49e1a97970944447b2dfe7ed5f00ce5a"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "49e1a97970944447b2dfe7ed5f00ce5a"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/confirm-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/confirm-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "49e1a97970944447b2dfe7ed5f00ce5a"
+    arguments: {
+      "id": "49e1a97970944447b2dfe7ed5f00ce5a"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

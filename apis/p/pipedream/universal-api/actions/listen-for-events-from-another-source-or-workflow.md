@@ -3,31 +3,33 @@
 Creates a subscription to source or workflow events in Pipedream.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pipedream/latest/actions/listen-for-events-from-another-source-or-workflow
+POST https://connect.mindcloud.co/v2/universal/apps/pipedream/actions/listen-for-events-from-another-source-or-workflow/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pipedream `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pipedream `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pipedream/latest/actions/listen-for-events-from-another-source-or-workflow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipedream/actions/listen-for-events-from-another-source-or-workflow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pipedream/latest/actions/listen-for-events-from-another-source-or-workflow', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipedream/actions/listen-for-events-from-another-source-or-workflow/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

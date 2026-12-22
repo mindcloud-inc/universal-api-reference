@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Usedesk connection described in [au
 Retrieves a list of channels from Usedesk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/usedesk/latest/actions/list-channels?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/usedesk/actions/list-channels/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/usedesk/latest/actions/list-channels?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/usedesk/actions/list-channels/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,27 +55,31 @@ See the full [List Channels action reference](actions/list-channels.md), or [try
 Adds a rating to a knowledge base article in Usedesk.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/usedesk/latest/actions/add-article-rating" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/usedesk/actions/add-article-rating/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": 1,
-  "articleId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": 1,
+    "articleId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/usedesk/latest/actions/add-article-rating', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/usedesk/actions/add-article-rating/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": 1,
-    "articleId": 1
+    arguments: {
+      "accountId": 1,
+      "articleId": 1
+    }
   })
 });
 

@@ -3,28 +3,30 @@
 Updates an offer for a specific inventory item on a specific eBay marketplace. It is up to the sellers whether they want to create a complete offer (with all necessary details) right from the start, or sellers can provide only some information with the initial createOffer call, and then make one or more subsequent updateOffer calls to complete the offer and prepare to publish the offer. Upon first creating an offer, the following fields are required in the request payload: sku, marketplaceId, and (listing) format.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ebay/latest/actions/update-offer
+POST https://connect.mindcloud.co/v2/universal/apps/ebay/actions/update-offer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a eBay `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a eBay `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ebay/latest/actions/update-offer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ebay/actions/update-offer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sku": "string",
-  "marketplaceId": "string",
-  "format": "string",
-  "offerId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sku": "string",
+    "marketplaceId": "string",
+    "format": "string",
+    "offerId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ebay/latest/actions/update-offer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ebay/actions/update-offer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ebay/lat
   },
   body: JSON.stringify({
     connectionId,
-    "sku": "string",
-    "marketplaceId": "string",
-    "format": "string",
-    "offerId": "string"
+    arguments: {
+      "sku": "string",
+      "marketplaceId": "string",
+      "format": "string",
+      "offerId": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

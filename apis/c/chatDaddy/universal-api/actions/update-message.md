@@ -3,37 +3,41 @@
 Updates an existing message or note in ChatDaddy.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/update-message
+POST https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/update-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChatDaddy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChatDaddy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/update-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/update-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "acc_9d2c3b61-174e-42c5-be_0804",
-  "chatId": "sample-chat-id",
-  "id": "sample-message-id"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "acc_9d2c3b61-174e-42c5-be_0804",
+    "chatId": "sample-chat-id",
+    "id": "sample-message-id"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/update-message', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/update-message/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "acc_9d2c3b61-174e-42c5-be_0804",
-    "chatId": "sample-chat-id",
-    "id": "sample-message-id"
+    arguments: {
+      "accountId": "acc_9d2c3b61-174e-42c5-be_0804",
+      "chatId": "sample-chat-id",
+      "id": "sample-message-id"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

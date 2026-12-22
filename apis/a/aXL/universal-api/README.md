@@ -11,88 +11,97 @@ Manage contacts, courses, products, orders, payments, and automations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Courses](actions/get-courses.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aXL/latest/actions/get-courses?connectionId=$CONNECTION_ID&limit=25&offset=0&fields=%7Bid%2Cname%2CisPublished%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aXL/actions/get-courses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fields": "{id,name,isPublished}"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (12)
 
 ### Certificate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Certificates](actions/get-certificates.md) | GET |  |
+| [Get Certificates](actions/get-certificates.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contacts](actions/get-contacts.md) | GET |  |
+| [Get Contacts](actions/get-contacts.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET |  |
+| [Get Contact](actions/get-contact.md) | read |  |
 
 ### Course Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Course Categories](actions/get-course-categories.md) | GET |  |
+| [Get Course Categories](actions/get-course-categories.md) | read |  |
 
 ### Library
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Libraries](actions/get-libraries.md) | GET |  |
+| [Get Libraries](actions/get-libraries.md) | read |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Orders](actions/get-orders.md) | GET |  |
+| [Get Orders](actions/get-orders.md) | read |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Courses](actions/get-courses.md) | GET |  |
+| [Get Courses](actions/get-courses.md) | read |  |
 
 ### Partner Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Partner Transactions](actions/get-partner-transactions.md) | GET |  |
+| [Get Partner Transactions](actions/get-partner-transactions.md) | read |  |
 
 ### Partnership Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Partnership Members](actions/get-partnership-members.md) | GET |  |
+| [Get Partnership Members](actions/get-partnership-members.md) | read |  |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payments](actions/get-payments.md) | GET |  |
+| [Get Payments](actions/get-payments.md) | read |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Products](actions/get-products.md) | GET |  |
+| [Get Products](actions/get-products.md) | read |  |
 
 ### Task Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tasks](actions/get-tasks.md) | GET |  |
+| [Get Tasks](actions/get-tasks.md) | read |  |
 

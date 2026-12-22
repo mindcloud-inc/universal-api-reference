@@ -11,189 +11,194 @@ Track project time, manage invoices, and view team workloads in MOCO
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Profile](actions/get-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/moco/latest/actions/get-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moco/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (48)
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Activity](actions/create-activity.md) | POST |  |
-| [Update Activity](actions/update-activity.md) | PUT |  |
+| [Create Activity](actions/create-activity.md) | create |  |
+| [Update Activity](actions/update-activity.md) | update |  |
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity](actions/get-activity.md) | GET |  |
-| [List Activities](actions/list-activities.md) | GET |  |
+| [Get Activity](actions/get-activity.md) | read |  |
+| [List Activities](actions/list-activities.md) | read |  |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Comment](actions/get-comment.md) | GET |  |
-| [List Comments](actions/list-comments.md) | GET |  |
+| [Get Comment](actions/get-comment.md) | read |  |
+| [List Comments](actions/list-comments.md) | read |  |
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST |  |
-| [Update Comment](actions/update-comment.md) | PUT |  |
+| [Create Comment](actions/create-comment.md) | create |  |
+| [Update Comment](actions/update-comment.md) | update |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST |  |
-| [Update Company](actions/update-company.md) | PUT |  |
+| [Create Company](actions/create-company.md) | create |  |
+| [Update Company](actions/update-company.md) | update |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
+| [Get Company](actions/get-company.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Deal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deal](actions/get-deal.md) | GET |  |
-| [List Deals](actions/list-deals.md) | GET |  |
+| [Get Deal](actions/get-deal.md) | read |  |
+| [List Deals](actions/list-deals.md) | read |  |
 
 ### Deals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Deal](actions/create-deal.md) | POST |  |
-| [Update Deal](actions/update-deal.md) | PUT |  |
+| [Create Deal](actions/create-deal.md) | create |  |
+| [Update Deal](actions/update-deal.md) | update |  |
 
 ### Expenses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Purchase](actions/create-purchase.md) | POST |  |
-| [Update Purchase](actions/update-purchase.md) | PUT |  |
+| [Create Purchase](actions/create-purchase.md) | create |  |
+| [Update Purchase](actions/update-purchase.md) | update |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST |  |
-| [Update Invoice Status](actions/update-invoice-status.md) | PUT |  |
+| [Create Invoice](actions/create-invoice.md) | create |  |
+| [Update Invoice Status](actions/update-invoice-status.md) | update |  |
 
 ### Offer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Offer](actions/get-offer.md) | GET |  |
-| [List Offers](actions/list-offers.md) | GET |  |
+| [Get Offer](actions/get-offer.md) | read |  |
+| [List Offers](actions/list-offers.md) | read |  |
 
 ### Offers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Offer](actions/create-offer.md) | POST |  |
-| [Update Offer Status](actions/update-offer-status.md) | PUT |  |
+| [Create Offer](actions/create-offer.md) | create |  |
+| [Update Offer Status](actions/update-offer-status.md) | update |  |
 
 ### Planning Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Planning Entries](actions/list-planning-entries.md) | GET |  |
+| [List Planning Entries](actions/list-planning-entries.md) | read |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile](actions/get-profile.md) | GET |  |
+| [Get Profile](actions/get-profile.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Assigned Projects](actions/list-assigned-projects.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Assigned Projects](actions/list-assigned-projects.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
-| [Update Project](actions/update-project.md) | PUT |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [Update Project](actions/update-project.md) | update |  |
 
 ### Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Purchase](actions/get-purchase.md) | GET |  |
-| [List Purchases](actions/list-purchases.md) | GET |  |
+| [Get Purchase](actions/get-purchase.md) | read |  |
+| [List Purchases](actions/list-purchases.md) | read |  |
 
 ### Resource Allocations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Planning Entry](actions/create-planning-entry.md) | POST |  |
-| [Update Planning Entry](actions/update-planning-entry.md) | PUT |  |
+| [Create Planning Entry](actions/create-planning-entry.md) | create |  |
+| [Update Planning Entry](actions/update-planning-entry.md) | update |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Schedules](actions/list-schedules.md) | GET |  |
+| [List Schedules](actions/list-schedules.md) | read |  |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Schedule](actions/create-schedule.md) | POST |  |
-| [Update Schedule](actions/update-schedule.md) | PUT |  |
+| [Create Schedule](actions/create-schedule.md) | create |  |
+| [Update Schedule](actions/update-schedule.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Update User](actions/update-user.md) | update |  |
 

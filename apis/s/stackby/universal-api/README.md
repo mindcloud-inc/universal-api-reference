@@ -11,58 +11,63 @@ Use Stackby's public API to manage workspaces, stacks, tables, columns, views, f
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Workspaces](actions/list-workspaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stackby/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stackby/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Collections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Stacks](actions/list-stacks.md) | GET | Retrieves stacks from a Stackby workspace. |
-| [List Tables](actions/list-tables.md) | GET | Retrieves tables from a Stackby stack. |
+| [List Stacks](actions/list-stacks.md) | read | Retrieves stacks from a Stackby workspace. |
+| [List Tables](actions/list-tables.md) | read | Retrieves tables from a Stackby stack. |
 
 ### Columns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Columns](actions/list-columns.md) | GET | Retrieves columns from a Stackby table. |
+| [List Columns](actions/list-columns.md) | read | Retrieves columns from a Stackby table. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Row](actions/create-row.md) | POST | Creates a new row in a Stackby table. |
-| [Create Rows Batch](actions/create-rows-batch.md) | POST | Creates new rows in a Stackby table. |
-| [Delete Row](actions/delete-row.md) | DELETE | Deletes an existing row from a Stackby table. |
-| [Delete Rows Batch](actions/delete-rows-batch.md) | DELETE | Deletes existing rows from a Stackby table. |
-| [Filter Rows](actions/filter-rows.md) | GET | Finds rows in a Stackby table by filters. |
-| [Get Rows By ID](actions/get-rows-by-id.md) | GET | Retrieves Stackby rows by ID. |
-| [List Rows](actions/list-rows.md) | GET | Retrieves rows from a Stackby table. |
-| [List Rows Latest](actions/list-rows-latest.md) | GET | Retrieves recently changed rows from a Stackby table. |
-| [Paginate Rows](actions/paginate-rows.md) | GET | Retrieves paginated rows from a Stackby table. |
-| [Sort Rows](actions/sort-rows.md) | GET | Retrieves sorted rows from a Stackby table. |
-| [Update Row](actions/update-row.md) | PUT | Updates an existing row in a Stackby table. |
-| [Update Rows Batch](actions/update-rows-batch.md) | PUT | Updates existing rows in a Stackby table. |
+| [Create Row](actions/create-row.md) | create | Creates a new row in a Stackby table. |
+| [Create Rows Batch](actions/create-rows-batch.md) | create | Creates new rows in a Stackby table. |
+| [Delete Row](actions/delete-row.md) | delete | Deletes an existing row from a Stackby table. |
+| [Delete Rows Batch](actions/delete-rows-batch.md) | delete | Deletes existing rows from a Stackby table. |
+| [Filter Rows](actions/filter-rows.md) | read | Finds rows in a Stackby table by filters. |
+| [Get Rows By ID](actions/get-rows-by-id.md) | read | Retrieves Stackby rows by ID. |
+| [List Rows](actions/list-rows.md) | read | Retrieves rows from a Stackby table. |
+| [List Rows Latest](actions/list-rows-latest.md) | read | Retrieves recently changed rows from a Stackby table. |
+| [Paginate Rows](actions/paginate-rows.md) | read | Retrieves paginated rows from a Stackby table. |
+| [Sort Rows](actions/sort-rows.md) | read | Retrieves sorted rows from a Stackby table. |
+| [Update Row](actions/update-row.md) | update | Updates an existing row in a Stackby table. |
+| [Update Rows Batch](actions/update-rows-batch.md) | update | Updates existing rows in a Stackby table. |
 
 ### Views
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Views](actions/list-views.md) | GET | Retrieves views from a Stackby table. |
+| [List Views](actions/list-views.md) | read | Retrieves views from a Stackby table. |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves workspaces from Stackby. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves workspaces from Stackby. |
 

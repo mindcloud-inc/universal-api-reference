@@ -7,19 +7,26 @@ These examples use the MindCloud API key and OTO connection described in [authen
 Retrieves account information from the OTO API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oTO/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oTO/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oTO/latest/actions/get-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oTO/actions/get-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,20 +61,22 @@ See the full [Get Account Info action reference](actions/get-account-info.md), o
 Creates a new box in OTO.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oTO/latest/actions/add-box" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oTO/actions/add-box/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "length": 1,
-  "width": 1,
-  "height": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "length": 1,
+    "width": 1,
+    "height": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oTO/latest/actions/add-box', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oTO/actions/add-box/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,10 +84,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oTO/late
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "length": 1,
-    "width": 1,
-    "height": 1
+    arguments: {
+      "name": "Ava Chen",
+      "length": 1,
+      "width": 1,
+      "height": 1
+    }
   })
 });
 

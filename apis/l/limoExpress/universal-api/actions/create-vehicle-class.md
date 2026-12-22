@@ -3,27 +3,29 @@
 Creates a new vehicle class in LimoExpress.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/limoExpress/latest/actions/create-vehicle-class
+POST https://connect.mindcloud.co/v2/universal/apps/limoExpress/actions/create-vehicle-class/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LimoExpress `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LimoExpress `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/limoExpress/latest/actions/create-vehicle-class" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/limoExpress/actions/create-vehicle-class/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "active": true,
-  "availableForPublic": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "active": true,
+    "availableForPublic": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/limoExpress/latest/actions/create-vehicle-class', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/limoExpress/actions/create-vehicle-class/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/limoExpr
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "active": true,
-    "availableForPublic": true
+    arguments: {
+      "name": "Ava Chen",
+      "active": true,
+      "availableForPublic": true
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

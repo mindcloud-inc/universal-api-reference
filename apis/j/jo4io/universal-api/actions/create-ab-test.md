@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/jo4io/latest/actions/create-ab-test
+POST https://connect.mindcloud.co/v2/universal/apps/jo4io/actions/create-ab-test/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a jo4.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a jo4.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jo4io/latest/actions/create-ab-test" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jo4io/actions/create-ab-test/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "slug": "string",
-  "splitPercentage": 1,
-  "variantDestination": "string",
-  "variantName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "slug": "string",
+    "splitPercentage": 1,
+    "variantDestination": "string",
+    "variantName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jo4io/latest/actions/create-ab-test', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jo4io/actions/create-ab-test/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jo4io/la
   },
   body: JSON.stringify({
     connectionId,
-    "slug": "string",
-    "splitPercentage": 1,
-    "variantDestination": "string",
-    "variantName": "Ava Chen"
+    arguments: {
+      "slug": "string",
+      "splitPercentage": 1,
+      "variantDestination": "string",
+      "variantName": "Ava Chen"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

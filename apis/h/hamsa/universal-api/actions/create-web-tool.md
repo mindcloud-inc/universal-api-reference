@@ -3,37 +3,39 @@
 Creates a new web tool in Hamsa.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/create-web-tool
+POST https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/create-web-tool/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hamsa `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hamsa `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/create-web-tool" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/create-web-tool/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "async": true,
-  "description": "string",
-  "messages[]": [
-    {}
-  ],
-  "messages[].content": "string",
-  "messages[].type": "string",
-  "name": "Ava Chen",
-  "params": {},
-  "toolSettings": {},
-  "toolSettings.methodType": "string",
-  "toolSettings.serverUrl": "https://example.com",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "async": true,
+    "description": "string",
+    "messages[]": [
+      {}
+    ],
+    "messages[].content": "string",
+    "messages[].type": "string",
+    "name": "Ava Chen",
+    "params": {},
+    "toolSettings": {},
+    "toolSettings.methodType": "string",
+    "toolSettings.serverUrl": "https://example.com",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/create-web-tool', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/create-web-tool/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -41,26 +43,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/la
   },
   body: JSON.stringify({
     connectionId,
-    "async": true,
-    "async": true,
-    "description": "string",
-    "description": "string",
-    "messages[]": [{}],
-    "messages[]": [{}],
-    "messages[].content": "string",
-    "messages[].content": "string",
-    "messages[].type": "string",
-    "messages[].type": "string",
-    "name": "Ava Chen",
-    "params": {},
-    "params": {},
-    "toolSettings": {},
-    "toolSettings": {},
-    "toolSettings.methodType": "string",
-    "toolSettings.methodType": "string",
-    "toolSettings.serverUrl": "https://example.com",
-    "toolSettings.serverUrl": "https://example.com",
-    "type": "string"
+    arguments: {
+      "async": true,
+      "async": true,
+      "description": "string",
+      "description": "string",
+      "messages[]": [{}],
+      "messages[]": [{}],
+      "messages[].content": "string",
+      "messages[].content": "string",
+      "messages[].type": "string",
+      "messages[].type": "string",
+      "name": "Ava Chen",
+      "params": {},
+      "params": {},
+      "toolSettings": {},
+      "toolSettings": {},
+      "toolSettings.methodType": "string",
+      "toolSettings.methodType": "string",
+      "toolSettings.serverUrl": "https://example.com",
+      "toolSettings.serverUrl": "https://example.com",
+      "type": "string"
+    }
   })
 });
 
@@ -69,7 +73,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

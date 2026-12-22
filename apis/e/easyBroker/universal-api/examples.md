@@ -7,19 +7,26 @@ These examples use the MindCloud API key and EasyBroker connection described in 
 Retrieves property types from EasyBroker.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/list-property-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/list-property-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/list-property-types?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/list-property-types/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,20 +53,22 @@ See the full [List Property Types action reference](actions/list-property-types.
 Creates or updates a property contact request in EasyBroker.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/create-contact-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/create-contact-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "propertyId": "string",
-  "name": "Ava Chen",
-  "message": "string",
-  "source": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "propertyId": "string",
+    "name": "Ava Chen",
+    "message": "string",
+    "source": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/create-contact-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/create-contact-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,10 +76,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/easyBrok
   },
   body: JSON.stringify({
     connectionId,
-    "propertyId": "string",
-    "name": "Ava Chen",
-    "message": "string",
-    "source": "string"
+    arguments: {
+      "propertyId": "string",
+      "name": "Ava Chen",
+      "message": "string",
+      "source": "string"
+    }
   })
 });
 

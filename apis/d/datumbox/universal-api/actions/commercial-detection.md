@@ -3,28 +3,38 @@
 Detects commercial intent in a document with Datumbox.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/datumbox/latest/actions/commercial-detection
+POST https://connect.mindcloud.co/v2/universal/apps/datumbox/actions/commercial-detection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Datumbox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Datumbox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datumbox/latest/actions/commercial-detection?connectionId=$CONNECTION_ID&text=Enter%20the%20text%20to%20analyze%20for%20commercial%20intent." \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datumbox/actions/commercial-detection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "Enter the text to analyze for commercial intent."
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "Enter the text to analyze for commercial intent."
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/datumbox/latest/actions/commercial-detection?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datumbox/actions/commercial-detection/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "Enter the text to analyze for commercial intent."
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

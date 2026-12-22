@@ -3,35 +3,39 @@
 Updates the sync status of a journal entry, for example marking it Synced after exporting it to an accounting system.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/update-journal-entry-sync-status
+POST https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/update-journal-entry-sync-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ServiceTitan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ServiceTitan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/update-journal-entry-sync-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/update-journal-entry-sync-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "550e8400-e29b-41d4-a716-446655440000",
-  "syncStatus": "Error"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "syncStatus": "Error"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/update-journal-entry-sync-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/update-journal-entry-sync-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "550e8400-e29b-41d4-a716-446655440000",
-    "syncStatus": "Error"
+    arguments: {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "syncStatus": "Error"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

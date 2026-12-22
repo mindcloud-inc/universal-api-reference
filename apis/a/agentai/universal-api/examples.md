@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Agent.ai connection described in [a
 Retrieves web page text from Agent.ai by URL or domain.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agentai/latest/actions/get-web-page-content?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agentai/actions/get-web-page-content/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agentai/latest/actions/get-web-page-content?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agentai/actions/get-web-page-content/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +59,19 @@ See the full [Get Web Page Content action reference](actions/get-web-page-conten
 Creates a speech audio file from text in Agent.ai.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/agentai/latest/actions/convert-text-to-speech" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agentai/actions/convert-text-to-speech/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "textToSpeech": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "textToSpeech": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agentai/latest/actions/convert-text-to-speech', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agentai/actions/convert-text-to-speech/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +79,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/agentai/
   },
   body: JSON.stringify({
     connectionId,
-    "textToSpeech": "string"
+    arguments: {
+      "textToSpeech": "string"
+    }
   })
 });
 

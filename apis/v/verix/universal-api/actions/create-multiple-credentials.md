@@ -3,26 +3,28 @@
 Creates multiple credentials in Verix for a group.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/verix/latest/actions/create-multiple-credentials
+POST https://connect.mindcloud.co/v2/universal/apps/verix/actions/create-multiple-credentials/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Verix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Verix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/verix/latest/actions/create-multiple-credentials" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verix/actions/create-multiple-credentials/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "group_id": "894",
-  "inputs[]": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "group_id": "894",
+    "inputs[]": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/verix/latest/actions/create-multiple-credentials', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/verix/actions/create-multiple-credentials/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/verix/la
   },
   body: JSON.stringify({
     connectionId,
-    "group_id": "894",
-    "inputs[]": "[object Object]"
+    arguments: {
+      "group_id": "894",
+      "inputs[]": "[object Object]"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Creates a new quick answer in Umbler Talk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/umblerTalk/latest/actions/create-quick-answer
+POST https://connect.mindcloud.co/v2/universal/apps/umblerTalk/actions/create-quick-answer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Umbler Talk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Umbler Talk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/umblerTalk/latest/actions/create-quick-answer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/umblerTalk/actions/create-quick-answer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "string",
-  "name": "Ava Chen",
-  "organizationId": "string",
-  "visibility": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "string",
+    "name": "Ava Chen",
+    "organizationId": "string",
+    "visibility": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/umblerTalk/latest/actions/create-quick-answer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/umblerTalk/actions/create-quick-answer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/umblerTa
   },
   body: JSON.stringify({
     connectionId,
-    "content": "string",
-    "name": "Ava Chen",
-    "organizationId": "string",
-    "visibility": "string"
+    arguments: {
+      "content": "string",
+      "name": "Ava Chen",
+      "organizationId": "string",
+      "visibility": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

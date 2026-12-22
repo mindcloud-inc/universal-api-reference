@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/scrapeOwl/latest/actions/get-usage": {
-      "get": {
+    "/v2/universal/apps/scrapeOwl/actions/get-usage/run": {
+      "post": {
         "operationId": "scrapeOwl.get-usage",
         "summary": "Get Usage",
         "externalDocs": {
@@ -32,26 +32,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -61,8 +67,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -117,122 +122,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/scrapeOwl/latest/actions/scrape-url": {
-      "get": {
+    "/v2/universal/apps/scrapeOwl/actions/scrape-url/run": {
+      "post": {
         "operationId": "scrapeOwl.scrape-url",
         "summary": "Scrape URL",
         "externalDocs": {
@@ -243,260 +160,155 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "url",
-            "in": "query",
-            "required": true,
-            "description": "Target URL to scrape.",
-            "schema": {
-              "type": "string",
-              "description": "Target URL to scrape.",
-              "example": "https://example.com"
-            }
-          },
-          {
-            "name": "elements[]",
-            "in": "query",
-            "required": false,
-            "description": "List of element selectors to extract from the webpage.",
-            "schema": {
-              "type": "array",
-              "items": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
                 "type": "object",
-                "additionalProperties": true
-              },
-              "description": "List of element selectors to extract from the webpage."
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "html",
-            "in": "query",
-            "required": false,
-            "description": "Return the page HTML when true.",
-            "schema": {
-              "type": "boolean",
-              "description": "Return the page HTML when true.",
-              "default": false
-            }
-          },
-          {
-            "name": "jsonResponse",
-            "in": "query",
-            "required": false,
-            "description": "Return JSON formatted output when true.",
-            "schema": {
-              "type": "boolean",
-              "description": "Return JSON formatted output when true.",
-              "default": true,
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "returnHeaders",
-            "in": "query",
-            "required": false,
-            "description": "Return headers from the target website server.",
-            "schema": {
-              "type": "boolean",
-              "description": "Return headers from the target website server.",
-              "default": false,
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "returnCookies",
-            "in": "query",
-            "required": false,
-            "description": "Return cookies from the target website server.",
-            "schema": {
-              "type": "boolean",
-              "description": "Return cookies from the target website server.",
-              "default": false,
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "headers",
-            "in": "query",
-            "required": false,
-            "description": "HTTP headers to send to the target URL.",
-            "schema": {
-              "type": "object",
-              "additionalProperties": true,
-              "description": "HTTP headers to send to the target URL.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "cookies",
-            "in": "query",
-            "required": false,
-            "description": "Cookie header value to send to the target URL.",
-            "schema": {
-              "type": "string",
-              "description": "Cookie header value to send to the target URL.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "requestMethod",
-            "in": "query",
-            "required": false,
-            "description": "Target request method: GET, POST, or PUT.",
-            "schema": {
-              "type": "string",
-              "description": "Target request method: GET, POST, or PUT.",
-              "example": "GET",
-              "default": "GET",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "postData",
-            "in": "query",
-            "required": false,
-            "description": "Data to send when requestMethod is POST or PUT.",
-            "schema": {
-              "type": "string",
-              "description": "Data to send when requestMethod is POST or PUT.",
-              "example": "name=value",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "renderJs",
-            "in": "query",
-            "required": false,
-            "description": "Use a headless Chrome instance to execute JavaScript.",
-            "schema": {
-              "type": "boolean",
-              "description": "Use a headless Chrome instance to execute JavaScript.",
-              "default": false,
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "waitFor",
-            "in": "query",
-            "required": false,
-            "description": "Element selector or millisecond duration to wait before scraping.",
-            "schema": {
-              "type": "string",
-              "description": "Element selector or millisecond duration to wait before scraping.",
-              "example": "p",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "customJs",
-            "in": "query",
-            "required": false,
-            "description": "JavaScript to run on the page before extraction.",
-            "schema": {
-              "type": "string",
-              "description": "JavaScript to run on the page before extraction.",
-              "example": "window.scrollTo(0,document.body.scrollHeight);",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "screenshot",
-            "in": "query",
-            "required": false,
-            "description": "Capture a screenshot; only works with render_js.",
-            "schema": {
-              "type": "boolean",
-              "description": "Capture a screenshot; only works with render_js.",
-              "default": false,
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "blockResources",
-            "in": "query",
-            "required": false,
-            "description": "Block CSS, images, and fonts while rendering JavaScript.",
-            "schema": {
-              "type": "boolean",
-              "description": "Block CSS, images, and fonts while rendering JavaScript.",
-              "default": true,
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "rejectRequests[]",
-            "in": "query",
-            "required": false,
-            "description": "Resource extensions or URLs to block during render_js scraping.",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "Resource extensions or URLs to block during render_js scraping.",
-              "x-mindcloud-advanced": true
-            },
-            "style": "form",
-            "explode": false
-          },
-          {
-            "name": "premiumProxies",
-            "in": "query",
-            "required": false,
-            "description": "Use residential premium proxies.",
-            "schema": {
-              "type": "boolean",
-              "description": "Use residential premium proxies.",
-              "default": false,
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "country",
-            "in": "query",
-            "required": false,
-            "description": "Residential proxy source country ISO code.",
-            "schema": {
-              "type": "string",
-              "description": "Residential proxy source country ISO code.",
-              "example": "us",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "session",
-            "in": "query",
-            "required": false,
-            "description": "Sticky session value for reusing the same IP address.",
-            "schema": {
-              "type": "string",
-              "description": "Sticky session value for reusing the same IP address.",
-              "example": "123456",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "url"
+                    ],
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "Target URL to scrape.",
+                        "example": "https://example.com"
+                      },
+                      "elements[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "List of element selectors to extract from the webpage."
+                      },
+                      "html": {
+                        "type": "boolean",
+                        "description": "Return the page HTML when true.",
+                        "default": false
+                      },
+                      "jsonResponse": {
+                        "type": "boolean",
+                        "description": "Return JSON formatted output when true.",
+                        "default": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "returnHeaders": {
+                        "type": "boolean",
+                        "description": "Return headers from the target website server.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "returnCookies": {
+                        "type": "boolean",
+                        "description": "Return cookies from the target website server.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "headers": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "HTTP headers to send to the target URL.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "cookies": {
+                        "type": "string",
+                        "description": "Cookie header value to send to the target URL.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "requestMethod": {
+                        "type": "string",
+                        "description": "Target request method: GET, POST, or PUT.",
+                        "example": "GET",
+                        "default": "GET",
+                        "x-mindcloud-advanced": true
+                      },
+                      "postData": {
+                        "type": "string",
+                        "description": "Data to send when requestMethod is POST or PUT.",
+                        "example": "name=value",
+                        "x-mindcloud-advanced": true
+                      },
+                      "renderJs": {
+                        "type": "boolean",
+                        "description": "Use a headless Chrome instance to execute JavaScript.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "waitFor": {
+                        "type": "string",
+                        "description": "Element selector or millisecond duration to wait before scraping.",
+                        "example": "p",
+                        "x-mindcloud-advanced": true
+                      },
+                      "customJs": {
+                        "type": "string",
+                        "description": "JavaScript to run on the page before extraction.",
+                        "example": "window.scrollTo(0,document.body.scrollHeight);",
+                        "x-mindcloud-advanced": true
+                      },
+                      "screenshot": {
+                        "type": "boolean",
+                        "description": "Capture a screenshot; only works with render_js.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "blockResources": {
+                        "type": "boolean",
+                        "description": "Block CSS, images, and fonts while rendering JavaScript.",
+                        "default": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "rejectRequests[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Resource extensions or URLs to block during render_js scraping.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "premiumProxies": {
+                        "type": "boolean",
+                        "description": "Use residential premium proxies.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "country": {
+                        "type": "string",
+                        "description": "Residential proxy source country ISO code.",
+                        "example": "us",
+                        "x-mindcloud-advanced": true
+                      },
+                      "session": {
+                        "type": "string",
+                        "description": "Sticky session value for reusing the same IP address.",
+                        "example": "123456",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -506,8 +318,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -582,122 +393,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

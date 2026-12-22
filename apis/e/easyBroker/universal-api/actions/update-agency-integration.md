@@ -3,35 +3,39 @@
 Updates an agency integration status in EasyBroker.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/update-agency-integration
+POST https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/update-agency-integration/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EasyBroker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EasyBroker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/update-agency-integration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/update-agency-integration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agencyId": "string",
-  "status": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agencyId": "string",
+    "status": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/update-agency-integration', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/update-agency-integration/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "agencyId": "string",
-    "status": "string"
+    arguments: {
+      "agencyId": "string",
+      "status": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

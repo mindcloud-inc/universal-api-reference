@@ -3,29 +3,40 @@
 Retrieves a BRL exchange rate from Brasil API by currency and date.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/brasilAPI/latest/actions/get-exchange-rate
+POST https://connect.mindcloud.co/v2/universal/apps/brasilAPI/actions/get-exchange-rate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Brasil API `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Brasil API `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/brasilAPI/latest/actions/get-exchange-rate?connectionId=$CONNECTION_ID&moeda=string&data=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brasilAPI/actions/get-exchange-rate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "moeda": "string",
+    "data": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "moeda": "string",
-  "data": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/brasilAPI/latest/actions/get-exchange-rate?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/brasilAPI/actions/get-exchange-rate/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "moeda": "string",
+      "data": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

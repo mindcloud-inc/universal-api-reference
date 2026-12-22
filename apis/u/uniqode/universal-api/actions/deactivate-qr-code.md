@@ -3,33 +3,37 @@
 Deactivates a dynamic QR code in Uniqode.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/uniqode/latest/actions/deactivate-qr-code
+POST https://connect.mindcloud.co/v2/universal/apps/uniqode/actions/deactivate-qr-code/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Uniqode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Uniqode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/uniqode/latest/actions/deactivate-qr-code" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uniqode/actions/deactivate-qr-code/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "qrCodeId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "qrCodeId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uniqode/latest/actions/deactivate-qr-code', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uniqode/actions/deactivate-qr-code/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "qrCodeId": 1
+    arguments: {
+      "qrCodeId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

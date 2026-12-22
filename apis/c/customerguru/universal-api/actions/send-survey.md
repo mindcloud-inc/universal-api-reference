@@ -3,28 +3,30 @@
 Creates a new survey send request in Customer.guru.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/customerguru/latest/actions/send-survey
+POST https://connect.mindcloud.co/v2/universal/apps/customerguru/actions/send-survey/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Customer.guru `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Customer.guru `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/customerguru/latest/actions/send-survey" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customerguru/actions/send-survey/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "scheduledFor": "now",
-  "customers[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "scheduledFor": "now",
+    "customers[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/customerguru/latest/actions/send-survey', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customerguru/actions/send-survey/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/customer
   },
   body: JSON.stringify({
     connectionId,
-    "scheduledFor": "now",
-    "customers[]": [{}]
+    arguments: {
+      "scheduledFor": "now",
+      "customers[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

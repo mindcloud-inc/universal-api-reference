@@ -7,19 +7,26 @@ These examples use the MindCloud API key and HelloLeads connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/helloLeads/latest/actions/list-lead-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/helloLeads/actions/list-lead-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/helloLeads/latest/actions/list-lead-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/helloLeads/actions/list-lead-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,18 +57,20 @@ See the full [List Lead Lists action reference](actions/list-lead-lists.md), or 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/helloLeads/latest/actions/create-lead" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/helloLeads/actions/create-lead/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "first_name": "Ava",
-  "list_key": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "first_name": "Ava",
+    "list_key": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/helloLeads/latest/actions/create-lead', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/helloLeads/actions/create-lead/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/helloLea
   },
   body: JSON.stringify({
     connectionId,
-    "first_name": "Ava",
-    "list_key": "string"
+    arguments: {
+      "first_name": "Ava",
+      "list_key": "string"
+    }
   })
 });
 

@@ -3,31 +3,44 @@
 Deletes multiple records from a Ninox table.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/ninox/latest/actions/delete-records
+POST https://connect.mindcloud.co/v2/universal/apps/ninox/actions/delete-records/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ninox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ninox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/ninox/latest/actions/delete-records?connectionId=$CONNECTION_ID&teamId=YcHTn3ir8XNSp5EXK&dbId=database_id&tableId=table_id&recordIds=1%2C2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ninox/actions/delete-records/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": "YcHTn3ir8XNSp5EXK",
+    "dbId": "database_id",
+    "tableId": "table_id",
+    "recordIds": "1,2"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "teamId": "YcHTn3ir8XNSp5EXK",
-  "dbId": "database_id",
-  "tableId": "table_id",
-  "recordIds": "1,2"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ninox/latest/actions/delete-records?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ninox/actions/delete-records/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "teamId": "YcHTn3ir8XNSp5EXK",
+      "dbId": "database_id",
+      "tableId": "table_id",
+      "recordIds": "1,2"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

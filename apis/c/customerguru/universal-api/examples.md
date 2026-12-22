@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Customer.guru connection described 
 Retrieves customer ratings from Customer.guru.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/customerguru/latest/actions/export-ratings?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customerguru/actions/export-ratings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/customerguru/latest/actions/export-ratings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customerguru/actions/export-ratings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,20 +68,22 @@ See the full [Export Ratings action reference](actions/export-ratings.md), or [t
 Creates a new survey send request in Customer.guru.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/customerguru/latest/actions/send-survey" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customerguru/actions/send-survey/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "scheduledFor": "now",
-  "customers[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "scheduledFor": "now",
+    "customers[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/customerguru/latest/actions/send-survey', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customerguru/actions/send-survey/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,8 +91,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/customer
   },
   body: JSON.stringify({
     connectionId,
-    "scheduledFor": "now",
-    "customers[]": [{}]
+    arguments: {
+      "scheduledFor": "now",
+      "customers[]": [{}]
+    }
   })
 });
 

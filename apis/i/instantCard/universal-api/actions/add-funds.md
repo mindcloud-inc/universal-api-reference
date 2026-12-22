@@ -3,43 +3,20 @@
 Adds funds to an InstantCard organization balance.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/add-funds
+POST https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/add-funds/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InstantCard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InstantCard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/add-funds" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/add-funds/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "20003827",
-  "amount": "1.00",
-  "number": "4242424242424242",
-  "expMonth": "06",
-  "expYear": "2029",
-  "cvc": "424",
-  "fullName": "InstantCard API",
-  "billingAddress1": "418 Highland Rd.",
-  "billingCountry": "USA",
-  "billingCity": "Feasterville",
-  "billingState": "PA",
-  "billingZipCode": "19053"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/instantCard/latest/actions/add-funds', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "organizationId": "20003827",
     "amount": "1.00",
     "number": "4242424242424242",
@@ -52,6 +29,33 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/instantC
     "billingCity": "Feasterville",
     "billingState": "PA",
     "billingZipCode": "19053"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instantCard/actions/add-funds/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "organizationId": "20003827",
+      "amount": "1.00",
+      "number": "4242424242424242",
+      "expMonth": "06",
+      "expYear": "2029",
+      "cvc": "424",
+      "fullName": "InstantCard API",
+      "billingAddress1": "418 Highland Rd.",
+      "billingCountry": "USA",
+      "billingCity": "Feasterville",
+      "billingState": "PA",
+      "billingZipCode": "19053"
+    }
   })
 });
 
@@ -60,7 +64,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

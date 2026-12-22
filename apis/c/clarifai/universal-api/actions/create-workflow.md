@@ -3,50 +3,28 @@
 Creates a new workflow in Clarifai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clarifai/latest/actions/create-workflow
+POST https://connect.mindcloud.co/v2/universal/apps/clarifai/actions/create-workflow/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clarifai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clarifai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clarifai/latest/actions/create-workflow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clarifai/actions/create-workflow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "string",
-  "workflows[]": [
-    {}
-  ],
-  "workflows[].id": "string",
-  "workflows[].nodes[]": [
-    {}
-  ],
-  "workflows[].nodes[].id": "string",
-  "workflows[].nodes[].model": {},
-  "workflows[].nodes[].model.id": "string",
-  "workflows[].nodes[].model.user_id": "string",
-  "workflows[].nodes[].model.app_id": "string",
-  "workflows[].nodes[].model.model_version": {},
-  "workflows[].nodes[].model.model_version.id": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clarifai/latest/actions/create-workflow', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "appId": "string",
-    "workflows[]": [{}],
+    "workflows[]": [
+      {}
+    ],
     "workflows[].id": "string",
-    "workflows[].nodes[]": [{}],
+    "workflows[].nodes[]": [
+      {}
+    ],
     "workflows[].nodes[].id": "string",
     "workflows[].nodes[].model": {},
     "workflows[].nodes[].model.id": "string",
@@ -54,6 +32,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clarifai
     "workflows[].nodes[].model.app_id": "string",
     "workflows[].nodes[].model.model_version": {},
     "workflows[].nodes[].model.model_version.id": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clarifai/actions/create-workflow/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "appId": "string",
+      "workflows[]": [{}],
+      "workflows[].id": "string",
+      "workflows[].nodes[]": [{}],
+      "workflows[].nodes[].id": "string",
+      "workflows[].nodes[].model": {},
+      "workflows[].nodes[].model.id": "string",
+      "workflows[].nodes[].model.user_id": "string",
+      "workflows[].nodes[].model.app_id": "string",
+      "workflows[].nodes[].model.model_version": {},
+      "workflows[].nodes[].model.model_version.id": "string"
+    }
   })
 });
 
@@ -62,7 +66,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

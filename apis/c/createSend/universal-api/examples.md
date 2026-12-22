@@ -7,19 +7,26 @@ These examples use the MindCloud API key and CreateSend connection described in 
 Retrieves clients from CreateSend.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/createSend/latest/actions/list-clients?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/createSend/actions/list-clients/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/createSend/latest/actions/list-clients?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/createSend/actions/list-clients/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,18 +54,20 @@ See the full [List Clients action reference](actions/list-clients.md), or [try i
 Creates a new subscriber in CreateSend.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/createSend/latest/actions/add-subscriber" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/createSend/actions/add-subscriber/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listId": "c9026d1f12bd6b3e41844e3257f4d603",
-  "emailAddress": "codex-stage4-default@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": "c9026d1f12bd6b3e41844e3257f4d603",
+    "emailAddress": "codex-stage4-default@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/createSend/latest/actions/add-subscriber', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/createSend/actions/add-subscriber/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,8 +75,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/createSe
   },
   body: JSON.stringify({
     connectionId,
-    "listId": "c9026d1f12bd6b3e41844e3257f4d603",
-    "emailAddress": "codex-stage4-default@example.com"
+    arguments: {
+      "listId": "c9026d1f12bd6b3e41844e3257f4d603",
+      "emailAddress": "codex-stage4-default@example.com"
+    }
   })
 });
 

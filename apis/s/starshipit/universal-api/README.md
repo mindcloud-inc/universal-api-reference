@@ -11,101 +11,106 @@ Manage shipping orders, labels, tracking, rates, and manifests
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Orders (Unshipped)](actions/list-orders-unshipped.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/starshipit/latest/actions/list-orders-unshipped?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/starshipit/actions/list-orders-unshipped/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Address](actions/add-address.md) | POST |  |
-| [Delete Address](actions/delete-address.md) | DELETE |  |
-| [List Filtered Addresses](actions/list-filtered-addresses.md) | GET |  |
-| [Update Address](actions/update-address.md) | PUT |  |
+| [Add Address](actions/add-address.md) | create |  |
+| [Delete Address](actions/delete-address.md) | delete |  |
+| [List Filtered Addresses](actions/list-filtered-addresses.md) | read |  |
+| [Update Address](actions/update-address.md) | update |  |
 
 ### Delivery Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delivery Services](actions/delivery-services.md) | GET |  |
+| [Delivery Services](actions/delivery-services.md) | read |  |
 
 ### Manifest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Manifests](actions/list-manifests.md) | GET |  |
-| [Manifest by Carrier](actions/manifest-by-carrier.md) | PUT |  |
-| [Manifest Orders (Orders)](actions/manifest-orders-orders.md) | PUT |  |
-| [Manifest Orders (Shipments)](actions/manifest-orders-shipments.md) | PUT |  |
+| [List Manifests](actions/list-manifests.md) | read |  |
+| [Manifest by Carrier](actions/manifest-by-carrier.md) | update |  |
+| [Manifest Orders (Orders)](actions/manifest-orders-orders.md) | update |  |
+| [Manifest Orders (Shipments)](actions/manifest-orders-shipments.md) | update |  |
 
 ### Manifest File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Manifest Files](actions/list-manifest-files.md) | GET |  |
+| [List Manifest Files](actions/list-manifest-files.md) | read |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Order](actions/archive-order.md) | PUT |  |
-| [Assign Orders](actions/assign-orders.md) | PUT |  |
-| [Batch Update Orders](actions/batch-update-orders.md) | PUT |  |
-| [Create Order](actions/create-order.md) | POST |  |
-| [Create Orders](actions/create-orders.md) | POST |  |
-| [Create Tracking Only Order](actions/create-tracking-only-order.md) | POST |  |
-| [Delete Order](actions/delete-order.md) | DELETE |  |
-| [Get Order(s)](actions/get-order-s.md) | GET |  |
-| [List Orders (Delivered)](actions/list-orders-delivered.md) | GET |  |
-| [List Orders (Printed or Unmanifested)](actions/list-orders-printed-or-unmanifested.md) | GET |  |
-| [List Orders (Shipped)](actions/list-orders-shipped.md) | GET |  |
-| [List Orders Summary](actions/list-orders-summary.md) | GET |  |
-| [List Orders (Unshipped)](actions/list-orders-unshipped.md) | GET |  |
-| [List Suggested Merges](actions/list-suggested-merges.md) | GET |  |
-| [Merge Orders](actions/merge-orders.md) | PUT |  |
-| [Print Packing Slips](actions/print-packing-slips.md) | PUT |  |
-| [Restore Order](actions/restore-order.md) | PUT |  |
-| [Search Orders](actions/search-orders.md) | GET |  |
-| [Update Order](actions/update-order.md) | PUT |  |
-| [Update Orders](actions/update-orders.md) | PUT |  |
+| [Archive Order](actions/archive-order.md) | update |  |
+| [Assign Orders](actions/assign-orders.md) | update |  |
+| [Batch Update Orders](actions/batch-update-orders.md) | update |  |
+| [Create Order](actions/create-order.md) | create |  |
+| [Create Orders](actions/create-orders.md) | create |  |
+| [Create Tracking Only Order](actions/create-tracking-only-order.md) | create |  |
+| [Delete Order](actions/delete-order.md) | delete |  |
+| [Get Order(s)](actions/get-order-s.md) | read |  |
+| [List Orders (Delivered)](actions/list-orders-delivered.md) | read |  |
+| [List Orders (Printed or Unmanifested)](actions/list-orders-printed-or-unmanifested.md) | read |  |
+| [List Orders (Shipped)](actions/list-orders-shipped.md) | read |  |
+| [List Orders Summary](actions/list-orders-summary.md) | read |  |
+| [List Orders (Unshipped)](actions/list-orders-unshipped.md) | read |  |
+| [List Suggested Merges](actions/list-suggested-merges.md) | read |  |
+| [Merge Orders](actions/merge-orders.md) | update |  |
+| [Print Packing Slips](actions/print-packing-slips.md) | update |  |
+| [Restore Order](actions/restore-order.md) | update |  |
+| [Search Orders](actions/search-orders.md) | read |  |
+| [Update Order](actions/update-order.md) | update |  |
+| [Update Orders](actions/update-orders.md) | update |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Product](actions/add-product.md) | POST |  |
-| [Delete Product or All Products](actions/delete-product-or-all-products.md) | DELETE |  |
-| [Search Products](actions/search-products.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Add Product](actions/add-product.md) | create |  |
+| [Delete Product or All Products](actions/delete-product-or-all-products.md) | delete |  |
+| [Search Products](actions/search-products.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Rates](actions/get-rates.md) | GET |  |
+| [Get Rates](actions/get-rates.md) | read |  |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clone Shipment](actions/clone-shipment.md) | POST |  |
-| [Print Label](actions/print-label.md) | POST |  |
-| [Print Labels](actions/print-labels.md) | POST |  |
-| [Replace Shipment](actions/replace-shipment.md) | PUT |  |
+| [Clone Shipment](actions/clone-shipment.md) | create |  |
+| [Print Label](actions/print-label.md) | create |  |
+| [Print Labels](actions/print-labels.md) | create |  |
+| [Replace Shipment](actions/replace-shipment.md) | update |  |
 
 ### Tracking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tracking Details](actions/get-tracking-details.md) | GET |  |
+| [Get Tracking Details](actions/get-tracking-details.md) | read |  |
 

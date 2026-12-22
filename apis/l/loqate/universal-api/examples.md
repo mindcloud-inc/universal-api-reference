@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Loqate connection described in [aut
 Finds addresses in Loqate by search text.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/loqate/latest/actions/find-addresses?connectionId=$CONNECTION_ID&text=Loqate" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loqate/actions/find-addresses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "Loqate"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "Loqate"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/loqate/latest/actions/find-addresses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loqate/actions/find-addresses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "Loqate"
+    }
+  })
 });
 
 const { success, data } = await response.json();

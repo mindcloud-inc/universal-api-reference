@@ -7,21 +7,30 @@ These examples use the MindCloud API key and AltText.Ai connection described in 
 Retrieves images from your AltText.Ai library.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/altTextAi/latest/actions/list-images?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/altTextAi/actions/list-images/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/altTextAi/latest/actions/list-images?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/altTextAi/actions/list-images/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,17 +67,19 @@ See the full [List Images action reference](actions/list-images.md), or [try it 
 Bulk uploads image URLs for alt text generation in AltText.Ai.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/altTextAi/latest/actions/bulk-upload-images" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/altTextAi/actions/bulk-upload-images/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/altTextAi/latest/actions/bulk-upload-images', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/altTextAi/actions/bulk-upload-images/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,7 +87,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/altTextA
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string"
+    arguments: {
+      "file": "string"
+    }
   })
 });
 

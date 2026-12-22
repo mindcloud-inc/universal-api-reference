@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Bigjpg connection described in [aut
 Retrieves task results from Bigjpg by task ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bigjpg/latest/actions/get-task-result?connectionId=$CONNECTION_ID&taskIds=tid1%2Ctid2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigjpg/actions/get-task-result/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskIds": "tid1,tid2"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "taskIds": "tid1,tid2"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bigjpg/latest/actions/get-task-result?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigjpg/actions/get-task-result/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "taskIds": "tid1,tid2"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,20 +58,22 @@ See the full [Get Task Result action reference](actions/get-task-result.md), or 
 Creates an image enlargement task in Bigjpg.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bigjpg/latest/actions/create-enlarge-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigjpg/actions/create-enlarge-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input": "https://example.com/image.jpg",
-  "style": "art",
-  "noise": "3",
-  "x2": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input": "https://example.com/image.jpg",
+    "style": "art",
+    "noise": "3",
+    "x2": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bigjpg/latest/actions/create-enlarge-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigjpg/actions/create-enlarge-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,10 +81,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bigjpg/l
   },
   body: JSON.stringify({
     connectionId,
-    "input": "https://example.com/image.jpg",
-    "style": "art",
-    "noise": "3",
-    "x2": "1"
+    arguments: {
+      "input": "https://example.com/image.jpg",
+      "style": "art",
+      "noise": "3",
+      "x2": "1"
+    }
   })
 });
 

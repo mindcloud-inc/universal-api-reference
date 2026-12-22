@@ -11,71 +11,76 @@ Connect UbiBot environmental monitoring devices to list channels, inspect device
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Supported Timezones](actions/list-supported-timezones.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ubiBot/latest/actions/list-supported-timezones?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ubiBot/actions/list-supported-timezones/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel](actions/get-channel.md) | GET | Retrieves a channel and its latest sensor data from UbiBot. |
-| [List Channels](actions/list-channels.md) | GET | Retrieves available channels from UbiBot. |
+| [Get Channel](actions/get-channel.md) | read | Retrieves a channel and its latest sensor data from UbiBot. |
+| [List Channels](actions/list-channels.md) | read | Retrieves available channels from UbiBot. |
 
 ### Channel Icon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Channel Icon From Base64](actions/upload-channel-icon-from-base64.md) | PUT | Updates a channel icon from a Base64 string in UbiBot. |
+| [Upload Channel Icon From Base64](actions/upload-channel-icon-from-base64.md) | update | Updates a channel icon from a Base64 string in UbiBot. |
 
 ### Channel Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Channel Keys](actions/list-channel-keys.md) | GET | Retrieves channel API keys from UbiBot. |
+| [List Channel Keys](actions/list-channel-keys.md) | read | Retrieves channel API keys from UbiBot. |
 
 ### Command
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Command](actions/add-command.md) | POST | Creates a device command in UbiBot. |
+| [Add Command](actions/add-command.md) | create | Creates a device command in UbiBot. |
 
 ### Feed Import
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Feeds From CSV](actions/import-feeds-from-csv.md) | POST | Imports channel feeds from a CSV file in UbiBot. |
+| [Import Feeds From CSV](actions/import-feeds-from-csv.md) | create | Imports channel feeds from a CSV file in UbiBot. |
 
 ### Feed Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel Feed Summaries](actions/get-channel-feed-summaries.md) | GET | Retrieves channel feed summaries from UbiBot. |
+| [Get Channel Feed Summaries](actions/get-channel-feed-summaries.md) | read | Retrieves channel feed summaries from UbiBot. |
 
 ### Read Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Channel Read Key](actions/generate-channel-read-key.md) | POST | Creates a channel read-only key in UbiBot. |
+| [Generate Channel Read Key](actions/generate-channel-read-key.md) | create | Creates a channel read-only key in UbiBot. |
 
 ### Read-only Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Channel Read-only Key](actions/delete-channel-read-only-key.md) | DELETE | Deletes a channel read-only key from UbiBot. |
+| [Delete Channel Read-only Key](actions/delete-channel-read-only-key.md) | delete | Deletes a channel read-only key from UbiBot. |
 
 ### Timezone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Timezones](actions/list-supported-timezones.md) | GET | Retrieves supported platform timezones from UbiBot. |
+| [List Supported Timezones](actions/list-supported-timezones.md) | read | Retrieves supported platform timezones from UbiBot. |
 

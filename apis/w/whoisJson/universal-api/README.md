@@ -11,22 +11,29 @@ Domain intelligence API for WHOIS, DNS, SSL certificate, domain availability, su
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Whois Data](actions/get-whois-data.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whoisJson/latest/actions/get-whois-data?connectionId=$CONNECTION_ID&domain=example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whoisJson/actions/get-whois-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "example.com"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Whois Data](actions/get-whois-data.md) | GET | Retrieves WHOIS data for a domain from WhoisJson. |
+| [Get Whois Data](actions/get-whois-data.md) | read | Retrieves WHOIS data for a domain from WhoisJson. |
 

@@ -3,28 +3,38 @@
 Retrieves a user from the connected Notion workspace.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/notion/latest/actions/retrieve-user
+POST https://connect.mindcloud.co/v2/universal/apps/notion/actions/retrieve-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Notion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Notion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/notion/latest/actions/retrieve-user?connectionId=$CONNECTION_ID&userId=17f3d550-2bf0-49f0-8a2b-8bad283ad83a" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/notion/actions/retrieve-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "17f3d550-2bf0-49f0-8a2b-8bad283ad83a"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userId": "17f3d550-2bf0-49f0-8a2b-8bad283ad83a"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/notion/latest/actions/retrieve-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/notion/actions/retrieve-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "17f3d550-2bf0-49f0-8a2b-8bad283ad83a"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rewardSciences/latest/actions/assign-external-identity-to-user
+POST https://connect.mindcloud.co/v2/universal/apps/rewardSciences/actions/assign-external-identity-to-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Reward Sciences `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Reward Sciences `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rewardSciences/latest/actions/assign-external-identity-to-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rewardSciences/actions/assign-external-identity-to-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": 1,
-  "idp": "string",
-  "identity": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": 1,
+    "idp": "string",
+    "identity": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rewardSciences/latest/actions/assign-external-identity-to-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rewardSciences/actions/assign-external-identity-to-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rewardSc
   },
   body: JSON.stringify({
     connectionId,
-    "userId": 1,
-    "idp": "string",
-    "identity": "string"
+    arguments: {
+      "userId": 1,
+      "idp": "string",
+      "identity": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

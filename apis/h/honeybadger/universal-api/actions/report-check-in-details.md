@@ -3,25 +3,27 @@
 Reports check-in details to Honeybadger by ID.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/honeybadger/latest/actions/report-check-in-details
+POST https://connect.mindcloud.co/v2/universal/apps/honeybadger/actions/report-check-in-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Honeybadger `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Honeybadger `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/honeybadger/latest/actions/report-check-in-details" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/honeybadger/actions/report-check-in-details/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "checkInId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "checkInId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/honeybadger/latest/actions/report-check-in-details', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/honeybadger/actions/report-check-in-details/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/honeybad
   },
   body: JSON.stringify({
     connectionId,
-    "checkInId": "string"
+    arguments: {
+      "checkInId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

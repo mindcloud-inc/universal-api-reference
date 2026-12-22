@@ -11,111 +11,116 @@ Starburst Galaxy is a fully managed data lakehouse and analytics platform built 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List clusters](actions/list-clusters.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/starburstGalaxy/latest/actions/list-clusters?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/starburstGalaxy/actions/list-clusters/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Catalog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get BigQuery catalog](actions/get-big-query-catalog.md) | GET |  |
-| [Get Cassandra catalog](actions/get-cassandra-catalog.md) | GET |  |
-| [Get GCS catalog](actions/get-gcs-catalog.md) | GET |  |
-| [Get MongoDB catalog](actions/get-mongo-db-catalog.md) | GET |  |
-| [Get MySQL catalog](actions/get-my-sql-catalog.md) | GET |  |
-| [Get OpenSearch catalog](actions/get-open-search-catalog.md) | GET |  |
-| [Get PostgreSQL catalog](actions/get-postgresql-catalog.md) | GET |  |
-| [Get Redshift catalog](actions/get-redshift-catalog.md) | GET |  |
-| [Get S3 catalog](actions/get-s3-catalog.md) | GET |  |
-| [Get Snowflake catalog](actions/get-snowflake-catalog.md) | GET |  |
-| [Get SQL Server catalog](actions/get-sql-server-catalog.md) | GET |  |
-| [List BigQuery catalogs](actions/list-big-query-catalogs.md) | GET |  |
-| [List Cassandra catalogs](actions/list-cassandra-catalogs.md) | GET |  |
-| [List catalogs](actions/list-catalogs.md) | GET |  |
-| [List GCS catalogs](actions/list-gcs-catalogs.md) | GET |  |
-| [List MongoDB catalogs](actions/list-mongo-db-catalogs.md) | GET |  |
-| [List MySQL catalogs](actions/list-my-sql-catalogs.md) | GET |  |
-| [List OpenSearch catalogs](actions/list-open-search-catalogs.md) | GET |  |
-| [List PostgreSQL catalogs](actions/list-postgresql-catalogs.md) | GET |  |
-| [List Redshift catalogs](actions/list-redshift-catalogs.md) | GET |  |
-| [List S3 catalogs](actions/list-s3-catalogs.md) | GET |  |
-| [List Snowflake catalogs](actions/list-snowflake-catalogs.md) | GET |  |
-| [List SQL Server catalogs](actions/list-sql-server-catalogs.md) | GET |  |
+| [Get BigQuery catalog](actions/get-big-query-catalog.md) | read |  |
+| [Get Cassandra catalog](actions/get-cassandra-catalog.md) | read |  |
+| [Get GCS catalog](actions/get-gcs-catalog.md) | read |  |
+| [Get MongoDB catalog](actions/get-mongo-db-catalog.md) | read |  |
+| [Get MySQL catalog](actions/get-my-sql-catalog.md) | read |  |
+| [Get OpenSearch catalog](actions/get-open-search-catalog.md) | read |  |
+| [Get PostgreSQL catalog](actions/get-postgresql-catalog.md) | read |  |
+| [Get Redshift catalog](actions/get-redshift-catalog.md) | read |  |
+| [Get S3 catalog](actions/get-s3-catalog.md) | read |  |
+| [Get Snowflake catalog](actions/get-snowflake-catalog.md) | read |  |
+| [Get SQL Server catalog](actions/get-sql-server-catalog.md) | read |  |
+| [List BigQuery catalogs](actions/list-big-query-catalogs.md) | read |  |
+| [List Cassandra catalogs](actions/list-cassandra-catalogs.md) | read |  |
+| [List catalogs](actions/list-catalogs.md) | read |  |
+| [List GCS catalogs](actions/list-gcs-catalogs.md) | read |  |
+| [List MongoDB catalogs](actions/list-mongo-db-catalogs.md) | read |  |
+| [List MySQL catalogs](actions/list-my-sql-catalogs.md) | read |  |
+| [List OpenSearch catalogs](actions/list-open-search-catalogs.md) | read |  |
+| [List PostgreSQL catalogs](actions/list-postgresql-catalogs.md) | read |  |
+| [List Redshift catalogs](actions/list-redshift-catalogs.md) | read |  |
+| [List S3 catalogs](actions/list-s3-catalogs.md) | read |  |
+| [List Snowflake catalogs](actions/list-snowflake-catalogs.md) | read |  |
+| [List SQL Server catalogs](actions/list-sql-server-catalogs.md) | read |  |
 
 ### Cluster
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get cluster](actions/get-cluster.md) | GET |  |
-| [List clusters](actions/list-clusters.md) | GET |  |
+| [Get cluster](actions/get-cluster.md) | read |  |
+| [List clusters](actions/list-clusters.md) | read |  |
 
 ### Data Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get data product](actions/get-data-product.md) | GET |  |
-| [List data products](actions/list-data-products.md) | GET |  |
+| [Get data product](actions/get-data-product.md) | read |  |
+| [List data products](actions/list-data-products.md) | read |  |
 
 ### Data Quality Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get data quality summary](actions/get-data-quality-summary.md) | GET |  |
+| [Get data quality summary](actions/get-data-quality-summary.md) | read |  |
 
 ### Role
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get role](actions/get-role.md) | GET |  |
-| [List roles](actions/list-roles.md) | GET |  |
+| [Get role](actions/get-role.md) | read |  |
+| [List roles](actions/list-roles.md) | read |  |
 
 ### Role Grant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List role grants](actions/list-role-grants.md) | GET |  |
+| [List role grants](actions/list-role-grants.md) | read |  |
 
 ### Role Privilege
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List role privileges](actions/list-role-privileges.md) | GET |  |
+| [List role privileges](actions/list-role-privileges.md) | read |  |
 
 ### Schema Discovery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get schema discovery](actions/get-schema-discovery.md) | GET |  |
-| [List catalog schema discoveries](actions/list-catalog-schema-discoveries.md) | GET |  |
+| [Get schema discovery](actions/get-schema-discovery.md) | read |  |
+| [List catalog schema discoveries](actions/list-catalog-schema-discoveries.md) | read |  |
 
 ### Service Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get service account](actions/get-service-account.md) | GET |  |
-| [List service accounts](actions/list-service-accounts.md) | GET |  |
+| [Get service account](actions/get-service-account.md) | read |  |
+| [List service accounts](actions/list-service-accounts.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get tag](actions/get-tag.md) | GET |  |
-| [List tags](actions/list-tags.md) | GET |  |
+| [Get tag](actions/get-tag.md) | read |  |
+| [List tags](actions/list-tags.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get user](actions/get-user.md) | GET |  |
-| [List users](actions/list-users.md) | GET |  |
+| [Get user](actions/get-user.md) | read |  |
+| [List users](actions/list-users.md) | read |  |
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Reloadify connection described in [
 Retrieves languages from Reloadify.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reloadify/latest/actions/list-languages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reloadify/actions/list-languages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/reloadify/latest/actions/list-languages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reloadify/actions/list-languages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,29 +60,33 @@ See the full [List Languages action reference](actions/list-languages.md), or [t
 Adds a product to a shopping cart in Reloadify.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/reloadify/latest/actions/add-product-to-cart" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reloadify/actions/add-product-to-cart/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "languageId": "string",
-  "shoppingCartId": "string",
-  "productId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "languageId": "string",
+    "shoppingCartId": "string",
+    "productId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/reloadify/latest/actions/add-product-to-cart', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reloadify/actions/add-product-to-cart/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "languageId": "string",
-    "shoppingCartId": "string",
-    "productId": "string"
+    arguments: {
+      "languageId": "string",
+      "shoppingCartId": "string",
+      "productId": "string"
+    }
   })
 });
 

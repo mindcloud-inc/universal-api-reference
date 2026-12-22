@@ -11,80 +11,85 @@ Typlog is a blogging and podcast hosting platform for managing sites, posts, epi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sites](actions/list-sites.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/typlog/latest/actions/list-sites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/typlog/actions/list-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Author
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Author](actions/get-author.md) | GET | Retrieves a Typlog author by ID. |
-| [List Authors](actions/list-authors.md) | GET | Retrieves authors from Typlog. |
+| [Get Author](actions/get-author.md) | read | Retrieves a Typlog author by ID. |
+| [List Authors](actions/list-authors.md) | read | Retrieves authors from Typlog. |
 
 ### Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Save Page Content](actions/save-page-content.md) | PUT | Saves content for a Typlog page. |
-| [Save Post Content](actions/save-post-content.md) | PUT | Saves content for a Typlog post. |
+| [Save Page Content](actions/save-page-content.md) | update | Saves content for a Typlog page. |
+| [Save Post Content](actions/save-post-content.md) | update | Saves content for a Typlog post. |
 
 ### Episode
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Episode](actions/create-episode.md) | POST | Creates a new episode in Typlog. |
-| [Get Episode](actions/get-episode.md) | GET | Retrieves a Typlog episode by ID. |
-| [List Episodes](actions/list-episodes.md) | GET | Retrieves episodes from Typlog. |
-| [Save Episode Content](actions/save-episode-content.md) | PUT | Saves content for a Typlog episode. |
-| [Set Episode Status](actions/set-episode-status.md) | PUT | Updates the status of a Typlog episode. |
-| [Update Episode](actions/update-episode.md) | PUT |  |
+| [Create Episode](actions/create-episode.md) | create | Creates a new episode in Typlog. |
+| [Get Episode](actions/get-episode.md) | read | Retrieves a Typlog episode by ID. |
+| [List Episodes](actions/list-episodes.md) | read | Retrieves episodes from Typlog. |
+| [Save Episode Content](actions/save-episode-content.md) | update | Saves content for a Typlog episode. |
+| [Set Episode Status](actions/set-episode-status.md) | update | Updates the status of a Typlog episode. |
+| [Update Episode](actions/update-episode.md) | update |  |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page](actions/create-page.md) | POST | Creates a new page in Typlog. |
-| [Get Page](actions/get-page.md) | GET | Retrieves a Typlog page by ID. |
-| [List Pages](actions/list-pages.md) | GET | Retrieves pages from Typlog. |
-| [Update Page](actions/update-page.md) | PUT |  |
+| [Create Page](actions/create-page.md) | create | Creates a new page in Typlog. |
+| [Get Page](actions/get-page.md) | read | Retrieves a Typlog page by ID. |
+| [List Pages](actions/list-pages.md) | read | Retrieves pages from Typlog. |
+| [Update Page](actions/update-page.md) | update |  |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Post](actions/create-post.md) | POST | Creates a new post in Typlog. |
-| [Get Post](actions/get-post.md) | GET | Retrieves a Typlog post by ID. |
-| [List Posts](actions/list-posts.md) | GET | Retrieves posts from Typlog. |
-| [Update Post](actions/update-post.md) | PUT |  |
+| [Create Post](actions/create-post.md) | create | Creates a new post in Typlog. |
+| [Get Post](actions/get-post.md) | read | Retrieves a Typlog post by ID. |
+| [List Posts](actions/list-posts.md) | read | Retrieves posts from Typlog. |
+| [Update Post](actions/update-post.md) | update |  |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site](actions/get-site.md) | GET | Retrieves a Typlog site by ID. |
-| [List Sites](actions/list-sites.md) | GET | Retrieves sites from Typlog. |
+| [Get Site](actions/get-site.md) | read | Retrieves a Typlog site by ID. |
+| [List Sites](actions/list-sites.md) | read | Retrieves sites from Typlog. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Set Page Status](actions/set-page-status.md) | PUT | Updates the status of a Typlog page. |
-| [Set Post Status](actions/set-post-status.md) | PUT | Updates the status of a Typlog post. |
+| [Set Page Status](actions/set-page-status.md) | update | Updates the status of a Typlog page. |
+| [Set Post Status](actions/set-post-status.md) | update | Updates the status of a Typlog post. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a Typlog tag by ID. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from Typlog. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a Typlog tag by ID. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from Typlog. |
 

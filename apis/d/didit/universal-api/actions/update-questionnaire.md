@@ -3,33 +3,37 @@
 Updates an existing questionnaire in Didit.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/didit/latest/actions/update-questionnaire
+POST https://connect.mindcloud.co/v2/universal/apps/didit/actions/update-questionnaire/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Didit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Didit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/didit/latest/actions/update-questionnaire" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/didit/actions/update-questionnaire/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "questionnaireId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "questionnaireId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/didit/latest/actions/update-questionnaire', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/didit/actions/update-questionnaire/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "questionnaireId": "string"
+    arguments: {
+      "questionnaireId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

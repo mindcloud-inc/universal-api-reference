@@ -3,29 +3,31 @@
 Sends a Viber message with D7 Networks.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/d7Networks/latest/actions/send-viber-message
+POST https://connect.mindcloud.co/v2/universal/apps/d7Networks/actions/send-viber-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a D7 Networks `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a D7 Networks `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/d7Networks/latest/actions/send-viber-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/d7Networks/actions/send-viber-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messages[].originator": "string",
-  "messages[].recipients[]": [
-    "string"
-  ],
-  "messages[].content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messages[].originator": "string",
+    "messages[].recipients[]": [
+      "string"
+    ],
+    "messages[].content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/d7Networks/latest/actions/send-viber-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/d7Networks/actions/send-viber-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/d7Networ
   },
   body: JSON.stringify({
     connectionId,
-    "messages[].originator": "string",
-    "messages[].recipients[]": ["string"],
-    "messages[].content": "string"
+    arguments: {
+      "messages[].originator": "string",
+      "messages[].recipients[]": ["string"],
+      "messages[].content": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

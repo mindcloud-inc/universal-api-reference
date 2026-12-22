@@ -3,45 +3,20 @@
 Creates an invoice in Payrexx.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/create-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/create-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Payrexx `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Payrexx `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/create-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/create-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "language": "string",
-  "currency": "string",
-  "dueAfterDays": "5",
-  "recipientCompany": "string",
-  "recipientEmail": "ava@example.com",
-  "recipientAddress": "string",
-  "recipientZip": "string",
-  "recipientCity": "string",
-  "recipientCountry": "CH",
-  "positionTitle": "string",
-  "positionPrice": 1,
-  "positionType": "piece",
-  "positionNumber": "1",
-  "positionVat": "0"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/create-invoice', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "language": "string",
     "currency": "string",
     "dueAfterDays": "5",
@@ -56,6 +31,35 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/payrexx/
     "positionType": "piece",
     "positionNumber": "1",
     "positionVat": "0"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/create-invoice/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "language": "string",
+      "currency": "string",
+      "dueAfterDays": "5",
+      "recipientCompany": "string",
+      "recipientEmail": "ava@example.com",
+      "recipientAddress": "string",
+      "recipientZip": "string",
+      "recipientCity": "string",
+      "recipientCountry": "CH",
+      "positionTitle": "string",
+      "positionPrice": 1,
+      "positionType": "piece",
+      "positionNumber": "1",
+      "positionVat": "0"
+    }
   })
 });
 
@@ -64,7 +68,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Qryptal connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/qryptal/latest/actions/download-qr-code-image?connectionId=$CONNECTION_ID&uid=1097580178100010000601672116&codeToken=C02%3ArFKsq1dyUmJZZFNze1Jr..." \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qryptal/actions/download-qr-code-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "1097580178100010000601672116",
+    "codeToken": "C02:rFKsq1dyUmJZZFNze1Jr..."
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "uid": "1097580178100010000601672116",
-  "codeToken": "C02:rFKsq1dyUmJZZFNze1Jr..."
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/qryptal/latest/actions/download-qr-code-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qryptal/actions/download-qr-code-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "uid": "1097580178100010000601672116",
+      "codeToken": "C02:rFKsq1dyUmJZZFNze1Jr..."
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,17 +55,19 @@ See the full [Download QR Code Image action reference](actions/download-qr-code-
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qryptal/latest/actions/generate-edc-qr-code-with-attachments" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qryptal/actions/generate-edc-qr-code-with-attachments/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "payload": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "payload": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qryptal/latest/actions/generate-edc-qr-code-with-attachments', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qryptal/actions/generate-edc-qr-code-with-attachments/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qryptal/
   },
   body: JSON.stringify({
     connectionId,
-    "payload": "[object Object]"
+    arguments: {
+      "payload": "[object Object]"
+    }
   })
 });
 

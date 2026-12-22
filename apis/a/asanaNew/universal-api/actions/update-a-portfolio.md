@@ -3,35 +3,39 @@
 Updates a portfolio in Asana.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/update-a-portfolio
+POST https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/update-a-portfolio/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/update-a-portfolio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/update-a-portfolio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": "string",
-  "portfolioGid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": "string",
+    "portfolioGid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/update-a-portfolio', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/update-a-portfolio/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "data": "string",
-    "portfolioGid": "string"
+    arguments: {
+      "data": "string",
+      "portfolioGid": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

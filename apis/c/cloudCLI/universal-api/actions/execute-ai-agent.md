@@ -3,27 +3,29 @@
 Runs an AI agent in a Cloud CLI environment.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/execute-ai-agent
+POST https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/execute-ai-agent/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cloud CLI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cloud CLI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/execute-ai-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/execute-ai-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "environmentId": "46ce370c-f611-40e0-9764-ed0032dc76fa",
-  "projectName": "hello-world",
-  "message": "Add a README note saying the environment is ready."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "environmentId": "46ce370c-f611-40e0-9764-ed0032dc76fa",
+    "projectName": "hello-world",
+    "message": "Add a README note saying the environment is ready."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/execute-ai-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/execute-ai-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudCLI
   },
   body: JSON.stringify({
     connectionId,
-    "environmentId": "46ce370c-f611-40e0-9764-ed0032dc76fa",
-    "projectName": "hello-world",
-    "message": "Add a README note saying the environment is ready."
+    arguments: {
+      "environmentId": "46ce370c-f611-40e0-9764-ed0032dc76fa",
+      "projectName": "hello-world",
+      "message": "Add a README note saying the environment is ready."
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

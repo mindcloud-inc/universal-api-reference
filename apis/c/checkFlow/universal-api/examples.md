@@ -7,19 +7,26 @@ These examples use the MindCloud API key and CheckFlow connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/list-team-members?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/list-team-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/list-team-members?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/list-team-members/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,31 +56,35 @@ See the full [List Team Members action reference](actions/list-team-members.md),
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/add-task-assignees-by-name" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/add-task-assignees-by-name/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": "5678",
-  "assigneeNames[]": "MindCloud Apps",
-  "isAssignedExclusively": "false",
-  "deleteExistingAssignees": "true"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "5678",
+    "assigneeNames[]": "MindCloud Apps",
+    "isAssignedExclusively": "false",
+    "deleteExistingAssignees": "true"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/add-task-assignees-by-name', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/add-task-assignees-by-name/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": "5678",
-    "assigneeNames[]": "MindCloud Apps",
-    "isAssignedExclusively": "false",
-    "deleteExistingAssignees": "true"
+    arguments: {
+      "taskId": "5678",
+      "assigneeNames[]": "MindCloud Apps",
+      "isAssignedExclusively": "false",
+      "deleteExistingAssignees": "true"
+    }
   })
 });
 

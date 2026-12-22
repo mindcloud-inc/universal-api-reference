@@ -3,27 +3,29 @@
 Creates a pixel in JmpTo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/jmpTo/latest/actions/create-pixel
+POST https://connect.mindcloud.co/v2/universal/apps/jmpTo/actions/create-pixel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a JmpTo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a JmpTo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jmpTo/latest/actions/create-pixel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jmpTo/actions/create-pixel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "string",
-  "name": "Ava Chen",
-  "tag": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "string",
+    "name": "Ava Chen",
+    "tag": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jmpTo/latest/actions/create-pixel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jmpTo/actions/create-pixel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jmpTo/la
   },
   body: JSON.stringify({
     connectionId,
-    "type": "string",
-    "name": "Ava Chen",
-    "tag": "string"
+    arguments: {
+      "type": "string",
+      "name": "Ava Chen",
+      "tag": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

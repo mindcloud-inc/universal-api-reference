@@ -11,187 +11,192 @@ Manage customers, orders, content, and campaigns in Framework360
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Profile](actions/get-user-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/framework360/latest/actions/get-user-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/framework360/actions/get-user-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (86)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Login User](actions/login-user.md) | POST |  |
+| [Login User](actions/login-user.md) | create |  |
 
 ### Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Install Plugin](actions/plugins-install.md) | POST |  |
-| [Get Plugin Settings](actions/plugins-settings.md) | GET |  |
+| [Install Plugin](actions/plugins-install.md) | create |  |
+| [Get Plugin Settings](actions/plugins-settings.md) | read |  |
 
 ### Attachments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Media](actions/media-add.md) | POST |  |
-| [Delete Media](actions/media-delete.md) | DELETE |  |
-| [List Media](actions/media-directories.md) | GET |  |
-| [Format Media](actions/media-format.md) | PUT |  |
-| [List Media](actions/media-list.md) | GET |  |
-| [Update Media](actions/media-update.md) | PUT |  |
+| [Add Media](actions/media-add.md) | create |  |
+| [Delete Media](actions/media-delete.md) | delete |  |
+| [List Media](actions/media-directories.md) | read |  |
+| [Format Media](actions/media-format.md) | update |  |
+| [List Media](actions/media-list.md) | read |  |
+| [Update Media](actions/media-update.md) | update |  |
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Action Stats](actions/marketing-campaigns-action-stats.md) | GET |  |
-| [Get Campaign Action Summary](actions/marketing-campaigns-action-summary.md) | GET |  |
-| [List Campaign Contacts](actions/marketing-campaigns-contacts.md) | GET |  |
-| [Get Campaign Flow](actions/marketing-campaigns-flow.md) | GET |  |
-| [List Campaign Statuses](actions/marketing-campaigns-statuses.md) | GET |  |
-| [List Campaign Types](actions/marketing-campaigns-types.md) | GET |  |
-| [Update Campaign Status](actions/marketing-campaigns-updatestatus.md) | PUT |  |
+| [List Campaign Action Stats](actions/marketing-campaigns-action-stats.md) | read |  |
+| [Get Campaign Action Summary](actions/marketing-campaigns-action-summary.md) | read |  |
+| [List Campaign Contacts](actions/marketing-campaigns-contacts.md) | read |  |
+| [Get Campaign Flow](actions/marketing-campaigns-flow.md) | read |  |
+| [List Campaign Statuses](actions/marketing-campaigns-statuses.md) | read |  |
+| [List Campaign Types](actions/marketing-campaigns-types.md) | read |  |
+| [Update Campaign Status](actions/marketing-campaigns-updatestatus.md) | update |  |
 
 ### Checkouts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Checkout](actions/checkouts-get.md) | GET |  |
+| [Get Checkout](actions/checkouts-get.md) | read |  |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Connection](actions/check-connection.md) | GET |  |
+| [Check Connection](actions/check-connection.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Customer](actions/customers-delete.md) | DELETE |  |
-| [Get Customer](actions/customers-get.md) | GET |  |
-| [Create Customer History](actions/customers-history-create.md) | POST |  |
-| [List Customer History](actions/customers-history-list.md) | GET |  |
-| [Update Customer History](actions/customers-history-update.md) | PUT |  |
-| [List Customer](actions/customers-list.md) | GET |  |
-| [Login Customer](actions/customers-login.md) | POST |  |
-| [List Customer Notification](actions/customers-notifications-list.md) | GET |  |
-| [Mark Customer Notification](actions/customers-notifications-mark.md) | PUT |  |
-| [Register Customer Notification](actions/customers-notifications-register.md) | POST |  |
-| [Get Customer Notification](actions/customers-notifications-status.md) | GET |  |
-| [Unregister Customer Notification](actions/customers-notifications-unregister.md) | PUT |  |
-| [Get Customer Profile](actions/customers-profile.md) | GET |  |
-| [Register Customer](actions/customers-registration.md) | POST |  |
-| [Search Customer](actions/customers-search.md) | GET |  |
-| [List Customer Sources](actions/customers-sources.md) | GET |  |
-| [Update Customer](actions/customers-update.md) | PUT |  |
+| [Delete Customer](actions/customers-delete.md) | delete |  |
+| [Get Customer](actions/customers-get.md) | read |  |
+| [Create Customer History](actions/customers-history-create.md) | create |  |
+| [List Customer History](actions/customers-history-list.md) | read |  |
+| [Update Customer History](actions/customers-history-update.md) | update |  |
+| [List Customer](actions/customers-list.md) | read |  |
+| [Login Customer](actions/customers-login.md) | create |  |
+| [List Customer Notification](actions/customers-notifications-list.md) | read |  |
+| [Mark Customer Notification](actions/customers-notifications-mark.md) | update |  |
+| [Register Customer Notification](actions/customers-notifications-register.md) | create |  |
+| [Get Customer Notification](actions/customers-notifications-status.md) | read |  |
+| [Unregister Customer Notification](actions/customers-notifications-unregister.md) | update |  |
+| [Get Customer Profile](actions/customers-profile.md) | read |  |
+| [Register Customer](actions/customers-registration.md) | create |  |
+| [Search Customer](actions/customers-search.md) | read |  |
+| [List Customer Sources](actions/customers-sources.md) | read |  |
+| [Update Customer](actions/customers-update.md) | update |  |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payments](actions/payments-list.md) | GET |  |
+| [List Payments](actions/payments-list.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Report Categories](actions/reports-categories.md) | GET |  |
-| [Get Report](actions/reports-get.md) | GET |  |
+| [List Report Categories](actions/reports-categories.md) | read |  |
+| [Get Report](actions/reports-get.md) | read |  |
 
 ### Sales Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Apply Order](actions/orders-applycoupon.md) | POST |  |
-| [Cancel Order](actions/orders-cancel.md) | DELETE |  |
-| [List Order Coupons](actions/orders-coupons.md) | GET |  |
-| [Create Order](actions/orders-create.md) | POST |  |
-| [Delete Order](actions/orders-delete.md) | DELETE |  |
-| [Get Order](actions/orders-get.md) | GET |  |
-| [List Order Labels](actions/orders-labels.md) | GET |  |
-| [List Order](actions/orders-list.md) | GET |  |
-| [Prepare Order](actions/orders-preparecart.md) | POST |  |
-| [Repeat Order](actions/orders-repeat.md) | POST |  |
-| [Resend Order](actions/orders-resendnotifications.md) | PUT |  |
-| [Calculate Order](actions/orders-shippings.md) | PUT |  |
-| [List Order Statuses](actions/orders-statuses.md) | GET |  |
-| [Update Order](actions/orders-updatestatus.md) | PUT |  |
+| [Apply Order](actions/orders-applycoupon.md) | create |  |
+| [Cancel Order](actions/orders-cancel.md) | delete |  |
+| [List Order Coupons](actions/orders-coupons.md) | read |  |
+| [Create Order](actions/orders-create.md) | create |  |
+| [Delete Order](actions/orders-delete.md) | delete |  |
+| [Get Order](actions/orders-get.md) | read |  |
+| [List Order Labels](actions/orders-labels.md) | read |  |
+| [List Order](actions/orders-list.md) | read |  |
+| [Prepare Order](actions/orders-preparecart.md) | create |  |
+| [Repeat Order](actions/orders-repeat.md) | create |  |
+| [Resend Order](actions/orders-resendnotifications.md) | update |  |
+| [Calculate Order](actions/orders-shippings.md) | update |  |
+| [List Order Statuses](actions/orders-statuses.md) | read |  |
+| [Update Order](actions/orders-updatestatus.md) | update |  |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Subscription](actions/subscriptions-addsubscription.md) | POST |  |
-| [Get Subscription Status](actions/subscriptions-getsubscriptionstatus.md) | GET |  |
+| [Add Subscription](actions/subscriptions-addsubscription.md) | create |  |
+| [Get Subscription Status](actions/subscriptions-getsubscriptionstatus.md) | read |  |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Marketing Tags](actions/marketing-tags.md) | GET |  |
+| [List Marketing Tags](actions/marketing-tags.md) | read |  |
 
 ### Tax Rates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Taxes](actions/payments-taxes.md) | GET |  |
+| [List Payment Taxes](actions/payments-taxes.md) | read |  |
 
 ### Threads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Chat](actions/chat-create.md) | POST |  |
-| [Get Chat](actions/chat-get.md) | GET |  |
-| [List Chat](actions/chat-list.md) | GET |  |
-| [Mark Chat](actions/chat-markas.md) | PUT |  |
-| [List Chat Messages](actions/chat-messages.md) | GET |  |
-| [Reply Chat](actions/chat-reply.md) | PUT |  |
-| [List Chat Types](actions/chat-types.md) | GET |  |
-| [Update Chat](actions/chat-updatestatus.md) | PUT |  |
+| [Create Chat](actions/chat-create.md) | create |  |
+| [Get Chat](actions/chat-get.md) | read |  |
+| [List Chat](actions/chat-list.md) | read |  |
+| [Mark Chat](actions/chat-markas.md) | update |  |
+| [List Chat Messages](actions/chat-messages.md) | read |  |
+| [Reply Chat](actions/chat-reply.md) | update |  |
+| [List Chat Types](actions/chat-types.md) | read |  |
+| [Update Chat](actions/chat-updatestatus.md) | update |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Content Slider](actions/content-sliders-get.md) | GET |  |
-| [Get Dashboard](actions/dashboard-get.md) | GET |  |
-| [Get Datatable](actions/datatables-get.md) | GET |  |
-| [Submit Form](actions/forms-submit.md) | POST |  |
-| [List Search](actions/search-list.md) | GET |  |
-| [List Site Assets](actions/site-assets.md) | GET |  |
-| [Get Site Data](actions/site-data.md) | GET |  |
-| [List Site Plugins](actions/site-plugins.md) | GET |  |
-| [Get Site Settings](actions/site-settings.md) | GET |  |
-| [Get Site Theme](actions/site-theme.md) | GET |  |
+| [Get Content Slider](actions/content-sliders-get.md) | read |  |
+| [Get Dashboard](actions/dashboard-get.md) | read |  |
+| [Get Datatable](actions/datatables-get.md) | read |  |
+| [Submit Form](actions/forms-submit.md) | create |  |
+| [List Search](actions/search-list.md) | read |  |
+| [List Site Assets](actions/site-assets.md) | read |  |
+| [Get Site Data](actions/site-data.md) | read |  |
+| [List Site Plugins](actions/site-plugins.md) | read |  |
+| [Get Site Settings](actions/site-settings.md) | read |  |
+| [Get Site Theme](actions/site-theme.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Profile](actions/get-user-profile.md) | GET |  |
-| [Delete User](actions/users-delete.md) | DELETE |  |
-| [Get User](actions/users-get.md) | GET |  |
-| [List User](actions/users-list.md) | GET |  |
-| [Register User Notification](actions/users-notifications-register.md) | POST |  |
-| [Unregister User Notification](actions/users-notifications-unregister.md) | PUT |  |
-| [Register User](actions/users-registration.md) | POST |  |
-| [Reset User](actions/users-reset.md) | PUT |  |
-| [Update User](actions/users-update.md) | PUT |  |
+| [Get User Profile](actions/get-user-profile.md) | read |  |
+| [Delete User](actions/users-delete.md) | delete |  |
+| [Get User](actions/users-get.md) | read |  |
+| [List User](actions/users-list.md) | read |  |
+| [Register User Notification](actions/users-notifications-register.md) | create |  |
+| [Unregister User Notification](actions/users-notifications-unregister.md) | update |  |
+| [Register User](actions/users-registration.md) | create |  |
+| [Reset User](actions/users-reset.md) | update |  |
+| [Update User](actions/users-update.md) | update |  |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/webhooks-create.md) | POST |  |
-| [Delete Webhook](actions/webhooks-delete.md) | DELETE |  |
-| [Test Webhook](actions/webhooks-test.md) | PUT |  |
+| [Create Webhook](actions/webhooks-create.md) | create |  |
+| [Delete Webhook](actions/webhooks-delete.md) | delete |  |
+| [Test Webhook](actions/webhooks-test.md) | update |  |
 

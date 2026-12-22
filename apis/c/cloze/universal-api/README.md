@@ -11,121 +11,126 @@ Manage relationships, projects, content, and analytics in Cloze
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Profile](actions/get-user-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloze/latest/actions/get-user-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloze/actions/get-user-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Communication Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Communication Record](actions/add-communication-record.md) | POST | Creates a communication record in Cloze. |
+| [Add Communication Record](actions/add-communication-record.md) | create | Creates a communication record in Cloze. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST | Creates a company in Cloze. |
-| [Delete Company](actions/delete-company.md) | DELETE | Deletes a company from Cloze. |
-| [Get Company](actions/get-company.md) | GET | Retrieves a company from Cloze. |
-| [Search Companies](actions/search-companies.md) | GET | Finds companies in Cloze. |
-| [Stream Companies Feed](actions/stream-companies-feed.md) | GET | Retrieves the companies feed from Cloze. |
-| [Update Company](actions/update-company.md) | PUT | Updates a company in Cloze. |
+| [Create Company](actions/create-company.md) | create | Creates a company in Cloze. |
+| [Delete Company](actions/delete-company.md) | delete | Deletes a company from Cloze. |
+| [Get Company](actions/get-company.md) | read | Retrieves a company from Cloze. |
+| [Search Companies](actions/search-companies.md) | read | Finds companies in Cloze. |
+| [Stream Companies Feed](actions/stream-companies-feed.md) | read | Retrieves the companies feed from Cloze. |
+| [Update Company](actions/update-company.md) | update | Updates a company in Cloze. |
 
 ### Contact Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contact Segments](actions/list-contact-segments.md) | GET | Retrieves contact segments from Cloze. |
+| [List Contact Segments](actions/list-contact-segments.md) | read | Retrieves contact segments from Cloze. |
 
 ### Contact Stage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List People And Company Contact Stages](actions/list-people-and-company-contact-stages.md) | GET | Retrieves contact stages from Cloze. |
+| [List People And Company Contact Stages](actions/list-people-and-company-contact-stages.md) | read | Retrieves contact stages from Cloze. |
 
 ### Content Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Content Record](actions/add-content-record.md) | POST | Creates a content record in Cloze. |
+| [Add Content Record](actions/add-content-record.md) | create | Creates a content record in Cloze. |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves custom fields from Cloze. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves custom fields from Cloze. |
 
 ### Email Open
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Email Opens](actions/retrieve-email-opens.md) | GET | Retrieves email opens from Cloze. |
+| [Retrieve Email Opens](actions/retrieve-email-opens.md) | read | Retrieves email opens from Cloze. |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person](actions/create-person.md) | POST | Creates a person in Cloze. |
-| [Delete Person](actions/delete-person.md) | DELETE | Deletes a person from Cloze. |
-| [Get Person](actions/get-person.md) | GET | Retrieves a person from Cloze. |
-| [Search People](actions/search-people.md) | GET | Finds people in Cloze. |
-| [Stream People Feed](actions/stream-people-feed.md) | GET | Retrieves the people feed from Cloze. |
-| [Update Person](actions/update-person.md) | PUT | Updates a person in Cloze. |
+| [Create Person](actions/create-person.md) | create | Creates a person in Cloze. |
+| [Delete Person](actions/delete-person.md) | delete | Deletes a person from Cloze. |
+| [Get Person](actions/get-person.md) | read | Retrieves a person from Cloze. |
+| [Search People](actions/search-people.md) | read | Finds people in Cloze. |
+| [Stream People Feed](actions/stream-people-feed.md) | read | Retrieves the people feed from Cloze. |
+| [Update Person](actions/update-person.md) | update | Updates a person in Cloze. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a project in Cloze. |
-| [Delete Project](actions/delete-project.md) | DELETE | Deletes a project from Cloze. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Cloze. |
-| [Search Projects](actions/search-projects.md) | GET | Finds projects in Cloze. |
-| [Stream Projects Feed](actions/stream-projects-feed.md) | GET | Retrieves the projects feed from Cloze. |
-| [Update Project](actions/update-project.md) | PUT | Updates a project in Cloze. |
+| [Create Project](actions/create-project.md) | create | Creates a project in Cloze. |
+| [Delete Project](actions/delete-project.md) | delete | Deletes a project from Cloze. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Cloze. |
+| [Search Projects](actions/search-projects.md) | read | Finds projects in Cloze. |
+| [Stream Projects Feed](actions/stream-projects-feed.md) | read | Retrieves the projects feed from Cloze. |
+| [Update Project](actions/update-project.md) | update | Updates a project in Cloze. |
 
 ### Project Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Segments](actions/list-project-segments.md) | GET | Retrieves project segments from Cloze. |
+| [List Project Segments](actions/list-project-segments.md) | read | Retrieves project segments from Cloze. |
 
 ### Project Stage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Stages](actions/list-project-stages.md) | GET | Retrieves project stages from Cloze. |
+| [List Project Stages](actions/list-project-stages.md) | read | Retrieves project stages from Cloze. |
 
 ### Step
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Steps](actions/list-steps.md) | GET | Retrieves steps from Cloze. |
+| [List Steps](actions/list-steps.md) | read | Retrieves steps from Cloze. |
 
 ### To Do
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create To Do](actions/create-to-do.md) | POST | Creates a to-do in Cloze. |
+| [Create To Do](actions/create-to-do.md) | create | Creates a to-do in Cloze. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Profile](actions/get-user-profile.md) | GET | Retrieves a user profile from Cloze. |
+| [Get User Profile](actions/get-user-profile.md) | read | Retrieves a user profile from Cloze. |
 
 ### View Audience
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Views And Audiences](actions/list-views-and-audiences.md) | GET | Retrieves views and audiences from Cloze. |
+| [List Views And Audiences](actions/list-views-and-audiences.md) | read | Retrieves views and audiences from Cloze. |
 

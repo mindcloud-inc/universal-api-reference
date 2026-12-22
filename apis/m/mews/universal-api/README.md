@@ -11,131 +11,136 @@ Cloud hospitality platform for managing property operations, reservations, payme
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Configuration](actions/get-configuration.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mews/latest/actions/get-configuration?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mews/actions/get-configuration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Accounting Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Accounting Categories](actions/get-all-accounting-categories.md) | GET | Retrieves accounting categories from Mews. |
+| [Get All Accounting Categories](actions/get-all-accounting-categories.md) | read | Retrieves accounting categories from Mews. |
 
 ### Age Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Age Categories](actions/get-all-age-categories.md) | GET | Retrieves age categories from Mews. |
+| [Get All Age Categories](actions/get-all-age-categories.md) | read | Retrieves age categories from Mews. |
 
 ### Business Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Business Segments](actions/get-all-business-segments.md) | GET | Retrieves business segments from Mews. |
+| [Get All Business Segments](actions/get-all-business-segments.md) | read | Retrieves business segments from Mews. |
 
 ### Cashier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Cashiers](actions/get-all-cashiers.md) | GET | Retrieves cashiers from Mews. |
+| [Get All Cashiers](actions/get-all-cashiers.md) | read | Retrieves cashiers from Mews. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Companies](actions/get-all-companies.md) | GET | Retrieves companies from Mews. |
+| [Get All Companies](actions/get-all-companies.md) | read | Retrieves companies from Mews. |
 
 ### Counter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Counters](actions/get-all-counters.md) | GET | Retrieves counters from Mews. |
+| [Get All Counters](actions/get-all-counters.md) | read | Retrieves counters from Mews. |
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Currencies](actions/get-all-currencies.md) | GET | Retrieves currencies from Mews. |
+| [Get All Currencies](actions/get-all-currencies.md) | read | Retrieves currencies from Mews. |
 
 ### Department
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Departments](actions/get-all-departments.md) | GET | Retrieves departments from Mews. |
+| [Get All Departments](actions/get-all-departments.md) | read | Retrieves departments from Mews. |
 
 ### Enterprise Configuration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Configuration](actions/get-configuration.md) | GET | Retrieves enterprise configuration from Mews. |
+| [Get Configuration](actions/get-configuration.md) | read | Retrieves enterprise configuration from Mews. |
 
 ### Exchange Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Exchange Rates](actions/get-all-exchange-rates.md) | GET | Retrieves exchange rates from Mews. |
+| [Get All Exchange Rates](actions/get-all-exchange-rates.md) | read | Retrieves exchange rates from Mews. |
 
 ### Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Languages](actions/get-all-languages.md) | GET | Retrieves languages from Mews. |
+| [Get All Languages](actions/get-all-languages.md) | read | Retrieves languages from Mews. |
 
 ### Outlet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Outlets](actions/get-all-outlets.md) | GET | Retrieves outlets from Mews. |
+| [Get All Outlets](actions/get-all-outlets.md) | read | Retrieves outlets from Mews. |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Resources](actions/get-all-resources.md) | GET | Retrieves resources from Mews. |
+| [Get All Resources](actions/get-all-resources.md) | read | Retrieves resources from Mews. |
 
 ### Resource Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Resource Categories](actions/get-all-resource-categories.md) | GET | Retrieves resource categories from Mews. |
+| [Get All Resource Categories](actions/get-all-resource-categories.md) | read | Retrieves resource categories from Mews. |
 
 ### Resource Feature
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Resource Features](actions/get-all-resource-features.md) | GET | Retrieves resource features from Mews. |
+| [Get All Resource Features](actions/get-all-resource-features.md) | read | Retrieves resource features from Mews. |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Services](actions/get-all-services.md) | GET | Retrieves services from Mews. |
+| [Get All Services](actions/get-all-services.md) | read | Retrieves services from Mews. |
 
 ### Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Sources](actions/get-all-sources.md) | GET | Retrieves reservation sources from Mews. |
+| [Get All Sources](actions/get-all-sources.md) | read | Retrieves reservation sources from Mews. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Task](actions/add-task.md) | POST | Creates a new task in Mews. |
-| [Get All Tasks](actions/get-all-tasks.md) | GET | Retrieves tasks from Mews. |
+| [Add Task](actions/add-task.md) | create | Creates a new task in Mews. |
+| [Get All Tasks](actions/get-all-tasks.md) | read | Retrieves tasks from Mews. |
 
 ### Tax Environment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Tax Environments](actions/get-all-tax-environments.md) | GET | Retrieves tax environments from Mews. |
+| [Get All Tax Environments](actions/get-all-tax-environments.md) | read | Retrieves tax environments from Mews. |
 

@@ -3,28 +3,38 @@
 Retrieves a meeting from Cisco Webex Meetings.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/get-meeting
+POST https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/get-meeting/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cisco Webex Meetings `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cisco Webex Meetings `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/get-meeting?connectionId=$CONNECTION_ID&meetingId=25bbf831-5be9-4c25-b4b0-9b592c8a086b" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/get-meeting/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "meetingId": "25bbf831-5be9-4c25-b4b0-9b592c8a086b"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "meetingId": "25bbf831-5be9-4c25-b4b0-9b592c8a086b"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/get-meeting?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/get-meeting/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "meetingId": "25bbf831-5be9-4c25-b4b0-9b592c8a086b"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

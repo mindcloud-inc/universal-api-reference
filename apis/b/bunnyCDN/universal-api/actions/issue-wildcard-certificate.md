@@ -3,26 +3,28 @@
 Issues a wildcard certificate for a BunnyCDN DNS zone.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/issue-wildcard-certificate
+POST https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/issue-wildcard-certificate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BunnyCDN `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BunnyCDN `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/issue-wildcard-certificate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/issue-wildcard-certificate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "zoneId": "string",
-  "domain": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "zoneId": "string",
+    "domain": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/issue-wildcard-certificate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/issue-wildcard-certificate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bunnyCDN
   },
   body: JSON.stringify({
     connectionId,
-    "zoneId": "string",
-    "domain": "string"
+    arguments: {
+      "zoneId": "string",
+      "domain": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

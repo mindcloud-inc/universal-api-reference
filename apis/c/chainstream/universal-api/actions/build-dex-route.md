@@ -3,33 +3,48 @@
 Calculates the best DEX swap route in Chainstream.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/chainstream/latest/actions/build-dex-route
+POST https://connect.mindcloud.co/v2/universal/apps/chainstream/actions/build-dex-route/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chainstream `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chainstream `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chainstream/latest/actions/build-dex-route?connectionId=$CONNECTION_ID&chain=string&dex=string&userAddress=string&amount=string&swapMode=string&slippage=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chainstream/actions/build-dex-route/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chain": "string",
+    "dex": "string",
+    "userAddress": "string",
+    "amount": "string",
+    "swapMode": "string",
+    "slippage": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "chain": "string",
-  "dex": "string",
-  "userAddress": "string",
-  "amount": "string",
-  "swapMode": "string",
-  "slippage": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chainstream/latest/actions/build-dex-route?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chainstream/actions/build-dex-route/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "chain": "string",
+      "dex": "string",
+      "userAddress": "string",
+      "amount": "string",
+      "swapMode": "string",
+      "slippage": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -37,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

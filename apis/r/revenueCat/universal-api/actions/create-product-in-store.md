@@ -3,31 +3,33 @@
 Pushes a product to the App Store in RevenueCat.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/revenueCat/latest/actions/create-product-in-store
+POST https://connect.mindcloud.co/v2/universal/apps/revenueCat/actions/create-product-in-store/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RevenueCat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RevenueCat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/revenueCat/latest/actions/create-product-in-store" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/revenueCat/actions/create-product-in-store/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/revenueCat/latest/actions/create-product-in-store', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/revenueCat/actions/create-product-in-store/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

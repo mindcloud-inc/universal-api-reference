@@ -3,35 +3,39 @@
 Updates ongoing monitoring for an alert account in Vouchsafe.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/vouchsafe/latest/actions/toggle-alerts
+POST https://connect.mindcloud.co/v2/universal/apps/vouchsafe/actions/toggle-alerts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vouchsafe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vouchsafe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/vouchsafe/latest/actions/toggle-alerts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vouchsafe/actions/toggle-alerts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "alertsEnabled": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "alertsEnabled": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vouchsafe/latest/actions/toggle-alerts', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vouchsafe/actions/toggle-alerts/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "alertsEnabled": true
+    arguments: {
+      "id": "string",
+      "alertsEnabled": true
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

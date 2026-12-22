@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Emailable connection described in [
 Retrieves account information from Emailable.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emailable/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailable/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/emailable/latest/actions/get-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emailable/actions/get-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [Get Account Info action reference](actions/get-account-info.md), o
 Creates an email verification batch in Emailable.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/emailable/latest/actions/create-verification-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailable/actions/create-verification-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emails": "alice@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails": "alice@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/emailable/latest/actions/create-verification-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emailable/actions/create-verification-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/emailabl
   },
   body: JSON.stringify({
     connectionId,
-    "emails": "alice@example.com"
+    arguments: {
+      "emails": "alice@example.com"
+    }
   })
 });
 

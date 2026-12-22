@@ -10,126 +10,131 @@ Manage members, memberships, and community workflows in Raklet
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get organisation settings](actions/get-organisation-settings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/raklet/latest/actions/get-organisation-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/raklet/actions/get-organisation-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate](actions/authenticate.md) | POST |  |
+| [Authenticate](actions/authenticate.md) | create |  |
 
 ### Board
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Boards](actions/list-boards.md) | GET |  |
+| [List Boards](actions/list-boards.md) | read |  |
 
 ### Contact Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact Address](actions/add-contact-address.md) | POST |  |
-| [Delete Contact Address](actions/delete-contact-address.md) | DELETE |  |
-| [Set Primary Contact Address](actions/set-primary-contact-address.md) | PUT |  |
-| [Update Contact Address](actions/update-contact-address.md) | PUT |  |
+| [Add Contact Address](actions/add-contact-address.md) | create |  |
+| [Delete Contact Address](actions/delete-contact-address.md) | delete |  |
+| [Set Primary Contact Address](actions/set-primary-contact-address.md) | update |  |
+| [Update Contact Address](actions/update-contact-address.md) | update |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact Details](actions/get-contact-details.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact Details](actions/get-contact-details.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Debt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Debt](actions/create-debt.md) | POST |  |
-| [Get Debt](actions/get-debt.md) | GET |  |
-| [List Debts](actions/list-debts.md) | GET |  |
+| [Create Debt](actions/create-debt.md) | create |  |
+| [Get Debt](actions/get-debt.md) | read |  |
+| [List Debts](actions/list-debts.md) | read |  |
 
 ### Donation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Donation](actions/create-donation.md) | POST |  |
-| [Get Donation](actions/get-donation.md) | GET |  |
-| [List Donations](actions/list-donations.md) | GET |  |
+| [Create Donation](actions/create-donation.md) | create |  |
+| [Get Donation](actions/get-donation.md) | read |  |
+| [List Donations](actions/list-donations.md) | read |  |
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact Email](actions/add-contact-email.md) | POST |  |
-| [Delete Contact Email](actions/delete-contact-email.md) | DELETE |  |
-| [Set Primary Contact Email](actions/set-primary-contact-email.md) | PUT |  |
-| [Update Contact Email](actions/update-contact-email.md) | PUT |  |
+| [Add Contact Email](actions/add-contact-email.md) | create |  |
+| [Delete Contact Email](actions/delete-contact-email.md) | delete |  |
+| [Set Primary Contact Email](actions/set-primary-contact-email.md) | update |  |
+| [Update Contact Email](actions/update-contact-email.md) | update |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET |  |
-| [List Events](actions/list-events.md) | GET |  |
+| [Get Event](actions/get-event.md) | read |  |
+| [List Events](actions/list-events.md) | read |  |
 
 ### Organisation Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get organisation settings](actions/get-organisation-settings.md) | GET |  |
+| [Get organisation settings](actions/get-organisation-settings.md) | read |  |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment](actions/create-payment.md) | POST |  |
-| [Get Payment](actions/get-payment.md) | GET |  |
-| [List Payments](actions/list-payments.md) | GET |  |
+| [Create Payment](actions/create-payment.md) | create |  |
+| [Get Payment](actions/get-payment.md) | read |  |
+| [List Payments](actions/list-payments.md) | read |  |
 
 ### Phone Numbers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact Phone](actions/add-contact-phone.md) | POST |  |
-| [Delete Contact Phone](actions/delete-contact-phone.md) | DELETE |  |
-| [Set Primary Contact Phone](actions/set-primary-contact-phone.md) | PUT |  |
-| [Update Contact Phone](actions/update-contact-phone.md) | PUT |  |
+| [Add Contact Phone](actions/add-contact-phone.md) | create |  |
+| [Delete Contact Phone](actions/delete-contact-phone.md) | delete |  |
+| [Set Primary Contact Phone](actions/set-primary-contact-phone.md) | update |  |
+| [Update Contact Phone](actions/update-contact-phone.md) | update |  |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Post](actions/create-post.md) | POST |  |
-| [List Posts](actions/list-posts.md) | GET |  |
+| [Create Post](actions/create-post.md) | create |  |
+| [List Posts](actions/list-posts.md) | read |  |
 
 ### Subscription Plans
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Plan](actions/get-plan.md) | GET |  |
-| [List Plans](actions/list-plans.md) | GET |  |
+| [Get Plan](actions/get-plan.md) | read |  |
+| [List Plans](actions/list-plans.md) | read |  |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscription](actions/create-subscription.md) | POST |  |
-| [Delete Subscription](actions/delete-subscription.md) | DELETE |  |
-| [Get Subscription](actions/get-subscription.md) | GET |  |
-| [List Subscriptions](actions/list-subscriptions.md) | GET |  |
-| [Update Subscription](actions/update-subscription.md) | PUT |  |
+| [Create Subscription](actions/create-subscription.md) | create |  |
+| [Delete Subscription](actions/delete-subscription.md) | delete |  |
+| [Get Subscription](actions/get-subscription.md) | read |  |
+| [List Subscriptions](actions/list-subscriptions.md) | read |  |
+| [Update Subscription](actions/update-subscription.md) | update |  |
 

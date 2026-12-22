@@ -11,112 +11,117 @@ Manage cash management, accounting, AP, AR, and settings data in Campfire
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Chart Entities](actions/list-chart-entities.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/campfire/latest/actions/list-chart-entities?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/campfire/actions/list-chart-entities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fixed Assets](actions/list-fixed-assets.md) | GET | Retrieves fixed assets from Campfire. |
-| [Retrieve Fixed Asset](actions/retrieve-fixed-asset.md) | GET | Retrieves a fixed asset from Campfire. |
+| [List Fixed Assets](actions/list-fixed-assets.md) | read | Retrieves fixed assets from Campfire. |
+| [Retrieve Fixed Asset](actions/retrieve-fixed-asset.md) | read | Retrieves a fixed asset from Campfire. |
 
 ### Bank Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bank Accounts](actions/list-bank-accounts.md) | GET | Retrieves bank accounts from Campfire. |
-| [Retrieve Bank Account](actions/retrieve-bank-account.md) | GET | Retrieves a bank account from Campfire. |
+| [List Bank Accounts](actions/list-bank-accounts.md) | read | Retrieves bank accounts from Campfire. |
+| [Retrieve Bank Account](actions/retrieve-bank-account.md) | read | Retrieves a bank account from Campfire. |
 
 ### Bank Feed Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bank Transactions](actions/list-bank-transactions.md) | GET | Retrieves bank transactions from Campfire. |
-| [Retrieve Bank Transaction](actions/retrieve-bank-transaction.md) | GET | Retrieves a bank transaction from Campfire. |
+| [List Bank Transactions](actions/list-bank-transactions.md) | read | Retrieves bank transactions from Campfire. |
+| [Retrieve Bank Transaction](actions/retrieve-bank-transaction.md) | read | Retrieves a bank transaction from Campfire. |
 
 ### Bills
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Accounting Bills](actions/list-accounting-bills.md) | GET | Retrieves accounting bills from Campfire. |
-| [Retrieve Accounting Bill](actions/retrieve-accounting-bill.md) | GET | Retrieves an accounting bill from Campfire. |
+| [List Accounting Bills](actions/list-accounting-bills.md) | read | Retrieves accounting bills from Campfire. |
+| [Retrieve Accounting Bill](actions/retrieve-accounting-bill.md) | read | Retrieves an accounting bill from Campfire. |
 
 ### Budgets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Budgets](actions/list-budgets.md) | GET | Retrieves budgets from Campfire. |
-| [Retrieve Budget](actions/retrieve-budget.md) | GET | Retrieves a budget from Campfire. |
+| [List Budgets](actions/list-budgets.md) | read | Retrieves budgets from Campfire. |
+| [Retrieve Budget](actions/retrieve-budget.md) | read | Retrieves a budget from Campfire. |
 
 ### Credit Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Credit Memos](actions/list-credit-memos.md) | GET | Retrieves credit memos from Campfire. |
-| [Retrieve Credit Memo](actions/retrieve-credit-memo.md) | GET | Retrieves a credit memo from Campfire. |
+| [List Credit Memos](actions/list-credit-memos.md) | read | Retrieves credit memos from Campfire. |
+| [Retrieve Credit Memo](actions/retrieve-credit-memo.md) | read | Retrieves a credit memo from Campfire. |
 
 ### Departments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Departments](actions/list-departments.md) | GET | Retrieves departments from Campfire. |
-| [Retrieve Department](actions/retrieve-department.md) | GET | Retrieves a department from Campfire. |
+| [List Departments](actions/list-departments.md) | read | Retrieves departments from Campfire. |
+| [Retrieve Department](actions/retrieve-department.md) | read | Retrieves a department from Campfire. |
 
 ### General Ledger Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chart Transactions](actions/list-chart-transactions.md) | GET | Retrieves chart transactions from Campfire. |
-| [Retrieve Chart Transaction](actions/retrieve-chart-transaction.md) | GET | Retrieves a chart transaction from Campfire. |
+| [List Chart Transactions](actions/list-chart-transactions.md) | read | Retrieves chart transactions from Campfire. |
+| [Retrieve Chart Transaction](actions/retrieve-chart-transaction.md) | read | Retrieves a chart transaction from Campfire. |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from Campfire. |
-| [Retrieve Invoice](actions/retrieve-invoice.md) | GET | Retrieves an invoice from Campfire. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from Campfire. |
+| [Retrieve Invoice](actions/retrieve-invoice.md) | read | Retrieves an invoice from Campfire. |
 
 ### Journal Entries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Journal Entries](actions/list-journal-entries.md) | GET | Retrieves journal entries from Campfire. |
-| [Retrieve Journal Entry](actions/retrieve-journal-entry.md) | GET | Retrieves a journal entry from Campfire. |
+| [List Journal Entries](actions/list-journal-entries.md) | read | Retrieves journal entries from Campfire. |
+| [Retrieve Journal Entry](actions/retrieve-journal-entry.md) | read | Retrieves a journal entry from Campfire. |
 
 ### Legal Entities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chart Entities](actions/list-chart-entities.md) | GET | Retrieves chart entities from Campfire. |
-| [Retrieve Chart Entity](actions/retrieve-chart-entity.md) | GET | Retrieves a chart entity from Campfire. |
+| [List Chart Entities](actions/list-chart-entities.md) | read | Retrieves chart entities from Campfire. |
+| [Retrieve Chart Entity](actions/retrieve-chart-entity.md) | read | Retrieves a chart entity from Campfire. |
 
 ### Memberships
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Entity Access](actions/list-entity-access.md) | GET |  |
+| [List Entity Access](actions/list-entity-access.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET |  |
+| [Get User Info](actions/get-user-info.md) | read |  |
 
 ### Vendors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Vendors](actions/list-vendors.md) | GET | Retrieves vendors from Campfire. |
-| [Retrieve Vendor](actions/retrieve-vendor.md) | GET | Retrieves a vendor from Campfire. |
+| [List Vendors](actions/list-vendors.md) | read | Retrieves vendors from Campfire. |
+| [Retrieve Vendor](actions/retrieve-vendor.md) | read | Retrieves a vendor from Campfire. |
 

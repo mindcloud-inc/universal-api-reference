@@ -3,28 +3,138 @@
 Retrieves a Sudoku validation result from Shadify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/shadify/latest/actions/verify-sudoku-grid
+POST https://connect.mindcloud.co/v2/universal/apps/shadify/actions/verify-sudoku-grid/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shadify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shadify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shadify/latest/actions/verify-sudoku-grid?connectionId=$CONNECTION_ID&task%5B%5D=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C4%2C5%2C6%2C7%2C8%2C9%2C1%2C2%2C3%2C7%2C8%2C9%2C1%2C2%2C3%2C4%2C5%2C6%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C1%2C5%2C6%2C7%2C8%2C9%2C1%2C2%2C3%2C4%2C8%2C9%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C1%2C2%2C6%2C7%2C8%2C9%2C1%2C2%2C3%2C4%2C5%2C9%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shadify/actions/verify-sudoku-grid/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "task[]": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        1,
+        2,
+        3
+      ],
+      [
+        7,
+        8,
+        9,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        1
+      ],
+      [
+        5,
+        6,
+        7,
+        8,
+        9,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        8,
+        9,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        1,
+        2
+      ],
+      [
+        6,
+        7,
+        8,
+        9,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        9,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "task[]": "1,2,3,4,5,6,7,8,9,4,5,6,7,8,9,1,2,3,7,8,9,1,2,3,4,5,6,2,3,4,5,6,7,8,9,1,5,6,7,8,9,1,2,3,4,8,9,1,2,3,4,5,6,7,3,4,5,6,7,8,9,1,2,6,7,8,9,1,2,3,4,5,9,1,2,3,4,5,6,7,8"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shadify/latest/actions/verify-sudoku-grid?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shadify/actions/verify-sudoku-grid/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "task[]": [[1,2,3,4,5,6,7,8,9],[4,5,6,7,8,9,1,2,3],[7,8,9,1,2,3,4,5,6],[2,3,4,5,6,7,8,9,1],[5,6,7,8,9,1,2,3,4],[8,9,1,2,3,4,5,6,7],[3,4,5,6,7,8,9,1,2],[6,7,8,9,1,2,3,4,5],[9,1,2,3,4,5,6,7,8]]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +142,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nanonetsOCR/latest/actions/upload-document-for-processing
+POST https://connect.mindcloud.co/v2/universal/apps/nanonetsOCR/actions/upload-document-for-processing/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nanonets OCR `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nanonets OCR `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nanonetsOCR/latest/actions/upload-document-for-processing" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nanonetsOCR/actions/upload-document-for-processing/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workflowId": "Select a workflow",
-  "file": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "Select a workflow",
+    "file": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nanonetsOCR/latest/actions/upload-document-for-processing', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nanonetsOCR/actions/upload-document-for-processing/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nanonets
   },
   body: JSON.stringify({
     connectionId,
-    "workflowId": "Select a workflow",
-    "file": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    arguments: {
+      "workflowId": "Select a workflow",
+      "file": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

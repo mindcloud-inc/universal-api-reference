@@ -3,28 +3,38 @@
 Finds a company in OpenRegister by website URL.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openRegister/latest/actions/search-company-by-website-url
+POST https://connect.mindcloud.co/v2/universal/apps/openRegister/actions/search-company-by-website-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpenRegister `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpenRegister `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openRegister/latest/actions/search-company-by-website-url?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fopenregister.de" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openRegister/actions/search-company-by-website-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://openregister.de"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://openregister.de"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openRegister/latest/actions/search-company-by-website-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openRegister/actions/search-company-by-website-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://openregister.de"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

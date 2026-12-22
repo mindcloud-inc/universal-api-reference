@@ -3,28 +3,38 @@
 Retrieves takeoff line items from an ArcSite drawing.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/arcSite/latest/actions/get-takeoff-line-items
+POST https://connect.mindcloud.co/v2/universal/apps/arcSite/actions/get-takeoff-line-items/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ArcSite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ArcSite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/arcSite/latest/actions/get-takeoff-line-items?connectionId=$CONNECTION_ID&drawingId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/arcSite/actions/get-takeoff-line-items/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "drawingId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "drawingId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/arcSite/latest/actions/get-takeoff-line-items?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/arcSite/actions/get-takeoff-line-items/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "drawingId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

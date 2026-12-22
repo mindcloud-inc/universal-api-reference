@@ -3,25 +3,27 @@
 Creates or updates a contact in Formilla by user ID.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/formilla/latest/actions/upsert-contact-by-user-id
+POST https://connect.mindcloud.co/v2/universal/apps/formilla/actions/upsert-contact-by-user-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Formilla `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Formilla `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/formilla/latest/actions/upsert-contact-by-user-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formilla/actions/upsert-contact-by-user-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": "user-123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "user-123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/formilla/latest/actions/upsert-contact-by-user-id', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formilla/actions/upsert-contact-by-user-id/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/formilla
   },
   body: JSON.stringify({
     connectionId,
-    "userId": "user-123"
+    arguments: {
+      "userId": "user-123"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

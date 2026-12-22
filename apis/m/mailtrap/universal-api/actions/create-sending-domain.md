@@ -3,31 +3,33 @@
 Creates a new sending domain in Mailtrap.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mailtrap/latest/actions/create-sending-domain
+POST https://connect.mindcloud.co/v2/universal/apps/mailtrap/actions/create-sending-domain/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mailtrap `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mailtrap `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailtrap/latest/actions/create-sending-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailtrap/actions/create-sending-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailtrap/latest/actions/create-sending-domain', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailtrap/actions/create-sending-domain/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

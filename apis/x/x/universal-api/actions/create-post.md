@@ -3,31 +3,33 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/x/latest/actions/create-post
+POST https://connect.mindcloud.co/v2/universal/apps/x/actions/create-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a X `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a X `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/x/latest/actions/create-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/x/actions/create-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/x/latest/actions/create-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/x/actions/create-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 
@@ -36,13 +38,13 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
-| `text` | string | no | Text of the post. Required unless media is supplied; leave empty for a media-only post. |
+| `text` | string | no | Text of the post. X takes up to 280 characters, or longer when the account has X Premium. Required unless media is supplied; leave empty for a media-only post. |
 | `media` | object | no |  |
-| `media.mediaIds[]` | array<string> | no | Uploaded media IDs. Required when Media is provided. Up to four images, one GIF, or one video. |
+| `media.mediaIds[]` | array<string> | no | Uploaded media IDs. Required when Media is provided. Up to 20 images, one GIF, or one video. |
 | `reply` | object | no |  |
 | `reply.inReplyToTweetId` | string | no | Post to reply to. Required when Reply is supplied. |
 | `poll` | object | no |  |
@@ -82,6 +84,10 @@ Arguments are sent as JSON body fields ([conventions](../arguments.md)).
 | `cardUri` | string | no | Card URI parameter. |
 | `directMessageDeepLink` | string | no | Direct message deep link. |
 | `nullcast` | boolean | no | Do not display this post in the public timeline. |
+| `clip` | object | no | Share a clip of another post’s video. Cannot be combined with media, a poll, a card, a quoted post, or a direct message deep link. |
+| `clip.postId` | string | no | Post whose video is clipped. It must have exactly one video, longer than 2 minutes. Required when Clip is supplied. |
+| `clip.startSeconds` | number | no | Second of the video where the clip starts. Required when Clip is supplied. |
+| `clip.endSeconds` | number | no | Second of the video where the clip ends. A clip is 5–60 seconds and at most 30% of the video. Required when Clip is supplied. |
 
 ## Response
 

@@ -3,28 +3,30 @@
 Triggers a BippyBox device with audio and color.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bippyBox/latest/actions/trigger-bippybox
+POST https://connect.mindcloud.co/v2/universal/apps/bippyBox/actions/trigger-bippybox/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BippyBox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BippyBox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bippyBox/latest/actions/trigger-bippybox" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bippyBox/actions/trigger-bippybox/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uid": "string",
-  "deviceId": "string",
-  "url": "https://example.com",
-  "color": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "string",
+    "deviceId": "string",
+    "url": "https://example.com",
+    "color": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bippyBox/latest/actions/trigger-bippybox', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bippyBox/actions/trigger-bippybox/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bippyBox
   },
   body: JSON.stringify({
     connectionId,
-    "uid": "string",
-    "deviceId": "string",
-    "url": "https://example.com",
-    "color": "string"
+    arguments: {
+      "uid": "string",
+      "deviceId": "string",
+      "url": "https://example.com",
+      "color": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

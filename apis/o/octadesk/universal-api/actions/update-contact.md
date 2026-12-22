@@ -3,33 +3,37 @@
 Updates an existing contact in Octadesk.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/update-contact
+POST https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/update-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Octadesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Octadesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/update-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/update-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "0ccc5c56-5948-4182-983b-866a05e6efb3"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "0ccc5c56-5948-4182-983b-866a05e6efb3"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/update-contact', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/update-contact/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "0ccc5c56-5948-4182-983b-866a05e6efb3"
+    arguments: {
+      "id": "0ccc5c56-5948-4182-983b-866a05e6efb3"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Sends a conversation action to Voiceflow and returns traces.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/voiceflow/latest/actions/interact-non-stream
+POST https://connect.mindcloud.co/v2/universal/apps/voiceflow/actions/interact-non-stream/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Voiceflow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Voiceflow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voiceflow/latest/actions/interact-non-stream" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voiceflow/actions/interact-non-stream/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": "mindcloud-voiceflow-user-001"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "mindcloud-voiceflow-user-001"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceflow/latest/actions/interact-non-stream', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voiceflow/actions/interact-non-stream/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceflo
   },
   body: JSON.stringify({
     connectionId,
-    "userId": "mindcloud-voiceflow-user-001"
+    arguments: {
+      "userId": "mindcloud-voiceflow-user-001"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates a document sharing token in Natif.ai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/natifai/latest/actions/create-document-share-token
+POST https://connect.mindcloud.co/v2/universal/apps/natifai/actions/create-document-share-token/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Natif.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Natif.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/natifai/latest/actions/create-document-share-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/natifai/actions/create-document-share-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string",
-  "expiresAt": "2026-04-14"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string",
+    "expiresAt": "2026-04-14"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/natifai/latest/actions/create-document-share-token', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/natifai/actions/create-document-share-token/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/natifai/
   },
   body: JSON.stringify({
     connectionId,
-    "documentId": "string",
-    "expiresAt": "2026-04-14"
+    arguments: {
+      "documentId": "string",
+      "expiresAt": "2026-04-14"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

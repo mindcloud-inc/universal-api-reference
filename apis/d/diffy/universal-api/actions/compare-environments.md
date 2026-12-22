@@ -3,27 +3,29 @@
 Creates an environment comparison diff in Diffy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/diffy/latest/actions/compare-environments
+POST https://connect.mindcloud.co/v2/universal/apps/diffy/actions/compare-environments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Diffy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Diffy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/diffy/latest/actions/compare-environments" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/diffy/actions/compare-environments/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "env1": "string",
-  "env2": "string",
-  "id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "env1": "string",
+    "env2": "string",
+    "id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/diffy/latest/actions/compare-environments', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/diffy/actions/compare-environments/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/diffy/la
   },
   body: JSON.stringify({
     connectionId,
-    "env1": "string",
-    "env2": "string",
-    "id": 1
+    arguments: {
+      "env1": "string",
+      "env2": "string",
+      "id": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and FlexiFunnels connection described i
 Retrieves the authenticated member profile from FlexiFunnels.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flexiFunnels/latest/actions/get-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flexiFunnels/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flexiFunnels/latest/actions/get-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flexiFunnels/actions/get-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,29 +49,33 @@ See the full [Get Profile action reference](actions/get-profile.md), or [try it 
 Marks a lesson complete in FlexiFunnels.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/flexiFunnels/latest/actions/mark-complete" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flexiFunnels/actions/mark-complete/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "funnelPageId": "1027516",
-  "courseId": "91090",
-  "lessonId": "545366"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "funnelPageId": "1027516",
+    "courseId": "91090",
+    "lessonId": "545366"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flexiFunnels/latest/actions/mark-complete', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flexiFunnels/actions/mark-complete/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "funnelPageId": "1027516",
-    "courseId": "91090",
-    "lessonId": "545366"
+    arguments: {
+      "funnelPageId": "1027516",
+      "courseId": "91090",
+      "lessonId": "545366"
+    }
   })
 });
 

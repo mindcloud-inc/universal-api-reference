@@ -11,101 +11,106 @@ Aqara Home EU app wrapper for Aqara account authorization and the Aqara open API
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Device Info](actions/query-device-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aqaraHomeForEU/latest/actions/query-device-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForEU/actions/query-device-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Token](actions/config-auth-get-token.md) | POST |  |
+| [Get Token](actions/config-auth-get-token.md) | create |  |
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account](actions/config-auth-create-account.md) | POST |  |
+| [Create Account](actions/config-auth-create-account.md) | create |  |
 
 ### Actions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IFTTT Actions](actions/query-ifttt-action.md) | GET |  |
+| [Get IFTTT Actions](actions/query-ifttt-action.md) | read |  |
 
 ### Authorization Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Auth Code](actions/config-auth-get-auth-code.md) | GET |  |
+| [Get Auth Code](actions/config-auth-get-auth-code.md) | read |  |
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Rename Device](actions/config-device-name.md) | PUT |  |
-| [Check Device Bind Status](actions/query-device-bind.md) | GET |  |
-| [Get Device Bind Key](actions/query-device-bind-key.md) | GET |  |
-| [Get Device Info](actions/query-device-info.md) | GET |  |
-| [Get Sub-Device Info](actions/query-device-sub-info.md) | GET |  |
-| [Disable Hub Subdevice Mode](actions/write-device-close-connect.md) | PUT |  |
-| [Enable Hub Subdevice Mode](actions/write-device-open-connect.md) | PUT |  |
-| [Unbind Device](actions/write-device-unbind.md) | DELETE |  |
+| [Rename Device](actions/config-device-name.md) | update |  |
+| [Check Device Bind Status](actions/query-device-bind.md) | read |  |
+| [Get Device Bind Key](actions/query-device-bind-key.md) | read |  |
+| [Get Device Info](actions/query-device-info.md) | read |  |
+| [Get Sub-Device Info](actions/query-device-sub-info.md) | read |  |
+| [Disable Hub Subdevice Mode](actions/write-device-close-connect.md) | update |  |
+| [Enable Hub Subdevice Mode](actions/write-device-open-connect.md) | update |  |
+| [Unbind Device](actions/write-device-unbind.md) | delete |  |
 
 ### Linkage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Linkage](actions/config-linkage-create.md) | POST |  |
-| [Delete Linkage](actions/config-linkage-delete.md) | DELETE |  |
-| [Enable Linkage](actions/config-linkage-enable.md) | PUT |  |
-| [Update Linkage](actions/config-linkage-update.md) | PUT |  |
-| [Get Linkage Details](actions/query-linkage-detail.md) | GET |  |
+| [Create Linkage](actions/config-linkage-create.md) | create |  |
+| [Delete Linkage](actions/config-linkage-delete.md) | delete |  |
+| [Enable Linkage](actions/config-linkage-enable.md) | update |  |
+| [Update Linkage](actions/config-linkage-update.md) | update |  |
+| [Get Linkage Details](actions/query-linkage-detail.md) | read |  |
 
 ### Positions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Set Device Position](actions/config-device-position.md) | PUT |  |
+| [Set Device Position](actions/config-device-position.md) | update |  |
 
 ### Refresh Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Refresh Token](actions/config-auth-refresh-token.md) | PUT |  |
+| [Refresh Token](actions/config-auth-refresh-token.md) | update |  |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Resource Info](actions/config-resource-info.md) | PUT |  |
-| [Subscribe Resource](actions/config-resource-subscribe.md) | POST |  |
-| [Unsubscribe Resource](actions/config-resource-unsubscribe.md) | DELETE |  |
-| [Get Resource History](actions/fetch-resource-history.md) | GET |  |
-| [Get Resource Statistics](actions/fetch-resource-statistics.md) | GET |  |
-| [Get Resource Info](actions/query-resource-info.md) | GET |  |
-| [Get Resource Name](actions/query-resource-name.md) | GET |  |
-| [Get Resource Value](actions/query-resource-value.md) | GET |  |
-| [Control Device Resource](actions/write-resource-device.md) | PUT |  |
+| [Update Resource Info](actions/config-resource-info.md) | update |  |
+| [Subscribe Resource](actions/config-resource-subscribe.md) | create |  |
+| [Unsubscribe Resource](actions/config-resource-unsubscribe.md) | delete |  |
+| [Get Resource History](actions/fetch-resource-history.md) | read |  |
+| [Get Resource Statistics](actions/fetch-resource-statistics.md) | read |  |
+| [Get Resource Info](actions/query-resource-info.md) | read |  |
+| [Get Resource Name](actions/query-resource-name.md) | read |  |
+| [Get Resource Value](actions/query-resource-value.md) | read |  |
+| [Control Device Resource](actions/write-resource-device.md) | update |  |
 
 ### Scene
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scene](actions/config-scene-create.md) | POST |  |
+| [Create Scene](actions/config-scene-create.md) | create |  |
 
 ### Triggers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IFTTT Triggers](actions/query-ifttt-trigger.md) | GET |  |
+| [Get IFTTT Triggers](actions/query-ifttt-trigger.md) | read |  |
 

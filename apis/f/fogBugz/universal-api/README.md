@@ -11,68 +11,73 @@ Track cases, manage projects, and support software teams
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fogBugz/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fogBugz/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Cases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cases](actions/list-cases.md) | GET | Retrieves cases from FogBugz. |
-| [View Case](actions/view-case.md) | GET | Retrieves case details from FogBugz. |
+| [List Cases](actions/list-cases.md) | read | Retrieves cases from FogBugz. |
+| [View Case](actions/view-case.md) | read | Retrieves case details from FogBugz. |
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from FogBugz. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from FogBugz. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from FogBugz. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from FogBugz. |
 
 ### Releases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Milestones](actions/list-milestones.md) | GET | Retrieves milestones from FogBugz. |
+| [List Milestones](actions/list-milestones.md) | read | Retrieves milestones from FogBugz. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Statuses](actions/list-statuses.md) | GET | Retrieves statuses from FogBugz. |
+| [List Statuses](actions/list-statuses.md) | read | Retrieves statuses from FogBugz. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Areas](actions/list-areas.md) | GET | Retrieves areas from FogBugz. |
-| [List Mailboxes](actions/list-mailboxes.md) | GET | Retrieves mailboxes from FogBugz. |
-| [List Priorities](actions/list-priorities.md) | GET | Retrieves priorities from FogBugz. |
-| [List Wikis](actions/list-wikis.md) | GET | Retrieves wikis from FogBugz. |
+| [List Areas](actions/list-areas.md) | read | Retrieves areas from FogBugz. |
+| [List Mailboxes](actions/list-mailboxes.md) | read | Retrieves mailboxes from FogBugz. |
+| [List Priorities](actions/list-priorities.md) | read | Retrieves priorities from FogBugz. |
+| [List Wikis](actions/list-wikis.md) | read | Retrieves wikis from FogBugz. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List People](actions/list-people.md) | GET | Retrieves people from FogBugz. |
+| [List People](actions/list-people.md) | read | Retrieves people from FogBugz. |
 
 ### Views
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Filters](actions/list-filters.md) | GET | Retrieves filters from FogBugz. |
+| [List Filters](actions/list-filters.md) | read | Retrieves filters from FogBugz. |
 

@@ -11,70 +11,75 @@ Flexopus: Manage workplace bookings, resources, events, and occupancy
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Buildings](actions/list-buildings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flexopus/latest/actions/list-buildings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flexopus/actions/list-buildings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Calendar Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in Flexopus. |
-| [Delete Event](actions/delete-event.md) | DELETE | Deletes an existing event from Flexopus. |
-| [Get Event](actions/get-event.md) | GET | Retrieves a specific event from Flexopus. |
-| [List Events](actions/list-events.md) | GET | Retrieves a list of events from Flexopus. |
-| [List Today's Events](actions/list-todays-events.md) | GET | Retrieves today's events from a Flexopus account. |
-| [Update Event](actions/update-event.md) | PUT | Updates an existing event in Flexopus. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in Flexopus. |
+| [Delete Event](actions/delete-event.md) | delete | Deletes an existing event from Flexopus. |
+| [Get Event](actions/get-event.md) | read | Retrieves a specific event from Flexopus. |
+| [List Events](actions/list-events.md) | read | Retrieves a list of events from Flexopus. |
+| [List Today's Events](actions/list-todays-events.md) | read | Retrieves today's events from a Flexopus account. |
+| [Update Event](actions/update-event.md) | update | Updates an existing event in Flexopus. |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Groups](actions/list-groups.md) | GET | Retrieves a list of groups from Flexopus. |
+| [List Groups](actions/list-groups.md) | read | Retrieves a list of groups from Flexopus. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Buildings](actions/list-buildings.md) | GET | Retrieves a list of buildings from Flexopus. |
+| [List Buildings](actions/list-buildings.md) | read | Retrieves a list of buildings from Flexopus. |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Booking](actions/create-booking.md) | POST | Creates a new booking in Flexopus. |
-| [Delete Booking](actions/delete-booking.md) | DELETE | Deletes an existing booking from Flexopus. |
-| [List Bookable Bookings](actions/list-bookable-bookings.md) | GET | Retrieves bookings for a specific Flexopus bookable. |
-| [List Bookings](actions/list-bookings.md) | GET | Retrieves a list of bookings from Flexopus. |
-| [List Building Bookings](actions/list-building-bookings.md) | GET | Retrieves bookings for a specific Flexopus building. |
-| [List Location Bookings](actions/list-location-bookings.md) | GET | Retrieves bookings for a specific Flexopus location. |
-| [List User Bookings](actions/list-user-bookings.md) | GET | Retrieves bookings for a specific Flexopus user. |
-| [List User Bookings by Email](actions/list-user-bookings-by-email.md) | GET | Retrieves bookings for a Flexopus user by email. |
-| [Update Booking](actions/update-booking.md) | PUT | Updates an existing booking in Flexopus. |
+| [Create Booking](actions/create-booking.md) | create | Creates a new booking in Flexopus. |
+| [Delete Booking](actions/delete-booking.md) | delete | Deletes an existing booking from Flexopus. |
+| [List Bookable Bookings](actions/list-bookable-bookings.md) | read | Retrieves bookings for a specific Flexopus bookable. |
+| [List Bookings](actions/list-bookings.md) | read | Retrieves a list of bookings from Flexopus. |
+| [List Building Bookings](actions/list-building-bookings.md) | read | Retrieves bookings for a specific Flexopus building. |
+| [List Location Bookings](actions/list-location-bookings.md) | read | Retrieves bookings for a specific Flexopus location. |
+| [List User Bookings](actions/list-user-bookings.md) | read | Retrieves bookings for a specific Flexopus user. |
+| [List User Bookings by Email](actions/list-user-bookings-by-email.md) | read | Retrieves bookings for a Flexopus user by email. |
+| [Update Booking](actions/update-booking.md) | update | Updates an existing booking in Flexopus. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Users](actions/export-users.md) | GET | Retrieves a user export from Flexopus. |
-| [Get User](actions/get-user.md) | GET | Retrieves a specific user from Flexopus. |
-| [Get User by Email](actions/get-user-by-email.md) | GET | Retrieves a Flexopus user by email address. |
-| [Import Users](actions/import-users.md) | POST | Imports users into Flexopus from a file. |
+| [Export Users](actions/export-users.md) | read | Retrieves a user export from Flexopus. |
+| [Get User](actions/get-user.md) | read | Retrieves a specific user from Flexopus. |
+| [Get User by Email](actions/get-user-by-email.md) | read | Retrieves a Flexopus user by email address. |
+| [Import Users](actions/import-users.md) | create | Imports users into Flexopus from a file. |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Location Bookable Occupancy](actions/list-location-bookable-occupancy.md) | GET | Retrieves bookable occupancy for a Flexopus location. |
-| [List Location Bookables](actions/list-location-bookables.md) | GET | Retrieves bookables for a specific Flexopus location. |
-| [Update Bookable](actions/update-bookable.md) | PUT | Updates an existing bookable in Flexopus. |
+| [List Location Bookable Occupancy](actions/list-location-bookable-occupancy.md) | read | Retrieves bookable occupancy for a Flexopus location. |
+| [List Location Bookables](actions/list-location-bookables.md) | read | Retrieves bookables for a specific Flexopus location. |
+| [Update Bookable](actions/update-bookable.md) | update | Updates an existing bookable in Flexopus. |
 

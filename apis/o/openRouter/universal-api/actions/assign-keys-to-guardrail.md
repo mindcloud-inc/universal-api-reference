@@ -3,28 +3,30 @@
 Assigns API keys to a guardrail in OpenRouter.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/openRouter/latest/actions/assign-keys-to-guardrail
+POST https://connect.mindcloud.co/v2/universal/apps/openRouter/actions/assign-keys-to-guardrail/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpenRouter `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpenRouter `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openRouter/latest/actions/assign-keys-to-guardrail" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openRouter/actions/assign-keys-to-guardrail/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "keyHashes[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "keyHashes[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openRouter/latest/actions/assign-keys-to-guardrail', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openRouter/actions/assign-keys-to-guardrail/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openRout
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "keyHashes[]": ["string"]
+    arguments: {
+      "id": "string",
+      "keyHashes[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

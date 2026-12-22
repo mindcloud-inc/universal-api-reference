@@ -3,28 +3,38 @@
 Retrieves the turnover by operations report from MoySklad.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/get-turnover-by-operations-report
+POST https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/get-turnover-by-operations-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MoySklad `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MoySklad `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/get-turnover-by-operations-report?connectionId=$CONNECTION_ID&filter=product%3Dhttps%3A%2F%2Fapi.moysklad.ru%2Fapi%2Fremap%2F1.2%2Fentity%2Fproduct%2F89e05606-3ce8-11f1-0a80-161100021282" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/get-turnover-by-operations-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filter": "product=https://api.moysklad.ru/api/remap/1.2/entity/product/89e05606-3ce8-11f1-0a80-161100021282"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filter": "product=https://api.moysklad.ru/api/remap/1.2/entity/product/89e05606-3ce8-11f1-0a80-161100021282"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/get-turnover-by-operations-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/get-turnover-by-operations-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filter": "product=https://api.moysklad.ru/api/remap/1.2/entity/product/89e05606-3ce8-11f1-0a80-161100021282"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

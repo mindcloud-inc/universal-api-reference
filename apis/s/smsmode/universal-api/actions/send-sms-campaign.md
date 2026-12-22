@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smsmode/latest/actions/send-sms-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/smsmode/actions/send-sms-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a smsmode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a smsmode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smsmode/latest/actions/send-sms-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smsmode/actions/send-sms-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channelId": "string",
-  "recipients[]": [
-    "string"
-  ],
-  "body": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channelId": "string",
+    "recipients[]": [
+      "string"
+    ],
+    "body": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smsmode/latest/actions/send-sms-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smsmode/actions/send-sms-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smsmode/
   },
   body: JSON.stringify({
     connectionId,
-    "channelId": "string",
-    "recipients[]": ["string"],
-    "body": {}
+    arguments: {
+      "channelId": "string",
+      "recipients[]": ["string"],
+      "body": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

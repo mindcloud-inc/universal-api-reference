@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Olostep connection described in [au
 Retrieves details for an answer in Olostep.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/olostep/latest/actions/get-answer?connectionId=$CONNECTION_ID&answerId=answer_123" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/olostep/actions/get-answer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "answerId": "answer_123"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "answerId": "answer_123"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/olostep/latest/actions/get-answer?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/olostep/actions/get-answer/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "answerId": "answer_123"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,25 +64,29 @@ See the full [Get Answer action reference](actions/get-answer.md), or [try it in
 Completes a file upload in Olostep.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/olostep/latest/actions/complete-file-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/olostep/actions/complete-file-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileId": "file_123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileId": "file_123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/olostep/latest/actions/complete-file-upload', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/olostep/actions/complete-file-upload/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "fileId": "file_123"
+    arguments: {
+      "fileId": "file_123"
+    }
   })
 });
 

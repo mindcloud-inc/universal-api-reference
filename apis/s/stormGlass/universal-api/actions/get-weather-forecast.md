@@ -3,30 +3,42 @@
 Retrieves weather forecasts from Storm Glass.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/stormGlass/latest/actions/get-weather-forecast
+POST https://connect.mindcloud.co/v2/universal/apps/stormGlass/actions/get-weather-forecast/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Storm Glass `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Storm Glass `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stormGlass/latest/actions/get-weather-forecast?connectionId=$CONNECTION_ID&lat=37.7749&lng=-122.4194&params=airTemperature%2CwindSpeed%2CwaveHeight" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stormGlass/actions/get-weather-forecast/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lat": "37.7749",
+    "lng": "-122.4194",
+    "params": "airTemperature,windSpeed,waveHeight"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "lat": "37.7749",
-  "lng": "-122.4194",
-  "params": "airTemperature,windSpeed,waveHeight"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/stormGlass/latest/actions/get-weather-forecast?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stormGlass/actions/get-weather-forecast/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "lat": "37.7749",
+      "lng": "-122.4194",
+      "params": "airTemperature,windSpeed,waveHeight"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,35 +11,40 @@ Nova CRM and lead-operations API for authenticating tenant access, listing live 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Authenticated Company](actions/get-authenticated-company.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nova/latest/actions/get-authenticated-company?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nova/actions/get-authenticated-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authenticated Company](actions/get-authenticated-company.md) | GET |  |
+| [Get Authenticated Company](actions/get-authenticated-company.md) | read |  |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Lead](actions/add-lead.md) | POST |  |
-| [Update Lead](actions/update-lead.md) | PUT |  |
+| [Add Lead](actions/add-lead.md) | create |  |
+| [Update Lead](actions/update-lead.md) | update |  |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Live Lists](actions/get-live-lists.md) | GET |  |
+| [Get Live Lists](actions/get-live-lists.md) | read |  |
 

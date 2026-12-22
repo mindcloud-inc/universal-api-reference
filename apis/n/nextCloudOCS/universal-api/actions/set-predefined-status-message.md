@@ -3,33 +3,37 @@
 Sets a predefined status message in Next Cloud OCS.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/set-predefined-status-message
+POST https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/set-predefined-status-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Next Cloud OCS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Next Cloud OCS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/set-predefined-status-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/set-predefined-status-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messageId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messageId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/set-predefined-status-message', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/set-predefined-status-message/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "messageId": "string"
+    arguments: {
+      "messageId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

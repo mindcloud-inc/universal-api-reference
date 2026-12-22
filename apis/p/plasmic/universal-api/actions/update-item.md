@@ -3,33 +3,37 @@
 Updates an item in Plasmic CMS.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/plasmic/latest/actions/update-item
+POST https://connect.mindcloud.co/v2/universal/apps/plasmic/actions/update-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Plasmic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Plasmic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/plasmic/latest/actions/update-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/plasmic/actions/update-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "rowId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "rowId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/plasmic/latest/actions/update-item', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/plasmic/actions/update-item/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "rowId": "string"
+    arguments: {
+      "rowId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

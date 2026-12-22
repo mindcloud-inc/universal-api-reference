@@ -3,26 +3,28 @@
 Creates a preset for a template in Rebrandly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/create-preset
+POST https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/create-preset/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rebrandly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rebrandly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/create-preset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/create-preset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
-  "name": "MindCloud Stage 3 Preset"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
+    "name": "MindCloud Stage 3 Preset"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/create-preset', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/create-preset/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rebrandl
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
-    "name": "MindCloud Stage 3 Preset"
+    arguments: {
+      "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
+      "name": "MindCloud Stage 3 Preset"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

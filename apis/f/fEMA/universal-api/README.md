@@ -11,256 +11,263 @@ Access FEMA disaster, assistance, mitigation, and grant data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Disaster Declarations Summaries](actions/list-disaster-declarations-summaries.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fEMA/latest/actions/list-disaster-declarations-summaries?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fEMA/actions/list-disaster-declarations-summaries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Declaration Denial
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Declaration Denials](actions/list-declaration-denials.md) | GET | Retrieves declaration denials from FEMA. |
+| [List Declaration Denials](actions/list-declaration-denials.md) | read | Retrieves declaration denials from FEMA. |
 
 ### Disaster Declaration Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Disaster Declarations Summaries](actions/list-disaster-declarations-summaries.md) | GET | Retrieves disaster declaration summaries from FEMA. |
+| [List Disaster Declarations Summaries](actions/list-disaster-declarations-summaries.md) | read | Retrieves disaster declaration summaries from FEMA. |
 
 ### Emergency Management Performance Grant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Emergency Management Performance Grants](actions/list-emergency-management-performance-grants.md) | GET | Retrieves emergency management performance grants from FEMA. |
+| [List Emergency Management Performance Grants](actions/list-emergency-management-performance-grants.md) | read | Retrieves emergency management performance grants from FEMA. |
 
 ### Fema Region
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List FEMA Regions](actions/list-fema-regions.md) | GET | Retrieves FEMA regions. |
+| [List FEMA Regions](actions/list-fema-regions.md) | read | Retrieves FEMA regions. |
 
 ### Fema Web Declaration Area
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List FEMA Web Declaration Areas](actions/list-fema-web-declaration-areas.md) | GET | Retrieves FEMA web declaration areas. |
+| [List FEMA Web Declaration Areas](actions/list-fema-web-declaration-areas.md) | read | Retrieves FEMA web declaration areas. |
 
 ### Fema Web Disaster Declaration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List FEMA Web Disaster Declarations](actions/list-fema-web-disaster-declarations.md) | GET | Retrieves FEMA web disaster declarations. |
+| [List FEMA Web Disaster Declarations](actions/list-fema-web-disaster-declarations.md) | read | Retrieves FEMA web disaster declarations. |
 
 ### Fema Web Disaster Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List FEMA Web Disaster Summaries](actions/list-fema-web-disaster-summaries.md) | GET | Retrieves FEMA web disaster summaries. |
+| [List FEMA Web Disaster Summaries](actions/list-fema-web-disaster-summaries.md) | read | Retrieves FEMA web disaster summaries. |
 
 ### Hazard Mitigation Assistance Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Hazard Mitigation Assistance Projects](actions/list-hazard-mitigation-assistance-projects.md) | GET | Retrieves hazard mitigation assistance projects from FEMA. |
+| [List Hazard Mitigation Assistance Projects](actions/list-hazard-mitigation-assistance-projects.md) | read | Retrieves hazard mitigation assistance projects from FEMA. |
 
 ### Hazard Mitigation Plan Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Hazard Mitigation Plan Statuses](actions/list-hazard-mitigation-plan-statuses.md) | GET | Retrieves hazard mitigation plan statuses from FEMA. |
+| [List Hazard Mitigation Plan Statuses](actions/list-hazard-mitigation-plan-statuses.md) | read | Retrieves hazard mitigation plan statuses from FEMA. |
 
 ### Hma Mitigated Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List HMA Mitigated Properties](actions/list-hma-mitigated-properties.md) | GET | Retrieves HMA mitigated properties from FEMA. |
+| [List HMA Mitigated Properties](actions/list-hma-mitigated-properties.md) | read | Retrieves HMA mitigated properties from FEMA. |
 
 ### Hma Project Financial Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List HMA Project Financial Transactions](actions/list-hma-project-financial-transactions.md) | GET | Retrieves HMA project financial transactions from FEMA. |
+| [List HMA Project Financial Transactions](actions/list-hma-project-financial-transactions.md) | read | Retrieves HMA project financial transactions from FEMA. |
 
 ### Hma Subapplication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List HMA Subapplications](actions/list-hma-subapplications.md) | GET | Retrieves HMA subapplications from FEMA. |
+| [List HMA Subapplications](actions/list-hma-subapplications.md) | read | Retrieves HMA subapplications from FEMA. |
 
 ### Hma Subapplication Financial Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List HMA Subapplication Financial Transactions](actions/list-hma-subapplication-financial-transactions.md) | GET | Retrieves HMA subapplication financial transactions from FEMA. |
+| [List HMA Subapplication Financial Transactions](actions/list-hma-subapplication-financial-transactions.md) | read | Retrieves HMA subapplication financial transactions from FEMA. |
 
 ### Hma Subapplication Nfip Crs Community
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List HMA Subapplications by NFIP CRS Communities](actions/list-hma-subapplications-by-nfip-crs-communities.md) | GET | Retrieves HMA subapplications for NFIP CRS communities. |
+| [List HMA Subapplications by NFIP CRS Communities](actions/list-hma-subapplications-by-nfip-crs-communities.md) | read | Retrieves HMA subapplications for NFIP CRS communities. |
 
 ### Hmgp Disaster Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List HMGP Disaster Summaries](actions/list-hmgp-disaster-summaries.md) | GET | Retrieves HMGP disaster summaries from FEMA. |
+| [List HMGP Disaster Summaries](actions/list-hmgp-disaster-summaries.md) | read | Retrieves HMGP disaster summaries from FEMA. |
 
 ### Housing Assistance Owner Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Housing Assistance Owners](actions/list-housing-assistance-owners.md) | GET | Retrieves housing assistance owner records from FEMA. |
+| [List Housing Assistance Owners](actions/list-housing-assistance-owners.md) | read | Retrieves housing assistance owner records from FEMA. |
 
 ### Housing Assistance Renter Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Housing Assistance Renters](actions/list-housing-assistance-renters.md) | GET | Retrieves housing assistance renter records from FEMA. |
+| [List Housing Assistance Renters](actions/list-housing-assistance-renters.md) | read | Retrieves housing assistance renter records from FEMA. |
 
 ### Ihp Valid Registration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List IHP Valid Registrations](actions/list-ihp-valid-registrations.md) | GET | Retrieves IHP valid registrations from FEMA. |
+| [List IHP Valid Registrations](actions/list-ihp-valid-registrations.md) | read | Retrieves IHP valid registrations from FEMA. |
 
 ### Individual Assistance Housing Registrant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Individual Assistance Housing Registrants](actions/list-individual-assistance-housing-registrants.md) | GET | Retrieves individual assistance housing registrants from FEMA. |
+| [List Individual Assistance Housing Registrants](actions/list-individual-assistance-housing-registrants.md) | read | Retrieves individual assistance housing registrants from FEMA. |
 
 ### Ipaws Archived Alert
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List IPAWS Archived Alerts](actions/list-ipaws-archived-alerts.md) | GET | Retrieves IPAWS archived alerts from FEMA. |
+| [List IPAWS Archived Alerts](actions/list-ipaws-archived-alerts.md) | read | Retrieves IPAWS archived alerts from FEMA. |
 
 ### Mission Assignment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Mission Assignments](actions/list-mission-assignments.md) | GET | Retrieves mission assignments from FEMA. |
+| [List Mission Assignments](actions/list-mission-assignments.md) | read | Retrieves mission assignments from FEMA. |
 
 ### Multiple Loss Flood Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Multiple Loss Flood Properties](actions/list-multiple-loss-flood-properties.md) | GET | Retrieves multiple loss flood properties from FEMA. |
+| [List Multiple Loss Flood Properties](actions/list-multiple-loss-flood-properties.md) | read | Retrieves multiple loss flood properties from FEMA. |
 
 ### Nfip Claim
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List NFIP Claims](actions/list-nfip-claims.md) | GET | Retrieves NFIP claims from FEMA. |
+| [List NFIP Claims](actions/list-nfip-claims.md) | read | Retrieves NFIP claims from FEMA. |
 
 ### Nfip Community Layer Comprehensive Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List NFIP Community Layer Comprehensive](actions/list-nfip-community-layer-comprehensive.md) | GET | Retrieves NFIP community layer records from FEMA. |
+| [List NFIP Community Layer Comprehensive](actions/list-nfip-community-layer-comprehensive.md) | read | Retrieves NFIP community layer records from FEMA. |
 
 ### Nfip Community Status Book Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List NFIP Community Status Book](actions/list-nfip-community-status-book.md) | GET | Retrieves the NFIP Community Status Book from FEMA. |
+| [List NFIP Community Status Book](actions/list-nfip-community-status-book.md) | read | Retrieves the NFIP Community Status Book from FEMA. |
 
 ### Nfip Multiple Loss Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List NFIP Multiple Loss Properties](actions/list-nfip-multiple-loss-properties.md) | GET | Retrieves NFIP multiple loss properties from FEMA. |
+| [List NFIP Multiple Loss Properties](actions/list-nfip-multiple-loss-properties.md) | read | Retrieves NFIP multiple loss properties from FEMA. |
 
 ### Nfip Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List NFIP Policies](actions/list-nfip-policies.md) | GET | Retrieves NFIP policies from FEMA. |
+| [List NFIP Policies](actions/list-nfip-policies.md) | read | Retrieves NFIP policies from FEMA. |
 
 ### Nfip Residential Penetration Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List NFIP Residential Penetration Rates](actions/list-nfip-residential-penetration-rates.md) | GET | Retrieves NFIP residential penetration rates from FEMA. |
+| [List NFIP Residential Penetration Rates](actions/list-nfip-residential-penetration-rates.md) | read | Retrieves NFIP residential penetration rates from FEMA. |
 
 ### Non-disaster Firefighter Grant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Non-Disaster Firefighter Grants](actions/list-non-disaster-firefighter-grants.md) | GET | Retrieves non-disaster firefighter grants from FEMA. |
+| [List Non-Disaster Firefighter Grants](actions/list-non-disaster-firefighter-grants.md) | read | Retrieves non-disaster firefighter grants from FEMA. |
 
 ### Openfema Data Set
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List OpenFEMA Data Sets](actions/list-openfema-data-sets.md) | GET | Retrieves OpenFEMA data sets from FEMA. |
+| [List OpenFEMA Data Sets](actions/list-openfema-data-sets.md) | read | Retrieves OpenFEMA data sets from FEMA. |
 
 ### Openfema Data Set Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List OpenFEMA Data Set Fields](actions/list-openfema-data-set-fields.md) | GET | Retrieves OpenFEMA data set fields from FEMA. |
+| [List OpenFEMA Data Set Fields](actions/list-openfema-data-set-fields.md) | read | Retrieves OpenFEMA data set fields from FEMA. |
 
 ### Public Assistance Applicant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Assistance Applicants](actions/list-public-assistance-applicants.md) | GET | Retrieves public assistance applicants from FEMA. |
+| [List Public Assistance Applicants](actions/list-public-assistance-applicants.md) | read | Retrieves public assistance applicants from FEMA. |
 
 ### Public Assistance Funded Project Detail
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Assistance Funded Project Details](actions/list-public-assistance-funded-project-details.md) | GET | Retrieves public assistance funded project details from FEMA. |
+| [List Public Assistance Funded Project Details](actions/list-public-assistance-funded-project-details.md) | read | Retrieves public assistance funded project details from FEMA. |
 
 ### Public Assistance Funded Project Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Assistance Funded Project Summaries](actions/list-public-assistance-funded-project-summaries.md) | GET | Retrieves public assistance funded project summaries from FEMA. |
+| [List Public Assistance Funded Project Summaries](actions/list-public-assistance-funded-project-summaries.md) | read | Retrieves public assistance funded project summaries from FEMA. |
 
 ### Public Assistance Grant Award Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Assistance Grant Award Activities](actions/list-public-assistance-grant-award-activities.md) | GET | Retrieves public assistance grant award activities from FEMA. |
+| [List Public Assistance Grant Award Activities](actions/list-public-assistance-grant-award-activities.md) | read | Retrieves public assistance grant award activities from FEMA. |
 
 ### Public Assistance Program Delivery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Assistance Program Deliveries](actions/list-public-assistance-program-deliveries.md) | GET | Retrieves public assistance program deliveries from FEMA. |
+| [List Public Assistance Program Deliveries](actions/list-public-assistance-program-deliveries.md) | read | Retrieves public assistance program deliveries from FEMA. |
 
 ### Public Assistance Second Appeal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Assistance Second Appeals](actions/list-public-assistance-second-appeals.md) | GET | Retrieves public assistance second appeals from FEMA. |
+| [List Public Assistance Second Appeals](actions/list-public-assistance-second-appeals.md) | read | Retrieves public assistance second appeals from FEMA. |
 
 ### Registration Intake Ihp Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Registration Intake IHP Records](actions/list-registration-intake-ihp-records.md) | GET | Retrieves registration intake IHP records from FEMA. |
+| [List Registration Intake IHP Records](actions/list-registration-intake-ihp-records.md) | read | Retrieves registration intake IHP records from FEMA. |
 
 ### Training Class Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Training Class Schedule](actions/list-training-class-schedule.md) | GET | Retrieves the FEMA training class schedule. |
+| [List Training Class Schedule](actions/list-training-class-schedule.md) | read | Retrieves the FEMA training class schedule. |
 
 ### Training Course Catalog Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Training Course Catalog](actions/list-training-course-catalog.md) | GET | Retrieves FEMA training course catalog entries. |
+| [List Training Course Catalog](actions/list-training-course-catalog.md) | read | Retrieves FEMA training course catalog entries. |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Fourthwall connection described in 
 Retrieves the current shop from Fourthwall.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/get-current-shop?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/get-current-shop/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/get-current-shop?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/get-current-shop/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [Get Current Shop action reference](actions/get-current-shop.md), o
 Creates a new promotion in Fourthwall.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/create-promotion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/create-promotion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "MEMBERSHIPS_MULTI",
-  "discount": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "MEMBERSHIPS_MULTI",
+    "discount": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/create-promotion', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/create-promotion/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fourthwa
   },
   body: JSON.stringify({
     connectionId,
-    "type": "MEMBERSHIPS_MULTI",
-    "discount": {}
+    arguments: {
+      "type": "MEMBERSHIPS_MULTI",
+      "discount": {}
+    }
   })
 });
 

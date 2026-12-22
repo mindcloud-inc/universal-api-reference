@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Beatoven AI connection described in
 Retrieves composition task status from Beatoven AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/beatovenAI/latest/actions/get-task-status?connectionId=$CONNECTION_ID&taskId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beatovenAI/actions/get-task-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "taskId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/beatovenAI/latest/actions/get-task-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beatovenAI/actions/get-task-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "taskId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,17 +71,19 @@ See the full [Get Task Status action reference](actions/get-task-status.md), or 
 Starts track composition in Beatoven AI from a text prompt.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/beatovenAI/latest/actions/compose-track" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beatovenAI/actions/compose-track/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prompt.text": "5 seconds soft piano note"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prompt.text": "5 seconds soft piano note"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/beatovenAI/latest/actions/compose-track', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beatovenAI/actions/compose-track/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,7 +91,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/beatoven
   },
   body: JSON.stringify({
     connectionId,
-    "prompt.text": "5 seconds soft piano note"
+    arguments: {
+      "prompt.text": "5 seconds soft piano note"
+    }
   })
 });
 

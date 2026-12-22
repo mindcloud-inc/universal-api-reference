@@ -3,31 +3,33 @@
 Updates an ideal customer profile in RollWorks by ICP and advertisable EID.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/rollWorks/latest/actions/update-icp-by-icp-eid-and-advertisable-eid
+POST https://connect.mindcloud.co/v2/universal/apps/rollWorks/actions/update-icp-by-icp-eid-and-advertisable-eid/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RollWorks `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RollWorks `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rollWorks/latest/actions/update-icp-by-icp-eid-and-advertisable-eid" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rollWorks/actions/update-icp-by-icp-eid-and-advertisable-eid/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rollWorks/latest/actions/update-icp-by-icp-eid-and-advertisable-eid', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rollWorks/actions/update-icp-by-icp-eid-and-advertisable-eid/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

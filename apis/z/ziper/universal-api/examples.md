@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Ziper connection described in [auth
 Retrieves a WhatsApp login QR code from Ziper.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ziper/latest/actions/get-qr-code?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ziper/actions/get-qr-code/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ziper/latest/actions/get-qr-code?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ziper/actions/get-qr-code/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,21 +55,23 @@ See the full [Get QR Code action reference](actions/get-qr-code.md), or [try it 
 Sends a WhatsApp button message with Ziper.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ziper/latest/actions/send-buttons" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ziper/actions/send-buttons/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "number": "string",
-  "text": "string",
-  "buttons[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "number": "string",
+    "text": "string",
+    "buttons[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ziper/latest/actions/send-buttons', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ziper/actions/send-buttons/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,9 +79,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ziper/la
   },
   body: JSON.stringify({
     connectionId,
-    "number": "string",
-    "text": "string",
-    "buttons[]": [{}]
+    arguments: {
+      "number": "string",
+      "text": "string",
+      "buttons[]": [{}]
+    }
   })
 });
 

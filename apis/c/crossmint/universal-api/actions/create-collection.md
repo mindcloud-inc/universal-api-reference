@@ -3,30 +3,32 @@
 Creates a collection in Crossmint.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/create-collection
+POST https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/create-collection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crossmint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crossmint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/create-collection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/create-collection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chain": "base-sepolia",
-  "metadata.name": "MindCloud Test Collection",
-  "metadata.description": "Collection created by MindCloud for Crossmint runtime testing.",
-  "metadata.imageUrl": "https://www.crossmint.com/assets/crossmint/logo.png",
-  "metadata.symbol": "MCTEST",
-  "fungibility": "non-fungible"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chain": "base-sepolia",
+    "metadata.name": "MindCloud Test Collection",
+    "metadata.description": "Collection created by MindCloud for Crossmint runtime testing.",
+    "metadata.imageUrl": "https://www.crossmint.com/assets/crossmint/logo.png",
+    "metadata.symbol": "MCTEST",
+    "fungibility": "non-fungible"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/create-collection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/create-collection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/crossmin
   },
   body: JSON.stringify({
     connectionId,
-    "chain": "base-sepolia",
-    "metadata.name": "MindCloud Test Collection",
-    "metadata.description": "Collection created by MindCloud for Crossmint runtime testing.",
-    "metadata.imageUrl": "https://www.crossmint.com/assets/crossmint/logo.png",
-    "metadata.symbol": "MCTEST",
-    "fungibility": "non-fungible"
+    arguments: {
+      "chain": "base-sepolia",
+      "metadata.name": "MindCloud Test Collection",
+      "metadata.description": "Collection created by MindCloud for Crossmint runtime testing.",
+      "metadata.imageUrl": "https://www.crossmint.com/assets/crossmint/logo.png",
+      "metadata.symbol": "MCTEST",
+      "fungibility": "non-fungible"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

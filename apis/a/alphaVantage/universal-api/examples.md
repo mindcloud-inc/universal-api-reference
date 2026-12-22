@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Alpha Vantage connection described 
 Finds symbols in Alpha Vantage by keywords.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/alphaVantage/latest/actions/search-symbols?connectionId=$CONNECTION_ID&keywords=e.g.%20tesco" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/alphaVantage/actions/search-symbols/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "keywords": "e.g. tesco"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "keywords": "e.g. tesco"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/alphaVantage/latest/actions/search-symbols?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/alphaVantage/actions/search-symbols/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "keywords": "e.g. tesco"
+    }
+  })
 });
 
 const { success, data } = await response.json();

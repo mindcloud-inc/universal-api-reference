@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Billage connection described in [au
 Retrieves account records from Billage by criteria.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/billage/latest/actions/list-accounts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billage/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/billage/latest/actions/list-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billage/actions/list-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,17 +53,19 @@ See the full [List Accounts action reference](actions/list-accounts.md), or [try
 Creates a new account in Billage.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/billage/latest/actions/create-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billage/actions/create-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "account": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/billage/latest/actions/create-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billage/actions/create-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/billage/
   },
   body: JSON.stringify({
     connectionId,
-    "account": {}
+    arguments: {
+      "account": {}
+    }
   })
 });
 

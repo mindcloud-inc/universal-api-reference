@@ -3,29 +3,31 @@
 Creates purchase events in Nudgify.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nudgify/latest/actions/create-purchase
+POST https://connect.mindcloud.co/v2/universal/apps/nudgify/actions/create-purchase/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nudgify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nudgify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nudgify/latest/actions/create-purchase" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nudgify/actions/create-purchase/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orders[]": [
-    {}
-  ],
-  "orders[].orderId": 1,
-  "orders[].date": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orders[]": [
+      {}
+    ],
+    "orders[].orderId": 1,
+    "orders[].date": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nudgify/latest/actions/create-purchase', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nudgify/actions/create-purchase/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nudgify/
   },
   body: JSON.stringify({
     connectionId,
-    "orders[]": [{}],
-    "orders[].orderId": 1,
-    "orders[].date": "string"
+    arguments: {
+      "orders[]": [{}],
+      "orders[].orderId": 1,
+      "orders[].date": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

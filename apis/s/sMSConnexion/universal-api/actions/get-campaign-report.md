@@ -3,28 +3,38 @@
 Retrieves a campaign report from SMS Connexion.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/sMSConnexion/latest/actions/get-campaign-report
+POST https://connect.mindcloud.co/v2/universal/apps/sMSConnexion/actions/get-campaign-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SMS Connexion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SMS Connexion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSConnexion/latest/actions/get-campaign-report?connectionId=$CONNECTION_ID&campaignId=cbf5c28e-2db9-4f7c-9d1d-7e4a64dfec9a" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSConnexion/actions/get-campaign-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "cbf5c28e-2db9-4f7c-9d1d-7e4a64dfec9a"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "campaignId": "cbf5c28e-2db9-4f7c-9d1d-7e4a64dfec9a"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sMSConnexion/latest/actions/get-campaign-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSConnexion/actions/get-campaign-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "campaignId": "cbf5c28e-2db9-4f7c-9d1d-7e4a64dfec9a"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

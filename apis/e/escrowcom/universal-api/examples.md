@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Escrow.com connection described in 
 Retrieves current customer details from Escrow.com.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/escrowcom/latest/actions/get-current-customer?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/escrowcom/actions/get-current-customer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/escrowcom/latest/actions/get-current-customer?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/escrowcom/actions/get-current-customer/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +59,21 @@ See the full [Get Current Customer action reference](actions/get-current-custome
 Creates a new customer in Escrow.com.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/escrowcom/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/escrowcom/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "firstName": "Ava",
-  "lastName": "Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "firstName": "Ava",
+    "lastName": "Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/escrowcom/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/escrowcom/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/escrowco
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "firstName": "Ava",
-    "lastName": "Chen"
+    arguments: {
+      "email": "ava@example.com",
+      "firstName": "Ava",
+      "lastName": "Chen"
+    }
   })
 });
 

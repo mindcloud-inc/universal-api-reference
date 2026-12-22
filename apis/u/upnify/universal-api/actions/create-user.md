@@ -3,38 +3,20 @@
 Creates a new user in Upnify.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-user
+POST https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Upnify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Upnify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "nombre": "string",
-  "apellidos": "string",
-  "email": "ava@example.com",
-  "tkGrupo": "string",
-  "nivel": 1,
-  "contrasenia1": "string",
-  "contrasenia2": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-user', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "nombre": "string",
     "apellidos": "string",
     "email": "ava@example.com",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/l
     "nivel": 1,
     "contrasenia1": "string",
     "contrasenia2": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-user/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "nombre": "string",
+      "apellidos": "string",
+      "email": "ava@example.com",
+      "tkGrupo": "string",
+      "nivel": 1,
+      "contrasenia1": "string",
+      "contrasenia2": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

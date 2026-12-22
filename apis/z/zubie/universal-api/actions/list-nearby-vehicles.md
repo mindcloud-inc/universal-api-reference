@@ -3,29 +3,40 @@
 Retrieves nearby vehicles from Zubie.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zubie/latest/actions/list-nearby-vehicles
+POST https://connect.mindcloud.co/v2/universal/apps/zubie/actions/list-nearby-vehicles/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zubie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zubie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zubie/latest/actions/list-nearby-vehicles?connectionId=$CONNECTION_ID&lat=string&lot=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zubie/actions/list-nearby-vehicles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lat": "string",
+    "lot": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "lat": "string",
-  "lot": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zubie/latest/actions/list-nearby-vehicles?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zubie/actions/list-nearby-vehicles/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "lat": "string",
+      "lot": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

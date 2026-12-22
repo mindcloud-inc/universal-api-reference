@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Quire connection described in [auth
 Retrieves the current user from Quire.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quire/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quire/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quire/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quire/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,19 +67,21 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Creates a new status in Quire.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quire/latest/actions/create-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quire/actions/create-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "name": "Ava Chen",
-  "value": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "name": "Ava Chen",
+    "value": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quire/latest/actions/create-status', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quire/actions/create-status/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,9 +89,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quire/la
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "name": "Ava Chen",
-    "value": 1
+    arguments: {
+      "projectId": "string",
+      "name": "Ava Chen",
+      "value": 1
+    }
   })
 });
 

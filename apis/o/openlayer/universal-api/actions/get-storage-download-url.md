@@ -3,28 +3,38 @@
 Retrieves a storage download URL from Openlayer.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/get-storage-download-url
+POST https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/get-storage-download-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Openlayer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Openlayer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/get-storage-download-url?connectionId=$CONNECTION_ID&storageUri=s3%3A%2F%2Fapi-openlayer-assets-us-west-2%2Fworkspaces%2Fb9ef2789-e1dd-4946-9ab0-189dcee20750%2Fusers%2F5e0d836f-f7a3-45db-bb5a-632f9e03aa8d%2Fuploads%2F1775742330-d2efa942%2Fmindcloud-openlayer-runtime.bin" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/get-storage-download-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "storageUri": "s3://api-openlayer-assets-us-west-2/workspaces/b9ef2789-e1dd-4946-9ab0-189dcee20750/users/5e0d836f-f7a3-45db-bb5a-632f9e03aa8d/uploads/1775742330-d2efa942/mindcloud-openlayer-runtime.bin"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "storageUri": "s3://api-openlayer-assets-us-west-2/workspaces/b9ef2789-e1dd-4946-9ab0-189dcee20750/users/5e0d836f-f7a3-45db-bb5a-632f9e03aa8d/uploads/1775742330-d2efa942/mindcloud-openlayer-runtime.bin"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/get-storage-download-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/get-storage-download-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "storageUri": "s3://api-openlayer-assets-us-west-2/workspaces/b9ef2789-e1dd-4946-9ab0-189dcee20750/users/5e0d836f-f7a3-45db-bb5a-632f9e03aa8d/uploads/1775742330-d2efa942/mindcloud-openlayer-runtime.bin"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

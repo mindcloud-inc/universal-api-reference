@@ -11,85 +11,90 @@ RD Station Marketing: Manage contacts, conversions, events, and marketing workfl
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Custom Fields](actions/list-custom-fields.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rDStationMarketing/latest/actions/list-custom-fields?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rDStationMarketing/actions/list-custom-fields/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Conversion Asset Statistics](actions/get-conversion-asset-statistics.md) | GET |  |
-| [Get Email Marketing Statistics](actions/get-email-marketing-statistics.md) | GET |  |
+| [Get Conversion Asset Statistics](actions/get-conversion-asset-statistics.md) | read |  |
+| [Get Email Marketing Statistics](actions/get-email-marketing-statistics.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Tag to Contact by UUID or Email](actions/add-tag-to-contact-by-uuid-or-email.md) | POST |  |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact by UUID or Email](actions/delete-contact-by-uuid-or-email.md) | DELETE |  |
-| [Get Contact by UUID or Email](actions/get-contact-by-uuid-or-email.md) | GET |  |
-| [Get Contact Default Funnel by UUID or Email](actions/get-contact-default-funnel-by-uuid-or-email.md) | GET |  |
-| [List Contact Events](actions/list-contact-events.md) | GET |  |
-| [Update Contact by UUID or Email](actions/update-contact-by-uuid-or-email.md) | PUT |  |
-| [Update Contact Default Funnel by UUID or Email](actions/update-contact-default-funnel-by-uuid-or-email.md) | PUT |  |
+| [Add Tag to Contact by UUID or Email](actions/add-tag-to-contact-by-uuid-or-email.md) | create |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact by UUID or Email](actions/delete-contact-by-uuid-or-email.md) | delete |  |
+| [Get Contact by UUID or Email](actions/get-contact-by-uuid-or-email.md) | read |  |
+| [Get Contact Default Funnel by UUID or Email](actions/get-contact-default-funnel-by-uuid-or-email.md) | read |  |
+| [List Contact Events](actions/list-contact-events.md) | read |  |
+| [Update Contact by UUID or Email](actions/update-contact-by-uuid-or-email.md) | update |  |
+| [Update Contact Default Funnel by UUID or Email](actions/update-contact-default-funnel-by-uuid-or-email.md) | update |  |
 
 ### Contact Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Field](actions/create-custom-field.md) | POST |  |
-| [Delete Custom Field](actions/delete-custom-field.md) | DELETE |  |
-| [List Custom Fields](actions/list-custom-fields.md) | GET |  |
-| [Update Custom Field](actions/update-custom-field.md) | PUT |  |
+| [Create Custom Field](actions/create-custom-field.md) | create |  |
+| [Delete Custom Field](actions/delete-custom-field.md) | delete |  |
+| [List Custom Fields](actions/list-custom-fields.md) | read |  |
+| [Update Custom Field](actions/update-custom-field.md) | update |  |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Email by ID](actions/get-email-by-id.md) | GET |  |
-| [List Emails](actions/list-emails.md) | GET |  |
+| [Get Email by ID](actions/get-email-by-id.md) | read |  |
+| [List Emails](actions/list-emails.md) | read |  |
 
 ### Embeddable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forms](actions/list-forms.md) | GET |  |
+| [List Forms](actions/list-forms.md) | read |  |
 
 ### Landing Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Landing Pages](actions/list-landing-pages.md) | GET |  |
+| [List Landing Pages](actions/list-landing-pages.md) | read |  |
 
 ### Popup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Popups](actions/list-popups.md) | GET |  |
+| [List Popups](actions/list-popups.md) | read |  |
 
 ### Segmentation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Segmentation Contacts](actions/list-segmentation-contacts.md) | GET |  |
-| [List Segmentations](actions/list-segmentations.md) | GET |  |
+| [List Segmentation Contacts](actions/list-segmentation-contacts.md) | read |  |
+| [List Segmentations](actions/list-segmentations.md) | read |  |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Leads to Workflow](actions/add-leads-to-workflow.md) | POST |  |
-| [Get Workflow by ID](actions/get-workflow-by-id.md) | GET |  |
-| [List Workflows](actions/list-workflows.md) | GET |  |
+| [Add Leads to Workflow](actions/add-leads-to-workflow.md) | create |  |
+| [Get Workflow by ID](actions/get-workflow-by-id.md) | read |  |
+| [List Workflows](actions/list-workflows.md) | read |  |
 

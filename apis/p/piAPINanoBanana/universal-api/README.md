@@ -11,33 +11,38 @@ Create and track PiAPI Nano Banana image generation tasks.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Info](actions/get-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPINanoBanana/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPINanoBanana/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Service Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Info](actions/get-account-info.md) | GET |  |
+| [Get Account Info](actions/get-account-info.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Gemini 2.5 Flash Image Task](actions/create-gemini25-flash-image-task.md) | POST |  |
-| [Create Nano Banana Pro Task](actions/create-nano-banana-pro-task.md) | POST |  |
-| [Create Nano Banana 2 Task](actions/create-nano-banana2-task.md) | POST |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [List Active Tasks](actions/list-active-tasks.md) | GET |  |
-| [List User Task History](actions/list-user-task-history.md) | GET |  |
+| [Create Gemini 2.5 Flash Image Task](actions/create-gemini25-flash-image-task.md) | create |  |
+| [Create Nano Banana Pro Task](actions/create-nano-banana-pro-task.md) | create |  |
+| [Create Nano Banana 2 Task](actions/create-nano-banana2-task.md) | create |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [List Active Tasks](actions/list-active-tasks.md) | read |  |
+| [List User Task History](actions/list-user-task-history.md) | read |  |
 

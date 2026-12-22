@@ -11,75 +11,80 @@ Instatus is an uptime monitoring, incident response, status page, and subscriber
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Profile](actions/get-user-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/instatus/latest/actions/get-user-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instatus/actions/get-user-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Component
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Component](actions/create-component.md) | POST |  |
-| [Delete Component](actions/delete-component.md) | DELETE |  |
-| [Get Component](actions/get-component.md) | GET |  |
-| [List Components](actions/list-components.md) | GET |  |
-| [Update Component](actions/update-component.md) | PUT |  |
+| [Create Component](actions/create-component.md) | create |  |
+| [Delete Component](actions/delete-component.md) | delete |  |
+| [Get Component](actions/get-component.md) | read |  |
+| [List Components](actions/list-components.md) | read |  |
+| [Update Component](actions/update-component.md) | update |  |
 
 ### Incident
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Incident](actions/create-incident.md) | POST |  |
-| [Delete Incident](actions/delete-incident.md) | DELETE |  |
-| [Get Incident](actions/get-incident.md) | GET |  |
-| [List Incidents](actions/list-incidents.md) | GET |  |
-| [Update Incident](actions/update-incident.md) | PUT |  |
+| [Create Incident](actions/create-incident.md) | create |  |
+| [Delete Incident](actions/delete-incident.md) | delete |  |
+| [Get Incident](actions/get-incident.md) | read |  |
+| [List Incidents](actions/list-incidents.md) | read |  |
+| [Update Incident](actions/update-incident.md) | update |  |
 
 ### Incident Update
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Incident Update](actions/create-incident-update.md) | POST |  |
-| [Get Incident Update](actions/get-incident-update.md) | GET |  |
-| [Update Incident Update](actions/update-incident-update.md) | PUT |  |
+| [Create Incident Update](actions/create-incident-update.md) | create |  |
+| [Get Incident Update](actions/get-incident-update.md) | read |  |
+| [Update Incident Update](actions/update-incident-update.md) | update |  |
 
 ### Maintenance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Maintenance](actions/create-maintenance.md) | POST |  |
-| [Delete Maintenance](actions/delete-maintenance.md) | DELETE |  |
-| [Get Maintenance](actions/get-maintenance.md) | GET |  |
-| [List Maintenances](actions/list-maintenances.md) | GET |  |
-| [Update Maintenance](actions/update-maintenance.md) | PUT |  |
+| [Create Maintenance](actions/create-maintenance.md) | create |  |
+| [Delete Maintenance](actions/delete-maintenance.md) | delete |  |
+| [Get Maintenance](actions/get-maintenance.md) | read |  |
+| [List Maintenances](actions/list-maintenances.md) | read |  |
+| [Update Maintenance](actions/update-maintenance.md) | update |  |
 
 ### Status Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Status Page](actions/create-status-page.md) | POST |  |
-| [Delete Status Page](actions/delete-status-page.md) | DELETE |  |
-| [List Status Pages](actions/list-status-pages.md) | GET |  |
-| [Update Status Page](actions/update-status-page.md) | PUT |  |
+| [Create Status Page](actions/create-status-page.md) | create |  |
+| [Delete Status Page](actions/delete-status-page.md) | delete |  |
+| [List Status Pages](actions/list-status-pages.md) | read |  |
+| [Update Status Page](actions/update-status-page.md) | update |  |
 
 ### Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscribers](actions/list-subscribers.md) | GET |  |
+| [List Subscribers](actions/list-subscribers.md) | read |  |
 
 ### User Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Profile](actions/get-user-profile.md) | GET |  |
+| [Get User Profile](actions/get-user-profile.md) | read |  |
 

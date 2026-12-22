@@ -11,37 +11,44 @@ Collect, manage, and display product reviews
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Reviews](actions/list-reviews.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wiserReview/latest/actions/list-reviews?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wiserReview/actions/list-reviews/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (6)
 
 ### Auth Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Token](actions/generate-token.md) | GET | Generates an auth token for WiserReview. |
+| [Generate Token](actions/generate-token.md) | read | Generates an auth token for WiserReview. |
 
 ### Product Rating
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Star Ratings](actions/get-star-ratings.md) | GET | Retrieves star ratings for a product from WiserReview. |
+| [Get Star Ratings](actions/get-star-ratings.md) | read | Retrieves star ratings for a product from WiserReview. |
 
 ### Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Review](actions/create-review.md) | POST | Creates a new review in WiserReview. |
-| [Get Product Review Data](actions/get-product-review-data.md) | GET | Retrieves product review data from WiserReview. |
-| [List Reviews](actions/list-reviews.md) | GET | Retrieves reviews from WiserReview. |
-| [List Reviews By Product](actions/list-reviews-by-product.md) | GET | Retrieves reviews for a product from WiserReview. |
+| [Create Review](actions/create-review.md) | create | Creates a new review in WiserReview. |
+| [Get Product Review Data](actions/get-product-review-data.md) | read | Retrieves product review data from WiserReview. |
+| [List Reviews](actions/list-reviews.md) | read | Retrieves reviews from WiserReview. |
+| [List Reviews By Product](actions/list-reviews-by-product.md) | read | Retrieves reviews for a product from WiserReview. |
 

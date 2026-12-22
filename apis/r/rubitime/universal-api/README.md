@@ -11,31 +11,38 @@ Rubitime is an online appointment scheduling and booking service for service bus
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Record](actions/get-record.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rubitime/latest/actions/get-record?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rubitime/actions/get-record/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Record](actions/create-record.md) | POST | Creates a new record in Rubitime. |
-| [Get Record](actions/get-record.md) | GET | Retrieves a record from Rubitime. |
-| [Remove Record](actions/remove-record.md) | DELETE | Deletes an existing record from Rubitime. |
-| [Update Record](actions/update-record.md) | PUT | Updates an existing record in Rubitime. |
+| [Create Record](actions/create-record.md) | create | Creates a new record in Rubitime. |
+| [Get Record](actions/get-record.md) | read | Retrieves a record from Rubitime. |
+| [Remove Record](actions/remove-record.md) | delete | Deletes an existing record from Rubitime. |
+| [Update Record](actions/update-record.md) | update | Updates an existing record in Rubitime. |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Schedule](actions/get-schedule.md) | GET | Retrieves booking dates and times from Rubitime. |
+| [Get Schedule](actions/get-schedule.md) | read | Retrieves booking dates and times from Rubitime. |
 

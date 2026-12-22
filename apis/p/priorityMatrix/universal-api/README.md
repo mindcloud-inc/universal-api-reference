@@ -11,136 +11,141 @@ Manage projects, tasks, collaborators, and quadrant priorities
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/priorityMatrix/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/priorityMatrix/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves account details from Priority Matrix. |
+| [Get Account](actions/get-account.md) | read | Retrieves account details from Priority Matrix. |
 
 ### Account Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Members](actions/list-account-members.md) | GET | Retrieves account members from Priority Matrix. |
+| [List Account Members](actions/list-account-members.md) | read | Retrieves account members from Priority Matrix. |
 
 ### Collaborator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collaborators](actions/list-collaborators.md) | GET | Retrieves Priority Matrix collaborators for the current user. |
+| [List Collaborators](actions/list-collaborators.md) | read | Retrieves Priority Matrix collaborators for the current user. |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Item Comment](actions/add-item-comment.md) | POST | Creates a new comment on a Priority Matrix item. |
+| [Add Item Comment](actions/add-item-comment.md) | create | Creates a new comment on a Priority Matrix item. |
 
 ### Inbox Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inbox Items](actions/list-inbox-items.md) | GET | Retrieves inbox items from Priority Matrix. |
+| [List Inbox Items](actions/list-inbox-items.md) | read | Retrieves inbox items from Priority Matrix. |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Inbox Item](actions/create-inbox-item.md) | POST | Creates a new inbox item in Priority Matrix. |
-| [Create Project Item](actions/create-project-item.md) | POST | Creates a new item in a Priority Matrix project. |
-| [Find Items By Date](actions/find-items-by-date.md) | GET | Finds Priority Matrix items by creation date. |
-| [Find Items By Tag](actions/find-items-by-tag.md) | GET | Finds Priority Matrix items by tag. |
-| [Get Item](actions/get-item.md) | GET | Retrieves a Priority Matrix item by ID. |
-| [List Completed Project Items](actions/list-completed-project-items.md) | GET | Retrieves completed items from a Priority Matrix project. |
-| [List Items](actions/list-items.md) | GET | Retrieves items from your Priority Matrix workspace. |
-| [List Project Items](actions/list-project-items.md) | GET | Retrieves items from a Priority Matrix project. |
-| [List Project Items By Quadrant](actions/list-project-items-by-quadrant.md) | GET | Retrieves project items from Priority Matrix by quadrant. |
-| [Update Item](actions/update-item.md) | PUT | Updates an existing item in Priority Matrix. |
-| [Update Item Notes](actions/update-item-notes.md) | PUT | Updates item notes in Priority Matrix. |
+| [Create Inbox Item](actions/create-inbox-item.md) | create | Creates a new inbox item in Priority Matrix. |
+| [Create Project Item](actions/create-project-item.md) | create | Creates a new item in a Priority Matrix project. |
+| [Find Items By Date](actions/find-items-by-date.md) | read | Finds Priority Matrix items by creation date. |
+| [Find Items By Tag](actions/find-items-by-tag.md) | read | Finds Priority Matrix items by tag. |
+| [Get Item](actions/get-item.md) | read | Retrieves a Priority Matrix item by ID. |
+| [List Completed Project Items](actions/list-completed-project-items.md) | read | Retrieves completed items from a Priority Matrix project. |
+| [List Items](actions/list-items.md) | read | Retrieves items from your Priority Matrix workspace. |
+| [List Project Items](actions/list-project-items.md) | read | Retrieves items from a Priority Matrix project. |
+| [List Project Items By Quadrant](actions/list-project-items-by-quadrant.md) | read | Retrieves project items from Priority Matrix by quadrant. |
+| [Update Item](actions/update-item.md) | update | Updates an existing item in Priority Matrix. |
+| [Update Item Notes](actions/update-item-notes.md) | update | Updates item notes in Priority Matrix. |
 
 ### Item Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Item Comments](actions/list-item-comments.md) | GET | Retrieves comments for a Priority Matrix item. |
+| [List Item Comments](actions/list-item-comments.md) | read | Retrieves comments for a Priority Matrix item. |
 
 ### Item Follower
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Item Followers](actions/list-item-followers.md) | GET | Retrieves followers for a Priority Matrix item. |
+| [List Item Followers](actions/list-item-followers.md) | read | Retrieves followers for a Priority Matrix item. |
 
 ### Item Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Item Summaries](actions/list-project-item-summaries.md) | GET | Retrieves item summaries from a Priority Matrix project. |
+| [List Project Item Summaries](actions/list-project-item-summaries.md) | read | Retrieves item summaries from a Priority Matrix project. |
 
 ### Item Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Item Tags](actions/list-item-tags.md) | GET | Retrieves tags for a Priority Matrix item. |
+| [List Item Tags](actions/list-item-tags.md) | read | Retrieves tags for a Priority Matrix item. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Priority Matrix. |
-| [Find Projects By Creation Date](actions/find-projects-by-creation-date.md) | GET | Finds Priority Matrix projects by creation date. |
-| [Find Projects By Schedule Date](actions/find-projects-by-schedule-date.md) | GET | Finds Priority Matrix projects by schedule date. |
-| [Find Projects By Tag](actions/find-projects-by-tag.md) | GET | Finds Priority Matrix projects by tag. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Priority Matrix by IDD. |
-| [List Active Projects](actions/list-active-projects.md) | GET | Retrieves active projects from Priority Matrix. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Priority Matrix. |
+| [Find Projects By Creation Date](actions/find-projects-by-creation-date.md) | read | Finds Priority Matrix projects by creation date. |
+| [Find Projects By Schedule Date](actions/find-projects-by-schedule-date.md) | read | Finds Priority Matrix projects by schedule date. |
+| [Find Projects By Tag](actions/find-projects-by-tag.md) | read | Finds Priority Matrix projects by tag. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Priority Matrix by IDD. |
+| [List Active Projects](actions/list-active-projects.md) | read | Retrieves active projects from Priority Matrix. |
 
 ### Project Owner
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Owners](actions/list-project-owners.md) | GET | Retrieves owners for a Priority Matrix project. |
+| [List Project Owners](actions/list-project-owners.md) | read | Retrieves owners for a Priority Matrix project. |
 
 ### Project Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Tags](actions/list-project-tags.md) | GET | Retrieves tags for a Priority Matrix project. |
+| [List Project Tags](actions/list-project-tags.md) | read | Retrieves tags for a Priority Matrix project. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Item Tag](actions/add-item-tag.md) | POST | Adds a tag to a Priority Matrix item. |
-| [Add Project Tag](actions/add-project-tag.md) | POST | Adds a tag to a Priority Matrix project. |
-| [Remove Item Tag](actions/remove-item-tag.md) | DELETE | Removes a tag from a Priority Matrix item. |
-| [Remove Project Tag](actions/remove-project-tag.md) | DELETE | Removes a tag from a Priority Matrix project. |
+| [Add Item Tag](actions/add-item-tag.md) | create | Adds a tag to a Priority Matrix item. |
+| [Add Project Tag](actions/add-project-tag.md) | create | Adds a tag to a Priority Matrix project. |
+| [Remove Item Tag](actions/remove-item-tag.md) | delete | Removes a tag from a Priority Matrix item. |
+| [Remove Project Tag](actions/remove-project-tag.md) | delete | Removes a tag from a Priority Matrix project. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current Priority Matrix user profile. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Priority Matrix by ID. |
-| [List Users](actions/list-users.md) | GET | Retrieves user records from Priority Matrix. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current Priority Matrix user profile. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Priority Matrix by ID. |
+| [List Users](actions/list-users.md) | read | Retrieves user records from Priority Matrix. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project Webhook](actions/create-project-webhook.md) | POST | Creates a webhook for a Priority Matrix project. |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Priority Matrix. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Priority Matrix. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves configured webhooks from Priority Matrix. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Priority Matrix. |
+| [Create Project Webhook](actions/create-project-webhook.md) | create | Creates a webhook for a Priority Matrix project. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Priority Matrix. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Priority Matrix. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves configured webhooks from Priority Matrix. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Priority Matrix. |
 

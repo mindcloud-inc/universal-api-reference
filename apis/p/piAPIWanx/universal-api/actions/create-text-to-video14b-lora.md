@@ -3,28 +3,30 @@
 Creates a LoRA text-to-video task in PiAPI/Wanx.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIWanx/latest/actions/create-text-to-video14b-lora
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIWanx/actions/create-text-to-video14b-lora/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/Wanx `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/Wanx `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIWanx/latest/actions/create-text-to-video14b-lora" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIWanx/actions/create-text-to-video14b-lora/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.prompt": "A cinematic scene with natural motion and consistent detail",
-  "input.lora_settings[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.prompt": "A cinematic scene with natural motion and consistent detail",
+    "input.lora_settings[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIWanx/latest/actions/create-text-to-video14b-lora', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIWanx/actions/create-text-to-video14b-lora/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIWan
   },
   body: JSON.stringify({
     connectionId,
-    "input.prompt": "A cinematic scene with natural motion and consistent detail",
-    "input.lora_settings[]": [{}]
+    arguments: {
+      "input.prompt": "A cinematic scene with natural motion and consistent detail",
+      "input.lora_settings[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

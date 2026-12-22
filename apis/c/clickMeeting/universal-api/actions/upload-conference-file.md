@@ -3,26 +3,28 @@
 Creates a conference file in ClickMeeting.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clickMeeting/latest/actions/upload-conference-file
+POST https://connect.mindcloud.co/v2/universal/apps/clickMeeting/actions/upload-conference-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ClickMeeting `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ClickMeeting `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clickMeeting/latest/actions/upload-conference-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clickMeeting/actions/upload-conference-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "room_id": 1,
-  "uploaded": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "room_id": 1,
+    "uploaded": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clickMeeting/latest/actions/upload-conference-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clickMeeting/actions/upload-conference-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clickMee
   },
   body: JSON.stringify({
     connectionId,
-    "room_id": 1,
-    "uploaded": "string"
+    arguments: {
+      "room_id": 1,
+      "uploaded": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

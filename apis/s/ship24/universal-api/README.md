@@ -11,54 +11,59 @@ Track shipments, search tracking results, manage trackers, and inspect supported
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Couriers](actions/list-couriers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ship24/latest/actions/list-couriers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ship24/actions/list-couriers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Courier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Couriers](actions/list-couriers.md) | GET | Retrieves all available couriers from Ship24. |
+| [List Couriers](actions/list-couriers.md) | read | Retrieves all available couriers from Ship24. |
 
 ### Tracker
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Create Trackers](actions/bulk-create-trackers.md) | POST | Creates multiple new trackers in Ship24. |
-| [Create Tracker](actions/create-tracker.md) | POST | Creates a new tracker in Ship24. |
-| [Get Tracker By Client Tracker ID](actions/get-tracker-by-client-tracker-id.md) | GET | Retrieves a tracker by client tracker ID from Ship24. |
-| [Get Tracker By Tracker ID](actions/get-tracker-by-tracker-id.md) | GET | Retrieves a tracker by tracker ID from Ship24. |
-| [List Trackers](actions/list-trackers.md) | GET | Retrieves existing shipment trackers from Ship24. |
-| [Update Tracker](actions/update-tracker.md) | PUT | Updates an existing tracker in Ship24. |
+| [Bulk Create Trackers](actions/bulk-create-trackers.md) | create | Creates multiple new trackers in Ship24. |
+| [Create Tracker](actions/create-tracker.md) | create | Creates a new tracker in Ship24. |
+| [Get Tracker By Client Tracker ID](actions/get-tracker-by-client-tracker-id.md) | read | Retrieves a tracker by client tracker ID from Ship24. |
+| [Get Tracker By Tracker ID](actions/get-tracker-by-tracker-id.md) | read | Retrieves a tracker by tracker ID from Ship24. |
+| [List Trackers](actions/list-trackers.md) | read | Retrieves existing shipment trackers from Ship24. |
+| [Update Tracker](actions/update-tracker.md) | update | Updates an existing tracker in Ship24. |
 
 ### Tracking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tracker And Get Results](actions/create-tracker-and-get-results.md) | POST | Creates a tracker and retrieves tracking results in Ship24. |
+| [Create Tracker And Get Results](actions/create-tracker-and-get-results.md) | create | Creates a tracker and retrieves tracking results in Ship24. |
 
 ### Tracking Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tracker Results By Client Tracker ID](actions/get-tracker-results-by-client-tracker-id.md) | GET | Retrieves tracking results by client tracker ID in Ship24. |
-| [Get Tracker Results By Tracker ID](actions/get-tracker-results-by-tracker-id.md) | GET | Retrieves tracking results for a Ship24 tracker ID. |
-| [Get Tracker Results By Tracking Number](actions/get-tracker-results-by-tracking-number.md) | GET | Retrieves tracker results by tracking number in Ship24. |
-| [Get Tracking Results by Tracking Number](actions/get-tracking-results-by-tracking-number.md) | GET | Retrieves tracking results by tracking number from Ship24. |
+| [Get Tracker Results By Client Tracker ID](actions/get-tracker-results-by-client-tracker-id.md) | read | Retrieves tracking results by client tracker ID in Ship24. |
+| [Get Tracker Results By Tracker ID](actions/get-tracker-results-by-tracker-id.md) | read | Retrieves tracking results for a Ship24 tracker ID. |
+| [Get Tracker Results By Tracking Number](actions/get-tracker-results-by-tracking-number.md) | read | Retrieves tracker results by tracking number in Ship24. |
+| [Get Tracking Results by Tracking Number](actions/get-tracking-results-by-tracking-number.md) | read | Retrieves tracking results by tracking number from Ship24. |
 
 ### Webhook Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Resend Tracker Webhook Events](actions/resend-tracker-webhook-events.md) | POST | Resends webhook events for an existing Ship24 tracker. |
+| [Resend Tracker Webhook Events](actions/resend-tracker-webhook-events.md) | create | Resends webhook events for an existing Ship24 tracker. |
 

@@ -3,25 +3,27 @@
 Creates a review session feedback export in FTrack.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/export-review-session-feedback
+POST https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/export-review-session-feedback/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FTrack `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FTrack `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/export-review-session-feedback" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/export-review-session-feedback/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reviewSessionId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reviewSessionId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/export-review-session-feedback', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/export-review-session-feedback/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fTrack/l
   },
   body: JSON.stringify({
     connectionId,
-    "reviewSessionId": "string"
+    arguments: {
+      "reviewSessionId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

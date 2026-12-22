@@ -3,29 +3,40 @@
 Retrieves customer label assignments from Google Ads.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/list-customer-label-assignments
+POST https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/list-customer-label-assignments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Ads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Ads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/list-customer-label-assignments?connectionId=$CONNECTION_ID&customerId=1234567890&query=SELECT%20customer_label.customer%2C%20customer_label.label%20FROM%20customer_label" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/list-customer-label-assignments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "1234567890",
+    "query": "SELECT customer_label.customer, customer_label.label FROM customer_label"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "customerId": "1234567890",
-  "query": "SELECT customer_label.customer, customer_label.label FROM customer_label"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/list-customer-label-assignments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/list-customer-label-assignments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customerId": "1234567890",
+      "query": "SELECT customer_label.customer, customer_label.label FROM customer_label"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

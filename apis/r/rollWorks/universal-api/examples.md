@@ -7,19 +7,26 @@ These examples use the MindCloud API key and RollWorks connection described in [
 Retrieves advertisers from RollWorks.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rollWorks/latest/actions/list-advertisers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rollWorks/actions/list-advertisers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rollWorks/latest/actions/list-advertisers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rollWorks/actions/list-advertisers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,23 +55,25 @@ See the full [List Advertisers action reference](actions/list-advertisers.md), o
 Accepts a segment sharing invitation in RollWorks.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rollWorks/latest/actions/accept-segment-sharing-invitation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rollWorks/actions/accept-segment-sharing-invitation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rollWorks/latest/actions/accept-segment-sharing-invitation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rollWorks/actions/accept-segment-sharing-invitation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

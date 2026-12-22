@@ -10,28 +10,36 @@ Validate individual, entity, and VAT tax identification numbers across more than
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate Tax ID](actions/validate-tax-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/taxIDPro/latest/actions/validate-tax-id?connectionId=$CONNECTION_ID&country=string&tin=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/taxIDPro/actions/validate-tax-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "country": "string",
+    "tin": "string"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Tax Id Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Tax ID](actions/validate-tax-id.md) | GET | Retrieves a tax ID validation from Tax ID Pro. |
+| [Validate Tax ID](actions/validate-tax-id.md) | read | Retrieves a tax ID validation from Tax ID Pro. |
 
 ### Tax Id Validation Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Validate Tax IDs](actions/batch-validate-tax-ids.md) | POST | Creates batch tax ID validations in Tax ID Pro. |
+| [Batch Validate Tax IDs](actions/batch-validate-tax-ids.md) | create | Creates batch tax ID validations in Tax ID Pro. |
 

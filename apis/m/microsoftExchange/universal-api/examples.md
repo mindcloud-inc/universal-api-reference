@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Microsoft Exchange connection descr
 Finds messages in a user's mailbox.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/list-user-folders?connectionId=$CONNECTION_ID&userIdOrPrincipalName=user%40company.com%20or%20Entra%20user%20id" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/list-user-folders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userIdOrPrincipalName": "user@company.com or Entra user id"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userIdOrPrincipalName": "user@company.com or Entra user id"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/list-user-folders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/list-user-folders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userIdOrPrincipalName": "user@company.com or Entra user id"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -99,20 +109,22 @@ See the full [List User Folders action reference](actions/list-user-folders.md),
 Creates a file attachment on a message in Microsoft Exchange.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/add-file-attachment-to-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/add-file-attachment-to-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messageId": "string",
-  "name": "Ava Chen",
-  "contentType": "text/plain",
-  "contentBytes": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messageId": "string",
+    "name": "Ava Chen",
+    "contentType": "text/plain",
+    "contentBytes": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/add-file-attachment-to-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/add-file-attachment-to-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -120,10 +132,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
   },
   body: JSON.stringify({
     connectionId,
-    "messageId": "string",
-    "name": "Ava Chen",
-    "contentType": "text/plain",
-    "contentBytes": "string"
+    arguments: {
+      "messageId": "string",
+      "name": "Ava Chen",
+      "contentType": "text/plain",
+      "contentBytes": "string"
+    }
   })
 });
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Microsoft 365 People connection des
 Retrieves relevant people from Microsoft 365 People.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoft365People/latest/actions/list-people?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365People/actions/list-people/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/microsoft365People/latest/actions/list-people?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365People/actions/list-people/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -71,17 +80,19 @@ See the full [List People action reference](actions/list-people.md), or [try it 
 Creates a new contact in Microsoft 365 People.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/microsoft365People/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365People/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "displayName": "Jamie Royce"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "displayName": "Jamie Royce"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoft365People/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365People/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -89,7 +100,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
   },
   body: JSON.stringify({
     connectionId,
-    "displayName": "Jamie Royce"
+    arguments: {
+      "displayName": "Jamie Royce"
+    }
   })
 });
 

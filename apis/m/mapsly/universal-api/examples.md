@@ -7,27 +7,31 @@ These examples use the MindCloud API key and Mapsly connection described in [aut
 Creates or updates a record in Mapsly using GET.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mapsly/latest/actions/upsert-record-using-get" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mapsly/actions/upsert-record-using-get/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entity": "string",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entity": "string",
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mapsly/latest/actions/upsert-record-using-get', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mapsly/actions/upsert-record-using-get/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "entity": "string",
-    "id": "string"
+    arguments: {
+      "entity": "string",
+      "id": "string"
+    }
   })
 });
 

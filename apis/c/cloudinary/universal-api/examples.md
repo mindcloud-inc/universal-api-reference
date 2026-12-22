@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Cloudinary connection described in 
 Pings the Cloudinary Admin API connection.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudinary/latest/actions/ping?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudinary/actions/ping/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cloudinary/latest/actions/ping?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudinary/actions/ping/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,29 +53,33 @@ See the full [Ping action reference](actions/ping.md), or [try it interactively]
 Applies explicit asset actions in Cloudinary.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cloudinary/latest/actions/apply-explicit-asset-actions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudinary/actions/apply-explicit-asset-actions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "publicId": "string",
-  "resourceType": "string",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "publicId": "string",
+    "resourceType": "string",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudinary/latest/actions/apply-explicit-asset-actions', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudinary/actions/apply-explicit-asset-actions/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "publicId": "string",
-    "resourceType": "string",
-    "type": "string"
+    arguments: {
+      "publicId": "string",
+      "resourceType": "string",
+      "type": "string"
+    }
   })
 });
 

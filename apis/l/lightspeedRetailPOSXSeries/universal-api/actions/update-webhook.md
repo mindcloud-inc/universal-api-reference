@@ -3,39 +3,43 @@
 Updates an existing webhook in Lightspeed Retail POS (X-Series).
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/lightspeedRetailPOSXSeries/latest/actions/update-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/lightspeedRetailPOSXSeries/actions/update-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lightspeed Retail POS (X-Series) `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lightspeed Retail POS (X-Series) `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/lightspeedRetailPOSXSeries/latest/actions/update-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lightspeedRetailPOSXSeries/actions/update-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "webhookId": "string",
-  "url": "https://example.com",
-  "type": "string",
-  "active": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhookId": "string",
+    "url": "https://example.com",
+    "type": "string",
+    "active": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lightspeedRetailPOSXSeries/latest/actions/update-webhook', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lightspeedRetailPOSXSeries/actions/update-webhook/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "webhookId": "string",
-    "url": "https://example.com",
-    "type": "string",
-    "active": true
+    arguments: {
+      "webhookId": "string",
+      "url": "https://example.com",
+      "type": "string",
+      "active": true
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,30 +3,44 @@
 Removes users from a SeekTable team group.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/seekTable/latest/actions/remove-users-from-team-group
+POST https://connect.mindcloud.co/v2/universal/apps/seekTable/actions/remove-users-from-team-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SeekTable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SeekTable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/seekTable/latest/actions/remove-users-from-team-group?connectionId=$CONNECTION_ID&id=1&groupId=group1guid&emails%5B%5D=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seekTable/actions/remove-users-from-team-group/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "1",
+    "groupId": "group1guid",
+    "emails[]": [
+      "ava@example.com"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "1",
-  "groupId": "group1guid",
-  "emails[]": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/seekTable/latest/actions/remove-users-from-team-group?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seekTable/actions/remove-users-from-team-group/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "1",
+      "groupId": "group1guid",
+      "emails[]": ["ava@example.com"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

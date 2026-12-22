@@ -3,29 +3,40 @@
 Retrieves an expense from Zoho Invoice.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/get-expense
+POST https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/get-expense/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Invoice `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Invoice `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/get-expense?connectionId=$CONNECTION_ID&organizationId=917578947&expenseId=982000000030049" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/get-expense/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "917578947",
+    "expenseId": "982000000030049"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "organizationId": "917578947",
-  "expenseId": "982000000030049"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/get-expense?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/get-expense/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "organizationId": "917578947",
+      "expenseId": "982000000030049"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

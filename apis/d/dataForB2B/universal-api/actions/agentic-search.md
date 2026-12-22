@@ -3,29 +3,40 @@
 Searches DataForB2B with a prompt.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/agentic-search
+POST https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/agentic-search/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DataForB2B `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DataForB2B `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/agentic-search?connectionId=$CONNECTION_ID&query=Find%20software%20engineers%20at%20Google&category=people" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/agentic-search/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "Find software engineers at Google",
+    "category": "people"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "Find software engineers at Google",
-  "category": "people"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/agentic-search?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/agentic-search/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "Find software engineers at Google",
+      "category": "people"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

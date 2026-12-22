@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Synchroteam connection described in
 Retrieves customers from Synchroteam, optionally filtered by change date.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/synchroteam/latest/actions/list-customers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/synchroteam/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/synchroteam/latest/actions/list-customers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/synchroteam/actions/list-customers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,27 +70,31 @@ See the full [List Customers action reference](actions/list-customers.md), or [t
 Cancels a job in Synchroteam by supported identifier.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/synchroteam/latest/actions/cancel-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/synchroteam/actions/cancel-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "identifierType": "string",
-  "identifierValue": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifierType": "string",
+    "identifierValue": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/synchroteam/latest/actions/cancel-job', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/synchroteam/actions/cancel-job/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "identifierType": "string",
-    "identifierValue": "string"
+    arguments: {
+      "identifierType": "string",
+      "identifierValue": "string"
+    }
   })
 });
 

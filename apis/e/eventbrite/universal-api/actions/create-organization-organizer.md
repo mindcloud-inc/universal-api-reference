@@ -3,26 +3,28 @@
 Creates a new organization organizer in Eventbrite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eventbrite/latest/actions/create-organization-organizer
+POST https://connect.mindcloud.co/v2/universal/apps/eventbrite/actions/create-organization-organizer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Eventbrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Eventbrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eventbrite/latest/actions/create-organization-organizer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventbrite/actions/create-organization-organizer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "string",
-  "organizer.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "string",
+    "organizer.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eventbrite/latest/actions/create-organization-organizer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventbrite/actions/create-organization-organizer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eventbri
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "string",
-    "organizer.name": "Ava Chen"
+    arguments: {
+      "organizationId": "string",
+      "organizer.name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

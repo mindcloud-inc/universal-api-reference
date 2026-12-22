@@ -7,21 +7,30 @@ These examples use the MindCloud API key and AltTextify connection described in 
 Retrieves all account images from AltTextify.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/altTextify/latest/actions/list-images?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/altTextify/actions/list-images/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/altTextify/latest/actions/list-images?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/altTextify/actions/list-images/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,19 +63,21 @@ See the full [List Images action reference](actions/list-images.md), or [try it 
 Creates a new image in AltTextify from an image URL.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/altTextify/latest/actions/upload-image-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/altTextify/actions/upload-image-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "image": "string",
-  "lang": "en",
-  "maxChars": "120"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "image": "string",
+    "lang": "en",
+    "maxChars": "120"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/altTextify/latest/actions/upload-image-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/altTextify/actions/upload-image-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,9 +85,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/altTexti
   },
   body: JSON.stringify({
     connectionId,
-    "image": "string",
-    "lang": "en",
-    "maxChars": "120"
+    arguments: {
+      "image": "string",
+      "lang": "en",
+      "maxChars": "120"
+    }
   })
 });
 

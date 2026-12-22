@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Intervals.icu connection described 
 Retrieves an athlete from Intervals.icu.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/intervalsicu/latest/actions/get-athlete?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intervalsicu/actions/get-athlete/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/intervalsicu/latest/actions/get-athlete?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intervalsicu/actions/get-athlete/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,23 +53,25 @@ See the full [Get Athlete action reference](actions/get-athlete.md), or [try it 
 Adds an activity message in Intervals.icu.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/intervalsicu/latest/actions/add-activity-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intervalsicu/actions/add-activity-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/intervalsicu/latest/actions/add-activity-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intervalsicu/actions/add-activity-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

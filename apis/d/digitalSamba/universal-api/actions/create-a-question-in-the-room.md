@@ -3,27 +3,29 @@
 Creates a room question in Digital Samba.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/digitalSamba/latest/actions/create-a-question-in-the-room
+POST https://connect.mindcloud.co/v2/universal/apps/digitalSamba/actions/create-a-question-in-the-room/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Digital Samba `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Digital Samba `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/digitalSamba/latest/actions/create-a-question-in-the-room" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digitalSamba/actions/create-a-question-in-the-room/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "room": "string",
-  "participant": {},
-  "question": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "room": "string",
+    "participant": {},
+    "question": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/digitalSamba/latest/actions/create-a-question-in-the-room', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/digitalSamba/actions/create-a-question-in-the-room/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/digitalS
   },
   body: JSON.stringify({
     connectionId,
-    "room": "string",
-    "participant": {},
-    "question": "string"
+    arguments: {
+      "room": "string",
+      "participant": {},
+      "question": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

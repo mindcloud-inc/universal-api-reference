@@ -10,28 +10,33 @@ VAT number validation and lookup API for checking VAT number format, checksum, r
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Status](actions/check-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vatcheckAPI/latest/actions/check-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vatcheckAPI/actions/check-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Quota Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Status](actions/check-status.md) | GET | Retrieves the current quota status from VatcheckAPI. |
+| [Check Status](actions/check-status.md) | read | Retrieves the current quota status from VatcheckAPI. |
 
 ### Vat Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate VAT Number](actions/validate-vat-number.md) | GET | Validates a VAT number in VatcheckAPI. |
+| [Validate VAT Number](actions/validate-vat-number.md) | read | Validates a VAT number in VatcheckAPI. |
 

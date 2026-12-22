@@ -10,23 +10,30 @@ Search and retrieve Congressional Research Service report metadata from the offi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List CRS Reports](actions/list-crs-reports.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uSCongressCRS/latest/actions/list-crs-reports?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uSCongressCRS/actions/list-crs-reports/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (2)
 
 ### Crs Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CRS Report](actions/get-crs-report.md) | GET | Retrieves a CRS report from US Congress CRS. |
-| [List CRS Reports](actions/list-crs-reports.md) | GET | Retrieves CRS reports from US Congress CRS. |
+| [Get CRS Report](actions/get-crs-report.md) | read | Retrieves a CRS report from US Congress CRS. |
+| [List CRS Reports](actions/list-crs-reports.md) | read | Retrieves CRS reports from US Congress CRS. |
 

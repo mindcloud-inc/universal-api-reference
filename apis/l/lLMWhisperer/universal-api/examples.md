@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LLMWhisperer connection described i
 Retrieves account usage metrics from LLMWhisperer.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lLMWhisperer/latest/actions/get-usage-metrics?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lLMWhisperer/actions/get-usage-metrics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lLMWhisperer/latest/actions/get-usage-metrics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lLMWhisperer/actions/get-usage-metrics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,19 +65,21 @@ See the full [Get Usage Metrics action reference](actions/get-usage-metrics.md),
 Registers a webhook endpoint in LLMWhisperer.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lLMWhisperer/latest/actions/register-webhook-endpoint" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lLMWhisperer/actions/register-webhook-endpoint/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com",
-  "authToken": "string",
-  "webhookName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com",
+    "authToken": "string",
+    "webhookName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lLMWhisperer/latest/actions/register-webhook-endpoint', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lLMWhisperer/actions/register-webhook-endpoint/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,9 +87,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lLMWhisp
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com",
-    "authToken": "string",
-    "webhookName": "Ava Chen"
+    arguments: {
+      "url": "https://example.com",
+      "authToken": "string",
+      "webhookName": "Ava Chen"
+    }
   })
 });
 

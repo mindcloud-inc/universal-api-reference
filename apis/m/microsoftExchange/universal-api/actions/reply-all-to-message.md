@@ -3,25 +3,27 @@
 Replies to all recipients of a message in Microsoft Exchange.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/reply-all-to-message
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/reply-all-to-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Exchange `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Exchange `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/reply-all-to-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/reply-all-to-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messageId": "AAMkAG..."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messageId": "AAMkAG..."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/reply-all-to-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/reply-all-to-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
   },
   body: JSON.stringify({
     connectionId,
-    "messageId": "AAMkAG..."
+    arguments: {
+      "messageId": "AAMkAG..."
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

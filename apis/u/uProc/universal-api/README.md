@@ -11,197 +11,204 @@ Run uProc data processors to validate, enrich, transform, and retrieve data acro
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Credit Card Checksum](actions/check-credit-card-checksum.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uProc/latest/actions/check-credit-card-checksum?connectionId=$CONNECTION_ID&credit_card=4024007151839544" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uProc/actions/check-credit-card-checksum/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "credit_card": "4024007151839544"
+  }
+}'
 ```
 
 ## Actions (31)
 
 ### Address Match
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Exact Address by Search](actions/get-exact-address-by-search.md) | GET |  |
+| [Get Exact Address by Search](actions/get-exact-address-by-search.md) | read |  |
 
 ### Address Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Exact Address Exists](actions/check-exact-address-exists.md) | GET |  |
+| [Check Exact Address Exists](actions/check-exact-address-exists.md) | read |  |
 
 ### Adult Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Age Is Adult](actions/check-age-is-adult.md) | GET |  |
+| [Check Age Is Adult](actions/check-age-is-adult.md) | read |  |
 
 ### Age Equality Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Ages Are Equal](actions/check-ages-are-equal.md) | GET |  |
+| [Check Ages Are Equal](actions/check-ages-are-equal.md) | read |  |
 
 ### Age Greater Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Age Is Greater](actions/check-age-is-greater.md) | GET |  |
+| [Check Age Is Greater](actions/check-age-is-greater.md) | read |  |
 
 ### Age Lower Or Equal Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Age Is Lower or Equal](actions/check-age-is-lower-or-equal.md) | GET |  |
+| [Check Age Is Lower or Equal](actions/check-age-is-lower-or-equal.md) | read |  |
 
 ### Age Lower Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Age Is Lower](actions/check-age-is-lower.md) | GET |  |
+| [Check Age Is Lower](actions/check-age-is-lower.md) | read |  |
 
 ### Age Range Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Age Range by Date](actions/get-age-range-by-date.md) | GET |  |
+| [Get Age Range by Date](actions/get-age-range-by-date.md) | read |  |
 
 ### Age Range Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Age Is Between](actions/check-age-is-between.md) | GET |  |
+| [Check Age Is Between](actions/check-age-is-between.md) | read |  |
 
 ### Age Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Age by Date](actions/get-age-by-date.md) | GET |  |
+| [Get Age by Date](actions/get-age-by-date.md) | read |  |
 
 ### Age Threshold Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Age Is Greater or Equal](actions/check-age-is-greater-or-equal.md) | GET |  |
+| [Check Age Is Greater or Equal](actions/check-age-is-greater-or-equal.md) | read |  |
 
 ### Asin Existence Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check ASIN Exists](actions/check-asin-exists.md) | GET |  |
+| [Check ASIN Exists](actions/check-asin-exists.md) | read |  |
 
 ### Asin Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get ASIN by EAN](actions/get-asin-by-ean.md) | GET |  |
+| [Get ASIN by EAN](actions/get-asin-by-ean.md) | read |  |
 
 ### Asin Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check ASIN Is Valid](actions/check-asin-is-valid.md) | GET |  |
+| [Check ASIN Is Valid](actions/check-asin-is-valid.md) | read |  |
 
 ### Bank Account Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check ES Bank Account Is Valid](actions/check-es-bank-account-is-valid.md) | GET |  |
+| [Check ES Bank Account Is Valid](actions/check-es-bank-account-is-valid.md) | read |  |
 
 ### Bic Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check BIC Is Valid](actions/check-bic-is-valid.md) | GET |  |
+| [Check BIC Is Valid](actions/check-bic-is-valid.md) | read |  |
 
 ### Card Number Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Credit Card Checksum](actions/check-credit-card-checksum.md) | GET |  |
+| [Check Credit Card Checksum](actions/check-credit-card-checksum.md) | read |  |
 
 ### Coordinate Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Coordinates Are Valid](actions/check-coordinates-are-valid.md) | GET |  |
+| [Check Coordinates Are Valid](actions/check-coordinates-are-valid.md) | read |  |
 
 ### Coordinates Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Coordinates by Search](actions/get-coordinates-by-search.md) | GET |  |
+| [Get Coordinates by Search](actions/get-coordinates-by-search.md) | read |  |
 
 ### Credit Card Type Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credit Card Type by Number](actions/get-credit-card-type-by-number.md) | GET |  |
+| [Get Credit Card Type by Number](actions/get-credit-card-type-by-number.md) | read |  |
 
 ### Forties Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Age Is in the Forties](actions/check-age-is-in-the-forties.md) | GET |  |
+| [Check Age Is in the Forties](actions/check-age-is-in-the-forties.md) | read |  |
 
 ### Iban Lookup Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IBAN Lookup](actions/get-iban-lookup.md) | GET |  |
+| [Get IBAN Lookup](actions/get-iban-lookup.md) | read |  |
 
 ### Iban Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IBAN by Account](actions/get-iban-by-account.md) | GET |  |
+| [Get IBAN by Account](actions/get-iban-by-account.md) | read |  |
 
 ### Iban Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check IBAN Is Valid](actions/check-iban-is-valid.md) | GET |  |
+| [Check IBAN Is Valid](actions/check-iban-is-valid.md) | read |  |
 
 ### Normalized Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Normalized Address](actions/get-normalized-address.md) | GET |  |
+| [Get Normalized Address](actions/get-normalized-address.md) | read |  |
 
 ### Parsed Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Parsed Address](actions/get-parsed-address.md) | GET |  |
+| [Get Parsed Address](actions/get-parsed-address.md) | read |  |
 
 ### Retirement Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Age Is Retired](actions/check-age-is-retired.md) | GET |  |
+| [Check Age Is Retired](actions/check-age-is-retired.md) | read |  |
 
 ### Speech Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Advanced Speech by Text](actions/get-advanced-speech-by-text.md) | GET |  |
-| [Get Speech by Text](actions/get-speech-by-text.md) | GET |  |
+| [Get Advanced Speech by Text](actions/get-advanced-speech-by-text.md) | read |  |
+| [Get Speech by Text](actions/get-speech-by-text.md) | read |  |
 
 ### Street Number Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Street Number Exists](actions/check-street-number-exists.md) | GET |  |
+| [Check Street Number Exists](actions/check-street-number-exists.md) | read |  |
 
 ### Twenties Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Age Is in the Twenties](actions/check-age-is-in-the-twenties.md) | GET |  |
+| [Check Age Is in the Twenties](actions/check-age-is-in-the-twenties.md) | read |  |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Pipio connection described in [auth
 Finds supported voice languages in Pipio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pipio/latest/actions/list-languages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipio/actions/list-languages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pipio/latest/actions/list-languages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipio/actions/list-languages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [List Languages action reference](actions/list-languages.md), or [t
 Creates a dubbed video in Pipio using the legacy workflow.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pipio/latest/actions/generate-dubbed-video-legacy" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipio/actions/generate-dubbed-video-legacy/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetLanguage": "es",
-  "sourceUrl": "https://cdn.pipio.ai/your-video.mp4"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetLanguage": "es",
+    "sourceUrl": "https://cdn.pipio.ai/your-video.mp4"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pipio/latest/actions/generate-dubbed-video-legacy', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipio/actions/generate-dubbed-video-legacy/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pipio/la
   },
   body: JSON.stringify({
     connectionId,
-    "targetLanguage": "es",
-    "sourceUrl": "https://cdn.pipio.ai/your-video.mp4"
+    arguments: {
+      "targetLanguage": "es",
+      "sourceUrl": "https://cdn.pipio.ai/your-video.mp4"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Proofly connection described in [au
 Retrieves account details from your Proofly account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/proofly/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proofly/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/proofly/latest/actions/get-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/proofly/actions/get-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,25 +57,29 @@ See the full [Get User action reference](actions/get-user.md), or [try it intera
 Toggles a campaign between active and inactive in Proofly.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/proofly/latest/actions/toggle-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proofly/actions/toggle-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/proofly/latest/actions/toggle-campaign', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/proofly/actions/toggle-campaign/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": "string"
+    arguments: {
+      "campaignId": "string"
+    }
   })
 });
 

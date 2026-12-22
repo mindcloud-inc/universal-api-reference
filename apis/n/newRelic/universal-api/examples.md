@@ -7,19 +7,26 @@ These examples use the MindCloud API key and New Relic connection described in [
 Retrieves applications from New Relic.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/newRelic/latest/actions/list-applications?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/newRelic/actions/list-applications/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/newRelic/latest/actions/list-applications?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/newRelic/actions/list-applications/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -83,29 +90,33 @@ See the full [List Applications action reference](actions/list-applications.md),
 Adds an entity to an alert condition in New Relic.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/newRelic/latest/actions/add-entity-to-alert-condition" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/newRelic/actions/add-entity-to-alert-condition/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "conditionId": 1,
-  "entityId": 1,
-  "entityType": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conditionId": 1,
+    "entityId": 1,
+    "entityType": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/newRelic/latest/actions/add-entity-to-alert-condition', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/newRelic/actions/add-entity-to-alert-condition/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "conditionId": 1,
-    "entityId": 1,
-    "entityType": "0"
+    arguments: {
+      "conditionId": 1,
+      "entityId": 1,
+      "entityType": "0"
+    }
   })
 });
 

@@ -11,19 +11,21 @@ BackgroundCut removes image backgrounds with AI and returns either a processed i
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Generate Alpha Mask From Base64 (v2)](actions/generate-alpha-mask-from-base64-v2.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/backgroundCut/latest/actions/generate-alpha-mask-from-base64-v2" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/backgroundCut/actions/generate-alpha-mask-from-base64-v2/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageFileB64": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageFileB64": "string"
+  }
 }'
 ```
 
@@ -31,12 +33,12 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/backgroundCut/latest/act
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Alpha Mask From Base64 (v2)](actions/generate-alpha-mask-from-base64-v2.md) | POST | Generates an alpha mask in BackgroundCut from a base64 image. |
-| [Generate Alpha Mask From File (v2)](actions/generate-alpha-mask-from-file-v2.md) | POST | Generates an alpha mask in BackgroundCut from an uploaded file. |
-| [Remove Background From Base64 (v2)](actions/remove-background-from-base64-v2.md) | POST | Removes an image background in BackgroundCut from a base64 image. |
-| [Remove Background From File (v1)](actions/remove-background-from-file-v1.md) | POST | Removes an image background in BackgroundCut from an uploaded file. |
-| [Remove Background From File (v2)](actions/remove-background-from-file-v2.md) | POST | Removes an image background in BackgroundCut from an uploaded file. |
-| [Remove Background From Image URL (v1)](actions/remove-background-from-image-url-v1.md) | POST | Removes an image background in BackgroundCut from an image URL. |
+| [Generate Alpha Mask From Base64 (v2)](actions/generate-alpha-mask-from-base64-v2.md) | create | Generates an alpha mask in BackgroundCut from a base64 image. |
+| [Generate Alpha Mask From File (v2)](actions/generate-alpha-mask-from-file-v2.md) | create | Generates an alpha mask in BackgroundCut from an uploaded file. |
+| [Remove Background From Base64 (v2)](actions/remove-background-from-base64-v2.md) | create | Removes an image background in BackgroundCut from a base64 image. |
+| [Remove Background From File (v1)](actions/remove-background-from-file-v1.md) | create | Removes an image background in BackgroundCut from an uploaded file. |
+| [Remove Background From File (v2)](actions/remove-background-from-file-v2.md) | create | Removes an image background in BackgroundCut from an uploaded file. |
+| [Remove Background From Image URL (v1)](actions/remove-background-from-image-url-v1.md) | create | Removes an image background in BackgroundCut from an image URL. |
 

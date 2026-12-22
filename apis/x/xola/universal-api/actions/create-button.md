@@ -3,27 +3,29 @@
 Creates a new button in Xola.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/xola/latest/actions/create-button
+POST https://connect.mindcloud.co/v2/universal/apps/xola/actions/create-button/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Xola `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Xola `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xola/latest/actions/create-button" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xola/actions/create-button/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "seller": "string",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "seller": "string",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xola/latest/actions/create-button', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xola/actions/create-button/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xola/lat
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "seller": "string",
-    "type": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "seller": "string",
+      "type": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

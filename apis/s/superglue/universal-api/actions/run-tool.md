@@ -3,25 +3,27 @@
 Runs a tool in Superglue.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/superglue/latest/actions/run-tool
+POST https://connect.mindcloud.co/v2/universal/apps/superglue/actions/run-tool/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Superglue `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Superglue `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/superglue/latest/actions/run-tool" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superglue/actions/run-tool/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "toolId": "stock-email-alert"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "toolId": "stock-email-alert"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/superglue/latest/actions/run-tool', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/superglue/actions/run-tool/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/superglu
   },
   body: JSON.stringify({
     connectionId,
-    "toolId": "stock-email-alert"
+    arguments: {
+      "toolId": "stock-email-alert"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

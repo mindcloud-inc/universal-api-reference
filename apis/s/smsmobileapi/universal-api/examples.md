@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Smsmobileapi connection described i
 Retrieves connected gateway mobiles from Smsmobileapi.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smsmobileapi/latest/actions/list-connected-mobiles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smsmobileapi/actions/list-connected-mobiles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smsmobileapi/latest/actions/list-connected-mobiles?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smsmobileapi/actions/list-connected-mobiles/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,25 +61,29 @@ See the full [List Connected Mobiles action reference](actions/list-connected-mo
 Updates WhatsApp retrieval status in Smsmobileapi.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/smsmobileapi/latest/actions/set-whatsapp-retrieval-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smsmobileapi/actions/set-whatsapp-retrieval-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "statut": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "statut": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smsmobileapi/latest/actions/set-whatsapp-retrieval-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smsmobileapi/actions/set-whatsapp-retrieval-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "statut": "0"
+    arguments: {
+      "statut": "0"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Leave Dates connection described in
 Retrieves companies available to the authenticated user in Leave Dates.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leaveDates/latest/actions/list-companies?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leaveDates/actions/list-companies/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leaveDates/latest/actions/list-companies?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leaveDates/actions/list-companies/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,18 +60,20 @@ See the full [List Companies action reference](actions/list-companies.md), or [t
 Creates a new department in Leave Dates.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leaveDates/latest/actions/add-department" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leaveDates/actions/add-department/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leaveDates/latest/actions/add-department', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leaveDates/actions/add-department/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,8 +81,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leaveDat
   },
   body: JSON.stringify({
     connectionId,
-    "companyId": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "companyId": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

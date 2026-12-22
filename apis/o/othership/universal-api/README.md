@@ -11,36 +11,41 @@ Manage workplace bookings, visitors, and employee scheduling
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/othership/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/othership/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST | Creates a new group in Othership. |
-| [Get Group](actions/get-group.md) | GET | Retrieves a specific group from Othership. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves group records from Othership SCIM. |
-| [Update Group](actions/update-group.md) | PUT | Updates an existing group in Othership. |
+| [Create Group](actions/create-group.md) | create | Creates a new group in Othership. |
+| [Get Group](actions/get-group.md) | read | Retrieves a specific group from Othership. |
+| [List Groups](actions/list-groups.md) | read | Retrieves group records from Othership SCIM. |
+| [Update Group](actions/update-group.md) | update | Updates an existing group in Othership. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in Othership. |
-| [Deactivate User](actions/deactivate-user.md) | PUT | Deactivates an existing user in Othership. |
-| [Get User](actions/get-user.md) | GET | Retrieves a specific user from Othership. |
-| [List Users](actions/list-users.md) | GET | Retrieves user records from Othership SCIM. |
-| [Reactivate User](actions/reactivate-user.md) | PUT | Reactivates an existing user in Othership. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in Othership. |
+| [Create User](actions/create-user.md) | create | Creates a new user in Othership. |
+| [Deactivate User](actions/deactivate-user.md) | update | Deactivates an existing user in Othership. |
+| [Get User](actions/get-user.md) | read | Retrieves a specific user from Othership. |
+| [List Users](actions/list-users.md) | read | Retrieves user records from Othership SCIM. |
+| [Reactivate User](actions/reactivate-user.md) | update | Reactivates an existing user in Othership. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in Othership. |
 

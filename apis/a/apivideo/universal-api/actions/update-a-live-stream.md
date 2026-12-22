@@ -3,33 +3,37 @@
 Updates an existing live stream in api.video.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/apivideo/latest/actions/update-a-live-stream
+POST https://connect.mindcloud.co/v2/universal/apps/apivideo/actions/update-a-live-stream/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a api.video `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a api.video `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/apivideo/latest/actions/update-a-live-stream" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apivideo/actions/update-a-live-stream/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "liveStreamId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "liveStreamId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apivideo/latest/actions/update-a-live-stream', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apivideo/actions/update-a-live-stream/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "liveStreamId": "string"
+    arguments: {
+      "liveStreamId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

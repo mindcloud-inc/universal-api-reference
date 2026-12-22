@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Framework360 connection described i
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/framework360/latest/actions/get-user-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/framework360/actions/get-user-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/framework360/latest/actions/get-user-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/framework360/actions/get-user-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,18 +61,20 @@ See the full [Get User Profile action reference](actions/get-user-profile.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/framework360/latest/actions/chat-create" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/framework360/actions/chat-create/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": 1,
-  "message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": 1,
+    "message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/framework360/latest/actions/chat-create', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/framework360/actions/chat-create/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/framewor
   },
   body: JSON.stringify({
     connectionId,
-    "customerId": 1,
-    "message": "string"
+    arguments: {
+      "customerId": 1,
+      "message": "string"
+    }
   })
 });
 

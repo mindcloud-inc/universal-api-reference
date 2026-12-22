@@ -3,28 +3,30 @@
 Creates an index with integrated embedding in Pinecone.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/create-index-with-integrated-embedding
+POST https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/create-index-with-integrated-embedding/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinecone `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinecone `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/create-index-with-integrated-embedding" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/create-index-with-integrated-embedding/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "cloud": "aws",
-  "region": "us-east-1",
-  "embed": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "cloud": "aws",
+    "region": "us-east-1",
+    "embed": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/create-index-with-integrated-embedding', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/create-index-with-integrated-embedding/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pinecone
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "cloud": "aws",
-    "region": "us-east-1",
-    "embed": {}
+    arguments: {
+      "name": "Ava Chen",
+      "cloud": "aws",
+      "region": "us-east-1",
+      "embed": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

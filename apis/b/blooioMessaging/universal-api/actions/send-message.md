@@ -3,25 +3,27 @@
 Sends a message in a Blooio Messaging chat.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/blooioMessaging/latest/actions/send-message
+POST https://connect.mindcloud.co/v2/universal/apps/blooioMessaging/actions/send-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Blooio Messaging `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Blooio Messaging `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/blooioMessaging/latest/actions/send-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blooioMessaging/actions/send-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blooioMessaging/latest/actions/send-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blooioMessaging/actions/send-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/blooioMe
   },
   body: JSON.stringify({
     connectionId,
-    "chatId": "string"
+    arguments: {
+      "chatId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,31 +11,38 @@ Cartloom is an ecommerce platform for selling physical and digital products, man
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Discount](actions/get-discount.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cartloom/latest/actions/get-discount?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cartloom/actions/get-discount/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Discount
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Discount](actions/add-discount.md) | POST | Creates a new discount in Cartloom. |
-| [Get Discount](actions/get-discount.md) | GET | Retrieves a discount record from Cartloom by ID. |
-| [List Discounts](actions/list-discounts.md) | GET | Retrieves multiple discount records from Cartloom. |
+| [Add Discount](actions/add-discount.md) | create | Creates a new discount in Cartloom. |
+| [Get Discount](actions/get-discount.md) | read | Retrieves a discount record from Cartloom by ID. |
+| [List Discounts](actions/list-discounts.md) | read | Retrieves multiple discount records from Cartloom. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Cartloom by invoice number. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves multiple order records from Cartloom. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Cartloom by invoice number. |
+| [List Orders](actions/list-orders.md) | read | Retrieves multiple order records from Cartloom. |
 

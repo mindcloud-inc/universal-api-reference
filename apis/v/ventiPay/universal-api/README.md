@@ -11,71 +11,76 @@ Manage payments, subscriptions, customers, and payment methods
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Balance](actions/get-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ventiPay/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ventiPay/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from VentiPay. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from VentiPay. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from VentiPay. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from VentiPay. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in VentiPay. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in VentiPay. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from VentiPay. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from VentiPay. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance](actions/get-balance.md) | GET | Retrieves the current merchant balance from VentiPay. |
+| [Get Balance](actions/get-balance.md) | read | Retrieves the current merchant balance from VentiPay. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payments from VentiPay. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payments from VentiPay. |
 
 ### Payment Method
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Methods](actions/list-payment-methods.md) | GET | Retrieves payment methods from VentiPay. |
+| [List Payment Methods](actions/list-payment-methods.md) | read | Retrieves payment methods from VentiPay. |
 
 ### Payout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payouts](actions/list-payouts.md) | GET | Retrieves payouts from VentiPay. |
+| [List Payouts](actions/list-payouts.md) | read | Retrieves payouts from VentiPay. |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Plans](actions/list-plans.md) | GET | Retrieves plans from VentiPay. |
+| [List Plans](actions/list-plans.md) | read | Retrieves plans from VentiPay. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves subscriptions from VentiPay. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves subscriptions from VentiPay. |
 

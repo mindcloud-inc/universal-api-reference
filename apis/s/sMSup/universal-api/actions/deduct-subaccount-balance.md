@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/sMSup/latest/actions/deduct-subaccount-balance
+POST https://connect.mindcloud.co/v2/universal/apps/sMSup/actions/deduct-subaccount-balance/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SMSup `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SMSup `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sMSup/latest/actions/deduct-subaccount-balance" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSup/actions/deduct-subaccount-balance/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userName": "subaccount_user_name",
-  "amount": "150"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userName": "subaccount_user_name",
+    "amount": "150"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sMSup/latest/actions/deduct-subaccount-balance', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSup/actions/deduct-subaccount-balance/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "userName": "subaccount_user_name",
-    "amount": "150"
+    arguments: {
+      "userName": "subaccount_user_name",
+      "amount": "150"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

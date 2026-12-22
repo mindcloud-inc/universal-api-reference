@@ -11,78 +11,83 @@ Create branded links, manage smart pages, and track clicks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Count Workspaces](actions/count-workspaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/switchyio/latest/actions/count-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/switchyio/actions/count-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (22)
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Domain](actions/get-domain.md) | GET | Retrieves a domain from Switchy.io by name and owner ID. |
-| [List Domains](actions/list-domains.md) | GET | Retrieves domains from Switchy.io. |
+| [Get Domain](actions/get-domain.md) | read | Retrieves a domain from Switchy.io by name and owner ID. |
+| [List Domains](actions/list-domains.md) | read | Retrieves domains from Switchy.io. |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Folder](actions/get-folder.md) | GET | Retrieves a folder from Switchy.io by ID. |
-| [List Folders](actions/list-folders.md) | GET | Retrieves folders from Switchy.io. |
+| [Get Folder](actions/get-folder.md) | read | Retrieves a folder from Switchy.io by ID. |
+| [List Folders](actions/list-folders.md) | read | Retrieves folders from Switchy.io. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Delete Links](actions/bulk-delete-links.md) | DELETE | Deletes existing links from Switchy.io by domain and IDs. |
-| [Bulk Update Links](actions/bulk-update-links.md) | PUT | Updates existing links in Switchy.io by domain and IDs. |
-| [Create Link](actions/create-link.md) | POST | Creates a new link in Switchy.io. |
-| [Delete Link](actions/delete-link.md) | DELETE | Deletes an existing link from Switchy.io by domain and ID. |
-| [Get Link](actions/get-link.md) | GET | Retrieves a link from Switchy.io by domain and ID. |
-| [List Links](actions/list-links.md) | GET | Retrieves links from Switchy.io. |
-| [Update Link](actions/update-link.md) | PUT | Updates an existing link in Switchy.io. |
+| [Bulk Delete Links](actions/bulk-delete-links.md) | delete | Deletes existing links from Switchy.io by domain and IDs. |
+| [Bulk Update Links](actions/bulk-update-links.md) | update | Updates existing links in Switchy.io by domain and IDs. |
+| [Create Link](actions/create-link.md) | create | Creates a new link in Switchy.io. |
+| [Delete Link](actions/delete-link.md) | delete | Deletes an existing link from Switchy.io by domain and ID. |
+| [Get Link](actions/get-link.md) | read | Retrieves a link from Switchy.io by domain and ID. |
+| [List Links](actions/list-links.md) | read | Retrieves links from Switchy.io. |
+| [Update Link](actions/update-link.md) | update | Updates an existing link in Switchy.io. |
 
 ### Link Script
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Link Script](actions/get-link-script.md) | GET | Retrieves a link script from Switchy.io by ID. |
-| [List Link Scripts](actions/list-link-scripts.md) | GET | Retrieves link scripts from Switchy.io. |
+| [Get Link Script](actions/get-link-script.md) | read | Retrieves a link script from Switchy.io by ID. |
+| [List Link Scripts](actions/list-link-scripts.md) | read | Retrieves link scripts from Switchy.io. |
 
 ### Pixel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Pixel](actions/get-pixel.md) | GET | Retrieves a pixel from Switchy.io by ID. |
-| [List Pixels](actions/list-pixels.md) | GET | Retrieves pixels from Switchy.io. |
+| [Get Pixel](actions/get-pixel.md) | read | Retrieves a pixel from Switchy.io by ID. |
+| [List Pixels](actions/list-pixels.md) | read | Retrieves pixels from Switchy.io. |
 
 ### Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Token](actions/get-token.md) | GET | Retrieves a token from Switchy.io by UID. |
-| [List Tokens](actions/list-tokens.md) | GET | Retrieves tokens from Switchy.io. |
+| [Get Token](actions/get-token.md) | read | Retrieves a token from Switchy.io by UID. |
+| [List Tokens](actions/list-tokens.md) | read | Retrieves tokens from Switchy.io. |
 
 ### Utm Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get UTM Template](actions/get-utm-template.md) | GET | Retrieves a UTM template from Switchy.io by ID. |
-| [List UTM Templates](actions/list-utm-templates.md) | GET | Retrieves UTM templates from Switchy.io. |
+| [Get UTM Template](actions/get-utm-template.md) | read | Retrieves a UTM template from Switchy.io by ID. |
+| [List UTM Templates](actions/list-utm-templates.md) | read | Retrieves UTM templates from Switchy.io. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Workspaces](actions/count-workspaces.md) | GET | Retrieves the workspace count from Switchy.io. |
-| [Get Workspace](actions/get-workspace.md) | GET | Retrieves a workspace from Switchy.io by ID. |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves workspaces from Switchy.io. |
+| [Count Workspaces](actions/count-workspaces.md) | read | Retrieves the workspace count from Switchy.io. |
+| [Get Workspace](actions/get-workspace.md) | read | Retrieves a workspace from Switchy.io by ID. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves workspaces from Switchy.io. |
 

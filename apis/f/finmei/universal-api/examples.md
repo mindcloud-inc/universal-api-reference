@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Finmei connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/finmei/latest/actions/list-invoices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finmei/actions/list-invoices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/finmei/latest/actions/list-invoices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/finmei/actions/list-invoices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -81,21 +88,23 @@ See the full [List Invoices action reference](actions/list-invoices.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/finmei/latest/actions/create-expense" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finmei/actions/create-expense/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "currency": "string",
-  "date": "2026-05-07T12:00:00.000Z",
-  "file": "string",
-  "seller": "string",
-  "total": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "currency": "string",
+    "date": "2026-05-07T12:00:00.000Z",
+    "file": "string",
+    "seller": "string",
+    "total": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/finmei/latest/actions/create-expense', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/finmei/actions/create-expense/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -103,11 +112,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/finmei/l
   },
   body: JSON.stringify({
     connectionId,
-    "currency": "string",
-    "date": "2026-05-07T12:00:00.000Z",
-    "file": "string",
-    "seller": "string",
-    "total": 1
+    arguments: {
+      "currency": "string",
+      "date": "2026-05-07T12:00:00.000Z",
+      "file": "string",
+      "seller": "string",
+      "total": 1
+    }
   })
 });
 

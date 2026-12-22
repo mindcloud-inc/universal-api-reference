@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Eventix connection described in [au
 Retrieves events from Eventix.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eventix/latest/actions/get-events?connectionId=$CONNECTION_ID&type=normal" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventix/actions/get-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "normal"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "type": "normal"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eventix/latest/actions/get-events?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventix/actions/get-events/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "type": "normal"
+    }
+  })
 });
 
 const { success, data } = await response.json();

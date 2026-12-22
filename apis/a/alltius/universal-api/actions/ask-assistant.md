@@ -3,28 +3,38 @@
 Submits a user query to an Alltius assistant.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/alltius/latest/actions/ask-assistant
+POST https://connect.mindcloud.co/v2/universal/apps/alltius/actions/ask-assistant/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Alltius `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Alltius `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/alltius/latest/actions/ask-assistant?connectionId=$CONNECTION_ID&post=What%20is%20our%20refund%20policy%3F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/alltius/actions/ask-assistant/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "post": "What is our refund policy?"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "post": "What is our refund policy?"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/alltius/latest/actions/ask-assistant?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/alltius/actions/ask-assistant/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "post": "What is our refund policy?"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,33 +3,37 @@
 Updates an existing prompt template version in PromptLayer.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/patch-prompt-template-version
+POST https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/patch-prompt-template-version/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PromptLayer Run Agent `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PromptLayer Run Agent `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/patch-prompt-template-version" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/patch-prompt-template-version/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "identifier": "wizard-stage3-template-20260424-a"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "wizard-stage3-template-20260424-a"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/patch-prompt-template-version', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/patch-prompt-template-version/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "identifier": "wizard-stage3-template-20260424-a"
+    arguments: {
+      "identifier": "wizard-stage3-template-20260424-a"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

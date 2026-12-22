@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Split CSV connection described in [
 Retrieves the current user profile from Split CSV.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/splitCSV/latest/actions/retrieve-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/splitCSV/actions/retrieve-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/splitCSV/latest/actions/retrieve-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/splitCSV/actions/retrieve-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +58,20 @@ See the full [Retrieve Profile action reference](actions/retrieve-profile.md), o
 Creates a new file-processing order in Split CSV.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/splitCSV/latest/actions/create-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/splitCSV/actions/create-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "https://raw.githubusercontent.com/cs109/2014_data/master/countries.csv",
-  "method": "filecount"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "https://raw.githubusercontent.com/cs109/2014_data/master/countries.csv",
+    "method": "filecount"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/splitCSV/latest/actions/create-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/splitCSV/actions/create-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +79,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/splitCSV
   },
   body: JSON.stringify({
     connectionId,
-    "file": "https://raw.githubusercontent.com/cs109/2014_data/master/countries.csv",
-    "method": "filecount"
+    arguments: {
+      "file": "https://raw.githubusercontent.com/cs109/2014_data/master/countries.csv",
+      "method": "filecount"
+    }
   })
 });
 

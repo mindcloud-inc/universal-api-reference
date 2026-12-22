@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Libraria connection described in [a
 Get a document from a library.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/libraria/latest/actions/get-document?connectionId=$CONNECTION_ID&libraryId=string&documentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/libraria/actions/get-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "libraryId": "string",
+    "documentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "libraryId": "string",
-  "documentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/libraria/latest/actions/get-document?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/libraria/actions/get-document/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "libraryId": "string",
+      "documentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +64,19 @@ See the full [Get Document action reference](actions/get-document.md), or [try i
 Add a new document to your library via scraping or raw text.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/libraria/latest/actions/add-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/libraria/actions/add-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "libraryId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "libraryId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/libraria/latest/actions/add-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/libraria/actions/add-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +84,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/libraria
   },
   body: JSON.stringify({
     connectionId,
-    "libraryId": "string"
+    arguments: {
+      "libraryId": "string"
+    }
   })
 });
 

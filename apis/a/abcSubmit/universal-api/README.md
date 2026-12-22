@@ -11,67 +11,72 @@ Create forms, collect submissions, and automate workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Plan](actions/get-my-plan.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abcSubmit/latest/actions/get-my-plan?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abcSubmit/actions/get-my-plan/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Authentication Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Login](actions/login.md) | GET | Authenticates a user in AbcSubmit. |
+| [Login](actions/login.md) | read | Authenticates a user in AbcSubmit. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form Document](actions/get-form-document.md) | GET | Retrieves a form document from AbcSubmit. |
-| [Get Form JS Embed Code](actions/get-form-js-embed-code.md) | GET | Retrieves JavaScript embed code for an AbcSubmit form. |
-| [List Forms](actions/list-forms.md) | GET | Retrieves your forms from AbcSubmit. |
+| [Get Form Document](actions/get-form-document.md) | read | Retrieves a form document from AbcSubmit. |
+| [Get Form JS Embed Code](actions/get-form-js-embed-code.md) | read | Retrieves JavaScript embed code for an AbcSubmit form. |
+| [List Forms](actions/list-forms.md) | read | Retrieves your forms from AbcSubmit. |
 
 ### Form Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Submissions](actions/export-submissions.md) | GET | Creates a submission export request for an AbcSubmit form. |
-| [Get Submissions](actions/get-submissions.md) | GET | Retrieves submissions for an AbcSubmit form. |
-| [Get Submissions Count](actions/get-submissions-count.md) | GET | Retrieves the submission count for an AbcSubmit form. |
+| [Export Submissions](actions/export-submissions.md) | read | Creates a submission export request for an AbcSubmit form. |
+| [Get Submissions](actions/get-submissions.md) | read | Retrieves submissions for an AbcSubmit form. |
+| [Get Submissions Count](actions/get-submissions-count.md) | read | Retrieves the submission count for an AbcSubmit form. |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Plan](actions/get-my-plan.md) | GET | Retrieves your current AbcSubmit plan limits. |
+| [Get My Plan](actions/get-my-plan.md) | read | Retrieves your current AbcSubmit plan limits. |
 
 ### Subscription Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Upgrade Plans](actions/get-my-upgrade-plans.md) | GET | Retrieves your personalized upgrade plans from AbcSubmit. |
-| [List Plans](actions/list-plans.md) | GET | Retrieves public subscription plans from AbcSubmit. |
+| [Get My Upgrade Plans](actions/get-my-upgrade-plans.md) | read | Retrieves your personalized upgrade plans from AbcSubmit. |
+| [List Plans](actions/list-plans.md) | read | Retrieves public subscription plans from AbcSubmit. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form Template Document](actions/get-form-template-document.md) | GET | Retrieves a form template document from AbcSubmit. |
-| [List Form Templates](actions/list-form-templates.md) | GET | Retrieves form templates from AbcSubmit. |
+| [Get Form Template Document](actions/get-form-template-document.md) | read | Retrieves a form template document from AbcSubmit. |
+| [List Form Templates](actions/list-form-templates.md) | read | Retrieves form templates from AbcSubmit. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change Password](actions/change-password.md) | PUT | Updates a user's password in AbcSubmit. |
-| [Create Account](actions/create-account.md) | POST | Creates a new AbcSubmit account. |
-| [Forgot Password](actions/forgot-password.md) | PUT | Requests an AbcSubmit password reset email. |
-| [Get My Stats](actions/get-my-stats.md) | GET | Retrieves your current AbcSubmit plan usage. |
+| [Change Password](actions/change-password.md) | update | Updates a user's password in AbcSubmit. |
+| [Create Account](actions/create-account.md) | create | Creates a new AbcSubmit account. |
+| [Forgot Password](actions/forgot-password.md) | update | Requests an AbcSubmit password reset email. |
+| [Get My Stats](actions/get-my-stats.md) | read | Retrieves your current AbcSubmit plan usage. |
 

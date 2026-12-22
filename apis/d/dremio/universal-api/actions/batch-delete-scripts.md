@@ -3,29 +3,40 @@
 Deletes scripts from a Dremio project in batch.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/dremio/latest/actions/batch-delete-scripts
+POST https://connect.mindcloud.co/v2/universal/apps/dremio/actions/batch-delete-scripts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dremio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dremio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/dremio/latest/actions/batch-delete-scripts?connectionId=$CONNECTION_ID&ids=string&projectId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dremio/actions/batch-delete-scripts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ids": "string",
+    "projectId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "ids": "string",
-  "projectId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dremio/latest/actions/batch-delete-scripts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dremio/actions/batch-delete-scripts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "ids": "string",
+      "projectId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

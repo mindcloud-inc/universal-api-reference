@@ -3,28 +3,38 @@
 Deletes an existing room from ClassDo.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/classDo/latest/actions/delete-room
+POST https://connect.mindcloud.co/v2/universal/apps/classDo/actions/delete-room/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ClassDo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ClassDo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/classDo/latest/actions/delete-room?connectionId=$CONNECTION_ID&query=mutation%20DeleteRoom%20%7B%20deleteRoom(id%3A%20%22ROOM_ID%22)%20%7B%20id%20%7D%20%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/classDo/actions/delete-room/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "mutation DeleteRoom { deleteRoom(id: \"ROOM_ID\") { id } }"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "mutation DeleteRoom { deleteRoom(id: \"ROOM_ID\") { id } }"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/classDo/latest/actions/delete-room?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/classDo/actions/delete-room/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "mutation DeleteRoom { deleteRoom(id: \"ROOM_ID\") { id } }"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

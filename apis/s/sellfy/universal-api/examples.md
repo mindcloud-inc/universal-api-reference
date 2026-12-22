@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Sellfy connection described in [aut
 Retrieves oEmbed data from Sellfy for a store or product URL.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sellfy/latest/actions/get-oembed?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fdemo.sellfy.store%2Fp%2Fbottle-mockup%2F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sellfy/actions/get-oembed/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://demo.sellfy.store/p/bottle-mockup/"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://demo.sellfy.store/p/bottle-mockup/"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sellfy/latest/actions/get-oembed?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sellfy/actions/get-oembed/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://demo.sellfy.store/p/bottle-mockup/"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -3,39 +3,43 @@
 Updates tags on a contact in Cakemail.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/cakemail/latest/actions/tag-contact
+POST https://connect.mindcloud.co/v2/universal/apps/cakemail/actions/tag-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cakemail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cakemail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cakemail/latest/actions/tag-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cakemail/actions/tag-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listId": 1,
-  "contactId": 1,
-  "tags[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": 1,
+    "contactId": 1,
+    "tags[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cakemail/latest/actions/tag-contact', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cakemail/actions/tag-contact/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "listId": 1,
-    "contactId": 1,
-    "tags[]": ["string"]
+    arguments: {
+      "listId": 1,
+      "contactId": 1,
+      "tags[]": ["string"]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

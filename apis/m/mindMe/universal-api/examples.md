@@ -7,19 +7,26 @@ These examples use the MindCloud API key and MindMe connection described in [aut
 Retrieves an access token from MindMe.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mindMe/latest/actions/get-access-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mindMe/actions/get-access-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mindMe/latest/actions/get-access-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mindMe/actions/get-access-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,23 +49,25 @@ See the full [Get Access Token action reference](actions/get-access-token.md), o
 Adds contacts to a sequence in MindMe.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mindMe/latest/actions/add-contacts-to-sequence" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mindMe/actions/add-contacts-to-sequence/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mindMe/latest/actions/add-contacts-to-sequence', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mindMe/actions/add-contacts-to-sequence/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

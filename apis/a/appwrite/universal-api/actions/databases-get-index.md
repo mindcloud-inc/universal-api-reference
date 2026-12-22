@@ -3,30 +3,42 @@
 Retrieves the index from your Appwrite project.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/databases-get-index
+POST https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/databases-get-index/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Appwrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Appwrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/databases-get-index?connectionId=$CONNECTION_ID&databaseId=string&collectionId=string&key=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/databases-get-index/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "databaseId": "string",
+    "collectionId": "string",
+    "key": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "databaseId": "string",
-  "collectionId": "string",
-  "key": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/databases-get-index?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/databases-get-index/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "databaseId": "string",
+      "collectionId": "string",
+      "key": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

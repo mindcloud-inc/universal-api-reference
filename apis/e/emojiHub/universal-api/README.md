@@ -11,41 +11,46 @@ Browse random emojis and lists by category, group, or search
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Random Emoji](actions/get-random-emoji.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emojiHub/latest/actions/get-random-emoji?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emojiHub/actions/get-random-emoji/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Emoji Categories](actions/list-emoji-categories.md) | GET | Lists all categories available in EmojiHub. |
+| [List Emoji Categories](actions/list-emoji-categories.md) | read | Lists all categories available in EmojiHub. |
 
 ### Emoji
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Emoji](actions/get-random-emoji.md) | GET | Retrieves a random emoji from EmojiHub. |
-| [Get Random Emoji By Category](actions/get-random-emoji-by-category.md) | GET | Retrieves a random emoji from a selected EmojiHub category. |
-| [Get Random Emoji By Group](actions/get-random-emoji-by-group.md) | GET | Retrieves a random emoji from a selected EmojiHub group. |
-| [Get Similar Emojis](actions/get-similar-emojis.md) | GET | Retrieves emojis similar to a selected emoji name. |
-| [List Emojis](actions/list-emojis.md) | GET | Lists all emojis available in EmojiHub. |
-| [List Emojis By Category](actions/list-emojis-by-category.md) | GET | Lists emojis in a selected EmojiHub category. |
-| [List Emojis By Group](actions/list-emojis-by-group.md) | GET | Lists emojis in a selected EmojiHub group. |
-| [Search Emojis](actions/search-emojis.md) | GET | Searches EmojiHub emojis by name. |
+| [Get Random Emoji](actions/get-random-emoji.md) | read | Retrieves a random emoji from EmojiHub. |
+| [Get Random Emoji By Category](actions/get-random-emoji-by-category.md) | read | Retrieves a random emoji from a selected EmojiHub category. |
+| [Get Random Emoji By Group](actions/get-random-emoji-by-group.md) | read | Retrieves a random emoji from a selected EmojiHub group. |
+| [Get Similar Emojis](actions/get-similar-emojis.md) | read | Retrieves emojis similar to a selected emoji name. |
+| [List Emojis](actions/list-emojis.md) | read | Lists all emojis available in EmojiHub. |
+| [List Emojis By Category](actions/list-emojis-by-category.md) | read | Lists emojis in a selected EmojiHub category. |
+| [List Emojis By Group](actions/list-emojis-by-group.md) | read | Lists emojis in a selected EmojiHub group. |
+| [Search Emojis](actions/search-emojis.md) | read | Searches EmojiHub emojis by name. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Emoji Groups](actions/list-emoji-groups.md) | GET | Lists all groups available in EmojiHub. |
+| [List Emoji Groups](actions/list-emoji-groups.md) | read | Lists all groups available in EmojiHub. |
 

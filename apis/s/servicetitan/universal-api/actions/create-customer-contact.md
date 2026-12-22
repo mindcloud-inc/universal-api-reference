@@ -3,26 +3,28 @@
 Creates a new customer contact in ServiceTitan.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/create-customer-contact
+POST https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/create-customer-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ServiceTitan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ServiceTitan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/create-customer-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/create-customer-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "string",
-  "value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "string",
+    "value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/create-customer-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/create-customer-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/servicet
   },
   body: JSON.stringify({
     connectionId,
-    "type": "string",
-    "value": "string"
+    arguments: {
+      "type": "string",
+      "value": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

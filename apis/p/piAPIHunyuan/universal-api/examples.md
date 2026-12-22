@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PiAPI/Hunyuan connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPIHunyuan/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIHunyuan/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/piAPIHunyuan/latest/actions/get-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIHunyuan/actions/get-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -80,17 +87,19 @@ See the full [Get Account Info action reference](actions/get-account-info.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIHunyuan/latest/actions/create-fast-text-to-video-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIHunyuan/actions/create-fast-text-to-video-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.prompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.prompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIHunyuan/latest/actions/create-fast-text-to-video-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIHunyuan/actions/create-fast-text-to-video-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -98,7 +107,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIHun
   },
   body: JSON.stringify({
     connectionId,
-    "input.prompt": "string"
+    arguments: {
+      "input.prompt": "string"
+    }
   })
 });
 

@@ -7,20 +7,22 @@ These examples use the MindCloud API key and Orimon connection described in [aut
 Creates a chatbot message in Orimon.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/orimon/latest/actions/send-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orimon/actions/send-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "info.tenantId": "8c3a16ee-e978-4013-8209-9bea26d0c3e4",
-  "info.psid": "visitor-123_tenant-abc",
-  "message.payload.text": "What is Orimon?",
-  "message.id": "msg-001"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "info.tenantId": "8c3a16ee-e978-4013-8209-9bea26d0c3e4",
+    "info.psid": "visitor-123_tenant-abc",
+    "message.payload.text": "What is Orimon?",
+    "message.id": "msg-001"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/orimon/latest/actions/send-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/orimon/actions/send-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -28,10 +30,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/orimon/l
   },
   body: JSON.stringify({
     connectionId,
-    "info.tenantId": "8c3a16ee-e978-4013-8209-9bea26d0c3e4",
-    "info.psid": "visitor-123_tenant-abc",
-    "message.payload.text": "What is Orimon?",
-    "message.id": "msg-001"
+    arguments: {
+      "info.tenantId": "8c3a16ee-e978-4013-8209-9bea26d0c3e4",
+      "info.psid": "visitor-123_tenant-abc",
+      "message.payload.text": "What is Orimon?",
+      "message.id": "msg-001"
+    }
   })
 });
 

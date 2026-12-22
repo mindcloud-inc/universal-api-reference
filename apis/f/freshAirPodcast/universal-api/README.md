@@ -10,22 +10,27 @@ Official NPR Fresh Air podcast RSS feed. Use it to read the latest published epi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Episodes](actions/list-episodes.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/freshAirPodcast/latest/actions/list-episodes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freshAirPodcast/actions/list-episodes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Episode
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Episodes](actions/list-episodes.md) | GET |  |
+| [List Episodes](actions/list-episodes.md) | read |  |
 

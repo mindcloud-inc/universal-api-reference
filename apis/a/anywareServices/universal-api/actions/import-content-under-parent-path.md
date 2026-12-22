@@ -3,28 +3,30 @@
 Creates a page and imported content under a parent path in Anyware Services.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/anywareServices/latest/actions/import-content-under-parent-path
+POST https://connect.mindcloud.co/v2/universal/apps/anywareServices/actions/import-content-under-parent-path/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Anyware Services `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Anyware Services `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/anywareServices/latest/actions/import-content-under-parent-path" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/anywareServices/actions/import-content-under-parent-path/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "site": "string",
-  "lang": "string",
-  "path": "string",
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "site": "string",
+    "lang": "string",
+    "path": "string",
+    "content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/anywareServices/latest/actions/import-content-under-parent-path', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/anywareServices/actions/import-content-under-parent-path/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/anywareS
   },
   body: JSON.stringify({
     connectionId,
-    "site": "string",
-    "lang": "string",
-    "path": "string",
-    "content": "string"
+    arguments: {
+      "site": "string",
+      "lang": "string",
+      "path": "string",
+      "content": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

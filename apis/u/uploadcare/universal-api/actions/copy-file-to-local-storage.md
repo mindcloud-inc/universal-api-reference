@@ -3,25 +3,27 @@
 Creates a local storage copy in Uploadcare.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/uploadcare/latest/actions/copy-file-to-local-storage
+POST https://connect.mindcloud.co/v2/universal/apps/uploadcare/actions/copy-file-to-local-storage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Uploadcare `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Uploadcare `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uploadcare/latest/actions/copy-file-to-local-storage" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uploadcare/actions/copy-file-to-local-storage/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "source": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "source": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uploadcare/latest/actions/copy-file-to-local-storage', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uploadcare/actions/copy-file-to-local-storage/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uploadca
   },
   body: JSON.stringify({
     connectionId,
-    "source": "string"
+    arguments: {
+      "source": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

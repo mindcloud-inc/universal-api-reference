@@ -3,28 +3,38 @@
 Retrieves location details from OpenCage by coordinates.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openCage/latest/actions/reverse-geocode
+POST https://connect.mindcloud.co/v2/universal/apps/openCage/actions/reverse-geocode/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpenCage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpenCage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openCage/latest/actions/reverse-geocode?connectionId=$CONNECTION_ID&q=52.5432379%2C13.4142133" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openCage/actions/reverse-geocode/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "52.5432379,13.4142133"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "q": "52.5432379,13.4142133"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openCage/latest/actions/reverse-geocode?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openCage/actions/reverse-geocode/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "q": "52.5432379,13.4142133"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

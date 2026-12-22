@@ -3,26 +3,28 @@
 Creates an edited image from a prompt in DeepImage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/prompt-based-image-editing
+POST https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/prompt-based-image-editing/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DeepImage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DeepImage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/prompt-based-image-editing" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/prompt-based-image-editing/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "background.generate.description": "remove a blue car",
-  "background.generate.context_images[0]": "https://s3.eu-central-1.amazonaws.com/deep-image.ai/api-examples/gitbook1.jpg"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "background.generate.description": "remove a blue car",
+    "background.generate.context_images[0]": "https://s3.eu-central-1.amazonaws.com/deep-image.ai/api-examples/gitbook1.jpg"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/prompt-based-image-editing', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/prompt-based-image-editing/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImag
   },
   body: JSON.stringify({
     connectionId,
-    "background.generate.description": "remove a blue car",
-    "background.generate.context_images[0]": "https://s3.eu-central-1.amazonaws.com/deep-image.ai/api-examples/gitbook1.jpg"
+    arguments: {
+      "background.generate.description": "remove a blue car",
+      "background.generate.context_images[0]": "https://s3.eu-central-1.amazonaws.com/deep-image.ai/api-examples/gitbook1.jpg"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

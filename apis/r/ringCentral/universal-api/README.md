@@ -9,66 +9,71 @@ RingCentral through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Info](actions/get-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ringCentral/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ringCentral/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Info](actions/get-account-info.md) | GET | Retrieves the current RingCentral account information. |
+| [Get Account Info](actions/get-account-info.md) | read | Retrieves the current RingCentral account information. |
 
 ### Call Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Call Records](actions/list-company-call-records.md) | GET | Returns call log records filtered by parameters specified. |
-| [List User Call Records](actions/list-user-call-records.md) | GET | Returns call log records filtered by parameters specified. |
+| [List Company Call Records](actions/list-company-call-records.md) | read | Returns call log records filtered by parameters specified. |
+| [List User Call Records](actions/list-user-call-records.md) | read | Returns call log records filtered by parameters specified. |
 
 ### Call Queue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Call Queue](actions/get-call-queue.md) | GET | Retrieves a call queue from a RingCentral account. |
-| [List Call Queues](actions/list-call-queues.md) | GET | Retrieves call queues from a RingCentral account. |
+| [Get Call Queue](actions/get-call-queue.md) | read | Retrieves a call queue from a RingCentral account. |
+| [List Call Queues](actions/list-call-queues.md) | read | Retrieves call queues from a RingCentral account. |
 
 ### Call Recording
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Call Recording](actions/get-call-recording.md) | GET | Returns call recordings by ID(s). |
-| [Get Call Recording Content](actions/get-call-recording-content.md) | GET | Returns media content of a call recording (audio/mpeg or audio/wav) |
+| [Get Call Recording](actions/get-call-recording.md) | read | Returns call recordings by ID(s). |
+| [Get Call Recording Content](actions/get-call-recording-content.md) | read | Returns media content of a call recording (audio/mpeg or audio/wav) |
 
 ### Extension
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Extension](actions/get-extension.md) | GET | Retrieves an extension from a RingCentral account. |
-| [List Extensions](actions/list-extensions.md) | GET | Retrieves extensions from a RingCentral account. |
+| [Get Extension](actions/get-extension.md) | read | Retrieves an extension from a RingCentral account. |
+| [List Extensions](actions/list-extensions.md) | read | Retrieves extensions from a RingCentral account. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Message](actions/delete-message.md) | DELETE | Deletes a message from a RingCentral extension. |
-| [Get Message](actions/get-message.md) | GET | Retrieves a message from a RingCentral extension. |
-| [List Messages](actions/list-messages.md) | GET | Retrieves messages from a RingCentral extension. |
-| [Send SMS](actions/send-sms.md) | POST | Sends an SMS message from a RingCentral extension. |
+| [Delete Message](actions/delete-message.md) | delete | Deletes a message from a RingCentral extension. |
+| [Get Message](actions/get-message.md) | read | Retrieves a message from a RingCentral extension. |
+| [List Messages](actions/list-messages.md) | read | Retrieves messages from a RingCentral extension. |
+| [Send SMS](actions/send-sms.md) | create | Sends an SMS message from a RingCentral extension. |
 
 ### Phone Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Phone Numbers](actions/list-company-phone-numbers.md) | GET | Retrieves company phone numbers from RingCentral. |
-| [List Extension Phone Numbers](actions/list-extension-phone-numbers.md) | GET | Retrieves phone numbers for a RingCentral extension. |
+| [List Company Phone Numbers](actions/list-company-phone-numbers.md) | read | Retrieves company phone numbers from RingCentral. |
+| [List Extension Phone Numbers](actions/list-extension-phone-numbers.md) | read | Retrieves phone numbers for a RingCentral extension. |
 

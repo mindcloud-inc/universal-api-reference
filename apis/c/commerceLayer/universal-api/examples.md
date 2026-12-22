@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Commerce Layer connection described
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/commerceLayer/latest/actions/list-markets?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/commerceLayer/actions/list-markets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/commerceLayer/latest/actions/list-markets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/commerceLayer/actions/list-markets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -172,30 +181,12 @@ See the full [List Markets action reference](actions/list-markets.md), or [try i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/commerceLayer/latest/actions/create-address" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/commerceLayer/actions/create-address/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "John",
-  "lastName": "Smith",
-  "line1": "2883 Geraldine Lane",
-  "city": "New York",
-  "zipCode": "10013",
-  "countryCode": "US",
-  "phone": "+12126463381228"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/commerceLayer/latest/actions/create-address', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "firstName": "John",
     "lastName": "Smith",
     "line1": "2883 Geraldine Lane",
@@ -203,6 +194,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/commerce
     "zipCode": "10013",
     "countryCode": "US",
     "phone": "+12126463381228"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/commerceLayer/actions/create-address/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "firstName": "John",
+      "lastName": "Smith",
+      "line1": "2883 Geraldine Lane",
+      "city": "New York",
+      "zipCode": "10013",
+      "countryCode": "US",
+      "phone": "+12126463381228"
+    }
   })
 });
 

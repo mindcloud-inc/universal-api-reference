@@ -11,80 +11,85 @@ ShareFile integration for managing files, folders, shares, users, groups, accoun
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Session](actions/get-session.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shareFile/latest/actions/get-session?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shareFile/actions/get-session/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET |  |
-| [Get Current Account](actions/get-current-account.md) | GET |  |
+| [Get Account](actions/get-account.md) | read |  |
+| [Get Current Account](actions/get-current-account.md) | read |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST |  |
+| [Create Folder](actions/create-folder.md) | create |  |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST |  |
-| [Delete Group](actions/delete-group.md) | DELETE |  |
-| [Get Group](actions/get-group.md) | GET |  |
-| [List Groups](actions/list-groups.md) | GET |  |
-| [Update Group](actions/update-group.md) | PUT |  |
+| [Create Group](actions/create-group.md) | create |  |
+| [Delete Group](actions/delete-group.md) | delete |  |
+| [Get Group](actions/get-group.md) | read |  |
+| [List Groups](actions/list-groups.md) | read |  |
+| [Update Group](actions/update-group.md) | update |  |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Item](actions/delete-item.md) | DELETE |  |
-| [Get Home Folder for Current User](actions/get-home-folder-for-current-user.md) | GET |  |
-| [Get Item](actions/get-item.md) | GET |  |
-| [List Item Children](actions/list-item-children.md) | GET |  |
+| [Delete Item](actions/delete-item.md) | delete |  |
+| [Get Home Folder for Current User](actions/get-home-folder-for-current-user.md) | read |  |
+| [Get Item](actions/get-item.md) | read |  |
+| [List Item Children](actions/list-item-children.md) | read |  |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Session](actions/get-session.md) | GET |  |
+| [Get Session](actions/get-session.md) | read |  |
 
 ### Share
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Share](actions/delete-share.md) | DELETE |  |
-| [Get Share](actions/get-share.md) | GET |  |
-| [List Shares](actions/list-shares.md) | GET |  |
-| [Send Share](actions/send-share.md) | POST |  |
+| [Delete Share](actions/delete-share.md) | delete |  |
+| [Get Share](actions/get-share.md) | read |  |
+| [List Shares](actions/list-shares.md) | read |  |
+| [Send Share](actions/send-share.md) | create |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client User](actions/create-client-user.md) | POST |  |
-| [Delete User](actions/delete-user.md) | DELETE |  |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Create Client User](actions/create-client-user.md) | create |  |
+| [Delete User](actions/delete-user.md) | delete |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
+| [Update User](actions/update-user.md) | update |  |
 
 ### Zone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Zone](actions/get-zone.md) | GET |  |
-| [List Zones](actions/list-zones.md) | GET |  |
+| [Get Zone](actions/get-zone.md) | read |  |
+| [List Zones](actions/list-zones.md) | read |  |
 

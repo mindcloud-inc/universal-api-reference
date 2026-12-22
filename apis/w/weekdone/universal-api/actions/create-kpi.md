@@ -3,26 +3,28 @@
 Creates a new KPI in Weekdone.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/weekdone/latest/actions/create-kpi
+POST https://connect.mindcloud.co/v2/universal/apps/weekdone/actions/create-kpi/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Weekdone `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Weekdone `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/weekdone/latest/actions/create-kpi" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weekdone/actions/create-kpi/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "description": "string",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "description": "string",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/weekdone/latest/actions/create-kpi', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weekdone/actions/create-kpi/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/weekdone
   },
   body: JSON.stringify({
     connectionId,
-    "description": "string",
-    "type": "string"
+    arguments: {
+      "description": "string",
+      "type": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

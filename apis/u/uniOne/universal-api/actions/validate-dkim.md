@@ -3,28 +3,38 @@
 Validates DKIM records for a domain in UniOne.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/uniOne/latest/actions/validate-dkim
+POST https://connect.mindcloud.co/v2/universal/apps/uniOne/actions/validate-dkim/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UniOne `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UniOne `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uniOne/latest/actions/validate-dkim?connectionId=$CONNECTION_ID&domain=mindcloud.co" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uniOne/actions/validate-dkim/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "mindcloud.co"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "domain": "mindcloud.co"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uniOne/latest/actions/validate-dkim?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uniOne/actions/validate-dkim/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "domain": "mindcloud.co"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

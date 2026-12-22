@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/get-template-sample-data
+POST https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/get-template-sample-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Docmosis `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Docmosis `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/get-template-sample-data?connectionId=$CONNECTION_ID&templateName=%2Fmindcloud%2Fstage3%2Fdocmosis-stage3-template.docx" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/get-template-sample-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateName": "/mindcloud/stage3/docmosis-stage3-template.docx"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "templateName": "/mindcloud/stage3/docmosis-stage3-template.docx"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/get-template-sample-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/get-template-sample-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "templateName": "/mindcloud/stage3/docmosis-stage3-template.docx"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

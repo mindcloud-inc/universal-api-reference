@@ -3,37 +3,41 @@
 Updates a document in SigningHub.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/update-document
+POST https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/update-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SigningHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SigningHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/update-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/update-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "packageId": "11191608",
-  "documentId": "13459159",
-  "file": "Raw binary PDF content"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "packageId": "11191608",
+    "documentId": "13459159",
+    "file": "Raw binary PDF content"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/update-document', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/update-document/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "packageId": "11191608",
-    "documentId": "13459159",
-    "file": "Raw binary PDF content"
+    arguments: {
+      "packageId": "11191608",
+      "documentId": "13459159",
+      "file": "Raw binary PDF content"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

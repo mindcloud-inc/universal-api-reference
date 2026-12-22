@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Picsart connection described in [au
 Retrieves your remaining Picsart credits balance.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/picsart/latest/actions/get-credits-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/picsart/actions/get-credits-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/picsart/latest/actions/get-credits-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/picsart/actions/get-credits-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,17 +53,19 @@ See the full [Get Credits Balance action reference](actions/get-credits-balance.
 Creates an adjusted image in Picsart.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/picsart/latest/actions/adjust-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/picsart/actions/adjust-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/picsart/latest/actions/adjust-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/picsart/actions/adjust-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -64,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/picsart/
   },
   body: JSON.stringify({
     connectionId,
-    "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png"
+    arguments: {
+      "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png"
+    }
   })
 });
 

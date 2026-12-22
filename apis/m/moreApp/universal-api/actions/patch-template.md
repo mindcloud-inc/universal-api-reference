@@ -3,37 +3,41 @@
 Updates specific template properties in MoreApp.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/moreApp/latest/actions/patch-template
+POST https://connect.mindcloud.co/v2/universal/apps/moreApp/actions/patch-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MoreApp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MoreApp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/moreApp/latest/actions/patch-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moreApp/actions/patch-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": 1,
-  "formId": "string",
-  "meta.description": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": 1,
+    "formId": "string",
+    "meta.description": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moreApp/latest/actions/patch-template', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moreApp/actions/patch-template/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "customerId": 1,
-    "formId": "string",
-    "meta.description": "string"
+    arguments: {
+      "customerId": 1,
+      "formId": "string",
+      "meta.description": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

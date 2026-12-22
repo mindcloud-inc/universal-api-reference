@@ -3,30 +3,42 @@
 Retrieves a Hebrew date from Gregorian date parts in Hebcal.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/hebcal/latest/actions/get-hebrew-date-from-gregorian-parts
+POST https://connect.mindcloud.co/v2/universal/apps/hebcal/actions/get-hebrew-date-from-gregorian-parts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hebcal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hebcal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hebcal/latest/actions/get-hebrew-date-from-gregorian-parts?connectionId=$CONNECTION_ID&gy=string&gm=string&gd=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hebcal/actions/get-hebrew-date-from-gregorian-parts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "gy": "string",
+    "gm": "string",
+    "gd": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "gy": "string",
-  "gm": "string",
-  "gd": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hebcal/latest/actions/get-hebrew-date-from-gregorian-parts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hebcal/actions/get-hebrew-date-from-gregorian-parts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "gy": "string",
+      "gm": "string",
+      "gd": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

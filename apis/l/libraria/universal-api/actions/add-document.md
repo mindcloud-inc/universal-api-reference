@@ -3,25 +3,27 @@
 Add a new document to your library via scraping or raw text.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/libraria/latest/actions/add-document
+POST https://connect.mindcloud.co/v2/universal/apps/libraria/actions/add-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Libraria `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Libraria `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/libraria/latest/actions/add-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/libraria/actions/add-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "libraryId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "libraryId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/libraria/latest/actions/add-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/libraria/actions/add-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/libraria
   },
   body: JSON.stringify({
     connectionId,
-    "libraryId": "string"
+    arguments: {
+      "libraryId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

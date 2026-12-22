@@ -3,33 +3,37 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/cancel-pause-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/cancel-pause-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SureCart `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SureCart `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/cancel-pause-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/cancel-pause-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "cc7985b7-6738-45e2-8910-146bc0582404"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "cc7985b7-6738-45e2-8910-146bc0582404"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/cancel-pause-subscription', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/cancel-pause-subscription/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "cc7985b7-6738-45e2-8910-146bc0582404"
+    arguments: {
+      "id": "cc7985b7-6738-45e2-8910-146bc0582404"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

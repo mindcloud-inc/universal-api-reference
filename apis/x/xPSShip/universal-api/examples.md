@@ -7,19 +7,26 @@ These examples use the MindCloud API key and XPS Ship connection described in [a
 Retrieves shipping services from XPS Ship.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xPSShip/latest/actions/list-services?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xPSShip/actions/list-services/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/xPSShip/latest/actions/list-services?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xPSShip/actions/list-services/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,29 +63,33 @@ See the full [List Services action reference](actions/list-services.md), or [try
 Assigns tags to an order in XPS Ship.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/xPSShip/latest/actions/assign-tags-to-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xPSShip/actions/assign-tags-to-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "integrationId": "string",
-  "orderId": "string",
-  "tagIds": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "integrationId": "string",
+    "orderId": "string",
+    "tagIds": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xPSShip/latest/actions/assign-tags-to-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xPSShip/actions/assign-tags-to-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "integrationId": "string",
-    "orderId": "string",
-    "tagIds": "string"
+    arguments: {
+      "integrationId": "string",
+      "orderId": "string",
+      "tagIds": "string"
+    }
   })
 });
 

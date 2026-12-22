@@ -11,62 +11,67 @@ Manage webinars, broadcasts, subscribers, and webinar engagement
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Account Metadata](actions/retrieve-account-metadata.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webinarGeek/latest/actions/retrieve-account-metadata?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webinarGeek/actions/retrieve-account-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Account Metadata](actions/retrieve-account-metadata.md) | GET |  |
+| [Retrieve Account Metadata](actions/retrieve-account-metadata.md) | read |  |
 
 ### Broadcast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Broadcasts](actions/list-broadcasts.md) | GET |  |
-| [Retrieve Broadcast](actions/retrieve-broadcast.md) | GET |  |
+| [List Broadcasts](actions/list-broadcasts.md) | read |  |
+| [Retrieve Broadcast](actions/retrieve-broadcast.md) | read |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Messages](actions/list-messages.md) | GET |  |
+| [List Messages](actions/list-messages.md) | read |  |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscription Payments](actions/list-subscription-payments.md) | GET |  |
+| [List Subscription Payments](actions/list-subscription-payments.md) | read |  |
 
 ### Question
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Questions](actions/list-questions.md) | GET |  |
+| [List Questions](actions/list-questions.md) | read |  |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscriptions](actions/list-subscriptions.md) | GET |  |
-| [Retrieve Subscription](actions/retrieve-subscription.md) | GET |  |
-| [Subscribe to Broadcast](actions/subscribe-to-broadcast.md) | POST |  |
+| [List Subscriptions](actions/list-subscriptions.md) | read |  |
+| [Retrieve Subscription](actions/retrieve-subscription.md) | read |  |
+| [Subscribe to Broadcast](actions/subscribe-to-broadcast.md) | create |  |
 
 ### Webinar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webinars](actions/list-webinars.md) | GET |  |
-| [Retrieve Webinar](actions/retrieve-webinar.md) | GET |  |
+| [List Webinars](actions/list-webinars.md) | read |  |
+| [Retrieve Webinar](actions/retrieve-webinar.md) | read |  |
 

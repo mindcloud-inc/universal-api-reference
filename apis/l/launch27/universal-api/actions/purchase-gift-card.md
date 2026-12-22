@@ -3,30 +3,32 @@
 Creates a new gift card purchase in Launch27.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/launch27/latest/actions/purchase-gift-card
+POST https://connect.mindcloud.co/v2/universal/apps/launch27/actions/purchase-gift-card/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Launch27 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Launch27 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/launch27/latest/actions/purchase-gift-card" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/launch27/actions/purchase-gift-card/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recipient_name": "Ava Chen",
-  "recipient_email": "ava@example.com",
-  "sender_name": "Ava Chen",
-  "sender_email": "ava@example.com",
-  "message": "string",
-  "amount": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recipient_name": "Ava Chen",
+    "recipient_email": "ava@example.com",
+    "sender_name": "Ava Chen",
+    "sender_email": "ava@example.com",
+    "message": "string",
+    "amount": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/launch27/latest/actions/purchase-gift-card', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/launch27/actions/purchase-gift-card/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/launch27
   },
   body: JSON.stringify({
     connectionId,
-    "recipient_name": "Ava Chen",
-    "recipient_email": "ava@example.com",
-    "sender_name": "Ava Chen",
-    "sender_email": "ava@example.com",
-    "message": "string",
-    "amount": 1
+    arguments: {
+      "recipient_name": "Ava Chen",
+      "recipient_email": "ava@example.com",
+      "sender_name": "Ava Chen",
+      "sender_email": "ava@example.com",
+      "message": "string",
+      "amount": 1
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

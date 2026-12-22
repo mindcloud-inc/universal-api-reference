@@ -3,26 +3,28 @@
 Creates a client in OneSuite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/create-client
+POST https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/create-client/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OneSuite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OneSuite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "0",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "0",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oneSuite
   },
   body: JSON.stringify({
     connectionId,
-    "type": "0",
-    "name": "Ava Chen"
+    arguments: {
+      "type": "0",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 Creates a new story version in Storydoc.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/storydoc/latest/actions/create-story-version
+POST https://connect.mindcloud.co/v2/universal/apps/storydoc/actions/create-story-version/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Storydoc `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Storydoc `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/storydoc/latest/actions/create-story-version" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/storydoc/actions/create-story-version/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "storyId": "string",
-  "senderEmail": "ava@example.com",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "storyId": "string",
+    "senderEmail": "ava@example.com",
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/storydoc/latest/actions/create-story-version', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/storydoc/actions/create-story-version/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/storydoc
   },
   body: JSON.stringify({
     connectionId,
-    "storyId": "string",
-    "senderEmail": "ava@example.com",
-    "data": {}
+    arguments: {
+      "storyId": "string",
+      "senderEmail": "ava@example.com",
+      "data": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

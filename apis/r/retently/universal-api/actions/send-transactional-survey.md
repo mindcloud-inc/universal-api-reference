@@ -3,32 +3,34 @@
 Sends a transactional survey through Retently.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/retently/latest/actions/send-transactional-survey
+POST https://connect.mindcloud.co/v2/universal/apps/retently/actions/send-transactional-survey/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Retently `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Retently `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/retently/latest/actions/send-transactional-survey" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retently/actions/send-transactional-survey/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaign": "string",
-  "subscribers[]": [
-    "string"
-  ],
-  "subscribers[].email": "ava@example.com",
-  "subscribers[].properties[].label": "string",
-  "subscribers[].properties[].type": "string",
-  "subscribers[].properties[].value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaign": "string",
+    "subscribers[]": [
+      "string"
+    ],
+    "subscribers[].email": "ava@example.com",
+    "subscribers[].properties[].label": "string",
+    "subscribers[].properties[].type": "string",
+    "subscribers[].properties[].value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/retently/latest/actions/send-transactional-survey', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/retently/actions/send-transactional-survey/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -36,12 +38,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/retently
   },
   body: JSON.stringify({
     connectionId,
-    "campaign": "string",
-    "subscribers[]": ["string"],
-    "subscribers[].email": "ava@example.com",
-    "subscribers[].properties[].label": "string",
-    "subscribers[].properties[].type": "string",
-    "subscribers[].properties[].value": "string"
+    arguments: {
+      "campaign": "string",
+      "subscribers[]": ["string"],
+      "subscribers[].email": "ava@example.com",
+      "subscribers[].properties[].label": "string",
+      "subscribers[].properties[].type": "string",
+      "subscribers[].properties[].value": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

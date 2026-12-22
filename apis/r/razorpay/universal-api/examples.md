@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Razorpay connection described in [a
 Retrieves a dispute from Razorpay by ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/razorpay/latest/actions/get-dispute?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/razorpay/actions/get-dispute/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/razorpay/latest/actions/get-dispute?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/razorpay/actions/get-dispute/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -94,25 +104,29 @@ See the full [Get Dispute action reference](actions/get-dispute.md), or [try it 
 Accepts a dispute in Razorpay as lost.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/razorpay/latest/actions/accept-dispute" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/razorpay/actions/accept-dispute/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/razorpay/latest/actions/accept-dispute', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/razorpay/actions/accept-dispute/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

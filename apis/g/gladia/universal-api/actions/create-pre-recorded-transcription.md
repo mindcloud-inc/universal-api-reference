@@ -3,25 +3,27 @@
 Creates a pre-recorded transcription job in Gladia.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gladia/latest/actions/create-pre-recorded-transcription
+POST https://connect.mindcloud.co/v2/universal/apps/gladia/actions/create-pre-recorded-transcription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Gladia `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Gladia `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gladia/latest/actions/create-pre-recorded-transcription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gladia/actions/create-pre-recorded-transcription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "audioUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audioUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gladia/latest/actions/create-pre-recorded-transcription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gladia/actions/create-pre-recorded-transcription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gladia/l
   },
   body: JSON.stringify({
     connectionId,
-    "audioUrl": "https://example.com"
+    arguments: {
+      "audioUrl": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Mem connection described in [authen
 Retrieves notes from Mem.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mem/latest/actions/list-notes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mem/actions/list-notes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mem/latest/actions/list-notes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mem/actions/list-notes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,17 +68,19 @@ See the full [List Notes action reference](actions/list-notes.md), or [try it in
 Creates a new collection in Mem.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mem/latest/actions/create-collection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mem/actions/create-collection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mem/latest/actions/create-collection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mem/actions/create-collection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,7 +88,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mem/late
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string"
+    arguments: {
+      "title": "string"
+    }
   })
 });
 

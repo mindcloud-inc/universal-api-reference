@@ -3,35 +3,39 @@
 Renames a contact tag in Constant Contact.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/constantContact/latest/actions/update-contact-tag
+POST https://connect.mindcloud.co/v2/universal/apps/constantContact/actions/update-contact-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Constant Contact `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Constant Contact `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/constantContact/latest/actions/update-contact-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/constantContact/actions/update-contact-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tagId": "cc4f2295-76bd-44f3-a07f-1ea4be3f1473",
-  "name": "VIP Customers"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tagId": "cc4f2295-76bd-44f3-a07f-1ea4be3f1473",
+    "name": "VIP Customers"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/constantContact/latest/actions/update-contact-tag', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/constantContact/actions/update-contact-tag/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "tagId": "cc4f2295-76bd-44f3-a07f-1ea4be3f1473",
-    "name": "VIP Customers"
+    arguments: {
+      "tagId": "cc4f2295-76bd-44f3-a07f-1ea4be3f1473",
+      "name": "VIP Customers"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

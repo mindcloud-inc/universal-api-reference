@@ -11,106 +11,111 @@ Sell products, manage subscriptions, process orders, and operate a commerce stor
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Account](actions/retrieve-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/retrieve-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/retrieve-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Account](actions/retrieve-account.md) | GET |  |
-| [Update Account](actions/update-account.md) | PUT |  |
+| [Retrieve Account](actions/retrieve-account.md) | read |  |
+| [Update Account](actions/update-account.md) | update |  |
 
 ### Checkout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Checkout](actions/create-checkout.md) | POST |  |
-| [List Checkouts](actions/list-checkouts.md) | GET |  |
-| [Retrieve Checkout](actions/retrieve-checkout.md) | GET |  |
-| [Update Checkout](actions/update-checkout.md) | PUT |  |
+| [Create Checkout](actions/create-checkout.md) | create |  |
+| [List Checkouts](actions/list-checkouts.md) | read |  |
+| [Retrieve Checkout](actions/retrieve-checkout.md) | read |  |
+| [Update Checkout](actions/update-checkout.md) | update |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [Delete Customer](actions/delete-customer.md) | DELETE |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Retrieve Customer](actions/retrieve-customer.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [Delete Customer](actions/delete-customer.md) | delete |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Retrieve Customer](actions/retrieve-customer.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Orders](actions/list-orders.md) | GET |  |
-| [Retrieve Order](actions/retrieve-order.md) | GET |  |
+| [List Orders](actions/list-orders.md) | read |  |
+| [Retrieve Order](actions/retrieve-order.md) | read |  |
 
 ### Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Price](actions/create-price.md) | POST |  |
-| [Delete Price](actions/delete-price.md) | DELETE |  |
-| [List Prices](actions/list-prices.md) | GET |  |
-| [Retrieve Price](actions/retrieve-price.md) | GET |  |
-| [Update Price](actions/update-price.md) | PUT |  |
+| [Create Price](actions/create-price.md) | create |  |
+| [Delete Price](actions/delete-price.md) | delete |  |
+| [List Prices](actions/list-prices.md) | read |  |
+| [Retrieve Price](actions/retrieve-price.md) | read |  |
+| [Update Price](actions/update-price.md) | update |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Delete Product](actions/delete-product.md) | DELETE |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [Retrieve Product](actions/retrieve-product.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Delete Product](actions/delete-product.md) | delete |  |
+| [List Products](actions/list-products.md) | read |  |
+| [Retrieve Product](actions/retrieve-product.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Purchases](actions/list-purchases.md) | GET |  |
-| [Retrieve Purchase](actions/retrieve-purchase.md) | GET |  |
-| [Revoke Purchase](actions/revoke-purchase.md) | PUT |  |
-| [Update Purchase](actions/update-purchase.md) | PUT |  |
+| [List Purchases](actions/list-purchases.md) | read |  |
+| [Retrieve Purchase](actions/retrieve-purchase.md) | read |  |
+| [Revoke Purchase](actions/revoke-purchase.md) | update |  |
+| [Update Purchase](actions/update-purchase.md) | update |  |
 
 ### Refund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Refund](actions/create-refund.md) | POST |  |
-| [List Refunds](actions/list-refunds.md) | GET |  |
-| [Retrieve Refund](actions/retrieve-refund.md) | GET |  |
+| [Create Refund](actions/create-refund.md) | create |  |
+| [List Refunds](actions/list-refunds.md) | read |  |
+| [Retrieve Refund](actions/retrieve-refund.md) | read |  |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel/Pause Subscription](actions/cancel-pause-subscription.md) | PUT |  |
-| [Create Subscription](actions/create-subscription.md) | POST |  |
-| [List Subscriptions](actions/list-subscriptions.md) | GET |  |
-| [Retrieve Subscription](actions/retrieve-subscription.md) | GET |  |
-| [Update Subscription](actions/update-subscription.md) | PUT |  |
+| [Cancel/Pause Subscription](actions/cancel-pause-subscription.md) | update |  |
+| [Create Subscription](actions/create-subscription.md) | create |  |
+| [List Subscriptions](actions/list-subscriptions.md) | read |  |
+| [Retrieve Subscription](actions/retrieve-subscription.md) | read |  |
+| [Update Subscription](actions/update-subscription.md) | update |  |
 
 ### Webhook Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Endpoint](actions/create-webhook-endpoint.md) | POST |  |
-| [List Webhook Endpoints](actions/list-webhook-endpoints.md) | GET |  |
-| [Retrieve Webhook Endpoint](actions/retrieve-webhook-endpoint.md) | GET |  |
-| [Test Webhook Endpoint](actions/test-webhook-endpoint.md) | PUT |  |
-| [Update Webhook Endpoint](actions/update-webhook-endpoint.md) | PUT |  |
+| [Create Webhook Endpoint](actions/create-webhook-endpoint.md) | create |  |
+| [List Webhook Endpoints](actions/list-webhook-endpoints.md) | read |  |
+| [Retrieve Webhook Endpoint](actions/retrieve-webhook-endpoint.md) | read |  |
+| [Test Webhook Endpoint](actions/test-webhook-endpoint.md) | update |  |
+| [Update Webhook Endpoint](actions/update-webhook-endpoint.md) | update |  |
 

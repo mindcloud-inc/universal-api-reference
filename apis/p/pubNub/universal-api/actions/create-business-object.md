@@ -3,41 +3,20 @@
 Creates a business object in PubNub Illuminate.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pubNub/latest/actions/create-business-object
+POST https://connect.mindcloud.co/v2/universal/apps/pubNub/actions/create-business-object/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PubNub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PubNub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pubNub/latest/actions/create-business-object" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pubNub/actions/create-business-object/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fields[0].jsonFieldType": "TEXT",
-  "fields[0].jsonPath": "$.message.body.event",
-  "fields[0].name": "Event",
-  "fields[0].source": "JSONPATH",
-  "fields[1].jsonFieldType": "NUMERIC",
-  "fields[1].jsonPath": "$.message.body.data.player_id",
-  "fields[1].name": "Player ID",
-  "fields[1].source": "JSONPATH",
-  "isActive": "false",
-  "name": "Ava Chen"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pubNub/latest/actions/create-business-object', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "fields[0].jsonFieldType": "TEXT",
     "fields[0].jsonPath": "$.message.body.event",
     "fields[0].name": "Event",
@@ -48,6 +27,31 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pubNub/l
     "fields[1].source": "JSONPATH",
     "isActive": "false",
     "name": "Ava Chen"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pubNub/actions/create-business-object/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fields[0].jsonFieldType": "TEXT",
+      "fields[0].jsonPath": "$.message.body.event",
+      "fields[0].name": "Event",
+      "fields[0].source": "JSONPATH",
+      "fields[1].jsonFieldType": "NUMERIC",
+      "fields[1].jsonPath": "$.message.body.data.player_id",
+      "fields[1].name": "Player ID",
+      "fields[1].source": "JSONPATH",
+      "isActive": "false",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -56,7 +60,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

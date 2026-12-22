@@ -3,27 +3,29 @@
 Creates a custom layer export in Felt.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/felt/latest/actions/create-custom-layer-export
+POST https://connect.mindcloud.co/v2/universal/apps/felt/actions/create-custom-layer-export/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Felt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Felt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/felt/latest/actions/create-custom-layer-export" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/felt/actions/create-custom-layer-export/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mapId": "string",
-  "layerId": "string",
-  "outputFormat": "CSV"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mapId": "string",
+    "layerId": "string",
+    "outputFormat": "CSV"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/felt/latest/actions/create-custom-layer-export', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/felt/actions/create-custom-layer-export/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/felt/lat
   },
   body: JSON.stringify({
     connectionId,
-    "mapId": "string",
-    "layerId": "string",
-    "outputFormat": "CSV"
+    arguments: {
+      "mapId": "string",
+      "layerId": "string",
+      "outputFormat": "CSV"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

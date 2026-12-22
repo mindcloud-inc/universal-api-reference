@@ -11,39 +11,44 @@ Manage Formbricks surveys, responses, contacts, and webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Me](actions/get-me.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/formbricks/latest/actions/get-me?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formbricks/actions/get-me/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client Response](actions/create-client-response.md) | POST | Creates a new client response in Formbricks. |
-| [Get Response](actions/get-response.md) | GET | Retrieves a response from Formbricks. |
-| [Get Responses](actions/get-responses.md) | GET | Retrieves responses from Formbricks. |
-| [Update Client Response](actions/update-client-response.md) | PUT | Updates an existing client response in Formbricks. |
+| [Create Client Response](actions/create-client-response.md) | create | Creates a new client response in Formbricks. |
+| [Get Response](actions/get-response.md) | read | Retrieves a response from Formbricks. |
+| [Get Responses](actions/get-responses.md) | read | Retrieves responses from Formbricks. |
+| [Update Client Response](actions/update-client-response.md) | update | Updates an existing client response in Formbricks. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Me](actions/get-me.md) | GET | Retrieves the current user from Formbricks. |
+| [Get Me](actions/get-me.md) | read | Retrieves the current user from Formbricks. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Formbricks. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from Formbricks. |
-| [Get Webhooks](actions/get-webhooks.md) | GET | Retrieves webhooks from Formbricks. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Formbricks. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from Formbricks. |
+| [Get Webhooks](actions/get-webhooks.md) | read | Retrieves webhooks from Formbricks. |
 

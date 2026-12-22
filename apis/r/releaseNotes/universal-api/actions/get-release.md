@@ -3,29 +3,40 @@
 Retrieves a release from ReleaseNotes.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/releaseNotes/latest/actions/get-release
+POST https://connect.mindcloud.co/v2/universal/apps/releaseNotes/actions/get-release/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ReleaseNotes `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ReleaseNotes `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/releaseNotes/latest/actions/get-release?connectionId=$CONNECTION_ID&projectId=11233&releaseId=bK7cG" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/releaseNotes/actions/get-release/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "11233",
+    "releaseId": "bK7cG"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "11233",
-  "releaseId": "bK7cG"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/releaseNotes/latest/actions/get-release?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/releaseNotes/actions/get-release/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "11233",
+      "releaseId": "bK7cG"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

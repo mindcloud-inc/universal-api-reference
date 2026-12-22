@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Checkmk connection described in [au
 Retrieves activation run details from Checkmk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/checkmk/latest/actions/get-activation-run?connectionId=$CONNECTION_ID&activationId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkmk/actions/get-activation-run/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activationId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "activationId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/checkmk/latest/actions/get-activation-run?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkmk/actions/get-activation-run/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "activationId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +59,20 @@ See the full [Get Activation Run action reference](actions/get-activation-run.md
 Creates host problem acknowledgements in Checkmk.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/checkmk/latest/actions/acknowledge-host-problems" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkmk/actions/acknowledge-host-problems/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hostName": "Ava Chen",
-  "comment": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hostName": "Ava Chen",
+    "comment": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/checkmk/latest/actions/acknowledge-host-problems', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkmk/actions/acknowledge-host-problems/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +80,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/checkmk/
   },
   body: JSON.stringify({
     connectionId,
-    "hostName": "Ava Chen",
-    "comment": "string"
+    arguments: {
+      "hostName": "Ava Chen",
+      "comment": "string"
+    }
   })
 });
 

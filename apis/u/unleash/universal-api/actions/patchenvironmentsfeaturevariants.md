@@ -3,39 +3,43 @@
 Patches feature variants in an environment in Unleash.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/unleash/latest/actions/patchenvironmentsfeaturevariants
+POST https://connect.mindcloud.co/v2/universal/apps/unleash/actions/patchenvironmentsfeaturevariants/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unleash `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unleash `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/unleash/latest/actions/patchenvironmentsfeaturevariants" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unleash/actions/patchenvironmentsfeaturevariants/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "featureName": "Ava Chen",
-  "body": {},
-  "environment": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "featureName": "Ava Chen",
+    "body": {},
+    "environment": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unleash/latest/actions/patchenvironmentsfeaturevariants', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unleash/actions/patchenvironmentsfeaturevariants/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "featureName": "Ava Chen",
-    "body": {},
-    "environment": "string"
+    arguments: {
+      "projectId": "string",
+      "featureName": "Ava Chen",
+      "body": {},
+      "environment": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

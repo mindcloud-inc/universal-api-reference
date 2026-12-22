@@ -11,27 +11,32 @@ Convert files and extract OCR text with the Convertio API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Conversions](actions/list-conversions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/convertio/latest/actions/list-conversions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convertio/actions/list-conversions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Conversion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Conversion](actions/delete-conversion.md) | DELETE | Deletes or cancels a conversion from Convertio. |
-| [Get Conversion Status](actions/get-conversion-status.md) | GET | Retrieves a conversion status from Convertio. |
-| [Get Result File Content](actions/get-result-file-content.md) | GET | Retrieves converted file content from Convertio. |
-| [List Conversions](actions/list-conversions.md) | GET | Retrieves conversions and statuses from Convertio. |
-| [Start Conversion](actions/start-conversion.md) | POST | Starts a conversion in Convertio. |
-| [Upload Conversion File](actions/upload-conversion-file.md) | PUT | Uploads a file for a conversion in Convertio. |
+| [Delete Conversion](actions/delete-conversion.md) | delete | Deletes or cancels a conversion from Convertio. |
+| [Get Conversion Status](actions/get-conversion-status.md) | read | Retrieves a conversion status from Convertio. |
+| [Get Result File Content](actions/get-result-file-content.md) | read | Retrieves converted file content from Convertio. |
+| [List Conversions](actions/list-conversions.md) | read | Retrieves conversions and statuses from Convertio. |
+| [Start Conversion](actions/start-conversion.md) | create | Starts a conversion in Convertio. |
+| [Upload Conversion File](actions/upload-conversion-file.md) | update | Uploads a file for a conversion in Convertio. |
 

@@ -11,75 +11,80 @@ Build chatbots and manage bot content and audiences
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Bots](actions/list-bots.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/botStar/latest/actions/list-bots?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botStar/actions/list-bots/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Bot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bot](actions/create-bot.md) | POST |  |
-| [Get Bot](actions/get-bot.md) | GET |  |
-| [List Bots](actions/list-bots.md) | GET |  |
-| [Publish Bot](actions/publish-bot.md) | PUT |  |
+| [Create Bot](actions/create-bot.md) | create |  |
+| [Get Bot](actions/get-bot.md) | read |  |
+| [List Bots](actions/list-bots.md) | read |  |
+| [Publish Bot](actions/publish-bot.md) | update |  |
 
 ### Bot Attribute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bot Attribute](actions/create-bot-attribute.md) | POST |  |
-| [Delete Bot Attribute](actions/delete-bot-attribute.md) | DELETE |  |
-| [List Bot Attributes](actions/list-bot-attributes.md) | GET |  |
-| [Update Bot Attribute](actions/update-bot-attribute.md) | PUT |  |
+| [Create Bot Attribute](actions/create-bot-attribute.md) | create |  |
+| [Delete Bot Attribute](actions/delete-bot-attribute.md) | delete |  |
+| [List Bot Attributes](actions/list-bot-attributes.md) | read |  |
+| [Update Bot Attribute](actions/update-bot-attribute.md) | update |  |
 
 ### Cms Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create CMS Entity](actions/create-cms-entity.md) | POST |  |
-| [Delete CMS Entity](actions/delete-cms-entity.md) | DELETE |  |
-| [Get CMS Entity](actions/get-cms-entity.md) | GET |  |
-| [List CMS Entities](actions/list-cms-entities.md) | GET |  |
-| [Update CMS Entity](actions/update-cms-entity.md) | PUT |  |
+| [Create CMS Entity](actions/create-cms-entity.md) | create |  |
+| [Delete CMS Entity](actions/delete-cms-entity.md) | delete |  |
+| [Get CMS Entity](actions/get-cms-entity.md) | read |  |
+| [List CMS Entities](actions/list-cms-entities.md) | read |  |
+| [Update CMS Entity](actions/update-cms-entity.md) | update |  |
 
 ### Cms Entity Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create CMS Entity Fields](actions/create-cms-entity-fields.md) | POST |  |
-| [Delete CMS Entity Fields](actions/delete-cms-entity-fields.md) | DELETE |  |
-| [Update CMS Entity Fields](actions/update-cms-entity-fields.md) | PUT |  |
+| [Create CMS Entity Fields](actions/create-cms-entity-fields.md) | create |  |
+| [Delete CMS Entity Fields](actions/delete-cms-entity-fields.md) | delete |  |
+| [Update CMS Entity Fields](actions/update-cms-entity-fields.md) | update |  |
 
 ### Cms Entity Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create CMS Entity Item](actions/create-cms-entity-item.md) | POST |  |
-| [Delete CMS Entity Item](actions/delete-cms-entity-item.md) | DELETE |  |
-| [Get CMS Entity Item](actions/get-cms-entity-item.md) | GET |  |
-| [List CMS Entity Items](actions/list-cms-entity-items.md) | GET |  |
-| [Update CMS Entity Item](actions/update-cms-entity-item.md) | PUT |  |
+| [Create CMS Entity Item](actions/create-cms-entity-item.md) | create |  |
+| [Delete CMS Entity Item](actions/delete-cms-entity-item.md) | delete |  |
+| [Get CMS Entity Item](actions/get-cms-entity-item.md) | read |  |
+| [List CMS Entity Items](actions/list-cms-entity-items.md) | read |  |
+| [Update CMS Entity Item](actions/update-cms-entity-item.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET |  |
-| [Update User Attributes](actions/update-user-attributes.md) | PUT |  |
+| [Get User Info](actions/get-user-info.md) | read |  |
+| [Update User Attributes](actions/update-user-attributes.md) | update |  |
 
 ### User Attribute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User Attribute](actions/create-user-attribute.md) | POST |  |
+| [Create User Attribute](actions/create-user-attribute.md) | create |  |
 

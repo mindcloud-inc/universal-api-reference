@@ -11,226 +11,231 @@ Manage users, department memberships, form assignments, and reference data in Go
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goCanvas/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goCanvas/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (85)
 
 ### Available Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Tasks](actions/list-available-tasks.md) | GET |  |
+| [List Available Tasks](actions/list-available-tasks.md) | read |  |
 
 ### Binary Upload Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Binary Upload Statuses](actions/list-binary-upload-statuses.md) | GET |  |
+| [List Binary Upload Statuses](actions/list-binary-upload-statuses.md) | read |  |
 
 ### Cloud Save
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cloud Saves](actions/list-cloud-saves.md) | GET |  |
+| [List Cloud Saves](actions/list-cloud-saves.md) | read |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Child Companies](actions/list-child-companies.md) | GET |  |
+| [List Child Companies](actions/list-child-companies.md) | read |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Child Company](actions/create-child-company.md) | POST |  |
+| [Create Child Company](actions/create-child-company.md) | create |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [Delete Customer](actions/delete-customer.md) | DELETE |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Retrieve Customer](actions/retrieve-customer.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [Delete Customer](actions/delete-customer.md) | delete |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Retrieve Customer](actions/retrieve-customer.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
 
 ### Departments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Department](actions/create-department.md) | POST |  |
-| [List Departments](actions/list-departments.md) | GET |  |
-| [List Form Shared Departments](actions/list-form-shared-departments.md) | GET |  |
-| [Share Form with Departments](actions/share-form-with-departments.md) | POST |  |
+| [Create Department](actions/create-department.md) | create |  |
+| [List Departments](actions/list-departments.md) | read |  |
+| [List Form Shared Departments](actions/list-form-shared-departments.md) | read |  |
+| [Share Form with Departments](actions/share-form-with-departments.md) | create |  |
 
 ### Dispatch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dispatch](actions/create-dispatch.md) | POST |  |
-| [Delete Dispatch](actions/delete-dispatch.md) | DELETE |  |
-| [List Dispatches](actions/list-dispatches.md) | GET |  |
-| [Mark Dispatch as Received](actions/mark-dispatch-as-received.md) | PUT |  |
-| [Retrieve Dispatch](actions/retrieve-dispatch.md) | GET |  |
+| [Create Dispatch](actions/create-dispatch.md) | create |  |
+| [Delete Dispatch](actions/delete-dispatch.md) | delete |  |
+| [List Dispatches](actions/list-dispatches.md) | read |  |
+| [Mark Dispatch as Received](actions/mark-dispatch-as-received.md) | update |  |
+| [Retrieve Dispatch](actions/retrieve-dispatch.md) | read |  |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Form](actions/delete-form.md) | DELETE |  |
-| [List Forms](actions/list-forms.md) | GET |  |
-| [Retrieve Basic Form PDF](actions/retrieve-basic-form-pdf.md) | GET |  |
-| [Retrieve Form](actions/retrieve-form.md) | GET |  |
+| [Delete Form](actions/delete-form.md) | delete |  |
+| [List Forms](actions/list-forms.md) | read |  |
+| [Retrieve Basic Form PDF](actions/retrieve-basic-form-pdf.md) | read |  |
+| [Retrieve Form](actions/retrieve-form.md) | read |  |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Form to Group](actions/assign-form-to-group.md) | POST |  |
-| [Assign User to Group](actions/assign-user-to-group.md) | POST |  |
-| [Create Group](actions/create-group.md) | POST |  |
-| [Delete Group](actions/delete-group.md) | DELETE |  |
-| [List Groups](actions/list-groups.md) | GET |  |
-| [Remove Form from Group](actions/remove-form-from-group.md) | DELETE |  |
-| [Remove User from Group](actions/remove-user-from-group.md) | DELETE |  |
-| [Retrieve Group](actions/retrieve-group.md) | GET |  |
+| [Assign Form to Group](actions/assign-form-to-group.md) | create |  |
+| [Assign User to Group](actions/assign-user-to-group.md) | create |  |
+| [Create Group](actions/create-group.md) | create |  |
+| [Delete Group](actions/delete-group.md) | delete |  |
+| [List Groups](actions/list-groups.md) | read |  |
+| [Remove Form from Group](actions/remove-form-from-group.md) | delete |  |
+| [Remove User from Group](actions/remove-user-from-group.md) | delete |  |
+| [Retrieve Group](actions/retrieve-group.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sites](actions/list-sites.md) | GET |  |
-| [List Tracker Locations](actions/list-tracker-locations.md) | GET |  |
+| [List Sites](actions/list-sites.md) | read |  |
+| [List Tracker Locations](actions/list-tracker-locations.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Project](actions/retrieve-project.md) | GET |  |
+| [Retrieve Project](actions/retrieve-project.md) | read |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
-| [Delete Project](actions/delete-project.md) | DELETE |  |
-| [List Projects](actions/list-projects.md) | GET |  |
-| [Update Project](actions/update-project.md) | PUT |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [Delete Project](actions/delete-project.md) | delete |  |
+| [List Projects](actions/list-projects.md) | read |  |
+| [Update Project](actions/update-project.md) | update |  |
 
 ### Reference Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Reference Data](actions/create-reference-data.md) | POST |  |
-| [List Reference Data](actions/list-reference-data.md) | GET |  |
-| [Retrieve Reference Data](actions/retrieve-reference-data.md) | GET |  |
-| [Update Reference Data](actions/update-reference-data.md) | PUT |  |
+| [Create Reference Data](actions/create-reference-data.md) | create |  |
+| [List Reference Data](actions/list-reference-data.md) | read |  |
+| [Retrieve Reference Data](actions/retrieve-reference-data.md) | read |  |
+| [Update Reference Data](actions/update-reference-data.md) | update |  |
 
 ### Reference Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reference Images](actions/list-reference-images.md) | GET |  |
-| [Retrieve Multiple Reference Images](actions/retrieve-multiple-reference-images.md) | GET |  |
-| [Retrieve Reference Image](actions/retrieve-reference-image.md) | GET |  |
+| [List Reference Images](actions/list-reference-images.md) | read |  |
+| [Retrieve Multiple Reference Images](actions/retrieve-multiple-reference-images.md) | read |  |
+| [Retrieve Reference Image](actions/retrieve-reference-image.md) | read |  |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Submission Report PDF](actions/generate-submission-report-pdf.md) | GET |  |
-| [List Form Reports](actions/list-form-reports.md) | GET |  |
-| [Retrieve Form Report](actions/retrieve-form-report.md) | GET |  |
+| [Generate Submission Report PDF](actions/generate-submission-report-pdf.md) | read |  |
+| [List Form Reports](actions/list-form-reports.md) | read |  |
+| [Retrieve Form Report](actions/retrieve-form-report.md) | read |  |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Site](actions/create-site.md) | POST |  |
-| [Delete Site](actions/delete-site.md) | DELETE |  |
-| [Retrieve Site](actions/retrieve-site.md) | GET |  |
-| [Update Site](actions/update-site.md) | PUT |  |
+| [Create Site](actions/create-site.md) | create |  |
+| [Delete Site](actions/delete-site.md) | delete |  |
+| [Retrieve Site](actions/retrieve-site.md) | read |  |
+| [Update Site](actions/update-site.md) | update |  |
 
 ### Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Submission](actions/create-submission.md) | POST |  |
-| [Delete Submission](actions/delete-submission.md) | DELETE |  |
-| [List Submissions](actions/list-submissions.md) | GET |  |
-| [Replace Submission](actions/replace-submission.md) | PUT |  |
-| [Retrieve Default Submission PDF](actions/retrieve-default-submission-pdf.md) | GET |  |
-| [Retrieve Standard Submission PDF](actions/retrieve-standard-submission-pdf.md) | GET |  |
-| [Retrieve Submission](actions/retrieve-submission.md) | GET |  |
-| [Update Submission](actions/update-submission.md) | PUT |  |
+| [Create Submission](actions/create-submission.md) | create |  |
+| [Delete Submission](actions/delete-submission.md) | delete |  |
+| [List Submissions](actions/list-submissions.md) | read |  |
+| [Replace Submission](actions/replace-submission.md) | update |  |
+| [Retrieve Default Submission PDF](actions/retrieve-default-submission-pdf.md) | read |  |
+| [Retrieve Standard Submission PDF](actions/retrieve-standard-submission-pdf.md) | read |  |
+| [Retrieve Submission](actions/retrieve-submission.md) | read |  |
+| [Update Submission](actions/update-submission.md) | update |  |
 
 ### Submission Revision
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Submission Revisions](actions/list-submission-revisions.md) | GET |  |
+| [List Submission Revisions](actions/list-submission-revisions.md) | read |  |
 
 ### Submission Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Submission Value](actions/delete-submission-value.md) | DELETE |  |
-| [Retrieve Submission Value](actions/retrieve-submission-value.md) | GET |  |
+| [Delete Submission Value](actions/delete-submission-value.md) | delete |  |
+| [Retrieve Submission Value](actions/retrieve-submission-value.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User to Department](actions/add-user-to-department.md) | POST |  |
-| [Assign User to Form](actions/assign-user-to-form.md) | POST |  |
-| [Change User Password](actions/change-user-password.md) | PUT |  |
-| [Create User](actions/create-user.md) | POST |  |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Get Current User Capabilities](actions/get-current-user-capabilities.md) | GET |  |
-| [List Department Users](actions/list-department-users.md) | GET |  |
-| [List Form Users](actions/list-form-users.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
-| [Retrieve User](actions/retrieve-user.md) | GET |  |
-| [Unassign User from Form](actions/unassign-user-from-form.md) | DELETE |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Add User to Department](actions/add-user-to-department.md) | create |  |
+| [Assign User to Form](actions/assign-user-to-form.md) | create |  |
+| [Change User Password](actions/change-user-password.md) | update |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Get Current User Capabilities](actions/get-current-user-capabilities.md) | read |  |
+| [List Department Users](actions/list-department-users.md) | read |  |
+| [List Form Users](actions/list-form-users.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
+| [Retrieve User](actions/retrieve-user.md) | read |  |
+| [Unassign User from Form](actions/unassign-user-from-form.md) | delete |  |
+| [Update User](actions/update-user.md) | update |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
-| [Retrieve Webhook](actions/retrieve-webhook.md) | GET |  |
-| [Test Webhook](actions/test-webhook.md) | POST |  |
-| [Update Webhook](actions/update-webhook.md) | PUT |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
+| [Retrieve Webhook](actions/retrieve-webhook.md) | read |  |
+| [Test Webhook](actions/test-webhook.md) | create |  |
+| [Update Webhook](actions/update-webhook.md) | update |  |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Workflow](actions/retrieve-workflow.md) | GET |  |
+| [Retrieve Workflow](actions/retrieve-workflow.md) | read |  |
 
 ### Workflow Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workflow History](actions/list-workflow-history.md) | GET |  |
-| [List Workflow Submissions](actions/list-workflow-submissions.md) | GET |  |
+| [List Workflow History](actions/list-workflow-history.md) | read |  |
+| [List Workflow Submissions](actions/list-workflow-submissions.md) | read |  |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workflows](actions/list-workflows.md) | GET |  |
+| [List Workflows](actions/list-workflows.md) | read |  |
 

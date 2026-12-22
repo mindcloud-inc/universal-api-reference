@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Shippify connection described in [a
 Retrieves the list of supported countries from Shippify.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shippify/latest/actions/list-countries?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shippify/actions/list-countries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shippify/latest/actions/list-countries?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shippify/actions/list-countries/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,29 +59,33 @@ See the full [List Countries action reference](actions/list-countries.md), or [t
 Adds deliveries to an existing route in Shippify.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/shippify/latest/actions/add-deliveries-to-route" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shippify/actions/add-deliveries-to-route/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "routeId": "string",
-  "deliveries[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "routeId": "string",
+    "deliveries[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shippify/latest/actions/add-deliveries-to-route', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shippify/actions/add-deliveries-to-route/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "routeId": "string",
-    "deliveries[]": ["string"]
+    arguments: {
+      "routeId": "string",
+      "deliveries[]": ["string"]
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Bika.ai connection described in [au
 Retrieves system metadata from Bika.ai.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bikaai/latest/actions/get-system-meta?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bikaai/actions/get-system-meta/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bikaai/latest/actions/get-system-meta?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bikaai/actions/get-system-meta/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,19 +64,21 @@ See the full [Get System Meta action reference](actions/get-system-meta.md), or 
 Creates a database record in Bika.ai.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bikaai/latest/actions/create-database-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bikaai/actions/create-database-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "spaceId": "string",
-  "nodeId": "string",
-  "cells": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spaceId": "string",
+    "nodeId": "string",
+    "cells": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bikaai/latest/actions/create-database-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bikaai/actions/create-database-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,9 +86,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bikaai/l
   },
   body: JSON.stringify({
     connectionId,
-    "spaceId": "string",
-    "nodeId": "string",
-    "cells": {}
+    arguments: {
+      "spaceId": "string",
+      "nodeId": "string",
+      "cells": {}
+    }
   })
 });
 

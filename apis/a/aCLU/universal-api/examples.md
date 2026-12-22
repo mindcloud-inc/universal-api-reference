@@ -7,20 +7,30 @@ These examples use the MindCloud API key and ACLU connection described in [authe
 Retrieves a Torture Database node by numeric ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aCLU/latest/actions/get-node-by-nid?connectionId=$CONNECTION_ID&nid=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aCLU/actions/get-node-by-nid/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "nid": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "nid": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aCLU/latest/actions/get-node-by-nid?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aCLU/actions/get-node-by-nid/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "nid": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();

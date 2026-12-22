@@ -3,26 +3,28 @@
 Creates a mockup render in Dynamic Mockups.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/create-mockup-render
+POST https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/create-mockup-render/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dynamic Mockups `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dynamic Mockups `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/create-mockup-render" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/create-mockup-render/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mockup_uuid": "e.g. 754a46c5-7693-43a1-9cd4-aedabd273f57",
-  "smart_objects": "JSON array, e.g. [{\"uuid\":\"...\",\"asset\":{\"url\":\"https://...\"}}]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mockup_uuid": "e.g. 754a46c5-7693-43a1-9cd4-aedabd273f57",
+    "smart_objects": "JSON array, e.g. [{\"uuid\":\"...\",\"asset\":{\"url\":\"https://...\"}}]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/create-mockup-render', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/create-mockup-render/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dynamicM
   },
   body: JSON.stringify({
     connectionId,
-    "mockup_uuid": "e.g. 754a46c5-7693-43a1-9cd4-aedabd273f57",
-    "smart_objects": "JSON array, e.g. [{\"uuid\":\"...\",\"asset\":{\"url\":\"https://...\"}}]"
+    arguments: {
+      "mockup_uuid": "e.g. 754a46c5-7693-43a1-9cd4-aedabd273f57",
+      "smart_objects": "JSON array, e.g. [{\"uuid\":\"...\",\"asset\":{\"url\":\"https://...\"}}]"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

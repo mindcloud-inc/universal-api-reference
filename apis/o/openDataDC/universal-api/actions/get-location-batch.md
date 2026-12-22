@@ -3,31 +3,44 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/get-location-batch
+POST https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/get-location-batch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Open Data DC `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Open Data DC `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/get-location-batch?connectionId=$CONNECTION_ID&address_base64=string&address_separator=%7C%7C&chunkSequnce_separator=%3A&parallel=false" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/get-location-batch/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address_base64": "string",
+    "address_separator": "||",
+    "chunkSequnce_separator": ":",
+    "parallel": "false"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "address_base64": "string",
-  "address_separator": "||",
-  "chunkSequnce_separator": ":",
-  "parallel": "false"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/get-location-batch?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/get-location-batch/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "address_base64": "string",
+      "address_separator": "||",
+      "chunkSequnce_separator": ":",
+      "parallel": "false"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

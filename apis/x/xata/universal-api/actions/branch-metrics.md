@@ -3,36 +3,38 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/xata/latest/actions/branch-metrics
+POST https://connect.mindcloud.co/v2/universal/apps/xata/actions/branch-metrics/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Xata `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Xata `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xata/latest/actions/branch-metrics" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xata/actions/branch-metrics/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationID": "string",
-  "projectID": "string",
-  "branchID": "string",
-  "start": "2026-05-07T12:00:00.000Z",
-  "end": "2026-05-07T12:00:00.000Z",
-  "metric": "string",
-  "instances[]": [
-    "string"
-  ],
-  "aggregations[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationID": "string",
+    "projectID": "string",
+    "branchID": "string",
+    "start": "2026-05-07T12:00:00.000Z",
+    "end": "2026-05-07T12:00:00.000Z",
+    "metric": "string",
+    "instances[]": [
+      "string"
+    ],
+    "aggregations[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xata/latest/actions/branch-metrics', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xata/actions/branch-metrics/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -40,14 +42,16 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xata/lat
   },
   body: JSON.stringify({
     connectionId,
-    "organizationID": "string",
-    "projectID": "string",
-    "branchID": "string",
-    "start": "2026-05-07T12:00:00.000Z",
-    "end": "2026-05-07T12:00:00.000Z",
-    "metric": "string",
-    "instances[]": ["string"],
-    "aggregations[]": ["string"]
+    arguments: {
+      "organizationID": "string",
+      "projectID": "string",
+      "branchID": "string",
+      "start": "2026-05-07T12:00:00.000Z",
+      "end": "2026-05-07T12:00:00.000Z",
+      "metric": "string",
+      "instances[]": ["string"],
+      "aggregations[]": ["string"]
+    }
   })
 });
 
@@ -56,7 +60,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Sends a workflow reminder in SigningHub.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/send-reminder
+POST https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/send-reminder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SigningHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SigningHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/send-reminder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/send-reminder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "order": "1",
-  "packageId": "11191524"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "order": "1",
+    "packageId": "11191524"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/send-reminder', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/send-reminder/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/signingH
   },
   body: JSON.stringify({
     connectionId,
-    "order": "1",
-    "packageId": "11191524"
+    arguments: {
+      "order": "1",
+      "packageId": "11191524"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

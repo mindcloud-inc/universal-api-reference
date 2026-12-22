@@ -3,30 +3,32 @@
 Creates a new payable in eGestor.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eGestor/latest/actions/create-payable
+POST https://connect.mindcloud.co/v2/universal/apps/eGestor/actions/create-payable/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a eGestor `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a eGestor `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eGestor/latest/actions/create-payable" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eGestor/actions/create-payable/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "codPlanoContas": 1,
-  "descricao": "string",
-  "valor": 1,
-  "dtVenc": "string",
-  "dtComp": "string",
-  "codDisponivel": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "codPlanoContas": 1,
+    "descricao": "string",
+    "valor": 1,
+    "dtVenc": "string",
+    "dtComp": "string",
+    "codDisponivel": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eGestor/latest/actions/create-payable', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eGestor/actions/create-payable/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eGestor/
   },
   body: JSON.stringify({
     connectionId,
-    "codPlanoContas": 1,
-    "descricao": "string",
-    "valor": 1,
-    "dtVenc": "string",
-    "dtComp": "string",
-    "codDisponivel": 1
+    arguments: {
+      "codPlanoContas": 1,
+      "descricao": "string",
+      "valor": 1,
+      "dtVenc": "string",
+      "dtComp": "string",
+      "codDisponivel": 1
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

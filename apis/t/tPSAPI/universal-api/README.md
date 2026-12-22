@@ -11,22 +11,29 @@ Screen phone numbers against TPS and CTPS suppression lists
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Screen Phone Numbers](actions/screen-phone-numbers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tPSAPI/latest/actions/screen-phone-numbers?connectionId=$CONNECTION_ID&phoneNumbers=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tPSAPI/actions/screen-phone-numbers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phoneNumbers": "string"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Phone Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Screen Phone Numbers](actions/screen-phone-numbers.md) | GET | Screens phone numbers against TPS and CTPS lists in TPS API. |
+| [Screen Phone Numbers](actions/screen-phone-numbers.md) | read | Screens phone numbers against TPS and CTPS lists in TPS API. |
 

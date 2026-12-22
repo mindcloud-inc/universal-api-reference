@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Verify550 connection described in [
 Verifies a single email address with Verify550.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/verify550/latest/actions/verify-single-email?connectionId=$CONNECTION_ID&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verify550/actions/verify-single-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/verify550/latest/actions/verify-single-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/verify550/actions/verify-single-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +59,20 @@ See the full [Verify Single Email action reference](actions/verify-single-email.
 Uploads a bulk email file to Verify550.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/verify550/latest/actions/upload-bulk-email-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verify550/actions/upload-bulk-email-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filename": "Ava Chen",
-  "file_contents": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "Ava Chen",
+    "file_contents": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/verify550/latest/actions/upload-bulk-email-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/verify550/actions/upload-bulk-email-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +80,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/verify55
   },
   body: JSON.stringify({
     connectionId,
-    "filename": "Ava Chen",
-    "file_contents": "string"
+    arguments: {
+      "filename": "Ava Chen",
+      "file_contents": "string"
+    }
   })
 });
 

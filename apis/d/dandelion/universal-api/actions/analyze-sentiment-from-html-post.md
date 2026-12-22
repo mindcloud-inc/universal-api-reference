@@ -3,28 +3,38 @@
 Retrieves sentiment from HTML in Dandelion via HTTP POST.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dandelion/latest/actions/analyze-sentiment-from-html-post
+POST https://connect.mindcloud.co/v2/universal/apps/dandelion/actions/analyze-sentiment-from-html-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dandelion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dandelion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dandelion/latest/actions/analyze-sentiment-from-html-post?connectionId=$CONNECTION_ID&html=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dandelion/actions/analyze-sentiment-from-html-post/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "html": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "html": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dandelion/latest/actions/analyze-sentiment-from-html-post?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dandelion/actions/analyze-sentiment-from-html-post/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "html": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

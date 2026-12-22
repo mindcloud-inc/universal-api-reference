@@ -3,30 +3,32 @@
 Creates a shared document process in CommercioNetwork.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/commercioNetwork/latest/actions/create-shared-document-process
+POST https://connect.mindcloud.co/v2/universal/apps/commercioNetwork/actions/create-shared-document-process/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CommercioNetwork `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CommercioNetwork `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/commercioNetwork/latest/actions/create-shared-document-process" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/commercioNetwork/actions/create-shared-document-process/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contentUri": "https://mindcloud.invalid/commercio/document.txt",
-  "hash": "79b9ff20...",
-  "hashAlgorithm": "sha-256",
-  "recipients[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contentUri": "https://mindcloud.invalid/commercio/document.txt",
+    "hash": "79b9ff20...",
+    "hashAlgorithm": "sha-256",
+    "recipients[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/commercioNetwork/latest/actions/create-shared-document-process', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/commercioNetwork/actions/create-shared-document-process/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/commerci
   },
   body: JSON.stringify({
     connectionId,
-    "contentUri": "https://mindcloud.invalid/commercio/document.txt",
-    "hash": "79b9ff20...",
-    "hashAlgorithm": "sha-256",
-    "recipients[]": ["string"]
+    arguments: {
+      "contentUri": "https://mindcloud.invalid/commercio/document.txt",
+      "hash": "79b9ff20...",
+      "hashAlgorithm": "sha-256",
+      "recipients[]": ["string"]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

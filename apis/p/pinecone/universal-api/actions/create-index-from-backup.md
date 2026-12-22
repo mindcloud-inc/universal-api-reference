@@ -3,26 +3,28 @@
 Creates a Pinecone index from a backup.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/create-index-from-backup
+POST https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/create-index-from-backup/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinecone `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinecone `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/create-index-from-backup" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/create-index-from-backup/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "backupId": "d77b28af-b2ba-4d99-834b-5ae618fa7259",
-  "name": "mc-stage3-restored-index"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "backupId": "d77b28af-b2ba-4d99-834b-5ae618fa7259",
+    "name": "mc-stage3-restored-index"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/create-index-from-backup', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/create-index-from-backup/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pinecone
   },
   body: JSON.stringify({
     connectionId,
-    "backupId": "d77b28af-b2ba-4d99-834b-5ae618fa7259",
-    "name": "mc-stage3-restored-index"
+    arguments: {
+      "backupId": "d77b28af-b2ba-4d99-834b-5ae618fa7259",
+      "name": "mc-stage3-restored-index"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

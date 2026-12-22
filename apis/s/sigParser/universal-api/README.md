@@ -11,91 +11,96 @@ Extract contacts, companies, and relationship data from email activity
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sigParser/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sigParser/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Revoke Current API Key](actions/revoke-current-api-key.md) | DELETE |  |
+| [Revoke Current API Key](actions/revoke-current-api-key.md) | delete |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company By Domain](actions/get-company-by-domain.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
-| [List Updated Companies](actions/list-updated-companies.md) | GET |  |
+| [Get Company By Domain](actions/get-company-by-domain.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
+| [List Updated Companies](actions/list-updated-companies.md) | read |  |
 
 ### Company Interaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact-to-Company Interaction Graph](actions/get-contact-to-company-interaction-graph.md) | GET |  |
+| [Get Contact-to-Company Interaction Graph](actions/get-contact-to-company-interaction-graph.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact By Email](actions/get-contact-by-email.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [List Contacts By Company Domain](actions/list-contacts-by-company-domain.md) | GET |  |
-| [List Contacts With Relationship Metrics](actions/list-contacts-with-relationship-metrics.md) | GET |  |
-| [List Updated Contacts](actions/list-updated-contacts.md) | GET |  |
-| [Parse Signature From JSON](actions/parse-signature-from-json.md) | GET |  |
-| [Parse Signature From MIME/EML](actions/parse-signature-from-mime-eml.md) | GET |  |
-| [Parse Signature From MSG](actions/parse-signature-from-msg.md) | GET |  |
-| [Upsert Contact](actions/upsert-contact.md) | POST |  |
+| [Get Contact By Email](actions/get-contact-by-email.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [List Contacts By Company Domain](actions/list-contacts-by-company-domain.md) | read |  |
+| [List Contacts With Relationship Metrics](actions/list-contacts-with-relationship-metrics.md) | read |  |
+| [List Updated Contacts](actions/list-updated-contacts.md) | read |  |
+| [Parse Signature From JSON](actions/parse-signature-from-json.md) | read |  |
+| [Parse Signature From MIME/EML](actions/parse-signature-from-mime-eml.md) | read |  |
+| [Parse Signature From MSG](actions/parse-signature-from-msg.md) | read |  |
+| [Upsert Contact](actions/upsert-contact.md) | create |  |
 
 ### Contact Interaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact-to-Contact Interaction Graph](actions/get-contact-to-contact-interaction-graph.md) | GET |  |
+| [Get Contact-to-Contact Interaction Graph](actions/get-contact-to-contact-interaction-graph.md) | read |  |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Email By Message ID](actions/get-email-by-message-id.md) | GET |  |
-| [List Distinct Emails](actions/list-distinct-emails.md) | GET |  |
-| [List Emails By Contact](actions/list-emails-by-contact.md) | GET |  |
-| [List Newly Ingested Emails](actions/list-newly-ingested-emails.md) | GET |  |
-| [Split Email From MIME/EML](actions/split-email-from-mime-eml.md) | GET |  |
-| [Split Email From MSG](actions/split-email-from-msg.md) | GET |  |
+| [Get Email By Message ID](actions/get-email-by-message-id.md) | read |  |
+| [List Distinct Emails](actions/list-distinct-emails.md) | read |  |
+| [List Emails By Contact](actions/list-emails-by-contact.md) | read |  |
+| [List Newly Ingested Emails](actions/list-newly-ingested-emails.md) | read |  |
+| [Split Email From MIME/EML](actions/split-email-from-mime-eml.md) | read |  |
+| [Split Email From MSG](actions/split-email-from-msg.md) | read |  |
 
 ### Meeting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Meeting By ICalUID](actions/get-meeting-by-i-cal-uid.md) | GET |  |
-| [List Distinct Meetings](actions/list-distinct-meetings.md) | GET |  |
-| [List Meetings By Attendee Email](actions/list-meetings-by-attendee-email.md) | GET |  |
-| [List Updated Meetings](actions/list-updated-meetings.md) | GET |  |
+| [Get Meeting By ICalUID](actions/get-meeting-by-i-cal-uid.md) | read |  |
+| [List Distinct Meetings](actions/list-distinct-meetings.md) | read |  |
+| [List Meetings By Attendee Email](actions/list-meetings-by-attendee-email.md) | read |  |
+| [List Updated Meetings](actions/list-updated-meetings.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [Get Webhook By ID](actions/get-webhook-by-id.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [Get Webhook By ID](actions/get-webhook-by-id.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Google AI Studio connection describ
 Retrieves available Gemini models from Google AI Studio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/list-models?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/list-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/list-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,25 +65,29 @@ See the full [List Models action reference](actions/list-models.md), or [try it 
 Cancels a batch operation in Google AI Studio.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/cancel-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/cancel-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "batches/1234567890"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "batches/1234567890"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/cancel-batch', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/cancel-batch/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "name": "batches/1234567890"
+    arguments: {
+      "name": "batches/1234567890"
+    }
   })
 });
 

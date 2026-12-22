@@ -3,31 +3,33 @@
 Creates a new webhook endpoint in Faraday.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/faraday/latest/actions/create-webhook-endpoint
+POST https://connect.mindcloud.co/v2/universal/apps/faraday/actions/create-webhook-endpoint/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Faraday `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Faraday `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/faraday/latest/actions/create-webhook-endpoint" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/faraday/actions/create-webhook-endpoint/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/faraday/latest/actions/create-webhook-endpoint', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/faraday/actions/create-webhook-endpoint/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

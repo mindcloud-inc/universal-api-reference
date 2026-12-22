@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/openCage/latest/actions/forward-geocode": {
-      "get": {
+    "/v2/universal/apps/openCage/actions/forward-geocode/run": {
+      "post": {
         "operationId": "openCage.forward-geocode",
         "summary": "Forward Geocode",
         "description": "Finds location details in OpenCage by address or place name.",
@@ -33,95 +33,72 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "description": "Address, place name, or LOCODE query to geocode. Must be at least two characters.",
-            "schema": {
-              "type": "string",
-              "description": "Address, place name, or LOCODE query to geocode. Must be at least two characters.",
-              "example": "Frauenplan 1, 99423 Weimar, Germany"
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of results to return for forward geocoding. Defaults to 10 and can be up to 100.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum number of results to return for forward geocoding. Defaults to 10 and can be up to 100.",
-              "example": 10
-            }
-          },
-          {
-            "name": "countrycode",
-            "in": "query",
-            "required": false,
-            "description": "Optional ISO 3166-1 alpha-2 country code, or comma-separated country codes, to restrict forward geocoding results.",
-            "schema": {
-              "type": "string",
-              "description": "Optional ISO 3166-1 alpha-2 country code, or comma-separated country codes, to restrict forward geocoding results.",
-              "example": "de"
-            }
-          },
-          {
-            "name": "bounds",
-            "in": "query",
-            "required": false,
-            "description": "Optional bounding box for forward geocoding in min longitude, min latitude, max longitude, max latitude order.",
-            "schema": {
-              "type": "string",
-              "description": "Optional bounding box for forward geocoding in min longitude, min latitude, max longitude, max latitude order.",
-              "example": "-0.563160,51.280430,0.278970,51.683979",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "language",
-            "in": "query",
-            "required": false,
-            "description": "Optional language code to favor in returned results, such as `de`, `pt-BR`, or `native`.",
-            "schema": {
-              "type": "string",
-              "description": "Optional language code to favor in returned results, such as `de`, `pt-BR`, or `native`.",
-              "example": "en",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "proximity",
-            "in": "query",
-            "required": false,
-            "description": "Optional latitude,longitude hint to bias forward geocoding results toward a location.",
-            "schema": {
-              "type": "string",
-              "description": "Optional latitude,longitude hint to bias forward geocoding results toward a location.",
-              "example": "52.5432379,13.4142133",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "q"
+                    ],
+                    "properties": {
+                      "q": {
+                        "type": "string",
+                        "description": "Address, place name, or LOCODE query to geocode. Must be at least two characters.",
+                        "example": "Frauenplan 1, 99423 Weimar, Germany"
+                      },
+                      "limit": {
+                        "type": "number",
+                        "description": "Maximum number of results to return for forward geocoding. Defaults to 10 and can be up to 100.",
+                        "example": 10
+                      },
+                      "countrycode": {
+                        "type": "string",
+                        "description": "Optional ISO 3166-1 alpha-2 country code, or comma-separated country codes, to restrict forward geocoding results.",
+                        "example": "de"
+                      },
+                      "bounds": {
+                        "type": "string",
+                        "description": "Optional bounding box for forward geocoding in min longitude, min latitude, max longitude, max latitude order.",
+                        "example": "-0.563160,51.280430,0.278970,51.683979",
+                        "x-mindcloud-advanced": true
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "Optional language code to favor in returned results, such as `de`, `pt-BR`, or `native`.",
+                        "example": "en",
+                        "x-mindcloud-advanced": true
+                      },
+                      "proximity": {
+                        "type": "string",
+                        "description": "Optional latitude,longitude hint to bias forward geocoding results toward a location.",
+                        "example": "52.5432379,13.4142133",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -131,8 +108,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -202,122 +178,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/openCage/latest/actions/reverse-geocode": {
-      "get": {
+    "/v2/universal/apps/openCage/actions/reverse-geocode/run": {
+      "post": {
         "operationId": "openCage.reverse-geocode",
         "summary": "Reverse Geocode",
         "description": "Retrieves location details from OpenCage by coordinates.",
@@ -329,73 +217,62 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "description": "Latitude and longitude in decimal format, in latitude,longitude order.",
-            "schema": {
-              "type": "string",
-              "description": "Latitude and longitude in decimal format, in latitude,longitude order.",
-              "example": "52.5432379,13.4142133"
-            }
-          },
-          {
-            "name": "language",
-            "in": "query",
-            "required": false,
-            "description": "Optional language code to favor in returned results, such as `de`, `pt-BR`, or `native`.",
-            "schema": {
-              "type": "string",
-              "description": "Optional language code to favor in returned results, such as `de`, `pt-BR`, or `native`.",
-              "example": "en",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "addressOnly",
-            "in": "query",
-            "required": false,
-            "description": "Optional flag. Set to `1` to include only the address in the formatted string when possible.",
-            "schema": {
-              "type": "string",
-              "description": "Optional flag. Set to `1` to include only the address in the formatted string when possible.",
-              "example": "1",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "roadinfo",
-            "in": "query",
-            "required": false,
-            "description": "Optional flag. Set to `1` to match the nearest road and include road information when possible.",
-            "schema": {
-              "type": "string",
-              "description": "Optional flag. Set to `1` to match the nearest road and include road information when possible.",
-              "example": "1",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "q"
+                    ],
+                    "properties": {
+                      "q": {
+                        "type": "string",
+                        "description": "Latitude and longitude in decimal format, in latitude,longitude order.",
+                        "example": "52.5432379,13.4142133"
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "Optional language code to favor in returned results, such as `de`, `pt-BR`, or `native`.",
+                        "example": "en",
+                        "x-mindcloud-advanced": true
+                      },
+                      "addressOnly": {
+                        "type": "string",
+                        "description": "Optional flag. Set to `1` to include only the address in the formatted string when possible.",
+                        "example": "1",
+                        "x-mindcloud-advanced": true
+                      },
+                      "roadinfo": {
+                        "type": "string",
+                        "description": "Optional flag. Set to `1` to match the nearest road and include road information when possible.",
+                        "example": "1",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -405,8 +282,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -476,122 +352,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

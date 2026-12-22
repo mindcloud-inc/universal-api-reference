@@ -11,22 +11,29 @@ Analyze resumes for red flags and fraud signals
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Resume Red Flags](actions/verify-resume-red-flags.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/verifyTailrMade/latest/actions/verify-resume-red-flags?connectionId=$CONNECTION_ID&resumeText=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verifyTailrMade/actions/verify-resume-red-flags/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "resumeText": "string"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Verification Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Resume Red Flags](actions/verify-resume-red-flags.md) | GET | Analyzes resume text for red flags in Verify. |
+| [Verify Resume Red Flags](actions/verify-resume-red-flags.md) | read | Analyzes resume text for red flags in Verify. |
 

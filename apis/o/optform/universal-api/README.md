@@ -11,54 +11,59 @@ Optform is a form-building and response-management platform for creating forms, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Form Responses](actions/list-form-responses.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/optform/latest/actions/list-form-responses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/optform/actions/list-form-responses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Optform. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from Optform. |
 
 ### Form Question
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Long Text Question](actions/add-long-text-question.md) | POST | Creates a new long-text question in an Optform form. |
-| [Get Form Questions](actions/get-form-questions.md) | GET | Retrieves questions for a specific Optform form. |
-| [Remove Question](actions/remove-question.md) | DELETE | Deletes a question from an Optform form. |
-| [Update Long Text Question](actions/update-long-text-question.md) | PUT | Updates an existing long-text question in an Optform form. |
+| [Add Long Text Question](actions/add-long-text-question.md) | create | Creates a new long-text question in an Optform form. |
+| [Get Form Questions](actions/get-form-questions.md) | read | Retrieves questions for a specific Optform form. |
+| [Remove Question](actions/remove-question.md) | delete | Deletes a question from an Optform form. |
+| [Update Long Text Question](actions/update-long-text-question.md) | update | Updates an existing long-text question in an Optform form. |
 
 ### Form Submissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Responses](actions/list-form-responses.md) | GET | Retrieves form responses from Optform. |
+| [List Form Responses](actions/list-form-responses.md) | read | Retrieves form responses from Optform. |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Form](actions/create-form.md) | POST | Creates a new form in Optform. |
-| [Delete Form](actions/delete-form.md) | DELETE | Deletes an existing form from Optform. |
-| [Get Form](actions/get-form.md) | GET | Retrieves a form from Optform. |
-| [List User Forms](actions/list-user-forms.md) | GET | Retrieves forms created by a specific Optform user. |
-| [List Workspace Forms](actions/list-workspace-forms.md) | GET | Retrieves forms from a specific Optform workspace. |
-| [Update Form](actions/update-form.md) | PUT | Updates an existing form in Optform. |
+| [Create Form](actions/create-form.md) | create | Creates a new form in Optform. |
+| [Delete Form](actions/delete-form.md) | delete | Deletes an existing form from Optform. |
+| [Get Form](actions/get-form.md) | read | Retrieves a form from Optform. |
+| [List User Forms](actions/list-user-forms.md) | read | Retrieves forms created by a specific Optform user. |
+| [List Workspace Forms](actions/list-workspace-forms.md) | read | Retrieves forms from a specific Optform workspace. |
+| [Update Form](actions/update-form.md) | update | Updates an existing form in Optform. |
 
 ### Lead Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lead Scores](actions/list-lead-scores.md) | GET | Retrieves lead scores from Optform. |
+| [List Lead Scores](actions/list-lead-scores.md) | read | Retrieves lead scores from Optform. |
 

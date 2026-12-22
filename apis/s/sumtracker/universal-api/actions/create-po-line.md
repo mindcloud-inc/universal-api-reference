@@ -3,27 +3,29 @@
 Creates a purchase order line in Sumtracker.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sumtracker/latest/actions/create-po-line
+POST https://connect.mindcloud.co/v2/universal/apps/sumtracker/actions/create-po-line/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sumtracker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sumtracker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sumtracker/latest/actions/create-po-line" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sumtracker/actions/create-po-line/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "document_type": "string",
-  "po_id": "string",
-  "quantity": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "document_type": "string",
+    "po_id": "string",
+    "quantity": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sumtracker/latest/actions/create-po-line', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sumtracker/actions/create-po-line/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sumtrack
   },
   body: JSON.stringify({
     connectionId,
-    "document_type": "string",
-    "po_id": "string",
-    "quantity": 1
+    arguments: {
+      "document_type": "string",
+      "po_id": "string",
+      "quantity": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

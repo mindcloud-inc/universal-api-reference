@@ -3,26 +3,28 @@
 Sends a message and returns SSE events in AssignX.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/assignX/latest/actions/send-message-to-conversation-sse
+POST https://connect.mindcloud.co/v2/universal/apps/assignX/actions/send-message-to-conversation-sse/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AssignX `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AssignX `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/assignX/latest/actions/send-message-to-conversation-sse" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/assignX/actions/send-message-to-conversation-sse/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/assignX/latest/actions/send-message-to-conversation-sse', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/assignX/actions/send-message-to-conversation-sse/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/assignX/
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "message": "string"
+    arguments: {
+      "id": "string",
+      "message": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

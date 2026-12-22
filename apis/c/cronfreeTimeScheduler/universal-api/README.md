@@ -11,35 +11,37 @@ Schedule and unschedule recurring webhook triggers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Create Schedule](actions/create-schedule.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cronfreeTimeScheduler/latest/actions/create-schedule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cronfreeTimeScheduler/actions/create-schedule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hookUrl": "https://example.com",
-  "wdays[]": [
-    "string"
-  ],
-  "months[]": [
-    "string"
-  ],
-  "mdays[]": [
-    "string"
-  ],
-  "hours[]": [
-    "string"
-  ],
-  "minutes[]": [
-    "string"
-  ],
-  "timezone": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hookUrl": "https://example.com",
+    "wdays[]": [
+      "string"
+    ],
+    "months[]": [
+      "string"
+    ],
+    "mdays[]": [
+      "string"
+    ],
+    "hours[]": [
+      "string"
+    ],
+    "minutes[]": [
+      "string"
+    ],
+    "timezone": "string"
+  }
 }'
 ```
 
@@ -47,8 +49,8 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/cronfreeTimeScheduler/la
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Schedule](actions/create-schedule.md) | POST | Creates a new schedule in Cronfree Time Scheduler. |
-| [Delete Schedule](actions/delete-schedule.md) | DELETE | Deletes an existing schedule from Cronfree Time Scheduler. |
+| [Create Schedule](actions/create-schedule.md) | create | Creates a new schedule in Cronfree Time Scheduler. |
+| [Delete Schedule](actions/delete-schedule.md) | delete | Deletes an existing schedule from Cronfree Time Scheduler. |
 

@@ -3,26 +3,28 @@
 Assigns a tag to an event in Livestorm.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/livestorm/latest/actions/assign-event-tag
+POST https://connect.mindcloud.co/v2/universal/apps/livestorm/actions/assign-event-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Livestorm `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Livestorm `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/livestorm/latest/actions/assign-event-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/livestorm/actions/assign-event-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "data.attributes.title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "data.attributes.title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/livestorm/latest/actions/assign-event-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/livestorm/actions/assign-event-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/livestor
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "data.attributes.title": "string"
+    arguments: {
+      "id": "string",
+      "data.attributes.title": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

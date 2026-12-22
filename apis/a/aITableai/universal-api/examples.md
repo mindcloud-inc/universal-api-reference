@@ -7,21 +7,32 @@ These examples use the MindCloud API key and AITable.ai connection described in 
 Retrieves a member from a space in AITable.ai.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aITableai/latest/actions/get-member?connectionId=$CONNECTION_ID&spaceId=string&unitId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aITableai/actions/get-member/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spaceId": "string",
+    "unitId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "spaceId": "string",
-  "unitId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aITableai/latest/actions/get-member?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aITableai/actions/get-member/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "spaceId": "string",
+      "unitId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,18 +61,20 @@ See the full [Get Member action reference](actions/get-member.md), or [try it in
 Creates a new datasheet in AITable.ai.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aITableai/latest/actions/create-datasheet" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aITableai/actions/create-datasheet/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "spaceId": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spaceId": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aITableai/latest/actions/create-datasheet', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aITableai/actions/create-datasheet/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aITablea
   },
   body: JSON.stringify({
     connectionId,
-    "spaceId": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "spaceId": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

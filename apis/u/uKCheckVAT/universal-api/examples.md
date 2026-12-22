@@ -7,20 +7,30 @@ These examples use the MindCloud API key and UK Check VAT connection described i
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uKCheckVAT/latest/actions/check-vat-registration?connectionId=$CONNECTION_ID&targetVrn=553557881" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uKCheckVAT/actions/check-vat-registration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetVrn": "553557881"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "targetVrn": "553557881"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uKCheckVAT/latest/actions/check-vat-registration?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uKCheckVAT/actions/check-vat-registration/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "targetVrn": "553557881"
+    }
+  })
 });
 
 const { success, data } = await response.json();

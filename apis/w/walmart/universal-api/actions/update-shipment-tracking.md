@@ -3,35 +3,39 @@
 Enter Carrier and Tracking information for shipments.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/walmart/latest/actions/update-shipment-tracking
+POST https://connect.mindcloud.co/v2/universal/apps/walmart/actions/update-shipment-tracking/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Walmart `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Walmart `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/walmart/latest/actions/update-shipment-tracking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/walmart/actions/update-shipment-tracking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "shipmentID": "12345",
-  "carrierName": "UPS"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "shipmentID": "12345",
+    "carrierName": "UPS"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/walmart/latest/actions/update-shipment-tracking', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/walmart/actions/update-shipment-tracking/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "shipmentID": "12345",
-    "carrierName": "UPS"
+    arguments: {
+      "shipmentID": "12345",
+      "carrierName": "UPS"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

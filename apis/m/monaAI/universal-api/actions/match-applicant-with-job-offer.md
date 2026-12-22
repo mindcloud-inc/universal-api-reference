@@ -3,29 +3,40 @@
 Matches an applicant with a job offer in Mona AI.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/monaAI/latest/actions/match-applicant-with-job-offer
+POST https://connect.mindcloud.co/v2/universal/apps/monaAI/actions/match-applicant-with-job-offer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mona AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mona AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/monaAI/latest/actions/match-applicant-with-job-offer?connectionId=$CONNECTION_ID&applicantObject=%5Bobject%20Object%5D&jobOfferObject=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monaAI/actions/match-applicant-with-job-offer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "applicantObject": {},
+    "jobOfferObject": {}
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "applicantObject": "[object Object]",
-  "jobOfferObject": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/monaAI/latest/actions/match-applicant-with-job-offer?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monaAI/actions/match-applicant-with-job-offer/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "applicantObject": {},
+      "jobOfferObject": {}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

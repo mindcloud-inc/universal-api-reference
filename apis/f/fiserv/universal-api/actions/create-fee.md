@@ -3,28 +3,30 @@
 Creates a fee for a merchant account in Fiserv.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fiserv/latest/actions/create-fee
+POST https://connect.mindcloud.co/v2/universal/apps/fiserv/actions/create-fee/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fiserv `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fiserv `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fiserv/latest/actions/create-fee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fiserv/actions/create-fee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "xAccountId": "string",
-  "feeType": "0",
-  "amount": 1,
-  "description": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "xAccountId": "string",
+    "feeType": "0",
+    "amount": 1,
+    "description": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fiserv/latest/actions/create-fee', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fiserv/actions/create-fee/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fiserv/l
   },
   body: JSON.stringify({
     connectionId,
-    "xAccountId": "string",
-    "feeType": "0",
-    "amount": 1,
-    "description": "string"
+    arguments: {
+      "xAccountId": "string",
+      "feeType": "0",
+      "amount": 1,
+      "description": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

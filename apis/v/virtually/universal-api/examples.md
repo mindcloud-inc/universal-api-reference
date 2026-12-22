@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Virtually connection described in [
 Retrieves organization details from your Virtually workspace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/virtually/latest/actions/get-organization?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/virtually/actions/get-organization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/virtually/latest/actions/get-organization?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/virtually/actions/get-organization/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,21 +61,23 @@ See the full [Get Organization action reference](actions/get-organization.md), o
 Creates a new action in Virtually.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-action" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-action/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "message": {},
-  "message.subject": "string",
-  "message.content": "string",
-  "channel": {},
-  "channel.type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "message": {},
+    "message.subject": "string",
+    "message.content": "string",
+    "channel": {},
+    "channel.type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-action', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-action/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,11 +85,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/virtuall
   },
   body: JSON.stringify({
     connectionId,
-    "message": {},
-    "message.subject": "string",
-    "message.content": "string",
-    "channel": {},
-    "channel.type": "string"
+    arguments: {
+      "message": {},
+      "message.subject": "string",
+      "message.content": "string",
+      "channel": {},
+      "channel.type": "string"
+    }
   })
 });
 

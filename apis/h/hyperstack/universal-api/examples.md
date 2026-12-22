@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Hyperstack Certificates connection 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/authenticate?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/authenticate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/authenticate?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/authenticate/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,31 +56,12 @@ See the full [Authenticate action reference](actions/authenticate.md), or [try i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/create-credential-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/create-credential-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "blockchain": true,
-  "description": "string",
-  "does_expire": true,
-  "group_code": "string",
-  "tags": {},
-  "title": "string",
-  "url": "https://example.com",
-  "validity": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/create-credential-group', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "blockchain": true,
     "description": "string",
     "does_expire": true,
@@ -82,6 +70,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hypersta
     "title": "string",
     "url": "https://example.com",
     "validity": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/create-credential-group/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "blockchain": true,
+      "description": "string",
+      "does_expire": true,
+      "group_code": "string",
+      "tags": {},
+      "title": "string",
+      "url": "https://example.com",
+      "validity": 1
+    }
   })
 });
 

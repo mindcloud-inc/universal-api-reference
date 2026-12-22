@@ -11,57 +11,62 @@ Zoho Meeting is Zoho's meetings and webinars platform. This wrapper covers Zoho 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User Details](actions/get-current-user-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoMeeting/latest/actions/get-current-user-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoMeeting/actions/get-current-user-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Attendees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webinar Registrations](actions/create-webinar-registrations.md) | POST | Creates webinar registrations in bulk in Zoho Meeting. |
-| [List Webinar Registrations](actions/list-webinar-registrations.md) | GET | Retrieves webinar registrations from Zoho Meeting. |
+| [Create Webinar Registrations](actions/create-webinar-registrations.md) | create | Creates webinar registrations in bulk in Zoho Meeting. |
+| [List Webinar Registrations](actions/list-webinar-registrations.md) | read | Retrieves webinar registrations from Zoho Meeting. |
 
 ### Meetings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Meeting](actions/create-meeting.md) | POST | Creates a new meeting in Zoho Meeting. |
-| [Delete Meeting](actions/delete-meeting.md) | DELETE | Deletes an existing meeting from Zoho Meeting. |
-| [Get Meeting Details](actions/get-meeting-details.md) | GET | Retrieves meeting details from Zoho Meeting. |
-| [List Meetings](actions/list-meetings.md) | GET | Retrieves meetings from Zoho Meeting. |
-| [Update Meeting](actions/update-meeting.md) | PUT | Updates an existing meeting in Zoho Meeting. |
+| [Create Meeting](actions/create-meeting.md) | create | Creates a new meeting in Zoho Meeting. |
+| [Delete Meeting](actions/delete-meeting.md) | delete | Deletes an existing meeting from Zoho Meeting. |
+| [Get Meeting Details](actions/get-meeting-details.md) | read | Retrieves meeting details from Zoho Meeting. |
+| [List Meetings](actions/list-meetings.md) | read | Retrieves meetings from Zoho Meeting. |
+| [Update Meeting](actions/update-meeting.md) | update | Updates an existing meeting in Zoho Meeting. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current License Details](actions/get-current-license-details.md) | GET | Retrieves current license details from Zoho Meeting. |
-| [Get Current User Details](actions/get-current-user-details.md) | GET | Retrieves current user details from Zoho Meeting. |
+| [Get Current License Details](actions/get-current-license-details.md) | read | Retrieves current license details from Zoho Meeting. |
+| [Get Current User Details](actions/get-current-user-details.md) | read | Retrieves current user details from Zoho Meeting. |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webinar](actions/create-webinar.md) | POST | Creates a new webinar in Zoho Meeting. |
-| [Delete Webinar](actions/delete-webinar.md) | DELETE | Deletes an existing webinar from Zoho Meeting. |
-| [Get Webinar Details](actions/get-webinar-details.md) | GET | Retrieves webinar details from Zoho Meeting. |
-| [List Webinars](actions/list-webinars.md) | GET | Retrieves webinars from Zoho Meeting. |
-| [Update Webinar](actions/update-webinar.md) | PUT | Updates an existing webinar in Zoho Meeting. |
+| [Create Webinar](actions/create-webinar.md) | create | Creates a new webinar in Zoho Meeting. |
+| [Delete Webinar](actions/delete-webinar.md) | delete | Deletes an existing webinar from Zoho Meeting. |
+| [Get Webinar Details](actions/get-webinar-details.md) | read | Retrieves webinar details from Zoho Meeting. |
+| [List Webinars](actions/list-webinars.md) | read | Retrieves webinars from Zoho Meeting. |
+| [Update Webinar](actions/update-webinar.md) | update | Updates an existing webinar in Zoho Meeting. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Details](actions/get-user-details.md) | GET | Retrieves user details from Zoho Meeting. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Zoho Meeting. |
+| [Get User Details](actions/get-user-details.md) | read | Retrieves user details from Zoho Meeting. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Zoho Meeting. |
 

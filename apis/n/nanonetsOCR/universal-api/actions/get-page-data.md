@@ -3,30 +3,42 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/nanonetsOCR/latest/actions/get-page-data
+POST https://connect.mindcloud.co/v2/universal/apps/nanonetsOCR/actions/get-page-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nanonets OCR `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nanonets OCR `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nanonetsOCR/latest/actions/get-page-data?connectionId=$CONNECTION_ID&workflowId=Select%20a%20workflow&documentId=485aa6b0-a04e-423d-8f45-2f184819766b&pageId=3880be00-2240-11f1-a926-66917427366e" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nanonetsOCR/actions/get-page-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "Select a workflow",
+    "documentId": "485aa6b0-a04e-423d-8f45-2f184819766b",
+    "pageId": "3880be00-2240-11f1-a926-66917427366e"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workflowId": "Select a workflow",
-  "documentId": "485aa6b0-a04e-423d-8f45-2f184819766b",
-  "pageId": "3880be00-2240-11f1-a926-66917427366e"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nanonetsOCR/latest/actions/get-page-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nanonetsOCR/actions/get-page-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workflowId": "Select a workflow",
+      "documentId": "485aa6b0-a04e-423d-8f45-2f184819766b",
+      "pageId": "3880be00-2240-11f1-a926-66917427366e"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

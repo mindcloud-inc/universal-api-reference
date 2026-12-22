@@ -3,29 +3,40 @@
 Retrieves listing fulfillment data from OpenSea.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openSea/latest/actions/generate-listing-fulfillment-data-v2
+POST https://connect.mindcloud.co/v2/universal/apps/openSea/actions/generate-listing-fulfillment-data-v2/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpenSea `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpenSea `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openSea/latest/actions/generate-listing-fulfillment-data-v2?connectionId=$CONNECTION_ID&listing=%5Bobject%20Object%5D&fulfiller=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openSea/actions/generate-listing-fulfillment-data-v2/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listing": {},
+    "fulfiller": {}
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "listing": "[object Object]",
-  "fulfiller": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openSea/latest/actions/generate-listing-fulfillment-data-v2?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openSea/actions/generate-listing-fulfillment-data-v2/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "listing": {},
+      "fulfiller": {}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

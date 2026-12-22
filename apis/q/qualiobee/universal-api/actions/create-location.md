@@ -3,25 +3,27 @@
 Creates a new location in Qualiobee.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/qualiobee/latest/actions/create-location
+POST https://connect.mindcloud.co/v2/universal/apps/qualiobee/actions/create-location/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Qualiobee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Qualiobee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qualiobee/latest/actions/create-location" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qualiobee/actions/create-location/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationUuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationUuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qualiobee/latest/actions/create-location', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qualiobee/actions/create-location/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qualiobe
   },
   body: JSON.stringify({
     connectionId,
-    "organizationUuid": "string"
+    arguments: {
+      "organizationUuid": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

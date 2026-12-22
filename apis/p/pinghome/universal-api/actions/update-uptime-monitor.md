@@ -3,45 +3,49 @@
 Updates an existing uptime monitor in Pinghome.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/update-uptime-monitor
+POST https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/update-uptime-monitor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinghome `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinghome `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/update-uptime-monitor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/update-uptime-monitor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "name": "Ava Chen",
-  "method": "string",
-  "serviceId": "string",
-  "url": "https://example.com",
-  "regions[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "name": "Ava Chen",
+    "method": "string",
+    "serviceId": "string",
+    "url": "https://example.com",
+    "regions[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/update-uptime-monitor', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/update-uptime-monitor/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "name": "Ava Chen",
-    "method": "string",
-    "serviceId": "string",
-    "url": "https://example.com",
-    "regions[]": ["string"]
+    arguments: {
+      "id": "string",
+      "name": "Ava Chen",
+      "method": "string",
+      "serviceId": "string",
+      "url": "https://example.com",
+      "regions[]": ["string"]
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

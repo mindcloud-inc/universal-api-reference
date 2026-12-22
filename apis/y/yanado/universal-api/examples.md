@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Yanado connection described in [aut
 Retrieves users from a Yanado team.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/yanado/latest/actions/list-users-from-team?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yanado/actions/list-users-from-team/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/yanado/latest/actions/list-users-from-team?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yanado/actions/list-users-from-team/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +55,21 @@ See the full [List Users From Team action reference](actions/list-users-from-tea
 Creates a new task in Yanado.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/yanado/latest/actions/create-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yanado/actions/create-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listId": "string",
-  "name": "Ava Chen",
-  "statusId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": "string",
+    "name": "Ava Chen",
+    "statusId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/yanado/latest/actions/create-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yanado/actions/create-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +77,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/yanado/l
   },
   body: JSON.stringify({
     connectionId,
-    "listId": "string",
-    "name": "Ava Chen",
-    "statusId": "string"
+    arguments: {
+      "listId": "string",
+      "name": "Ava Chen",
+      "statusId": "string"
+    }
   })
 });
 

@@ -3,28 +3,40 @@
 Retrieves DVU usage for jobs from Datastreamer.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/datastreamer/latest/actions/count-job-dvu-usage
+POST https://connect.mindcloud.co/v2/universal/apps/datastreamer/actions/count-job-dvu-usage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Datastreamer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Datastreamer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datastreamer/latest/actions/count-job-dvu-usage?connectionId=$CONNECTION_ID&job_ids%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datastreamer/actions/count-job-dvu-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "job_ids[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "job_ids[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/datastreamer/latest/actions/count-job-dvu-usage?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datastreamer/actions/count-job-dvu-usage/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "job_ids[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

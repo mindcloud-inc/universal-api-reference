@@ -11,100 +11,105 @@ Send, personalize, and manage postcards
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Company](actions/get-my-company.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/printonePostcards/latest/actions/get-my-company?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printonePostcards/actions/get-my-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (34)
 
 ### Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Batch](actions/create-batch.md) | POST | Creates a new batch in Print.one Postcards. |
-| [Get Batch](actions/get-batch.md) | GET | Retrieves a batch from Print.one Postcards. |
-| [Get Batch Stats](actions/get-batch-stats.md) | GET | Retrieves batch statistics from Print.one Postcards. |
-| [List Batches](actions/list-batches.md) | GET | Retrieves batches from Print.one Postcards. |
-| [Update Batch](actions/update-batch.md) | PUT | Updates an existing batch in Print.one Postcards. |
+| [Create Batch](actions/create-batch.md) | create | Creates a new batch in Print.one Postcards. |
+| [Get Batch](actions/get-batch.md) | read | Retrieves a batch from Print.one Postcards. |
+| [Get Batch Stats](actions/get-batch-stats.md) | read | Retrieves batch statistics from Print.one Postcards. |
+| [List Batches](actions/list-batches.md) | read | Retrieves batches from Print.one Postcards. |
+| [Update Batch](actions/update-batch.md) | update | Updates an existing batch in Print.one Postcards. |
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Batch](actions/archive-batch.md) | DELETE | Archives an existing batch in Print.one Postcards. |
-| [Cancel Batch](actions/cancel-batch.md) | DELETE | Cancels an existing batch in Print.one Postcards. |
+| [Archive Batch](actions/archive-batch.md) | delete | Archives an existing batch in Print.one Postcards. |
+| [Cancel Batch](actions/cancel-batch.md) | delete | Cancels an existing batch in Print.one Postcards. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Company](actions/get-my-company.md) | GET | Retrieves your company details from Print.one Postcards. |
+| [Get My Company](actions/get-my-company.md) | read | Retrieves your company details from Print.one Postcards. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Countries](actions/list-supported-countries.md) | GET | Retrieves supported countries from Print.one Postcards. |
+| [List Supported Countries](actions/list-supported-countries.md) | read | Retrieves supported countries from Print.one Postcards. |
 
 ### Custom File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Custom File](actions/delete-custom-file.md) | DELETE | Deletes an existing custom file from Print.one Postcards. |
-| [Download Custom File](actions/download-custom-file.md) | GET | Downloads a custom file from Print.one Postcards. |
-| [List Custom Files](actions/list-custom-files.md) | GET | Retrieves custom files from Print.one Postcards. |
-| [Upload Custom File](actions/upload-custom-file.md) | POST | Uploads a custom file to Print.one Postcards. |
+| [Delete Custom File](actions/delete-custom-file.md) | delete | Deletes an existing custom file from Print.one Postcards. |
+| [Download Custom File](actions/download-custom-file.md) | read | Downloads a custom file from Print.one Postcards. |
+| [List Custom Files](actions/list-custom-files.md) | read | Retrieves custom files from Print.one Postcards. |
+| [Upload Custom File](actions/upload-custom-file.md) | create | Uploads a custom file to Print.one Postcards. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Orders To Batch](actions/add-orders-to-batch.md) | POST | Adds orders to a batch in Print.one Postcards. |
-| [Cancel Order](actions/cancel-order.md) | DELETE | Cancels an existing order in Print.one Postcards. |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in Print.one Postcards. |
-| [Get Batch Order](actions/get-batch-order.md) | GET | Retrieves a batch order from Print.one Postcards. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Print.one Postcards. |
-| [List Batch Orders](actions/list-batch-orders.md) | GET | Retrieves batch orders from Print.one Postcards. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Print.one Postcards. |
+| [Add Orders To Batch](actions/add-orders-to-batch.md) | create | Adds orders to a batch in Print.one Postcards. |
+| [Cancel Order](actions/cancel-order.md) | delete | Cancels an existing order in Print.one Postcards. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in Print.one Postcards. |
+| [Get Batch Order](actions/get-batch-order.md) | read | Retrieves a batch order from Print.one Postcards. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Print.one Postcards. |
+| [List Batch Orders](actions/list-batch-orders.md) | read | Retrieves batch orders from Print.one Postcards. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Print.one Postcards. |
 
 ### Order Preview
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Preview](actions/get-order-preview.md) | GET | Retrieves an order PDF preview from Print.one Postcards. |
+| [Get Order Preview](actions/get-order-preview.md) | read | Retrieves an order PDF preview from Print.one Postcards. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Batch CSV Import](actions/cancel-batch-csv-import.md) | DELETE | Cancels a batch CSV import in Print.one Postcards. |
-| [Cancel Batch Order](actions/cancel-batch-order.md) | DELETE | Cancels a batch order in Print.one Postcards. |
-| [Get Batch CSV Import Details](actions/get-batch-csv-import-details.md) | GET | Retrieves batch CSV import details from Print.one Postcards. |
+| [Cancel Batch CSV Import](actions/cancel-batch-csv-import.md) | delete | Cancels a batch CSV import in Print.one Postcards. |
+| [Cancel Batch Order](actions/cancel-batch-order.md) | delete | Cancels a batch order in Print.one Postcards. |
+| [Get Batch CSV Import Details](actions/get-batch-csv-import-details.md) | read | Retrieves batch CSV import details from Print.one Postcards. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST | Creates a new template in Print.one Postcards. |
-| [Delete Template](actions/delete-template.md) | DELETE | Deletes an existing template from Print.one Postcards. |
-| [Duplicate Template](actions/duplicate-template.md) | POST | Creates a duplicate template in Print.one Postcards. |
-| [Get Template](actions/get-template.md) | GET | Retrieves a template from Print.one Postcards. |
-| [List Template Versions](actions/list-template-versions.md) | GET | Retrieves template versions from Print.one Postcards. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from Print.one Postcards. |
-| [Update Template](actions/update-template.md) | PUT | Updates an existing template in Print.one Postcards. |
+| [Create Template](actions/create-template.md) | create | Creates a new template in Print.one Postcards. |
+| [Delete Template](actions/delete-template.md) | delete | Deletes an existing template from Print.one Postcards. |
+| [Duplicate Template](actions/duplicate-template.md) | create | Creates a duplicate template in Print.one Postcards. |
+| [Get Template](actions/get-template.md) | read | Retrieves a template from Print.one Postcards. |
+| [List Template Versions](actions/list-template-versions.md) | read | Retrieves template versions from Print.one Postcards. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from Print.one Postcards. |
+| [Update Template](actions/update-template.md) | update | Updates an existing template in Print.one Postcards. |
 
 ### Template Preview
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template Preview](actions/create-template-preview.md) | POST | Creates a new template preview in Print.one Postcards. |
-| [Get Template Preview](actions/get-template-preview.md) | GET | Retrieves a template preview from Print.one Postcards. |
-| [Get Template Preview Details](actions/get-template-preview-details.md) | GET | Retrieves template preview details from Print.one Postcards. |
+| [Create Template Preview](actions/create-template-preview.md) | create | Creates a new template preview in Print.one Postcards. |
+| [Get Template Preview](actions/get-template-preview.md) | read | Retrieves a template preview from Print.one Postcards. |
+| [Get Template Preview Details](actions/get-template-preview-details.md) | read | Retrieves template preview details from Print.one Postcards. |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and OnceOnly connection described in [a
 Retrieves usage details from OnceOnly.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/onceOnly/latest/actions/get-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onceOnly/actions/get-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/onceOnly/latest/actions/get-usage?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onceOnly/actions/get-usage/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,27 +49,31 @@ See the full [Get Usage action reference](actions/get-usage.md), or [try it inte
 Cancels an AI lease in OnceOnly.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/onceOnly/latest/actions/cancel-lease" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onceOnly/actions/cancel-lease/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "key": "string",
-  "leaseId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "key": "string",
+    "leaseId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/onceOnly/latest/actions/cancel-lease', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onceOnly/actions/cancel-lease/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "key": "string",
-    "leaseId": "string"
+    arguments: {
+      "key": "string",
+      "leaseId": "string"
+    }
   })
 });
 

@@ -3,30 +3,42 @@
 Retrieves a gas estimate from Infura Ethereum.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/infuraEthereum/latest/actions/estimate-gas
+POST https://connect.mindcloud.co/v2/universal/apps/infuraEthereum/actions/estimate-gas/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Infura Ethereum `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Infura Ethereum `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/infuraEthereum/latest/actions/estimate-gas?connectionId=$CONNECTION_ID&params%5B0%5D%5Bdata%5D=0x313ce567&params%5B0%5D%5Bto%5D=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2&params%5B1%5D=latest" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/infuraEthereum/actions/estimate-gas/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "params[0][data]": "0x313ce567",
+    "params[0][to]": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "params[1]": "latest"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "params[0][data]": "0x313ce567",
-  "params[0][to]": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
-  "params[1]": "latest"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/infuraEthereum/latest/actions/estimate-gas?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/infuraEthereum/actions/estimate-gas/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "params[0][data]": "0x313ce567",
+      "params[0][to]": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "params[1]": "latest"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

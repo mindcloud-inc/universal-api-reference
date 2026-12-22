@@ -3,26 +3,28 @@
 Creates a custom document in Blip.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/blip/latest/actions/store-custom-document
+POST https://connect.mindcloud.co/v2/universal/apps/blip/actions/store-custom-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Blip `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Blip `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/blip/latest/actions/store-custom-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blip/actions/store-custom-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uri": "/buckets/mindcloud.test-key",
-  "resource": "hello"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uri": "/buckets/mindcloud.test-key",
+    "resource": "hello"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blip/latest/actions/store-custom-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blip/actions/store-custom-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/blip/lat
   },
   body: JSON.stringify({
     connectionId,
-    "uri": "/buckets/mindcloud.test-key",
-    "resource": "hello"
+    arguments: {
+      "uri": "/buckets/mindcloud.test-key",
+      "resource": "hello"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,30 +3,42 @@
 Deletes a field from Fillout.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/delete-field
+POST https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/delete-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fillout Forms `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fillout Forms `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/delete-field?connectionId=$CONNECTION_ID&databaseId=67ef4d500c50cce9&tableId=t7nUTgYUjzF&fieldId=vkuDPV6ZqBb" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/delete-field/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "databaseId": "67ef4d500c50cce9",
+    "tableId": "t7nUTgYUjzF",
+    "fieldId": "vkuDPV6ZqBb"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "databaseId": "67ef4d500c50cce9",
-  "tableId": "t7nUTgYUjzF",
-  "fieldId": "vkuDPV6ZqBb"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/delete-field?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/delete-field/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "databaseId": "67ef4d500c50cce9",
+      "tableId": "t7nUTgYUjzF",
+      "fieldId": "vkuDPV6ZqBb"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

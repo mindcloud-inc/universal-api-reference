@@ -11,22 +11,30 @@ Extract custom user-defined entities from unstructured text with AI-powered pars
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Extract Data](actions/extract-data.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aITextraction/latest/actions/extract-data?connectionId=$CONNECTION_ID&text=string&entities=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aITextraction/actions/extract-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string",
+    "entities": {}
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Data](actions/extract-data.md) | GET | Extracts user-defined entities from unstructured text with AI Textraction. |
+| [Extract Data](actions/extract-data.md) | read | Extracts user-defined entities from unstructured text with AI Textraction. |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Customer.io connection described in
 Retrieves workspaces from Customer.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/customerio/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customerio/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/customerio/latest/actions/list-workspaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customerio/actions/list-workspaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +59,21 @@ See the full [List Workspaces action reference](actions/list-workspaces.md), or 
 Sends a transactional email from Customer.io.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/customerio/latest/actions/send-transactional-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customerio/actions/send-transactional-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transactionalMessageId": "password-reset",
-  "identifiers": {},
-  "to": "user@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transactionalMessageId": "password-reset",
+    "identifiers": {},
+    "to": "user@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/customerio/latest/actions/send-transactional-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customerio/actions/send-transactional-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/customer
   },
   body: JSON.stringify({
     connectionId,
-    "transactionalMessageId": "password-reset",
-    "identifiers": {},
-    "to": "user@example.com"
+    arguments: {
+      "transactionalMessageId": "password-reset",
+      "identifiers": {},
+      "to": "user@example.com"
+    }
   })
 });
 

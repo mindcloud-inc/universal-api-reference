@@ -3,29 +3,40 @@
 Removes a label from a Recommand supplier.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/recommand/latest/actions/unassign-label-from-supplier
+POST https://connect.mindcloud.co/v2/universal/apps/recommand/actions/unassign-label-from-supplier/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Recommand `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Recommand `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/recommand/latest/actions/unassign-label-from-supplier?connectionId=$CONNECTION_ID&labelid=string&supplierid=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recommand/actions/unassign-label-from-supplier/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "labelid": "string",
+    "supplierid": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "labelid": "string",
-  "supplierid": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/recommand/latest/actions/unassign-label-from-supplier?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recommand/actions/unassign-label-from-supplier/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "labelid": "string",
+      "supplierid": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Monta connection described in [auth
 Retrieves the current application from Monta.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/monta/latest/actions/get-current-application?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monta/actions/get-current-application/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/monta/latest/actions/get-current-application?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monta/actions/get-current-application/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,17 +61,19 @@ See the full [Get Current Application action reference](actions/get-current-appl
 Starts a new charge in Monta.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/monta/latest/actions/start-charge" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monta/actions/start-charge/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chargePointId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chargePointId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/monta/latest/actions/start-charge', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monta/actions/start-charge/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,7 +81,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/monta/la
   },
   body: JSON.stringify({
     connectionId,
-    "chargePointId": 1
+    arguments: {
+      "chargePointId": 1
+    }
   })
 });
 

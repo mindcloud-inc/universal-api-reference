@@ -3,33 +3,37 @@
 Updates resource details in your Cloudinary account.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/cloudinary/latest/actions/update-resource-details
+POST https://connect.mindcloud.co/v2/universal/apps/cloudinary/actions/update-resource-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cloudinary `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cloudinary `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cloudinary/latest/actions/update-resource-details" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudinary/actions/update-resource-details/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "assetId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "assetId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudinary/latest/actions/update-resource-details', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudinary/actions/update-resource-details/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "assetId": "string"
+    arguments: {
+      "assetId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

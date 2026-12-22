@@ -3,32 +3,48 @@
 Retrieves shipping quotes for order items in Gelato v4.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/gelato/latest/actions/quote-order-v4
+POST https://connect.mindcloud.co/v2/universal/apps/gelato/actions/quote-order-v4/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Gelato `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Gelato `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gelato/latest/actions/quote-order-v4?connectionId=$CONNECTION_ID&orderReferenceId=string&customerReferenceId=string&currency=string&recipient=%5Bobject%20Object%5D&products%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gelato/actions/quote-order-v4/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderReferenceId": "string",
+    "customerReferenceId": "string",
+    "currency": "string",
+    "recipient": {},
+    "products[]": [
+      {}
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "orderReferenceId": "string",
-  "customerReferenceId": "string",
-  "currency": "string",
-  "recipient": "[object Object]",
-  "products[]": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gelato/latest/actions/quote-order-v4?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gelato/actions/quote-order-v4/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "orderReferenceId": "string",
+      "customerReferenceId": "string",
+      "currency": "string",
+      "recipient": {},
+      "products[]": [{}]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

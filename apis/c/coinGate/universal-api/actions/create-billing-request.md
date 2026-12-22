@@ -3,27 +3,29 @@
 Creates a new billing request in CoinGate.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/create-billing-request
+POST https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/create-billing-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CoinGate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CoinGate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/create-billing-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/create-billing-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "billingContactId": 1,
-  "currencyId": 1,
-  "receiveCurrencyId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "billingContactId": 1,
+    "currencyId": 1,
+    "receiveCurrencyId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/create-billing-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/create-billing-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/coinGate
   },
   body: JSON.stringify({
     connectionId,
-    "billingContactId": 1,
-    "currencyId": 1,
-    "receiveCurrencyId": 1
+    arguments: {
+      "billingContactId": 1,
+      "currencyId": 1,
+      "receiveCurrencyId": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

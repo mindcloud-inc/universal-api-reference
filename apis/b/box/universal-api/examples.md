@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Box connection described in [authen
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/box/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/box/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/box/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/box/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,21 +70,23 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/box/latest/actions/commit-upload-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/box/actions/commit-upload-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sessionId": "578EAA0B34295198B0E32B085769932C",
-  "wholeFileSha1": "SGVsbG8gQm94",
-  "parts": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sessionId": "578EAA0B34295198B0E32B085769932C",
+    "wholeFileSha1": "SGVsbG8gQm94",
+    "parts": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/box/latest/actions/commit-upload-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/box/actions/commit-upload-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -85,9 +94,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/box/late
   },
   body: JSON.stringify({
     connectionId,
-    "sessionId": "578EAA0B34295198B0E32B085769932C",
-    "wholeFileSha1": "SGVsbG8gQm94",
-    "parts": [{}]
+    arguments: {
+      "sessionId": "578EAA0B34295198B0E32B085769932C",
+      "wholeFileSha1": "SGVsbG8gQm94",
+      "parts": [{}]
+    }
   })
 });
 

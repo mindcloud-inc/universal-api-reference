@@ -10,23 +10,30 @@ Retrieve Vadivelu fan-project images for documented HTTP status codes.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get GIF Status Code Image](actions/get-gif-status-code-image.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vadiveluHTTPCodes/latest/actions/get-gif-status-code-image?connectionId=$CONNECTION_ID&statusCode=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vadiveluHTTPCodes/actions/get-gif-status-code-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "statusCode": "0"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Http Status Code Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get GIF Status Code Image](actions/get-gif-status-code-image.md) | GET |  |
-| [Get JPG Status Code Image](actions/get-jpg-status-code-image.md) | GET |  |
+| [Get GIF Status Code Image](actions/get-gif-status-code-image.md) | read |  |
+| [Get JPG Status Code Image](actions/get-jpg-status-code-image.md) | read |  |
 

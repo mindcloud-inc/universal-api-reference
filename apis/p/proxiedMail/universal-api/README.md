@@ -10,66 +10,71 @@ Create proxy emails and receive email webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Proxy Bindings](actions/list-proxy-bindings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/proxiedMail/latest/actions/list-proxy-bindings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proxiedMail/actions/list-proxy-bindings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Api Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Exchange Bearer Token For API Token](actions/exchange-bearer-token-for-api-token.md) | GET |  |
+| [Exchange Bearer Token For API Token](actions/exchange-bearer-token-for-api-token.md) | read |  |
 
 ### Bearer Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate With Username And Password](actions/authenticate-with-username-and-password.md) | POST |  |
+| [Authenticate With Username And Password](actions/authenticate-with-username-and-password.md) | create |  |
 
 ### Proxy Binding
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Proxy Binding](actions/create-proxy-binding.md) | POST |  |
-| [List Proxy Bindings](actions/list-proxy-bindings.md) | GET |  |
-| [Update Proxy Binding](actions/update-proxy-binding.md) | PUT |  |
+| [Create Proxy Binding](actions/create-proxy-binding.md) | create |  |
+| [List Proxy Bindings](actions/list-proxy-bindings.md) | read |  |
+| [Update Proxy Binding](actions/update-proxy-binding.md) | update |  |
 
 ### Proxy Binding Quota
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Inspect Proxy Binding Quota Usage](actions/inspect-proxy-binding-quota-usage.md) | GET |  |
+| [Inspect Proxy Binding Quota Usage](actions/inspect-proxy-binding-quota-usage.md) | read |  |
 
 ### Received Email Details
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Received Email Details](actions/get-received-email-details.md) | GET |  |
+| [Get Received Email Details](actions/get-received-email-details.md) | read |  |
 
 ### Received Email Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Received Email Links](actions/list-received-email-links.md) | GET |  |
+| [List Received Email Links](actions/list-received-email-links.md) | read |  |
 
 ### Webhook Receiver
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Built-In Webhook Receiver](actions/create-built-in-webhook-receiver.md) | POST |  |
+| [Create Built-In Webhook Receiver](actions/create-built-in-webhook-receiver.md) | create |  |
 
 ### Webhook Receiver Payload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Built-In Webhook Receiver Payload](actions/get-built-in-webhook-receiver-payload.md) | GET |  |
+| [Get Built-In Webhook Receiver Payload](actions/get-built-in-webhook-receiver-payload.md) | read |  |
 

@@ -3,31 +3,33 @@
 Updates index properties in Milvus Vector Store.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/milvusVectorStore/latest/actions/alter-index-properties
+POST https://connect.mindcloud.co/v2/universal/apps/milvusVectorStore/actions/alter-index-properties/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Milvus Vector Store `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Milvus Vector Store `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/milvusVectorStore/latest/actions/alter-index-properties" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/milvusVectorStore/actions/alter-index-properties/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/milvusVectorStore/latest/actions/alter-index-properties', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/milvusVectorStore/actions/alter-index-properties/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

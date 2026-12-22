@@ -11,59 +11,64 @@ Create and manage Billit accounting data with PartyID plus API key authenticatio
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Information](actions/get-account-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/billit/latest/actions/get-account-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billit/actions/get-account-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Account Information
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Information](actions/get-account-information.md) | GET | Retrieves account information for the authenticated Billit user. |
+| [Get Account Information](actions/get-account-information.md) | read | Retrieves account information for the authenticated Billit user. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Order](actions/delete-order.md) | DELETE | Deletes an existing order from Billit. |
-| [Get Order](actions/get-order.md) | GET | Retrieves a Billit order by ID. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves Billit orders for the authenticated company. |
-| [Update Order Export Status](actions/update-order-export-status.md) | PUT | Updates a Billit order's export status and internal note. |
+| [Delete Order](actions/delete-order.md) | delete | Deletes an existing order from Billit. |
+| [Get Order](actions/get-order.md) | read | Retrieves a Billit order by ID. |
+| [List Orders](actions/list-orders.md) | read | Retrieves Billit orders for the authenticated company. |
+| [Update Order Export Status](actions/update-order-export-status.md) | update | Updates a Billit order's export status and internal note. |
 
 ### Party
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Party](actions/create-party.md) | POST | Creates a new party in Billit. |
-| [Get Party](actions/get-party.md) | GET | Retrieves a Billit party by ID. |
-| [List Parties](actions/list-parties.md) | GET | Retrieves Billit parties for the authenticated company. |
-| [Update Party](actions/update-party.md) | PUT | Updates an existing party in Billit. |
+| [Create Party](actions/create-party.md) | create | Creates a new party in Billit. |
+| [Get Party](actions/get-party.md) | read | Retrieves a Billit party by ID. |
+| [List Parties](actions/list-parties.md) | read | Retrieves Billit parties for the authenticated company. |
+| [Update Party](actions/update-party.md) | update | Updates an existing party in Billit. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET | Retrieves a Billit product by ID. |
-| [List Products](actions/list-products.md) | GET | Retrieves Billit products for the authenticated company. |
+| [Get Product](actions/get-product.md) | read | Retrieves a Billit product by ID. |
+| [List Products](actions/list-products.md) | read | Retrieves Billit products for the authenticated company. |
 
 ### Sales Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sales Invoice](actions/create-sales-invoice.md) | POST | Creates a sales invoice in Billit. |
+| [Create Sales Invoice](actions/create-sales-invoice.md) | create | Creates a sales invoice in Billit. |
 
 ### Sequence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Next Invoice Sequence](actions/get-next-invoice-sequence.md) | GET | Retrieves the next Billit invoice sequence preview. |
+| [Get Next Invoice Sequence](actions/get-next-invoice-sequence.md) | read | Retrieves the next Billit invoice sequence preview. |
 

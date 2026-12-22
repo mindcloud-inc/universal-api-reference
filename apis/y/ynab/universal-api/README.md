@@ -11,104 +11,109 @@ Manage budgets, accounts, categories, and transactions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Plans](actions/list-plans.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ynab/latest/actions/list-plans?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ynab/actions/list-plans/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves an account from a YNAB plan. |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves accounts from a YNAB plan. |
+| [Get Account](actions/get-account.md) | read | Retrieves an account from a YNAB plan. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves accounts from a YNAB plan. |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Category](actions/get-category.md) | GET | Retrieves a category from a YNAB plan. |
-| [Get Month Category](actions/get-month-category.md) | GET | Retrieves a category for a specific month in YNAB. |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from a YNAB plan. |
+| [Get Category](actions/get-category.md) | read | Retrieves a category from a YNAB plan. |
+| [Get Month Category](actions/get-month-category.md) | read | Retrieves a category for a specific month in YNAB. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from a YNAB plan. |
 
 ### Money Movement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Money Movements](actions/list-money-movements.md) | GET | Retrieves money movements from a YNAB plan. |
-| [List Month Money Movements](actions/list-month-money-movements.md) | GET | Retrieves money movements for a month in YNAB. |
+| [List Money Movements](actions/list-money-movements.md) | read | Retrieves money movements from a YNAB plan. |
+| [List Month Money Movements](actions/list-month-money-movements.md) | read | Retrieves money movements for a month in YNAB. |
 
 ### Money Movement Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Money Movement Groups](actions/list-money-movement-groups.md) | GET | Retrieves money movement groups from a YNAB plan. |
-| [List Month Money Movement Groups](actions/list-month-money-movement-groups.md) | GET | Retrieves money movement groups for a month in YNAB. |
+| [List Money Movement Groups](actions/list-money-movement-groups.md) | read | Retrieves money movement groups from a YNAB plan. |
+| [List Month Money Movement Groups](actions/list-month-money-movement-groups.md) | read | Retrieves money movement groups for a month in YNAB. |
 
 ### Month
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Month](actions/get-month.md) | GET | Retrieves a month from a YNAB plan. |
-| [List Months](actions/list-months.md) | GET | Retrieves months from a YNAB plan. |
+| [Get Month](actions/get-month.md) | read | Retrieves a month from a YNAB plan. |
+| [List Months](actions/list-months.md) | read | Retrieves months from a YNAB plan. |
 
 ### Payee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payee](actions/get-payee.md) | GET | Retrieves a payee from a YNAB plan. |
-| [List Payees](actions/list-payees.md) | GET | Retrieves payees from a YNAB plan. |
+| [Get Payee](actions/get-payee.md) | read | Retrieves a payee from a YNAB plan. |
+| [List Payees](actions/list-payees.md) | read | Retrieves payees from a YNAB plan. |
 
 ### Payee Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payee Location](actions/get-payee-location.md) | GET | Retrieves a payee location from a YNAB plan. |
-| [List Payee Locations](actions/list-payee-locations.md) | GET | Retrieves payee locations from a YNAB plan. |
-| [List Payee Locations For Payee](actions/list-payee-locations-for-payee.md) | GET | Retrieves payee locations for a payee in YNAB. |
+| [Get Payee Location](actions/get-payee-location.md) | read | Retrieves a payee location from a YNAB plan. |
+| [List Payee Locations](actions/list-payee-locations.md) | read | Retrieves payee locations from a YNAB plan. |
+| [List Payee Locations For Payee](actions/list-payee-locations-for-payee.md) | read | Retrieves payee locations for a payee in YNAB. |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Plan](actions/get-plan.md) | GET | Retrieves a full plan export from YNAB. |
-| [List Plans](actions/list-plans.md) | GET | Retrieves plans from YNAB. |
+| [Get Plan](actions/get-plan.md) | read | Retrieves a full plan export from YNAB. |
+| [List Plans](actions/list-plans.md) | read | Retrieves plans from YNAB. |
 
 ### Plan Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Plan Settings](actions/get-plan-settings.md) | GET | Retrieves plan settings from YNAB. |
+| [Get Plan Settings](actions/get-plan-settings.md) | read | Retrieves plan settings from YNAB. |
 
 ### Scheduled Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Scheduled Transaction](actions/get-scheduled-transaction.md) | GET | Retrieves a scheduled transaction from a YNAB plan. |
-| [List Scheduled Transactions](actions/list-scheduled-transactions.md) | GET | Retrieves scheduled transactions from a YNAB plan. |
+| [Get Scheduled Transaction](actions/get-scheduled-transaction.md) | read | Retrieves a scheduled transaction from a YNAB plan. |
+| [List Scheduled Transactions](actions/list-scheduled-transactions.md) | read | Retrieves scheduled transactions from a YNAB plan. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves a transaction from a YNAB plan. |
-| [List Account Transactions](actions/list-account-transactions.md) | GET | Retrieves transactions for an account in YNAB. |
-| [List Category Transactions](actions/list-category-transactions.md) | GET | Retrieves transactions for a category in YNAB. |
-| [List Month Transactions](actions/list-month-transactions.md) | GET | Retrieves transactions for a month in YNAB. |
-| [List Payee Transactions](actions/list-payee-transactions.md) | GET | Retrieves transactions for a payee in YNAB. |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves transactions from a YNAB plan. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves a transaction from a YNAB plan. |
+| [List Account Transactions](actions/list-account-transactions.md) | read | Retrieves transactions for an account in YNAB. |
+| [List Category Transactions](actions/list-category-transactions.md) | read | Retrieves transactions for a category in YNAB. |
+| [List Month Transactions](actions/list-month-transactions.md) | read | Retrieves transactions for a month in YNAB. |
+| [List Payee Transactions](actions/list-payee-transactions.md) | read | Retrieves transactions for a payee in YNAB. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves transactions from a YNAB plan. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves the authenticated user from YNAB. |
+| [Get User](actions/get-user.md) | read | Retrieves the authenticated user from YNAB. |
 

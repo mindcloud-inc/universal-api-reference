@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Financial Modeling Prep connection 
 Finds stock symbols in Financial Modeling Prep by search query.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/financialModelingPrep/latest/actions/search-stock-symbols?connectionId=$CONNECTION_ID&query=AAPL" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/financialModelingPrep/actions/search-stock-symbols/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "AAPL"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "AAPL"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/financialModelingPrep/latest/actions/search-stock-symbols?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/financialModelingPrep/actions/search-stock-symbols/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "AAPL"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -11,22 +11,29 @@ Monitor ad fraud and evaluate traffic IP risk
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get IP Risk](actions/get-ip-risk.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fraudSentinel/latest/actions/get-ip-risk?connectionId=$CONNECTION_ID&ip=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fraudSentinel/actions/get-ip-risk/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ip": "string"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Ip Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IP Risk](actions/get-ip-risk.md) | GET |  |
+| [Get IP Risk](actions/get-ip-risk.md) | read |  |
 

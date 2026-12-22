@@ -3,30 +3,42 @@
 Retrieves Google Flights results from HasData.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/hasData/latest/actions/search-google-flights
+POST https://connect.mindcloud.co/v2/universal/apps/hasData/actions/search-google-flights/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HasData `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HasData `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hasData/latest/actions/search-google-flights?connectionId=$CONNECTION_ID&arrivalId=string&departureId=string&outboundDate=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hasData/actions/search-google-flights/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "arrivalId": "string",
+    "departureId": "string",
+    "outboundDate": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "arrivalId": "string",
-  "departureId": "string",
-  "outboundDate": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hasData/latest/actions/search-google-flights?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hasData/actions/search-google-flights/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "arrivalId": "string",
+      "departureId": "string",
+      "outboundDate": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

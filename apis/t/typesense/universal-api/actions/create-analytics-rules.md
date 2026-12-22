@@ -3,31 +3,33 @@
 Creates an analytics rule in Typesense.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/typesense/latest/actions/create-analytics-rules
+POST https://connect.mindcloud.co/v2/universal/apps/typesense/actions/create-analytics-rules/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Typesense `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Typesense `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/typesense/latest/actions/create-analytics-rules" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/typesense/actions/create-analytics-rules/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/typesense/latest/actions/create-analytics-rules', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/typesense/actions/create-analytics-rules/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,45 +3,20 @@
 Creates a new purchase order in Unleashed.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/unleashed/latest/actions/create-purchase-order
+POST https://connect.mindcloud.co/v2/universal/apps/unleashed/actions/create-purchase-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unleashed `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unleashed `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/unleashed/latest/actions/create-purchase-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unleashed/actions/create-purchase-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "supplier.supplierCode": "string",
-  "deliveryDate": "2026-05-07T12:00:00.000Z",
-  "taxCode": "string",
-  "taxRate": 1,
-  "orderStatus": "string",
-  "warehouse.warehouseCode": "string",
-  "purchaseOrderLines[].lineNumber": 1,
-  "purchaseOrderLines[].orderQuantity": 1,
-  "purchaseOrderLines[].lineTotal": 1,
-  "purchaseOrderLines[].lineTax": 1,
-  "purchaseOrderLines[].product.productCode": "string",
-  "subTotal": 1,
-  "taxTotal": 1,
-  "total": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unleashed/latest/actions/create-purchase-order', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "supplier.supplierCode": "string",
     "deliveryDate": "2026-05-07T12:00:00.000Z",
     "taxCode": "string",
@@ -56,6 +31,35 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/unleashe
     "subTotal": 1,
     "taxTotal": 1,
     "total": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unleashed/actions/create-purchase-order/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "supplier.supplierCode": "string",
+      "deliveryDate": "2026-05-07T12:00:00.000Z",
+      "taxCode": "string",
+      "taxRate": 1,
+      "orderStatus": "string",
+      "warehouse.warehouseCode": "string",
+      "purchaseOrderLines[].lineNumber": 1,
+      "purchaseOrderLines[].orderQuantity": 1,
+      "purchaseOrderLines[].lineTotal": 1,
+      "purchaseOrderLines[].lineTax": 1,
+      "purchaseOrderLines[].product.productCode": "string",
+      "subTotal": 1,
+      "taxTotal": 1,
+      "total": 1
+    }
   })
 });
 
@@ -64,7 +68,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,40 @@
 Deletes a running query from Firebolt.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/cancel-query
+POST https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/cancel-query/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Firebolt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Firebolt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/cancel-query?connectionId=$CONNECTION_ID&engineUrl=account-1-mindcloud.api.us-east-1.app.firebolt.io&queryId=c1ecdc7f-2acb-4c3f-8f44-08a6200e718c" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/cancel-query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engineUrl": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+    "queryId": "c1ecdc7f-2acb-4c3f-8f44-08a6200e718c"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "engineUrl": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
-  "queryId": "c1ecdc7f-2acb-4c3f-8f44-08a6200e718c"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/cancel-query?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/cancel-query/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "engineUrl": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+      "queryId": "c1ecdc7f-2acb-4c3f-8f44-08a6200e718c"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

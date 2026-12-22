@@ -3,27 +3,29 @@
 Creates a new team notification channel in Pinghome.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-team-notification-channel
+POST https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-team-notification-channel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinghome `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinghome `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-team-notification-channel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-team-notification-channel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "b74ca3ec-c0da-49b3-84ff-1d113b165d70",
-  "type": "phone",
-  "value": "+14155550124"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "b74ca3ec-c0da-49b3-84ff-1d113b165d70",
+    "type": "phone",
+    "value": "+14155550124"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-team-notification-channel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-team-notification-channel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome
   },
   body: JSON.stringify({
     connectionId,
-    "id": "b74ca3ec-c0da-49b3-84ff-1d113b165d70",
-    "type": "phone",
-    "value": "+14155550124"
+    arguments: {
+      "id": "b74ca3ec-c0da-49b3-84ff-1d113b165d70",
+      "type": "phone",
+      "value": "+14155550124"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

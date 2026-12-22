@@ -8,41 +8,48 @@ SPS Commerce through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Transaction](actions/get-transaction.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sPSCommerce/latest/actions/get-transaction?connectionId=$CONNECTION_ID&filePath=testout%2FfileName.dat" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sPSCommerce/actions/get-transaction/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filePath": "testout/fileName.dat"
+  }
+}'
 ```
 
 ## Actions (10)
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forms](actions/list-forms.md) | GET |  |
-| [List Packing Slip](actions/list-packing-slip.md) | GET |  |
-| [List Packing Slips](actions/list-packing-slips.md) | GET |  |
+| [List Forms](actions/list-forms.md) | read |  |
+| [List Packing Slip](actions/list-packing-slip.md) | read |  |
+| [List Packing Slips](actions/list-packing-slips.md) | read |  |
 
 ### Sales Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Shipping Label by ID](actions/list-shipping-label.md) | GET |  |
-| [List Shipping Labels](actions/list-shipping-labels.md) | GET |  |
+| [List Shipping Label by ID](actions/list-shipping-label.md) | read |  |
+| [List Shipping Labels](actions/list-shipping-labels.md) | read |  |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transaction](actions/create-transaction.md) | POST | This API accepts a payload that initiates a new transaction. |
-| [Delete Transaction](actions/delete-transaction.md) | DELETE | Delete a specific transaction file. |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieve a specific file. |
-| [List Transaction Histories](actions/list-transaction-histories.md) | GET |  |
-| [List Transactions](actions/list-transactions.md) | GET | Get a list of files in a specified directory. |
+| [Create Transaction](actions/create-transaction.md) | create | This API accepts a payload that initiates a new transaction. |
+| [Delete Transaction](actions/delete-transaction.md) | delete | Delete a specific transaction file. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieve a specific file. |
+| [List Transaction Histories](actions/list-transaction-histories.md) | read |  |
+| [List Transactions](actions/list-transactions.md) | read | Get a list of files in a specified directory. |
 

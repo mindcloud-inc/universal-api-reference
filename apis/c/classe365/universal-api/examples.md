@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Classe365 connection described in [
 Retrieves a list of academic sessions from Classe365.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/classe365/latest/actions/list-academic-sessions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/classe365/actions/list-academic-sessions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/classe365/latest/actions/list-academic-sessions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/classe365/actions/list-academic-sessions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,23 +57,25 @@ See the full [List Academic Sessions action reference](actions/list-academic-ses
 Updates a student's status in Classe365.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/classe365/latest/actions/change-student-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/classe365/actions/change-student-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/classe365/latest/actions/change-student-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/classe365/actions/change-student-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

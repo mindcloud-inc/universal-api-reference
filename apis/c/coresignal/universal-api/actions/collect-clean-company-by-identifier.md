@@ -3,28 +3,38 @@
 Collects a clean company from Coresignal by identifier.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/collect-clean-company-by-identifier
+POST https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/collect-clean-company-by-identifier/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Coresignal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Coresignal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/collect-clean-company-by-identifier?connectionId=$CONNECTION_ID&companyIdentifier=it-that%25e2%2580%2599s-it" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/collect-clean-company-by-identifier/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyIdentifier": "it-that%e2%80%99s-it"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "companyIdentifier": "it-that%e2%80%99s-it"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/collect-clean-company-by-identifier?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/collect-clean-company-by-identifier/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyIdentifier": "it-that%e2%80%99s-it"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,33 +3,37 @@
 Updates a vaulted shopper in BlueSnap.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/blueSnap/latest/actions/update-vaulted-shopper
+POST https://connect.mindcloud.co/v2/universal/apps/blueSnap/actions/update-vaulted-shopper/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BlueSnap `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BlueSnap `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/blueSnap/latest/actions/update-vaulted-shopper" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blueSnap/actions/update-vaulted-shopper/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "vaultedShopperId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vaultedShopperId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blueSnap/latest/actions/update-vaulted-shopper', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blueSnap/actions/update-vaulted-shopper/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "vaultedShopperId": "string"
+    arguments: {
+      "vaultedShopperId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

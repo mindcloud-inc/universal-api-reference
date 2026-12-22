@@ -3,26 +3,28 @@
 Creates a new test profile in Calibre.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/calibre/latest/actions/create-test-profile
+POST https://connect.mindcloud.co/v2/universal/apps/calibre/actions/create-test-profile/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calibre `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calibre `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/calibre/latest/actions/create-test-profile" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calibre/actions/create-test-profile/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.site": "string",
-  "variables.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.site": "string",
+    "variables.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/calibre/latest/actions/create-test-profile', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calibre/actions/create-test-profile/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/calibre/
   },
   body: JSON.stringify({
     connectionId,
-    "variables.site": "string",
-    "variables.name": "Ava Chen"
+    arguments: {
+      "variables.site": "string",
+      "variables.name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

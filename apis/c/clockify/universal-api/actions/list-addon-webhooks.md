@@ -3,29 +3,40 @@
 Lists all addon webhooks in Clockify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/clockify/latest/actions/list-addon-webhooks
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/list-addon-webhooks/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/list-addon-webhooks?connectionId=$CONNECTION_ID&workspaceId=string&addonId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/list-addon-webhooks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string",
+    "addonId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workspaceId": "string",
-  "addonId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clockify/latest/actions/list-addon-webhooks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/list-addon-webhooks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceId": "string",
+      "addonId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

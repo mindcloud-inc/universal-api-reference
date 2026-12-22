@@ -10,37 +10,42 @@ Gamalogic provides REST APIs for real-time email verification, batch email valid
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credit Balance](actions/get-credit-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gamalogic/latest/actions/get-credit-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gamalogic/actions/get-credit-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### API Keys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credit Balance](actions/get-credit-balance.md) | GET |  |
+| [Get Credit Balance](actions/get-credit-balance.md) | read |  |
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Batch Result](actions/download-batch-result.md) | GET |  |
-| [Find Email](actions/find-email.md) | GET |  |
-| [Verify Email](actions/verify-email.md) | GET |  |
+| [Download Batch Result](actions/download-batch-result.md) | read |  |
+| [Find Email](actions/find-email.md) | read |  |
+| [Verify Email](actions/verify-email.md) | read |  |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Batch Status](actions/get-batch-status.md) | GET |  |
-| [Verify Batch Emails](actions/verify-batch-emails.md) | POST |  |
+| [Get Batch Status](actions/get-batch-status.md) | read |  |
+| [Verify Batch Emails](actions/verify-batch-emails.md) | create |  |
 

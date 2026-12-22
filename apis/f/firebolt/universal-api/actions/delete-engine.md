@@ -3,29 +3,40 @@
 Deletes an existing engine from Firebolt.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/delete-engine
+POST https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/delete-engine/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Firebolt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Firebolt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/delete-engine?connectionId=$CONNECTION_ID&engineHost=01kjtg5w4vwy72rfew4r8vg135.api.us-east-1.app.firebolt.io&engineName=mc_fb_lifecycle_20260422_engine" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/delete-engine/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engineHost": "01kjtg5w4vwy72rfew4r8vg135.api.us-east-1.app.firebolt.io",
+    "engineName": "mc_fb_lifecycle_20260422_engine"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "engineHost": "01kjtg5w4vwy72rfew4r8vg135.api.us-east-1.app.firebolt.io",
-  "engineName": "mc_fb_lifecycle_20260422_engine"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/delete-engine?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/delete-engine/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "engineHost": "01kjtg5w4vwy72rfew4r8vg135.api.us-east-1.app.firebolt.io",
+      "engineName": "mc_fb_lifecycle_20260422_engine"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

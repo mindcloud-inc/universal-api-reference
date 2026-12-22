@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Smartcat connection described in [a
 Retrieves account details from the current Smartcat account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/get-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/get-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,19 +60,21 @@ See the full [Get Account action reference](actions/get-account.md), or [try it 
 Adds a document to a Smartcat project.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/add-project-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/add-project-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "project-id",
-  "request": "[object Object],[object Object]",
-  "FILE_1": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "project-id",
+    "request": "[object Object],[object Object]",
+    "FILE_1": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartcat/latest/actions/add-project-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartcat/actions/add-project-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,9 +82,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartcat
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "project-id",
-    "request": "[object Object],[object Object]",
-    "FILE_1": "string"
+    arguments: {
+      "projectId": "project-id",
+      "request": "[object Object],[object Object]",
+      "FILE_1": "string"
+    }
   })
 });
 

@@ -3,30 +3,32 @@
 Creates a new variable group for a Codemagic team.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/codemagic/latest/actions/create-team-variable-group
+POST https://connect.mindcloud.co/v2/universal/apps/codemagic/actions/create-team-variable-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Codemagic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Codemagic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/codemagic/latest/actions/create-team-variable-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/codemagic/actions/create-team-variable-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "teamId": "string",
-  "name": "Ava Chen",
-  "advancedSecurity": {
-    "enabled": false,
-    "selected_apps": []
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": "string",
+    "name": "Ava Chen",
+    "advancedSecurity": {
+      "enabled": false,
+      "selected_apps": []
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/codemagic/latest/actions/create-team-variable-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/codemagic/actions/create-team-variable-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,9 +36,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/codemagi
   },
   body: JSON.stringify({
     connectionId,
-    "teamId": "string",
-    "name": "Ava Chen",
-    "advancedSecurity": {"enabled":false,"selected_apps":[]}
+    arguments: {
+      "teamId": "string",
+      "name": "Ava Chen",
+      "advancedSecurity": {"enabled":false,"selected_apps":[]}
+    }
   })
 });
 
@@ -45,7 +49,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

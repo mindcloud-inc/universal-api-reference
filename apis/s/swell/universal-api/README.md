@@ -11,96 +11,103 @@ Manage products, orders, customers, subscriptions, and promotions in Swell
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/swell/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/swell/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account](actions/create-account.md) | POST |  |
-| [Delete Account](actions/delete-account.md) | DELETE |  |
-| [Get Account](actions/get-account.md) | GET |  |
-| [List Accounts](actions/list-accounts.md) | GET |  |
-| [Update Account](actions/update-account.md) | PUT |  |
+| [Create Account](actions/create-account.md) | create |  |
+| [Delete Account](actions/delete-account.md) | delete |  |
+| [Get Account](actions/get-account.md) | read |  |
+| [List Accounts](actions/list-accounts.md) | read |  |
+| [Update Account](actions/update-account.md) | update |  |
 
 ### Cart
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Cart](actions/create-cart.md) | POST |  |
-| [Delete Cart](actions/delete-cart.md) | DELETE |  |
-| [Get Cart](actions/get-cart.md) | GET |  |
-| [List Carts](actions/list-carts.md) | GET |  |
-| [Update Cart](actions/update-cart.md) | PUT |  |
+| [Create Cart](actions/create-cart.md) | create |  |
+| [Delete Cart](actions/delete-cart.md) | delete |  |
+| [Get Cart](actions/get-cart.md) | read |  |
+| [List Carts](actions/list-carts.md) | read |  |
+| [Update Cart](actions/update-cart.md) | update |  |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Category](actions/create-category.md) | POST |  |
-| [Delete Category](actions/delete-category.md) | DELETE |  |
-| [Get Category](actions/get-category.md) | GET |  |
-| [List Categories](actions/list-categories.md) | GET |  |
-| [Update Category](actions/update-category.md) | PUT |  |
+| [Create Category](actions/create-category.md) | create |  |
+| [Delete Category](actions/delete-category.md) | delete |  |
+| [Get Category](actions/get-category.md) | read |  |
+| [List Categories](actions/list-categories.md) | read |  |
+| [Update Category](actions/update-category.md) | update |  |
 
 ### Coupon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Coupon](actions/create-coupon.md) | POST |  |
-| [Delete Coupon](actions/delete-coupon.md) | DELETE |  |
-| [Get Coupon](actions/get-coupon.md) | GET |  |
-| [List Coupons](actions/list-coupons.md) | GET |  |
-| [Update Coupon](actions/update-coupon.md) | PUT |  |
+| [Create Coupon](actions/create-coupon.md) | create |  |
+| [Delete Coupon](actions/delete-coupon.md) | delete |  |
+| [Get Coupon](actions/get-coupon.md) | read |  |
+| [List Coupons](actions/list-coupons.md) | read |  |
+| [Update Coupon](actions/update-coupon.md) | update |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST |  |
-| [Delete Order](actions/delete-order.md) | DELETE |  |
-| [Get Order](actions/get-order.md) | GET |  |
-| [List Orders](actions/list-orders.md) | GET |  |
-| [Update Order](actions/update-order.md) | PUT |  |
+| [Create Order](actions/create-order.md) | create |  |
+| [Delete Order](actions/delete-order.md) | delete |  |
+| [Get Order](actions/get-order.md) | read |  |
+| [List Orders](actions/list-orders.md) | read |  |
+| [Update Order](actions/update-order.md) | update |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Delete Product](actions/delete-product.md) | DELETE |  |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Delete Product](actions/delete-product.md) | delete |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Promotion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Promotion](actions/create-promotion.md) | POST |  |
-| [Delete Promotion](actions/delete-promotion.md) | DELETE |  |
-| [Get Promotion](actions/get-promotion.md) | GET |  |
-| [List Promotions](actions/list-promotions.md) | GET |  |
-| [Update Promotion](actions/update-promotion.md) | PUT |  |
+| [Create Promotion](actions/create-promotion.md) | create |  |
+| [Delete Promotion](actions/delete-promotion.md) | delete |  |
+| [Get Promotion](actions/get-promotion.md) | read |  |
+| [List Promotions](actions/list-promotions.md) | read |  |
+| [Update Promotion](actions/update-promotion.md) | update |  |
 
 ### Variant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Variant](actions/create-variant.md) | POST |  |
-| [Delete Variant](actions/delete-variant.md) | DELETE |  |
-| [Get Variant](actions/get-variant.md) | GET |  |
-| [List Variants](actions/list-variants.md) | GET |  |
-| [Update Variant](actions/update-variant.md) | PUT |  |
+| [Create Variant](actions/create-variant.md) | create |  |
+| [Delete Variant](actions/delete-variant.md) | delete |  |
+| [Get Variant](actions/get-variant.md) | read |  |
+| [List Variants](actions/list-variants.md) | read |  |
+| [Update Variant](actions/update-variant.md) | update |  |
 

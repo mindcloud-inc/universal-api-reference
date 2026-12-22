@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Messaggio connection described in [
 Validates stored Messaggio credentials against the bulk API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/messaggio/latest/actions/validate-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/messaggio/actions/validate-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/messaggio/latest/actions/validate-credentials?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/messaggio/actions/validate-credentials/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,19 +54,21 @@ See the full [Validate Credentials action reference](actions/validate-credential
 Creates a flash call code in Messaggio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/messaggio/latest/actions/send-flash-call-code" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/messaggio/actions/send-flash-call-code/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recipientPhone": "15551234567",
-  "senderCode": "FLASHID",
-  "verificationCode": "1234"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recipientPhone": "15551234567",
+    "senderCode": "FLASHID",
+    "verificationCode": "1234"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/messaggio/latest/actions/send-flash-call-code', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/messaggio/actions/send-flash-call-code/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,9 +76,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/messaggi
   },
   body: JSON.stringify({
     connectionId,
-    "recipientPhone": "15551234567",
-    "senderCode": "FLASHID",
-    "verificationCode": "1234"
+    arguments: {
+      "recipientPhone": "15551234567",
+      "senderCode": "FLASHID",
+      "verificationCode": "1234"
+    }
   })
 });
 

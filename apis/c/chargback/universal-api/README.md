@@ -11,55 +11,60 @@ Chargeback helps merchants monitor chargeback alerts, invoices, business account
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Business Accounts](actions/list-business-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chargback/latest/actions/list-business-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargback/actions/list-business-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Alert
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change Alert Status](actions/change-alert-status.md) | PUT | Updates an existing alert status in Chargback. |
-| [Get Alert](actions/get-alert.md) | GET | Retrieves detailed alert records from Chargback. |
-| [List Alerts](actions/list-alerts.md) | GET | Retrieves chargeback alert records from Chargback. |
+| [Change Alert Status](actions/change-alert-status.md) | update | Updates an existing alert status in Chargback. |
+| [Get Alert](actions/get-alert.md) | read | Retrieves detailed alert records from Chargback. |
+| [List Alerts](actions/list-alerts.md) | read | Retrieves chargeback alert records from Chargback. |
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create API Key](actions/create-api-key.md) | POST | Creates a new API key in Chargback. |
-| [Delete API Key](actions/delete-api-key.md) | DELETE | Deletes an existing API key from Chargback. |
-| [List API Keys](actions/list-api-keys.md) | GET | Retrieves API key records from Chargback. |
-| [Regenerate API Key](actions/regenerate-api-key.md) | PUT | Regenerates an existing API key in Chargback. |
+| [Create API Key](actions/create-api-key.md) | create | Creates a new API key in Chargback. |
+| [Delete API Key](actions/delete-api-key.md) | delete | Deletes an existing API key from Chargback. |
+| [List API Keys](actions/list-api-keys.md) | read | Retrieves API key records from Chargback. |
+| [Regenerate API Key](actions/regenerate-api-key.md) | update | Regenerates an existing API key in Chargback. |
 
 ### Business Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Business Account](actions/get-business-account.md) | GET |  |
-| [List Business Accounts](actions/list-business-accounts.md) | GET |  |
+| [Get Business Account](actions/get-business-account.md) | read |  |
+| [List Business Accounts](actions/list-business-accounts.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves billing invoice records from Chargback. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves billing invoice records from Chargback. |
 
 ### Webhook Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Subscription](actions/create-webhook-subscription.md) | POST | Creates a new webhook subscription in Chargback. |
-| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | DELETE | Deletes an existing webhook subscription from Chargback. |
-| [Get Webhook Subscription](actions/get-webhook-subscription.md) | GET | Retrieves webhook subscription details from Chargback. |
-| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | GET | Retrieves webhook subscription records from Chargback. |
+| [Create Webhook Subscription](actions/create-webhook-subscription.md) | create | Creates a new webhook subscription in Chargback. |
+| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | delete | Deletes an existing webhook subscription from Chargback. |
+| [Get Webhook Subscription](actions/get-webhook-subscription.md) | read | Retrieves webhook subscription details from Chargback. |
+| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | read | Retrieves webhook subscription records from Chargback. |
 

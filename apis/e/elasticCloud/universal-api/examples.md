@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Elastic Cloud connection described 
 Retrieves deployments from Elastic Cloud.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/elasticCloud/latest/actions/list-deployments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elasticCloud/actions/list-deployments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/elasticCloud/latest/actions/list-deployments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/elasticCloud/actions/list-deployments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -66,17 +73,19 @@ See the full [List Deployments action reference](actions/list-deployments.md), o
 Creates a new deployment in Elastic Cloud.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/elasticCloud/latest/actions/create-deployment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elasticCloud/actions/create-deployment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/elasticCloud/latest/actions/create-deployment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/elasticCloud/actions/create-deployment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -84,7 +93,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/elasticC
   },
   body: JSON.stringify({
     connectionId,
-    "body": {}
+    arguments: {
+      "body": {}
+    }
   })
 });
 

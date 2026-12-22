@@ -3,28 +3,30 @@
 Creates a duplicate of a solution in SmartSuite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/duplicate-solution
+POST https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/duplicate-solution/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SmartSuite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SmartSuite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/duplicate-solution" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/duplicate-solution/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "solutionId": "69b8536ce12736e94d922d88",
-  "name": "MC Test Solution Copy 20260316",
-  "fromWorkspace": "s1jqk8a8",
-  "toWorkspace": "s1jqk8a8"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "solutionId": "69b8536ce12736e94d922d88",
+    "name": "MC Test Solution Copy 20260316",
+    "fromWorkspace": "s1jqk8a8",
+    "toWorkspace": "s1jqk8a8"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/duplicate-solution', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/duplicate-solution/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSui
   },
   body: JSON.stringify({
     connectionId,
-    "solutionId": "69b8536ce12736e94d922d88",
-    "name": "MC Test Solution Copy 20260316",
-    "fromWorkspace": "s1jqk8a8",
-    "toWorkspace": "s1jqk8a8"
+    arguments: {
+      "solutionId": "69b8536ce12736e94d922d88",
+      "name": "MC Test Solution Copy 20260316",
+      "fromWorkspace": "s1jqk8a8",
+      "toWorkspace": "s1jqk8a8"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

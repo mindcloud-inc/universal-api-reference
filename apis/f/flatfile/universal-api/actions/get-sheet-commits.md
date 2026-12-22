@@ -3,28 +3,38 @@
 Retrieves commit versions for a sheet in Flatfile.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/get-sheet-commits
+POST https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/get-sheet-commits/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Flatfile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Flatfile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/get-sheet-commits?connectionId=$CONNECTION_ID&sheetId=us_sht_mindcloud_flatfile" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/get-sheet-commits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sheetId": "us_sht_mindcloud_flatfile"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sheetId": "us_sht_mindcloud_flatfile"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/get-sheet-commits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/get-sheet-commits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sheetId": "us_sht_mindcloud_flatfile"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

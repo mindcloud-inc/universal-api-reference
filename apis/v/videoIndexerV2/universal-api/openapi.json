@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/videoIndexerV2/latest/actions/delete-video": {
-      "delete": {
+    "/v2/universal/apps/videoIndexerV2/actions/delete-video/run": {
+      "post": {
         "operationId": "videoIndexerV2.delete-video",
         "summary": "Delete Video",
         "description": "Deletes a video from Video Indexer (V2).",
@@ -33,57 +33,54 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": true,
-            "description": "Indicates the Azure region to which the call should be routed.",
-            "schema": {
-              "type": "string",
-              "description": "Indicates the Azure region to which the call should be routed."
-            }
-          },
-          {
-            "name": "accountId",
-            "in": "query",
-            "required": true,
-            "description": "Video Indexer account ID.",
-            "schema": {
-              "type": "string",
-              "description": "Video Indexer account ID."
-            }
-          },
-          {
-            "name": "videoId",
-            "in": "query",
-            "required": true,
-            "description": "The video ID.",
-            "schema": {
-              "type": "string",
-              "description": "The video ID."
-            }
-          },
-          {
-            "name": "accessToken",
-            "in": "query",
-            "required": true,
-            "description": "An account access token with write permissions.",
-            "schema": {
-              "type": "string",
-              "description": "An account access token with write permissions."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "videoId",
+                      "accessToken"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "videoId": {
+                        "type": "string",
+                        "description": "The video ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with write permissions."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -93,8 +90,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -119,122 +115,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/delete-video-source-file": {
-      "delete": {
+    "/v2/universal/apps/videoIndexerV2/actions/delete-video-source-file/run": {
+      "post": {
         "operationId": "videoIndexerV2.delete-video-source-file",
         "summary": "Delete Video Source File",
         "description": "Deletes a video's source file from Video Indexer (V2).",
@@ -246,57 +154,54 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": true,
-            "description": "Indicates the Azure region to which the call should be routed.",
-            "schema": {
-              "type": "string",
-              "description": "Indicates the Azure region to which the call should be routed."
-            }
-          },
-          {
-            "name": "accountId",
-            "in": "query",
-            "required": true,
-            "description": "Video Indexer account ID.",
-            "schema": {
-              "type": "string",
-              "description": "Video Indexer account ID."
-            }
-          },
-          {
-            "name": "videoId",
-            "in": "query",
-            "required": true,
-            "description": "The video ID.",
-            "schema": {
-              "type": "string",
-              "description": "The video ID."
-            }
-          },
-          {
-            "name": "accessToken",
-            "in": "query",
-            "required": true,
-            "description": "An account access token with write permissions.",
-            "schema": {
-              "type": "string",
-              "description": "An account access token with write permissions."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "videoId",
+                      "accessToken"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "videoId": {
+                        "type": "string",
+                        "description": "The video ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with write permissions."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -306,8 +211,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -332,122 +236,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/get-account": {
-      "get": {
+    "/v2/universal/apps/videoIndexerV2/actions/get-account/run": {
+      "post": {
         "operationId": "videoIndexerV2.get-account",
         "summary": "Get Account",
         "description": "Retrieves an account from Video Indexer (V2).",
@@ -459,56 +275,53 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": true,
-            "description": "Indicates the Azure region to which the call should be routed.",
-            "schema": {
-              "type": "string",
-              "description": "Indicates the Azure region to which the call should be routed."
-            }
-          },
-          {
-            "name": "accountId",
-            "in": "query",
-            "required": true,
-            "description": "Video Indexer account ID.",
-            "schema": {
-              "type": "string",
-              "description": "Video Indexer account ID."
-            }
-          },
-          {
-            "name": "accessToken",
-            "in": "query",
-            "required": true,
-            "description": "An account access token with read permissions.",
-            "schema": {
-              "type": "string",
-              "description": "An account access token with read permissions."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "accessToken"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with read permissions."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -518,8 +331,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -616,122 +428,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/get-account-access-token": {
-      "get": {
+    "/v2/universal/apps/videoIndexerV2/actions/get-account-access-token/run": {
+      "post": {
         "operationId": "videoIndexerV2.get-account-access-token",
         "summary": "Get Account Access Token",
         "description": "Retrieves an account access token from Video Indexer (V2).",
@@ -743,57 +467,54 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": true,
-            "description": "Azure region to route the call to, such as Trial for trial accounts.",
-            "schema": {
-              "type": "string",
-              "description": "Azure region to route the call to, such as Trial for trial accounts."
-            }
-          },
-          {
-            "name": "accountId",
-            "in": "query",
-            "required": true,
-            "description": "Video Indexer account ID.",
-            "schema": {
-              "type": "string",
-              "description": "Video Indexer account ID."
-            }
-          },
-          {
-            "name": "allowEdit",
-            "in": "query",
-            "required": true,
-            "description": "Whether the returned account access token can be used for write operations.",
-            "schema": {
-              "type": "boolean",
-              "description": "Whether the returned account access token can be used for write operations.",
-              "default": false
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "allowEdit"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Azure region to route the call to, such as Trial for trial accounts."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "allowEdit": {
+                        "type": "boolean",
+                        "description": "Whether the returned account access token can be used for write operations.",
+                        "default": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -803,8 +524,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -834,122 +554,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/get-accounts": {
-      "get": {
+    "/v2/universal/apps/videoIndexerV2/actions/get-accounts/run": {
+      "post": {
         "operationId": "videoIndexerV2.get-accounts",
         "summary": "Get Accounts",
         "description": "Retrieves accounts from Video Indexer (V2).",
@@ -961,26 +593,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -990,8 +628,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1040,122 +677,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/get-video-captions": {
-      "get": {
+    "/v2/universal/apps/videoIndexerV2/actions/get-video-captions/run": {
+      "post": {
         "operationId": "videoIndexerV2.get-video-captions",
         "summary": "Get Video Captions",
         "description": "Retrieves video captions from Video Indexer (V2).",
@@ -1167,87 +716,68 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": true,
-            "description": "Indicates the Azure region to which the call should be routed.",
-            "schema": {
-              "type": "string",
-              "description": "Indicates the Azure region to which the call should be routed."
-            }
-          },
-          {
-            "name": "accountId",
-            "in": "query",
-            "required": true,
-            "description": "Video Indexer account ID.",
-            "schema": {
-              "type": "string",
-              "description": "Video Indexer account ID."
-            }
-          },
-          {
-            "name": "videoId",
-            "in": "query",
-            "required": true,
-            "description": "The video ID.",
-            "schema": {
-              "type": "string",
-              "description": "The video ID."
-            }
-          },
-          {
-            "name": "accessToken",
-            "in": "query",
-            "required": true,
-            "description": "An account access token with read permissions.",
-            "schema": {
-              "type": "string",
-              "description": "An account access token with read permissions."
-            }
-          },
-          {
-            "name": "format",
-            "in": "query",
-            "required": true,
-            "description": "The captions format, for example vtt.",
-            "schema": {
-              "type": "string",
-              "description": "The captions format, for example vtt."
-            }
-          },
-          {
-            "name": "language",
-            "in": "query",
-            "required": false,
-            "description": "The language of the captions.",
-            "schema": {
-              "type": "string",
-              "description": "The language of the captions.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "videoId",
+                      "accessToken",
+                      "format"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "videoId": {
+                        "type": "string",
+                        "description": "The video ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with read permissions."
+                      },
+                      "format": {
+                        "type": "string",
+                        "description": "The captions format, for example vtt."
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "The language of the captions.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1257,8 +787,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1288,122 +817,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/get-video-id-by-external-id": {
-      "get": {
+    "/v2/universal/apps/videoIndexerV2/actions/get-video-id-by-external-id/run": {
+      "post": {
         "operationId": "videoIndexerV2.get-video-id-by-external-id",
         "summary": "Get Video ID By External ID",
         "description": "Retrieves a video ID from an external ID in Video Indexer (V2).",
@@ -1415,66 +856,58 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": true,
-            "description": "Indicates the Azure region to which the call should be routed.",
-            "schema": {
-              "type": "string",
-              "description": "Indicates the Azure region to which the call should be routed."
-            }
-          },
-          {
-            "name": "accountId",
-            "in": "query",
-            "required": true,
-            "description": "Video Indexer account ID.",
-            "schema": {
-              "type": "string",
-              "description": "Video Indexer account ID."
-            }
-          },
-          {
-            "name": "externalId",
-            "in": "query",
-            "required": true,
-            "description": "The external ID.",
-            "schema": {
-              "type": "string",
-              "description": "The external ID."
-            }
-          },
-          {
-            "name": "accessToken",
-            "in": "query",
-            "required": true,
-            "description": "An account access token with read permissions.",
-            "schema": {
-              "type": "string",
-              "description": "An account access token with read permissions."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "externalId",
+                      "accessToken"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "externalId": {
+                        "type": "string",
+                        "description": "The external ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with read permissions."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1484,8 +917,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1515,122 +947,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/get-video-index": {
-      "get": {
+    "/v2/universal/apps/videoIndexerV2/actions/get-video-index/run": {
+      "post": {
         "operationId": "videoIndexerV2.get-video-index",
         "summary": "Get Video Index",
         "description": "Retrieves a video's index from Video Indexer (V2).",
@@ -1642,77 +986,63 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": true,
-            "description": "Indicates the Azure region to which the call should be routed.",
-            "schema": {
-              "type": "string",
-              "description": "Indicates the Azure region to which the call should be routed."
-            }
-          },
-          {
-            "name": "accountId",
-            "in": "query",
-            "required": true,
-            "description": "Video Indexer account ID.",
-            "schema": {
-              "type": "string",
-              "description": "Video Indexer account ID."
-            }
-          },
-          {
-            "name": "videoId",
-            "in": "query",
-            "required": true,
-            "description": "The video ID.",
-            "schema": {
-              "type": "string",
-              "description": "The video ID."
-            }
-          },
-          {
-            "name": "accessToken",
-            "in": "query",
-            "required": true,
-            "description": "An account access token with read permissions.",
-            "schema": {
-              "type": "string",
-              "description": "An account access token with read permissions."
-            }
-          },
-          {
-            "name": "language",
-            "in": "query",
-            "required": false,
-            "description": "The language of the captions.",
-            "schema": {
-              "type": "string",
-              "description": "The language of the captions.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "videoId",
+                      "accessToken"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "videoId": {
+                        "type": "string",
+                        "description": "The video ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with read permissions."
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "The language of the captions.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1722,8 +1052,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2287,122 +1616,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/get-video-thumbnail": {
-      "get": {
+    "/v2/universal/apps/videoIndexerV2/actions/get-video-thumbnail/run": {
+      "post": {
         "operationId": "videoIndexerV2.get-video-thumbnail",
         "summary": "Get Video Thumbnail",
         "description": "Retrieves a video thumbnail from Video Indexer (V2).",
@@ -2414,76 +1655,63 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": true,
-            "description": "Indicates the Azure region to which the call should be routed.",
-            "schema": {
-              "type": "string",
-              "description": "Indicates the Azure region to which the call should be routed."
-            }
-          },
-          {
-            "name": "accountId",
-            "in": "query",
-            "required": true,
-            "description": "Video Indexer account ID.",
-            "schema": {
-              "type": "string",
-              "description": "Video Indexer account ID."
-            }
-          },
-          {
-            "name": "videoId",
-            "in": "query",
-            "required": true,
-            "description": "The video ID.",
-            "schema": {
-              "type": "string",
-              "description": "The video ID."
-            }
-          },
-          {
-            "name": "thumbnailId",
-            "in": "query",
-            "required": true,
-            "description": "The thumbnail ID.",
-            "schema": {
-              "type": "string",
-              "description": "The thumbnail ID."
-            }
-          },
-          {
-            "name": "accessToken",
-            "in": "query",
-            "required": true,
-            "description": "An account access token with read permissions.",
-            "schema": {
-              "type": "string",
-              "description": "An account access token with read permissions."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "videoId",
+                      "thumbnailId",
+                      "accessToken"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "videoId": {
+                        "type": "string",
+                        "description": "The video ID."
+                      },
+                      "thumbnailId": {
+                        "type": "string",
+                        "description": "The thumbnail ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with read permissions."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2493,8 +1721,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2524,122 +1751,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/list-videos": {
-      "get": {
+    "/v2/universal/apps/videoIndexerV2/actions/list-videos/run": {
+      "post": {
         "operationId": "videoIndexerV2.list-videos",
         "summary": "List Videos",
         "description": "Retrieves videos from Video Indexer (V2).",
@@ -2651,76 +1790,63 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": true,
-            "description": "Indicates the Azure region to which the call should be routed.",
-            "schema": {
-              "type": "string",
-              "description": "Indicates the Azure region to which the call should be routed."
-            }
-          },
-          {
-            "name": "accountId",
-            "in": "query",
-            "required": true,
-            "description": "Video Indexer account ID.",
-            "schema": {
-              "type": "string",
-              "description": "Video Indexer account ID."
-            }
-          },
-          {
-            "name": "accessToken",
-            "in": "query",
-            "required": true,
-            "description": "An account access token with read permissions.",
-            "schema": {
-              "type": "string",
-              "description": "An account access token with read permissions."
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of records to return.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Number of records to skip before returning results.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "accessToken"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with read permissions."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum number of records to return."
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of records to skip before returning results."
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2730,8 +1856,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2875,122 +2000,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/re-index-video": {
-      "put": {
+    "/v2/universal/apps/videoIndexerV2/actions/re-index-video/run": {
+      "post": {
         "operationId": "videoIndexerV2.re-index-video",
         "summary": "Re-Index Video",
         "description": "Re-indexes a video in Video Indexer (V2).",
@@ -3009,47 +2046,55 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "location",
-                  "accountId",
-                  "videoId",
-                  "accessToken"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "location": {
-                    "type": "string",
-                    "description": "Indicates the Azure region to which the call should be routed."
-                  },
-                  "accountId": {
-                    "type": "string",
-                    "description": "Video Indexer account ID."
-                  },
-                  "videoId": {
-                    "type": "string",
-                    "description": "The video ID."
-                  },
-                  "accessToken": {
-                    "type": "string",
-                    "description": "An account access token with write permissions."
-                  },
-                  "indexingPreset": {
-                    "type": "string",
-                    "description": "The indexing preset to use.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "streamingPreset": {
-                    "type": "string",
-                    "description": "The streaming preset to use.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "sourceLanguage": {
-                    "type": "string",
-                    "description": "The source language of the video.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "videoId",
+                      "accessToken"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "videoId": {
+                        "type": "string",
+                        "description": "The video ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with write permissions."
+                      },
+                      "indexingPreset": {
+                        "type": "string",
+                        "description": "The indexing preset to use.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "streamingPreset": {
+                        "type": "string",
+                        "description": "The streaming preset to use.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "sourceLanguage": {
+                        "type": "string",
+                        "description": "The source language of the video.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3066,8 +2111,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3092,122 +2136,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/search-videos": {
-      "get": {
+    "/v2/universal/apps/videoIndexerV2/actions/search-videos/run": {
+      "post": {
         "operationId": "videoIndexerV2.search-videos",
         "summary": "Search Videos",
         "description": "Finds videos in Video Indexer (V2) by query.",
@@ -3219,107 +2175,76 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": true,
-            "description": "Indicates the Azure region to which the call should be routed.",
-            "schema": {
-              "type": "string",
-              "description": "Indicates the Azure region to which the call should be routed."
-            }
-          },
-          {
-            "name": "accountId",
-            "in": "query",
-            "required": true,
-            "description": "Video Indexer account ID.",
-            "schema": {
-              "type": "string",
-              "description": "Video Indexer account ID."
-            }
-          },
-          {
-            "name": "accessToken",
-            "in": "query",
-            "required": true,
-            "description": "An account access token with read permissions.",
-            "schema": {
-              "type": "string",
-              "description": "An account access token with read permissions."
-            }
-          },
-          {
-            "name": "externalId",
-            "in": "query",
-            "required": false,
-            "description": "An external ID associated with a video.",
-            "schema": {
-              "type": "string",
-              "description": "An external ID associated with a video."
-            }
-          },
-          {
-            "name": "query",
-            "in": "query",
-            "required": false,
-            "description": "Free text to search for.",
-            "schema": {
-              "type": "string",
-              "description": "Free text to search for."
-            }
-          },
-          {
-            "name": "privacy",
-            "in": "query",
-            "required": false,
-            "description": "The video privacy.",
-            "schema": {
-              "type": "string",
-              "description": "The video privacy.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of records to return.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Number of records to skip before returning results.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "accessToken"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with read permissions."
+                      },
+                      "externalId": {
+                        "type": "string",
+                        "description": "An external ID associated with a video."
+                      },
+                      "query": {
+                        "type": "string",
+                        "description": "Free text to search for."
+                      },
+                      "privacy": {
+                        "type": "string",
+                        "description": "The video privacy.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum number of records to return."
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of records to skip before returning results."
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3329,8 +2254,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3474,122 +2398,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/update-face-name": {
-      "put": {
+    "/v2/universal/apps/videoIndexerV2/actions/update-face-name/run": {
+      "post": {
         "operationId": "videoIndexerV2.update-face-name",
         "summary": "Update Face Name",
         "description": "Updates a face name in Video Indexer (V2).",
@@ -3608,42 +2444,50 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "location",
-                  "accountId",
-                  "videoId",
-                  "faceId",
-                  "accessToken",
-                  "newName"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "location": {
-                    "type": "string",
-                    "description": "Indicates the Azure region to which the call should be routed."
-                  },
-                  "accountId": {
-                    "type": "string",
-                    "description": "Video Indexer account ID."
-                  },
-                  "videoId": {
-                    "type": "string",
-                    "description": "The video ID."
-                  },
-                  "faceId": {
-                    "type": "number",
-                    "description": "The face ID."
-                  },
-                  "accessToken": {
-                    "type": "string",
-                    "description": "An account access token with write permissions."
-                  },
-                  "newName": {
-                    "type": "string",
-                    "description": "A new name for the face."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "videoId",
+                      "faceId",
+                      "accessToken",
+                      "newName"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "videoId": {
+                        "type": "string",
+                        "description": "The video ID."
+                      },
+                      "faceId": {
+                        "type": "number",
+                        "description": "The face ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token with write permissions."
+                      },
+                      "newName": {
+                        "type": "string",
+                        "description": "A new name for the face."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3660,8 +2504,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3686,122 +2529,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/update-video-transcript": {
-      "put": {
+    "/v2/universal/apps/videoIndexerV2/actions/update-video-transcript/run": {
+      "post": {
         "operationId": "videoIndexerV2.update-video-transcript",
         "summary": "Update Video Transcript",
         "description": "Updates a video's transcript in Video Indexer (V2).",
@@ -3820,42 +2575,50 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "location",
-                  "accountId",
-                  "videoId",
-                  "accessToken",
-                  "language",
-                  "content"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "location": {
-                    "type": "string",
-                    "description": "Indicates the Azure region to which the call should be routed."
-                  },
-                  "accountId": {
-                    "type": "string",
-                    "description": "Video Indexer account ID."
-                  },
-                  "videoId": {
-                    "type": "string",
-                    "description": "The video ID."
-                  },
-                  "accessToken": {
-                    "type": "string",
-                    "description": "An account access token."
-                  },
-                  "language": {
-                    "type": "string",
-                    "description": "The language of the captions."
-                  },
-                  "content": {
-                    "type": "string",
-                    "description": "The transcript to update."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "videoId",
+                      "accessToken",
+                      "language",
+                      "content"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Indicates the Azure region to which the call should be routed."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "videoId": {
+                        "type": "string",
+                        "description": "The video ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "An account access token."
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "The language of the captions."
+                      },
+                      "content": {
+                        "type": "string",
+                        "description": "The transcript to update."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3872,8 +2635,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3898,121 +2660,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/videoIndexerV2/latest/actions/upload-video-and-index": {
+    "/v2/universal/apps/videoIndexerV2/actions/upload-video-and-index/run": {
       "post": {
         "operationId": "videoIndexerV2.upload-video-and-index",
         "summary": "Upload Video And Index",
@@ -4032,48 +2706,56 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "location",
-                  "accountId",
-                  "accessToken",
-                  "name",
-                  "videoUrl"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "location": {
-                    "type": "string",
-                    "description": "Azure region to route the call to."
-                  },
-                  "accountId": {
-                    "type": "string",
-                    "description": "Video Indexer account ID."
-                  },
-                  "accessToken": {
-                    "type": "string",
-                    "description": "Account access token with write permissions."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "The title of the video."
-                  },
-                  "videoUrl": {
-                    "type": "string",
-                    "description": "A public URL of the video or audio file to index."
-                  },
-                  "externalId": {
-                    "type": "string",
-                    "description": "An external ID associated with the uploaded video.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "privacy": {
-                    "type": "string",
-                    "description": "The video privacy.",
-                    "default": "private",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "location",
+                      "accountId",
+                      "accessToken",
+                      "name",
+                      "videoUrl"
+                    ],
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "Azure region to route the call to."
+                      },
+                      "accountId": {
+                        "type": "string",
+                        "description": "Video Indexer account ID."
+                      },
+                      "accessToken": {
+                        "type": "string",
+                        "description": "Account access token with write permissions."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "The title of the video."
+                      },
+                      "videoUrl": {
+                        "type": "string",
+                        "description": "A public URL of the video or audio file to index."
+                      },
+                      "externalId": {
+                        "type": "string",
+                        "description": "An external ID associated with the uploaded video.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "privacy": {
+                        "type": "string",
+                        "description": "The video privacy.",
+                        "default": "private",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4090,8 +2772,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4208,122 +2889,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

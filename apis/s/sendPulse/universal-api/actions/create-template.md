@@ -3,26 +3,28 @@
 Creates a new template in SendPulse.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/create-template
+POST https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/create-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SendPulse `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SendPulse `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/create-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/create-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Welcome Template",
-  "body": "PGgxPkhlbGxvPC9oMT4="
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Welcome Template",
+    "body": "PGgxPkhlbGxvPC9oMT4="
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/create-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/create-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendPuls
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Welcome Template",
-    "body": "PGgxPkhlbGxvPC9oMT4="
+    arguments: {
+      "name": "Welcome Template",
+      "body": "PGgxPkhlbGxvPC9oMT4="
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

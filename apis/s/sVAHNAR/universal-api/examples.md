@@ -7,20 +7,30 @@ These examples use the MindCloud API key and SVAHNAR connection described in [au
 Retrieves an agent configuration from SVAHNAR.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sVAHNAR/latest/actions/get-agent-configuration?connectionId=$CONNECTION_ID&agentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sVAHNAR/actions/get-agent-configuration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "agentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sVAHNAR/latest/actions/get-agent-configuration?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sVAHNAR/actions/get-agent-configuration/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "agentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,18 +53,20 @@ See the full [Get Agent Configuration action reference](actions/get-agent-config
 Runs an agent in SVAHNAR.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sVAHNAR/latest/actions/run-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sVAHNAR/actions/run-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sVAHNAR/latest/actions/run-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sVAHNAR/actions/run-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sVAHNAR/
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "message": "string"
+    arguments: {
+      "agentId": "string",
+      "message": "string"
+    }
   })
 });
 

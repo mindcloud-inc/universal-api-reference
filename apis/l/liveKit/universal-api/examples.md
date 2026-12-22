@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LiveKit connection described in [au
 Retrieves rooms from LiveKit.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/liveKit/latest/actions/list-rooms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/liveKit/actions/list-rooms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/liveKit/latest/actions/list-rooms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/liveKit/actions/list-rooms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +55,21 @@ See the full [List Rooms action reference](actions/list-rooms.md), or [try it in
 Creates a new ingress in LiveKit.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/liveKit/latest/actions/create-ingress" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/liveKit/actions/create-ingress/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inputType": "string",
-  "roomName": "Ava Chen",
-  "participantIdentity": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inputType": "string",
+    "roomName": "Ava Chen",
+    "participantIdentity": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/liveKit/latest/actions/create-ingress', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/liveKit/actions/create-ingress/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +77,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/liveKit/
   },
   body: JSON.stringify({
     connectionId,
-    "inputType": "string",
-    "roomName": "Ava Chen",
-    "participantIdentity": "string"
+    arguments: {
+      "inputType": "string",
+      "roomName": "Ava Chen",
+      "participantIdentity": "string"
+    }
   })
 });
 

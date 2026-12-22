@@ -3,37 +3,41 @@
 Updates an existing place in Zubie.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zubie/latest/actions/update-place
+POST https://connect.mindcloud.co/v2/universal/apps/zubie/actions/update-place/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zubie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zubie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zubie/latest/actions/update-place" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zubie/actions/update-place/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from_time": "string",
-  "place_key": "string",
-  "to_time": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from_time": "string",
+    "place_key": "string",
+    "to_time": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zubie/latest/actions/update-place', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zubie/actions/update-place/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "from_time": "string",
-    "place_key": "string",
-    "to_time": "string"
+    arguments: {
+      "from_time": "string",
+      "place_key": "string",
+      "to_time": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

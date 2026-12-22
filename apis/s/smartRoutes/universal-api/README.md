@@ -11,98 +11,105 @@ Plan routes, dispatch drivers, track deliveries, and capture proof
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Customers](actions/list-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartRoutes/latest/actions/list-customers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartRoutes/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (22)
 
 ### Booking Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Booking Availability](actions/check-booking-availability.md) | GET |  |
+| [Check Booking Availability](actions/check-booking-availability.md) | read |  |
 
 ### Capacity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Capacities](actions/list-capacities.md) | GET |  |
+| [List Capacities](actions/list-capacities.md) | read |  |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET |  |
+| [List Custom Fields](actions/list-custom-fields.md) | read |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
 
 ### Notification Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notification Tasks](actions/list-notification-tasks.md) | GET |  |
+| [List Notification Tasks](actions/list-notification-tasks.md) | read |  |
 
 ### Notification Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notification Templates](actions/list-notification-templates.md) | GET |  |
+| [List Notification Templates](actions/list-notification-templates.md) | read |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Order By Number](actions/delete-order-by-number.md) | DELETE |  |
-| [Get Order](actions/get-order.md) | GET |  |
-| [List Orders](actions/list-orders.md) | GET |  |
-| [Update Order](actions/update-order.md) | PUT |  |
+| [Delete Order By Number](actions/delete-order-by-number.md) | delete |  |
+| [Get Order](actions/get-order.md) | read |  |
+| [List Orders](actions/list-orders.md) | read |  |
+| [Update Order](actions/update-order.md) | update |  |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Plan](actions/get-plan.md) | GET |  |
-| [List Plans](actions/list-plans.md) | GET |  |
+| [Get Plan](actions/get-plan.md) | read |  |
+| [List Plans](actions/list-plans.md) | read |  |
 
 ### Route
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Routes](actions/list-routes.md) | GET |  |
+| [List Routes](actions/list-routes.md) | read |  |
 
 ### Third Party
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Third Parties](actions/list-third-parties.md) | GET |  |
+| [List Third Parties](actions/list-third-parties.md) | read |  |
 
 ### Vehicle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Vehicle](actions/create-vehicle.md) | POST |  |
-| [Delete Vehicle](actions/delete-vehicle.md) | DELETE |  |
-| [Get Vehicle](actions/get-vehicle.md) | GET |  |
-| [List Vehicles](actions/list-vehicles.md) | GET |  |
-| [Update Vehicle](actions/update-vehicle.md) | PUT |  |
+| [Create Vehicle](actions/create-vehicle.md) | create |  |
+| [Delete Vehicle](actions/delete-vehicle.md) | delete |  |
+| [Get Vehicle](actions/get-vehicle.md) | read |  |
+| [List Vehicles](actions/list-vehicles.md) | read |  |
+| [Update Vehicle](actions/update-vehicle.md) | update |  |
 
 ### Zone Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Zone Groups](actions/list-zone-groups.md) | GET |  |
+| [List Zone Groups](actions/list-zone-groups.md) | read |  |
 

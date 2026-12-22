@@ -3,28 +3,38 @@
 Retrieves an unshortened destination URL from Unshorten.Me.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/unshortenMe/latest/actions/unshorten-url
+POST https://connect.mindcloud.co/v2/universal/apps/unshortenMe/actions/unshorten-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unshorten.Me `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unshorten.Me `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/unshortenMe/latest/actions/unshorten-url?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fbit.ly%2F3DKWm5t" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unshortenMe/actions/unshorten-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://bit.ly/3DKWm5t"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://bit.ly/3DKWm5t"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/unshortenMe/latest/actions/unshorten-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unshortenMe/actions/unshorten-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://bit.ly/3DKWm5t"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and CraftMyPDF connection described in 
 Retrieves account information from your CraftMyPDF account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/craftMyPDF/latest/actions/get-account-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/craftMyPDF/actions/get-account-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/craftMyPDF/latest/actions/get-account-information?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/craftMyPDF/actions/get-account-information/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,35 +60,39 @@ See the full [Get account information action reference](actions/get-account-info
 Adds text to a PDF in CraftMyPDF.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/craftMyPDF/latest/actions/add-text-to-apdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/craftMyPDF/actions/add-text-to-apdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com",
-  "textSettings[]": [
-    {}
-  ],
-  "textSettings[].pageSelector": "string",
-  "textSettings[].text": "string",
-  "textSettings[].position": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com",
+    "textSettings[]": [
+      {}
+    ],
+    "textSettings[].pageSelector": "string",
+    "textSettings[].text": "string",
+    "textSettings[].position": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/craftMyPDF/latest/actions/add-text-to-apdf', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/craftMyPDF/actions/add-text-to-apdf/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com",
-    "textSettings[]": [{}],
-    "textSettings[].pageSelector": "string",
-    "textSettings[].text": "string",
-    "textSettings[].position": "string"
+    arguments: {
+      "url": "https://example.com",
+      "textSettings[]": [{}],
+      "textSettings[].pageSelector": "string",
+      "textSettings[].text": "string",
+      "textSettings[].position": "string"
+    }
   })
 });
 

@@ -3,27 +3,29 @@
 Generates a single image in Abyssale.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/generate-single-image
+POST https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/generate-single-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Abyssale `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Abyssale `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/generate-single-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/generate-single-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "designId": "46d22c62-d134-44d3-a040-138e4ea9ea08",
-  "elements": "[object Object]",
-  "template_format_name": "main-crisp"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "designId": "46d22c62-d134-44d3-a040-138e4ea9ea08",
+    "elements": "[object Object]",
+    "template_format_name": "main-crisp"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/generate-single-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/generate-single-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/abyssale
   },
   body: JSON.stringify({
     connectionId,
-    "designId": "46d22c62-d134-44d3-a040-138e4ea9ea08",
-    "elements": "[object Object]",
-    "template_format_name": "main-crisp"
+    arguments: {
+      "designId": "46d22c62-d134-44d3-a040-138e4ea9ea08",
+      "elements": "[object Object]",
+      "template_format_name": "main-crisp"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

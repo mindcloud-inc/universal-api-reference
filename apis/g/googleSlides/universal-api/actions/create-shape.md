@@ -3,27 +3,29 @@
 Creates a shape or text box on a slide. Add text to it afterwards with Insert Text.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleSlides/latest/actions/create-shape
+POST https://connect.mindcloud.co/v2/universal/apps/googleSlides/actions/create-shape/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Slides `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Slides `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleSlides/latest/actions/create-shape" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleSlides/actions/create-shape/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "presentationId": "string",
-  "shapeType": "TEXT_BOX",
-  "elementProperties.pageObjectId": "p"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "presentationId": "string",
+    "shapeType": "TEXT_BOX",
+    "elementProperties.pageObjectId": "p"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleSlides/latest/actions/create-shape', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleSlides/actions/create-shape/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleSl
   },
   body: JSON.stringify({
     connectionId,
-    "presentationId": "string",
-    "shapeType": "TEXT_BOX",
-    "elementProperties.pageObjectId": "p"
+    arguments: {
+      "presentationId": "string",
+      "shapeType": "TEXT_BOX",
+      "elementProperties.pageObjectId": "p"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

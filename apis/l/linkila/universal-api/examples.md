@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Linkila connection described in [au
 Retrieves saved filters from Linkila.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkila/latest/actions/list-filters?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkila/actions/list-filters/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/linkila/latest/actions/list-filters?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkila/actions/list-filters/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [List Filters action reference](actions/list-filters.md), or [try i
 Creates a redirection session in Linkila.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linkila/latest/actions/create-redirection-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkila/actions/create-redirection-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "shortURLId": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "shortURLId": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkila/latest/actions/create-redirection-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkila/actions/create-redirection-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/linkila/
   },
   body: JSON.stringify({
     connectionId,
-    "shortURLId": "https://example.com"
+    arguments: {
+      "shortURLId": "https://example.com"
+    }
   })
 });
 

@@ -11,56 +11,61 @@ Manage Trafft bookings, customers, services, and staff
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Customers](actions/list-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trafft/latest/actions/list-customers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trafft/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Appointment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Appointments](actions/list-appointments.md) | GET | Retrieves appointments from Trafft. |
+| [List Appointments](actions/list-appointments.md) | read | Retrieves appointments from Trafft. |
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Booking](actions/create-booking.md) | POST | Creates a new booking in Trafft. |
+| [Create Booking](actions/create-booking.md) | create | Creates a new booking in Trafft. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Trafft. |
-| [Delete Customer](actions/delete-customer.md) | DELETE | Deletes an existing customer from Trafft. |
-| [Get Customer by ID](actions/get-customer-by-id.md) | GET | Retrieves a customer from Trafft by ID. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Trafft. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Trafft. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Trafft. |
+| [Delete Customer](actions/delete-customer.md) | delete | Deletes an existing customer from Trafft. |
+| [Get Customer by ID](actions/get-customer-by-id.md) | read | Retrieves a customer from Trafft by ID. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Trafft. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Trafft. |
 
 ### Employee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employees](actions/list-employees.md) | GET | Retrieves employees from Trafft. |
+| [List Employees](actions/list-employees.md) | read | Retrieves employees from Trafft. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Locations](actions/list-locations.md) | GET | Retrieves locations from Trafft. |
+| [List Locations](actions/list-locations.md) | read | Retrieves locations from Trafft. |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Services](actions/list-services.md) | GET | Retrieves services from Trafft. |
+| [List Services](actions/list-services.md) | read | Retrieves services from Trafft. |
 

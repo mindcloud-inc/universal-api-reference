@@ -11,96 +11,101 @@ Create chatbots, manage forms, and message bot users
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Account](actions/get-current-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatforma/latest/actions/get-current-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatforma/actions/get-current-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Account](actions/get-current-account.md) | GET | Retrieves current account authorization status from Chatforma. |
+| [Get Current Account](actions/get-current-account.md) | read | Retrieves current account authorization status from Chatforma. |
 
 ### Bot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bots](actions/list-bots.md) | GET | Retrieves chatbot bot records from Chatforma. |
+| [List Bots](actions/list-bots.md) | read | Retrieves chatbot bot records from Chatforma. |
 
 ### Bot Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bot Variable](actions/create-bot-variable.md) | POST | Creates a new bot variable in Chatforma. |
-| [Delete Bot Variable](actions/delete-bot-variable.md) | DELETE | Deletes an existing bot variable from Chatforma. |
-| [List Bot Variables](actions/list-bot-variables.md) | GET | Retrieves bot variable records from Chatforma. |
+| [Create Bot Variable](actions/create-bot-variable.md) | create | Creates a new bot variable in Chatforma. |
+| [Delete Bot Variable](actions/delete-bot-variable.md) | delete | Deletes an existing bot variable from Chatforma. |
+| [List Bot Variables](actions/list-bot-variables.md) | read | Retrieves bot variable records from Chatforma. |
 
 ### Dispatch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dispatch To Segment](actions/create-dispatch-to-segment.md) | POST | Creates a segment dispatch in Chatforma. |
-| [Create Dispatch To User](actions/create-dispatch-to-user.md) | POST | Creates a user dispatch in Chatforma. |
+| [Create Dispatch To Segment](actions/create-dispatch-to-segment.md) | create | Creates a segment dispatch in Chatforma. |
+| [Create Dispatch To User](actions/create-dispatch-to-user.md) | create | Creates a user dispatch in Chatforma. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forms](actions/list-forms.md) | GET | Retrieves submitted form records from Chatforma. |
+| [List Forms](actions/list-forms.md) | read | Retrieves submitted form records from Chatforma. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bot Messages](actions/list-bot-messages.md) | GET | Retrieves bot message records from Chatforma. |
-| [List User Messages](actions/list-user-messages.md) | GET | Retrieves user message records from Chatforma. |
-| [Send Existing Message To Segment](actions/send-existing-message-to-segment.md) | POST | Sends an existing message to a Chatforma segment. |
-| [Send Existing Message To User](actions/send-existing-message-to-user.md) | POST | Sends an existing message to a Chatforma user. |
-| [Send Message To Dialog User](actions/send-message-to-dialog-user.md) | POST | Creates a dialog message for a Chatforma user. |
+| [List Bot Messages](actions/list-bot-messages.md) | read | Retrieves bot message records from Chatforma. |
+| [List User Messages](actions/list-user-messages.md) | read | Retrieves user message records from Chatforma. |
+| [Send Existing Message To Segment](actions/send-existing-message-to-segment.md) | create | Sends an existing message to a Chatforma segment. |
+| [Send Existing Message To User](actions/send-existing-message-to-user.md) | create | Sends an existing message to a Chatforma user. |
+| [Send Message To Dialog User](actions/send-message-to-dialog-user.md) | create | Creates a dialog message for a Chatforma user. |
 
 ### Notification Sample
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Notification Sample](actions/get-notification-sample.md) | GET | Retrieves notification sample fields from Chatforma. |
+| [Get Notification Sample](actions/get-notification-sample.md) | read | Retrieves notification sample fields from Chatforma. |
 
 ### Notification Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notifications](actions/list-notifications.md) | GET | Retrieves notification subscription records from Chatforma. |
-| [Subscribe To Notifications](actions/subscribe-to-notifications.md) | POST | Creates a new notification subscription in Chatforma. |
-| [Unsubscribe From Notifications](actions/unsubscribe-from-notifications.md) | DELETE | Deletes a notification subscription from Chatforma. |
+| [List Notifications](actions/list-notifications.md) | read | Retrieves notification subscription records from Chatforma. |
+| [Subscribe To Notifications](actions/subscribe-to-notifications.md) | create | Creates a new notification subscription in Chatforma. |
+| [Unsubscribe From Notifications](actions/unsubscribe-from-notifications.md) | delete | Deletes a notification subscription from Chatforma. |
 
 ### Segments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Segments](actions/list-segments.md) | GET | Retrieves audience segment records from Chatforma. |
+| [List Segments](actions/list-segments.md) | read | Retrieves audience segment records from Chatforma. |
 
 ### User Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User Variable](actions/create-user-variable.md) | POST | Creates a new user variable in Chatforma. |
-| [Get User Variable](actions/get-user-variable.md) | GET | Retrieves user variable details from Chatforma. |
+| [Create User Variable](actions/create-user-variable.md) | create | Creates a new user variable in Chatforma. |
+| [Get User Variable](actions/get-user-variable.md) | read | Retrieves user variable details from Chatforma. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User To Segment](actions/add-user-to-segment.md) | POST | Adds a user to a Chatforma segment. |
-| [List Bot Users](actions/list-bot-users.md) | GET | Retrieves bot user records from Chatforma. |
-| [List Open Dialog Users](actions/list-open-dialog-users.md) | GET | Retrieves users with open dialogs from Chatforma. |
-| [List Segment Users](actions/list-segment-users.md) | GET | Retrieves users in a Chatforma segment. |
-| [Remove User From Segment](actions/remove-user-from-segment.md) | DELETE | Deletes a user from a Chatforma segment. |
+| [Add User To Segment](actions/add-user-to-segment.md) | create | Adds a user to a Chatforma segment. |
+| [List Bot Users](actions/list-bot-users.md) | read | Retrieves bot user records from Chatforma. |
+| [List Open Dialog Users](actions/list-open-dialog-users.md) | read | Retrieves users with open dialogs from Chatforma. |
+| [List Segment Users](actions/list-segment-users.md) | read | Retrieves users in a Chatforma segment. |
+| [Remove User From Segment](actions/remove-user-from-segment.md) | delete | Deletes a user from a Chatforma segment. |
 

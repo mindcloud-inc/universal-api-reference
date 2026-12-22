@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Vouchsafe connection described in [
 Retrieves alert account details from Vouchsafe.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vouchsafe/latest/actions/get-alert-account-detail?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vouchsafe/actions/get-alert-account-detail/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vouchsafe/latest/actions/get-alert-account-detail?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vouchsafe/actions/get-alert-account-detail/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,18 +53,20 @@ See the full [Get Alert Account Detail action reference](actions/get-alert-accou
 Runs an adverse media check in Vouchsafe.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vouchsafe/latest/actions/perform-adverse-media-check" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vouchsafe/actions/perform-adverse-media-check/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Ava",
-  "lastName": "Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava",
+    "lastName": "Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vouchsafe/latest/actions/perform-adverse-media-check', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vouchsafe/actions/perform-adverse-media-check/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vouchsaf
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "Ava",
-    "lastName": "Chen"
+    arguments: {
+      "firstName": "Ava",
+      "lastName": "Chen"
+    }
   })
 });
 

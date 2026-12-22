@@ -3,28 +3,30 @@
 Creates a test result for a QADeputy test case.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/qADeputy/latest/actions/create-test-result
+POST https://connect.mindcloud.co/v2/universal/apps/qADeputy/actions/create-test-result/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QADeputy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QADeputy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qADeputy/latest/actions/create-test-result" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qADeputy/actions/create-test-result/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "testCaseId": 1,
-  "testCaseStatus": 1,
-  "createdByUserId": 1,
-  "testRun": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "testCaseId": 1,
+    "testCaseStatus": 1,
+    "createdByUserId": 1,
+    "testRun": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qADeputy/latest/actions/create-test-result', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qADeputy/actions/create-test-result/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qADeputy
   },
   body: JSON.stringify({
     connectionId,
-    "testCaseId": 1,
-    "testCaseStatus": 1,
-    "createdByUserId": 1,
-    "testRun": 1
+    arguments: {
+      "testCaseId": 1,
+      "testCaseStatus": 1,
+      "createdByUserId": 1,
+      "testRun": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

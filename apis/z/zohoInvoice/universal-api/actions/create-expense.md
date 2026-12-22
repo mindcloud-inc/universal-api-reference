@@ -3,27 +3,29 @@
 Creates an expense in Zoho Invoice.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/create-expense
+POST https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/create-expense/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Invoice `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Invoice `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/create-expense" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/create-expense/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "917578947",
-  "amount": "112.5",
-  "referenceNumber": "#EXP-20260312-001"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "917578947",
+    "amount": "112.5",
+    "referenceNumber": "#EXP-20260312-001"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/create-expense', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/create-expense/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInvo
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "917578947",
-    "amount": "112.5",
-    "referenceNumber": "#EXP-20260312-001"
+    arguments: {
+      "organizationId": "917578947",
+      "amount": "112.5",
+      "referenceNumber": "#EXP-20260312-001"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

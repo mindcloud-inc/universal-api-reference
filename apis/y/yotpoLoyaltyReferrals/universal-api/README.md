@@ -11,103 +11,110 @@ Manage loyalty customers, points, referrals, and redemptions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Fetch Recently Updated Customers](actions/fetch-recently-updated-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/yotpoLoyaltyReferrals/latest/actions/fetch-recently-updated-customers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yotpoLoyaltyReferrals/actions/fetch-recently-updated-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (22)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Active Campaigns](actions/get-active-campaigns.md) | GET | Retrieves active campaigns from Yotpo Loyalty & Referrals. |
+| [Get Active Campaigns](actions/get-active-campaigns.md) | read | Retrieves active campaigns from Yotpo Loyalty & Referrals. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Customer Records](actions/create-or-update-customer-records.md) | PUT | Creates or updates customer records in Yotpo Loyalty & Referrals. |
-| [Fetch Customer Details](actions/fetch-customer-details.md) | GET | Retrieves customer details from Yotpo Loyalty & Referrals. |
-| [Fetch Recently Updated Customers](actions/fetch-recently-updated-customers.md) | GET | Retrieves recently updated customers from Yotpo Loyalty & Referrals. |
+| [Create or Update Customer Records](actions/create-or-update-customer-records.md) | update | Creates or updates customer records in Yotpo Loyalty & Referrals. |
+| [Fetch Customer Details](actions/fetch-customer-details.md) | read | Retrieves customer details from Yotpo Loyalty & Referrals. |
+| [Fetch Recently Updated Customers](actions/fetch-recently-updated-customers.md) | read | Retrieves recently updated customers from Yotpo Loyalty & Referrals. |
 
 ### Customer Anniversary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer Anniversary](actions/get-customer-anniversary.md) | GET | Retrieves a customer's anniversary from Yotpo Loyalty & Referrals. |
-| [Remove Customer Anniversary](actions/remove-customer-anniversary.md) | DELETE | Deletes a customer's anniversary from Yotpo Loyalty & Referrals. |
-| [Set or Update Customer Anniversary](actions/set-or-update-customer-anniversary.md) | PUT | Updates a customer's anniversary in Yotpo Loyalty & Referrals. |
+| [Get Customer Anniversary](actions/get-customer-anniversary.md) | read | Retrieves a customer's anniversary from Yotpo Loyalty & Referrals. |
+| [Remove Customer Anniversary](actions/remove-customer-anniversary.md) | delete | Deletes a customer's anniversary from Yotpo Loyalty & Referrals. |
+| [Set or Update Customer Anniversary](actions/set-or-update-customer-anniversary.md) | update | Updates a customer's anniversary in Yotpo Loyalty & Referrals. |
 
 ### Customer Birthday
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Set Customer Birthday](actions/set-customer-birthday.md) | PUT | Updates a customer's birthday in Yotpo Loyalty & Referrals. |
+| [Set Customer Birthday](actions/set-customer-birthday.md) | update | Updates a customer's birthday in Yotpo Loyalty & Referrals. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates an order in Yotpo Loyalty & Referrals. |
+| [Create Order](actions/create-order.md) | create | Creates an order in Yotpo Loyalty & Referrals. |
 
 ### Points Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Adjust Customer Points Balance](actions/adjust-customer-points-balance.md) | PUT | Updates a customer's points balance in Yotpo Loyalty & Referrals. |
+| [Adjust Customer Points Balance](actions/adjust-customer-points-balance.md) | update | Updates a customer's points balance in Yotpo Loyalty & Referrals. |
 
 ### Privacy Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Anonymize User](actions/anonymize-user.md) | DELETE | Deletes and anonymizes user data in Yotpo Loyalty & Referrals. |
-| [Check Data Exists](actions/check-data-exists.md) | GET | Checks whether user data exists in Yotpo Loyalty & Referrals. |
-| [Get User Data](actions/get-user-data.md) | GET | Retrieves user data from Yotpo Loyalty & Referrals. |
+| [Anonymize User](actions/anonymize-user.md) | delete | Deletes and anonymizes user data in Yotpo Loyalty & Referrals. |
+| [Check Data Exists](actions/check-data-exists.md) | read | Checks whether user data exists in Yotpo Loyalty & Referrals. |
+| [Get User Data](actions/get-user-data.md) | read | Retrieves user data from Yotpo Loyalty & Referrals. |
 
 ### Redemption
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve Redemption Cancellation](actions/approve-redemption-cancellation.md) | PUT | Approves a redemption cancellation in Yotpo Loyalty & Referrals. |
-| [Create Redemption](actions/create-redemption.md) | POST | Creates a redemption in Yotpo Loyalty & Referrals. |
+| [Approve Redemption Cancellation](actions/approve-redemption-cancellation.md) | update | Approves a redemption cancellation in Yotpo Loyalty & Referrals. |
+| [Create Redemption](actions/create-redemption.md) | create | Creates a redemption in Yotpo Loyalty & Referrals. |
 
 ### Redemption Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Redemption Code Data](actions/get-redemption-code-data.md) | GET | Retrieves redemption code data from Yotpo Loyalty & Referrals. |
-| [Upload Coupon Codes](actions/upload-coupon-codes.md) | POST | Uploads coupon codes to Yotpo Loyalty & Referrals. |
+| [Get Redemption Code Data](actions/get-redemption-code-data.md) | read | Retrieves redemption code data from Yotpo Loyalty & Referrals. |
+| [Upload Coupon Codes](actions/upload-coupon-codes.md) | create | Uploads coupon codes to Yotpo Loyalty & Referrals. |
 
 ### Redemption Option
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Active Redemption Options](actions/get-active-redemption-options.md) | GET | Retrieves active redemption options from Yotpo Loyalty & Referrals. |
+| [Get Active Redemption Options](actions/get-active-redemption-options.md) | read | Retrieves active redemption options from Yotpo Loyalty & Referrals. |
 
 ### Referral
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Identify Referrer](actions/identify-referrer.md) | POST | Finds or creates a referral link in Yotpo Loyalty & Referrals. |
-| [Send Referral Emails](actions/send-referral-emails.md) | POST | Sends referral emails from Yotpo Loyalty & Referrals. |
+| [Identify Referrer](actions/identify-referrer.md) | create | Finds or creates a referral link in Yotpo Loyalty & Referrals. |
+| [Send Referral Emails](actions/send-referral-emails.md) | create | Sends referral emails from Yotpo Loyalty & Referrals. |
 
 ### Refund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Refund](actions/create-refund.md) | POST | Creates a refund in Yotpo Loyalty & Referrals. |
+| [Create Refund](actions/create-refund.md) | create | Creates a refund in Yotpo Loyalty & Referrals. |
 
 ### Vip Tier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch VIP Tiers](actions/fetch-vip-tiers.md) | GET | Retrieves VIP tiers from Yotpo Loyalty & Referrals. |
+| [Fetch VIP Tiers](actions/fetch-vip-tiers.md) | read | Retrieves VIP tiers from Yotpo Loyalty & Referrals. |
 

@@ -11,137 +11,142 @@ Octadesk: Centralize conversations, automate support, and manage tickets
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check API Key](actions/check-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/check-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/check-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Authentication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check API Key](actions/check-api-key.md) | GET | Checks whether an Octadesk API key is valid. |
+| [Check API Key](actions/check-api-key.md) | read | Checks whether an Octadesk API key is valid. |
 
 ### Chat
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Chat](actions/get-chat.md) | GET | Retrieves a chat from Octadesk by ID. |
-| [List Chats](actions/list-chats.md) | GET | Retrieves chats from Octadesk. |
+| [Get Chat](actions/get-chat.md) | read | Retrieves a chat from Octadesk by ID. |
+| [List Chats](actions/list-chats.md) | read | Retrieves chats from Octadesk. |
 
 ### Chat Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chat Events](actions/list-chat-events.md) | GET | Retrieves events from an Octadesk chat. |
+| [List Chat Events](actions/list-chat-events.md) | read | Retrieves events from an Octadesk chat. |
 
 ### Chat Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chat Messages](actions/list-chat-messages.md) | GET | Retrieves messages from an Octadesk chat. |
-| [Send Chat Message](actions/send-chat-message.md) | POST | Creates a message in an Octadesk chat. |
+| [List Chat Messages](actions/list-chat-messages.md) | read | Retrieves messages from an Octadesk chat. |
+| [Send Chat Message](actions/send-chat-message.md) | create | Creates a message in an Octadesk chat. |
 
 ### Chat Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chat Templates](actions/list-chat-templates.md) | GET | Retrieves chat message templates from Octadesk. |
+| [List Chat Templates](actions/list-chat-templates.md) | read | Retrieves chat message templates from Octadesk. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a contact in Octadesk. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Octadesk by ID. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Octadesk. |
-| [Replace Contact](actions/replace-contact.md) | PUT | Replaces an existing contact in Octadesk. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Octadesk. |
+| [Create Contact](actions/create-contact.md) | create | Creates a contact in Octadesk. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Octadesk by ID. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from Octadesk. |
+| [Replace Contact](actions/replace-contact.md) | update | Replaces an existing contact in Octadesk. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Octadesk. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves organizations from Octadesk. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves organizations from Octadesk. |
 
 ### Survey Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Survey Submissions](actions/list-survey-submissions.md) | GET | Retrieves survey submissions from Octadesk. |
+| [List Survey Submissions](actions/list-survey-submissions.md) | read | Retrieves survey submissions from Octadesk. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Tags](actions/list-ticket-tags.md) | GET | Retrieves ticket tags from Octadesk. |
+| [List Ticket Tags](actions/list-ticket-tags.md) | read | Retrieves ticket tags from Octadesk. |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tickets](actions/list-tickets.md) | GET | Retrieves tickets from Octadesk. |
+| [List Tickets](actions/list-tickets.md) | read | Retrieves tickets from Octadesk. |
 
 ### Ticket Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Channels](actions/list-ticket-channels.md) | GET | Retrieves ticket channels from Octadesk. |
+| [List Ticket Channels](actions/list-ticket-channels.md) | read | Retrieves ticket channels from Octadesk. |
 
 ### Ticket Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Forms](actions/list-ticket-forms.md) | GET | Retrieves ticket forms from Octadesk. |
+| [List Ticket Forms](actions/list-ticket-forms.md) | read | Retrieves ticket forms from Octadesk. |
 
 ### Ticket Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Groups](actions/list-ticket-groups.md) | GET | Retrieves ticket groups from Octadesk. |
+| [List Ticket Groups](actions/list-ticket-groups.md) | read | Retrieves ticket groups from Octadesk. |
 
 ### Ticket Interaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Ticket Interactions](actions/search-ticket-interactions.md) | GET | Finds ticket interactions in Octadesk. |
+| [Search Ticket Interactions](actions/search-ticket-interactions.md) | read | Finds ticket interactions in Octadesk. |
 
 ### Ticket Priority
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Priorities](actions/list-ticket-priorities.md) | GET | Retrieves ticket priorities from Octadesk. |
+| [List Ticket Priorities](actions/list-ticket-priorities.md) | read | Retrieves ticket priorities from Octadesk. |
 
 ### Ticket Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Statuses](actions/list-ticket-statuses.md) | GET | Retrieves ticket statuses from Octadesk. |
+| [List Ticket Statuses](actions/list-ticket-statuses.md) | read | Retrieves ticket statuses from Octadesk. |
 
 ### Ticket Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Types](actions/list-ticket-types.md) | GET | Retrieves ticket types from Octadesk. |
+| [List Ticket Types](actions/list-ticket-types.md) | read | Retrieves ticket types from Octadesk. |
 
 ### Tickets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ticket](actions/get-ticket.md) | GET | Retrieves a ticket from Octadesk by number. |
-| [List Ticket Interactions](actions/list-ticket-interactions.md) | GET | Retrieves interactions for an Octadesk ticket. |
+| [Get Ticket](actions/get-ticket.md) | read | Retrieves a ticket from Octadesk by number. |
+| [List Ticket Interactions](actions/list-ticket-interactions.md) | read | Retrieves interactions for an Octadesk ticket. |
 
 ### Whatsapp Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List WhatsApp Numbers](actions/list-whatsapp-numbers.md) | GET | Retrieves WhatsApp numbers from Octadesk. |
+| [List WhatsApp Numbers](actions/list-whatsapp-numbers.md) | read | Retrieves WhatsApp numbers from Octadesk. |
 

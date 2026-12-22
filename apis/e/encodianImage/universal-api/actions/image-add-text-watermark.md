@@ -3,27 +3,29 @@
 Creates an image with a text watermark in Encodian - Image.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/encodianImage/latest/actions/image-add-text-watermark
+POST https://connect.mindcloud.co/v2/universal/apps/encodianImage/actions/image-add-text-watermark/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian - Image `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian - Image `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianImage/latest/actions/image-add-text-watermark" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianImage/actions/image-add-text-watermark/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileName": "Ava Chen",
-  "text": "string",
-  "finalOperation": "true"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileName": "Ava Chen",
+    "text": "string",
+    "finalOperation": "true"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianImage/latest/actions/image-add-text-watermark', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianImage/actions/image-add-text-watermark/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "fileName": "Ava Chen",
-    "text": "string",
-    "finalOperation": "true"
+    arguments: {
+      "fileName": "Ava Chen",
+      "text": "string",
+      "finalOperation": "true"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/inviteReferrals/latest/actions/add-conversion
+POST https://connect.mindcloud.co/v2/universal/apps/inviteReferrals/actions/add-conversion/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InviteReferrals `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InviteReferrals `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/inviteReferrals/latest/actions/add-conversion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inviteReferrals/actions/add-conversion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": "string",
-  "campaignId": 1,
-  "refereeName": "Ava Chen",
-  "refereeEmail": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": "string",
+    "campaignId": 1,
+    "refereeName": "Ava Chen",
+    "refereeEmail": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/inviteReferrals/latest/actions/add-conversion', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inviteReferrals/actions/add-conversion/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/inviteRe
   },
   body: JSON.stringify({
     connectionId,
-    "orderId": "string",
-    "campaignId": 1,
-    "refereeName": "Ava Chen",
-    "refereeEmail": "ava@example.com"
+    arguments: {
+      "orderId": "string",
+      "campaignId": 1,
+      "refereeName": "Ava Chen",
+      "refereeEmail": "ava@example.com"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

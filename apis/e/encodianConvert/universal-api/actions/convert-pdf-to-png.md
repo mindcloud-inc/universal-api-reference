@@ -3,26 +3,28 @@
 Creates a PNG file from a PDF in Encodian - Convert.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-pdf-to-png
+POST https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-pdf-to-png/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian - Convert `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian - Convert `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-pdf-to-png" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-pdf-to-png/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileContent": "string",
-  "bitDepth": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileContent": "string",
+    "bitDepth": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-pdf-to-png', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-pdf-to-png/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "fileContent": "string",
-    "bitDepth": 1
+    arguments: {
+      "fileContent": "string",
+      "bitDepth": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

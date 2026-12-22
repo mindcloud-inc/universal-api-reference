@@ -3,27 +3,29 @@
 Creates a new webhook configuration in LoginRadius.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-webhook-configuration
+POST https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-webhook-configuration/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LoginRadius `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LoginRadius `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-webhook-configuration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-webhook-configuration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event": "VerifyPhoneNumber",
-  "name": "Stage3Webhook",
-  "targetUrl": "https://httpbin.org/post"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "event": "VerifyPhoneNumber",
+    "name": "Stage3Webhook",
+    "targetUrl": "https://httpbin.org/post"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-webhook-configuration', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-webhook-configuration/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRad
   },
   body: JSON.stringify({
     connectionId,
-    "event": "VerifyPhoneNumber",
-    "name": "Stage3Webhook",
-    "targetUrl": "https://httpbin.org/post"
+    arguments: {
+      "event": "VerifyPhoneNumber",
+      "name": "Stage3Webhook",
+      "targetUrl": "https://httpbin.org/post"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Uniqode connection described in [au
 Retrieves organizations from your Uniqode account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uniqode/latest/actions/list-organizations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uniqode/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uniqode/latest/actions/list-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uniqode/actions/list-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -67,25 +76,29 @@ See the full [List Organizations action reference](actions/list-organizations.md
 Activates a dynamic QR code in Uniqode.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/uniqode/latest/actions/activate-qr-code" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uniqode/actions/activate-qr-code/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "qrCodeId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "qrCodeId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uniqode/latest/actions/activate-qr-code', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uniqode/actions/activate-qr-code/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "qrCodeId": 1
+    arguments: {
+      "qrCodeId": 1
+    }
   })
 });
 

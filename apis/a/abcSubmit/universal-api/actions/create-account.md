@@ -3,30 +3,32 @@
 Creates a new AbcSubmit account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/abcSubmit/latest/actions/create-account
+POST https://connect.mindcloud.co/v2/universal/apps/abcSubmit/actions/create-account/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AbcSubmit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AbcSubmit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/abcSubmit/latest/actions/create-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abcSubmit/actions/create-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userName": "Ava Chen",
-  "email": "ava@example.com",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "password": "string",
-  "confirmPassword": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userName": "Ava Chen",
+    "email": "ava@example.com",
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "password": "string",
+    "confirmPassword": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/abcSubmit/latest/actions/create-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abcSubmit/actions/create-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/abcSubmi
   },
   body: JSON.stringify({
     connectionId,
-    "userName": "Ava Chen",
-    "email": "ava@example.com",
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "password": "string",
-    "confirmPassword": "string"
+    arguments: {
+      "userName": "Ava Chen",
+      "email": "ava@example.com",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "password": "string",
+      "confirmPassword": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

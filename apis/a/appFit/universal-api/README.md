@@ -11,20 +11,22 @@ Track product metrics, share reports, and log product changes
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Track Metric Event](actions/track-metric-event.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/appFit/latest/actions/track-metric-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appFit/actions/track-metric-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "occurredAt": "2026-05-07T12:00:00.000Z",
-  "payload": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "occurredAt": "2026-05-07T12:00:00.000Z",
+    "payload": {}
+  }
 }'
 ```
 
@@ -32,13 +34,13 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/appFit/latest/actions/tr
 
 ### Metric Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Metric Event](actions/track-metric-event.md) | POST | Creates a metric event in AppFit. |
+| [Track Metric Event](actions/track-metric-event.md) | create | Creates a metric event in AppFit. |
 
 ### Metric Event Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Metric Event Batch](actions/track-metric-event-batch.md) | POST | Creates a batch of metric events in AppFit. |
+| [Track Metric Event Batch](actions/track-metric-event-batch.md) | create | Creates a batch of metric events in AppFit. |
 

@@ -3,25 +3,27 @@
 Uploads a video to ZapCap from a public URL.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zapCap/latest/actions/upload-video-by-url
+POST https://connect.mindcloud.co/v2/universal/apps/zapCap/actions/upload-video-by-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ZapCap `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ZapCap `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zapCap/latest/actions/upload-video-by-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zapCap/actions/upload-video-by-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://cdn.zapcap.ai/templates/a51c5222-47a7-4c37-b052-7b9853d66bf6.mp4"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://cdn.zapcap.ai/templates/a51c5222-47a7-4c37-b052-7b9853d66bf6.mp4"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zapCap/latest/actions/upload-video-by-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zapCap/actions/upload-video-by-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zapCap/l
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://cdn.zapcap.ai/templates/a51c5222-47a7-4c37-b052-7b9853d66bf6.mp4"
+    arguments: {
+      "url": "https://cdn.zapcap.ai/templates/a51c5222-47a7-4c37-b052-7b9853d66bf6.mp4"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

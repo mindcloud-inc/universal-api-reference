@@ -11,32 +11,39 @@ Work with Microsoft 365 people and Outlook contacts through Microsoft Graph.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List People](actions/list-people.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoft365People/latest/actions/list-people?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365People/actions/list-people/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (6)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Microsoft 365 People. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Microsoft 365 People. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Microsoft 365 People. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Microsoft 365 People. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Microsoft 365 People. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Microsoft 365 People. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from Microsoft 365 People. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Microsoft 365 People. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from Microsoft 365 People. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Microsoft 365 People. |
 
 ### People
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List People](actions/list-people.md) | GET | Retrieves relevant people from Microsoft 365 People. |
+| [List People](actions/list-people.md) | read | Retrieves relevant people from Microsoft 365 People. |
 

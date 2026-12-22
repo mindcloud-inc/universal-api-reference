@@ -3,28 +3,30 @@
 Creates a new secret in Devin.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/devin/latest/actions/create-secret
+POST https://connect.mindcloud.co/v2/universal/apps/devin/actions/create-secret/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Devin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Devin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/devin/latest/actions/create-secret" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/devin/actions/create-secret/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "key": "string",
-  "orgId": "string",
-  "type": "string",
-  "value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "key": "string",
+    "orgId": "string",
+    "type": "string",
+    "value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/devin/latest/actions/create-secret', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/devin/actions/create-secret/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/devin/la
   },
   body: JSON.stringify({
     connectionId,
-    "key": "string",
-    "orgId": "string",
-    "type": "string",
-    "value": "string"
+    arguments: {
+      "key": "string",
+      "orgId": "string",
+      "type": "string",
+      "value": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

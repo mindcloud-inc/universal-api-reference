@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/freepik/latest/actions/improve-prompt
+POST https://connect.mindcloud.co/v2/universal/apps/freepik/actions/improve-prompt/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Freepik `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Freepik `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/freepik/latest/actions/improve-prompt" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freepik/actions/improve-prompt/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prompt": "A detailed photo of a sunlit forest path",
-  "type": "image"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prompt": "A detailed photo of a sunlit forest path",
+    "type": "image"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/freepik/latest/actions/improve-prompt', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/freepik/actions/improve-prompt/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/freepik/
   },
   body: JSON.stringify({
     connectionId,
-    "prompt": "A detailed photo of a sunlit forest path",
-    "type": "image"
+    arguments: {
+      "prompt": "A detailed photo of a sunlit forest path",
+      "type": "image"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

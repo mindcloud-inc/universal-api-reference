@@ -7,19 +7,26 @@ These examples use the MindCloud API key and JoggAI connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/joggAI/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/joggAI/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/joggAI/latest/actions/get-user-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/joggAI/actions/get-user-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,18 +54,20 @@ See the full [Get User Info action reference](actions/get-user-info.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/joggAI/latest/actions/create-lip-sync-video-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/joggAI/actions/create-lip-sync-video-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "audioUrl": "https://example.com",
-  "videoUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audioUrl": "https://example.com",
+    "videoUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/joggAI/latest/actions/create-lip-sync-video-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/joggAI/actions/create-lip-sync-video-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,8 +75,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/joggAI/l
   },
   body: JSON.stringify({
     connectionId,
-    "audioUrl": "https://example.com",
-    "videoUrl": "https://example.com"
+    arguments: {
+      "audioUrl": "https://example.com",
+      "videoUrl": "https://example.com"
+    }
   })
 });
 

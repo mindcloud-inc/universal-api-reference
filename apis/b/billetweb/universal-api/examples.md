@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Billetweb connection described in [
 Retrieves events from your Billetweb account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/billetweb/latest/actions/list-events?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billetweb/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/billetweb/latest/actions/list-events?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billetweb/actions/list-events/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,22 +49,24 @@ See the full [List Events action reference](actions/list-events.md), or [try it 
 Adds an entry to a Billetweb list.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/billetweb/latest/actions/add-list-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billetweb/actions/add-list-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1,
-  "data[]": [
-    [
-      "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1,
+    "data[]": [
+      [
+        "string"
+      ]
     ]
-  ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/billetweb/latest/actions/add-list-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billetweb/actions/add-list-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/billetwe
   },
   body: JSON.stringify({
     connectionId,
-    "id": 1,
-    "data[]": [["string"]]
+    arguments: {
+      "id": 1,
+      "data[]": [["string"]]
+    }
   })
 });
 

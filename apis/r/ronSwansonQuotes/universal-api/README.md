@@ -11,24 +11,31 @@ Public REST API for retrieving random Ron Swanson quotes, multiple quotes, and c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Quotes](actions/get-quotes.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ronSwansonQuotes/latest/actions/get-quotes?connectionId=$CONNECTION_ID&count=2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ronSwansonQuotes/actions/get-quotes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "count": "2"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Quotes](actions/get-quotes.md) | GET | Retrieves multiple Ron Swanson quotes. |
-| [Get Random Quote](actions/get-random-quote.md) | GET | Retrieves a random Ron Swanson quote. |
-| [Search Quotes](actions/search-quotes.md) | GET | Finds Ron Swanson quotes by search term. |
+| [Get Quotes](actions/get-quotes.md) | read | Retrieves multiple Ron Swanson quotes. |
+| [Get Random Quote](actions/get-random-quote.md) | read | Retrieves a random Ron Swanson quote. |
+| [Search Quotes](actions/search-quotes.md) | read | Finds Ron Swanson quotes by search term. |
 

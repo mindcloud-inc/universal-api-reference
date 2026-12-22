@@ -11,196 +11,203 @@ Modern Treasury provides treasury and payment operations APIs for accounts, coun
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Internal Accounts](actions/list-internal-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/modernTreasury/latest/actions/list-internal-accounts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/modernTreasury/actions/list-internal-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (30)
 
 ### Account Collection Flow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Collection Flows](actions/list-account-collection-flows.md) | GET | Retrieves account collection flows from Modern Treasury. |
+| [List Account Collection Flows](actions/list-account-collection-flows.md) | read | Retrieves account collection flows from Modern Treasury. |
 
 ### Bulk Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bulk Requests](actions/list-bulk-requests.md) | GET | Retrieves bulk requests from Modern Treasury. |
+| [List Bulk Requests](actions/list-bulk-requests.md) | read | Retrieves bulk requests from Modern Treasury. |
 
 ### Bulk Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bulk Results](actions/list-bulk-results.md) | GET | Retrieves bulk results from Modern Treasury. |
+| [List Bulk Results](actions/list-bulk-results.md) | read | Retrieves bulk results from Modern Treasury. |
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connections](actions/list-connections.md) | GET | Retrieves connections from Modern Treasury. |
+| [List Connections](actions/list-connections.md) | read | Retrieves connections from Modern Treasury. |
 
 ### Connection Legal Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connection Legal Entities](actions/list-connection-legal-entities.md) | GET | Retrieves connection legal entities from Modern Treasury. |
+| [List Connection Legal Entities](actions/list-connection-legal-entities.md) | read | Retrieves connection legal entities from Modern Treasury. |
 
 ### Counterparty
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Counterparties](actions/list-counterparties.md) | GET | Retrieves counterparties from Modern Treasury. |
+| [List Counterparties](actions/list-counterparties.md) | read | Retrieves counterparties from Modern Treasury. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Documents](actions/list-documents.md) | GET | Retrieves documents from Modern Treasury. |
+| [List Documents](actions/list-documents.md) | read | Retrieves documents from Modern Treasury. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET | Retrieves events from Modern Treasury. |
+| [List Events](actions/list-events.md) | read | Retrieves events from Modern Treasury. |
 
 ### Expected Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Expected Payments](actions/list-expected-payments.md) | GET | Retrieves expected payments from Modern Treasury. |
+| [List Expected Payments](actions/list-expected-payments.md) | read | Retrieves expected payments from Modern Treasury. |
 
 ### External Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List External Accounts](actions/list-external-accounts.md) | GET | Retrieves external accounts from Modern Treasury. |
+| [List External Accounts](actions/list-external-accounts.md) | read | Retrieves external accounts from Modern Treasury. |
 
 ### Foreign Exchange Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Foreign Exchange Quotes](actions/list-foreign-exchange-quotes.md) | GET |  |
+| [List Foreign Exchange Quotes](actions/list-foreign-exchange-quotes.md) | read |  |
 
 ### Incoming Payment Detail
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Incoming Payment Details](actions/list-incoming-payment-details.md) | GET | Retrieves incoming payment details from Modern Treasury. |
+| [List Incoming Payment Details](actions/list-incoming-payment-details.md) | read | Retrieves incoming payment details from Modern Treasury. |
 
 ### Internal Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Internal Accounts](actions/list-internal-accounts.md) | GET | Retrieves internal accounts from Modern Treasury. |
+| [List Internal Accounts](actions/list-internal-accounts.md) | read | Retrieves internal accounts from Modern Treasury. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from Modern Treasury. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from Modern Treasury. |
 
 ### Ledger
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ledgers](actions/list-ledgers.md) | GET | Retrieves ledgers from Modern Treasury. |
+| [List Ledgers](actions/list-ledgers.md) | read | Retrieves ledgers from Modern Treasury. |
 
 ### Ledger Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ledger Accounts](actions/list-ledger-accounts.md) | GET | Retrieves ledger accounts from Modern Treasury. |
+| [List Ledger Accounts](actions/list-ledger-accounts.md) | read | Retrieves ledger accounts from Modern Treasury. |
 
 ### Ledger Account Balance Monitor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ledger Account Balance Monitors](actions/list-ledger-account-balance-monitors.md) | GET | Retrieves ledger account balance monitors from Modern Treasury. |
+| [List Ledger Account Balance Monitors](actions/list-ledger-account-balance-monitors.md) | read | Retrieves ledger account balance monitors from Modern Treasury. |
 
 ### Ledger Account Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ledger Account Categories](actions/list-ledger-account-categories.md) | GET | Retrieves ledger account categories from Modern Treasury. |
+| [List Ledger Account Categories](actions/list-ledger-account-categories.md) | read | Retrieves ledger account categories from Modern Treasury. |
 
 ### Ledger Account Settlement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ledger Account Settlements](actions/list-ledger-account-settlements.md) | GET | Retrieves ledger account settlements from Modern Treasury. |
+| [List Ledger Account Settlements](actions/list-ledger-account-settlements.md) | read | Retrieves ledger account settlements from Modern Treasury. |
 
 ### Ledger Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ledger Entries](actions/list-ledger-entries.md) | GET | Retrieves ledger entries from Modern Treasury. |
+| [List Ledger Entries](actions/list-ledger-entries.md) | read | Retrieves ledger entries from Modern Treasury. |
 
 ### Ledger Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ledger Transactions](actions/list-ledger-transactions.md) | GET | Retrieves ledger transactions from Modern Treasury. |
+| [List Ledger Transactions](actions/list-ledger-transactions.md) | read | Retrieves ledger transactions from Modern Treasury. |
 
 ### Legal Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Legal Entities](actions/list-legal-entities.md) | GET | Retrieves legal entities from Modern Treasury. |
+| [List Legal Entities](actions/list-legal-entities.md) | read | Retrieves legal entities from Modern Treasury. |
 
 ### Payment Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Actions](actions/list-payment-actions.md) | GET | Retrieves payment actions from Modern Treasury. |
+| [List Payment Actions](actions/list-payment-actions.md) | read | Retrieves payment actions from Modern Treasury. |
 
 ### Payment Flow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Flows](actions/list-payment-flows.md) | GET | Retrieves payment flows from Modern Treasury. |
+| [List Payment Flows](actions/list-payment-flows.md) | read | Retrieves payment flows from Modern Treasury. |
 
 ### Payment Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Orders](actions/list-payment-orders.md) | GET | Retrieves payment orders from Modern Treasury. |
+| [List Payment Orders](actions/list-payment-orders.md) | read | Retrieves payment orders from Modern Treasury. |
 
 ### Payment Reference
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment References](actions/list-payment-references.md) | GET | Retrieves payment references from Modern Treasury. |
+| [List Payment References](actions/list-payment-references.md) | read | Retrieves payment references from Modern Treasury. |
 
 ### Return
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Returns](actions/list-returns.md) | GET | Retrieves returns from Modern Treasury. |
+| [List Returns](actions/list-returns.md) | read | Retrieves returns from Modern Treasury. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves transactions from Modern Treasury. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves transactions from Modern Treasury. |
 
 ### Transaction Line Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transaction Line Items](actions/list-transaction-line-items.md) | GET | Retrieves transaction line items from Modern Treasury. |
+| [List Transaction Line Items](actions/list-transaction-line-items.md) | read | Retrieves transaction line items from Modern Treasury. |
 
 ### Virtual Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Virtual Accounts](actions/list-virtual-accounts.md) | GET | Retrieves virtual accounts from Modern Treasury. |
+| [List Virtual Accounts](actions/list-virtual-accounts.md) | read | Retrieves virtual accounts from Modern Treasury. |
 

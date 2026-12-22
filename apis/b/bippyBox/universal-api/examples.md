@@ -7,19 +7,26 @@ These examples use the MindCloud API key and BippyBox connection described in [a
 Retrieves BippyBox account data, devices, colors, and audio files.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bippyBox/latest/actions/get-user-data?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bippyBox/actions/get-user-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bippyBox/latest/actions/get-user-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bippyBox/actions/get-user-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,20 +71,22 @@ See the full [Get User Data action reference](actions/get-user-data.md), or [try
 Triggers a BippyBox device with audio and color.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bippyBox/latest/actions/trigger-bippybox" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bippyBox/actions/trigger-bippybox/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uid": "string",
-  "deviceId": "string",
-  "url": "https://example.com",
-  "color": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "string",
+    "deviceId": "string",
+    "url": "https://example.com",
+    "color": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bippyBox/latest/actions/trigger-bippybox', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bippyBox/actions/trigger-bippybox/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -85,10 +94,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bippyBox
   },
   body: JSON.stringify({
     connectionId,
-    "uid": "string",
-    "deviceId": "string",
-    "url": "https://example.com",
-    "color": "string"
+    arguments: {
+      "uid": "string",
+      "deviceId": "string",
+      "url": "https://example.com",
+      "color": "string"
+    }
   })
 });
 

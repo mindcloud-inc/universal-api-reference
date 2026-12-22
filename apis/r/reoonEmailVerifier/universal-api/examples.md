@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Reoon Email Verifier connection des
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reoonEmailVerifier/latest/actions/check-account-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reoonEmailVerifier/actions/check-account-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/reoonEmailVerifier/latest/actions/check-account-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reoonEmailVerifier/actions/check-account-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [Check Account Balance action reference](actions/check-account-bala
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/reoonEmailVerifier/latest/actions/create-bulk-verification-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reoonEmailVerifier/actions/create-bulk-verification-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emails": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/reoonEmailVerifier/latest/actions/create-bulk-verification-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reoonEmailVerifier/actions/create-bulk-verification-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/reoonEma
   },
   body: JSON.stringify({
     connectionId,
-    "emails": {}
+    arguments: {
+      "emails": {}
+    }
   })
 });
 

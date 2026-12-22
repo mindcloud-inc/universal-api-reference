@@ -3,25 +3,27 @@
 Creates a new OTP in SMS Connexion.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sMSConnexion/latest/actions/create-otp
+POST https://connect.mindcloud.co/v2/universal/apps/sMSConnexion/actions/create-otp/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SMS Connexion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SMS Connexion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sMSConnexion/latest/actions/create-otp" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSConnexion/actions/create-otp/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "phoneNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phoneNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sMSConnexion/latest/actions/create-otp', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSConnexion/actions/create-otp/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sMSConne
   },
   body: JSON.stringify({
     connectionId,
-    "phoneNumber": "string"
+    arguments: {
+      "phoneNumber": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,38 @@
 Retrieves category details from Olvy.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/olvy/latest/actions/get-category
+POST https://connect.mindcloud.co/v2/universal/apps/olvy/actions/get-category/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Olvy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Olvy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/olvy/latest/actions/get-category?connectionId=$CONNECTION_ID&variables.id=4e4ff687-fb2d-40cb-9abd-146505f1013c" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/olvy/actions/get-category/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.id": "4e4ff687-fb2d-40cb-9abd-146505f1013c"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "variables.id": "4e4ff687-fb2d-40cb-9abd-146505f1013c"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/olvy/latest/actions/get-category?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/olvy/actions/get-category/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "variables.id": "4e4ff687-fb2d-40cb-9abd-146505f1013c"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

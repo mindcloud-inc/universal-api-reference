@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Order Desk connection described in 
 Retrieves store settings from Order Desk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/orderDesk/latest/actions/get-store-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orderDesk/actions/get-store-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/orderDesk/latest/actions/get-store-settings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/orderDesk/actions/get-store-settings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [Get Store Settings action reference](actions/get-store-settings.md
 Creates a new inventory item in Order Desk.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/orderDesk/latest/actions/create-inventory-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orderDesk/actions/create-inventory-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "code": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "code": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/orderDesk/latest/actions/create-inventory-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/orderDesk/actions/create-inventory-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/orderDes
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "code": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "code": "string"
+    }
   })
 });
 

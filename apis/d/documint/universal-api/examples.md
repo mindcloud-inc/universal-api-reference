@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Documint connection described in [a
 Retrieves a list of templates from Documint.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/documint/latest/actions/list-templates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documint/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/documint/latest/actions/list-templates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documint/actions/list-templates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +60,19 @@ See the full [List Templates action reference](actions/list-templates.md), or [t
 Creates a document from a template in Documint.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/documint/latest/actions/merge-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documint/actions/merge-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "69bac297724eda8b0297192e"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "69bac297724eda8b0297192e"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/documint/latest/actions/merge-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documint/actions/merge-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/documint
   },
   body: JSON.stringify({
     connectionId,
-    "id": "69bac297724eda8b0297192e"
+    arguments: {
+      "id": "69bac297724eda8b0297192e"
+    }
   })
 });
 

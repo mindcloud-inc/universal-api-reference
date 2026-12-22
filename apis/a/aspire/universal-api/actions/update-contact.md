@@ -3,37 +3,41 @@
 Update an existing contact record.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/aspire/latest/actions/update-contact
+POST https://connect.mindcloud.co/v2/universal/apps/aspire/actions/update-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Aspire `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Aspire `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/aspire/latest/actions/update-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aspire/actions/update-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contact.ContactID": 1,
-  "contact.firstName": "Ava",
-  "contact.lastName": "Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contact.ContactID": 1,
+    "contact.firstName": "Ava",
+    "contact.lastName": "Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aspire/latest/actions/update-contact', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aspire/actions/update-contact/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "contact.ContactID": 1,
-    "contact.firstName": "Ava",
-    "contact.lastName": "Chen"
+    arguments: {
+      "contact.ContactID": 1,
+      "contact.firstName": "Ava",
+      "contact.lastName": "Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

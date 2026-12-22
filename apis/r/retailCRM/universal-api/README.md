@@ -11,115 +11,122 @@ Manage customers, orders, tasks, products, and retailCRM reference data.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/retailCRM/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retailCRM/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (29)
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in retailCRM. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from retailCRM by external ID. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from retailCRM. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in retailCRM. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in retailCRM. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from retailCRM by external ID. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from retailCRM. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in retailCRM. |
 
 ### Fulfillments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Delivery Services](actions/list-delivery-services.md) | GET | Retrieves delivery services from retailCRM. |
-| [List Delivery Types](actions/list-delivery-types.md) | GET | Retrieves delivery types from retailCRM. |
+| [List Delivery Services](actions/list-delivery-services.md) | read | Retrieves delivery services from retailCRM. |
+| [List Delivery Types](actions/list-delivery-types.md) | read | Retrieves delivery types from retailCRM. |
 
 ### Legal Entities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Legal Entities](actions/list-legal-entities.md) | GET | Retrieves legal entities from retailCRM. |
+| [List Legal Entities](actions/list-legal-entities.md) | read | Retrieves legal entities from retailCRM. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sites](actions/list-sites.md) | GET | Retrieves sites from retailCRM. |
-| [List Stores](actions/list-stores.md) | GET | Retrieves stores from retailCRM. |
+| [List Sites](actions/list-sites.md) | read | Retrieves sites from retailCRM. |
+| [List Stores](actions/list-stores.md) | read | Retrieves stores from retailCRM. |
 
 ### Offers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Offers](actions/list-offers.md) | GET | Retrieves offers from retailCRM. |
+| [List Offers](actions/list-offers.md) | read | Retrieves offers from retailCRM. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in retailCRM. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from retailCRM by external ID. |
-| [List Order Methods](actions/list-order-methods.md) | GET | Retrieves order methods from retailCRM. |
-| [List Order Types](actions/list-order-types.md) | GET | Retrieves order types from retailCRM. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from retailCRM. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in retailCRM. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in retailCRM. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from retailCRM by external ID. |
+| [List Order Methods](actions/list-order-methods.md) | read | Retrieves order methods from retailCRM. |
+| [List Order Types](actions/list-order-types.md) | read | Retrieves order types from retailCRM. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from retailCRM. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in retailCRM. |
 
 ### Payment Methods
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Types](actions/list-payment-types.md) | GET | Retrieves payment types from retailCRM. |
+| [List Payment Types](actions/list-payment-types.md) | read | Retrieves payment types from retailCRM. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Statuses](actions/list-payment-statuses.md) | GET | Retrieves payment statuses from retailCRM. |
+| [List Payment Statuses](actions/list-payment-statuses.md) | read | Retrieves payment statuses from retailCRM. |
 
 ### Prices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves currencies from retailCRM. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves currencies from retailCRM. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET | Retrieves products from retailCRM. |
+| [List Products](actions/list-products.md) | read | Retrieves products from retailCRM. |
 
 ### Segments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Segments](actions/list-segments.md) | GET | Retrieves segments from retailCRM. |
+| [List Segments](actions/list-segments.md) | read | Retrieves segments from retailCRM. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Status Groups](actions/list-status-groups.md) | GET | Retrieves status groups from retailCRM. |
-| [List Statuses](actions/list-statuses.md) | GET | Retrieves statuses from retailCRM. |
+| [List Status Groups](actions/list-status-groups.md) | read | Retrieves status groups from retailCRM. |
+| [List Statuses](actions/list-statuses.md) | read | Retrieves statuses from retailCRM. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in retailCRM. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from retailCRM by ID. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves tasks from retailCRM. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in retailCRM. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in retailCRM. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from retailCRM by ID. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves tasks from retailCRM. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in retailCRM. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from retailCRM by ID. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from retailCRM. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from retailCRM by ID. |
+| [List Users](actions/list-users.md) | read | Retrieves users from retailCRM. |
 

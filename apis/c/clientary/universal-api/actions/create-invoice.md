@@ -3,27 +3,29 @@
 Creates a new invoice in Clientary.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clientary/latest/actions/create-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/clientary/actions/create-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clientary `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clientary `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clientary/latest/actions/create-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clientary/actions/create-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "invoice.currencyCode": "string",
-  "invoice.date": "string",
-  "invoice.dueDate": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "invoice.currencyCode": "string",
+    "invoice.date": "string",
+    "invoice.dueDate": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clientary/latest/actions/create-invoice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clientary/actions/create-invoice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clientar
   },
   body: JSON.stringify({
     connectionId,
-    "invoice.currencyCode": "string",
-    "invoice.date": "string",
-    "invoice.dueDate": "string"
+    arguments: {
+      "invoice.currencyCode": "string",
+      "invoice.date": "string",
+      "invoice.dueDate": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

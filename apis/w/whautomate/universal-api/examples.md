@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Whautomate connection described in 
 Retrieves locations from Whautomate.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whautomate/latest/actions/list-locations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whautomate/actions/list-locations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/whautomate/latest/actions/list-locations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whautomate/actions/list-locations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,18 +64,20 @@ See the full [List Locations action reference](actions/list-locations.md), or [t
 Creates a new client in Whautomate.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/whautomate/latest/actions/add-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whautomate/actions/add-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fullName": "Ava Chen",
-  "primaryLocation": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fullName": "Ava Chen",
+    "primaryLocation": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/whautomate/latest/actions/add-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whautomate/actions/add-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,8 +85,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/whautoma
   },
   body: JSON.stringify({
     connectionId,
-    "fullName": "Ava Chen",
-    "primaryLocation": {}
+    arguments: {
+      "fullName": "Ava Chen",
+      "primaryLocation": {}
+    }
   })
 });
 

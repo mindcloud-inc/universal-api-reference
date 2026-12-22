@@ -3,27 +3,29 @@
 Creates an SMS message from a custom number in boomApp Connect.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/send-sms-from-custom-number
+POST https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/send-sms-from-custom-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a boomApp Connect `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a boomApp Connect `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/send-sms-from-custom-number" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/send-sms-from-custom-number/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "447890123456",
-  "message_content": "Message text",
-  "recipient_address[]": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "447890123456",
+    "message_content": "Message text",
+    "recipient_address[]": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/send-sms-from-custom-number', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/send-sms-from-custom-number/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/boomAppC
   },
   body: JSON.stringify({
     connectionId,
-    "from": "447890123456",
-    "message_content": "Message text",
-    "recipient_address[]": "[object Object]"
+    arguments: {
+      "from": "447890123456",
+      "message_content": "Message text",
+      "recipient_address[]": "[object Object]"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Fillout connection described in [au
 Retrieves forms from Fillout.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fillout/latest/actions/list-forms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fillout/actions/list-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fillout/latest/actions/list-forms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fillout/actions/list-forms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,20 +59,22 @@ See the full [List Forms action reference](actions/list-forms.md), or [try it in
 Creates a new database in Fillout.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fillout/latest/actions/create-database" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fillout/actions/create-database/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "tables[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "tables[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fillout/latest/actions/create-database', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fillout/actions/create-database/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fillout/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "tables[]": [{}]
+    arguments: {
+      "name": "Ava Chen",
+      "tables[]": [{}]
+    }
   })
 });
 

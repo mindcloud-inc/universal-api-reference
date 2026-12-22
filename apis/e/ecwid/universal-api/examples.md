@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Ecwid connection described in [auth
 Retrieves a store profile from Ecwid.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ecwid/latest/actions/get-store-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ecwid/actions/get-store-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ecwid/latest/actions/get-store-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ecwid/actions/get-store-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -436,27 +443,31 @@ See the full [Get Store Profile action reference](actions/get-store-profile.md),
 Updates product stock in Ecwid.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ecwid/latest/actions/adjust-product-stock" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ecwid/actions/adjust-product-stock/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "productId": 1,
-  "quantityDelta": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "productId": 1,
+    "quantityDelta": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ecwid/latest/actions/adjust-product-stock', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ecwid/actions/adjust-product-stock/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "productId": 1,
-    "quantityDelta": 1
+    arguments: {
+      "productId": 1,
+      "quantityDelta": 1
+    }
   })
 });
 

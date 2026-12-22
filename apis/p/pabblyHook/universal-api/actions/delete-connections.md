@@ -3,28 +3,38 @@
 
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/pabblyHook/latest/actions/delete-connections
+POST https://connect.mindcloud.co/v2/universal/apps/pabblyHook/actions/delete-connections/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pabbly Hook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pabbly Hook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/pabblyHook/latest/actions/delete-connections?connectionId=$CONNECTION_ID&connectionIds%5B%5D=conn_bdafbe30d2f04625822304af01e8216e" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pabblyHook/actions/delete-connections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "connectionIds[]": "conn_bdafbe30d2f04625822304af01e8216e"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "connectionIds[]": "conn_bdafbe30d2f04625822304af01e8216e"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pabblyHook/latest/actions/delete-connections?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pabblyHook/actions/delete-connections/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "connectionIds[]": "conn_bdafbe30d2f04625822304af01e8216e"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

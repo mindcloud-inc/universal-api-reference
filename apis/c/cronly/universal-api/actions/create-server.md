@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cronly/latest/actions/create-server
+POST https://connect.mindcloud.co/v2/universal/apps/cronly/actions/create-server/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cronly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cronly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cronly/latest/actions/create-server" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cronly/actions/create-server/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "ipAddress": "string",
-  "identifier": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "ipAddress": "string",
+    "identifier": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cronly/latest/actions/create-server', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cronly/actions/create-server/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cronly/l
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "ipAddress": "string",
-    "identifier": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "ipAddress": "string",
+      "identifier": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

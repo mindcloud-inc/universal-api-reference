@@ -3,31 +3,44 @@
 Generates a weekly report in Clockify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/clockify/latest/actions/generate-weekly-report
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/generate-weekly-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/generate-weekly-report?connectionId=$CONNECTION_ID&dateRangeEnd=string&dateRangeStart=string&weeklyFilter=%5Bobject%20Object%5D&workspaceId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/generate-weekly-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dateRangeEnd": "string",
+    "dateRangeStart": "string",
+    "weeklyFilter": {},
+    "workspaceId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "dateRangeEnd": "string",
-  "dateRangeStart": "string",
-  "weeklyFilter": "[object Object]",
-  "workspaceId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clockify/latest/actions/generate-weekly-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/generate-weekly-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "dateRangeEnd": "string",
+      "dateRangeStart": "string",
+      "weeklyFilter": {},
+      "workspaceId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

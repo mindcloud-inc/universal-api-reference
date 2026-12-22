@@ -3,30 +3,42 @@
 Retrieves workflow status from Filestack.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/filestack/latest/actions/get-workflow-status
+POST https://connect.mindcloud.co/v2/universal/apps/filestack/actions/get-workflow-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Filestack `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Filestack `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/filestack/latest/actions/get-workflow-status?connectionId=$CONNECTION_ID&jobId=5aef4e90-4c6c-4779-ac8b-289cff108792&policy=eyJleHBpcnkiOjE3MDAwMDAwMDB9&signature=428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filestack/actions/get-workflow-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "5aef4e90-4c6c-4779-ac8b-289cff108792",
+    "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
+    "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "5aef4e90-4c6c-4779-ac8b-289cff108792",
-  "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
-  "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/filestack/latest/actions/get-workflow-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filestack/actions/get-workflow-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "5aef4e90-4c6c-4779-ac8b-289cff108792",
+      "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
+      "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

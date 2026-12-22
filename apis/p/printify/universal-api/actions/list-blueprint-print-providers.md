@@ -3,28 +3,38 @@
 Retrieves blueprint print providers from Printify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/printify/latest/actions/list-blueprint-print-providers
+POST https://connect.mindcloud.co/v2/universal/apps/printify/actions/list-blueprint-print-providers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Printify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Printify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/printify/latest/actions/list-blueprint-print-providers?connectionId=$CONNECTION_ID&blueprintId=5" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printify/actions/list-blueprint-print-providers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "blueprintId": "5"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "blueprintId": "5"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/printify/latest/actions/list-blueprint-print-providers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printify/actions/list-blueprint-print-providers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "blueprintId": "5"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

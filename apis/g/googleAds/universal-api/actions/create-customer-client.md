@@ -3,29 +3,31 @@
 Creates a customer client in Google Ads.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/create-customer-client
+POST https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/create-customer-client/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Ads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Ads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/create-customer-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/create-customer-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": "4556174691",
-  "customerClient": {},
-  "customerClient.descriptiveName": "MindCloud Test Child Account",
-  "customerClient.currencyCode": "USD",
-  "customerClient.timeZone": "America/New_York"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "4556174691",
+    "customerClient": {},
+    "customerClient.descriptiveName": "MindCloud Test Child Account",
+    "customerClient.currencyCode": "USD",
+    "customerClient.timeZone": "America/New_York"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/create-customer-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/create-customer-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleAd
   },
   body: JSON.stringify({
     connectionId,
-    "customerId": "4556174691",
-    "customerClient": {},
-    "customerClient.descriptiveName": "MindCloud Test Child Account",
-    "customerClient.currencyCode": "USD",
-    "customerClient.timeZone": "America/New_York"
+    arguments: {
+      "customerId": "4556174691",
+      "customerClient": {},
+      "customerClient.descriptiveName": "MindCloud Test Child Account",
+      "customerClient.currencyCode": "USD",
+      "customerClient.timeZone": "America/New_York"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

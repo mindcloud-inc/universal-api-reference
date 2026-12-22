@@ -3,28 +3,38 @@
 Retrieves a block transaction count by number.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/etherscan/latest/actions/eth-get-block-transaction-count-by-number
+POST https://connect.mindcloud.co/v2/universal/apps/etherscan/actions/eth-get-block-transaction-count-by-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Etherscan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Etherscan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/etherscan/latest/actions/eth-get-block-transaction-count-by-number?connectionId=$CONNECTION_ID&tag=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/etherscan/actions/eth-get-block-transaction-count-by-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tag": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "tag": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/etherscan/latest/actions/eth-get-block-transaction-count-by-number?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/etherscan/actions/eth-get-block-transaction-count-by-number/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "tag": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

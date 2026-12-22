@@ -11,166 +11,171 @@ Use Invidious to search, inspect, and manage YouTube-style video data through a 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Stats](actions/get-stats.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/invidious/latest/actions/get-stats?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invidious/actions/get-stats/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Caption
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Video Captions](actions/get-video-captions.md) | GET |  |
+| [Get Video Captions](actions/get-video-captions.md) | read |  |
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel](actions/get-channel.md) | GET |  |
-| [Get Channel Related Channels](actions/get-channel-related-channels.md) | GET |  |
+| [Get Channel](actions/get-channel.md) | read |  |
+| [Get Channel Related Channels](actions/get-channel-related-channels.md) | read |  |
 
 ### Clip
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Clip](actions/get-clip.md) | GET |  |
+| [Get Clip](actions/get-clip.md) | read |  |
 
 ### Comment Thread
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Community Post Comments](actions/get-community-post-comments.md) | GET |  |
-| [Get Video Comments](actions/get-video-comments.md) | GET |  |
+| [Get Community Post Comments](actions/get-community-post-comments.md) | read |  |
+| [Get Video Comments](actions/get-video-comments.md) | read |  |
 
 ### Community Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel Community](actions/get-channel-community.md) | GET |  |
-| [Get Community Post](actions/get-community-post.md) | GET |  |
+| [Get Channel Community](actions/get-channel-community.md) | read |  |
+| [Get Community Post](actions/get-community-post.md) | read |  |
 
 ### Feed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Auth Feed](actions/get-auth-feed.md) | GET |  |
+| [Get Auth Feed](actions/get-auth-feed.md) | read |  |
 
 ### Hashtag Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Hashtag Results](actions/get-hashtag-results.md) | GET |  |
+| [Get Hashtag Results](actions/get-hashtag-results.md) | read |  |
 
 ### Instance Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stats](actions/get-stats.md) | GET |  |
+| [Get Stats](actions/get-stats.md) | read |  |
 
 ### Mix
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Mix](actions/get-mix.md) | GET |  |
+| [Get Mix](actions/get-mix.md) | read |  |
 
 ### Playlist
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Auth Playlist](actions/create-auth-playlist.md) | POST |  |
-| [Delete Auth Playlist](actions/delete-auth-playlist.md) | DELETE |  |
-| [Get Auth Playlist](actions/get-auth-playlist.md) | GET |  |
-| [Get Channel Playlists](actions/get-channel-playlists.md) | GET |  |
-| [Get Playlist](actions/get-playlist.md) | GET |  |
-| [List Auth Playlists](actions/list-auth-playlists.md) | GET |  |
-| [Update Auth Playlist](actions/update-auth-playlist.md) | PUT |  |
+| [Create Auth Playlist](actions/create-auth-playlist.md) | create |  |
+| [Delete Auth Playlist](actions/delete-auth-playlist.md) | delete |  |
+| [Get Auth Playlist](actions/get-auth-playlist.md) | read |  |
+| [Get Channel Playlists](actions/get-channel-playlists.md) | read |  |
+| [Get Playlist](actions/get-playlist.md) | read |  |
+| [List Auth Playlists](actions/list-auth-playlists.md) | read |  |
+| [Update Auth Playlist](actions/update-auth-playlist.md) | update |  |
 
 ### Playlist Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Video To Auth Playlist](actions/add-video-to-auth-playlist.md) | POST |  |
-| [Remove Video From Auth Playlist](actions/remove-video-from-auth-playlist.md) | DELETE |  |
+| [Add Video To Auth Playlist](actions/add-video-to-auth-playlist.md) | create |  |
+| [Remove Video From Auth Playlist](actions/remove-video-from-auth-playlist.md) | delete |  |
 
 ### Podcast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel Podcasts](actions/get-channel-podcasts.md) | GET |  |
+| [Get Channel Podcasts](actions/get-channel-podcasts.md) | read |  |
 
 ### Preference
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Auth Preferences](actions/get-auth-preferences.md) | GET |  |
-| [Update Auth Preferences](actions/update-auth-preferences.md) | PUT |  |
+| [Get Auth Preferences](actions/get-auth-preferences.md) | read |  |
+| [Update Auth Preferences](actions/update-auth-preferences.md) | update |  |
 
 ### Release
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel Releases](actions/get-channel-releases.md) | GET |  |
+| [Get Channel Releases](actions/get-channel-releases.md) | read |  |
 
 ### Resolved Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Resolve URL](actions/resolve-url.md) | GET |  |
+| [Resolve URL](actions/resolve-url.md) | read |  |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Channel](actions/search-channel.md) | GET |  |
-| [Search Videos And Channels](actions/search-videos-and-channels.md) | GET |  |
+| [Search Channel](actions/search-channel.md) | read |  |
+| [Search Videos And Channels](actions/search-videos-and-channels.md) | read |  |
 
 ### Search Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Search Suggestions](actions/get-search-suggestions.md) | GET |  |
+| [Get Search Suggestions](actions/get-search-suggestions.md) | read |  |
 
 ### Short Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel Shorts](actions/get-channel-shorts.md) | GET |  |
+| [Get Channel Shorts](actions/get-channel-shorts.md) | read |  |
 
 ### Stream
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel Streams](actions/get-channel-streams.md) | GET |  |
+| [Get Channel Streams](actions/get-channel-streams.md) | read |  |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Auth Subscription](actions/add-auth-subscription.md) | POST |  |
-| [List Auth Subscriptions](actions/list-auth-subscriptions.md) | GET |  |
-| [Remove Auth Subscription](actions/remove-auth-subscription.md) | DELETE |  |
+| [Add Auth Subscription](actions/add-auth-subscription.md) | create |  |
+| [List Auth Subscriptions](actions/list-auth-subscriptions.md) | read |  |
+| [Remove Auth Subscription](actions/remove-auth-subscription.md) | delete |  |
 
 ### Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel Latest Videos](actions/get-channel-latest-videos.md) | GET |  |
-| [Get Channel Videos](actions/get-channel-videos.md) | GET |  |
-| [Get Popular Videos](actions/get-popular-videos.md) | GET |  |
-| [Get Trending Videos](actions/get-trending-videos.md) | GET |  |
-| [Get Video](actions/get-video.md) | GET |  |
+| [Get Channel Latest Videos](actions/get-channel-latest-videos.md) | read |  |
+| [Get Channel Videos](actions/get-channel-videos.md) | read |  |
+| [Get Popular Videos](actions/get-popular-videos.md) | read |  |
+| [Get Trending Videos](actions/get-trending-videos.md) | read |  |
+| [Get Video](actions/get-video.md) | read |  |
 
 ### Video Annotation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Video Annotations](actions/get-video-annotations.md) | GET |  |
+| [Get Video Annotations](actions/get-video-annotations.md) | read |  |
 

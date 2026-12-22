@@ -7,19 +7,26 @@ These examples use the MindCloud API key and 88stacks Image Generator connection
 Retrieves image generation models from 88stacks Image Generator.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stacksImageGenerator/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stacksImageGenerator/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/stacksImageGenerator/latest/actions/list-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stacksImageGenerator/actions/list-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +60,19 @@ See the full [List Models action reference](actions/list-models.md), or [try it 
 Creates images in 88stacks Image Generator from a prompt.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stacksImageGenerator/latest/actions/create-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stacksImageGenerator/actions/create-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stacksImageGenerator/latest/actions/create-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stacksImageGenerator/actions/create-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stacksIm
   },
   body: JSON.stringify({
     connectionId,
-    "prompt": "string"
+    arguments: {
+      "prompt": "string"
+    }
   })
 });
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Lark Drive connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/larkDrive/latest/actions/check-file-task?connectionId=$CONNECTION_ID&taskId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/larkDrive/actions/check-file-task/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "taskId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/larkDrive/latest/actions/check-file-task?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/larkDrive/actions/check-file-task/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "taskId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,19 +61,21 @@ See the full [Check File Task action reference](actions/check-file-task.md), or 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/larkDrive/latest/actions/copy-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/larkDrive/actions/copy-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileToken": "string",
-  "name": "Ava Chen",
-  "folderToken": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileToken": "string",
+    "name": "Ava Chen",
+    "folderToken": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/larkDrive/latest/actions/copy-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/larkDrive/actions/copy-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,9 +83,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/larkDriv
   },
   body: JSON.stringify({
     connectionId,
-    "fileToken": "string",
-    "name": "Ava Chen",
-    "folderToken": "string"
+    arguments: {
+      "fileToken": "string",
+      "name": "Ava Chen",
+      "folderToken": "string"
+    }
   })
 });
 

@@ -3,41 +3,45 @@
 Reprioritizes an existing job in Buildkite.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/reprioritize-job
+POST https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/reprioritize-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Buildkite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Buildkite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/reprioritize-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/reprioritize-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "build": "string",
-  "job": "string",
-  "organization": "string",
-  "pipeline": "string",
-  "priority": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "build": "string",
+    "job": "string",
+    "organization": "string",
+    "pipeline": "string",
+    "priority": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/reprioritize-job', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/reprioritize-job/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "build": "string",
-    "job": "string",
-    "organization": "string",
-    "pipeline": "string",
-    "priority": "string"
+    arguments: {
+      "build": "string",
+      "job": "string",
+      "organization": "string",
+      "pipeline": "string",
+      "priority": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

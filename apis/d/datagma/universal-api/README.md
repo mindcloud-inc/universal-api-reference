@@ -11,61 +11,66 @@ Datagma enriches B2B people and company data, finds verified work emails and pho
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credit](actions/get-credit.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datagma/latest/actions/get-credit?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datagma/actions/get-credit/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich a person or a company](actions/enrich-a-person-or-a-company.md) | GET | Retrieves person or company enrichment data from Datagma. |
+| [Enrich a person or a company](actions/enrich-a-person-or-a-company.md) | read | Retrieves person or company enrichment data from Datagma. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find People](actions/find-people.md) | GET | Finds people in Datagma by company and job title. |
-| [Search By Email (outside EU)](actions/search-by-email-outside-eu.md) | GET | Finds contacts in Datagma by email outside the EU. |
-| [Search By Phone Numbers](actions/search-by-phone-numbers.md) | GET | Finds contacts in Datagma by phone number. |
+| [Find People](actions/find-people.md) | read | Finds people in Datagma by company and job title. |
+| [Search By Email (outside EU)](actions/search-by-email-outside-eu.md) | read | Finds contacts in Datagma by email outside the EU. |
+| [Search By Phone Numbers](actions/search-by-phone-numbers.md) | read | Finds contacts in Datagma by phone number. |
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Work Verified Email](actions/find-work-verified-email.md) | GET | Finds a verified work email in Datagma. |
+| [Find Work Verified Email](actions/find-work-verified-email.md) | read | Finds a verified work email in Datagma. |
 
 ### Employments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Job Change Detection](actions/job-change-detection.md) | GET | Retrieves job change details from Datagma. |
+| [Job Change Detection](actions/job-change-detection.md) | read | Retrieves job change details from Datagma. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credit](actions/get-credit.md) | GET | Retrieves account credit details from Datagma. |
+| [Get Credit](actions/get-credit.md) | read | Retrieves account credit details from Datagma. |
 
 ### Phone Numbers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Phone Numbers](actions/search-phone-numbers.md) | GET | Finds phone numbers in Datagma by email or profile. |
+| [Search Phone Numbers](actions/search-phone-numbers.md) | read | Finds phone numbers in Datagma by email or profile. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Twitter By Email](actions/get-twitter-by-email.md) | GET | Retrieves Twitter profile data from Datagma by email. |
-| [Get Twitter By Username](actions/get-twitter-by-username.md) | GET | Retrieves Twitter profile data from Datagma by username. |
+| [Get Twitter By Email](actions/get-twitter-by-email.md) | read | Retrieves Twitter profile data from Datagma by email. |
+| [Get Twitter By Username](actions/get-twitter-by-username.md) | read | Retrieves Twitter profile data from Datagma by username. |
 

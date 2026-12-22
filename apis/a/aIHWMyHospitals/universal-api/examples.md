@@ -7,20 +7,30 @@ These examples use the MindCloud API key and AIHW MyHospitals connection describ
 Retrieves a dataset from AIHW MyHospitals.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aIHWMyHospitals/latest/actions/get-dataset?connectionId=$CONNECTION_ID&datasetId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aIHWMyHospitals/actions/get-dataset/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datasetId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "datasetId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aIHWMyHospitals/latest/actions/get-dataset?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aIHWMyHospitals/actions/get-dataset/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "datasetId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();

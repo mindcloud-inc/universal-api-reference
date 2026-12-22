@@ -3,43 +3,20 @@
 Creates a new booking in FleetWire.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fleetWire/latest/actions/create-booking
+POST https://connect.mindcloud.co/v2/universal/apps/fleetWire/actions/create-booking/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FleetWire `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FleetWire `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fleetWire/latest/actions/create-booking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetWire/actions/create-booking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "version": "v2",
-  "listingId": "string",
-  "start": "string",
-  "end": "string",
-  "customerFirstName": "Ava",
-  "customerLastName": "Chen",
-  "customerEmail": "ava@example.com",
-  "customerPhone": "string",
-  "isPrimaryCustomer": true,
-  "customerPhoneNumber": "string",
-  "agreeToTerms": true,
-  "customerDob": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetWire/latest/actions/create-booking', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "version": "v2",
     "listingId": "string",
     "start": "string",
@@ -52,6 +29,33 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetWir
     "customerPhoneNumber": "string",
     "agreeToTerms": true,
     "customerDob": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fleetWire/actions/create-booking/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "version": "v2",
+      "listingId": "string",
+      "start": "string",
+      "end": "string",
+      "customerFirstName": "Ava",
+      "customerLastName": "Chen",
+      "customerEmail": "ava@example.com",
+      "customerPhone": "string",
+      "isPrimaryCustomer": true,
+      "customerPhoneNumber": "string",
+      "agreeToTerms": true,
+      "customerDob": "string"
+    }
   })
 });
 
@@ -60,7 +64,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

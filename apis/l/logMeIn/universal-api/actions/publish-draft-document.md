@@ -3,33 +3,37 @@
 Publishes a draft document in LogMeIn.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/logMeIn/latest/actions/publish-draft-document
+POST https://connect.mindcloud.co/v2/universal/apps/logMeIn/actions/publish-draft-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LogMeIn `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LogMeIn `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/logMeIn/latest/actions/publish-draft-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logMeIn/actions/publish-draft-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "draftId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "draftId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/logMeIn/latest/actions/publish-draft-document', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/logMeIn/actions/publish-draft-document/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "draftId": "string"
+    arguments: {
+      "draftId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

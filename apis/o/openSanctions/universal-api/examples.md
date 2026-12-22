@@ -7,20 +7,30 @@ These examples use the MindCloud API key and OpenSanctions connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openSanctions/latest/actions/get-entity?connectionId=$CONNECTION_ID&entity_id=Q7747" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openSanctions/actions/get-entity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entity_id": "Q7747"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "entity_id": "Q7747"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openSanctions/latest/actions/get-entity?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openSanctions/actions/get-entity/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "entity_id": "Q7747"
+    }
+  })
 });
 
 const { success, data } = await response.json();

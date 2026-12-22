@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Mixpanel connection described in [a
 Retrieves raw events from Mixpanel.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mixpanel/latest/actions/export-events?connectionId=$CONNECTION_ID&fromDate=string&toDate=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mixpanel/actions/export-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fromDate": "string",
+    "toDate": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fromDate": "string",
-  "toDate": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mixpanel/latest/actions/export-events?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mixpanel/actions/export-events/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fromDate": "string",
+      "toDate": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,27 +59,31 @@ See the full [Export Events action reference](actions/export-events.md), or [try
 Appends values to a user profile list in Mixpanel.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mixpanel/latest/actions/append-to-profile-list-property" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mixpanel/actions/append-to-profile-list-property/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "distinctId": "user_123",
-  "append": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "distinctId": "user_123",
+    "append": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mixpanel/latest/actions/append-to-profile-list-property', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mixpanel/actions/append-to-profile-list-property/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "distinctId": "user_123",
-    "append": "[object Object]"
+    arguments: {
+      "distinctId": "user_123",
+      "append": "[object Object]"
+    }
   })
 });
 

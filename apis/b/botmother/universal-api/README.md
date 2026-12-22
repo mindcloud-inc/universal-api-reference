@@ -11,22 +11,24 @@ Trigger Botmother external events to launch a configured bot screen or message f
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Trigger External Event For Botmother Users](actions/trigger-external-event-for-botmother-users.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botmother/latest/actions/trigger-external-event-for-botmother-users" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botmother/actions/trigger-external-event-for-botmother-users/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "usersBm[]": [
-    "string"
-  ],
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "usersBm[]": [
+      "string"
+    ],
+    "data": {}
+  }
 }'
 ```
 
@@ -34,12 +36,12 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/botmother/latest/actions
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trigger External Event For Botmother Users](actions/trigger-external-event-for-botmother-users.md) | POST | Triggers an external event in Botmother for users by bm_id. |
-| [Trigger External Event For Botmother Users And Close Dialogs](actions/trigger-external-event-for-botmother-users-and-close-dialogs.md) | POST | Triggers an external event in Botmother for users by bm_id and closes chats. |
-| [Trigger External Event For Everyone](actions/trigger-external-event-for-everyone.md) | POST | Triggers an external event in Botmother for all users. |
-| [Trigger External Event For Everyone And Close Dialogs](actions/trigger-external-event-for-everyone-and-close-dialogs.md) | POST | Triggers an external event in Botmother for all users and closes chats. |
-| [Trigger External Event For Platform Users](actions/trigger-external-event-for-platform-users.md) | POST | Triggers an external event in Botmother for platform users. |
-| [Trigger External Event For Platform Users And Close Dialogs](actions/trigger-external-event-for-platform-users-and-close-dialogs.md) | POST | Triggers an external event in Botmother for platform users and closes chats. |
+| [Trigger External Event For Botmother Users](actions/trigger-external-event-for-botmother-users.md) | create | Triggers an external event in Botmother for users by bm_id. |
+| [Trigger External Event For Botmother Users And Close Dialogs](actions/trigger-external-event-for-botmother-users-and-close-dialogs.md) | create | Triggers an external event in Botmother for users by bm_id and closes chats. |
+| [Trigger External Event For Everyone](actions/trigger-external-event-for-everyone.md) | create | Triggers an external event in Botmother for all users. |
+| [Trigger External Event For Everyone And Close Dialogs](actions/trigger-external-event-for-everyone-and-close-dialogs.md) | create | Triggers an external event in Botmother for all users and closes chats. |
+| [Trigger External Event For Platform Users](actions/trigger-external-event-for-platform-users.md) | create | Triggers an external event in Botmother for platform users. |
+| [Trigger External Event For Platform Users And Close Dialogs](actions/trigger-external-event-for-platform-users-and-close-dialogs.md) | create | Triggers an external event in Botmother for platform users and closes chats. |
 

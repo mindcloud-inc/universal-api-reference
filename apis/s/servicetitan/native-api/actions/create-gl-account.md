@@ -18,4 +18,3 @@ Creates a new General Ledger account
 | `description` | body | `string` | no |
 | `type` | body | `string` | no |
 | `subtype` | body | `string` | no |
-| `externalId` | body | `string` | no |

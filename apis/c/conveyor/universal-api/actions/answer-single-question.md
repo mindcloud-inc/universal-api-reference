@@ -3,25 +3,27 @@
 Answers a one-off question in Conveyor.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/conveyor/latest/actions/answer-single-question
+POST https://connect.mindcloud.co/v2/universal/apps/conveyor/actions/answer-single-question/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Conveyor `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Conveyor `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/conveyor/latest/actions/answer-single-question" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/conveyor/actions/answer-single-question/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "question": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "question": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/conveyor/latest/actions/answer-single-question', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/conveyor/actions/answer-single-question/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/conveyor
   },
   body: JSON.stringify({
     connectionId,
-    "question": "string"
+    arguments: {
+      "question": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

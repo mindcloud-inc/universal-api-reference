@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Botsonic connection described in [a
 Retrieves all FAQs from a Botsonic bot.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/botsonic/latest/actions/list-faqs?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botsonic/actions/list-faqs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/botsonic/latest/actions/list-faqs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botsonic/actions/list-faqs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,17 +63,19 @@ See the full [List FAQs action reference](actions/list-faqs.md), or [try it inte
 Uploads multiple URLs as bot data in Botsonic.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botsonic/latest/actions/bulk-upload-urls" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botsonic/actions/bulk-upload-urls/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "urls[]": "https://example.com/help/article"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "urls[]": "https://example.com/help/article"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botsonic/latest/actions/bulk-upload-urls', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botsonic/actions/bulk-upload-urls/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,7 +83,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/botsonic
   },
   body: JSON.stringify({
     connectionId,
-    "urls[]": "https://example.com/help/article"
+    arguments: {
+      "urls[]": "https://example.com/help/article"
+    }
   })
 });
 

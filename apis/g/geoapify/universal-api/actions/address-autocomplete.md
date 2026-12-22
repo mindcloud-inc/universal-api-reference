@@ -3,28 +3,38 @@
 Finds address and place suggestions in Geoapify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/geoapify/latest/actions/address-autocomplete
+POST https://connect.mindcloud.co/v2/universal/apps/geoapify/actions/address-autocomplete/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Geoapify Geocode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Geoapify Geocode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/geoapify/latest/actions/address-autocomplete?connectionId=$CONNECTION_ID&text=1600%20Pennsylvania%20Ave%20NW" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geoapify/actions/address-autocomplete/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "1600 Pennsylvania Ave NW"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "1600 Pennsylvania Ave NW"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/geoapify/latest/actions/address-autocomplete?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/geoapify/actions/address-autocomplete/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "1600 Pennsylvania Ave NW"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

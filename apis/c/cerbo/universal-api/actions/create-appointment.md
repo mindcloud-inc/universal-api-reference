@@ -3,32 +3,34 @@
 Creates a new appointment in Cerbo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/create-appointment
+POST https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/create-appointment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cerbo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cerbo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/create-appointment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/create-appointment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "start_date_time": "string",
-  "end_date_time": "string",
-  "provider_ids[]": [
-    1
-  ],
-  "appointment_type": "string",
-  "title": "string",
-  "appointment_note": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "start_date_time": "string",
+    "end_date_time": "string",
+    "provider_ids[]": [
+      1
+    ],
+    "appointment_type": "string",
+    "title": "string",
+    "appointment_note": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/create-appointment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/create-appointment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -36,12 +38,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cerbo/la
   },
   body: JSON.stringify({
     connectionId,
-    "start_date_time": "string",
-    "end_date_time": "string",
-    "provider_ids[]": [1],
-    "appointment_type": "string",
-    "title": "string",
-    "appointment_note": "string"
+    arguments: {
+      "start_date_time": "string",
+      "end_date_time": "string",
+      "provider_ids[]": [1],
+      "appointment_type": "string",
+      "title": "string",
+      "appointment_note": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

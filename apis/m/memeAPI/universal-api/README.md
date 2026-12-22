@@ -8,30 +8,38 @@ Meme API through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Fetch Memes From Subreddit](actions/fetch-memes-from-subreddit.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/memeAPI/latest/actions/fetch-memes-from-subreddit?connectionId=$CONNECTION_ID&subreddit=string&count=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/memeAPI/actions/fetch-memes-from-subreddit/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subreddit": "string",
+    "count": 1
+  }
+}'
 ```
 
 ## Actions (4)
 
 ### Meme
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Random Meme](actions/fetch-random-meme.md) | GET |  |
-| [Fetch Random Meme From Subreddit](actions/fetch-random-meme-from-subreddit.md) | GET |  |
+| [Fetch Random Meme](actions/fetch-random-meme.md) | read |  |
+| [Fetch Random Meme From Subreddit](actions/fetch-random-meme-from-subreddit.md) | read |  |
 
 ### Meme Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Memes From Subreddit](actions/fetch-memes-from-subreddit.md) | GET |  |
-| [Fetch Random Memes](actions/fetch-random-memes.md) | GET |  |
+| [Fetch Memes From Subreddit](actions/fetch-memes-from-subreddit.md) | read |  |
+| [Fetch Random Memes](actions/fetch-random-memes.md) | read |  |
 

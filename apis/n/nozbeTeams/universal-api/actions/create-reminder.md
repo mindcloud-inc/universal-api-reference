@@ -3,28 +3,30 @@
 Creates a new reminder in Nozbe Teams.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nozbeTeams/latest/actions/create-reminder
+POST https://connect.mindcloud.co/v2/universal/apps/nozbeTeams/actions/create-reminder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nozbe Teams `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nozbe Teams `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nozbeTeams/latest/actions/create-reminder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nozbeTeams/actions/create-reminder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": "string",
-  "remindAt": 1,
-  "isRelative": true,
-  "isAllDay": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string",
+    "remindAt": 1,
+    "isRelative": true,
+    "isAllDay": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nozbeTeams/latest/actions/create-reminder', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nozbeTeams/actions/create-reminder/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nozbeTea
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": "string",
-    "remindAt": 1,
-    "isRelative": true,
-    "isAllDay": true
+    arguments: {
+      "taskId": "string",
+      "remindAt": 1,
+      "isRelative": true,
+      "isAllDay": true
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

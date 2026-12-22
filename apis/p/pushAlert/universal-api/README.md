@@ -11,67 +11,72 @@ Send, segment, and automate web push notifications
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get All Segments](actions/get-all-segments.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pushAlert/latest/actions/get-all-segments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushAlert/actions/get-all-segments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Carts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Abandoned Cart Notification](actions/delete-abandoned-cart-notification.md) | DELETE |  |
-| [Schedule Abandoned Cart Notification](actions/schedule-abandoned-cart-notification.md) | POST |  |
+| [Delete Abandoned Cart Notification](actions/delete-abandoned-cart-notification.md) | delete |  |
+| [Schedule Abandoned Cart Notification](actions/schedule-abandoned-cart-notification.md) | create |  |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Subscriber Event](actions/track-subscriber-event.md) | POST |  |
+| [Track Subscriber Event](actions/track-subscriber-event.md) | create |  |
 
 ### Notifications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Scheduled Notification](actions/delete-scheduled-notification.md) | DELETE |  |
-| [Get Notification Info](actions/get-notification-info.md) | GET |  |
-| [Send Notification](actions/send-notification.md) | POST |  |
-| [Send Notification To Segment](actions/send-notification-to-segment.md) | POST |  |
+| [Delete Scheduled Notification](actions/delete-scheduled-notification.md) | delete |  |
+| [Get Notification Info](actions/get-notification-info.md) | read |  |
+| [Send Notification](actions/send-notification.md) | create |  |
+| [Send Notification To Segment](actions/send-notification-to-segment.md) | create |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Order Shipment](actions/track-order-shipment.md) | PUT |  |
+| [Track Order Shipment](actions/track-order-shipment.md) | update |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Product Alerts](actions/update-product-alerts.md) | PUT |  |
+| [Update Product Alerts](actions/update-product-alerts.md) | update |  |
 
 ### Segments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Subscribers To Segment](actions/add-subscribers-to-segment.md) | PUT |  |
-| [Create Segment](actions/create-segment.md) | POST |  |
-| [Delete Segment](actions/delete-segment.md) | DELETE |  |
-| [Get All Segments](actions/get-all-segments.md) | GET |  |
-| [Remove Subscribers From Segment](actions/remove-subscribers-from-segment.md) | PUT |  |
+| [Add Subscribers To Segment](actions/add-subscribers-to-segment.md) | update |  |
+| [Create Segment](actions/create-segment.md) | create |  |
+| [Delete Segment](actions/delete-segment.md) | delete |  |
+| [Get All Segments](actions/get-all-segments.md) | read |  |
+| [Remove Subscribers From Segment](actions/remove-subscribers-from-segment.md) | update |  |
 
 ### Subscribers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Subscriber Attributes](actions/add-subscriber-attributes.md) | PUT |  |
-| [Get Subscriber Attributes](actions/get-subscriber-attributes.md) | GET |  |
+| [Add Subscriber Attributes](actions/add-subscriber-attributes.md) | update |  |
+| [Get Subscriber Attributes](actions/get-subscriber-attributes.md) | read |  |
 

@@ -3,26 +3,28 @@
 Creates a new sales deal in NextLead.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nextLead/latest/actions/create-sale
+POST https://connect.mindcloud.co/v2/universal/apps/nextLead/actions/create-sale/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NextLead `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NextLead `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nextLead/latest/actions/create-sale" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextLead/actions/create-sale/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "column": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "column": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nextLead/latest/actions/create-sale', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextLead/actions/create-sale/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nextLead
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "column": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "column": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

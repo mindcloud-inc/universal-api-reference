@@ -11,22 +11,36 @@ Confirm Title 38 Veteran status with VA
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Confirm Veteran Status](actions/confirm-veteran-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/veteranConfirmation/latest/actions/confirm-veteran-status?connectionId=$CONNECTION_ID&firstName=Alfredo&lastName=Armstrong&birthDate=1993-06-08&streetAddressLine1=17020%20Tortoise%20St&city=Round%20Rock&state=TX&zipCode=78664&country=USA" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veteranConfirmation/actions/confirm-veteran-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Alfredo",
+    "lastName": "Armstrong",
+    "birthDate": "1993-06-08",
+    "streetAddressLine1": "17020 Tortoise St",
+    "city": "Round Rock",
+    "state": "TX",
+    "zipCode": "78664",
+    "country": "USA"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Veteran Status Confirmation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Confirm Veteran Status](actions/confirm-veteran-status.md) | GET |  |
+| [Confirm Veteran Status](actions/confirm-veteran-status.md) | read |  |
 

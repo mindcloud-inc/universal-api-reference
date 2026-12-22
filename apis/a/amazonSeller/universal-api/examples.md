@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Amazon Seller connection described 
 Retrieves marketplace participations from Amazon Seller.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/amazonSeller/latest/actions/get-marketplace-participations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amazonSeller/actions/get-marketplace-participations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/amazonSeller/latest/actions/get-marketplace-participations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amazonSeller/actions/get-marketplace-participations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -104,35 +113,39 @@ See the full [Get Marketplace Participations action reference](actions/get-marke
 Updates shipment confirmation for an Amazon Seller order.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/amazonSeller/latest/actions/confirm-shipment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amazonSeller/actions/confirm-shipment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": "string",
-  "marketplaceId": "string",
-  "packageReferenceId": "string",
-  "shipDate": "string",
-  "carrierCode": "string",
-  "trackingNumber": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/amazonSeller/latest/actions/confirm-shipment', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "orderId": "string",
     "marketplaceId": "string",
     "packageReferenceId": "string",
     "shipDate": "string",
     "carrierCode": "string",
     "trackingNumber": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amazonSeller/actions/confirm-shipment/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "orderId": "string",
+      "marketplaceId": "string",
+      "packageReferenceId": "string",
+      "shipDate": "string",
+      "carrierCode": "string",
+      "trackingNumber": "string"
+    }
   })
 });
 

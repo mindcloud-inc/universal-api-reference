@@ -11,131 +11,136 @@ SparkPost is an email delivery platform for sending, managing, and analyzing tra
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Account](actions/retrieve-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/retrieve-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/retrieve-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Account](actions/retrieve-account.md) | GET |  |
-| [Update Account](actions/update-account.md) | PUT |  |
+| [Retrieve Account](actions/retrieve-account.md) | read |  |
+| [Update Account](actions/update-account.md) | update |  |
 
 ### Recipient List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Recipient List](actions/create-recipient-list.md) | POST |  |
-| [List Recipient Lists](actions/list-recipient-lists.md) | GET |  |
-| [Retrieve Recipient List](actions/retrieve-recipient-list.md) | GET |  |
+| [Create Recipient List](actions/create-recipient-list.md) | create |  |
+| [List Recipient Lists](actions/list-recipient-lists.md) | read |  |
+| [Retrieve Recipient List](actions/retrieve-recipient-list.md) | read |  |
 
 ### Sending Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sending Domain](actions/create-sending-domain.md) | POST |  |
-| [List Sending Domains](actions/list-sending-domains.md) | GET |  |
-| [Retrieve Sending Domain](actions/retrieve-sending-domain.md) | GET |  |
-| [Update Sending Domain](actions/update-sending-domain.md) | PUT |  |
+| [Create Sending Domain](actions/create-sending-domain.md) | create |  |
+| [List Sending Domains](actions/list-sending-domains.md) | read |  |
+| [Retrieve Sending Domain](actions/retrieve-sending-domain.md) | read |  |
+| [Update Sending Domain](actions/update-sending-domain.md) | update |  |
 
 ### Sending Domain Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Sending Domain](actions/verify-sending-domain.md) | PUT |  |
+| [Verify Sending Domain](actions/verify-sending-domain.md) | update |  |
 
 ### Subaccount
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subaccounts](actions/list-subaccounts.md) | GET |  |
+| [List Subaccounts](actions/list-subaccounts.md) | read |  |
 
 ### Subaccounts Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Subaccounts Summary](actions/retrieve-subaccounts-summary.md) | GET |  |
+| [Retrieve Subaccounts Summary](actions/retrieve-subaccounts-summary.md) | read |  |
 
 ### Suppression
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Suppression](actions/retrieve-suppression.md) | GET |  |
-| [Search Suppressions](actions/search-suppressions.md) | GET |  |
+| [Retrieve Suppression](actions/retrieve-suppression.md) | read |  |
+| [Search Suppressions](actions/search-suppressions.md) | read |  |
 
 ### Suppression Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Suppression Summary](actions/retrieve-suppression-summary.md) | GET |  |
+| [Retrieve Suppression Summary](actions/retrieve-suppression-summary.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST |  |
-| [List Templates](actions/list-templates.md) | GET |  |
-| [Retrieve Template](actions/retrieve-template.md) | GET |  |
-| [Update Draft Template](actions/update-draft-template.md) | PUT |  |
+| [Create Template](actions/create-template.md) | create |  |
+| [List Templates](actions/list-templates.md) | read |  |
+| [Retrieve Template](actions/retrieve-template.md) | read |  |
+| [Update Draft Template](actions/update-draft-template.md) | update |  |
 
 ### Template Preview
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Preview Template](actions/preview-template.md) | GET |  |
+| [Preview Template](actions/preview-template.md) | read |  |
 
 ### Tracking Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tracking Domain](actions/create-tracking-domain.md) | POST |  |
-| [List Tracking Domains](actions/list-tracking-domains.md) | GET |  |
-| [Retrieve Tracking Domain](actions/retrieve-tracking-domain.md) | GET |  |
-| [Update Tracking Domain](actions/update-tracking-domain.md) | PUT |  |
+| [Create Tracking Domain](actions/create-tracking-domain.md) | create |  |
+| [List Tracking Domains](actions/list-tracking-domains.md) | read |  |
+| [Retrieve Tracking Domain](actions/retrieve-tracking-domain.md) | read |  |
+| [Update Tracking Domain](actions/update-tracking-domain.md) | update |  |
 
 ### Tracking Domain Certificate Eligibility
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Tracking Domain Certificate Eligibility](actions/check-tracking-domain-certificate-eligibility.md) | GET |  |
+| [Check Tracking Domain Certificate Eligibility](actions/check-tracking-domain-certificate-eligibility.md) | read |  |
 
 ### Tracking Domain Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Tracking Domain](actions/verify-tracking-domain.md) | PUT |  |
+| [Verify Tracking Domain](actions/verify-tracking-domain.md) | update |  |
 
 ### Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Usage](actions/retrieve-usage.md) | GET |  |
+| [Retrieve Usage](actions/retrieve-usage.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 
 ### Webhook Event Documentation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Webhook Event Documentation](actions/retrieve-webhook-event-documentation.md) | GET |  |
+| [Retrieve Webhook Event Documentation](actions/retrieve-webhook-event-documentation.md) | read |  |
 
 ### Webhook Event Samples
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Webhook Event Samples](actions/retrieve-webhook-event-samples.md) | GET |  |
+| [Retrieve Webhook Event Samples](actions/retrieve-webhook-event-samples.md) | read |  |
 

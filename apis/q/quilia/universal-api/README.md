@@ -11,62 +11,67 @@ Quilia is a HIPAA-compliant client manager for law firms. It helps firms remind 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current API Key Information](actions/get-current-api-key-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quilia/latest/actions/get-current-api-key-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quilia/actions/get-current-api-key-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Api Key Information
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current API Key Information](actions/get-current-api-key-information.md) | GET |  |
+| [Get Current API Key Information](actions/get-current-api-key-information.md) | read |  |
 
 ### Appointments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Appointment](actions/create-appointment.md) | POST |  |
-| [Delete Appointment](actions/delete-appointment.md) | DELETE |  |
-| [Get Appointment](actions/get-appointment.md) | GET |  |
-| [Update Appointment](actions/update-appointment.md) | PUT |  |
+| [Create Appointment](actions/create-appointment.md) | create |  |
+| [Delete Appointment](actions/delete-appointment.md) | delete |  |
+| [Get Appointment](actions/get-appointment.md) | read |  |
+| [Update Appointment](actions/update-appointment.md) | update |  |
 
 ### Cases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Case](actions/create-case.md) | POST |  |
-| [Delete Case](actions/delete-case.md) | DELETE |  |
-| [Get Case](actions/get-case.md) | GET |  |
-| [List Case Types](actions/list-case-types.md) | GET |  |
-| [List Cases](actions/list-cases.md) | GET |  |
-| [Update Case Details](actions/update-case-details.md) | PUT |  |
-| [Update Case Phase](actions/update-case-phase.md) | PUT |  |
+| [Create Case](actions/create-case.md) | create |  |
+| [Delete Case](actions/delete-case.md) | delete |  |
+| [Get Case](actions/get-case.md) | read |  |
+| [List Case Types](actions/list-case-types.md) | read |  |
+| [List Cases](actions/list-cases.md) | read |  |
+| [Update Case Details](actions/update-case-details.md) | update |  |
+| [Update Case Phase](actions/update-case-phase.md) | update |  |
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST |  |
-| [Delete Client](actions/delete-client.md) | DELETE |  |
-| [List Clients](actions/list-clients.md) | GET |  |
-| [Lookup Client By Email Or Phone](actions/lookup-client-by-email-or-phone.md) | GET |  |
-| [Update Client Information](actions/update-client-information.md) | PUT |  |
+| [Create Client](actions/create-client.md) | create |  |
+| [Delete Client](actions/delete-client.md) | delete |  |
+| [List Clients](actions/list-clients.md) | read |  |
+| [Lookup Client By Email Or Phone](actions/lookup-client-by-email-or-phone.md) | read |  |
+| [Update Client Information](actions/update-client-information.md) | update |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 

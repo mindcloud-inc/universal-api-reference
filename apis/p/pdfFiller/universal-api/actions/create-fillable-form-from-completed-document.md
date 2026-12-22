@@ -3,31 +3,33 @@
 Creates a fillable form in PdfFiller from a completed document.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pdfFiller/latest/actions/create-fillable-form-from-completed-document
+POST https://connect.mindcloud.co/v2/universal/apps/pdfFiller/actions/create-fillable-form-from-completed-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PdfFiller `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PdfFiller `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pdfFiller/latest/actions/create-fillable-form-from-completed-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pdfFiller/actions/create-fillable-form-from-completed-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pdfFiller/latest/actions/create-fillable-form-from-completed-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pdfFiller/actions/create-fillable-form-from-completed-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

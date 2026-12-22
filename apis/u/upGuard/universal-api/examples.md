@@ -7,19 +7,26 @@ These examples use the MindCloud API key and UpGuard connection described in [au
 Retrieves available risk definitions from the UpGuard platform.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/upGuard/latest/actions/list-available-risks?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upGuard/actions/list-available-risks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/upGuard/latest/actions/list-available-risks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upGuard/actions/list-available-risks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,23 +64,25 @@ See the full [List Available Risks action reference](actions/list-available-risk
 Sends a security questionnaire to a vendor in UpGuard.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/upGuard/latest/actions/send-security-questionnaire-to-vendor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upGuard/actions/send-security-questionnaire-to-vendor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "questionnaireTypeId": 1,
-  "senderEmail": "ava@example.com",
-  "dueDate": "string",
-  "recipients[]": [
-    {}
-  ],
-  "riskInformationVisibility": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "questionnaireTypeId": 1,
+    "senderEmail": "ava@example.com",
+    "dueDate": "string",
+    "recipients[]": [
+      {}
+    ],
+    "riskInformationVisibility": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upGuard/latest/actions/send-security-questionnaire-to-vendor', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upGuard/actions/send-security-questionnaire-to-vendor/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,11 +90,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/upGuard/
   },
   body: JSON.stringify({
     connectionId,
-    "questionnaireTypeId": 1,
-    "senderEmail": "ava@example.com",
-    "dueDate": "string",
-    "recipients[]": [{}],
-    "riskInformationVisibility": "string"
+    arguments: {
+      "questionnaireTypeId": 1,
+      "senderEmail": "ava@example.com",
+      "dueDate": "string",
+      "recipients[]": [{}],
+      "riskInformationVisibility": "string"
+    }
   })
 });
 

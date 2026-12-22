@@ -3,35 +3,39 @@
 Updates a ticket's assignee in GrooveHQ.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/grooveHQ/latest/actions/update-ticket-assignee
+POST https://connect.mindcloud.co/v2/universal/apps/grooveHQ/actions/update-ticket-assignee/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GrooveHQ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GrooveHQ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/grooveHQ/latest/actions/update-ticket-assignee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/grooveHQ/actions/update-ticket-assignee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ticketNumber": "1001",
-  "assignee": "agent@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ticketNumber": "1001",
+    "assignee": "agent@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/grooveHQ/latest/actions/update-ticket-assignee', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/grooveHQ/actions/update-ticket-assignee/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "ticketNumber": "1001",
-    "assignee": "agent@example.com"
+    arguments: {
+      "ticketNumber": "1001",
+      "assignee": "agent@example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

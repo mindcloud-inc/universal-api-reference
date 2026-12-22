@@ -11,22 +11,29 @@ Extract clean text, Markdown, or HTML from webpage and YouTube URLs using URLtoT
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Convert URL to Text](actions/convert-url-to-text.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uRLToText/latest/actions/convert-url-to-text?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uRLToText/actions/convert-url-to-text/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Extracted Url Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert URL to Text](actions/convert-url-to-text.md) | GET | Retrieves extracted webpage or YouTube content from URL to Text. |
+| [Convert URL to Text](actions/convert-url-to-text.md) | read | Retrieves extracted webpage or YouTube content from URL to Text. |
 

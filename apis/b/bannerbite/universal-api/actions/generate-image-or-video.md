@@ -3,27 +3,29 @@
 Creates an image or video render job in Bannerbite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bannerbite/latest/actions/generate-image-or-video
+POST https://connect.mindcloud.co/v2/universal/apps/bannerbite/actions/generate-image-or-video/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bannerbite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bannerbite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bannerbite/latest/actions/generate-image-or-video" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bannerbite/actions/generate-image-or-video/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sceneData": {},
-  "type": "image",
-  "uid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sceneData": {},
+    "type": "image",
+    "uid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bannerbite/latest/actions/generate-image-or-video', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bannerbite/actions/generate-image-or-video/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bannerbi
   },
   body: JSON.stringify({
     connectionId,
-    "sceneData": {},
-    "type": "image",
-    "uid": "string"
+    arguments: {
+      "sceneData": {},
+      "type": "image",
+      "uid": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

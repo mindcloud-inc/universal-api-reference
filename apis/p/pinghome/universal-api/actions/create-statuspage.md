@@ -3,30 +3,32 @@
 Creates a new statuspage in Pinghome.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-statuspage
+POST https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-statuspage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinghome `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinghome `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-statuspage" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-statuspage/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "MindCloud Status",
-  "description": "MindCloud public status page",
-  "subdomain": "mindcloud-20260330-1749",
-  "type": "public",
-  "components": [],
-  "groups": []
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "MindCloud Status",
+    "description": "MindCloud public status page",
+    "subdomain": "mindcloud-20260330-1749",
+    "type": "public",
+    "components": [],
+    "groups": []
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-statuspage', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-statuspage/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome
   },
   body: JSON.stringify({
     connectionId,
-    "name": "MindCloud Status",
-    "description": "MindCloud public status page",
-    "subdomain": "mindcloud-20260330-1749",
-    "type": "public",
-    "components": [],
-    "groups": []
+    arguments: {
+      "name": "MindCloud Status",
+      "description": "MindCloud public status page",
+      "subdomain": "mindcloud-20260330-1749",
+      "type": "public",
+      "components": [],
+      "groups": []
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

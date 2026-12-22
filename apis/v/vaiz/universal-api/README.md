@@ -11,96 +11,101 @@ Project management workspace for boards, tasks, milestones, documents, comments,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Profile](actions/get-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vaiz/latest/actions/get-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vaiz/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Boards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Board](actions/get-board.md) | GET | Retrieves a board record from Vaiz. |
-| [List Boards](actions/list-boards.md) | GET | Retrieves all board records from Vaiz. |
+| [Get Board](actions/get-board.md) | read | Retrieves a board record from Vaiz. |
+| [List Boards](actions/list-boards.md) | read | Retrieves all board records from Vaiz. |
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST | Creates a new comment in Vaiz. |
-| [Delete Comment](actions/delete-comment.md) | DELETE | Deletes an existing comment from Vaiz. |
-| [List Comments](actions/list-comments.md) | GET | Retrieves all comment records from Vaiz. |
-| [Update Comment](actions/update-comment.md) | PUT | Updates an existing comment in Vaiz. |
+| [Create Comment](actions/create-comment.md) | create | Creates a new comment in Vaiz. |
+| [Delete Comment](actions/delete-comment.md) | delete | Deletes an existing comment from Vaiz. |
+| [List Comments](actions/list-comments.md) | read | Retrieves all comment records from Vaiz. |
+| [Update Comment](actions/update-comment.md) | update | Updates an existing comment in Vaiz. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Append Document](actions/append-document.md) | PUT | Appends content to an existing document in Vaiz. |
-| [Append JSON Document](actions/append-json-document.md) | PUT | Appends JSON content to an existing document in Vaiz. |
-| [Create Document](actions/create-document.md) | POST | Creates a new document in Vaiz. |
-| [Get JSON Document](actions/get-json-document.md) | GET | Retrieves a document structure in JSON from Vaiz. |
-| [List Documents](actions/list-documents.md) | GET | Retrieves all document records from Vaiz. |
-| [Replace Document](actions/replace-document.md) | PUT | Replaces existing document content in Vaiz. |
-| [Replace JSON Document](actions/replace-json-document.md) | PUT | Replaces a JSON document structure in Vaiz. |
-| [Update Document](actions/update-document.md) | PUT | Updates an existing document in Vaiz. |
+| [Append Document](actions/append-document.md) | update | Appends content to an existing document in Vaiz. |
+| [Append JSON Document](actions/append-json-document.md) | update | Appends JSON content to an existing document in Vaiz. |
+| [Create Document](actions/create-document.md) | create | Creates a new document in Vaiz. |
+| [Get JSON Document](actions/get-json-document.md) | read | Retrieves a document structure in JSON from Vaiz. |
+| [List Documents](actions/list-documents.md) | read | Retrieves all document records from Vaiz. |
+| [Replace Document](actions/replace-document.md) | update | Replaces existing document content in Vaiz. |
+| [Replace JSON Document](actions/replace-json-document.md) | update | Replaces a JSON document structure in Vaiz. |
+| [Update Document](actions/update-document.md) | update | Updates an existing document in Vaiz. |
 
 ### Milestones
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Milestone](actions/create-milestone.md) | POST | Creates a new milestone in Vaiz. |
-| [Get Milestone](actions/get-milestone.md) | GET | Retrieves a milestone record from Vaiz. |
-| [List Milestones](actions/list-milestones.md) | GET | Retrieves all milestone records from Vaiz. |
-| [Toggle Milestone](actions/toggle-milestone.md) | PUT | Updates a milestone status in Vaiz. |
-| [Update Milestone](actions/update-milestone.md) | PUT | Updates an existing milestone in Vaiz. |
+| [Create Milestone](actions/create-milestone.md) | create | Creates a new milestone in Vaiz. |
+| [Get Milestone](actions/get-milestone.md) | read | Retrieves a milestone record from Vaiz. |
+| [List Milestones](actions/list-milestones.md) | read | Retrieves all milestone records from Vaiz. |
+| [Toggle Milestone](actions/toggle-milestone.md) | update | Updates a milestone status in Vaiz. |
+| [Update Milestone](actions/update-milestone.md) | update | Updates an existing milestone in Vaiz. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project record from Vaiz. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves all project records from Vaiz. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project record from Vaiz. |
+| [List Projects](actions/list-projects.md) | read | Retrieves all project records from Vaiz. |
 
 ### Reactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Reaction](actions/add-reaction.md) | POST | Adds a reaction to a comment in Vaiz. |
+| [Add Reaction](actions/add-reaction.md) | create | Adds a reaction to a comment in Vaiz. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in Vaiz. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task record from Vaiz. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves all task records from Vaiz. |
-| [Move Tasks](actions/move-tasks.md) | PUT | Moves existing tasks between stages in Vaiz. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in Vaiz. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in Vaiz. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task record from Vaiz. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves all task records from Vaiz. |
+| [Move Tasks](actions/move-tasks.md) | update | Moves existing tasks between stages in Vaiz. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in Vaiz. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile](actions/get-profile.md) | GET | Retrieves the authenticated user profile from Vaiz. |
+| [Get Profile](actions/get-profile.md) | read | Retrieves the authenticated user profile from Vaiz. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Space Members](actions/list-space-members.md) | GET | Retrieves all members in a Vaiz space. |
+| [List Space Members](actions/list-space-members.md) | read | Retrieves all members in a Vaiz space. |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Space](actions/get-space.md) | GET | Retrieves the current space from Vaiz. |
+| [Get Space](actions/get-space.md) | read | Retrieves the current space from Vaiz. |
 

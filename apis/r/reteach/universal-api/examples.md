@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Reteach connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reteach/latest/actions/get-customer?connectionId=$CONNECTION_ID&customerIdentifier=2bf64377-4a26-4439-9c69-323b9111ea70" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reteach/actions/get-customer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerIdentifier": "2bf64377-4a26-4439-9c69-323b9111ea70"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "customerIdentifier": "2bf64377-4a26-4439-9c69-323b9111ea70"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/reteach/latest/actions/get-customer?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reteach/actions/get-customer/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customerIdentifier": "2bf64377-4a26-4439-9c69-323b9111ea70"
+    }
+  })
 });
 
 const { success, data } = await response.json();

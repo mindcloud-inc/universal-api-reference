@@ -3,25 +3,27 @@
 Adds addresses to a Click2Mail mailing list.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/click2Mail/latest/actions/add-addresses-to-mailing-list
+POST https://connect.mindcloud.co/v2/universal/apps/click2Mail/actions/add-addresses-to-mailing-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Click2Mail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Click2Mail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/click2Mail/latest/actions/add-addresses-to-mailing-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/click2Mail/actions/add-addresses-to-mailing-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/click2Mail/latest/actions/add-addresses-to-mailing-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/click2Mail/actions/add-addresses-to-mailing-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/click2Ma
   },
   body: JSON.stringify({
     connectionId,
-    "id": {}
+    arguments: {
+      "id": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

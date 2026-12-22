@@ -3,25 +3,27 @@
 Creates sound effect audio from text in ElevenLabs.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/create-sound-effect
+POST https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/create-sound-effect/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ElevenLabs `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ElevenLabs `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/create-sound-effect" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/create-sound-effect/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/create-sound-effect', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/create-sound-effect/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/elevenLa
   },
   body: JSON.stringify({
     connectionId,
-    "text": "string"
+    arguments: {
+      "text": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

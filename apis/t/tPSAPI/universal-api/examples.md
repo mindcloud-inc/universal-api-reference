@@ -7,20 +7,30 @@ These examples use the MindCloud API key and TPS API connection described in [au
 Screens phone numbers against TPS and CTPS lists in TPS API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tPSAPI/latest/actions/screen-phone-numbers?connectionId=$CONNECTION_ID&phoneNumbers=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tPSAPI/actions/screen-phone-numbers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phoneNumbers": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "phoneNumbers": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tPSAPI/latest/actions/screen-phone-numbers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tPSAPI/actions/screen-phone-numbers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "phoneNumbers": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

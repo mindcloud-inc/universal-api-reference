@@ -3,27 +3,29 @@
 Creates a presigned upload URL in Are.na.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/are-na/latest/actions/create-upload-presign-url
+POST https://connect.mindcloud.co/v2/universal/apps/are-na/actions/create-upload-presign-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Are.na `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Are.na `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/are-na/latest/actions/create-upload-presign-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/are-na/actions/create-upload-presign-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "files[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "files[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/are-na/latest/actions/create-upload-presign-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/are-na/actions/create-upload-presign-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/are-na/l
   },
   body: JSON.stringify({
     connectionId,
-    "files[]": [{}]
+    arguments: {
+      "files[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

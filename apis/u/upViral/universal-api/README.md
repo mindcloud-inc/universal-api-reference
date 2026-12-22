@@ -11,39 +11,44 @@ Manage UpViral campaigns, contacts, and referral activity
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Campaigns](actions/list-campaigns.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/upViral/latest/actions/list-campaigns?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upViral/actions/list-campaigns/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves all account campaigns from UpViral. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves all account campaigns from UpViral. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact](actions/add-contact.md) | POST | Creates a new contact in UpViral. |
-| [Add Contact Points](actions/add-contact-points.md) | PUT | Updates a contact's points in UpViral. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a campaign contact from UpViral. |
-| [Get Contact By Email](actions/get-contact-by-email.md) | GET | Retrieves a campaign contact from UpViral by email. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves all campaign contacts from UpViral. |
-| [List Contacts By Points](actions/list-contacts-by-points.md) | GET | Retrieves campaign contacts from UpViral by points. |
+| [Add Contact](actions/add-contact.md) | create | Creates a new contact in UpViral. |
+| [Add Contact Points](actions/add-contact-points.md) | update | Updates a contact's points in UpViral. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a campaign contact from UpViral. |
+| [Get Contact By Email](actions/get-contact-by-email.md) | read | Retrieves a campaign contact from UpViral by email. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves all campaign contacts from UpViral. |
+| [List Contacts By Points](actions/list-contacts-by-points.md) | read | Retrieves campaign contacts from UpViral by points. |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves campaign custom fields from UpViral. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves campaign custom fields from UpViral. |
 

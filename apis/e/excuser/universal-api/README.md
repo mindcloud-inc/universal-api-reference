@@ -9,26 +9,33 @@ Excuser through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Fetch Excuse By ID](actions/fetch-excuse-by-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/excuser/latest/actions/fetch-excuse-by-id?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/excuser/actions/fetch-excuse-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Excuse
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Excuse By ID](actions/fetch-excuse-by-id.md) | GET |  |
-| [Fetch Random Excuse](actions/fetch-random-excuse.md) | GET |  |
-| [Fetch Random Excuse By Category](actions/fetch-random-excuse-by-category.md) | GET |  |
-| [Fetch Random Excuses](actions/fetch-random-excuses.md) | GET |  |
-| [Fetch Random Excuses By Category](actions/fetch-random-excuses-by-category.md) | GET |  |
+| [Fetch Excuse By ID](actions/fetch-excuse-by-id.md) | read |  |
+| [Fetch Random Excuse](actions/fetch-random-excuse.md) | read |  |
+| [Fetch Random Excuse By Category](actions/fetch-random-excuse-by-category.md) | read |  |
+| [Fetch Random Excuses](actions/fetch-random-excuses.md) | read |  |
+| [Fetch Random Excuses By Category](actions/fetch-random-excuses-by-category.md) | read |  |
 

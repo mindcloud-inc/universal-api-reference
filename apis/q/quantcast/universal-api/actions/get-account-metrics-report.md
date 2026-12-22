@@ -3,32 +3,46 @@
 Retrieves an account metrics report from Quantcast.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/get-account-metrics-report
+POST https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/get-account-metrics-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Quantcast `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Quantcast `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/get-account-metrics-report?connectionId=$CONNECTION_ID&accountId=9974296&startDate=2026-04-01&endDate=2026-04-07&breakdowns=Day&metrics=Impressions" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/get-account-metrics-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "9974296",
+    "startDate": "2026-04-01",
+    "endDate": "2026-04-07",
+    "breakdowns": "Day",
+    "metrics": "Impressions"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accountId": "9974296",
-  "startDate": "2026-04-01",
-  "endDate": "2026-04-07",
-  "breakdowns": "Day",
-  "metrics": "Impressions"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/get-account-metrics-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/get-account-metrics-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountId": "9974296",
+      "startDate": "2026-04-01",
+      "endDate": "2026-04-07",
+      "breakdowns": "Day",
+      "metrics": "Impressions"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

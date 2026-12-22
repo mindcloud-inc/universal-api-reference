@@ -3,26 +3,28 @@
 Creates a storage object in YepCode from raw content.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/yepCode/latest/actions/upload-storage-object-raw
+POST https://connect.mindcloud.co/v2/universal/apps/yepCode/actions/upload-storage-object-raw/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a YepCode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a YepCode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/yepCode/latest/actions/upload-storage-object-raw" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yepCode/actions/upload-storage-object-raw/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filename": "Ava Chen",
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "Ava Chen",
+    "content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/yepCode/latest/actions/upload-storage-object-raw', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yepCode/actions/upload-storage-object-raw/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/yepCode/
   },
   body: JSON.stringify({
     connectionId,
-    "filename": "Ava Chen",
-    "content": "string"
+    arguments: {
+      "filename": "Ava Chen",
+      "content": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

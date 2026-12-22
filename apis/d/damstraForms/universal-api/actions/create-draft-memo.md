@@ -3,27 +3,29 @@
 Creates a draft memo in Damstra Forms.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/damstraForms/latest/actions/create-draft-memo
+POST https://connect.mindcloud.co/v2/universal/apps/damstraForms/actions/create-draft-memo/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Damstra Forms `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Damstra Forms `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/damstraForms/latest/actions/create-draft-memo" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/damstraForms/actions/create-draft-memo/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "payload[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "payload[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/damstraForms/latest/actions/create-draft-memo', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/damstraForms/actions/create-draft-memo/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/damstraF
   },
   body: JSON.stringify({
     connectionId,
-    "payload[]": [{}]
+    arguments: {
+      "payload[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,31 +3,33 @@
 Creates a row in a Supabase table.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/supabase/latest/actions/insert-row
+POST https://connect.mindcloud.co/v2/universal/apps/supabase/actions/insert-row/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Supabase `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Supabase `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/supabase/latest/actions/insert-row" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/supabase/actions/insert-row/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/supabase/latest/actions/insert-row', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/supabase/actions/insert-row/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

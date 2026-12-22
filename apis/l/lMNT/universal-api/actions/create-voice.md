@@ -3,27 +3,29 @@
 Creates a new voice in LMNT.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lMNT/latest/actions/create-voice
+POST https://connect.mindcloud.co/v2/universal/apps/lMNT/actions/create-voice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LMNT `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LMNT `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lMNT/latest/actions/create-voice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lMNT/actions/create-voice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "enhance": true,
-  "files": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "enhance": true,
+    "files": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lMNT/latest/actions/create-voice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lMNT/actions/create-voice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lMNT/lat
   },
   body: JSON.stringify({
     connectionId,
-    "enhance": true,
-    "files": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "enhance": true,
+      "files": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

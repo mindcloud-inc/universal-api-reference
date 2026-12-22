@@ -3,37 +3,41 @@
 Updates an item in Zoho Invoice.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/update-item
+POST https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/update-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Invoice `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Invoice `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/update-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/update-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "itemId": "903000000045027",
-  "name": "Premium Support",
-  "rate": "149.99"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "itemId": "903000000045027",
+    "name": "Premium Support",
+    "rate": "149.99"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/update-item', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/update-item/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "itemId": "903000000045027",
-    "name": "Premium Support",
-    "rate": "149.99"
+    arguments: {
+      "itemId": "903000000045027",
+      "name": "Premium Support",
+      "rate": "149.99"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

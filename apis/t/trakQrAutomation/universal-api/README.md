@@ -11,40 +11,45 @@ Create Trak QR-code events, add attendees, register event partners, and check pa
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Partner Balance](actions/get-partner-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trakQrAutomation/latest/actions/get-partner-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trakQrAutomation/actions/get-partner-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Attendee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Attendee](actions/create-attendee.md) | POST | Creates a new attendee for an event in Trak Qr Automation. |
+| [Create Attendee](actions/create-attendee.md) | create | Creates a new attendee for an event in Trak Qr Automation. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in Trak Qr Automation. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in Trak Qr Automation. |
 
 ### Partner
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Partner](actions/create-partner.md) | POST | Creates a new partner in Trak Qr Automation. |
+| [Create Partner](actions/create-partner.md) | create | Creates a new partner in Trak Qr Automation. |
 
 ### Partner Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Partner Balance](actions/get-partner-balance.md) | GET | Retrieves partner balance from Trak Qr Automation. |
+| [Get Partner Balance](actions/get-partner-balance.md) | read | Retrieves partner balance from Trak Qr Automation. |
 

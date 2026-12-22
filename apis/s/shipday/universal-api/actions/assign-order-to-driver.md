@@ -3,35 +3,39 @@
 Assigns an existing order to a driver in Shipday.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/shipday/latest/actions/assign-order-to-driver
+POST https://connect.mindcloud.co/v2/universal/apps/shipday/actions/assign-order-to-driver/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shipday `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shipday `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/shipday/latest/actions/assign-order-to-driver" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipday/actions/assign-order-to-driver/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": "44865172",
-  "carrierId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": "44865172",
+    "carrierId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shipday/latest/actions/assign-order-to-driver', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipday/actions/assign-order-to-driver/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "orderId": "44865172",
-    "carrierId": 1
+    arguments: {
+      "orderId": "44865172",
+      "carrierId": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

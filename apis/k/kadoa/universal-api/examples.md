@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Kadoa connection described in [auth
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kadoa/latest/actions/list-schemas?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kadoa/actions/list-schemas/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kadoa/latest/actions/list-schemas?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kadoa/actions/list-schemas/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,27 +60,31 @@ See the full [List Schemas action reference](actions/list-schemas.md), or [try i
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/kadoa/latest/actions/bulk-approve-rules" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kadoa/actions/bulk-approve-rules/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ruleIds": "string",
-  "workflowId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ruleIds": "string",
+    "workflowId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kadoa/latest/actions/bulk-approve-rules', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kadoa/actions/bulk-approve-rules/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "ruleIds": "string",
-    "workflowId": "string"
+    arguments: {
+      "ruleIds": "string",
+      "workflowId": "string"
+    }
   })
 });
 

@@ -3,28 +3,38 @@
 Retrieves a shared file URL from SmartSuite.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/get-file-url
+POST https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/get-file-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SmartSuite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SmartSuite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/get-file-url?connectionId=$CONNECTION_ID&fileHandle=56dTssb4TA6wAZWFVhqg" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/get-file-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileHandle": "56dTssb4TA6wAZWFVhqg"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fileHandle": "56dTssb4TA6wAZWFVhqg"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/get-file-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/get-file-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fileHandle": "56dTssb4TA6wAZWFVhqg"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

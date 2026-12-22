@@ -11,22 +11,30 @@ Use hosted tools through APIs and MCP servers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Weather](actions/get-current-weather.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uRLdev/latest/actions/get-current-weather?connectionId=$CONNECTION_ID&latitude=37.7749&longitude=-122.4194" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uRLdev/actions/get-current-weather/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "latitude": "37.7749",
+    "longitude": "-122.4194"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Current Weather
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Weather](actions/get-current-weather.md) | GET | Retrieves current weather for coordinates from URL.dev. |
+| [Get Current Weather](actions/get-current-weather.md) | read | Retrieves current weather for coordinates from URL.dev. |
 

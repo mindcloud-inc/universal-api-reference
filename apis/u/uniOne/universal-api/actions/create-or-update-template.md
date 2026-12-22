@@ -3,38 +3,20 @@
 Creates or updates an email template in UniOne.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/uniOne/latest/actions/create-or-update-template
+POST https://connect.mindcloud.co/v2/universal/apps/uniOne/actions/create-or-update-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UniOne `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UniOne `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uniOne/latest/actions/create-or-update-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uniOne/actions/create-or-update-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "template.name": "Wizard Template 2026-04-02",
-  "template.editorType": "html",
-  "template.templateEngine": "velocity",
-  "template.body.html": "<p>Hello from MindCloud</p>",
-  "template.subject": "MindCloud Template Test",
-  "template.fromEmail": "no-reply@example.com",
-  "template.fromName": "MindCloud"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uniOne/latest/actions/create-or-update-template', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "template.name": "Wizard Template 2026-04-02",
     "template.editorType": "html",
     "template.templateEngine": "velocity",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uniOne/l
     "template.subject": "MindCloud Template Test",
     "template.fromEmail": "no-reply@example.com",
     "template.fromName": "MindCloud"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uniOne/actions/create-or-update-template/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "template.name": "Wizard Template 2026-04-02",
+      "template.editorType": "html",
+      "template.templateEngine": "velocity",
+      "template.body.html": "<p>Hello from MindCloud</p>",
+      "template.subject": "MindCloud Template Test",
+      "template.fromEmail": "no-reply@example.com",
+      "template.fromName": "MindCloud"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

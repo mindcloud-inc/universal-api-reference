@@ -3,28 +3,30 @@
 Creates an SMS message in VoiceShot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/voiceShot/latest/actions/send-sms-to-one-number
+POST https://connect.mindcloud.co/v2/universal/apps/voiceShot/actions/send-sms-to-one-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a VoiceShot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a VoiceShot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voiceShot/latest/actions/send-sms-to-one-number" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voiceShot/actions/send-sms-to-one-number/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "menuId": "string",
-  "callerId": "string",
-  "number": "string",
-  "message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "menuId": "string",
+    "callerId": "string",
+    "number": "string",
+    "message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceShot/latest/actions/send-sms-to-one-number', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voiceShot/actions/send-sms-to-one-number/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceSho
   },
   body: JSON.stringify({
     connectionId,
-    "menuId": "string",
-    "callerId": "string",
-    "number": "string",
-    "message": "string"
+    arguments: {
+      "menuId": "string",
+      "callerId": "string",
+      "number": "string",
+      "message": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

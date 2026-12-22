@@ -3,31 +3,33 @@
 Creates a chat completion in NVIDIA using google/gemma-2-2b-it.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nVIDIA/latest/actions/create-chat-completion-googlegemma22bit
+POST https://connect.mindcloud.co/v2/universal/apps/nVIDIA/actions/create-chat-completion-googlegemma22bit/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NVIDIA `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NVIDIA `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nVIDIA/latest/actions/create-chat-completion-googlegemma22bit" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nVIDIA/actions/create-chat-completion-googlegemma22bit/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nVIDIA/latest/actions/create-chat-completion-googlegemma22bit', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nVIDIA/actions/create-chat-completion-googlegemma22bit/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

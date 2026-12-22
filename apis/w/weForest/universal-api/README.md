@@ -11,75 +11,80 @@ WeForest API for managing users, customers, projects, trees, tree-planting order
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get all users](actions/get-all-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/weForest/latest/actions/get-all-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weForest/actions/get-all-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Checkouts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create a donation form checkout session](actions/create-a-donation-form-checkout-session.md) | POST | Creates a donation form checkout session in WeForest. |
+| [Create a donation form checkout session](actions/create-a-donation-form-checkout-session.md) | create | Creates a donation form checkout session in WeForest. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get customer record](actions/get-customer-record.md) | GET | Retrieves a customer record from WeForest. |
-| [Update customer record](actions/update-customer-record.md) | PUT | Updates an existing customer in WeForest. |
+| [Get customer record](actions/get-customer-record.md) | read | Retrieves a customer record from WeForest. |
+| [Update customer record](actions/update-customer-record.md) | update | Updates an existing customer in WeForest. |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get donation form](actions/get-donation-form.md) | GET | Retrieves a donation form from WeForest. |
+| [Get donation form](actions/get-donation-form.md) | read | Retrieves a donation form from WeForest. |
 
 ### Order Lines
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add item(s) to tree-planting order](actions/add-item-s-to-tree-planting-order.md) | POST | Adds items to a tree-planting order in WeForest. |
-| [Delete order item](actions/delete-order-item.md) | DELETE | Deletes an existing tree-planting order item from WeForest. |
-| [Get order item](actions/get-order-item.md) | GET | Retrieves a tree-planting order item from WeForest. |
-| [Update order item](actions/update-order-item.md) | PUT | Updates an existing tree-planting order item in WeForest. |
+| [Add item(s) to tree-planting order](actions/add-item-s-to-tree-planting-order.md) | create | Adds items to a tree-planting order in WeForest. |
+| [Delete order item](actions/delete-order-item.md) | delete | Deletes an existing tree-planting order item from WeForest. |
+| [Get order item](actions/get-order-item.md) | read | Retrieves a tree-planting order item from WeForest. |
+| [Update order item](actions/update-order-item.md) | update | Updates an existing tree-planting order item in WeForest. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete tree-planting request](actions/delete-tree-planting-request.md) | DELETE | Deletes an existing tree-planting request from WeForest. |
-| [Get all tree-planting requests](actions/get-all-tree-planting-requests.md) | GET | Retrieves all tree-planting requests from WeForest. |
-| [Get all trees for customer](actions/get-all-trees-for-customer.md) | GET | Retrieves all trees for a customer in WeForest. |
-| [Get tree-planting request](actions/get-tree-planting-request.md) | GET | Retrieves a tree-planting request from WeForest. |
-| [Plant a new tree for customer](actions/plant-a-new-tree-for-customer.md) | POST | Creates a new tree for a customer in WeForest. |
-| [Plant a tree](actions/plant-a-tree.md) | POST | Creates a new tree-planting request in WeForest. |
+| [Delete tree-planting request](actions/delete-tree-planting-request.md) | delete | Deletes an existing tree-planting request from WeForest. |
+| [Get all tree-planting requests](actions/get-all-tree-planting-requests.md) | read | Retrieves all tree-planting requests from WeForest. |
+| [Get all trees for customer](actions/get-all-trees-for-customer.md) | read | Retrieves all trees for a customer in WeForest. |
+| [Get tree-planting request](actions/get-tree-planting-request.md) | read | Retrieves a tree-planting request from WeForest. |
+| [Plant a new tree for customer](actions/plant-a-new-tree-for-customer.md) | create | Creates a new tree for a customer in WeForest. |
+| [Plant a tree](actions/plant-a-tree.md) | create | Creates a new tree-planting request in WeForest. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all projects](actions/get-all-projects.md) | GET | Retrieves all project records from WeForest. |
-| [Get all projects customer has supported](actions/get-all-projects-customer-has-supported.md) | GET | Retrieves all supported projects for a customer in WeForest. |
-| [Get project](actions/get-project.md) | GET | Retrieves a project from WeForest. |
+| [Get all projects](actions/get-all-projects.md) | read | Retrieves all project records from WeForest. |
+| [Get all projects customer has supported](actions/get-all-projects-customer-has-supported.md) | read | Retrieves all supported projects for a customer in WeForest. |
+| [Get project](actions/get-project.md) | read | Retrieves a project from WeForest. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create a new user for customer](actions/create-a-new-user-for-customer.md) | POST | Creates a new customer user in WeForest. |
-| [Delete user record](actions/delete-user-record.md) | DELETE | Deletes an existing user from WeForest. |
-| [Get all customer users](actions/get-all-customer-users.md) | GET | Retrieves all users for a customer in WeForest. |
-| [Get all users](actions/get-all-users.md) | GET | Retrieves all user records from WeForest. |
-| [Get authenticated user record](actions/get-authenticated-user-record.md) | GET | Retrieves the authenticated user's record from WeForest. |
-| [Get user record](actions/get-user-record.md) | GET | Retrieves a user record from WeForest. |
-| [Update user record](actions/update-user-record.md) | PUT | Updates an existing user in WeForest. |
+| [Create a new user for customer](actions/create-a-new-user-for-customer.md) | create | Creates a new customer user in WeForest. |
+| [Delete user record](actions/delete-user-record.md) | delete | Deletes an existing user from WeForest. |
+| [Get all customer users](actions/get-all-customer-users.md) | read | Retrieves all users for a customer in WeForest. |
+| [Get all users](actions/get-all-users.md) | read | Retrieves all user records from WeForest. |
+| [Get authenticated user record](actions/get-authenticated-user-record.md) | read | Retrieves the authenticated user's record from WeForest. |
+| [Get user record](actions/get-user-record.md) | read | Retrieves a user record from WeForest. |
+| [Update user record](actions/update-user-record.md) | update | Updates an existing user in WeForest. |
 

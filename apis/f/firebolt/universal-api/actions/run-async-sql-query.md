@@ -3,26 +3,28 @@
 Creates an asynchronous SQL query in Firebolt.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/run-async-sql-query
+POST https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/run-async-sql-query/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Firebolt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Firebolt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/run-async-sql-query" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/run-async-sql-query/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "engineUrl": "01abcde12345.api.us-east-1.app.firebolt.io",
-  "sqlQuery": "START ENGINE my_engine"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engineUrl": "01abcde12345.api.us-east-1.app.firebolt.io",
+    "sqlQuery": "START ENGINE my_engine"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/run-async-sql-query', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/run-async-sql-query/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt
   },
   body: JSON.stringify({
     connectionId,
-    "engineUrl": "01abcde12345.api.us-east-1.app.firebolt.io",
-    "sqlQuery": "START ENGINE my_engine"
+    arguments: {
+      "engineUrl": "01abcde12345.api.us-east-1.app.firebolt.io",
+      "sqlQuery": "START ENGINE my_engine"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

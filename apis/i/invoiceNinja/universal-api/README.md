@@ -11,106 +11,113 @@ Create invoices, manage clients, track expenses, and get paid
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Payment Terms](actions/list-payment-terms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/invoiceNinja/latest/actions/list-payment-terms?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invoiceNinja/actions/list-payment-terms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Client Actions](actions/bulk-client-actions.md) | PUT |  |
-| [Client Statement PDF](actions/client-statement-pdf.md) | GET |  |
-| [Create Client](actions/create-client.md) | POST |  |
-| [List Clients](actions/list-clients.md) | GET |  |
-| [Show Client](actions/show-client.md) | GET |  |
-| [Update Client](actions/update-client.md) | PUT |  |
-| [Update Tax Data](actions/update-tax-data.md) | PUT |  |
+| [Bulk Client Actions](actions/bulk-client-actions.md) | update |  |
+| [Client Statement PDF](actions/client-statement-pdf.md) | read |  |
+| [Create Client](actions/create-client.md) | create |  |
+| [List Clients](actions/list-clients.md) | read |  |
+| [Show Client](actions/show-client.md) | read |  |
+| [Update Client](actions/update-client.md) | update |  |
+| [Update Tax Data](actions/update-tax-data.md) | update |  |
 
 ### Expense
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Expense](actions/create-expense.md) | POST |  |
-| [List Expenses](actions/list-expenses.md) | GET |  |
+| [Create Expense](actions/create-expense.md) | create |  |
+| [List Expenses](actions/list-expenses.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Invoice Actions](actions/bulk-invoice-actions.md) | PUT |  |
-| [Create Invoice](actions/create-invoice.md) | POST |  |
-| [Custom Invoice Action](actions/custom-invoice-action.md) | PUT |  |
-| [Download Invoice PDF](actions/download-invoice-pdf.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
-| [Show Invoice](actions/show-invoice.md) | GET |  |
-| [Update Invoice](actions/update-invoice.md) | PUT |  |
+| [Bulk Invoice Actions](actions/bulk-invoice-actions.md) | update |  |
+| [Create Invoice](actions/create-invoice.md) | create |  |
+| [Custom Invoice Action](actions/custom-invoice-action.md) | update |  |
+| [Download Invoice PDF](actions/download-invoice-pdf.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
+| [Show Invoice](actions/show-invoice.md) | read |  |
+| [Update Invoice](actions/update-invoice.md) | update |  |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment](actions/create-payment.md) | POST |  |
-| [List Payments](actions/list-payments.md) | GET |  |
-| [Refund Payment](actions/refund-payment.md) | PUT |  |
-| [Show Payment](actions/show-payment.md) | GET |  |
-| [Update Payment](actions/update-payment.md) | PUT |  |
+| [Create Payment](actions/create-payment.md) | create |  |
+| [List Payments](actions/list-payments.md) | read |  |
+| [Refund Payment](actions/refund-payment.md) | update |  |
+| [Show Payment](actions/show-payment.md) | read |  |
+| [Update Payment](actions/update-payment.md) | update |  |
 
 ### Payment Term
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Terms](actions/list-payment-terms.md) | GET |  |
+| [List Payment Terms](actions/list-payment-terms.md) | read |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [Show Product](actions/show-product.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [List Products](actions/list-products.md) | read |  |
+| [Show Product](actions/show-product.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Quote Actions](actions/bulk-quote-actions.md) | PUT |  |
-| [Create Quote](actions/create-quote.md) | POST |  |
-| [Custom Quote Action](actions/custom-quote-action.md) | PUT |  |
-| [Download Quote PDF](actions/download-quote-pdf.md) | GET |  |
-| [List Quotes](actions/list-quotes.md) | GET |  |
-| [Show Quote](actions/show-quote.md) | GET |  |
-| [Update Quote](actions/update-quote.md) | PUT |  |
+| [Bulk Quote Actions](actions/bulk-quote-actions.md) | update |  |
+| [Create Quote](actions/create-quote.md) | create |  |
+| [Custom Quote Action](actions/custom-quote-action.md) | update |  |
+| [Download Quote PDF](actions/download-quote-pdf.md) | read |  |
+| [List Quotes](actions/list-quotes.md) | read |  |
+| [Show Quote](actions/show-quote.md) | read |  |
+| [Update Quote](actions/update-quote.md) | update |  |
 
 ### Recurring Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Recurring Invoice](actions/create-recurring-invoice.md) | POST |  |
-| [List Recurring Invoices](actions/list-recurring-invoices.md) | GET |  |
-| [Show Recurring Invoice](actions/show-recurring-invoice.md) | GET |  |
-| [Update Recurring Invoice](actions/update-recurring-invoice.md) | PUT |  |
+| [Create Recurring Invoice](actions/create-recurring-invoice.md) | create |  |
+| [List Recurring Invoices](actions/list-recurring-invoices.md) | read |  |
+| [Show Recurring Invoice](actions/show-recurring-invoice.md) | read |  |
+| [Update Recurring Invoice](actions/update-recurring-invoice.md) | update |  |
 
 ### Tax Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tax Rates](actions/list-tax-rates.md) | GET |  |
+| [List Tax Rates](actions/list-tax-rates.md) | read |  |
 
 ### Vendor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Vendor](actions/create-vendor.md) | POST |  |
-| [List Vendors](actions/list-vendors.md) | GET |  |
+| [Create Vendor](actions/create-vendor.md) | create |  |
+| [List Vendors](actions/list-vendors.md) | read |  |
 

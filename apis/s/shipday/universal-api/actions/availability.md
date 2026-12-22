@@ -3,30 +3,42 @@
 Checks on-demand service availability in Shipday.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/shipday/latest/actions/availability
+POST https://connect.mindcloud.co/v2/universal/apps/shipday/actions/availability/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shipday `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shipday `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shipday/latest/actions/availability?connectionId=$CONNECTION_ID&pickupAddress=1%20Wall%20St%2C%20New%20York%2C%20NY%2010005%2C%20USA&deliveryAddress=1000%205th%20Ave%2C%20New%20York%2C%20NY%2010028%2C%20USA&deliveryTime=2025-06-25T17%3A20%3A26Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipday/actions/availability/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pickupAddress": "1 Wall St, New York, NY 10005, USA",
+    "deliveryAddress": "1000 5th Ave, New York, NY 10028, USA",
+    "deliveryTime": "2025-06-25T17:20:26Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "pickupAddress": "1 Wall St, New York, NY 10005, USA",
-  "deliveryAddress": "1000 5th Ave, New York, NY 10028, USA",
-  "deliveryTime": "2025-06-25T17:20:26Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shipday/latest/actions/availability?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipday/actions/availability/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "pickupAddress": "1 Wall St, New York, NY 10005, USA",
+      "deliveryAddress": "1000 5th Ave, New York, NY 10028, USA",
+      "deliveryTime": "2025-06-25T17:20:26Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

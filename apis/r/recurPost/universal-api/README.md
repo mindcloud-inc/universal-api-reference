@@ -11,70 +11,75 @@ Connect profiles, manage libraries, schedule posts, and generate content
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [User Login](actions/user-login.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/recurPost/latest/actions/user-login?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recurPost/actions/user-login/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Ai Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Content with AI](actions/generate-content-with-ai.md) | POST | Generates social content with AI in RecurPost. |
+| [Generate Content with AI](actions/generate-content-with-ai.md) | create | Generates social content with AI in RecurPost. |
 
 ### Generated Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Image with AI](actions/generate-image-with-ai.md) | POST | Generates an image with AI in RecurPost. |
+| [Generate Image with AI](actions/generate-image-with-ai.md) | create | Generates an image with AI in RecurPost. |
 
 ### Library
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Libraries](actions/list-libraries.md) | GET | Retrieves content libraries from RecurPost. |
+| [List Libraries](actions/list-libraries.md) | read | Retrieves content libraries from RecurPost. |
 
 ### Library Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Content to Library](actions/add-content-to-library.md) | POST | Creates library content in RecurPost. |
+| [Add Content to Library](actions/add-content-to-library.md) | create | Creates library content in RecurPost. |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Post Content](actions/post-content.md) | POST | Creates a social post in RecurPost. |
+| [Post Content](actions/post-content.md) | create | Creates a social post in RecurPost. |
 
 ### Post History Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Post History](actions/list-post-history.md) | GET | Retrieves post history from RecurPost by social account. |
+| [List Post History](actions/list-post-history.md) | read | Retrieves post history from RecurPost by social account. |
 
 ### Social Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Social Accounts](actions/list-social-accounts.md) | GET | Retrieves social accounts from RecurPost. |
+| [List Social Accounts](actions/list-social-accounts.md) | read | Retrieves social accounts from RecurPost. |
 
 ### Social Account Connection Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Connect Social Account URLs](actions/connect-social-account-urls.md) | GET | Retrieves social account connection URLs from RecurPost. |
+| [Connect Social Account URLs](actions/connect-social-account-urls.md) | read | Retrieves social account connection URLs from RecurPost. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [User Login](actions/user-login.md) | GET | Verifies RecurPost API credentials. |
+| [User Login](actions/user-login.md) | read | Verifies RecurPost API credentials. |
 

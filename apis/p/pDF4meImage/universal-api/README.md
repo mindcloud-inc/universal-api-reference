@@ -11,28 +11,36 @@ Process images with PDF4me to extract metadata and text, resize, crop, compress,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Image Metadata](actions/get-image-metadata.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDF4meImage/latest/actions/get-image-metadata?connectionId=$CONNECTION_ID&docContent=string&docName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDF4meImage/actions/get-image-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "docContent": "string",
+    "docName": "Ava Chen"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Barcode Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read Barcode from Image](actions/read-barcode-from-image.md) | GET | Retrieves barcode data from an image in PDF4me Image. |
+| [Read Barcode from Image](actions/read-barcode-from-image.md) | read | Retrieves barcode data from an image in PDF4me Image. |
 
 ### Image File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Image Metadata](actions/get-image-metadata.md) | GET | Retrieves metadata for an image in PDF4me Image. |
+| [Get Image Metadata](actions/get-image-metadata.md) | read | Retrieves metadata for an image in PDF4me Image. |
 

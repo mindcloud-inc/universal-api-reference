@@ -11,32 +11,39 @@ Create and manage shortened URLs, destination rules, metatags, snippets, and cli
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Aliases by Domain](actions/list-aliases-by-domain.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shortenREST/latest/actions/list-aliases-by-domain?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortenREST/actions/list-aliases-by-domain/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (6)
 
 ### Alias
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Alias](actions/create-alias.md) | POST | Creates a new alias in Shorten.REST. |
-| [Delete Alias](actions/delete-alias.md) | DELETE | Deletes an existing alias from Shorten.REST. |
-| [Get Alias](actions/get-alias.md) | GET | Retrieves alias details from Shorten.REST by alias and domain. |
-| [List Aliases by Domain](actions/list-aliases-by-domain.md) | GET | Retrieves aliases from Shorten.REST for a specific domain. |
-| [Update Alias](actions/update-alias.md) | PUT | Updates an existing alias in Shorten.REST. |
+| [Create Alias](actions/create-alias.md) | create | Creates a new alias in Shorten.REST. |
+| [Delete Alias](actions/delete-alias.md) | delete | Deletes an existing alias from Shorten.REST. |
+| [Get Alias](actions/get-alias.md) | read | Retrieves alias details from Shorten.REST by alias and domain. |
+| [List Aliases by Domain](actions/list-aliases-by-domain.md) | read | Retrieves aliases from Shorten.REST for a specific domain. |
+| [Update Alias](actions/update-alias.md) | update | Updates an existing alias in Shorten.REST. |
 
 ### Click
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Clicks](actions/list-clicks.md) | GET | Retrieves raw click data from Shorten.REST. |
+| [List Clicks](actions/list-clicks.md) | read | Retrieves raw click data from Shorten.REST. |
 

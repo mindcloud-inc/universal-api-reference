@@ -3,28 +3,30 @@
 Creates a new custom mapping in Apideck Vault.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/apideck/latest/actions/custommappingsadd
+POST https://connect.mindcloud.co/v2/universal/apps/apideck/actions/custommappingsadd/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Apideck `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Apideck `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/apideck/latest/actions/custommappingsadd" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apideck/actions/custommappingsadd/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "unified_api": "string",
-  "service_id": "string",
-  "target_field_id": "string",
-  "value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "unified_api": "string",
+    "service_id": "string",
+    "target_field_id": "string",
+    "value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apideck/latest/actions/custommappingsadd', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apideck/actions/custommappingsadd/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/apideck/
   },
   body: JSON.stringify({
     connectionId,
-    "unified_api": "string",
-    "service_id": "string",
-    "target_field_id": "string",
-    "value": "string"
+    arguments: {
+      "unified_api": "string",
+      "service_id": "string",
+      "target_field_id": "string",
+      "value": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

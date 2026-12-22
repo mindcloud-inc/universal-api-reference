@@ -3,28 +3,38 @@
 Retrieves records from Zoho CRM using a COQL query.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zohoCRM/latest/actions/get-records-through-coql-query
+POST https://connect.mindcloud.co/v2/universal/apps/zohoCRM/actions/get-records-through-coql-query/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoCRM/latest/actions/get-records-through-coql-query?connectionId=$CONNECTION_ID&selectQuery=select%20id%2C%20last_name%2C%20first_name%2C%20email%20from%20Users%20where%20id%20is%20not%20null%20limit%205" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCRM/actions/get-records-through-coql-query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "selectQuery": "select id, last_name, first_name, email from Users where id is not null limit 5"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "selectQuery": "select id, last_name, first_name, email from Users where id is not null limit 5"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoCRM/latest/actions/get-records-through-coql-query?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCRM/actions/get-records-through-coql-query/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "selectQuery": "select id, last_name, first_name, email from Users where id is not null limit 5"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

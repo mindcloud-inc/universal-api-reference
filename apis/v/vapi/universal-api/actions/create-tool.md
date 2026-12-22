@@ -3,27 +3,29 @@
 Creates a new tool in Vapi.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vapi/latest/actions/create-tool
+POST https://connect.mindcloud.co/v2/universal/apps/vapi/actions/create-tool/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vapi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vapi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vapi/latest/actions/create-tool" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vapi/actions/create-tool/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "string",
-  "method": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "string",
+    "method": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vapi/latest/actions/create-tool', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vapi/actions/create-tool/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vapi/lat
   },
   body: JSON.stringify({
     connectionId,
-    "type": "string",
-    "method": "string",
-    "url": "https://example.com"
+    arguments: {
+      "type": "string",
+      "method": "string",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

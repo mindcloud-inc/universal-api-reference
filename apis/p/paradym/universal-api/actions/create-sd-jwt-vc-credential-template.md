@@ -3,27 +3,29 @@
 Creates an SD-JWT VC credential template in Paradym.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/paradym/latest/actions/create-sd-jwt-vc-credential-template
+POST https://connect.mindcloud.co/v2/universal/apps/paradym/actions/create-sd-jwt-vc-credential-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Paradym `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Paradym `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/paradym/latest/actions/create-sd-jwt-vc-credential-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paradym/actions/create-sd-jwt-vc-credential-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "type": "string",
-  "revocable": "true"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "type": "string",
+    "revocable": "true"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/paradym/latest/actions/create-sd-jwt-vc-credential-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paradym/actions/create-sd-jwt-vc-credential-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/paradym/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "type": "string",
-    "revocable": "true"
+    arguments: {
+      "name": "Ava Chen",
+      "type": "string",
+      "revocable": "true"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

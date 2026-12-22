@@ -3,34 +3,50 @@
 Splits a PDF by text in Encodian.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/encodian/latest/actions/pdf-split-by-text
+POST https://connect.mindcloud.co/v2/universal/apps/encodian/actions/pdf-split-by-text/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/encodian/latest/actions/pdf-split-by-text?connectionId=$CONNECTION_ID&filename=Ava%20Chen&fileContent=string&splitValue=string&isExpression=true&prefixFilename=true&splitPdfByTextType=string&splitAction=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodian/actions/pdf-split-by-text/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "Ava Chen",
+    "fileContent": "string",
+    "splitValue": "string",
+    "isExpression": true,
+    "prefixFilename": true,
+    "splitPdfByTextType": "string",
+    "splitAction": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filename": "Ava Chen",
-  "fileContent": "string",
-  "splitValue": "string",
-  "isExpression": "true",
-  "prefixFilename": "true",
-  "splitPdfByTextType": "string",
-  "splitAction": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/encodian/latest/actions/pdf-split-by-text?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodian/actions/pdf-split-by-text/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filename": "Ava Chen",
+      "fileContent": "string",
+      "splitValue": "string",
+      "isExpression": true,
+      "prefixFilename": true,
+      "splitPdfByTextType": "string",
+      "splitAction": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -38,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

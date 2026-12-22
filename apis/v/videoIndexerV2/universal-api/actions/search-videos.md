@@ -3,34 +3,48 @@
 Finds videos in Video Indexer (V2) by query.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/videoIndexerV2/latest/actions/search-videos
+POST https://connect.mindcloud.co/v2/universal/apps/videoIndexerV2/actions/search-videos/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Video Indexer (V2) `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Video Indexer (V2) `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/videoIndexerV2/latest/actions/search-videos?connectionId=$CONNECTION_ID&limit=25&offset=0&location=string&accountId=string&accessToken=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/videoIndexerV2/actions/search-videos/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "location": "string",
+    "accountId": "string",
+    "accessToken": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "location": "string",
-  "accountId": "string",
-  "accessToken": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/videoIndexerV2/latest/actions/search-videos?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/videoIndexerV2/actions/search-videos/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "location": "string",
+      "accountId": "string",
+      "accessToken": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -38,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

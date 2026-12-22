@@ -11,27 +11,34 @@ Share, manage, and retrieve temporary files through File.io's public REST API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Files](actions/list-files.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fileio/latest/actions/list-files?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fileio/actions/list-files/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (6)
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete File](actions/delete-file.md) | DELETE | Deletes a file from File.io by key. |
-| [Download File](actions/download-file.md) | GET | Downloads a file from File.io by key. |
-| [List Files](actions/list-files.md) | GET | Retrieves files from File.io. |
-| [Replace File](actions/replace-file.md) | PUT | Updates a file in File.io, resetting omitted fields. |
-| [Update File](actions/update-file.md) | PUT | Updates a file in File.io, retaining omitted fields. |
-| [Upload File](actions/upload-file.md) | POST | Uploads a file to File.io. |
+| [Delete File](actions/delete-file.md) | delete | Deletes a file from File.io by key. |
+| [Download File](actions/download-file.md) | read | Downloads a file from File.io by key. |
+| [List Files](actions/list-files.md) | read | Retrieves files from File.io. |
+| [Replace File](actions/replace-file.md) | update | Updates a file in File.io, resetting omitted fields. |
+| [Update File](actions/update-file.md) | update | Updates a file in File.io, retaining omitted fields. |
+| [Upload File](actions/upload-file.md) | create | Uploads a file to File.io. |
 

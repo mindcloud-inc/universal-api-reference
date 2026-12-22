@@ -3,25 +3,27 @@
 Creates an order delivered event in Notificações Inteligentes.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/notificaesInteligentes/latest/actions/send-order-delivered-event
+POST https://connect.mindcloud.co/v2/universal/apps/notificaesInteligentes/actions/send-order-delivered-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Notificações Inteligentes `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Notificações Inteligentes `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/notificaesInteligentes/latest/actions/send-order-delivered-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/notificaesInteligentes/actions/send-order-delivered-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "store": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "store": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/notificaesInteligentes/latest/actions/send-order-delivered-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/notificaesInteligentes/actions/send-order-delivered-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/notifica
   },
   body: JSON.stringify({
     connectionId,
-    "store": "string"
+    arguments: {
+      "store": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

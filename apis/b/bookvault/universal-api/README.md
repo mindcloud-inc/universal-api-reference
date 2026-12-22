@@ -11,121 +11,126 @@ Manage titles, orders, fulfillment, and shipping with Bookvault
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bookvault/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bookvault/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves your account details from Bookvault. |
+| [Get Account](actions/get-account.md) | read | Retrieves your account details from Bookvault. |
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Address](actions/create-address.md) | POST | Creates a new address in Bookvault. |
-| [Delete Address](actions/delete-address.md) | DELETE | Deletes an existing address from Bookvault. |
-| [List Addresses](actions/list-addresses.md) | GET | Retrieves saved addresses from your Bookvault account. |
-| [Update Address](actions/update-address.md) | PUT | Updates an existing address in Bookvault. |
+| [Create Address](actions/create-address.md) | create | Creates a new address in Bookvault. |
+| [Delete Address](actions/delete-address.md) | delete | Deletes an existing address from Bookvault. |
+| [List Addresses](actions/list-addresses.md) | read | Retrieves saved addresses from your Bookvault account. |
+| [Update Address](actions/update-address.md) | update | Updates an existing address in Bookvault. |
 
 ### Address Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Address Groups](actions/list-address-groups.md) | GET | Retrieves address groups from your Bookvault account. |
+| [List Address Groups](actions/list-address-groups.md) | read | Retrieves address groups from your Bookvault account. |
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connected Apps](actions/list-connected-apps.md) | GET | Retrieves connected apps from your Bookvault account. |
+| [List Connected Apps](actions/list-connected-apps.md) | read | Retrieves connected apps from your Bookvault account. |
 
 ### Binding
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bindings](actions/list-bindings.md) | GET | Retrieves available bindings from Bookvault. |
+| [List Bindings](actions/list-bindings.md) | read | Retrieves available bindings from Bookvault. |
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collections](actions/list-collections.md) | GET | Retrieves available collections from Bookvault. |
+| [List Collections](actions/list-collections.md) | read | Retrieves available collections from Bookvault. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves available countries from Bookvault. |
+| [List Countries](actions/list-countries.md) | read | Retrieves available countries from Bookvault. |
 
 ### Ecologi Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ecologi Statistics](actions/get-ecologi-statistics.md) | GET | Retrieves current Ecologi statistics from Bookvault. |
+| [Get Ecologi Statistics](actions/get-ecologi-statistics.md) | read | Retrieves current Ecologi statistics from Bookvault. |
 
 ### Imprint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Imprints](actions/list-imprints.md) | GET | Retrieves imprints from your Bookvault account. |
+| [List Imprints](actions/list-imprints.md) | read | Retrieves imprints from your Bookvault account. |
 
 ### Ioss Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List IOSS Codes](actions/list-ioss-codes.md) | GET | Retrieves IOSS codes from your Bookvault account. |
+| [List IOSS Codes](actions/list-ioss-codes.md) | read | Retrieves IOSS codes from your Bookvault account. |
 
 ### Promo Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Promo Codes](actions/list-promo-codes.md) | GET | Retrieves promotional codes from Bookvault. |
+| [List Promo Codes](actions/list-promo-codes.md) | read | Retrieves promotional codes from Bookvault. |
 
 ### Publisher
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Publishers](actions/list-publishers.md) | GET | Retrieves publishers from your Bookvault account. |
+| [List Publishers](actions/list-publishers.md) | read | Retrieves publishers from your Bookvault account. |
 
 ### Reporting Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reporting Types](actions/list-reporting-types.md) | GET | Retrieves available reporting types from Bookvault. |
+| [List Reporting Types](actions/list-reporting-types.md) | read | Retrieves available reporting types from Bookvault. |
 
 ### Retailer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Retailers](actions/list-retailers.md) | GET | Retrieves available retailers from Bookvault. |
+| [List Retailers](actions/list-retailers.md) | read | Retrieves available retailers from Bookvault. |
 
 ### Role
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Roles](actions/list-roles.md) | GET | Retrieves active roles from your Bookvault account. |
+| [List Roles](actions/list-roles.md) | read | Retrieves active roles from your Bookvault account. |
 
 ### Size
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sizes](actions/list-sizes.md) | GET | Retrieves available book sizes from Bookvault. |
+| [List Sizes](actions/list-sizes.md) | read | Retrieves available book sizes from Bookvault. |
 
 ### Team Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Members](actions/list-team-members.md) | GET | Retrieves team members from your Bookvault account. |
+| [List Team Members](actions/list-team-members.md) | read | Retrieves team members from your Bookvault account. |
 

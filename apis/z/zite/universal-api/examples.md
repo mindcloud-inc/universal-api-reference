@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zite connection described in [authe
 Retrieves all databases available in Zite.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zite/latest/actions/get-databases?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zite/actions/get-databases/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zite/latest/actions/get-databases?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zite/actions/get-databases/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,23 +57,25 @@ See the full [Get Databases action reference](actions/get-databases.md), or [try
 Creates a new database in Zite.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zite/latest/actions/create-database" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zite/actions/create-database/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zite/latest/actions/create-database', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zite/actions/create-database/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

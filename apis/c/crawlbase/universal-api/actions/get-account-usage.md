@@ -3,28 +3,38 @@
 Retrieves account usage statistics from Crawlbase.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/get-account-usage
+POST https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/get-account-usage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crawlbase `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crawlbase `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/get-account-usage?connectionId=$CONNECTION_ID&product=crawling-api" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/get-account-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "product": "crawling-api"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "product": "crawling-api"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/get-account-usage?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/get-account-usage/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "product": "crawling-api"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

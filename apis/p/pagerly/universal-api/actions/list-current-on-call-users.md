@@ -3,28 +3,38 @@
 Retrieves current on-call users from Pagerly.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pagerly/latest/actions/list-current-on-call-users
+POST https://connect.mindcloud.co/v2/universal/apps/pagerly/actions/list-current-on-call-users/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pagerly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pagerly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pagerly/latest/actions/list-current-on-call-users?connectionId=$CONNECTION_ID&teamName=Select%20a%20Pagerly%20team" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pagerly/actions/list-current-on-call-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamName": "Select a Pagerly team"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "teamName": "Select a Pagerly team"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pagerly/latest/actions/list-current-on-call-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pagerly/actions/list-current-on-call-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "teamName": "Select a Pagerly team"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

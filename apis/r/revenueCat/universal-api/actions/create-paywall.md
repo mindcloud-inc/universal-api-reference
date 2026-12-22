@@ -3,31 +3,33 @@
 Creates a new paywall in RevenueCat.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/revenueCat/latest/actions/create-paywall
+POST https://connect.mindcloud.co/v2/universal/apps/revenueCat/actions/create-paywall/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RevenueCat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RevenueCat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/revenueCat/latest/actions/create-paywall" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/revenueCat/actions/create-paywall/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/revenueCat/latest/actions/create-paywall', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/revenueCat/actions/create-paywall/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

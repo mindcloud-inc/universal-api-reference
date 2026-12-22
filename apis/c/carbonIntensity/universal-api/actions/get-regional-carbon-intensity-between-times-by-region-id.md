@@ -3,30 +3,42 @@
 Retrieves regional carbon intensity between datetimes by region.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/carbonIntensity/latest/actions/get-regional-carbon-intensity-between-times-by-region-id
+POST https://connect.mindcloud.co/v2/universal/apps/carbonIntensity/actions/get-regional-carbon-intensity-between-times-by-region-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Carbon Intensity `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Carbon Intensity `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/carbonIntensity/latest/actions/get-regional-carbon-intensity-between-times-by-region-id?connectionId=$CONNECTION_ID&from=2026-04-12T12%3A00Z&to=2026-04-12T12%3A00Z&regionid=13" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/carbonIntensity/actions/get-regional-carbon-intensity-between-times-by-region-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "2026-04-12T12:00Z",
+    "to": "2026-04-12T12:00Z",
+    "regionid": "13"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "from": "2026-04-12T12:00Z",
-  "to": "2026-04-12T12:00Z",
-  "regionid": "13"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/carbonIntensity/latest/actions/get-regional-carbon-intensity-between-times-by-region-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/carbonIntensity/actions/get-regional-carbon-intensity-between-times-by-region-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "from": "2026-04-12T12:00Z",
+      "to": "2026-04-12T12:00Z",
+      "regionid": "13"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

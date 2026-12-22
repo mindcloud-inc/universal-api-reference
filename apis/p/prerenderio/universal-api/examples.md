@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Prerender.io connection described i
 Retrieves environment settings from Prerender.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/prerenderio/latest/actions/get-v3-environment?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prerenderio/actions/get-v3-environment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/prerenderio/latest/actions/get-v3-environment?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prerenderio/actions/get-v3-environment/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -76,25 +83,29 @@ See the full [List Environment action reference](actions/get-v3-environment.md),
 Updates all domain 404 checks in Prerender.io.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/prerenderio/latest/actions/patch-v3-domain-404-check-toggle-all-enabled" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prerenderio/actions/patch-v3-domain-404-check-toggle-all-enabled/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "enabled": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "enabled": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/prerenderio/latest/actions/patch-v3-domain-404-check-toggle-all-enabled', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prerenderio/actions/patch-v3-domain-404-check-toggle-all-enabled/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "enabled": true
+    arguments: {
+      "enabled": true
+    }
   })
 });
 

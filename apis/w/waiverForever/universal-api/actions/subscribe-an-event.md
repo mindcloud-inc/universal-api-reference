@@ -3,27 +3,29 @@
 Creates a webhook subscription in WaiverForever.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/subscribe-an-event
+POST https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/subscribe-an-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WaiverForever `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WaiverForever `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/subscribe-an-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/subscribe-an-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event": "string",
-  "targetUrl": "https://example.com",
-  "templateId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "event": "string",
+    "targetUrl": "https://example.com",
+    "templateId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/subscribe-an-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/subscribe-an-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/waiverFo
   },
   body: JSON.stringify({
     connectionId,
-    "event": "string",
-    "targetUrl": "https://example.com",
-    "templateId": "string"
+    arguments: {
+      "event": "string",
+      "targetUrl": "https://example.com",
+      "templateId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

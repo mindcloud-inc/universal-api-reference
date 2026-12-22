@@ -11,62 +11,67 @@ Generate screenshots, PDFs, animations, and webpage metadata with ScreenshotOne
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Usage](actions/get-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/screenshotOne/latest/actions/get-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/screenshotOne/actions/get-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Page Content](actions/extract-page-content.md) | GET |  |
+| [Extract Page Content](actions/extract-page-content.md) | read |  |
 
 ### Device
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Devices](actions/list-devices.md) | GET |  |
+| [List Devices](actions/list-devices.md) | read |  |
 
 ### Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Open Graph Metadata](actions/extract-open-graph-metadata.md) | GET |  |
+| [Extract Open Graph Metadata](actions/extract-open-graph-metadata.md) | read |  |
 
 ### Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate PDF](actions/generate-pdf.md) | GET |  |
+| [Generate PDF](actions/generate-pdf.md) | read |  |
 
 ### Screenshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Capture Selector Screenshot](actions/capture-selector-screenshot.md) | GET |  |
-| [Render HTML](actions/render-html.md) | GET |  |
-| [Render Markdown](actions/render-markdown.md) | GET |  |
-| [Take Full-Page Screenshot](actions/take-full-page-screenshot.md) | GET |  |
-| [Take Screenshot](actions/take-screenshot.md) | GET |  |
+| [Capture Selector Screenshot](actions/capture-selector-screenshot.md) | read |  |
+| [Render HTML](actions/render-html.md) | read |  |
+| [Render Markdown](actions/render-markdown.md) | read |  |
+| [Take Full-Page Screenshot](actions/take-full-page-screenshot.md) | read |  |
+| [Take Screenshot](actions/take-screenshot.md) | read |  |
 
 ### Stored Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Store Rendered Asset](actions/store-rendered-asset.md) | GET |  |
+| [Store Rendered Asset](actions/store-rendered-asset.md) | read |  |
 
 ### Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage](actions/get-usage.md) | GET |  |
+| [Get Usage](actions/get-usage.md) | read |  |
 

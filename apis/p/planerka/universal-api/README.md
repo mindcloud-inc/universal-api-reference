@@ -11,34 +11,39 @@ Planerka is an online scheduling and booking platform for experts, with meeting 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get API status](actions/get-api-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/planerka/latest/actions/get-api-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/planerka/actions/get-api-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API status](actions/get-api-status.md) | GET | Retrieves API status from Planerka. |
+| [Get API status](actions/get-api-status.md) | read | Retrieves API status from Planerka. |
 
 ### Calendar Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List events by date](actions/list-events-by-date.md) | GET | Retrieves events from Planerka for a specific date. |
+| [List events by date](actions/list-events-by-date.md) | read | Retrieves events from Planerka for a specific date. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List meeting types](actions/list-meeting-types.md) | GET | Retrieves meeting types from Planerka. |
+| [List meeting types](actions/list-meeting-types.md) | read | Retrieves meeting types from Planerka. |
 

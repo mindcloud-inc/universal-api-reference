@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Ghost connection described in [auth
 Retrieves posts from Ghost.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ghost/latest/actions/list-posts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ghost/actions/list-posts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ghost/latest/actions/list-posts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ghost/actions/list-posts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -206,17 +215,19 @@ See the full [List Posts action reference](actions/list-posts.md), or [try it in
 Creates a copy of a page in Ghost.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ghost/latest/actions/copy-page" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ghost/actions/copy-page/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ghost/latest/actions/copy-page', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ghost/actions/copy-page/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -224,7 +235,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ghost/la
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

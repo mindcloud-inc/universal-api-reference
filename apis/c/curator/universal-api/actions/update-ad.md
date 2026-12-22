@@ -3,40 +3,20 @@
 Updates an existing ad or custom post in Curator.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/curator/latest/actions/update-ad
+POST https://connect.mindcloud.co/v2/universal/apps/curator/actions/update-ad/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Curator `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Curator `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/curator/latest/actions/update-ad" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/curator/actions/update-ad/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "adId": "string",
-  "feedId": "string",
-  "networkId": 1,
-  "name": "Ava Chen",
-  "positionStart": 1,
-  "positionRepeats": true,
-  "text": "string",
-  "status": "string",
-  "clickAction": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/curator/latest/actions/update-ad', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "adId": "string",
     "feedId": "string",
     "networkId": 1,
@@ -46,6 +26,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/curator/
     "text": "string",
     "status": "string",
     "clickAction": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/curator/actions/update-ad/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "adId": "string",
+      "feedId": "string",
+      "networkId": 1,
+      "name": "Ava Chen",
+      "positionStart": 1,
+      "positionRepeats": true,
+      "text": "string",
+      "status": "string",
+      "clickAction": "string"
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,76 +11,83 @@ Manage LunaNotes notes, videos, summaries, flashcards, and diagrams
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Notes](actions/list-notes.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lunaNotes/latest/actions/list-notes?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lunaNotes/actions/list-notes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (20)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Diagram](actions/get-diagram.md) | GET | Retrieves a diagram from LunaNotes. |
-| [Get Summary](actions/get-summary.md) | GET | Retrieves a summary from LunaNotes. |
-| [Get Transcript](actions/get-transcript.md) | GET | Retrieves a transcript from LunaNotes. |
-| [List Diagrams](actions/list-diagrams.md) | GET | Retrieves diagrams from LunaNotes. |
-| [List Summaries](actions/list-summaries.md) | GET | Retrieves summaries from LunaNotes. |
-| [List Transcripts](actions/list-transcripts.md) | GET | Retrieves transcripts from LunaNotes. |
+| [Get Diagram](actions/get-diagram.md) | read | Retrieves a diagram from LunaNotes. |
+| [Get Summary](actions/get-summary.md) | read | Retrieves a summary from LunaNotes. |
+| [Get Transcript](actions/get-transcript.md) | read | Retrieves a transcript from LunaNotes. |
+| [List Diagrams](actions/list-diagrams.md) | read | Retrieves diagrams from LunaNotes. |
+| [List Summaries](actions/list-summaries.md) | read | Retrieves summaries from LunaNotes. |
+| [List Transcripts](actions/list-transcripts.md) | read | Retrieves transcripts from LunaNotes. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Flashcard](actions/get-flashcard.md) | GET | Retrieves a flashcard from LunaNotes. |
-| [Get Flashcard Quiz](actions/get-flashcard-quiz.md) | GET | Retrieves a flashcard quiz from LunaNotes. |
-| [List Flashcard Quizzes](actions/list-flashcard-quizzes.md) | GET | Retrieves flashcard quizzes from LunaNotes. |
-| [List Flashcards](actions/list-flashcards.md) | GET | Retrieves flashcards from LunaNotes. |
+| [Get Flashcard](actions/get-flashcard.md) | read | Retrieves a flashcard from LunaNotes. |
+| [Get Flashcard Quiz](actions/get-flashcard-quiz.md) | read | Retrieves a flashcard quiz from LunaNotes. |
+| [List Flashcard Quizzes](actions/list-flashcard-quizzes.md) | read | Retrieves flashcard quizzes from LunaNotes. |
+| [List Flashcards](actions/list-flashcards.md) | read | Retrieves flashcards from LunaNotes. |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Note](actions/get-note.md) | GET | Retrieves a note from LunaNotes. |
-| [List Notes](actions/list-notes.md) | GET | Retrieves notes from LunaNotes. |
+| [Get Note](actions/get-note.md) | read | Retrieves a note from LunaNotes. |
+| [List Notes](actions/list-notes.md) | read | Retrieves notes from LunaNotes. |
 
 ### Recordings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Video](actions/get-video.md) | GET | Retrieves a video from LunaNotes. |
-| [List Videos](actions/list-videos.md) | GET | Retrieves videos from LunaNotes. |
+| [Get Video](actions/get-video.md) | read | Retrieves a video from LunaNotes. |
+| [List Videos](actions/list-videos.md) | read | Retrieves videos from LunaNotes. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health Check](actions/health-check.md) | GET | Retrieves API health status from LunaNotes. |
+| [Health Check](actions/health-check.md) | read | Retrieves API health status from LunaNotes. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a tag from LunaNotes. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from LunaNotes. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a tag from LunaNotes. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from LunaNotes. |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Note Template](actions/get-note-template.md) | GET | Retrieves a note template from LunaNotes. |
-| [List Note Templates](actions/list-note-templates.md) | GET | Retrieves note templates from LunaNotes. |
+| [Get Note Template](actions/get-note-template.md) | read | Retrieves a note template from LunaNotes. |
+| [List Note Templates](actions/list-note-templates.md) | read | Retrieves note templates from LunaNotes. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from LunaNotes. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from LunaNotes. |
 

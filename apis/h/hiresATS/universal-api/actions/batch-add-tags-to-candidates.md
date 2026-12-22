@@ -3,39 +3,43 @@
 Adds tags to multiple candidates in 100Hires ATS.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/hiresATS/latest/actions/batch-add-tags-to-candidates
+POST https://connect.mindcloud.co/v2/universal/apps/hiresATS/actions/batch-add-tags-to-candidates/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 100Hires ATS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 100Hires ATS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/hiresATS/latest/actions/batch-add-tags-to-candidates" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hiresATS/actions/batch-add-tags-to-candidates/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ids[]": [
-    1
-  ],
-  "tags[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ids[]": [
+      1
+    ],
+    "tags[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hiresATS/latest/actions/batch-add-tags-to-candidates', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hiresATS/actions/batch-add-tags-to-candidates/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "ids[]": [1],
-    "tags[]": ["string"]
+    arguments: {
+      "ids[]": [1],
+      "tags[]": ["string"]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

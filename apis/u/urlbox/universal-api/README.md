@@ -11,24 +11,31 @@ Capture website screenshots, PDFs, videos, metadata, and HTML
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Render Status](actions/check-render-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/urlbox/latest/actions/check-render-status?connectionId=$CONNECTION_ID&renderId=250ea007-552c-4555-ba2b-ef1c73e18be2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/urlbox/actions/check-render-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "renderId": "250ea007-552c-4555-ba2b-ef1c73e18be2"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Render
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Render Status](actions/check-render-status.md) | GET | Retrieves the status of a render from Urlbox. |
-| [Create Asynchronous Render](actions/create-asynchronous-render.md) | POST | Creates an asynchronous render in Urlbox. |
-| [Create Synchronous Render](actions/create-synchronous-render.md) | POST | Creates a synchronous render in Urlbox. |
+| [Check Render Status](actions/check-render-status.md) | read | Retrieves the status of a render from Urlbox. |
+| [Create Asynchronous Render](actions/create-asynchronous-render.md) | create | Creates an asynchronous render in Urlbox. |
+| [Create Synchronous Render](actions/create-synchronous-render.md) | create | Creates a synchronous render in Urlbox. |
 

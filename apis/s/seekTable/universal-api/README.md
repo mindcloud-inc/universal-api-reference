@@ -11,76 +11,81 @@ Generate, export, and share SeekTable reports
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Reports](actions/list-reports.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/seekTable/latest/actions/list-reports?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seekTable/actions/list-reports/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Account Backup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Backup Account Data](actions/backup-account-data.md) | GET | Retrieves a backup export from SeekTable. |
+| [Backup Account Data](actions/backup-account-data.md) | read | Retrieves a backup export from SeekTable. |
 
 ### Cube
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Cube Info](actions/get-cube-info.md) | GET | Retrieves a SeekTable cube by cube ID. |
-| [List Cubes](actions/list-cubes.md) | GET | Retrieves cubes from your SeekTable account. |
-| [Upload CSV File](actions/upload-csv-file.md) | POST | Uploads a CSV file to a SeekTable cube. |
+| [Get Cube Info](actions/get-cube-info.md) | read | Retrieves a SeekTable cube by cube ID. |
+| [List Cubes](actions/list-cubes.md) | read | Retrieves cubes from your SeekTable account. |
+| [Upload CSV File](actions/upload-csv-file.md) | create | Uploads a CSV file to a SeekTable cube. |
 
 ### Dashboards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Dashboard](actions/export-dashboard.md) | GET | Exports a SeekTable dashboard in the requested format. |
-| [List Dashboards](actions/list-dashboards.md) | GET | Retrieves dashboards from your SeekTable account. |
+| [Export Dashboard](actions/export-dashboard.md) | read | Exports a SeekTable dashboard in the requested format. |
+| [List Dashboards](actions/list-dashboards.md) | read | Retrieves dashboards from your SeekTable account. |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Users To Team Group](actions/add-users-to-team-group.md) | POST | Adds users to a SeekTable team group. |
-| [Create Team Group](actions/create-team-group.md) | POST | Creates a new team group in SeekTable. |
-| [Delete Team Group](actions/delete-team-group.md) | DELETE | Deletes an existing team group from SeekTable. |
-| [List Team Group Members](actions/list-team-group-members.md) | GET | Retrieves members from a SeekTable team group. |
-| [List Team Groups](actions/list-team-groups.md) | GET | Retrieves team groups from a SeekTable account. |
-| [Remove Users From Team Group](actions/remove-users-from-team-group.md) | DELETE | Removes users from a SeekTable team group. |
+| [Add Users To Team Group](actions/add-users-to-team-group.md) | create | Adds users to a SeekTable team group. |
+| [Create Team Group](actions/create-team-group.md) | create | Creates a new team group in SeekTable. |
+| [Delete Team Group](actions/delete-team-group.md) | delete | Deletes an existing team group from SeekTable. |
+| [List Team Group Members](actions/list-team-group-members.md) | read | Retrieves members from a SeekTable team group. |
+| [List Team Groups](actions/list-team-groups.md) | read | Retrieves team groups from a SeekTable account. |
+| [Remove Users From Team Group](actions/remove-users-from-team-group.md) | delete | Removes users from a SeekTable team group. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Report Info](actions/get-report-info.md) | GET | Retrieves a SeekTable report by report ID. |
-| [List Reports](actions/list-reports.md) | GET | Retrieves saved reports from your SeekTable account. |
+| [Get Report Info](actions/get-report-info.md) | read | Retrieves a SeekTable report by report ID. |
+| [List Reports](actions/list-reports.md) | read | Retrieves saved reports from your SeekTable account. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Report](actions/export-report.md) | GET | Exports a SeekTable report in the requested format. |
-| [Share Report By Email](actions/share-report-by-email.md) | POST | Shares a SeekTable report by email. |
+| [Export Report](actions/export-report.md) | read | Exports a SeekTable report in the requested format. |
+| [Share Report By Email](actions/share-report-by-email.md) | create | Shares a SeekTable report by email. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Team Members](actions/add-team-members.md) | POST | Adds team members to a SeekTable account. |
-| [Assign Groups For Team Members](actions/assign-groups-for-team-members.md) | PUT | Assigns team groups to SeekTable team members. |
-| [Create User Account](actions/create-user-account.md) | POST | Creates a new user account in SeekTable. |
-| [Delete User Account](actions/delete-user-account.md) | DELETE | Deletes an existing user account from SeekTable. |
-| [Get User Account](actions/get-user-account.md) | GET | Retrieves a SeekTable user account by ID. |
-| [List Team Members](actions/list-team-members.md) | GET | Retrieves team members from a SeekTable account. |
-| [List User Accounts](actions/list-user-accounts.md) | GET | Retrieves user accounts from a SeekTable installation. |
-| [Remove Team Members](actions/remove-team-members.md) | DELETE | Removes team members from a SeekTable account. |
-| [Update User Account](actions/update-user-account.md) | PUT | Updates an existing user account in SeekTable. |
+| [Add Team Members](actions/add-team-members.md) | create | Adds team members to a SeekTable account. |
+| [Assign Groups For Team Members](actions/assign-groups-for-team-members.md) | update | Assigns team groups to SeekTable team members. |
+| [Create User Account](actions/create-user-account.md) | create | Creates a new user account in SeekTable. |
+| [Delete User Account](actions/delete-user-account.md) | delete | Deletes an existing user account from SeekTable. |
+| [Get User Account](actions/get-user-account.md) | read | Retrieves a SeekTable user account by ID. |
+| [List Team Members](actions/list-team-members.md) | read | Retrieves team members from a SeekTable account. |
+| [List User Accounts](actions/list-user-accounts.md) | read | Retrieves user accounts from a SeekTable installation. |
+| [Remove Team Members](actions/remove-team-members.md) | delete | Removes team members from a SeekTable account. |
+| [Update User Account](actions/update-user-account.md) | update | Updates an existing user account in SeekTable. |
 

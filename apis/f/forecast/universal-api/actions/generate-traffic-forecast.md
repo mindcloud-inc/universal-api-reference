@@ -3,35 +3,52 @@
 Generates traffic forecasts in Forecast.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/forecast/latest/actions/generate-traffic-forecast
+POST https://connect.mindcloud.co/v2/universal/apps/forecast/actions/generate-traffic-forecast/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Forecast `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Forecast `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/forecast/latest/actions/generate-traffic-forecast?connectionId=$CONNECTION_ID&identifier=traffic-series-1&data=%5Bobject%20Object%5D&periods=6&frequency=D&trafficSettings.currentCapacity=2200&trafficSettings.baselineTraffic=1500&data%5B%5D.date=2024-01-01&data%5B%5D.value=1200" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/forecast/actions/generate-traffic-forecast/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "traffic-series-1",
+    "data": {},
+    "periods": "6",
+    "frequency": "D",
+    "trafficSettings.currentCapacity": "2200",
+    "trafficSettings.baselineTraffic": "1500",
+    "data[].date": "2024-01-01",
+    "data[].value": "1200"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "identifier": "traffic-series-1",
-  "data": "[object Object]",
-  "periods": "6",
-  "frequency": "D",
-  "trafficSettings.currentCapacity": "2200",
-  "trafficSettings.baselineTraffic": "1500",
-  "data[].date": "2024-01-01",
-  "data[].value": "1200"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/forecast/latest/actions/generate-traffic-forecast?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/forecast/actions/generate-traffic-forecast/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "identifier": "traffic-series-1",
+      "data": {},
+      "periods": "6",
+      "frequency": "D",
+      "trafficSettings.currentCapacity": "2200",
+      "trafficSettings.baselineTraffic": "1500",
+      "data[].date": "2024-01-01",
+      "data[].value": "1200"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -39,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

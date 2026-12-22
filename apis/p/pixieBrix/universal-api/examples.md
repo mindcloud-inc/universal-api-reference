@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PixieBrix connection described in [
 Retrieves the PixieBrix API health status.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pixieBrix/latest/actions/health-check?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pixieBrix/actions/health-check/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pixieBrix/latest/actions/health-check?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pixieBrix/actions/health-check/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,19 +53,21 @@ See the full [Health Check action reference](actions/health-check.md), or [try i
 Creates a database record in PixieBrix, merging by key if needed.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pixieBrix/latest/actions/create-database-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pixieBrix/actions/create-database-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": {},
-  "databasePk": "string",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": {},
+    "databasePk": "string",
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pixieBrix/latest/actions/create-database-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pixieBrix/actions/create-database-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,9 +75,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pixieBri
   },
   body: JSON.stringify({
     connectionId,
-    "data": {},
-    "databasePk": "string",
-    "id": "string"
+    arguments: {
+      "data": {},
+      "databasePk": "string",
+      "id": "string"
+    }
   })
 });
 

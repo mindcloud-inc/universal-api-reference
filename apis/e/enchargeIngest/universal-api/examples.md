@@ -7,25 +7,29 @@ These examples use the MindCloud API key and Encharge Ingest connection describe
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/enchargeIngest/latest/actions/alias-person" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/enchargeIngest/actions/alias-person/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "user": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "user": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/enchargeIngest/latest/actions/alias-person', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/enchargeIngest/actions/alias-person/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "user": {}
+    arguments: {
+      "user": {}
+    }
   })
 });
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and AskHandle connection described in [
 Retrieves room records from your AskHandle account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/askhandle/latest/actions/list-rooms?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/askhandle/actions/list-rooms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/askhandle/latest/actions/list-rooms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/askhandle/actions/list-rooms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,23 +70,25 @@ See the full [List Rooms action reference](actions/list-rooms.md), or [try it in
 Creates a new message in an AskHandle room.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/askhandle/latest/actions/create-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/askhandle/actions/create-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/askhandle/latest/actions/create-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/askhandle/actions/create-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

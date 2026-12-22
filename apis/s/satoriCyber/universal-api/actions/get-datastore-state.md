@@ -3,28 +3,38 @@
 Retrieves the state of a datastore in Satori Cyber.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/satoriCyber/latest/actions/get-datastore-state
+POST https://connect.mindcloud.co/v2/universal/apps/satoriCyber/actions/get-datastore-state/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Satori Cyber `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Satori Cyber `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/satoriCyber/latest/actions/get-datastore-state?connectionId=$CONNECTION_ID&accountId=acc_12345" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/satoriCyber/actions/get-datastore-state/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "acc_12345"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accountId": "acc_12345"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/satoriCyber/latest/actions/get-datastore-state?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/satoriCyber/actions/get-datastore-state/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountId": "acc_12345"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

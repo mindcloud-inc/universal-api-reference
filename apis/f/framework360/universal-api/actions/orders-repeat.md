@@ -3,31 +3,33 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/framework360/latest/actions/orders-repeat
+POST https://connect.mindcloud.co/v2/universal/apps/framework360/actions/orders-repeat/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Framework360 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Framework360 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/framework360/latest/actions/orders-repeat" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/framework360/actions/orders-repeat/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": "string",
-  "userEmail": "ava@example.com",
-  "cart[]": [
-    {}
-  ],
-  "billingData": {},
-  "shippingData": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": "string",
+    "userEmail": "ava@example.com",
+    "cart[]": [
+      {}
+    ],
+    "billingData": {},
+    "shippingData": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/framework360/latest/actions/orders-repeat', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/framework360/actions/orders-repeat/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/framewor
   },
   body: JSON.stringify({
     connectionId,
-    "orderId": "string",
-    "userEmail": "ava@example.com",
-    "cart[]": [{}],
-    "billingData": {},
-    "shippingData": {}
+    arguments: {
+      "orderId": "string",
+      "userEmail": "ava@example.com",
+      "cart[]": [{}],
+      "billingData": {},
+      "shippingData": {}
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

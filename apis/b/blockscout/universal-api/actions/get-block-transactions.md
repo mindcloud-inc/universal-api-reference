@@ -3,28 +3,38 @@
 Retrieves transactions for a block from Blockscout.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/blockscout/latest/actions/get-block-transactions
+POST https://connect.mindcloud.co/v2/universal/apps/blockscout/actions/get-block-transactions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Blockscout `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Blockscout `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/blockscout/latest/actions/get-block-transactions?connectionId=$CONNECTION_ID&block_hash_or_number_param=150722206" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blockscout/actions/get-block-transactions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "block_hash_or_number_param": "150722206"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "block_hash_or_number_param": "150722206"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/blockscout/latest/actions/get-block-transactions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blockscout/actions/get-block-transactions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "block_hash_or_number_param": "150722206"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

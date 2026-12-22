@@ -3,35 +3,39 @@
 Updates the status of an existing template in Pirsonal.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/pirsonal/latest/actions/set-template-status
+POST https://connect.mindcloud.co/v2/universal/apps/pirsonal/actions/set-template-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pirsonal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pirsonal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pirsonal/latest/actions/set-template-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pirsonal/actions/set-template-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateID": "string",
-  "status": "active"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateID": "string",
+    "status": "active"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pirsonal/latest/actions/set-template-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pirsonal/actions/set-template-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "templateID": "string",
-    "status": "active"
+    arguments: {
+      "templateID": "string",
+      "status": "active"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

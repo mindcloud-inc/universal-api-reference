@@ -3,27 +3,29 @@
 Creates a shortlink without a campaign in Go4Clients.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-single-shortlink
+POST https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-single-shortlink/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Go4Clients `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Go4Clients `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-single-shortlink" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-single-shortlink/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "key": "mindcloud-api-shortlink",
-  "expirationDays": "1",
-  "type": "URL"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "key": "mindcloud-api-shortlink",
+    "expirationDays": "1",
+    "type": "URL"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-single-shortlink', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-single-shortlink/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clien
   },
   body: JSON.stringify({
     connectionId,
-    "key": "mindcloud-api-shortlink",
-    "expirationDays": "1",
-    "type": "URL"
+    arguments: {
+      "key": "mindcloud-api-shortlink",
+      "expirationDays": "1",
+      "type": "URL"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

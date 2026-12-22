@@ -3,28 +3,38 @@
 
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/delete-product
+POST https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/delete-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SureCart `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SureCart `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/delete-product?connectionId=$CONNECTION_ID&id=8434ff3e-c078-4902-8c86-1eb81cc59775" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/delete-product/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "8434ff3e-c078-4902-8c86-1eb81cc59775"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "8434ff3e-c078-4902-8c86-1eb81cc59775"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/delete-product?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/delete-product/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "8434ff3e-c078-4902-8c86-1eb81cc59775"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

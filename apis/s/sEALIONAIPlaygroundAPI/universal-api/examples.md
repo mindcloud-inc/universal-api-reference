@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SEA-LION AI Playground connection d
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sEALIONAIPlaygroundAPI/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sEALIONAIPlaygroundAPI/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sEALIONAIPlaygroundAPI/latest/actions/list-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sEALIONAIPlaygroundAPI/actions/list-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,22 +49,24 @@ See the full [List Models action reference](actions/list-models.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sEALIONAIPlaygroundAPI/latest/actions/create-chat-completion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sEALIONAIPlaygroundAPI/actions/create-chat-completion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "string",
-  "messages[]": [
-    {}
-  ],
-  "messages[].content": "string",
-  "messages[].role": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "string",
+    "messages[]": [
+      {}
+    ],
+    "messages[].content": "string",
+    "messages[].role": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sEALIONAIPlaygroundAPI/latest/actions/create-chat-completion', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sEALIONAIPlaygroundAPI/actions/create-chat-completion/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,10 +74,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sEALIONA
   },
   body: JSON.stringify({
     connectionId,
-    "model": "string",
-    "messages[]": [{}],
-    "messages[].content": "string",
-    "messages[].role": "string"
+    arguments: {
+      "model": "string",
+      "messages[]": [{}],
+      "messages[].content": "string",
+      "messages[].role": "string"
+    }
   })
 });
 

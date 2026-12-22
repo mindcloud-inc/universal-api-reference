@@ -11,51 +11,58 @@ Manage teams, members, and AI team memories.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Memory Jobs](actions/list-memory-jobs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/crewMem/latest/actions/list-memory-jobs?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crewMem/actions/list-memory-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (10)
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Member](actions/create-member.md) | POST |  |
-| [Delete Member](actions/delete-member.md) | DELETE |  |
+| [Create Member](actions/create-member.md) | create |  |
+| [Delete Member](actions/delete-member.md) | delete |  |
 
 ### Memory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Memory](actions/add-memory.md) | POST |  |
-| [Create Memory](actions/create-memory.md) | POST |  |
+| [Add Memory](actions/add-memory.md) | create |  |
+| [Create Memory](actions/create-memory.md) | create |  |
 
 ### Memory Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Memory Job](actions/get-memory-job.md) | GET |  |
-| [List Memory Jobs](actions/list-memory-jobs.md) | GET |  |
+| [Get Memory Job](actions/get-memory-job.md) | read |  |
+| [List Memory Jobs](actions/list-memory-jobs.md) | read |  |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Team](actions/create-team.md) | POST |  |
-| [Delete Team](actions/delete-team.md) | DELETE |  |
+| [Create Team](actions/create-team.md) | create |  |
+| [Delete Team](actions/delete-team.md) | delete |  |
 
 ### Team Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Team Member](actions/create-team-member.md) | POST |  |
-| [Delete Team Member](actions/delete-team-member.md) | DELETE |  |
+| [Create Team Member](actions/create-team-member.md) | create |  |
+| [Delete Team Member](actions/delete-team-member.md) | delete |  |
 

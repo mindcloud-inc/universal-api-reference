@@ -11,81 +11,86 @@ Manage clients, tasks, time entries, contracts, and invoices with Uku
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Clients](actions/list-clients.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uku/latest/actions/list-clients?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uku/actions/list-clients/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Uku. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Uku. |
 
 ### Contracts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contracts](actions/list-contracts.md) | GET | Retrieves contracts from Uku. |
+| [List Contracts](actions/list-contracts.md) | read | Retrieves contracts from Uku. |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Client Field](actions/get-client-field.md) | GET | Retrieves a client field from Uku. |
-| [List Client Fields](actions/list-client-fields.md) | GET | Retrieves client fields from Uku. |
-| [List Product Fields](actions/list-product-fields.md) | GET | Retrieves product fields from Uku. |
-| [List Task Fields](actions/list-task-fields.md) | GET | Retrieves task fields from Uku. |
+| [Get Client Field](actions/get-client-field.md) | read | Retrieves a client field from Uku. |
+| [List Client Fields](actions/list-client-fields.md) | read | Retrieves client fields from Uku. |
+| [List Product Fields](actions/list-product-fields.md) | read | Retrieves product fields from Uku. |
+| [List Task Fields](actions/list-task-fields.md) | read | Retrieves task fields from Uku. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Clients](actions/list-clients.md) | GET | Retrieves clients from Uku. |
+| [List Clients](actions/list-clients.md) | read | Retrieves clients from Uku. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST | Creates a new client in Uku. |
-| [Get Client](actions/get-client.md) | GET | Retrieves a client from Uku. |
+| [Create Client](actions/create-client.md) | create | Creates a new client in Uku. |
+| [Get Client](actions/get-client.md) | read | Retrieves a client from Uku. |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice Seller](actions/get-invoice-seller.md) | GET | Retrieves an invoice seller from Uku. |
-| [Get Member](actions/get-member.md) | GET | Retrieves a member from Uku. |
-| [List Invoice Sellers](actions/list-invoice-sellers.md) | GET | Retrieves invoice sellers from Uku. |
-| [List Members](actions/list-members.md) | GET | Retrieves members from Uku. |
+| [Get Invoice Seller](actions/get-invoice-seller.md) | read | Retrieves an invoice seller from Uku. |
+| [Get Member](actions/get-member.md) | read | Retrieves a member from Uku. |
+| [List Invoice Sellers](actions/list-invoice-sellers.md) | read | Retrieves invoice sellers from Uku. |
+| [List Members](actions/list-members.md) | read | Retrieves members from Uku. |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Client Group](actions/get-client-group.md) | GET | Retrieves a client group from Uku. |
-| [Get Member Group](actions/get-member-group.md) | GET | Retrieves a member group from Uku. |
-| [List Client Groups](actions/list-client-groups.md) | GET | Retrieves client groups from Uku. |
-| [List Member Groups](actions/list-member-groups.md) | GET | Retrieves member groups from Uku. |
+| [Get Client Group](actions/get-client-group.md) | read | Retrieves a client group from Uku. |
+| [Get Member Group](actions/get-member-group.md) | read | Retrieves a member group from Uku. |
+| [List Client Groups](actions/list-client-groups.md) | read | Retrieves client groups from Uku. |
+| [List Member Groups](actions/list-member-groups.md) | read | Retrieves member groups from Uku. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Uku. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Uku. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Topic](actions/get-topic.md) | GET | Retrieves a topic from Uku. |
-| [List Topics](actions/list-topics.md) | GET | Retrieves topics from Uku. |
+| [Get Topic](actions/get-topic.md) | read | Retrieves a topic from Uku. |
+| [List Topics](actions/list-topics.md) | read | Retrieves topics from Uku. |
 

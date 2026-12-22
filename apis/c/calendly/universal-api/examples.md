@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Calendly connection described in [a
 Retrieves the authenticated user from Calendly.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/calendly/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendly/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/calendly/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calendly/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,17 +53,19 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Cancels a scheduled event in Calendly.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/calendly/latest/actions/cancel-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendly/actions/cancel-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event_uuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "event_uuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/calendly/latest/actions/cancel-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calendly/actions/cancel-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -64,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/calendly
   },
   body: JSON.stringify({
     connectionId,
-    "event_uuid": "string"
+    arguments: {
+      "event_uuid": "string"
+    }
   })
 });
 

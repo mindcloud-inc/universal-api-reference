@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/apilio/latest/actions/update-boolean-variable
+POST https://connect.mindcloud.co/v2/universal/apps/apilio/actions/update-boolean-variable/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Apilio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Apilio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/apilio/latest/actions/update-boolean-variable" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apilio/actions/update-boolean-variable/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184",
-  "value": "false"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184",
+    "value": "false"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apilio/latest/actions/update-boolean-variable', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apilio/actions/update-boolean-variable/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184",
-    "value": "false"
+    arguments: {
+      "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184",
+      "value": "false"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

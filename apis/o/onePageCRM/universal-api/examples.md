@@ -7,19 +7,26 @@ These examples use the MindCloud API key and OnePageCRM connection described in 
 Retrieves users from OnePageCRM.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/onePageCRM/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onePageCRM/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/onePageCRM/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onePageCRM/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,27 +66,31 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Changes a contact's owner in OnePageCRM.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/onePageCRM/latest/actions/change-contact-owner" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onePageCRM/actions/change-contact-owner/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactId": "Select a contact",
-  "ownerId": "Select a user"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "Select a contact",
+    "ownerId": "Select a user"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/onePageCRM/latest/actions/change-contact-owner', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onePageCRM/actions/change-contact-owner/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "contactId": "Select a contact",
-    "ownerId": "Select a user"
+    arguments: {
+      "contactId": "Select a contact",
+      "ownerId": "Select a user"
+    }
   })
 });
 

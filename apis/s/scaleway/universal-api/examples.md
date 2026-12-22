@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Scaleway connection described in [a
 Retrieves projects from Scaleway for an organization.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scaleway/latest/actions/list-projects?connectionId=$CONNECTION_ID&organizationId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scaleway/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "organizationId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scaleway/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scaleway/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "organizationId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +60,19 @@ See the full [List Projects action reference](actions/list-projects.md), or [try
 Creates a new application in Scaleway.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scaleway/latest/actions/create-application" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scaleway/actions/create-application/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scaleway/latest/actions/create-application', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scaleway/actions/create-application/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scaleway
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

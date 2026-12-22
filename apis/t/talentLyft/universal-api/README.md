@@ -11,86 +11,91 @@ TalentLyft is recruiting software for sourcing candidates, managing jobs, forms,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Members](actions/list-members.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/talentLyft/latest/actions/list-members?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/talentLyft/actions/list-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Departments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Department](actions/create-department.md) | POST | Creates a new department in TalentLyft. |
-| [Delete Department](actions/delete-department.md) | DELETE | Deletes an existing department from TalentLyft. |
-| [Get Department](actions/get-department.md) | GET | Retrieves a department from TalentLyft. |
-| [Get Department By External ID](actions/get-department-by-external-id.md) | GET | Retrieves a department in TalentLyft by external ID. |
-| [Get Departments](actions/get-departments.md) | GET | Retrieves all departments from TalentLyft. |
-| [Update Department](actions/update-department.md) | PUT | Updates an existing department in TalentLyft. |
+| [Create Department](actions/create-department.md) | create | Creates a new department in TalentLyft. |
+| [Delete Department](actions/delete-department.md) | delete | Deletes an existing department from TalentLyft. |
+| [Get Department](actions/get-department.md) | read | Retrieves a department from TalentLyft. |
+| [Get Department By External ID](actions/get-department-by-external-id.md) | read | Retrieves a department in TalentLyft by external ID. |
+| [Get Departments](actions/get-departments.md) | read | Retrieves all departments from TalentLyft. |
+| [Update Department](actions/update-department.md) | update | Updates an existing department in TalentLyft. |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Employees](actions/get-employees.md) | GET | Retrieves all employees from TalentLyft. |
+| [Get Employees](actions/get-employees.md) | read | Retrieves all employees from TalentLyft. |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Forms](actions/get-forms.md) | GET | Retrieves all forms from TalentLyft. |
+| [Get Forms](actions/get-forms.md) | read | Retrieves all forms from TalentLyft. |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Jobs](actions/get-jobs.md) | GET | Retrieves all jobs from TalentLyft. |
+| [Get Jobs](actions/get-jobs.md) | read | Retrieves all jobs from TalentLyft. |
 
 ### Knowledge Articles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Articles](actions/get-articles.md) | GET | Retrieves all articles from TalentLyft. |
+| [Get Articles](actions/get-articles.md) | read | Retrieves all articles from TalentLyft. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job Locations](actions/get-job-locations.md) | GET | Retrieves public job locations from TalentLyft. |
+| [Get Job Locations](actions/get-job-locations.md) | read | Retrieves public job locations from TalentLyft. |
 
 ### Meetings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Meetings](actions/get-meetings.md) | GET | Retrieves all meetings from TalentLyft. |
+| [Get Meetings](actions/get-meetings.md) | read | Retrieves all meetings from TalentLyft. |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Members](actions/list-members.md) | GET | Retrieves all company members from TalentLyft. |
+| [List Members](actions/list-members.md) | read | Retrieves all company members from TalentLyft. |
 
 ### Pipelines
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Pipeline](actions/get-pipeline.md) | GET | Retrieves a pipeline from TalentLyft. |
-| [Get Pipelines](actions/get-pipelines.md) | GET | Retrieves all pipelines from TalentLyft. |
+| [Get Pipeline](actions/get-pipeline.md) | read | Retrieves a pipeline from TalentLyft. |
+| [Get Pipelines](actions/get-pipelines.md) | read | Retrieves all pipelines from TalentLyft. |
 
 ### Rejection Reasons
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Rejection Reason](actions/create-rejection-reason.md) | POST | Creates a new rejection reason in TalentLyft. |
-| [Delete Rejection Reason](actions/delete-rejection-reason.md) | DELETE | Deletes an existing rejection reason from TalentLyft. |
-| [Get Rejection Reason](actions/get-rejection-reason.md) | GET | Retrieves a rejection reason from TalentLyft. |
-| [Get Rejection Reasons](actions/get-rejection-reasons.md) | GET | Retrieves rejection reasons from TalentLyft. |
-| [Update Rejection Reason](actions/update-rejection-reason.md) | PUT | Updates an existing rejection reason in TalentLyft. |
+| [Create Rejection Reason](actions/create-rejection-reason.md) | create | Creates a new rejection reason in TalentLyft. |
+| [Delete Rejection Reason](actions/delete-rejection-reason.md) | delete | Deletes an existing rejection reason from TalentLyft. |
+| [Get Rejection Reason](actions/get-rejection-reason.md) | read | Retrieves a rejection reason from TalentLyft. |
+| [Get Rejection Reasons](actions/get-rejection-reasons.md) | read | Retrieves rejection reasons from TalentLyft. |
+| [Update Rejection Reason](actions/update-rejection-reason.md) | update | Updates an existing rejection reason in TalentLyft. |
 

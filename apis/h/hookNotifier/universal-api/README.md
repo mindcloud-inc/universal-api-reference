@@ -11,20 +11,22 @@ Collect webhook-powered notifications and manage them in the Hook.Notifier inbox
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Send Notification](actions/send-notification.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hookNotifier/latest/actions/send-notification" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hookNotifier/actions/send-notification/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "object": "string",
-  "body": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "object": "string",
+    "body": "string"
+  }
 }'
 ```
 
@@ -32,8 +34,8 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/hookNotifier/latest/acti
 
 ### Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Notification](actions/send-notification.md) | POST | Sends a custom notification through Hook.Notifier. |
-| [Verify Connection](actions/verify-connection.md) | POST | Sends a fixed test notification through Hook.Notifier. |
+| [Send Notification](actions/send-notification.md) | create | Sends a custom notification through Hook.Notifier. |
+| [Verify Connection](actions/verify-connection.md) | create | Sends a fixed test notification through Hook.Notifier. |
 

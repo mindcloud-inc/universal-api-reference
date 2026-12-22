@@ -11,54 +11,61 @@ Access K-12 school and district directory, ranking, demographic, test score, fin
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Autocomplete Districts](actions/autocomplete-districts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/schoolDigger/latest/actions/autocomplete-districts?connectionId=$CONNECTION_ID&q=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/schoolDigger/actions/autocomplete-districts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "string"
+  }
+}'
 ```
 
 ## Actions (8)
 
 ### District
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get District](actions/get-district.md) | GET | Retrieves a district from SchoolDigger. |
-| [Search Districts](actions/search-districts.md) | GET | Finds districts in SchoolDigger by search criteria. |
+| [Get District](actions/get-district.md) | read | Retrieves a district from SchoolDigger. |
+| [Search Districts](actions/search-districts.md) | read | Finds districts in SchoolDigger by search criteria. |
 
 ### District Autocomplete Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Autocomplete Districts](actions/autocomplete-districts.md) | GET | Finds district matches in SchoolDigger by partial search text. |
+| [Autocomplete Districts](actions/autocomplete-districts.md) | read | Finds district matches in SchoolDigger by partial search text. |
 
 ### District Ranking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List District Rankings](actions/list-district-rankings.md) | GET | Retrieves district rankings from SchoolDigger. |
+| [List District Rankings](actions/list-district-rankings.md) | read | Retrieves district rankings from SchoolDigger. |
 
 ### School
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get School](actions/get-school.md) | GET | Retrieves a school from SchoolDigger. |
-| [Search Schools](actions/search-schools.md) | GET | Finds schools in SchoolDigger by search criteria. |
+| [Get School](actions/get-school.md) | read | Retrieves a school from SchoolDigger. |
+| [Search Schools](actions/search-schools.md) | read | Finds schools in SchoolDigger by search criteria. |
 
 ### School Autocomplete Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Autocomplete Schools](actions/autocomplete-schools.md) | GET | Finds school matches in SchoolDigger by partial search text. |
+| [Autocomplete Schools](actions/autocomplete-schools.md) | read | Finds school matches in SchoolDigger by partial search text. |
 
 ### School Ranking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List School Rankings](actions/list-school-rankings.md) | GET | Retrieves school rankings from SchoolDigger. |
+| [List School Rankings](actions/list-school-rankings.md) | read | Retrieves school rankings from SchoolDigger. |
 

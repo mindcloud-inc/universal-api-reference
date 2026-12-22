@@ -7,21 +7,30 @@ These examples use the MindCloud API key and SweetProcess connection described i
 Retrieves procedures from SweetProcess.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sweetProcess/latest/actions/list-procedures?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sweetProcess/actions/list-procedures/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sweetProcess/latest/actions/list-procedures?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sweetProcess/actions/list-procedures/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -103,20 +112,22 @@ See the full [List Procedures action reference](actions/list-procedures.md), or 
 Creates a new invitation in SweetProcess.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sweetProcess/latest/actions/create-invitation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sweetProcess/actions/create-invitation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "invitations[].contentType": "team",
-  "invitations[].permission": "view",
-  "invitations[].objectId": 1,
-  "invitations[].toUserId": "https://www.sweetprocess.com/api/v1/users/32010/"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "invitations[].contentType": "team",
+    "invitations[].permission": "view",
+    "invitations[].objectId": 1,
+    "invitations[].toUserId": "https://www.sweetprocess.com/api/v1/users/32010/"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sweetProcess/latest/actions/create-invitation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sweetProcess/actions/create-invitation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -124,10 +135,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sweetPro
   },
   body: JSON.stringify({
     connectionId,
-    "invitations[].contentType": "team",
-    "invitations[].permission": "view",
-    "invitations[].objectId": 1,
-    "invitations[].toUserId": "https://www.sweetprocess.com/api/v1/users/32010/"
+    arguments: {
+      "invitations[].contentType": "team",
+      "invitations[].permission": "view",
+      "invitations[].objectId": 1,
+      "invitations[].toUserId": "https://www.sweetprocess.com/api/v1/users/32010/"
+    }
   })
 });
 

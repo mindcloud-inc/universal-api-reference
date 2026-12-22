@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Basecamp connection described in [a
 Retrieves authorization details and accessible accounts from Basecamp.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/basecamp/latest/actions/get-authorization?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/basecamp/actions/get-authorization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/basecamp/latest/actions/get-authorization?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/basecamp/actions/get-authorization/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,27 +49,31 @@ See the full [Get Authorization action reference](actions/get-authorization.md),
 Marks a to-do as completed in Basecamp.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/basecamp/latest/actions/complete-todo" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/basecamp/actions/complete-todo/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "6172410",
-  "todoId": "9660797208"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "6172410",
+    "todoId": "9660797208"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/basecamp/latest/actions/complete-todo', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/basecamp/actions/complete-todo/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "6172410",
-    "todoId": "9660797208"
+    arguments: {
+      "accountId": "6172410",
+      "todoId": "9660797208"
+    }
   })
 });
 

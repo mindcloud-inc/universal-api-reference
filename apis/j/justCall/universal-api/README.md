@@ -11,70 +11,77 @@ Manage calls, texts, contacts, and phone numbers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List All Users](actions/list-all-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/justCall/latest/actions/list-all-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/justCall/actions/list-all-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Call Recording](actions/download-call-recording.md) | GET | Downloads a call recording from JustCall. |
-| [Get a Call](actions/get-a-call.md) | GET | Retrieves a call from JustCall. |
-| [Get Call Journey](actions/get-call-journey.md) | GET | Retrieves a call journey from JustCall. |
-| [List All Calls](actions/list-all-calls.md) | GET | Retrieves calls from JustCall. |
-| [Update a Call](actions/update-a-call.md) | PUT | Updates an existing call in JustCall. |
+| [Download Call Recording](actions/download-call-recording.md) | read | Downloads a call recording from JustCall. |
+| [Get a Call](actions/get-a-call.md) | read | Retrieves a call from JustCall. |
+| [Get Call Journey](actions/get-call-journey.md) | read | Retrieves a call journey from JustCall. |
+| [List All Calls](actions/list-all-calls.md) | read | Retrieves calls from JustCall. |
+| [Update a Call](actions/update-a-call.md) | update | Updates an existing call in JustCall. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Add Contacts to Blacklist](actions/bulk-add-contacts-to-blacklist.md) | POST | Adds contacts to the JustCall blacklist. |
-| [Create Contact](actions/create-contact.md) | POST | Creates a contact in JustCall. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from JustCall. |
-| [Get a Contact](actions/get-a-contact.md) | GET | Retrieves a contact from JustCall. |
-| [List All Contacts](actions/list-all-contacts.md) | GET | Retrieves contacts from JustCall. |
-| [List Blacklisted Contacts](actions/list-blacklisted-contacts.md) | GET | Retrieves blacklisted contacts from JustCall. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in JustCall. |
-| [Update Contact Status](actions/update-contact-status.md) | PUT | Updates contact status in JustCall. |
+| [Bulk Add Contacts to Blacklist](actions/bulk-add-contacts-to-blacklist.md) | create | Adds contacts to the JustCall blacklist. |
+| [Create Contact](actions/create-contact.md) | create | Creates a contact in JustCall. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from JustCall. |
+| [Get a Contact](actions/get-a-contact.md) | read | Retrieves a contact from JustCall. |
+| [List All Contacts](actions/list-all-contacts.md) | read | Retrieves contacts from JustCall. |
+| [List Blacklisted Contacts](actions/list-blacklisted-contacts.md) | read | Retrieves blacklisted contacts from JustCall. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in JustCall. |
+| [Update Contact Status](actions/update-contact-status.md) | update | Updates contact status in JustCall. |
 
 ### Phone Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a Phone Number](actions/get-a-phone-number.md) | GET | Retrieves a phone number from JustCall. |
-| [List All Phone Numbers](actions/list-all-phone-numbers.md) | GET | Retrieves phone numbers from JustCall. |
+| [Get a Phone Number](actions/get-a-phone-number.md) | read | Retrieves a phone number from JustCall. |
+| [List All Phone Numbers](actions/list-all-phone-numbers.md) | read | Retrieves phone numbers from JustCall. |
 
 ### Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Reply](actions/check-reply.md) | GET | Checks for a reply in JustCall. |
-| [Get a Text](actions/get-a-text.md) | GET | Retrieves a text from JustCall. |
-| [List All Texts](actions/list-all-texts.md) | GET | Retrieves texts from JustCall. |
-| [Send SMS/MMS](actions/send-sms-mms.md) | POST | Creates an SMS or MMS message in JustCall. |
+| [Check Reply](actions/check-reply.md) | read | Checks for a reply in JustCall. |
+| [Get a Text](actions/get-a-text.md) | read | Retrieves a text from JustCall. |
+| [List All Texts](actions/list-all-texts.md) | read | Retrieves texts from JustCall. |
+| [Send SMS/MMS](actions/send-sms-mms.md) | create | Creates an SMS or MMS message in JustCall. |
 
 ### Thread
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a Thread](actions/get-a-thread.md) | GET | Retrieves a text thread from JustCall. |
-| [List All Threads](actions/list-all-threads.md) | GET | Retrieves text threads from JustCall. |
+| [Get a Thread](actions/get-a-thread.md) | read | Retrieves a text thread from JustCall. |
+| [List All Threads](actions/list-all-threads.md) | read | Retrieves text threads from JustCall. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a User](actions/get-a-user.md) | GET | Retrieves a user from JustCall. |
-| [List All Users](actions/list-all-users.md) | GET | Retrieves users from JustCall. |
-| [Update User Availability](actions/update-user-availability.md) | PUT | Updates user availability in JustCall. |
+| [Get a User](actions/get-a-user.md) | read | Retrieves a user from JustCall. |
+| [List All Users](actions/list-all-users.md) | read | Retrieves users from JustCall. |
+| [Update User Availability](actions/update-user-availability.md) | update | Updates user availability in JustCall. |
 

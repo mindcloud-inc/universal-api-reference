@@ -3,26 +3,28 @@
 Collects user consent for guidance services in Bridge.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bridge/latest/actions/collect-user-consent-for-guidance-services
+POST https://connect.mindcloud.co/v2/universal/apps/bridge/actions/collect-user-consent-for-guidance-services/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bridge `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bridge `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bridge/latest/actions/collect-user-consent-for-guidance-services" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bridge/actions/collect-user-consent-for-guidance-services/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userUuid": "string",
-  "companyIdentificationNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userUuid": "string",
+    "companyIdentificationNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bridge/latest/actions/collect-user-consent-for-guidance-services', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bridge/actions/collect-user-consent-for-guidance-services/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bridge/l
   },
   body: JSON.stringify({
     connectionId,
-    "userUuid": "string",
-    "companyIdentificationNumber": "string"
+    arguments: {
+      "userUuid": "string",
+      "companyIdentificationNumber": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

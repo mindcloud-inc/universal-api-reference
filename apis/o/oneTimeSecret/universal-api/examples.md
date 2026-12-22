@@ -7,19 +7,26 @@ These examples use the MindCloud API key and One-Time Secret connection describe
 Retrieves recent secret receipts from One-Time Secret.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneTimeSecret/latest/actions/v2-list-receipts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneTimeSecret/actions/v2-list-receipts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneTimeSecret/latest/actions/v2-list-receipts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneTimeSecret/actions/v2-list-receipts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,18 +59,20 @@ See the full [List Receipts action reference](actions/v2-list-receipts.md), or [
 Creates a new secret from provided content in One-Time Secret.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oneTimeSecret/latest/actions/v2-conceal-secret" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneTimeSecret/actions/v2-conceal-secret/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "secret.shareDomain": "us.onetimesecret.com",
-  "secret.secret": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "secret.shareDomain": "us.onetimesecret.com",
+    "secret.secret": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneTimeSecret/latest/actions/v2-conceal-secret', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneTimeSecret/actions/v2-conceal-secret/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,8 +80,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oneTimeS
   },
   body: JSON.stringify({
     connectionId,
-    "secret.shareDomain": "us.onetimesecret.com",
-    "secret.secret": "string"
+    arguments: {
+      "secret.shareDomain": "us.onetimesecret.com",
+      "secret.secret": "string"
+    }
   })
 });
 

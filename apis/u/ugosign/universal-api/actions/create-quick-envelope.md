@@ -3,29 +3,31 @@
 Creates a contact, contract, and envelope in Ugosign.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ugosign/latest/actions/create-quick-envelope
+POST https://connect.mindcloud.co/v2/universal/apps/ugosign/actions/create-quick-envelope/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ugosign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ugosign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ugosign/latest/actions/create-quick-envelope" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ugosign/actions/create-quick-envelope/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contact.email": "ava@example.com",
-  "contract.file": "string",
-  "contract.title": "string",
-  "envelope.initiatorEmail": "ava@example.com",
-  "envelope.level": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contact.email": "ava@example.com",
+    "contract.file": "string",
+    "contract.title": "string",
+    "envelope.initiatorEmail": "ava@example.com",
+    "envelope.level": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ugosign/latest/actions/create-quick-envelope', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ugosign/actions/create-quick-envelope/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ugosign/
   },
   body: JSON.stringify({
     connectionId,
-    "contact.email": "ava@example.com",
-    "contract.file": "string",
-    "contract.title": "string",
-    "envelope.initiatorEmail": "ava@example.com",
-    "envelope.level": "string"
+    arguments: {
+      "contact.email": "ava@example.com",
+      "contract.file": "string",
+      "contract.title": "string",
+      "envelope.initiatorEmail": "ava@example.com",
+      "envelope.level": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 Creates a new custom voice in CAMB.AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cAMBAI/latest/actions/create-custom-voice
+POST https://connect.mindcloud.co/v2/universal/apps/cAMBAI/actions/create-custom-voice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CAMB.AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CAMB.AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cAMBAI/latest/actions/create-custom-voice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cAMBAI/actions/create-custom-voice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "voiceName": "Ava Chen",
-  "gender": 1,
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "voiceName": "Ava Chen",
+    "gender": 1,
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cAMBAI/latest/actions/create-custom-voice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cAMBAI/actions/create-custom-voice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cAMBAI/l
   },
   body: JSON.stringify({
     connectionId,
-    "voiceName": "Ava Chen",
-    "gender": 1,
-    "file": "string"
+    arguments: {
+      "voiceName": "Ava Chen",
+      "gender": 1,
+      "file": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

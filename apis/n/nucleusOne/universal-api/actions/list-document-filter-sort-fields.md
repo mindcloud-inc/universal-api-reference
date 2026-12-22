@@ -3,29 +3,40 @@
 Retrieves document filter and sort fields from Nucleus One.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/nucleusOne/latest/actions/list-document-filter-sort-fields
+POST https://connect.mindcloud.co/v2/universal/apps/nucleusOne/actions/list-document-filter-sort-fields/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nucleus One `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nucleus One `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nucleusOne/latest/actions/list-document-filter-sort-fields?connectionId=$CONNECTION_ID&organizationId=Enter%20organizationId&projectId=Enter%20projectId" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nucleusOne/actions/list-document-filter-sort-fields/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "Enter organizationId",
+    "projectId": "Enter projectId"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "organizationId": "Enter organizationId",
-  "projectId": "Enter projectId"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nucleusOne/latest/actions/list-document-filter-sort-fields?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nucleusOne/actions/list-document-filter-sort-fields/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "organizationId": "Enter organizationId",
+      "projectId": "Enter projectId"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

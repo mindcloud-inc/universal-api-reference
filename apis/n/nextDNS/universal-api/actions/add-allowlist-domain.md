@@ -3,26 +3,28 @@
 Creates an allowlist domain entry in a NextDNS profile.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nextDNS/latest/actions/add-allowlist-domain
+POST https://connect.mindcloud.co/v2/universal/apps/nextDNS/actions/add-allowlist-domain/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NextDNS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NextDNS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nextDNS/latest/actions/add-allowlist-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextDNS/actions/add-allowlist-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "profileId": "string",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileId": "string",
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nextDNS/latest/actions/add-allowlist-domain', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextDNS/actions/add-allowlist-domain/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nextDNS/
   },
   body: JSON.stringify({
     connectionId,
-    "profileId": "string",
-    "id": "string"
+    arguments: {
+      "profileId": "string",
+      "id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

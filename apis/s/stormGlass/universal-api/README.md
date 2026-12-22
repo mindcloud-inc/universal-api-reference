@@ -10,70 +10,78 @@ Storm Glass provides global weather, marine, tide, astronomy, solar, bio, histor
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Astronomy](actions/get-astronomy.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stormGlass/latest/actions/get-astronomy?connectionId=$CONNECTION_ID&lat=37.7749&lng=-122.4194" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stormGlass/actions/get-astronomy/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lat": "37.7749",
+    "lng": "-122.4194"
+  }
+}'
 ```
 
 ## Actions (9)
 
 ### Astronomy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Astronomy](actions/get-astronomy.md) | GET | Retrieves astronomy data from Storm Glass. |
+| [Get Astronomy](actions/get-astronomy.md) | read | Retrieves astronomy data from Storm Glass. |
 
 ### Biodata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bio Data](actions/get-bio-data.md) | GET | Retrieves bio data from Storm Glass. |
+| [Get Bio Data](actions/get-bio-data.md) | read | Retrieves bio data from Storm Glass. |
 
 ### Elevation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Elevation](actions/get-elevation.md) | GET | Retrieves elevation data from Storm Glass. |
+| [Get Elevation](actions/get-elevation.md) | read | Retrieves elevation data from Storm Glass. |
 
 ### Historicalweather
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Historical Weather](actions/get-historical-weather.md) | GET | Retrieves historical weather data from Storm Glass. |
+| [Get Historical Weather](actions/get-historical-weather.md) | read | Retrieves historical weather data from Storm Glass. |
 
 ### Marineforecast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Marine Forecast](actions/get-marine-forecast.md) | GET | Retrieves marine weather forecasts from Storm Glass. |
+| [Get Marine Forecast](actions/get-marine-forecast.md) | read | Retrieves marine weather forecasts from Storm Glass. |
 
 ### Solardata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Solar Data](actions/get-solar-data.md) | GET | Retrieves solar data from Storm Glass. |
+| [Get Solar Data](actions/get-solar-data.md) | read | Retrieves solar data from Storm Glass. |
 
 ### Tideextreme
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tide Extremes](actions/get-tide-extremes.md) | GET | Retrieves tide extremes from Storm Glass. |
+| [Get Tide Extremes](actions/get-tide-extremes.md) | read | Retrieves tide extremes from Storm Glass. |
 
 ### Tidesealevel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tide Sea Level](actions/get-tide-sea-level.md) | GET | Retrieves tide sea-level data from Storm Glass. |
+| [Get Tide Sea Level](actions/get-tide-sea-level.md) | read | Retrieves tide sea-level data from Storm Glass. |
 
 ### Weatherforecast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Weather Forecast](actions/get-weather-forecast.md) | GET | Retrieves weather forecasts from Storm Glass. |
+| [Get Weather Forecast](actions/get-weather-forecast.md) | read | Retrieves weather forecasts from Storm Glass. |
 

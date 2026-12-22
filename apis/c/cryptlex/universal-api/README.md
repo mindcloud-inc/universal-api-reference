@@ -11,75 +11,82 @@ Cryptlex is a software licensing and entitlement management platform for product
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cryptlex/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cryptlex/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Activation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activation](actions/get-activation.md) | GET | Retrieves an activation from Cryptlex. |
-| [List Activations](actions/list-activations.md) | GET | Retrieves activations from Cryptlex. |
+| [Get Activation](actions/get-activation.md) | read | Retrieves an activation from Cryptlex. |
+| [List Activations](actions/list-activations.md) | read | Retrieves activations from Cryptlex. |
 
 ### License
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create License](actions/create-license.md) | POST | Creates a license in Cryptlex. |
-| [Extend License](actions/extend-license.md) | PUT | Extends a license in Cryptlex. |
-| [Get License](actions/get-license.md) | GET | Retrieves a license from Cryptlex. |
-| [List Licenses](actions/list-licenses.md) | GET | Retrieves licenses from Cryptlex. |
-| [Renew License](actions/renew-license.md) | PUT | Renews a license in Cryptlex. |
-| [Update License](actions/update-license.md) | PUT | Updates an existing license in Cryptlex. |
+| [Create License](actions/create-license.md) | create | Creates a license in Cryptlex. |
+| [Extend License](actions/extend-license.md) | update | Extends a license in Cryptlex. |
+| [Get License](actions/get-license.md) | read | Retrieves a license from Cryptlex. |
+| [List Licenses](actions/list-licenses.md) | read | Retrieves licenses from Cryptlex. |
+| [Renew License](actions/renew-license.md) | update | Renews a license in Cryptlex. |
+| [Update License](actions/update-license.md) | update | Updates an existing license in Cryptlex. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a product in Cryptlex. |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Cryptlex. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Cryptlex. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in Cryptlex. |
+| [Create Product](actions/create-product.md) | create | Creates a product in Cryptlex. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Cryptlex. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Cryptlex. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in Cryptlex. |
 
 ### Release
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Release](actions/create-release.md) | POST | Creates a release in Cryptlex. |
-| [Get Release](actions/get-release.md) | GET | Retrieves a release from Cryptlex. |
-| [List Releases](actions/list-releases.md) | GET | Retrieves releases from Cryptlex. |
-| [Publish Release](actions/publish-release.md) | PUT | Publishes a release in Cryptlex. |
+| [Create Release](actions/create-release.md) | create | Creates a release in Cryptlex. |
+| [Get Release](actions/get-release.md) | read | Retrieves a release from Cryptlex. |
+| [List Releases](actions/list-releases.md) | read | Retrieves releases from Cryptlex. |
+| [Publish Release](actions/publish-release.md) | update | Publishes a release in Cryptlex. |
 
 ### Release Platform
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Release Platform](actions/create-release-platform.md) | POST | Creates a release platform in Cryptlex. |
+| [Create Release Platform](actions/create-release-platform.md) | create | Creates a release platform in Cryptlex. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a user in Cryptlex. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Cryptlex. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Cryptlex. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in Cryptlex. |
+| [Create User](actions/create-user.md) | create | Creates a user in Cryptlex. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Cryptlex. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Cryptlex. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in Cryptlex. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a webhook in Cryptlex. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from Cryptlex. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Cryptlex. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a webhook in Cryptlex. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from Cryptlex. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Cryptlex. |
 

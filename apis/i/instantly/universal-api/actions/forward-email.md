@@ -3,29 +3,31 @@
 Forwards an email in Instantly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/instantly/latest/actions/forward-email
+POST https://connect.mindcloud.co/v2/universal/apps/instantly/actions/forward-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Instantly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Instantly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/instantly/latest/actions/forward-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instantly/actions/forward-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "replyToUuid": "string",
-  "eaccount": "string",
-  "toAddressEmailList": "ava@example.com",
-  "subject": "string",
-  "body": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "replyToUuid": "string",
+    "eaccount": "string",
+    "toAddressEmailList": "ava@example.com",
+    "subject": "string",
+    "body": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/instantly/latest/actions/forward-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instantly/actions/forward-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/instantl
   },
   body: JSON.stringify({
     connectionId,
-    "replyToUuid": "string",
-    "eaccount": "string",
-    "toAddressEmailList": "ava@example.com",
-    "subject": "string",
-    "body": {}
+    arguments: {
+      "replyToUuid": "string",
+      "eaccount": "string",
+      "toAddressEmailList": "ava@example.com",
+      "subject": "string",
+      "body": {}
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

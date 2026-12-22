@@ -3,28 +3,30 @@
 Creates a document in AlgoDocs from base64 content.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/algoDocs/latest/actions/upload-document-with-base64
+POST https://connect.mindcloud.co/v2/universal/apps/algoDocs/actions/upload-document-with-base64/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AlgoDocs `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AlgoDocs `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/algoDocs/latest/actions/upload-document-with-base64" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/algoDocs/actions/upload-document-with-base64/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "extractorId": "string",
-  "folderId": "string",
-  "fileBase64": "string",
-  "filename": "SampleDocument.pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "extractorId": "string",
+    "folderId": "string",
+    "fileBase64": "string",
+    "filename": "SampleDocument.pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/algoDocs/latest/actions/upload-document-with-base64', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/algoDocs/actions/upload-document-with-base64/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/algoDocs
   },
   body: JSON.stringify({
     connectionId,
-    "extractorId": "string",
-    "folderId": "string",
-    "fileBase64": "string",
-    "filename": "SampleDocument.pdf"
+    arguments: {
+      "extractorId": "string",
+      "folderId": "string",
+      "fileBase64": "string",
+      "filename": "SampleDocument.pdf"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

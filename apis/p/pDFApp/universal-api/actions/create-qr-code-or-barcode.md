@@ -3,28 +3,30 @@
 Creates a QR code or barcode in PDF-app.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pDFApp/latest/actions/create-qr-code-or-barcode
+POST https://connect.mindcloud.co/v2/universal/apps/pDFApp/actions/create-qr-code-or-barcode/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PDF-app `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PDF-app `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pDFApp/latest/actions/create-qr-code-or-barcode" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFApp/actions/create-qr-code-or-barcode/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "string",
-  "texts[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "string",
+    "texts[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFApp/latest/actions/create-qr-code-or-barcode', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFApp/actions/create-qr-code-or-barcode/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFApp/l
   },
   body: JSON.stringify({
     connectionId,
-    "type": "string",
-    "texts[]": ["string"]
+    arguments: {
+      "type": "string",
+      "texts[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

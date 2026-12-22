@@ -3,29 +3,40 @@
 Deletes a LoudVoice vote from OneAll.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/oneAll/latest/actions/delete-vote
+POST https://connect.mindcloud.co/v2/universal/apps/oneAll/actions/delete-vote/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OneAll `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OneAll `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/oneAll/latest/actions/delete-vote?connectionId=$CONNECTION_ID&authorToken=string&commentToken=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneAll/actions/delete-vote/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "authorToken": "string",
+    "commentToken": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "authorToken": "string",
-  "commentToken": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneAll/latest/actions/delete-vote?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneAll/actions/delete-vote/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "authorToken": "string",
+      "commentToken": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

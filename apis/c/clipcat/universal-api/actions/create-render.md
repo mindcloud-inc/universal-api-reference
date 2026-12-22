@@ -3,32 +3,34 @@
 Creates a new video render request in Clipcat.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clipcat/latest/actions/create-render
+POST https://connect.mindcloud.co/v2/universal/apps/clipcat/actions/create-render/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clipcat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clipcat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clipcat/latest/actions/create-render" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clipcat/actions/create-render/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "modifications[]": [
-    {
-      "text": "Validator test",
-      "scene": "Scene 1",
-      "object": "_sample_object"
-    }
-  ],
-  "template": "sample-template-uid"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "modifications[]": [
+      {
+        "text": "Validator test",
+        "scene": "Scene 1",
+        "object": "_sample_object"
+      }
+    ],
+    "template": "sample-template-uid"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clipcat/latest/actions/create-render', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clipcat/actions/create-render/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -36,8 +38,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clipcat/
   },
   body: JSON.stringify({
     connectionId,
-    "modifications[]": [{"text":"Validator test","scene":"Scene 1","object":"_sample_object"}],
-    "template": "sample-template-uid"
+    arguments: {
+      "modifications[]": [{"text":"Validator test","scene":"Scene 1","object":"_sample_object"}],
+      "template": "sample-template-uid"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,30 +3,42 @@
 Retrieves likely US race and ethnicity for a name in Namsor by ZIP5.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/namsor/latest/actions/name-us-race-ethnicity-zip5
+POST https://connect.mindcloud.co/v2/universal/apps/namsor/actions/name-us-race-ethnicity-zip5/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Namsor `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Namsor `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/namsor/latest/actions/name-us-race-ethnicity-zip5?connectionId=$CONNECTION_ID&firstName=Ava&lastName=Chen&zip5Code=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/namsor/actions/name-us-race-ethnicity-zip5/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "zip5Code": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "zip5Code": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/namsor/latest/actions/name-us-race-ethnicity-zip5?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/namsor/actions/name-us-race-ethnicity-zip5/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "zip5Code": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

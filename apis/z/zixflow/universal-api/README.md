@@ -11,81 +11,86 @@ Zixflow is an AI-powered customer engagement platform that combines CRM, lists, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get List of Workspace Members](actions/get-list-of-workspace-members.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zixflow/latest/actions/get-list-of-workspace-members?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zixflow/actions/get-list-of-workspace-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Activity](actions/create-activity.md) | POST | Creates a new activity in Zixflow. |
-| [Get Activity By ID](actions/get-activity-by-id.md) | GET | Retrieves an activity from Zixflow. |
-| [Get List of Activities](actions/get-list-of-activities.md) | GET | Retrieves activities from Zixflow. |
-| [Update Activity](actions/update-activity.md) | PUT | Updates an existing activity in Zixflow. |
+| [Create Activity](actions/create-activity.md) | create | Creates a new activity in Zixflow. |
+| [Get Activity By ID](actions/get-activity-by-id.md) | read | Retrieves an activity from Zixflow. |
+| [Get List of Activities](actions/get-list-of-activities.md) | read | Retrieves activities from Zixflow. |
+| [Update Activity](actions/update-activity.md) | update | Updates an existing activity in Zixflow. |
 
 ### Attribute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Attribute](actions/create-custom-attribute.md) | POST | Creates a new custom attribute in Zixflow. |
-| [Get Attribute By ID](actions/get-attribute-by-id.md) | GET | Retrieves an attribute from Zixflow. |
-| [Get List of Attributes](actions/get-list-of-attributes.md) | GET | Retrieves attributes from Zixflow. |
-| [Update Custom Attribute](actions/update-custom-attribute.md) | PUT | Updates an existing custom attribute in Zixflow. |
+| [Create Custom Attribute](actions/create-custom-attribute.md) | create | Creates a new custom attribute in Zixflow. |
+| [Get Attribute By ID](actions/get-attribute-by-id.md) | read | Retrieves an attribute from Zixflow. |
+| [Get List of Attributes](actions/get-list-of-attributes.md) | read | Retrieves attributes from Zixflow. |
+| [Update Custom Attribute](actions/update-custom-attribute.md) | update | Updates an existing custom attribute in Zixflow. |
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection By ID](actions/get-collection-by-id.md) | GET | Retrieves a collection from Zixflow. |
-| [Get List of Collections](actions/get-list-of-collections.md) | GET | Retrieves collections from Zixflow. |
+| [Get Collection By ID](actions/get-collection-by-id.md) | read | Retrieves a collection from Zixflow. |
+| [Get List of Collections](actions/get-list-of-collections.md) | read | Retrieves collections from Zixflow. |
 
 ### Collection Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Collection Record](actions/create-collection-record.md) | POST | Creates a new collection record in Zixflow. |
-| [Delete Collection Record By ID](actions/delete-collection-record-by-id.md) | DELETE | Deletes an existing collection record from Zixflow. |
-| [Get Collection Record By ID](actions/get-collection-record-by-id.md) | GET | Retrieves a collection record from Zixflow. |
-| [Get List of Collection Records](actions/get-list-of-collection-records.md) | GET | Retrieves collection records from Zixflow. |
-| [Update Collection Record](actions/update-collection-record.md) | PUT | Updates an existing collection record in Zixflow. |
+| [Create Collection Record](actions/create-collection-record.md) | create | Creates a new collection record in Zixflow. |
+| [Delete Collection Record By ID](actions/delete-collection-record-by-id.md) | delete | Deletes an existing collection record from Zixflow. |
+| [Get Collection Record By ID](actions/get-collection-record-by-id.md) | read | Retrieves a collection record from Zixflow. |
+| [Get List of Collection Records](actions/get-list-of-collection-records.md) | read | Retrieves collection records from Zixflow. |
+| [Update Collection Record](actions/update-collection-record.md) | update | Updates an existing collection record in Zixflow. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get List By ID](actions/get-list-by-id.md) | GET | Retrieves a list from Zixflow. |
-| [Get List of Lists](actions/get-list-of-lists.md) | GET | Retrieves lists from Zixflow. |
+| [Get List By ID](actions/get-list-by-id.md) | read | Retrieves a list from Zixflow. |
+| [Get List of Lists](actions/get-list-of-lists.md) | read | Retrieves lists from Zixflow. |
 
 ### List Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List Entry](actions/create-list-entry.md) | POST | Creates a new list entry in Zixflow. |
-| [Delete List Entry By ID](actions/delete-list-entry-by-id.md) | DELETE | Deletes an existing list entry from Zixflow. |
-| [Get List Entry By ID](actions/get-list-entry-by-id.md) | GET | Retrieves a list entry from Zixflow. |
-| [Get List of List Entries](actions/get-list-of-list-entries.md) | GET | Retrieves list entries from Zixflow. |
-| [Update List Entry](actions/update-list-entry.md) | PUT | Updates an existing list entry in Zixflow. |
+| [Create List Entry](actions/create-list-entry.md) | create | Creates a new list entry in Zixflow. |
+| [Delete List Entry By ID](actions/delete-list-entry-by-id.md) | delete | Deletes an existing list entry from Zixflow. |
+| [Get List Entry By ID](actions/get-list-entry-by-id.md) | read | Retrieves a list entry from Zixflow. |
+| [Get List of List Entries](actions/get-list-of-list-entries.md) | read | Retrieves list entries from Zixflow. |
+| [Update List Entry](actions/update-list-entry.md) | update | Updates an existing list entry in Zixflow. |
 
 ### Template Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get WhatsApp Template Variables](actions/get-whatsapp-template-variables.md) | GET | Retrieves WhatsApp template variables from Zixflow. |
+| [Get WhatsApp Template Variables](actions/get-whatsapp-template-variables.md) | read | Retrieves WhatsApp template variables from Zixflow. |
 
 ### Workspace Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get List of Workspace Members](actions/get-list-of-workspace-members.md) | GET | Retrieves workspace members from Zixflow. |
-| [Get Workspace Member By ID](actions/get-workspace-member-by-id.md) | GET | Retrieves a workspace member from Zixflow. |
+| [Get List of Workspace Members](actions/get-list-of-workspace-members.md) | read | Retrieves workspace members from Zixflow. |
+| [Get Workspace Member By ID](actions/get-workspace-member-by-id.md) | read | Retrieves a workspace member from Zixflow. |
 

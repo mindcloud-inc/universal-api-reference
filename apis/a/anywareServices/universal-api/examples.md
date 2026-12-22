@@ -7,19 +7,21 @@ These examples use the MindCloud API key and Anyware Services connection describ
 Creates a page and imported content at the site root in Anyware Services.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/anywareServices/latest/actions/import-content-at-root" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/anywareServices/actions/import-content-at-root/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "site": "string",
-  "lang": "string",
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "site": "string",
+    "lang": "string",
+    "content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/anywareServices/latest/actions/import-content-at-root', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/anywareServices/actions/import-content-at-root/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -27,9 +29,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/anywareS
   },
   body: JSON.stringify({
     connectionId,
-    "site": "string",
-    "lang": "string",
-    "content": "string"
+    arguments: {
+      "site": "string",
+      "lang": "string",
+      "content": "string"
+    }
   })
 });
 

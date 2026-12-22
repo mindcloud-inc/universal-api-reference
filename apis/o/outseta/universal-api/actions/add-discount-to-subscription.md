@@ -3,26 +3,28 @@
 Adds a discount to a subscription in Outseta.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/outseta/latest/actions/add-discount-to-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/outseta/actions/add-discount-to-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Outseta `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Outseta `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/outseta/latest/actions/add-discount-to-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/outseta/actions/add-discount-to-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subscriptionUid": "string",
-  "discountUid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscriptionUid": "string",
+    "discountUid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/outseta/latest/actions/add-discount-to-subscription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/outseta/actions/add-discount-to-subscription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/outseta/
   },
   body: JSON.stringify({
     connectionId,
-    "subscriptionUid": "string",
-    "discountUid": "string"
+    arguments: {
+      "subscriptionUid": "string",
+      "discountUid": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

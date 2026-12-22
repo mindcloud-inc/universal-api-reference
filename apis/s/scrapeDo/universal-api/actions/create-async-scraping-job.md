@@ -3,27 +3,29 @@
 Creates a new async scraping job in Scrape do.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/scrapeDo/latest/actions/create-async-scraping-job
+POST https://connect.mindcloud.co/v2/universal/apps/scrapeDo/actions/create-async-scraping-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Scrape do `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Scrape do `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scrapeDo/latest/actions/create-async-scraping-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeDo/actions/create-async-scraping-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targets[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targets[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeDo/latest/actions/create-async-scraping-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeDo/actions/create-async-scraping-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeDo
   },
   body: JSON.stringify({
     connectionId,
-    "targets[]": ["string"]
+    arguments: {
+      "targets[]": ["string"]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

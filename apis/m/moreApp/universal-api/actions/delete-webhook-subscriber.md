@@ -3,29 +3,40 @@
 Deletes a webhook subscriber from MoreApp.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/moreApp/latest/actions/delete-webhook-subscriber
+POST https://connect.mindcloud.co/v2/universal/apps/moreApp/actions/delete-webhook-subscriber/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MoreApp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MoreApp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/moreApp/latest/actions/delete-webhook-subscriber?connectionId=$CONNECTION_ID&customerId=209321&subscriberId=69bc44ef924bd75a32933a4a" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moreApp/actions/delete-webhook-subscriber/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "209321",
+    "subscriberId": "69bc44ef924bd75a32933a4a"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "customerId": "209321",
-  "subscriberId": "69bc44ef924bd75a32933a4a"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/moreApp/latest/actions/delete-webhook-subscriber?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moreApp/actions/delete-webhook-subscriber/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customerId": "209321",
+      "subscriberId": "69bc44ef924bd75a32933a4a"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

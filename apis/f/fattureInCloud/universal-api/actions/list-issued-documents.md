@@ -3,33 +3,46 @@
 Retrieves issued documents from Fatture in Cloud.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/fattureInCloud/latest/actions/list-issued-documents
+POST https://connect.mindcloud.co/v2/universal/apps/fattureInCloud/actions/list-issued-documents/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fatture in Cloud `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fatture in Cloud `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`), [sorting](../sorting.md) (`sort`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fattureInCloud/latest/actions/list-issued-documents?connectionId=$CONNECTION_ID&limit=25&offset=0&companyId=1&type=credit_note" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fattureInCloud/actions/list-issued-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": 1,
+    "type": "credit_note"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "companyId": "1",
-  "type": "credit_note"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fattureInCloud/latest/actions/list-issued-documents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fattureInCloud/actions/list-issued-documents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyId": 1,
+      "type": "credit_note"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -37,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

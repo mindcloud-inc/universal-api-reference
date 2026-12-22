@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SendPulse connection described in [
 Retrieves account profile information from SendPulse.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/get-account-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/get-account-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/get-account-information?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/get-account-information/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,18 +66,20 @@ See the full [Get Account Information action reference](actions/get-account-info
 Creates subscribers in a SendPulse mailing list.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/add-emails-to-mailing-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/add-emails-to-mailing-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mailingListId": "123456",
-  "emails[]": "user@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mailingListId": "123456",
+    "emails[]": "user@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/add-emails-to-mailing-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/add-emails-to-mailing-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,8 +87,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendPuls
   },
   body: JSON.stringify({
     connectionId,
-    "mailingListId": "123456",
-    "emails[]": "user@example.com"
+    arguments: {
+      "mailingListId": "123456",
+      "emails[]": "user@example.com"
+    }
   })
 });
 

@@ -11,30 +11,35 @@ Create speech audio and browse Botnoi Voice speakers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Speakers](actions/list-speakers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/botnoiVoice/latest/actions/list-speakers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botnoiVoice/actions/list-speakers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Audio V1](actions/generate-audio-v1.md) | POST | Generates audio with Botnoi Voice V1. |
-| [Generate Audio V2](actions/generate-audio-v2.md) | POST | Generates audio with Botnoi Voice V2. |
+| [Generate Audio V1](actions/generate-audio-v1.md) | create | Generates audio with Botnoi Voice V1. |
+| [Generate Audio V2](actions/generate-audio-v2.md) | create | Generates audio with Botnoi Voice V2. |
 
 ### Speaker
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Speakers](actions/list-speakers.md) | GET | Retrieves speakers from Botnoi Voice V2. |
-| [List Speakers V1](actions/list-speakers-v1.md) | GET | Retrieves speakers from Botnoi Voice V1. |
+| [List Speakers](actions/list-speakers.md) | read | Retrieves speakers from Botnoi Voice V2. |
+| [List Speakers V1](actions/list-speakers-v1.md) | read | Retrieves speakers from Botnoi Voice V1. |
 

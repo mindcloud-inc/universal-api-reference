@@ -10,36 +10,43 @@ Saia LTL Freight XML API integration for shipment lookup, pickup scheduling, and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Shipment by PRO Number](actions/get-shipment-by-pro-number.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sAIAEDI/latest/actions/get-shipment-by-pro-number?connectionId=$CONNECTION_ID&ProNumber=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sAIAEDI/actions/get-shipment-by-pro-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ProNumber": "string"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Bill Of Lading
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bill of Lading](actions/create-bill-of-lading.md) | POST | Creates a bill of lading in SAIA EDI. |
+| [Create Bill of Lading](actions/create-bill-of-lading.md) | create | Creates a bill of lading in SAIA EDI. |
 
 ### Pickup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Pickup Request](actions/create-pickup-request.md) | POST | Creates a pickup request in SAIA EDI. |
+| [Create Pickup Request](actions/create-pickup-request.md) | create | Creates a pickup request in SAIA EDI. |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Shipment by Bill of Lading Number](actions/get-shipment-by-bill-of-lading-number.md) | GET | Retrieves a shipment from SAIA EDI by bill of lading number. |
-| [Get Shipment by PO Number](actions/get-shipment-by-po-number.md) | GET | Retrieves a shipment from SAIA EDI by PO number. |
-| [Get Shipment by PRO Number](actions/get-shipment-by-pro-number.md) | GET | Retrieves a shipment from SAIA EDI by PRO number. |
+| [Get Shipment by Bill of Lading Number](actions/get-shipment-by-bill-of-lading-number.md) | read | Retrieves a shipment from SAIA EDI by bill of lading number. |
+| [Get Shipment by PO Number](actions/get-shipment-by-po-number.md) | read | Retrieves a shipment from SAIA EDI by PO number. |
+| [Get Shipment by PRO Number](actions/get-shipment-by-pro-number.md) | read | Retrieves a shipment from SAIA EDI by PRO number. |
 

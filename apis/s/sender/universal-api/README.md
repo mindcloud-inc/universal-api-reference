@@ -11,75 +11,82 @@ Sender: Create campaigns, automate email and SMS, and manage subscribers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Fields](actions/list-fields.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sender/latest/actions/list-fields?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sender/actions/list-fields/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign](actions/create-campaign.md) | POST |  |
-| [Create Transactional Campaign](actions/create-transactional-campaign.md) | POST |  |
-| [Get Campaign](actions/get-campaign.md) | GET |  |
-| [Get Transactional Campaign](actions/get-transactional-campaign.md) | GET |  |
-| [List Campaigns](actions/list-campaigns.md) | GET |  |
-| [Schedule Send](actions/schedule-send.md) | PUT |  |
-| [Send Campaign](actions/send-campaign.md) | PUT |  |
+| [Create Campaign](actions/create-campaign.md) | create |  |
+| [Create Transactional Campaign](actions/create-transactional-campaign.md) | create |  |
+| [Get Campaign](actions/get-campaign.md) | read |  |
+| [Get Transactional Campaign](actions/get-transactional-campaign.md) | read |  |
+| [List Campaigns](actions/list-campaigns.md) | read |  |
+| [Schedule Send](actions/schedule-send.md) | update |  |
+| [Send Campaign](actions/send-campaign.md) | update |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscriber](actions/create-subscriber.md) | POST |  |
-| [Delete Subscriber](actions/delete-subscriber.md) | DELETE |  |
-| [Get Subscriber](actions/get-subscriber.md) | GET |  |
-| [List Subscribers](actions/list-subscribers.md) | GET |  |
-| [List Subscribers in Group](actions/list-subscribers-in-group.md) | GET |  |
-| [Update Subscriber](actions/update-subscriber.md) | PUT |  |
+| [Create Subscriber](actions/create-subscriber.md) | create |  |
+| [Delete Subscriber](actions/delete-subscriber.md) | delete |  |
+| [Get Subscriber](actions/get-subscriber.md) | read |  |
+| [List Subscribers](actions/list-subscribers.md) | read |  |
+| [List Subscribers in Group](actions/list-subscribers-in-group.md) | read |  |
+| [Update Subscriber](actions/update-subscriber.md) | update |  |
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Transactional Email Without Template](actions/send-transactional-email-without-template.md) | POST |  |
+| [Send Transactional Email Without Template](actions/send-transactional-email-without-template.md) | create |  |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscriber Events](actions/list-subscriber-events.md) | GET |  |
+| [List Subscriber Events](actions/list-subscriber-events.md) | read |  |
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fields](actions/list-fields.md) | GET |  |
+| [List Fields](actions/list-fields.md) | read |  |
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Subscriber to Group](actions/add-subscriber-to-group.md) | PUT |  |
-| [Create Group](actions/create-group.md) | POST |  |
-| [Get Group](actions/get-group.md) | GET |  |
-| [List Groups](actions/list-groups.md) | GET |  |
-| [List Segments](actions/list-segments.md) | GET |  |
-| [Remove Subscriber from Group](actions/remove-subscriber-from-group.md) | PUT |  |
-| [Rename Group](actions/rename-group.md) | PUT |  |
+| [Add Subscriber to Group](actions/add-subscriber-to-group.md) | update |  |
+| [Create Group](actions/create-group.md) | create |  |
+| [Get Group](actions/get-group.md) | read |  |
+| [List Groups](actions/list-groups.md) | read |  |
+| [List Segments](actions/list-segments.md) | read |  |
+| [Remove Subscriber from Group](actions/remove-subscriber-from-group.md) | update |  |
+| [Rename Group](actions/rename-group.md) | update |  |
 
 ### Transactional Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transactional Campaigns](actions/list-transactional-campaigns.md) | GET |  |
+| [List Transactional Campaigns](actions/list-transactional-campaigns.md) | read |  |
 

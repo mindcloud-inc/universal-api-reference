@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Data Blaze connection described in 
 Retrieves table rows from Data Blaze.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataBlaze/latest/actions/list-table-rows?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataBlaze/actions/list-table-rows/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dataBlaze/latest/actions/list-table-rows?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataBlaze/actions/list-table-rows/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +58,19 @@ See the full [List Table Rows action reference](actions/list-table-rows.md), or 
 Creates a new table row in Data Blaze.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dataBlaze/latest/actions/create-table-row" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataBlaze/actions/create-table-row/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Jane Doe"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Jane Doe"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataBlaze/latest/actions/create-table-row', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataBlaze/actions/create-table-row/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +78,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dataBlaz
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Jane Doe"
+    arguments: {
+      "name": "Jane Doe"
+    }
   })
 });
 

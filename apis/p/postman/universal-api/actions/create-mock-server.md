@@ -3,26 +3,28 @@
 Creates a new mock server in Postman.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/postman/latest/actions/create-mock-server
+POST https://connect.mindcloud.co/v2/universal/apps/postman/actions/create-mock-server/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Postman `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Postman `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postman/latest/actions/create-mock-server" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postman/actions/create-mock-server/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mock.name": "Ava Chen",
-  "mock.collection": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mock.name": "Ava Chen",
+    "mock.collection": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postman/latest/actions/create-mock-server', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postman/actions/create-mock-server/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/postman/
   },
   body: JSON.stringify({
     connectionId,
-    "mock.name": "Ava Chen",
-    "mock.collection": "string"
+    arguments: {
+      "mock.name": "Ava Chen",
+      "mock.collection": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

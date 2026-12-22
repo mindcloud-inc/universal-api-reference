@@ -11,77 +11,84 @@ Send Pushover notifications and validate users, groups, and devices
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate User or Group](actions/validate-user-or-group.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pushover/latest/actions/validate-user-or-group?connectionId=$CONNECTION_ID&user=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushover/actions/validate-user-or-group/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "user": "string"
+  }
+}'
 ```
 
 ## Actions (16)
 
 ### App Limit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get App Limits](actions/get-app-limits.md) | GET |  |
+| [Get App Limits](actions/get-app-limits.md) | read |  |
 
 ### Glance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Glance](actions/update-glance.md) | PUT |  |
+| [Update Glance](actions/update-glance.md) | update |  |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group](actions/get-group.md) | GET |  |
-| [List Groups](actions/list-groups.md) | GET |  |
-| [Rename Group](actions/rename-group.md) | PUT |  |
+| [Get Group](actions/get-group.md) | read |  |
+| [List Groups](actions/list-groups.md) | read |  |
+| [Rename Group](actions/rename-group.md) | update |  |
 
 ### Group User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User to Group](actions/add-user-to-group.md) | POST |  |
-| [Disable Group User](actions/disable-group-user.md) | PUT |  |
-| [Enable Group User](actions/enable-group-user.md) | PUT |  |
-| [Remove User from Group](actions/remove-user-from-group.md) | DELETE |  |
+| [Add User to Group](actions/add-user-to-group.md) | create |  |
+| [Disable Group User](actions/disable-group-user.md) | update |  |
+| [Enable Group User](actions/enable-group-user.md) | update |  |
+| [Remove User from Group](actions/remove-user-from-group.md) | delete |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Message](actions/send-message.md) | POST |  |
+| [Send Message](actions/send-message.md) | create |  |
 
 ### Receipt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Emergency Receipt](actions/cancel-emergency-receipt.md) | PUT |  |
-| [Cancel Emergency Receipts by Tag](actions/cancel-emergency-receipts-by-tag.md) | PUT |  |
-| [Get Receipt Status](actions/get-receipt-status.md) | GET |  |
+| [Cancel Emergency Receipt](actions/cancel-emergency-receipt.md) | update |  |
+| [Cancel Emergency Receipts by Tag](actions/cancel-emergency-receipts-by-tag.md) | update |  |
+| [Get Receipt Status](actions/get-receipt-status.md) | read |  |
 
 ### Sound
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sounds](actions/list-sounds.md) | GET |  |
+| [List Sounds](actions/list-sounds.md) | read |  |
 
 ### Subscription User Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Migrate Subscription User Key](actions/migrate-subscription-user-key.md) | POST |  |
+| [Migrate Subscription User Key](actions/migrate-subscription-user-key.md) | create |  |
 
 ### User Or Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate User or Group](actions/validate-user-or-group.md) | GET |  |
+| [Validate User or Group](actions/validate-user-or-group.md) | read |  |
 

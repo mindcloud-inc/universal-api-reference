@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Growby connection described in [aut
 Retrieves contacts from Growby.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/growby/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growby/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/growby/latest/actions/list-contacts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growby/actions/list-contacts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -85,18 +94,20 @@ See the full [List Contacts action reference](actions/list-contacts.md), or [try
 Adds a contact to a Growby group by group ID.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/growby/latest/actions/add-contact-to-group-by-group-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growby/actions/add-contact-to-group-by-group-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupId": 1,
-  "contactId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": 1,
+    "contactId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/growby/latest/actions/add-contact-to-group-by-group-id', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growby/actions/add-contact-to-group-by-group-id/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -104,8 +115,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/growby/l
   },
   body: JSON.stringify({
     connectionId,
-    "groupId": 1,
-    "contactId": 1
+    arguments: {
+      "groupId": 1,
+      "contactId": 1
+    }
   })
 });
 

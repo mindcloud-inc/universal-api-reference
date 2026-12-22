@@ -11,29 +11,36 @@ LogRocket provides session replay, product analytics, issue tracking, and Galile
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Highlights Result](actions/get-highlights-result.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/logRocket/latest/actions/get-highlights-result?connectionId=$CONNECTION_ID&id=highlights%20request%20id" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logRocket/actions/get-highlights-result/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "highlights request id"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Highlights Result](actions/get-highlights-result.md) | GET |  |
-| [Request User Highlights](actions/request-user-highlights.md) | POST |  |
+| [Get Highlights Result](actions/get-highlights-result.md) | read |  |
+| [Request User Highlights](actions/request-user-highlights.md) | create |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update User Information](actions/update-user-information.md) | PUT |  |
+| [Update User Information](actions/update-user-information.md) | update |  |
 

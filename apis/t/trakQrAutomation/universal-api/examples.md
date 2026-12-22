@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Trak Qr Automation connection descr
 Retrieves partner balance from Trak Qr Automation.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trakQrAutomation/latest/actions/get-partner-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trakQrAutomation/actions/get-partner-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/trakQrAutomation/latest/actions/get-partner-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trakQrAutomation/actions/get-partner-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,22 +55,24 @@ See the full [Get Partner Balance action reference](actions/get-partner-balance.
 Creates a new attendee for an event in Trak Qr Automation.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/trakQrAutomation/latest/actions/create-attendee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trakQrAutomation/actions/create-attendee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventKey": "string",
-  "attachments[]": [
-    {}
-  ],
-  "attachments[].kind": "string",
-  "attachments[].val": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventKey": "string",
+    "attachments[]": [
+      {}
+    ],
+    "attachments[].kind": "string",
+    "attachments[].val": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trakQrAutomation/latest/actions/create-attendee', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trakQrAutomation/actions/create-attendee/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,10 +80,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/trakQrAu
   },
   body: JSON.stringify({
     connectionId,
-    "eventKey": "string",
-    "attachments[]": [{}],
-    "attachments[].kind": "string",
-    "attachments[].val": "string"
+    arguments: {
+      "eventKey": "string",
+      "attachments[]": [{}],
+      "attachments[].kind": "string",
+      "attachments[].val": "string"
+    }
   })
 });
 

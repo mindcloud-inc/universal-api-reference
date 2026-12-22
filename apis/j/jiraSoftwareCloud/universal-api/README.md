@@ -11,95 +11,100 @@ Jira Software Cloud integration for issues, comments, projects, users, and relat
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Accessible Resources](actions/accessible-resources.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/accessible-resources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/accessible-resources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Comment](actions/add-comment.md) | POST | Creates a new comment in Jira Software Cloud. |
-| [Delete Comment](actions/delete-comment.md) | DELETE | Deletes an existing comment from Jira Software Cloud. |
-| [Get Comment](actions/get-comment.md) | GET | Retrieves a comment from Jira Software Cloud. |
-| [Get Comments](actions/get-comments.md) | GET | Retrieves issue comments from Jira Software Cloud. |
-| [Update Comment](actions/update-comment.md) | PUT | Updates an existing comment in Jira Software Cloud. |
+| [Add Comment](actions/add-comment.md) | create | Creates a new comment in Jira Software Cloud. |
+| [Delete Comment](actions/delete-comment.md) | delete | Deletes an existing comment from Jira Software Cloud. |
+| [Get Comment](actions/get-comment.md) | read | Retrieves a comment from Jira Software Cloud. |
+| [Get Comments](actions/get-comments.md) | read | Retrieves issue comments from Jira Software Cloud. |
+| [Update Comment](actions/update-comment.md) | update | Updates an existing comment in Jira Software Cloud. |
 
 ### Component
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Components Paginated](actions/get-project-components-paginated.md) | GET | Retrieves project components from Jira Software Cloud. |
+| [Get Project Components Paginated](actions/get-project-components-paginated.md) | read | Retrieves project components from Jira Software Cloud. |
 
 ### Issue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Issue](actions/assign-issue.md) | PUT | Updates an issue assignee in Jira Software Cloud. |
-| [Create Issue](actions/create-issue.md) | POST | Creates a new issue in Jira Software Cloud. |
-| [Delete Issue](actions/delete-issue.md) | DELETE | Deletes an existing issue from Jira Software Cloud. |
-| [Edit Issue](actions/edit-issue.md) | PUT | Updates an existing issue in Jira Software Cloud. |
-| [Get Issue](actions/get-issue.md) | GET | Retrieves an issue from Jira Software Cloud. |
-| [Search Issues Using JQL Enhanced Search (GET)](actions/search-issues-using-jql-enhanced-search-get.md) | GET | Finds issues in Jira Software Cloud using JQL. |
-| [Search Issues Using JQL Enhanced Search (POST)](actions/search-issues-using-jql-enhanced-search-post.md) | GET | Finds issues in Jira Software Cloud using JQL. |
-| [Transition Issue](actions/transition-issue.md) | PUT | Transitions an issue in Jira Software Cloud. |
+| [Assign Issue](actions/assign-issue.md) | update | Updates an issue assignee in Jira Software Cloud. |
+| [Create Issue](actions/create-issue.md) | create | Creates a new issue in Jira Software Cloud. |
+| [Delete Issue](actions/delete-issue.md) | delete | Deletes an existing issue from Jira Software Cloud. |
+| [Edit Issue](actions/edit-issue.md) | update | Updates an existing issue in Jira Software Cloud. |
+| [Get Issue](actions/get-issue.md) | read | Retrieves an issue from Jira Software Cloud. |
+| [Search Issues Using JQL Enhanced Search (GET)](actions/search-issues-using-jql-enhanced-search-get.md) | read | Finds issues in Jira Software Cloud using JQL. |
+| [Search Issues Using JQL Enhanced Search (POST)](actions/search-issues-using-jql-enhanced-search-post.md) | read | Finds issues in Jira Software Cloud using JQL. |
+| [Transition Issue](actions/transition-issue.md) | update | Transitions an issue in Jira Software Cloud. |
 
 ### Issue Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Issues Using JQL](actions/count-issues-using-jql.md) | GET | Retrieves an approximate JQL issue count from Jira Software Cloud. |
+| [Count Issues Using JQL](actions/count-issues-using-jql.md) | read | Retrieves an approximate JQL issue count from Jira Software Cloud. |
 
 ### Issue Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Create Metadata Issue Types For Project](actions/get-create-metadata-issue-types-for-project.md) | GET | Retrieves project issue types for Jira Software Cloud issue creation. |
+| [Get Create Metadata Issue Types For Project](actions/get-create-metadata-issue-types-for-project.md) | read | Retrieves project issue types for Jira Software Cloud issue creation. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Jira Software Cloud. |
-| [Get Projects Paginated](actions/get-projects-paginated.md) | GET | Retrieves projects from Jira Software Cloud. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Jira Software Cloud. |
+| [Get Projects Paginated](actions/get-projects-paginated.md) | read | Retrieves projects from Jira Software Cloud. |
 
 ### Project Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Statuses](actions/get-project-statuses.md) | GET | Retrieves project statuses from Jira Software Cloud. |
+| [Get Project Statuses](actions/get-project-statuses.md) | read | Retrieves project statuses from Jira Software Cloud. |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Accessible Resources](actions/accessible-resources.md) | GET | Retrieves accessible Jira Software Cloud sites for this token. |
+| [Accessible Resources](actions/accessible-resources.md) | read | Retrieves accessible Jira Software Cloud sites for this token. |
 
 ### Transition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transitions](actions/get-transitions.md) | GET | Retrieves issue transitions from Jira Software Cloud. |
+| [Get Transitions](actions/get-transitions.md) | read | Retrieves issue transitions from Jira Software Cloud. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current Jira Software Cloud user. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Jira Software Cloud. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current Jira Software Cloud user. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Jira Software Cloud. |
 
 ### Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Versions Paginated](actions/get-project-versions-paginated.md) | GET | Retrieves project versions from Jira Software Cloud. |
+| [Get Project Versions Paginated](actions/get-project-versions-paginated.md) | read | Retrieves project versions from Jira Software Cloud. |
 

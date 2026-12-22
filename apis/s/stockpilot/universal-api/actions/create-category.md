@@ -3,25 +3,27 @@
 Creates a new category in Stockpilot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/stockpilot/latest/actions/create-category
+POST https://connect.mindcloud.co/v2/universal/apps/stockpilot/actions/create-category/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stockpilot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stockpilot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stockpilot/latest/actions/create-category" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stockpilot/actions/create-category/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Audio"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Audio"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stockpilot/latest/actions/create-category', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stockpilot/actions/create-category/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stockpil
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Audio"
+    arguments: {
+      "name": "Audio"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

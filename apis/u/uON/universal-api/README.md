@@ -11,156 +11,161 @@ CRM for travel agencies, tour operators, and travel networks, with endpoints for
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Companies](actions/list-companies.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uON/latest/actions/list-companies?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uON/actions/list-companies/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Bill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bill](actions/get-bill.md) | GET | Retrieves a bill record from U-ON. |
-| [List Bills](actions/list-bills.md) | GET | Retrieves bill records stored in U-ON. |
+| [Get Bill](actions/get-bill.md) | read | Retrieves a bill record from U-ON. |
+| [List Bills](actions/list-bills.md) | read | Retrieves bill records stored in U-ON. |
 
 ### City
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cities](actions/list-cities.md) | GET | Retrieves city records for a country in U-ON. |
+| [List Cities](actions/list-cities.md) | read | Retrieves city records for a country in U-ON. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Companies](actions/list-companies.md) | GET | Retrieves company records stored in U-ON. |
+| [List Companies](actions/list-companies.md) | read | Retrieves company records stored in U-ON. |
 
 ### Company Office
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Offices](actions/list-company-offices.md) | GET | Retrieves company office records stored in U-ON. |
+| [List Company Offices](actions/list-company-offices.md) | read | Retrieves company office records stored in U-ON. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves country records available in U-ON. |
+| [List Countries](actions/list-countries.md) | read | Retrieves country records available in U-ON. |
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves currency records available in U-ON. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves currency records available in U-ON. |
 
 ### Hotel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Hotel](actions/get-hotel.md) | GET | Retrieves a hotel record from U-ON. |
-| [List Hotels](actions/list-hotels.md) | GET | Retrieves hotel records stored in U-ON. |
+| [Get Hotel](actions/get-hotel.md) | read | Retrieves a hotel record from U-ON. |
+| [List Hotels](actions/list-hotels.md) | read | Retrieves hotel records stored in U-ON. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Lead](actions/get-lead.md) | GET | Retrieves a lead record from U-ON. |
-| [List Leads](actions/list-leads.md) | GET | Retrieves lead records stored in U-ON. |
-| [List Leads by Client](actions/list-leads-by-client.md) | GET | Retrieves lead records for a U-ON client. |
-| [List Updated Leads](actions/list-updated-leads.md) | GET | Retrieves leads updated in U-ON within a date range. |
-| [Search Leads](actions/search-leads.md) | GET | Finds leads in U-ON by search criteria. |
+| [Get Lead](actions/get-lead.md) | read | Retrieves a lead record from U-ON. |
+| [List Leads](actions/list-leads.md) | read | Retrieves lead records stored in U-ON. |
+| [List Leads by Client](actions/list-leads-by-client.md) | read | Retrieves lead records for a U-ON client. |
+| [List Updated Leads](actions/list-updated-leads.md) | read | Retrieves leads updated in U-ON within a date range. |
+| [Search Leads](actions/search-leads.md) | read | Finds leads in U-ON by search criteria. |
 
 ### Lead Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lead Statuses](actions/list-lead-statuses.md) | GET | Retrieves lead status records from U-ON. |
+| [List Lead Statuses](actions/list-lead-statuses.md) | read | Retrieves lead status records from U-ON. |
 
 ### Manager
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Manager](actions/get-manager.md) | GET | Retrieves a manager record from U-ON. |
-| [List Managers](actions/list-managers.md) | GET | Retrieves manager records stored in U-ON. |
-| [List Managers by Office](actions/list-managers-by-office.md) | GET | Retrieves manager records for a U-ON office. |
+| [Get Manager](actions/get-manager.md) | read | Retrieves a manager record from U-ON. |
+| [List Managers](actions/list-managers.md) | read | Retrieves manager records stored in U-ON. |
+| [List Managers by Office](actions/list-managers-by-office.md) | read | Retrieves manager records for a U-ON office. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payment](actions/get-payment.md) | GET | Retrieves a payment record from U-ON. |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payment records from U-ON within a date range. |
+| [Get Payment](actions/get-payment.md) | read | Retrieves a payment record from U-ON. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payment records from U-ON within a date range. |
 
 ### Payment Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Statuses](actions/list-payment-statuses.md) | GET | Retrieves payment status records from U-ON. |
+| [List Payment Statuses](actions/list-payment-statuses.md) | read | Retrieves payment status records from U-ON. |
 
 ### Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Request](actions/get-request.md) | GET | Retrieves a request record from U-ON. |
-| [List Closed Requests](actions/list-closed-requests.md) | GET | Retrieves closed requests in U-ON within a date range. |
-| [List Requests](actions/list-requests.md) | GET | Retrieves request records stored in U-ON. |
-| [List Requests by Client](actions/list-requests-by-client.md) | GET | Retrieves request records for a U-ON client. |
-| [List Requests by Tourist](actions/list-requests-by-tourist.md) | GET | Retrieves request records for a U-ON tourist. |
-| [List Updated Requests](actions/list-updated-requests.md) | GET | Retrieves requests updated in U-ON within a date range. |
-| [Search Requests](actions/search-requests.md) | GET | Finds requests in U-ON by search criteria. |
+| [Get Request](actions/get-request.md) | read | Retrieves a request record from U-ON. |
+| [List Closed Requests](actions/list-closed-requests.md) | read | Retrieves closed requests in U-ON within a date range. |
+| [List Requests](actions/list-requests.md) | read | Retrieves request records stored in U-ON. |
+| [List Requests by Client](actions/list-requests-by-client.md) | read | Retrieves request records for a U-ON client. |
+| [List Requests by Tourist](actions/list-requests-by-tourist.md) | read | Retrieves request records for a U-ON tourist. |
+| [List Updated Requests](actions/list-updated-requests.md) | read | Retrieves requests updated in U-ON within a date range. |
+| [Search Requests](actions/search-requests.md) | read | Finds requests in U-ON by search criteria. |
 
 ### Request Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Request Statuses](actions/list-request-statuses.md) | GET | Retrieves request status records from U-ON. |
+| [List Request Statuses](actions/list-request-statuses.md) | read | Retrieves request status records from U-ON. |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Services](actions/search-services.md) | GET | Finds services in U-ON by search criteria. |
+| [Search Services](actions/search-services.md) | read | Finds services in U-ON by search criteria. |
 
 ### Service Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Service Types](actions/list-service-types.md) | GET | Retrieves service type records from U-ON. |
+| [List Service Types](actions/list-service-types.md) | read | Retrieves service type records from U-ON. |
 
 ### Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sources](actions/list-sources.md) | GET | Retrieves source records available in U-ON. |
+| [List Sources](actions/list-sources.md) | read | Retrieves source records available in U-ON. |
 
 ### Supplier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Supplier](actions/get-supplier.md) | GET | Retrieves a supplier record from U-ON. |
-| [List Suppliers](actions/list-suppliers.md) | GET | Retrieves supplier records stored in U-ON. |
+| [Get Supplier](actions/get-supplier.md) | read | Retrieves a supplier record from U-ON. |
+| [List Suppliers](actions/list-suppliers.md) | read | Retrieves supplier records stored in U-ON. |
 
 ### Tourist
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Tourist by Phone](actions/find-tourist-by-phone.md) | GET | Finds a tourist in U-ON by phone number. |
-| [Get Tourist](actions/get-tourist.md) | GET | Retrieves a tourist record from U-ON. |
-| [List Tourists](actions/list-tourists.md) | GET | Retrieves tourist records stored in U-ON. |
-| [List Updated Tourists](actions/list-updated-tourists.md) | GET | Retrieves tourists updated in U-ON within a date range. |
-| [Search Tourists](actions/search-tourists.md) | GET | Finds tourists in U-ON by search criteria. |
+| [Find Tourist by Phone](actions/find-tourist-by-phone.md) | read | Finds a tourist in U-ON by phone number. |
+| [Get Tourist](actions/get-tourist.md) | read | Retrieves a tourist record from U-ON. |
+| [List Tourists](actions/list-tourists.md) | read | Retrieves tourist records stored in U-ON. |
+| [List Updated Tourists](actions/list-updated-tourists.md) | read | Retrieves tourists updated in U-ON within a date range. |
+| [Search Tourists](actions/search-tourists.md) | read | Finds tourists in U-ON by search criteria. |
 
 ### Travel Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Travel Types](actions/list-travel-types.md) | GET | Retrieves travel type records from U-ON. |
+| [List Travel Types](actions/list-travel-types.md) | read | Retrieves travel type records from U-ON. |
 

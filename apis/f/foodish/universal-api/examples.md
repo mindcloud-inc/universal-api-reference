@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Foodish connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/foodish/latest/actions/get-food-image-by-category?connectionId=$CONNECTION_ID&category=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/foodish/actions/get-food-image-by-category/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "category": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "category": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/foodish/latest/actions/get-food-image-by-category?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/foodish/actions/get-food-image-by-category/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "category": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

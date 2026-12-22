@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Transcript Downloader connection de
 Retrieves a YouTube channel profile from Transcript Downloader.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/get-you-tube-channel-profile?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/get-you-tube-channel-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/get-you-tube-channel-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/get-you-tube-channel-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -77,17 +87,19 @@ See the full [Get YouTube Channel Profile action reference](actions/get-you-tube
 Creates a transcript with speaker labels in Transcript Downloader.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/create-transcript-with-speaker-labels" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/create-transcript-with-speaker-labels/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transcriptWithSpeakerId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transcriptWithSpeakerId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/create-transcript-with-speaker-labels', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/create-transcript-with-speaker-labels/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -95,7 +107,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/transcri
   },
   body: JSON.stringify({
     connectionId,
-    "transcriptWithSpeakerId": "string"
+    arguments: {
+      "transcriptWithSpeakerId": "string"
+    }
   })
 });
 

@@ -11,86 +11,91 @@ Build, publish, and analyze conversational agents and interactive forms for lead
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Workspaces](actions/list-workspaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/release0/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/release0/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agent](actions/create-agent.md) | POST | Creates a new agent in Release0. |
-| [Get Agent](actions/get-agent.md) | GET | Retrieves an agent from Release0. |
-| [Get Published Agent](actions/get-published-agent.md) | GET | Retrieves the published version of a Release0 agent. |
-| [Import Agent](actions/import-agent.md) | POST | Imports an agent into Release0. |
-| [List Agents](actions/list-agents.md) | GET | Retrieves agents in a Release0 workspace. |
-| [List Linked Agents](actions/list-linked-agents.md) | GET | Retrieves agents linked to a Release0 agent. |
-| [Publish Agent](actions/publish-agent.md) | PUT | Publishes an agent for public access in Release0. |
-| [Unpublish Agent](actions/unpublish-agent.md) | PUT | Unpublishes an agent from public access in Release0. |
-| [Update Agent](actions/update-agent.md) | PUT | Updates an agent in Release0. |
+| [Create Agent](actions/create-agent.md) | create | Creates a new agent in Release0. |
+| [Get Agent](actions/get-agent.md) | read | Retrieves an agent from Release0. |
+| [Get Published Agent](actions/get-published-agent.md) | read | Retrieves the published version of a Release0 agent. |
+| [Import Agent](actions/import-agent.md) | create | Imports an agent into Release0. |
+| [List Agents](actions/list-agents.md) | read | Retrieves agents in a Release0 workspace. |
+| [List Linked Agents](actions/list-linked-agents.md) | read | Retrieves agents linked to a Release0 agent. |
+| [Publish Agent](actions/publish-agent.md) | update | Publishes an agent for public access in Release0. |
+| [Unpublish Agent](actions/unpublish-agent.md) | update | Unpublishes an agent from public access in Release0. |
+| [Update Agent](actions/update-agent.md) | update | Updates an agent in Release0. |
 
 ### Analytics Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agent Analytics Stats](actions/get-agent-analytics-stats.md) | GET | Retrieves analytics stats for a Release0 agent. |
+| [Get Agent Analytics Stats](actions/get-agent-analytics-stats.md) | read | Retrieves analytics stats for a Release0 agent. |
 
 ### Collaborator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Agent Collaborators](actions/list-agent-collaborators.md) | GET | Retrieves collaborators for a Release0 agent. |
+| [List Agent Collaborators](actions/list-agent-collaborators.md) | read | Retrieves collaborators for a Release0 agent. |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Domain](actions/create-domain.md) | POST | Creates a custom domain in Release0. |
-| [List Domains](actions/list-domains.md) | GET | Retrieves custom domains from a Release0 workspace. |
-| [Verify Domain](actions/verify-domain.md) | GET | Checks whether a custom domain is verified in Release0. |
+| [Create Domain](actions/create-domain.md) | create | Creates a custom domain in Release0. |
+| [List Domains](actions/list-domains.md) | read | Retrieves custom domains from a Release0 workspace. |
+| [Verify Domain](actions/verify-domain.md) | read | Checks whether a custom domain is verified in Release0. |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspace Members](actions/list-workspace-members.md) | GET | Retrieves members of a Release0 workspace. |
+| [List Workspace Members](actions/list-workspace-members.md) | read | Retrieves members of a Release0 workspace. |
 
 ### Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Agent Results](actions/list-agent-results.md) | GET | Retrieves results for a Release0 agent. |
+| [List Agent Results](actions/list-agent-results.md) | read | Retrieves results for a Release0 agent. |
 
 ### Result Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Agent Result Logs](actions/list-agent-result-logs.md) | GET | Retrieves execution logs for a Release0 agent result. |
+| [List Agent Result Logs](actions/list-agent-result-logs.md) | read | Retrieves execution logs for a Release0 agent result. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a new tag in Release0. |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a tag from Release0. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from a Release0 workspace. |
+| [Create Tag](actions/create-tag.md) | create | Creates a new tag in Release0. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a tag from Release0. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from a Release0 workspace. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Workspace Slug](actions/check-workspace-slug.md) | GET | Checks whether a workspace slug is available in Release0. |
-| [Create Workspace](actions/create-workspace.md) | POST | Creates a new workspace in Release0. |
-| [Get Workspace](actions/get-workspace.md) | GET | Retrieves a workspace from Release0. |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves workspaces the current user can access in Release0. |
-| [Update Workspace](actions/update-workspace.md) | PUT | Updates a workspace in Release0. |
+| [Check Workspace Slug](actions/check-workspace-slug.md) | read | Checks whether a workspace slug is available in Release0. |
+| [Create Workspace](actions/create-workspace.md) | create | Creates a new workspace in Release0. |
+| [Get Workspace](actions/get-workspace.md) | read | Retrieves a workspace from Release0. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves workspaces the current user can access in Release0. |
+| [Update Workspace](actions/update-workspace.md) | update | Updates a workspace in Release0. |
 

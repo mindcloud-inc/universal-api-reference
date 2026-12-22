@@ -3,39 +3,20 @@
 Creates a new basket order in AntsRoute.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/antsRoute/latest/actions/create-service-delivery-collect-in-basket
+POST https://connect.mindcloud.co/v2/universal/apps/antsRoute/actions/create-service-delivery-collect-in-basket/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AntsRoute `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AntsRoute `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/antsRoute/latest/actions/create-service-delivery-collect-in-basket" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/antsRoute/actions/create-service-delivery-collect-in-basket/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customer.address": "string",
-  "customer.lastName": "Chen",
-  "customer.latitude": 1,
-  "customer.longitude": 1,
-  "dueDate": "string",
-  "duration": 1,
-  "openDate": "string",
-  "type": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/antsRoute/latest/actions/create-service-delivery-collect-in-basket', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "customer.address": "string",
     "customer.lastName": "Chen",
     "customer.latitude": 1,
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/antsRout
     "duration": 1,
     "openDate": "string",
     "type": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/antsRoute/actions/create-service-delivery-collect-in-basket/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customer.address": "string",
+      "customer.lastName": "Chen",
+      "customer.latitude": 1,
+      "customer.longitude": 1,
+      "dueDate": "string",
+      "duration": 1,
+      "openDate": "string",
+      "type": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

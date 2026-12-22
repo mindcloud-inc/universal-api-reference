@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Dynamic Mockups connection describe
 Retrieves your collections from Dynamic Mockups.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/list-collections?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/list-collections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/list-collections?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/list-collections/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,17 +65,19 @@ See the full [List Collections action reference](actions/list-collections.md), o
 Creates bulk renders from a Dynamic Mockups collection.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/create-bulk-renders" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/create-bulk-renders/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "collection_uuid": "e.g. 0663101b-f01c-4e85-89af-f90b4e9f983b"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collection_uuid": "e.g. 0663101b-f01c-4e85-89af-f90b4e9f983b"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/create-bulk-renders', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/create-bulk-renders/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,7 +85,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dynamicM
   },
   body: JSON.stringify({
     connectionId,
-    "collection_uuid": "e.g. 0663101b-f01c-4e85-89af-f90b4e9f983b"
+    arguments: {
+      "collection_uuid": "e.g. 0663101b-f01c-4e85-89af-f90b4e9f983b"
+    }
   })
 });
 

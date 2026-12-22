@@ -3,29 +3,40 @@
 Deletes an existing Offline Event set from TikTok Conversions.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/delete-offline-event-set
+POST https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/delete-offline-event-set/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TikTok Conversions `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TikTok Conversions `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/delete-offline-event-set?connectionId=$CONNECTION_ID&advertiser_id=string&event_set_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/delete-offline-event-set/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "advertiser_id": "string",
+    "event_set_id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "advertiser_id": "string",
-  "event_set_id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/delete-offline-event-set?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/delete-offline-event-set/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "advertiser_id": "string",
+      "event_set_id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/salesrobot/latest/actions/get-linked-in-auth-url
+POST https://connect.mindcloud.co/v2/universal/apps/salesrobot/actions/get-linked-in-auth-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Salesrobot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Salesrobot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salesrobot/latest/actions/get-linked-in-auth-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesrobot/actions/get-linked-in-auth-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailId": "ava@example.com",
-  "timeZone": "America/New_York"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailId": "ava@example.com",
+    "timeZone": "America/New_York"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesrobot/latest/actions/get-linked-in-auth-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesrobot/actions/get-linked-in-auth-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salesrob
   },
   body: JSON.stringify({
     connectionId,
-    "emailId": "ava@example.com",
-    "timeZone": "America/New_York"
+    arguments: {
+      "emailId": "ava@example.com",
+      "timeZone": "America/New_York"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

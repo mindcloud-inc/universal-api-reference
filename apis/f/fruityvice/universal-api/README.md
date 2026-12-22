@@ -11,24 +11,31 @@ Retrieve botanical and nutritional data for fruits, measured per 100 grams.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get fruit by ID](actions/get-fruit-by-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fruityvice/latest/actions/get-fruit-by-id?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fruityvice/actions/get-fruit-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Fruit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get fruit by ID](actions/get-fruit-by-id.md) | GET |  |
-| [Get fruit by name](actions/get-fruit-by-name.md) | GET |  |
-| [List fruits](actions/list-fruits.md) | GET |  |
+| [Get fruit by ID](actions/get-fruit-by-id.md) | read |  |
+| [Get fruit by name](actions/get-fruit-by-name.md) | read |  |
+| [List fruits](actions/list-fruits.md) | read |  |
 

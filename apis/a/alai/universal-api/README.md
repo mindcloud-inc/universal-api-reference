@@ -11,67 +11,72 @@ Create, export, and manage presentations with Alai
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Themes](actions/list-themes.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/alai/latest/actions/list-themes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/alai/actions/list-themes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Presentation](actions/export-presentation.md) | POST | Creates an async presentation export in Alai. |
+| [Export Presentation](actions/export-presentation.md) | create | Creates an async presentation export in Alai. |
 
 ### Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Generation Status](actions/get-generation-status.md) | GET | Retrieves async operation status from Alai. |
+| [Get Generation Status](actions/get-generation-status.md) | read | Retrieves async operation status from Alai. |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Images](actions/upload-images.md) | POST | Uploads images to Alai and returns image IDs. |
+| [Upload Images](actions/upload-images.md) | create | Uploads images to Alai and returns image IDs. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify API Key](actions/verify-api-key.md) | GET | Verifies API key access to Alai. |
+| [Verify API Key](actions/verify-api-key.md) | read | Verifies API key access to Alai. |
 
 ### Presentation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Presentation](actions/delete-presentation.md) | DELETE | Permanently deletes a presentation from Alai. |
-| [Generate Presentation](actions/generate-presentation.md) | POST | Creates an async presentation generation in Alai from text input. |
-| [List Presentations](actions/list-presentations.md) | GET | Retrieves presentations owned by the authenticated Alai user. |
+| [Delete Presentation](actions/delete-presentation.md) | delete | Permanently deletes a presentation from Alai. |
+| [Generate Presentation](actions/generate-presentation.md) | create | Creates an async presentation generation in Alai from text input. |
+| [List Presentations](actions/list-presentations.md) | read | Retrieves presentations owned by the authenticated Alai user. |
 
 ### Slide
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Slide](actions/create-slide.md) | POST | Creates an async slide generation in an Alai presentation. |
-| [Delete Slide](actions/delete-slide.md) | DELETE | Permanently deletes a slide from an Alai presentation. |
+| [Create Slide](actions/create-slide.md) | create | Creates an async slide generation in an Alai presentation. |
+| [Delete Slide](actions/delete-slide.md) | delete | Permanently deletes a slide from an Alai presentation. |
 
 ### Theme
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Themes](actions/list-themes.md) | GET | Retrieves theme IDs and names from Alai. |
+| [List Themes](actions/list-themes.md) | read | Retrieves theme IDs and names from Alai. |
 
 ### Transcript
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Transcripts](actions/extract-transcripts.md) | POST | Creates an async transcript extraction for an Alai presentation. |
+| [Extract Transcripts](actions/extract-transcripts.md) | create | Creates an async transcript extraction for an Alai presentation. |
 

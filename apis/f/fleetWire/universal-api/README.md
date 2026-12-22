@@ -10,72 +10,77 @@ FleetWire gives rental operators API access to bookings, listings, pricing, extr
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Bookings](actions/list-bookings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fleetWire/latest/actions/list-bookings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetWire/actions/list-bookings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Abandoned Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Abandoned Bookings](actions/list-abandoned-bookings.md) | GET | Retrieves abandoned bookings from FleetWire. |
+| [List Abandoned Bookings](actions/list-abandoned-bookings.md) | read | Retrieves abandoned bookings from FleetWire. |
 
 ### Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Listing Availability](actions/get-listing-availability.md) | GET | Retrieves listing availability from FleetWire. |
+| [Get Listing Availability](actions/get-listing-availability.md) | read | Retrieves listing availability from FleetWire. |
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bookings](actions/list-bookings.md) | GET | Retrieves bookings from FleetWire. |
-| [Update Booking Status](actions/update-booking-status.md) | PUT | Updates an existing booking status in FleetWire. |
+| [List Bookings](actions/list-bookings.md) | read | Retrieves bookings from FleetWire. |
+| [Update Booking Status](actions/update-booking-status.md) | update | Updates an existing booking status in FleetWire. |
 
 ### Booking Feed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Zapier Booking](actions/get-zapier-booking.md) | GET | Retrieves a Zapier booking from FleetWire. |
+| [Get Zapier Booking](actions/get-zapier-booking.md) | read | Retrieves a Zapier booking from FleetWire. |
 
 ### Checkout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Booking](actions/create-booking.md) | POST | Creates a new booking in FleetWire. |
+| [Create Booking](actions/create-booking.md) | create | Creates a new booking in FleetWire. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET | Retrieves company details from FleetWire. |
+| [Get Company](actions/get-company.md) | read | Retrieves company details from FleetWire. |
 
 ### Extra
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Extras](actions/list-extras.md) | GET | Retrieves extras from FleetWire. |
+| [List Extras](actions/list-extras.md) | read | Retrieves extras from FleetWire. |
 
 ### Listing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Listing](actions/get-listing.md) | GET | Retrieves a listing from FleetWire. |
-| [List Listings](actions/list-listings.md) | GET | Retrieves listings from FleetWire. |
+| [Get Listing](actions/get-listing.md) | read | Retrieves a listing from FleetWire. |
+| [List Listings](actions/list-listings.md) | read | Retrieves listings from FleetWire. |
 
 ### Pricing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Listing Daily Pricing](actions/get-listing-daily-pricing.md) | GET | Retrieves listing daily pricing from FleetWire. |
+| [Get Listing Daily Pricing](actions/get-listing-daily-pricing.md) | read | Retrieves listing daily pricing from FleetWire. |
 

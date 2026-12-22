@@ -3,27 +3,29 @@
 Creates a new response in zipBoard.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zipBoard/latest/actions/create-response
+POST https://connect.mindcloud.co/v2/universal/apps/zipBoard/actions/create-response/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a zipBoard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a zipBoard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zipBoard/latest/actions/create-response" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zipBoard/actions/create-response/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reply": "string",
-  "route": "string",
-  "taskId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reply": "string",
+    "route": "string",
+    "taskId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zipBoard/latest/actions/create-response', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zipBoard/actions/create-response/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zipBoard
   },
   body: JSON.stringify({
     connectionId,
-    "reply": "string",
-    "route": "string",
-    "taskId": "string"
+    arguments: {
+      "reply": "string",
+      "route": "string",
+      "taskId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

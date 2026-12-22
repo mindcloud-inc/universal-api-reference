@@ -3,29 +3,31 @@
 Creates an account in OrderOut.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/orderOut/latest/actions/create-account
+POST https://connect.mindcloud.co/v2/universal/apps/orderOut/actions/create-account/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OrderOut `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OrderOut `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/orderOut/latest/actions/create-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orderOut/actions/create-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountManagerEmail": "ava@example.com",
-  "accountManagerFirstname": "Ava",
-  "accountManagerLastname": "Chen",
-  "accountManagerPhone": "string",
-  "accountName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountManagerEmail": "ava@example.com",
+    "accountManagerFirstname": "Ava",
+    "accountManagerLastname": "Chen",
+    "accountManagerPhone": "string",
+    "accountName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/orderOut/latest/actions/create-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/orderOut/actions/create-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/orderOut
   },
   body: JSON.stringify({
     connectionId,
-    "accountManagerEmail": "ava@example.com",
-    "accountManagerFirstname": "Ava",
-    "accountManagerLastname": "Chen",
-    "accountManagerPhone": "string",
-    "accountName": "Ava Chen"
+    arguments: {
+      "accountManagerEmail": "ava@example.com",
+      "accountManagerFirstname": "Ava",
+      "accountManagerLastname": "Chen",
+      "accountManagerPhone": "string",
+      "accountName": "Ava Chen"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

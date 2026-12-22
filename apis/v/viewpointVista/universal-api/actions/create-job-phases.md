@@ -3,30 +3,32 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/create-job-phases
+POST https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/create-job-phases/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Viewpoint Vista `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Viewpoint Vista `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/create-job-phases" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/create-job-phases/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "JCCo": 1,
-  "Job": "string",
-  "PhaseGroup": 1,
-  "Phase": "string",
-  "Contract": "string",
-  "Item": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "JCCo": 1,
+    "Job": "string",
+    "PhaseGroup": 1,
+    "Phase": "string",
+    "Contract": "string",
+    "Item": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/create-job-phases', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/create-job-phases/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpoin
   },
   body: JSON.stringify({
     connectionId,
-    "JCCo": 1,
-    "Job": "string",
-    "PhaseGroup": 1,
-    "Phase": "string",
-    "Contract": "string",
-    "Item": "string"
+    arguments: {
+      "JCCo": 1,
+      "Job": "string",
+      "PhaseGroup": 1,
+      "Phase": "string",
+      "Contract": "string",
+      "Item": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

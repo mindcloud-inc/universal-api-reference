@@ -3,30 +3,32 @@
 Creates dialogue audio from text in ElevenLabs.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/create-dialogue
+POST https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/create-dialogue/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ElevenLabs `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ElevenLabs `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/create-dialogue" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/create-dialogue/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inputs[]": [
-    {}
-  ],
-  "inputs[].text": "string",
-  "inputs[].voiceId": "string",
-  "modelId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inputs[]": [
+      {}
+    ],
+    "inputs[].text": "string",
+    "inputs[].voiceId": "string",
+    "modelId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/create-dialogue', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/create-dialogue/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/elevenLa
   },
   body: JSON.stringify({
     connectionId,
-    "inputs[]": [{}],
-    "inputs[].text": "string",
-    "inputs[].voiceId": "string",
-    "modelId": "string"
+    arguments: {
+      "inputs[]": [{}],
+      "inputs[].text": "string",
+      "inputs[].voiceId": "string",
+      "modelId": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Sandbox connection described in [au
 Retrieves GST registration details from Sandbox by GSTIN.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sandbox/latest/actions/search-gstin?connectionId=$CONNECTION_ID&gstin=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sandbox/actions/search-gstin/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "gstin": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "gstin": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sandbox/latest/actions/search-gstin?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sandbox/actions/search-gstin/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "gstin": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

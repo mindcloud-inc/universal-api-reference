@@ -11,35 +11,40 @@ Queue documents, manage printers, and track print jobs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Print Jobs](actions/list-print-jobs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/printAutopilot/latest/actions/list-print-jobs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printAutopilot/actions/list-print-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Printers](actions/create-printers.md) | POST | Creates printers in Print Autopilot. |
+| [Create Printers](actions/create-printers.md) | create | Creates printers in Print Autopilot. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST | Creates a document in Print Autopilot from a base64 PDF. |
-| [Finish Documents](actions/finish-documents.md) | PUT | Updates document statuses in Print Autopilot. |
+| [Create Document](actions/create-document.md) | create | Creates a document in Print Autopilot from a base64 PDF. |
+| [Finish Documents](actions/finish-documents.md) | update | Updates document statuses in Print Autopilot. |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Print Jobs](actions/list-print-jobs.md) | GET | Retrieves print jobs from Print Autopilot. |
+| [List Print Jobs](actions/list-print-jobs.md) | read | Retrieves print jobs from Print Autopilot. |
 

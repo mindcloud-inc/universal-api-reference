@@ -3,33 +3,46 @@
 Finds creators in Influencers.club by platform-specific discovery filters.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/influencersclub/latest/actions/search-creators-discovery
+POST https://connect.mindcloud.co/v2/universal/apps/influencersclub/actions/search-creators-discovery/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Influencers.club `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Influencers.club `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [filtering](../filtering.md) (`where`), [sorting](../sorting.md) (`sort`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/influencersclub/latest/actions/search-creators-discovery?connectionId=$CONNECTION_ID&platform=instagram&limit=2&page=0&aiSearch=fashion%20creators" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/influencersclub/actions/search-creators-discovery/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "platform": "instagram",
+    "limit": "2",
+    "page": "0",
+    "aiSearch": "fashion creators"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "platform": "instagram",
-  "limit": "2",
-  "page": "0",
-  "aiSearch": "fashion creators"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/influencersclub/latest/actions/search-creators-discovery?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/influencersclub/actions/search-creators-discovery/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "platform": "instagram",
+      "limit": "2",
+      "page": "0",
+      "aiSearch": "fashion creators"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -37,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

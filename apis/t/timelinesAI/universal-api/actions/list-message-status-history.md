@@ -3,28 +3,38 @@
 Retrieves status history for a TimelinesAI message.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/timelinesAI/latest/actions/list-message-status-history
+POST https://connect.mindcloud.co/v2/universal/apps/timelinesAI/actions/list-message-status-history/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TimelinesAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TimelinesAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timelinesAI/latest/actions/list-message-status-history?connectionId=$CONNECTION_ID&messageUid=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timelinesAI/actions/list-message-status-history/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messageUid": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "messageUid": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/timelinesAI/latest/actions/list-message-status-history?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timelinesAI/actions/list-message-status-history/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "messageUid": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

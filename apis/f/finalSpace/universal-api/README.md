@@ -8,43 +8,50 @@ Final Space through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Character](actions/get-character.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/finalSpace/latest/actions/get-character?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finalSpace/actions/get-character/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Character
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Character](actions/get-character.md) | GET |  |
-| [List Characters](actions/list-characters.md) | GET |  |
+| [Get Character](actions/get-character.md) | read |  |
+| [List Characters](actions/list-characters.md) | read |  |
 
 ### Episode
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Episode](actions/get-episode.md) | GET |  |
-| [List Episodes](actions/list-episodes.md) | GET |  |
+| [Get Episode](actions/get-episode.md) | read |  |
+| [List Episodes](actions/list-episodes.md) | read |  |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Location](actions/get-location.md) | GET |  |
-| [List Locations](actions/list-locations.md) | GET |  |
+| [Get Location](actions/get-location.md) | read |  |
+| [List Locations](actions/list-locations.md) | read |  |
 
 ### Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Quotes](actions/list-quotes.md) | GET |  |
+| [List Quotes](actions/list-quotes.md) | read |  |
 

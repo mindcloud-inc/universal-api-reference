@@ -3,25 +3,27 @@
 Creates a bulk base company collection request in Coresignal.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/bulk-collect-base-companies-by-filters
+POST https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/bulk-collect-base-companies-by-filters/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Coresignal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Coresignal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/bulk-collect-base-companies-by-filters" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/bulk-collect-base-companies-by-filters/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filters": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filters": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/bulk-collect-base-companies-by-filters', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/bulk-collect-base-companies-by-filters/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/coresign
   },
   body: JSON.stringify({
     connectionId,
-    "filters": "[object Object]"
+    arguments: {
+      "filters": "[object Object]"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

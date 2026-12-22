@@ -3,29 +3,40 @@
 Retrieves parsed data for Docparser documents by remote ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/docparser/latest/actions/get-data-of-multiple-documents-by-remote-id
+POST https://connect.mindcloud.co/v2/universal/apps/docparser/actions/get-data-of-multiple-documents-by-remote-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Docparser `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Docparser `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docparser/latest/actions/get-data-of-multiple-documents-by-remote-id?connectionId=$CONNECTION_ID&parserId=tiumtyrcddpn&remoteId=codex-stage3-1773346249-content" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docparser/actions/get-data-of-multiple-documents-by-remote-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parserId": "tiumtyrcddpn",
+    "remoteId": "codex-stage3-1773346249-content"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "parserId": "tiumtyrcddpn",
-  "remoteId": "codex-stage3-1773346249-content"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/docparser/latest/actions/get-data-of-multiple-documents-by-remote-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docparser/actions/get-data-of-multiple-documents-by-remote-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "parserId": "tiumtyrcddpn",
+      "remoteId": "codex-stage3-1773346249-content"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

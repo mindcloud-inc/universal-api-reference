@@ -3,26 +3,28 @@
 Adds a project to a Taskade agent knowledge base.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/taskade/latest/actions/add-project-to-agent-knowledge
+POST https://connect.mindcloud.co/v2/universal/apps/taskade/actions/add-project-to-agent-knowledge/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Taskade `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Taskade `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/taskade/latest/actions/add-project-to-agent-knowledge" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/taskade/actions/add-project-to-agent-knowledge/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "projectId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "projectId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/taskade/latest/actions/add-project-to-agent-knowledge', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/taskade/actions/add-project-to-agent-knowledge/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/taskade/
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "projectId": "string"
+    arguments: {
+      "agentId": "string",
+      "projectId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

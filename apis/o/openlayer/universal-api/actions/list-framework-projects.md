@@ -3,28 +3,38 @@
 Retrieves projects for a framework in Openlayer.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/list-framework-projects
+POST https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/list-framework-projects/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Openlayer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Openlayer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/list-framework-projects?connectionId=$CONNECTION_ID&frameworkId=29e72db4-dd2f-4331-b1c4-d13b5160a404" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/list-framework-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "frameworkId": "29e72db4-dd2f-4331-b1c4-d13b5160a404"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "frameworkId": "29e72db4-dd2f-4331-b1c4-d13b5160a404"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/list-framework-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/list-framework-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "frameworkId": "29e72db4-dd2f-4331-b1c4-d13b5160a404"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

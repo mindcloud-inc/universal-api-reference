@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Rubitime connection described in [a
 Retrieves a record from Rubitime.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rubitime/latest/actions/get-record?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rubitime/actions/get-record/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rubitime/latest/actions/get-record?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rubitime/actions/get-record/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,21 +66,23 @@ See the full [Get Record action reference](actions/get-record.md), or [try it in
 Creates a new record in Rubitime.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rubitime/latest/actions/create-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rubitime/actions/create-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "branchId": 1,
-  "cooperatorId": 1,
-  "serviceId": 1,
-  "record": "2026-05-01 10:00:00",
-  "status": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "branchId": 1,
+    "cooperatorId": 1,
+    "serviceId": 1,
+    "record": "2026-05-01 10:00:00",
+    "status": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rubitime/latest/actions/create-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rubitime/actions/create-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,11 +90,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rubitime
   },
   body: JSON.stringify({
     connectionId,
-    "branchId": 1,
-    "cooperatorId": 1,
-    "serviceId": 1,
-    "record": "2026-05-01 10:00:00",
-    "status": "0"
+    arguments: {
+      "branchId": 1,
+      "cooperatorId": 1,
+      "serviceId": 1,
+      "record": "2026-05-01 10:00:00",
+      "status": "0"
+    }
   })
 });
 

@@ -3,30 +3,42 @@
 Deletes an attachment from SigningHub.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/delete-attachment
+POST https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/delete-attachment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SigningHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SigningHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/delete-attachment?connectionId=$CONNECTION_ID&packageId=1&documentId=1&attachmentId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/delete-attachment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "packageId": 1,
+    "documentId": 1,
+    "attachmentId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "packageId": "1",
-  "documentId": "1",
-  "attachmentId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/delete-attachment?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/delete-attachment/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "packageId": 1,
+      "documentId": 1,
+      "attachmentId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

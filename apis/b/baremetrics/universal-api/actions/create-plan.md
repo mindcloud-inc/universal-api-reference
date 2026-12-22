@@ -3,38 +3,20 @@
 Creates a plan in Baremetrics.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/baremetrics/latest/actions/create-plan
+POST https://connect.mindcloud.co/v2/universal/apps/baremetrics/actions/create-plan/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Baremetrics `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Baremetrics `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/baremetrics/latest/actions/create-plan" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/baremetrics/actions/create-plan/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceId": "source_1",
-  "oid": "resource_1",
-  "name": "Example Name",
-  "currency": "USD",
-  "amount": 1,
-  "interval": "string",
-  "intervalCount": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/baremetrics/latest/actions/create-plan', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "sourceId": "source_1",
     "oid": "resource_1",
     "name": "Example Name",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/baremetr
     "amount": 1,
     "interval": "string",
     "intervalCount": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/baremetrics/actions/create-plan/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sourceId": "source_1",
+      "oid": "resource_1",
+      "name": "Example Name",
+      "currency": "USD",
+      "amount": 1,
+      "interval": "string",
+      "intervalCount": 1
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

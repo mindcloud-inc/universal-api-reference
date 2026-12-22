@@ -11,166 +11,171 @@ ModelsLab provides AI APIs for image generation, video generation, audio and voi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Processing Requests](actions/check-processing-requests.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/modelsLab/latest/actions/check-processing-requests?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/modelsLab/actions/check-processing-requests/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### 3d Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Text To 3D](actions/generate-text-to3d.md) | POST | Creates a 3D asset from text in ModelsLab. |
+| [Generate Text To 3D](actions/generate-text-to3d.md) | create | Creates a 3D asset from text in ModelsLab. |
 
 ### Background Removal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove Image Background](actions/remove-image-background.md) | POST | Creates a background-removed image in ModelsLab. |
+| [Remove Image Background](actions/remove-image-background.md) | create | Creates a background-removed image in ModelsLab. |
 
 ### Face Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Face](actions/generate-face.md) | POST | Creates a generated face image in ModelsLab. |
+| [Generate Face](actions/generate-face.md) | create | Creates a generated face image in ModelsLab. |
 
 ### Flux Image Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Flux Image](actions/generate-flux-image.md) | POST | Creates a Flux image in ModelsLab. |
+| [Generate Flux Image](actions/generate-flux-image.md) | create | Creates a Flux image in ModelsLab. |
 
 ### Generated Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Generated Assets](actions/list-generated-assets.md) | GET | Retrieves generated assets from ModelsLab. |
+| [List Generated Assets](actions/list-generated-assets.md) | read | Retrieves generated assets from ModelsLab. |
 
 ### Image Caption
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Caption Image](actions/caption-image.md) | POST | Creates an image caption in ModelsLab. |
+| [Caption Image](actions/caption-image.md) | create | Creates an image caption in ModelsLab. |
 
 ### Image Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Realtime Image](actions/generate-realtime-image.md) | POST | Creates a realtime image in ModelsLab. |
+| [Generate Realtime Image](actions/generate-realtime-image.md) | create | Creates a realtime image in ModelsLab. |
 
 ### Image Generation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Image Result](actions/fetch-image-result.md) | GET | Retrieves a generated image result from ModelsLab. |
+| [Fetch Image Result](actions/fetch-image-result.md) | read | Retrieves a generated image result from ModelsLab. |
 
 ### Image Inpaint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Inpaint Image](actions/inpaint-image.md) | POST | Creates an inpainted image in ModelsLab. |
+| [Inpaint Image](actions/inpaint-image.md) | create | Creates an inpainted image in ModelsLab. |
 
 ### Image To 3d Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Image To 3D](actions/generate-image-to3d.md) | POST | Creates a 3D asset from an image in ModelsLab. |
+| [Generate Image To 3D](actions/generate-image-to3d.md) | create | Creates a 3D asset from an image in ModelsLab. |
 
 ### Image To Video Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Image To Video](actions/generate-image-to-video.md) | POST | Creates a video from an image in ModelsLab. |
+| [Generate Image To Video](actions/generate-image-to-video.md) | create | Creates a video from an image in ModelsLab. |
 
 ### Image Transformation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Transform Image](actions/transform-image.md) | POST | Creates a transformed image in ModelsLab. |
+| [Transform Image](actions/transform-image.md) | create | Creates a transformed image in ModelsLab. |
 
 ### Image Upscale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upscale Image](actions/upscale-image.md) | POST | Creates an upscaled image in ModelsLab. |
+| [Upscale Image](actions/upscale-image.md) | create | Creates an upscaled image in ModelsLab. |
 
 ### Interior Design
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Design Interior](actions/design-interior.md) | POST | Creates an interior design image in ModelsLab. |
+| [Design Interior](actions/design-interior.md) | create | Creates an interior design image in ModelsLab. |
 
 ### Object Removal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove Object From Image](actions/remove-object-from-image.md) | POST | Creates an object-removed image in ModelsLab. |
+| [Remove Object From Image](actions/remove-object-from-image.md) | create | Creates an object-removed image in ModelsLab. |
 
 ### Processing Request Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Processing Requests](actions/check-processing-requests.md) | GET | Retrieves processing request counts from ModelsLab. |
+| [Check Processing Requests](actions/check-processing-requests.md) | read | Retrieves processing request counts from ModelsLab. |
 
 ### Prompt Safety Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Prompt Safety](actions/check-prompt-safety.md) | GET | Checks a prompt for safety issues in ModelsLab. |
+| [Check Prompt Safety](actions/check-prompt-safety.md) | read | Checks a prompt for safety issues in ModelsLab. |
 
 ### Public Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Models](actions/list-public-models.md) | GET | Retrieves public models from ModelsLab. |
+| [List Public Models](actions/list-public-models.md) | read | Retrieves public models from ModelsLab. |
 
 ### Sound Effect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Sound Effect](actions/generate-sound-effect.md) | POST | Creates a sound effect in ModelsLab. |
+| [Generate Sound Effect](actions/generate-sound-effect.md) | create | Creates a sound effect in ModelsLab. |
 
 ### Speech Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Text To Speech](actions/generate-text-to-speech.md) | POST | Creates speech audio from text in ModelsLab. |
+| [Generate Text To Speech](actions/generate-text-to-speech.md) | create | Creates speech audio from text in ModelsLab. |
 
 ### Trained Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Trained Models](actions/list-trained-models.md) | GET | Retrieves trained models from ModelsLab. |
+| [List Trained Models](actions/list-trained-models.md) | read | Retrieves trained models from ModelsLab. |
 
 ### Video Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Text To Video](actions/generate-text-to-video.md) | POST | Creates a video from text in ModelsLab. |
+| [Generate Text To Video](actions/generate-text-to-video.md) | create | Creates a video from text in ModelsLab. |
 
 ### Video Generation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Video Result](actions/fetch-video-result.md) | GET | Retrieves a generated video result from ModelsLab. |
+| [Fetch Video Result](actions/fetch-video-result.md) | read | Retrieves a generated video result from ModelsLab. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Uploaded Voices](actions/list-uploaded-voices.md) | GET | Retrieves uploaded voices from ModelsLab. |
+| [List Uploaded Voices](actions/list-uploaded-voices.md) | read | Retrieves uploaded voices from ModelsLab. |
 
 ### Voice Generation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Voice Result](actions/fetch-voice-result.md) | GET | Retrieves a generated voice result from ModelsLab. |
+| [Fetch Voice Result](actions/fetch-voice-result.md) | read | Retrieves a generated voice result from ModelsLab. |
 

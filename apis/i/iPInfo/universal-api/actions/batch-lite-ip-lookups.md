@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/iPInfo/latest/actions/batch-lite-ip-lookups
+POST https://connect.mindcloud.co/v2/universal/apps/iPInfo/actions/batch-lite-ip-lookups/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a IPInfo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a IPInfo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iPInfo/latest/actions/batch-lite-ip-lookups?connectionId=$CONNECTION_ID&requests=8.8.8.8%2C1.1.1.1%2Fcountry" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iPInfo/actions/batch-lite-ip-lookups/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requests": "8.8.8.8,1.1.1.1/country"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "requests": "8.8.8.8,1.1.1.1/country"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/iPInfo/latest/actions/batch-lite-ip-lookups?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iPInfo/actions/batch-lite-ip-lookups/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "requests": "8.8.8.8,1.1.1.1/country"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

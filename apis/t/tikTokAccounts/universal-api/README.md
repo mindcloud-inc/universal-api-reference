@@ -11,22 +11,29 @@ Read TikTok account profile information for authenticated users through TikTok L
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Info](actions/get-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tikTokAccounts/latest/actions/get-user-info?connectionId=$CONNECTION_ID&fields=open_id%2Cavatar_url%2Cdisplay_name" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tikTokAccounts/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fields": "open_id,avatar_url,display_name"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Tiktok User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET | Retrieves profile information for the authenticated user in TikTok. |
+| [Get User Info](actions/get-user-info.md) | read | Retrieves profile information for the authenticated user in TikTok. |
 

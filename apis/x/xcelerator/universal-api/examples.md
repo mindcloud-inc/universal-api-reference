@@ -7,23 +7,36 @@ These examples use the MindCloud API key and Xcelerator connection described in 
 Get all orders for a given date range (max 7 days)
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xcelerator/latest/actions/get-all-orders?connectionId=$CONNECTION_ID&limit=25&offset=0&fromDate=2026-05-07T12%3A00%3A00.000Z&toDate=2026-05-07T12%3A00%3A00.000Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xcelerator/actions/get-all-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fromDate": "2026-05-07T12:00:00.000Z",
+    "toDate": "2026-05-07T12:00:00.000Z"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "fromDate": "2026-05-07T12:00:00.000Z",
-  "toDate": "2026-05-07T12:00:00.000Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/xcelerator/latest/actions/get-all-orders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xcelerator/actions/get-all-orders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fromDate": "2026-05-07T12:00:00.000Z",
+      "toDate": "2026-05-07T12:00:00.000Z"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -226,19 +239,21 @@ See the full [Get All Orders action reference](actions/get-all-orders.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xcelerator/latest/actions/create-orders" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xcelerator/actions/create-orders/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orders[].accountNo": "string",
-  "orders[].serviceId": 1,
-  "orders[].vehicleId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orders[].accountNo": "string",
+    "orders[].serviceId": 1,
+    "orders[].vehicleId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xcelerator/latest/actions/create-orders', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xcelerator/actions/create-orders/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -246,9 +261,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xcelerat
   },
   body: JSON.stringify({
     connectionId,
-    "orders[].accountNo": "string",
-    "orders[].serviceId": 1,
-    "orders[].vehicleId": 1
+    arguments: {
+      "orders[].accountNo": "string",
+      "orders[].serviceId": 1,
+      "orders[].vehicleId": 1
+    }
   })
 });
 

@@ -3,25 +3,27 @@
 Creates an entity in Atlar.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/atlar/latest/actions/create-entity
+POST https://connect.mindcloud.co/v2/universal/apps/atlar/actions/create-entity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Atlar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Atlar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/atlar/latest/actions/create-entity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atlar/actions/create-entity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "legalName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "legalName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/atlar/latest/actions/create-entity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/atlar/actions/create-entity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/atlar/la
   },
   body: JSON.stringify({
     connectionId,
-    "legalName": "Ava Chen"
+    arguments: {
+      "legalName": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

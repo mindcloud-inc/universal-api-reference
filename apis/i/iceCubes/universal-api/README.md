@@ -11,54 +11,59 @@ Access meetings, transcripts, action items, contacts, and insights
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User](actions/get-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iceCubes/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iceCubes/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Action Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Action Item](actions/create-action-item.md) | POST |  |
-| [List Action Items](actions/list-action-items.md) | GET |  |
-| [Update Action Item](actions/update-action-item.md) | PUT |  |
+| [Create Action Item](actions/create-action-item.md) | create |  |
+| [List Action Items](actions/list-action-items.md) | read |  |
+| [Update Action Item](actions/update-action-item.md) | update |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contacts](actions/list-contacts.md) | GET |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
 
 ### Meeting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Meeting](actions/get-meeting.md) | GET |  |
-| [Get Meeting Insights](actions/get-meeting-insights.md) | GET |  |
-| [Get Meeting Notes](actions/get-meeting-notes.md) | GET |  |
-| [Get Meeting Transcript](actions/get-meeting-transcript.md) | GET |  |
-| [List Meetings](actions/list-meetings.md) | GET |  |
-| [Search Meeting Content](actions/search-meeting-content.md) | GET |  |
-| [Update Meeting Notes](actions/update-meeting-notes.md) | PUT |  |
+| [Get Meeting](actions/get-meeting.md) | read |  |
+| [Get Meeting Insights](actions/get-meeting-insights.md) | read |  |
+| [Get Meeting Notes](actions/get-meeting-notes.md) | read |  |
+| [Get Meeting Transcript](actions/get-meeting-transcript.md) | read |  |
+| [List Meetings](actions/list-meetings.md) | read |  |
+| [Search Meeting Content](actions/search-meeting-content.md) | read |  |
+| [Update Meeting Notes](actions/update-meeting-notes.md) | update |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
 

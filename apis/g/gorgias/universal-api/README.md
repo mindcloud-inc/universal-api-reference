@@ -11,138 +11,143 @@ Connect Gorgias to read and manage support data including account, customers, ti
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Account](actions/retrieve-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gorgias/latest/actions/retrieve-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gorgias/actions/retrieve-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (32)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Account](actions/retrieve-account.md) | GET | Retrieves account details from Gorgias. |
+| [Retrieve Account](actions/retrieve-account.md) | read | Retrieves account details from Gorgias. |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Finds custom fields in Gorgias. |
-| [Retrieve Custom Field](actions/retrieve-custom-field.md) | GET | Retrieves a custom field from Gorgias. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Finds custom fields in Gorgias. |
+| [Retrieve Custom Field](actions/retrieve-custom-field.md) | read | Retrieves a custom field from Gorgias. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET | Finds customers in Gorgias. |
-| [Retrieve Customer](actions/retrieve-customer.md) | GET | Retrieves a customer from Gorgias. |
+| [List Customers](actions/list-customers.md) | read | Finds customers in Gorgias. |
+| [Retrieve Customer](actions/retrieve-customer.md) | read | Retrieves a customer from Gorgias. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET | Finds events in Gorgias. |
-| [Retrieve Event](actions/retrieve-event.md) | GET | Retrieves an event from Gorgias. |
+| [List Events](actions/list-events.md) | read | Finds events in Gorgias. |
+| [Retrieve Event](actions/retrieve-event.md) | read | Retrieves an event from Gorgias. |
 
 ### Integration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Integrations](actions/list-integrations.md) | GET | Finds integrations in Gorgias. |
-| [Retrieve Integration](actions/retrieve-integration.md) | GET | Retrieves an integration from Gorgias. |
+| [List Integrations](actions/list-integrations.md) | read | Finds integrations in Gorgias. |
+| [Retrieve Integration](actions/retrieve-integration.md) | read | Retrieves an integration from Gorgias. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Jobs](actions/list-jobs.md) | GET | Finds jobs in Gorgias. |
-| [Retrieve Job](actions/retrieve-job.md) | GET | Retrieves a job from Gorgias. |
+| [List Jobs](actions/list-jobs.md) | read | Finds jobs in Gorgias. |
+| [Retrieve Job](actions/retrieve-job.md) | read | Retrieves a job from Gorgias. |
 
 ### Macro
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Macros](actions/list-macros.md) | GET | Finds macros in Gorgias. |
-| [Retrieve Macro](actions/retrieve-macro.md) | GET | Retrieves a macro from Gorgias. |
+| [List Macros](actions/list-macros.md) | read | Finds macros in Gorgias. |
+| [Retrieve Macro](actions/retrieve-macro.md) | read | Retrieves a macro from Gorgias. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Messages](actions/list-messages.md) | GET | Finds messages in Gorgias. |
+| [List Messages](actions/list-messages.md) | read | Finds messages in Gorgias. |
 
 ### Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Rules](actions/list-rules.md) | GET | Finds rules in Gorgias. |
-| [Retrieve Rule](actions/retrieve-rule.md) | GET | Retrieves a rule from Gorgias. |
+| [List Rules](actions/list-rules.md) | read | Finds rules in Gorgias. |
+| [Retrieve Rule](actions/retrieve-rule.md) | read | Retrieves a rule from Gorgias. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Resources](actions/search-resources.md) | GET | Finds resources in Gorgias by query. |
+| [Search Resources](actions/search-resources.md) | read | Finds resources in Gorgias by query. |
 
 ### Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Settings](actions/list-settings.md) | GET | Finds account settings in Gorgias. |
+| [List Settings](actions/list-settings.md) | read | Finds account settings in Gorgias. |
 
 ### Survey
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Surveys](actions/list-surveys.md) | GET | Finds satisfaction surveys in Gorgias. |
-| [Retrieve Survey](actions/retrieve-survey.md) | GET | Retrieves a satisfaction survey from Gorgias. |
+| [List Surveys](actions/list-surveys.md) | read | Finds satisfaction surveys in Gorgias. |
+| [Retrieve Survey](actions/retrieve-survey.md) | read | Retrieves a satisfaction survey from Gorgias. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET | Finds tags in Gorgias. |
-| [Retrieve Tag](actions/retrieve-tag.md) | GET | Retrieves a tag from Gorgias. |
+| [List Tags](actions/list-tags.md) | read | Finds tags in Gorgias. |
+| [Retrieve Tag](actions/retrieve-tag.md) | read | Retrieves a tag from Gorgias. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET | Finds teams in Gorgias. |
-| [Retrieve Team](actions/retrieve-team.md) | GET | Retrieves a team from Gorgias. |
+| [List Teams](actions/list-teams.md) | read | Finds teams in Gorgias. |
+| [Retrieve Team](actions/retrieve-team.md) | read | Retrieves a team from Gorgias. |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tickets](actions/list-tickets.md) | GET | Finds tickets in Gorgias. |
-| [Retrieve Ticket](actions/retrieve-ticket.md) | GET | Retrieves a ticket from Gorgias. |
+| [List Tickets](actions/list-tickets.md) | read | Finds tickets in Gorgias. |
+| [Retrieve Ticket](actions/retrieve-ticket.md) | read | Retrieves a ticket from Gorgias. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Finds users in Gorgias. |
-| [Retrieve User](actions/retrieve-user.md) | GET | Retrieves a user from Gorgias. |
+| [List Users](actions/list-users.md) | read | Finds users in Gorgias. |
+| [Retrieve User](actions/retrieve-user.md) | read | Retrieves a user from Gorgias. |
 
 ### View
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Views](actions/list-views.md) | GET | Finds views in Gorgias. |
-| [Retrieve View](actions/retrieve-view.md) | GET | Retrieves a view from Gorgias. |
+| [List Views](actions/list-views.md) | read | Finds views in Gorgias. |
+| [Retrieve View](actions/retrieve-view.md) | read | Retrieves a view from Gorgias. |
 
 ### Widget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Widgets](actions/list-widgets.md) | GET | Finds widgets in Gorgias. |
-| [Retrieve Widget](actions/retrieve-widget.md) | GET | Retrieves a widget from Gorgias. |
+| [List Widgets](actions/list-widgets.md) | read | Finds widgets in Gorgias. |
+| [Retrieve Widget](actions/retrieve-widget.md) | read | Retrieves a widget from Gorgias. |
 

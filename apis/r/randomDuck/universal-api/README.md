@@ -10,38 +10,45 @@ Read random duck image metadata, direct duck media, available filenames, and HTT
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Duck GIF by Number](actions/get-duck-gif-by-number.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/randomDuck/latest/actions/get-duck-gif-by-number?connectionId=$CONNECTION_ID&num=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/randomDuck/actions/get-duck-gif-by-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "num": 1
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Duck
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Duck](actions/get-random-duck.md) | GET |  |
-| [Get Random Duck (Quack)](actions/get-random-duck-quack.md) | GET |  |
+| [Get Random Duck](actions/get-random-duck.md) | read |  |
+| [Get Random Duck (Quack)](actions/get-random-duck-quack.md) | read |  |
 
 ### Duck Inventory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Ducks](actions/list-available-ducks.md) | GET |  |
+| [List Available Ducks](actions/list-available-ducks.md) | read |  |
 
 ### Duck Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Duck GIF by Number](actions/get-duck-gif-by-number.md) | GET |  |
-| [Get Duck Image by Number](actions/get-duck-image-by-number.md) | GET |  |
-| [Get HTTP Status Duck](actions/get-http-status-duck.md) | GET |  |
-| [Get Random Duck Image](actions/get-random-duck-image.md) | GET |  |
+| [Get Duck GIF by Number](actions/get-duck-gif-by-number.md) | read |  |
+| [Get Duck Image by Number](actions/get-duck-image-by-number.md) | read |  |
+| [Get HTTP Status Duck](actions/get-http-status-duck.md) | read |  |
+| [Get Random Duck Image](actions/get-random-duck-image.md) | read |  |
 

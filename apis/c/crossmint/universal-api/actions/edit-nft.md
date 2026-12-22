@@ -3,37 +3,41 @@
 Updates NFT metadata in Crossmint.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/edit-nft
+POST https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/edit-nft/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crossmint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crossmint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/edit-nft" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/edit-nft/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "collectionId": "2b93e85e-d500-4f14-8a76-515c604e59ff",
-  "id": "b398a6e7-4b6d-4097-869c-33dd1f454629",
-  "metadata": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collectionId": "2b93e85e-d500-4f14-8a76-515c604e59ff",
+    "id": "b398a6e7-4b6d-4097-869c-33dd1f454629",
+    "metadata": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/edit-nft', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/edit-nft/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "collectionId": "2b93e85e-d500-4f14-8a76-515c604e59ff",
-    "id": "b398a6e7-4b6d-4097-869c-33dd1f454629",
-    "metadata": "[object Object]"
+    arguments: {
+      "collectionId": "2b93e85e-d500-4f14-8a76-515c604e59ff",
+      "id": "b398a6e7-4b6d-4097-869c-33dd1f454629",
+      "metadata": "[object Object]"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

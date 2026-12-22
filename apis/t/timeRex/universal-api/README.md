@@ -11,43 +11,50 @@ Automate scheduling, sync calendars, and manage bookings
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Calendar](actions/get-calendar.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timeRex/latest/actions/get-calendar?connectionId=$CONNECTION_ID&calendarId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timeRex/actions/get-calendar/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "calendarId": "string"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calendar](actions/get-calendar.md) | GET | Retrieves a calendar by ID from TimeRex. |
-| [List Team Calendars](actions/list-team-calendars.md) | GET | Retrieves calendars in a team from TimeRex. |
+| [Get Calendar](actions/get-calendar.md) | read | Retrieves a calendar by ID from TimeRex. |
+| [List Team Calendars](actions/list-team-calendars.md) | read | Retrieves calendars in a team from TimeRex. |
 
 ### One Time Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get One Time URL](actions/get-one-time-url.md) | GET | Retrieves a one-time URL from TimeRex. |
+| [Get One Time URL](actions/get-one-time-url.md) | read | Retrieves a one-time URL from TimeRex. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Team](actions/get-team.md) | GET | Retrieves a team by ID from TimeRex. |
-| [Get User Primary Team](actions/get-user-primary-team.md) | GET | Retrieves the current user's primary team from TimeRex. |
-| [List User Teams](actions/list-user-teams.md) | GET | Retrieves the current user's teams from TimeRex. |
+| [Get Team](actions/get-team.md) | read | Retrieves a team by ID from TimeRex. |
+| [Get User Primary Team](actions/get-user-primary-team.md) | read | Retrieves the current user's primary team from TimeRex. |
+| [List User Teams](actions/list-user-teams.md) | read | Retrieves the current user's teams from TimeRex. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Information](actions/get-user-information.md) | GET | Retrieves the current user information from TimeRex. |
+| [Get User Information](actions/get-user-information.md) | read | Retrieves the current user information from TimeRex. |
 

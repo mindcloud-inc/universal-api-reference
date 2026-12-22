@@ -7,19 +7,26 @@ These examples use the MindCloud API key and AiVOOV connection described in [aut
 Retrieves available voice IDs from AiVOOV.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aiVOOV/latest/actions/list-voices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aiVOOV/actions/list-voices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aiVOOV/latest/actions/list-voices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aiVOOV/actions/list-voices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,18 +59,20 @@ See the full [List Voices action reference](actions/list-voices.md), or [try it 
 Creates audio from multiple voice and text inputs in AiVOOV.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aiVOOV/latest/actions/create-audio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aiVOOV/actions/create-audio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "voiceIds": "string",
-  "texts[]": "Hello from MindCloud"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "voiceIds": "string",
+    "texts[]": "Hello from MindCloud"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aiVOOV/latest/actions/create-audio', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aiVOOV/actions/create-audio/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,8 +80,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aiVOOV/l
   },
   body: JSON.stringify({
     connectionId,
-    "voiceIds": "string",
-    "texts[]": "Hello from MindCloud"
+    arguments: {
+      "voiceIds": "string",
+      "texts[]": "Hello from MindCloud"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Strava connection described in [aut
 Retrieves the authenticated athlete profile from Strava.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/strava/latest/actions/get-authenticated-athlete?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/strava/actions/get-authenticated-athlete/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/strava/latest/actions/get-authenticated-athlete?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/strava/actions/get-authenticated-athlete/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,20 +49,22 @@ See the full [Get Authenticated Athlete action reference](actions/get-authentica
 Creates a new activity in Strava.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/strava/latest/actions/create-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/strava/actions/create-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "sportType": "string",
-  "startDateLocal": "2026-05-07T12:00:00.000Z",
-  "elapsedTime": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "sportType": "string",
+    "startDateLocal": "2026-05-07T12:00:00.000Z",
+    "elapsedTime": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/strava/latest/actions/create-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/strava/actions/create-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,10 +72,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/strava/l
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "sportType": "string",
-    "startDateLocal": "2026-05-07T12:00:00.000Z",
-    "elapsedTime": 1
+    arguments: {
+      "name": "Ava Chen",
+      "sportType": "string",
+      "startDateLocal": "2026-05-07T12:00:00.000Z",
+      "elapsedTime": 1
+    }
   })
 });
 

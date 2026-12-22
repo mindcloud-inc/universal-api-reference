@@ -3,31 +3,44 @@
 
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/matomo/latest/actions/tag-manager-delete-container-variable
+POST https://connect.mindcloud.co/v2/universal/apps/matomo/actions/tag-manager-delete-container-variable/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Matomo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Matomo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/matomo/latest/actions/tag-manager-delete-container-variable?connectionId=$CONNECTION_ID&idSite=1&idContainer=string&idContainerVersion=string&idVariable=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/matomo/actions/tag-manager-delete-container-variable/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idSite": "1",
+    "idContainer": "string",
+    "idContainerVersion": "string",
+    "idVariable": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "idSite": "1",
-  "idContainer": "string",
-  "idContainerVersion": "string",
-  "idVariable": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/matomo/latest/actions/tag-manager-delete-container-variable?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/matomo/actions/tag-manager-delete-container-variable/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "idSite": "1",
+      "idContainer": "string",
+      "idContainerVersion": "string",
+      "idVariable": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

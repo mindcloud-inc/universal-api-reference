@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Beamer connection described in [aut
 Retrieves a post comment count from Beamer.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/beamer/latest/actions/count-post-comments?connectionId=$CONNECTION_ID&postId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beamer/actions/count-post-comments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "postId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "postId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/beamer/latest/actions/count-post-comments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beamer/actions/count-post-comments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "postId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,23 +53,25 @@ See the full [Count Post Comments action reference](actions/count-post-comments.
 Creates a new post in Beamer.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/beamer/latest/actions/create-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beamer/actions/create-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title[]": [
-    "string"
-  ],
-  "content[]": [
-    "string"
-  ],
-  "category": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title[]": [
+      "string"
+    ],
+    "content[]": [
+      "string"
+    ],
+    "category": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/beamer/latest/actions/create-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beamer/actions/create-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,9 +79,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/beamer/l
   },
   body: JSON.stringify({
     connectionId,
-    "title[]": ["string"],
-    "content[]": ["string"],
-    "category": "string"
+    arguments: {
+      "title[]": ["string"],
+      "content[]": ["string"],
+      "category": "string"
+    }
   })
 });
 

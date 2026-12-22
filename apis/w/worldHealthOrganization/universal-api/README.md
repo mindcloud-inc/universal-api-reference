@@ -11,102 +11,109 @@ Access World Health Organization Global Health Observatory data through WHO's pu
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Dimension](actions/get-dimension.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/worldHealthOrganization/latest/actions/get-dimension?connectionId=$CONNECTION_ID&dimensionCode=REGION" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/worldHealthOrganization/actions/get-dimension/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dimensionCode": "REGION"
+  }
+}'
 ```
 
 ## Actions (16)
 
 ### Age Group Dimension Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Age Groups](actions/list-age-groups.md) | GET | Retrieves age groups from the World Health Organization. |
+| [List Age Groups](actions/list-age-groups.md) | read | Retrieves age groups from the World Health Organization. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves countries from the World Health Organization. |
+| [List Countries](actions/list-countries.md) | read | Retrieves countries from the World Health Organization. |
 
 ### Dimension
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dimension](actions/get-dimension.md) | GET | Retrieves a dimension from the World Health Organization. |
-| [List Dimensions](actions/list-dimensions.md) | GET | Retrieves dimensions from the World Health Organization. |
+| [Get Dimension](actions/get-dimension.md) | read | Retrieves a dimension from the World Health Organization. |
+| [List Dimensions](actions/list-dimensions.md) | read | Retrieves dimensions from the World Health Organization. |
 
 ### Dimension Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Dimension Values](actions/list-dimension-values.md) | GET | Retrieves values for a dimension from the World Health Organization. |
+| [List Dimension Values](actions/list-dimension-values.md) | read | Retrieves values for a dimension from the World Health Organization. |
 
 ### Income Group Dimension Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Income Groups](actions/list-income-groups.md) | GET | Retrieves income groups from the World Health Organization. |
+| [List Income Groups](actions/list-income-groups.md) | read | Retrieves income groups from the World Health Organization. |
 
 ### Indicator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Indicator](actions/get-indicator.md) | GET | Retrieves an indicator from the World Health Organization. |
-| [List Indicators](actions/list-indicators.md) | GET | Retrieves indicators from the World Health Organization. |
+| [Get Indicator](actions/get-indicator.md) | read | Retrieves an indicator from the World Health Organization. |
+| [List Indicators](actions/list-indicators.md) | read | Retrieves indicators from the World Health Organization. |
 
 ### Indicator Dimension
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Indicator Dimensions](actions/list-indicator-dimensions.md) | GET | Retrieves indicator dimensions from the World Health Organization. |
+| [List Indicator Dimensions](actions/list-indicator-dimensions.md) | read | Retrieves indicator dimensions from the World Health Organization. |
 
 ### Indicator Observation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Indicator Data](actions/list-indicator-data.md) | GET | Retrieves data for an indicator from the World Health Organization. |
+| [List Indicator Data](actions/list-indicator-data.md) | read | Retrieves data for an indicator from the World Health Organization. |
 
 ### Odata Entity Set
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List OData Entity Sets](actions/list-odata-entity-sets.md) | GET | Retrieves OData entity sets from the World Health Organization. |
+| [List OData Entity Sets](actions/list-odata-entity-sets.md) | read | Retrieves OData entity sets from the World Health Organization. |
 
 ### Publish State
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Publish States](actions/list-publish-states.md) | GET | Retrieves publish states from the World Health Organization. |
+| [List Publish States](actions/list-publish-states.md) | read | Retrieves publish states from the World Health Organization. |
 
 ### Region Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Region Countries](actions/list-region-countries.md) | GET | Retrieves region-country mappings from the World Health Organization. |
+| [List Region Countries](actions/list-region-countries.md) | read | Retrieves region-country mappings from the World Health Organization. |
 
 ### Sex Dimension Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sex Values](actions/list-sex-values.md) | GET | Retrieves sex values from the World Health Organization. |
+| [List Sex Values](actions/list-sex-values.md) | read | Retrieves sex values from the World Health Organization. |
 
 ### Who Region
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List WHO Regions](actions/list-who-regions.md) | GET | Retrieves WHO regions from the World Health Organization. |
+| [List WHO Regions](actions/list-who-regions.md) | read | Retrieves WHO regions from the World Health Organization. |
 
 ### Year Dimension Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Year Values](actions/list-year-values.md) | GET | Retrieves year values from the World Health Organization. |
+| [List Year Values](actions/list-year-values.md) | read | Retrieves year values from the World Health Organization. |
 

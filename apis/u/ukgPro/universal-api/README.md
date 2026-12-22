@@ -11,44 +11,49 @@ UKG Pro through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Platform Configuration Fields](actions/get-platform-configuration-fields.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ukgPro/latest/actions/get-platform-configuration-fields?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ukgPro/actions/get-platform-configuration-fields/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Platform Configuration Fields](actions/get-platform-configuration-fields.md) | GET |  |
+| [Get Platform Configuration Fields](actions/get-platform-configuration-fields.md) | read |  |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Org Levels](actions/get-all-org-levels.md) | GET |  |
-| [Get Employee Changes](actions/get-employee-changes.md) | GET |  |
-| [Get Employee Demographic Details](actions/get-employee-demographic-details.md) | GET |  |
-| [Get Employment Details](actions/get-employment-details.md) | GET |  |
-| [Get Person Details](actions/get-person-details.md) | GET |  |
-| [Retrieve All Job Configurations](actions/retrieve-all-job-configurations.md) | GET |  |
-| [Retrieve All Locations Configurations](actions/retrieve-all-locations-configurations.md) | GET |  |
+| [Get All Org Levels](actions/get-all-org-levels.md) | read |  |
+| [Get Employee Changes](actions/get-employee-changes.md) | read |  |
+| [Get Employee Demographic Details](actions/get-employee-demographic-details.md) | read |  |
+| [Get Employment Details](actions/get-employment-details.md) | read |  |
+| [Get Person Details](actions/get-person-details.md) | read |  |
+| [Retrieve All Job Configurations](actions/retrieve-all-job-configurations.md) | read |  |
+| [Retrieve All Locations Configurations](actions/retrieve-all-locations-configurations.md) | read |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Employee Job History Details](actions/get-all-employee-job-history-details.md) | GET |  |
-| [Get Earnings History Base Elements](actions/get-earnings-history-base-elements.md) | GET | Payroll earnings history base elements for one pay date (page / per_Page). |
-| [Get Employee Employment Details](actions/get-employee-employment-details.md) | GET |  |
-| [Get Employee Multiple Phone Numbers](actions/get-employee-multiple-phone-numbers.md) | GET |  |
-| [Get User Defined Fields](actions/get-user-defined-fields.md) | GET |  |
+| [Get All Employee Job History Details](actions/get-all-employee-job-history-details.md) | read |  |
+| [Get Earnings History Base Elements](actions/get-earnings-history-base-elements.md) | read | Payroll earnings history base elements for one pay date (page / per_Page). |
+| [Get Employee Employment Details](actions/get-employee-employment-details.md) | read |  |
+| [Get Employee Multiple Phone Numbers](actions/get-employee-multiple-phone-numbers.md) | read |  |
+| [Get User Defined Fields](actions/get-user-defined-fields.md) | read |  |
 

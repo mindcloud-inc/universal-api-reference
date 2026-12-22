@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Hyperzod connection described in [a
 Retrieves available order statuses from Hyperzod.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hyperzod/latest/actions/list-order-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperzod/actions/list-order-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hyperzod/latest/actions/list-order-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperzod/actions/list-order-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,23 +53,25 @@ See the full [List Order Status action reference](actions/list-order-status.md),
 Updates product inventory counts in bulk in Hyperzod.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/hyperzod/latest/actions/bulk-update-product-inventory" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperzod/actions/bulk-update-product-inventory/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperzod/latest/actions/bulk-update-product-inventory', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperzod/actions/bulk-update-product-inventory/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

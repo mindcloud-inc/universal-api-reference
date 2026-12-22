@@ -3,28 +3,40 @@
 Deletes reminders from Amazing Marvin.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/amazingMarvin/latest/actions/delete-reminders
+POST https://connect.mindcloud.co/v2/universal/apps/amazingMarvin/actions/delete-reminders/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Amazing Marvin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Amazing Marvin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/amazingMarvin/latest/actions/delete-reminders?connectionId=$CONNECTION_ID&reminderIds%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amazingMarvin/actions/delete-reminders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reminderIds[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "reminderIds[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/amazingMarvin/latest/actions/delete-reminders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amazingMarvin/actions/delete-reminders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "reminderIds[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

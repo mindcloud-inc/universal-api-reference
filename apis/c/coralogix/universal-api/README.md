@@ -11,175 +11,180 @@ Observability API wrapper for Coralogix alerts, dashboards, incidents, data usag
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List System Roles](actions/list-system-roles.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/coralogix/latest/actions/list-system-roles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coralogix/actions/list-system-roles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (39)
 
 ### Alert
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Alert Filter Option Counts](actions/get-alert-filter-option-counts.md) | GET |  |
-| [List Alert Definitions](actions/list-alert-definitions.md) | GET |  |
-| [List Alert Scheduler Rules](actions/list-alert-scheduler-rules.md) | GET |  |
+| [Get Alert Filter Option Counts](actions/get-alert-filter-option-counts.md) | read |  |
+| [List Alert Definitions](actions/list-alert-definitions.md) | read |  |
+| [List Alert Scheduler Rules](actions/list-alert-scheduler-rules.md) | read |  |
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Send Data API Keys](actions/list-send-data-api-keys.md) | GET |  |
+| [List Send Data API Keys](actions/list-send-data-api-keys.md) | read |  |
 
 ### Archive
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Logs Archive Target](actions/get-logs-archive-target.md) | GET |  |
+| [Get Logs Archive Target](actions/get-logs-archive-target.md) | read |  |
 
 ### Configuration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get System Default Case Team Config](actions/get-system-default-case-team-config.md) | GET |  |
+| [Get System Default Case Team Config](actions/get-system-default-case-team-config.md) | read |  |
 
 ### Connector
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Connector Type Summaries](actions/get-connector-type-summaries.md) | GET |  |
-| [List Connector Summaries](actions/list-connector-summaries.md) | GET |  |
-| [List Notification Connectors](actions/list-notification-connectors.md) | GET |  |
+| [Get Connector Type Summaries](actions/get-connector-type-summaries.md) | read |  |
+| [List Connector Summaries](actions/list-connector-summaries.md) | read |  |
+| [List Notification Connectors](actions/list-notification-connectors.md) | read |  |
 
 ### Dashboard
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dashboard Catalog](actions/get-dashboard-catalog.md) | GET |  |
+| [Get Dashboard Catalog](actions/get-dashboard-catalog.md) | read |  |
 
 ### Enrichment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Enrichment Settings](actions/get-company-enrichment-settings.md) | GET |  |
-| [Get Enrichment Limit](actions/get-enrichment-limit.md) | GET |  |
-| [List Custom Enrichments](actions/list-custom-enrichments.md) | GET |  |
-| [List Enrichments](actions/list-enrichments.md) | GET |  |
+| [Get Company Enrichment Settings](actions/get-company-enrichment-settings.md) | read |  |
+| [Get Enrichment Limit](actions/get-enrichment-limit.md) | read |  |
+| [List Custom Enrichments](actions/list-custom-enrichments.md) | read |  |
+| [List Enrichments](actions/list-enrichments.md) | read |  |
 
 ### Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notification Entity Types](actions/list-notification-entity-types.md) | GET |  |
+| [List Notification Entity Types](actions/list-notification-entity-types.md) | read |  |
 
 ### Extension
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Deployed Extensions](actions/list-deployed-extensions.md) | GET |  |
+| [List Deployed Extensions](actions/list-deployed-extensions.md) | read |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Dashboard Folders](actions/list-dashboard-folders.md) | GET |  |
-| [List View Folders](actions/list-view-folders.md) | GET |  |
+| [List Dashboard Folders](actions/list-dashboard-folders.md) | read |  |
+| [List View Folders](actions/list-view-folders.md) | read |  |
 
 ### Incident
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Incident Aggregations](actions/list-incident-aggregations.md) | GET |  |
+| [List Incident Aggregations](actions/list-incident-aggregations.md) | read |  |
 
 ### Integration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contextual Data Integrations](actions/list-contextual-data-integrations.md) | GET |  |
-| [List Integrations](actions/list-integrations.md) | GET |  |
+| [List Contextual Data Integrations](actions/list-contextual-data-integrations.md) | read |  |
+| [List Integrations](actions/list-integrations.md) | read |  |
 
 ### Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Events To Metrics Limits](actions/get-events-to-metrics-limits.md) | GET |  |
-| [List Events To Metrics](actions/list-events-to-metrics.md) | GET |  |
+| [Get Events To Metrics Limits](actions/get-events-to-metrics-limits.md) | read |  |
+| [List Events To Metrics](actions/list-events-to-metrics.md) | read |  |
 
 ### Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Policies](actions/get-company-policies.md) | GET |  |
-| [Get Policy Priority Settings](actions/get-policy-priority-settings.md) | GET |  |
+| [Get Company Policies](actions/get-company-policies.md) | read |  |
+| [Get Policy Priority Settings](actions/get-policy-priority-settings.md) | read |  |
 
 ### Retention Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Retentions](actions/get-retentions.md) | GET |  |
-| [Get Retentions Enabled](actions/get-retentions-enabled.md) | GET |  |
+| [Get Retentions](actions/get-retentions.md) | read |  |
+| [Get Retentions Enabled](actions/get-retentions-enabled.md) | read |  |
 
 ### Role
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Roles](actions/list-custom-roles.md) | GET |  |
-| [List System Roles](actions/list-system-roles.md) | GET |  |
+| [List Custom Roles](actions/list-custom-roles.md) | read |  |
+| [List System Roles](actions/list-system-roles.md) | read |  |
 
 ### Router
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Global Routers](actions/list-global-routers.md) | GET |  |
+| [List Global Routers](actions/list-global-routers.md) | read |  |
 
 ### Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Quota Allocation Rule Set](actions/get-quota-allocation-rule-set.md) | GET |  |
-| [List Parsing Rule Groups](actions/list-parsing-rule-groups.md) | GET |  |
-| [List Recording Rules](actions/list-recording-rules.md) | GET |  |
+| [Get Quota Allocation Rule Set](actions/get-quota-allocation-rule-set.md) | read |  |
+| [List Parsing Rule Groups](actions/list-parsing-rule-groups.md) | read |  |
+| [List Recording Rules](actions/list-recording-rules.md) | read |  |
 
 ### Scope
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Scopes](actions/list-team-scopes.md) | GET |  |
+| [List Team Scopes](actions/list-team-scopes.md) | read |  |
 
 ### Security Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company IP Access Settings](actions/get-company-ip-access-settings.md) | GET |  |
+| [Get Company IP Access Settings](actions/get-company-ip-access-settings.md) | read |  |
 
 ### Slo
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SLOs](actions/list-sl-os.md) | GET |  |
+| [List SLOs](actions/list-sl-os.md) | read |  |
 
 ### Usage Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Data Usage Export Status](actions/get-data-usage-export-status.md) | GET |  |
+| [Get Data Usage Export Status](actions/get-data-usage-export-status.md) | read |  |
 
 ### View
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Views](actions/list-views.md) | GET |  |
+| [List Views](actions/list-views.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Outgoing Webhooks](actions/list-outgoing-webhooks.md) | GET |  |
+| [List Outgoing Webhooks](actions/list-outgoing-webhooks.md) | read |  |
 

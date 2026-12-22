@@ -7,20 +7,30 @@ These examples use the MindCloud API key and CNPJá connection described in [aut
 Retrieves office details by tax ID from CNPJá.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cNPJ/latest/actions/get-office-by-tax-id?connectionId=$CONNECTION_ID&taxId=37335118000180" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cNPJ/actions/get-office-by-tax-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taxId": "37335118000180"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "taxId": "37335118000180"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cNPJ/latest/actions/get-office-by-tax-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cNPJ/actions/get-office-by-tax-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "taxId": "37335118000180"
+    }
+  })
 });
 
 const { success, data } = await response.json();

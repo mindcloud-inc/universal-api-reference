@@ -11,71 +11,78 @@ Cin7 Core Inventory API is part of Cin7 Core Inventory web application at https:
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Sale](actions/get-sale.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/get-sale?connectionId=$CONNECTION_ID&ID=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/get-sale/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ID": "string"
+  }
+}'
 ```
 
 ## Actions (15)
 
 ### Carrier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Carrier](actions/create-carrier.md) | POST |  |
-| [List Carriers](actions/list-carriers.md) | GET |  |
+| [Create Carrier](actions/create-carrier.md) | create |  |
+| [List Carriers](actions/list-carriers.md) | read |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET |  |
+| [List Products](actions/list-products.md) | read |  |
 
 ### Sale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sale](actions/get-sale.md) | GET |  |
-| [Get Sale Attachment](actions/get-sale-attachments.md) | GET |  |
-| [List Sales](actions/list-sales.md) | GET |  |
+| [Get Sale](actions/get-sale.md) | read |  |
+| [Get Sale Attachment](actions/get-sale-attachments.md) | read |  |
+| [List Sales](actions/list-sales.md) | read |  |
 
 ### Sale Fulfillment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sale Fulfillment](actions/get-sale-fulfillment.md) | GET |  |
+| [Get Sale Fulfillment](actions/get-sale-fulfillment.md) | read |  |
 
 ### Sale Fulfillment Pack
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sale Fulfillment Pack](actions/create-sale-fulfillment-pack.md) | POST |  |
-| [Get Sale Fulfillment Pack](actions/get-sale-fulfillment-pack.md) | GET |  |
-| [Update Sale Fulfillment Pack](actions/update-sale-fulfillment-pack.md) | PUT |  |
+| [Create Sale Fulfillment Pack](actions/create-sale-fulfillment-pack.md) | create |  |
+| [Get Sale Fulfillment Pack](actions/get-sale-fulfillment-pack.md) | read |  |
+| [Update Sale Fulfillment Pack](actions/update-sale-fulfillment-pack.md) | update |  |
 
 ### Sale Fulfillment Pick
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sale Fulfillment Pick](actions/create-sale-fulfillment-pick.md) | POST |  |
+| [Create Sale Fulfillment Pick](actions/create-sale-fulfillment-pick.md) | create |  |
 
 ### Sale Fulfillment Ship
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sale Fulfillment Ship](actions/create-sale-fulfillment-ship.md) | POST |  |
-| [Get Sale Fulfillment Ship](actions/get-sale-fulfillment-ship.md) | GET |  |
-| [Update Sale Fulfillment Ship](actions/update-sale-fulfillment-ship.md) | PUT |  |
+| [Create Sale Fulfillment Ship](actions/create-sale-fulfillment-ship.md) | create |  |
+| [Get Sale Fulfillment Ship](actions/get-sale-fulfillment-ship.md) | read |  |
+| [Update Sale Fulfillment Ship](actions/update-sale-fulfillment-ship.md) | update |  |
 
 ### Sale Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sale Order](actions/get-sale-order.md) | GET |  |
+| [Get Sale Order](actions/get-sale-order.md) | read |  |
 

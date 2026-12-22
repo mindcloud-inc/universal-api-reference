@@ -11,146 +11,155 @@ Use Zoom Team Chat to list channels, contacts, sessions, messages, reminders, an
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List User's Channels](actions/list-user-channels.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zoomTeamChat/latest/actions/list-user-channels?connectionId=$CONNECTION_ID&limit=25&offset=0&userId=me" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zoomTeamChat/actions/list-user-channels/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "me"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Channel](actions/create-channel.md) | POST |  |
-| [Get Channel](actions/get-channel.md) | GET |  |
-| [List Account's Public Channels](actions/list-accounts-public-channels.md) | GET |  |
-| [List Shared Space Channels](actions/list-shared-space-channels.md) | GET |  |
-| [List User's Channels](actions/list-user-channels.md) | GET |  |
-| [Search User's Or Account's Channels](actions/search-users-or-accounts-channels.md) | GET |  |
-| [Update Channel](actions/update-channel.md) | PUT |  |
+| [Create Channel](actions/create-channel.md) | create |  |
+| [Get Channel](actions/get-channel.md) | read |  |
+| [List Account's Public Channels](actions/list-accounts-public-channels.md) | read |  |
+| [List Shared Space Channels](actions/list-shared-space-channels.md) | read |  |
+| [List User's Channels](actions/list-user-channels.md) | read |  |
+| [Search User's Or Account's Channels](actions/search-users-or-accounts-channels.md) | read |  |
+| [Update Channel](actions/update-channel.md) | update |  |
 
 ### Channel Activity Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Channel Activity Logs](actions/list-channel-activity-logs.md) | GET |  |
+| [List Channel Activity Logs](actions/list-channel-activity-logs.md) | read |  |
 
 ### Channel Administrator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Channel Administrators](actions/list-channel-administrators.md) | GET |  |
+| [List Channel Administrators](actions/list-channel-administrators.md) | read |  |
 
 ### Channel Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Invite Channel Members](actions/invite-channel-members.md) | POST |  |
-| [List Channel Members](actions/list-channel-members.md) | GET |  |
+| [Invite Channel Members](actions/invite-channel-members.md) | create |  |
+| [List Channel Members](actions/list-channel-members.md) | read |  |
 
 ### Channel Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Join Channel](actions/join-channel.md) | POST |  |
-| [Leave Channel](actions/leave-channel.md) | DELETE |  |
+| [Join Channel](actions/join-channel.md) | create |  |
+| [Leave Channel](actions/leave-channel.md) | delete |  |
 
 ### Channel Retention Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Retention Policy Of A Channel](actions/update-retention-policy-of-a-channel.md) | PUT |  |
+| [Update Retention Policy Of A Channel](actions/update-retention-policy-of-a-channel.md) | update |  |
 
 ### Chat Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User's Chat Sessions](actions/list-users-chat-sessions.md) | GET |  |
-| [Star Or Unstar Channel Or Contact User](actions/star-or-unstar-channel-or-contact-user.md) | PUT |  |
+| [List User's Chat Sessions](actions/list-users-chat-sessions.md) | read |  |
+| [Star Or Unstar Channel Or Contact User](actions/star-or-unstar-channel-or-contact-user.md) | update |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User's Contact Details](actions/get-users-contact-details.md) | GET |  |
-| [List User's Contacts](actions/list-users-contacts.md) | GET |  |
-| [Search Company Contacts](actions/search-company-contacts.md) | GET |  |
+| [Get User's Contact Details](actions/get-users-contact-details.md) | read |  |
+| [List User's Contacts](actions/list-users-contacts.md) | read |  |
+| [Search Company Contacts](actions/search-company-contacts.md) | read |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Chat File](actions/send-chat-file.md) | POST |  |
-| [Upload Chat File](actions/upload-chat-file.md) | POST |  |
+| [Send Chat File](actions/send-chat-file.md) | create |  |
+| [Upload Chat File](actions/upload-chat-file.md) | create |  |
 
 ### Invitation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send New Contact Invitation](actions/send-new-contact-invitation.md) | POST |  |
+| [Send New Contact Invitation](actions/send-new-contact-invitation.md) | create |  |
 
 ### Mention Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Channel Mention Group](actions/create-channel-mention-group.md) | POST |  |
-| [List Channel Mention Groups](actions/list-channel-mention-groups.md) | GET |  |
-| [Update Channel Mention Group Information](actions/update-channel-mention-group-information.md) | PUT |  |
+| [Create Channel Mention Group](actions/create-channel-mention-group.md) | create |  |
+| [List Channel Mention Groups](actions/list-channel-mention-groups.md) | read |  |
+| [Update Channel Mention Group Information](actions/update-channel-mention-group-information.md) | update |  |
 
 ### Mention Group Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Channel Members To A Mention Group](actions/add-channel-members-to-a-mention-group.md) | PUT |  |
-| [List Members Of A Mention Group](actions/list-members-of-a-mention-group.md) | GET |  |
+| [Add Channel Members To A Mention Group](actions/add-channel-members-to-a-mention-group.md) | update |  |
+| [List Members Of A Mention Group](actions/list-members-of-a-mention-group.md) | read |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Message](actions/delete-message.md) | DELETE |  |
-| [Get Message](actions/get-message.md) | GET |  |
-| [List User's Chat Messages](actions/list-users-chat-messages.md) | GET |  |
-| [Send Chat Message](actions/send-chat-message.md) | POST |  |
-| [Update Message](actions/update-message.md) | PUT |  |
+| [Delete Message](actions/delete-message.md) | delete |  |
+| [Get Message](actions/get-message.md) | read |  |
+| [List User's Chat Messages](actions/list-users-chat-messages.md) | read |  |
+| [Send Chat Message](actions/send-chat-message.md) | create |  |
+| [Update Message](actions/update-message.md) | update |  |
 
 ### Message Reaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [React To Chat Message](actions/react-to-chat-message.md) | PUT |  |
+| [React To Chat Message](actions/react-to-chat-message.md) | update |  |
 
 ### Message Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Mark Message Read Or Unread](actions/mark-message-read-or-unread.md) | PUT |  |
+| [Mark Message Read Or Unread](actions/mark-message-read-or-unread.md) | update |  |
 
 ### Reminder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Reminder Message](actions/create-reminder-message.md) | POST |  |
-| [List Reminders](actions/list-reminders.md) | GET |  |
+| [Create Reminder Message](actions/create-reminder-message.md) | create |  |
+| [List Reminders](actions/list-reminders.md) | read |  |
 
 ### Shared Space
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Shared Space](actions/create-shared-space.md) | POST |  |
-| [Get Shared Space](actions/get-shared-space.md) | GET |  |
-| [List Shared Spaces](actions/list-shared-spaces.md) | GET |  |
+| [Create Shared Space](actions/create-shared-space.md) | create |  |
+| [Get Shared Space](actions/get-shared-space.md) | read |  |
+| [List Shared Spaces](actions/list-shared-spaces.md) | read |  |
 
 ### Thread Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Thread](actions/retrieve-thread.md) | GET |  |
+| [Retrieve Thread](actions/retrieve-thread.md) | read |  |
 

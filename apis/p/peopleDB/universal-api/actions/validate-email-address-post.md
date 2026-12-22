@@ -3,25 +3,27 @@
 Validates an email address in PeopleDB via POST.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/peopleDB/latest/actions/validate-email-address-post
+POST https://connect.mindcloud.co/v2/universal/apps/peopleDB/actions/validate-email-address-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PeopleDB `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PeopleDB `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/peopleDB/latest/actions/validate-email-address-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peopleDB/actions/validate-email-address-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailAddress": "e.g. user@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailAddress": "e.g. user@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/peopleDB/latest/actions/validate-email-address-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peopleDB/actions/validate-email-address-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/peopleDB
   },
   body: JSON.stringify({
     connectionId,
-    "emailAddress": "e.g. user@example.com"
+    arguments: {
+      "emailAddress": "e.g. user@example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

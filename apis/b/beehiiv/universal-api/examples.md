@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Beehiiv connection described in [au
 Retrieves publications from Beehiiv.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/list-publications?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/list-publications/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/list-publications?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/list-publications/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,31 +53,35 @@ See the full [List Publications action reference](actions/list-publications.md),
 Adds tags to a subscription in Beehiiv.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/add-subscription-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/add-subscription-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "publicationId": "string",
-  "subscriptionId": "string",
-  "tags[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "publicationId": "string",
+    "subscriptionId": "string",
+    "tags[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/add-subscription-tag', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/add-subscription-tag/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "publicationId": "string",
-    "subscriptionId": "string",
-    "tags[]": ["string"]
+    arguments: {
+      "publicationId": "string",
+      "subscriptionId": "string",
+      "tags[]": ["string"]
+    }
   })
 });
 

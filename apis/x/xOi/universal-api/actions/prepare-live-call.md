@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/xOi/latest/actions/prepare-live-call
+POST https://connect.mindcloud.co/v2/universal/apps/xOi/actions/prepare-live-call/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a XOi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a XOi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xOi/latest/actions/prepare-live-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xOi/actions/prepare-live-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "phoneNumber": "string",
-  "namespace": "Ava Chen",
-  "externalId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phoneNumber": "string",
+    "namespace": "Ava Chen",
+    "externalId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xOi/latest/actions/prepare-live-call', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xOi/actions/prepare-live-call/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/xOi/late
   },
   body: JSON.stringify({
     connectionId,
-    "phoneNumber": "string",
-    "namespace": "Ava Chen",
-    "externalId": "string"
+    arguments: {
+      "phoneNumber": "string",
+      "namespace": "Ava Chen",
+      "externalId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

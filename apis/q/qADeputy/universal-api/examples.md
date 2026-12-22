@@ -7,21 +7,30 @@ These examples use the MindCloud API key and QADeputy connection described in [a
 Retrieves products from QADeputy.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/qADeputy/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qADeputy/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/qADeputy/latest/actions/list-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qADeputy/actions/list-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,20 +62,22 @@ See the full [List Products action reference](actions/list-products.md), or [try
 Creates a test result for a QADeputy test case.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qADeputy/latest/actions/create-test-result" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qADeputy/actions/create-test-result/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "testCaseId": 1,
-  "testCaseStatus": 1,
-  "createdByUserId": 1,
-  "testRun": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "testCaseId": 1,
+    "testCaseStatus": 1,
+    "createdByUserId": 1,
+    "testRun": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qADeputy/latest/actions/create-test-result', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qADeputy/actions/create-test-result/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,10 +85,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qADeputy
   },
   body: JSON.stringify({
     connectionId,
-    "testCaseId": 1,
-    "testCaseStatus": 1,
-    "createdByUserId": 1,
-    "testRun": 1
+    arguments: {
+      "testCaseId": 1,
+      "testCaseStatus": 1,
+      "createdByUserId": 1,
+      "testRun": 1
+    }
   })
 });
 

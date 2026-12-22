@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Abbyy connection described in [auth
 Retrieves OCR tasks from ABBYY Cloud OCR SDK.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abbyy/latest/actions/list-tasks?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abbyy/actions/list-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/abbyy/latest/actions/list-tasks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abbyy/actions/list-tasks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,17 +49,19 @@ See the full [List Tasks action reference](actions/list-tasks.md), or [try it in
 Creates an OCR task for a barcode field in ABBYY.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/abbyy/latest/actions/process-barcode-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abbyy/actions/process-barcode-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/abbyy/latest/actions/process-barcode-field', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abbyy/actions/process-barcode-field/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -60,7 +69,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/abbyy/la
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string"
+    arguments: {
+      "file": "string"
+    }
   })
 });
 

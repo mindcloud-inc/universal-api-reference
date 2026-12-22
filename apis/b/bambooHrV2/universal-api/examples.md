@@ -7,21 +7,30 @@ These examples use the MindCloud API key and BambooHR connection described in [a
 Retrieves a list of employees from BambooHR.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bambooHrV2/latest/actions/list-employees?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bambooHrV2/actions/list-employees/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bambooHrV2/latest/actions/list-employees?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bambooHrV2/actions/list-employees/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,17 +53,19 @@ See the full [List Employees action reference](actions/list-employees.md), or [t
 Creates a time off request for an employee in BambooHR.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bambooHrV2/latest/actions/add-time-off-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bambooHrV2/actions/add-time-off-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "employeeId": "4"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "employeeId": "4"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bambooHrV2/latest/actions/add-time-off-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bambooHrV2/actions/add-time-off-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bambooHr
   },
   body: JSON.stringify({
     connectionId,
-    "employeeId": "4"
+    arguments: {
+      "employeeId": "4"
+    }
   })
 });
 

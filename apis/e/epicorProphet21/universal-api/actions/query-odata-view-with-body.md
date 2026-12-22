@@ -3,29 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/epicorProphet21/latest/actions/query-odata-view-with-body
+POST https://connect.mindcloud.co/v2/universal/apps/epicorProphet21/actions/query-odata-view-with-body/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Epicor Prophet 21 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Epicor Prophet 21 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/epicorProphet21/latest/actions/query-odata-view-with-body?connectionId=$CONNECTION_ID&viewName=p21_view_supplier&queryOptions=%24select%3Dsupplier_id%2Csupplier_name%26%24top%3D25" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/epicorProphet21/actions/query-odata-view-with-body/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "viewName": "p21_view_supplier",
+    "queryOptions": "$select=supplier_id,supplier_name&$top=25"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "viewName": "p21_view_supplier",
-  "queryOptions": "$select=supplier_id,supplier_name&$top=25"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/epicorProphet21/latest/actions/query-odata-view-with-body?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/epicorProphet21/actions/query-odata-view-with-body/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "viewName": "p21_view_supplier",
+      "queryOptions": "$select=supplier_id,supplier_name&$top=25"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

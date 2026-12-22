@@ -7,20 +7,30 @@ These examples use the MindCloud API key and ScrapeUnblocker connection describe
 Retrieves page source from ScrapeUnblocker.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapeUnblocker/latest/actions/get-page-source?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeUnblocker/actions/get-page-source/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scrapeUnblocker/latest/actions/get-page-source?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeUnblocker/actions/get-page-source/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();

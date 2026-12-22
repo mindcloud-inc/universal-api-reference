@@ -11,79 +11,86 @@ Access Rye's staging Universal Checkout REST API for billing, brands, checkout i
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Lookup Product](actions/lookup-product.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rye/latest/actions/lookup-product?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rye/actions/lookup-product/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (18)
 
 ### Checkouts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Payment To Checkout Intent](actions/add-payment-to-checkout-intent.md) | PUT |  |
-| [Confirm Checkout Intent](actions/confirm-checkout-intent.md) | PUT | Confirms a checkout intent in Rye. |
-| [Create Checkout Intent](actions/create-checkout-intent.md) | POST | Creates a checkout intent in Rye. |
-| [Get Checkout Intent](actions/get-checkout-intent.md) | GET | Retrieves a checkout intent from Rye. |
-| [List Checkout Intents](actions/list-checkout-intents.md) | GET | Retrieves checkout intents from Rye. |
-| [Purchase Product](actions/purchase-product.md) | POST | Creates a product purchase in Rye. |
+| [Add Payment To Checkout Intent](actions/add-payment-to-checkout-intent.md) | update |  |
+| [Confirm Checkout Intent](actions/confirm-checkout-intent.md) | update | Confirms a checkout intent in Rye. |
+| [Create Checkout Intent](actions/create-checkout-intent.md) | create | Creates a checkout intent in Rye. |
+| [Get Checkout Intent](actions/get-checkout-intent.md) | read | Retrieves a checkout intent from Rye. |
+| [List Checkout Intents](actions/list-checkout-intents.md) | read | Retrieves checkout intents from Rye. |
+| [Purchase Product](actions/purchase-product.md) | create | Creates a product purchase in Rye. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Brand By Domain](actions/get-brand-by-domain.md) | GET | Finds a brand in Rye by domain. |
+| [Get Brand By Domain](actions/get-brand-by-domain.md) | read | Finds a brand in Rye by domain. |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Top-Up Invoice](actions/create-top-up-invoice.md) | POST | Creates an on-demand top-up invoice in Rye. |
+| [Create Top-Up Invoice](actions/create-top-up-invoice.md) | create | Creates an on-demand top-up invoice in Rye. |
 
 ### Payment Methods
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Billing Info](actions/get-billing-info.md) | GET | Retrieves billing info from Rye. |
-| [Setup Drawdown Billing](actions/setup-drawdown-billing.md) | PUT | Updates drawdown billing settings in Rye. |
+| [Get Billing Info](actions/get-billing-info.md) | read | Retrieves billing info from Rye. |
+| [Setup Drawdown Billing](actions/setup-drawdown-billing.md) | update | Updates drawdown billing settings in Rye. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance](actions/get-balance.md) | GET | Retrieves the drawdown balance from Rye. |
+| [Get Balance](actions/get-balance.md) | read | Retrieves the drawdown balance from Rye. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup Product](actions/lookup-product.md) | GET | Finds a product in Rye by URL. |
+| [Lookup Product](actions/lookup-product.md) | read | Finds a product in Rye by URL. |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Checkout Session](actions/create-checkout-session.md) | POST | Creates a checkout session in Rye. |
-| [Create Payment Gateway Session](actions/create-payment-gateway-session.md) | POST | Creates a payment gateway session in Rye. |
+| [Create Checkout Session](actions/create-checkout-session.md) | create | Creates a checkout session in Rye. |
+| [Create Payment Gateway Session](actions/create-payment-gateway-session.md) | create | Creates a payment gateway session in Rye. |
 
 ### Shipments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Shipment](actions/get-shipment.md) | GET | Retrieves a shipment from Rye. |
-| [List Checkout Intent Shipments](actions/list-checkout-intent-shipments.md) | GET | Retrieves shipments for a checkout intent in Rye. |
-| [List Shipments](actions/list-shipments.md) | GET | Retrieves shipments from Rye. |
+| [Get Shipment](actions/get-shipment.md) | read | Retrieves a shipment from Rye. |
+| [List Checkout Intent Shipments](actions/list-checkout-intent-shipments.md) | read | Retrieves shipments for a checkout intent in Rye. |
+| [List Shipments](actions/list-shipments.md) | read | Retrieves shipments from Rye. |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves drawdown transactions from Rye. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves drawdown transactions from Rye. |
 

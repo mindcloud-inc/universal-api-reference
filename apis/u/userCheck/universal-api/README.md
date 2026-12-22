@@ -11,50 +11,55 @@ Validate emails, inspect domains, and manage domain blocklists
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Status](actions/get-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/userCheck/latest/actions/get-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userCheck/actions/get-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Blocklist Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Domain to Blocklist](actions/add-domain-to-blocklist.md) | POST | Adds a domain to the UserCheck blocklist. |
-| [Bulk Add Domains to Blocklist](actions/bulk-add-domains-to-blocklist.md) | POST | Adds multiple domains to the UserCheck blocklist. |
-| [Get Blocklisted Domain](actions/get-blocklisted-domain.md) | GET | Retrieves a blocklisted domain from UserCheck. |
-| [List Blocklisted Domains](actions/list-blocklisted-domains.md) | GET | Retrieves blocklisted domain entries from UserCheck. |
-| [Remove Domain from Blocklist](actions/remove-domain-from-blocklist.md) | DELETE | Removes a domain from the UserCheck blocklist. |
+| [Add Domain to Blocklist](actions/add-domain-to-blocklist.md) | create | Adds a domain to the UserCheck blocklist. |
+| [Bulk Add Domains to Blocklist](actions/bulk-add-domains-to-blocklist.md) | create | Adds multiple domains to the UserCheck blocklist. |
+| [Get Blocklisted Domain](actions/get-blocklisted-domain.md) | read | Retrieves a blocklisted domain from UserCheck. |
+| [List Blocklisted Domains](actions/list-blocklisted-domains.md) | read | Retrieves blocklisted domain entries from UserCheck. |
+| [Remove Domain from Blocklist](actions/remove-domain-from-blocklist.md) | delete | Removes a domain from the UserCheck blocklist. |
 
 ### Domain Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Domain](actions/validate-domain.md) | GET | Retrieves domain validation details from UserCheck. |
+| [Validate Domain](actions/validate-domain.md) | read | Retrieves domain validation details from UserCheck. |
 
 ### Email Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Email](actions/validate-email.md) | GET | Retrieves email validation details from UserCheck. |
+| [Validate Email](actions/validate-email.md) | read | Retrieves email validation details from UserCheck. |
 
 ### Gate Decision
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Evaluate Gate Decision](actions/evaluate-gate-decision.md) | POST | Requests a gate decision from UserCheck. |
+| [Evaluate Gate Decision](actions/evaluate-gate-decision.md) | create | Requests a gate decision from UserCheck. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Status](actions/get-status.md) | GET | Retrieves account status details from UserCheck. |
+| [Get Status](actions/get-status.md) | read | Retrieves account status details from UserCheck. |
 

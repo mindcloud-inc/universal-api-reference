@@ -3,35 +3,39 @@
 Reorders tags in Habitica.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/habitica/latest/actions/reorder-tags
+POST https://connect.mindcloud.co/v2/universal/apps/habitica/actions/reorder-tags/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Habitica `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Habitica `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/habitica/latest/actions/reorder-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/habitica/actions/reorder-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tagId": "string",
-  "to": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tagId": "string",
+    "to": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/habitica/latest/actions/reorder-tags', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/habitica/actions/reorder-tags/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "tagId": "string",
-    "to": 1
+    arguments: {
+      "tagId": "string",
+      "to": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

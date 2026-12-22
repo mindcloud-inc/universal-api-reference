@@ -3,28 +3,38 @@
 Finds statements in GrassBlade LRS by activity.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/grassBladeLRS/latest/actions/search-statements-by-activity
+POST https://connect.mindcloud.co/v2/universal/apps/grassBladeLRS/actions/search-statements-by-activity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GrassBlade LRS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GrassBlade LRS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/grassBladeLRS/latest/actions/search-statements-by-activity?connectionId=$CONNECTION_ID&activity=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/grassBladeLRS/actions/search-statements-by-activity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activity": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "activity": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/grassBladeLRS/latest/actions/search-statements-by-activity?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/grassBladeLRS/actions/search-statements-by-activity/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "activity": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

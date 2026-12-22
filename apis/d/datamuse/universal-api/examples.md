@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Datamuse connection described in [a
 Finds adjectives that often describe a noun in Datamuse.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datamuse/latest/actions/find-adjectives-for-noun?connectionId=$CONNECTION_ID&noun=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datamuse/actions/find-adjectives-for-noun/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "noun": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "noun": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/datamuse/latest/actions/find-adjectives-for-noun?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datamuse/actions/find-adjectives-for-noun/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "noun": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Invoice Ninja connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/invoiceNinja/latest/actions/list-payment-terms?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invoiceNinja/actions/list-payment-terms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/invoiceNinja/latest/actions/list-payment-terms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/invoiceNinja/actions/list-payment-terms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,29 +53,33 @@ See the full [List Payment Terms action reference](actions/list-payment-terms.md
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/invoiceNinja/latest/actions/bulk-client-actions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invoiceNinja/actions/bulk-client-actions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "action": "string",
-  "ids[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "action": "string",
+    "ids[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/invoiceNinja/latest/actions/bulk-client-actions', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/invoiceNinja/actions/bulk-client-actions/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "action": "string",
-    "ids[]": ["string"]
+    arguments: {
+      "action": "string",
+      "ids[]": ["string"]
+    }
   })
 });
 

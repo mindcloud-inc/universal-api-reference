@@ -7,21 +7,30 @@ These examples use the MindCloud API key and 4HSE connection described in [authe
 Retrieves action sessions from 4HSE.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hSE/latest/actions/list-action-sessions?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hSE/actions/list-action-sessions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hSE/latest/actions/list-action-sessions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hSE/actions/list-action-sessions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,18 +66,20 @@ See the full [List Action Sessions action reference](actions/list-action-session
 Creates a new work group assignment in 4HSE.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hSE/latest/actions/assign-person-to-work-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hSE/actions/assign-person-to-work-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workGroupId": "string",
-  "personOfficeId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workGroupId": "string",
+    "personOfficeId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hSE/latest/actions/assign-person-to-work-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hSE/actions/assign-person-to-work-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,8 +87,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hSE/late
   },
   body: JSON.stringify({
     connectionId,
-    "workGroupId": "string",
-    "personOfficeId": "string"
+    arguments: {
+      "workGroupId": "string",
+      "personOfficeId": "string"
+    }
   })
 });
 

@@ -3,28 +3,38 @@
 Retrieves G2 product reviews from Crawlbase.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-g2-product-reviews
+POST https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-g2-product-reviews/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crawlbase `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crawlbase `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-g2-product-reviews?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fwww.g2.com%2Fproducts%2Fzoom%2Freviews" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-g2-product-reviews/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://www.g2.com/products/zoom/reviews"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://www.g2.com/products/zoom/reviews"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-g2-product-reviews?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-g2-product-reviews/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://www.g2.com/products/zoom/reviews"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

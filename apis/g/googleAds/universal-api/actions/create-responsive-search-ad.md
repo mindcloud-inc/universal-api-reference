@@ -3,36 +3,38 @@
 Creates a responsive search ad in Google Ads.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/create-responsive-search-ad
+POST https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/create-responsive-search-ad/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Ads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Ads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/create-responsive-search-ad" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/create-responsive-search-ad/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": "1234567890",
-  "operations[]": [
-    {}
-  ],
-  "operations[].create.adGroup": "customers/1234567890/adGroups/9876543210",
-  "operations[].create.ad.finalUrls[]": "https://www.example.com",
-  "operations[].create.ad.responsiveSearchAd.headlines[]": [
-    {}
-  ],
-  "operations[].create.ad.responsiveSearchAd.descriptions[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "1234567890",
+    "operations[]": [
+      {}
+    ],
+    "operations[].create.adGroup": "customers/1234567890/adGroups/9876543210",
+    "operations[].create.ad.finalUrls[]": "https://www.example.com",
+    "operations[].create.ad.responsiveSearchAd.headlines[]": [
+      {}
+    ],
+    "operations[].create.ad.responsiveSearchAd.descriptions[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/create-responsive-search-ad', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/create-responsive-search-ad/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -40,12 +42,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleAd
   },
   body: JSON.stringify({
     connectionId,
-    "customerId": "1234567890",
-    "operations[]": [{}],
-    "operations[].create.adGroup": "customers/1234567890/adGroups/9876543210",
-    "operations[].create.ad.finalUrls[]": "https://www.example.com",
-    "operations[].create.ad.responsiveSearchAd.headlines[]": [{}],
-    "operations[].create.ad.responsiveSearchAd.descriptions[]": [{}]
+    arguments: {
+      "customerId": "1234567890",
+      "operations[]": [{}],
+      "operations[].create.adGroup": "customers/1234567890/adGroups/9876543210",
+      "operations[].create.ad.finalUrls[]": "https://www.example.com",
+      "operations[].create.ad.responsiveSearchAd.headlines[]": [{}],
+      "operations[].create.ad.responsiveSearchAd.descriptions[]": [{}]
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

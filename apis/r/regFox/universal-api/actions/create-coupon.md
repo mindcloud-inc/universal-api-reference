@@ -3,31 +3,33 @@
 Creates a coupon in the RegFox account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/regFox/latest/actions/create-coupon
+POST https://connect.mindcloud.co/v2/universal/apps/regFox/actions/create-coupon/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RegFox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RegFox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/regFox/latest/actions/create-coupon" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/regFox/actions/create-coupon/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/regFox/latest/actions/create-coupon', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/regFox/actions/create-coupon/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

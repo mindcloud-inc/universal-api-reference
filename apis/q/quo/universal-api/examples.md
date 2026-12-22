@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Quo connection described in [authen
 Retrieves a call from Quo by ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quo/latest/actions/get-call-by-id?connectionId=$CONNECTION_ID&callId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quo/actions/get-call-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "callId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "callId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quo/latest/actions/get-call-by-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quo/actions/get-call-by-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "callId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,20 +75,22 @@ See the full [Get Call By ID action reference](actions/get-call-by-id.md), or [t
 Creates a new webhook for Quo call summaries.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quo/latest/actions/create-call-summary-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quo/actions/create-call-summary-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "events[]": [
-    "string"
-  ],
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "events[]": [
+      "string"
+    ],
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quo/latest/actions/create-call-summary-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quo/actions/create-call-summary-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -86,8 +98,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quo/late
   },
   body: JSON.stringify({
     connectionId,
-    "events[]": ["string"],
-    "url": "https://example.com"
+    arguments: {
+      "events[]": ["string"],
+      "url": "https://example.com"
+    }
   })
 });
 

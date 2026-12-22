@@ -7,21 +7,30 @@ These examples use the MindCloud API key and VideoDB connection described in [au
 Retrieves videos from VideoDB.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/videoDB/latest/actions/list-videos?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/videoDB/actions/list-videos/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/videoDB/latest/actions/list-videos?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/videoDB/actions/list-videos/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,17 +66,19 @@ See the full [List Videos action reference](actions/list-videos.md), or [try it 
 Creates a new collection in VideoDB.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/videoDB/latest/actions/create-collection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/videoDB/actions/create-collection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/videoDB/latest/actions/create-collection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/videoDB/actions/create-collection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,7 +86,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/videoDB/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

@@ -11,20 +11,22 @@ Send leads to Leverly and stop queued calls
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Create Call](actions/create-call.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leverly/latest/actions/create-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leverly/actions/create-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Ava",
-  "phone1": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava",
+    "phone1": "string"
+  }
 }'
 ```
 
@@ -32,14 +34,14 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/leverly/latest/actions/c
 
 ### Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Salesforce Stop Call](actions/salesforce-stop-call.md) | DELETE |  |
-| [Stop Call](actions/stop-call.md) | DELETE |  |
+| [Salesforce Stop Call](actions/salesforce-stop-call.md) | delete |  |
+| [Stop Call](actions/stop-call.md) | delete |  |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Call](actions/create-call.md) | POST |  |
+| [Create Call](actions/create-call.md) | create |  |
 

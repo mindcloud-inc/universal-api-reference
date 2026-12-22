@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Sensibot.io connection described in
 Retrieves assistant details from Sensibot.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sensibotio/latest/actions/get-assistant?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sensibotio/actions/get-assistant/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sensibotio/latest/actions/get-assistant?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sensibotio/actions/get-assistant/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,23 +58,25 @@ See the full [Get Assistant action reference](actions/get-assistant.md), or [try
 Updates the assistant bot type in Sensibot.io.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sensibotio/latest/actions/assistant-bot-type" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sensibotio/actions/assistant-bot-type/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sensibotio/latest/actions/assistant-bot-type', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sensibotio/actions/assistant-bot-type/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

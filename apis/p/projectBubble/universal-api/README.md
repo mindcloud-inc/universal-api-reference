@@ -11,82 +11,87 @@ Manage projects online with ProProfs Project for planning work, collaborating wi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company](actions/get-company.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/projectBubble/latest/actions/get-company?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/projectBubble/actions/get-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST | Creates a new comment in a Project Bubble project. |
-| [Delete Comment](actions/delete-comment.md) | DELETE | Deletes an existing comment from Project Bubble. |
-| [Get Comment](actions/get-comment.md) | GET | Retrieves a comment from Project Bubble by ID. |
+| [Create Comment](actions/create-comment.md) | create | Creates a new comment in a Project Bubble project. |
+| [Delete Comment](actions/delete-comment.md) | delete | Deletes an existing comment from Project Bubble. |
+| [Get Comment](actions/get-comment.md) | read | Retrieves a comment from Project Bubble by ID. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET | Retrieves company details from Project Bubble. |
+| [Get Company](actions/get-company.md) | read | Retrieves company details from Project Bubble. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Project Bubble. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Project Bubble. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a Project Bubble contact by ID. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Project Bubble. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Project Bubble. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from Project Bubble. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a Project Bubble contact by ID. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Project Bubble. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in Project Bubble. |
-| [Delete Event](actions/delete-event.md) | DELETE | Deletes an existing event from Project Bubble. |
-| [Get Event](actions/get-event.md) | GET | Retrieves a Project Bubble event by ID. |
-| [Update Event](actions/update-event.md) | PUT | Updates an existing event in Project Bubble. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in Project Bubble. |
+| [Delete Event](actions/delete-event.md) | delete | Deletes an existing event from Project Bubble. |
+| [Get Event](actions/get-event.md) | read | Retrieves a Project Bubble event by ID. |
+| [Update Event](actions/update-event.md) | update | Updates an existing event in Project Bubble. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Files](actions/list-files.md) | GET | Retrieves project files from Project Bubble. |
+| [List Files](actions/list-files.md) | read | Retrieves project files from Project Bubble. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Project Bubble. |
-| [Delete Project](actions/delete-project.md) | DELETE | Deletes an existing project from Project Bubble. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a Project Bubble project by ID. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Project Bubble. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Project Bubble. |
+| [Delete Project](actions/delete-project.md) | delete | Deletes an existing project from Project Bubble. |
+| [Get Project](actions/get-project.md) | read | Retrieves a Project Bubble project by ID. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Project Bubble. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in a Project Bubble project. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a Project Bubble task by ID. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in a Project Bubble project. |
+| [Get Task](actions/get-task.md) | read | Retrieves a Project Bubble task by ID. |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET | Retrieves teams from Project Bubble. |
+| [List Teams](actions/list-teams.md) | read | Retrieves teams from Project Bubble. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a Project Bubble user by ID. |
+| [Get User](actions/get-user.md) | read | Retrieves a Project Bubble user by ID. |
 

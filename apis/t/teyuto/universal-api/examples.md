@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Teyuto connection described in [aut
 Retrieves all users from a Teyuto account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/teyuto/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teyuto/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/teyuto/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teyuto/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,19 +49,21 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Creates a new tag in Teyuto.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/teyuto/latest/actions/create-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teyuto/actions/create-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "description": "string",
-  "privacy": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "description": "string",
+    "privacy": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/teyuto/latest/actions/create-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teyuto/actions/create-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,9 +71,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/teyuto/l
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "description": "string",
-    "privacy": "string"
+    arguments: {
+      "title": "string",
+      "description": "string",
+      "privacy": "string"
+    }
   })
 });
 

@@ -3,35 +3,39 @@
 Updates signing order for a document in fynk.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/fynk/latest/actions/set-signing-order
+POST https://connect.mindcloud.co/v2/universal/apps/fynk/actions/set-signing-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a fynk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a fynk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/fynk/latest/actions/set-signing-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fynk/actions/set-signing-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "signing_order": [
-    "134edea6-de9b-4e48-880e-04b4e77195ff"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "signing_order": [
+      "134edea6-de9b-4e48-880e-04b4e77195ff"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fynk/latest/actions/set-signing-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fynk/actions/set-signing-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "signing_order": ["134edea6-de9b-4e48-880e-04b4e77195ff"]
+    arguments: {
+      "signing_order": ["134edea6-de9b-4e48-880e-04b4e77195ff"]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

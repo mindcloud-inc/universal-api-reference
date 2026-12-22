@@ -3,28 +3,38 @@
 Retrieves forms created by a specific Optform user.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/optform/latest/actions/list-user-forms
+POST https://connect.mindcloud.co/v2/universal/apps/optform/actions/list-user-forms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Optform `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Optform `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/optform/latest/actions/list-user-forms?connectionId=$CONNECTION_ID&userId=0e79ab5c-6229-4948-904e-dd2bcabc3dc2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/optform/actions/list-user-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "0e79ab5c-6229-4948-904e-dd2bcabc3dc2"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userId": "0e79ab5c-6229-4948-904e-dd2bcabc3dc2"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/optform/latest/actions/list-user-forms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/optform/actions/list-user-forms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "0e79ab5c-6229-4948-904e-dd2bcabc3dc2"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

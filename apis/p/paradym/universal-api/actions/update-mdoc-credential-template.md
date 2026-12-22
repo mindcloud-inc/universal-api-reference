@@ -3,39 +3,43 @@
 Updates an mdoc credential template in Paradym.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/paradym/latest/actions/update-mdoc-credential-template
+POST https://connect.mindcloud.co/v2/universal/apps/paradym/actions/update-mdoc-credential-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Paradym `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Paradym `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/paradym/latest/actions/update-mdoc-credential-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paradym/actions/update-mdoc-credential-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "credentialTemplateId": "string",
-  "name": "Ava Chen",
-  "validUntil.future.years": 1,
-  "attributes": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "credentialTemplateId": "string",
+    "name": "Ava Chen",
+    "validUntil.future.years": 1,
+    "attributes": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/paradym/latest/actions/update-mdoc-credential-template', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paradym/actions/update-mdoc-credential-template/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "credentialTemplateId": "string",
-    "name": "Ava Chen",
-    "validUntil.future.years": 1,
-    "attributes": {}
+    arguments: {
+      "credentialTemplateId": "string",
+      "name": "Ava Chen",
+      "validUntil.future.years": 1,
+      "attributes": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

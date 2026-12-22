@@ -3,28 +3,38 @@
 Retrieves a complete name validation result from Verificaremails.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/verificaremails/latest/actions/validate-single-complete-name-input
+POST https://connect.mindcloud.co/v2/universal/apps/verificaremails/actions/validate-single-complete-name-input/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Verificaremails `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Verificaremails `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/verificaremails/latest/actions/validate-single-complete-name-input?connectionId=$CONNECTION_ID&term=Use%20a%20JSON%20string%20like%20%7B%22name%22%3A%22Name%22%2C%22use_first_names%22%3A1%2C%22gender%22%3A%22M%22%2C%22country%22%3A%22ES%22%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verificaremails/actions/validate-single-complete-name-input/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "term": "Use a JSON string like {\"name\":\"Name\",\"use_first_names\":1,\"gender\":\"M\",\"country\":\"ES\"}"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "term": "Use a JSON string like {\"name\":\"Name\",\"use_first_names\":1,\"gender\":\"M\",\"country\":\"ES\"}"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/verificaremails/latest/actions/validate-single-complete-name-input?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/verificaremails/actions/validate-single-complete-name-input/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "term": "Use a JSON string like {\"name\":\"Name\",\"use_first_names\":1,\"gender\":\"M\",\"country\":\"ES\"}"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

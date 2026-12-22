@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Candu connection described in [auth
 Retrieves content metadata records from Candu.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/candu/latest/actions/list-content-metadata?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/candu/actions/list-content-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/candu/latest/actions/list-content-metadata?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/candu/actions/list-content-metadata/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,27 +54,31 @@ See the full [List Content Metadata action reference](actions/list-content-metad
 Associates a user with a group in Candu.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/candu/latest/actions/associate-user-with-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/candu/actions/associate-user-with-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupId": "string",
-  "userId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": "string",
+    "userId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/candu/latest/actions/associate-user-with-group', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/candu/actions/associate-user-with-group/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "groupId": "string",
-    "userId": "string"
+    arguments: {
+      "groupId": "string",
+      "userId": "string"
+    }
   })
 });
 

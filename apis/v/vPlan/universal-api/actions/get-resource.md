@@ -3,28 +3,38 @@
 Retrieves resource details from vPlan.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/get-resource
+POST https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/get-resource/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a vPlan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a vPlan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/get-resource?connectionId=$CONNECTION_ID&id=98a21931-d7ef-48de-9839-10565d5b3aab" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/get-resource/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "98a21931-d7ef-48de-9839-10565d5b3aab"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "98a21931-d7ef-48de-9839-10565d5b3aab"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/get-resource?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/get-resource/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "98a21931-d7ef-48de-9839-10565d5b3aab"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

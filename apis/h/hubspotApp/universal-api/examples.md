@@ -7,21 +7,30 @@ These examples use the MindCloud API key and HubSpot connection described in [au
 Retrieves contacts from HubSpot.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions/list-contacts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/list-contacts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,18 +62,20 @@ See the full [List Contacts action reference](actions/list-contacts.md), or [try
 Creates a new user in HubSpot.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions/add-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/add-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "sendWelcomeEmail": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "sendWelcomeEmail": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions/add-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/add-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,8 +83,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hubspotA
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "sendWelcomeEmail": true
+    arguments: {
+      "email": "ava@example.com",
+      "sendWelcomeEmail": true
+    }
   })
 });
 

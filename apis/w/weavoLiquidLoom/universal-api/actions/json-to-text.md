@@ -3,25 +3,27 @@
 Creates text output from JSON in Weavo Liquid Loom.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/weavoLiquidLoom/latest/actions/json-to-text
+POST https://connect.mindcloud.co/v2/universal/apps/weavoLiquidLoom/actions/json-to-text/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Weavo Liquid Loom `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Weavo Liquid Loom `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/weavoLiquidLoom/latest/actions/json-to-text" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weavoLiquidLoom/actions/json-to-text/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inputString": "Paste JSON input"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inputString": "Paste JSON input"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/weavoLiquidLoom/latest/actions/json-to-text', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weavoLiquidLoom/actions/json-to-text/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/weavoLiq
   },
   body: JSON.stringify({
     connectionId,
-    "inputString": "Paste JSON input"
+    arguments: {
+      "inputString": "Paste JSON input"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

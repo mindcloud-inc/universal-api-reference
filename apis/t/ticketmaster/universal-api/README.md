@@ -11,74 +11,81 @@ Search Ticketmaster Discovery API v2 for events, attractions, venues, classifica
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Events](actions/list-events.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ticketmaster/latest/actions/list-events?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ticketmaster/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (13)
 
 ### Attraction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Attraction](actions/get-attraction.md) | GET | Retrieves details for a specific attraction from Ticketmaster. |
-| [List Attractions](actions/list-attractions.md) | GET | Finds attractions in Ticketmaster by name and related filters. |
+| [Get Attraction](actions/get-attraction.md) | read | Retrieves details for a specific attraction from Ticketmaster. |
+| [List Attractions](actions/list-attractions.md) | read | Finds attractions in Ticketmaster by name and related filters. |
 
 ### Classification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Classification](actions/get-classification.md) | GET | Retrieves details for a specific classification from Ticketmaster. |
-| [List Classifications](actions/list-classifications.md) | GET | Finds classifications in Ticketmaster by name and related filters. |
+| [Get Classification](actions/get-classification.md) | read | Retrieves details for a specific classification from Ticketmaster. |
+| [List Classifications](actions/list-classifications.md) | read | Finds classifications in Ticketmaster by name and related filters. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Images](actions/get-event-images.md) | GET | Retrieves images for a specific event from Ticketmaster. |
+| [Get Event Images](actions/get-event-images.md) | read | Retrieves images for a specific event from Ticketmaster. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves details for a specific event from Ticketmaster. |
-| [List Events](actions/list-events.md) | GET | Finds events in Ticketmaster by location, date, and availability. |
+| [Get Event](actions/get-event.md) | read | Retrieves details for a specific event from Ticketmaster. |
+| [List Events](actions/list-events.md) | read | Finds events in Ticketmaster by location, date, and availability. |
 
 ### Genre
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Genre](actions/get-genre.md) | GET | Retrieves details for a specific genre from Ticketmaster. |
+| [Get Genre](actions/get-genre.md) | read | Retrieves details for a specific genre from Ticketmaster. |
 
 ### Segments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Segment](actions/get-segment.md) | GET | Retrieves details for a specific segment from Ticketmaster. |
+| [Get Segment](actions/get-segment.md) | read | Retrieves details for a specific segment from Ticketmaster. |
 
 ### Sub Genre
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sub-Genre](actions/get-sub-genre.md) | GET | Retrieves details for a specific sub-genre from Ticketmaster. |
+| [Get Sub-Genre](actions/get-sub-genre.md) | read | Retrieves details for a specific sub-genre from Ticketmaster. |
 
 ### Suggest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Suggest](actions/find-suggest.md) | GET | Finds search suggestions in Ticketmaster by keyword and filters. |
+| [Find Suggest](actions/find-suggest.md) | read | Finds search suggestions in Ticketmaster by keyword and filters. |
 
 ### Venue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Venue](actions/get-venue.md) | GET | Retrieves details for a specific venue from Ticketmaster. |
-| [List Venues](actions/list-venues.md) | GET | Finds venues in Ticketmaster by name and related filters. |
+| [Get Venue](actions/get-venue.md) | read | Retrieves details for a specific venue from Ticketmaster. |
+| [List Venues](actions/list-venues.md) | read | Finds venues in Ticketmaster by name and related filters. |
 

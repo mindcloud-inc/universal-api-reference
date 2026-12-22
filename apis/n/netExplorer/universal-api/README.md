@@ -11,436 +11,441 @@ Secure cloud file storage and collaboration for NetExplorer tenants, including f
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/netExplorer/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/netExplorer/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (240)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Account Picture](actions/create-account-picture.md) | POST |  |
-| [Reset Password](actions/create-reset-password.md) | POST |  |
-| [Delete Account Picture](actions/delete-account-picture.md) | DELETE |  |
-| [Get Account](actions/get-account.md) | GET |  |
-| [Get Account Picture](actions/get-account-picture.md) | GET |  |
-| [Update Account](actions/update-account.md) | PUT |  |
+| [Update Account Picture](actions/create-account-picture.md) | create |  |
+| [Reset Password](actions/create-reset-password.md) | create |  |
+| [Delete Account Picture](actions/delete-account-picture.md) | delete |  |
+| [Get Account](actions/get-account.md) | read |  |
+| [Get Account Picture](actions/get-account-picture.md) | read |  |
+| [Update Account](actions/update-account.md) | update |  |
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List File Activity](actions/get-activity-file-by-file-id.md) | GET |  |
-| [List Folder Activity](actions/get-activity-folder-by-folder-id.md) | GET |  |
+| [List File Activity](actions/get-activity-file-by-file-id.md) | read |  |
+| [List Folder Activity](actions/get-activity-folder-by-folder-id.md) | read |  |
 
 ### Admin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Fzen](actions/get-fzen.md) | GET |  |
+| [Get Fzen](actions/get-fzen.md) | read |  |
 
 ### Alerts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Alert](actions/create-alert.md) | POST |  |
-| [Delete Alert](actions/delete-alert-by-alert-id.md) | DELETE |  |
-| [Get Alert By Alert ID](actions/get-alert-by-alert-id.md) | GET |  |
-| [List Alerts](actions/get-alerts-by-folder-id.md) | GET |  |
-| [Update Alert](actions/update-alert-by-alert-id.md) | PUT |  |
+| [Create Alert](actions/create-alert.md) | create |  |
+| [Delete Alert](actions/delete-alert-by-alert-id.md) | delete |  |
+| [Get Alert By Alert ID](actions/get-alert-by-alert-id.md) | read |  |
+| [List Alerts](actions/get-alerts-by-folder-id.md) | read |  |
+| [Update Alert](actions/update-alert-by-alert-id.md) | update |  |
 
 ### Annotations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Annotation](actions/create-annotation.md) | POST |  |
-| [Delete Annotation](actions/delete-annotation-by-annotation-id.md) | DELETE |  |
-| [Get Annotation By Annotation ID](actions/get-annotation-by-annotation-id.md) | GET |  |
-| [Get All](actions/get-annotations-all.md) | GET |  |
-| [List Annotations](actions/get-annotations-by-target-id-by-type.md) | GET |  |
-| [Update Annotation](actions/update-annotation-by-annotation-id.md) | PUT |  |
-| [Update All](actions/update-annotations-all.md) | PUT |  |
+| [Create Annotation](actions/create-annotation.md) | create |  |
+| [Delete Annotation](actions/delete-annotation-by-annotation-id.md) | delete |  |
+| [Get Annotation By Annotation ID](actions/get-annotation-by-annotation-id.md) | read |  |
+| [Get All](actions/get-annotations-all.md) | read |  |
+| [List Annotations](actions/get-annotations-by-target-id-by-type.md) | read |  |
+| [Update Annotation](actions/update-annotation-by-annotation-id.md) | update |  |
+| [Update All](actions/update-annotations-all.md) | update |  |
 
 ### Archive
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-archive-folder.md) | POST |  |
-| [Delete File](actions/delete-archive-file-by-file-id.md) | DELETE |  |
-| [Delete Folder](actions/delete-archive-folder-by-folder-id.md) | DELETE |  |
-| [Get File](actions/get-archive-file-by-file-id.md) | GET |  |
-| [Get Folder](actions/get-archive-folder-by-folder-id.md) | GET |  |
-| [Update File](actions/update-archive-file-by-file-id.md) | PUT |  |
-| [Unarchive File](actions/update-archive-file-by-file-id-unarchive.md) | PUT |  |
-| [Update Folder](actions/update-archive-folder-by-folder-id.md) | PUT |  |
-| [Unarchive Folder](actions/update-archive-folder-by-folder-id-unarchive.md) | PUT |  |
-| [Archive File](actions/update-file-by-file-id-archive.md) | PUT |  |
-| [Archive Folder](actions/update-folder-by-folder-id-archive.md) | PUT |  |
+| [Create Folder](actions/create-archive-folder.md) | create |  |
+| [Delete File](actions/delete-archive-file-by-file-id.md) | delete |  |
+| [Delete Folder](actions/delete-archive-folder-by-folder-id.md) | delete |  |
+| [Get File](actions/get-archive-file-by-file-id.md) | read |  |
+| [Get Folder](actions/get-archive-folder-by-folder-id.md) | read |  |
+| [Update File](actions/update-archive-file-by-file-id.md) | update |  |
+| [Unarchive File](actions/update-archive-file-by-file-id-unarchive.md) | update |  |
+| [Update Folder](actions/update-archive-folder-by-folder-id.md) | update |  |
+| [Unarchive Folder](actions/update-archive-folder-by-folder-id-unarchive.md) | update |  |
+| [Archive File](actions/update-file-by-file-id-archive.md) | update |  |
+| [Archive Folder](actions/update-folder-by-folder-id-archive.md) | update |  |
 
 ### Config
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Test](actions/create-config-smtp-test.md) | POST |  |
-| [Get Config](actions/get-config.md) | GET |  |
-| [Get Publicconfig](actions/get-publicconfig.md) | GET |  |
-| [Update Config](actions/update-config.md) | PUT |  |
+| [Create Test](actions/create-config-smtp-test.md) | create |  |
+| [Get Config](actions/get-config.md) | read |  |
+| [Get Publicconfig](actions/get-publicconfig.md) | read |  |
+| [Update Config](actions/update-config.md) | update |  |
 
 ### Delegates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Delegate](actions/create-delegate.md) | POST |  |
-| [Delete Delegate](actions/delete-delegate-by-delegate-id.md) | DELETE |  |
-| [Get Delegate By Delegate ID](actions/get-delegate-by-delegate-id.md) | GET |  |
-| [List Delegates](actions/get-delegates-by-group-id.md) | GET |  |
-| [Update Delegate](actions/update-delegate-by-delegate-id.md) | PUT |  |
+| [Create Delegate](actions/create-delegate.md) | create |  |
+| [Delete Delegate](actions/delete-delegate-by-delegate-id.md) | delete |  |
+| [Get Delegate By Delegate ID](actions/get-delegate-by-delegate-id.md) | read |  |
+| [List Delegates](actions/get-delegates-by-group-id.md) | read |  |
+| [Update Delegate](actions/update-delegate-by-delegate-id.md) | update |  |
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email](actions/create-email.md) | POST |  |
-| [Delete Email](actions/delete-email-by-email-id.md) | DELETE |  |
-| [Get Email By Email ID](actions/get-email-by-email-id.md) | GET |  |
-| [List Emails](actions/get-emails.md) | GET |  |
-| [Update Email](actions/update-email-by-email-id.md) | PUT |  |
+| [Create Email](actions/create-email.md) | create |  |
+| [Delete Email](actions/delete-email-by-email-id.md) | delete |  |
+| [Get Email By Email ID](actions/get-email-by-email-id.md) | read |  |
+| [List Emails](actions/get-emails.md) | read |  |
+| [Update Email](actions/update-email-by-email-id.md) | update |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create File](actions/create-file.md) | POST |  |
-| [Create Tus Upload](actions/create-file-tus.md) | POST |  |
-| [Upload File](actions/create-file-upload.md) | POST |  |
-| [Delete File](actions/delete-file-by-file-id.md) | DELETE |  |
-| [Cancel File Upload](actions/delete-file-cancel.md) | DELETE |  |
-| [Get Activity](actions/get-file-activity.md) | GET |  |
-| [Get File By File ID](actions/get-file-by-file-id.md) | GET |  |
-| [Download File By File ID](actions/get-file-by-file-id-download.md) | GET |  |
-| [Get File Info](actions/get-file-by-file-id-infos.md) | GET |  |
-| [Get File Timeline](actions/get-file-by-file-id-timeline.md) | GET |  |
-| [List File Versions](actions/get-file-by-file-id-versions.md) | GET |  |
-| [Download File](actions/get-file-download.md) | GET |  |
-| [Update File](actions/update-file-by-file-id.md) | PUT |  |
-| [Update File Upload](actions/update-file-by-fileid-upload.md) | PUT |  |
+| [Create File](actions/create-file.md) | create |  |
+| [Create Tus Upload](actions/create-file-tus.md) | create |  |
+| [Upload File](actions/create-file-upload.md) | create |  |
+| [Delete File](actions/delete-file-by-file-id.md) | delete |  |
+| [Cancel File Upload](actions/delete-file-cancel.md) | delete |  |
+| [Get Activity](actions/get-file-activity.md) | read |  |
+| [Get File By File ID](actions/get-file-by-file-id.md) | read |  |
+| [Download File By File ID](actions/get-file-by-file-id-download.md) | read |  |
+| [Get File Info](actions/get-file-by-file-id-infos.md) | read |  |
+| [Get File Timeline](actions/get-file-by-file-id-timeline.md) | read |  |
+| [List File Versions](actions/get-file-by-file-id-versions.md) | read |  |
+| [Download File](actions/get-file-download.md) | read |  |
+| [Update File](actions/update-file-by-file-id.md) | update |  |
+| [Update File Upload](actions/update-file-by-fileid-upload.md) | update |  |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST |  |
-| [Delete Folder](actions/delete-folder-by-folder-id.md) | DELETE |  |
-| [Get Folder By Folder ID](actions/get-folder-by-folder-id.md) | GET |  |
-| [Get Folder Timeline](actions/get-folder-by-folder-id-timeline.md) | GET |  |
-| [List Folders](actions/get-folders.md) | GET |  |
-| [Update Folder](actions/update-folder-by-folder-id.md) | PUT |  |
+| [Create Folder](actions/create-folder.md) | create |  |
+| [Delete Folder](actions/delete-folder-by-folder-id.md) | delete |  |
+| [Get Folder By Folder ID](actions/get-folder-by-folder-id.md) | read |  |
+| [Get Folder Timeline](actions/get-folder-by-folder-id-timeline.md) | read |  |
+| [List Folders](actions/get-folders.md) | read |  |
+| [Update Folder](actions/update-folder-by-folder-id.md) | update |  |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST |  |
-| [Delete Group](actions/delete-group-by-group-id.md) | DELETE |  |
-| [Get Group By Group ID](actions/get-group-by-group-id.md) | GET |  |
-| [List Groups](actions/get-groups.md) | GET |  |
-| [Update Group](actions/update-group-by-group-id.md) | PUT |  |
+| [Create Group](actions/create-group.md) | create |  |
+| [Delete Group](actions/delete-group-by-group-id.md) | delete |  |
+| [Get Group By Group ID](actions/get-group-by-group-id.md) | read |  |
+| [List Groups](actions/get-groups.md) | read |  |
+| [Update Group](actions/update-group-by-group-id.md) | update |  |
 
 ### Identity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Provider](actions/create-identity-provider.md) | POST |  |
-| [Create Sync](actions/create-identity-provider-by-id-sync.md) | POST |  |
-| [Create Test](actions/create-identity-provider-test.md) | POST |  |
-| [Delete Provider](actions/delete-identity-provider-by-id.md) | DELETE |  |
-| [Get Provider](actions/get-identity-provider-by-id.md) | GET |  |
-| [Get Matching](actions/get-identity-provider-by-id-matching.md) | GET |  |
-| [Get Provider](actions/get-identity-providers.md) | GET |  |
-| [Update Provider](actions/update-identity-provider-by-id.md) | PUT |  |
+| [Create Provider](actions/create-identity-provider.md) | create |  |
+| [Create Sync](actions/create-identity-provider-by-id-sync.md) | create |  |
+| [Create Test](actions/create-identity-provider-test.md) | create |  |
+| [Delete Provider](actions/delete-identity-provider-by-id.md) | delete |  |
+| [Get Provider](actions/get-identity-provider-by-id.md) | read |  |
+| [Get Matching](actions/get-identity-provider-by-id-matching.md) | read |  |
+| [Get Provider](actions/get-identity-providers.md) | read |  |
+| [Update Provider](actions/update-identity-provider-by-id.md) | update |  |
 
 ### Invitations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invite](actions/create-invite.md) | POST |  |
-| [Delete Invite](actions/delete-invite-by-invite-id.md) | DELETE |  |
-| [Get User](actions/get-invite-users-by-folder-id.md) | GET |  |
-| [List Invites](actions/get-invites-by-folder-id.md) | GET |  |
-| [Update Invite](actions/update-invite-by-invitation-id.md) | PUT |  |
+| [Create Invite](actions/create-invite.md) | create |  |
+| [Delete Invite](actions/delete-invite-by-invite-id.md) | delete |  |
+| [Get User](actions/get-invite-users-by-folder-id.md) | read |  |
+| [List Invites](actions/get-invites-by-folder-id.md) | read |  |
+| [Update Invite](actions/update-invite-by-invitation-id.md) | update |  |
 
 ### Locks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Lock](actions/delete-lock-by-file-id.md) | DELETE |  |
-| [Get Lock By File ID](actions/get-lock-by-file-id.md) | GET |  |
-| [List Locks](actions/get-locks-by-folder-id.md) | GET |  |
-| [Update Lock](actions/update-lock-by-file-id.md) | PUT |  |
+| [Delete Lock](actions/delete-lock-by-file-id.md) | delete |  |
+| [Get Lock By File ID](actions/get-lock-by-file-id.md) | read |  |
+| [List Locks](actions/get-locks-by-folder-id.md) | read |  |
+| [Update Lock](actions/update-lock-by-file-id.md) | update |  |
 
 ### Logs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Log By Log ID](actions/get-log-by-log-id.md) | GET |  |
-| [List Logs](actions/get-logs.md) | GET |  |
+| [Get Log By Log ID](actions/get-log-by-log-id.md) | read |  |
+| [List Logs](actions/get-logs.md) | read |  |
 
 ### Oauth2 Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create App](actions/create-oauth2-app.md) | POST |  |
-| [Reset App Secret](actions/create-oauth2-app-by-client-id-reset.md) | POST |  |
-| [Delete App](actions/delete-oauth2-app-by-client-id.md) | DELETE |  |
-| [Revoke App](actions/delete-oauth2-app-by-token-revoke.md) | DELETE |  |
-| [Revoke User](actions/delete-oauth2-user-by-token-revoke.md) | DELETE |  |
-| [Get App](actions/get-oauth2-app-by-client-id.md) | GET |  |
-| [Get Icon](actions/get-oauth2-app-by-client-id-icon.md) | GET |  |
-| [Get Token](actions/get-oauth2-app-by-client-id-tokens.md) | GET |  |
-| [Get App](actions/get-oauth2-apps.md) | GET |  |
-| [Get Token](actions/get-oauth2-user-tokens.md) | GET |  |
-| [Update App](actions/update-oauth2-app-by-client-id.md) | PUT |  |
+| [Create App](actions/create-oauth2-app.md) | create |  |
+| [Reset App Secret](actions/create-oauth2-app-by-client-id-reset.md) | create |  |
+| [Delete App](actions/delete-oauth2-app-by-client-id.md) | delete |  |
+| [Revoke App](actions/delete-oauth2-app-by-token-revoke.md) | delete |  |
+| [Revoke User](actions/delete-oauth2-user-by-token-revoke.md) | delete |  |
+| [Get App](actions/get-oauth2-app-by-client-id.md) | read |  |
+| [Get Icon](actions/get-oauth2-app-by-client-id-icon.md) | read |  |
+| [Get Token](actions/get-oauth2-app-by-client-id-tokens.md) | read |  |
+| [Get App](actions/get-oauth2-apps.md) | read |  |
+| [Get Token](actions/get-oauth2-user-tokens.md) | read |  |
+| [Update App](actions/update-oauth2-app-by-client-id.md) | update |  |
 
 ### Options
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Option](actions/delete-option-by-user-id.md) | DELETE |  |
-| [Get Option By User ID](actions/get-option-by-user-id.md) | GET |  |
-| [Update Option](actions/update-option-by-user-id.md) | PUT |  |
+| [Delete Option](actions/delete-option-by-user-id.md) | delete |  |
+| [Get Option By User ID](actions/get-option-by-user-id.md) | read |  |
+| [Update Option](actions/update-option-by-user-id.md) | update |  |
 
 ### Preview
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Mixer By File ID](actions/get-mixer-by-file-id.md) | GET |  |
-| [Get Preview By File ID](actions/get-preview-by-file-id.md) | GET |  |
+| [Get Mixer By File ID](actions/get-mixer-by-file-id.md) | read |  |
+| [Get Preview By File ID](actions/get-preview-by-file-id.md) | read |  |
 
 ### Rights
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Right](actions/create-right.md) | POST |  |
-| [Delete Right](actions/delete-right-by-right-id.md) | DELETE |  |
-| [Get Right By Right ID](actions/get-right-by-right-id.md) | GET |  |
-| [List Rights](actions/get-rights-by-folder-id.md) | GET |  |
-| [Update Right](actions/update-right-by-right-id.md) | PUT |  |
+| [Create Right](actions/create-right.md) | create |  |
+| [Delete Right](actions/delete-right-by-right-id.md) | delete |  |
+| [Get Right By Right ID](actions/get-right-by-right-id.md) | read |  |
+| [List Rights](actions/get-rights-by-folder-id.md) | read |  |
+| [Update Right](actions/update-right-by-right-id.md) | update |  |
 
 ### Roots
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Root By Type](actions/get-root-by-type.md) | GET |  |
-| [Get Portal Root](actions/get-root-portal-by-filter.md) | GET |  |
-| [List Roots](actions/get-roots.md) | GET |  |
+| [Get Root By Type](actions/get-root-by-type.md) | read |  |
+| [Get Portal Root](actions/get-root-portal-by-filter.md) | read |  |
+| [List Roots](actions/get-roots.md) | read |  |
 
 ### Share Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email](actions/create-share-email.md) | POST |  |
-| [Delete Email](actions/delete-share-email-by-share-email-id.md) | DELETE |  |
-| [Get Email](actions/get-share-email-by-share-email-id.md) | GET |  |
-| [Get Activity](actions/get-share-email-by-share-email-id-activity.md) | GET |  |
-| [Get Email](actions/get-shares-emails.md) | GET |  |
-| [Update Email](actions/update-share-email-by-share-email-id.md) | PUT |  |
+| [Create Email](actions/create-share-email.md) | create |  |
+| [Delete Email](actions/delete-share-email-by-share-email-id.md) | delete |  |
+| [Get Email](actions/get-share-email-by-share-email-id.md) | read |  |
+| [Get Activity](actions/get-share-email-by-share-email-id-activity.md) | read |  |
+| [Get Email](actions/get-shares-emails.md) | read |  |
+| [Update Email](actions/update-share-email-by-share-email-id.md) | update |  |
 
 ### Sharelink Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email](actions/create-sharelink-email.md) | POST |  |
-| [Delete Email](actions/delete-sharelink-email-by-sharelink-email-id.md) | DELETE |  |
-| [Get Email](actions/get-sharelink-email-by-sharelink-email-id.md) | GET |  |
-| [Get Email](actions/get-sharelinks-emails.md) | GET |  |
-| [Update Email](actions/update-sharelink-email-by-sharelink-id.md) | PUT |  |
+| [Create Email](actions/create-sharelink-email.md) | create |  |
+| [Delete Email](actions/delete-sharelink-email-by-sharelink-email-id.md) | delete |  |
+| [Get Email](actions/get-sharelink-email-by-sharelink-email-id.md) | read |  |
+| [Get Email](actions/get-sharelinks-emails.md) | read |  |
+| [Update Email](actions/update-sharelink-email-by-sharelink-id.md) | update |  |
 
 ### Sharelinks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sharelink](actions/create-sharelink.md) | POST |  |
-| [Create File](actions/create-sharelink-by-sharelink-id-file.md) | POST |  |
-| [Create Folder](actions/create-sharelink-by-sharelink-id-folder.md) | POST |  |
-| [Validate Sharelink Password](actions/create-sharelink-by-sharelink-id-passcheck.md) | POST |  |
-| [Validate Sharelink Password](actions/create-sharelink-key-by-sharelink-key-passcheck.md) | POST |  |
-| [Delete Sharelink](actions/delete-sharelink-by-sharelink-id.md) | DELETE |  |
-| [Delete File](actions/delete-sharelink-by-sharelink-id-file-by-file-id.md) | DELETE |  |
-| [Get Sharelink By Sharelink ID](actions/get-sharelink-by-sharelink-id.md) | GET |  |
-| [Download Sharelink By Sharelink Key](actions/get-sharelink-download-by-sharelink-key.md) | GET |  |
-| [Get Key](actions/get-sharelink-key-by-sharelink-key.md) | GET |  |
-| [List Sharelinks](actions/get-sharelinks.md) | GET |  |
-| [Update Sharelink](actions/update-sharelink-by-sharelink-id.md) | PUT |  |
+| [Create Sharelink](actions/create-sharelink.md) | create |  |
+| [Create File](actions/create-sharelink-by-sharelink-id-file.md) | create |  |
+| [Create Folder](actions/create-sharelink-by-sharelink-id-folder.md) | create |  |
+| [Validate Sharelink Password](actions/create-sharelink-by-sharelink-id-passcheck.md) | create |  |
+| [Validate Sharelink Password](actions/create-sharelink-key-by-sharelink-key-passcheck.md) | create |  |
+| [Delete Sharelink](actions/delete-sharelink-by-sharelink-id.md) | delete |  |
+| [Delete File](actions/delete-sharelink-by-sharelink-id-file-by-file-id.md) | delete |  |
+| [Get Sharelink By Sharelink ID](actions/get-sharelink-by-sharelink-id.md) | read |  |
+| [Download Sharelink By Sharelink Key](actions/get-sharelink-download-by-sharelink-key.md) | read |  |
+| [Get Key](actions/get-sharelink-key-by-sharelink-key.md) | read |  |
+| [List Sharelinks](actions/get-sharelinks.md) | read |  |
+| [Update Sharelink](actions/update-sharelink-by-sharelink-id.md) | update |  |
 
 ### Shares
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Share](actions/create-share.md) | POST |  |
-| [Validate Sharelink Password](actions/create-share-key-by-share-key-passcheck.md) | POST |  |
-| [Send Share SMS](actions/create-share-key-by-share-key-sms.md) | POST |  |
-| [Create Share](actions/create-zip-token-share.md) | POST |  |
-| [Delete Share](actions/delete-share-by-share-id.md) | DELETE |  |
-| [Get Share By Share ID](actions/get-share-by-share-id.md) | GET |  |
-| [Get Activity](actions/get-share-by-share-id-activity.md) | GET |  |
-| [Get Share Content](actions/get-share-content-by-share-key-folder-id.md) | GET |  |
-| [Get File](actions/get-share-download-file.md) | GET |  |
-| [Get Key](actions/get-share-key-by-share-key.md) | GET |  |
-| [List Shares](actions/get-shares.md) | GET |  |
-| [Get Share](actions/get-zip-share-by-share-key.md) | GET |  |
-| [Update Share](actions/update-share-by-share-id.md) | PUT |  |
+| [Create Share](actions/create-share.md) | create |  |
+| [Validate Sharelink Password](actions/create-share-key-by-share-key-passcheck.md) | create |  |
+| [Send Share SMS](actions/create-share-key-by-share-key-sms.md) | create |  |
+| [Create Share](actions/create-zip-token-share.md) | create |  |
+| [Delete Share](actions/delete-share-by-share-id.md) | delete |  |
+| [Get Share By Share ID](actions/get-share-by-share-id.md) | read |  |
+| [Get Activity](actions/get-share-by-share-id-activity.md) | read |  |
+| [Get Share Content](actions/get-share-content-by-share-key-folder-id.md) | read |  |
+| [Get File](actions/get-share-download-file.md) | read |  |
+| [Get Key](actions/get-share-key-by-share-key.md) | read |  |
+| [List Shares](actions/get-shares.md) | read |  |
+| [Get Share](actions/get-zip-share-by-share-key.md) | read |  |
+| [Update Share](actions/update-share-by-share-id.md) | update |  |
 
 ### Signature
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Signature](actions/create-signatures.md) | POST |  |
-| [Create Activate](actions/create-signatures-by-signature-id-activate.md) | POST |  |
-| [Create Actor](actions/create-signatures-by-signature-id-actors.md) | POST |  |
-| [Create Remind](actions/create-signatures-by-signature-id-actors-by-actor-id-remind.md) | POST |  |
-| [Create Remind](actions/create-signatures-by-signature-id-actors-remind.md) | POST |  |
-| [Create Cancel](actions/create-signatures-by-signature-id-cancel.md) | POST |  |
-| [Create Field](actions/create-signatures-by-signature-id-documents-by-document-id-fields.md) | POST |  |
-| [Create Document](actions/create-signatures-by-signature-id-documents-by-file-id.md) | POST |  |
-| [Delete Signature](actions/delete-signatures-by-signature-id.md) | DELETE |  |
-| [Delete Actor](actions/delete-signatures-by-signature-id-actors-by-actor-id.md) | DELETE |  |
-| [Delete Document](actions/delete-signatures-by-signature-id-documents-by-document-id.md) | DELETE |  |
-| [Delete Signature Field](actions/delete-signatures-by-signature-id-documents-by-document-id-fields-field-id.md) | DELETE |  |
-| [List Signatures](actions/get-signatures.md) | GET |  |
-| [List Signatures](actions/get-signatures-by-signature-id.md) | GET |  |
-| [Get Activity](actions/get-signatures-by-signature-id-activities.md) | GET |  |
-| [Get Export](actions/get-signatures-by-signature-id-activities-export.md) | GET |  |
-| [Get Audit](actions/get-signatures-by-signature-id-actors-audit.md) | GET |  |
-| [Get Audit](actions/get-signatures-by-signature-id-actors-by-actor-id-audit.md) | GET |  |
-| [Get Signed](actions/get-signatures-by-signature-id-documents-by-document-id-signed.md) | GET |  |
-| [Get Signed](actions/get-signatures-by-signature-id-documents-signed.md) | GET |  |
-| [Get Export](actions/get-signatures-export.md) | GET |  |
-| [Get Received](actions/get-signatures-received.md) | GET |  |
-| [Get Export](actions/get-signatures-received-export.md) | GET |  |
-| [Update Signature](actions/update-signature-by-signature-id.md) | PUT |  |
-| [Update Document](actions/update-signatures-by-signature-id-documents-by-document-id.md) | PUT |  |
-| [Update Field](actions/update-signatures-by-signature-id-documents-by-document-id-fields-by-field-id.md) | PUT |  |
+| [Create Signature](actions/create-signatures.md) | create |  |
+| [Create Activate](actions/create-signatures-by-signature-id-activate.md) | create |  |
+| [Create Actor](actions/create-signatures-by-signature-id-actors.md) | create |  |
+| [Create Remind](actions/create-signatures-by-signature-id-actors-by-actor-id-remind.md) | create |  |
+| [Create Remind](actions/create-signatures-by-signature-id-actors-remind.md) | create |  |
+| [Create Cancel](actions/create-signatures-by-signature-id-cancel.md) | create |  |
+| [Create Field](actions/create-signatures-by-signature-id-documents-by-document-id-fields.md) | create |  |
+| [Create Document](actions/create-signatures-by-signature-id-documents-by-file-id.md) | create |  |
+| [Delete Signature](actions/delete-signatures-by-signature-id.md) | delete |  |
+| [Delete Actor](actions/delete-signatures-by-signature-id-actors-by-actor-id.md) | delete |  |
+| [Delete Document](actions/delete-signatures-by-signature-id-documents-by-document-id.md) | delete |  |
+| [Delete Signature Field](actions/delete-signatures-by-signature-id-documents-by-document-id-fields-field-id.md) | delete |  |
+| [List Signatures](actions/get-signatures.md) | read |  |
+| [List Signatures](actions/get-signatures-by-signature-id.md) | read |  |
+| [Get Activity](actions/get-signatures-by-signature-id-activities.md) | read |  |
+| [Get Export](actions/get-signatures-by-signature-id-activities-export.md) | read |  |
+| [Get Audit](actions/get-signatures-by-signature-id-actors-audit.md) | read |  |
+| [Get Audit](actions/get-signatures-by-signature-id-actors-by-actor-id-audit.md) | read |  |
+| [Get Signed](actions/get-signatures-by-signature-id-documents-by-document-id-signed.md) | read |  |
+| [Get Signed](actions/get-signatures-by-signature-id-documents-signed.md) | read |  |
+| [Get Export](actions/get-signatures-export.md) | read |  |
+| [Get Received](actions/get-signatures-received.md) | read |  |
+| [Get Export](actions/get-signatures-received-export.md) | read |  |
+| [Update Signature](actions/update-signature-by-signature-id.md) | update |  |
+| [Update Document](actions/update-signatures-by-signature-id-documents-by-document-id.md) | update |  |
+| [Update Field](actions/update-signatures-by-signature-id-documents-by-document-id-fields-by-field-id.md) | update |  |
 
 ### Sync
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ischildof](actions/get-ischildof.md) | GET |  |
-| [Get Objectpath](actions/get-objectpath.md) | GET |  |
-| [Get Path](actions/get-path.md) | GET |  |
-| [List Quotas](actions/get-quotas.md) | GET |  |
+| [Get Ischildof](actions/get-ischildof.md) | read |  |
+| [Get Objectpath](actions/get-objectpath.md) | read |  |
+| [Get Path](actions/get-path.md) | read |  |
+| [List Quotas](actions/get-quotas.md) | read |  |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST |  |
-| [Create Folder](actions/create-tag-by-folder-id-folder.md) | POST |  |
-| [Create Tag](actions/create-tag-by-tag-id-by-element-id-by-type.md) | POST |  |
-| [Create Category](actions/create-tag-category.md) | POST |  |
-| [Delete Tag](actions/delete-tag-by-tag-id.md) | DELETE |  |
-| [Delete Tag](actions/delete-tag-by-tag-id-by-element-id-by-type.md) | DELETE |  |
-| [Delete Category](actions/delete-tag-category-by-category-id.md) | DELETE |  |
-| [Get Tag By Tag ID](actions/get-tag-by-tag-id.md) | GET |  |
-| [Get Category](actions/get-tag-categories.md) | GET |  |
-| [Get Attached](actions/get-tag-categories-attached-by-element-id-by-type.md) | GET |  |
-| [Get Category](actions/get-tag-categories-by-element-id-by-type.md) | GET |  |
-| [Get Category](actions/get-tag-category-by-category-id.md) | GET |  |
-| [Get Category](actions/get-tag-category-by-category-id-by-element-id-by-type.md) | GET |  |
-| [List Tags](actions/get-tags.md) | GET |  |
-| [Get Color](actions/get-tags-colors.md) | GET |  |
-| [Update Category](actions/update-tag-category-by-category-id.md) | PUT |  |
+| [Create Tag](actions/create-tag.md) | create |  |
+| [Create Folder](actions/create-tag-by-folder-id-folder.md) | create |  |
+| [Create Tag](actions/create-tag-by-tag-id-by-element-id-by-type.md) | create |  |
+| [Create Category](actions/create-tag-category.md) | create |  |
+| [Delete Tag](actions/delete-tag-by-tag-id.md) | delete |  |
+| [Delete Tag](actions/delete-tag-by-tag-id-by-element-id-by-type.md) | delete |  |
+| [Delete Category](actions/delete-tag-category-by-category-id.md) | delete |  |
+| [Get Tag By Tag ID](actions/get-tag-by-tag-id.md) | read |  |
+| [Get Category](actions/get-tag-categories.md) | read |  |
+| [Get Attached](actions/get-tag-categories-attached-by-element-id-by-type.md) | read |  |
+| [Get Category](actions/get-tag-categories-by-element-id-by-type.md) | read |  |
+| [Get Category](actions/get-tag-category-by-category-id.md) | read |  |
+| [Get Category](actions/get-tag-category-by-category-id-by-element-id-by-type.md) | read |  |
+| [List Tags](actions/get-tags.md) | read |  |
+| [Get Color](actions/get-tags-colors.md) | read |  |
+| [Update Category](actions/update-tag-category-by-category-id.md) | update |  |
 
 ### Template Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create File](actions/create-template-file.md) | POST |  |
-| [Copy Template File](actions/create-template-file-copy.md) | POST |  |
-| [Delete File](actions/delete-template-file-by-template-id.md) | DELETE |  |
-| [List Template Files](actions/get-template-files-by-folder-id.md) | GET |  |
-| [Get Template Folder](actions/get-template-folder.md) | GET |  |
-| [Update File](actions/update-template-file-by-template-id.md) | PUT |  |
+| [Create File](actions/create-template-file.md) | create |  |
+| [Copy Template File](actions/create-template-file-copy.md) | create |  |
+| [Delete File](actions/delete-template-file-by-template-id.md) | delete |  |
+| [List Template Files](actions/get-template-files-by-folder-id.md) | read |  |
+| [Get Template Folder](actions/get-template-folder.md) | read |  |
+| [Update File](actions/update-template-file-by-template-id.md) | update |  |
 
 ### Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Token Token](actions/create-token-file-by-file-id-by-type.md) | POST |  |
-| [Generate Token Token](actions/create-token-share-by-guid-by-type-by-key.md) | POST |  |
-| [Generate Share Download Token](actions/create-token-share-download-by-key.md) | POST |  |
-| [Generate Token Token](actions/create-token-sharelink-by-key-by-data-id-by-type.md) | POST |  |
-| [Generate Sharelink Download Token](actions/create-token-sharelink-by-key-download.md) | POST |  |
-| [Generate Token Token](actions/create-token-template-by-id-by-type.md) | POST |  |
+| [Generate Token Token](actions/create-token-file-by-file-id-by-type.md) | create |  |
+| [Generate Token Token](actions/create-token-share-by-guid-by-type-by-key.md) | create |  |
+| [Generate Share Download Token](actions/create-token-share-download-by-key.md) | create |  |
+| [Generate Token Token](actions/create-token-sharelink-by-key-by-data-id-by-type.md) | create |  |
+| [Generate Sharelink Download Token](actions/create-token-sharelink-by-key-download.md) | create |  |
+| [Generate Token Token](actions/create-token-template-by-id-by-type.md) | create |  |
 
 ### Trash
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Trash](actions/delete-trash-by-trash-id.md) | DELETE |  |
-| [Delete Trashe](actions/delete-trashes.md) | DELETE |  |
-| [Get Trash By Trash ID](actions/get-trash-by-trash-id.md) | GET |  |
-| [List Trashes](actions/get-trashes.md) | GET |  |
-| [Update Trash](actions/update-trash-by-trash-id.md) | PUT |  |
+| [Delete Trash](actions/delete-trash-by-trash-id.md) | delete |  |
+| [Delete Trashe](actions/delete-trashes.md) | delete |  |
+| [Get Trash By Trash ID](actions/get-trash-by-trash-id.md) | read |  |
+| [List Trashes](actions/get-trashes.md) | read |  |
+| [Update Trash](actions/update-trash-by-trash-id.md) | update |  |
 
 ### Upload Link Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email](actions/create-ulink-email.md) | POST |  |
-| [Delete Email](actions/delete-ulink-email-by-ulink-email-id.md) | DELETE |  |
-| [Get Email](actions/get-ulink-email-by-ulink-email-id.md) | GET |  |
-| [Get Email](actions/get-ulinks-emails.md) | GET |  |
-| [Update Email](actions/update-ulink-email-by-ulink-email-id.md) | PUT |  |
+| [Create Email](actions/create-ulink-email.md) | create |  |
+| [Delete Email](actions/delete-ulink-email-by-ulink-email-id.md) | delete |  |
+| [Get Email](actions/get-ulink-email-by-ulink-email-id.md) | read |  |
+| [Get Email](actions/get-ulinks-emails.md) | read |  |
+| [Update Email](actions/update-ulink-email-by-ulink-email-id.md) | update |  |
 
 ### Upload Links
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ulink](actions/create-ulink.md) | POST |  |
-| [Validate Sharelink Password](actions/create-ulink-key-by-ulink-key-passcheck.md) | POST |  |
-| [Send Upload Link SMS](actions/create-ulink-key-by-ulink-key-sms.md) | POST |  |
-| [Delete Ulink](actions/delete-ulink-by-ulink-id.md) | DELETE |  |
-| [Get Ulink By Ulink ID](actions/get-ulink-by-ulink-id.md) | GET |  |
-| [Get Key](actions/get-ulink-key-by-ulink-key.md) | GET |  |
-| [List Ulinks](actions/get-ulinks.md) | GET |  |
-| [Update Ulink](actions/update-ulink-by-ulink-id.md) | PUT |  |
+| [Create Ulink](actions/create-ulink.md) | create |  |
+| [Validate Sharelink Password](actions/create-ulink-key-by-ulink-key-passcheck.md) | create |  |
+| [Send Upload Link SMS](actions/create-ulink-key-by-ulink-key-sms.md) | create |  |
+| [Delete Ulink](actions/delete-ulink-by-ulink-id.md) | delete |  |
+| [Get Ulink By Ulink ID](actions/get-ulink-by-ulink-id.md) | read |  |
+| [Get Key](actions/get-ulink-key-by-ulink-key.md) | read |  |
+| [List Ulinks](actions/get-ulinks.md) | read |  |
+| [Update Ulink](actions/update-ulink-by-ulink-id.md) | update |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST |  |
-| [Update User Picture](actions/create-user-by-user-id-picture.md) | POST |  |
-| [Delete User](actions/delete-user-by-user-id.md) | DELETE |  |
-| [Delete User Picture](actions/delete-user-by-user-id-picture.md) | DELETE |  |
-| [Get User By User ID](actions/get-user-by-user-id.md) | GET |  |
-| [Get User Picture](actions/get-user-by-user-id-picture.md) | GET |  |
-| [Get User Quota](actions/get-user-by-user-id-quota.md) | GET |  |
-| [List Users](actions/get-users.md) | GET |  |
-| [Update User](actions/update-user-by-user-id.md) | PUT |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Update User Picture](actions/create-user-by-user-id-picture.md) | create |  |
+| [Delete User](actions/delete-user-by-user-id.md) | delete |  |
+| [Delete User Picture](actions/delete-user-by-user-id-picture.md) | delete |  |
+| [Get User By User ID](actions/get-user-by-user-id.md) | read |  |
+| [Get User Picture](actions/get-user-by-user-id-picture.md) | read |  |
+| [Get User Quota](actions/get-user-by-user-id-quota.md) | read |  |
+| [List Users](actions/get-users.md) | read |  |
+| [Update User](actions/update-user-by-user-id.md) | update |  |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Instance](actions/create-workflow-instance.md) | POST |  |
-| [Delete Instance](actions/delete-workflow-instance-by-instance-id.md) | DELETE |  |
-| [Get Instance](actions/get-workflow-instance-by-token.md) | GET |  |
-| [Get Instance](actions/get-workflow-instances.md) | GET |  |
+| [Create Instance](actions/create-workflow-instance.md) | create |  |
+| [Delete Instance](actions/delete-workflow-instance-by-instance-id.md) | delete |  |
+| [Get Instance](actions/get-workflow-instance-by-token.md) | read |  |
+| [Get Instance](actions/get-workflow-instances.md) | read |  |
 
 ### Zip
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Zip](actions/get-zip.md) | GET |  |
+| [Get Zip](actions/get-zip.md) | read |  |
 

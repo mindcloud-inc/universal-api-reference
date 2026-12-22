@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Superthread connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/superthread/latest/actions/get-my-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superthread/actions/get-my-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/superthread/latest/actions/get-my-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/superthread/actions/get-my-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,31 +55,35 @@ See the full [Get My Account action reference](actions/get-my-account.md), or [t
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/superthread/latest/actions/add-member-to-space" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superthread/actions/add-member-to-space/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "teamId": "string",
-  "projectId": "string",
-  "members[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": "string",
+    "projectId": "string",
+    "members[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/superthread/latest/actions/add-member-to-space', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/superthread/actions/add-member-to-space/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "teamId": "string",
-    "projectId": "string",
-    "members[]": [{}]
+    arguments: {
+      "teamId": "string",
+      "projectId": "string",
+      "members[]": [{}]
+    }
   })
 });
 

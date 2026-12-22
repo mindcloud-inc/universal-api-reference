@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Google Contacts connection describe
 Retrieves multiple contact groups from Google Contacts.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleContacts/latest/actions/batch-get-contact-groups?connectionId=$CONNECTION_ID&resourceNames=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleContacts/actions/batch-get-contact-groups/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "resourceNames": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "resourceNames": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleContacts/latest/actions/batch-get-contact-groups?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleContacts/actions/batch-get-contact-groups/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "resourceNames": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,20 +75,22 @@ See the full [Batch Get Contact Groups action reference](actions/batch-get-conta
 Creates multiple new contacts in Google Contacts.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleContacts/latest/actions/batch-create-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleContacts/actions/batch-create-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contacts[]": [
-    {}
-  ],
-  "readMask": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contacts[]": [
+      {}
+    ],
+    "readMask": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleContacts/latest/actions/batch-create-contacts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleContacts/actions/batch-create-contacts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -86,8 +98,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleCo
   },
   body: JSON.stringify({
     connectionId,
-    "contacts[]": [{}],
-    "readMask": "string"
+    arguments: {
+      "contacts[]": [{}],
+      "readMask": "string"
+    }
   })
 });
 

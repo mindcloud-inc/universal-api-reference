@@ -3,29 +3,40 @@
 Retrieves details for a bank journal export from Agicap.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/agicap/latest/actions/get-bank-journal-export-details
+POST https://connect.mindcloud.co/v2/universal/apps/agicap/actions/get-bank-journal-export-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agicap `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agicap `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agicap/latest/actions/get-bank-journal-export-details?connectionId=$CONNECTION_ID&entityId=140010&exportId=47a62f3d-6885-4f33-a7d2-40a4470b3a5f" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agicap/actions/get-bank-journal-export-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entityId": "140010",
+    "exportId": "47a62f3d-6885-4f33-a7d2-40a4470b3a5f"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "entityId": "140010",
-  "exportId": "47a62f3d-6885-4f33-a7d2-40a4470b3a5f"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agicap/latest/actions/get-bank-journal-export-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agicap/actions/get-bank-journal-export-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "entityId": "140010",
+      "exportId": "47a62f3d-6885-4f33-a7d2-40a4470b3a5f"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

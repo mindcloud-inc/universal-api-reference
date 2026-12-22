@@ -3,25 +3,27 @@
 Uploads media files to Restdb.io.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/upload-media
+POST https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/upload-media/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Restdb.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Restdb.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/upload-media" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/upload-media/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "files": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "files": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/upload-media', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/upload-media/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/restdbio
   },
   body: JSON.stringify({
     connectionId,
-    "files": "string"
+    arguments: {
+      "files": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

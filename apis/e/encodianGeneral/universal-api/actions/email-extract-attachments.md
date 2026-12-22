@@ -3,30 +3,42 @@
 Extracts attachments from an email file in Encodian.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/email-extract-attachments
+POST https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/email-extract-attachments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian - General `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian - General `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/email-extract-attachments?connectionId=$CONNECTION_ID&fileName=Ava%20Chen&fileContent=string&getInlineAttachments=true" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/email-extract-attachments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileName": "Ava Chen",
+    "fileContent": "string",
+    "getInlineAttachments": true
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fileName": "Ava Chen",
-  "fileContent": "string",
-  "getInlineAttachments": "true"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/email-extract-attachments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/email-extract-attachments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fileName": "Ava Chen",
+      "fileContent": "string",
+      "getInlineAttachments": true
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

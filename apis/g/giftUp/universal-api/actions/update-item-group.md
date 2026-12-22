@@ -3,38 +3,42 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/giftUp/latest/actions/update-item-group
+POST https://connect.mindcloud.co/v2/universal/apps/giftUp/actions/update-item-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Gift Up `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Gift Up `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/giftUp/latest/actions/update-item-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/giftUp/actions/update-item-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "ae7edb66-dc47-49c3-2a05-08de85d65fe3",
-  "operations[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "ae7edb66-dc47-49c3-2a05-08de85d65fe3",
+    "operations[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/giftUp/latest/actions/update-item-group', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/giftUp/actions/update-item-group/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "ae7edb66-dc47-49c3-2a05-08de85d65fe3",
-    "operations[]": [{}],
-    "operations[]": [{}]
+    arguments: {
+      "id": "ae7edb66-dc47-49c3-2a05-08de85d65fe3",
+      "operations[]": [{}],
+      "operations[]": [{}]
+    }
   })
 });
 
@@ -43,7 +47,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

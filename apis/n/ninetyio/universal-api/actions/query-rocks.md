@@ -3,31 +3,44 @@
 Retrieves rocks from Ninety.io with optional filters.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/query-rocks
+POST https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/query-rocks/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ninety.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ninety.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/query-rocks?connectionId=$CONNECTION_ID&sortField=string&sortDirection=string&pageSize=1&pageIndex=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/query-rocks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sortField": "string",
+    "sortDirection": "string",
+    "pageSize": 1,
+    "pageIndex": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sortField": "string",
-  "sortDirection": "string",
-  "pageSize": "1",
-  "pageIndex": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/query-rocks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/query-rocks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sortField": "string",
+      "sortDirection": "string",
+      "pageSize": 1,
+      "pageIndex": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Hyperbrowser connection described i
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hyperbrowser/latest/actions/fetch-web-page?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperbrowser/actions/fetch-web-page/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hyperbrowser/latest/actions/fetch-web-page?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperbrowser/actions/fetch-web-page/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,23 +59,25 @@ See the full [Fetch Web Page action reference](actions/fetch-web-page.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hyperbrowser/latest/actions/create-profile" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperbrowser/actions/create-profile/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperbrowser/latest/actions/create-profile', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperbrowser/actions/create-profile/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Needle connection described in [aut
 Retrieves a signed file upload URL from Needle.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/needle/latest/actions/get-file-upload-url?connectionId=$CONNECTION_ID&contentType=application%2Fpdf" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/needle/actions/get-file-upload-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contentType": "application/pdf"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "contentType": "application/pdf"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/needle/latest/actions/get-file-upload-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/needle/actions/get-file-upload-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "contentType": "application/pdf"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +58,21 @@ See the full [Get File Upload URL action reference](actions/get-file-upload-url.
 Adds files to a collection in Needle.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/needle/latest/actions/add-files-to-collection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/needle/actions/add-files-to-collection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "collectionId": "string",
-  "files[].name": "Ava Chen",
-  "files[].url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collectionId": "string",
+    "files[].name": "Ava Chen",
+    "files[].url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/needle/latest/actions/add-files-to-collection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/needle/actions/add-files-to-collection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +80,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/needle/l
   },
   body: JSON.stringify({
     connectionId,
-    "collectionId": "string",
-    "files[].name": "Ava Chen",
-    "files[].url": "https://example.com"
+    arguments: {
+      "collectionId": "string",
+      "files[].name": "Ava Chen",
+      "files[].url": "https://example.com"
+    }
   })
 });
 

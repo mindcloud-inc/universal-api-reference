@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Autype connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/autype/latest/actions/get-api-key-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/autype/actions/get-api-key-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/autype/latest/actions/get-api-key-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/autype/actions/get-api-key-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,19 +56,21 @@ See the full [Get API Key Info action reference](actions/get-api-key-info.md), o
 Creates a bulk render job from a file in Autype.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/autype/latest/actions/create-bulk-render-job-from-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/autype/actions/create-bulk-render-job-from-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string",
-  "file": "string",
-  "format": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string",
+    "file": "string",
+    "format": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/autype/latest/actions/create-bulk-render-job-from-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/autype/actions/create-bulk-render-job-from-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,9 +78,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/autype/l
   },
   body: JSON.stringify({
     connectionId,
-    "documentId": "string",
-    "file": "string",
-    "format": "string"
+    arguments: {
+      "documentId": "string",
+      "file": "string",
+      "format": "string"
+    }
   })
 });
 

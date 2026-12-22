@@ -10,22 +10,29 @@ Retrieve public, local, religious, and other holidays for a country using Abstra
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Holidays](actions/get-holidays.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abstractHolidays/latest/actions/get-holidays?connectionId=$CONNECTION_ID&country=US" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abstractHolidays/actions/get-holidays/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "country": "US"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Holiday
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Holidays](actions/get-holidays.md) | GET | Retrieves holidays from Abstract Holidays for a country and date. |
+| [Get Holidays](actions/get-holidays.md) | read | Retrieves holidays from Abstract Holidays for a country and date. |
 

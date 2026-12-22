@@ -3,27 +3,29 @@
 Translates a file to a target language with Encodian AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/ai-translate-file
+POST https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/ai-translate-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian - General `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian - General `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/ai-translate-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/ai-translate-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileName": "Ava Chen",
-  "fileContent": "string",
-  "targetLanguage": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileName": "Ava Chen",
+    "fileContent": "string",
+    "targetLanguage": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/ai-translate-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/ai-translate-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "fileName": "Ava Chen",
-    "fileContent": "string",
-    "targetLanguage": "string"
+    arguments: {
+      "fileName": "Ava Chen",
+      "fileContent": "string",
+      "targetLanguage": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

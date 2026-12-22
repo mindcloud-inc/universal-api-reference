@@ -3,28 +3,38 @@
 Retrieves Quora question data from Crawlbase.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-quora-question
+POST https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-quora-question/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crawlbase `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crawlbase `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-quora-question?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fwww.quora.com%2FWhich-is-the-best-tool-for-scraping-customer-reviews" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-quora-question/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://www.quora.com/Which-is-the-best-tool-for-scraping-customer-reviews"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://www.quora.com/Which-is-the-best-tool-for-scraping-customer-reviews"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-quora-question?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-quora-question/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://www.quora.com/Which-is-the-best-tool-for-scraping-customer-reviews"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,33 +3,37 @@
 Marks a specific check as cleared.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/onlineCheckWriter/latest/actions/mark-check-as-cleared
+POST https://connect.mindcloud.co/v2/universal/apps/onlineCheckWriter/actions/mark-check-as-cleared/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OnlineCheckWriter `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OnlineCheckWriter `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/onlineCheckWriter/latest/actions/mark-check-as-cleared" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onlineCheckWriter/actions/mark-check-as-cleared/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "checkId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "checkId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/onlineCheckWriter/latest/actions/mark-check-as-cleared', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onlineCheckWriter/actions/mark-check-as-cleared/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "checkId": "string"
+    arguments: {
+      "checkId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

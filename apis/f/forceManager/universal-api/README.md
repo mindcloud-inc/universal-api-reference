@@ -11,91 +11,96 @@ ForceManager (Sage Sales Management) REST API integration for CRM records such a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Read Activities](actions/read-activities.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/forceManager/latest/actions/read-activities?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/forceManager/actions/read-activities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Activity](actions/create-activity.md) | POST | Creates a new activity in ForceManager. |
-| [Delete Activity](actions/delete-activity.md) | DELETE | Deletes an existing activity from ForceManager. |
-| [Read Activities](actions/read-activities.md) | GET | Retrieves activities from your ForceManager account. |
-| [Update Activity](actions/update-activity.md) | PUT | Updates an existing activity in ForceManager. |
+| [Create Activity](actions/create-activity.md) | create | Creates a new activity in ForceManager. |
+| [Delete Activity](actions/delete-activity.md) | delete | Deletes an existing activity from ForceManager. |
+| [Read Activities](actions/read-activities.md) | read | Retrieves activities from your ForceManager account. |
+| [Update Activity](actions/update-activity.md) | update | Updates an existing activity in ForceManager. |
 
 ### Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Calendar](actions/create-calendar.md) | POST | Creates a new calendar in ForceManager. |
-| [Delete Calendar](actions/delete-calendar.md) | DELETE | Deletes an existing calendar from ForceManager. |
-| [Read Calendars](actions/read-calendars.md) | GET | Retrieves calendars from your ForceManager account. |
-| [Update Calendar](actions/update-calendar.md) | PUT | Updates an existing calendar in ForceManager. |
+| [Create Calendar](actions/create-calendar.md) | create | Creates a new calendar in ForceManager. |
+| [Delete Calendar](actions/delete-calendar.md) | delete | Deletes an existing calendar from ForceManager. |
+| [Read Calendars](actions/read-calendars.md) | read | Retrieves calendars from your ForceManager account. |
+| [Update Calendar](actions/update-calendar.md) | update | Updates an existing calendar in ForceManager. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST | Creates a new company in ForceManager. |
-| [Delete Company](actions/delete-company.md) | DELETE | Deletes an existing company from ForceManager. |
-| [Read Companies](actions/read-companies.md) | GET | Retrieves companies from your ForceManager account. |
-| [Update Company](actions/update-company.md) | PUT | Updates an existing company in ForceManager. |
+| [Create Company](actions/create-company.md) | create | Creates a new company in ForceManager. |
+| [Delete Company](actions/delete-company.md) | delete | Deletes an existing company from ForceManager. |
+| [Read Companies](actions/read-companies.md) | read | Retrieves companies from your ForceManager account. |
+| [Update Company](actions/update-company.md) | update | Updates an existing company in ForceManager. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in ForceManager. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from ForceManager. |
-| [Read Contacts](actions/read-contacts.md) | GET | Retrieves contacts from your ForceManager account. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in ForceManager. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in ForceManager. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from ForceManager. |
+| [Read Contacts](actions/read-contacts.md) | read | Retrieves contacts from your ForceManager account. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in ForceManager. |
 
 ### Opportunity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Opportunity](actions/create-opportunity.md) | POST | Creates a new opportunity in ForceManager. |
-| [Delete Opportunity](actions/delete-opportunity.md) | DELETE | Deletes an existing opportunity from ForceManager. |
-| [Read Opportunities](actions/read-opportunities.md) | GET | Retrieves opportunities from your ForceManager account. |
-| [Update Opportunity](actions/update-opportunity.md) | PUT | Updates an existing opportunity in ForceManager. |
+| [Create Opportunity](actions/create-opportunity.md) | create | Creates a new opportunity in ForceManager. |
+| [Delete Opportunity](actions/delete-opportunity.md) | delete | Deletes an existing opportunity from ForceManager. |
+| [Read Opportunities](actions/read-opportunities.md) | read | Retrieves opportunities from your ForceManager account. |
+| [Update Opportunity](actions/update-opportunity.md) | update | Updates an existing opportunity in ForceManager. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in ForceManager. |
-| [Delete Product](actions/delete-product.md) | DELETE | Deletes an existing product from ForceManager. |
-| [Read Products](actions/read-products.md) | GET | Retrieves products from your ForceManager account. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in ForceManager. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in ForceManager. |
+| [Delete Product](actions/delete-product.md) | delete | Deletes an existing product from ForceManager. |
+| [Read Products](actions/read-products.md) | read | Retrieves products from your ForceManager account. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in ForceManager. |
 
 ### Sales Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read Sales Orders](actions/read-sales-orders.md) | GET | Retrieves sales orders from your ForceManager account. |
+| [Read Sales Orders](actions/read-sales-orders.md) | read | Retrieves sales orders from your ForceManager account. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read Users](actions/read-users.md) | GET | Retrieves users from your ForceManager account. |
+| [Read Users](actions/read-users.md) | read | Retrieves users from your ForceManager account. |
 
 ### View
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create View](actions/create-view.md) | POST | Creates a new view in ForceManager. |
-| [Delete View](actions/delete-view.md) | DELETE | Deletes an existing view from ForceManager. |
-| [Read Views](actions/read-views.md) | GET | Retrieves views from your ForceManager account. |
-| [Update View](actions/update-view.md) | PUT | Updates an existing view in ForceManager. |
+| [Create View](actions/create-view.md) | create | Creates a new view in ForceManager. |
+| [Delete View](actions/delete-view.md) | delete | Deletes an existing view from ForceManager. |
+| [Read Views](actions/read-views.md) | read | Retrieves views from your ForceManager account. |
+| [Update View](actions/update-view.md) | update | Updates an existing view in ForceManager. |
 

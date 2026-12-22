@@ -3,25 +3,27 @@
 Creates a duplicate record in DatoCMS.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/duplicate-record
+POST https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/duplicate-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DatoCMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DatoCMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/duplicate-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/duplicate-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "itemId": "LtUziyVcQpaAiV81ERJSMg"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "itemId": "LtUziyVcQpaAiV81ERJSMg"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/duplicate-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/duplicate-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/datoCMS/
   },
   body: JSON.stringify({
     connectionId,
-    "itemId": "LtUziyVcQpaAiV81ERJSMg"
+    arguments: {
+      "itemId": "LtUziyVcQpaAiV81ERJSMg"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

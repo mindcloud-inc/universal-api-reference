@@ -7,22 +7,34 @@ These examples use the MindCloud API key and CINCEL connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cINCEL/latest/actions/list-user-teams?connectionId=$CONNECTION_ID&limit=25&offset=0&user=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cINCEL/actions/list-user-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "user": 1
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "user": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cINCEL/latest/actions/list-user-teams?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cINCEL/actions/list-user-teams/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "user": 1
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,19 +70,21 @@ See the full [List User Teams action reference](actions/list-user-teams.md), or 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cINCEL/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cINCEL/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "team": "string",
-  "name": "Ava Chen",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "team": "string",
+    "name": "Ava Chen",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cINCEL/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cINCEL/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,9 +92,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cINCEL/l
   },
   body: JSON.stringify({
     connectionId,
-    "team": "string",
-    "name": "Ava Chen",
-    "email": "ava@example.com"
+    arguments: {
+      "team": "string",
+      "name": "Ava Chen",
+      "email": "ava@example.com"
+    }
   })
 });
 

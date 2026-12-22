@@ -11,126 +11,131 @@ Search genes, variants, QTLs, and strains
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Species Types](actions/get-species-types.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ratGenomeDatabase/latest/actions/get-species-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ratGenomeDatabase/actions/get-species-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Annotation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Annotations By RGD ID](actions/get-annotations-by-rgd-id.md) | GET |  |
-| [Get Annotations For Term](actions/get-annotations-for-term.md) | GET |  |
+| [Get Annotations By RGD ID](actions/get-annotations-by-rgd-id.md) | read |  |
+| [Get Annotations For Term](actions/get-annotations-for-term.md) | read |  |
 
 ### Chromosome
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Chromosomes By Assembly](actions/get-chromosomes-by-assembly.md) | GET |  |
-| [Get Chromosomes By Primary Assembly](actions/get-chromosomes-by-primary-assembly.md) | GET |  |
+| [Get Chromosomes By Assembly](actions/get-chromosomes-by-assembly.md) | read |  |
+| [Get Chromosomes By Primary Assembly](actions/get-chromosomes-by-primary-assembly.md) | read |  |
 
 ### Ensembl Gene Mapping
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ensembl Gene Mapping](actions/get-ensembl-gene-mapping.md) | GET |  |
+| [Get Ensembl Gene Mapping](actions/get-ensembl-gene-mapping.md) | read |  |
 
 ### Gene
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Gene By RGD ID](actions/get-gene-by-rgd-id.md) | GET |  |
-| [Get Gene By Symbol](actions/get-gene-by-symbol.md) | GET |  |
-| [Get Gene Orthologs](actions/get-gene-orthologs.md) | GET |  |
-| [Get Genes Annotated](actions/get-genes-annotated.md) | GET |  |
-| [Get Genes By Keyword](actions/get-genes-by-keyword.md) | GET |  |
-| [Get Genes By Species](actions/get-genes-by-species.md) | GET |  |
-| [Get Genes In Region](actions/get-genes-in-region.md) | GET |  |
+| [Get Gene By RGD ID](actions/get-gene-by-rgd-id.md) | read |  |
+| [Get Gene By Symbol](actions/get-gene-by-symbol.md) | read |  |
+| [Get Gene Orthologs](actions/get-gene-orthologs.md) | read |  |
+| [Get Genes Annotated](actions/get-genes-annotated.md) | read |  |
+| [Get Genes By Keyword](actions/get-genes-by-keyword.md) | read |  |
+| [Get Genes By Species](actions/get-genes-by-species.md) | read |  |
+| [Get Genes In Region](actions/get-genes-in-region.md) | read |  |
 
 ### Gene Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Gene Types](actions/get-gene-types.md) | GET |  |
+| [Get Gene Types](actions/get-gene-types.md) | read |  |
 
 ### Map
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Map By Assembly](actions/get-map-by-assembly.md) | GET |  |
-| [Get Maps By Species](actions/get-maps-by-species.md) | GET |  |
-| [Get Species Maps Lookup](actions/get-species-maps-lookup.md) | GET |  |
+| [Get Map By Assembly](actions/get-map-by-assembly.md) | read |  |
+| [Get Maps By Species](actions/get-maps-by-species.md) | read |  |
+| [Get Species Maps Lookup](actions/get-species-maps-lookup.md) | read |  |
 
 ### Ncbi Gene Mapping
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get NCBI Gene Mapping](actions/get-ncbi-gene-mapping.md) | GET |  |
+| [Get NCBI Gene Mapping](actions/get-ncbi-gene-mapping.md) | read |  |
 
 ### News Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Last News](actions/get-last-news.md) | GET |  |
+| [Get Last News](actions/get-last-news.md) | read |  |
 
 ### News Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Videos](actions/get-videos.md) | GET |  |
+| [Get Videos](actions/get-videos.md) | read |  |
 
 ### Pathway
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Pathways](actions/search-pathways.md) | GET |  |
+| [Search Pathways](actions/search-pathways.md) | read |  |
 
 ### Qtl
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get QTL By RGD ID](actions/get-qtl-by-rgd-id.md) | GET |  |
-| [Get QTLs By Position](actions/get-qtl-list-by-position.md) | GET |  |
+| [Get QTL By RGD ID](actions/get-qtl-by-rgd-id.md) | read |  |
+| [Get QTLs By Position](actions/get-qtl-list-by-position.md) | read |  |
 
 ### Quantitative Phenotype
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Phenotype Chart Info](actions/get-phenotype-chart-info.md) | GET |  |
+| [Get Phenotype Chart Info](actions/get-phenotype-chart-info.md) | read |  |
 
 ### Rat Strain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Strains](actions/get-all-strains.md) | GET |  |
-| [Get Strain By RGD ID](actions/get-strain-by-rgd-id.md) | GET |  |
-| [Get Strains By Search Term](actions/get-strains-by-search-term.md) | GET |  |
+| [Get All Strains](actions/get-all-strains.md) | read |  |
+| [Get Strain By RGD ID](actions/get-strain-by-rgd-id.md) | read |  |
+| [Get Strains By Search Term](actions/get-strains-by-search-term.md) | read |  |
 
 ### Species Type Keys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Species Types](actions/get-species-types.md) | GET |  |
+| [Get Species Types](actions/get-species-types.md) | read |  |
 
 ### Uniprot Mapping
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get UniProt Mapping](actions/get-uni-prot-mapping.md) | GET |  |
+| [Get UniProt Mapping](actions/get-uni-prot-mapping.md) | read |  |
 
 ### Variant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Variant By RS ID](actions/get-variant-by-rs-id.md) | GET |  |
-| [Get Variants By Position](actions/get-variants-by-position.md) | GET |  |
+| [Get Variant By RS ID](actions/get-variant-by-rs-id.md) | read |  |
+| [Get Variants By Position](actions/get-variants-by-position.md) | read |  |
 

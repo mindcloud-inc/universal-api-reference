@@ -7,19 +7,26 @@ These examples use the MindCloud API key and elmah.io connection described in [a
 Retrieves logs from elmah.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/elmahio/latest/actions/list-logs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elmahio/actions/list-logs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/elmahio/latest/actions/list-logs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/elmahio/actions/list-logs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +57,19 @@ See the full [List Logs action reference](actions/list-logs.md), or [try it inte
 Creates a new deployment in elmah.io.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/elmahio/latest/actions/create-deployment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elmahio/actions/create-deployment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "version": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "version": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/elmahio/latest/actions/create-deployment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/elmahio/actions/create-deployment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +77,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/elmahio/
   },
   body: JSON.stringify({
     connectionId,
-    "version": "string"
+    arguments: {
+      "version": "string"
+    }
   })
 });
 

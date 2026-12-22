@@ -3,55 +3,29 @@
 Creates an order in Squarespace.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/create-order
+POST https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/create-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SquareSpace `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SquareSpace `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/create-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/create-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channelName": "Ava Chen",
-  "createdOn": "2026-05-07T12:00:00.000Z",
-  "externalOrderReference": "string",
-  "grandTotal.currency": "string",
-  "grandTotal.value": "string",
-  "idempotencyKey": "string",
-  "lineItems[]": [
-    {}
-  ],
-  "lineItems[].lineItemType": "CUSTOM",
-  "lineItems[].quantity": 1,
-  "lineItems[].unitPricePaid.currency": "string",
-  "lineItems[].unitPricePaid.value": "string",
-  "lineItems[].variantId": "string",
-  "priceTaxInterpretation": "EXCLUSIVE",
-  "subtotal.currency": "string",
-  "subtotal.value": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/create-order', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "channelName": "Ava Chen",
     "createdOn": "2026-05-07T12:00:00.000Z",
     "externalOrderReference": "string",
     "grandTotal.currency": "string",
     "grandTotal.value": "string",
     "idempotencyKey": "string",
-    "lineItems[]": [{}],
+    "lineItems[]": [
+      {}
+    ],
     "lineItems[].lineItemType": "CUSTOM",
     "lineItems[].quantity": 1,
     "lineItems[].unitPricePaid.currency": "string",
@@ -60,6 +34,36 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/squareSp
     "priceTaxInterpretation": "EXCLUSIVE",
     "subtotal.currency": "string",
     "subtotal.value": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/create-order/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "channelName": "Ava Chen",
+      "createdOn": "2026-05-07T12:00:00.000Z",
+      "externalOrderReference": "string",
+      "grandTotal.currency": "string",
+      "grandTotal.value": "string",
+      "idempotencyKey": "string",
+      "lineItems[]": [{}],
+      "lineItems[].lineItemType": "CUSTOM",
+      "lineItems[].quantity": 1,
+      "lineItems[].unitPricePaid.currency": "string",
+      "lineItems[].unitPricePaid.value": "string",
+      "lineItems[].variantId": "string",
+      "priceTaxInterpretation": "EXCLUSIVE",
+      "subtotal.currency": "string",
+      "subtotal.value": "string"
+    }
   })
 });
 
@@ -68,7 +72,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

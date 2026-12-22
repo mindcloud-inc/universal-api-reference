@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Platrum connection described in [au
 Retrieves profiles from Platrum.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/platrum/latest/actions/list-profiles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/platrum/actions/list-profiles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/platrum/latest/actions/list-profiles?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/platrum/actions/list-profiles/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,23 +56,25 @@ See the full [List profiles action reference](actions/list-profiles.md), or [try
 Creates a new task in Platrum.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/platrum/latest/actions/create-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/platrum/actions/create-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/platrum/latest/actions/create-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/platrum/actions/create-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

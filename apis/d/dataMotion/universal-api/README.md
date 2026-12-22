@@ -11,29 +11,36 @@ DataMotion Secure Message Delivery lets teams send, track, and retract encrypted
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Track Secure Message](actions/track-secure-message.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataMotion/latest/actions/track-secure-message?connectionId=$CONNECTION_ID&transactionId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataMotion/actions/track-secure-message/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transactionId": "string"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retract Secure Message](actions/retract-secure-message.md) | DELETE | Retracts a previously sent secure message in DataMotion. |
-| [Send Secure Message](actions/send-secure-message.md) | POST | Sends a secure message through DataMotion. |
+| [Retract Secure Message](actions/retract-secure-message.md) | delete | Retracts a previously sent secure message in DataMotion. |
+| [Send Secure Message](actions/send-secure-message.md) | create | Sends a secure message through DataMotion. |
 
 ### Message Tracking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Secure Message](actions/track-secure-message.md) | GET | Retrieves secure message tracking details from DataMotion. |
+| [Track Secure Message](actions/track-secure-message.md) | read | Retrieves secure message tracking details from DataMotion. |
 

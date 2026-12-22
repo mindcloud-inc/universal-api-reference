@@ -11,23 +11,30 @@ SalesViewer is a website visitor intelligence platform that exposes a compact RE
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Sessions](actions/search-sessions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesViewer/latest/actions/search-sessions?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesViewer/actions/search-sessions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (2)
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Sessions](actions/search-sessions.md) | GET | Finds sessions in SalesViewer by query parameters. |
-| [Search Sessions by Form Data](actions/search-sessions-by-form-data.md) | GET | Finds sessions in SalesViewer by form data. |
+| [Search Sessions](actions/search-sessions.md) | read | Finds sessions in SalesViewer by query parameters. |
+| [Search Sessions by Form Data](actions/search-sessions-by-form-data.md) | read | Finds sessions in SalesViewer by form data. |
 

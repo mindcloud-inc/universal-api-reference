@@ -11,100 +11,105 @@ Manage customer conversations, channels, operators, and project settings
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Project Details](actions/get-project-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/teletypeApp/latest/actions/get-project-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teletypeApp/actions/get-project-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Appeal Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Appeal Categories](actions/list-appeal-categories.md) | GET | Retrieves appeal categories from Teletype App. |
+| [List Appeal Categories](actions/list-appeal-categories.md) | read | Retrieves appeal categories from Teletype App. |
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Channels](actions/list-channels.md) | GET | Retrieves all channels from Teletype App. |
+| [List Channels](actions/list-channels.md) | read | Retrieves all channels from Teletype App. |
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Clients](actions/list-clients.md) | GET | Retrieves all clients from Teletype App. |
+| [List Clients](actions/list-clients.md) | read | Retrieves all clients from Teletype App. |
 
 ### Dialog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Dialogs](actions/list-dialogs.md) | GET | Retrieves all dialogs from Teletype App. |
+| [List Dialogs](actions/list-dialogs.md) | read | Retrieves all dialogs from Teletype App. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Messages](actions/list-messages.md) | GET | Retrieves all messages from Teletype App. |
+| [List Messages](actions/list-messages.md) | read | Retrieves all messages from Teletype App. |
 
 ### Message Template Catalog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Message Template Catalog](actions/get-message-template-catalog.md) | GET | Retrieves the message template catalog from Teletype App. |
+| [Get Message Template Catalog](actions/get-message-template-catalog.md) | read | Retrieves the message template catalog from Teletype App. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Details](actions/get-project-details.md) | GET | Retrieves project details from Teletype App. |
+| [Get Project Details](actions/get-project-details.md) | read | Retrieves project details from Teletype App. |
 
 ### Project Api Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project API Status](actions/get-project-api-status.md) | GET | Retrieves project API status from Teletype App. |
+| [Get Project API Status](actions/get-project-api-status.md) | read | Retrieves project API status from Teletype App. |
 
 ### Project Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Balance](actions/get-project-balance.md) | GET | Retrieves project balance from Teletype App. |
+| [Get Project Balance](actions/get-project-balance.md) | read | Retrieves project balance from Teletype App. |
 
 ### Project Operator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Operators](actions/get-project-operators.md) | GET | Retrieves project operators from Teletype App. |
+| [Get Project Operators](actions/get-project-operators.md) | read | Retrieves project operators from Teletype App. |
 
 ### Project Public Api Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Public API Settings](actions/update-public-api-settings.md) | PUT | Updates public API settings in Teletype App. |
+| [Update Public API Settings](actions/update-public-api-settings.md) | update | Updates public API settings in Teletype App. |
 
 ### Project Tariff
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Tariff](actions/get-project-tariff.md) | GET | Retrieves project tariff from Teletype App. |
+| [Get Project Tariff](actions/get-project-tariff.md) | read | Retrieves project tariff from Teletype App. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET | Retrieves all tags from Teletype App. |
+| [List Tags](actions/list-tags.md) | read | Retrieves all tags from Teletype App. |
 
 ### Template Directory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Template Directories](actions/list-template-directories.md) | GET | Retrieves template directories from Teletype App. |
+| [List Template Directories](actions/list-template-directories.md) | read | Retrieves template directories from Teletype App. |
 

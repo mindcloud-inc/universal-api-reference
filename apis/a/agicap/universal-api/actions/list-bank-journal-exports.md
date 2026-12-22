@@ -3,28 +3,38 @@
 Retrieves previous bank journal exports from Agicap.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/agicap/latest/actions/list-bank-journal-exports
+POST https://connect.mindcloud.co/v2/universal/apps/agicap/actions/list-bank-journal-exports/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agicap `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agicap `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agicap/latest/actions/list-bank-journal-exports?connectionId=$CONNECTION_ID&entityId=140010" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agicap/actions/list-bank-journal-exports/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entityId": "140010"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "entityId": "140010"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agicap/latest/actions/list-bank-journal-exports?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agicap/actions/list-bank-journal-exports/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "entityId": "140010"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

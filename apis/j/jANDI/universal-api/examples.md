@@ -7,17 +7,19 @@ These examples use the MindCloud API key and JANDI connection described in [auth
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jANDI/latest/actions/send-incoming-webhook-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jANDI/actions/send-incoming-webhook-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": "MindCloud test message"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": "MindCloud test message"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jANDI/latest/actions/send-incoming-webhook-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jANDI/actions/send-incoming-webhook-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jANDI/la
   },
   body: JSON.stringify({
     connectionId,
-    "body": "MindCloud test message"
+    arguments: {
+      "body": "MindCloud test message"
+    }
   })
 });
 

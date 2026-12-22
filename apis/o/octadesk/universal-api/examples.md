@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Octadesk connection described in [a
 Checks whether an Octadesk API key is valid.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/check-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/check-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/check-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/check-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [Check API Key action reference](actions/check-api-key.md), or [try
 Creates a contact in Octadesk.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "codex.octadesk.test@example.com",
-  "name": "Codex Test Contact"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "codex.octadesk.test@example.com",
+    "name": "Codex Test Contact"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/octadesk
   },
   body: JSON.stringify({
     connectionId,
-    "email": "codex.octadesk.test@example.com",
-    "name": "Codex Test Contact"
+    arguments: {
+      "email": "codex.octadesk.test@example.com",
+      "name": "Codex Test Contact"
+    }
   })
 });
 

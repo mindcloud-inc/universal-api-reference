@@ -3,37 +3,41 @@
 Uploads a CSV chunk to Listclean.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/listclean/latest/actions/upload-chunk
+POST https://connect.mindcloud.co/v2/universal/apps/listclean/actions/upload-chunk/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Listclean `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Listclean `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/listclean/latest/actions/upload-chunk" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/listclean/actions/upload-chunk/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "upload_id": 1,
-  "chunk_sequence_number": 1,
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "upload_id": 1,
+    "chunk_sequence_number": 1,
+    "content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/listclean/latest/actions/upload-chunk', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/listclean/actions/upload-chunk/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "upload_id": 1,
-    "chunk_sequence_number": 1,
-    "content": "string"
+    arguments: {
+      "upload_id": 1,
+      "chunk_sequence_number": 1,
+      "content": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

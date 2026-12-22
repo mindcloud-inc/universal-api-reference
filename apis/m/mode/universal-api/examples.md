@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Mode connection described in [authe
 List collections that are visible in a Mode workspace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mode/latest/actions/list-collections?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mode/actions/list-collections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mode/latest/actions/list-collections?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mode/actions/list-collections/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,17 +64,19 @@ See the full [List Collections action reference](actions/list-collections.md), o
 Create a collection in a Mode workspace.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mode/latest/actions/create-collection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mode/actions/create-collection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "space": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "space": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mode/latest/actions/create-collection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mode/actions/create-collection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,7 +84,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mode/lat
   },
   body: JSON.stringify({
     connectionId,
-    "space": {}
+    arguments: {
+      "space": {}
+    }
   })
 });
 

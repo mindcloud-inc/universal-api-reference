@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Brightpearl connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/brightpearl/latest/actions/list-orders?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brightpearl/actions/list-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/brightpearl/latest/actions/list-orders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/brightpearl/actions/list-orders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -66,23 +75,25 @@ See the full [List Orders action reference](actions/list-orders.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/brightpearl/latest/actions/add-goods-out-note-events" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brightpearl/actions/add-goods-out-note-events/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "goodsOutNoteId": 1,
-  "events[]": [
-    {}
-  ],
-  "events[].eventCode": "PAC",
-  "events[].occured": "2026-05-07T12:00:00.000Z",
-  "events[].eventOwnerId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "goodsOutNoteId": 1,
+    "events[]": [
+      {}
+    ],
+    "events[].eventCode": "PAC",
+    "events[].occured": "2026-05-07T12:00:00.000Z",
+    "events[].eventOwnerId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/brightpearl/latest/actions/add-goods-out-note-events', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/brightpearl/actions/add-goods-out-note-events/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -90,11 +101,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/brightpe
   },
   body: JSON.stringify({
     connectionId,
-    "goodsOutNoteId": 1,
-    "events[]": [{}],
-    "events[].eventCode": "PAC",
-    "events[].occured": "2026-05-07T12:00:00.000Z",
-    "events[].eventOwnerId": 1
+    arguments: {
+      "goodsOutNoteId": 1,
+      "events[]": [{}],
+      "events[].eventCode": "PAC",
+      "events[].occured": "2026-05-07T12:00:00.000Z",
+      "events[].eventOwnerId": 1
+    }
   })
 });
 

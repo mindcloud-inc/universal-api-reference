@@ -3,28 +3,38 @@
 Retrieves target monitoring metrics from ScrapFly.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/scrapFly/latest/actions/get-target-metrics
+POST https://connect.mindcloud.co/v2/universal/apps/scrapFly/actions/get-target-metrics/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ScrapFly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ScrapFly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapFly/latest/actions/get-target-metrics?connectionId=$CONNECTION_ID&domain=httpbin.dev" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapFly/actions/get-target-metrics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "httpbin.dev"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "domain": "httpbin.dev"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scrapFly/latest/actions/get-target-metrics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapFly/actions/get-target-metrics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "domain": "httpbin.dev"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

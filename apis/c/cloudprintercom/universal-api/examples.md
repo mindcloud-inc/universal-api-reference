@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Cloudprinter.com connection describ
 Retrieves products from Cloudprinter.com.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudprintercom/latest/actions/list-products?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudprintercom/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cloudprintercom/latest/actions/list-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudprintercom/actions/list-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,52 +57,17 @@ See the full [List Products action reference](actions/list-products.md), or [try
 Creates an order in Cloudprinter.com.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cloudprintercom/latest/actions/add-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudprintercom/actions/add-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reference": "string",
-  "email": "ava@example.com",
-  "addresses[]": [
-    {}
-  ],
-  "addresses[].type": "delivery",
-  "addresses[].firstname": "Ava",
-  "addresses[].lastname": "Chen",
-  "addresses[].street1": "string",
-  "addresses[].zip": "string",
-  "addresses[].city": "string",
-  "addresses[].country": "string",
-  "addresses[].email": "ava@example.com",
-  "addresses[].phone": "string",
-  "items[]": [
-    {}
-  ],
-  "items[].reference": "string",
-  "items[].product": "string",
-  "items[].count": "string",
-  "items[].files[]": [
-    {}
-  ],
-  "items[].files[].type": "string",
-  "items[].files[].url": "https://example.com",
-  "items[].files[].md5sum": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudprintercom/latest/actions/add-order', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "reference": "string",
     "email": "ava@example.com",
-    "addresses[]": [{}],
+    "addresses[]": [
+      {}
+    ],
     "addresses[].type": "delivery",
     "addresses[].firstname": "Ava",
     "addresses[].lastname": "Chen",
@@ -105,14 +77,53 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudpri
     "addresses[].country": "string",
     "addresses[].email": "ava@example.com",
     "addresses[].phone": "string",
-    "items[]": [{}],
+    "items[]": [
+      {}
+    ],
     "items[].reference": "string",
     "items[].product": "string",
     "items[].count": "string",
-    "items[].files[]": [{}],
+    "items[].files[]": [
+      {}
+    ],
     "items[].files[].type": "string",
     "items[].files[].url": "https://example.com",
     "items[].files[].md5sum": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudprintercom/actions/add-order/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "reference": "string",
+      "email": "ava@example.com",
+      "addresses[]": [{}],
+      "addresses[].type": "delivery",
+      "addresses[].firstname": "Ava",
+      "addresses[].lastname": "Chen",
+      "addresses[].street1": "string",
+      "addresses[].zip": "string",
+      "addresses[].city": "string",
+      "addresses[].country": "string",
+      "addresses[].email": "ava@example.com",
+      "addresses[].phone": "string",
+      "items[]": [{}],
+      "items[].reference": "string",
+      "items[].product": "string",
+      "items[].count": "string",
+      "items[].files[]": [{}],
+      "items[].files[].type": "string",
+      "items[].files[].url": "https://example.com",
+      "items[].files[].md5sum": "string"
+    }
   })
 });
 

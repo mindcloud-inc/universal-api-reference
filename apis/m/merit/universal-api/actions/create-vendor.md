@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/merit/latest/actions/create-vendor
+POST https://connect.mindcloud.co/v2/universal/apps/merit/actions/create-vendor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Merit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Merit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/merit/latest/actions/create-vendor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/merit/actions/create-vendor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "countryCode": "EE",
-  "vendorType": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "countryCode": "EE",
+    "vendorType": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/merit/latest/actions/create-vendor', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/merit/actions/create-vendor/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/merit/la
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "countryCode": "EE",
-    "vendorType": "1"
+    arguments: {
+      "name": "Ava Chen",
+      "countryCode": "EE",
+      "vendorType": "1"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,30 +3,42 @@
 Retrieves full Wolfram Alpha query results with assumptions and pod state.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/wolframAlpha/latest/actions/get-full-results-with-assumption-and-state
+POST https://connect.mindcloud.co/v2/universal/apps/wolframAlpha/actions/get-full-results-with-assumption-and-state/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wolfram Alpha `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wolfram Alpha `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wolframAlpha/latest/actions/get-full-results-with-assumption-and-state?connectionId=$CONNECTION_ID&assumption=string&input=string&podstate=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wolframAlpha/actions/get-full-results-with-assumption-and-state/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "assumption": "string",
+    "input": "string",
+    "podstate": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "assumption": "string",
-  "input": "string",
-  "podstate": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wolframAlpha/latest/actions/get-full-results-with-assumption-and-state?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wolframAlpha/actions/get-full-results-with-assumption-and-state/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "assumption": "string",
+      "input": "string",
+      "podstate": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 Sends an approved WhatsApp template message through Wati.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wati/latest/actions/send-template-message
+POST https://connect.mindcloud.co/v2/universal/apps/wati/actions/send-template-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wati `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wati `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wati/latest/actions/send-template-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wati/actions/send-template-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "whatsappNumber": "string",
-  "templateName": "Ava Chen",
-  "broadcastName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "whatsappNumber": "string",
+    "templateName": "Ava Chen",
+    "broadcastName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wati/latest/actions/send-template-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wati/actions/send-template-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wati/lat
   },
   body: JSON.stringify({
     connectionId,
-    "whatsappNumber": "string",
-    "templateName": "Ava Chen",
-    "broadcastName": "Ava Chen"
+    arguments: {
+      "whatsappNumber": "string",
+      "templateName": "Ava Chen",
+      "broadcastName": "Ava Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

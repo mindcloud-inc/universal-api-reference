@@ -11,91 +11,98 @@ Connect Facebook Pages, Meta Business assets, and advertising data to workflows.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Pages](actions/list-pages.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/facebook/latest/actions/list-pages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/facebook/actions/list-pages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (20)
 
 ### Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ad Accounts](actions/list-ad-accounts.md) | GET | Retrieve a list of the advertising accounts to which the authenticated user has access. |
-| [List Businesses](actions/list-businesses.md) | GET | Retrieve a list of the business accounts to which the authenticated user has access. |
+| [List Ad Accounts](actions/list-ad-accounts.md) | read | Retrieve a list of the advertising accounts to which the authenticated user has access. |
+| [List Businesses](actions/list-businesses.md) | read | Retrieve a list of the business accounts to which the authenticated user has access. |
 
 ### Ad Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ad Campaign Query](actions/ad-campaign-query.md) | GET |  |
+| [Ad Campaign Query](actions/ad-campaign-query.md) | read |  |
 
 ### Ads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ad Account Ads Query](actions/ad-account-ads-query.md) | GET |  |
-| [List Daily Ad Insights](actions/list-daily-ad-insights.md) | GET | Retrieves daily spend, clicks, and conversion events for Meta ads. |
+| [Ad Account Ads Query](actions/ad-account-ads-query.md) | read |  |
+| [List Daily Ad Insights](actions/list-daily-ad-insights.md) | read | Retrieves daily spend, clicks, and conversion events for Meta ads. |
 
 ### Instagram Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Publish Instagram Media](actions/publish-instagram-media.md) | POST |  |
+| [Publish Instagram Media](actions/publish-instagram-media.md) | create |  |
 
 ### Instagram Media Container
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Instagram Carousel Container](actions/create-instagram-carousel-container.md) | POST |  |
-| [Create Instagram Image Container](actions/create-instagram-image-container.md) | POST |  |
-| [Create Instagram Image Story Container](actions/create-instagram-image-story-container.md) | POST |  |
-| [Create Instagram Resumable Reel Container](actions/create-instagram-resumable-reel-container.md) | POST |  |
-| [Get Instagram Container Status](actions/get-instagram-container-status.md) | GET |  |
-| [Upload Instagram Container Video](actions/upload-instagram-container-video.md) | POST |  |
+| [Create Instagram Carousel Container](actions/create-instagram-carousel-container.md) | create |  |
+| [Create Instagram Image Container](actions/create-instagram-image-container.md) | create |  |
+| [Create Instagram Image Story Container](actions/create-instagram-image-story-container.md) | create |  |
+| [Create Instagram Resumable Reel Container](actions/create-instagram-resumable-reel-container.md) | create |  |
+| [Get Instagram Container Status](actions/get-instagram-container-status.md) | read |  |
+| [Upload Instagram Container Video](actions/upload-instagram-container-video.md) | create |  |
 
 ### Instagram Publishing Quota
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Instagram Publishing Limit](actions/get-instagram-publishing-limit.md) | GET |  |
+| [Get Instagram Publishing Limit](actions/get-instagram-publishing-limit.md) | read |  |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page](actions/get-page.md) | GET |  |
-| [List Pages](actions/list-pages.md) | GET | List pages you manage/own |
+| [Get Page](actions/get-page.md) | read |  |
+| [List Pages](actions/list-pages.md) | read | List pages you manage/own |
 
 ### Page Photo
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page Photo](actions/create-page-photo.md) | POST |  |
+| [Create Page Photo](actions/create-page-photo.md) | create |  |
 
 ### Page Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page Post](actions/create-page-post.md) | POST |  |
+| [Create Page Post](actions/create-page-post.md) | create |  |
 
 ### Page Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page Video](actions/create-page-video.md) | POST |  |
+| [Create Page Video](actions/create-page-video.md) | create |  |
 
 ### Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Owned Pages](actions/get-owned-pages.md) | GET | Retrieve a list of Pages owned by the specified business account. |
-| [Get Page Insights](actions/get-page-insights.md) | GET | Get analytics and metrics for a Page. |
+| [Get Owned Pages](actions/get-owned-pages.md) | read | Retrieve a list of Pages owned by the specified business account. |
+| [Get Page Insights](actions/get-page-insights.md) | read | Get analytics and metrics for a Page. |
 

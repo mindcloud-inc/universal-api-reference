@@ -3,38 +3,20 @@
 Creates a new tag in Cerbo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/create-tag
+POST https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/create-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cerbo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cerbo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/create-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/create-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "category": "string",
-  "description": "string",
-  "displays_on_dash": true,
-  "note_displays_on_dashboard": true,
-  "displays_on_calendar": true,
-  "color": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/create-tag', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "name": "Ava Chen",
     "category": "string",
     "description": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cerbo/la
     "note_displays_on_dashboard": true,
     "displays_on_calendar": true,
     "color": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/create-tag/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "Ava Chen",
+      "category": "string",
+      "description": "string",
+      "displays_on_dash": true,
+      "note_displays_on_dashboard": true,
+      "displays_on_calendar": true,
+      "color": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

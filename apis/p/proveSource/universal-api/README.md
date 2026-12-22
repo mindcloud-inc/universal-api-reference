@@ -11,19 +11,21 @@ Capture social-proof events and power real-time website notifications for conver
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Send Webhook Event](actions/send-webhook-event.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/proveSource/latest/actions/send-webhook-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proveSource/actions/send-webhook-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "webhookId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhookId": "string"
+  }
 }'
 ```
 
@@ -31,7 +33,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/proveSource/latest/actio
 
 ### Webhook Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Webhook Event](actions/send-webhook-event.md) | POST |  |
+| [Send Webhook Event](actions/send-webhook-event.md) | create |  |
 

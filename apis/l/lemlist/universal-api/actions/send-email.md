@@ -3,38 +3,20 @@
 Sends an email from lemlist inbox.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/send-email
+POST https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/send-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a lemlist `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a lemlist `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/send-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/send-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sendUserId": "usr_h47tiJr87Zn7XtQHi",
-  "sendUserEmail": "john@example.com",
-  "sendUserMailboxId": "usm_CE8QtNtgMjTHjfaL8",
-  "contactId": "ctc_yHXD3NWjPg7Z9MuWZ",
-  "leadId": "lea_7HAh3odqPKamkBTv9",
-  "subject": "Follow up",
-  "message": "<p>Hello,</p><p>Following up on our conversation...</p>"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/send-email', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "sendUserId": "usr_h47tiJr87Zn7XtQHi",
     "sendUserEmail": "john@example.com",
     "sendUserMailboxId": "usm_CE8QtNtgMjTHjfaL8",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lemlist/
     "leadId": "lea_7HAh3odqPKamkBTv9",
     "subject": "Follow up",
     "message": "<p>Hello,</p><p>Following up on our conversation...</p>"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/send-email/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sendUserId": "usr_h47tiJr87Zn7XtQHi",
+      "sendUserEmail": "john@example.com",
+      "sendUserMailboxId": "usm_CE8QtNtgMjTHjfaL8",
+      "contactId": "ctc_yHXD3NWjPg7Z9MuWZ",
+      "leadId": "lea_7HAh3odqPKamkBTv9",
+      "subject": "Follow up",
+      "message": "<p>Hello,</p><p>Following up on our conversation...</p>"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

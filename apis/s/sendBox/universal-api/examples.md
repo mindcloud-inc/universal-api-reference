@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SendBox connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/list-saved-addresses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/list-saved-addresses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/list-saved-addresses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/list-saved-addresses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,34 +63,12 @@ See the full [List Saved Addresses action reference](actions/list-saved-addresse
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/create-shipment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/create-shipment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channel_code": "api",
-  "destination": {},
-  "incoming_option": "string",
-  "items": {},
-  "origin": {},
-  "package_type": "string",
-  "pickup_date": "2026-05-07T12:00:00.000Z",
-  "region": "string",
-  "service_code": "string",
-  "total_value": 1,
-  "weight": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/create-shipment', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "channel_code": "api",
     "destination": {},
     "incoming_option": "string",
@@ -95,6 +80,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendBox/
     "service_code": "string",
     "total_value": 1,
     "weight": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/create-shipment/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "channel_code": "api",
+      "destination": {},
+      "incoming_option": "string",
+      "items": {},
+      "origin": {},
+      "package_type": "string",
+      "pickup_date": "2026-05-07T12:00:00.000Z",
+      "region": "string",
+      "service_code": "string",
+      "total_value": 1,
+      "weight": 1
+    }
   })
 });
 

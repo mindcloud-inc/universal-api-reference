@@ -3,39 +3,43 @@
 Updates an existing term in Markup AI.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/markupAI/latest/actions/update-term
+POST https://connect.mindcloud.co/v2/universal/apps/markupAI/actions/update-term/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Markup AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Markup AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/markupAI/latest/actions/update-term" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/markupAI/actions/update-term/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "termSetId": "string",
-  "termId": "string",
-  "term": "string",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "termSetId": "string",
+    "termId": "string",
+    "term": "string",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/markupAI/latest/actions/update-term', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/markupAI/actions/update-term/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "termSetId": "string",
-    "termId": "string",
-    "term": "string",
-    "type": "string"
+    arguments: {
+      "termSetId": "string",
+      "termId": "string",
+      "term": "string",
+      "type": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

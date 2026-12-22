@@ -3,28 +3,38 @@
 Counts tokens for content in Gemini.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/gemini/latest/actions/count-tokens
+POST https://connect.mindcloud.co/v2/universal/apps/gemini/actions/count-tokens/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Gemini `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Gemini `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gemini/latest/actions/count-tokens?connectionId=$CONNECTION_ID&model=gemini-2.5-flash%3AcountTokens" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gemini/actions/count-tokens/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "gemini-2.5-flash:countTokens"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "model": "gemini-2.5-flash:countTokens"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gemini/latest/actions/count-tokens?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gemini/actions/count-tokens/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "model": "gemini-2.5-flash:countTokens"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

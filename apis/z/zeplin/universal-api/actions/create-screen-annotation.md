@@ -3,29 +3,31 @@
 Creates a new screen annotation in Zeplin.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/create-screen-annotation
+POST https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/create-screen-annotation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zeplin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zeplin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/create-screen-annotation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/create-screen-annotation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "screenId": "string",
-  "content": "string",
-  "position": {},
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "screenId": "string",
+    "content": "string",
+    "position": {},
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/create-screen-annotation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/create-screen-annotation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zeplin/l
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "screenId": "string",
-    "content": "string",
-    "position": {},
-    "type": "string"
+    arguments: {
+      "projectId": "string",
+      "screenId": "string",
+      "content": "string",
+      "position": {},
+      "type": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

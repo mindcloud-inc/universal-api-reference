@@ -3,25 +3,27 @@
 Runs a published workflow in Leap AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/leapAI/latest/actions/run-workflow
+POST https://connect.mindcloud.co/v2/universal/apps/leapAI/actions/run-workflow/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leap AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leap AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leapAI/latest/actions/run-workflow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leapAI/actions/run-workflow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workflowId": "wkfv2_bZNg4zPR44mA"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "wkfv2_bZNg4zPR44mA"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leapAI/latest/actions/run-workflow', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leapAI/actions/run-workflow/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leapAI/l
   },
   body: JSON.stringify({
     connectionId,
-    "workflowId": "wkfv2_bZNg4zPR44mA"
+    arguments: {
+      "workflowId": "wkfv2_bZNg4zPR44mA"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

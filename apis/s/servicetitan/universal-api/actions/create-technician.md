@@ -3,31 +3,33 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/create-technician
+POST https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/create-technician/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ServiceTitan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ServiceTitan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/create-technician" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/create-technician/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "accountCreationMethod": "AssignLoginAndPassword",
-  "roleId": 1,
-  "positions[]": [
-    "string"
-  ],
-  "licenseType": "ManagedInstaller"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "accountCreationMethod": "AssignLoginAndPassword",
+    "roleId": 1,
+    "positions[]": [
+      "string"
+    ],
+    "licenseType": "ManagedInstaller"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/create-technician', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/create-technician/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/servicet
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "accountCreationMethod": "AssignLoginAndPassword",
-    "roleId": 1,
-    "positions[]": ["string"],
-    "licenseType": "ManagedInstaller"
+    arguments: {
+      "name": "Ava Chen",
+      "accountCreationMethod": "AssignLoginAndPassword",
+      "roleId": 1,
+      "positions[]": ["string"],
+      "licenseType": "ManagedInstaller"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,42 @@
 Lists experimentally tracked updated entities in Clockify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/clockify/latest/actions/list-updated-entities-experimental
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/list-updated-entities-experimental/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/list-updated-entities-experimental?connectionId=$CONNECTION_ID&workspaceId=string&type%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/list-updated-entities-experimental/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string",
+    "type[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workspaceId": "string",
-  "type[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clockify/latest/actions/list-updated-entities-experimental?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/list-updated-entities-experimental/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceId": "string",
+      "type[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

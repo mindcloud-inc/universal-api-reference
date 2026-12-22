@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Firebolt connection described in [a
 Retrieves a system engine URL from Firebolt.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/get-system-engine-url?connectionId=$CONNECTION_ID&accountName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/get-system-engine-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountName": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accountName": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/get-system-engine-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/get-system-engine-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountName": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,19 +57,21 @@ See the full [Get System Engine URL action reference](actions/get-system-engine-
 Creates a copy-from-S3 operation in Firebolt.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/copy-from-s3" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/copy-from-s3/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
-  "tableName": "mc_fb_copy_from_20260422",
-  "source": "s3://firebolt-publishing-public/help_center_assets/firebolt_sample_dataset/levels.csv"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+    "tableName": "mc_fb_copy_from_20260422",
+    "source": "s3://firebolt-publishing-public/help_center_assets/firebolt_sample_dataset/levels.csv"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/copy-from-s3', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/copy-from-s3/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,9 +79,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt
   },
   body: JSON.stringify({
     connectionId,
-    "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
-    "tableName": "mc_fb_copy_from_20260422",
-    "source": "s3://firebolt-publishing-public/help_center_assets/firebolt_sample_dataset/levels.csv"
+    arguments: {
+      "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+      "tableName": "mc_fb_copy_from_20260422",
+      "source": "s3://firebolt-publishing-public/help_center_assets/firebolt_sample_dataset/levels.csv"
+    }
   })
 });
 

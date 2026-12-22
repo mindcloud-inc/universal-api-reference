@@ -3,27 +3,29 @@
 Generates vectors from input data in Pinecone.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/generate-vectors
+POST https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/generate-vectors/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinecone `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinecone `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/generate-vectors" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/generate-vectors/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "multilingual-e5-large",
-  "inputs[].text": "The quick brown fox jumps over the lazy dog.",
-  "parameters.inputType": "passage"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "multilingual-e5-large",
+    "inputs[].text": "The quick brown fox jumps over the lazy dog.",
+    "parameters.inputType": "passage"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/generate-vectors', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/generate-vectors/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pinecone
   },
   body: JSON.stringify({
     connectionId,
-    "model": "multilingual-e5-large",
-    "inputs[].text": "The quick brown fox jumps over the lazy dog.",
-    "parameters.inputType": "passage"
+    arguments: {
+      "model": "multilingual-e5-large",
+      "inputs[].text": "The quick brown fox jumps over the lazy dog.",
+      "parameters.inputType": "passage"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

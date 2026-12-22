@@ -10,23 +10,30 @@ Predicts the likely nationality of a name using Nationalize.io's public statisti
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Predict Nationality by Name](actions/predict-nationality-by-name.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nationalizeIo/latest/actions/predict-nationality-by-name?connectionId=$CONNECTION_ID&name=johnson" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nationalizeIo/actions/predict-nationality-by-name/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "johnson"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Nationality Prediction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Predict Nationalities for Names](actions/predict-nationalities-for-names.md) | GET | Retrieves nationality predictions from Nationalize.io for up to 10 names. |
-| [Predict Nationality by Name](actions/predict-nationality-by-name.md) | GET | Retrieves nationality predictions from Nationalize.io for one name. |
+| [Predict Nationalities for Names](actions/predict-nationalities-for-names.md) | read | Retrieves nationality predictions from Nationalize.io for up to 10 names. |
+| [Predict Nationality by Name](actions/predict-nationality-by-name.md) | read | Retrieves nationality predictions from Nationalize.io for one name. |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Finnhub connection described in [au
 Retrieves a stock quote from Finnhub.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/finnhub/latest/actions/get-stock-quote?connectionId=$CONNECTION_ID&symbol=e.g.%20AAPL" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finnhub/actions/get-stock-quote/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "symbol": "e.g. AAPL"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "symbol": "e.g. AAPL"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/finnhub/latest/actions/get-stock-quote?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/finnhub/actions/get-stock-quote/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "symbol": "e.g. AAPL"
+    }
+  })
 });
 
 const { success, data } = await response.json();

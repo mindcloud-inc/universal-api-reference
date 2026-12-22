@@ -11,19 +11,21 @@ Generate PDFs from HTML or URLs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Generate PDF](actions/generate-pdf.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hTML2PDF/latest/actions/generate-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hTML2PDF/actions/generate-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "html": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "html": "string"
+  }
 }'
 ```
 
@@ -31,7 +33,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/hTML2PDF/latest/actions/
 
 ### Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate PDF](actions/generate-pdf.md) | POST |  |
+| [Generate PDF](actions/generate-pdf.md) | create |  |
 

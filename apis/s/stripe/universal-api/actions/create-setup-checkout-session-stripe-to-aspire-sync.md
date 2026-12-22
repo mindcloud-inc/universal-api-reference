@@ -3,57 +3,25 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/stripe/latest/actions/create-setup-checkout-session-stripe-to-aspire-sync
+POST https://connect.mindcloud.co/v2/universal/apps/stripe/actions/create-setup-checkout-session-stripe-to-aspire-sync/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stripe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stripe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stripe/latest/actions/create-setup-checkout-session-stripe-to-aspire-sync" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stripe/actions/create-setup-checkout-session-stripe-to-aspire-sync/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "successUrl": "https://example.com",
-  "cancelUrl": "https://example.com",
-  "paymentMethodTypes[]": [
-    "string"
-  ],
-  "clientReferenceId": "string",
-  "contractVersion": "string",
-  "mindcloudRequestId": "string",
-  "paymentKind": "string",
-  "aspireOpportunityNumber": "string",
-  "aspireOpportunityRevision": "string",
-  "aspireBillingCompany": "string",
-  "aspireBillingContact": "string",
-  "aspireProperty": "string",
-  "aspireBranchName": "Ava Chen",
-  "aspireInvoiceNumber": "string",
-  "depositPercent": "string",
-  "depositBasisCents": "string",
-  "serviceAmountCents": "string",
-  "serviceTaxCents": "string",
-  "cardFeeCents": "string",
-  "cardFeeTaxCents": "string",
-  "currency": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stripe/latest/actions/create-setup-checkout-session-stripe-to-aspire-sync', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "successUrl": "https://example.com",
     "cancelUrl": "https://example.com",
-    "paymentMethodTypes[]": ["string"],
+    "paymentMethodTypes[]": [
+      "string"
+    ],
     "clientReferenceId": "string",
     "contractVersion": "string",
     "mindcloudRequestId": "string",
@@ -72,6 +40,42 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stripe/l
     "cardFeeCents": "string",
     "cardFeeTaxCents": "string",
     "currency": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stripe/actions/create-setup-checkout-session-stripe-to-aspire-sync/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "successUrl": "https://example.com",
+      "cancelUrl": "https://example.com",
+      "paymentMethodTypes[]": ["string"],
+      "clientReferenceId": "string",
+      "contractVersion": "string",
+      "mindcloudRequestId": "string",
+      "paymentKind": "string",
+      "aspireOpportunityNumber": "string",
+      "aspireOpportunityRevision": "string",
+      "aspireBillingCompany": "string",
+      "aspireBillingContact": "string",
+      "aspireProperty": "string",
+      "aspireBranchName": "Ava Chen",
+      "aspireInvoiceNumber": "string",
+      "depositPercent": "string",
+      "depositBasisCents": "string",
+      "serviceAmountCents": "string",
+      "serviceTaxCents": "string",
+      "cardFeeCents": "string",
+      "cardFeeTaxCents": "string",
+      "currency": "string"
+    }
   })
 });
 
@@ -80,7 +84,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

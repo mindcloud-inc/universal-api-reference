@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Umbler Talk connection described in
 Retrieves the current member profile from Umbler Talk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/umblerTalk/latest/actions/get-current-member?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/umblerTalk/actions/get-current-member/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/umblerTalk/latest/actions/get-current-member?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/umblerTalk/actions/get-current-member/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,19 +63,21 @@ See the full [Get Current Member action reference](actions/get-current-member.md
 Finds a chat in Umbler Talk, or creates one if needed.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/umblerTalk/latest/actions/create-chat" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/umblerTalk/actions/create-chat/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channelId": "string",
-  "contactId": "string",
-  "organizationId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channelId": "string",
+    "contactId": "string",
+    "organizationId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/umblerTalk/latest/actions/create-chat', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/umblerTalk/actions/create-chat/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,9 +85,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/umblerTa
   },
   body: JSON.stringify({
     connectionId,
-    "channelId": "string",
-    "contactId": "string",
-    "organizationId": "string"
+    arguments: {
+      "channelId": "string",
+      "contactId": "string",
+      "organizationId": "string"
+    }
   })
 });
 

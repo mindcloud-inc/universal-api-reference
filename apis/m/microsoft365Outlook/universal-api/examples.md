@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Microsoft 365 Outlook connection de
 Retrieves inbox messages from Microsoft 365 Outlook.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoft365Outlook/latest/actions/list-inbox-messages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Outlook/actions/list-inbox-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/microsoft365Outlook/latest/actions/list-inbox-messages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365Outlook/actions/list-inbox-messages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -62,20 +71,22 @@ See the full [List Inbox Messages action reference](actions/list-inbox-messages.
 Adds a file attachment to a message in Microsoft 365 Outlook.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/microsoft365Outlook/latest/actions/add-file-attachment-to-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Outlook/actions/add-file-attachment-to-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messageId": "string",
-  "name": "Ava Chen",
-  "contentType": "text/plain",
-  "contentBytes": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messageId": "string",
+    "name": "Ava Chen",
+    "contentType": "text/plain",
+    "contentBytes": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoft365Outlook/latest/actions/add-file-attachment-to-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365Outlook/actions/add-file-attachment-to-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,10 +94,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
   },
   body: JSON.stringify({
     connectionId,
-    "messageId": "string",
-    "name": "Ava Chen",
-    "contentType": "text/plain",
-    "contentBytes": "string"
+    arguments: {
+      "messageId": "string",
+      "name": "Ava Chen",
+      "contentType": "text/plain",
+      "contentBytes": "string"
+    }
   })
 });
 

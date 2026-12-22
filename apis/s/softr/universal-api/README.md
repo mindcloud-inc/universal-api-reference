@@ -11,82 +11,87 @@ Build portals, internal tools, dashboards, and business apps without code.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Databases](actions/list-databases.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/softr/latest/actions/list-databases?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/softr/actions/list-databases/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Authentication Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Authentication Token](actions/validate-authentication-token.md) | GET |  |
+| [Validate Authentication Token](actions/validate-authentication-token.md) | read |  |
 
 ### Database
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Database](actions/create-database.md) | POST |  |
-| [Delete Database](actions/delete-database.md) | DELETE |  |
-| [Get Database](actions/get-database.md) | GET |  |
-| [List Databases](actions/list-databases.md) | GET |  |
-| [Update Database](actions/update-database.md) | PUT |  |
+| [Create Database](actions/create-database.md) | create |  |
+| [Delete Database](actions/delete-database.md) | delete |  |
+| [Get Database](actions/get-database.md) | read |  |
+| [List Databases](actions/list-databases.md) | read |  |
+| [Update Database](actions/update-database.md) | update |  |
 
 ### Magic Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate User Magic Link](actions/generate-user-magic-link.md) | POST |  |
+| [Generate User Magic Link](actions/generate-user-magic-link.md) | create |  |
 
 ### Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Record](actions/create-record.md) | POST |  |
-| [Delete Record](actions/delete-record.md) | DELETE |  |
-| [Get Record](actions/get-record.md) | GET |  |
-| [List Records](actions/list-records.md) | GET |  |
-| [Search Records](actions/search-records.md) | GET |  |
-| [Update Record](actions/update-record.md) | PUT |  |
+| [Create Record](actions/create-record.md) | create |  |
+| [Delete Record](actions/delete-record.md) | delete |  |
+| [Get Record](actions/get-record.md) | read |  |
+| [List Records](actions/list-records.md) | read |  |
+| [Search Records](actions/search-records.md) | read |  |
+| [Update Record](actions/update-record.md) | update |  |
 
 ### Table
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Table](actions/create-table.md) | POST |  |
-| [Delete Table](actions/delete-table.md) | DELETE |  |
-| [Get Table](actions/get-table.md) | GET |  |
-| [List Tables](actions/list-tables.md) | GET |  |
-| [Update Table](actions/update-table.md) | PUT |  |
+| [Create Table](actions/create-table.md) | create |  |
+| [Delete Table](actions/delete-table.md) | delete |  |
+| [Get Table](actions/get-table.md) | read |  |
+| [List Tables](actions/list-tables.md) | read |  |
+| [Update Table](actions/update-table.md) | update |  |
 
 ### Table Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Table Field](actions/add-table-field.md) | POST |  |
-| [Delete Table Field](actions/delete-table-field.md) | DELETE |  |
-| [Get Table Field](actions/get-table-field.md) | GET |  |
-| [Update Table Field](actions/update-table-field.md) | PUT |  |
+| [Add Table Field](actions/add-table-field.md) | create |  |
+| [Delete Table Field](actions/delete-table-field.md) | delete |  |
+| [Get Table Field](actions/get-table-field.md) | read |  |
+| [Update Table Field](actions/update-table-field.md) | update |  |
 
 ### Table View
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Table Views](actions/list-table-views.md) | GET |  |
+| [List Table Views](actions/list-table-views.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST |  |
-| [Delete User](actions/delete-user.md) | DELETE |  |
-| [Sync Users](actions/sync-users.md) | PUT |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Delete User](actions/delete-user.md) | delete |  |
+| [Sync Users](actions/sync-users.md) | update |  |
 

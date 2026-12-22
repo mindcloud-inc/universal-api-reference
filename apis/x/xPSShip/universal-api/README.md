@@ -10,68 +10,73 @@ XPS Ship is an eCommerce shipping API for retrieving services and quotes, managi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Services](actions/list-services.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xPSShip/latest/actions/list-services?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xPSShip/actions/list-services/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Integrated Quoting Option
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Integrated Quoting Options](actions/list-integrated-quoting-options.md) | GET | Retrieves integrated quoting options from XPS Ship. |
+| [List Integrated Quoting Options](actions/list-integrated-quoting-options.md) | read | Retrieves integrated quoting options from XPS Ship. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Order](actions/delete-order.md) | DELETE | Deletes an existing order from XPS Ship. |
-| [Put Order](actions/put-order.md) | PUT | Creates or updates an order in XPS Ship. |
+| [Delete Order](actions/delete-order.md) | delete | Deletes an existing order from XPS Ship. |
+| [Put Order](actions/put-order.md) | update | Creates or updates an order in XPS Ship. |
 
 ### Order Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Tags](actions/list-order-tags.md) | GET | Retrieves order tags from XPS Ship. |
+| [List Order Tags](actions/list-order-tags.md) | read | Retrieves order tags from XPS Ship. |
 
 ### Order Tag Assignment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Tags to Order](actions/assign-tags-to-order.md) | PUT | Assigns tags to an order in XPS Ship. |
-| [Unassign Tags from Order](actions/unassign-tags-from-order.md) | PUT | Unassigns tags from an order in XPS Ship. |
+| [Assign Tags to Order](actions/assign-tags-to-order.md) | update | Assigns tags to an order in XPS Ship. |
+| [Unassign Tags from Order](actions/unassign-tags-from-order.md) | update | Unassigns tags from an order in XPS Ship. |
 
 ### Request For Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Quote](actions/create-quote.md) | POST | Creates a shipping quote in XPS Ship. |
+| [Create Quote](actions/create-quote.md) | create | Creates a shipping quote in XPS Ship. |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Services](actions/list-services.md) | GET | Retrieves shipping services from XPS Ship. |
+| [List Services](actions/list-services.md) | read | Retrieves shipping services from XPS Ship. |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Shipment](actions/retrieve-shipment.md) | GET | Retrieves a shipment from XPS Ship. |
-| [Retrieve Shipments](actions/retrieve-shipments.md) | GET | Retrieves shipments from XPS Ship. |
-| [Search Shipments](actions/search-shipments.md) | GET | Finds booked shipments in XPS Ship by keyword. |
+| [Retrieve Shipment](actions/retrieve-shipment.md) | read | Retrieves a shipment from XPS Ship. |
+| [Retrieve Shipments](actions/retrieve-shipments.md) | read | Retrieves shipments from XPS Ship. |
+| [Search Shipments](actions/search-shipments.md) | read | Finds booked shipments in XPS Ship by keyword. |
 
 ### Shipping Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Shipping Label](actions/retrieve-shipping-label.md) | GET | Retrieves a shipping label from XPS Ship. |
+| [Retrieve Shipping Label](actions/retrieve-shipping-label.md) | read | Retrieves a shipping label from XPS Ship. |
 

@@ -11,68 +11,75 @@ Send, sign, and manage documents with SignRequest
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List SignRequests](actions/list-sign-requests.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/signRequest/latest/actions/list-sign-requests?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signRequest/actions/list-sign-requests/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (22)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST |  |
-| [Delete Document](actions/delete-document.md) | DELETE |  |
-| [Get Document](actions/get-document.md) | GET |  |
-| [List Documents](actions/list-documents.md) | GET |  |
-| [Search Documents](actions/search-documents.md) | GET |  |
+| [Create Document](actions/create-document.md) | create |  |
+| [Delete Document](actions/delete-document.md) | delete |  |
+| [Get Document](actions/get-document.md) | read |  |
+| [List Documents](actions/list-documents.md) | read |  |
+| [Search Documents](actions/search-documents.md) | read |  |
 
 ### Document Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document Attachment](actions/create-document-attachment.md) | POST |  |
-| [Get Document Attachment](actions/get-document-attachment.md) | GET |  |
-| [List Document Attachments](actions/list-document-attachments.md) | GET |  |
+| [Create Document Attachment](actions/create-document-attachment.md) | create |  |
+| [Get Document Attachment](actions/get-document-attachment.md) | read |  |
+| [List Document Attachments](actions/list-document-attachments.md) | read |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET |  |
+| [List Events](actions/list-events.md) | read |  |
 
 ### Signrequest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel SignRequest](actions/cancel-sign-request.md) | PUT |  |
-| [Create SignRequest](actions/create-sign-request.md) | POST |  |
-| [Forward SignRequest](actions/forward-sign-request.md) | PUT |  |
-| [Get SignRequest](actions/get-sign-request.md) | GET |  |
-| [List SignRequests](actions/list-sign-requests.md) | GET |  |
-| [Quick Create SignRequest](actions/quick-create-sign-request.md) | POST |  |
-| [Resend SignRequest](actions/resend-sign-request.md) | PUT |  |
+| [Cancel SignRequest](actions/cancel-sign-request.md) | update |  |
+| [Create SignRequest](actions/create-sign-request.md) | create |  |
+| [Forward SignRequest](actions/forward-sign-request.md) | update |  |
+| [Get SignRequest](actions/get-sign-request.md) | read |  |
+| [List SignRequests](actions/list-sign-requests.md) | read |  |
+| [Quick Create SignRequest](actions/quick-create-sign-request.md) | create |  |
+| [Resend SignRequest](actions/resend-sign-request.md) | update |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [List Templates](actions/list-templates.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
-| [Update Webhook](actions/update-webhook.md) | PUT |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
+| [Update Webhook](actions/update-webhook.md) | update |  |
 

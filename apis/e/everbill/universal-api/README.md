@@ -11,117 +11,124 @@ Manage invoices, expenses, accounting documents, and business contacts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Articles](actions/list-articles.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/everbill/latest/actions/list-articles?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/everbill/actions/list-articles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (41)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sign In](actions/sign-in.md) | GET | Retrieves an access token from Everbill. |
+| [Sign In](actions/sign-in.md) | read | Retrieves an access token from Everbill. |
 
 ### Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Article](actions/create-article.md) | POST | Creates a new article in Everbill. |
-| [Get Article](actions/get-article.md) | GET | Retrieves an article from Everbill. |
-| [List Articles](actions/list-articles.md) | GET | Retrieves articles from Everbill. |
-| [Update Article](actions/update-article.md) | PUT | Updates an existing article in Everbill. |
+| [Create Article](actions/create-article.md) | create | Creates a new article in Everbill. |
+| [Get Article](actions/get-article.md) | read | Retrieves an article from Everbill. |
+| [List Articles](actions/list-articles.md) | read | Retrieves articles from Everbill. |
+| [Update Article](actions/update-article.md) | update | Updates an existing article in Everbill. |
 
 ### Article Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Article Category](actions/create-article-category.md) | POST | Creates a new article category in Everbill. |
-| [List Article Categories](actions/list-article-categories.md) | GET | Retrieves article categories from Everbill. |
+| [Create Article Category](actions/create-article-category.md) | create | Creates a new article category in Everbill. |
+| [List Article Categories](actions/list-article-categories.md) | read | Retrieves article categories from Everbill. |
 
 ### Bill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Bill Item](actions/add-bill-item.md) | POST | Creates a new bill item in Everbill. |
-| [Add Bill Transaction](actions/add-bill-transaction.md) | POST | Creates a new bill transaction in Everbill. |
-| [Create Bill](actions/create-bill.md) | POST | Creates a new bill in Everbill. |
-| [Get Bill](actions/get-bill.md) | GET | Retrieves a bill from Everbill. |
-| [List Bills](actions/list-bills.md) | GET | Retrieves bills from Everbill. |
-| [Update Bill](actions/update-bill.md) | PUT | Updates an existing bill in Everbill. |
+| [Add Bill Item](actions/add-bill-item.md) | create | Creates a new bill item in Everbill. |
+| [Add Bill Transaction](actions/add-bill-transaction.md) | create | Creates a new bill transaction in Everbill. |
+| [Create Bill](actions/create-bill.md) | create | Creates a new bill in Everbill. |
+| [Get Bill](actions/get-bill.md) | read | Retrieves a bill from Everbill. |
+| [List Bills](actions/list-bills.md) | read | Retrieves bills from Everbill. |
+| [Update Bill](actions/update-bill.md) | update | Updates an existing bill in Everbill. |
 
 ### Cost Unit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Cost Unit](actions/create-cost-unit.md) | POST | Creates a new cost unit in Everbill. |
-| [Get Cost Unit](actions/get-cost-unit.md) | GET | Retrieves a cost unit from Everbill. |
-| [List Cost Units](actions/list-cost-units.md) | GET | Retrieves cost units from Everbill. |
+| [Create Cost Unit](actions/create-cost-unit.md) | create | Creates a new cost unit in Everbill. |
+| [Get Cost Unit](actions/get-cost-unit.md) | read | Retrieves a cost unit from Everbill. |
+| [List Cost Units](actions/list-cost-units.md) | read | Retrieves cost units from Everbill. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Everbill. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Everbill. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Everbill. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Everbill. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Everbill. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Everbill. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Everbill. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Everbill. |
 
 ### Distributor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Distributor](actions/create-distributor.md) | POST | Creates a new distributor in Everbill. |
-| [Get Distributor](actions/get-distributor.md) | GET | Retrieves a distributor from Everbill. |
-| [List Distributors](actions/list-distributors.md) | GET | Retrieves distributors from Everbill. |
-| [Update Distributor](actions/update-distributor.md) | PUT | Updates an existing distributor in Everbill. |
+| [Create Distributor](actions/create-distributor.md) | create | Creates a new distributor in Everbill. |
+| [Get Distributor](actions/get-distributor.md) | read | Retrieves a distributor from Everbill. |
+| [List Distributors](actions/list-distributors.md) | read | Retrieves distributors from Everbill. |
+| [Update Distributor](actions/update-distributor.md) | update | Updates an existing distributor in Everbill. |
 
 ### Document Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document PDF](actions/get-document-pdf.md) | GET | Retrieves a document PDF from Everbill. |
+| [Get Document PDF](actions/get-document-pdf.md) | read | Retrieves a document PDF from Everbill. |
 
 ### Incoming Bill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Incoming Bill](actions/create-incoming-bill.md) | POST | Creates a new incoming bill in Everbill. |
-| [Get Incoming Bill](actions/get-incoming-bill.md) | GET | Retrieves an incoming bill from Everbill. |
-| [List Incoming Bills](actions/list-incoming-bills.md) | GET | Retrieves incoming bills from Everbill. |
+| [Create Incoming Bill](actions/create-incoming-bill.md) | create | Creates a new incoming bill in Everbill. |
+| [Get Incoming Bill](actions/get-incoming-bill.md) | read | Retrieves an incoming bill from Everbill. |
+| [List Incoming Bills](actions/list-incoming-bills.md) | read | Retrieves incoming bills from Everbill. |
 
 ### Offer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Offer Item](actions/add-offer-item.md) | POST | Creates a new offer item in Everbill. |
-| [Create Offer](actions/create-offer.md) | POST | Creates a new offer in Everbill. |
-| [Get Offer](actions/get-offer.md) | GET | Retrieves an offer from Everbill. |
-| [List Offers](actions/list-offers.md) | GET | Retrieves offers from Everbill. |
-| [Update Offer](actions/update-offer.md) | PUT | Updates an existing offer in Everbill. |
+| [Add Offer Item](actions/add-offer-item.md) | create | Creates a new offer item in Everbill. |
+| [Create Offer](actions/create-offer.md) | create | Creates a new offer in Everbill. |
+| [Get Offer](actions/get-offer.md) | read | Retrieves an offer from Everbill. |
+| [List Offers](actions/list-offers.md) | read | Retrieves offers from Everbill. |
+| [Update Offer](actions/update-offer.md) | update | Updates an existing offer in Everbill. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Order Item](actions/add-order-item.md) | POST | Creates a new order item in Everbill. |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in Everbill. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Everbill. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Everbill. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in Everbill. |
+| [Add Order Item](actions/add-order-item.md) | create | Creates a new order item in Everbill. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in Everbill. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Everbill. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Everbill. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in Everbill. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Everbill. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Everbill. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Everbill. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Everbill. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Everbill. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Everbill. |
 

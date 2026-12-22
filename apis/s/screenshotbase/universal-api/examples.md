@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Screenshotbase connection described
 Retrieves current quota status from Screenshotbase.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/screenshotbase/latest/actions/check-api-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/screenshotbase/actions/check-api-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/screenshotbase/latest/actions/check-api-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/screenshotbase/actions/check-api-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,17 +65,19 @@ See the full [Check API Status action reference](actions/check-api-status.md), o
 Captures a website screenshot with Screenshotbase.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/screenshotbase/latest/actions/take-website-screenshot" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/screenshotbase/actions/take-website-screenshot/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/screenshotbase/latest/actions/take-website-screenshot', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/screenshotbase/actions/take-website-screenshot/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,7 +85,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/screensh
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com"
+    arguments: {
+      "url": "https://example.com"
+    }
   })
 });
 

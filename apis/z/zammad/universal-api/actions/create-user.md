@@ -3,28 +3,30 @@
 Creates a new user in Zammad.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zammad/latest/actions/create-user
+POST https://connect.mindcloud.co/v2/universal/apps/zammad/actions/create-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zammad `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zammad `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zammad/latest/actions/create-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zammad/actions/create-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstname": "MC TEST",
-  "lastname": "20260413 1700",
-  "email": "mc.test@example.com",
-  "login": "mc.test@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstname": "MC TEST",
+    "lastname": "20260413 1700",
+    "email": "mc.test@example.com",
+    "login": "mc.test@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zammad/latest/actions/create-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zammad/actions/create-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zammad/l
   },
   body: JSON.stringify({
     connectionId,
-    "firstname": "MC TEST",
-    "lastname": "20260413 1700",
-    "email": "mc.test@example.com",
-    "login": "mc.test@example.com"
+    arguments: {
+      "firstname": "MC TEST",
+      "lastname": "20260413 1700",
+      "email": "mc.test@example.com",
+      "login": "mc.test@example.com"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

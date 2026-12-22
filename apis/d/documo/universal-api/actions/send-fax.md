@@ -3,25 +3,27 @@
 Creates a new fax message in Documo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/documo/latest/actions/send-fax
+POST https://connect.mindcloud.co/v2/universal/apps/documo/actions/send-fax/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Documo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Documo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/documo/latest/actions/send-fax" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documo/actions/send-fax/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "faxNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "faxNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/documo/latest/actions/send-fax', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documo/actions/send-fax/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/documo/l
   },
   body: JSON.stringify({
     connectionId,
-    "faxNumber": "string"
+    arguments: {
+      "faxNumber": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

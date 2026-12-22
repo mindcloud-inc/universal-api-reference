@@ -11,85 +11,90 @@ Chat, manage tasks, and share files in Chatwork
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatwork/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatwork/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Chat
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group Chat](actions/create-group-chat.md) | POST |  |
-| [Get Chat](actions/get-chat.md) | GET |  |
-| [Leave or Delete Chat](actions/leave-or-delete-chat.md) | DELETE |  |
-| [List Chats](actions/list-chats.md) | GET |  |
-| [Update Chat](actions/update-chat.md) | PUT |  |
+| [Create Group Chat](actions/create-group-chat.md) | create |  |
+| [Get Chat](actions/get-chat.md) | read |  |
+| [Leave or Delete Chat](actions/leave-or-delete-chat.md) | delete |  |
+| [List Chats](actions/list-chats.md) | read |  |
+| [Update Chat](actions/update-chat.md) | update |  |
 
 ### Chat Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chat Members](actions/list-chat-members.md) | GET |  |
-| [Update Chat Members](actions/update-chat-members.md) | PUT |  |
+| [List Chat Members](actions/list-chat-members.md) | read |  |
+| [Update Chat Members](actions/update-chat-members.md) | update |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Chat File](actions/get-chat-file.md) | GET |  |
-| [List Chat Files](actions/list-chat-files.md) | GET |  |
-| [Upload Chat File](actions/upload-chat-file.md) | POST |  |
+| [Get Chat File](actions/get-chat-file.md) | read |  |
+| [List Chat Files](actions/list-chat-files.md) | read |  |
+| [Upload Chat File](actions/upload-chat-file.md) | create |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Chat Message](actions/delete-chat-message.md) | DELETE |  |
-| [Get Chat Message](actions/get-chat-message.md) | GET |  |
-| [List Chat Messages](actions/list-chat-messages.md) | GET |  |
-| [Post Chat Message](actions/post-chat-message.md) | POST |  |
-| [Update Chat Message](actions/update-chat-message.md) | PUT |  |
+| [Delete Chat Message](actions/delete-chat-message.md) | delete |  |
+| [Get Chat Message](actions/get-chat-message.md) | read |  |
+| [List Chat Messages](actions/list-chat-messages.md) | read |  |
+| [Post Chat Message](actions/post-chat-message.md) | create |  |
+| [Update Chat Message](actions/update-chat-message.md) | update |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Mark Message Unread](actions/mark-message-unread.md) | PUT |  |
-| [Mark Messages Read](actions/mark-messages-read.md) | PUT |  |
+| [Mark Message Unread](actions/mark-message-unread.md) | update |  |
+| [Mark Messages Read](actions/mark-messages-read.md) | update |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET |  |
+| [Get My Profile](actions/get-my-profile.md) | read |  |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Status](actions/get-my-status.md) | GET |  |
+| [Get My Status](actions/get-my-status.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Chat Task](actions/create-chat-task.md) | POST |  |
-| [Get Chat Task](actions/get-chat-task.md) | GET |  |
-| [List Chat Tasks](actions/list-chat-tasks.md) | GET |  |
-| [List My Tasks](actions/list-my-tasks.md) | GET |  |
+| [Create Chat Task](actions/create-chat-task.md) | create |  |
+| [Get Chat Task](actions/get-chat-task.md) | read |  |
+| [List Chat Tasks](actions/list-chat-tasks.md) | read |  |
+| [List My Tasks](actions/list-my-tasks.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Chat Task Completion Status](actions/update-chat-task-completion-status.md) | PUT |  |
+| [Update Chat Task Completion Status](actions/update-chat-task-completion-status.md) | update |  |
 

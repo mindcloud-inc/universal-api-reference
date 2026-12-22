@@ -11,90 +11,95 @@ Access Microsoft SharePoint Online sites, document libraries, files, folders, li
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Root Site](actions/get-root-site.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftSharePointOnline/latest/actions/get-root-site?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftSharePointOnline/actions/get-root-site/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Columns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List List Columns](actions/list-list-columns.md) | GET |  |
+| [List List Columns](actions/list-list-columns.md) | read |  |
 
 ### Drive Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Drive Item](actions/delete-drive-item.md) | DELETE | Deletes a drive item from Microsoft SharePoint Online. |
-| [Get Drive Item](actions/get-drive-item.md) | GET | Retrieves a drive item from Microsoft SharePoint Online. |
-| [List Drive Root Items](actions/list-drive-root-items.md) | GET | Retrieves root drive items from Microsoft SharePoint Online. |
-| [List Folder Items](actions/list-folder-items.md) | GET | Retrieves folder items from Microsoft SharePoint Online. |
-| [Search Drive Items](actions/search-drive-items.md) | GET |  |
+| [Delete Drive Item](actions/delete-drive-item.md) | delete | Deletes a drive item from Microsoft SharePoint Online. |
+| [Get Drive Item](actions/get-drive-item.md) | read | Retrieves a drive item from Microsoft SharePoint Online. |
+| [List Drive Root Items](actions/list-drive-root-items.md) | read | Retrieves root drive items from Microsoft SharePoint Online. |
+| [List Folder Items](actions/list-folder-items.md) | read | Retrieves folder items from Microsoft SharePoint Online. |
+| [Search Drive Items](actions/search-drive-items.md) | read |  |
 
 ### Drives
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Drive](actions/get-drive.md) | GET |  |
-| [List Site Drives](actions/list-site-drives.md) | GET | Retrieves drives from a site in Microsoft SharePoint Online. |
+| [Get Drive](actions/get-drive.md) | read |  |
+| [List Site Drives](actions/list-site-drives.md) | read | Retrieves drives from a site in Microsoft SharePoint Online. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download File](actions/download-file.md) | GET | Downloads a file from Microsoft SharePoint Online. |
-| [Upload File](actions/upload-file.md) | POST | Uploads a file to Microsoft SharePoint Online. |
+| [Download File](actions/download-file.md) | read | Downloads a file from Microsoft SharePoint Online. |
+| [Upload File](actions/upload-file.md) | create | Uploads a file to Microsoft SharePoint Online. |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST | Creates a folder in Microsoft SharePoint Online. |
+| [Create Folder](actions/create-folder.md) | create | Creates a folder in Microsoft SharePoint Online. |
 
 ### List Item Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get List Item Fields](actions/get-list-item-fields.md) | GET |  |
+| [Get List Item Fields](actions/get-list-item-fields.md) | read |  |
 
 ### List Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List Item](actions/create-list-item.md) | POST | Creates a list item in Microsoft SharePoint Online. |
-| [Delete List Item](actions/delete-list-item.md) | DELETE | Deletes a list item from Microsoft SharePoint Online. |
-| [Get List Item](actions/get-list-item.md) | GET | Retrieves a list item from Microsoft SharePoint Online. |
-| [List List Items](actions/list-list-items.md) | GET | Retrieves list items from Microsoft SharePoint Online. |
+| [Create List Item](actions/create-list-item.md) | create | Creates a list item in Microsoft SharePoint Online. |
+| [Delete List Item](actions/delete-list-item.md) | delete | Deletes a list item from Microsoft SharePoint Online. |
+| [Get List Item](actions/get-list-item.md) | read | Retrieves a list item from Microsoft SharePoint Online. |
+| [List List Items](actions/list-list-items.md) | read | Retrieves list items from Microsoft SharePoint Online. |
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get List](actions/get-list.md) | GET | Retrieves a list from Microsoft SharePoint Online. |
-| [List Site Lists](actions/list-site-lists.md) | GET | Retrieves lists from a site in Microsoft SharePoint Online. |
+| [Get List](actions/get-list.md) | read | Retrieves a list from Microsoft SharePoint Online. |
+| [List Site Lists](actions/list-site-lists.md) | read | Retrieves lists from a site in Microsoft SharePoint Online. |
 
 ### Permissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Drive Item Permissions](actions/list-drive-item-permissions.md) | GET |  |
+| [List Drive Item Permissions](actions/list-drive-item-permissions.md) | read |  |
 
 ### Sites
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Root Site](actions/get-root-site.md) | GET | Retrieves the root site from Microsoft SharePoint Online. |
-| [Get Site](actions/get-site.md) | GET | Retrieves a site from Microsoft SharePoint Online. |
-| [Get Site By Path](actions/get-site-by-path.md) | GET |  |
-| [List Subsites](actions/list-subsites.md) | GET |  |
-| [Search Sites](actions/search-sites.md) | GET | Finds sites in Microsoft SharePoint Online by keyword. |
+| [Get Root Site](actions/get-root-site.md) | read | Retrieves the root site from Microsoft SharePoint Online. |
+| [Get Site](actions/get-site.md) | read | Retrieves a site from Microsoft SharePoint Online. |
+| [Get Site By Path](actions/get-site-by-path.md) | read |  |
+| [List Subsites](actions/list-subsites.md) | read |  |
+| [Search Sites](actions/search-sites.md) | read | Finds sites in Microsoft SharePoint Online by keyword. |
 

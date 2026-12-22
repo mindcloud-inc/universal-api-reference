@@ -10,104 +10,109 @@ Manage Rachio smart lighting zones, scenes, and programs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Person ID](actions/get-current-person-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rachioSmartLightingController/latest/actions/get-current-person-id?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rachioSmartLightingController/actions/get-current-person-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Lighting Controller](actions/update-lighting-controller.md) | PUT |  |
+| [Update Lighting Controller](actions/update-lighting-controller.md) | update |  |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lighting Zone Group](actions/create-lighting-zone-group.md) | POST |  |
-| [Delete Lighting Zone Group](actions/delete-lighting-zone-group.md) | DELETE |  |
-| [Update Lighting Zone Group](actions/update-lighting-zone-group.md) | PUT |  |
+| [Create Lighting Zone Group](actions/create-lighting-zone-group.md) | create |  |
+| [Delete Lighting Zone Group](actions/delete-lighting-zone-group.md) | delete |  |
+| [Update Lighting Zone Group](actions/update-lighting-zone-group.md) | update |  |
 
 ### Lighting Area
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lighting Areas](actions/list-lighting-areas.md) | GET |  |
+| [List Lighting Areas](actions/list-lighting-areas.md) | read |  |
 
 ### Lighting Program
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lighting Programs](actions/list-lighting-programs.md) | GET |  |
+| [List Lighting Programs](actions/list-lighting-programs.md) | read |  |
 
 ### Lighting Zone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lighting Zones](actions/list-lighting-zones.md) | GET |  |
+| [List Lighting Zones](actions/list-lighting-zones.md) | read |  |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Person Details](actions/get-current-person-details.md) | GET |  |
-| [Get Current Person ID](actions/get-current-person-id.md) | GET |  |
+| [Get Current Person Details](actions/get-current-person-details.md) | read |  |
+| [Get Current Person ID](actions/get-current-person-id.md) | read |  |
 
 ### Programs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lighting Program](actions/create-lighting-program.md) | POST |  |
-| [Delete Lighting Program](actions/delete-lighting-program.md) | DELETE |  |
-| [Update Lighting Program](actions/update-lighting-program.md) | PUT |  |
+| [Create Lighting Program](actions/create-lighting-program.md) | create |  |
+| [Delete Lighting Program](actions/delete-lighting-program.md) | delete |  |
+| [Update Lighting Program](actions/update-lighting-program.md) | update |  |
 
 ### Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Properties](actions/list-properties.md) | GET |  |
+| [List Properties](actions/list-properties.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Activate Lighting Scene](actions/activate-lighting-scene.md) | PUT |  |
-| [Create Lighting Scene](actions/create-lighting-scene.md) | POST |  |
-| [Deactivate Lighting Scene](actions/deactivate-lighting-scene.md) | PUT |  |
-| [Delete Lighting Scene](actions/delete-lighting-scene.md) | DELETE |  |
-| [Set Lighting Zone Desired Dimming Settings](actions/set-lighting-zone-desired-dimming-settings.md) | PUT |  |
-| [Set Lighting Zone Dimming Levels](actions/set-lighting-zone-dimming-levels.md) | PUT |  |
-| [Set Lighting Zone States](actions/set-lighting-zone-states.md) | PUT |  |
-| [Update Lighting Scene](actions/update-lighting-scene.md) | PUT |  |
-| [Update Lighting Zone](actions/update-lighting-zone.md) | PUT |  |
+| [Activate Lighting Scene](actions/activate-lighting-scene.md) | update |  |
+| [Create Lighting Scene](actions/create-lighting-scene.md) | create |  |
+| [Deactivate Lighting Scene](actions/deactivate-lighting-scene.md) | update |  |
+| [Delete Lighting Scene](actions/delete-lighting-scene.md) | delete |  |
+| [Set Lighting Zone Desired Dimming Settings](actions/set-lighting-zone-desired-dimming-settings.md) | update |  |
+| [Set Lighting Zone Dimming Levels](actions/set-lighting-zone-dimming-levels.md) | update |  |
+| [Set Lighting Zone States](actions/set-lighting-zone-states.md) | update |  |
+| [Update Lighting Scene](actions/update-lighting-scene.md) | update |  |
+| [Update Lighting Zone](actions/update-lighting-zone.md) | update |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete All Webhooks](actions/delete-all-webhooks.md) | DELETE |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [Update Webhook](actions/update-webhook.md) | PUT |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete All Webhooks](actions/delete-all-webhooks.md) | delete |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [Update Webhook](actions/update-webhook.md) | update |  |
 
 ### Webhook Event Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhook Event Types](actions/list-webhook-event-types.md) | GET |  |
+| [List Webhook Event Types](actions/list-webhook-event-types.md) | read |  |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Walmart connection described in [au
 Returns OAuth token metadata and scopes granted by the seller to your application. Use this to verify whether a token is valid, when it expires, and which API categories are allowed (full_access, view_only, no_access).
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/walmart/latest/actions/get-token-detail?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/walmart/actions/get-token-detail/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/walmart/latest/actions/get-token-detail?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/walmart/actions/get-token-detail/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -67,25 +74,29 @@ See the full [Get Token Detail action reference](actions/get-token-detail.md), o
 Acknowledge an entire order, including all of its order lines.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/walmart/latest/actions/acknowledge-orders" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/walmart/actions/acknowledge-orders/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "purchaseOrderId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "purchaseOrderId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/walmart/latest/actions/acknowledge-orders', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/walmart/actions/acknowledge-orders/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "purchaseOrderId": "string"
+    arguments: {
+      "purchaseOrderId": "string"
+    }
   })
 });
 

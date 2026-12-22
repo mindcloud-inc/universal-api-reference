@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Freepik connection described in [au
 Finds Freepik resources by search term and filters.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/freepik/latest/actions/search-resources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freepik/actions/search-resources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/freepik/latest/actions/search-resources?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/freepik/actions/search-resources/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,18 +68,20 @@ See the full [Search Resources action reference](actions/search-resources.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/freepik/latest/actions/improve-prompt" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freepik/actions/improve-prompt/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prompt": "A detailed photo of a sunlit forest path",
-  "type": "image"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prompt": "A detailed photo of a sunlit forest path",
+    "type": "image"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/freepik/latest/actions/improve-prompt', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/freepik/actions/improve-prompt/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,8 +89,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/freepik/
   },
   body: JSON.stringify({
     connectionId,
-    "prompt": "A detailed photo of a sunlit forest path",
-    "type": "image"
+    arguments: {
+      "prompt": "A detailed photo of a sunlit forest path",
+      "type": "image"
+    }
   })
 });
 

@@ -3,33 +3,37 @@
 Updates a property image in Wasi.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/wasi/latest/actions/update-property-image
+POST https://connect.mindcloud.co/v2/universal/apps/wasi/actions/update-property-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wasi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wasi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/wasi/latest/actions/update-property-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wasi/actions/update-property-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "image_id": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "image_id": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wasi/latest/actions/update-property-image', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wasi/actions/update-property-image/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "image_id": "1"
+    arguments: {
+      "image_id": "1"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

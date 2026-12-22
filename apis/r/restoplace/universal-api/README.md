@@ -11,83 +11,88 @@ Manage reservations, booking widgets, deposits, tickets, and guest communication
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Address Info](actions/get-address-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/restoplace/latest/actions/get-address-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/restoplace/actions/get-address-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Appointments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Reservation](actions/create-reservation.md) | POST | Creates a new reservation in Restoplace. |
-| [Get Reservation](actions/get-reservation.md) | GET | Retrieves a reservation from Restoplace. |
-| [List Reservations](actions/list-reservations.md) | GET | Retrieves reservations from Restoplace. |
-| [Update Reservation](actions/update-reservation.md) | PUT | Updates an existing reservation in Restoplace. |
-| [Update Reservation Status](actions/update-reservation-status.md) | PUT | Updates a reservation status in Restoplace. |
+| [Create Reservation](actions/create-reservation.md) | create | Creates a new reservation in Restoplace. |
+| [Get Reservation](actions/get-reservation.md) | read | Retrieves a reservation from Restoplace. |
+| [List Reservations](actions/list-reservations.md) | read | Retrieves reservations from Restoplace. |
+| [Update Reservation](actions/update-reservation.md) | update | Updates an existing reservation in Restoplace. |
+| [Update Reservation Status](actions/update-reservation-status.md) | update | Updates a reservation status in Restoplace. |
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Item Types](actions/list-item-types.md) | GET | Retrieves item types from Restoplace. |
+| [List Item Types](actions/list-item-types.md) | read | Retrieves item types from Restoplace. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET | Retrieves events from Restoplace. |
+| [List Events](actions/list-events.md) | read | Retrieves events from Restoplace. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Booking Item](actions/get-booking-item.md) | GET | Retrieves a booking item from Restoplace. |
-| [List Booking Items](actions/list-booking-items.md) | GET | Retrieves booking items from Restoplace. |
-| [Update Booking Item](actions/update-booking-item.md) | PUT | Updates an existing booking item in Restoplace. |
+| [Get Booking Item](actions/get-booking-item.md) | read | Retrieves a booking item from Restoplace. |
+| [List Booking Items](actions/list-booking-items.md) | read | Retrieves booking items from Restoplace. |
+| [Update Booking Item](actions/update-booking-item.md) | update | Updates an existing booking item in Restoplace. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Address Info](actions/get-address-info.md) | GET | Retrieves address information from Restoplace. |
+| [Get Address Info](actions/get-address-info.md) | read | Retrieves address information from Restoplace. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Hall](actions/get-hall.md) | GET | Retrieves a hall from Restoplace. |
-| [List Halls](actions/list-halls.md) | GET | Retrieves halls from Restoplace. |
+| [Get Hall](actions/get-hall.md) | read | Retrieves a hall from Restoplace. |
+| [List Halls](actions/list-halls.md) | read | Retrieves halls from Restoplace. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Deposit](actions/calculate-deposit.md) | GET | Calculates a deposit in Restoplace. |
+| [Calculate Deposit](actions/calculate-deposit.md) | read | Calculates a deposit in Restoplace. |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Times](actions/list-available-times.md) | GET | Retrieves available booking times from Restoplace. |
+| [List Available Times](actions/list-available-times.md) | read | Retrieves available booking times from Restoplace. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reservation Cancel Reasons](actions/list-reservation-cancel-reasons.md) | GET | Retrieves reservation cancel reasons from Restoplace. |
+| [List Reservation Cancel Reasons](actions/list-reservation-cancel-reasons.md) | read | Retrieves reservation cancel reasons from Restoplace. |
 
 ### Tickets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tickets](actions/list-tickets.md) | GET | Retrieves tickets from Restoplace. |
+| [List Tickets](actions/list-tickets.md) | read | Retrieves tickets from Restoplace. |
 

@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/umami/latest/actions/update-website
+POST https://connect.mindcloud.co/v2/universal/apps/umami/actions/update-website/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Umami `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Umami `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/umami/latest/actions/update-website" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/umami/actions/update-website/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "websiteId": "string",
-  "name": "Ava Chen",
-  "domain": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "websiteId": "string",
+    "name": "Ava Chen",
+    "domain": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/umami/latest/actions/update-website', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/umami/actions/update-website/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "websiteId": "string",
-    "name": "Ava Chen",
-    "domain": "string"
+    arguments: {
+      "websiteId": "string",
+      "name": "Ava Chen",
+      "domain": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

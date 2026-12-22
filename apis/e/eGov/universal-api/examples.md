@@ -7,20 +7,30 @@ These examples use the MindCloud API key and e-Gov connection described in [auth
 Finds datasets in e-Gov by partial name.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eGov/latest/actions/autocomplete-datasets?connectionId=$CONNECTION_ID&q=%E4%BA%A4%E9%80%9A" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eGov/actions/autocomplete-datasets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "交通"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "q": "交通"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eGov/latest/actions/autocomplete-datasets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eGov/actions/autocomplete-datasets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "q": "交通"
+    }
+  })
 });
 
 const { success, data } = await response.json();

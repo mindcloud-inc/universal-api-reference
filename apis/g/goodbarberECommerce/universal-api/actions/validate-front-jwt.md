@@ -3,29 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/goodbarberECommerce/latest/actions/validate-front-jwt
+POST https://connect.mindcloud.co/v2/universal/apps/goodbarberECommerce/actions/validate-front-jwt/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Goodbarber eCommerce `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Goodbarber eCommerce `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goodbarberECommerce/latest/actions/validate-front-jwt?connectionId=$CONNECTION_ID&userId=11310&jwt=replace-me-front-jwt" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goodbarberECommerce/actions/validate-front-jwt/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "11310",
+    "jwt": "replace-me-front-jwt"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userId": "11310",
-  "jwt": "replace-me-front-jwt"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/goodbarberECommerce/latest/actions/validate-front-jwt?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goodbarberECommerce/actions/validate-front-jwt/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "11310",
+      "jwt": "replace-me-front-jwt"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

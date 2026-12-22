@@ -3,30 +3,32 @@
 Creates a custom field in Laposta.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/laposta/latest/actions/create-field
+POST https://connect.mindcloud.co/v2/universal/apps/laposta/actions/create-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Laposta `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Laposta `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/laposta/latest/actions/create-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/laposta/actions/create-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listId": "string",
-  "name": "Ava Chen",
-  "datatype": "date",
-  "required": true,
-  "inForm": true,
-  "inList": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": "string",
+    "name": "Ava Chen",
+    "datatype": "date",
+    "required": true,
+    "inForm": true,
+    "inList": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/laposta/latest/actions/create-field', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/laposta/actions/create-field/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/laposta/
   },
   body: JSON.stringify({
     connectionId,
-    "listId": "string",
-    "name": "Ava Chen",
-    "datatype": "date",
-    "required": true,
-    "inForm": true,
-    "inList": true
+    arguments: {
+      "listId": "string",
+      "name": "Ava Chen",
+      "datatype": "date",
+      "required": true,
+      "inForm": true,
+      "inList": true
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

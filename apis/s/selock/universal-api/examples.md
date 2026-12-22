@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Selock connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/selock/latest/actions/verify-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/selock/actions/verify-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/selock/latest/actions/verify-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/selock/actions/verify-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,27 +53,31 @@ See the full [Verify Token action reference](actions/verify-token.md), or [try i
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/selock/latest/actions/change-lock-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/selock/actions/change-lock-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "status": "string",
-  "lock_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "status": "string",
+    "lock_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/selock/latest/actions/change-lock-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/selock/actions/change-lock-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "status": "string",
-    "lock_id": "string"
+    arguments: {
+      "status": "string",
+      "lock_id": "string"
+    }
   })
 });
 

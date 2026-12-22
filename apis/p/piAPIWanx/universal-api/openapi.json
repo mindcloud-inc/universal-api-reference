@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/piAPIWanx/latest/actions/create-image-to-video-control-camera": {
+    "/v2/universal/apps/piAPIWanx/actions/create-image-to-video-control-camera/run": {
       "post": {
         "operationId": "piAPIWanx.create-image-to-video-control-camera",
         "summary": "Create Image to Video with Camera Control",
@@ -40,38 +40,46 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "input.image",
-                  "input.control_camera_settings[]"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "input.prompt": {
-                    "type": "string",
-                    "description": "Describe the video you want WanX to generate.",
-                    "example": "A cinematic scene with natural motion and consistent detail"
-                  },
-                  "input.negative_prompt": {
-                    "type": "string",
-                    "description": "Describe elements you want the model to avoid.",
-                    "example": "blurry, flicker, low detail",
-                    "x-mindcloud-advanced": true
-                  },
-                  "input.image": {
-                    "type": "string",
-                    "description": "Image URL or base64 image data for WanX image-to-video generation.",
-                    "example": "https://i.ibb.co/wbw9GLY/girl.webp"
-                  },
-                  "input.control_camera_settings[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "input.image",
+                      "input.control_camera_settings[]"
+                    ],
+                    "properties": {
+                      "input.prompt": {
+                        "type": "string",
+                        "description": "Describe the video you want WanX to generate.",
+                        "example": "A cinematic scene with natural motion and consistent detail"
+                      },
+                      "input.negative_prompt": {
+                        "type": "string",
+                        "description": "Describe elements you want the model to avoid.",
+                        "example": "blurry, flicker, low detail",
+                        "x-mindcloud-advanced": true
+                      },
+                      "input.image": {
+                        "type": "string",
+                        "description": "Image URL or base64 image data for WanX image-to-video generation.",
+                        "example": "https://i.ibb.co/wbw9GLY/girl.webp"
+                      },
+                      "input.control_camera_settings[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Array of camera control objects such as [{\"type\":\"static\",\"config\":{\"horizontal\":0,\"vertical\":0,\"pan\":0,\"tilt\":0,\"roll\":0,\"zoom\":0}}]."
+                      }
                     },
-                    "description": "Array of camera control objects such as [{\"type\":\"static\",\"config\":{\"horizontal\":0,\"vertical\":0,\"pan\":0,\"tilt\":0,\"roll\":0,\"zoom\":0}}]."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -88,8 +96,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -114,121 +121,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/piAPIWanx/latest/actions/create-image-to-video-keyframe": {
+    "/v2/universal/apps/piAPIWanx/actions/create-image-to-video-keyframe/run": {
       "post": {
         "operationId": "piAPIWanx.create-image-to-video-keyframe",
         "summary": "Create Image to Video with Keyframes",
@@ -248,41 +167,49 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "input.start_image",
-                  "input.end_image"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "input.prompt": {
-                    "type": "string",
-                    "description": "Describe the video you want WanX to generate.",
-                    "example": "A cinematic scene with natural motion and consistent detail"
-                  },
-                  "input.negative_prompt": {
-                    "type": "string",
-                    "description": "Describe elements you want the model to avoid.",
-                    "example": "blurry, flicker, low detail",
-                    "x-mindcloud-advanced": true
-                  },
-                  "input.aspect_ratio": {
-                    "type": "string",
-                    "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
-                    "example": "16:9",
-                    "default": "16:9"
-                  },
-                  "input.start_image": {
-                    "type": "string",
-                    "description": "Image URL or base64 image data for the starting frame.",
-                    "example": "https://i.ibb.co/wbw9GLY/girl.webp"
-                  },
-                  "input.end_image": {
-                    "type": "string",
-                    "description": "Image URL or base64 image data for the ending frame.",
-                    "example": "https://i.ibb.co/wbw9GLY/girl.webp"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "input.start_image",
+                      "input.end_image"
+                    ],
+                    "properties": {
+                      "input.prompt": {
+                        "type": "string",
+                        "description": "Describe the video you want WanX to generate.",
+                        "example": "A cinematic scene with natural motion and consistent detail"
+                      },
+                      "input.negative_prompt": {
+                        "type": "string",
+                        "description": "Describe elements you want the model to avoid.",
+                        "example": "blurry, flicker, low detail",
+                        "x-mindcloud-advanced": true
+                      },
+                      "input.aspect_ratio": {
+                        "type": "string",
+                        "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
+                        "example": "16:9",
+                        "default": "16:9"
+                      },
+                      "input.start_image": {
+                        "type": "string",
+                        "description": "Image URL or base64 image data for the starting frame.",
+                        "example": "https://i.ibb.co/wbw9GLY/girl.webp"
+                      },
+                      "input.end_image": {
+                        "type": "string",
+                        "description": "Image URL or base64 image data for the ending frame.",
+                        "example": "https://i.ibb.co/wbw9GLY/girl.webp"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -299,8 +226,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -325,121 +251,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/piAPIWanx/latest/actions/create-image-to-video-wan22": {
+    "/v2/universal/apps/piAPIWanx/actions/create-image-to-video-wan22/run": {
       "post": {
         "operationId": "piAPIWanx.create-image-to-video-wan22",
         "summary": "Create Image to Video (Wan 2.2)",
@@ -459,29 +297,37 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "input.image"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "input.prompt": {
-                    "type": "string",
-                    "description": "Describe the Wan 2.2 image-to-video motion you want to generate.",
-                    "example": "Subtle motion around the subject with a cinematic camera move"
-                  },
-                  "input.negative_prompt": {
-                    "type": "string",
-                    "description": "Describe elements you want Wan 2.2 to avoid.",
-                    "example": "blurry, flicker, low detail",
-                    "x-mindcloud-advanced": true
-                  },
-                  "input.image": {
-                    "type": "string",
-                    "description": "Image URL or base64 image data for Wan 2.2 image-to-video generation.",
-                    "example": "https://i.ibb.co/wbw9GLY/girl.webp"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "input.image"
+                    ],
+                    "properties": {
+                      "input.prompt": {
+                        "type": "string",
+                        "description": "Describe the Wan 2.2 image-to-video motion you want to generate.",
+                        "example": "Subtle motion around the subject with a cinematic camera move"
+                      },
+                      "input.negative_prompt": {
+                        "type": "string",
+                        "description": "Describe elements you want Wan 2.2 to avoid.",
+                        "example": "blurry, flicker, low detail",
+                        "x-mindcloud-advanced": true
+                      },
+                      "input.image": {
+                        "type": "string",
+                        "description": "Image URL or base64 image data for Wan 2.2 image-to-video generation.",
+                        "example": "https://i.ibb.co/wbw9GLY/girl.webp"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -498,8 +344,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -524,121 +369,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/piAPIWanx/latest/actions/create-image-to-video14b": {
+    "/v2/universal/apps/piAPIWanx/actions/create-image-to-video14b/run": {
       "post": {
         "operationId": "piAPIWanx.create-image-to-video14b",
         "summary": "Create Image to Video (14B)",
@@ -658,35 +415,43 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "input.image"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "input.prompt": {
-                    "type": "string",
-                    "description": "Describe the image-to-video motion you want WanX to generate.",
-                    "example": "Subtle motion around the subject with a cinematic camera move"
-                  },
-                  "input.negative_prompt": {
-                    "type": "string",
-                    "description": "Describe elements you want the model to avoid.",
-                    "example": "blurry, flicker, low detail",
-                    "x-mindcloud-advanced": true
-                  },
-                  "input.image": {
-                    "type": "string",
-                    "description": "Image URL or base64 image data for WanX image-to-video generation.",
-                    "example": "https://i.ibb.co/wbw9GLY/girl.webp"
-                  },
-                  "input.aspect_ratio": {
-                    "type": "string",
-                    "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
-                    "example": "16:9",
-                    "default": "16:9"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "input.image"
+                    ],
+                    "properties": {
+                      "input.prompt": {
+                        "type": "string",
+                        "description": "Describe the image-to-video motion you want WanX to generate.",
+                        "example": "Subtle motion around the subject with a cinematic camera move"
+                      },
+                      "input.negative_prompt": {
+                        "type": "string",
+                        "description": "Describe elements you want the model to avoid.",
+                        "example": "blurry, flicker, low detail",
+                        "x-mindcloud-advanced": true
+                      },
+                      "input.image": {
+                        "type": "string",
+                        "description": "Image URL or base64 image data for WanX image-to-video generation.",
+                        "example": "https://i.ibb.co/wbw9GLY/girl.webp"
+                      },
+                      "input.aspect_ratio": {
+                        "type": "string",
+                        "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
+                        "example": "16:9",
+                        "default": "16:9"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -703,8 +468,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -729,121 +493,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/piAPIWanx/latest/actions/create-image-to-video14b-lora": {
+    "/v2/universal/apps/piAPIWanx/actions/create-image-to-video14b-lora/run": {
       "post": {
         "operationId": "piAPIWanx.create-image-to-video14b-lora",
         "summary": "Create Image to Video with LoRA",
@@ -863,45 +539,53 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "input.prompt",
-                  "input.image",
-                  "input.lora_settings[]"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "input.prompt": {
-                    "type": "string",
-                    "description": "Describe the video you want WanX to generate.",
-                    "example": "A cinematic scene with natural motion and consistent detail"
-                  },
-                  "input.negative_prompt": {
-                    "type": "string",
-                    "description": "Describe elements you want the model to avoid.",
-                    "example": "blurry, flicker, low detail",
-                    "x-mindcloud-advanced": true
-                  },
-                  "input.image": {
-                    "type": "string",
-                    "description": "Image URL or base64 image data for WanX image-to-video generation.",
-                    "example": "https://i.ibb.co/wbw9GLY/girl.webp"
-                  },
-                  "input.aspect_ratio": {
-                    "type": "string",
-                    "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
-                    "example": "16:9",
-                    "default": "16:9"
-                  },
-                  "input.lora_settings[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "input.prompt",
+                      "input.image",
+                      "input.lora_settings[]"
+                    ],
+                    "properties": {
+                      "input.prompt": {
+                        "type": "string",
+                        "description": "Describe the video you want WanX to generate.",
+                        "example": "A cinematic scene with natural motion and consistent detail"
+                      },
+                      "input.negative_prompt": {
+                        "type": "string",
+                        "description": "Describe elements you want the model to avoid.",
+                        "example": "blurry, flicker, low detail",
+                        "x-mindcloud-advanced": true
+                      },
+                      "input.image": {
+                        "type": "string",
+                        "description": "Image URL or base64 image data for WanX image-to-video generation.",
+                        "example": "https://i.ibb.co/wbw9GLY/girl.webp"
+                      },
+                      "input.aspect_ratio": {
+                        "type": "string",
+                        "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
+                        "example": "16:9",
+                        "default": "16:9"
+                      },
+                      "input.lora_settings[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Array of LoRA objects such as [{\"lora_type\":\"ghibli\",\"lora_strength\":1.0}]."
+                      }
                     },
-                    "description": "Array of LoRA objects such as [{\"lora_type\":\"ghibli\",\"lora_strength\":1.0}]."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -918,8 +602,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -944,121 +627,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/piAPIWanx/latest/actions/create-text-to-video-wan22": {
+    "/v2/universal/apps/piAPIWanx/actions/create-text-to-video-wan22/run": {
       "post": {
         "operationId": "piAPIWanx.create-text-to-video-wan22",
         "summary": "Create Text to Video (Wan 2.2)",
@@ -1078,24 +673,32 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "input.prompt"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "input.prompt": {
-                    "type": "string",
-                    "description": "Describe the video you want WanX to generate.",
-                    "example": "A cinematic scene with natural motion and consistent detail"
-                  },
-                  "input.negative_prompt": {
-                    "type": "string",
-                    "description": "Describe elements you want the model to avoid.",
-                    "example": "blurry, flicker, low detail",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "input.prompt"
+                    ],
+                    "properties": {
+                      "input.prompt": {
+                        "type": "string",
+                        "description": "Describe the video you want WanX to generate.",
+                        "example": "A cinematic scene with natural motion and consistent detail"
+                      },
+                      "input.negative_prompt": {
+                        "type": "string",
+                        "description": "Describe elements you want the model to avoid.",
+                        "example": "blurry, flicker, low detail",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1112,8 +715,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1138,121 +740,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/piAPIWanx/latest/actions/create-text-to-video13b": {
+    "/v2/universal/apps/piAPIWanx/actions/create-text-to-video13b/run": {
       "post": {
         "operationId": "piAPIWanx.create-text-to-video13b",
         "summary": "Create Text to Video (1.3B)",
@@ -1272,30 +786,38 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "input.prompt"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "input.prompt": {
-                    "type": "string",
-                    "description": "Describe the video you want WanX to generate.",
-                    "example": "A cinematic scene with natural motion and consistent detail"
-                  },
-                  "input.negative_prompt": {
-                    "type": "string",
-                    "description": "Describe elements you want the model to avoid.",
-                    "example": "blurry, flicker, low detail",
-                    "x-mindcloud-advanced": true
-                  },
-                  "input.aspect_ratio": {
-                    "type": "string",
-                    "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
-                    "example": "16:9",
-                    "default": "16:9"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "input.prompt"
+                    ],
+                    "properties": {
+                      "input.prompt": {
+                        "type": "string",
+                        "description": "Describe the video you want WanX to generate.",
+                        "example": "A cinematic scene with natural motion and consistent detail"
+                      },
+                      "input.negative_prompt": {
+                        "type": "string",
+                        "description": "Describe elements you want the model to avoid.",
+                        "example": "blurry, flicker, low detail",
+                        "x-mindcloud-advanced": true
+                      },
+                      "input.aspect_ratio": {
+                        "type": "string",
+                        "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
+                        "example": "16:9",
+                        "default": "16:9"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1312,8 +834,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1338,121 +859,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/piAPIWanx/latest/actions/create-text-to-video14b": {
+    "/v2/universal/apps/piAPIWanx/actions/create-text-to-video14b/run": {
       "post": {
         "operationId": "piAPIWanx.create-text-to-video14b",
         "summary": "Create Text to Video (14B)",
@@ -1472,30 +905,38 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "input.prompt"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "input.prompt": {
-                    "type": "string",
-                    "description": "Describe the video you want WanX to generate.",
-                    "example": "A cinematic scene with natural motion and consistent detail"
-                  },
-                  "input.negative_prompt": {
-                    "type": "string",
-                    "description": "Describe elements you want the model to avoid.",
-                    "example": "blurry, flicker, low detail",
-                    "x-mindcloud-advanced": true
-                  },
-                  "input.aspect_ratio": {
-                    "type": "string",
-                    "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
-                    "example": "16:9",
-                    "default": "16:9"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "input.prompt"
+                    ],
+                    "properties": {
+                      "input.prompt": {
+                        "type": "string",
+                        "description": "Describe the video you want WanX to generate.",
+                        "example": "A cinematic scene with natural motion and consistent detail"
+                      },
+                      "input.negative_prompt": {
+                        "type": "string",
+                        "description": "Describe elements you want the model to avoid.",
+                        "example": "blurry, flicker, low detail",
+                        "x-mindcloud-advanced": true
+                      },
+                      "input.aspect_ratio": {
+                        "type": "string",
+                        "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
+                        "example": "16:9",
+                        "default": "16:9"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1512,8 +953,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1538,121 +978,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/piAPIWanx/latest/actions/create-text-to-video14b-lora": {
+    "/v2/universal/apps/piAPIWanx/actions/create-text-to-video14b-lora/run": {
       "post": {
         "operationId": "piAPIWanx.create-text-to-video14b-lora",
         "summary": "Create Text to Video with LoRA",
@@ -1672,39 +1024,47 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "input.prompt",
-                  "input.lora_settings[]"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "input.prompt": {
-                    "type": "string",
-                    "description": "Describe the video you want WanX to generate.",
-                    "example": "A cinematic scene with natural motion and consistent detail"
-                  },
-                  "input.negative_prompt": {
-                    "type": "string",
-                    "description": "Describe elements you want the model to avoid.",
-                    "example": "blurry, flicker, low detail",
-                    "x-mindcloud-advanced": true
-                  },
-                  "input.aspect_ratio": {
-                    "type": "string",
-                    "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
-                    "example": "16:9",
-                    "default": "16:9"
-                  },
-                  "input.lora_settings[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "input.prompt",
+                      "input.lora_settings[]"
+                    ],
+                    "properties": {
+                      "input.prompt": {
+                        "type": "string",
+                        "description": "Describe the video you want WanX to generate.",
+                        "example": "A cinematic scene with natural motion and consistent detail"
+                      },
+                      "input.negative_prompt": {
+                        "type": "string",
+                        "description": "Describe elements you want the model to avoid.",
+                        "example": "blurry, flicker, low detail",
+                        "x-mindcloud-advanced": true
+                      },
+                      "input.aspect_ratio": {
+                        "type": "string",
+                        "description": "Supported ratios are 16:9 and 9:16. PiAPI defaults to 16:9.",
+                        "example": "16:9",
+                        "default": "16:9"
+                      },
+                      "input.lora_settings[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Array of LoRA objects such as [{\"lora_type\":\"ghibli\",\"lora_strength\":1.0}]."
+                      }
                     },
-                    "description": "Array of LoRA objects such as [{\"lora_type\":\"ghibli\",\"lora_strength\":1.0}]."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1721,8 +1081,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1747,122 +1106,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/piAPIWanx/latest/actions/get-account-info": {
-      "get": {
+    "/v2/universal/apps/piAPIWanx/actions/get-account-info/run": {
+      "post": {
         "operationId": "piAPIWanx.get-account-info",
         "summary": "Get Account Info",
         "description": "Retrieves account info from PiAPI/Wanx.",
@@ -1874,26 +1145,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1903,8 +1180,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1929,122 +1205,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/piAPIWanx/latest/actions/get-task": {
-      "get": {
+    "/v2/universal/apps/piAPIWanx/actions/get-task/run": {
+      "post": {
         "operationId": "piAPIWanx.get-task",
         "summary": "Get Task",
         "description": "Retrieves a task from PiAPI/Wanx by ID.",
@@ -2056,36 +1244,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "taskId",
-            "in": "query",
-            "required": true,
-            "description": "WanX task ID returned when you create a task.",
-            "schema": {
-              "type": "string",
-              "description": "WanX task ID returned when you create a task."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "taskId"
+                    ],
+                    "properties": {
+                      "taskId": {
+                        "type": "string",
+                        "description": "WanX task ID returned when you create a task."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2095,8 +1290,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2121,122 +1315,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

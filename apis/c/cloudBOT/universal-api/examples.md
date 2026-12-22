@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Cloud BOT connection described in [
 Retrieves contracts from Cloud BOT.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudBOT/latest/actions/list-contracts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudBOT/actions/list-contracts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cloudBOT/latest/actions/list-contracts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudBOT/actions/list-contracts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,21 +66,23 @@ See the full [List Contracts action reference](actions/list-contracts.md), or [t
 Creates a bot subscription in Cloud BOT.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cloudBOT/latest/actions/create-bot-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudBOT/actions/create-bot-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "publicId": "string",
-  "botId": "string",
-  "event": "string",
-  "callbackType": "webhook",
-  "callbackEndpoint": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "publicId": "string",
+    "botId": "string",
+    "event": "string",
+    "callbackType": "webhook",
+    "callbackEndpoint": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudBOT/latest/actions/create-bot-subscription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudBOT/actions/create-bot-subscription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,11 +90,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cloudBOT
   },
   body: JSON.stringify({
     connectionId,
-    "publicId": "string",
-    "botId": "string",
-    "event": "string",
-    "callbackType": "webhook",
-    "callbackEndpoint": "string"
+    arguments: {
+      "publicId": "string",
+      "botId": "string",
+      "event": "string",
+      "callbackType": "webhook",
+      "callbackEndpoint": "string"
+    }
   })
 });
 

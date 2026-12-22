@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/minelead/latest/actions/generate-tags
+POST https://connect.mindcloud.co/v2/universal/apps/minelead/actions/generate-tags/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Minelead `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Minelead `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/minelead/latest/actions/generate-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/minelead/actions/generate-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tags": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tags": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/minelead/latest/actions/generate-tags', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/minelead/actions/generate-tags/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/minelead
   },
   body: JSON.stringify({
     connectionId,
-    "tags": "string"
+    arguments: {
+      "tags": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

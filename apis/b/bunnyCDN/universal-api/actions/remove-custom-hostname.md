@@ -3,29 +3,40 @@
 Removes a custom hostname from a BunnyCDN pull zone.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/remove-custom-hostname
+POST https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/remove-custom-hostname/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BunnyCDN `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BunnyCDN `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/remove-custom-hostname?connectionId=$CONNECTION_ID&id=string&hostname=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/remove-custom-hostname/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "hostname": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string",
-  "hostname": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bunnyCDN/latest/actions/remove-custom-hostname?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bunnyCDN/actions/remove-custom-hostname/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string",
+      "hostname": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

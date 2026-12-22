@@ -3,28 +3,30 @@
 Creates a new transaction in Farmbrite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/farmbrite/latest/actions/create-transaction
+POST https://connect.mindcloud.co/v2/universal/apps/farmbrite/actions/create-transaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Farmbrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Farmbrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/farmbrite/latest/actions/create-transaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/farmbrite/actions/create-transaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "string",
-  "category": "string",
-  "amount": 1,
-  "date": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "string",
+    "category": "string",
+    "amount": 1,
+    "date": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/farmbrite/latest/actions/create-transaction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/farmbrite/actions/create-transaction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/farmbrit
   },
   body: JSON.stringify({
     connectionId,
-    "type": "string",
-    "category": "string",
-    "amount": 1,
-    "date": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "type": "string",
+      "category": "string",
+      "amount": 1,
+      "date": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

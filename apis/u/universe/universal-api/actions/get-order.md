@@ -3,28 +3,38 @@
 Retrieves a specific order from Universe.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-order
+POST https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Universe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Universe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-order?connectionId=$CONNECTION_ID&query=query%20GetOrder(%24orderId%3A%20ID!)%20%7B%0A%20%20order(id%3A%20%24orderId)%20%7B%0A%20%20%20%20id%0A%20%20%20%20ref%0A%20%20%20%20state%0A%20%20%20%20createdAt%0A%20%20%20%20updatedAt%0A%20%20%20%20accessKeys%0A%20%20%20%20validOrderItemsCount%0A%20%20%20%20event%20%7B%0A%20%20%20%20%20%20id%0A%20%20%20%20%20%20title%0A%20%20%20%20%7D%0A%20%20%20%20orderItems%20%7B%0A%20%20%20%20%20%20nodes%20%7B%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%20%20%20%20state%0A%20%20%20%20%20%20%20%20checkInState%0A%20%20%20%20%20%20%20%20qrCode%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-order/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query GetOrder($orderId: ID!) {\n  order(id: $orderId) {\n    id\n    ref\n    state\n    createdAt\n    updatedAt\n    accessKeys\n    validOrderItemsCount\n    event {\n      id\n      title\n    }\n    orderItems {\n      nodes {\n        id\n        name\n        state\n        checkInState\n        qrCode\n      }\n    }\n  }\n}"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query GetOrder($orderId: ID!) {\n  order(id: $orderId) {\n    id\n    ref\n    state\n    createdAt\n    updatedAt\n    accessKeys\n    validOrderItemsCount\n    event {\n      id\n      title\n    }\n    orderItems {\n      nodes {\n        id\n        name\n        state\n        checkInState\n        qrCode\n      }\n    }\n  }\n}"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/universe/latest/actions/get-order?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/universe/actions/get-order/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query GetOrder($orderId: ID!) {\n  order(id: $orderId) {\n    id\n    ref\n    state\n    createdAt\n    updatedAt\n    accessKeys\n    validOrderItemsCount\n    event {\n      id\n      title\n    }\n    orderItems {\n      nodes {\n        id\n        name\n        state\n        checkInState\n        qrCode\n      }\n    }\n  }\n}"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

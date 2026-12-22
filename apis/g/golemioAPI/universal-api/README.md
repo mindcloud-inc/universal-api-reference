@@ -11,106 +11,111 @@ Access real-time and open data from the Golemio Prague Data Platform, including 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Parking Sources](actions/list-parking-sources.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/golemioAPI/latest/actions/list-parking-sources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/golemioAPI/actions/list-parking-sources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Air Quality Station
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Air Quality Stations](actions/list-air-quality-stations.md) | GET | Finds air quality stations in the Golemio API. |
+| [List Air Quality Stations](actions/list-air-quality-stations.md) | read | Finds air quality stations in the Golemio API. |
 
 ### Air Quality Station History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Air Quality Station History](actions/list-air-quality-station-history.md) | GET | Finds air quality station history in the Golemio API. |
+| [List Air Quality Station History](actions/list-air-quality-station-history.md) | read | Finds air quality station history in the Golemio API. |
 
 ### Bicycle Counter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bicycle Counters](actions/list-bicycle-counters.md) | GET | Finds bicycle counters in the Golemio API. |
+| [List Bicycle Counters](actions/list-bicycle-counters.md) | read | Finds bicycle counters in the Golemio API. |
 
 ### City District
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List City Districts](actions/list-city-districts.md) | GET | Finds city districts in the Golemio API. |
+| [List City Districts](actions/list-city-districts.md) | read | Finds city districts in the Golemio API. |
 
 ### Garden
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Gardens](actions/list-gardens.md) | GET | Finds gardens in the Golemio API. |
+| [List Gardens](actions/list-gardens.md) | read | Finds gardens in the Golemio API. |
 
 ### Medical Institution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Medical Institutions](actions/list-medical-institutions.md) | GET | Finds medical institutions in the Golemio API. |
+| [List Medical Institutions](actions/list-medical-institutions.md) | read | Finds medical institutions in the Golemio API. |
 
 ### Municipal Authority
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Municipal Authorities](actions/list-municipal-authorities.md) | GET | Finds municipal authorities in the Golemio API. |
+| [List Municipal Authorities](actions/list-municipal-authorities.md) | read | Finds municipal authorities in the Golemio API. |
 
 ### Municipal Library
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Municipal Libraries](actions/list-municipal-libraries.md) | GET | Finds municipal libraries in the Golemio API. |
+| [List Municipal Libraries](actions/list-municipal-libraries.md) | read | Finds municipal libraries in the Golemio API. |
 
 ### Municipal Police Station
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Municipal Police Stations](actions/list-municipal-police-stations.md) | GET | Finds municipal police stations in the Golemio API. |
+| [List Municipal Police Stations](actions/list-municipal-police-stations.md) | read | Finds municipal police stations in the Golemio API. |
 
 ### Parking Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Parking Locations](actions/list-parking-locations.md) | GET | Finds parking locations in the Golemio API. |
+| [List Parking Locations](actions/list-parking-locations.md) | read | Finds parking locations in the Golemio API. |
 
 ### Parking Machine
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Parking Machines](actions/list-parking-machines.md) | GET | Finds parking machines in the Golemio API. |
+| [List Parking Machines](actions/list-parking-machines.md) | read | Finds parking machines in the Golemio API. |
 
 ### Parking Measurement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Parking Measurements](actions/list-parking-measurements.md) | GET | Finds parking measurements in the Golemio API. |
+| [List Parking Measurements](actions/list-parking-measurements.md) | read | Finds parking measurements in the Golemio API. |
 
 ### Parking Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Parking Sources](actions/list-parking-sources.md) | GET | Finds parking sources in the Golemio API. |
+| [List Parking Sources](actions/list-parking-sources.md) | read | Finds parking sources in the Golemio API. |
 
 ### Parking Tariff
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Parking Tariffs](actions/list-parking-tariffs.md) | GET | Finds parking tariffs in the Golemio API. |
+| [List Parking Tariffs](actions/list-parking-tariffs.md) | read | Finds parking tariffs in the Golemio API. |
 
 ### Waste Collection Station
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Waste Collection Stations](actions/list-waste-collection-stations.md) | GET | Finds waste collection stations in the Golemio API. |
+| [List Waste Collection Stations](actions/list-waste-collection-stations.md) | read | Finds waste collection stations in the Golemio API. |
 

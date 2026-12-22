@@ -3,28 +3,38 @@
 Cancels an active conversion job in ConvertHub.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/cancel-job
+POST https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/cancel-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ConvertHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ConvertHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/cancel-job?connectionId=$CONNECTION_ID&jobId=job_123e4567-e89b-12d3-a456-426614174000" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/cancel-job/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "job_123e4567-e89b-12d3-a456-426614174000"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "job_123e4567-e89b-12d3-a456-426614174000"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/cancel-job?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/cancel-job/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "job_123e4567-e89b-12d3-a456-426614174000"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

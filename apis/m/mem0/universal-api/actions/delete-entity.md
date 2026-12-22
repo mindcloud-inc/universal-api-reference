@@ -3,29 +3,40 @@
 Deletes an entity from Mem0.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/mem0/latest/actions/delete-entity
+POST https://connect.mindcloud.co/v2/universal/apps/mem0/actions/delete-entity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mem0 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mem0 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/mem0/latest/actions/delete-entity?connectionId=$CONNECTION_ID&entity_type=string&entity_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mem0/actions/delete-entity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entity_type": "string",
+    "entity_id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "entity_type": "string",
-  "entity_id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mem0/latest/actions/delete-entity?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mem0/actions/delete-entity/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "entity_type": "string",
+      "entity_id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

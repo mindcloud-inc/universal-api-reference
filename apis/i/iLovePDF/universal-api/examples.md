@@ -7,19 +7,26 @@ These examples use the MindCloud API key and iLovePDF connection described in [a
 Retrieves an audit file from iLovePDF.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iLovePDF/latest/actions/download-audit?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iLovePDF/actions/download-audit/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/iLovePDF/latest/actions/download-audit?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iLovePDF/actions/download-audit/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,23 +49,25 @@ See the full [Download Audit action reference](actions/download-audit.md), or [t
 Creates a compressed PDF in iLovePDF.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/iLovePDF/latest/actions/compress-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iLovePDF/actions/compress-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/iLovePDF/latest/actions/compress-pdf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iLovePDF/actions/compress-pdf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

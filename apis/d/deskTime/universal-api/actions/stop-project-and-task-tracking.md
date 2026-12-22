@@ -3,33 +3,37 @@
 Stops time tracking for a DeskTime project and task.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/deskTime/latest/actions/stop-project-and-task-tracking
+POST https://connect.mindcloud.co/v2/universal/apps/deskTime/actions/stop-project-and-task-tracking/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DeskTime `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DeskTime `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/deskTime/latest/actions/stop-project-and-task-tracking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deskTime/actions/stop-project-and-task-tracking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "project": "MindCloud Sandbox"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project": "MindCloud Sandbox"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deskTime/latest/actions/stop-project-and-task-tracking', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deskTime/actions/stop-project-and-task-tracking/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "project": "MindCloud Sandbox"
+    arguments: {
+      "project": "MindCloud Sandbox"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

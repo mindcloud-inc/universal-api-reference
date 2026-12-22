@@ -3,28 +3,38 @@
 Retrieves attendee questions for a specific Universe event.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/universe/latest/actions/list-event-questions
+POST https://connect.mindcloud.co/v2/universal/apps/universe/actions/list-event-questions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Universe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Universe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/universe/latest/actions/list-event-questions?connectionId=$CONNECTION_ID&query=query%20ListEventQuestions(%24eventId%3A%20ID!)%20%7B%0A%20%20event(id%3A%20%24eventId)%20%7B%0A%20%20%20%20id%0A%20%20%20%20title%0A%20%20%20%20questions%20%7B%0A%20%20%20%20%20%20id%0A%20%20%20%20%20%20question%0A%20%20%20%20%20%20type%0A%20%20%20%20%20%20subType%0A%20%20%20%20%20%20required%0A%20%20%20%20%20%20included%0A%20%20%20%20%20%20multiple%0A%20%20%20%20%20%20hasOther%0A%20%20%20%20%20%20index%0A%20%20%20%20%20%20context%0A%20%20%20%20%20%20selectOptions%0A%20%20%20%20%20%20rateIds%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/universe/actions/list-event-questions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query ListEventQuestions($eventId: ID!) {\n  event(id: $eventId) {\n    id\n    title\n    questions {\n      id\n      question\n      type\n      subType\n      required\n      included\n      multiple\n      hasOther\n      index\n      context\n      selectOptions\n      rateIds\n    }\n  }\n}"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query ListEventQuestions($eventId: ID!) {\n  event(id: $eventId) {\n    id\n    title\n    questions {\n      id\n      question\n      type\n      subType\n      required\n      included\n      multiple\n      hasOther\n      index\n      context\n      selectOptions\n      rateIds\n    }\n  }\n}"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/universe/latest/actions/list-event-questions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/universe/actions/list-event-questions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query ListEventQuestions($eventId: ID!) {\n  event(id: $eventId) {\n    id\n    title\n    questions {\n      id\n      question\n      type\n      subType\n      required\n      included\n      multiple\n      hasOther\n      index\n      context\n      selectOptions\n      rateIds\n    }\n  }\n}"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,42 @@
 Finds email validation results in ZeroBounce by batch request.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zeroBounce/latest/actions/validate-email-batch
+POST https://connect.mindcloud.co/v2/universal/apps/zeroBounce/actions/validate-email-batch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ZeroBounce `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ZeroBounce `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zeroBounce/latest/actions/validate-email-batch?connectionId=$CONNECTION_ID&emailBatch%5B%5D=%5Bobject%20Object%5D&emailBatch%5B%5D.emailAddress=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zeroBounce/actions/validate-email-batch/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailBatch[]": [
+      {}
+    ],
+    "emailBatch[].emailAddress": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "emailBatch[]": "[object Object]",
-  "emailBatch[].emailAddress": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zeroBounce/latest/actions/validate-email-batch?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zeroBounce/actions/validate-email-batch/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "emailBatch[]": [{}],
+      "emailBatch[].emailAddress": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

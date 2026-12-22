@@ -3,40 +3,20 @@
 Updates a holdout in Statsig by ID.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-holdout-by-id-post-console-v1-holdouts-id
+POST https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-holdout-by-id-post-console-v1-holdouts-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Statsig `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Statsig `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-holdout-by-id-post-console-v1-holdouts-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-holdout-by-id-post-console-v1-holdouts-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "isEnabled": true,
-  "description": "string",
-  "passPercentage": 1,
-  "gateIDs": "string",
-  "experimentIDs": "string",
-  "layerIDs": "string",
-  "isGlobal": true,
-  "targetingGateID": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-holdout-by-id-post-console-v1-holdouts-id', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "id": "string",
     "isEnabled": true,
     "description": "string",
@@ -46,6 +26,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/statsig/
     "layerIDs": "string",
     "isGlobal": true,
     "targetingGateID": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-holdout-by-id-post-console-v1-holdouts-id/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string",
+      "isEnabled": true,
+      "description": "string",
+      "passPercentage": 1,
+      "gateIDs": "string",
+      "experimentIDs": "string",
+      "layerIDs": "string",
+      "isGlobal": true,
+      "targetingGateID": "string"
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

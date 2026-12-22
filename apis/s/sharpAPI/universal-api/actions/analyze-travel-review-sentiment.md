@@ -3,25 +3,27 @@
 Creates a travel review sentiment job in SharpAPI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/analyze-travel-review-sentiment
+POST https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/analyze-travel-review-sentiment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SharpAPI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SharpAPI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/analyze-travel-review-sentiment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/analyze-travel-review-sentiment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "We had a great stay with super comfortable rooms, but the thunderstorms kept us from enjoying the pool as much as we wanted."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "We had a great stay with super comfortable rooms, but the thunderstorms kept us from enjoying the pool as much as we wanted."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/analyze-travel-review-sentiment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/analyze-travel-review-sentiment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sharpAPI
   },
   body: JSON.stringify({
     connectionId,
-    "content": "We had a great stay with super comfortable rooms, but the thunderstorms kept us from enjoying the pool as much as we wanted."
+    arguments: {
+      "content": "We had a great stay with super comfortable rooms, but the thunderstorms kept us from enjoying the pool as much as we wanted."
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

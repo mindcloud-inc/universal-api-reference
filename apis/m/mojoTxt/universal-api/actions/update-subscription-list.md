@@ -3,35 +3,39 @@
 Updates a subscription list in MojoTxt.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mojoTxt/latest/actions/update-subscription-list
+POST https://connect.mindcloud.co/v2/universal/apps/mojoTxt/actions/update-subscription-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MojoTxt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MojoTxt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mojoTxt/latest/actions/update-subscription-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mojoTxt/actions/update-subscription-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listIdOrKeyword": "string",
-  "phoneNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listIdOrKeyword": "string",
+    "phoneNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mojoTxt/latest/actions/update-subscription-list', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mojoTxt/actions/update-subscription-list/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "listIdOrKeyword": "string",
-    "phoneNumber": "string"
+    arguments: {
+      "listIdOrKeyword": "string",
+      "phoneNumber": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

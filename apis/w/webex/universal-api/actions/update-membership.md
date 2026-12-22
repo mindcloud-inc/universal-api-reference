@@ -3,35 +3,39 @@
 Updates an existing membership in Webex.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/webex/latest/actions/update-membership
+POST https://connect.mindcloud.co/v2/universal/apps/webex/actions/update-membership/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Webex `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Webex `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/webex/latest/actions/update-membership" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webex/actions/update-membership/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "membershipId": "Y2lzY29zcGFyazovL3VzL01FTUJFUlNISVAv...",
-  "isModerator": "true"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "membershipId": "Y2lzY29zcGFyazovL3VzL01FTUJFUlNISVAv...",
+    "isModerator": "true"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webex/latest/actions/update-membership', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webex/actions/update-membership/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "membershipId": "Y2lzY29zcGFyazovL3VzL01FTUJFUlNISVAv...",
-    "isModerator": "true"
+    arguments: {
+      "membershipId": "Y2lzY29zcGFyazovL3VzL01FTUJFUlNISVAv...",
+      "isModerator": "true"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

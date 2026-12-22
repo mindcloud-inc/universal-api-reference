@@ -3,29 +3,40 @@
 Validates a biller in Dataway for a selected service.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dataway/latest/actions/validate-biller
+POST https://connect.mindcloud.co/v2/universal/apps/dataway/actions/validate-biller/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dataway `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dataway `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataway/latest/actions/validate-biller?connectionId=$CONNECTION_ID&service_slug=string&biller_identifier=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataway/actions/validate-biller/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "service_slug": "string",
+    "biller_identifier": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "service_slug": "string",
-  "biller_identifier": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dataway/latest/actions/validate-biller?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataway/actions/validate-biller/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "service_slug": "string",
+      "biller_identifier": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

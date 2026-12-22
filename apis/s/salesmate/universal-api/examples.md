@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Salesmate connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesmate/latest/actions/get-active-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesmate/actions/get-active-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/salesmate/latest/actions/get-active-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesmate/actions/get-active-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,19 +68,21 @@ See the full [Get Active Users action reference](actions/get-active-users.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salesmate/latest/actions/add-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesmate/actions/add-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "owner": 1,
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "owner": 1,
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesmate/latest/actions/add-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesmate/actions/add-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,9 +90,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salesmat
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "owner": 1,
-    "type": "string"
+    arguments: {
+      "title": "string",
+      "owner": 1,
+      "type": "string"
+    }
   })
 });
 

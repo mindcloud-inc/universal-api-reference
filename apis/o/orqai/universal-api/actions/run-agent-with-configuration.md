@@ -3,31 +3,33 @@
 Runs an agent with custom configuration in Orq.ai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/orqai/latest/actions/run-agent-with-configuration
+POST https://connect.mindcloud.co/v2/universal/apps/orqai/actions/run-agent-with-configuration/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Orq.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Orq.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/orqai/latest/actions/run-agent-with-configuration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orqai/actions/run-agent-with-configuration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/orqai/latest/actions/run-agent-with-configuration', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/orqai/actions/run-agent-with-configuration/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

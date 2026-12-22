@@ -3,33 +3,37 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/patch-organization-oidc-claims
+POST https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/patch-organization-oidc-claims/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CircleCI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CircleCI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/patch-organization-oidc-claims" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/patch-organization-oidc-claims/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orgID": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orgID": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/patch-organization-oidc-claims', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/patch-organization-oidc-claims/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "orgID": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16"
+    arguments: {
+      "orgID": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

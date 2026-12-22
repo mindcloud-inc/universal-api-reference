@@ -3,28 +3,38 @@
 Retrieves files for an asset from Dash.app.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/get-asset-files
+POST https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/get-asset-files/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dash.app `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dash.app `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/get-asset-files?connectionId=$CONNECTION_ID&id=7af90a8b-7ccd-430f-a85d-e8614015bc47" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/get-asset-files/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "7af90a8b-7ccd-430f-a85d-e8614015bc47"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "7af90a8b-7ccd-430f-a85d-e8614015bc47"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/get-asset-files?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/get-asset-files/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "7af90a8b-7ccd-430f-a85d-e8614015bc47"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

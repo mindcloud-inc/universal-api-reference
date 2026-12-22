@@ -3,26 +3,28 @@
 Creates a new payment plan in Digistore24.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/digistore24/latest/actions/create-payment-plan
+POST https://connect.mindcloud.co/v2/universal/apps/digistore24/actions/create-payment-plan/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Digistore24 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Digistore24 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/digistore24/latest/actions/create-payment-plan" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digistore24/actions/create-payment-plan/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "productId": "string",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "productId": "string",
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/digistore24/latest/actions/create-payment-plan', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/digistore24/actions/create-payment-plan/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/digistor
   },
   body: JSON.stringify({
     connectionId,
-    "productId": "string",
-    "data": {}
+    arguments: {
+      "productId": "string",
+      "data": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

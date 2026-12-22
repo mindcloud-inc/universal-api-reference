@@ -3,26 +3,28 @@
 Creates a survey mailing from a respondent batch in Startquestion.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/startquestion/latest/actions/create-batch-mailing
+POST https://connect.mindcloud.co/v2/universal/apps/startquestion/actions/create-batch-mailing/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Startquestion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Startquestion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/startquestion/latest/actions/create-batch-mailing" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/startquestion/actions/create-batch-mailing/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "batchId": "string",
-  "templateId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "batchId": "string",
+    "templateId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/startquestion/latest/actions/create-batch-mailing', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/startquestion/actions/create-batch-mailing/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/startque
   },
   body: JSON.stringify({
     connectionId,
-    "batchId": "string",
-    "templateId": 1
+    arguments: {
+      "batchId": "string",
+      "templateId": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

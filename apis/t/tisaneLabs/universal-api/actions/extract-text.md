@@ -3,28 +3,38 @@
 Extracts plain text from HTML in Tisane Labs.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/tisaneLabs/latest/actions/extract-text
+POST https://connect.mindcloud.co/v2/universal/apps/tisaneLabs/actions/extract-text/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Tisane Labs `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Tisane Labs `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tisaneLabs/latest/actions/extract-text?connectionId=$CONNECTION_ID&content=%3Cp%3EClean%20me%20up%3C%2Fp%3E" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tisaneLabs/actions/extract-text/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "<p>Clean me up</p>"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "content": "<p>Clean me up</p>"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tisaneLabs/latest/actions/extract-text?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tisaneLabs/actions/extract-text/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "content": "<p>Clean me up</p>"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,55 +11,60 @@ Manage Memberstack members, plans, and secured content access
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Data Tables](actions/list-data-tables.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/memberstack/latest/actions/list-data-tables?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/memberstack/actions/list-data-tables/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Member Token](actions/verify-member-token.md) | GET |  |
+| [Verify Member Token](actions/verify-member-token.md) | read |  |
 
 ### Collections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Data Table](actions/get-data-table.md) | GET |  |
-| [List Data Tables](actions/list-data-tables.md) | GET |  |
+| [Get Data Table](actions/get-data-table.md) | read |  |
+| [List Data Tables](actions/list-data-tables.md) | read |  |
 
 ### Subscribers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Member](actions/create-member.md) | POST |  |
-| [Delete Member](actions/delete-member.md) | DELETE |  |
-| [Get Member](actions/get-member.md) | GET |  |
-| [List Members](actions/list-members.md) | GET |  |
-| [Update Member](actions/update-member.md) | PUT |  |
+| [Create Member](actions/create-member.md) | create |  |
+| [Delete Member](actions/delete-member.md) | delete |  |
+| [Get Member](actions/get-member.md) | read |  |
+| [List Members](actions/list-members.md) | read |  |
+| [Update Member](actions/update-member.md) | update |  |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Free Plan to Member](actions/add-free-plan-to-member.md) | POST |  |
-| [Remove Free Plan from Member](actions/remove-free-plan-from-member.md) | DELETE |  |
+| [Add Free Plan to Member](actions/add-free-plan-to-member.md) | create |  |
+| [Remove Free Plan from Member](actions/remove-free-plan-from-member.md) | delete |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Data Record](actions/create-data-record.md) | POST |  |
-| [Delete Data Record](actions/delete-data-record.md) | DELETE |  |
-| [Query Data Records](actions/query-data-records.md) | GET |  |
-| [Update Data Record](actions/update-data-record.md) | PUT |  |
+| [Create Data Record](actions/create-data-record.md) | create |  |
+| [Delete Data Record](actions/delete-data-record.md) | delete |  |
+| [Query Data Records](actions/query-data-records.md) | read |  |
+| [Update Data Record](actions/update-data-record.md) | update |  |
 

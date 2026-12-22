@@ -3,41 +3,45 @@
 Applies group memberships in Zubie.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zubie/latest/actions/apply-group-memberships
+POST https://connect.mindcloud.co/v2/universal/apps/zubie/actions/apply-group-memberships/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zubie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zubie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zubie/latest/actions/apply-group-memberships" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zubie/actions/apply-group-memberships/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "action": "string",
-  "group_keys[]": [
-    "string"
-  ],
-  "member_keys[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "action": "string",
+    "group_keys[]": [
+      "string"
+    ],
+    "member_keys[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zubie/latest/actions/apply-group-memberships', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zubie/actions/apply-group-memberships/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "action": "string",
-    "group_keys[]": ["string"],
-    "member_keys[]": ["string"]
+    arguments: {
+      "action": "string",
+      "group_keys[]": ["string"],
+      "member_keys[]": ["string"]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

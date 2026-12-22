@@ -3,40 +3,44 @@
 Updates an entity attribute in MoySklad.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/update-entity-attribute
+POST https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/update-entity-attribute/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MoySklad `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MoySklad `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/update-entity-attribute" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/update-entity-attribute/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "attributeId": "91121e74-3ce8-11f1-0a80-07ab0001c357",
-  "body": {
-    "name": "MindCloud Validator Attribute",
-    "required": false
-  },
-  "entityType": "product"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "attributeId": "91121e74-3ce8-11f1-0a80-07ab0001c357",
+    "body": {
+      "name": "MindCloud Validator Attribute",
+      "required": false
+    },
+    "entityType": "product"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/update-entity-attribute', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/update-entity-attribute/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "attributeId": "91121e74-3ce8-11f1-0a80-07ab0001c357",
-    "body": {"name":"MindCloud Validator Attribute","required":false},
-    "entityType": "product"
+    arguments: {
+      "attributeId": "91121e74-3ce8-11f1-0a80-07ab0001c357",
+      "body": {"name":"MindCloud Validator Attribute","required":false},
+      "entityType": "product"
+    }
   })
 });
 
@@ -45,7 +49,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

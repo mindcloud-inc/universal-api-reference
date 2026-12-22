@@ -3,29 +3,40 @@
 Retrieves Indeed listings from HasData.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/hasData/latest/actions/search-indeed-listings
+POST https://connect.mindcloud.co/v2/universal/apps/hasData/actions/search-indeed-listings/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HasData `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HasData `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hasData/latest/actions/search-indeed-listings?connectionId=$CONNECTION_ID&keyword=string&location=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hasData/actions/search-indeed-listings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "keyword": "string",
+    "location": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "keyword": "string",
-  "location": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hasData/latest/actions/search-indeed-listings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hasData/actions/search-indeed-listings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "keyword": "string",
+      "location": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

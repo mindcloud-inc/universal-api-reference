@@ -3,37 +3,41 @@
 Updates an existing message in Webex.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/webex/latest/actions/update-message
+POST https://connect.mindcloud.co/v2/universal/apps/webex/actions/update-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Webex `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Webex `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/webex/latest/actions/update-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webex/actions/update-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messageId": "Y2lzY29zcGFyazovL3VzL01FU1NBR0Uv...",
-  "roomId": "string",
-  "text": "Updated message text"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messageId": "Y2lzY29zcGFyazovL3VzL01FU1NBR0Uv...",
+    "roomId": "string",
+    "text": "Updated message text"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webex/latest/actions/update-message', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webex/actions/update-message/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "messageId": "Y2lzY29zcGFyazovL3VzL01FU1NBR0Uv...",
-    "roomId": "string",
-    "text": "Updated message text"
+    arguments: {
+      "messageId": "Y2lzY29zcGFyazovL3VzL01FU1NBR0Uv...",
+      "roomId": "string",
+      "text": "Updated message text"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

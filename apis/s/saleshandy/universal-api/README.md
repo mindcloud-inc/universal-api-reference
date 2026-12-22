@@ -11,126 +11,133 @@ Manage prospects, sequences, email outreach, and campaign analytics
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sequences](actions/list-sequences.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/saleshandy/latest/actions/list-sequences?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/saleshandy/actions/list-sequences/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (20)
 
 ### Credit Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credits](actions/get-credits.md) | GET |  |
+| [Get Credits](actions/get-credits.md) | read |  |
 
 ### Dnc Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get DNC List Items](actions/get-dnc-list-items.md) | GET |  |
-| [Search DNC Items](actions/search-dnc-items.md) | GET |  |
+| [Get DNC List Items](actions/get-dnc-list-items.md) | read |  |
+| [Search DNC Items](actions/search-dnc-items.md) | read |  |
 
 ### Dnc List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List DNC Lists](actions/list-dnc-lists.md) | GET |  |
+| [List DNC Lists](actions/list-dnc-lists.md) | read |  |
 
 ### Enrich Rate Limits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Enrich Rate Limits](actions/get-enrich-rate-limits.md) | GET |  |
+| [Get Enrich Rate Limits](actions/get-enrich-rate-limits.md) | read |  |
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fields](actions/list-fields.md) | GET |  |
+| [List Fields](actions/list-fields.md) | read |  |
 
 ### Prospect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Prospects](actions/list-prospects.md) | GET |  |
+| [List Prospects](actions/list-prospects.md) | read |  |
 
 ### Prospect Sequence History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Prospect Minimal Sequences](actions/get-prospect-minimal-sequences.md) | GET |  |
+| [Get Prospect Minimal Sequences](actions/get-prospect-minimal-sequences.md) | read |  |
 
 ### Prospect Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Prospect Tags](actions/list-prospect-tags.md) | GET |  |
+| [List Prospect Tags](actions/list-prospect-tags.md) | read |  |
 
 ### Prospect Verification Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Prospect Verification Status](actions/get-prospect-verification-status.md) | GET |  |
+| [Get Prospect Verification Status](actions/get-prospect-verification-status.md) | read |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Schedules](actions/list-schedules.md) | GET |  |
+| [List Schedules](actions/list-schedules.md) | read |  |
 
 ### Sequence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sequence](actions/create-sequence.md) | POST |  |
-| [List Sequences](actions/list-sequences.md) | GET |  |
+| [Create Sequence](actions/create-sequence.md) | create |  |
+| [List Sequences](actions/list-sequences.md) | read |  |
 
 ### Sequence Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Sequence Schedule](actions/update-sequence-schedule.md) | PUT |  |
+| [Update Sequence Schedule](actions/update-sequence-schedule.md) | update |  |
 
 ### Sequence Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sequence Settings](actions/get-sequence-settings.md) | GET |  |
+| [Get Sequence Settings](actions/get-sequence-settings.md) | read |  |
 
 ### Sequence Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sequence Stats](actions/get-sequence-stats.md) | GET |  |
+| [Get Sequence Stats](actions/get-sequence-stats.md) | read |  |
 
 ### Sequence Step
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sequence Steps](actions/list-sequence-steps.md) | GET |  |
+| [List Sequence Steps](actions/list-sequence-steps.md) | read |  |
 
 ### Sequence Step Variant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sequence Step Variants](actions/get-sequence-step-variants.md) | GET |  |
+| [Get Sequence Step Variants](actions/get-sequence-step-variants.md) | read |  |
 
 ### Task Counts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Task Counts](actions/get-task-counts.md) | GET |  |
+| [Get Task Counts](actions/get-task-counts.md) | read |  |
 
 ### Team Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Members](actions/list-team-members.md) | GET |  |
+| [List Team Members](actions/list-team-members.md) | read |  |
 

@@ -3,28 +3,38 @@
 Retrieves a PDF job from TemplateFox.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/templateFox/latest/actions/get-pdf-job
+POST https://connect.mindcloud.co/v2/universal/apps/templateFox/actions/get-pdf-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TemplateFox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TemplateFox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/templateFox/latest/actions/get-pdf-job?connectionId=$CONNECTION_ID&jobId=550e8400-e29b-41d4-a716-446655440000" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/templateFox/actions/get-pdf-job/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "550e8400-e29b-41d4-a716-446655440000"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "550e8400-e29b-41d4-a716-446655440000"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/templateFox/latest/actions/get-pdf-job?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/templateFox/actions/get-pdf-job/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "550e8400-e29b-41d4-a716-446655440000"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,33 +3,37 @@
 Updates an existing flow in Base64.ai.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/base64ai/latest/actions/update-flow
+POST https://connect.mindcloud.co/v2/universal/apps/base64ai/actions/update-flow/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Base64.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Base64.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/base64ai/latest/actions/update-flow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/base64ai/actions/update-flow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "flowId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "flowId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/base64ai/latest/actions/update-flow', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/base64ai/actions/update-flow/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "flowId": "string"
+    arguments: {
+      "flowId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

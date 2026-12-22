@@ -11,85 +11,90 @@ Vyte is a scheduling and booking platform API for managing organizations, users,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vyte/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vyte/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (29)
 
 ### Appointment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Available Slots](actions/list-team-available-slots.md) | GET | Retrieves available team slots from Vyte. |
-| [List Team Slot Days](actions/list-team-slot-days.md) | GET | Retrieves team slot days from Vyte. |
+| [List Team Available Slots](actions/list-team-available-slots.md) | read | Retrieves available team slots from Vyte. |
+| [List Team Slot Days](actions/list-team-slot-days.md) | read | Retrieves team slot days from Vyte. |
 
 ### Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete User Availabilities](actions/delete-user-availabilities.md) | DELETE | Deletes a user's availabilities from Vyte. |
-| [Retrieve User Availabilities](actions/retrieve-user-availabilities.md) | GET | Retrieves a user's availabilities from Vyte. |
-| [Set User Availabilities](actions/set-user-availabilities.md) | POST | Sets a user's availabilities in Vyte. |
-| [Update User Availabilities](actions/update-user-availabilities.md) | PUT | Updates a user's availabilities in Vyte. |
+| [Delete User Availabilities](actions/delete-user-availabilities.md) | delete | Deletes a user's availabilities from Vyte. |
+| [Retrieve User Availabilities](actions/retrieve-user-availabilities.md) | read | Retrieves a user's availabilities from Vyte. |
+| [Set User Availabilities](actions/set-user-availabilities.md) | create | Sets a user's availabilities in Vyte. |
+| [Update User Availabilities](actions/update-user-availabilities.md) | update | Updates a user's availabilities in Vyte. |
 
 ### Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete User Calendar](actions/delete-user-calendar.md) | DELETE | Deletes a user's calendar from Vyte. |
-| [List User Calendars](actions/list-user-calendars.md) | GET | Retrieves a user's calendars from Vyte. |
-| [Update User Calendars](actions/update-user-calendars.md) | PUT | Updates a user's calendars in Vyte. |
+| [Delete User Calendar](actions/delete-user-calendar.md) | delete | Deletes a user's calendar from Vyte. |
+| [List User Calendars](actions/list-user-calendars.md) | read | Retrieves a user's calendars from Vyte. |
+| [Update User Calendars](actions/update-user-calendars.md) | update | Updates a user's calendars in Vyte. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Book Event With Team Member](actions/book-event-with-team-member.md) | POST | Books an event with a team member in Vyte. |
-| [Cancel Event](actions/cancel-event.md) | PUT | Cancels an event in Vyte. |
-| [Confirm Event](actions/confirm-event.md) | PUT | Confirms an event in Vyte. |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in Vyte. |
-| [List Events](actions/list-events.md) | GET | Retrieves a list of events from Vyte. |
-| [List Team Members' Events](actions/list-team-members-events.md) | GET | Retrieves team members' events from Vyte. |
-| [Retrieve Event](actions/retrieve-event.md) | GET | Retrieves an event from Vyte. |
-| [Update Event](actions/update-event.md) | PUT | Updates an existing event in Vyte. |
+| [Book Event With Team Member](actions/book-event-with-team-member.md) | create | Books an event with a team member in Vyte. |
+| [Cancel Event](actions/cancel-event.md) | update | Cancels an event in Vyte. |
+| [Confirm Event](actions/confirm-event.md) | update | Confirms an event in Vyte. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in Vyte. |
+| [List Events](actions/list-events.md) | read | Retrieves a list of events from Vyte. |
+| [List Team Members' Events](actions/list-team-members-events.md) | read | Retrieves team members' events from Vyte. |
+| [Retrieve Event](actions/retrieve-event.md) | read | Retrieves an event from Vyte. |
+| [Update Event](actions/update-event.md) | update | Updates an existing event in Vyte. |
 
 ### Slot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Slots](actions/list-available-slots.md) | GET | Retrieves available slots from Vyte. |
+| [List Available Slots](actions/list-available-slots.md) | read | Retrieves available slots from Vyte. |
 
 ### Slot Day
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Slot Days](actions/list-slot-days.md) | GET | Retrieves slot days from Vyte. |
+| [List Slot Days](actions/list-slot-days.md) | read | Retrieves slot days from Vyte. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Team](actions/create-team.md) | POST | Creates a new team in Vyte. |
-| [Delete Team](actions/delete-team.md) | DELETE | Deletes an existing team from Vyte. |
-| [List Teams](actions/list-teams.md) | GET | Retrieves a list of teams from Vyte. |
-| [Retrieve Team](actions/retrieve-team.md) | GET | Retrieves a team from Vyte. |
-| [Update Team](actions/update-team.md) | PUT | Updates an existing team in Vyte. |
+| [Create Team](actions/create-team.md) | create | Creates a new team in Vyte. |
+| [Delete Team](actions/delete-team.md) | delete | Deletes an existing team from Vyte. |
+| [List Teams](actions/list-teams.md) | read | Retrieves a list of teams from Vyte. |
+| [Retrieve Team](actions/retrieve-team.md) | read | Retrieves a team from Vyte. |
+| [Update Team](actions/update-team.md) | update | Updates an existing team in Vyte. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in Vyte. |
-| [List Users](actions/list-users.md) | GET | Retrieves a list of users from Vyte. |
-| [Remove User From Organization](actions/remove-user-from-organization.md) | DELETE | Removes a user from an organization in Vyte. |
-| [Retrieve User](actions/retrieve-user.md) | GET | Retrieves a user from Vyte. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in Vyte. |
+| [Create User](actions/create-user.md) | create | Creates a new user in Vyte. |
+| [List Users](actions/list-users.md) | read | Retrieves a list of users from Vyte. |
+| [Remove User From Organization](actions/remove-user-from-organization.md) | delete | Removes a user from an organization in Vyte. |
+| [Retrieve User](actions/retrieve-user.md) | read | Retrieves a user from Vyte. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in Vyte. |
 

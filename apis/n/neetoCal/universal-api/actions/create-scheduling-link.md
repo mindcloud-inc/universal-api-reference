@@ -3,30 +3,32 @@
 Creates a new scheduling link in NeetoCal.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/create-scheduling-link
+POST https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/create-scheduling-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NeetoCal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NeetoCal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/create-scheduling-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/create-scheduling-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "slug": "string",
-  "name": "Ava Chen",
-  "hosts[]": [
-    "string"
-  ],
-  "duration": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "slug": "string",
+    "name": "Ava Chen",
+    "hosts[]": [
+      "string"
+    ],
+    "duration": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/create-scheduling-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/create-scheduling-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/neetoCal
   },
   body: JSON.stringify({
     connectionId,
-    "slug": "string",
-    "name": "Ava Chen",
-    "hosts[]": ["string"],
-    "duration": 1
+    arguments: {
+      "slug": "string",
+      "name": "Ava Chen",
+      "hosts[]": ["string"],
+      "duration": 1
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

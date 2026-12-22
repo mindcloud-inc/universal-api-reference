@@ -1,6 +1,6 @@
 # Ice and Fire (Game of Thrones) Universal API Authentication
 
-Every Ice and Fire (Game of Thrones) API request through MindCloud uses a MindCloud API key and the `connectionId` of a Ice and Fire (Game of Thrones) connection.
+Every Ice and Fire (Game of Thrones) API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Ice and Fire (Game of Thrones) connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every Ice and Fire (Game of Thrones) API request through MindCloud uses a MindCl
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [Ice and Fire (Game of Thrones) action](README.md#actions-6) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Ice and Fire (Game of Thrones) has a default connection or only one valid connection.

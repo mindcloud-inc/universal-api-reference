@@ -3,26 +3,28 @@
 Creates a questionnaire request in IntakeQ.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/intakeQ/latest/actions/send-questionnaire
+POST https://connect.mindcloud.co/v2/universal/apps/intakeQ/actions/send-questionnaire/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a IntakeQ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a IntakeQ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/intakeQ/latest/actions/send-questionnaire" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intakeQ/actions/send-questionnaire/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "questionnaireId": "string",
-  "clientId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "questionnaireId": "string",
+    "clientId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/intakeQ/latest/actions/send-questionnaire', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intakeQ/actions/send-questionnaire/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/intakeQ/
   },
   body: JSON.stringify({
     connectionId,
-    "questionnaireId": "string",
-    "clientId": "string"
+    arguments: {
+      "questionnaireId": "string",
+      "clientId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

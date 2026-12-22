@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Aqara Home for KR connection descri
 Retrieves devices from Aqara Home for KR.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aqaraHomeForKR/latest/actions/list-devices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForKR/actions/list-devices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aqaraHomeForKR/latest/actions/list-devices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForKR/actions/list-devices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,17 +65,19 @@ See the full [List Devices action reference](actions/list-devices.md), or [try i
 Creates a new position in Aqara Home for KR.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aqaraHomeForKR/latest/actions/create-position" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForKR/actions/create-position/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "positionName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "positionName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aqaraHomeForKR/latest/actions/create-position', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForKR/actions/create-position/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,7 +85,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aqaraHom
   },
   body: JSON.stringify({
     connectionId,
-    "positionName": "Ava Chen"
+    arguments: {
+      "positionName": "Ava Chen"
+    }
   })
 });
 

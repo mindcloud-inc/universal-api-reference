@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Rowform connection described in [au
 Retrieves API key validation details from Rowform.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rowform/latest/actions/test-authentication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rowform/actions/test-authentication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rowform/latest/actions/test-authentication?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rowform/actions/test-authentication/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +59,21 @@ See the full [Test Authentication action reference](actions/test-authentication.
 Creates a webhook subscription in Rowform.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rowform/latest/actions/subscribe-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rowform/actions/subscribe-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hookUrl": "https://example.com",
-  "event": "form.response.created",
-  "formId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hookUrl": "https://example.com",
+    "event": "form.response.created",
+    "formId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rowform/latest/actions/subscribe-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rowform/actions/subscribe-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rowform/
   },
   body: JSON.stringify({
     connectionId,
-    "hookUrl": "https://example.com",
-    "event": "form.response.created",
-    "formId": "string"
+    arguments: {
+      "hookUrl": "https://example.com",
+      "event": "form.response.created",
+      "formId": "string"
+    }
   })
 });
 

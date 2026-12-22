@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Outlign connection described in [au
 Retrieves the current authenticated user from Outlign.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/outlign/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/outlign/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/outlign/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/outlign/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,18 +71,20 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Creates a new client in Outlign.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/outlign/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/outlign/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "companyId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "companyId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/outlign/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/outlign/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,8 +92,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/outlign/
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "companyId": 1
+    arguments: {
+      "title": "string",
+      "companyId": 1
+    }
   })
 });
 

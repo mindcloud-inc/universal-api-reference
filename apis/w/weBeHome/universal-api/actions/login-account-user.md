@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/weBeHome/latest/actions/login-account-user
+POST https://connect.mindcloud.co/v2/universal/apps/weBeHome/actions/login-account-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WeBeHome `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WeBeHome `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/weBeHome/latest/actions/login-account-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weBeHome/actions/login-account-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "DeviceName": "MindCloud"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "DeviceName": "MindCloud"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/weBeHome/latest/actions/login-account-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weBeHome/actions/login-account-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/weBeHome
   },
   body: JSON.stringify({
     connectionId,
-    "DeviceName": "MindCloud"
+    arguments: {
+      "DeviceName": "MindCloud"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

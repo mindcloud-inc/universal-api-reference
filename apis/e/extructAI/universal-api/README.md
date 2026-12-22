@@ -11,85 +11,90 @@ Company discovery and research platform for finding, enriching, and evaluating c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User](actions/get-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/extructAI/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/extructAI/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Similar Companies](actions/find-similar-companies.md) | GET | Finds similar companies in Extruct AI. |
-| [Search Companies](actions/search-companies.md) | GET | Finds companies in Extruct AI. |
+| [Find Similar Companies](actions/find-similar-companies.md) | read | Finds similar companies in Extruct AI. |
+| [Search Companies](actions/search-companies.md) | read | Finds companies in Extruct AI. |
 
 ### Discovery Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Discovery Task](actions/create-discovery-task.md) | POST | Creates a discovery task in Extruct AI. |
+| [Create Discovery Task](actions/create-discovery-task.md) | create | Creates a discovery task in Extruct AI. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Healthcheck](actions/healthcheck.md) | GET | Retrieves API health status from Extruct AI. |
+| [Healthcheck](actions/healthcheck.md) | read | Retrieves API health status from Extruct AI. |
 
 ### Table
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clone Table](actions/clone-table.md) | POST | Clones a table in Extruct AI. |
-| [Create Table](actions/create-table.md) | POST | Creates a table in Extruct AI. |
-| [Delete Table](actions/delete-table.md) | DELETE | Deletes a table from Extruct AI. |
-| [Get Table](actions/get-table.md) | GET | Retrieves a table from Extruct AI. |
-| [Get Table Data](actions/get-table-data.md) | GET | Retrieves table data from Extruct AI. |
-| [List Tables](actions/list-tables.md) | GET | Retrieves tables from Extruct AI. |
-| [Update Table](actions/update-table.md) | PUT | Updates a table in Extruct AI. |
+| [Clone Table](actions/clone-table.md) | create | Clones a table in Extruct AI. |
+| [Create Table](actions/create-table.md) | create | Creates a table in Extruct AI. |
+| [Delete Table](actions/delete-table.md) | delete | Deletes a table from Extruct AI. |
+| [Get Table](actions/get-table.md) | read | Retrieves a table from Extruct AI. |
+| [Get Table Data](actions/get-table-data.md) | read | Retrieves table data from Extruct AI. |
+| [List Tables](actions/list-tables.md) | read | Retrieves tables from Extruct AI. |
+| [Update Table](actions/update-table.md) | update | Updates a table in Extruct AI. |
 
 ### Table Column
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Table Columns](actions/create-table-columns.md) | POST | Creates table columns in Extruct AI. |
-| [Delete Table Column](actions/delete-table-column.md) | DELETE | Deletes a table column from Extruct AI. |
-| [Update Table Column](actions/update-table-column.md) | PUT | Updates a table column in Extruct AI. |
+| [Create Table Columns](actions/create-table-columns.md) | create | Creates table columns in Extruct AI. |
+| [Delete Table Column](actions/delete-table-column.md) | delete | Deletes a table column from Extruct AI. |
+| [Update Table Column](actions/update-table-column.md) | update | Updates a table column in Extruct AI. |
 
 ### Table Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Input Data](actions/add-input-data.md) | POST | Adds input data rows to a table in Extruct AI. |
-| [Delete Table Rows](actions/delete-table-rows.md) | DELETE | Deletes table rows from Extruct AI. |
-| [Get Row Data](actions/get-row-data.md) | GET | Retrieves table row data from Extruct AI. |
-| [Update Table Rows](actions/update-table-rows.md) | PUT | Updates table rows in Extruct AI. |
+| [Add Input Data](actions/add-input-data.md) | create | Adds input data rows to a table in Extruct AI. |
+| [Delete Table Rows](actions/delete-table-rows.md) | delete | Deletes table rows from Extruct AI. |
+| [Get Row Data](actions/get-row-data.md) | read | Retrieves table row data from Extruct AI. |
+| [Update Table Rows](actions/update-table-rows.md) | update | Updates table rows in Extruct AI. |
 
 ### Table Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run Enrichment](actions/run-enrichment.md) | POST | Runs enrichment on a table in Extruct AI. |
+| [Run Enrichment](actions/run-enrichment.md) | create | Runs enrichment on a table in Extruct AI. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Discovery Task](actions/get-discovery-task.md) | GET | Retrieves a discovery task from Extruct AI. |
-| [Get Discovery Task Results](actions/get-discovery-task-results.md) | GET | Retrieves discovery task results from Extruct AI. |
-| [List Discovery Tasks](actions/list-discovery-tasks.md) | GET | Retrieves discovery tasks from Extruct AI. |
-| [Resume Discovery Task](actions/resume-discovery-task.md) | PUT | Resumes a discovery task in Extruct AI. |
+| [Get Discovery Task](actions/get-discovery-task.md) | read | Retrieves a discovery task from Extruct AI. |
+| [Get Discovery Task Results](actions/get-discovery-task-results.md) | read | Retrieves discovery task results from Extruct AI. |
+| [List Discovery Tasks](actions/list-discovery-tasks.md) | read | Retrieves discovery tasks from Extruct AI. |
+| [Resume Discovery Task](actions/resume-discovery-task.md) | update | Resumes a discovery task in Extruct AI. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves the authenticated user from Extruct AI. |
+| [Get User](actions/get-user.md) | read | Retrieves the authenticated user from Extruct AI. |
 

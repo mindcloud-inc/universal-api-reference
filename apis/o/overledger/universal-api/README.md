@@ -10,52 +10,57 @@ Build blockchain workflows with Quant Overledger APIs for supported tokens, smar
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Supported Fungible Tokens](actions/list-supported-fungible-tokens.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/overledger/latest/actions/list-supported-fungible-tokens?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/overledger/actions/list-supported-fungible-tokens/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Account Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Account Webhook Callback URL](actions/update-account-webhook-callback-url.md) | PUT |  |
+| [Update Account Webhook Callback URL](actions/update-account-webhook-callback-url.md) | update |  |
 
 ### Address Sequence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Address Sequence](actions/get-address-sequence.md) | GET |  |
+| [Get Address Sequence](actions/get-address-sequence.md) | read |  |
 
 ### Fungible Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Fungible Tokens](actions/list-supported-fungible-tokens.md) | GET |  |
+| [List Supported Fungible Tokens](actions/list-supported-fungible-tokens.md) | read |  |
 
 ### Smart Contract Read
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read Smart Contract Function](actions/read-smart-contract-function.md) | GET |  |
+| [Read Smart Contract Function](actions/read-smart-contract-function.md) | read |  |
 
 ### Smart Contract Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Smart Contract Webhook](actions/create-smart-contract-webhook.md) | POST |  |
+| [Create Smart Contract Webhook](actions/create-smart-contract-webhook.md) | create |  |
 
 ### Utxo State
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get UTXO State](actions/get-utxo-state.md) | GET |  |
+| [Get UTXO State](actions/get-utxo-state.md) | read |  |
 

@@ -3,33 +3,37 @@
 Restores a deleted record in SmartSuite.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/restore-deleted-record
+POST https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/restore-deleted-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SmartSuite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SmartSuite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/restore-deleted-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/restore-deleted-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recordId": "69b852a3ca174ae462dcc9eb"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recordId": "69b852a3ca174ae462dcc9eb"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/restore-deleted-record', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/restore-deleted-record/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "recordId": "69b852a3ca174ae462dcc9eb"
+    arguments: {
+      "recordId": "69b852a3ca174ae462dcc9eb"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

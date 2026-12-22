@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Pabbly Hook connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pabblyHook/latest/actions/get-all-folders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pabblyHook/actions/get-all-folders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pabblyHook/latest/actions/get-all-folders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pabblyHook/actions/get-all-folders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,20 +59,22 @@ See the full [Get All Folders action reference](actions/get-all-folders.md), or 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pabblyHook/latest/actions/create-connection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pabblyHook/actions/create-connection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Payment webhook",
-  "folderId": "67592783069f7717b89ba992",
-  "source": {},
-  "destination": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Payment webhook",
+    "folderId": "67592783069f7717b89ba992",
+    "source": {},
+    "destination": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pabblyHook/latest/actions/create-connection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pabblyHook/actions/create-connection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,10 +82,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pabblyHo
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Payment webhook",
-    "folderId": "67592783069f7717b89ba992",
-    "source": {},
-    "destination": {}
+    arguments: {
+      "name": "Payment webhook",
+      "folderId": "67592783069f7717b89ba992",
+      "source": {},
+      "destination": {}
+    }
   })
 });
 

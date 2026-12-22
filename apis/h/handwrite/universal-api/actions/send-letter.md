@@ -3,30 +3,32 @@
 Sends a handwritten letter through Handwrite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/handwrite/latest/actions/send-letter
+POST https://connect.mindcloud.co/v2/universal/apps/handwrite/actions/send-letter/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Handwrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Handwrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/handwrite/latest/actions/send-letter" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/handwrite/actions/send-letter/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "message": "string",
-  "handwriting": "string",
-  "card": "string",
-  "recipients[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "message": "string",
+    "handwriting": "string",
+    "card": "string",
+    "recipients[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/handwrite/latest/actions/send-letter', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/handwrite/actions/send-letter/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/handwrit
   },
   body: JSON.stringify({
     connectionId,
-    "message": "string",
-    "handwriting": "string",
-    "card": "string",
-    "recipients[]": [{}]
+    arguments: {
+      "message": "string",
+      "handwriting": "string",
+      "card": "string",
+      "recipients[]": [{}]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

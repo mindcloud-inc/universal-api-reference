@@ -3,31 +3,33 @@
 Requests a magic link login from BuildChatbot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/buildChatbot/latest/actions/request-magic-link-login
+POST https://connect.mindcloud.co/v2/universal/apps/buildChatbot/actions/request-magic-link-login/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BuildChatbot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BuildChatbot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/buildChatbot/latest/actions/request-magic-link-login" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildChatbot/actions/request-magic-link-login/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/buildChatbot/latest/actions/request-magic-link-login', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/buildChatbot/actions/request-magic-link-login/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

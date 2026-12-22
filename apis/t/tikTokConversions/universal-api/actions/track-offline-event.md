@@ -3,27 +3,29 @@
 Reports an offline event to TikTok Conversions.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/track-offline-event
+POST https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/track-offline-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TikTok Conversions `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TikTok Conversions `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/track-offline-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/track-offline-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event_set_id": "string",
-  "event": "string",
-  "timestamp": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "event_set_id": "string",
+    "event": "string",
+    "timestamp": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/track-offline-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/track-offline-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tikTokCo
   },
   body: JSON.stringify({
     connectionId,
-    "event_set_id": "string",
-    "event": "string",
-    "timestamp": 1
+    arguments: {
+      "event_set_id": "string",
+      "event": "string",
+      "timestamp": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

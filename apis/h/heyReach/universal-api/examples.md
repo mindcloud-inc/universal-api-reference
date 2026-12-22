@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Hey Reach connection described in [
 Retrieves LinkedIn accounts from Hey Reach.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/heyReach/latest/actions/list-linked-in-accounts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/heyReach/actions/list-linked-in-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/heyReach/latest/actions/list-linked-in-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/heyReach/actions/list-linked-in-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,27 +60,31 @@ See the full [List LinkedIn Accounts action reference](actions/list-linked-in-ac
 Adds tags to a lead in Hey Reach.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/heyReach/latest/actions/add-lead-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/heyReach/actions/add-lead-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tags[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tags[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/heyReach/latest/actions/add-lead-tags', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/heyReach/actions/add-lead-tags/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "tags[]": ["string"]
+    arguments: {
+      "tags[]": ["string"]
+    }
   })
 });
 

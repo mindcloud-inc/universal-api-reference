@@ -11,48 +11,53 @@ Dataway vendor API for service discovery, balance checks, biller validation, ven
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Balance](actions/get-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataway/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataway/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Service Categories](actions/list-service-categories.md) | GET | Retrieves available service categories from Dataway. |
+| [List Service Categories](actions/list-service-categories.md) | read | Retrieves available service categories from Dataway. |
 
 ### Ledger Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance](actions/get-balance.md) | GET | Retrieves the current vendor balance from Dataway. |
+| [Get Balance](actions/get-balance.md) | read | Retrieves the current vendor balance from Dataway. |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Service Variations](actions/list-service-variations.md) | GET | Retrieves service variations from Dataway for a selected service. |
-| [List Services](actions/list-services.md) | GET | Retrieves available services from Dataway for a selected category. |
+| [List Service Variations](actions/list-service-variations.md) | read | Retrieves service variations from Dataway for a selected service. |
+| [List Services](actions/list-services.md) | read | Retrieves available services from Dataway for a selected category. |
 
 ### Service Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Biller](actions/validate-biller.md) | GET | Validates a biller in Dataway for a selected service. |
+| [Validate Biller](actions/validate-biller.md) | read | Validates a biller in Dataway for a selected service. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Transaction](actions/query-transaction.md) | GET | Retrieves transaction details from Dataway by client reference. |
-| [Vend Service](actions/vend-service.md) | POST | Creates a new vend transaction in Dataway. |
+| [Query Transaction](actions/query-transaction.md) | read | Retrieves transaction details from Dataway by client reference. |
+| [Vend Service](actions/vend-service.md) | create | Creates a new vend transaction in Dataway. |
 

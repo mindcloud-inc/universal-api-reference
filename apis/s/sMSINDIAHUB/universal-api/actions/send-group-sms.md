@@ -3,31 +3,33 @@
 Sends an SMS message to a group in SMSINDIAHUB.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sMSINDIAHUB/latest/actions/send-group-sms
+POST https://connect.mindcloud.co/v2/universal/apps/sMSINDIAHUB/actions/send-group-sms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SMSINDIAHUB `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SMSINDIAHUB `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sMSINDIAHUB/latest/actions/send-group-sms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSINDIAHUB/actions/send-group-sms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sMSINDIAHUB/latest/actions/send-group-sms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSINDIAHUB/actions/send-group-sms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,43 +3,47 @@
 Creates or updates customers in Retently.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/retently/latest/actions/upsert-customers
+POST https://connect.mindcloud.co/v2/universal/apps/retently/actions/upsert-customers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Retently `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Retently `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/retently/latest/actions/upsert-customers" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retently/actions/upsert-customers/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subscribers[]": [
-    "string"
-  ],
-  "subscribers[].email": "ava@example.com",
-  "subscribers[].properties[].label": "string",
-  "subscribers[].properties[].type": "string",
-  "subscribers[].properties[].value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscribers[]": [
+      "string"
+    ],
+    "subscribers[].email": "ava@example.com",
+    "subscribers[].properties[].label": "string",
+    "subscribers[].properties[].type": "string",
+    "subscribers[].properties[].value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/retently/latest/actions/upsert-customers', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/retently/actions/upsert-customers/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "subscribers[]": ["string"],
-    "subscribers[].email": "ava@example.com",
-    "subscribers[].properties[].label": "string",
-    "subscribers[].properties[].type": "string",
-    "subscribers[].properties[].value": "string"
+    arguments: {
+      "subscribers[]": ["string"],
+      "subscribers[].email": "ava@example.com",
+      "subscribers[].properties[].label": "string",
+      "subscribers[].properties[].type": "string",
+      "subscribers[].properties[].value": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

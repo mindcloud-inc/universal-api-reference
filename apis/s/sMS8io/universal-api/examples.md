@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SMS8.io connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMS8io/latest/actions/get-message-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMS8io/actions/get-message-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sMS8io/latest/actions/get-message-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMS8io/actions/get-message-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,19 +49,21 @@ See the full [Get Message Status action reference](actions/get-message-status.md
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sMS8io/latest/actions/send-sms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMS8io/actions/send-sms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "number": "string",
-  "message": "string",
-  "devices": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "number": "string",
+    "message": "string",
+    "devices": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sMS8io/latest/actions/send-sms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMS8io/actions/send-sms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,9 +71,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sMS8io/l
   },
   body: JSON.stringify({
     connectionId,
-    "number": "string",
-    "message": "string",
-    "devices": "string"
+    arguments: {
+      "number": "string",
+      "message": "string",
+      "devices": "string"
+    }
   })
 });
 

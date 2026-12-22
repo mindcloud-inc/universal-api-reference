@@ -7,19 +7,26 @@ These examples use the MindCloud API key and leadtributor.cloud connection descr
 Retrieves an API access test result from leadtributor.cloud.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadtributorcloud/latest/actions/test-api-access?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadtributorcloud/actions/test-api-access/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leadtributorcloud/latest/actions/test-api-access?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadtributorcloud/actions/test-api-access/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,19 +53,21 @@ See the full [Test API Access action reference](actions/test-api-access.md), or 
 Creates an attachment upload request for a lead in leadtributor.cloud.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leadtributorcloud/latest/actions/announce-lead-attachment-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadtributorcloud/actions/announce-lead-attachment-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contentType": "string",
-  "filename": "Ava Chen",
-  "leadId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contentType": "string",
+    "filename": "Ava Chen",
+    "leadId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leadtributorcloud/latest/actions/announce-lead-attachment-upload', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadtributorcloud/actions/announce-lead-attachment-upload/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,9 +75,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leadtrib
   },
   body: JSON.stringify({
     connectionId,
-    "contentType": "string",
-    "filename": "Ava Chen",
-    "leadId": "string"
+    arguments: {
+      "contentType": "string",
+      "filename": "Ava Chen",
+      "leadId": "string"
+    }
   })
 });
 

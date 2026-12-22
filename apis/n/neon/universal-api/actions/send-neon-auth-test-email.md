@@ -3,40 +3,20 @@
 Sends a test email in Neon.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/neon/latest/actions/send-neon-auth-test-email
+POST https://connect.mindcloud.co/v2/universal/apps/neon/actions/send-neon-auth-test-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Neon `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Neon `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/neon/latest/actions/send-neon-auth-test-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neon/actions/send-neon-auth-test-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "project_id": "string",
-  "branch_id": "string",
-  "host": "string",
-  "port": 1,
-  "username": "Ava Chen",
-  "password": "string",
-  "sender_email": "ava@example.com",
-  "sender_name": "Ava Chen",
-  "recipient_email": "ava@example.com"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/neon/latest/actions/send-neon-auth-test-email', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "project_id": "string",
     "branch_id": "string",
     "host": "string",
@@ -46,6 +26,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/neon/lat
     "sender_email": "ava@example.com",
     "sender_name": "Ava Chen",
     "recipient_email": "ava@example.com"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neon/actions/send-neon-auth-test-email/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "project_id": "string",
+      "branch_id": "string",
+      "host": "string",
+      "port": 1,
+      "username": "Ava Chen",
+      "password": "string",
+      "sender_email": "ava@example.com",
+      "sender_name": "Ava Chen",
+      "recipient_email": "ava@example.com"
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

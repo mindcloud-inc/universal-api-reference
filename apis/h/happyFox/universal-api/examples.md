@@ -7,19 +7,26 @@ These examples use the MindCloud API key and HappyFox connection described in [a
 Retrieves tickets from HappyFox.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/happyFox/latest/actions/list-tickets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happyFox/actions/list-tickets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/happyFox/latest/actions/list-tickets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happyFox/actions/list-tickets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -75,19 +82,21 @@ See the full [List Tickets action reference](actions/list-tickets.md), or [try i
 Adds a private note to a ticket in HappyFox.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/happyFox/latest/actions/add-staff-private-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happyFox/actions/add-staff-private-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ticketNumber": "string",
-  "staff": 1,
-  "plainText": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ticketNumber": "string",
+    "staff": 1,
+    "plainText": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/happyFox/latest/actions/add-staff-private-note', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happyFox/actions/add-staff-private-note/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -95,9 +104,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/happyFox
   },
   body: JSON.stringify({
     connectionId,
-    "ticketNumber": "string",
-    "staff": 1,
-    "plainText": "string"
+    arguments: {
+      "ticketNumber": "string",
+      "staff": 1,
+      "plainText": "string"
+    }
   })
 });
 

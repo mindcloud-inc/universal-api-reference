@@ -11,90 +11,95 @@ Manage Bento subscribers, broadcasts, emails, and engagement events
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Tags](actions/get-tags.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bentoNow/latest/actions/get-tags?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bentoNow/actions/get-tags/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (19)
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Field](actions/create-field.md) | POST | Creates a custom profile field in Bento Now. |
-| [Get Fields](actions/get-fields.md) | GET | Retrieves custom fields from Bento Now. |
+| [Create Field](actions/create-field.md) | create | Creates a custom profile field in Bento Now. |
+| [Get Fields](actions/get-fields.md) | read | Retrieves custom fields from Bento Now. |
 
 ### Email Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Broadcasts](actions/create-broadcasts.md) | POST | Creates a broadcast campaign in Bento Now. |
-| [Get Broadcasts](actions/get-broadcasts.md) | GET | Retrieves broadcast history and metadata from Bento Now. |
+| [Create Broadcasts](actions/create-broadcasts.md) | create | Creates a broadcast campaign in Bento Now. |
+| [Get Broadcasts](actions/get-broadcasts.md) | read | Retrieves broadcast history and metadata from Bento Now. |
 
 ### Email Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sequence Email](actions/create-sequence-email.md) | POST | Creates an email template in a Bento Now sequence. |
-| [Get Email Template](actions/get-email-template.md) | GET | Retrieves an email template with stats from Bento Now. |
-| [Update Email Template](actions/update-email-template.md) | PUT | Updates an email template subject or HTML in Bento Now. |
+| [Create Sequence Email](actions/create-sequence-email.md) | create | Creates an email template in a Bento Now sequence. |
+| [Get Email Template](actions/get-email-template.md) | read | Retrieves an email template with stats from Bento Now. |
+| [Update Email Template](actions/update-email-template.md) | update | Updates an email template subject or HTML in Bento Now. |
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Emails](actions/create-emails.md) | POST | Queues transactional emails in Bento Now. |
+| [Create Emails](actions/create-emails.md) | create | Queues transactional emails in Bento Now. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Events](actions/create-events.md) | POST | Tracks user activity in Bento Now. |
+| [Create Events](actions/create-events.md) | create | Tracks user activity in Bento Now. |
 
 ### Segments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Segment Stats](actions/get-segment-stats.md) | GET | Retrieves subscriber statistics for a Bento Now segment. |
+| [Get Segment Stats](actions/get-segment-stats.md) | read | Retrieves subscriber statistics for a Bento Now segment. |
 
 ### Sequence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sequences](actions/get-sequences.md) | GET | Retrieves sequences and email templates from Bento Now. |
+| [Get Sequences](actions/get-sequences.md) | read | Retrieves sequences and email templates from Bento Now. |
 
 ### Site Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site Stats](actions/get-site-stats.md) | GET | Retrieves site subscriber statistics from Bento Now. |
+| [Get Site Stats](actions/get-site-stats.md) | read | Retrieves site subscriber statistics from Bento Now. |
 
 ### Subscribers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscriber](actions/create-subscriber.md) | POST | Creates a new subscriber in Bento Now. |
-| [Find Subscriber](actions/find-subscriber.md) | GET | Finds a subscriber in Bento Now by email or UUID. |
-| [Import Subscribers](actions/import-subscribers.md) | PUT | Imports subscribers into Bento Now without triggering automations. |
-| [Run Subscriber Command](actions/run-subscriber-command.md) | PUT | Runs a targeted subscriber command in Bento Now. |
+| [Create Subscriber](actions/create-subscriber.md) | create | Creates a new subscriber in Bento Now. |
+| [Find Subscriber](actions/find-subscriber.md) | read | Finds a subscriber in Bento Now by email or UUID. |
+| [Import Subscribers](actions/import-subscribers.md) | update | Imports subscribers into Bento Now without triggering automations. |
+| [Run Subscriber Command](actions/run-subscriber-command.md) | update | Runs a targeted subscriber command in Bento Now. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a custom tag in Bento Now. |
-| [Get Tags](actions/get-tags.md) | GET | Retrieves account tags from Bento Now. |
+| [Create Tag](actions/create-tag.md) | create | Creates a custom tag in Bento Now. |
+| [Get Tags](actions/get-tags.md) | read | Retrieves account tags from Bento Now. |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflows](actions/get-workflows.md) | GET | Retrieves workflows and email templates from Bento Now. |
+| [Get Workflows](actions/get-workflows.md) | read | Retrieves workflows and email templates from Bento Now. |
 

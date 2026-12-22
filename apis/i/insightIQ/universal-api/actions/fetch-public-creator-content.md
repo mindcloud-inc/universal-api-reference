@@ -3,29 +3,40 @@
 Retrieves public creator content from InsightIQ.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/fetch-public-creator-content
+POST https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/fetch-public-creator-content/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InsightIQ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InsightIQ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/fetch-public-creator-content?connectionId=$CONNECTION_ID&profileUrl=https%3A%2F%2Fexample.com&workPlatformId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/fetch-public-creator-content/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileUrl": "https://example.com",
+    "workPlatformId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "profileUrl": "https://example.com",
-  "workPlatformId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/fetch-public-creator-content?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/fetch-public-creator-content/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "profileUrl": "https://example.com",
+      "workPlatformId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

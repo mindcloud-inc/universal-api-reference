@@ -3,26 +3,28 @@
 Creates a PDF/A document from a file URL in Nutrient.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nutrientConvertToPDF/latest/actions/convert-url-file-to-pdfa
+POST https://connect.mindcloud.co/v2/universal/apps/nutrientConvertToPDF/actions/convert-url-file-to-pdfa/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nutrient - Convert to PDF `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nutrient - Convert to PDF `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nutrientConvertToPDF/latest/actions/convert-url-file-to-pdfa" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nutrientConvertToPDF/actions/convert-url-file-to-pdfa/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceUrl": "https://example.com",
-  "conformance": "pdfa-2a"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceUrl": "https://example.com",
+    "conformance": "pdfa-2a"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nutrientConvertToPDF/latest/actions/convert-url-file-to-pdfa', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nutrientConvertToPDF/actions/convert-url-file-to-pdfa/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nutrient
   },
   body: JSON.stringify({
     connectionId,
-    "sourceUrl": "https://example.com",
-    "conformance": "pdfa-2a"
+    arguments: {
+      "sourceUrl": "https://example.com",
+      "conformance": "pdfa-2a"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

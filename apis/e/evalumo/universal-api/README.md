@@ -11,49 +11,54 @@ Create projects, estimate costs, and manage construction workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/evalumo/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/evalumo/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Exported Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Exported Project](actions/get-exported-project.md) | GET | Finds an exported project in Evalumo by ID or name. |
-| [List Exported Projects](actions/list-exported-projects.md) | GET | Retrieves exported project records from your Evalumo account. |
+| [Get Exported Project](actions/get-exported-project.md) | read | Finds an exported project in Evalumo by ID or name. |
+| [List Exported Projects](actions/list-exported-projects.md) | read | Retrieves exported project records from your Evalumo account. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Project Category](actions/update-project-category.md) | PUT | Updates a project category in Evalumo. |
+| [Update Project Category](actions/update-project-category.md) | update | Updates a project category in Evalumo. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Evalumo. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves project records from your Evalumo account. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Evalumo. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Evalumo. |
+| [List Projects](actions/list-projects.md) | read | Retrieves project records from your Evalumo account. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Evalumo. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Evalumo. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Evalumo. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Subscribe To Export Webhook](actions/subscribe-to-export-webhook.md) | POST | Creates an export webhook subscription in Evalumo. |
+| [Subscribe To Export Webhook](actions/subscribe-to-export-webhook.md) | create | Creates an export webhook subscription in Evalumo. |
 

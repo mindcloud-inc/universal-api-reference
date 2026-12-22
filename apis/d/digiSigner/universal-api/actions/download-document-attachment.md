@@ -3,29 +3,40 @@
 Downloads a document attachment from DigiSigner by field ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/digiSigner/latest/actions/download-document-attachment
+POST https://connect.mindcloud.co/v2/universal/apps/digiSigner/actions/download-document-attachment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DigiSigner `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DigiSigner `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/digiSigner/latest/actions/download-document-attachment?connectionId=$CONNECTION_ID&documentId=5be88823-3ff5-4ec4-8175-459dee50f7fb&fieldApiId=06e28f74-1464-4890-9825-4ec0df1357c5" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digiSigner/actions/download-document-attachment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "5be88823-3ff5-4ec4-8175-459dee50f7fb",
+    "fieldApiId": "06e28f74-1464-4890-9825-4ec0df1357c5"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "documentId": "5be88823-3ff5-4ec4-8175-459dee50f7fb",
-  "fieldApiId": "06e28f74-1464-4890-9825-4ec0df1357c5"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/digiSigner/latest/actions/download-document-attachment?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/digiSigner/actions/download-document-attachment/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentId": "5be88823-3ff5-4ec4-8175-459dee50f7fb",
+      "fieldApiId": "06e28f74-1464-4890-9825-4ec0df1357c5"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

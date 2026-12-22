@@ -3,29 +3,42 @@
 Deletes existing unattended computer groups from Zoho Assist.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/zohoAssist/latest/actions/delete-unattended-group
+POST https://connect.mindcloud.co/v2/universal/apps/zohoAssist/actions/delete-unattended-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Assist `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Assist `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/zohoAssist/latest/actions/delete-unattended-group?connectionId=$CONNECTION_ID&groupList%5B%5D=string&departmentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoAssist/actions/delete-unattended-group/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupList[]": [
+      "string"
+    ],
+    "departmentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "groupList[]": "string",
-  "departmentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoAssist/latest/actions/delete-unattended-group?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoAssist/actions/delete-unattended-group/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "groupList[]": ["string"],
+      "departmentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

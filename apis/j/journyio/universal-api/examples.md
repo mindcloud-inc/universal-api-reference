@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Journy.io connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/journyio/latest/actions/validate-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/journyio/actions/validate-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/journyio/latest/actions/validate-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/journyio/actions/validate-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,27 +55,31 @@ See the full [Validate API Key action reference](actions/validate-api-key.md), o
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/journyio/latest/actions/add-users-to-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/journyio/actions/add-users-to-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "users[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "users[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/journyio/latest/actions/add-users-to-account', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/journyio/actions/add-users-to-account/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "users[]": [{}]
+    arguments: {
+      "users[]": [{}]
+    }
   })
 });
 

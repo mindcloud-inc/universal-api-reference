@@ -3,27 +3,29 @@
 Creates a new item in ReadyCloud Suite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/readyCloudSuite/latest/actions/create-item
+POST https://connect.mindcloud.co/v2/universal/apps/readyCloudSuite/actions/create-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ReadyCloud Suite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ReadyCloud Suite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/readyCloudSuite/latest/actions/create-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/readyCloudSuite/actions/create-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "boxPk": "string",
-  "orderPk": "string",
-  "orgPk": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "boxPk": "string",
+    "orderPk": "string",
+    "orgPk": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/readyCloudSuite/latest/actions/create-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/readyCloudSuite/actions/create-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/readyClo
   },
   body: JSON.stringify({
     connectionId,
-    "boxPk": "string",
-    "orderPk": "string",
-    "orgPk": "string"
+    arguments: {
+      "boxPk": "string",
+      "orderPk": "string",
+      "orgPk": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

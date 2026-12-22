@@ -3,28 +3,38 @@
 Retrieves ZIP Code details from Smarty-streets.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/lookup-zip-code-details
+POST https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/lookup-zip-code-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smarty-streets `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smarty-streets `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/lookup-zip-code-details?connectionId=$CONNECTION_ID&zipcode=90210" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/lookup-zip-code-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "zipcode": "90210"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "zipcode": "90210"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/lookup-zip-code-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/lookup-zip-code-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "zipcode": "90210"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

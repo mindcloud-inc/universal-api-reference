@@ -3,25 +3,27 @@
 Creates a new webhook subscription in PresEngage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/presEngage/latest/actions/create-webhook-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/presEngage/actions/create-webhook-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PresEngage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PresEngage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/presEngage/latest/actions/create-webhook-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/presEngage/actions/create-webhook-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetUrl": "https://example.com/webhook"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetUrl": "https://example.com/webhook"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/presEngage/latest/actions/create-webhook-subscription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/presEngage/actions/create-webhook-subscription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/presEnga
   },
   body: JSON.stringify({
     connectionId,
-    "targetUrl": "https://example.com/webhook"
+    arguments: {
+      "targetUrl": "https://example.com/webhook"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

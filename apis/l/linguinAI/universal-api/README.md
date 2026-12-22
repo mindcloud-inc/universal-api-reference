@@ -11,52 +11,57 @@ Use Linguin AI to detect languages, detect profanity, inspect account usage stat
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Status](actions/get-account-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linguinAI/latest/actions/get-account-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linguinAI/actions/get-account-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Account Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Status](actions/get-account-status.md) | GET |  |
+| [Get Account Status](actions/get-account-status.md) | read |  |
 
 ### Bulk Language Detection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Detect Language](actions/bulk-detect-language.md) | POST |  |
+| [Bulk Detect Language](actions/bulk-detect-language.md) | create |  |
 
 ### Bulk Profanity Detection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Detect Profanity](actions/bulk-detect-profanity.md) | POST |  |
+| [Bulk Detect Profanity](actions/bulk-detect-profanity.md) | create |  |
 
 ### Language Detection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Language](actions/detect-language.md) | POST |  |
+| [Detect Language](actions/detect-language.md) | create |  |
 
 ### Profanity Detection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Profanity](actions/detect-profanity.md) | POST |  |
+| [Detect Profanity](actions/detect-profanity.md) | create |  |
 
 ### Supported Languages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Languages](actions/list-supported-languages.md) | GET |  |
+| [List Supported Languages](actions/list-supported-languages.md) | read |  |
 

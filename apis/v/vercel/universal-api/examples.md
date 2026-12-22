@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Vercel connection described in [aut
 Retrieves the authenticated user from Vercel.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vercel/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vercel/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vercel/latest/actions/get-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vercel/actions/get-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -79,17 +86,19 @@ See the full [Get User action reference](actions/get-user.md), or [try it intera
 Adds an existing domain to Vercel.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vercel/latest/actions/add-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vercel/actions/add-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vercel/latest/actions/add-domain', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vercel/actions/add-domain/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -97,7 +106,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vercel/l
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

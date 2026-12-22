@@ -3,29 +3,40 @@
 Retrieves a workflow run status from Comfy.ICU.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/comfyICU/latest/actions/get-run-status
+POST https://connect.mindcloud.co/v2/universal/apps/comfyICU/actions/get-run-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Comfy.ICU `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Comfy.ICU `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/comfyICU/latest/actions/get-run-status?connectionId=$CONNECTION_ID&workflowId=6bAK1X_Y7QERnV30MZdo2&runId=APCmAT2lf8O6sAgk2Svf2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/comfyICU/actions/get-run-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "6bAK1X_Y7QERnV30MZdo2",
+    "runId": "APCmAT2lf8O6sAgk2Svf2"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workflowId": "6bAK1X_Y7QERnV30MZdo2",
-  "runId": "APCmAT2lf8O6sAgk2Svf2"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/comfyICU/latest/actions/get-run-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/comfyICU/actions/get-run-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workflowId": "6bAK1X_Y7QERnV30MZdo2",
+      "runId": "APCmAT2lf8O6sAgk2Svf2"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

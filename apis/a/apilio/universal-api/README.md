@@ -11,75 +11,80 @@ Apilio is a smart-home logic platform with a REST API for variables, conditions,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Boolean Variables](actions/list-boolean-variables.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/apilio/latest/actions/list-boolean-variables?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apilio/actions/list-boolean-variables/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (19)
 
 ### Boolean Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Boolean Variable](actions/get-boolean-variable.md) | GET |  |
-| [List Boolean Variables](actions/list-boolean-variables.md) | GET |  |
-| [Update Boolean Variable](actions/update-boolean-variable.md) | PUT |  |
+| [Get Boolean Variable](actions/get-boolean-variable.md) | read |  |
+| [List Boolean Variables](actions/list-boolean-variables.md) | read |  |
+| [Update Boolean Variable](actions/update-boolean-variable.md) | update |  |
 
 ### Condition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Conditions](actions/list-conditions.md) | GET |  |
+| [List Conditions](actions/list-conditions.md) | read |  |
 
 ### Logicblock
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Evaluate Logicblock](actions/evaluate-logicblock.md) | PUT |  |
-| [List Logicblocks](actions/list-logicblocks.md) | GET |  |
-| [Set Logicblock Active State](actions/set-logicblock-active-state.md) | PUT |  |
+| [Evaluate Logicblock](actions/evaluate-logicblock.md) | update |  |
+| [List Logicblocks](actions/list-logicblocks.md) | read |  |
+| [Set Logicblock Active State](actions/set-logicblock-active-state.md) | update |  |
 
 ### Numeric Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Numeric Variable](actions/get-numeric-variable.md) | GET |  |
-| [List Numeric Variables](actions/list-numeric-variables.md) | GET |  |
-| [Update Numeric Variable](actions/update-numeric-variable.md) | PUT |  |
+| [Get Numeric Variable](actions/get-numeric-variable.md) | read |  |
+| [List Numeric Variables](actions/list-numeric-variables.md) | read |  |
+| [Update Numeric Variable](actions/update-numeric-variable.md) | update |  |
 
 ### String Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get String Variable](actions/get-string-variable.md) | GET |  |
-| [List String Variables](actions/list-string-variables.md) | GET |  |
-| [Update String Variable](actions/update-string-variable.md) | PUT |  |
+| [Get String Variable](actions/get-string-variable.md) | read |  |
+| [List String Variables](actions/list-string-variables.md) | read |  |
+| [Update String Variable](actions/update-string-variable.md) | update |  |
 
 ### Time Condition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Time Condition](actions/get-time-condition.md) | GET |  |
-| [List Time Conditions](actions/list-time-conditions.md) | GET |  |
+| [Get Time Condition](actions/get-time-condition.md) | read |  |
+| [List Time Conditions](actions/list-time-conditions.md) | read |  |
 
 ### Tuya Condition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tuya Condition](actions/get-tuya-condition.md) | GET |  |
-| [List Tuya Conditions](actions/list-tuya-conditions.md) | GET |  |
+| [Get Tuya Condition](actions/get-tuya-condition.md) | read |  |
+| [List Tuya Conditions](actions/list-tuya-conditions.md) | read |  |
 
 ### Variable Condition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Variable Condition](actions/get-variable-condition.md) | GET |  |
-| [List Variable Conditions](actions/list-variable-conditions.md) | GET |  |
+| [Get Variable Condition](actions/get-variable-condition.md) | read |  |
+| [List Variable Conditions](actions/list-variable-conditions.md) | read |  |
 

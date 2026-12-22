@@ -3,30 +3,32 @@
 Creates a new site script in Thinkific.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/thinkific/latest/actions/create-site-script
+POST https://connect.mindcloud.co/v2/universal/apps/thinkific/actions/create-site-script/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Thinkific `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Thinkific `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/thinkific/latest/actions/create-site-script" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/thinkific/actions/create-site-script/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "category": "string",
-  "description": "string",
-  "name": "Ava Chen",
-  "pageScopes[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "category": "string",
+    "description": "string",
+    "name": "Ava Chen",
+    "pageScopes[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/thinkific/latest/actions/create-site-script', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/thinkific/actions/create-site-script/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/thinkifi
   },
   body: JSON.stringify({
     connectionId,
-    "category": "string",
-    "description": "string",
-    "name": "Ava Chen",
-    "pageScopes[]": ["string"]
+    arguments: {
+      "category": "string",
+      "description": "string",
+      "name": "Ava Chen",
+      "pageScopes[]": ["string"]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

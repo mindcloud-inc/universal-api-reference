@@ -11,111 +11,116 @@ Manage jobs, customers, quotes, and invoices in Simpro
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Companies](actions/list-companies.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/simpro/latest/actions/list-companies?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simpro/actions/list-companies/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Catalog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Catalog Item](actions/get-catalog-item.md) | GET |  |
-| [List Catalogs](actions/list-catalogs.md) | GET |  |
+| [Get Catalog Item](actions/get-catalog-item.md) | read |  |
+| [List Catalogs](actions/list-catalogs.md) | read |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
+| [Get Company](actions/get-company.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
 
 ### Customer Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customer Payments](actions/list-customer-payments.md) | GET |  |
+| [List Customer Payments](actions/list-customer-payments.md) | read |  |
 
 ### Inventory Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inventory Items](actions/list-inventory-items.md) | GET |  |
+| [List Inventory Items](actions/list-inventory-items.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST |  |
-| [Get Job](actions/get-job.md) | GET |  |
-| [List Jobs](actions/list-jobs.md) | GET |  |
-| [Update Job](actions/update-job.md) | PUT |  |
+| [Create Job](actions/create-job.md) | create |  |
+| [Get Job](actions/get-job.md) | read |  |
+| [List Jobs](actions/list-jobs.md) | read |  |
+| [Update Job](actions/update-job.md) | update |  |
 
 ### Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Quote](actions/create-quote.md) | POST |  |
-| [Get Quote](actions/get-quote.md) | GET |  |
-| [List Quotes](actions/list-quotes.md) | GET |  |
-| [Update Quote](actions/update-quote.md) | PUT |  |
+| [Create Quote](actions/create-quote.md) | create |  |
+| [Get Quote](actions/get-quote.md) | read |  |
+| [List Quotes](actions/list-quotes.md) | read |  |
+| [Update Quote](actions/update-quote.md) | update |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Schedules](actions/list-schedules.md) | GET |  |
+| [List Schedules](actions/list-schedules.md) | read |  |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Site](actions/create-site.md) | POST |  |
-| [Get Site](actions/get-site.md) | GET |  |
-| [List Sites](actions/list-sites.md) | GET |  |
-| [Update Site](actions/update-site.md) | PUT |  |
+| [Create Site](actions/create-site.md) | create |  |
+| [Get Site](actions/get-site.md) | read |  |
+| [List Sites](actions/list-sites.md) | read |  |
+| [Update Site](actions/update-site.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 
 ### Work Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Work Orders / Job Cards](actions/list-work-orders-job-cards.md) | GET |  |
+| [List Work Orders / Job Cards](actions/list-work-orders-job-cards.md) | read |  |
 

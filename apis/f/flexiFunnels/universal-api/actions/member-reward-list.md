@@ -3,30 +3,42 @@
 Retrieves member rewards from FlexiFunnels.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/flexiFunnels/latest/actions/member-reward-list
+POST https://connect.mindcloud.co/v2/universal/apps/flexiFunnels/actions/member-reward-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FlexiFunnels `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FlexiFunnels `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flexiFunnels/latest/actions/member-reward-list?connectionId=$CONNECTION_ID&funnelPageId=1027516&courseId=91090&lessonId=545366" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flexiFunnels/actions/member-reward-list/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "funnelPageId": "1027516",
+    "courseId": "91090",
+    "lessonId": "545366"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "funnelPageId": "1027516",
-  "courseId": "91090",
-  "lessonId": "545366"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flexiFunnels/latest/actions/member-reward-list?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flexiFunnels/actions/member-reward-list/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "funnelPageId": "1027516",
+      "courseId": "91090",
+      "lessonId": "545366"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Planfix connection described in [au
 Retrieves tasks from Planfix.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/planfix/latest/actions/list-tasks?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/planfix/actions/list-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/planfix/latest/actions/list-tasks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/planfix/actions/list-tasks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,18 +55,20 @@ See the full [List Tasks action reference](actions/list-tasks.md), or [try it in
 Creates a new task comment in Planfix.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/planfix/latest/actions/add-task-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/planfix/actions/add-task-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1,
-  "description": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1,
+    "description": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/planfix/latest/actions/add-task-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/planfix/actions/add-task-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/planfix/
   },
   body: JSON.stringify({
     connectionId,
-    "id": 1,
-    "description": "string"
+    arguments: {
+      "id": 1,
+      "description": "string"
+    }
   })
 });
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Lob connection described in [authen
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lob/latest/actions/list-addresses?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lob/actions/list-addresses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lob/latest/actions/list-addresses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lob/actions/list-addresses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,21 +63,23 @@ See the full [List Addresses action reference](actions/list-addresses.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lob/latest/actions/bulk-verify-international-addresses" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lob/actions/bulk-verify-international-addresses/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "addresses[]": [
-    {}
-  ],
-  "addresses[].primaryLine": "string",
-  "addresses[].country": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "addresses[]": [
+      {}
+    ],
+    "addresses[].primaryLine": "string",
+    "addresses[].country": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lob/latest/actions/bulk-verify-international-addresses', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lob/actions/bulk-verify-international-addresses/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,9 +87,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lob/late
   },
   body: JSON.stringify({
     connectionId,
-    "addresses[]": [{}],
-    "addresses[].primaryLine": "string",
-    "addresses[].country": "string"
+    arguments: {
+      "addresses[]": [{}],
+      "addresses[].primaryLine": "string",
+      "addresses[].country": "string"
+    }
   })
 });
 

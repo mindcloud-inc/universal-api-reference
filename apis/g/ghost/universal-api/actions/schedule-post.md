@@ -3,37 +3,41 @@
 Schedules a post in Ghost.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/ghost/latest/actions/schedule-post
+POST https://connect.mindcloud.co/v2/universal/apps/ghost/actions/schedule-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ghost `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ghost `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ghost/latest/actions/schedule-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ghost/actions/schedule-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "69b2eb108186310001a3957b",
-  "posts[].updatedAt": "2026-03-12T16:34:24.000Z",
-  "posts[].publishedAt": "2026-03-13T16:45:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "69b2eb108186310001a3957b",
+    "posts[].updatedAt": "2026-03-12T16:34:24.000Z",
+    "posts[].publishedAt": "2026-03-13T16:45:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ghost/latest/actions/schedule-post', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ghost/actions/schedule-post/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "69b2eb108186310001a3957b",
-    "posts[].updatedAt": "2026-03-12T16:34:24.000Z",
-    "posts[].publishedAt": "2026-03-13T16:45:00.000Z"
+    arguments: {
+      "id": "69b2eb108186310001a3957b",
+      "posts[].updatedAt": "2026-03-12T16:34:24.000Z",
+      "posts[].publishedAt": "2026-03-13T16:45:00.000Z"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

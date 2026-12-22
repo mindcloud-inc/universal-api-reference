@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PiAPI/Wanx connection described in 
 Retrieves account info from PiAPI/Wanx.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPIWanx/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIWanx/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/piAPIWanx/latest/actions/get-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIWanx/actions/get-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,20 +49,22 @@ See the full [Get Account Info action reference](actions/get-account-info.md), o
 Creates a camera-controlled video task in PiAPI/Wanx.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIWanx/latest/actions/create-image-to-video-control-camera" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIWanx/actions/create-image-to-video-control-camera/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.image": "https://i.ibb.co/wbw9GLY/girl.webp",
-  "input.control_camera_settings[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.image": "https://i.ibb.co/wbw9GLY/girl.webp",
+    "input.control_camera_settings[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIWanx/latest/actions/create-image-to-video-control-camera', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIWanx/actions/create-image-to-video-control-camera/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,8 +72,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIWan
   },
   body: JSON.stringify({
     connectionId,
-    "input.image": "https://i.ibb.co/wbw9GLY/girl.webp",
-    "input.control_camera_settings[]": [{}]
+    arguments: {
+      "input.image": "https://i.ibb.co/wbw9GLY/girl.webp",
+      "input.control_camera_settings[]": [{}]
+    }
   })
 });
 

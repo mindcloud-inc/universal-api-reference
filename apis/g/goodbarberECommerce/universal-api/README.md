@@ -11,117 +11,124 @@ Manage catalog, customers, orders, promotions, loyalty, push, and analytics for 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goodbarberECommerce/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goodbarberECommerce/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (31)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Front JWT](actions/validate-front-jwt.md) | GET |  |
+| [Validate Front JWT](actions/validate-front-jwt.md) | read |  |
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection](actions/get-collection.md) | GET |  |
-| [List Collections](actions/list-collections.md) | GET |  |
+| [Get Collection](actions/get-collection.md) | read |  |
+| [List Collections](actions/list-collections.md) | read |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Invoice](actions/get-order-invoice.md) | GET |  |
+| [Get Order Invoice](actions/get-order-invoice.md) | read |  |
 
 ### Loyalty Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Loyalty Points](actions/get-user-loyalty-points.md) | GET |  |
+| [Get User Loyalty Points](actions/get-user-loyalty-points.md) | read |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order](actions/get-order.md) | GET |  |
-| [List Orders](actions/list-orders.md) | GET |  |
+| [Get Order](actions/get-order.md) | read |  |
+| [List Orders](actions/list-orders.md) | read |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Delete Product](actions/delete-product.md) | DELETE |  |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Delete Product](actions/delete-product.md) | delete |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Product Paragraph
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Product Paragraphs](actions/list-product-paragraphs.md) | GET |  |
+| [List Product Paragraphs](actions/list-product-paragraphs.md) | read |  |
 
 ### Product Variant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Variant](actions/get-product-variant.md) | GET |  |
+| [Get Product Variant](actions/get-product-variant.md) | read |  |
 
 ### Prospect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Prospect](actions/get-prospect.md) | GET |  |
-| [List Prospects](actions/list-prospects.md) | GET |  |
+| [Get Prospect](actions/get-prospect.md) | read |  |
+| [List Prospects](actions/list-prospects.md) | read |  |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Shipping](actions/get-order-shipping.md) | GET |  |
+| [Get Order Shipping](actions/get-order-shipping.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### Traffic Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page Views Per Week Day](actions/get-page-views-per-week-day.md) | GET |  |
-| [List App Downloads](actions/list-app-downloads.md) | GET |  |
-| [List App Global Downloads](actions/list-app-global-downloads.md) | GET |  |
-| [List App Launches](actions/list-app-launches.md) | GET |  |
-| [List Page Views](actions/list-page-views.md) | GET |  |
-| [List Session Times](actions/list-session-times.md) | GET |  |
-| [List Unique App Launches](actions/list-unique-app-launches.md) | GET |  |
+| [Get Page Views Per Week Day](actions/get-page-views-per-week-day.md) | read |  |
+| [List App Downloads](actions/list-app-downloads.md) | read |  |
+| [List App Global Downloads](actions/list-app-global-downloads.md) | read |  |
+| [List App Launches](actions/list-app-launches.md) | read |  |
+| [List Page Views](actions/list-page-views.md) | read |  |
+| [List Session Times](actions/list-session-times.md) | read |  |
+| [List Unique App Launches](actions/list-unique-app-launches.md) | read |  |
 
 ### Variant Option
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Variant Option](actions/create-variant-option.md) | POST |  |
-| [Delete Variant Option](actions/delete-variant-option.md) | DELETE |  |
-| [List Variant Options](actions/list-variant-options.md) | GET |  |
-| [Update Variant Option](actions/update-variant-option.md) | PUT |  |
+| [Create Variant Option](actions/create-variant-option.md) | create |  |
+| [Delete Variant Option](actions/delete-variant-option.md) | delete |  |
+| [List Variant Options](actions/list-variant-options.md) | read |  |
+| [Update Variant Option](actions/update-variant-option.md) | update |  |
 

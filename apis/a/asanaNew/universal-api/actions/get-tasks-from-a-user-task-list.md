@@ -3,32 +3,44 @@
 Retrieves tasks from a user task list in Asana.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/get-tasks-from-a-user-task-list
+POST https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/get-tasks-from-a-user-task-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/get-tasks-from-a-user-task-list?connectionId=$CONNECTION_ID&limit=25&offset=0&userTaskListGid=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/get-tasks-from-a-user-task-list/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userTaskListGid": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "userTaskListGid": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/get-tasks-from-a-user-task-list?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/get-tasks-from-a-user-task-list/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userTaskListGid": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

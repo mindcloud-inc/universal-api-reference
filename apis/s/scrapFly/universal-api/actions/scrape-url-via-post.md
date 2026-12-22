@@ -3,25 +3,27 @@
 Creates a new page scrape in ScrapFly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/scrapFly/latest/actions/scrape-url-via-post
+POST https://connect.mindcloud.co/v2/universal/apps/scrapFly/actions/scrape-url-via-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ScrapFly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ScrapFly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scrapFly/latest/actions/scrape-url-via-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapFly/actions/scrape-url-via-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://httpbin.dev/anything"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://httpbin.dev/anything"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapFly/latest/actions/scrape-url-via-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapFly/actions/scrape-url-via-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapFly
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://httpbin.dev/anything"
+    arguments: {
+      "url": "https://httpbin.dev/anything"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,71 +11,76 @@ Create direct mail and print orders
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Orders](actions/list-orders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quantumDigital/latest/actions/list-orders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quantumDigital/actions/list-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Dashboard Access](actions/check-dashboard-access.md) | GET |  |
-| [Get Account Extra Data](actions/get-account-extra-data.md) | GET |  |
-| [Sign Up](actions/sign-up.md) | POST |  |
-| [Update API Account Mode](actions/update-api-account-mode.md) | PUT |  |
+| [Check Dashboard Access](actions/check-dashboard-access.md) | read |  |
+| [Get Account Extra Data](actions/get-account-extra-data.md) | read |  |
+| [Sign Up](actions/sign-up.md) | create |  |
+| [Update API Account Mode](actions/update-api-account-mode.md) | update |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Designs](actions/list-user-designs.md) | GET |  |
+| [List User Designs](actions/list-user-designs.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Lists](actions/list-user-lists.md) | GET |  |
+| [List User Lists](actions/list-user-lists.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Provinces](actions/list-provinces.md) | GET |  |
+| [List Provinces](actions/list-provinces.md) | read |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Orders](actions/list-orders.md) | GET |  |
+| [List Orders](actions/list-orders.md) | read |  |
 
 ### Payment Methods
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment Method](actions/create-payment-method.md) | POST |  |
-| [Delete Payment Method](actions/delete-payment-method.md) | DELETE |  |
-| [List Payment Methods](actions/list-payment-methods.md) | GET |  |
-| [Update Payment Method](actions/update-payment-method.md) | PUT |  |
+| [Create Payment Method](actions/create-payment-method.md) | create |  |
+| [Delete Payment Method](actions/delete-payment-method.md) | delete |  |
+| [List Payment Methods](actions/list-payment-methods.md) | read |  |
+| [Update Payment Method](actions/update-payment-method.md) | update |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Login Email](actions/update-login-email.md) | PUT |  |
-| [Update Password](actions/update-password.md) | PUT |  |
+| [Update Login Email](actions/update-login-email.md) | update |  |
+| [Update Password](actions/update-password.md) | update |  |
 

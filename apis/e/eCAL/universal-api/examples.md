@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ECAL connection described in [authe
 Retrieves calendars from ECAL.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eCAL/latest/actions/list-calendars?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eCAL/actions/list-calendars/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eCAL/latest/actions/list-calendars?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eCAL/actions/list-calendars/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,27 +65,31 @@ See the full [List Calendars action reference](actions/list-calendars.md), or [t
 Adds calendar subscriptions to an ECAL subscriber.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/eCAL/latest/actions/add-subscriber-subscriptions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eCAL/actions/add-subscriber-subscriptions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ecalId": "string",
-  "requestBody": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ecalId": "string",
+    "requestBody": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eCAL/latest/actions/add-subscriber-subscriptions', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eCAL/actions/add-subscriber-subscriptions/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "ecalId": "string",
-    "requestBody": {}
+    arguments: {
+      "ecalId": "string",
+      "requestBody": {}
+    }
   })
 });
 

@@ -3,28 +3,38 @@
 Finds papers in arXiv using a grouped query.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/arXiv/latest/actions/search-papers-with-grouped-query
+POST https://connect.mindcloud.co/v2/universal/apps/arXiv/actions/search-papers-with-grouped-query/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a arXiv `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a arXiv `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/arXiv/latest/actions/search-papers-with-grouped-query?connectionId=$CONNECTION_ID&searchQuery=(cat%3Acs.LG%20OR%20cat%3Acs.AI)%20AND%20ti%3Atransformer" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/arXiv/actions/search-papers-with-grouped-query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "searchQuery": "(cat:cs.LG OR cat:cs.AI) AND ti:transformer"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "searchQuery": "(cat:cs.LG OR cat:cs.AI) AND ti:transformer"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/arXiv/latest/actions/search-papers-with-grouped-query?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/arXiv/actions/search-papers-with-grouped-query/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "searchQuery": "(cat:cs.LG OR cat:cs.AI) AND ti:transformer"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

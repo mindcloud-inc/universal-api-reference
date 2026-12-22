@@ -3,29 +3,40 @@
 Checks whether ConvertHub supports a specific format conversion.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/check-conversion-support
+POST https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/check-conversion-support/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ConvertHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ConvertHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/check-conversion-support?connectionId=$CONNECTION_ID&sourceFormat=docx&targetFormat=pdf" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/check-conversion-support/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceFormat": "docx",
+    "targetFormat": "pdf"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sourceFormat": "docx",
-  "targetFormat": "pdf"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/check-conversion-support?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/check-conversion-support/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sourceFormat": "docx",
+      "targetFormat": "pdf"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

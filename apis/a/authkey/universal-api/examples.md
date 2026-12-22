@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Authkey connection described in [au
 Retrieves the current account balance from Authkey.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/authkey/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/authkey/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/authkey/latest/actions/get-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/authkey/actions/get-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,18 +55,20 @@ See the full [Get Balance action reference](actions/get-balance.md), or [try it 
 Sends a templated email through Authkey.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/authkey/latest/actions/send-email-from-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/authkey/actions/send-email-from-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "apps@mindcloud.co",
-  "mid": "1001"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "apps@mindcloud.co",
+    "mid": "1001"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/authkey/latest/actions/send-email-from-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/authkey/actions/send-email-from-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/authkey/
   },
   body: JSON.stringify({
     connectionId,
-    "email": "apps@mindcloud.co",
-    "mid": "1001"
+    arguments: {
+      "email": "apps@mindcloud.co",
+      "mid": "1001"
+    }
   })
 });
 

@@ -11,111 +11,118 @@ Automate LinkedIn outreach, email campaigns, and lead follow-up
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List LinkedIn Accounts](actions/list-linked-in-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesrobot/latest/actions/list-linked-in-accounts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesrobot/actions/list-linked-in-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (30)
 
 ### Ai Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create AI Variable](actions/create-ai-variable.md) | POST |  |
-| [List AI Variables](actions/list-ai-variables.md) | GET |  |
+| [Create AI Variable](actions/create-ai-variable.md) | create |  |
+| [List AI Variables](actions/list-ai-variables.md) | read |  |
 
 ### Blacklist
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Copy Blacklist From LinkedIn Account](actions/copy-blacklist-from-linked-in-account.md) | PUT |  |
-| [Update Blacklist](actions/update-blacklist.md) | PUT |  |
+| [Copy Blacklist From LinkedIn Account](actions/copy-blacklist-from-linked-in-account.md) | update |  |
+| [Update Blacklist](actions/update-blacklist.md) | update |  |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Campaign Sequence Steps](actions/add-campaign-sequence-steps.md) | PUT |  |
-| [Create Campaign](actions/create-campaign.md) | POST |  |
-| [List Campaigns](actions/list-campaigns.md) | GET |  |
-| [Pause Or Resume Campaign](actions/pause-or-resume-campaign.md) | PUT |  |
-| [Start Campaign](actions/start-campaign.md) | PUT |  |
-| [Update Campaign Configuration](actions/update-campaign-configuration.md) | PUT |  |
+| [Add Campaign Sequence Steps](actions/add-campaign-sequence-steps.md) | update |  |
+| [Create Campaign](actions/create-campaign.md) | create |  |
+| [List Campaigns](actions/list-campaigns.md) | read |  |
+| [Pause Or Resume Campaign](actions/pause-or-resume-campaign.md) | update |  |
+| [Start Campaign](actions/start-campaign.md) | update |  |
+| [Update Campaign Configuration](actions/update-campaign-configuration.md) | update |  |
 
 ### Campaign Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Stats](actions/get-campaign-stats.md) | GET |  |
+| [Get Campaign Stats](actions/get-campaign-stats.md) | read |  |
 
 ### Inbox
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sync LinkedIn Inbox](actions/sync-linked-in-inbox.md) | PUT |  |
+| [Sync LinkedIn Inbox](actions/sync-linked-in-inbox.md) | update |  |
 
 ### Inbox Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Tag Chat](actions/tag-chat.md) | PUT |  |
+| [Tag Chat](actions/tag-chat.md) | update |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Post LinkedIn Job](actions/post-linked-in-job.md) | POST |  |
+| [Post LinkedIn Job](actions/post-linked-in-job.md) | create |  |
 
 ### Linkedin Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check LinkedIn Email Availability](actions/check-linked-in-email-availability.md) | GET |  |
-| [Get LinkedIn Auth URL](actions/get-linked-in-auth-url.md) | POST |  |
-| [List LinkedIn Accounts](actions/list-linked-in-accounts.md) | GET |  |
-| [Update Daily Quotas](actions/update-daily-quotas.md) | PUT |  |
-| [Update Pending Invite Settings](actions/update-pending-invite-settings.md) | PUT |  |
+| [Check LinkedIn Email Availability](actions/check-linked-in-email-availability.md) | read |  |
+| [Get LinkedIn Auth URL](actions/get-linked-in-auth-url.md) | create |  |
+| [List LinkedIn Accounts](actions/list-linked-in-accounts.md) | read |  |
+| [Update Daily Quotas](actions/update-daily-quotas.md) | update |  |
+| [Update Pending Invite Settings](actions/update-pending-invite-settings.md) | update |  |
 
 ### Linkedin Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get LinkedIn Posts](actions/get-linked-in-posts.md) | GET |  |
+| [Get LinkedIn Posts](actions/get-linked-in-posts.md) | read |  |
 
 ### Linkedin Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get LinkedIn Profile Data](actions/get-linked-in-profile-data.md) | GET |  |
+| [Get LinkedIn Profile Data](actions/get-linked-in-profile-data.md) | read |  |
 
 ### Prospect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Single Prospect](actions/add-single-prospect.md) | POST |  |
-| [Delete Prospects](actions/delete-prospects.md) | DELETE |  |
-| [Get Prospect Status](actions/get-prospect-status.md) | GET |  |
-| [Import Prospects From CSV](actions/import-prospects-from-csv.md) | POST |  |
-| [Import Prospects From LinkedIn URL](actions/import-prospects-from-linked-in-url.md) | POST |  |
-| [List Campaign Prospects](actions/list-campaign-prospects.md) | GET |  |
-| [Pause Prospect](actions/pause-prospect.md) | PUT |  |
+| [Add Single Prospect](actions/add-single-prospect.md) | create |  |
+| [Delete Prospects](actions/delete-prospects.md) | delete |  |
+| [Get Prospect Status](actions/get-prospect-status.md) | read |  |
+| [Import Prospects From CSV](actions/import-prospects-from-csv.md) | create |  |
+| [Import Prospects From LinkedIn URL](actions/import-prospects-from-linked-in-url.md) | create |  |
+| [List Campaign Prospects](actions/list-campaign-prospects.md) | read |  |
+| [Pause Prospect](actions/pause-prospect.md) | update |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Schedule](actions/update-schedule.md) | PUT |  |
+| [Update Schedule](actions/update-schedule.md) | update |  |
 
 ### Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stats Range](actions/get-stats-range.md) | GET |  |
+| [Get Stats Range](actions/get-stats-range.md) | read |  |
 

@@ -3,28 +3,38 @@
 Retrieves tracking results for a Ship24 tracker ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ship24/latest/actions/get-tracker-results-by-tracker-id
+POST https://connect.mindcloud.co/v2/universal/apps/ship24/actions/get-tracker-results-by-tracker-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ship24 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ship24 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ship24/latest/actions/get-tracker-results-by-tracker-id?connectionId=$CONNECTION_ID&trackerId=26148317-7502-d3ac-44a9-546d240ac0dd" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ship24/actions/get-tracker-results-by-tracker-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "trackerId": "26148317-7502-d3ac-44a9-546d240ac0dd"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "trackerId": "26148317-7502-d3ac-44a9-546d240ac0dd"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ship24/latest/actions/get-tracker-results-by-tracker-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ship24/actions/get-tracker-results-by-tracker-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "trackerId": "26148317-7502-d3ac-44a9-546d240ac0dd"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

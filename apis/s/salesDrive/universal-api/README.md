@@ -11,121 +11,126 @@ SalesDrive is a Ukrainian CRM for online stores and sales teams, with API covera
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Order Statuses](actions/list-order-statuses.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesDrive/latest/actions/list-order-statuses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesDrive/actions/list-order-statuses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Act
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Acts](actions/list-acts.md) | GET | Retrieves a list of act documents from SalesDrive. |
+| [List Acts](actions/list-acts.md) | read | Retrieves a list of act documents from SalesDrive. |
 
 ### Cash Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cash Orders](actions/list-cash-orders.md) | GET | Retrieves a list of cash orders from SalesDrive. |
+| [List Cash Orders](actions/list-cash-orders.md) | read | Retrieves a list of cash orders from SalesDrive. |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upsert Categories](actions/upsert-categories.md) | PUT | Creates or updates categories in SalesDrive. |
+| [Upsert Categories](actions/upsert-categories.md) | update | Creates or updates categories in SalesDrive. |
 
 ### Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Checks](actions/list-checks.md) | GET | Retrieves a list of checks from SalesDrive. |
+| [List Checks](actions/list-checks.md) | read | Retrieves a list of checks from SalesDrive. |
 
 ### Contract
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contracts](actions/list-contracts.md) | GET | Retrieves a list of contracts from SalesDrive. |
+| [List Contracts](actions/list-contracts.md) | read | Retrieves a list of contracts from SalesDrive. |
 
 ### Currency Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currency Rates](actions/list-currency-rates.md) | GET | Retrieves current currency rates from SalesDrive. |
-| [Update Currency Rates](actions/update-currency-rates.md) | PUT | Updates current currency rates in SalesDrive. |
+| [List Currency Rates](actions/list-currency-rates.md) | read | Retrieves current currency rates from SalesDrive. |
+| [Update Currency Rates](actions/update-currency-rates.md) | update | Updates current currency rates in SalesDrive. |
 
 ### Delivery Method
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Delivery Methods](actions/list-delivery-methods.md) | GET | Retrieves available delivery methods from SalesDrive. |
+| [List Delivery Methods](actions/list-delivery-methods.md) | read | Retrieves available delivery methods from SalesDrive. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves a list of invoices from SalesDrive. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves a list of invoices from SalesDrive. |
 
 ### Manager
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Manager By Phone Number](actions/get-manager-by-phone-number.md) | GET | Retrieves manager and contact details by phone number in SalesDrive. |
+| [Get Manager By Phone Number](actions/get-manager-by-phone-number.md) | read | Retrieves manager and contact details by phone number in SalesDrive. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in SalesDrive. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves a list of orders from SalesDrive. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in SalesDrive. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in SalesDrive. |
+| [List Orders](actions/list-orders.md) | read | Retrieves a list of orders from SalesDrive. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in SalesDrive. |
 
 ### Order Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Order Note](actions/add-order-note.md) | POST | Adds a note to an order in SalesDrive. |
+| [Add Order Note](actions/add-order-note.md) | create | Adds a note to an order in SalesDrive. |
 
 ### Order Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Statuses](actions/list-order-statuses.md) | GET | Retrieves available order statuses from SalesDrive. |
+| [List Order Statuses](actions/list-order-statuses.md) | read | Retrieves available order statuses from SalesDrive. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payments](actions/list-payments.md) | GET | Retrieves a list of payments from SalesDrive. |
+| [List Payments](actions/list-payments.md) | read | Retrieves a list of payments from SalesDrive. |
 
 ### Payment Method
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Methods](actions/list-payment-methods.md) | GET | Retrieves available payment methods from SalesDrive. |
+| [List Payment Methods](actions/list-payment-methods.md) | read | Retrieves available payment methods from SalesDrive. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upsert Products](actions/upsert-products.md) | PUT | Creates or updates products in SalesDrive. |
+| [Upsert Products](actions/upsert-products.md) | update | Creates or updates products in SalesDrive. |
 
 ### Product Arrival
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Product Arrivals](actions/list-product-arrivals.md) | GET | Retrieves product arrival records from SalesDrive. |
+| [List Product Arrivals](actions/list-product-arrivals.md) | read | Retrieves product arrival records from SalesDrive. |
 
 ### Sales Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sales Invoices](actions/list-sales-invoices.md) | GET | Retrieves a list of sales invoices from SalesDrive. |
+| [List Sales Invoices](actions/list-sales-invoices.md) | read | Retrieves a list of sales invoices from SalesDrive. |
 

@@ -11,132 +11,137 @@ Extract, monitor, and enrich web data across search and marketplace sites
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Usage](actions/get-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hasData/latest/actions/get-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hasData/actions/get-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Batch Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Batch Scrape Job](actions/get-batch-scrape-job.md) | GET | Retrieves a batch scrape job from HasData. |
-| [Submit Batch Scrape Job](actions/submit-batch-scrape-job.md) | GET | Submits a batch web scrape job to HasData. |
+| [Get Batch Scrape Job](actions/get-batch-scrape-job.md) | read | Retrieves a batch scrape job from HasData. |
+| [Submit Batch Scrape Job](actions/submit-batch-scrape-job.md) | read | Submits a batch web scrape job to HasData. |
 
 ### Batch Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Batch Scrape Results](actions/list-batch-scrape-results.md) | GET | Retrieves results for a HasData batch scrape job. |
+| [List Batch Scrape Results](actions/list-batch-scrape-results.md) | read | Retrieves results for a HasData batch scrape job. |
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Shopify Collections](actions/list-shopify-collections.md) | GET | Retrieves Shopify collections from HasData. |
+| [List Shopify Collections](actions/list-shopify-collections.md) | read | Retrieves Shopify collections from HasData. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Events](actions/search-google-events.md) | GET | Retrieves Google Events results from HasData. |
+| [Search Google Events](actions/search-google-events.md) | read | Retrieves Google Events results from HasData. |
 
 ### Flight
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Flights](actions/search-google-flights.md) | GET | Retrieves Google Flights results from HasData. |
+| [Search Google Flights](actions/search-google-flights.md) | read | Retrieves Google Flights results from HasData. |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Images](actions/search-google-images.md) | GET | Retrieves Google Images results from HasData. |
+| [Search Google Images](actions/search-google-images.md) | read | Retrieves Google Images results from HasData. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Indeed Job](actions/get-indeed-job.md) | GET | Retrieves an Indeed job from HasData. |
+| [Get Indeed Job](actions/get-indeed-job.md) | read | Retrieves an Indeed job from HasData. |
 
 ### Job Listing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Indeed Listings](actions/search-indeed-listings.md) | GET | Retrieves Indeed listings from HasData. |
+| [Search Indeed Listings](actions/search-indeed-listings.md) | read | Retrieves Indeed listings from HasData. |
 
 ### Listing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Airbnb Listings](actions/search-airbnb-listings.md) | GET | Retrieves Airbnb listings from HasData. |
-| [Search Redfin Listings](actions/search-redfin-listings.md) | GET | Retrieves Redfin listings from HasData. |
-| [Search Zillow Listings](actions/search-zillow-listings.md) | GET | Retrieves Zillow listings from HasData. |
+| [Search Airbnb Listings](actions/search-airbnb-listings.md) | read | Retrieves Airbnb listings from HasData. |
+| [Search Redfin Listings](actions/search-redfin-listings.md) | read | Retrieves Redfin listings from HasData. |
+| [Search Zillow Listings](actions/search-zillow-listings.md) | read | Retrieves Zillow listings from HasData. |
 
 ### News Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google News](actions/search-google-news.md) | GET | Retrieves Google News results from HasData. |
+| [Search Google News](actions/search-google-news.md) | read | Retrieves Google News results from HasData. |
 
 ### Place
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Yelp Place](actions/get-yelp-place.md) | GET | Retrieves a Yelp place from HasData. |
-| [Search Google Maps](actions/search-google-maps.md) | GET | Retrieves Google Maps search results from HasData. |
-| [Search Yelp Places](actions/search-yelp-places.md) | GET | Retrieves Yelp place results from HasData. |
+| [Get Yelp Place](actions/get-yelp-place.md) | read | Retrieves a Yelp place from HasData. |
+| [Search Google Maps](actions/search-google-maps.md) | read | Retrieves Google Maps search results from HasData. |
+| [Search Yelp Places](actions/search-yelp-places.md) | read | Retrieves Yelp place results from HasData. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Shopify Products](actions/list-shopify-products.md) | GET | Retrieves Shopify products from HasData. |
+| [List Shopify Products](actions/list-shopify-products.md) | read | Retrieves Shopify products from HasData. |
 
 ### Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Airbnb Property](actions/get-airbnb-property.md) | GET | Retrieves an Airbnb property from HasData. |
-| [Get Redfin Property](actions/get-redfin-property.md) | GET | Retrieves a Redfin property from HasData. |
-| [Get Zillow Property](actions/get-zillow-property.md) | GET | Retrieves a Zillow property from HasData. |
+| [Get Airbnb Property](actions/get-airbnb-property.md) | read | Retrieves an Airbnb property from HasData. |
+| [Get Redfin Property](actions/get-redfin-property.md) | read | Retrieves a Redfin property from HasData. |
+| [Get Zillow Property](actions/get-zillow-property.md) | read | Retrieves a Zillow property from HasData. |
 
 ### Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Google Maps Reviews](actions/list-google-maps-reviews.md) | GET | Retrieves Google Maps reviews from HasData. |
+| [List Google Maps Reviews](actions/list-google-maps-reviews.md) | read | Retrieves Google Maps reviews from HasData. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google SERP](actions/search-google-serp.md) | GET | Retrieves Google SERP results from HasData. |
-| [Search Google SERP Light](actions/search-google-serp-light.md) | GET | Retrieves Google SERP Light results from HasData. |
+| [Search Google SERP](actions/search-google-serp.md) | read | Retrieves Google SERP results from HasData. |
+| [Search Google SERP Light](actions/search-google-serp-light.md) | read | Retrieves Google SERP Light results from HasData. |
 
 ### Trend
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Google Trends](actions/search-google-trends.md) | GET | Retrieves Google Trends results from HasData. |
+| [Search Google Trends](actions/search-google-trends.md) | read | Retrieves Google Trends results from HasData. |
 
 ### Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage](actions/get-usage.md) | GET | Retrieves HasData usage and concurrency details. |
+| [Get Usage](actions/get-usage.md) | read | Retrieves HasData usage and concurrency details. |
 
 ### Web Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Scrape Web Page](actions/scrape-web-page.md) | GET | Retrieves scraped web page data from HasData. |
+| [Scrape Web Page](actions/scrape-web-page.md) | read | Retrieves scraped web page data from HasData. |
 

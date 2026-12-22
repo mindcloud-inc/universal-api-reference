@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Random Duck connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/randomDuck/latest/actions/get-duck-gif-by-number?connectionId=$CONNECTION_ID&num=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/randomDuck/actions/get-duck-gif-by-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "num": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "num": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/randomDuck/latest/actions/get-duck-gif-by-number?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/randomDuck/actions/get-duck-gif-by-number/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "num": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();

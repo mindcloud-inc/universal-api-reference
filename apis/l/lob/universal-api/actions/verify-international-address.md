@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lob/latest/actions/verify-international-address
+POST https://connect.mindcloud.co/v2/universal/apps/lob/actions/verify-international-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lob `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lob `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lob/latest/actions/verify-international-address" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lob/actions/verify-international-address/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "primaryLine": "string",
-  "country": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "primaryLine": "string",
+    "country": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lob/latest/actions/verify-international-address', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lob/actions/verify-international-address/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lob/late
   },
   body: JSON.stringify({
     connectionId,
-    "primaryLine": "string",
-    "country": "string"
+    arguments: {
+      "primaryLine": "string",
+      "country": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

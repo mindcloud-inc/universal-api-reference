@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Feedbin connection described in [au
 Retrieves a list of subscriptions from Feedbin.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/feedbin/latest/actions/list-subscriptions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feedbin/actions/list-subscriptions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/feedbin/latest/actions/list-subscriptions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feedbin/actions/list-subscriptions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +58,20 @@ See the full [List Subscriptions action reference](actions/list-subscriptions.md
 Creates a new saved search in Feedbin.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/feedbin/latest/actions/create-saved-search" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feedbin/actions/create-saved-search/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "query": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "query": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/feedbin/latest/actions/create-saved-search', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feedbin/actions/create-saved-search/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +79,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/feedbin/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "query": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "query": "string"
+    }
   })
 });
 

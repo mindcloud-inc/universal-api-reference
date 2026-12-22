@@ -3,28 +3,30 @@
 Creates a new customer in a Mailchimp e-commerce store.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/add-customer
+POST https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/add-customer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mailchimp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mailchimp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/add-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/add-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "store_id": "string",
-  "id": "string",
-  "email_address": "ava@example.com",
-  "opt_in_status": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "store_id": "string",
+    "id": "string",
+    "email_address": "ava@example.com",
+    "opt_in_status": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/add-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/add-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mailChim
   },
   body: JSON.stringify({
     connectionId,
-    "store_id": "string",
-    "id": "string",
-    "email_address": "ava@example.com",
-    "opt_in_status": true
+    arguments: {
+      "store_id": "string",
+      "id": "string",
+      "email_address": "ava@example.com",
+      "opt_in_status": true
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

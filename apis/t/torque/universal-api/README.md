@@ -11,144 +11,149 @@ Torque provides crypto checkout, product checkout links, wallet analytics, routi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Products](actions/get-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/torque/latest/actions/get-products?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/torque/actions/get-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Aave Market
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Aave Markets](actions/get-aave-markets.md) | GET |  |
+| [Get Aave Markets](actions/get-aave-markets.md) | read |  |
 
 ### Approval Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Enso Approval Transaction](actions/get-enso-approval-transaction.md) | GET |  |
+| [Get Enso Approval Transaction](actions/get-enso-approval-transaction.md) | read |  |
 
 ### Assistant Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chat With Assistant](actions/chat-with-assistant.md) | POST |  |
+| [Chat With Assistant](actions/chat-with-assistant.md) | create |  |
 
 ### Checkout Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Checkout Link](actions/generate-checkout-link.md) | POST |  |
+| [Generate Checkout Link](actions/generate-checkout-link.md) | create |  |
 
 ### Checkout Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Checkout Session](actions/generate-checkout-session.md) | POST |  |
+| [Generate Checkout Session](actions/generate-checkout-session.md) | create |  |
 
 ### Network
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Enso Networks](actions/get-enso-networks.md) | GET |  |
+| [Get Enso Networks](actions/get-enso-networks.md) | read |  |
 
 ### Non Tokenized Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Non Tokenized Positions](actions/get-non-tokenized-positions.md) | GET |  |
+| [Get Non Tokenized Positions](actions/get-non-tokenized-positions.md) | read |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Status](actions/get-order-status.md) | GET |  |
+| [Get Order Status](actions/get-order-status.md) | read |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET |  |
-| [Get Products](actions/get-products.md) | GET |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [Get Products](actions/get-products.md) | read |  |
 
 ### Subscription Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subscription Products](actions/get-subscription-products.md) | GET |  |
+| [Get Subscription Products](actions/get-subscription-products.md) | read |  |
 
 ### Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Enso Tokens](actions/get-enso-tokens.md) | GET |  |
+| [Get Enso Tokens](actions/get-enso-tokens.md) | read |  |
 
 ### Token Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Enso Balances](actions/get-enso-balances.md) | GET |  |
+| [Get Enso Balances](actions/get-enso-balances.md) | read |  |
 
 ### Token Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Token Prices](actions/get-token-prices.md) | GET |  |
+| [Get Token Prices](actions/get-token-prices.md) | read |  |
 
 ### Token Price History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Moralis Token Price History](actions/get-moralis-token-price-history.md) | GET |  |
-| [Get Token Price History](actions/get-token-price-history.md) | GET |  |
+| [Get Moralis Token Price History](actions/get-moralis-token-price-history.md) | read |  |
+| [Get Token Price History](actions/get-token-price-history.md) | read |  |
 
 ### Tokenized Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tokenized Positions](actions/get-tokenized-positions.md) | GET |  |
+| [Get Tokenized Positions](actions/get-tokenized-positions.md) | read |  |
 
 ### Top Gaining Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Top Gaining Tokens](actions/get-top-gaining-tokens.md) | GET |  |
+| [Get Top Gaining Tokens](actions/get-top-gaining-tokens.md) | read |  |
 
 ### Trade Route
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Enso Routes](actions/get-enso-routes.md) | GET |  |
+| [Get Enso Routes](actions/get-enso-routes.md) | read |  |
 
 ### Trending Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trending Tokens](actions/get-trending-tokens.md) | GET |  |
+| [Get Trending Tokens](actions/get-trending-tokens.md) | read |  |
 
 ### Wallet Pnl
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Wallet PnL](actions/get-wallet-pnl.md) | GET |  |
+| [Get Wallet PnL](actions/get-wallet-pnl.md) | read |  |
 
 ### Wallet Token Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Moralis Balances](actions/get-moralis-balances.md) | GET |  |
+| [Get Moralis Balances](actions/get-moralis-balances.md) | read |  |
 
 ### Wallet Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Wallet History](actions/get-wallet-history.md) | GET |  |
+| [Get Wallet History](actions/get-wallet-history.md) | read |  |
 

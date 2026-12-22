@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/satisMeter/latest/actions/insert-nps-survey-response
+POST https://connect.mindcloud.co/v2/universal/apps/satisMeter/actions/insert-nps-survey-response/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SatisMeter `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SatisMeter `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/satisMeter/latest/actions/insert-nps-survey-response" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/satisMeter/actions/insert-nps-survey-response/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "writeKey": "string",
-  "userId": "string",
-  "score": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "writeKey": "string",
+    "userId": "string",
+    "score": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/satisMeter/latest/actions/insert-nps-survey-response', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/satisMeter/actions/insert-nps-survey-response/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/satisMet
   },
   body: JSON.stringify({
     connectionId,
-    "writeKey": "string",
-    "userId": "string",
-    "score": 1
+    arguments: {
+      "writeKey": "string",
+      "userId": "string",
+      "score": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

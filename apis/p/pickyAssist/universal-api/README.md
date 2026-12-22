@@ -11,140 +11,145 @@ Picky Assist helps businesses automate customer communication across modern mess
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Balance](actions/get-account-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pickyAssist/latest/actions/get-account-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pickyAssist/actions/get-account-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (34)
 
 ### Account Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Balance](actions/get-account-balance.md) | GET |  |
+| [Get Account Balance](actions/get-account-balance.md) | read |  |
 
 ### Contact Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sending Contacts](actions/sending-contacts.md) | POST |  |
+| [Sending Contacts](actions/sending-contacts.md) | create |  |
 
 ### Delivery Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delivery Report](actions/delivery-report.md) | GET |  |
+| [Delivery Report](actions/delivery-report.md) | read |  |
 
 ### Device Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetching Device Status API](actions/fetching-device-status-api.md) | GET |  |
+| [Fetching Device Status API](actions/fetching-device-status-api.md) | read |  |
 
 ### Document Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sending Dynamic Document with Dynamic Message](actions/sending-dynamic-document-with-dynamic-message.md) | POST |  |
-| [Sending Static Document with Dynamic Message](actions/sending-static-document-with-dynamic-message.md) | POST |  |
+| [Sending Dynamic Document with Dynamic Message](actions/sending-dynamic-document-with-dynamic-message.md) | create |  |
+| [Sending Static Document with Dynamic Message](actions/sending-static-document-with-dynamic-message.md) | create |  |
 
 ### Group Media Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sending Media Files](actions/sending-media-files.md) | POST |  |
+| [Sending Media Files](actions/sending-media-files.md) | create |  |
 
 ### Group Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sending Text Message](actions/sending-text-message.md) | POST |  |
-| [Sending Text Message with Mention](actions/sending-text-message-with-mention.md) | POST |  |
+| [Sending Text Message](actions/sending-text-message.md) | create |  |
+| [Sending Text Message with Mention](actions/sending-text-message-with-mention.md) | create |  |
 
 ### Interactive Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sending Interactive Buttons Image with Call 2 Action URL](actions/sending-interactive-buttons-image-with-call2-action-url.md) | POST |  |
-| [Sending Interactive Buttons Text with Quick Replies](actions/sending-interactive-buttons-text-with-quick-replies.md) | POST |  |
-| [Sending Interactive Buttons URL & Phone Number](actions/sending-interactive-buttons-url-phone-number.md) | POST |  |
+| [Sending Interactive Buttons Image with Call 2 Action URL](actions/sending-interactive-buttons-image-with-call2-action-url.md) | create |  |
+| [Sending Interactive Buttons Text with Quick Replies](actions/sending-interactive-buttons-text-with-quick-replies.md) | create |  |
+| [Sending Interactive Buttons URL & Phone Number](actions/sending-interactive-buttons-url-phone-number.md) | create |  |
 
 ### Location Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sending Location](actions/sending-location.md) | POST |  |
+| [Sending Location](actions/sending-location.md) | create |  |
 
 ### Media Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sending Dynamic Image with Personalised Text](actions/sending-dynamic-image-with-personalised-text.md) | POST |  |
-| [Sending Media Messages - Image Static Caption](actions/sending-media-messages-image-static-caption.md) | POST |  |
-| [Sending Media Messages - Image With Dynamic Caption](actions/sending-media-messages-image-with-dynamic-caption.md) | POST |  |
-| [Sending Static Image with Dynamic Message](actions/sending-static-image-with-dynamic-message.md) | POST |  |
+| [Sending Dynamic Image with Personalised Text](actions/sending-dynamic-image-with-personalised-text.md) | create |  |
+| [Sending Media Messages - Image Static Caption](actions/sending-media-messages-image-static-caption.md) | create |  |
+| [Sending Media Messages - Image With Dynamic Caption](actions/sending-media-messages-image-with-dynamic-caption.md) | create |  |
+| [Sending Static Image with Dynamic Message](actions/sending-static-image-with-dynamic-message.md) | create |  |
 
 ### Message Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sending Bulk Messages](actions/sending-bulk-messages.md) | POST |  |
-| [Sending Dynamic Messages](actions/sending-dynamic-messages.md) | POST |  |
+| [Sending Bulk Messages](actions/sending-bulk-messages.md) | create |  |
+| [Sending Dynamic Messages](actions/sending-dynamic-messages.md) | create |  |
 
 ### Template Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Status of All Templates](actions/get-status-of-all-templates.md) | GET |  |
-| [Template API Status with Template ID](actions/template-api-status-with-template-id.md) | GET |  |
+| [Get Status of All Templates](actions/get-status-of-all-templates.md) | read |  |
+| [Template API Status with Template ID](actions/template-api-status-with-template-id.md) | read |  |
 
 ### Two Step Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [2 Step Verification Disable](actions/step-verification-disable.md) | PUT |  |
-| [2 Step Verification Enable](actions/step-verification-enable.md) | PUT |  |
+| [2 Step Verification Disable](actions/step-verification-disable.md) | update |  |
+| [2 Step Verification Enable](actions/step-verification-enable.md) | update |  |
 
 ### Whatsapp Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Group Admin](actions/add-group-admin.md) | PUT |  |
-| [Create Group](actions/create-group.md) | POST |  |
-| [Fetch Group Details](actions/fetch-group-details.md) | GET |  |
-| [Group Delete Actions](actions/group-delete-actions.md) | DELETE |  |
-| [Update Group Info](actions/update-group-info.md) | PUT |  |
+| [Add Group Admin](actions/add-group-admin.md) | update |  |
+| [Create Group](actions/create-group.md) | create |  |
+| [Fetch Group Details](actions/fetch-group-details.md) | read |  |
+| [Group Delete Actions](actions/group-delete-actions.md) | delete |  |
+| [Update Group Info](actions/update-group-info.md) | update |  |
 
 ### Whatsapp Group Invite Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate New Invite Link](actions/generate-new-invite-link.md) | PUT |  |
+| [Generate New Invite Link](actions/generate-new-invite-link.md) | update |  |
 
 ### Whatsapp Group Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove Group Members / Admin](actions/remove-group-members-admin.md) | DELETE |  |
+| [Remove Group Members / Admin](actions/remove-group-members-admin.md) | delete |  |
 
 ### Whatsapp Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [WhatsApp Profile API](actions/whats-app-profile-api.md) | PUT |  |
+| [WhatsApp Profile API](actions/whats-app-profile-api.md) | update |  |
 
 ### Whatsapp Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Template API Request - Document](actions/template-api-request-document.md) | POST |  |
-| [Template API Request - Image](actions/template-api-request-image.md) | POST |  |
-| [Template API Request - Text](actions/template-api-request-text.md) | POST |  |
+| [Template API Request - Document](actions/template-api-request-document.md) | create |  |
+| [Template API Request - Image](actions/template-api-request-image.md) | create |  |
+| [Template API Request - Text](actions/template-api-request-text.md) | create |  |
 

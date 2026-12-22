@@ -11,41 +11,46 @@ Send automated WhatsApp messages and alerts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Connection](actions/check-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/syncMate/latest/actions/check-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/syncMate/actions/check-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Connection](actions/check-connection.md) | GET |  |
-| [Check WhatsApp Number](actions/check-whats-app-number.md) | GET |  |
-| [Connect WhatsApp Session](actions/connect-whats-app-session.md) | POST |  |
-| [Disconnect WhatsApp Session](actions/disconnect-whats-app-session.md) | DELETE |  |
+| [Check Connection](actions/check-connection.md) | read |  |
+| [Check WhatsApp Number](actions/check-whats-app-number.md) | read |  |
+| [Connect WhatsApp Session](actions/connect-whats-app-session.md) | create |  |
+| [Disconnect WhatsApp Session](actions/disconnect-whats-app-session.md) | delete |  |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group Participants](actions/get-group-participants.md) | GET |  |
-| [Get Groups](actions/get-groups.md) | GET |  |
+| [Get Group Participants](actions/get-group-participants.md) | read |  |
+| [Get Groups](actions/get-groups.md) | read |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Bulk Message](actions/send-bulk-message.md) | POST |  |
-| [Send Message To A Channel/Newsletter Via SyncMate](actions/send-message-to-a-channel-newsletter-via-sync-mate.md) | POST |  |
-| [Send Single Message](actions/send-single-message.md) | POST |  |
-| [Send WhatsApp Group Message Via SyncMate](actions/send-whats-app-group-message-via-sync-mate.md) | POST |  |
+| [Send Bulk Message](actions/send-bulk-message.md) | create |  |
+| [Send Message To A Channel/Newsletter Via SyncMate](actions/send-message-to-a-channel-newsletter-via-sync-mate.md) | create |  |
+| [Send Single Message](actions/send-single-message.md) | create |  |
+| [Send WhatsApp Group Message Via SyncMate](actions/send-whats-app-group-message-via-sync-mate.md) | create |  |
 

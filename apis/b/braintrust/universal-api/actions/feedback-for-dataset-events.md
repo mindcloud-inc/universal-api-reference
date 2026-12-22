@@ -3,28 +3,30 @@
 Creates feedback for dataset events in Braintrust.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/braintrust/latest/actions/feedback-for-dataset-events
+POST https://connect.mindcloud.co/v2/universal/apps/braintrust/actions/feedback-for-dataset-events/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Braintrust `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Braintrust `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/braintrust/latest/actions/feedback-for-dataset-events" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/braintrust/actions/feedback-for-dataset-events/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "datasetId": "string",
-  "feedback[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datasetId": "string",
+    "feedback[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/braintrust/latest/actions/feedback-for-dataset-events', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/braintrust/actions/feedback-for-dataset-events/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/braintru
   },
   body: JSON.stringify({
     connectionId,
-    "datasetId": "string",
-    "feedback[]": [{}]
+    arguments: {
+      "datasetId": "string",
+      "feedback[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

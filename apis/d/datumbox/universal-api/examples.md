@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Datumbox connection described in [a
 Detects a document's language in Datumbox.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datumbox/latest/actions/language-detection?connectionId=$CONNECTION_ID&text=Enter%20the%20text%20to%20analyze%20for%20language%20detection." \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datumbox/actions/language-detection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "Enter the text to analyze for language detection."
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "Enter the text to analyze for language detection."
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/datumbox/latest/actions/language-detection?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datumbox/actions/language-detection/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "Enter the text to analyze for language detection."
+    }
+  })
 });
 
 const { success, data } = await response.json();

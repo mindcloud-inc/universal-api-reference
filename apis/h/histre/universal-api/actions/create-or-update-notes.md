@@ -3,27 +3,29 @@
 Creates or updates notes in Histre.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/histre/latest/actions/create-or-update-notes
+POST https://connect.mindcloud.co/v2/universal/apps/histre/actions/create-or-update-notes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Histre `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Histre `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/histre/latest/actions/create-or-update-notes" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/histre/actions/create-or-update-notes/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "notes[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "notes[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/histre/latest/actions/create-or-update-notes', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/histre/actions/create-or-update-notes/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/histre/l
   },
   body: JSON.stringify({
     connectionId,
-    "notes[]": [{}]
+    arguments: {
+      "notes[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

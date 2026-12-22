@@ -3,25 +3,27 @@
 Creates a dynamic image URL in Abyssale.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/create-dynamic-image-url
+POST https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/create-dynamic-image-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Abyssale `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Abyssale `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/create-dynamic-image-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/create-dynamic-image-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "designId": "64238d01-d402-474b-8c2d-fbc957e9d290"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "designId": "64238d01-d402-474b-8c2d-fbc957e9d290"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/create-dynamic-image-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/create-dynamic-image-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/abyssale
   },
   body: JSON.stringify({
     connectionId,
-    "designId": "64238d01-d402-474b-8c2d-fbc957e9d290"
+    arguments: {
+      "designId": "64238d01-d402-474b-8c2d-fbc957e9d290"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,20 +7,32 @@ These examples use the MindCloud API key and ShortPixel connection described in 
 Retrieves remote image optimization status from ShortPixel.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shortPixel/latest/actions/check-remote-optimization-status?connectionId=$CONNECTION_ID&optimizationUrls%5B%5D=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortPixel/actions/check-remote-optimization-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "optimizationUrls[]": [
+      "https://example.com"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "optimizationUrls[]": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shortPixel/latest/actions/check-remote-optimization-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shortPixel/actions/check-remote-optimization-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "optimizationUrls[]": ["https://example.com"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -66,17 +78,19 @@ See the full [Check Remote Optimization Status action reference](actions/check-r
 Creates an optimized image directly from a remote URL in ShortPixel.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shortPixel/latest/actions/optimize-remote-image-direct" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortPixel/actions/optimize-remote-image-direct/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shortPixel/latest/actions/optimize-remote-image-direct', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shortPixel/actions/optimize-remote-image-direct/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -84,7 +98,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/shortPix
   },
   body: JSON.stringify({
     connectionId,
-    "imageUrl": "https://example.com"
+    arguments: {
+      "imageUrl": "https://example.com"
+    }
   })
 });
 

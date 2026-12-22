@@ -7,19 +7,26 @@ These examples use the MindCloud API key and OpenRouter connection described in 
 Retrieves the current API key from OpenRouter.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openRouter/latest/actions/get-current-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openRouter/actions/get-current-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openRouter/latest/actions/get-current-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openRouter/actions/get-current-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,20 +49,22 @@ See the full [Get Current API Key action reference](actions/get-current-api-key.
 Assigns API keys to a guardrail in OpenRouter.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openRouter/latest/actions/assign-keys-to-guardrail" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openRouter/actions/assign-keys-to-guardrail/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "keyHashes[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "keyHashes[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openRouter/latest/actions/assign-keys-to-guardrail', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openRouter/actions/assign-keys-to-guardrail/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,8 +72,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openRout
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "keyHashes[]": ["string"]
+    arguments: {
+      "id": "string",
+      "keyHashes[]": ["string"]
+    }
   })
 });
 

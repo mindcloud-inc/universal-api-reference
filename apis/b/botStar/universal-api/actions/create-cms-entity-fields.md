@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/botStar/latest/actions/create-cms-entity-fields
+POST https://connect.mindcloud.co/v2/universal/apps/botStar/actions/create-cms-entity-fields/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BotStar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BotStar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botStar/latest/actions/create-cms-entity-fields" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botStar/actions/create-cms-entity-fields/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "botId": "string",
-  "entityId": "string",
-  "fields[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "botId": "string",
+    "entityId": "string",
+    "fields[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botStar/latest/actions/create-cms-entity-fields', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botStar/actions/create-cms-entity-fields/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/botStar/
   },
   body: JSON.stringify({
     connectionId,
-    "botId": "string",
-    "entityId": "string",
-    "fields[]": [{}]
+    arguments: {
+      "botId": "string",
+      "entityId": "string",
+      "fields[]": [{}]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

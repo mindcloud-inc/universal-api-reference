@@ -7,19 +7,26 @@ These examples use the MindCloud API key and AnyDB connection described in [auth
 Validates API key and email in AnyDB.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/anyDB/latest/actions/validate-api-key-and-email?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/anyDB/actions/validate-api-key-and-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/anyDB/latest/actions/validate-api-key-and-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/anyDB/actions/validate-api-key-and-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,29 +55,33 @@ See the full [Validate API Key And Email action reference](actions/validate-api-
 Completes an attachment upload in AnyDB.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/anyDB/latest/actions/complete-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/anyDB/actions/complete-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileSize": 1,
-  "teamId": "string",
-  "databaseId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileSize": 1,
+    "teamId": "string",
+    "databaseId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/anyDB/latest/actions/complete-upload', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/anyDB/actions/complete-upload/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "fileSize": 1,
-    "teamId": "string",
-    "databaseId": "string"
+    arguments: {
+      "fileSize": 1,
+      "teamId": "string",
+      "databaseId": "string"
+    }
   })
 });
 

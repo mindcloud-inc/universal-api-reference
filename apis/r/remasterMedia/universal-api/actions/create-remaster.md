@@ -3,26 +3,28 @@
 Creates a remastered mediafile in RemasterMedia.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/remasterMedia/latest/actions/create-remaster
+POST https://connect.mindcloud.co/v2/universal/apps/remasterMedia/actions/create-remaster/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RemasterMedia `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RemasterMedia `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/remasterMedia/latest/actions/create-remaster" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/remasterMedia/actions/create-remaster/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "source_id": "string",
-  "options.preset": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "source_id": "string",
+    "options.preset": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/remasterMedia/latest/actions/create-remaster', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/remasterMedia/actions/create-remaster/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/remaster
   },
   body: JSON.stringify({
     connectionId,
-    "source_id": "string",
-    "options.preset": "string"
+    arguments: {
+      "source_id": "string",
+      "options.preset": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

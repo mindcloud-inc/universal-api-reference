@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mailcheck/latest/actions/verify-raw-email-authenticity
+POST https://connect.mindcloud.co/v2/universal/apps/mailcheck/actions/verify-raw-email-authenticity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mailcheck `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mailcheck `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailcheck/latest/actions/verify-raw-email-authenticity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailcheck/actions/verify-raw-email-authenticity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "rawEmail": "From: sender@example.com\n...\n\nBody is ignored"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "rawEmail": "From: sender@example.com\n...\n\nBody is ignored"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailcheck/latest/actions/verify-raw-email-authenticity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailcheck/actions/verify-raw-email-authenticity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mailchec
   },
   body: JSON.stringify({
     connectionId,
-    "rawEmail": "From: sender@example.com\n...\n\nBody is ignored"
+    arguments: {
+      "rawEmail": "From: sender@example.com\n...\n\nBody is ignored"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,69 +11,74 @@ Manage employee evaluations, goals, OKRs, and performance reports
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Teams](actions/list-teams.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/assessTEAM/latest/actions/list-teams?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/assessTEAM/actions/list-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Access Token](actions/generate-access-token.md) | GET | Retrieves an access token from AssessTEAM. |
+| [Generate Access Token](actions/generate-access-token.md) | read | Retrieves an access token from AssessTEAM. |
 
 ### Evaluations Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Evaluations Report](actions/list-evaluations-report.md) | GET | Retrieves the evaluations report from AssessTEAM. |
+| [List Evaluations Report](actions/list-evaluations-report.md) | read | Retrieves the evaluations report from AssessTEAM. |
 
 ### Performance Indicators Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Performance Indicators Report](actions/list-performance-indicators-report.md) | GET | Retrieves the performance indicators report from AssessTEAM. |
+| [List Performance Indicators Report](actions/list-performance-indicators-report.md) | read | Retrieves the performance indicators report from AssessTEAM. |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Person](actions/add-person.md) | POST | Creates a new person in AssessTEAM. |
-| [Delete Person](actions/delete-person.md) | DELETE | Deletes an existing person from AssessTEAM. |
-| [Get Person](actions/get-person.md) | GET | Retrieves a person by person code from AssessTEAM. |
-| [Update Person](actions/update-person.md) | PUT | Updates an existing person in AssessTEAM. |
+| [Add Person](actions/add-person.md) | create | Creates a new person in AssessTEAM. |
+| [Delete Person](actions/delete-person.md) | delete | Deletes an existing person from AssessTEAM. |
+| [Get Person](actions/get-person.md) | read | Retrieves a person by person code from AssessTEAM. |
+| [Update Person](actions/update-person.md) | update | Updates an existing person in AssessTEAM. |
 
 ### Persons Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Persons Report](actions/list-persons-report.md) | GET | Retrieves the persons report from AssessTEAM. |
+| [List Persons Report](actions/list-persons-report.md) | read | Retrieves the persons report from AssessTEAM. |
 
 ### Result Areas Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Result Areas Report](actions/list-result-areas-report.md) | GET | Retrieves the result areas report from AssessTEAM. |
+| [List Result Areas Report](actions/list-result-areas-report.md) | read | Retrieves the result areas report from AssessTEAM. |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET | Retrieves the teams report from AssessTEAM. |
+| [List Teams](actions/list-teams.md) | read | Retrieves the teams report from AssessTEAM. |
 
 ### Timesheet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Timesheet](actions/add-timesheet.md) | POST | Creates a new timesheet entry in AssessTEAM. |
-| [Get Timely Timesheet Data](actions/get-timely-timesheet-data.md) | GET | Retrieves timely timesheet data from AssessTEAM. |
-| [Get Timesheet Data](actions/get-timesheet-data.md) | GET | Retrieves recorded timesheet data from AssessTEAM. |
+| [Add Timesheet](actions/add-timesheet.md) | create | Creates a new timesheet entry in AssessTEAM. |
+| [Get Timely Timesheet Data](actions/get-timely-timesheet-data.md) | read | Retrieves timely timesheet data from AssessTEAM. |
+| [Get Timesheet Data](actions/get-timesheet-data.md) | read | Retrieves recorded timesheet data from AssessTEAM. |
 

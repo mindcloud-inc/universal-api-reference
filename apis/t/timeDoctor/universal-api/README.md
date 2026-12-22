@@ -11,101 +11,106 @@ Time Doctor is a workforce analytics and time tracking platform for teams. This 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Authorization](actions/get-authorization.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timeDoctor/latest/actions/get-authorization?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timeDoctor/actions/get-authorization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Tokens](actions/list-user-tokens.md) | GET | Retrieves user tokens from Time Doctor. |
+| [List User Tokens](actions/list-user-tokens.md) | read | Retrieves user tokens from Time Doctor. |
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Unrated Categories Count](actions/get-unrated-categories-count.md) | GET | Retrieves unrated category counts from Time Doctor. |
-| [List User Categories](actions/get-user-categories.md) | GET | Retrieves user categories from Time Doctor. |
-| [List Categories](actions/list-categories.md) | GET | Retrieves productivity categories from Time Doctor. |
+| [Get Unrated Categories Count](actions/get-unrated-categories-count.md) | read | Retrieves unrated category counts from Time Doctor. |
+| [List User Categories](actions/get-user-categories.md) | read | Retrieves user categories from Time Doctor. |
+| [List Categories](actions/list-categories.md) | read | Retrieves productivity categories from Time Doctor. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET | Retrieves a company from Time Doctor. |
-| [Get Company Timezones](actions/get-company-timezones.md) | GET | Retrieves company timezones from Time Doctor. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves companies from Time Doctor. |
+| [Get Company](actions/get-company.md) | read | Retrieves a company from Time Doctor. |
+| [Get Company Timezones](actions/get-company-timezones.md) | read | Retrieves company timezones from Time Doctor. |
+| [List Companies](actions/list-companies.md) | read | Retrieves companies from Time Doctor. |
 
 ### Invitations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invitation Status](actions/get-invitation-status.md) | GET | Retrieves invitation status from Time Doctor. |
-| [Invite User](actions/invite-user.md) | POST | Creates a new user invitation in Time Doctor. |
+| [Get Invitation Status](actions/get-invitation-status.md) | read | Retrieves invitation status from Time Doctor. |
+| [Invite User](actions/invite-user.md) | create | Creates a new user invitation in Time Doctor. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Time Doctor. |
-| [Delete Project](actions/delete-project.md) | DELETE | Deletes an existing project from Time Doctor. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Time Doctor. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Time Doctor. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Time Doctor. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Time Doctor. |
+| [Delete Project](actions/delete-project.md) | delete | Deletes an existing project from Time Doctor. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Time Doctor. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Time Doctor. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Time Doctor. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Leave Stats](actions/get-leave-stats.md) | GET | Retrieves leave stats from Time Doctor. |
-| [List Work Schedule Issues](actions/list-work-schedule-issues.md) | GET | Retrieves work schedule issues from Time Doctor. |
+| [Get Leave Stats](actions/get-leave-stats.md) | read | Retrieves leave stats from Time Doctor. |
+| [List Work Schedule Issues](actions/list-work-schedule-issues.md) | read | Retrieves work schedule issues from Time Doctor. |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Work Schedules](actions/list-work-schedules.md) | GET | Retrieves work schedules from Time Doctor. |
+| [List Work Schedules](actions/list-work-schedules.md) | read | Retrieves work schedules from Time Doctor. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a tag from Time Doctor. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from Time Doctor. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a tag from Time Doctor. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from Time Doctor. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in Time Doctor. |
-| [Delete Task](actions/delete-task.md) | DELETE | Archives or restores a task in Time Doctor. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from Time Doctor. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves tasks from Time Doctor. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in Time Doctor. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in Time Doctor. |
+| [Delete Task](actions/delete-task.md) | delete | Archives or restores a task in Time Doctor. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from Time Doctor. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves tasks from Time Doctor. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in Time Doctor. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authorization](actions/get-authorization.md) | GET | Retrieves authorization details from Time Doctor. |
+| [Get Authorization](actions/get-authorization.md) | read | Retrieves authorization details from Time Doctor. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Time Doctor. |
-| [Get User Totals](actions/get-user-totals.md) | GET | Retrieves user totals from Time Doctor. |
-| [List Managed Users](actions/list-managed-users.md) | GET | Retrieves managed users from Time Doctor. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Time Doctor. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in Time Doctor. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Time Doctor. |
+| [Get User Totals](actions/get-user-totals.md) | read | Retrieves user totals from Time Doctor. |
+| [List Managed Users](actions/list-managed-users.md) | read | Retrieves managed users from Time Doctor. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Time Doctor. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in Time Doctor. |
 

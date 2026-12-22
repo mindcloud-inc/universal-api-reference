@@ -7,19 +7,26 @@ These examples use the MindCloud API key and WhatsBox connection described in [a
 Retrieves your organization details from WhatsBox.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whatsBox/latest/actions/get-my-organization?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whatsBox/actions/get-my-organization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/whatsBox/latest/actions/get-my-organization?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whatsBox/actions/get-my-organization/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [Get My Organization action reference](actions/get-my-organization.
 Creates a new contact list in WhatsBox.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/whatsBox/latest/actions/create-contact-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whatsBox/actions/create-contact-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/whatsBox/latest/actions/create-contact-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whatsBox/actions/create-contact-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/whatsBox
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

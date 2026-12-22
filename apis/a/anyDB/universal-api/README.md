@@ -11,54 +11,59 @@ Manage AnyDB teams, databases, records, shares, and webhooks through AnyDB's ext
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate API Key And Email](actions/validate-api-key-and-email.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/anyDB/latest/actions/validate-api-key-and-email?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/anyDB/actions/validate-api-key-and-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Attachments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Complete Upload](actions/complete-upload.md) | PUT | Completes an attachment upload in AnyDB. |
-| [Get Download URL](actions/get-download-url.md) | GET | Retrieves a download URL for an AnyDB attachment. |
-| [Get Upload URL](actions/get-upload-url.md) | GET | Retrieves a direct upload URL for AnyDB attachments. |
+| [Complete Upload](actions/complete-upload.md) | update | Completes an attachment upload in AnyDB. |
+| [Get Download URL](actions/get-download-url.md) | read | Retrieves a download URL for an AnyDB attachment. |
+| [Get Upload URL](actions/get-upload-url.md) | read | Retrieves a direct upload URL for AnyDB attachments. |
 
 ### Databases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Databases For Team](actions/list-databases-for-team.md) | GET | Retrieves databases for a team in AnyDB. |
+| [List Databases For Team](actions/list-databases-for-team.md) | read | Retrieves databases for a team in AnyDB. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Record](actions/create-record.md) | POST | Creates a new record in AnyDB. |
-| [Duplicate Record](actions/duplicate-record.md) | POST | Creates a duplicate record in AnyDB. |
-| [Get Record](actions/get-record.md) | GET | Retrieves a record from AnyDB by ID. |
-| [List Records](actions/list-records.md) | GET | Retrieves records from AnyDB with optional filters and pagination. |
-| [Remove Record From Parents](actions/remove-record-from-parents.md) | DELETE | Removes a record from parent records in AnyDB. |
-| [Search Records](actions/search-records.md) | GET | Finds records in AnyDB by search text. |
-| [Update Record](actions/update-record.md) | PUT | Updates an existing record in AnyDB. |
+| [Create Record](actions/create-record.md) | create | Creates a new record in AnyDB. |
+| [Duplicate Record](actions/duplicate-record.md) | create | Creates a duplicate record in AnyDB. |
+| [Get Record](actions/get-record.md) | read | Retrieves a record from AnyDB by ID. |
+| [List Records](actions/list-records.md) | read | Retrieves records from AnyDB with optional filters and pagination. |
+| [Remove Record From Parents](actions/remove-record-from-parents.md) | delete | Removes a record from parent records in AnyDB. |
+| [Search Records](actions/search-records.md) | read | Finds records in AnyDB by search text. |
+| [Update Record](actions/update-record.md) | update | Updates an existing record in AnyDB. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate API Key And Email](actions/validate-api-key-and-email.md) | GET | Validates API key and email in AnyDB. |
+| [Validate API Key And Email](actions/validate-api-key-and-email.md) | read | Validates API key and email in AnyDB. |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET | Retrieves teams for the authenticated AnyDB user. |
+| [List Teams](actions/list-teams.md) | read | Retrieves teams for the authenticated AnyDB user. |
 

@@ -11,23 +11,30 @@ Generate Metaphorpsum placeholder paragraphs or sentences.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Metaphor Paragraphs](actions/get-metaphor-paragraphs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/metaphorpsum/latest/actions/get-metaphor-paragraphs?connectionId=$CONNECTION_ID&paragraphCount=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/metaphorpsum/actions/get-metaphor-paragraphs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "paragraphCount": 1
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Queries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Metaphor Paragraphs](actions/get-metaphor-paragraphs.md) | GET |  |
-| [Get Metaphor Sentences](actions/get-metaphor-sentences.md) | GET |  |
+| [Get Metaphor Paragraphs](actions/get-metaphor-paragraphs.md) | read |  |
+| [Get Metaphor Sentences](actions/get-metaphor-sentences.md) | read |  |
 

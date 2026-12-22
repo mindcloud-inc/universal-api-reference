@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Shipday connection described in [au
 Retrieves active orders from Shipday.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shipday/latest/actions/list-active-orders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipday/actions/list-active-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shipday/latest/actions/list-active-orders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipday/actions/list-active-orders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -102,23 +109,25 @@ See the full [List Active Orders action reference](actions/list-active-orders.md
 Creates a new carrier in Shipday.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shipday/latest/actions/add-carrier" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipday/actions/add-carrier/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shipday/latest/actions/add-carrier', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipday/actions/add-carrier/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -1,6 +1,6 @@
 # United States Securities and Exchange Commission (SEC) EDGAR Database Universal API Authentication
 
-Every United States Securities and Exchange Commission (SEC) EDGAR Database API request through MindCloud uses a MindCloud API key and the `connectionId` of a United States Securities and Exchange Commission (SEC) EDGAR Database connection.
+Every United States Securities and Exchange Commission (SEC) EDGAR Database API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which United States Securities and Exchange Commission (SEC) EDGAR Database connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every United States Securities and Exchange Commission (SEC) EDGAR Database API 
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [United States Securities and Exchange Commission (SEC) EDGAR Database action](README.md#actions-49) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when United States Securities and Exchange Commission (SEC) EDGAR Database has a default connection or only one valid connection.

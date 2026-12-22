@@ -3,26 +3,28 @@
 Creates a camera monitoring log in Plate Recognizer VisionAlert.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/platerecognizer/latest/actions/create-camera-monitoring-log
+POST https://connect.mindcloud.co/v2/universal/apps/platerecognizer/actions/create-camera-monitoring-log/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Platerecognizer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Platerecognizer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/platerecognizer/latest/actions/create-camera-monitoring-log" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/platerecognizer/actions/create-camera-monitoring-log/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cameraId": "string",
-  "upload": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cameraId": "string",
+    "upload": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/platerecognizer/latest/actions/create-camera-monitoring-log', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/platerecognizer/actions/create-camera-monitoring-log/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/platerec
   },
   body: JSON.stringify({
     connectionId,
-    "cameraId": "string",
-    "upload": "string"
+    arguments: {
+      "cameraId": "string",
+      "upload": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

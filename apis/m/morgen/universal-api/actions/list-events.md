@@ -3,29 +3,40 @@
 Retrieves events from Morgen.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/morgen/latest/actions/list-events
+POST https://connect.mindcloud.co/v2/universal/apps/morgen/actions/list-events/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Morgen `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Morgen `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/morgen/latest/actions/list-events?connectionId=$CONNECTION_ID&start=2026-03-20T00%3A00%3A00Z&end=2026-03-21T00%3A00%3A00Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/morgen/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "start": "2026-03-20T00:00:00Z",
+    "end": "2026-03-21T00:00:00Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "start": "2026-03-20T00:00:00Z",
-  "end": "2026-03-21T00:00:00Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/morgen/latest/actions/list-events?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/morgen/actions/list-events/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "start": "2026-03-20T00:00:00Z",
+      "end": "2026-03-21T00:00:00Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

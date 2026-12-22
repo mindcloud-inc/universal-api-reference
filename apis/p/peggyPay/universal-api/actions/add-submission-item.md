@@ -3,39 +3,43 @@
 Updates a Peggy Pay submission by adding an item.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/peggyPay/latest/actions/add-submission-item
+POST https://connect.mindcloud.co/v2/universal/apps/peggyPay/actions/add-submission-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Peggy Pay `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Peggy Pay `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/peggyPay/latest/actions/add-submission-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peggyPay/actions/add-submission-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hash": "abc123submissionhash",
-  "itemKey": "externalReference",
-  "itemLabel": "External reference",
-  "itemValue": "ORD-1001"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hash": "abc123submissionhash",
+    "itemKey": "externalReference",
+    "itemLabel": "External reference",
+    "itemValue": "ORD-1001"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/peggyPay/latest/actions/add-submission-item', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peggyPay/actions/add-submission-item/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "hash": "abc123submissionhash",
-    "itemKey": "externalReference",
-    "itemLabel": "External reference",
-    "itemValue": "ORD-1001"
+    arguments: {
+      "hash": "abc123submissionhash",
+      "itemKey": "externalReference",
+      "itemLabel": "External reference",
+      "itemValue": "ORD-1001"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

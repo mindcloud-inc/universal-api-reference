@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Happy SMS connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/happySMS/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happySMS/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/happySMS/latest/actions/get-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happySMS/actions/get-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,26 +54,28 @@ See the full [Get Balance action reference](actions/get-balance.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/happySMS/latest/actions/create-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happySMS/actions/create-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "resource[]": [
-    {
-      "label": "name",
-      "value": "MindCloud Test Document"
-    },
-    {
-      "label": "_tel",
-      "value": "+687999999"
-    }
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "resource[]": [
+      {
+        "label": "name",
+        "value": "MindCloud Test Document"
+      },
+      {
+        "label": "_tel",
+        "value": "+687999999"
+      }
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/happySMS/latest/actions/create-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happySMS/actions/create-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,7 +83,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/happySMS
   },
   body: JSON.stringify({
     connectionId,
-    "resource[]": [{"label":"name","value":"MindCloud Test Document"},{"label":"_tel","value":"+687999999"}]
+    arguments: {
+      "resource[]": [{"label":"name","value":"MindCloud Test Document"},{"label":"_tel","value":"+687999999"}]
+    }
   })
 });
 

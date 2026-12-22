@@ -3,28 +3,38 @@
 Retrieves a one-time URL from TimeRex.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/timeRex/latest/actions/get-one-time-url
+POST https://connect.mindcloud.co/v2/universal/apps/timeRex/actions/get-one-time-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TimeRex `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TimeRex `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timeRex/latest/actions/get-one-time-url?connectionId=$CONNECTION_ID&oneTimeUrlId=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timeRex/actions/get-one-time-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "oneTimeUrlId": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "oneTimeUrlId": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/timeRex/latest/actions/get-one-time-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timeRex/actions/get-one-time-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "oneTimeUrlId": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

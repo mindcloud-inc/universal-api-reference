@@ -3,27 +3,29 @@
 Adds a tag to a project assignment in Cinode.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cinode/latest/actions/add-project-assignment-tag
+POST https://connect.mindcloud.co/v2/universal/apps/cinode/actions/add-project-assignment-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cinode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cinode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cinode/latest/actions/add-project-assignment-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cinode/actions/add-project-assignment-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": 1,
-  "projectId": 1,
-  "roleId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": 1,
+    "projectId": 1,
+    "roleId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cinode/latest/actions/add-project-assignment-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cinode/actions/add-project-assignment-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cinode/l
   },
   body: JSON.stringify({
     connectionId,
-    "companyId": 1,
-    "projectId": 1,
-    "roleId": 1
+    arguments: {
+      "companyId": 1,
+      "projectId": 1,
+      "roleId": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

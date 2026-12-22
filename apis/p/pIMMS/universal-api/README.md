@@ -11,53 +11,60 @@ Create deep links and track conversions, analytics, and referrals
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve QR Code](actions/retrieve-qr-code.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pIMMS/latest/actions/retrieve-qr-code?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pIMMS/actions/retrieve-qr-code/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Analytics](actions/retrieve-analytics.md) | GET | Retrieves filtered analytics metrics from PIMMS. |
+| [Retrieve Analytics](actions/retrieve-analytics.md) | read | Retrieves filtered analytics metrics from PIMMS. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Lead](actions/track-lead.md) | POST | Creates a new tracked lead event in PIMMS. |
+| [Track Lead](actions/track-lead.md) | create | Creates a new tracked lead event in PIMMS. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Link](actions/create-link.md) | POST | Creates a new deep link in PIMMS. |
-| [Upsert Link](actions/upsert-link.md) | PUT | Updates an existing deep link in PIMMS, or creates one. |
+| [Create Link](actions/create-link.md) | create | Creates a new deep link in PIMMS. |
+| [Upsert Link](actions/upsert-link.md) | update | Updates an existing deep link in PIMMS, or creates one. |
 
 ### Qr Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve QR Code](actions/retrieve-qr-code.md) | GET | Retrieves a QR code image from PIMMS. |
+| [Retrieve QR Code](actions/retrieve-qr-code.md) | read | Retrieves a QR code image from PIMMS. |
 
 ### Referrals Embed Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Referrals Embed Token](actions/create-referrals-embed-token.md) | POST | Creates a new referrals embed token in PIMMS. |
+| [Create Referrals Embed Token](actions/create-referrals-embed-token.md) | create | Creates a new referrals embed token in PIMMS. |
 
 ### Sale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Sale](actions/track-sale.md) | POST | Creates a new tracked sale event in PIMMS. |
+| [Track Sale](actions/track-sale.md) | create | Creates a new tracked sale event in PIMMS. |
 

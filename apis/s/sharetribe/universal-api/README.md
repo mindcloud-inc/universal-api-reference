@@ -11,74 +11,81 @@ Sharetribe: Manage marketplace users, listings, and transactions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Query Users](actions/query-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sharetribe/latest/actions/query-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sharetribe/actions/query-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (23)
 
 ### Availability Exception
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Availability Exceptions](actions/create-availability-exceptions.md) | POST | Creates new availability exceptions in Sharetribe. |
-| [Delete Availability Exceptions](actions/delete-availability-exceptions.md) | DELETE | Deletes existing availability exceptions from Sharetribe. |
-| [Query Availability Exceptions](actions/query-availability-exceptions.md) | GET | Retrieves availability exceptions from Sharetribe. |
+| [Create Availability Exceptions](actions/create-availability-exceptions.md) | create | Creates new availability exceptions in Sharetribe. |
+| [Delete Availability Exceptions](actions/delete-availability-exceptions.md) | delete | Deletes existing availability exceptions from Sharetribe. |
+| [Query Availability Exceptions](actions/query-availability-exceptions.md) | read | Retrieves availability exceptions from Sharetribe. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Events](actions/query-events.md) | GET | Retrieves events from Sharetribe. |
+| [Query Events](actions/query-events.md) | read | Retrieves events from Sharetribe. |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Image](actions/upload-image.md) | POST | Uploads an image to Sharetribe. |
+| [Upload Image](actions/upload-image.md) | create | Uploads an image to Sharetribe. |
 
 ### Listing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve Listing](actions/approve-listing.md) | PUT | Approves an existing listing in Sharetribe. |
-| [Close Listing](actions/close-listing.md) | PUT | Closes an existing listing in Sharetribe. |
-| [Create Listing](actions/create-listing.md) | POST | Creates a new listing in Sharetribe. |
-| [Open Listing](actions/open-listing.md) | PUT | Opens an existing listing in Sharetribe. |
-| [Query Listings](actions/query-listings.md) | GET | Retrieves listings from Sharetribe. |
-| [Show Listing](actions/show-listing.md) | GET | Retrieves a listing from Sharetribe. |
-| [Update Listing](actions/update-listing.md) | PUT | Updates an existing listing in Sharetribe. |
+| [Approve Listing](actions/approve-listing.md) | update | Approves an existing listing in Sharetribe. |
+| [Close Listing](actions/close-listing.md) | update | Closes an existing listing in Sharetribe. |
+| [Create Listing](actions/create-listing.md) | create | Creates a new listing in Sharetribe. |
+| [Open Listing](actions/open-listing.md) | update | Opens an existing listing in Sharetribe. |
+| [Query Listings](actions/query-listings.md) | read | Retrieves listings from Sharetribe. |
+| [Show Listing](actions/show-listing.md) | read | Retrieves a listing from Sharetribe. |
+| [Update Listing](actions/update-listing.md) | update | Updates an existing listing in Sharetribe. |
 
 ### Stock Adjustment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Stock Adjustment](actions/create-stock-adjustment.md) | POST | Creates a new stock adjustment in Sharetribe. |
-| [Query Stock Adjustments](actions/query-stock-adjustments.md) | GET | Retrieves stock adjustments from Sharetribe. |
+| [Create Stock Adjustment](actions/create-stock-adjustment.md) | create | Creates a new stock adjustment in Sharetribe. |
+| [Query Stock Adjustments](actions/query-stock-adjustments.md) | read | Retrieves stock adjustments from Sharetribe. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Transactions](actions/query-transactions.md) | GET | Retrieves transactions from Sharetribe. |
-| [Show Transaction](actions/show-transaction.md) | GET | Retrieves a transaction from Sharetribe. |
-| [Speculatively Transition Transaction](actions/speculatively-transition-transaction.md) | PUT | Speculatively transitions a transaction in Sharetribe. |
-| [Transition Transaction](actions/transition-transaction.md) | PUT | Transitions an existing transaction in Sharetribe. |
-| [Update Transaction Metadata](actions/update-transaction-metadata.md) | PUT | Updates existing transaction metadata in Sharetribe. |
+| [Query Transactions](actions/query-transactions.md) | read | Retrieves transactions from Sharetribe. |
+| [Show Transaction](actions/show-transaction.md) | read | Retrieves a transaction from Sharetribe. |
+| [Speculatively Transition Transaction](actions/speculatively-transition-transaction.md) | update | Speculatively transitions a transaction in Sharetribe. |
+| [Transition Transaction](actions/transition-transaction.md) | update | Transitions an existing transaction in Sharetribe. |
+| [Update Transaction Metadata](actions/update-transaction-metadata.md) | update | Updates existing transaction metadata in Sharetribe. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve User](actions/approve-user.md) | PUT | Approves an existing user in Sharetribe. |
-| [Query Users](actions/query-users.md) | GET | Retrieves users from Sharetribe. |
-| [Show User](actions/show-user.md) | GET | Retrieves a user from Sharetribe. |
-| [Update User Profile](actions/update-user-profile.md) | PUT | Updates an existing user profile in Sharetribe. |
+| [Approve User](actions/approve-user.md) | update | Approves an existing user in Sharetribe. |
+| [Query Users](actions/query-users.md) | read | Retrieves users from Sharetribe. |
+| [Show User](actions/show-user.md) | read | Retrieves a user from Sharetribe. |
+| [Update User Profile](actions/update-user-profile.md) | update | Updates an existing user profile in Sharetribe. |
 

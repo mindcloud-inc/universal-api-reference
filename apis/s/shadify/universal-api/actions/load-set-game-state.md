@@ -3,28 +3,38 @@
 Retrieves a Set game state from Shadify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/shadify/latest/actions/load-set-game-state
+POST https://connect.mindcloud.co/v2/universal/apps/shadify/actions/load-set-game-state/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shadify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shadify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shadify/latest/actions/load-set-game-state?connectionId=$CONNECTION_ID&state=0-1-2-3-4-5-6-7-8-9-10-11" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shadify/actions/load-set-game-state/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "state": "0-1-2-3-4-5-6-7-8-9-10-11"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "state": "0-1-2-3-4-5-6-7-8-9-10-11"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shadify/latest/actions/load-set-game-state?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shadify/actions/load-set-game-state/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "state": "0-1-2-3-4-5-6-7-8-9-10-11"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

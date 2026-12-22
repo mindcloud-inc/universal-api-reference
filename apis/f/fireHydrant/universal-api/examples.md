@@ -7,21 +7,30 @@ These examples use the MindCloud API key and FireHydrant connection described in
 Retrieves environments from FireHydrant.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fireHydrant/latest/actions/list-environments?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fireHydrant/actions/list-environments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fireHydrant/latest/actions/list-environments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fireHydrant/actions/list-environments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,17 +73,19 @@ See the full [List Environments action reference](actions/list-environments.md),
 Creates a new incident in FireHydrant.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fireHydrant/latest/actions/create-incident" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fireHydrant/actions/create-incident/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fireHydrant/latest/actions/create-incident', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fireHydrant/actions/create-incident/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -82,7 +93,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fireHydr
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

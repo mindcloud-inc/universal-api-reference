@@ -3,25 +3,27 @@
 Uploads a file to Gemini.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gemini/latest/actions/upload-file-media
+POST https://connect.mindcloud.co/v2/universal/apps/gemini/actions/upload-file-media/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Gemini `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Gemini `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gemini/latest/actions/upload-file-media" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gemini/actions/upload-file-media/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gemini/latest/actions/upload-file-media', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gemini/actions/upload-file-media/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gemini/l
   },
   body: JSON.stringify({
     connectionId,
-    "file": "[object Object]"
+    arguments: {
+      "file": "[object Object]"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

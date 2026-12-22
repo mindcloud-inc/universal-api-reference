@@ -11,35 +11,40 @@ Aqara Open Platform app for the South Korea region.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Devices](actions/list-devices.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aqaraHomeForKR/latest/actions/list-devices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForKR/actions/list-devices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Device
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Devices](actions/list-devices.md) | GET | Retrieves devices from Aqara Home for KR. |
-| [List Gateway Subdevices](actions/list-gateway-subdevices.md) | GET | Retrieves subdevices for a gateway in Aqara Home for KR. |
-| [Rename Device](actions/rename-device.md) | PUT | Updates a device name in Aqara Home for KR. |
+| [List Devices](actions/list-devices.md) | read | Retrieves devices from Aqara Home for KR. |
+| [List Gateway Subdevices](actions/list-gateway-subdevices.md) | read | Retrieves subdevices for a gateway in Aqara Home for KR. |
+| [Rename Device](actions/rename-device.md) | update | Updates a device name in Aqara Home for KR. |
 
 ### Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Position](actions/create-position.md) | POST | Creates a new position in Aqara Home for KR. |
-| [Delete Position](actions/delete-position.md) | DELETE | Deletes an existing position from Aqara Home for KR. |
-| [Get Position Details](actions/get-position-details.md) | GET | Retrieves position details from Aqara Home for KR. |
-| [List Positions](actions/list-positions.md) | GET | Retrieves subordinate positions in Aqara Home for KR. |
-| [Update Position](actions/update-position.md) | PUT | Updates an existing position in Aqara Home for KR. |
-| [Update Position Timezone](actions/update-position-timezone.md) | PUT | Updates a top-level position timezone in Aqara Home for KR. |
+| [Create Position](actions/create-position.md) | create | Creates a new position in Aqara Home for KR. |
+| [Delete Position](actions/delete-position.md) | delete | Deletes an existing position from Aqara Home for KR. |
+| [Get Position Details](actions/get-position-details.md) | read | Retrieves position details from Aqara Home for KR. |
+| [List Positions](actions/list-positions.md) | read | Retrieves subordinate positions in Aqara Home for KR. |
+| [Update Position](actions/update-position.md) | update | Updates an existing position in Aqara Home for KR. |
+| [Update Position Timezone](actions/update-position-timezone.md) | update | Updates a top-level position timezone in Aqara Home for KR. |
 

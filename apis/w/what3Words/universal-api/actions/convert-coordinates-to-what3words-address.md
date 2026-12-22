@@ -3,28 +3,38 @@
 Retrieves a what3words address from coordinates.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/what3Words/latest/actions/convert-coordinates-to-what3words-address
+POST https://connect.mindcloud.co/v2/universal/apps/what3Words/actions/convert-coordinates-to-what3words-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a What3Words `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a What3Words `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/what3Words/latest/actions/convert-coordinates-to-what3words-address?connectionId=$CONNECTION_ID&coordinates=51.521251%2C-0.203586" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/what3Words/actions/convert-coordinates-to-what3words-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "coordinates": "51.521251,-0.203586"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "coordinates": "51.521251,-0.203586"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/what3Words/latest/actions/convert-coordinates-to-what3words-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/what3Words/actions/convert-coordinates-to-what3words-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "coordinates": "51.521251,-0.203586"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

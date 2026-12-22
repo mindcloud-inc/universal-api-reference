@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/porsline/latest/actions/hash-hidden-fields
+POST https://connect.mindcloud.co/v2/universal/apps/porsline/actions/hash-hidden-fields/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Porsline `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Porsline `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/porsline/latest/actions/hash-hidden-fields" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/porsline/actions/hash-hidden-fields/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "survey_id": 1,
-  "values": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "survey_id": 1,
+    "values": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/porsline/latest/actions/hash-hidden-fields', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/porsline/actions/hash-hidden-fields/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/porsline
   },
   body: JSON.stringify({
     connectionId,
-    "survey_id": 1,
-    "values": "string"
+    arguments: {
+      "survey_id": 1,
+      "values": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

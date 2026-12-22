@@ -3,28 +3,30 @@
 Adds team members to a SeekTable account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/seekTable/latest/actions/add-team-members
+POST https://connect.mindcloud.co/v2/universal/apps/seekTable/actions/add-team-members/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SeekTable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SeekTable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/seekTable/latest/actions/add-team-members" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seekTable/actions/add-team-members/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "1",
-  "emails[]": [
-    "ava@example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "1",
+    "emails[]": [
+      "ava@example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/seekTable/latest/actions/add-team-members', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seekTable/actions/add-team-members/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/seekTabl
   },
   body: JSON.stringify({
     connectionId,
-    "id": "1",
-    "emails[]": ["ava@example.com"]
+    arguments: {
+      "id": "1",
+      "emails[]": ["ava@example.com"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

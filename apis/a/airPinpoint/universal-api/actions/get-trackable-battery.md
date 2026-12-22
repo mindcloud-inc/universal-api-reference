@@ -3,28 +3,38 @@
 Retrieves battery status for a trackable in AirPinpoint.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/get-trackable-battery
+POST https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/get-trackable-battery/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AirPinpoint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AirPinpoint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/get-trackable-battery?connectionId=$CONNECTION_ID&trackableId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/get-trackable-battery/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "trackableId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "trackableId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/get-trackable-battery?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/get-trackable-battery/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "trackableId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

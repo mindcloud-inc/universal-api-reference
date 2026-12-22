@@ -11,78 +11,83 @@ Cinode: Manage consulting skills, sales, staffing, and projects
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cinode/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cinode/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (22)
 
 ### Auth
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Access Token](actions/get-access-token.md) | GET | Retrieves an access token from Cinode. |
+| [Get Access Token](actions/get-access-token.md) | read | Retrieves an access token from Cinode. |
 
 ### Customer Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Customer Tag](actions/add-customer-tag.md) | POST | Adds a tag to a customer in Cinode. |
-| [List Customer Tags](actions/list-customer-tags.md) | GET | Retrieves tags for a customer in Cinode. |
-| [Remove Customer Tag](actions/remove-customer-tag.md) | DELETE | Removes a tag from a customer in Cinode. |
+| [Add Customer Tag](actions/add-customer-tag.md) | create | Adds a tag to a customer in Cinode. |
+| [List Customer Tags](actions/list-customer-tags.md) | read | Retrieves tags for a customer in Cinode. |
+| [Remove Customer Tag](actions/remove-customer-tag.md) | delete | Removes a tag from a customer in Cinode. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Cinode. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Cinode. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves a company customer list from Cinode. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Cinode. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Cinode. |
+| [List Customers](actions/list-customers.md) | read | Retrieves a company customer list from Cinode. |
 
 ### Project Assignment Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Project Assignment Tag](actions/add-project-assignment-tag.md) | POST | Adds a tag to a project assignment in Cinode. |
-| [List Project Assignment Tags](actions/list-project-assignment-tags.md) | GET | Retrieves tags for a project assignment in Cinode. |
-| [Remove Project Assignment Tag](actions/remove-project-assignment-tag.md) | DELETE | Removes a tag from a project assignment in Cinode. |
+| [Add Project Assignment Tag](actions/add-project-assignment-tag.md) | create | Adds a tag to a project assignment in Cinode. |
+| [List Project Assignment Tags](actions/list-project-assignment-tags.md) | read | Retrieves tags for a project assignment in Cinode. |
+| [Remove Project Assignment Tag](actions/remove-project-assignment-tag.md) | delete | Removes a tag from a project assignment in Cinode. |
 
 ### Project Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Project Tag](actions/add-project-tag.md) | POST | Adds a tag to a project in Cinode. |
-| [List Project Tags](actions/list-project-tags.md) | GET | Retrieves tags for a project in Cinode. |
-| [Remove Project Tag](actions/remove-project-tag.md) | DELETE | Removes a tag from a project in Cinode. |
+| [Add Project Tag](actions/add-project-tag.md) | create | Adds a tag to a project in Cinode. |
+| [List Project Tags](actions/list-project-tags.md) | read | Retrieves tags for a project in Cinode. |
+| [Remove Project Tag](actions/remove-project-tag.md) | delete | Removes a tag from a project in Cinode. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Cinode. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Cinode. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves won projects for a company in Cinode. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Cinode. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Cinode. |
+| [List Projects](actions/list-projects.md) | read | Retrieves won projects for a company in Cinode. |
 
 ### Tag Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag Type](actions/create-tag-type.md) | POST | Creates a tag type in Cinode. |
-| [Delete Tag Type](actions/delete-tag-type.md) | DELETE | Deletes an existing tag type from Cinode. |
-| [Get Tag Type](actions/get-tag-type.md) | GET | Retrieves a tag type from Cinode. |
-| [List Tag Types](actions/list-tag-types.md) | GET | Retrieves company tag types from Cinode. |
-| [Update Tag Type](actions/update-tag-type.md) | PUT | Updates an existing tag type in Cinode. |
+| [Create Tag Type](actions/create-tag-type.md) | create | Creates a tag type in Cinode. |
+| [Delete Tag Type](actions/delete-tag-type.md) | delete | Deletes an existing tag type from Cinode. |
+| [Get Tag Type](actions/get-tag-type.md) | read | Retrieves a tag type from Cinode. |
+| [List Tag Types](actions/list-tag-types.md) | read | Retrieves company tag types from Cinode. |
+| [Update Tag Type](actions/update-tag-type.md) | update | Updates an existing tag type in Cinode. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user identity from Cinode. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user identity from Cinode. |
 

@@ -3,25 +3,27 @@
 Executes a GraphQL mutation in Hygraph.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hygraph/latest/actions/execute-graphql-mutation
+POST https://connect.mindcloud.co/v2/universal/apps/hygraph/actions/execute-graphql-mutation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hygraph `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hygraph `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hygraph/latest/actions/execute-graphql-mutation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hygraph/actions/execute-graphql-mutation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": "mutation { publishAsset(where: { id: \"...\" }) { id } }"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "mutation { publishAsset(where: { id: \"...\" }) { id } }"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hygraph/latest/actions/execute-graphql-mutation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hygraph/actions/execute-graphql-mutation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hygraph/
   },
   body: JSON.stringify({
     connectionId,
-    "query": "mutation { publishAsset(where: { id: \"...\" }) { id } }"
+    arguments: {
+      "query": "mutation { publishAsset(where: { id: \"...\" }) { id } }"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

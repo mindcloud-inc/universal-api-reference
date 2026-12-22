@@ -11,113 +11,118 @@ Snappy is a corporate gifting platform for sending gift collections, swag, and e
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get API Keys](actions/get-api-keys.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/snappy/latest/actions/get-api-keys?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snappy/actions/get-api-keys/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (32)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account](actions/create-account.md) | POST | Creates a new account in Snappy. |
-| [Get Account](actions/get-account.md) | GET | Retrieves an account from Snappy. |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves accounts from Snappy. |
+| [Create Account](actions/create-account.md) | create | Creates a new account in Snappy. |
+| [Get Account](actions/get-account.md) | read | Retrieves an account from Snappy. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves accounts from Snappy. |
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Autocomplete Order Address](actions/autocomplete-order-address.md) | GET | Finds shipping address suggestions in Snappy by partial input. |
-| [Validate Order Address](actions/validate-order-address.md) | GET | Validates a shipping address in Snappy. |
+| [Autocomplete Order Address](actions/autocomplete-order-address.md) | read | Finds shipping address suggestions in Snappy by partial input. |
+| [Validate Order Address](actions/validate-order-address.md) | read | Validates a shipping address in Snappy. |
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create API Key](actions/create-api-key.md) | POST | Creates a new API key in Snappy. |
-| [Delete API Key](actions/delete-api-key.md) | DELETE | Deletes an existing API key from Snappy. |
-| [Get API Keys](actions/get-api-keys.md) | GET | Retrieves API keys from Snappy. |
+| [Create API Key](actions/create-api-key.md) | create | Creates a new API key in Snappy. |
+| [Delete API Key](actions/delete-api-key.md) | delete | Deletes an existing API key from Snappy. |
+| [Get API Keys](actions/get-api-keys.md) | read | Retrieves API keys from Snappy. |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign](actions/create-campaign.md) | POST | Creates a new campaign in Snappy. |
-| [Get Campaign](actions/get-campaign.md) | GET | Retrieves a campaign from Snappy. |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaigns from Snappy. |
-| [Update Campaign](actions/update-campaign.md) | PUT | Updates an existing campaign in Snappy. |
+| [Create Campaign](actions/create-campaign.md) | create | Creates a new campaign in Snappy. |
+| [Get Campaign](actions/get-campaign.md) | read | Retrieves a campaign from Snappy. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaigns from Snappy. |
+| [Update Campaign](actions/update-campaign.md) | update | Updates an existing campaign in Snappy. |
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collections](actions/list-collections.md) | GET | Retrieves collections from Snappy. |
+| [List Collections](actions/list-collections.md) | read | Retrieves collections from Snappy. |
 
 ### Collection Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection Product](actions/get-collection-product.md) | GET | Retrieves a product from a specific Snappy collection. |
-| [List Collection Products](actions/list-collection-products.md) | GET | Retrieves products from a specific Snappy collection. |
+| [Get Collection Product](actions/get-collection-product.md) | read | Retrieves a product from a specific Snappy collection. |
+| [List Collection Products](actions/list-collection-products.md) | read | Retrieves products from a specific Snappy collection. |
 
 ### Demo Gift
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Demo Gift](actions/create-demo-gift.md) | POST | Creates a non-claimable demo gift in Snappy. |
+| [Create Demo Gift](actions/create-demo-gift.md) | create | Creates a non-claimable demo gift in Snappy. |
 
 ### Estimated Cost
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Estimated Cost](actions/get-estimated-cost.md) | GET | Retrieves a campaign cost estimate from Snappy. |
+| [Get Estimated Cost](actions/get-estimated-cost.md) | read | Retrieves a campaign cost estimate from Snappy. |
 
 ### Gift
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Claim Gift](actions/claim-gift.md) | PUT | Claims an existing gift in Snappy. |
-| [Create Gifts](actions/create-gifts.md) | POST | Creates one or more gifts in Snappy. |
-| [Expire Gift](actions/expire-gift.md) | PUT | Expires an existing unclaimed gift in Snappy. |
-| [Get Gift](actions/get-gift.md) | GET | Retrieves a gift from Snappy. |
-| [List Gifts](actions/list-gifts.md) | GET | Retrieves gifts from Snappy. |
-| [Update Gift](actions/update-gift.md) | PUT | Updates an existing unclaimed gift in Snappy. |
+| [Claim Gift](actions/claim-gift.md) | update | Claims an existing gift in Snappy. |
+| [Create Gifts](actions/create-gifts.md) | create | Creates one or more gifts in Snappy. |
+| [Expire Gift](actions/expire-gift.md) | update | Expires an existing unclaimed gift in Snappy. |
+| [Get Gift](actions/get-gift.md) | read | Retrieves a gift from Snappy. |
+| [List Gifts](actions/list-gifts.md) | read | Retrieves gifts from Snappy. |
+| [Update Gift](actions/update-gift.md) | update | Updates an existing unclaimed gift in Snappy. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Snappy. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Snappy. |
 
 ### Product Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Product Tags](actions/list-product-tags.md) | GET | Retrieves product tags from Snappy. |
+| [List Product Tags](actions/list-product-tags.md) | read | Retrieves product tags from Snappy. |
 
 ### Product Variant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Variant](actions/get-variant.md) | GET | Retrieves a variant from Snappy. |
-| [List Product Variants](actions/list-product-variants.md) | GET | Retrieves variants for a product from Snappy. |
+| [Get Variant](actions/get-variant.md) | read | Retrieves a variant from Snappy. |
+| [List Product Variants](actions/list-product-variants.md) | read | Retrieves variants for a product from Snappy. |
 
 ### Recipient
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Recipient](actions/create-recipient.md) | POST | Creates a new recipient in Snappy. |
-| [Delete Recipient](actions/delete-recipient.md) | DELETE | Deletes an existing recipient from Snappy. |
-| [Get Recipient](actions/get-recipient.md) | GET | Retrieves a recipient from Snappy. |
-| [List Recipients](actions/list-recipients.md) | GET | Retrieves recipients from Snappy. |
-| [Update Recipient](actions/update-recipient.md) | PUT | Updates an existing recipient in Snappy. |
+| [Create Recipient](actions/create-recipient.md) | create | Creates a new recipient in Snappy. |
+| [Delete Recipient](actions/delete-recipient.md) | delete | Deletes an existing recipient from Snappy. |
+| [Get Recipient](actions/get-recipient.md) | read | Retrieves a recipient from Snappy. |
+| [List Recipients](actions/list-recipients.md) | read | Retrieves recipients from Snappy. |
+| [Update Recipient](actions/update-recipient.md) | update | Updates an existing recipient in Snappy. |
 

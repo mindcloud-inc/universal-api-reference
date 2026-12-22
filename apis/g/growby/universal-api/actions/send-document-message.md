@@ -3,27 +3,29 @@
 Sends a document message through Growby.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/growby/latest/actions/send-document-message
+POST https://connect.mindcloud.co/v2/universal/apps/growby/actions/send-document-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Growby `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Growby `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/growby/latest/actions/send-document-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growby/actions/send-document-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "15551234567",
-  "to": "15551234567",
-  "message.link": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "15551234567",
+    "to": "15551234567",
+    "message.link": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/growby/latest/actions/send-document-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growby/actions/send-document-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/growby/l
   },
   body: JSON.stringify({
     connectionId,
-    "from": "15551234567",
-    "to": "15551234567",
-    "message.link": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    arguments: {
+      "from": "15551234567",
+      "to": "15551234567",
+      "message.link": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

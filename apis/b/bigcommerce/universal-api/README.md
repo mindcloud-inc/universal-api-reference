@@ -9,161 +9,168 @@ Enterprise eCommerce, simplified.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Orders](actions/get-orders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bigcommerce/latest/actions/get-orders?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigcommerce/actions/get-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (65)
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create a Channel](actions/create-a-channel.md) | POST |  |
-| [Get Channel Currency](actions/get-channel-currency.md) | GET |  |
-| [Get Channel Listings](actions/get-channel-listings.md) | GET |  |
-| [Get Channels](actions/get-channels.md) | GET |  |
-| [Get Sites](actions/get-sites.md) | GET |  |
+| [Create a Channel](actions/create-a-channel.md) | create |  |
+| [Get Channel Currency](actions/get-channel-currency.md) | read |  |
+| [Get Channel Listings](actions/get-channel-listings.md) | read |  |
+| [Get Channels](actions/get-channels.md) | read |  |
+| [Get Sites](actions/get-sites.md) | read |  |
 
 ### Checkout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Cart Item](actions/add-cart-item.md) | POST |  |
-| [Delete Cart Item](actions/delete-cart-item.md) | DELETE |  |
-| [Get Cart](actions/get-cart.md) | GET |  |
-| [Get Cart v2](actions/get-cart-v2.md) | GET |  |
-| [Get Checkout](actions/get-checkout.md) | GET |  |
-| [Update Checkout](actions/update-checkout.md) | PUT |  |
+| [Add Cart Item](actions/add-cart-item.md) | create |  |
+| [Delete Cart Item](actions/delete-cart-item.md) | delete |  |
+| [Get Cart](actions/get-cart.md) | read |  |
+| [Get Cart v2](actions/get-cart-v2.md) | read |  |
+| [Get Checkout](actions/get-checkout.md) | read |  |
+| [Update Checkout](actions/update-checkout.md) | update |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Customers](actions/get-all-customers.md) | GET |  |
-| [Get All Customers (v2)](actions/get-all-customers-v2.md) | GET |  |
-| [Get Companies](actions/get-companies.md) | GET |  |
+| [Get All Customers](actions/get-all-customers.md) | read |  |
+| [Get All Customers (v2)](actions/get-all-customers-v2.md) | read |  |
+| [Get Companies](actions/get-companies.md) | read |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [Create Customer Address](actions/create-customer-address.md) | POST |  |
-| [List Customer Addresses](actions/list-customer-addresses.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
-| [Update Customer Address](actions/update-customer-address.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [Create Customer Address](actions/create-customer-address.md) | create |  |
+| [List Customer Addresses](actions/list-customer-addresses.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
+| [Update Customer Address](actions/update-customer-address.md) | update |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Refund](actions/create-refund.md) | POST |  |
-| [Create Refund Quote](actions/create-refund-quote.md) | POST |  |
+| [Create Refund](actions/create-refund.md) | create |  |
+| [Create Refund Quote](actions/create-refund-quote.md) | create |  |
 
 ### Metafield
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product Metafield](actions/create-product-metafield.md) | POST |  |
-| [Update Product Metafield](actions/update-product-metafield.md) | PUT |  |
+| [Create Product Metafield](actions/create-product-metafield.md) | create |  |
+| [Update Product Metafield](actions/update-product-metafield.md) | update |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Coupons](actions/get-order-coupons.md) | GET | Lists all order coupons. Optional parameters can be passed in. |
+| [Get Order Coupons](actions/get-order-coupons.md) | read | Lists all order coupons. Optional parameters can be passed in. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Accepted Payment Methods](actions/get-accepted-payment-methods.md) | GET |  |
+| [Get Accepted Payment Methods](actions/get-accepted-payment-methods.md) | read |  |
 
 ### Product Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product Image](actions/create-product-image.md) | POST |  |
-| [Update Product Image](actions/update-product-image.md) | PUT |  |
+| [Create Product Image](actions/create-product-image.md) | create |  |
+| [Update Product Image](actions/update-product-image.md) | update |  |
 
 ### Product Variants
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product Modifier](actions/create-product-modifier.md) | POST |  |
-| [Create Product Variant](actions/create-product-variant.md) | POST |  |
-| [Create Product Variant Image](actions/create-product-variant-image.md) | POST |  |
-| [Create Product Variant Option](actions/create-product-variant-option.md) | POST |  |
-| [Get All Product Variant Options](actions/get-all-product-variant-options.md) | GET |  |
-| [Get All Product Variants](actions/get-all-product-variants.md) | GET |  |
-| [Get All Product Modifiers](actions/get-all-products-modifiers.md) | GET |  |
-| [Get Product Metafield](actions/get-product-metafield.md) | GET |  |
-| [Get Product Metafields](actions/get-product-metafields.md) | GET |  |
-| [Update Product Variant](actions/update-product-variant.md) | PUT |  |
-| [Update Product Variant Option](actions/update-product-variant-option.md) | PUT |  |
+| [Create Product Modifier](actions/create-product-modifier.md) | create |  |
+| [Create Product Variant](actions/create-product-variant.md) | create |  |
+| [Create Product Variant Image](actions/create-product-variant-image.md) | create |  |
+| [Create Product Variant Option](actions/create-product-variant-option.md) | create |  |
+| [Get All Product Variant Options](actions/get-all-product-variant-options.md) | read |  |
+| [Get All Product Variants](actions/get-all-product-variants.md) | read |  |
+| [Get All Product Modifiers](actions/get-all-products-modifiers.md) | read |  |
+| [Get Product Metafield](actions/get-product-metafield.md) | read |  |
+| [Get Product Metafields](actions/get-product-metafields.md) | read |  |
+| [Update Product Variant](actions/update-product-variant.md) | update |  |
+| [Update Product Variant Option](actions/update-product-variant-option.md) | update |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Create Products Channel Assignments](actions/create-products-channel-assignments.md) | PUT |  |
-| [Delete Product Image](actions/delete-product-image.md) | DELETE |  |
-| [Get a Product](actions/get-a-product.md) | GET |  |
-| [Get All Product Images](actions/get-all-product-images.md) | GET |  |
-| [Get Product Channel Assignments](actions/get-product-channel-assignments.md) | GET |  |
-| [Get Products](actions/get-products.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Create Products Channel Assignments](actions/create-products-channel-assignments.md) | update |  |
+| [Delete Product Image](actions/delete-product-image.md) | delete |  |
+| [Get a Product](actions/get-a-product.md) | read |  |
+| [Get All Product Images](actions/get-all-product-images.md) | read |  |
+| [Get Product Channel Assignments](actions/get-product-channel-assignments.md) | read |  |
+| [Get Products](actions/get-products.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Sales Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Shipping For Order](actions/create-shipping-for-order.md) | POST |  |
-| [Get Order Custom Fields](actions/get-order-custom-fields.md) | GET | Gets the order by the ID |
-| [Get Order Shipping Addresses](actions/get-order-shipping-addresses.md) | GET | Gets the shipping addresses in an order |
-| [Get Orders](actions/get-orders.md) | GET | Gets all orders |
-| [Get Products In Order](actions/get-products-in-order.md) | GET | Gets the products listed in the order |
-| [Get Shipment from Order](actions/get-shipment-from-order.md) | GET |  |
-| [Update Order](actions/update-order.md) | PUT | Updates an Order |
-| [Update Shipping for Order](actions/update-shipping-for-order.md) | PUT |  |
+| [Create Shipping For Order](actions/create-shipping-for-order.md) | create |  |
+| [Get Order Custom Fields](actions/get-order-custom-fields.md) | read | Gets the order by the ID |
+| [Get Order Shipping Addresses](actions/get-order-shipping-addresses.md) | read | Gets the shipping addresses in an order |
+| [Get Orders](actions/get-orders.md) | read | Gets all orders |
+| [Get Products In Order](actions/get-products-in-order.md) | read | Gets the products listed in the order |
+| [Get Shipment from Order](actions/get-shipment-from-order.md) | read |  |
+| [Update Order](actions/update-order.md) | update | Updates an Order |
+| [Update Shipping for Order](actions/update-shipping-for-order.md) | update |  |
 
 ### Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Countries](actions/get-all-countries.md) | GET |  |
-| [Get All States By Country](actions/get-all-states-by-country.md) | GET |  |
-| [Get Order Statuses](actions/get-order-statuses.md) | GET |  |
-| [Get Shipping Method](actions/get-shipping-methods.md) | GET |  |
+| [Get All Countries](actions/get-all-countries.md) | read |  |
+| [Get All States By Country](actions/get-all-states-by-country.md) | read |  |
+| [Get Order Statuses](actions/get-order-statuses.md) | read |  |
+| [Get Shipping Method](actions/get-shipping-methods.md) | read |  |
 
 ### Store
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Store Information](actions/get-store-information.md) | GET |  |
+| [Get Store Information](actions/get-store-information.md) | read |  |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Transactions](actions/list-order-transactions.md) | GET |  |
+| [List Order Transactions](actions/list-order-transactions.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [Get Webhooks](actions/get-webhooks.md) | GET |  |
-| [Get Webhooks Admin Info](actions/get-webhooks-admin-info.md) | GET |  |
-| [Update Webhook](actions/update-webhook.md) | PUT |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [Get Webhooks](actions/get-webhooks.md) | read |  |
+| [Get Webhooks Admin Info](actions/get-webhooks-admin-info.md) | read |  |
+| [Update Webhook](actions/update-webhook.md) | update |  |
 

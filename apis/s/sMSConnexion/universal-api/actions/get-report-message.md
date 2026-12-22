@@ -3,28 +3,38 @@
 Retrieves a single message report from SMS Connexion.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/sMSConnexion/latest/actions/get-report-message
+POST https://connect.mindcloud.co/v2/universal/apps/sMSConnexion/actions/get-report-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SMS Connexion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SMS Connexion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSConnexion/latest/actions/get-report-message?connectionId=$CONNECTION_ID&msgId=4c5a6d39-65e8-4f22-a9c6-c5d3cbc0f8fe" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSConnexion/actions/get-report-message/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "msgId": "4c5a6d39-65e8-4f22-a9c6-c5d3cbc0f8fe"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "msgId": "4c5a6d39-65e8-4f22-a9c6-c5d3cbc0f8fe"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sMSConnexion/latest/actions/get-report-message?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSConnexion/actions/get-report-message/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "msgId": "4c5a6d39-65e8-4f22-a9c6-c5d3cbc0f8fe"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

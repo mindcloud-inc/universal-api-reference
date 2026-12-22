@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Ramp connection described in [authe
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ramp/latest/actions/list-vendors?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ramp/actions/list-vendors/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ramp/latest/actions/list-vendors?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ramp/actions/list-vendors/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,17 +49,19 @@ See the full [List Vendors action reference](actions/list-vendors.md), or [try i
 This actions is used in conjunction with the Verify Webhook Endpoint action to register a webhook event in Ramp
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ramp/latest/actions/subscribe-to-events" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ramp/actions/subscribe-to-events/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "endpointURL": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "endpointURL": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ramp/latest/actions/subscribe-to-events', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ramp/actions/subscribe-to-events/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -60,7 +69,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ramp/lat
   },
   body: JSON.stringify({
     connectionId,
-    "endpointURL": "https://example.com"
+    arguments: {
+      "endpointURL": "https://example.com"
+    }
   })
 });
 

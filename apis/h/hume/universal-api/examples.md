@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Hume connection described in [authe
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hume/latest/actions/get-chat-audio?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hume/actions/get-chat-audio/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hume/latest/actions/get-chat-audio?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hume/actions/get-chat-audio/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,19 +57,21 @@ See the full [Get chat audio action reference](actions/get-chat-audio.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hume/latest/actions/create-config" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hume/actions/create-config/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "eviVersion": "3",
-  "voice": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "eviVersion": "3",
+    "voice": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hume/latest/actions/create-config', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hume/actions/create-config/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,9 +79,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hume/lat
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "eviVersion": "3",
-    "voice": {}
+    arguments: {
+      "name": "Ava Chen",
+      "eviVersion": "3",
+      "voice": {}
+    }
   })
 });
 

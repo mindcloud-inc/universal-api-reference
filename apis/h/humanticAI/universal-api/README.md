@@ -11,36 +11,43 @@ Humantic AI provides personality and buyer-intelligence APIs for creating and fe
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Fetch Analysis](actions/fetch-analysis.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/humanticAI/latest/actions/fetch-analysis?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/humanticAI/actions/fetch-analysis/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Document Analysis
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document Analysis](actions/create-document-analysis.md) | POST |  |
+| [Create Document Analysis](actions/create-document-analysis.md) | create |  |
 
 ### Text Analysis
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Text Analysis](actions/create-text-analysis.md) | POST |  |
+| [Create Text Analysis](actions/create-text-analysis.md) | create |  |
 
 ### User Profile Analysis
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Profile Analysis](actions/create-profile-analysis.md) | POST |  |
-| [Fetch Analysis](actions/fetch-analysis.md) | GET |  |
-| [Update Analysis With Text](actions/update-analysis-with-text.md) | PUT |  |
+| [Create Profile Analysis](actions/create-profile-analysis.md) | create |  |
+| [Fetch Analysis](actions/fetch-analysis.md) | read |  |
+| [Update Analysis With Text](actions/update-analysis-with-text.md) | update |  |
 

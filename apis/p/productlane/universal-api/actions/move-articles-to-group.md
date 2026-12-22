@@ -3,35 +3,39 @@
 Moves help center articles to a Productlane doc group.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/productlane/latest/actions/move-articles-to-group
+POST https://connect.mindcloud.co/v2/universal/apps/productlane/actions/move-articles-to-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Productlane `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Productlane `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/productlane/latest/actions/move-articles-to-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productlane/actions/move-articles-to-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "articleIds[]": "95697bff-03d3-4ca1-b079-a153436116ba",
-  "groupId": "a48ae618-61e4-4ec1-b23a-56ac476c95d5"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "articleIds[]": "95697bff-03d3-4ca1-b079-a153436116ba",
+    "groupId": "a48ae618-61e4-4ec1-b23a-56ac476c95d5"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/productlane/latest/actions/move-articles-to-group', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/productlane/actions/move-articles-to-group/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "articleIds[]": "95697bff-03d3-4ca1-b079-a153436116ba",
-    "groupId": "a48ae618-61e4-4ec1-b23a-56ac476c95d5"
+    arguments: {
+      "articleIds[]": "95697bff-03d3-4ca1-b079-a153436116ba",
+      "groupId": "a48ae618-61e4-4ec1-b23a-56ac476c95d5"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,61 +11,66 @@ LeadTable is a white-label lead management platform for agencies to manage custo
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check authentication](actions/check-authentication.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leadTable/latest/actions/check-authentication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadTable/actions/check-authentication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create campaign](actions/create-campaign.md) | POST |  |
-| [List customer campaigns](actions/list-customer-campaigns.md) | GET |  |
+| [Create campaign](actions/create-campaign.md) | create |  |
+| [List customer campaigns](actions/list-customer-campaigns.md) | read |  |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check authentication](actions/check-authentication.md) | GET |  |
+| [Check authentication](actions/check-authentication.md) | read |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create customer](actions/create-customer.md) | POST |  |
-| [List customers](actions/list-customers.md) | GET |  |
+| [Create customer](actions/create-customer.md) | create |  |
+| [List customers](actions/list-customers.md) | read |  |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Attach webhook](actions/attach-webhook.md) | POST |  |
-| [Detach webhook](actions/detach-webhook.md) | DELETE |  |
-| [Poll webhook event](actions/poll-webhook-event.md) | GET |  |
+| [Attach webhook](actions/attach-webhook.md) | create |  |
+| [Detach webhook](actions/detach-webhook.md) | delete |  |
+| [Poll webhook event](actions/poll-webhook-event.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload lead file](actions/upload-lead-file.md) | POST |  |
+| [Upload lead file](actions/upload-lead-file.md) | create |  |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create lead](actions/create-lead.md) | POST |  |
-| [Get lead](actions/get-lead.md) | GET |  |
-| [List campaign leads](actions/list-campaign-leads.md) | GET |  |
-| [Search leads by email](actions/search-leads-by-email.md) | GET |  |
-| [Update lead description](actions/update-lead-description.md) | PUT |  |
-| [Upsert lead field](actions/upsert-lead-field.md) | PUT |  |
+| [Create lead](actions/create-lead.md) | create |  |
+| [Get lead](actions/get-lead.md) | read |  |
+| [List campaign leads](actions/list-campaign-leads.md) | read |  |
+| [Search leads by email](actions/search-leads-by-email.md) | read |  |
+| [Update lead description](actions/update-lead-description.md) | update |  |
+| [Upsert lead field](actions/upsert-lead-field.md) | update |  |
 

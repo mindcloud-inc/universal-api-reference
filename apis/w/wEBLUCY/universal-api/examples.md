@@ -7,21 +7,30 @@ These examples use the MindCloud API key and WEBLUCY connection described in [au
 Retrieves contacts from WEBLUCY.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wEBLUCY/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wEBLUCY/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wEBLUCY/latest/actions/list-contacts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wEBLUCY/actions/list-contacts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +62,19 @@ See the full [List Contacts action reference](actions/list-contacts.md), or [try
 Creates a new contact in WEBLUCY.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wEBLUCY/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wEBLUCY/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wEBLUCY/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wEBLUCY/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +82,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wEBLUCY/
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com"
+    arguments: {
+      "email": "ava@example.com"
+    }
   })
 });
 

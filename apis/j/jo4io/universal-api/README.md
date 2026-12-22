@@ -11,96 +11,101 @@ jo4.io is a URL shortener and link management API for creating short links, trac
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List API Keys](actions/list-api-keys.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jo4io/latest/actions/list-api-keys?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jo4io/actions/list-api-keys/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### A/b Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create A/B Test](actions/create-ab-test.md) | POST |  |
-| [Declare A/B Test Winner](actions/declare-winner.md) | PUT |  |
-| [Get A/B Test Stats](actions/get-ab-test-stats.md) | GET |  |
-| [Pause A/B Test](actions/pause-ab-test.md) | PUT |  |
-| [Promote A/B Test Winner](actions/promote-winner.md) | PUT |  |
-| [Resume A/B Test](actions/resume-ab-test.md) | PUT |  |
+| [Create A/B Test](actions/create-ab-test.md) | create |  |
+| [Declare A/B Test Winner](actions/declare-winner.md) | update |  |
+| [Get A/B Test Stats](actions/get-ab-test-stats.md) | read |  |
+| [Pause A/B Test](actions/pause-ab-test.md) | update |  |
+| [Promote A/B Test Winner](actions/promote-winner.md) | update |  |
+| [Resume A/B Test](actions/resume-ab-test.md) | update |  |
 
 ### A/b Test Variant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add A/B Test Variant](actions/add-variant.md) | POST |  |
-| [List A/B Test Variants](actions/get-variants.md) | GET |  |
+| [Add A/B Test Variant](actions/add-variant.md) | create |  |
+| [List A/B Test Variants](actions/get-variants.md) | read |  |
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create API Key](actions/create-api-key.md) | POST |  |
-| [List API Keys](actions/list-api-keys.md) | GET |  |
+| [Create API Key](actions/create-api-key.md) | create |  |
+| [List API Keys](actions/list-api-keys.md) | read |  |
 
 ### Conversion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Conversions](actions/get-conversions.md) | GET |  |
-| [Record Conversion](actions/record-conversion-1.md) | POST |  |
+| [List Conversions](actions/get-conversions.md) | read |  |
+| [Record Conversion](actions/record-conversion-1.md) | create |  |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Domain](actions/add-domain.md) | POST |  |
-| [List Domains](actions/get-domains.md) | GET |  |
-| [Verify Domain](actions/verify-domain.md) | PUT |  |
+| [Add Domain](actions/add-domain.md) | create |  |
+| [List Domains](actions/get-domains.md) | read |  |
+| [Verify Domain](actions/verify-domain.md) | update |  |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Team](actions/create-team.md) | POST |  |
-| [List My Teams](actions/get-my-teams.md) | GET |  |
+| [Create Team](actions/create-team.md) | create |  |
+| [List My Teams](actions/get-my-teams.md) | read |  |
 
 ### Team Invitation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Invitations](actions/get-invitations.md) | GET |  |
-| [Invite Member](actions/invite-member.md) | POST |  |
+| [List Team Invitations](actions/get-invitations.md) | read |  |
+| [Invite Member](actions/invite-member.md) | create |  |
 
 ### Transfer Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve Transfer Request](actions/approve-request.md) | PUT |  |
-| [Create Transfer Request](actions/create-request.md) | POST |  |
-| [Reject Transfer Request](actions/reject-request.md) | PUT |  |
+| [Approve Transfer Request](actions/approve-request.md) | update |  |
+| [Create Transfer Request](actions/create-request.md) | create |  |
+| [Reject Transfer Request](actions/reject-request.md) | update |  |
 
 ### Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Import URLs](actions/bulk-import.md) | POST |  |
-| [Create URL](actions/create-url.md) | POST |  |
-| [Delete URL](actions/delete-url.md) | DELETE |  |
-| [List My URLs](actions/get-my-urls.md) | GET |  |
-| [Refresh URL Metadata](actions/refresh-metadata.md) | PUT |  |
-| [Update URL](actions/update-url.md) | PUT |  |
+| [Bulk Import URLs](actions/bulk-import.md) | create |  |
+| [Create URL](actions/create-url.md) | create |  |
+| [Delete URL](actions/delete-url.md) | delete |  |
+| [List My URLs](actions/get-my-urls.md) | read |  |
+| [Refresh URL Metadata](actions/refresh-metadata.md) | update |  |
+| [Update URL](actions/update-url.md) | update |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [List My Webhooks](actions/get-my-webhooks.md) | GET |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [List My Webhooks](actions/get-my-webhooks.md) | read |  |
 

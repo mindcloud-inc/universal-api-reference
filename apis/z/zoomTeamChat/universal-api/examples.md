@@ -7,22 +7,34 @@ These examples use the MindCloud API key and Zoom Team Chat connection described
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zoomTeamChat/latest/actions/list-user-channels?connectionId=$CONNECTION_ID&limit=25&offset=0&userId=me" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zoomTeamChat/actions/list-user-channels/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "me"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "userId": "me"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zoomTeamChat/latest/actions/list-user-channels?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zoomTeamChat/actions/list-user-channels/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "me"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,27 +66,31 @@ See the full [List User's Channels action reference](actions/list-user-channels.
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zoomTeamChat/latest/actions/add-channel-members-to-a-mention-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zoomTeamChat/actions/add-channel-members-to-a-mention-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channelId": "string",
-  "mentionGroupId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channelId": "string",
+    "mentionGroupId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zoomTeamChat/latest/actions/add-channel-members-to-a-mention-group', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zoomTeamChat/actions/add-channel-members-to-a-mention-group/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "channelId": "string",
-    "mentionGroupId": "string"
+    arguments: {
+      "channelId": "string",
+      "mentionGroupId": "string"
+    }
   })
 });
 

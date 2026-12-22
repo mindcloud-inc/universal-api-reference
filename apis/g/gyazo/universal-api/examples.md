@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Gyazo connection described in [auth
 Retrieves the current user from Gyazo.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gyazo/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gyazo/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gyazo/latest/actions/get-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gyazo/actions/get-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,17 +53,19 @@ See the full [Get Current User action reference](actions/get-current-user.md), o
 Uploads a new image to Gyazo.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gyazo/latest/actions/upload-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gyazo/actions/upload-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imagedata": "Attach binary image content as multipart form data."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imagedata": "Attach binary image content as multipart form data."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gyazo/latest/actions/upload-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gyazo/actions/upload-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -64,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gyazo/la
   },
   body: JSON.stringify({
     connectionId,
-    "imagedata": "Attach binary image content as multipart form data."
+    arguments: {
+      "imagedata": "Attach binary image content as multipart form data."
+    }
   })
 });
 

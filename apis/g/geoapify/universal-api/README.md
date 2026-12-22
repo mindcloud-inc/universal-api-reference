@@ -11,27 +11,32 @@ Search addresses, geocode locations, validate entries, and plan routes.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Forward Geocoding](actions/forward-geocoding.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/geoapify/latest/actions/forward-geocoding?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geoapify/actions/forward-geocoding/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Address Autocomplete](actions/address-autocomplete.md) | GET | Finds address and place suggestions in Geoapify. |
-| [Forward Geocoding](actions/forward-geocoding.md) | GET | Finds locations in Geoapify by address. |
-| [IP Geolocation](actions/ip-geolocation.md) | GET | Retrieves IP geolocation data from Geoapify. |
-| [Postcode List](actions/postcode-list.md) | GET | Retrieves a filtered list of postcodes from Geoapify. |
-| [Postcode Search](actions/postcode-search.md) | GET | Finds postcodes in Geoapify by location or value. |
-| [Reverse Geocoding](actions/reverse-geocoding.md) | GET | Finds addresses in Geoapify by coordinates. |
+| [Address Autocomplete](actions/address-autocomplete.md) | read | Finds address and place suggestions in Geoapify. |
+| [Forward Geocoding](actions/forward-geocoding.md) | read | Finds locations in Geoapify by address. |
+| [IP Geolocation](actions/ip-geolocation.md) | read | Retrieves IP geolocation data from Geoapify. |
+| [Postcode List](actions/postcode-list.md) | read | Retrieves a filtered list of postcodes from Geoapify. |
+| [Postcode Search](actions/postcode-search.md) | read | Finds postcodes in Geoapify by location or value. |
+| [Reverse Geocoding](actions/reverse-geocoding.md) | read | Finds addresses in Geoapify by coordinates. |
 

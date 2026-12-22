@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/assemblyAI/latest/actions/delete-transcript": {
-      "delete": {
+    "/v2/universal/apps/assemblyAI/actions/delete-transcript/run": {
+      "post": {
         "operationId": "assemblyAI.delete-transcript",
         "summary": "Delete Transcript",
         "description": "Deletes one transcript from your AssemblyAI account.",
@@ -33,27 +33,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transcriptId",
-            "in": "query",
-            "required": true,
-            "description": "The transcript ID to delete.",
-            "schema": {
-              "type": "string",
-              "description": "The transcript ID to delete."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "transcriptId"
+                    ],
+                    "properties": {
+                      "transcriptId": {
+                        "type": "string",
+                        "description": "The transcript ID to delete."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -63,8 +75,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -405,122 +416,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/assemblyAI/latest/actions/generate-temporary-streaming-token": {
-      "get": {
+    "/v2/universal/apps/assemblyAI/actions/generate-temporary-streaming-token/run": {
+      "post": {
         "operationId": "assemblyAI.generate-temporary-streaming-token",
         "summary": "Generate Temporary Streaming Token",
         "description": "Retrieves a temporary streaming token from AssemblyAI.",
@@ -532,48 +455,49 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "expiresInSeconds",
-            "in": "query",
-            "required": true,
-            "description": "Desired token expiration in seconds.",
-            "schema": {
-              "type": "number",
-              "description": "Desired token expiration in seconds."
-            }
-          },
-          {
-            "name": "maxSessionDurationSeconds",
-            "in": "query",
-            "required": false,
-            "description": "Maximum session duration in seconds for the generated token.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum session duration in seconds for the generated token.",
-              "default": 10800,
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "expiresInSeconds"
+                    ],
+                    "properties": {
+                      "expiresInSeconds": {
+                        "type": "number",
+                        "description": "Desired token expiration in seconds."
+                      },
+                      "maxSessionDurationSeconds": {
+                        "type": "number",
+                        "description": "Maximum session duration in seconds for the generated token.",
+                        "default": 10800,
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -583,8 +507,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -617,122 +540,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/assemblyAI/latest/actions/get-redacted-audio": {
-      "get": {
+    "/v2/universal/apps/assemblyAI/actions/get-redacted-audio/run": {
+      "post": {
         "operationId": "assemblyAI.get-redacted-audio",
         "summary": "Get Redacted Audio",
         "description": "Retrieves redacted audio details from an AssemblyAI transcript.",
@@ -744,36 +579,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transcriptId",
-            "in": "query",
-            "required": true,
-            "description": "ID of the transcript.",
-            "schema": {
-              "type": "string",
-              "description": "ID of the transcript."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "transcriptId"
+                    ],
+                    "properties": {
+                      "transcriptId": {
+                        "type": "string",
+                        "description": "ID of the transcript."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -783,8 +625,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -817,122 +658,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/assemblyAI/latest/actions/get-transcript": {
-      "get": {
+    "/v2/universal/apps/assemblyAI/actions/get-transcript/run": {
+      "post": {
         "operationId": "assemblyAI.get-transcript",
         "summary": "Get Transcript",
         "description": "Retrieves one transcript from your AssemblyAI account.",
@@ -944,36 +697,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transcriptId",
-            "in": "query",
-            "required": true,
-            "description": "The transcript ID to retrieve.",
-            "schema": {
-              "type": "string",
-              "description": "The transcript ID to retrieve."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "transcriptId"
+                    ],
+                    "properties": {
+                      "transcriptId": {
+                        "type": "string",
+                        "description": "The transcript ID to retrieve."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -983,8 +743,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1352,122 +1111,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/assemblyAI/latest/actions/get-transcript-paragraphs": {
-      "get": {
+    "/v2/universal/apps/assemblyAI/actions/get-transcript-paragraphs/run": {
+      "post": {
         "operationId": "assemblyAI.get-transcript-paragraphs",
         "summary": "Get Transcript Paragraphs",
         "description": "Retrieves paragraph segments from an AssemblyAI transcript.",
@@ -1479,36 +1150,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transcriptId",
-            "in": "query",
-            "required": true,
-            "description": "The transcript ID to retrieve paragraphs for.",
-            "schema": {
-              "type": "string",
-              "description": "The transcript ID to retrieve paragraphs for."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "transcriptId"
+                    ],
+                    "properties": {
+                      "transcriptId": {
+                        "type": "string",
+                        "description": "The transcript ID to retrieve paragraphs for."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1518,8 +1196,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1597,122 +1274,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/assemblyAI/latest/actions/get-transcript-sentences": {
-      "get": {
+    "/v2/universal/apps/assemblyAI/actions/get-transcript-sentences/run": {
+      "post": {
         "operationId": "assemblyAI.get-transcript-sentences",
         "summary": "Get Transcript Sentences",
         "description": "Retrieves sentence segments from an AssemblyAI transcript.",
@@ -1724,36 +1313,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transcriptId",
-            "in": "query",
-            "required": true,
-            "description": "The transcript ID to retrieve sentences for.",
-            "schema": {
-              "type": "string",
-              "description": "The transcript ID to retrieve sentences for."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "transcriptId"
+                    ],
+                    "properties": {
+                      "transcriptId": {
+                        "type": "string",
+                        "description": "The transcript ID to retrieve sentences for."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1763,8 +1359,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1842,122 +1437,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/assemblyAI/latest/actions/get-transcript-subtitles": {
-      "get": {
+    "/v2/universal/apps/assemblyAI/actions/get-transcript-subtitles/run": {
+      "post": {
         "operationId": "assemblyAI.get-transcript-subtitles",
         "summary": "Get Transcript Subtitles",
         "description": "Retrieves subtitle text for an AssemblyAI transcript.",
@@ -1969,57 +1476,53 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transcriptId",
-            "in": "query",
-            "required": true,
-            "description": "The transcript ID to export subtitles for.",
-            "schema": {
-              "type": "string",
-              "description": "The transcript ID to export subtitles for."
-            }
-          },
-          {
-            "name": "subtitleFormat",
-            "in": "query",
-            "required": true,
-            "description": "Subtitle format to export.",
-            "schema": {
-              "type": "string",
-              "description": "Subtitle format to export."
-            }
-          },
-          {
-            "name": "charsPerCaption",
-            "in": "query",
-            "required": false,
-            "description": "Maximum characters per subtitle caption.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum characters per subtitle caption.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "transcriptId",
+                      "subtitleFormat"
+                    ],
+                    "properties": {
+                      "transcriptId": {
+                        "type": "string",
+                        "description": "The transcript ID to export subtitles for."
+                      },
+                      "subtitleFormat": {
+                        "type": "string",
+                        "description": "Subtitle format to export."
+                      },
+                      "charsPerCaption": {
+                        "type": "number",
+                        "description": "Maximum characters per subtitle caption.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2029,8 +1532,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2061,122 +1563,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/assemblyAI/latest/actions/list-transcripts": {
-      "get": {
+    "/v2/universal/apps/assemblyAI/actions/list-transcripts/run": {
+      "post": {
         "operationId": "assemblyAI.list-transcripts",
         "summary": "List Transcripts",
         "description": "Retrieves transcript records from your AssemblyAI account.",
@@ -2188,101 +1602,72 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of transcripts to retrieve.",
-            "schema": {
-              "type": "number",
-              "description": "Maximum number of transcripts to retrieve.",
-              "default": 10
-            }
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "description": "Filter transcripts by status.",
-            "schema": {
-              "type": "string",
-              "description": "Filter transcripts by status."
-            }
-          },
-          {
-            "name": "createdOn",
-            "in": "query",
-            "required": false,
-            "description": "Only return transcripts created on this date.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only return transcripts created on this date."
-            }
-          },
-          {
-            "name": "beforeId",
-            "in": "query",
-            "required": false,
-            "description": "Return transcripts created before this transcript ID.",
-            "schema": {
-              "type": "string",
-              "description": "Return transcripts created before this transcript ID.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "afterId",
-            "in": "query",
-            "required": false,
-            "description": "Return transcripts created after this transcript ID.",
-            "schema": {
-              "type": "string",
-              "description": "Return transcripts created after this transcript ID.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "throttledOnly",
-            "in": "query",
-            "required": false,
-            "description": "Only return throttled transcripts.",
-            "schema": {
-              "type": "boolean",
-              "description": "Only return throttled transcripts.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Number of records to skip before returning results.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "limit": {
+                        "type": "number",
+                        "description": "Maximum number of transcripts to retrieve.",
+                        "default": 10
+                      },
+                      "status": {
+                        "type": "string",
+                        "description": "Filter transcripts by status."
+                      },
+                      "createdOn": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Only return transcripts created on this date."
+                      },
+                      "beforeId": {
+                        "type": "string",
+                        "description": "Return transcripts created before this transcript ID.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "afterId": {
+                        "type": "string",
+                        "description": "Return transcripts created after this transcript ID.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "throttledOnly": {
+                        "type": "boolean",
+                        "description": "Only return throttled transcripts.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum number of records to return."
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of records to skip before returning results."
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2292,8 +1677,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2377,121 +1761,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/assemblyAI/latest/actions/process-speech-understanding": {
+    "/v2/universal/apps/assemblyAI/actions/process-speech-understanding/run": {
       "post": {
         "operationId": "assemblyAI.process-speech-understanding",
         "summary": "Process Speech Understanding",
@@ -2511,23 +1807,31 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "transcriptId",
-                  "speechUnderstanding"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "transcriptId": {
-                    "type": "string",
-                    "description": "The ID of the transcript to process."
-                  },
-                  "speechUnderstanding": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Speech understanding task object with translation, speaker identification, and/or custom formatting request details."
+                    "required": [
+                      "transcriptId",
+                      "speechUnderstanding"
+                    ],
+                    "properties": {
+                      "transcriptId": {
+                        "type": "string",
+                        "description": "The ID of the transcript to process."
+                      },
+                      "speechUnderstanding": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Speech understanding task object with translation, speaker identification, and/or custom formatting request details."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2544,8 +1848,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2630,122 +1933,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/assemblyAI/latest/actions/search-transcript-words": {
-      "get": {
+    "/v2/universal/apps/assemblyAI/actions/search-transcript-words/run": {
+      "post": {
         "operationId": "assemblyAI.search-transcript-words",
         "summary": "Search Transcript Words",
         "description": "Finds keywords in an AssemblyAI transcript.",
@@ -2757,46 +1972,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transcriptId",
-            "in": "query",
-            "required": true,
-            "description": "The transcript ID to search.",
-            "schema": {
-              "type": "string",
-              "description": "The transcript ID to search."
-            }
-          },
-          {
-            "name": "words",
-            "in": "query",
-            "required": true,
-            "description": "One or more keywords to search for in the transcript.",
-            "schema": {
-              "type": "string",
-              "description": "One or more keywords to search for in the transcript. Pass multiple values separated by `,`."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "transcriptId",
+                      "words"
+                    ],
+                    "properties": {
+                      "transcriptId": {
+                        "type": "string",
+                        "description": "The transcript ID to search."
+                      },
+                      "words": {
+                        "type": "string",
+                        "description": "One or more keywords to search for in the transcript. Pass multiple values separated by `,`."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2806,8 +2023,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2879,121 +2095,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/assemblyAI/latest/actions/transcribe-audio": {
+    "/v2/universal/apps/assemblyAI/actions/transcribe-audio/run": {
       "post": {
         "operationId": "assemblyAI.transcribe-audio",
         "summary": "Transcribe Audio",
@@ -3013,248 +2141,256 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "audioUrl",
-                  "speechModels[]"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "audioUrl": {
-                    "type": "string",
-                    "description": "Publicly reachable audio or video URL to transcribe."
-                  },
-                  "prompt": {
-                    "type": "string",
-                    "description": "Contextual prompt text to guide the transcription model."
-                  },
-                  "speechModels[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Preferred speech models in priority order."
-                  },
-                  "languageCode": {
-                    "type": "string",
-                    "description": "Language code for the audio when you want to force a specific language."
-                  },
-                  "languageCodes[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Language codes for code-switching audio.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "languageDetection": {
-                    "type": "boolean",
-                    "description": "Detect the language automatically."
-                  },
-                  "languageDetectionOptions": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Options for automatic language detection.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "punctuate": {
-                    "type": "boolean",
-                    "description": "Add punctuation to the transcript output.",
-                    "default": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "formatText": {
-                    "type": "boolean",
-                    "description": "Apply text formatting to the transcript output.",
-                    "default": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "multichannel": {
-                    "type": "boolean",
-                    "description": "Enable multichannel transcription for multi-track audio.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "speakerLabels": {
-                    "type": "boolean",
-                    "description": "Enable speaker diarization.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "speakerOptions": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Options for speaker diarization range handling.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "speakersExpected": {
-                    "type": "number",
-                    "description": "Expected number of speakers for diarization.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "audioStartFrom": {
-                    "type": "number",
-                    "description": "Start transcribing from this millisecond offset.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "audioEndAt": {
-                    "type": "number",
-                    "description": "Stop transcribing at this millisecond offset.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "autoHighlights": {
-                    "type": "boolean",
-                    "description": "Extract key phrases from the transcript.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "sentimentAnalysis": {
-                    "type": "boolean",
-                    "description": "Analyze sentiment across the transcript.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "entityDetection": {
-                    "type": "boolean",
-                    "description": "Detect entities in the transcript.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "contentSafety": {
-                    "type": "boolean",
-                    "description": "Run content moderation on the transcript.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "contentSafetyConfidence": {
-                    "type": "number",
-                    "description": "Confidence threshold for the content safety model.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "iabCategories": {
-                    "type": "boolean",
-                    "description": "Enable topic detection categories.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "redactPii": {
-                    "type": "boolean",
-                    "description": "Redact personally identifiable information in transcript text.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "redactPiiPolicies[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
+                    "required": [
+                      "audioUrl",
+                      "speechModels[]"
+                    ],
+                    "properties": {
+                      "audioUrl": {
+                        "type": "string",
+                        "description": "Publicly reachable audio or video URL to transcribe."
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "description": "Contextual prompt text to guide the transcription model."
+                      },
+                      "speechModels[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Preferred speech models in priority order."
+                      },
+                      "languageCode": {
+                        "type": "string",
+                        "description": "Language code for the audio when you want to force a specific language."
+                      },
+                      "languageCodes[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Language codes for code-switching audio.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "languageDetection": {
+                        "type": "boolean",
+                        "description": "Detect the language automatically."
+                      },
+                      "languageDetectionOptions": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Options for automatic language detection.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "punctuate": {
+                        "type": "boolean",
+                        "description": "Add punctuation to the transcript output.",
+                        "default": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "formatText": {
+                        "type": "boolean",
+                        "description": "Apply text formatting to the transcript output.",
+                        "default": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "multichannel": {
+                        "type": "boolean",
+                        "description": "Enable multichannel transcription for multi-track audio.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "speakerLabels": {
+                        "type": "boolean",
+                        "description": "Enable speaker diarization.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "speakerOptions": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Options for speaker diarization range handling.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "speakersExpected": {
+                        "type": "number",
+                        "description": "Expected number of speakers for diarization.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "audioStartFrom": {
+                        "type": "number",
+                        "description": "Start transcribing from this millisecond offset.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "audioEndAt": {
+                        "type": "number",
+                        "description": "Stop transcribing at this millisecond offset.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "autoHighlights": {
+                        "type": "boolean",
+                        "description": "Extract key phrases from the transcript.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "sentimentAnalysis": {
+                        "type": "boolean",
+                        "description": "Analyze sentiment across the transcript.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "entityDetection": {
+                        "type": "boolean",
+                        "description": "Detect entities in the transcript.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "contentSafety": {
+                        "type": "boolean",
+                        "description": "Run content moderation on the transcript.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "contentSafetyConfidence": {
+                        "type": "number",
+                        "description": "Confidence threshold for the content safety model.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "iabCategories": {
+                        "type": "boolean",
+                        "description": "Enable topic detection categories.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "redactPii": {
+                        "type": "boolean",
+                        "description": "Redact personally identifiable information in transcript text.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "redactPiiPolicies[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "PII policy list to enable during redaction.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "redactPiiSub": {
+                        "type": "string",
+                        "description": "Replacement logic for detected PII.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "redactPiiAudio": {
+                        "type": "boolean",
+                        "description": "Generate redacted audio with spoken PII beeped out.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "redactPiiAudioOptions": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Options for PII-redacted audio output.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "redactPiiAudioQuality": {
+                        "type": "string",
+                        "description": "Output file type for redacted audio.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "filterProfanity": {
+                        "type": "boolean",
+                        "description": "Filter profanity from transcript text.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "removeAudioTags": {
+                        "type": "string",
+                        "description": "Remove audio-event tags from transcript text on supported models.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "disfluencies": {
+                        "type": "boolean",
+                        "description": "Include filler words like um and uh in the transcript.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "customSpelling[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Custom spelling and formatting rules using to/from values.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "keytermsPrompt[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Domain-specific words or phrases to improve recognition.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "speechUnderstanding": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Speech-understanding tasks such as translation, speaker identification, or custom formatting.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "autoChapters": {
+                        "type": "boolean",
+                        "description": "Deprecated auto-chapters toggle.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "summarization": {
+                        "type": "boolean",
+                        "description": "Deprecated summarization toggle.",
+                        "default": false,
+                        "x-mindcloud-advanced": true
+                      },
+                      "summaryModel": {
+                        "type": "string",
+                        "description": "Deprecated summarization model option.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "summaryType": {
+                        "type": "string",
+                        "description": "Deprecated summary output type.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "webhookUrl": {
+                        "type": "string",
+                        "description": "Webhook URL to receive transcript completion events.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "webhookAuthHeaderName": {
+                        "type": "string",
+                        "description": "Webhook auth header name for completed or failed webhook deliveries.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "webhookAuthHeaderValue": {
+                        "type": "string",
+                        "description": "Webhook auth header value for completed or failed webhook deliveries.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "speechThreshold": {
+                        "type": "number",
+                        "description": "Minimum fraction of speech required in the audio.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "temperature": {
+                        "type": "number",
+                        "description": "Control randomness in model output.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "languageConfidenceThreshold": {
+                        "type": "number",
+                        "description": "Minimum confidence score required when automatic language detection is enabled.",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "PII policy list to enable during redaction.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "redactPiiSub": {
-                    "type": "string",
-                    "description": "Replacement logic for detected PII.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "redactPiiAudio": {
-                    "type": "boolean",
-                    "description": "Generate redacted audio with spoken PII beeped out.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "redactPiiAudioOptions": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Options for PII-redacted audio output.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "redactPiiAudioQuality": {
-                    "type": "string",
-                    "description": "Output file type for redacted audio.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "filterProfanity": {
-                    "type": "boolean",
-                    "description": "Filter profanity from transcript text.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "removeAudioTags": {
-                    "type": "string",
-                    "description": "Remove audio-event tags from transcript text on supported models.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "disfluencies": {
-                    "type": "boolean",
-                    "description": "Include filler words like um and uh in the transcript.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "customSpelling[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "description": "Custom spelling and formatting rules using to/from values.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "keytermsPrompt[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Domain-specific words or phrases to improve recognition.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "speechUnderstanding": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Speech-understanding tasks such as translation, speaker identification, or custom formatting.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "autoChapters": {
-                    "type": "boolean",
-                    "description": "Deprecated auto-chapters toggle.",
-                    "default": false,
-                    "x-mindcloud-advanced": true
-                  },
-                  "summarization": {
-                    "type": "boolean",
-                    "description": "Deprecated summarization toggle.",
-                    "default": false,
-                    "x-mindcloud-advanced": true
-                  },
-                  "summaryModel": {
-                    "type": "string",
-                    "description": "Deprecated summarization model option.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "summaryType": {
-                    "type": "string",
-                    "description": "Deprecated summary output type.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "webhookUrl": {
-                    "type": "string",
-                    "description": "Webhook URL to receive transcript completion events.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "webhookAuthHeaderName": {
-                    "type": "string",
-                    "description": "Webhook auth header name for completed or failed webhook deliveries.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "webhookAuthHeaderValue": {
-                    "type": "string",
-                    "description": "Webhook auth header value for completed or failed webhook deliveries.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "speechThreshold": {
-                    "type": "number",
-                    "description": "Minimum fraction of speech required in the audio.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "temperature": {
-                    "type": "number",
-                    "description": "Control randomness in model output.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "languageConfidenceThreshold": {
-                    "type": "number",
-                    "description": "Minimum confidence score required when automatic language detection is enabled.",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3271,8 +2407,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3582,122 +2717,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

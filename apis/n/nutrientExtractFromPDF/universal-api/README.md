@@ -11,46 +11,53 @@ Extract text, structured content, tables, and Markdown from PDF documents using 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Convert PDF to Markdown](actions/convert-pdf-to-markdown.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nutrientExtractFromPDF/latest/actions/convert-pdf-to-markdown?connectionId=$CONNECTION_ID&file=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nutrientExtractFromPDF/actions/convert-pdf-to-markdown/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Pdf Markdown Conversion Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert PDF to Markdown](actions/convert-pdf-to-markdown.md) | GET | Converts a PDF to Markdown with Nutrient. |
+| [Convert PDF to Markdown](actions/convert-pdf-to-markdown.md) | read | Converts a PDF to Markdown with Nutrient. |
 
 ### Pdf Plain Text Extraction Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract PDF Plain Text](actions/extract-pdf-plain-text.md) | GET | Extracts plain text from a PDF with Nutrient. |
+| [Extract PDF Plain Text](actions/extract-pdf-plain-text.md) | read | Extracts plain text from a PDF with Nutrient. |
 
 ### Pdf Structured Text Extraction Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract PDF Structured Text](actions/extract-pdf-structured-text.md) | GET | Extracts structured text from a PDF with Nutrient. |
+| [Extract PDF Structured Text](actions/extract-pdf-structured-text.md) | read | Extracts structured text from a PDF with Nutrient. |
 
 ### Pdf Table Extraction Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract PDF Tables as JSON](actions/extract-pdf-tables-as-json.md) | GET | Extracts tables from a PDF as JSON with Nutrient. |
+| [Extract PDF Tables as JSON](actions/extract-pdf-tables-as-json.md) | read | Extracts tables from a PDF as JSON with Nutrient. |
 
 ### Pdf Text Extraction Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract PDF Text](actions/extract-pdf-text.md) | GET | Extracts plain and structured text from a PDF with Nutrient. |
+| [Extract PDF Text](actions/extract-pdf-text.md) | read | Extracts plain and structured text from a PDF with Nutrient. |
 

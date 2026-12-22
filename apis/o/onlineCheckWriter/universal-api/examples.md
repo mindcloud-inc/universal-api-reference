@@ -7,19 +7,26 @@ These examples use the MindCloud API key and OnlineCheckWriter connection descri
 Lists wallets available in the connected OnlineCheckWriter account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/onlineCheckWriter/latest/actions/list-wallets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onlineCheckWriter/actions/list-wallets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/onlineCheckWriter/latest/actions/list-wallets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onlineCheckWriter/actions/list-wallets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -66,23 +73,25 @@ See the full [List Wallets action reference](actions/list-wallets.md), or [try i
 Creates up to 20 bank accounts in a single request.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/onlineCheckWriter/latest/actions/create-bank-accounts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onlineCheckWriter/actions/create-bank-accounts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/onlineCheckWriter/latest/actions/create-bank-accounts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onlineCheckWriter/actions/create-bank-accounts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

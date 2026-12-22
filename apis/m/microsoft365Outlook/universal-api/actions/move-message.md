@@ -3,35 +3,39 @@
 Moves a message to another mail folder in Microsoft 365 Outlook.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/microsoft365Outlook/latest/actions/move-message
+POST https://connect.mindcloud.co/v2/universal/apps/microsoft365Outlook/actions/move-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft 365 Outlook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft 365 Outlook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/microsoft365Outlook/latest/actions/move-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Outlook/actions/move-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messageId": "AAMkAG...",
-  "destinationId": "deleteditems"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messageId": "AAMkAG...",
+    "destinationId": "deleteditems"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoft365Outlook/latest/actions/move-message', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365Outlook/actions/move-message/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "messageId": "AAMkAG...",
-    "destinationId": "deleteditems"
+    arguments: {
+      "messageId": "AAMkAG...",
+      "destinationId": "deleteditems"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

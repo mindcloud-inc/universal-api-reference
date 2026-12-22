@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/invoiceNinja/latest/actions/create-product
+POST https://connect.mindcloud.co/v2/universal/apps/invoiceNinja/actions/create-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Invoice Ninja `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Invoice Ninja `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/invoiceNinja/latest/actions/create-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invoiceNinja/actions/create-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "productKey": "string",
-  "cost": 1,
-  "price": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "productKey": "string",
+    "cost": 1,
+    "price": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/invoiceNinja/latest/actions/create-product', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/invoiceNinja/actions/create-product/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/invoiceN
   },
   body: JSON.stringify({
     connectionId,
-    "productKey": "string",
-    "cost": 1,
-    "price": 1
+    arguments: {
+      "productKey": "string",
+      "cost": 1,
+      "price": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -10,94 +10,99 @@ Access Microsoft 365 Excel workbook files through Microsoft Graph, including One
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoft365Excel/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Excel/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Chart
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Chart](actions/add-chart.md) | POST | Creates a chart in a Microsoft 365 Excel worksheet. |
-| [List Charts](actions/list-charts.md) | GET | Retrieves charts from a worksheet in Microsoft 365 Excel. |
+| [Add Chart](actions/add-chart.md) | create | Creates a chart in a Microsoft 365 Excel worksheet. |
+| [List Charts](actions/list-charts.md) | read | Retrieves charts from a worksheet in Microsoft 365 Excel. |
 
 ### Chart Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Chart Image](actions/get-chart-image.md) | GET | Retrieves a chart image from Microsoft 365 Excel. |
+| [Get Chart Image](actions/get-chart-image.md) | read | Retrieves a chart image from Microsoft 365 Excel. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workbook Tables](actions/list-workbook-tables.md) | GET | Retrieves tables from a Microsoft 365 Excel workbook. |
+| [List Workbook Tables](actions/list-workbook-tables.md) | read | Retrieves tables from a Microsoft 365 Excel workbook. |
 
 ### Range
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clear Range](actions/clear-range.md) | PUT | Clears a worksheet range in Microsoft 365 Excel. |
-| [Get Range](actions/get-range.md) | GET | Retrieves a worksheet range from Microsoft 365 Excel. |
-| [Get Used Range](actions/get-used-range.md) | GET | Retrieves the used range from a Microsoft 365 Excel worksheet. |
-| [Update Range Values](actions/update-range-values.md) | PUT | Updates worksheet range values in Microsoft 365 Excel. |
+| [Clear Range](actions/clear-range.md) | update | Clears a worksheet range in Microsoft 365 Excel. |
+| [Get Range](actions/get-range.md) | read | Retrieves a worksheet range from Microsoft 365 Excel. |
+| [Get Used Range](actions/get-used-range.md) | read | Retrieves the used range from a Microsoft 365 Excel worksheet. |
+| [Update Range Values](actions/update-range-values.md) | update | Updates worksheet range values in Microsoft 365 Excel. |
 
 ### Table
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Table](actions/create-table.md) | POST | Creates a table in a Microsoft 365 Excel worksheet. |
-| [List Tables](actions/list-tables.md) | GET | Retrieves tables from a worksheet in Microsoft 365 Excel. |
+| [Create Table](actions/create-table.md) | create | Creates a table in a Microsoft 365 Excel worksheet. |
+| [List Tables](actions/list-tables.md) | read | Retrieves tables from a worksheet in Microsoft 365 Excel. |
 
 ### Table Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Table Rows](actions/add-table-rows.md) | POST | Adds rows to a Microsoft 365 Excel table. |
-| [List Table Rows](actions/list-table-rows.md) | GET | Retrieves rows from a Microsoft 365 Excel table. |
+| [Add Table Rows](actions/add-table-rows.md) | create | Adds rows to a Microsoft 365 Excel table. |
+| [List Table Rows](actions/list-table-rows.md) | read | Retrieves rows from a Microsoft 365 Excel table. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET | Retrieves the signed-in Microsoft 365 user profile. |
+| [Get My Profile](actions/get-my-profile.md) | read | Retrieves the signed-in Microsoft 365 user profile. |
 
 ### Workbook Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Workbook](actions/calculate-workbook.md) | PUT | Calculates formulas in a Microsoft 365 Excel workbook. |
-| [Get Workbook Application](actions/get-workbook-application.md) | GET | Retrieves workbook application details from Microsoft 365 Excel. |
+| [Calculate Workbook](actions/calculate-workbook.md) | update | Calculates formulas in a Microsoft 365 Excel workbook. |
+| [Get Workbook Application](actions/get-workbook-application.md) | read | Retrieves workbook application details from Microsoft 365 Excel. |
 
 ### Workbook Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workbook Session](actions/create-workbook-session.md) | POST | Creates a workbook session in Microsoft 365 Excel. |
+| [Create Workbook Session](actions/create-workbook-session.md) | create | Creates a workbook session in Microsoft 365 Excel. |
 
 ### Workbooks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Replace Workbook Contents](actions/replace-workbook-contents.md) | PUT | Replaces workbook file contents in Microsoft 365 Excel. |
-| [Upload Workbook](actions/upload-workbook.md) | POST | Uploads a workbook file to Microsoft 365 Excel. |
+| [Replace Workbook Contents](actions/replace-workbook-contents.md) | update | Replaces workbook file contents in Microsoft 365 Excel. |
+| [Upload Workbook](actions/upload-workbook.md) | create | Uploads a workbook file to Microsoft 365 Excel. |
 
 ### Worksheet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Worksheet in Workbook](actions/create-worksheet-in-workbook.md) | POST | Creates a worksheet in a Microsoft 365 Excel workbook. |
-| [Delete Worksheet](actions/delete-worksheet.md) | DELETE | Deletes a worksheet from a Microsoft 365 Excel workbook. |
-| [Get Worksheet](actions/get-worksheet.md) | GET | Retrieves a worksheet from a Microsoft 365 Excel workbook. |
-| [List Worksheets](actions/list-worksheets.md) | GET | Retrieves worksheets from a Microsoft 365 Excel workbook. |
-| [Update Worksheet](actions/update-worksheet.md) | PUT | Updates a worksheet in a Microsoft 365 Excel workbook. |
+| [Create Worksheet in Workbook](actions/create-worksheet-in-workbook.md) | create | Creates a worksheet in a Microsoft 365 Excel workbook. |
+| [Delete Worksheet](actions/delete-worksheet.md) | delete | Deletes a worksheet from a Microsoft 365 Excel workbook. |
+| [Get Worksheet](actions/get-worksheet.md) | read | Retrieves a worksheet from a Microsoft 365 Excel workbook. |
+| [List Worksheets](actions/list-worksheets.md) | read | Retrieves worksheets from a Microsoft 365 Excel workbook. |
+| [Update Worksheet](actions/update-worksheet.md) | update | Updates a worksheet in a Microsoft 365 Excel workbook. |
 

@@ -11,75 +11,82 @@ Manage product feedback, ideas, and roadmaps
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Ideas](actions/list-ideas.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/prodPad/latest/actions/list-ideas?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prodPad/actions/list-ideas/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST | Creates a new company in ProdPad. |
-| [Get Company](actions/get-company.md) | GET | Retrieves a company from ProdPad. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves companies from ProdPad. |
-| [Update Company](actions/update-company.md) | PUT | Updates an existing company in ProdPad. |
+| [Create Company](actions/create-company.md) | create | Creates a new company in ProdPad. |
+| [Get Company](actions/get-company.md) | read | Retrieves a company from ProdPad. |
+| [List Companies](actions/list-companies.md) | read | Retrieves companies from ProdPad. |
+| [Update Company](actions/update-company.md) | update | Updates an existing company in ProdPad. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in ProdPad. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from ProdPad. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from ProdPad. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in ProdPad. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in ProdPad. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from ProdPad. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from ProdPad. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in ProdPad. |
 
 ### Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Feedback](actions/create-feedback.md) | POST | Creates new feedback in ProdPad. |
-| [Get Feedback](actions/get-feedback.md) | GET | Retrieves feedback from ProdPad. |
-| [List Feedback](actions/list-feedback.md) | GET | Retrieves feedback from ProdPad. |
-| [Update Feedback](actions/update-feedback.md) | PUT | Updates existing feedback in ProdPad. |
+| [Create Feedback](actions/create-feedback.md) | create | Creates new feedback in ProdPad. |
+| [Get Feedback](actions/get-feedback.md) | read | Retrieves feedback from ProdPad. |
+| [List Feedback](actions/list-feedback.md) | read | Retrieves feedback from ProdPad. |
+| [Update Feedback](actions/update-feedback.md) | update | Updates existing feedback in ProdPad. |
 
 ### Idea
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Idea](actions/create-idea.md) | POST | Creates a new idea in ProdPad. |
-| [Get Idea](actions/get-idea.md) | GET | Retrieves an idea from ProdPad. |
-| [List Ideas](actions/list-ideas.md) | GET | Retrieves ideas from ProdPad. |
-| [Update Idea](actions/update-idea.md) | PUT | Updates an existing idea in ProdPad. |
+| [Create Idea](actions/create-idea.md) | create | Creates a new idea in ProdPad. |
+| [Get Idea](actions/get-idea.md) | read | Retrieves an idea from ProdPad. |
+| [List Ideas](actions/list-ideas.md) | read | Retrieves ideas from ProdPad. |
+| [Update Idea](actions/update-idea.md) | update | Updates an existing idea in ProdPad. |
 
 ### Objective
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Objective](actions/create-objective.md) | POST | Creates a new objective in ProdPad. |
-| [Get Objective](actions/get-objective.md) | GET | Retrieves an objective from ProdPad. |
-| [List Objectives](actions/list-objectives.md) | GET | Retrieves objectives from ProdPad. |
-| [Update Objective](actions/update-objective.md) | PUT | Updates an existing objective in ProdPad. |
+| [Create Objective](actions/create-objective.md) | create | Creates a new objective in ProdPad. |
+| [Get Objective](actions/get-objective.md) | read | Retrieves an objective from ProdPad. |
+| [List Objectives](actions/list-objectives.md) | read | Retrieves objectives from ProdPad. |
+| [Update Objective](actions/update-objective.md) | update | Updates an existing objective in ProdPad. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from ProdPad. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from ProdPad. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from ProdPad. |
+| [List Products](actions/list-products.md) | read | Retrieves products from ProdPad. |
 
 ### User Story
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User Story](actions/create-user-story.md) | POST | Creates a new user story in ProdPad. |
-| [List User Stories](actions/list-user-stories.md) | GET | Retrieves user stories from ProdPad. |
+| [Create User Story](actions/create-user-story.md) | create | Creates a new user story in ProdPad. |
+| [List User Stories](actions/list-user-stories.md) | read | Retrieves user stories from ProdPad. |
 

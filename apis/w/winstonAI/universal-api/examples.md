@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Winston AI connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/winstonAI/latest/actions/compare-text?connectionId=$CONNECTION_ID&firstText=Text%20to%20compare%20against%20the%20second%20input&secondText=Second%20text%20to%20compare" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/winstonAI/actions/compare-text/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstText": "Text to compare against the second input",
+    "secondText": "Second text to compare"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "firstText": "Text to compare against the second input",
-  "secondText": "Second text to compare"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/winstonAI/latest/actions/compare-text?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/winstonAI/actions/compare-text/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "firstText": "Text to compare against the second input",
+      "secondText": "Second text to compare"
+    }
+  })
 });
 
 const { success, data } = await response.json();

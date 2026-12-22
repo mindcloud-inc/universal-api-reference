@@ -3,26 +3,28 @@
 Creates a registered tax ID in Quaderno.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/quaderno/latest/actions/create-tax-id
+POST https://connect.mindcloud.co/v2/universal/apps/quaderno/actions/create-tax-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Quaderno `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Quaderno `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quaderno/latest/actions/create-tax-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quaderno/actions/create-tax-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jurisdictionId": "11",
-  "value": "FR40303265045"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jurisdictionId": "11",
+    "value": "FR40303265045"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quaderno/latest/actions/create-tax-id', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quaderno/actions/create-tax-id/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quaderno
   },
   body: JSON.stringify({
     connectionId,
-    "jurisdictionId": "11",
-    "value": "FR40303265045"
+    arguments: {
+      "jurisdictionId": "11",
+      "value": "FR40303265045"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

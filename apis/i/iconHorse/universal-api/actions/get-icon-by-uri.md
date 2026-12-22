@@ -3,28 +3,38 @@
 Retrieves a website icon from Icon Horse by URI.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/iconHorse/latest/actions/get-icon-by-uri
+POST https://connect.mindcloud.co/v2/universal/apps/iconHorse/actions/get-icon-by-uri/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Icon Horse `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Icon Horse `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iconHorse/latest/actions/get-icon-by-uri?connectionId=$CONNECTION_ID&uri=https%253A%252F%252Fwikipedia.org" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iconHorse/actions/get-icon-by-uri/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uri": "https%3A%2F%2Fwikipedia.org"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "uri": "https%3A%2F%2Fwikipedia.org"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/iconHorse/latest/actions/get-icon-by-uri?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iconHorse/actions/get-icon-by-uri/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "uri": "https%3A%2F%2Fwikipedia.org"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

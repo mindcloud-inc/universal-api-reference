@@ -7,19 +7,26 @@ These examples use the MindCloud API key and 5pm connection described in [authen
 Retrieves project statuses from 5pm.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pm/latest/actions/list-statuses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pm/actions/list-statuses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pm/latest/actions/list-statuses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pm/actions/list-statuses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,17 +66,19 @@ See the full [List Statuses action reference](actions/list-statuses.md), or [try
 Uploads files to an activity in 5pm.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pm/latest/actions/attach-files" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pm/actions/attach-files/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "activityId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activityId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pm/latest/actions/attach-files', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pm/actions/attach-files/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,7 +86,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pm/lates
   },
   body: JSON.stringify({
     connectionId,
-    "activityId": "string"
+    arguments: {
+      "activityId": "string"
+    }
   })
 });
 

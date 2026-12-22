@@ -3,26 +3,28 @@
 Opts a new SMS contact into a promoter in Customers.ai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/customersai/latest/actions/opt-in-sms-contact
+POST https://connect.mindcloud.co/v2/universal/apps/customersai/actions/opt-in-sms-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Customers.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Customers.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/customersai/latest/actions/opt-in-sms-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customersai/actions/opt-in-sms-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "promoterId": 1,
-  "smsNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "promoterId": 1,
+    "smsNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/customersai/latest/actions/opt-in-sms-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customersai/actions/opt-in-sms-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/customer
   },
   body: JSON.stringify({
     connectionId,
-    "promoterId": 1,
-    "smsNumber": "string"
+    arguments: {
+      "promoterId": 1,
+      "smsNumber": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

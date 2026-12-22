@@ -11,76 +11,81 @@ Manage customer data, audiences, and marketing activity in Ortto
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Export Campaign Data](actions/export-campaign-data.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ortto/latest/actions/export-campaign-data?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ortto/actions/export-campaign-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Campaign Data](actions/export-campaign-data.md) | GET |  |
-| [List Sent Campaigns](actions/list-sent-campaigns.md) | GET |  |
+| [Export Campaign Data](actions/export-campaign-data.md) | read |  |
+| [List Sent Campaigns](actions/list-sent-campaigns.md) | read |  |
 
 ### Custom Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Activity Event](actions/create-custom-activity-event.md) | POST |  |
+| [Create Custom Activity Event](actions/create-custom-activity-event.md) | create |  |
 
 ### Custom Activity Definition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Custom Activity](actions/archive-custom-activity.md) | DELETE |  |
-| [Create Custom Activity Definition](actions/create-custom-activity-definition.md) | POST |  |
-| [Modify Custom Activity Definition](actions/modify-custom-activity-definition.md) | PUT |  |
+| [Archive Custom Activity](actions/archive-custom-activity.md) | delete |  |
+| [Create Custom Activity Definition](actions/create-custom-activity-definition.md) | create |  |
+| [Modify Custom Activity Definition](actions/modify-custom-activity-definition.md) | update |  |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account Custom Field](actions/create-account-custom-field.md) | POST |  |
-| [Create Person Custom Field](actions/create-person-custom-field.md) | POST |  |
-| [Delete Custom Field](actions/delete-custom-field.md) | DELETE |  |
-| [List Account Custom Fields](actions/list-account-custom-fields.md) | GET |  |
-| [List Person Custom Fields](actions/list-person-custom-fields.md) | GET |  |
-| [Update Account Custom Field](actions/update-account-custom-field.md) | PUT |  |
-| [Update Person Custom Field](actions/update-person-custom-field.md) | PUT |  |
+| [Create Account Custom Field](actions/create-account-custom-field.md) | create |  |
+| [Create Person Custom Field](actions/create-person-custom-field.md) | create |  |
+| [Delete Custom Field](actions/delete-custom-field.md) | delete |  |
+| [List Account Custom Fields](actions/list-account-custom-fields.md) | read |  |
+| [List Person Custom Fields](actions/list-person-custom-fields.md) | read |  |
+| [Update Account Custom Field](actions/update-account-custom-field.md) | update |  |
+| [Update Person Custom Field](actions/update-person-custom-field.md) | update |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Accounts](actions/archive-accounts.md) | PUT |  |
-| [Archive People](actions/archive-people.md) | PUT |  |
-| [Delete Accounts](actions/delete-accounts.md) | DELETE |  |
-| [Delete People](actions/delete-people.md) | DELETE |  |
-| [Get Accounts](actions/get-accounts.md) | GET |  |
-| [Get Email Suppression List](actions/get-email-suppression-list.md) | GET |  |
-| [Get People](actions/get-people.md) | GET |  |
-| [Get People Subscription Statuses](actions/get-people-subscription-statuses.md) | GET |  |
-| [List Audiences](actions/list-audiences.md) | GET |  |
-| [Remove Email Suppression List Entries](actions/remove-email-suppression-list-entries.md) | PUT |  |
-| [Restore Accounts](actions/restore-accounts.md) | PUT |  |
-| [Restore People](actions/restore-people.md) | PUT |  |
-| [Subscribe Audience Members](actions/subscribe-audience-members.md) | PUT |  |
-| [Unsubscribe Audience Members](actions/unsubscribe-audience-members.md) | PUT |  |
-| [Upsert Accounts](actions/upsert-accounts.md) | POST |  |
-| [Upsert People](actions/upsert-people.md) | POST |  |
+| [Archive Accounts](actions/archive-accounts.md) | update |  |
+| [Archive People](actions/archive-people.md) | update |  |
+| [Delete Accounts](actions/delete-accounts.md) | delete |  |
+| [Delete People](actions/delete-people.md) | delete |  |
+| [Get Accounts](actions/get-accounts.md) | read |  |
+| [Get Email Suppression List](actions/get-email-suppression-list.md) | read |  |
+| [Get People](actions/get-people.md) | read |  |
+| [Get People Subscription Statuses](actions/get-people-subscription-statuses.md) | read |  |
+| [List Audiences](actions/list-audiences.md) | read |  |
+| [Remove Email Suppression List Entries](actions/remove-email-suppression-list-entries.md) | update |  |
+| [Restore Accounts](actions/restore-accounts.md) | update |  |
+| [Restore People](actions/restore-people.md) | update |  |
+| [Subscribe Audience Members](actions/subscribe-audience-members.md) | update |  |
+| [Unsubscribe Audience Members](actions/unsubscribe-audience-members.md) | update |  |
+| [Upsert Accounts](actions/upsert-accounts.md) | create |  |
+| [Upsert People](actions/upsert-people.md) | create |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [List Tags](actions/list-tags.md) | read |  |
 

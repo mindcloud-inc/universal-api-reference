@@ -11,80 +11,87 @@ Manage subscriptions, orders, shipments, and customers in Cratejoy
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Customers](actions/list-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cratejoy/latest/actions/list-customers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cratejoy/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer Address](actions/create-customer-address.md) | POST | Creates a customer address in Cratejoy. |
-| [List Customer Addresses](actions/list-customer-addresses.md) | GET | Retrieves a customer's addresses from Cratejoy. |
+| [Create Customer Address](actions/create-customer-address.md) | create | Creates a customer address in Cratejoy. |
+| [List Customer Addresses](actions/list-customer-addresses.md) | read | Retrieves a customer's addresses from Cratejoy. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Cratejoy. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Cratejoy. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Cratejoy. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Cratejoy. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Cratejoy. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Cratejoy. |
 
 ### Inventory Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inventory Levels](actions/list-inventory-levels.md) | GET | Retrieves inventory levels from Cratejoy. |
+| [List Inventory Levels](actions/list-inventory-levels.md) | read | Retrieves inventory levels from Cratejoy. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in Cratejoy. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Cratejoy. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Cratejoy. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in Cratejoy. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in Cratejoy. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Cratejoy. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Cratejoy. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in Cratejoy. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Cratejoy. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Cratejoy. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in Cratejoy. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Cratejoy. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Cratejoy. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in Cratejoy. |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Shipment](actions/get-shipment.md) | GET | Retrieves a shipment from Cratejoy. |
-| [List Shipments](actions/list-shipments.md) | GET | Retrieves shipments from Cratejoy. |
-| [Update Shipment](actions/update-shipment.md) | PUT | Updates an existing shipment in Cratejoy. |
+| [Get Shipment](actions/get-shipment.md) | read | Retrieves a shipment from Cratejoy. |
+| [List Shipments](actions/list-shipments.md) | read | Retrieves shipments from Cratejoy. |
+| [Update Shipment](actions/update-shipment.md) | update | Updates an existing shipment in Cratejoy. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Subscription](actions/cancel-subscription.md) | PUT | Cancels a subscription in Cratejoy. |
-| [Get Subscription](actions/get-subscription.md) | GET | Retrieves a subscription from Cratejoy. |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves subscriptions from Cratejoy. |
-| [Reactivate Subscription](actions/reactivate-subscription.md) | PUT | Reactivates a subscription in Cratejoy. |
-| [Skip Subscription](actions/skip-subscription.md) | PUT | Skips a subscription's next renewal in Cratejoy. |
-| [Update Subscription](actions/update-subscription.md) | PUT | Updates an existing subscription in Cratejoy. |
+| [Cancel Subscription](actions/cancel-subscription.md) | update | Cancels a subscription in Cratejoy. |
+| [Get Subscription](actions/get-subscription.md) | read | Retrieves a subscription from Cratejoy. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves subscriptions from Cratejoy. |
+| [Reactivate Subscription](actions/reactivate-subscription.md) | update | Reactivates a subscription in Cratejoy. |
+| [Skip Subscription](actions/skip-subscription.md) | update | Skips a subscription's next renewal in Cratejoy. |
+| [Update Subscription](actions/update-subscription.md) | update | Updates an existing subscription in Cratejoy. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves a transaction from Cratejoy. |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves transactions from Cratejoy. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves a transaction from Cratejoy. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves transactions from Cratejoy. |
 

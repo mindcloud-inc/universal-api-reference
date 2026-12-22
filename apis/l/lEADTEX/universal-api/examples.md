@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LEADTEX connection described in [au
 Retrieves your current LEADTEX account details.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lEADTEX/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lEADTEX/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lEADTEX/latest/actions/get-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lEADTEX/actions/get-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,29 +61,33 @@ See the full [Get Account action reference](actions/get-account.md), or [try it 
 Updates a contact account balance in LEADTEX by adding funds.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/lEADTEX/latest/actions/add-funds-to-contact-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lEADTEX/actions/add-funds-to-contact-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "account_id": 1,
-  "amount": 1,
-  "description": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account_id": 1,
+    "amount": 1,
+    "description": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lEADTEX/latest/actions/add-funds-to-contact-account', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lEADTEX/actions/add-funds-to-contact-account/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "account_id": 1,
-    "amount": 1,
-    "description": "string"
+    arguments: {
+      "account_id": 1,
+      "amount": 1,
+      "description": "string"
+    }
   })
 });
 

@@ -3,26 +3,28 @@
 Creates a new row in a Google Sheets worksheet.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleSheets/latest/actions/create-row
+POST https://connect.mindcloud.co/v2/universal/apps/googleSheets/actions/create-row/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Sheets `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Sheets `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleSheets/latest/actions/create-row" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleSheets/actions/create-row/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID",
-  "worksheet": "Select a worksheet, or click {} to enter the worksheet name"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID",
+    "worksheet": "Select a worksheet, or click {} to enter the worksheet name"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleSheets/latest/actions/create-row', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleSheets/actions/create-row/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleSh
   },
   body: JSON.stringify({
     connectionId,
-    "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID",
-    "worksheet": "Select a worksheet, or click {} to enter the worksheet name"
+    arguments: {
+      "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID",
+      "worksheet": "Select a worksheet, or click {} to enter the worksheet name"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

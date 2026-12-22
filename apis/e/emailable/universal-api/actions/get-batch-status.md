@@ -3,28 +3,38 @@
 Retrieves the status of a batch from Emailable.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/emailable/latest/actions/get-batch-status
+POST https://connect.mindcloud.co/v2/universal/apps/emailable/actions/get-batch-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Emailable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Emailable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emailable/latest/actions/get-batch-status?connectionId=$CONNECTION_ID&batchId=5cf6dd30093f96d2ac34bb0a" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailable/actions/get-batch-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "batchId": "5cf6dd30093f96d2ac34bb0a"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "batchId": "5cf6dd30093f96d2ac34bb0a"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/emailable/latest/actions/get-batch-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emailable/actions/get-batch-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "batchId": "5cf6dd30093f96d2ac34bb0a"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

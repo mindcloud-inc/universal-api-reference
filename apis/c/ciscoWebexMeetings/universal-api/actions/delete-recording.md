@@ -3,28 +3,38 @@
 Deletes an existing recording from Cisco Webex Meetings.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/delete-recording
+POST https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/delete-recording/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cisco Webex Meetings `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cisco Webex Meetings `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/delete-recording?connectionId=$CONNECTION_ID&recordingId=b9b32f86-e0d2-451e-9ef6-3f91a8ca9c60" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/delete-recording/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recordingId": "b9b32f86-e0d2-451e-9ef6-3f91a8ca9c60"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "recordingId": "b9b32f86-e0d2-451e-9ef6-3f91a8ca9c60"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/delete-recording?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/delete-recording/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "recordingId": "b9b32f86-e0d2-451e-9ef6-3f91a8ca9c60"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

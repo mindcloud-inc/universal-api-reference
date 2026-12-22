@@ -3,27 +3,29 @@
 Creates a scrap in Emelia from a Sales Navigator URL.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/emelia/latest/actions/launch-scrap
+POST https://connect.mindcloud.co/v2/universal/apps/emelia/actions/launch-scrap/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Emelia `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Emelia `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/emelia/latest/actions/launch-scrap" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emelia/actions/launch-scrap/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "authes": "string",
-  "name": "Ava Chen",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "authes": "string",
+    "name": "Ava Chen",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/emelia/latest/actions/launch-scrap', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emelia/actions/launch-scrap/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/emelia/l
   },
   body: JSON.stringify({
     connectionId,
-    "authes": "string",
-    "name": "Ava Chen",
-    "url": "https://example.com"
+    arguments: {
+      "authes": "string",
+      "name": "Ava Chen",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

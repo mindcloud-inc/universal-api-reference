@@ -3,27 +3,34 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/matomo/latest/actions/heatmap-session-recording-get-available-target-page-rules
+POST https://connect.mindcloud.co/v2/universal/apps/matomo/actions/heatmap-session-recording-get-available-target-page-rules/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Matomo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Matomo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/matomo/latest/actions/heatmap-session-recording-get-available-target-page-rules?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/matomo/actions/heatmap-session-recording-get-available-target-page-rules/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/matomo/latest/actions/heatmap-session-recording-get-available-target-page-rules?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/matomo/actions/heatmap-session-recording-get-available-target-page-rules/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();

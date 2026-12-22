@@ -3,64 +3,20 @@
 Updates an existing client in Upnify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/upnify/latest/actions/update-client
+POST https://connect.mindcloud.co/v2/universal/apps/upnify/actions/update-client/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Upnify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Upnify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/upnify/latest/actions/update-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upnify/actions/update-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tkCliente": "string",
-  "aprobacionEstado": 1,
-  "esCanalizado": 1,
-  "tkEmpresa": "string",
-  "descartado": 1,
-  "etiquetarSeguimiento": 1,
-  "compartirReasignar": 1,
-  "oportunidadArchivar": 1,
-  "descartar": 1,
-  "aprobar": 1,
-  "rechazar": 1,
-  "compartido": "string",
-  "emailConfigurado": "ava@example.com",
-  "esDescartado": 1,
-  "nombreCliente": "string",
-  "nombre": "string",
-  "apellidos": "string",
-  "puesto": "string",
-  "empresa": "string",
-  "correo": "string",
-  "telefono1": "string",
-  "telefono2": "string",
-  "movil": "string",
-  "idPais": "string",
-  "idEstado": "string",
-  "ciudad": "string",
-  "idMunicipio": "string",
-  "tkFase": "string",
-  "origen": "string",
-  "proximoEvento": "string",
-  "cp1": 1,
-  "pCat1": "string",
-  "eCat1": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/latest/actions/update-client', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "tkCliente": "string",
     "aprobacionEstado": 1,
     "esCanalizado": 1,
@@ -94,6 +50,54 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/l
     "cp1": 1,
     "pCat1": "string",
     "eCat1": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upnify/actions/update-client/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "tkCliente": "string",
+      "aprobacionEstado": 1,
+      "esCanalizado": 1,
+      "tkEmpresa": "string",
+      "descartado": 1,
+      "etiquetarSeguimiento": 1,
+      "compartirReasignar": 1,
+      "oportunidadArchivar": 1,
+      "descartar": 1,
+      "aprobar": 1,
+      "rechazar": 1,
+      "compartido": "string",
+      "emailConfigurado": "ava@example.com",
+      "esDescartado": 1,
+      "nombreCliente": "string",
+      "nombre": "string",
+      "apellidos": "string",
+      "puesto": "string",
+      "empresa": "string",
+      "correo": "string",
+      "telefono1": "string",
+      "telefono2": "string",
+      "movil": "string",
+      "idPais": "string",
+      "idEstado": "string",
+      "ciudad": "string",
+      "idMunicipio": "string",
+      "tkFase": "string",
+      "origen": "string",
+      "proximoEvento": "string",
+      "cp1": 1,
+      "pCat1": "string",
+      "eCat1": "string"
+    }
   })
 });
 
@@ -102,7 +106,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

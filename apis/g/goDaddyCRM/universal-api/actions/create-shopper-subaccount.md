@@ -3,28 +3,30 @@
 Creates a shopper subaccount in GoDaddy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/create-shopper-subaccount
+POST https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/create-shopper-subaccount/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GoDaddy CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GoDaddy CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/create-shopper-subaccount" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/create-shopper-subaccount/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "nameFirst": "Taylor",
-  "nameLast": "Reed",
-  "email": "shopper@example.com",
-  "password": "TempPassw0rd!"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "nameFirst": "Taylor",
+    "nameLast": "Reed",
+    "email": "shopper@example.com",
+    "password": "TempPassw0rd!"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/create-shopper-subaccount', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/create-shopper-subaccount/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goDaddyC
   },
   body: JSON.stringify({
     connectionId,
-    "nameFirst": "Taylor",
-    "nameLast": "Reed",
-    "email": "shopper@example.com",
-    "password": "TempPassw0rd!"
+    arguments: {
+      "nameFirst": "Taylor",
+      "nameLast": "Reed",
+      "email": "shopper@example.com",
+      "password": "TempPassw0rd!"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

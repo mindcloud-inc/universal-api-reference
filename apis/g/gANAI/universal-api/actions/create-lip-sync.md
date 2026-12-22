@@ -3,26 +3,28 @@
 Creates a lip-sync video in GAN.AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/create-lip-sync
+POST https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/create-lip-sync/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GAN.AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GAN.AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/create-lip-sync" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/create-lip-sync/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inputs.inputAudioUrl": "https://example.com",
-  "inputs.inputVideoUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inputs.inputAudioUrl": "https://example.com",
+    "inputs.inputVideoUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/create-lip-sync', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/create-lip-sync/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gANAI/la
   },
   body: JSON.stringify({
     connectionId,
-    "inputs.inputAudioUrl": "https://example.com",
-    "inputs.inputVideoUrl": "https://example.com"
+    arguments: {
+      "inputs.inputAudioUrl": "https://example.com",
+      "inputs.inputVideoUrl": "https://example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

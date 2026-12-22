@@ -3,25 +3,27 @@
 Creates a streaming channel in Restream.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/restream/latest/actions/add-channel
+POST https://connect.mindcloud.co/v2/universal/apps/restream/actions/add-channel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Restream `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Restream `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/restream/latest/actions/add-channel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/restream/actions/add-channel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "platformId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "platformId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/restream/latest/actions/add-channel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/restream/actions/add-channel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/restream
   },
   body: JSON.stringify({
     connectionId,
-    "platformId": 1
+    arguments: {
+      "platformId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

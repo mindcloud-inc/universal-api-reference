@@ -3,29 +3,40 @@
 Retrieves NFL scores from SportsData by week.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/sportsData/latest/actions/nfl-scores-by-week
+POST https://connect.mindcloud.co/v2/universal/apps/sportsData/actions/nfl-scores-by-week/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SportsData `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SportsData `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sportsData/latest/actions/nfl-scores-by-week?connectionId=$CONNECTION_ID&season=2025REG&week=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sportsData/actions/nfl-scores-by-week/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "season": "2025REG",
+    "week": "1"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "season": "2025REG",
-  "week": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sportsData/latest/actions/nfl-scores-by-week?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sportsData/actions/nfl-scores-by-week/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "season": "2025REG",
+      "week": "1"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

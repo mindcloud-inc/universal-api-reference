@@ -3,28 +3,30 @@
 Creates a new service entry in Fleetio.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fleetio/latest/actions/create-service-entry
+POST https://connect.mindcloud.co/v2/universal/apps/fleetio/actions/create-service-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fleetio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fleetio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fleetio/latest/actions/create-service-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetio/actions/create-service-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "completedAt": "2026-05-07T12:00:00.000Z",
-  "meterEntryAttributes.value": "20812",
-  "vehicleId": 1,
-  "meterEntryAttributes": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "completedAt": "2026-05-07T12:00:00.000Z",
+    "meterEntryAttributes.value": "20812",
+    "vehicleId": 1,
+    "meterEntryAttributes": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetio/latest/actions/create-service-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fleetio/actions/create-service-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetio/
   },
   body: JSON.stringify({
     connectionId,
-    "completedAt": "2026-05-07T12:00:00.000Z",
-    "meterEntryAttributes.value": "20812",
-    "vehicleId": 1,
-    "meterEntryAttributes": {}
+    arguments: {
+      "completedAt": "2026-05-07T12:00:00.000Z",
+      "meterEntryAttributes.value": "20812",
+      "vehicleId": 1,
+      "meterEntryAttributes": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

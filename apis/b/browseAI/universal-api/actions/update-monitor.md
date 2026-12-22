@@ -3,35 +3,39 @@
 Updates an existing monitor in Browse AI.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/browseAI/latest/actions/update-monitor
+POST https://connect.mindcloud.co/v2/universal/apps/browseAI/actions/update-monitor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Browse AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Browse AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/browseAI/latest/actions/update-monitor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/browseAI/actions/update-monitor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "robotId": "c3689adb-50aa-44af-b265-a7e0d4e5846e",
-  "monitorId": "e524ab69-4269-4d9d-b3d8-678112a10d29"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "robotId": "c3689adb-50aa-44af-b265-a7e0d4e5846e",
+    "monitorId": "e524ab69-4269-4d9d-b3d8-678112a10d29"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/browseAI/latest/actions/update-monitor', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/browseAI/actions/update-monitor/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "robotId": "c3689adb-50aa-44af-b265-a7e0d4e5846e",
-    "monitorId": "e524ab69-4269-4d9d-b3d8-678112a10d29"
+    arguments: {
+      "robotId": "c3689adb-50aa-44af-b265-a7e0d4e5846e",
+      "monitorId": "e524ab69-4269-4d9d-b3d8-678112a10d29"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

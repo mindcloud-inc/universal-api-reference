@@ -3,26 +3,28 @@
 Creates a new EVI tool in Hume AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/humeAI/latest/actions/create-tool
+POST https://connect.mindcloud.co/v2/universal/apps/humeAI/actions/create-tool/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hume AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hume AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/humeAI/latest/actions/create-tool" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/humeAI/actions/create-tool/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "parameters": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "parameters": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/humeAI/latest/actions/create-tool', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/humeAI/actions/create-tool/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/humeAI/l
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "parameters": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "parameters": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

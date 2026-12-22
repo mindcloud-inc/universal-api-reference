@@ -3,28 +3,40 @@
 Enriches a corporate hierarchy with ZoomInfo data.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zoominfo/latest/actions/enrich-corporate-hierarchy
+POST https://connect.mindcloud.co/v2/universal/apps/zoominfo/actions/enrich-corporate-hierarchy/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoominfo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoominfo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zoominfo/latest/actions/enrich-corporate-hierarchy?connectionId=$CONNECTION_ID&matchCompanyInput%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zoominfo/actions/enrich-corporate-hierarchy/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "matchCompanyInput[]": [
+      {}
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "matchCompanyInput[]": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zoominfo/latest/actions/enrich-corporate-hierarchy?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zoominfo/actions/enrich-corporate-hierarchy/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "matchCompanyInput[]": [{}]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

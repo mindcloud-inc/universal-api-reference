@@ -3,29 +3,40 @@
 Retrieves top news headlines from World News API.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/worldNewsAPI/latest/actions/top-news
+POST https://connect.mindcloud.co/v2/universal/apps/worldNewsAPI/actions/top-news/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a World News API `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a World News API `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/worldNewsAPI/latest/actions/top-news?connectionId=$CONNECTION_ID&language=en&sourceCountry=us" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/worldNewsAPI/actions/top-news/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "language": "en",
+    "sourceCountry": "us"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "language": "en",
-  "sourceCountry": "us"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/worldNewsAPI/latest/actions/top-news?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/worldNewsAPI/actions/top-news/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "language": "en",
+      "sourceCountry": "us"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

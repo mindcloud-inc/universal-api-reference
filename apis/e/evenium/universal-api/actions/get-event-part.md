@@ -3,29 +3,40 @@
 Retrieves an event part from Evenium.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/evenium/latest/actions/get-event-part
+POST https://connect.mindcloud.co/v2/universal/apps/evenium/actions/get-event-part/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Evenium `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Evenium `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/evenium/latest/actions/get-event-part?connectionId=$CONNECTION_ID&eventId=1&eventPartId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/evenium/actions/get-event-part/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventId": 1,
+    "eventPartId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "eventId": "1",
-  "eventPartId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/evenium/latest/actions/get-event-part?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/evenium/actions/get-event-part/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "eventId": 1,
+      "eventPartId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,35 +11,40 @@ Manage PresEngage webhooks and test message integrations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Authenticated User](actions/get-authenticated-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/presEngage/latest/actions/get-authenticated-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/presEngage/actions/get-authenticated-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authenticated User](actions/get-authenticated-user.md) | GET | Retrieves authenticated user details from PresEngage. |
+| [Get Authenticated User](actions/get-authenticated-user.md) | read | Retrieves authenticated user details from PresEngage. |
 
 ### Webhook Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sample Webhook Messages](actions/list-sample-webhook-messages.md) | GET | Retrieves sample webhook message data from PresEngage for setup. |
+| [List Sample Webhook Messages](actions/list-sample-webhook-messages.md) | read | Retrieves sample webhook message data from PresEngage for setup. |
 
 ### Webhook Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Subscription](actions/create-webhook-subscription.md) | POST | Creates a new webhook subscription in PresEngage. |
-| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | DELETE | Deletes an existing webhook subscription from PresEngage. |
+| [Create Webhook Subscription](actions/create-webhook-subscription.md) | create | Creates a new webhook subscription in PresEngage. |
+| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | delete | Deletes an existing webhook subscription from PresEngage. |
 

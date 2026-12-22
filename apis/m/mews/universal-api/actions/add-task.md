@@ -3,26 +3,28 @@
 Creates a new task in Mews.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mews/latest/actions/add-task
+POST https://connect.mindcloud.co/v2/universal/apps/mews/actions/add-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mews `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mews `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mews/latest/actions/add-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mews/actions/add-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "deadlineUtc": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "deadlineUtc": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mews/latest/actions/add-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mews/actions/add-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mews/lat
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "deadlineUtc": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "name": "Ava Chen",
+      "deadlineUtc": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

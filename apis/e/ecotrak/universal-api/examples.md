@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Ecotrak connection described in [au
 Retrieves a user from Ecotrak.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ecotrak/latest/actions/get-user?connectionId=$CONNECTION_ID&userId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ecotrak/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ecotrak/latest/actions/get-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ecotrak/actions/get-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,31 +53,12 @@ See the full [Get User action reference](actions/get-user.md), or [try it intera
 Creates a new user in Ecotrak.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ecotrak/latest/actions/create-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ecotrak/actions/create-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": 1,
-  "email": "ava@example.com",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "jobTitleId": 1,
-  "ssoUser": true,
-  "timezone": "string",
-  "nteLimit": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ecotrak/latest/actions/create-user', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "companyId": 1,
     "email": "ava@example.com",
     "firstName": "Ava",
@@ -76,6 +67,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ecotrak/
     "ssoUser": true,
     "timezone": "string",
     "nteLimit": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ecotrak/actions/create-user/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyId": 1,
+      "email": "ava@example.com",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "jobTitleId": 1,
+      "ssoUser": true,
+      "timezone": "string",
+      "nteLimit": 1
+    }
   })
 });
 

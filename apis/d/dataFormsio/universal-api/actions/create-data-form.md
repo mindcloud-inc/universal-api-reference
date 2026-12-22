@@ -3,27 +3,29 @@
 Creates a new data form in DataForms.io.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dataFormsio/latest/actions/create-data-form
+POST https://connect.mindcloud.co/v2/universal/apps/dataFormsio/actions/create-data-form/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DataForms.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DataForms.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dataFormsio/latest/actions/create-data-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataFormsio/actions/create-data-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "string",
-  "headline": "string",
-  "type": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "string",
+    "headline": "string",
+    "type": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataFormsio/latest/actions/create-data-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataFormsio/actions/create-data-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dataForm
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "string",
-    "headline": "string",
-    "type": "0"
+    arguments: {
+      "templateId": "string",
+      "headline": "string",
+      "type": "0"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

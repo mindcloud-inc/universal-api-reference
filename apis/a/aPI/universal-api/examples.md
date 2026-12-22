@@ -7,21 +7,32 @@ These examples use the MindCloud API key and 44API connection described in [auth
 Validates a VAT number with 44API and returns company details.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aPI/latest/actions/validate-vat-number?connectionId=$CONNECTION_ID&vatNumber=string&countryCode=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPI/actions/validate-vat-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vatNumber": "string",
+    "countryCode": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "vatNumber": "string",
-  "countryCode": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aPI/latest/actions/validate-vat-number?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aPI/actions/validate-vat-number/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "vatNumber": "string",
+      "countryCode": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,25 +67,29 @@ See the full [Validate VAT Number action reference](actions/validate-vat-number.
 Manages the IP whitelist in 44API by adding, removing, or listing IPs.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/aPI/latest/actions/manage-ip-whitelist" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPI/actions/manage-ip-whitelist/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "action": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "action": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aPI/latest/actions/manage-ip-whitelist', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aPI/actions/manage-ip-whitelist/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "action": "string"
+    arguments: {
+      "action": "string"
+    }
   })
 });
 

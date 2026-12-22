@@ -3,33 +3,37 @@
 Performs bulk actions on messages in ChatDaddy.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/update-messages-in-bulk
+POST https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/update-messages-in-bulk/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChatDaddy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChatDaddy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/update-messages-in-bulk" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/update-messages-in-bulk/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "action": "cancel"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "action": "cancel"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/update-messages-in-bulk', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/update-messages-in-bulk/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "action": "cancel"
+    arguments: {
+      "action": "cancel"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

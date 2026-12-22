@@ -11,25 +11,33 @@ Public ArcGIS open data portal for the City of Beverly Hills.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Layer](actions/get-feature-layer.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cityOfBeverlyHills/latest/actions/get-feature-layer?connectionId=$CONNECTION_ID&layerId=string&serviceName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cityOfBeverlyHills/actions/get-feature-layer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "layerId": "string",
+    "serviceName": "Ava Chen"
+  }
+}'
 ```
 
 ## Actions (4)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Layer](actions/get-feature-layer.md) | GET | Retrieves feature layer details from City of Beverly Hills. |
-| [Get Feature Service](actions/get-feature-service.md) | GET | Retrieves feature service details from City of Beverly Hills. |
-| [List Services](actions/list-services.md) | GET | Retrieves ArcGIS service records from City of Beverly Hills. |
-| [Query Features](actions/query-features.md) | GET | Queries layer features in City of Beverly Hills by service and layer. |
+| [Get Layer](actions/get-feature-layer.md) | read | Retrieves feature layer details from City of Beverly Hills. |
+| [Get Feature Service](actions/get-feature-service.md) | read | Retrieves feature service details from City of Beverly Hills. |
+| [List Services](actions/list-services.md) | read | Retrieves ArcGIS service records from City of Beverly Hills. |
+| [Query Features](actions/query-features.md) | read | Queries layer features in City of Beverly Hills by service and layer. |
 

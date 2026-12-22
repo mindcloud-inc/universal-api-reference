@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Chargeflow connection described in 
 Verifies a Chargeflow API access key.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chargeflow/latest/actions/verify-access-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargeflow/actions/verify-access-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chargeflow/latest/actions/verify-access-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chargeflow/actions/verify-access-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,23 +53,25 @@ See the full [Verify Access Key action reference](actions/verify-access-key.md),
 Creates a new Chargeflow Connect account.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chargeflow/latest/actions/create-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargeflow/actions/create-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chargeflow/latest/actions/create-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chargeflow/actions/create-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

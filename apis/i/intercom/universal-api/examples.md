@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Intercom connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/intercom/latest/actions/get-contact?connectionId=$CONNECTION_ID&contactId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intercom/actions/get-contact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "contactId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/intercom/latest/actions/get-contact?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intercom/actions/get-contact/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "contactId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -153,25 +163,29 @@ See the full [Get Contact action reference](actions/get-contact.md), or [try it 
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/intercom/latest/actions/archive-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intercom/actions/archive-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/intercom/latest/actions/archive-contact', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intercom/actions/archive-contact/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "contactId": "string"
+    arguments: {
+      "contactId": "string"
+    }
   })
 });
 

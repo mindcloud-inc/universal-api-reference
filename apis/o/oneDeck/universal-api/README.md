@@ -11,57 +11,62 @@ Manage OneDeck boards, records, documents, and users
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneDeck/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneDeck/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Record Attachment](actions/upload-record-attachment.md) | POST | Uploads an attachment to a OneDeck board record. |
+| [Upload Record Attachment](actions/upload-record-attachment.md) | create | Uploads an attachment to a OneDeck board record. |
 
 ### Board
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Boards](actions/list-boards.md) | GET | Retrieves a list of boards from OneDeck. |
+| [List Boards](actions/list-boards.md) | read | Retrieves a list of boards from OneDeck. |
 
 ### Board Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Board Fields](actions/list-board-fields.md) | GET | Retrieves fields from a specific OneDeck board. |
+| [List Board Fields](actions/list-board-fields.md) | read | Retrieves fields from a specific OneDeck board. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document](actions/get-document.md) | GET | Retrieves a document from OneDeck. |
-| [List Documents](actions/list-documents.md) | GET | Retrieves a list of documents from OneDeck. |
+| [Get Document](actions/get-document.md) | read | Retrieves a document from OneDeck. |
+| [List Documents](actions/list-documents.md) | read | Retrieves a list of documents from OneDeck. |
 
 ### Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Record](actions/create-record.md) | POST | Creates a new record in a OneDeck board. |
-| [Get Record](actions/get-record.md) | GET | Retrieves a record from a specific OneDeck board. |
-| [List Records](actions/list-records.md) | GET | Retrieves records from a specific OneDeck board. |
-| [Update Record](actions/update-record.md) | PUT | Updates an existing record in a OneDeck board. |
+| [Create Record](actions/create-record.md) | create | Creates a new record in a OneDeck board. |
+| [Get Record](actions/get-record.md) | read | Retrieves a record from a specific OneDeck board. |
+| [List Records](actions/list-records.md) | read | Retrieves records from a specific OneDeck board. |
+| [Update Record](actions/update-record.md) | update | Updates an existing record in a OneDeck board. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Invite Share Studio User](actions/invite-share-studio-user.md) | POST | Invites a user to OneDeck Share Studio. |
-| [List Users](actions/list-users.md) | GET | Retrieves a list of users from OneDeck. |
+| [Invite Share Studio User](actions/invite-share-studio-user.md) | create | Invites a user to OneDeck Share Studio. |
+| [List Users](actions/list-users.md) | read | Retrieves a list of users from OneDeck. |
 

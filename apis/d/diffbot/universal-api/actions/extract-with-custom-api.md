@@ -3,29 +3,40 @@
 Extracts a page with a named Diffbot Custom API.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/diffbot/latest/actions/extract-with-custom-api
+POST https://connect.mindcloud.co/v2/universal/apps/diffbot/actions/extract-with-custom-api/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Diffbot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Diffbot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/diffbot/latest/actions/extract-with-custom-api?connectionId=$CONNECTION_ID&customApiName=Ava%20Chen&pageUrl=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/diffbot/actions/extract-with-custom-api/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customApiName": "Ava Chen",
+    "pageUrl": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "customApiName": "Ava Chen",
-  "pageUrl": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/diffbot/latest/actions/extract-with-custom-api?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/diffbot/actions/extract-with-custom-api/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customApiName": "Ava Chen",
+      "pageUrl": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

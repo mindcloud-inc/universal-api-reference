@@ -3,41 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/modelry/latest/actions/create-modeling-request
+POST https://connect.mindcloud.co/v2/universal/apps/modelry/actions/create-modeling-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Modelry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Modelry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/modelry/latest/actions/create-modeling-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/modelry/actions/create-modeling-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "modelingRequest.title": "string",
-  "modelingRequest.sku": "string",
-  "modelingRequest.productId": 1,
-  "modelingRequest.dimensions": "string",
-  "modelingRequest.pipeline": "string",
-  "modelingRequest.specificRequirements": "string",
-  "modelingRequest.externalUrl": "https://example.com",
-  "modeling_request.reference_file_blob_ids[]": [
-    "string"
-  ]
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/modelry/latest/actions/create-modeling-request', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "modelingRequest.title": "string",
     "modelingRequest.sku": "string",
     "modelingRequest.productId": 1,
@@ -45,7 +24,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/modelry/
     "modelingRequest.pipeline": "string",
     "modelingRequest.specificRequirements": "string",
     "modelingRequest.externalUrl": "https://example.com",
-    "modeling_request.reference_file_blob_ids[]": ["string"]
+    "modeling_request.reference_file_blob_ids[]": [
+      "string"
+    ]
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/modelry/actions/create-modeling-request/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "modelingRequest.title": "string",
+      "modelingRequest.sku": "string",
+      "modelingRequest.productId": 1,
+      "modelingRequest.dimensions": "string",
+      "modelingRequest.pipeline": "string",
+      "modelingRequest.specificRequirements": "string",
+      "modelingRequest.externalUrl": "https://example.com",
+      "modeling_request.reference_file_blob_ids[]": ["string"]
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

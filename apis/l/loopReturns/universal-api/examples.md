@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Loop Returns connection described i
 Pull a detailed list of returns created within a given timeframe.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/loopReturns/latest/actions/list-returns?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loopReturns/actions/list-returns/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/loopReturns/latest/actions/list-returns?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loopReturns/actions/list-returns/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -158,17 +167,19 @@ See the full [List Returns action reference](actions/list-returns.md), or [try i
 Flag a return in Loop for review.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/loopReturns/latest/actions/flag-return" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loopReturns/actions/flag-return/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "return_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "return_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/loopReturns/latest/actions/flag-return', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loopReturns/actions/flag-return/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -176,7 +187,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/loopRetu
   },
   body: JSON.stringify({
     connectionId,
-    "return_id": "string"
+    arguments: {
+      "return_id": "string"
+    }
   })
 });
 

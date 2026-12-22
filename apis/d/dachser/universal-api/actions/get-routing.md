@@ -3,30 +3,42 @@
 Retrieves routing details for a destination from Dachser.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dachser/latest/actions/get-routing
+POST https://connect.mindcloud.co/v2/universal/apps/dachser/actions/get-routing/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dachser `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dachser `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dachser/latest/actions/get-routing?connectionId=$CONNECTION_ID&branchId=1&countryCode=string&postalCode=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dachser/actions/get-routing/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "branchId": 1,
+    "countryCode": "string",
+    "postalCode": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "branchId": "1",
-  "countryCode": "string",
-  "postalCode": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dachser/latest/actions/get-routing?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dachser/actions/get-routing/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "branchId": 1,
+      "countryCode": "string",
+      "postalCode": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

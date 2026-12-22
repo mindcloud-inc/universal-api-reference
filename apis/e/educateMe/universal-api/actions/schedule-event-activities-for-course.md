@@ -3,29 +3,31 @@
 Schedules event activities for a course in EducateMe.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/educateMe/latest/actions/schedule-event-activities-for-course
+POST https://connect.mindcloud.co/v2/universal/apps/educateMe/actions/schedule-event-activities-for-course/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EducateMe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EducateMe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/educateMe/latest/actions/schedule-event-activities-for-course" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/educateMe/actions/schedule-event-activities-for-course/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "courseId": "string",
-  "scheduleData[]": [
-    {}
-  ],
-  "isInZoom": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "courseId": "string",
+    "scheduleData[]": [
+      {}
+    ],
+    "isInZoom": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/educateMe/latest/actions/schedule-event-activities-for-course', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/educateMe/actions/schedule-event-activities-for-course/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/educateM
   },
   body: JSON.stringify({
     connectionId,
-    "courseId": "string",
-    "scheduleData[]": [{}],
-    "isInZoom": true
+    arguments: {
+      "courseId": "string",
+      "scheduleData[]": [{}],
+      "isInZoom": true
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

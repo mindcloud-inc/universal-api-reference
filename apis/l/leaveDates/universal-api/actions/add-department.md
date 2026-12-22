@@ -3,26 +3,28 @@
 Creates a new department in Leave Dates.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/leaveDates/latest/actions/add-department
+POST https://connect.mindcloud.co/v2/universal/apps/leaveDates/actions/add-department/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leave Dates `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leave Dates `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leaveDates/latest/actions/add-department" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leaveDates/actions/add-department/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leaveDates/latest/actions/add-department', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leaveDates/actions/add-department/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leaveDat
   },
   body: JSON.stringify({
     connectionId,
-    "companyId": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "companyId": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

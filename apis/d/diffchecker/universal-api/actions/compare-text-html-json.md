@@ -3,29 +3,40 @@
 Compares text in Diffchecker and returns an HTML JSON diff.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/diffchecker/latest/actions/compare-text-html-json
+POST https://connect.mindcloud.co/v2/universal/apps/diffchecker/actions/compare-text-html-json/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Diffchecker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Diffchecker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/diffchecker/latest/actions/compare-text-html-json?connectionId=$CONNECTION_ID&left=string&right=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/diffchecker/actions/compare-text-html-json/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "left": "string",
+    "right": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "left": "string",
-  "right": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/diffchecker/latest/actions/compare-text-html-json?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/diffchecker/actions/compare-text-html-json/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "left": "string",
+      "right": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

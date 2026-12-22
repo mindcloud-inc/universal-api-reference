@@ -3,44 +3,20 @@
 Creates a document in Atlar.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/atlar/latest/actions/create-document
+POST https://connect.mindcloud.co/v2/universal/apps/atlar/actions/create-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Atlar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Atlar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/atlar/latest/actions/create-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atlar/actions/create-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "glEntityId": "string",
-  "type": "string",
-  "amount": {},
-  "date": "2026-05-07T12:00:00.000Z",
-  "description": "string",
-  "references": {},
-  "voided": true,
-  "reconciliationStatus": "string",
-  "glEntries[]": [
-    {}
-  ],
-  "provenance": {},
-  "vendorCreated": "2026-05-07T12:00:00.000Z"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/atlar/latest/actions/create-document', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "glEntityId": "string",
     "type": "string",
     "amount": {},
@@ -49,9 +25,37 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/atlar/la
     "references": {},
     "voided": true,
     "reconciliationStatus": "string",
-    "glEntries[]": [{}],
+    "glEntries[]": [
+      {}
+    ],
     "provenance": {},
     "vendorCreated": "2026-05-07T12:00:00.000Z"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/atlar/actions/create-document/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "glEntityId": "string",
+      "type": "string",
+      "amount": {},
+      "date": "2026-05-07T12:00:00.000Z",
+      "description": "string",
+      "references": {},
+      "voided": true,
+      "reconciliationStatus": "string",
+      "glEntries[]": [{}],
+      "provenance": {},
+      "vendorCreated": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -60,7 +64,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

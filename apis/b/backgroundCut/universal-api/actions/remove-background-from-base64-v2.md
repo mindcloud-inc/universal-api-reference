@@ -3,25 +3,27 @@
 Removes an image background in BackgroundCut from a base64 image.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/backgroundCut/latest/actions/remove-background-from-base64-v2
+POST https://connect.mindcloud.co/v2/universal/apps/backgroundCut/actions/remove-background-from-base64-v2/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BackgroundCut `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BackgroundCut `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/backgroundCut/latest/actions/remove-background-from-base64-v2" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/backgroundCut/actions/remove-background-from-base64-v2/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageFileB64": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageFileB64": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/backgroundCut/latest/actions/remove-background-from-base64-v2', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/backgroundCut/actions/remove-background-from-base64-v2/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/backgrou
   },
   body: JSON.stringify({
     connectionId,
-    "imageFileB64": "string"
+    arguments: {
+      "imageFileB64": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

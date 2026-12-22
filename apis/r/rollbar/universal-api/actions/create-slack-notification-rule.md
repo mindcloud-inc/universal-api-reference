@@ -3,31 +3,33 @@
 Creates a Slack notification rule in Rollbar.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rollbar/latest/actions/create-slack-notification-rule
+POST https://connect.mindcloud.co/v2/universal/apps/rollbar/actions/create-slack-notification-rule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rollbar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rollbar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rollbar/latest/actions/create-slack-notification-rule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rollbar/actions/create-slack-notification-rule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rollbar/latest/actions/create-slack-notification-rule', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rollbar/actions/create-slack-notification-rule/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

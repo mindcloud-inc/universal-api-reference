@@ -3,45 +3,49 @@
 Updates an invoice in Zoho Invoice.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/update-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/update-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Invoice `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Invoice `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/update-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/update-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "string",
-  "invoiceId": "string",
-  "customerId": "string",
-  "lineItems[]": [
-    {}
-  ],
-  "lineItems[].itemId": "string",
-  "lineItems[].rate": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "string",
+    "invoiceId": "string",
+    "customerId": "string",
+    "lineItems[]": [
+      {}
+    ],
+    "lineItems[].itemId": "string",
+    "lineItems[].rate": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/update-invoice', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/update-invoice/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "string",
-    "invoiceId": "string",
-    "customerId": "string",
-    "lineItems[]": [{}],
-    "lineItems[].itemId": "string",
-    "lineItems[].rate": 1
+    arguments: {
+      "organizationId": "string",
+      "invoiceId": "string",
+      "customerId": "string",
+      "lineItems[]": [{}],
+      "lineItems[].itemId": "string",
+      "lineItems[].rate": 1
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

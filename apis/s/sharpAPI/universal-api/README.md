@@ -11,210 +11,215 @@ Generate, analyze, and extract structured content and utility data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Skills List](actions/retrieve-skills-list.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/retrieve-skills-list?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/retrieve-skills-list/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (34)
 
 ### Address Detection Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Addresses](actions/detect-addresses.md) | POST | Creates an address detection job in SharpAPI. |
+| [Detect Addresses](actions/detect-addresses.md) | create | Creates an address detection job in SharpAPI. |
 
 ### Ai Content Detection Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Ai Generated Content](actions/detect-ai-generated-content.md) | POST | Creates an AI content detection job in SharpAPI. |
+| [Detect Ai Generated Content](actions/detect-ai-generated-content.md) | create | Creates an AI content detection job in SharpAPI. |
 
 ### Airport
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Airport By Iata Code](actions/get-airport-by-iata-code.md) | GET | Retrieves an airport by IATA code from SharpAPI. |
-| [Get Airport By Id](actions/get-airport-by-id.md) | GET | Retrieves an airport from SharpAPI. |
-| [List Airports](actions/list-airports.md) | GET | Retrieves airports from SharpAPI. |
+| [Get Airport By Iata Code](actions/get-airport-by-iata-code.md) | read | Retrieves an airport by IATA code from SharpAPI. |
+| [Get Airport By Id](actions/get-airport-by-id.md) | read | Retrieves an airport from SharpAPI. |
+| [List Airports](actions/list-airports.md) | read | Retrieves airports from SharpAPI. |
 
 ### Custom Thank You Email Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Custom Thank You Email](actions/generate-custom-thank-you-email.md) | POST | Creates a thank you email job in SharpAPI. |
+| [Generate Custom Thank You Email](actions/generate-custom-thank-you-email.md) | create | Creates a thank you email job in SharpAPI. |
 
 ### Email Detection Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Emails](actions/detect-emails.md) | POST | Creates an email detection job in SharpAPI. |
+| [Detect Emails](actions/detect-emails.md) | create | Creates an email detection job in SharpAPI. |
 
 ### Flight Duration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Flight Duration](actions/calculate-flight-duration.md) | GET | Retrieves flight duration details from SharpAPI. |
+| [Calculate Flight Duration](actions/calculate-flight-duration.md) | read | Retrieves flight duration details from SharpAPI. |
 
 ### Hospitality Product Categorization Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Categorize Hospitality Product](actions/categorize-hospitality-product.md) | POST | Creates a hospitality product categorization job in SharpAPI. |
+| [Categorize Hospitality Product](actions/categorize-hospitality-product.md) | create | Creates a hospitality product categorization job in SharpAPI. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Parse Invoice](actions/parse-invoice.md) | POST | Creates an invoice parsing job in SharpAPI. |
+| [Parse Invoice](actions/parse-invoice.md) | create | Creates an invoice parsing job in SharpAPI. |
 
 ### Job Description
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Job Description](actions/generate-job-description.md) | POST | Creates a job description in SharpAPI. |
+| [Generate Job Description](actions/generate-job-description.md) | create | Creates a job description in SharpAPI. |
 
 ### Job Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Job Positions](actions/list-job-positions.md) | GET | Retrieves job positions from SharpAPI. |
+| [List Job Positions](actions/list-job-positions.md) | read | Retrieves job positions from SharpAPI. |
 
 ### Keywords Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Keywords Tags](actions/generate-keywords-tags.md) | POST | Creates keywords and tags in SharpAPI. |
+| [Generate Keywords Tags](actions/generate-keywords-tags.md) | create | Creates keywords and tags in SharpAPI. |
 
 ### Paraphrased Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Paraphrase Text](actions/paraphrase-text.md) | POST | Creates a text paraphrase job in SharpAPI. |
+| [Paraphrase Text](actions/paraphrase-text.md) | create | Creates a text paraphrase job in SharpAPI. |
 
 ### Phone Number Detection Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Phone Numbers](actions/detect-phone-numbers.md) | POST | Creates a phone number detection job in SharpAPI. |
+| [Detect Phone Numbers](actions/detect-phone-numbers.md) | create | Creates a phone number detection job in SharpAPI. |
 
 ### Product Categorization Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Categorize Product](actions/categorize-product.md) | POST | Creates a product categorization job in SharpAPI. |
+| [Categorize Product](actions/categorize-product.md) | create | Creates a product categorization job in SharpAPI. |
 
 ### Product Description Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Product Description](actions/generate-product-description.md) | POST | Creates a product description job in SharpAPI. |
+| [Generate Product Description](actions/generate-product-description.md) | create | Creates a product description job in SharpAPI. |
 
 ### Product Intro Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Product Intro](actions/generate-product-intro.md) | POST | Creates a product intro job in SharpAPI. |
+| [Generate Product Intro](actions/generate-product-intro.md) | create | Creates a product intro job in SharpAPI. |
 
 ### Product Review Sentiment Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Analyze Product Review Sentiment](actions/analyze-product-review-sentiment.md) | POST | Creates a product review sentiment job in SharpAPI. |
+| [Analyze Product Review Sentiment](actions/analyze-product-review-sentiment.md) | create | Creates a product review sentiment job in SharpAPI. |
 
 ### Profanity Detection Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Profanity](actions/detect-profanity.md) | POST | Creates a profanity detection job in SharpAPI. |
+| [Detect Profanity](actions/detect-profanity.md) | create | Creates a profanity detection job in SharpAPI. |
 
 ### Proofread Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Proofread Text](actions/proofread-text.md) | POST | Creates a proofreading job in SharpAPI. |
+| [Proofread Text](actions/proofread-text.md) | create | Creates a proofreading job in SharpAPI. |
 
 ### Related Job Positions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Related Job Positions](actions/generate-related-job-positions.md) | POST | Creates related job positions in SharpAPI. |
+| [Generate Related Job Positions](actions/generate-related-job-positions.md) | create | Creates related job positions in SharpAPI. |
 
 ### Related Skills
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Related Skills](actions/generate-related-skills.md) | POST | Creates a related skills job in SharpAPI. |
+| [Generate Related Skills](actions/generate-related-skills.md) | create | Creates a related skills job in SharpAPI. |
 
 ### Resume Cv
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Parse Resume CV](actions/parse-resume-cv.md) | POST | Creates a resume parsing job in SharpAPI. |
+| [Parse Resume CV](actions/parse-resume-cv.md) | create | Creates a resume parsing job in SharpAPI. |
 
 ### Resume Cv Job Match Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Score Resume CV Job Match](actions/score-resume-cv-job-match.md) | POST | Creates a resume job match scoring job in SharpAPI. |
+| [Score Resume CV Job Match](actions/score-resume-cv-job-match.md) | create | Creates a resume job match scoring job in SharpAPI. |
 
 ### Scraped Url Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Scrape URL Content](actions/scrape-url-content.md) | POST | Scrapes content from a URL with SharpAPI. |
+| [Scrape URL Content](actions/scrape-url-content.md) | create | Scrapes content from a URL with SharpAPI. |
 
 ### Seo Social Media Tags Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Seo Social Media Tags](actions/generate-seo-social-media-tags.md) | POST | Creates SEO and social media tags in SharpAPI. |
+| [Generate Seo Social Media Tags](actions/generate-seo-social-media-tags.md) | create | Creates SEO and social media tags in SharpAPI. |
 
 ### Skill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Skills List](actions/retrieve-skills-list.md) | GET | Retrieves skills from SharpAPI. |
+| [Retrieve Skills List](actions/retrieve-skills-list.md) | read | Retrieves skills from SharpAPI. |
 
 ### Spam Detection Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Spam](actions/detect-spam.md) | POST | Creates a spam detection job in SharpAPI. |
+| [Detect Spam](actions/detect-spam.md) | create | Creates a spam detection job in SharpAPI. |
 
 ### Text Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Summarize Text](actions/summarize-text.md) | POST | Creates a text summary job in SharpAPI. |
+| [Summarize Text](actions/summarize-text.md) | create | Creates a text summary job in SharpAPI. |
 
 ### Tours Activities Product Categorization Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Categorize Tours Activities Product](actions/categorize-tours-activities-product.md) | POST | Creates a tours activities categorization job in SharpAPI. |
+| [Categorize Tours Activities Product](actions/categorize-tours-activities-product.md) | create | Creates a tours activities categorization job in SharpAPI. |
 
 ### Translated Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Translate Text](actions/translate-text.md) | POST | Creates a text translation job in SharpAPI. |
+| [Translate Text](actions/translate-text.md) | create | Creates a text translation job in SharpAPI. |
 
 ### Travel Review Sentiment Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Analyze Travel Review Sentiment](actions/analyze-travel-review-sentiment.md) | POST | Creates a travel review sentiment job in SharpAPI. |
+| [Analyze Travel Review Sentiment](actions/analyze-travel-review-sentiment.md) | create | Creates a travel review sentiment job in SharpAPI. |
 
 ### Url Detection Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Urls](actions/detect-urls.md) | POST | Creates a URL detection job in SharpAPI. |
+| [Detect Urls](actions/detect-urls.md) | create | Creates a URL detection job in SharpAPI. |
 

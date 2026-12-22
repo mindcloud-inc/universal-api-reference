@@ -3,29 +3,31 @@
 Creates a WhatsApp free-form reply in TopMessage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/topMessage/latest/actions/send-whats-app-free-form-reply
+POST https://connect.mindcloud.co/v2/universal/apps/topMessage/actions/send-whats-app-free-form-reply/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TopMessage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TopMessage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/topMessage/latest/actions/send-whats-app-free-form-reply" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/topMessage/actions/send-whats-app-free-form-reply/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "string",
-  "to[]": [
-    "string"
-  ],
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "string",
+    "to[]": [
+      "string"
+    ],
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/topMessage/latest/actions/send-whats-app-free-form-reply', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/topMessage/actions/send-whats-app-free-form-reply/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/topMessa
   },
   body: JSON.stringify({
     connectionId,
-    "from": "string",
-    "to[]": ["string"],
-    "text": "string"
+    arguments: {
+      "from": "string",
+      "to[]": ["string"],
+      "text": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

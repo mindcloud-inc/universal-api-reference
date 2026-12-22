@@ -3,42 +3,20 @@
 Creates a pickup delivery route in Zeo Route Planner.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zeoRoutePlanner/latest/actions/create-pickup-delivery-route
+POST https://connect.mindcloud.co/v2/universal/apps/zeoRoutePlanner/actions/create-pickup-delivery-route/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zeo Route Planner `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zeo Route Planner `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zeoRoutePlanner/latest/actions/create-pickup-delivery-route" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zeoRoutePlanner/actions/create-pickup-delivery-route/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "driverId": 1,
-  "endAddress": "string",
-  "endLatitude": 1,
-  "endLongitude": 1,
-  "routeName": "Ava Chen",
-  "startAddress": "string",
-  "startLatitude": 1,
-  "startLongitude": 1,
-  "stops[]": [
-    {}
-  ]
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zeoRoutePlanner/latest/actions/create-pickup-delivery-route', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "driverId": 1,
     "endAddress": "string",
     "endLatitude": 1,
@@ -47,7 +25,33 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zeoRoute
     "startAddress": "string",
     "startLatitude": 1,
     "startLongitude": 1,
-    "stops[]": [{}]
+    "stops[]": [
+      {}
+    ]
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zeoRoutePlanner/actions/create-pickup-delivery-route/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "driverId": 1,
+      "endAddress": "string",
+      "endLatitude": 1,
+      "endLongitude": 1,
+      "routeName": "Ava Chen",
+      "startAddress": "string",
+      "startLatitude": 1,
+      "startLongitude": 1,
+      "stops[]": [{}]
+    }
   })
 });
 
@@ -56,7 +60,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

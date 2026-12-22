@@ -11,29 +11,34 @@ Validate CFDIs, extract invoice data, and verify supplier risk
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test API Connection](actions/test-api-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/validaCFDI/latest/actions/test-api-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/validaCFDI/actions/test-api-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test API Connection](actions/test-api-connection.md) | GET | Tests the API connection in ValidaCFDI. |
+| [Test API Connection](actions/test-api-connection.md) | read | Tests the API connection in ValidaCFDI. |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate CFDI by UUID](actions/validate-cfdi-by-uuid.md) | GET | Validates a CFDI by UUID in ValidaCFDI. |
-| [Validate CFDI from PDF](actions/validate-cfdi-from-pdf.md) | GET | Validates a CFDI from a PDF in ValidaCFDI. |
+| [Validate CFDI by UUID](actions/validate-cfdi-by-uuid.md) | read | Validates a CFDI by UUID in ValidaCFDI. |
+| [Validate CFDI from PDF](actions/validate-cfdi-from-pdf.md) | read | Validates a CFDI from a PDF in ValidaCFDI. |
 

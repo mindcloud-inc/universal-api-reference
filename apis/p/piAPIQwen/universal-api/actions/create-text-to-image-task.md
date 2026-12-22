@@ -3,25 +3,27 @@
 Creates a text-to-image task in PiAPI/Qwen.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIQwen/latest/actions/create-text-to-image-task
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIQwen/actions/create-text-to-image-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/Qwen `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/Qwen `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIQwen/latest/actions/create-text-to-image-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIQwen/actions/create-text-to-image-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.prompt": "A detailed image prompt"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.prompt": "A detailed image prompt"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIQwen/latest/actions/create-text-to-image-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIQwen/actions/create-text-to-image-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIQwe
   },
   body: JSON.stringify({
     connectionId,
-    "input.prompt": "A detailed image prompt"
+    arguments: {
+      "input.prompt": "A detailed image prompt"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

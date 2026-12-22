@@ -11,55 +11,62 @@ Search cocktail recipes, look up drinks and ingredients, and filter the Cocktail
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Filter Cocktails by Alcoholic Status](actions/filter-cocktails-by-alcoholic-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cocktailDB/latest/actions/filter-cocktails-by-alcoholic-status?connectionId=$CONNECTION_ID&alcoholicStatus=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cocktailDB/actions/filter-cocktails-by-alcoholic-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "alcoholicStatus": "string"
+  }
+}'
 ```
 
 ## Actions (14)
 
 ### Alcoholic Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Alcoholic Filters](actions/list-alcoholic-filters.md) | GET |  |
+| [List Alcoholic Filters](actions/list-alcoholic-filters.md) | read |  |
 
 ### Cocktail
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Filter Cocktails by Alcoholic Status](actions/filter-cocktails-by-alcoholic-status.md) | GET |  |
-| [Filter Cocktails by Category](actions/filter-cocktails-by-category.md) | GET |  |
-| [Filter Cocktails by Glass](actions/filter-cocktails-by-glass.md) | GET |  |
-| [Filter Cocktails by Ingredient](actions/filter-cocktails-by-ingredient.md) | GET |  |
-| [Get Cocktail Details](actions/get-cocktail-details.md) | GET |  |
-| [Get Random Cocktail](actions/get-random-cocktail.md) | GET |  |
-| [List Cocktails by First Letter](actions/list-cocktails-by-first-letter.md) | GET |  |
-| [Search Cocktails by Name](actions/search-cocktails-by-name.md) | GET |  |
+| [Filter Cocktails by Alcoholic Status](actions/filter-cocktails-by-alcoholic-status.md) | read |  |
+| [Filter Cocktails by Category](actions/filter-cocktails-by-category.md) | read |  |
+| [Filter Cocktails by Glass](actions/filter-cocktails-by-glass.md) | read |  |
+| [Filter Cocktails by Ingredient](actions/filter-cocktails-by-ingredient.md) | read |  |
+| [Get Cocktail Details](actions/get-cocktail-details.md) | read |  |
+| [Get Random Cocktail](actions/get-random-cocktail.md) | read |  |
+| [List Cocktails by First Letter](actions/list-cocktails-by-first-letter.md) | read |  |
+| [Search Cocktails by Name](actions/search-cocktails-by-name.md) | read |  |
 
 ### Cocktail Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cocktail Categories](actions/list-cocktail-categories.md) | GET |  |
+| [List Cocktail Categories](actions/list-cocktail-categories.md) | read |  |
 
 ### Cocktail Glass
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cocktail Glasses](actions/list-cocktail-glasses.md) | GET |  |
+| [List Cocktail Glasses](actions/list-cocktail-glasses.md) | read |  |
 
 ### Ingredient
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ingredient Details](actions/get-ingredient-details.md) | GET |  |
-| [List Ingredients](actions/list-ingredients.md) | GET |  |
-| [Search Ingredients by Name](actions/search-ingredients-by-name.md) | GET |  |
+| [Get Ingredient Details](actions/get-ingredient-details.md) | read |  |
+| [List Ingredients](actions/list-ingredients.md) | read |  |
+| [Search Ingredients by Name](actions/search-ingredients-by-name.md) | read |  |
 

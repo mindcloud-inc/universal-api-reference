@@ -3,26 +3,28 @@
 Creates an asynchronous BetterContact lead finder search.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/betterContact/latest/actions/create-lead-finder-search
+POST https://connect.mindcloud.co/v2/universal/apps/betterContact/actions/create-lead-finder-search/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BetterContact `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BetterContact `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/betterContact/latest/actions/create-lead-finder-search" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/betterContact/actions/create-lead-finder-search/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filters": "[object Object]",
-  "maxLeads": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filters": "[object Object]",
+    "maxLeads": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/betterContact/latest/actions/create-lead-finder-search', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/betterContact/actions/create-lead-finder-search/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/betterCo
   },
   body: JSON.stringify({
     connectionId,
-    "filters": "[object Object]",
-    "maxLeads": "1"
+    arguments: {
+      "filters": "[object Object]",
+      "maxLeads": "1"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

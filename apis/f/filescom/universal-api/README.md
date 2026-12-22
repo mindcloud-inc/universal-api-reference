@@ -11,159 +11,164 @@ Store files, manage folders, automate transfers, and orchestrate secure file ope
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Site](actions/get-site.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/filescom/latest/actions/get-site?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filescom/actions/get-site/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (38)
 
 ### Automation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Automation](actions/get-automation.md) | GET | Finds an automation in Files.com by ID. |
-| [List Automations](actions/list-automations.md) | GET | Retrieves automations from a Files.com site. |
-| [Run Automation Now](actions/run-automation-now.md) | PUT | Manually runs an automation in Files.com. |
+| [Get Automation](actions/get-automation.md) | read | Finds an automation in Files.com by ID. |
+| [List Automations](actions/list-automations.md) | read | Retrieves automations from a Files.com site. |
+| [Run Automation Now](actions/run-automation-now.md) | update | Manually runs an automation in Files.com. |
 
 ### Bundle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bundle](actions/get-bundle.md) | GET | Finds a share link in Files.com by ID. |
-| [List Bundles](actions/list-bundles.md) | GET | Retrieves share links from a Files.com site. |
+| [Get Bundle](actions/get-bundle.md) | read | Finds a share link in Files.com by ID. |
+| [List Bundles](actions/list-bundles.md) | read | Retrieves share links from a Files.com site. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Begin File Upload](actions/begin-file-upload.md) | POST | Begins a file upload in Files.com. |
-| [Copy File or Folder](actions/copy-file-or-folder.md) | POST | Copies a file or folder within Files.com. |
-| [Delete File or Folder](actions/delete-file-or-folder.md) | DELETE | Deletes a file or folder from Files.com. |
-| [Get File Download Link](actions/get-file-download-link.md) | GET | Retrieves a file download link from Files.com. |
-| [Get File or Folder Metadata](actions/get-file-or-folder-metadata.md) | GET | Finds a file or folder in Files.com by path. |
-| [Update File or Folder Metadata](actions/update-file-or-folder-metadata.md) | PUT | Updates file or folder metadata in Files.com. |
+| [Begin File Upload](actions/begin-file-upload.md) | create | Begins a file upload in Files.com. |
+| [Copy File or Folder](actions/copy-file-or-folder.md) | create | Copies a file or folder within Files.com. |
+| [Delete File or Folder](actions/delete-file-or-folder.md) | delete | Deletes a file or folder from Files.com. |
+| [Get File Download Link](actions/get-file-download-link.md) | read | Retrieves a file download link from Files.com. |
+| [Get File or Folder Metadata](actions/get-file-or-folder-metadata.md) | read | Finds a file or folder in Files.com by path. |
+| [Update File or Folder Metadata](actions/update-file-or-folder-metadata.md) | update | Updates file or folder metadata in Files.com. |
 
 ### File Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Move File or Folder](actions/move-file-or-folder.md) | PUT | Moves a file or folder within Files.com. |
+| [Move File or Folder](actions/move-file-or-folder.md) | update | Moves a file or folder within Files.com. |
 
 ### File Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List File Comments](actions/list-file-comments.md) | GET | Retrieves file comments by path from Files.com. |
+| [List File Comments](actions/list-file-comments.md) | read | Retrieves file comments by path from Files.com. |
 
 ### File History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List File History](actions/list-file-history.md) | GET | Retrieves history for a file from Files.com. |
+| [List File History](actions/list-file-history.md) | read | Retrieves history for a file from Files.com. |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST | Creates a new folder in Files.com. |
-| [List Folder Contents](actions/list-folder-contents.md) | GET | Retrieves folder contents by path from Files.com. |
+| [Create Folder](actions/create-folder.md) | create | Creates a new folder in Files.com. |
+| [List Folder Contents](actions/list-folder-contents.md) | read | Retrieves folder contents by path from Files.com. |
 
 ### Folder History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Folder History](actions/list-folder-history.md) | GET | Retrieves history for a folder from Files.com. |
+| [List Folder History](actions/list-folder-history.md) | read | Retrieves history for a folder from Files.com. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group](actions/get-group.md) | GET | Finds a group in Files.com by ID. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves group records from a Files.com site. |
+| [Get Group](actions/get-group.md) | read | Finds a group in Files.com by ID. |
+| [List Groups](actions/list-groups.md) | read | Retrieves group records from a Files.com site. |
 
 ### History Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List History](actions/list-history.md) | GET | Retrieves site action history from Files.com. |
+| [List History](actions/list-history.md) | read | Retrieves site action history from Files.com. |
 
 ### Login History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Login History](actions/list-login-history.md) | GET | Retrieves site login history from Files.com. |
+| [List Login History](actions/list-login-history.md) | read | Retrieves site login history from Files.com. |
 
 ### Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Notification](actions/get-notification.md) | GET | Finds a notification in Files.com by ID. |
-| [List Notifications](actions/list-notifications.md) | GET | Retrieves notifications from a Files.com site. |
+| [Get Notification](actions/get-notification.md) | read | Finds a notification in Files.com by ID. |
+| [List Notifications](actions/list-notifications.md) | read | Retrieves notifications from a Files.com site. |
 
 ### Permission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Permissions](actions/list-permissions.md) | GET | Retrieves permission records from a Files.com site. |
+| [List Permissions](actions/list-permissions.md) | read | Retrieves permission records from a Files.com site. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Finds a project in Files.com by ID. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from a Files.com site. |
+| [Get Project](actions/get-project.md) | read | Finds a project in Files.com by ID. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from a Files.com site. |
 
 ### Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Requests](actions/list-requests.md) | GET | Retrieves requests from a Files.com site. |
-| [List Requests by Folder Path](actions/list-requests-by-folder-path.md) | GET | Retrieves requests for a folder path from Files.com. |
+| [List Requests](actions/list-requests.md) | read | Retrieves requests from a Files.com site. |
+| [List Requests by Folder Path](actions/list-requests-by-folder-path.md) | read | Retrieves requests for a folder path from Files.com. |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site](actions/get-site.md) | GET | Retrieves current site settings from Files.com. |
+| [Get Site](actions/get-site.md) | read | Retrieves current site settings from Files.com. |
 
 ### Site Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site Usage](actions/get-site-usage.md) | GET | Retrieves site usage data from Files.com. |
+| [Get Site Usage](actions/get-site-usage.md) | read | Retrieves site usage data from Files.com. |
 
 ### Sync
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sync](actions/get-sync.md) | GET | Finds a sync in Files.com by ID. |
-| [List Syncs](actions/list-syncs.md) | GET | Retrieves syncs from a Files.com site. |
-| [Run Sync Now](actions/run-sync-now.md) | PUT | Manually runs a sync in Files.com. |
+| [Get Sync](actions/get-sync.md) | read | Finds a sync in Files.com by ID. |
+| [List Syncs](actions/list-syncs.md) | read | Retrieves syncs from a Files.com site. |
+| [Run Sync Now](actions/run-sync-now.md) | update | Manually runs a sync in Files.com. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Finds a user in Files.com by ID. |
-| [List Users](actions/list-users.md) | GET | Retrieves user accounts from a Files.com site. |
+| [Get User](actions/get-user.md) | read | Finds a user in Files.com by ID. |
+| [List Users](actions/list-users.md) | read | Retrieves user accounts from a Files.com site. |
 
 ### User History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User History](actions/list-user-history.md) | GET | Retrieves history for a user from Files.com. |
+| [List User History](actions/list-user-history.md) | read | Retrieves history for a user from Files.com. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workspace](actions/get-workspace.md) | GET | Finds a workspace in Files.com by ID. |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves workspaces from a Files.com site. |
+| [Get Workspace](actions/get-workspace.md) | read | Finds a workspace in Files.com by ID. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves workspaces from a Files.com site. |
 

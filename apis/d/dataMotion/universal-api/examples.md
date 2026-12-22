@@ -7,20 +7,30 @@ These examples use the MindCloud API key and DataMotion connection described in 
 Retrieves secure message tracking details from DataMotion.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataMotion/latest/actions/track-secure-message?connectionId=$CONNECTION_ID&transactionId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataMotion/actions/track-secure-message/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transactionId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "transactionId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dataMotion/latest/actions/track-secure-message?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataMotion/actions/track-secure-message/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "transactionId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,17 +68,19 @@ See the full [Track Secure Message action reference](actions/track-secure-messag
 Sends a secure message through DataMotion.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dataMotion/latest/actions/send-secure-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataMotion/actions/send-secure-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataMotion/latest/actions/send-secure-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataMotion/actions/send-secure-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,7 +88,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dataMoti
   },
   body: JSON.stringify({
     connectionId,
-    "from": "string"
+    arguments: {
+      "from": "string"
+    }
   })
 });
 

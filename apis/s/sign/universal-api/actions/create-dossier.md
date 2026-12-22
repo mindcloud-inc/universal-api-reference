@@ -3,31 +3,33 @@
 Creates a dossier in CM.com Sign.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sign/latest/actions/create-dossier
+POST https://connect.mindcloud.co/v2/universal/apps/sign/actions/create-dossier/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sign/latest/actions/create-dossier" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sign/actions/create-dossier/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sign/latest/actions/create-dossier', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sign/actions/create-dossier/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

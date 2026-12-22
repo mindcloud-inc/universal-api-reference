@@ -3,28 +3,38 @@
 Analyzes a document's subjectivity in Datumbox.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/datumbox/latest/actions/subjectivity-analysis
+POST https://connect.mindcloud.co/v2/universal/apps/datumbox/actions/subjectivity-analysis/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Datumbox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Datumbox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datumbox/latest/actions/subjectivity-analysis?connectionId=$CONNECTION_ID&text=Enter%20the%20text%20to%20analyze%20for%20subjectivity." \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datumbox/actions/subjectivity-analysis/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "Enter the text to analyze for subjectivity."
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "Enter the text to analyze for subjectivity."
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/datumbox/latest/actions/subjectivity-analysis?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datumbox/actions/subjectivity-analysis/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "Enter the text to analyze for subjectivity."
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

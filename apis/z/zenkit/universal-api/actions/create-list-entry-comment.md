@@ -3,26 +3,28 @@
 Creates a comment on a Zenkit item.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/create-list-entry-comment
+POST https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/create-list-entry-comment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zenkit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zenkit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/create-list-entry-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/create-list-entry-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listAllId": "string",
-  "listEntryAllId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listAllId": "string",
+    "listEntryAllId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/create-list-entry-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/create-list-entry-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zenkit/l
   },
   body: JSON.stringify({
     connectionId,
-    "listAllId": "string",
-    "listEntryAllId": "string"
+    arguments: {
+      "listAllId": "string",
+      "listEntryAllId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

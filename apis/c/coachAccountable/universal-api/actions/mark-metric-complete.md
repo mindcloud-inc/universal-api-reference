@@ -3,33 +3,37 @@
 Marks a metric complete in CoachAccountable.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/mark-metric-complete
+POST https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/mark-metric-complete/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CoachAccountable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CoachAccountable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/mark-metric-complete" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/mark-metric-complete/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "metricId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "metricId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/mark-metric-complete', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/mark-metric-complete/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "metricId": 1
+    arguments: {
+      "metricId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

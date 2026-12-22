@@ -3,35 +3,39 @@
 Changes a ticket's mailbox in GrooveHQ.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/grooveHQ/latest/actions/change-ticket-mailbox
+POST https://connect.mindcloud.co/v2/universal/apps/grooveHQ/actions/change-ticket-mailbox/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GrooveHQ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GrooveHQ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/grooveHQ/latest/actions/change-ticket-mailbox" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/grooveHQ/actions/change-ticket-mailbox/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ticketId": "1001",
-  "mailboxId": "10"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ticketId": "1001",
+    "mailboxId": "10"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/grooveHQ/latest/actions/change-ticket-mailbox', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/grooveHQ/actions/change-ticket-mailbox/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "ticketId": "1001",
-    "mailboxId": "10"
+    arguments: {
+      "ticketId": "1001",
+      "mailboxId": "10"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

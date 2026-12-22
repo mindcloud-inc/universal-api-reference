@@ -3,25 +3,27 @@
 Creates a bulk email validation task in Byteplant Email Validator.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/byteplantEmailValidator/latest/actions/create-bulk-email-validation-task
+POST https://connect.mindcloud.co/v2/universal/apps/byteplantEmailValidator/actions/create-bulk-email-validation-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Byteplant Email Validator `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Byteplant Email Validator `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/byteplantEmailValidator/latest/actions/create-bulk-email-validation-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/byteplantEmailValidator/actions/create-bulk-email-validation-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailsCsv": "Email\nsupport@byteplant.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailsCsv": "Email\nsupport@byteplant.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/byteplantEmailValidator/latest/actions/create-bulk-email-validation-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/byteplantEmailValidator/actions/create-bulk-email-validation-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/byteplan
   },
   body: JSON.stringify({
     connectionId,
-    "emailsCsv": "Email\nsupport@byteplant.com"
+    arguments: {
+      "emailsCsv": "Email\nsupport@byteplant.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

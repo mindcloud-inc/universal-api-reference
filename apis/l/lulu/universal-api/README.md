@@ -11,78 +11,83 @@ Lulu Print API for print-job creation, pricing, file validation, shipping option
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Print Jobs](actions/list-print-jobs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lulu/latest/actions/list-print-jobs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lulu/actions/list-print-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (22)
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Cover Dimensions](actions/calculate-cover-dimensions.md) | GET | Calculates cover dimensions in Lulu. |
-| [Get Cover Validation](actions/get-cover-validation.md) | GET | Retrieves a cover validation record from Lulu. |
-| [Get Interior Validation](actions/get-interior-validation.md) | GET | Retrieves an interior validation record from Lulu. |
-| [Validate Cover](actions/validate-cover.md) | POST | Validates a cover file in Lulu. |
-| [Validate Interior](actions/validate-interior.md) | POST | Validates an interior file in Lulu. |
+| [Calculate Cover Dimensions](actions/calculate-cover-dimensions.md) | read | Calculates cover dimensions in Lulu. |
+| [Get Cover Validation](actions/get-cover-validation.md) | read | Retrieves a cover validation record from Lulu. |
+| [Get Interior Validation](actions/get-interior-validation.md) | read | Retrieves an interior validation record from Lulu. |
+| [Validate Cover](actions/validate-cover.md) | create | Validates a cover file in Lulu. |
+| [Validate Interior](actions/validate-interior.md) | create | Validates an interior file in Lulu. |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Print Job](actions/cancel-print-job.md) | DELETE | Cancels a print job in Lulu. |
-| [Create Print Job](actions/create-print-job.md) | POST | Creates a new print job in Lulu. |
-| [Get Print Job](actions/get-print-job.md) | GET | Retrieves a print job from Lulu. |
-| [List Print Jobs](actions/list-print-jobs.md) | GET | Retrieves print jobs from Lulu. |
-| [Reprint Print Job](actions/reprint-print-job.md) | POST | Creates a reprint of a print job in Lulu. |
+| [Cancel Print Job](actions/cancel-print-job.md) | delete | Cancels a print job in Lulu. |
+| [Create Print Job](actions/create-print-job.md) | create | Creates a new print job in Lulu. |
+| [Get Print Job](actions/get-print-job.md) | read | Retrieves a print job from Lulu. |
+| [List Print Jobs](actions/list-print-jobs.md) | read | Retrieves print jobs from Lulu. |
+| [Reprint Print Job](actions/reprint-print-job.md) | create | Creates a reprint of a print job in Lulu. |
 
 ### Prices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Print Job Cost Calculation](actions/create-print-job-cost-calculation.md) | GET | Calculates print job costs in Lulu. |
-| [Get Print Job Costs](actions/get-print-job-costs.md) | GET | Retrieves costs for a print job from Lulu. |
+| [Create Print Job Cost Calculation](actions/create-print-job-cost-calculation.md) | read | Calculates print job costs in Lulu. |
+| [Get Print Job Costs](actions/get-print-job-costs.md) | read | Retrieves costs for a print job from Lulu. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Print Job Statistics](actions/get-print-job-statistics.md) | GET | Retrieves print job statistics from Lulu. |
+| [Get Print Job Statistics](actions/get-print-job-statistics.md) | read | Retrieves print job statistics from Lulu. |
 
 ### Shipments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Shipping Options](actions/get-shipping-options.md) | GET | Retrieves shipping options from Lulu. |
+| [Get Shipping Options](actions/get-shipping-options.md) | read | Retrieves shipping options from Lulu. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Print Job Status](actions/get-print-job-status.md) | GET | Retrieves the status of a print job from Lulu. |
+| [Get Print Job Status](actions/get-print-job-status.md) | read | Retrieves the status of a print job from Lulu. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Lulu. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Lulu. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from Lulu. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Lulu. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Lulu. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Lulu. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Lulu. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from Lulu. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Lulu. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Lulu. |
 
 ### Webhook Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhook Submissions](actions/list-webhook-submissions.md) | GET | Retrieves webhook submissions from Lulu. |
-| [Test Webhook Submission](actions/test-webhook-submission.md) | POST | Creates a test webhook submission in Lulu. |
+| [List Webhook Submissions](actions/list-webhook-submissions.md) | read | Retrieves webhook submissions from Lulu. |
+| [Test Webhook Submission](actions/test-webhook-submission.md) | create | Creates a test webhook submission in Lulu. |
 

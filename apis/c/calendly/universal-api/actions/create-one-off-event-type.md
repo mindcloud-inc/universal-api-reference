@@ -3,38 +3,20 @@
 Creates a one-off event type in Calendly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-one-off-event-type
+POST https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-one-off-event-type/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calendly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calendly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-one-off-event-type" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-one-off-event-type/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "One-off Session",
-  "host": "https://api.calendly.com/users/264e5a40-147f-45f9-a96c-a6f2f0a91dff",
-  "duration": "30",
-  "date_setting": {},
-  "date_setting.type": "date_range",
-  "date_setting.start_date": "2026-03-15",
-  "date_setting.end_date": "2026-03-15"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-one-off-event-type', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "name": "One-off Session",
     "host": "https://api.calendly.com/users/264e5a40-147f-45f9-a96c-a6f2f0a91dff",
     "duration": "30",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/calendly
     "date_setting.type": "date_range",
     "date_setting.start_date": "2026-03-15",
     "date_setting.end_date": "2026-03-15"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-one-off-event-type/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "One-off Session",
+      "host": "https://api.calendly.com/users/264e5a40-147f-45f9-a96c-a6f2f0a91dff",
+      "duration": "30",
+      "date_setting": {},
+      "date_setting.type": "date_range",
+      "date_setting.start_date": "2026-03-15",
+      "date_setting.end_date": "2026-03-15"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

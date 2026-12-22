@@ -3,37 +3,41 @@
 Replaces nameservers for a GoDaddy domain.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/replace-nameservers
+POST https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/replace-nameservers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GoDaddy CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GoDaddy CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/replace-nameservers" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/replace-nameservers/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": "1234567890",
-  "domain": "example.com",
-  "nameServers[]": "ns1.example.net"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "1234567890",
+    "domain": "example.com",
+    "nameServers[]": "ns1.example.net"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/replace-nameservers', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/replace-nameservers/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "customerId": "1234567890",
-    "domain": "example.com",
-    "nameServers[]": "ns1.example.net"
+    arguments: {
+      "customerId": "1234567890",
+      "domain": "example.com",
+      "nameServers[]": "ns1.example.net"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

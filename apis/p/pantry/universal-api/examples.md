@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Pantry connection described in [aut
 Retrieves pantry details from Pantry.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pantry/latest/actions/get-pantry-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pantry/actions/get-pantry-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pantry/latest/actions/get-pantry-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pantry/actions/get-pantry-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [Get Pantry Details action reference](actions/get-pantry-details.md
 Creates or replaces a basket in Pantry.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pantry/latest/actions/create-or-replace-basket" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pantry/actions/create-or-replace-basket/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "basketName": "ProjectSettings",
-  "contents": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "basketName": "ProjectSettings",
+    "contents": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pantry/latest/actions/create-or-replace-basket', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pantry/actions/create-or-replace-basket/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pantry/l
   },
   body: JSON.stringify({
     connectionId,
-    "basketName": "ProjectSettings",
-    "contents": "[object Object]"
+    arguments: {
+      "basketName": "ProjectSettings",
+      "contents": "[object Object]"
+    }
   })
 });
 

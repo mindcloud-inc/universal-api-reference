@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Stockpilot connection described in 
 Retrieves organization details for the current Stockpilot credentials.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stockpilot/latest/actions/verify-api-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stockpilot/actions/verify-api-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/stockpilot/latest/actions/verify-api-credentials?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stockpilot/actions/verify-api-credentials/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,25 +67,29 @@ See the full [Verify API Credentials action reference](actions/verify-api-creden
 Updates an order as canceled in Stockpilot.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/stockpilot/latest/actions/cancel-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stockpilot/actions/cancel-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderPk": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderPk": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stockpilot/latest/actions/cancel-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stockpilot/actions/cancel-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "orderPk": 1
+    arguments: {
+      "orderPk": 1
+    }
   })
 });
 

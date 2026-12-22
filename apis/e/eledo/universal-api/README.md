@@ -11,42 +11,47 @@ Generate PDFs, manage templates, and store Eledo document files
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Profile](actions/get-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eledo/latest/actions/get-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eledo/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate PDF](actions/generate-pdf.md) | POST | Generates a PDF from a template in Eledo. |
+| [Generate PDF](actions/generate-pdf.md) | create | Generates a PDF from a template in Eledo. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create File](actions/create-file.md) | POST | Creates a new file in Eledo. |
-| [Download File](actions/download-file.md) | GET | Downloads a PDF file from Eledo. |
+| [Create File](actions/create-file.md) | create | Creates a new file in Eledo. |
+| [Download File](actions/download-file.md) | read | Downloads a PDF file from Eledo. |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template Schema](actions/get-template-schema.md) | GET | Retrieves a template schema from Eledo. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves a list of templates from Eledo. |
+| [Get Template Schema](actions/get-template-schema.md) | read | Retrieves a template schema from Eledo. |
+| [List Templates](actions/list-templates.md) | read | Retrieves a list of templates from Eledo. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile](actions/get-profile.md) | GET | Retrieves the user's profile from Eledo. |
+| [Get Profile](actions/get-profile.md) | read | Retrieves the user's profile from Eledo. |
 

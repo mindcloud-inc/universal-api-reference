@@ -3,27 +3,29 @@
 Creates an auto-translation job for text in SimpleLocalize.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/simpleLocalize/latest/actions/auto-translate-text
+POST https://connect.mindcloud.co/v2/universal/apps/simpleLocalize/actions/auto-translate-text/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SimpleLocalize `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SimpleLocalize `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/simpleLocalize/latest/actions/auto-translate-text" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simpleLocalize/actions/auto-translate-text/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetLanguage": "string",
-  "translationProvider": "DEEPL",
-  "sourceText": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetLanguage": "string",
+    "translationProvider": "DEEPL",
+    "sourceText": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/simpleLocalize/latest/actions/auto-translate-text', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/simpleLocalize/actions/auto-translate-text/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/simpleLo
   },
   body: JSON.stringify({
     connectionId,
-    "targetLanguage": "string",
-    "translationProvider": "DEEPL",
-    "sourceText": "string"
+    arguments: {
+      "targetLanguage": "string",
+      "translationProvider": "DEEPL",
+      "sourceText": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

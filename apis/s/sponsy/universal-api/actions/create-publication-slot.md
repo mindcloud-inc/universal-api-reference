@@ -3,39 +3,20 @@
 Creates a publication slot in Sponsy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sponsy/latest/actions/create-publication-slot
+POST https://connect.mindcloud.co/v2/universal/apps/sponsy/actions/create-publication-slot/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sponsy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sponsy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sponsy/latest/actions/create-publication-slot" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sponsy/actions/create-publication-slot/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "publicationId": "string",
-  "date": "string",
-  "status": "string",
-  "placement": "string",
-  "content": "string",
-  "price": 1,
-  "customer": "string",
-  "trackingNumber": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sponsy/latest/actions/create-publication-slot', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "publicationId": "string",
     "date": "string",
     "status": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sponsy/l
     "price": 1,
     "customer": "string",
     "trackingNumber": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sponsy/actions/create-publication-slot/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "publicationId": "string",
+      "date": "string",
+      "status": "string",
+      "placement": "string",
+      "content": "string",
+      "price": 1,
+      "customer": "string",
+      "trackingNumber": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

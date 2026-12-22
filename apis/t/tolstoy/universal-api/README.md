@@ -11,38 +11,43 @@ AI commerce platform for interactive video, shoppable content, and onsite shoppi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Videos](actions/list-videos.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tolstoy/latest/actions/list-videos?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tolstoy/actions/list-videos/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Tolstoy. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a specific project from Tolstoy. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Tolstoy. |
+| [Get Project](actions/get-project.md) | read | Retrieves a specific project from Tolstoy. |
 
 ### Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Video by URL](actions/create-video-by-url.md) | POST | Creates a new video in Tolstoy from a URL. |
-| [List Videos](actions/list-videos.md) | GET | Retrieves all video records from Tolstoy. |
+| [Create Video by URL](actions/create-video-by-url.md) | create | Creates a new video in Tolstoy from a URL. |
+| [List Videos](actions/list-videos.md) | read | Retrieves all video records from Tolstoy. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Webhook](actions/add-webhook.md) | POST | Creates a new webhook in Tolstoy. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Tolstoy. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves all webhook records from Tolstoy. |
+| [Add Webhook](actions/add-webhook.md) | create | Creates a new webhook in Tolstoy. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Tolstoy. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves all webhook records from Tolstoy. |
 

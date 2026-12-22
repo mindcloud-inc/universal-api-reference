@@ -3,29 +3,40 @@
 Retrieves email validation lists from turboSMTP.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/turboSMTP/latest/actions/list-email-validation-lists
+POST https://connect.mindcloud.co/v2/universal/apps/turboSMTP/actions/list-email-validation-lists/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a turboSMTP `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a turboSMTP `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/turboSMTP/latest/actions/list-email-validation-lists?connectionId=$CONNECTION_ID&from=2026-04-01&to=2026-04-02" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/turboSMTP/actions/list-email-validation-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "2026-04-01",
+    "to": "2026-04-02"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "from": "2026-04-01",
-  "to": "2026-04-02"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/turboSMTP/latest/actions/list-email-validation-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/turboSMTP/actions/list-email-validation-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "from": "2026-04-01",
+      "to": "2026-04-02"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

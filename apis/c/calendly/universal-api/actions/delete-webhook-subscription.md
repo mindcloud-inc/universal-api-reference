@@ -3,28 +3,38 @@
 Deletes a webhook subscription from Calendly.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/calendly/latest/actions/delete-webhook-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/calendly/actions/delete-webhook-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calendly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calendly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/calendly/latest/actions/delete-webhook-subscription?connectionId=$CONNECTION_ID&webhook_uuid=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendly/actions/delete-webhook-subscription/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhook_uuid": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "webhook_uuid": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/calendly/latest/actions/delete-webhook-subscription?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calendly/actions/delete-webhook-subscription/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "webhook_uuid": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

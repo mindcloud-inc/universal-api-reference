@@ -3,44 +3,20 @@
 Creates a new audience in Mailchimp.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/add-audience
+POST https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/add-audience/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mailchimp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mailchimp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/add-audience" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/add-audience/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "permission_reminder": "string",
-  "email_type_option": true,
-  "contact": {},
-  "campaign_defaults": {},
-  "contact.company": "string",
-  "contact.address1": "string",
-  "contact.city": "string",
-  "contact.country": "string",
-  "campaign_defaults.from_name": "Ava Chen",
-  "campaign_defaults.from_email": "ava@example.com",
-  "campaign_defaults.subject": "string",
-  "campaign_defaults.language": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/add-audience', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "name": "Ava Chen",
     "permission_reminder": "string",
     "email_type_option": true,
@@ -54,6 +30,34 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mailChim
     "campaign_defaults.from_email": "ava@example.com",
     "campaign_defaults.subject": "string",
     "campaign_defaults.language": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/add-audience/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "Ava Chen",
+      "permission_reminder": "string",
+      "email_type_option": true,
+      "contact": {},
+      "campaign_defaults": {},
+      "contact.company": "string",
+      "contact.address1": "string",
+      "contact.city": "string",
+      "contact.country": "string",
+      "campaign_defaults.from_name": "Ava Chen",
+      "campaign_defaults.from_email": "ava@example.com",
+      "campaign_defaults.subject": "string",
+      "campaign_defaults.language": "string"
+    }
   })
 });
 
@@ -62,7 +66,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

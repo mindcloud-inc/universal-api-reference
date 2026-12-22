@@ -3,37 +3,41 @@
 Updates a room's typing indicator in Element.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/element/latest/actions/set-typing-indicator
+POST https://connect.mindcloud.co/v2/universal/apps/element/actions/set-typing-indicator/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Element `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Element `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/element/latest/actions/set-typing-indicator" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/element/actions/set-typing-indicator/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "roomId": "string",
-  "userId": "string",
-  "typing": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "roomId": "string",
+    "userId": "string",
+    "typing": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/element/latest/actions/set-typing-indicator', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/element/actions/set-typing-indicator/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "roomId": "string",
-    "userId": "string",
-    "typing": true
+    arguments: {
+      "roomId": "string",
+      "userId": "string",
+      "typing": true
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

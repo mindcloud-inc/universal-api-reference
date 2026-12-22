@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Saleshandy connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/saleshandy/latest/actions/list-sequences?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/saleshandy/actions/list-sequences/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/saleshandy/latest/actions/list-sequences?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/saleshandy/actions/list-sequences/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +60,19 @@ See the full [List Sequences action reference](actions/list-sequences.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/saleshandy/latest/actions/create-sequence" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/saleshandy/actions/create-sequence/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/saleshandy/latest/actions/create-sequence', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/saleshandy/actions/create-sequence/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/saleshan
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string"
+    arguments: {
+      "title": "string"
+    }
   })
 });
 

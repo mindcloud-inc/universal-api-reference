@@ -3,29 +3,31 @@
 Creates a message in an Octadesk chat.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/send-chat-message
+POST https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/send-chat-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Octadesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Octadesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/send-chat-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/send-chat-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": "MindCloud test message",
-  "channel": "web",
-  "chatId": "07706fb7-54dd-4eb7-88b6-5b8a7bdc1a3e",
-  "id": "07706fb7-54dd-4eb7-88b6-5b8a7bdc1a3e",
-  "type": "public"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": "MindCloud test message",
+    "channel": "web",
+    "chatId": "07706fb7-54dd-4eb7-88b6-5b8a7bdc1a3e",
+    "id": "07706fb7-54dd-4eb7-88b6-5b8a7bdc1a3e",
+    "type": "public"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/octadesk/latest/actions/send-chat-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/octadesk/actions/send-chat-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/octadesk
   },
   body: JSON.stringify({
     connectionId,
-    "body": "MindCloud test message",
-    "channel": "web",
-    "chatId": "07706fb7-54dd-4eb7-88b6-5b8a7bdc1a3e",
-    "id": "07706fb7-54dd-4eb7-88b6-5b8a7bdc1a3e",
-    "type": "public"
+    arguments: {
+      "body": "MindCloud test message",
+      "channel": "web",
+      "chatId": "07706fb7-54dd-4eb7-88b6-5b8a7bdc1a3e",
+      "id": "07706fb7-54dd-4eb7-88b6-5b8a7bdc1a3e",
+      "type": "public"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

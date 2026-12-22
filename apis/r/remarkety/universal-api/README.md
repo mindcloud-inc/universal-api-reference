@@ -11,21 +11,23 @@ Email and SMS marketing automation platform for ecommerce stores, including cust
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Batch Upsert Contacts](actions/batch-upsert-contacts.md):
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/remarkety/latest/actions/batch-upsert-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/remarkety/actions/batch-upsert-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contacts[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contacts[]": [
+      {}
+    ]
+  }
 }'
 ```
 
@@ -33,9 +35,9 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/remarkety/latest/actions/
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Upsert Contacts](actions/batch-upsert-contacts.md) | PUT |  |
-| [Unsubscribe Contact](actions/unsubscribe-contact.md) | PUT |  |
-| [Upsert Contact](actions/upsert-contact.md) | PUT |  |
+| [Batch Upsert Contacts](actions/batch-upsert-contacts.md) | update |  |
+| [Unsubscribe Contact](actions/unsubscribe-contact.md) | update |  |
+| [Upsert Contact](actions/upsert-contact.md) | update |  |
 

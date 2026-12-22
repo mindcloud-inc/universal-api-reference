@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Pencil Spaces connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pencilSpaces/latest/actions/list-custom-attributes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pencilSpaces/actions/list-custom-attributes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pencilSpaces/latest/actions/list-custom-attributes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pencilSpaces/actions/list-custom-attributes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,23 +49,25 @@ See the full [List Custom Attributes action reference](actions/list-custom-attri
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pencilSpaces/latest/actions/create-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pencilSpaces/actions/create-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pencilSpaces/latest/actions/create-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pencilSpaces/actions/create-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

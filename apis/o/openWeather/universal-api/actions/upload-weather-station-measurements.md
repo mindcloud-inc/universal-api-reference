@@ -3,27 +3,29 @@
 Uploads weather station measurements to OpenWeather.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/openWeather/latest/actions/upload-weather-station-measurements
+POST https://connect.mindcloud.co/v2/universal/apps/openWeather/actions/upload-weather-station-measurements/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpenWeather `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpenWeather `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openWeather/latest/actions/upload-weather-station-measurements" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openWeather/actions/upload-weather-station-measurements/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "measurements[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "measurements[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openWeather/latest/actions/upload-weather-station-measurements', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openWeather/actions/upload-weather-station-measurements/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openWeat
   },
   body: JSON.stringify({
     connectionId,
-    "measurements[]": [{}]
+    arguments: {
+      "measurements[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

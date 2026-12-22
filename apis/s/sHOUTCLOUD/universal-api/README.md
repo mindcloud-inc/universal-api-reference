@@ -9,22 +9,29 @@ Transform supplied text to uppercase using the original SHOUTCLOUD API contract.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Shout Text](actions/shout-text.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sHOUTCLOUD/latest/actions/shout-text?connectionId=$CONNECTION_ID&INPUT=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sHOUTCLOUD/actions/shout-text/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "INPUT": "string"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Shout Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Shout Text](actions/shout-text.md) | GET |  |
+| [Shout Text](actions/shout-text.md) | read |  |
 

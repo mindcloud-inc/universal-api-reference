@@ -7,19 +7,26 @@ These examples use the MindCloud API key and BILL Spend & Expense connection des
 Retrieves transactions from BILL Spend & Expense.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bILLSpendExpense/latest/actions/list-transactions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bILLSpendExpense/actions/list-transactions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bILLSpendExpense/latest/actions/list-transactions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bILLSpendExpense/actions/list-transactions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -80,19 +87,21 @@ See the full [List Transactions action reference](actions/list-transactions.md),
 Adds a receipt to a reimbursement in BILL Spend & Expense.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bILLSpendExpense/latest/actions/add-reimbursement-receipt" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bILLSpendExpense/actions/add-reimbursement-receipt/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filename": "Ava Chen",
-  "reimbursementId": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "Ava Chen",
+    "reimbursementId": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bILLSpendExpense/latest/actions/add-reimbursement-receipt', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bILLSpendExpense/actions/add-reimbursement-receipt/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -100,9 +109,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bILLSpen
   },
   body: JSON.stringify({
     connectionId,
-    "filename": "Ava Chen",
-    "reimbursementId": "string",
-    "url": "https://example.com"
+    arguments: {
+      "filename": "Ava Chen",
+      "reimbursementId": "string",
+      "url": "https://example.com"
+    }
   })
 });
 

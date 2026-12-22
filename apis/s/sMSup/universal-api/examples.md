@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SMSup connection described in [auth
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSup/latest/actions/get-account-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSup/actions/get-account-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sMSup/latest/actions/get-account-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSup/actions/get-account-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,27 +54,31 @@ See the full [Get Account Balance action reference](actions/get-account-balance.
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sMSup/latest/actions/add-subaccount-balance" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSup/actions/add-subaccount-balance/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userName": "subaccount_user_name",
-  "amount": "150"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userName": "subaccount_user_name",
+    "amount": "150"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sMSup/latest/actions/add-subaccount-balance', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSup/actions/add-subaccount-balance/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "userName": "subaccount_user_name",
-    "amount": "150"
+    arguments: {
+      "userName": "subaccount_user_name",
+      "amount": "150"
+    }
   })
 });
 

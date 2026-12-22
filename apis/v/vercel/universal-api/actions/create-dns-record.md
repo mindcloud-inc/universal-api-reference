@@ -3,28 +3,30 @@
 Creates a DNS record in Vercel.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vercel/latest/actions/create-dns-record
+POST https://connect.mindcloud.co/v2/universal/apps/vercel/actions/create-dns-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vercel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vercel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vercel/latest/actions/create-dns-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vercel/actions/create-dns-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "string",
-  "name": "Ava Chen",
-  "type": "string",
-  "value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "string",
+    "name": "Ava Chen",
+    "type": "string",
+    "value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vercel/latest/actions/create-dns-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vercel/actions/create-dns-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vercel/l
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "string",
-    "name": "Ava Chen",
-    "type": "string",
-    "value": "string"
+    arguments: {
+      "domain": "string",
+      "name": "Ava Chen",
+      "type": "string",
+      "value": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

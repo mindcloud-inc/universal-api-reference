@@ -11,47 +11,54 @@ Source candidates, manage hiring pipelines, and publish jobs with Jobsoid
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get job](actions/get-job.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jobsoid/latest/actions/get-job?connectionId=$CONNECTION_ID&jobId=130458" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jobsoid/actions/get-job/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "130458"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Departments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List departments](actions/list-departments.md) | GET | Retrieves departments from Jobsoid. |
+| [List departments](actions/list-departments.md) | read | Retrieves departments from Jobsoid. |
 
 ### Divisions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List divisions](actions/list-divisions.md) | GET | Retrieves divisions from Jobsoid. |
+| [List divisions](actions/list-divisions.md) | read | Retrieves divisions from Jobsoid. |
 
 ### Job Postings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get job](actions/get-job.md) | GET | Retrieves a published job from Jobsoid. |
-| [List jobs](actions/list-jobs.md) | GET | Retrieves published jobs from Jobsoid. |
+| [Get job](actions/get-job.md) | read | Retrieves a published job from Jobsoid. |
+| [List jobs](actions/list-jobs.md) | read | Retrieves published jobs from Jobsoid. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List locations](actions/list-locations.md) | GET | Retrieves locations from Jobsoid. |
+| [List locations](actions/list-locations.md) | read | Retrieves locations from Jobsoid. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List job functions](actions/list-job-functions.md) | GET | Retrieves job functions from Jobsoid. |
+| [List job functions](actions/list-job-functions.md) | read | Retrieves job functions from Jobsoid. |
 

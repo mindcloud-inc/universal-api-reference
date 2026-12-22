@@ -11,85 +11,90 @@ Manage Twist workspaces, channels, threads, and async messages
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/twist/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/twist/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Attachment](actions/upload-attachment.md) | POST | Uploads a new attachment to Twist. |
+| [Upload Attachment](actions/upload-attachment.md) | create | Uploads a new attachment to Twist. |
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Channel](actions/archive-channel.md) | PUT | Archives an existing channel in Twist. |
-| [Create Channel](actions/create-channel.md) | POST | Creates a new channel in Twist. |
-| [Get Channel](actions/get-channel.md) | GET | Retrieves a channel from Twist by ID. |
-| [List Channels](actions/list-channels.md) | GET | Retrieves channels from a Twist workspace. |
-| [Update Channel](actions/update-channel.md) | PUT | Updates an existing channel in Twist. |
+| [Archive Channel](actions/archive-channel.md) | update | Archives an existing channel in Twist. |
+| [Create Channel](actions/create-channel.md) | create | Creates a new channel in Twist. |
+| [Get Channel](actions/get-channel.md) | read | Retrieves a channel from Twist by ID. |
+| [List Channels](actions/list-channels.md) | read | Retrieves channels from a Twist workspace. |
+| [Update Channel](actions/update-channel.md) | update | Updates an existing channel in Twist. |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST | Creates a new comment in a Twist thread. |
-| [List Comments](actions/list-comments.md) | GET | Retrieves comments from a Twist thread. |
+| [Create Comment](actions/create-comment.md) | create | Creates a new comment in a Twist thread. |
+| [List Comments](actions/list-comments.md) | read | Retrieves comments from a Twist thread. |
 
 ### Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get or Create Conversation](actions/get-or-create-conversation.md) | POST | Finds a Twist conversation, or creates one if needed. |
-| [List Conversations](actions/list-conversations.md) | GET | Retrieves conversations from a Twist workspace. |
+| [Get or Create Conversation](actions/get-or-create-conversation.md) | create | Finds a Twist conversation, or creates one if needed. |
+| [List Conversations](actions/list-conversations.md) | read | Retrieves conversations from a Twist workspace. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Message](actions/create-message.md) | POST | Creates a new message in a Twist conversation. |
-| [List Messages](actions/list-messages.md) | GET | Retrieves messages from a Twist conversation. |
+| [Create Message](actions/create-message.md) | create | Creates a new message in a Twist conversation. |
+| [List Messages](actions/list-messages.md) | read | Retrieves messages from a Twist conversation. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Content](actions/search-content.md) | GET | Finds threads and messages in Twist by query. |
+| [Search Content](actions/search-content.md) | read | Finds threads and messages in Twist by query. |
 
 ### Thread
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Thread](actions/create-thread.md) | POST | Creates a new thread in a Twist channel. |
-| [Get Thread](actions/get-thread.md) | GET | Retrieves a thread from Twist by ID. |
-| [List Threads](actions/list-threads.md) | GET | Retrieves threads from a Twist channel or workspace. |
-| [List Unread Threads](actions/list-unread-threads.md) | GET | Retrieves unread threads from a Twist workspace. |
-| [Mark Thread as Read](actions/mark-thread-as-read.md) | PUT | Marks a Twist thread as read. |
-| [Move Thread to Channel](actions/move-thread-to-channel.md) | PUT | Moves a thread to another Twist channel. |
-| [Update Thread](actions/update-thread.md) | PUT | Updates an existing thread in Twist. |
+| [Create Thread](actions/create-thread.md) | create | Creates a new thread in a Twist channel. |
+| [Get Thread](actions/get-thread.md) | read | Retrieves a thread from Twist by ID. |
+| [List Threads](actions/list-threads.md) | read | Retrieves threads from a Twist channel or workspace. |
+| [List Unread Threads](actions/list-unread-threads.md) | read | Retrieves unread threads from a Twist workspace. |
+| [Mark Thread as Read](actions/mark-thread-as-read.md) | update | Marks a Twist thread as read. |
+| [Move Thread to Channel](actions/move-thread-to-channel.md) | update | Moves a thread to another Twist channel. |
+| [Update Thread](actions/update-thread.md) | update | Updates an existing thread in Twist. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current authenticated user from Twist. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current authenticated user from Twist. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default Workspace](actions/get-default-workspace.md) | GET | Retrieves the default workspace from Twist. |
-| [Get Workspace](actions/get-workspace.md) | GET | Retrieves a workspace from Twist by ID. |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves all accessible workspaces from Twist. |
+| [Get Default Workspace](actions/get-default-workspace.md) | read | Retrieves the default workspace from Twist. |
+| [Get Workspace](actions/get-workspace.md) | read | Retrieves a workspace from Twist by ID. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves all accessible workspaces from Twist. |
 

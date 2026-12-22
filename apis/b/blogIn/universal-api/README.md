@@ -11,86 +11,91 @@ Share internal news, knowledge, and updates across your company
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Members](actions/list-members.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/blogIn/latest/actions/list-members?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blogIn/actions/list-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Category](actions/create-category.md) | POST | Creates a new category in BlogIn. |
-| [Delete Category](actions/delete-category.md) | DELETE | Deletes an existing category from BlogIn. |
-| [Get Category](actions/get-category.md) | GET | Retrieves a specific category from BlogIn. |
-| [List Categories](actions/list-categories.md) | GET | Retrieves all categories from BlogIn. |
-| [Update Category](actions/update-category.md) | PUT | Updates an existing category in BlogIn. |
+| [Create Category](actions/create-category.md) | create | Creates a new category in BlogIn. |
+| [Delete Category](actions/delete-category.md) | delete | Deletes an existing category from BlogIn. |
+| [Get Category](actions/get-category.md) | read | Retrieves a specific category from BlogIn. |
+| [List Categories](actions/list-categories.md) | read | Retrieves all categories from BlogIn. |
+| [Update Category](actions/update-category.md) | update | Updates an existing category in BlogIn. |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Member](actions/create-member.md) | POST | Creates a new member in BlogIn. |
-| [Delete Member](actions/delete-member.md) | DELETE | Deletes an existing member from BlogIn. |
-| [Get Member](actions/get-member.md) | GET | Retrieves a specific member from BlogIn. |
-| [List Members](actions/list-members.md) | GET | Retrieves all members from BlogIn. |
-| [Update Member](actions/update-member.md) | PUT | Updates an existing member in BlogIn. |
+| [Create Member](actions/create-member.md) | create | Creates a new member in BlogIn. |
+| [Delete Member](actions/delete-member.md) | delete | Deletes an existing member from BlogIn. |
+| [Get Member](actions/get-member.md) | read | Retrieves a specific member from BlogIn. |
+| [List Members](actions/list-members.md) | read | Retrieves all members from BlogIn. |
+| [Update Member](actions/update-member.md) | update | Updates an existing member in BlogIn. |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page](actions/create-page.md) | POST | Creates a new page in BlogIn. |
-| [Delete Page](actions/delete-page.md) | DELETE | Deletes an existing page from BlogIn. |
-| [Get Page](actions/get-page.md) | GET | Retrieves a specific page from BlogIn. |
-| [List Pages](actions/list-pages.md) | GET | Retrieves all pages from BlogIn. |
-| [Update Page](actions/update-page.md) | PUT | Updates an existing page in BlogIn. |
+| [Create Page](actions/create-page.md) | create | Creates a new page in BlogIn. |
+| [Delete Page](actions/delete-page.md) | delete | Deletes an existing page from BlogIn. |
+| [Get Page](actions/get-page.md) | read | Retrieves a specific page from BlogIn. |
+| [List Pages](actions/list-pages.md) | read | Retrieves all pages from BlogIn. |
+| [Update Page](actions/update-page.md) | update | Updates an existing page in BlogIn. |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Post](actions/create-post.md) | POST | Creates a new post in BlogIn. |
-| [Delete Post](actions/delete-post.md) | DELETE | Deletes an existing post from BlogIn. |
-| [Get Post](actions/get-post.md) | GET | Retrieves a specific post from BlogIn. |
-| [List Posts](actions/list-posts.md) | GET | Retrieves all posts from BlogIn. |
-| [Update Post](actions/update-post.md) | PUT | Updates an existing post in BlogIn. |
+| [Create Post](actions/create-post.md) | create | Creates a new post in BlogIn. |
+| [Delete Post](actions/delete-post.md) | delete | Deletes an existing post from BlogIn. |
+| [Get Post](actions/get-post.md) | read | Retrieves a specific post from BlogIn. |
+| [List Posts](actions/list-posts.md) | read | Retrieves all posts from BlogIn. |
+| [Update Post](actions/update-post.md) | update | Updates an existing post in BlogIn. |
 
 ### Post Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Post Comment](actions/add-post-comment.md) | POST | Adds a comment to a BlogIn post. |
-| [Delete Post Comment](actions/delete-post-comment.md) | DELETE | Deletes a comment from a BlogIn post. |
-| [List Post Comments](actions/list-post-comments.md) | GET | Retrieves comments for a BlogIn post. |
-| [Update Post Comment](actions/update-post-comment.md) | PUT | Updates a comment on a BlogIn post. |
+| [Add Post Comment](actions/add-post-comment.md) | create | Adds a comment to a BlogIn post. |
+| [Delete Post Comment](actions/delete-post-comment.md) | delete | Deletes a comment from a BlogIn post. |
+| [List Post Comments](actions/list-post-comments.md) | read | Retrieves comments for a BlogIn post. |
+| [Update Post Comment](actions/update-post-comment.md) | update | Updates a comment on a BlogIn post. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search](actions/search.md) | GET | Finds matching content in BlogIn by search terms. |
+| [Search](actions/search.md) | read | Finds matching content in BlogIn by search terms. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET | Retrieves all tags from BlogIn. |
+| [List Tags](actions/list-tags.md) | read | Retrieves all tags from BlogIn. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Team](actions/delete-team.md) | DELETE | Deletes an existing team from BlogIn. |
-| [Get Team](actions/get-team.md) | GET | Retrieves a specific team from BlogIn. |
-| [List Teams](actions/list-teams.md) | GET | Retrieves all teams from BlogIn. |
-| [Update Team](actions/update-team.md) | PUT | Updates an existing team in BlogIn. |
+| [Delete Team](actions/delete-team.md) | delete | Deletes an existing team from BlogIn. |
+| [Get Team](actions/get-team.md) | read | Retrieves a specific team from BlogIn. |
+| [List Teams](actions/list-teams.md) | read | Retrieves all teams from BlogIn. |
+| [Update Team](actions/update-team.md) | update | Updates an existing team in BlogIn. |
 

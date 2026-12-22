@@ -3,37 +3,41 @@
 Assigns a lead to a user in Leadboxer.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/assign-leads
+POST https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/assign-leads/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leadboxer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leadboxer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/assign-leads" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/assign-leads/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "leadId": "string",
-  "datasetId": "string",
-  "assignee": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "leadId": "string",
+    "datasetId": "string",
+    "assignee": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leadboxer/latest/actions/assign-leads', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadboxer/actions/assign-leads/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "leadId": "string",
-    "datasetId": "string",
-    "assignee": 1
+    arguments: {
+      "leadId": "string",
+      "datasetId": "string",
+      "assignee": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

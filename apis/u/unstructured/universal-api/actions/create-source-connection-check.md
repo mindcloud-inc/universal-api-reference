@@ -3,25 +3,27 @@
 Creates a source connection check in Unstructured.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/unstructured/latest/actions/create-source-connection-check
+POST https://connect.mindcloud.co/v2/universal/apps/unstructured/actions/create-source-connection-check/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unstructured `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unstructured `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/unstructured/latest/actions/create-source-connection-check" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unstructured/actions/create-source-connection-check/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unstructured/latest/actions/create-source-connection-check', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unstructured/actions/create-source-connection-check/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/unstruct
   },
   body: JSON.stringify({
     connectionId,
-    "sourceId": "string"
+    arguments: {
+      "sourceId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Creates a new campaign in Snappy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/snappy/latest/actions/create-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/snappy/actions/create-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Snappy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Snappy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/snappy/latest/actions/create-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snappy/actions/create-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "companyId": "string",
-  "customization": {},
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "companyId": "string",
+    "customization": {},
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/snappy/latest/actions/create-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/snappy/actions/create-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/snappy/l
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "string",
-    "companyId": "string",
-    "customization": {},
-    "name": "Ava Chen"
+    arguments: {
+      "accountId": "string",
+      "companyId": "string",
+      "customization": {},
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

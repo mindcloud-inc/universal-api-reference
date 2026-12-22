@@ -3,31 +3,33 @@
 Creates a new organization in Mem0.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mem0/latest/actions/create-organization
+POST https://connect.mindcloud.co/v2/universal/apps/mem0/actions/create-organization/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mem0 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mem0 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mem0/latest/actions/create-organization" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mem0/actions/create-organization/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mem0/latest/actions/create-organization', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mem0/actions/create-organization/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

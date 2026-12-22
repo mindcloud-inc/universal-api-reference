@@ -3,33 +3,37 @@
 Clears an alarm in ThingsBoard.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/thingsBoard/latest/actions/clear-alarm
+POST https://connect.mindcloud.co/v2/universal/apps/thingsBoard/actions/clear-alarm/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ThingsBoard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ThingsBoard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/thingsBoard/latest/actions/clear-alarm" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/thingsBoard/actions/clear-alarm/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "alarmId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "alarmId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/thingsBoard/latest/actions/clear-alarm', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/thingsBoard/actions/clear-alarm/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "alarmId": "string"
+    arguments: {
+      "alarmId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

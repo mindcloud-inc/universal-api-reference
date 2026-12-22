@@ -8,51 +8,58 @@ Studio Ghibli through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Film by ID](actions/get-film-by-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/studioGhibli/latest/actions/get-film-by-id?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/studioGhibli/actions/get-film-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ## Actions (10)
 
 ### Film
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Film by ID](actions/get-film-by-id.md) | GET |  |
-| [List Films](actions/list-films.md) | GET |  |
+| [Get Film by ID](actions/get-film-by-id.md) | read |  |
+| [List Films](actions/list-films.md) | read |  |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Location by ID](actions/get-location-by-id.md) | GET |  |
-| [List Locations](actions/list-locations.md) | GET |  |
+| [Get Location by ID](actions/get-location-by-id.md) | read |  |
+| [List Locations](actions/list-locations.md) | read |  |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Person by ID](actions/get-person-by-id.md) | GET |  |
-| [List People](actions/list-people.md) | GET |  |
+| [Get Person by ID](actions/get-person-by-id.md) | read |  |
+| [List People](actions/list-people.md) | read |  |
 
 ### Species
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Species by ID](actions/get-species-by-id.md) | GET |  |
-| [List Species](actions/list-species.md) | GET |  |
+| [Get Species by ID](actions/get-species-by-id.md) | read |  |
+| [List Species](actions/list-species.md) | read |  |
 
 ### Vehicle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vehicle by ID](actions/get-vehicle-by-id.md) | GET |  |
-| [List Vehicles](actions/list-vehicles.md) | GET |  |
+| [Get Vehicle by ID](actions/get-vehicle-by-id.md) | read |  |
+| [List Vehicles](actions/list-vehicles.md) | read |  |
 

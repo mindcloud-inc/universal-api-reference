@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Fluxguard connection described in [
 Retrieves your Fluxguard account attributes.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fluxguard/latest/actions/get-account-data?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fluxguard/actions/get-account-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fluxguard/latest/actions/get-account-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fluxguard/actions/get-account-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,17 +62,19 @@ See the full [Get Account Data action reference](actions/get-account-data.md), o
 Adds a new page for monitoring in Fluxguard.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fluxguard/latest/actions/add-page" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fluxguard/actions/add-page/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fluxguard/latest/actions/add-page', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fluxguard/actions/add-page/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,7 +82,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fluxguar
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com"
+    arguments: {
+      "url": "https://example.com"
+    }
   })
 });
 

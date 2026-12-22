@@ -11,81 +11,86 @@ Manage repositories, packages, entitlements, users, and software supply chain se
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudsmith/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudsmith/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Current User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 
 ### Distribution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Distro](actions/get-distro.md) | GET |  |
-| [List Distros](actions/list-distros.md) | GET |  |
+| [Get Distro](actions/get-distro.md) | read |  |
+| [List Distros](actions/list-distros.md) | read |  |
 
 ### Format
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Format](actions/get-format.md) | GET |  |
-| [List Formats](actions/list-formats.md) | GET |  |
+| [Get Format](actions/get-format.md) | read |  |
+| [List Formats](actions/list-formats.md) | read |  |
 
 ### Namespace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Namespace](actions/get-namespace.md) | GET |  |
-| [List Namespaces](actions/list-namespaces.md) | GET |  |
+| [Get Namespace](actions/get-namespace.md) | read |  |
+| [List Namespaces](actions/list-namespaces.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET |  |
-| [List Organizations](actions/list-organizations.md) | GET |  |
+| [Get Organization](actions/get-organization.md) | read |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
 
 ### Organization Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Organization Team](actions/create-organization-team.md) | POST |  |
-| [Delete Organization Team](actions/delete-organization-team.md) | DELETE |  |
-| [Get Organization Team](actions/get-organization-team.md) | GET |  |
-| [Update Organization Team](actions/update-organization-team.md) | PUT |  |
+| [Create Organization Team](actions/create-organization-team.md) | create |  |
+| [Delete Organization Team](actions/delete-organization-team.md) | delete |  |
+| [Get Organization Team](actions/get-organization-team.md) | read |  |
+| [Update Organization Team](actions/update-organization-team.md) | update |  |
 
 ### Rate Limits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Rate Limits](actions/get-current-rate-limits.md) | GET |  |
+| [Get Current Rate Limits](actions/get-current-rate-limits.md) | read |  |
 
 ### Repository
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Repository](actions/create-repository.md) | POST |  |
-| [Delete Repository](actions/delete-repository.md) | DELETE |  |
-| [Get Repository](actions/get-repository.md) | GET |  |
-| [List Repositories for Current User](actions/list-repositories-for-current-user.md) | GET |  |
-| [Update Repository](actions/update-repository.md) | PUT |  |
+| [Create Repository](actions/create-repository.md) | create |  |
+| [Delete Repository](actions/delete-repository.md) | delete |  |
+| [Get Repository](actions/get-repository.md) | read |  |
+| [List Repositories for Current User](actions/list-repositories-for-current-user.md) | read |  |
+| [Update Repository](actions/update-repository.md) | update |  |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Basic API Connectivity](actions/check-basic-api-connectivity.md) | GET |  |
+| [Check Basic API Connectivity](actions/check-basic-api-connectivity.md) | read |  |
 

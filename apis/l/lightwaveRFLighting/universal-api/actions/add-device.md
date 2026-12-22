@@ -3,30 +3,32 @@
 Adds a device to LightwaveRF Lighting.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lightwaveRFLighting/latest/actions/add-device
+POST https://connect.mindcloud.co/v2/universal/apps/lightwaveRFLighting/actions/add-device/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LightwaveRF Lighting `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LightwaveRF Lighting `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lightwaveRFLighting/latest/actions/add-device" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lightwaveRFLighting/actions/add-device/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "type": "string",
-  "destinationId": "string",
-  "productCode": "string",
-  "manufacturerCode": "string",
-  "parentGroups": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "type": "string",
+    "destinationId": "string",
+    "productCode": "string",
+    "manufacturerCode": "string",
+    "parentGroups": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lightwaveRFLighting/latest/actions/add-device', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lightwaveRFLighting/actions/add-device/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lightwav
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "type": "string",
-    "destinationId": "string",
-    "productCode": "string",
-    "manufacturerCode": "string",
-    "parentGroups": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "type": "string",
+      "destinationId": "string",
+      "productCode": "string",
+      "manufacturerCode": "string",
+      "parentGroups": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

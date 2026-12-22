@@ -11,52 +11,57 @@ Glam AI provides an AI-powered virtual try-on API for generating product try-on 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Filters](actions/get-filters.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/glamAI/latest/actions/get-filters?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/glamAI/actions/get-filters/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Filter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Filters](actions/get-filters.md) | GET | Retrieves available filters from Glam AI. |
+| [Get Filters](actions/get-filters.md) | read | Retrieves available filters from Glam AI. |
 
 ### Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Generation](actions/create-generation.md) | POST | Creates an image generation in Glam AI. |
+| [Create Generation](actions/create-generation.md) | create | Creates an image generation in Glam AI. |
 
 ### Generation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Generation Result](actions/get-generation-result.md) | GET | Retrieves an image generation result from Glam AI. |
+| [Get Generation Result](actions/get-generation-result.md) | read | Retrieves an image generation result from Glam AI. |
 
 ### Try-on Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Try-On Generation](actions/create-try-on-generation.md) | POST | Creates a try-on generation in Glam AI. |
+| [Create Try-On Generation](actions/create-try-on-generation.md) | create | Creates a try-on generation in Glam AI. |
 
 ### Try-on Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Try-On Result](actions/get-try-on-result.md) | GET | Retrieves a try-on result from Glam AI. |
+| [Get Try-On Result](actions/get-try-on-result.md) | read | Retrieves a try-on result from Glam AI. |
 
 ### Uploaded Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Image](actions/upload-image.md) | POST | Uploads an image to Glam AI. |
+| [Upload Image](actions/upload-image.md) | create | Uploads an image to Glam AI. |
 

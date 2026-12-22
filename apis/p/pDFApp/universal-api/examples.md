@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PDF-app connection described in [au
 Retrieves AI analysis from a file in PDF-app.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFApp/latest/actions/analyze-file-with-ai?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFApp/actions/analyze-file-with-ai/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pDFApp/latest/actions/analyze-file-with-ai?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFApp/actions/analyze-file-with-ai/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,25 +49,29 @@ See the full [Analyze File With AI action reference](actions/analyze-file-with-a
 Updates a PDF with a watermark in PDF-app.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pDFApp/latest/actions/add-watermark" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFApp/actions/add-watermark/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFApp/latest/actions/add-watermark', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFApp/actions/add-watermark/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "fileUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    arguments: {
+      "fileUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    }
   })
 });
 

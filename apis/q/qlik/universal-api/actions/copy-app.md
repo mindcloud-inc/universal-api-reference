@@ -3,25 +3,27 @@
 Creates a copy of an app in Qlik.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/qlik/latest/actions/copy-app
+POST https://connect.mindcloud.co/v2/universal/apps/qlik/actions/copy-app/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Qlik `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Qlik `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qlik/latest/actions/copy-app" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qlik/actions/copy-app/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "65b8f2a1f4b0c2d3e4f56789"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "65b8f2a1f4b0c2d3e4f56789"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qlik/latest/actions/copy-app', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qlik/actions/copy-app/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qlik/lat
   },
   body: JSON.stringify({
     connectionId,
-    "appId": "65b8f2a1f4b0c2d3e4f56789"
+    arguments: {
+      "appId": "65b8f2a1f4b0c2d3e4f56789"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

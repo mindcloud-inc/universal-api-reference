@@ -11,110 +11,115 @@ Track time, manage tasks, manage clients, and report on project profitability.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tMetric/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tMetric/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (29)
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Clients](actions/list-clients.md) | GET |  |
+| [List Clients](actions/list-clients.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Trackable Projects](actions/list-trackable-projects.md) | GET |  |
+| [List Trackable Projects](actions/list-trackable-projects.md) | read |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
+| [Create Project](actions/create-project.md) | create |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profitability Report](actions/get-profitability-report.md) | GET |  |
-| [Get Project Report](actions/get-project-report.md) | GET |  |
+| [Get Profitability Report](actions/get-profitability-report.md) | read |  |
+| [Get Project Report](actions/get-project-report.md) | read |  |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Schedule](actions/get-schedule.md) | GET |  |
+| [Get Schedule](actions/get-schedule.md) | read |  |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Time Tracking Statuses](actions/list-time-tracking-statuses.md) | GET |  |
+| [List Time Tracking Statuses](actions/list-time-tracking-statuses.md) | read |  |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Tags](actions/list-project-tags.md) | GET |  |
+| [List Project Tags](actions/list-project-tags.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Delete Task](actions/delete-task.md) | DELETE |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [List Recent Tasks](actions/list-recent-tasks.md) | GET |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
-| [Patch Task](actions/patch-task.md) | PUT |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Delete Task](actions/delete-task.md) | delete |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [List Recent Tasks](actions/list-recent-tasks.md) | read |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
+| [Patch Task](actions/patch-task.md) | update |  |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Managed Teams](actions/list-managed-teams.md) | GET |  |
+| [List Managed Teams](actions/list-managed-teams.md) | read |  |
 
 ### Timesheet Entries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Time Entry Break](actions/add-time-entry-break.md) | POST |  |
-| [Create Time Entry](actions/create-time-entry.md) | POST |  |
-| [Delete Time Entry](actions/delete-time-entry.md) | DELETE |  |
-| [Get Latest Time Entry](actions/get-latest-time-entry.md) | GET |  |
-| [List Recent Time Entries](actions/list-recent-time-entries.md) | GET |  |
-| [List Time Entries](actions/list-time-entries.md) | GET |  |
-| [Pin Recent Time Entry](actions/pin-recent-time-entry.md) | PUT |  |
-| [Update Time Entry](actions/update-time-entry.md) | PUT |  |
+| [Add Time Entry Break](actions/add-time-entry-break.md) | create |  |
+| [Create Time Entry](actions/create-time-entry.md) | create |  |
+| [Delete Time Entry](actions/delete-time-entry.md) | delete |  |
+| [Get Latest Time Entry](actions/get-latest-time-entry.md) | read |  |
+| [List Recent Time Entries](actions/list-recent-time-entries.md) | read |  |
+| [List Time Entries](actions/list-time-entries.md) | read |  |
+| [Pin Recent Time Entry](actions/pin-recent-time-entry.md) | update |  |
+| [Update Time Entry](actions/update-time-entry.md) | update |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Balance](actions/get-account-balance.md) | GET |  |
-| [Get Project Report Filters](actions/get-project-report-filters.md) | GET |  |
-| [List Task Changes](actions/list-task-changes.md) | GET |  |
+| [Get Account Balance](actions/get-account-balance.md) | read |  |
+| [Get Project Report Filters](actions/get-project-report-filters.md) | read |  |
+| [List Task Changes](actions/list-task-changes.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Update Current User](actions/update-current-user.md) | PUT |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Update Current User](actions/update-current-user.md) | update |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Managers](actions/list-project-managers.md) | GET |  |
+| [List Project Managers](actions/list-project-managers.md) | read |  |
 

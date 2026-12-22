@@ -11,29 +11,36 @@ Access worldwide live and historical news articles and news-source metadata from
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search News](actions/search-news.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mediastack/latest/actions/search-news?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mediastack/actions/search-news/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (3)
 
 ### News Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Historical News](actions/search-historical-news.md) | GET | Finds historical news articles in Mediastack. |
-| [Search News](actions/search-news.md) | GET | Finds news articles in Mediastack. |
+| [Search Historical News](actions/search-historical-news.md) | read | Finds historical news articles in Mediastack. |
+| [Search News](actions/search-news.md) | read | Finds news articles in Mediastack. |
 
 ### News Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search News Sources](actions/search-news-sources.md) | GET | Finds news sources in Mediastack. |
+| [Search News Sources](actions/search-news-sources.md) | read | Finds news sources in Mediastack. |
 

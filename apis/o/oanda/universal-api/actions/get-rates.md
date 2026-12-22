@@ -3,29 +3,40 @@
 Retrieves exchange rates from Oanda for one base currency.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/oanda/latest/actions/get-rates
+POST https://connect.mindcloud.co/v2/universal/apps/oanda/actions/get-rates/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Oanda `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Oanda `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oanda/latest/actions/get-rates?connectionId=$CONNECTION_ID&base=EUR&ext=json" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oanda/actions/get-rates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "base": "EUR",
+    "ext": "json"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "base": "EUR",
-  "ext": "json"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oanda/latest/actions/get-rates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oanda/actions/get-rates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "base": "EUR",
+      "ext": "json"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

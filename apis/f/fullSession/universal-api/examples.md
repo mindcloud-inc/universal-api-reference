@@ -7,21 +7,32 @@ These examples use the MindCloud API key and FullSession connection described in
 Retrieves website visitor sessions from FullSession.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fullSession/latest/actions/list-website-sessions?connectionId=$CONNECTION_ID&customerId=string&siteId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fullSession/actions/list-website-sessions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "string",
+    "siteId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "customerId": "string",
-  "siteId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fullSession/latest/actions/list-website-sessions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fullSession/actions/list-website-sessions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customerId": "string",
+      "siteId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

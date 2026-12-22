@@ -3,39 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/create-credential-group
+POST https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/create-credential-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hyperstack Certificates `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hyperstack Certificates `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/create-credential-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/create-credential-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "blockchain": true,
-  "description": "string",
-  "does_expire": true,
-  "group_code": "string",
-  "tags": {},
-  "title": "string",
-  "url": "https://example.com",
-  "validity": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperstack/latest/actions/create-credential-group', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "blockchain": true,
     "description": "string",
     "does_expire": true,
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hypersta
     "title": "string",
     "url": "https://example.com",
     "validity": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperstack/actions/create-credential-group/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "blockchain": true,
+      "description": "string",
+      "does_expire": true,
+      "group_code": "string",
+      "tags": {},
+      "title": "string",
+      "url": "https://example.com",
+      "validity": 1
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

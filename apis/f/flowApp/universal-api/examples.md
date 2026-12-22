@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Flow App connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flowApp/latest/actions/list-operators?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowApp/actions/list-operators/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flowApp/latest/actions/list-operators?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flowApp/actions/list-operators/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,30 +71,32 @@ See the full [List Operators action reference](actions/list-operators.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/flowApp/latest/actions/create-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowApp/actions/create-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "creatorId": 1,
-  "title": "string",
-  "description": "string",
-  "date": "string",
-  "time": "string",
-  "timezone": "string",
-  "operators[]": [
-    {}
-  ],
-  "operators[].id": 1,
-  "operators[].role": 1,
-  "operators[].micEnabled": true,
-  "operators[].camEnabled": true,
-  "operators[].screenSharingEnabled": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "creatorId": 1,
+    "title": "string",
+    "description": "string",
+    "date": "string",
+    "time": "string",
+    "timezone": "string",
+    "operators[]": [
+      {}
+    ],
+    "operators[].id": 1,
+    "operators[].role": 1,
+    "operators[].micEnabled": true,
+    "operators[].camEnabled": true,
+    "operators[].screenSharingEnabled": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flowApp/latest/actions/create-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flowApp/actions/create-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -95,18 +104,20 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/flowApp/
   },
   body: JSON.stringify({
     connectionId,
-    "creatorId": 1,
-    "title": "string",
-    "description": "string",
-    "date": "string",
-    "time": "string",
-    "timezone": "string",
-    "operators[]": [{}],
-    "operators[].id": 1,
-    "operators[].role": 1,
-    "operators[].micEnabled": true,
-    "operators[].camEnabled": true,
-    "operators[].screenSharingEnabled": true
+    arguments: {
+      "creatorId": 1,
+      "title": "string",
+      "description": "string",
+      "date": "string",
+      "time": "string",
+      "timezone": "string",
+      "operators[]": [{}],
+      "operators[].id": 1,
+      "operators[].role": 1,
+      "operators[].micEnabled": true,
+      "operators[].camEnabled": true,
+      "operators[].screenSharingEnabled": true
+    }
   })
 });
 

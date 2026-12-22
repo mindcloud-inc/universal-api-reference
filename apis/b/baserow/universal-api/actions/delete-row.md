@@ -3,29 +3,40 @@
 Deletes an existing row from Baserow.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/baserow/latest/actions/delete-row
+POST https://connect.mindcloud.co/v2/universal/apps/baserow/actions/delete-row/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Baserow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Baserow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/baserow/latest/actions/delete-row?connectionId=$CONNECTION_ID&tableId=1&rowId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/baserow/actions/delete-row/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tableId": 1,
+    "rowId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "tableId": "1",
-  "rowId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/baserow/latest/actions/delete-row?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/baserow/actions/delete-row/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "tableId": 1,
+      "rowId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

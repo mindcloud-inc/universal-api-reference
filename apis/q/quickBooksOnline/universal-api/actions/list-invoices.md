@@ -3,32 +3,44 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/quickBooksOnline/latest/actions/list-invoices
+POST https://connect.mindcloud.co/v2/universal/apps/quickBooksOnline/actions/list-invoices/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QuickBooks Online `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QuickBooks Online `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quickBooksOnline/latest/actions/list-invoices?connectionId=$CONNECTION_ID&limit=25&offset=0&query=select%20*%20from%20Invoice%20where%20Metadata.LastUpdatedTime%20%3E%20'2025-01-14T00%3A00%3A00.000Z'%20order%20by%20Metadata.LastUpdatedTime%20DESC" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickBooksOnline/actions/list-invoices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "select * from Invoice where Metadata.LastUpdatedTime > '\''2025-01-14T00:00:00.000Z'\'' order by Metadata.LastUpdatedTime DESC"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "query": "select * from Invoice where Metadata.LastUpdatedTime > '2025-01-14T00:00:00.000Z' order by Metadata.LastUpdatedTime DESC"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quickBooksOnline/latest/actions/list-invoices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quickBooksOnline/actions/list-invoices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "select * from Invoice where Metadata.LastUpdatedTime > '2025-01-14T00:00:00.000Z' order by Metadata.LastUpdatedTime DESC"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

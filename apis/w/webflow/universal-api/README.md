@@ -11,66 +11,71 @@ Design websites, manage CMS content, publish pages, and optimize SEO.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sites](actions/list-sites.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webflow/latest/actions/list-sites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webflow/actions/list-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Collection](actions/create-collection.md) | POST | Creates a new collection in Webflow. |
-| [Get Collection Details](actions/get-collection-details.md) | GET | Retrieves details for a collection from Webflow. |
-| [List Collections](actions/list-collections.md) | GET | Retrieves a list of collections from Webflow. |
+| [Create Collection](actions/create-collection.md) | create | Creates a new collection in Webflow. |
+| [Get Collection Details](actions/get-collection-details.md) | read | Retrieves details for a collection from Webflow. |
+| [List Collections](actions/list-collections.md) | read | Retrieves a list of collections from Webflow. |
 
 ### Component
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Component Content](actions/get-component-content.md) | GET | Retrieves content for a component from Webflow. |
-| [Get Component Properties](actions/get-component-properties.md) | GET | Retrieves properties for a component from Webflow. |
-| [List Components](actions/list-components.md) | GET | Retrieves a list of components from Webflow. |
-| [Update Component Content](actions/update-component-content.md) | PUT | Updates content for a component in Webflow. |
-| [Update Component Properties](actions/update-component-properties.md) | PUT | Updates properties for a component in Webflow. |
+| [Get Component Content](actions/get-component-content.md) | read | Retrieves content for a component from Webflow. |
+| [Get Component Properties](actions/get-component-properties.md) | read | Retrieves properties for a component from Webflow. |
+| [List Components](actions/list-components.md) | read | Retrieves a list of components from Webflow. |
+| [Update Component Content](actions/update-component-content.md) | update | Updates content for a component in Webflow. |
+| [Update Component Properties](actions/update-component-properties.md) | update | Updates properties for a component in Webflow. |
 
 ### Custom Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Domains](actions/list-custom-domains.md) | GET | Retrieves custom domains for a site from Webflow. |
+| [List Custom Domains](actions/list-custom-domains.md) | read | Retrieves custom domains for a site from Webflow. |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Items](actions/create-items.md) | POST | Creates staged collection items in Webflow. |
-| [Get Item](actions/get-item.md) | GET | Retrieves a staged collection item from Webflow. |
-| [List Items](actions/list-items.md) | GET | Retrieves staged collection items from Webflow. |
+| [Create Items](actions/create-items.md) | create | Creates staged collection items in Webflow. |
+| [Get Item](actions/get-item.md) | read | Retrieves a staged collection item from Webflow. |
+| [List Items](actions/list-items.md) | read | Retrieves staged collection items from Webflow. |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page Content](actions/get-page-content.md) | GET | Retrieves static page content from Webflow. |
-| [Get Page Metadata](actions/get-page-metadata.md) | GET | Retrieves metadata for a page from Webflow. |
-| [List Pages](actions/list-pages.md) | GET | Retrieves a list of pages from Webflow. |
-| [Update Page Content](actions/update-page-content.md) | PUT | Updates static page content in Webflow. |
-| [Update Page Metadata](actions/update-page-metadata.md) | PUT | Updates metadata for a page in Webflow. |
+| [Get Page Content](actions/get-page-content.md) | read | Retrieves static page content from Webflow. |
+| [Get Page Metadata](actions/get-page-metadata.md) | read | Retrieves metadata for a page from Webflow. |
+| [List Pages](actions/list-pages.md) | read | Retrieves a list of pages from Webflow. |
+| [Update Page Content](actions/update-page-content.md) | update | Updates static page content in Webflow. |
+| [Update Page Metadata](actions/update-page-metadata.md) | update | Updates metadata for a page in Webflow. |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site](actions/get-site.md) | GET | Retrieves a site from Webflow. |
-| [List Sites](actions/list-sites.md) | GET | Retrieves a list of sites from Webflow. |
-| [Publish Site](actions/publish-site.md) | PUT | Publishes a site in Webflow. |
+| [Get Site](actions/get-site.md) | read | Retrieves a site from Webflow. |
+| [List Sites](actions/list-sites.md) | read | Retrieves a list of sites from Webflow. |
+| [Publish Site](actions/publish-site.md) | update | Publishes a site in Webflow. |
 

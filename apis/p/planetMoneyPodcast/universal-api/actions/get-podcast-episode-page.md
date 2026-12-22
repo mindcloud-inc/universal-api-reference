@@ -3,32 +3,46 @@
 Retrieves a Planet Money episode page from NPR.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/planetMoneyPodcast/latest/actions/get-podcast-episode-page
+POST https://connect.mindcloud.co/v2/universal/apps/planetMoneyPodcast/actions/get-podcast-episode-page/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Planet Money Podcast `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Planet Money Podcast `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/planetMoneyPodcast/latest/actions/get-podcast-episode-page?connectionId=$CONNECTION_ID&year=2026&month=03&day=20&storyId=nx-s1-5751177&slug=book-deal-proposal-auction-publishing" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/planetMoneyPodcast/actions/get-podcast-episode-page/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "year": "2026",
+    "month": "03",
+    "day": "20",
+    "storyId": "nx-s1-5751177",
+    "slug": "book-deal-proposal-auction-publishing"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "year": "2026",
-  "month": "03",
-  "day": "20",
-  "storyId": "nx-s1-5751177",
-  "slug": "book-deal-proposal-auction-publishing"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/planetMoneyPodcast/latest/actions/get-podcast-episode-page?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/planetMoneyPodcast/actions/get-podcast-episode-page/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "year": "2026",
+      "month": "03",
+      "day": "20",
+      "storyId": "nx-s1-5751177",
+      "slug": "book-deal-proposal-auction-publishing"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

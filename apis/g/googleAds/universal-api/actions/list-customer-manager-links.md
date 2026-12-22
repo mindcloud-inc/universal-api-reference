@@ -3,29 +3,40 @@
 Retrieves customer manager links from Google Ads.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/list-customer-manager-links
+POST https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/list-customer-manager-links/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Ads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Ads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/list-customer-manager-links?connectionId=$CONNECTION_ID&customerId=1234567890&query=SELECT%20customer_manager_link.manager_customer%2C%20customer_manager_link.status%20FROM%20customer_manager_link" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/list-customer-manager-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "1234567890",
+    "query": "SELECT customer_manager_link.manager_customer, customer_manager_link.status FROM customer_manager_link"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "customerId": "1234567890",
-  "query": "SELECT customer_manager_link.manager_customer, customer_manager_link.status FROM customer_manager_link"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/list-customer-manager-links?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/list-customer-manager-links/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customerId": "1234567890",
+      "query": "SELECT customer_manager_link.manager_customer, customer_manager_link.status FROM customer_manager_link"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

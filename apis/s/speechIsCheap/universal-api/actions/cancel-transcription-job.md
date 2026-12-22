@@ -3,28 +3,38 @@
 Deletes a pending transcription job from Speech is Cheap.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/speechIsCheap/latest/actions/cancel-transcription-job
+POST https://connect.mindcloud.co/v2/universal/apps/speechIsCheap/actions/cancel-transcription-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Speech is Cheap `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Speech is Cheap `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/speechIsCheap/latest/actions/cancel-transcription-job?connectionId=$CONNECTION_ID&jobId=00000000-1111-7222-b333-444444444444-sic" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/speechIsCheap/actions/cancel-transcription-job/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "00000000-1111-7222-b333-444444444444-sic"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "00000000-1111-7222-b333-444444444444-sic"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/speechIsCheap/latest/actions/cancel-transcription-job?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/speechIsCheap/actions/cancel-transcription-job/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "00000000-1111-7222-b333-444444444444-sic"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

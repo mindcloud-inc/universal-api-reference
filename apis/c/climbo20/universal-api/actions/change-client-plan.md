@@ -3,35 +3,39 @@
 Updates a client's plan in Climbo 2.0.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/climbo20/latest/actions/change-client-plan
+POST https://connect.mindcloud.co/v2/universal/apps/climbo20/actions/change-client-plan/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Climbo 2.0 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Climbo 2.0 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/climbo20/latest/actions/change-client-plan" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/climbo20/actions/change-client-plan/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "clientId": "string",
-  "planId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "clientId": "string",
+    "planId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/climbo20/latest/actions/change-client-plan', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/climbo20/actions/change-client-plan/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "clientId": "string",
-    "planId": "string"
+    arguments: {
+      "clientId": "string",
+      "planId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

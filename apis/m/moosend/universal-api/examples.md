@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Moosend connection described in [au
 Retrieves active mailing lists from Moosend.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/moosend/latest/actions/list-active-mailing-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moosend/actions/list-active-mailing-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/moosend/latest/actions/list-active-mailing-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moosend/actions/list-active-mailing-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,18 +68,20 @@ See the full [List Active Mailing Lists action reference](actions/list-active-ma
 Creates multiple subscribers in Moosend.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/moosend/latest/actions/add-multiple-subscribers" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moosend/actions/add-multiple-subscribers/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mailingListId": "string",
-  "subscribers": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mailingListId": "string",
+    "subscribers": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moosend/latest/actions/add-multiple-subscribers', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moosend/actions/add-multiple-subscribers/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,8 +89,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/moosend/
   },
   body: JSON.stringify({
     connectionId,
-    "mailingListId": "string",
-    "subscribers": {}
+    arguments: {
+      "mailingListId": "string",
+      "subscribers": {}
+    }
   })
 });
 

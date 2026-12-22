@@ -3,39 +3,20 @@
 Creates a postcard from contact data in EchtPost Postcards.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/echtPostPostcards/latest/actions/create-card-from-contact-data
+POST https://connect.mindcloud.co/v2/universal/apps/echtPostPostcards/actions/create-card-from-contact-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EchtPost Postcards `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EchtPost Postcards `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/echtPostPostcards/latest/actions/create-card-from-contact-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/echtPostPostcards/actions/create-card-from-contact-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "city": "string",
-  "countryCode": "string",
-  "deliverAt": "2026-05-07T12:00:00.000Z",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "street": "string",
-  "templateId": 1,
-  "zip": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/echtPostPostcards/latest/actions/create-card-from-contact-data', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "city": "string",
     "countryCode": "string",
     "deliverAt": "2026-05-07T12:00:00.000Z",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/echtPost
     "street": "string",
     "templateId": 1,
     "zip": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/echtPostPostcards/actions/create-card-from-contact-data/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "city": "string",
+      "countryCode": "string",
+      "deliverAt": "2026-05-07T12:00:00.000Z",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "street": "string",
+      "templateId": 1,
+      "zip": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

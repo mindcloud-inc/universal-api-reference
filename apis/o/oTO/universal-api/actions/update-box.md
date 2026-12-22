@@ -3,39 +3,43 @@
 Updates an existing box in OTO.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/oTO/latest/actions/update-box
+POST https://connect.mindcloud.co/v2/universal/apps/oTO/actions/update-box/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OTO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OTO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/oTO/latest/actions/update-box" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oTO/actions/update-box/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "length": 1,
-  "width": 1,
-  "height": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "length": 1,
+    "width": 1,
+    "height": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oTO/latest/actions/update-box', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oTO/actions/update-box/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "length": 1,
-    "width": 1,
-    "height": 1
+    arguments: {
+      "name": "Ava Chen",
+      "length": 1,
+      "width": 1,
+      "height": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

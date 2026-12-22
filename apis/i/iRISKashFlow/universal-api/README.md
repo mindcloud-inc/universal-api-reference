@@ -11,80 +11,85 @@ IRIS KashFlow is online accounting software for small businesses and accountants
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company Details](actions/get-company-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iRISKashFlow/latest/actions/get-company-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iRISKashFlow/actions/get-company-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Company Details
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Details](actions/get-company-details.md) | GET |  |
+| [Get Company Details](actions/get-company-details.md) | read |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer by ID](actions/get-customer-by-id.md) | GET |  |
+| [Get Customer by ID](actions/get-customer-by-id.md) | read |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [List Customers Modified Since](actions/list-customers-modified-since.md) | GET |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [List Customers Modified Since](actions/list-customers-modified-since.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice by ID](actions/get-invoice-by-id.md) | GET |  |
+| [Get Invoice by ID](actions/get-invoice-by-id.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices for Customer](actions/list-invoices-for-customer.md) | GET |  |
-| [List Recent Invoices](actions/list-recent-invoices.md) | GET |  |
-| [List Unpaid Invoices](actions/list-unpaid-invoices.md) | GET |  |
+| [List Invoices for Customer](actions/list-invoices-for-customer.md) | read |  |
+| [List Recent Invoices](actions/list-recent-invoices.md) | read |  |
+| [List Unpaid Invoices](actions/list-unpaid-invoices.md) | read |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET |  |
+| [List Products](actions/list-products.md) | read |  |
 
 ### Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Quote by ID](actions/get-quote-by-id.md) | GET |  |
+| [Get Quote by ID](actions/get-quote-by-id.md) | read |  |
 
 ### Quotes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Quotes for Customer](actions/list-quotes-for-customer.md) | GET |  |
-| [List Recent Quotes](actions/list-recent-quotes.md) | GET |  |
+| [List Quotes for Customer](actions/list-quotes-for-customer.md) | read |  |
+| [List Recent Quotes](actions/list-recent-quotes.md) | read |  |
 
 ### Supplier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Supplier by ID](actions/get-supplier-by-id.md) | GET |  |
+| [Get Supplier by ID](actions/get-supplier-by-id.md) | read |  |
 
 ### Suppliers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Suppliers](actions/list-suppliers.md) | GET |  |
+| [List Suppliers](actions/list-suppliers.md) | read |  |
 

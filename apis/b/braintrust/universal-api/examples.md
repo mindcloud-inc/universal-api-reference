@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Braintrust connection described in 
 Retrieves organizations from Braintrust.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/braintrust/latest/actions/list-organizations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/braintrust/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/braintrust/latest/actions/list-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/braintrust/actions/list-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,18 +65,20 @@ See the full [List Organizations action reference](actions/list-organizations.md
 Creates a new dataset in Braintrust.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/braintrust/latest/actions/create-dataset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/braintrust/actions/create-dataset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/braintrust/latest/actions/create-dataset', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/braintrust/actions/create-dataset/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/braintru
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "projectId": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

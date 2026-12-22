@@ -3,28 +3,38 @@
 Retrieves SearchScraper request status from ScrapeGraphAI.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/get-searchscraper-status
+POST https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/get-searchscraper-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ScrapeGraphAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ScrapeGraphAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/get-searchscraper-status?connectionId=$CONNECTION_ID&requestId=f5893785-86dc-49d2-a77d-114f348b2968" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/get-searchscraper-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestId": "f5893785-86dc-49d2-a77d-114f348b2968"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "requestId": "f5893785-86dc-49d2-a77d-114f348b2968"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/get-searchscraper-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/get-searchscraper-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "requestId": "f5893785-86dc-49d2-a77d-114f348b2968"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ForceManager connection described i
 Retrieves activities from your ForceManager account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/forceManager/latest/actions/read-activities?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/forceManager/actions/read-activities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/forceManager/latest/actions/read-activities?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/forceManager/actions/read-activities/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +59,21 @@ See the full [Read Activities action reference](actions/read-activities.md), or 
 Creates a new activity in ForceManager.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/forceManager/latest/actions/create-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/forceManager/actions/create-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "activityDateTime": "2026-05-07T12:00:00.000Z",
-  "salesRepId": 1,
-  "accountId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activityDateTime": "2026-05-07T12:00:00.000Z",
+    "salesRepId": 1,
+    "accountId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/forceManager/latest/actions/create-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/forceManager/actions/create-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/forceMan
   },
   body: JSON.stringify({
     connectionId,
-    "activityDateTime": "2026-05-07T12:00:00.000Z",
-    "salesRepId": 1,
-    "accountId": 1
+    arguments: {
+      "activityDateTime": "2026-05-07T12:00:00.000Z",
+      "salesRepId": 1,
+      "accountId": 1
+    }
   })
 });
 

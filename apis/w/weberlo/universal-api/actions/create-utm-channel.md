@@ -3,27 +3,29 @@
 Creates a UTM channel in Weberlo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/weberlo/latest/actions/create-utm-channel
+POST https://connect.mindcloud.co/v2/universal/apps/weberlo/actions/create-utm-channel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Weberlo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Weberlo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/weberlo/latest/actions/create-utm-channel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weberlo/actions/create-utm-channel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Branded UTM Channel",
-  "icon": "https://example.com/utm-channel.png",
-  "conditions[]": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Branded UTM Channel",
+    "icon": "https://example.com/utm-channel.png",
+    "conditions[]": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/weberlo/latest/actions/create-utm-channel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weberlo/actions/create-utm-channel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/weberlo/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Branded UTM Channel",
-    "icon": "https://example.com/utm-channel.png",
-    "conditions[]": "[object Object]"
+    arguments: {
+      "name": "Branded UTM Channel",
+      "icon": "https://example.com/utm-channel.png",
+      "conditions[]": "[object Object]"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

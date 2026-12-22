@@ -3,28 +3,38 @@
 Retrieves details for a restore job from Pinecone.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/describe-restore-job
+POST https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/describe-restore-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinecone `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinecone `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/describe-restore-job?connectionId=$CONNECTION_ID&jobId=7df5ef34-c22d-4bbc-89fb-2706f450fe53" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/describe-restore-job/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "7df5ef34-c22d-4bbc-89fb-2706f450fe53"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "7df5ef34-c22d-4bbc-89fb-2706f450fe53"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pinecone/latest/actions/describe-restore-job?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinecone/actions/describe-restore-job/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "7df5ef34-c22d-4bbc-89fb-2706f450fe53"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

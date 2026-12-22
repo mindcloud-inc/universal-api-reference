@@ -3,35 +3,39 @@
 Connects a person to an opportunity in OneSuite.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/connect-person-to-opportunity
+POST https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/connect-person-to-opportunity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OneSuite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OneSuite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/connect-person-to-opportunity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/connect-person-to-opportunity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "peopleId": "cmo7gy9qu02s8bo05g4fdcwqw",
-  "opportunityId": "cmo7gu3hd02rqbo05597qfnpk"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "peopleId": "cmo7gy9qu02s8bo05g4fdcwqw",
+    "opportunityId": "cmo7gu3hd02rqbo05597qfnpk"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/connect-person-to-opportunity', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/connect-person-to-opportunity/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "peopleId": "cmo7gy9qu02s8bo05g4fdcwqw",
-    "opportunityId": "cmo7gu3hd02rqbo05597qfnpk"
+    arguments: {
+      "peopleId": "cmo7gy9qu02s8bo05g4fdcwqw",
+      "opportunityId": "cmo7gu3hd02rqbo05597qfnpk"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

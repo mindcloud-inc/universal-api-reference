@@ -3,37 +3,41 @@
 Creates or updates a profile in Reloadify by email.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/reloadify/latest/actions/create-or-update-profile
+POST https://connect.mindcloud.co/v2/universal/apps/reloadify/actions/create-or-update-profile/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Reloadify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Reloadify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/reloadify/latest/actions/create-or-update-profile" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reloadify/actions/create-or-update-profile/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "languageId": "string",
-  "profile.id": "string",
-  "profile.email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "languageId": "string",
+    "profile.id": "string",
+    "profile.email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/reloadify/latest/actions/create-or-update-profile', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reloadify/actions/create-or-update-profile/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "languageId": "string",
-    "profile.id": "string",
-    "profile.email": "ava@example.com"
+    arguments: {
+      "languageId": "string",
+      "profile.id": "string",
+      "profile.email": "ava@example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

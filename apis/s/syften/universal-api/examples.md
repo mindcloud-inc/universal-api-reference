@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Syften connection described in [aut
 Retrieves account details and plan information from Syften.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/syften/latest/actions/get-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/syften/actions/get-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/syften/latest/actions/get-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/syften/actions/get-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,27 +57,31 @@ See the full [Get Info action reference](actions/get-info.md), or [try it intera
 Updates the saved filter list in Syften.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/syften/latest/actions/set-filters" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/syften/actions/set-filters/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filters[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filters[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/syften/latest/actions/set-filters', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/syften/actions/set-filters/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "filters[]": ["string"]
+    arguments: {
+      "filters[]": ["string"]
+    }
   })
 });
 

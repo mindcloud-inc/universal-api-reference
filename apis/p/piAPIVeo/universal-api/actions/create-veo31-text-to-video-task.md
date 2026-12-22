@@ -3,26 +3,28 @@
 Creates a Veo 3.1 text-to-video task in PiAPI/Veo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIVeo/latest/actions/create-veo31-text-to-video-task
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIVeo/actions/create-veo31-text-to-video-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/Veo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/Veo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIVeo/latest/actions/create-veo31-text-to-video-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIVeo/actions/create-veo31-text-to-video-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.prompt": "string",
-  "taskType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.prompt": "string",
+    "taskType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIVeo/latest/actions/create-veo31-text-to-video-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIVeo/actions/create-veo31-text-to-video-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIVeo
   },
   body: JSON.stringify({
     connectionId,
-    "input.prompt": "string",
-    "taskType": "string"
+    arguments: {
+      "input.prompt": "string",
+      "taskType": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

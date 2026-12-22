@@ -3,27 +3,29 @@
 Creates a new comment in Jira Software Cloud.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/add-comment
+POST https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/add-comment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jira Software Cloud `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jira Software Cloud `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/add-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/add-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "cloudId": "string",
-  "issueIdOrKey": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {},
+    "cloudId": "string",
+    "issueIdOrKey": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jiraSoftwareCloud/latest/actions/add-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jiraSoftwareCloud/actions/add-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jiraSoft
   },
   body: JSON.stringify({
     connectionId,
-    "body": {},
-    "cloudId": "string",
-    "issueIdOrKey": "string"
+    arguments: {
+      "body": {},
+      "cloudId": "string",
+      "issueIdOrKey": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

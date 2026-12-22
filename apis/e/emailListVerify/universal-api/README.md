@@ -11,75 +11,80 @@ EmailListVerify validates email deliverability, checks disposable domains and bl
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emailListVerify/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailListVerify/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Blacklist Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Blacklists](actions/check-blacklists.md) | GET | Checks IP or domain blacklists in EmailListVerify. |
+| [Check Blacklists](actions/check-blacklists.md) | read | Checks IP or domain blacklists in EmailListVerify. |
 
 ### Contact Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Contact Email](actions/find-contact-email.md) | GET | Finds a contact email in EmailListVerify by name or domain. |
+| [Find Contact Email](actions/find-contact-email.md) | read | Finds a contact email in EmailListVerify by name or domain. |
 
 ### Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credits](actions/get-credits.md) | GET | Retrieves your available credits from EmailListVerify. |
+| [Get Credits](actions/get-credits.md) | read | Retrieves your available credits from EmailListVerify. |
 
 ### Disposable Domain Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Disposable Domain](actions/check-disposable-domain.md) | GET | Checks whether a domain is disposable in EmailListVerify. |
+| [Check Disposable Domain](actions/check-disposable-domain.md) | read | Checks whether a domain is disposable in EmailListVerify. |
 
 ### Email List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Email List](actions/delete-email-list.md) | DELETE | Deletes a finished email list from EmailListVerify. |
-| [Get Email List Progress](actions/get-email-list-progress.md) | GET | Retrieves email list verification progress from EmailListVerify. |
-| [Upload Email List](actions/upload-email-list.md) | POST | Uploads an email list for verification in EmailListVerify. |
+| [Delete Email List](actions/delete-email-list.md) | delete | Deletes a finished email list from EmailListVerify. |
+| [Get Email List Progress](actions/get-email-list-progress.md) | read | Retrieves email list verification progress from EmailListVerify. |
+| [Upload Email List](actions/upload-email-list.md) | create | Uploads an email list for verification in EmailListVerify. |
 
 ### Email List Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Email List](actions/download-email-list.md) | GET | Downloads a finished email list from EmailListVerify. |
+| [Download Email List](actions/download-email-list.md) | read | Downloads a finished email list from EmailListVerify. |
 
 ### Email Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email](actions/verify-email.md) | GET | Retrieves email deliverability status from EmailListVerify. |
-| [Verify Email Detailed](actions/verify-email-detailed.md) | GET | Retrieves detailed email deliverability results from EmailListVerify. |
+| [Verify Email](actions/verify-email.md) | read | Retrieves email deliverability status from EmailListVerify. |
+| [Verify Email Detailed](actions/verify-email-detailed.md) | read | Retrieves detailed email deliverability results from EmailListVerify. |
 
 ### Email Verification Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email Verification Job](actions/create-email-verification-job.md) | POST | Creates an asynchronous email verification job in EmailListVerify. |
-| [Get Email Verification Job](actions/get-email-verification-job.md) | GET | Retrieves email verification job status and results from EmailListVerify. |
+| [Create Email Verification Job](actions/create-email-verification-job.md) | create | Creates an asynchronous email verification job in EmailListVerify. |
+| [Get Email Verification Job](actions/get-email-verification-job.md) | read | Retrieves email verification job status and results from EmailListVerify. |
 
 ### Inbox Placement Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Inbox Placement Test](actions/create-inbox-placement-test.md) | POST | Creates an inbox placement test in EmailListVerify. |
-| [Get Inbox Placement Test](actions/get-inbox-placement-test.md) | GET | Retrieves inbox placement test status and results from EmailListVerify. |
+| [Create Inbox Placement Test](actions/create-inbox-placement-test.md) | create | Creates an inbox placement test in EmailListVerify. |
+| [Get Inbox Placement Test](actions/get-inbox-placement-test.md) | read | Retrieves inbox placement test status and results from EmailListVerify. |
 

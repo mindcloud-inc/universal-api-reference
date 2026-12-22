@@ -11,67 +11,74 @@ OpenSanctions provides sanctions, politically exposed person, and other risk dat
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Entity](actions/get-entity.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openSanctions/latest/actions/get-entity?connectionId=$CONNECTION_ID&entity_id=Q7747" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openSanctions/actions/get-entity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entity_id": "Q7747"
+  }
+}'
 ```
 
 ## Actions (11)
 
 ### Adjacent Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Adjacent Entities](actions/list-adjacent-entities.md) | GET |  |
-| [List Adjacent Entities By Property](actions/list-adjacent-entities-by-property.md) | GET |  |
+| [List Adjacent Entities](actions/list-adjacent-entities.md) | read |  |
+| [List Adjacent Entities By Property](actions/list-adjacent-entities-by-property.md) | read |  |
 
 ### Algorithm
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Matching Algorithms](actions/list-matching-algorithms.md) | GET |  |
+| [List Matching Algorithms](actions/list-matching-algorithms.md) | read |  |
 
 ### Catalog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Data Catalog](actions/get-data-catalog.md) | GET |  |
+| [Get Data Catalog](actions/get-data-catalog.md) | read |  |
 
 ### Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Entity](actions/get-entity.md) | GET |  |
-| [Search Entities](actions/search-entities.md) | GET |  |
+| [Get Entity](actions/get-entity.md) | read |  |
+| [Search Entities](actions/search-entities.md) | read |  |
 
 ### Entity Match
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Match Entity By Example](actions/match-entity-by-example.md) | GET |  |
+| [Match Entity By Example](actions/match-entity-by-example.md) | read |  |
 
 ### Reconciliation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Reconciliation Manifest](actions/get-reconciliation-manifest.md) | GET |  |
+| [Get Reconciliation Manifest](actions/get-reconciliation-manifest.md) | read |  |
 
 ### Statement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Entity Statements](actions/list-entity-statements.md) | GET |  |
+| [List Entity Statements](actions/list-entity-statements.md) | read |  |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check API Health](actions/check-api-health.md) | GET |  |
-| [Check Search Index Readiness](actions/check-search-index-readiness.md) | GET |  |
+| [Check API Health](actions/check-api-health.md) | read |  |
+| [Check Search Index Readiness](actions/check-search-index-readiness.md) | read |  |
 

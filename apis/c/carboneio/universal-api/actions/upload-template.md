@@ -3,25 +3,27 @@
 Creates a template in Carbone.io.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/carboneio/latest/actions/upload-template
+POST https://connect.mindcloud.co/v2/universal/apps/carboneio/actions/upload-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Carbone.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Carbone.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/carboneio/latest/actions/upload-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/carboneio/actions/upload-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "template": "VGhpcyBpcyBhIGJhc2U2NC1lbmNvZGVkIHRlbXBsYXRlLi4u"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "template": "VGhpcyBpcyBhIGJhc2U2NC1lbmNvZGVkIHRlbXBsYXRlLi4u"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/carboneio/latest/actions/upload-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/carboneio/actions/upload-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/carbonei
   },
   body: JSON.stringify({
     connectionId,
-    "template": "VGhpcyBpcyBhIGJhc2U2NC1lbmNvZGVkIHRlbXBsYXRlLi4u"
+    arguments: {
+      "template": "VGhpcyBpcyBhIGJhc2U2NC1lbmNvZGVkIHRlbXBsYXRlLi4u"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

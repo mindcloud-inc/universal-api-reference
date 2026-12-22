@@ -11,32 +11,37 @@ ExpertTexting lets users send SMS and MMS messages, check delivery status, read 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Balance](actions/check-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/expertTexting/latest/actions/check-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/expertTexting/actions/check-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Message Status](actions/check-message-status.md) | GET | Retrieves message status from ExpertTexting by message ID. |
-| [List Unread Inbox Messages](actions/list-unread-inbox-messages.md) | GET | Retrieves unread inbox messages from ExpertTexting. |
-| [Send MMS](actions/send-mms.md) | POST | Creates an MMS message in ExpertTexting. |
-| [Send SMS](actions/send-sms.md) | POST | Creates an SMS message in ExpertTexting. |
-| [Send Unicode SMS](actions/send-unicode-sms.md) | POST | Creates a Unicode SMS message in ExpertTexting. |
+| [Check Message Status](actions/check-message-status.md) | read | Retrieves message status from ExpertTexting by message ID. |
+| [List Unread Inbox Messages](actions/list-unread-inbox-messages.md) | read | Retrieves unread inbox messages from ExpertTexting. |
+| [Send MMS](actions/send-mms.md) | create | Creates an MMS message in ExpertTexting. |
+| [Send SMS](actions/send-sms.md) | create | Creates an SMS message in ExpertTexting. |
+| [Send Unicode SMS](actions/send-unicode-sms.md) | create | Creates a Unicode SMS message in ExpertTexting. |
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Balance](actions/check-balance.md) | GET | Retrieves account balance from ExpertTexting. |
+| [Check Balance](actions/check-balance.md) | read | Retrieves account balance from ExpertTexting. |
 

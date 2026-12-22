@@ -7,19 +7,26 @@ These examples use the MindCloud API key and WeSupply connection described in [a
 Retrieves customer data from WeSupply.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/weSupply/latest/actions/get-customer-data?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weSupply/actions/get-customer-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/weSupply/latest/actions/get-customer-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weSupply/actions/get-customer-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,23 +57,25 @@ See the full [Get Customer Data action reference](actions/get-customer-data.md),
 Approves an existing return in WeSupply.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/weSupply/latest/actions/approve-return" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weSupply/actions/approve-return/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/weSupply/latest/actions/approve-return', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weSupply/actions/approve-return/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

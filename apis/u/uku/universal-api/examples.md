@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Uku connection described in [authen
 Retrieves clients from Uku.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uku/latest/actions/list-clients?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uku/actions/list-clients/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uku/latest/actions/list-clients?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uku/actions/list-clients/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,19 +71,21 @@ See the full [List Clients action reference](actions/list-clients.md), or [try i
 Creates a new client in Uku.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uku/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uku/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "addressCountryCode": "string",
-  "clientInitials": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "addressCountryCode": "string",
+    "clientInitials": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uku/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uku/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -84,9 +93,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uku/late
   },
   body: JSON.stringify({
     connectionId,
-    "addressCountryCode": "string",
-    "clientInitials": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "addressCountryCode": "string",
+      "clientInitials": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

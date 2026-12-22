@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/easyCSV/latest/actions/generate-csv-file": {
+    "/v2/universal/apps/easyCSV/actions/generate-csv-file/run": {
       "post": {
         "operationId": "easyCSV.generate-csv-file",
         "summary": "Generate CSV File",
@@ -40,26 +40,34 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "generatorId",
-                  "data"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "generatorId": {
-                    "type": "string",
-                    "description": "The CSV Generator webhook token from the EasyCSV webhook URL."
-                  },
-                  "data": {
-                    "type": "string",
-                    "description": "A JSON array of objects to turn into CSV rows. Send it as a stringified JSON array, matching the EasyCSV docs for the data parameter."
-                  },
-                  "recipientEmail": {
-                    "type": "string",
-                    "description": "Optional email address to send the generated CSV file to."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "generatorId",
+                      "data"
+                    ],
+                    "properties": {
+                      "generatorId": {
+                        "type": "string",
+                        "description": "The CSV Generator webhook token from the EasyCSV webhook URL."
+                      },
+                      "data": {
+                        "type": "string",
+                        "description": "A JSON array of objects to turn into CSV rows. Send it as a stringified JSON array, matching the EasyCSV docs for the data parameter."
+                      },
+                      "recipientEmail": {
+                        "type": "string",
+                        "description": "Optional email address to send the generated CSV file to."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -76,8 +84,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -108,121 +115,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/easyCSV/latest/actions/import-csv-file-from-url": {
+    "/v2/universal/apps/easyCSV/actions/import-csv-file-from-url/run": {
       "post": {
         "operationId": "easyCSV.import-csv-file-from-url",
         "summary": "Import CSV File From URL",
@@ -242,43 +161,51 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "workspaceSlug",
-                  "webhookId",
-                  "publicFileUrl"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "workspaceSlug": {
-                    "type": "string",
-                    "description": "The first path segment after easycsv.io in the sheet webhook URL, for example mindcloudco."
-                  },
-                  "webhookId": {
-                    "type": "string",
-                    "description": "The final UUID segment in the sheet webhook URL."
-                  },
-                  "publicFileUrl": {
-                    "type": "string",
-                    "description": "A public URL pointing to the CSV or XLSX file to import."
-                  },
-                  "importerEmail": {
-                    "type": "string",
-                    "description": "Optional email address to notify when the import finishes."
-                  },
-                  "importName": {
-                    "type": "string",
-                    "description": "Optional name to label this import run in EasyCSV."
-                  },
-                  "importCode": {
-                    "type": "string",
-                    "description": "Optional import code to group or identify this import."
-                  },
-                  "extraColumns": {
-                    "type": "string",
-                    "description": "Optional JSON object string of extra columns to add to every imported row."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "workspaceSlug",
+                      "webhookId",
+                      "publicFileUrl"
+                    ],
+                    "properties": {
+                      "workspaceSlug": {
+                        "type": "string",
+                        "description": "The first path segment after easycsv.io in the sheet webhook URL, for example mindcloudco."
+                      },
+                      "webhookId": {
+                        "type": "string",
+                        "description": "The final UUID segment in the sheet webhook URL."
+                      },
+                      "publicFileUrl": {
+                        "type": "string",
+                        "description": "A public URL pointing to the CSV or XLSX file to import."
+                      },
+                      "importerEmail": {
+                        "type": "string",
+                        "description": "Optional email address to notify when the import finishes."
+                      },
+                      "importName": {
+                        "type": "string",
+                        "description": "Optional name to label this import run in EasyCSV."
+                      },
+                      "importCode": {
+                        "type": "string",
+                        "description": "Optional import code to group or identify this import."
+                      },
+                      "extraColumns": {
+                        "type": "string",
+                        "description": "Optional JSON object string of extra columns to add to every imported row."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -295,8 +222,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -339,122 +265,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

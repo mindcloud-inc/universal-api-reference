@@ -11,23 +11,30 @@ Run published workflows and retrieve Leap workflow run results
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Workflow Run](actions/get-workflow-run.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leapAI/latest/actions/get-workflow-run?connectionId=$CONNECTION_ID&workflowRunId=runv2_8R8jNYkpBVLI4FqCJiJ5" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leapAI/actions/get-workflow-run/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowRunId": "runv2_8R8jNYkpBVLI4FqCJiJ5"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Workflow Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow Run](actions/get-workflow-run.md) | GET | Retrieves a workflow run from Leap AI. |
-| [Run Workflow](actions/run-workflow.md) | POST | Runs a published workflow in Leap AI. |
+| [Get Workflow Run](actions/get-workflow-run.md) | read | Retrieves a workflow run from Leap AI. |
+| [Run Workflow](actions/run-workflow.md) | create | Runs a published workflow in Leap AI. |
 

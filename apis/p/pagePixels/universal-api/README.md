@@ -11,78 +11,83 @@ Capture, schedule, and analyze website screenshots and domain data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Limits](actions/get-account-limits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pagePixels/latest/actions/get-account-limits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pagePixels/actions/get-account-limits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Account Limit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Limits](actions/get-account-limits.md) | GET |  |
+| [Get Account Limits](actions/get-account-limits.md) | read |  |
 
 ### Change Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Change Notifications](actions/list-all-change-notifications.md) | GET |  |
-| [List Change Notifications](actions/list-change-notifications.md) | GET |  |
+| [List All Change Notifications](actions/list-all-change-notifications.md) | read |  |
+| [List Change Notifications](actions/list-change-notifications.md) | read |  |
 
 ### Real Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Real Locations](actions/list-real-locations.md) | GET |  |
+| [List Real Locations](actions/list-real-locations.md) | read |  |
 
 ### Screenshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Capture Screenshot](actions/capture-screenshot.md) | GET |  |
-| [Get Screenshots From Configuration](actions/get-screenshots-from-configuration.md) | GET |  |
-| [List All Screenshots](actions/list-all-screenshots.md) | GET |  |
+| [Capture Screenshot](actions/capture-screenshot.md) | read |  |
+| [Get Screenshots From Configuration](actions/get-screenshots-from-configuration.md) | read |  |
+| [List All Screenshots](actions/list-all-screenshots.md) | read |  |
 
 ### Screenshot Capture
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Capture Next Scheduled Screenshot](actions/capture-next-scheduled-screenshot.md) | POST |  |
+| [Capture Next Scheduled Screenshot](actions/capture-next-scheduled-screenshot.md) | create |  |
 
 ### Screenshot Configuration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scheduled Screenshot](actions/create-scheduled-screenshot.md) | POST |  |
-| [Delete Screenshot Configuration](actions/delete-screenshot-configuration.md) | DELETE |  |
-| [Get Screenshot Configuration](actions/get-screenshot-configuration.md) | GET |  |
-| [List Screenshot Configurations](actions/list-screenshot-configurations.md) | GET |  |
+| [Create Scheduled Screenshot](actions/create-scheduled-screenshot.md) | create |  |
+| [Delete Screenshot Configuration](actions/delete-screenshot-configuration.md) | delete |  |
+| [Get Screenshot Configuration](actions/get-screenshot-configuration.md) | read |  |
+| [List Screenshot Configurations](actions/list-screenshot-configurations.md) | read |  |
 
 ### Screenshot Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job Status](actions/get-job-status.md) | GET |  |
+| [Get Job Status](actions/get-job-status.md) | read |  |
 
 ### Website Domain Research Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Website Domain Research Report](actions/get-website-domain-research-report.md) | GET |  |
+| [Get Website Domain Research Report](actions/get-website-domain-research-report.md) | read |  |
 
 ### Website Domain Research Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Website Domain Research Request](actions/create-website-domain-research-request.md) | POST |  |
-| [Get Website Domain Research Job Status](actions/get-website-domain-research-job-status.md) | GET |  |
-| [List All Website Domain Research Reports](actions/list-all-website-domain-research-reports.md) | GET |  |
+| [Create Website Domain Research Request](actions/create-website-domain-research-request.md) | create |  |
+| [Get Website Domain Research Job Status](actions/get-website-domain-research-job-status.md) | read |  |
+| [List All Website Domain Research Reports](actions/list-all-website-domain-research-reports.md) | read |  |
 

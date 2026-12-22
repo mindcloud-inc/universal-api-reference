@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Shopkit connection described in [au
 Retrieves store details from Shopkit.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shopkit/latest/actions/get-store?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shopkit/actions/get-store/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shopkit/latest/actions/get-store?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shopkit/actions/get-store/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,23 +62,25 @@ See the full [Get Store action reference](actions/get-store.md), or [try it inte
 Creates a new brand in Shopkit.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shopkit/latest/actions/create-brand" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shopkit/actions/create-brand/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shopkit/latest/actions/create-brand', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shopkit/actions/create-brand/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

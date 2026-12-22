@@ -10,85 +10,92 @@ Access DC Master Address Repository geocoding, reverse geocoding, autocomplete, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Location By Address](actions/get-location-by-address.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/get-location-by-address?connectionId=$CONNECTION_ID&address=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/get-location-by-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "string"
+  }
+}'
 ```
 
 ## Actions (34)
 
 ### Autocomplete
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Autocomplete Address](actions/autocomplete-address.md) | GET |  |
-| [Autocomplete Address From Body](actions/autocomplete-address-from-body.md) | GET |  |
-| [Autocomplete Address With POST](actions/autocomplete-address-with-post.md) | GET |  |
+| [Autocomplete Address](actions/autocomplete-address.md) | read |  |
+| [Autocomplete Address From Body](actions/autocomplete-address-from-body.md) | read |  |
+| [Autocomplete Address With POST](actions/autocomplete-address-with-post.md) | read |  |
 
 ### Batch Geocoding
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Location Batch](actions/create-location-batch.md) | POST |  |
-| [Create Location Batch With Path Options](actions/create-location-batch-with-path-options.md) | POST |  |
-| [Get Location Batch](actions/get-location-batch.md) | GET |  |
-| [Get Location Batch With Query Options](actions/get-location-batch-with-query-options.md) | GET |  |
+| [Create Location Batch](actions/create-location-batch.md) | create |  |
+| [Create Location Batch With Path Options](actions/create-location-batch-with-path-options.md) | create |  |
+| [Get Location Batch](actions/get-location-batch.md) | read |  |
+| [Get Location Batch With Query Options](actions/get-location-batch-with-query-options.md) | read |  |
 
 ### Geocoding
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Location By Address And Zones From Body](actions/create-location-by-address-and-zones-from-body.md) | POST |  |
-| [Create Location By Address From Body](actions/create-location-by-address-from-body.md) | POST |  |
-| [Create Location By Address With Zones](actions/create-location-by-address-with-zones.md) | POST |  |
-| [Get Location By Address](actions/get-location-by-address.md) | GET |  |
-| [Get Location By Address With Zones](actions/get-location-by-address-with-zones.md) | GET |  |
+| [Create Location By Address And Zones From Body](actions/create-location-by-address-and-zones-from-body.md) | create |  |
+| [Create Location By Address From Body](actions/create-location-by-address-from-body.md) | create |  |
+| [Create Location By Address With Zones](actions/create-location-by-address-with-zones.md) | create |  |
+| [Get Location By Address](actions/get-location-by-address.md) | read |  |
+| [Get Location By Address With Zones](actions/get-location-by-address-with-zones.md) | read |  |
 
 ### Reverse Geocoding
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Locations By Coordinates](actions/create-locations-by-coordinates.md) | POST |  |
-| [Create Locations By Coordinates From Body](actions/create-locations-by-coordinates-from-body.md) | POST |  |
-| [Create Locations By Coordinates With Zones](actions/create-locations-by-coordinates-with-zones.md) | POST |  |
-| [Create Nearest Locations By Coordinates](actions/create-nearest-locations-by-coordinates.md) | POST |  |
-| [Create Nearest Locations By Coordinates With Count](actions/create-nearest-locations-by-coordinates-with-count.md) | POST |  |
-| [Create Nearest Locations From Body](actions/create-nearest-locations-from-body.md) | POST |  |
-| [Get Locations By Coordinates](actions/get-locations-by-coordinates.md) | GET |  |
-| [Get Locations By Coordinates With Zones](actions/get-locations-by-coordinates-with-zones.md) | GET |  |
-| [Get Nearest Locations By Coordinates](actions/get-nearest-locations-by-coordinates.md) | GET |  |
-| [Get Nearest Locations By Coordinates With Count](actions/get-nearest-locations-by-coordinates-with-count.md) | GET |  |
+| [Create Locations By Coordinates](actions/create-locations-by-coordinates.md) | create |  |
+| [Create Locations By Coordinates From Body](actions/create-locations-by-coordinates-from-body.md) | create |  |
+| [Create Locations By Coordinates With Zones](actions/create-locations-by-coordinates-with-zones.md) | create |  |
+| [Create Nearest Locations By Coordinates](actions/create-nearest-locations-by-coordinates.md) | create |  |
+| [Create Nearest Locations By Coordinates With Count](actions/create-nearest-locations-by-coordinates-with-count.md) | create |  |
+| [Create Nearest Locations From Body](actions/create-nearest-locations-from-body.md) | create |  |
+| [Get Locations By Coordinates](actions/get-locations-by-coordinates.md) | read |  |
+| [Get Locations By Coordinates With Zones](actions/get-locations-by-coordinates-with-zones.md) | read |  |
+| [Get Nearest Locations By Coordinates](actions/get-nearest-locations-by-coordinates.md) | read |  |
+| [Get Nearest Locations By Coordinates With Count](actions/get-nearest-locations-by-coordinates-with-count.md) | read |  |
 
 ### Ssl
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create SSL Lookup](actions/create-ssl-lookup.md) | POST |  |
-| [Create SSL Lookup By Identifier](actions/create-ssl-lookup-by-identifier.md) | POST |  |
-| [Get SSL By Identifier](actions/get-ssl-by-identifier.md) | GET |  |
-| [Search SSLs](actions/search-ssls.md) | GET |  |
+| [Create SSL Lookup](actions/create-ssl-lookup.md) | create |  |
+| [Create SSL Lookup By Identifier](actions/create-ssl-lookup-by-identifier.md) | create |  |
+| [Get SSL By Identifier](actions/get-ssl-by-identifier.md) | read |  |
+| [Search SSLs](actions/search-ssls.md) | read |  |
 
 ### Unit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Unit Lookup](actions/create-unit-lookup.md) | POST |  |
-| [Create Units Lookup By MAR ID](actions/create-units-lookup-by-mar-id.md) | POST |  |
-| [Create Units Lookup By MAR ID And Type](actions/create-units-lookup-by-mar-id-and-type.md) | POST |  |
-| [Get Units By MAR ID](actions/get-units-by-mar-id.md) | GET |  |
-| [Get Units By MAR ID And Type](actions/get-units-by-mar-id-and-type.md) | GET |  |
-| [Search Units](actions/search-units.md) | GET |  |
+| [Create Unit Lookup](actions/create-unit-lookup.md) | create |  |
+| [Create Units Lookup By MAR ID](actions/create-units-lookup-by-mar-id.md) | create |  |
+| [Create Units Lookup By MAR ID And Type](actions/create-units-lookup-by-mar-id-and-type.md) | create |  |
+| [Get Units By MAR ID](actions/get-units-by-mar-id.md) | read |  |
+| [Get Units By MAR ID And Type](actions/get-units-by-mar-id-and-type.md) | read |  |
+| [Search Units](actions/search-units.md) | read |  |
 
 ### Zone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Zone Lookup](actions/create-zone-lookup.md) | POST |  |
-| [Get Zone](actions/get-zone.md) | GET |  |
+| [Create Zone Lookup](actions/create-zone-lookup.md) | create |  |
+| [Get Zone](actions/get-zone.md) | read |  |
 

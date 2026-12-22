@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ZAP POST connection described in [a
 Retrieves scheduled sends from ZAP POST.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zAPPOST/latest/actions/list-scheduled-sends?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zAPPOST/actions/list-scheduled-sends/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zAPPOST/latest/actions/list-scheduled-sends?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zAPPOST/actions/list-scheduled-sends/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,20 +55,22 @@ See the full [List Scheduled Sends action reference](actions/list-scheduled-send
 Creates a batch submission in a ZAP POST campaign.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zAPPOST/latest/actions/create-batch-submission" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zAPPOST/actions/create-batch-submission/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "string",
-  "submissions[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "string",
+    "submissions[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zAPPOST/latest/actions/create-batch-submission', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zAPPOST/actions/create-batch-submission/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zAPPOST/
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": "string",
-    "submissions[]": [{}]
+    arguments: {
+      "campaignId": "string",
+      "submissions[]": [{}]
+    }
   })
 });
 

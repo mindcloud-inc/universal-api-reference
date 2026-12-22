@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SeaTable connection described in [a
 Retrieves a SeaTable base token with an API token.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/get-base-token-with-api-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/get-base-token-with-api-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/get-base-token-with-api-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/get-base-token-with-api-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,23 +59,25 @@ See the full [Get Base Token With API Token action reference](actions/get-base-t
 Adds rows to a SeaTable big data backend.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/add-rows-into-big-data-backend" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/add-rows-into-big-data-backend/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/add-rows-into-big-data-backend', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/add-rows-into-big-data-backend/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,29 +3,40 @@
 Retrieves a publication placement from Sponsy.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/sponsy/latest/actions/get-publication-placement
+POST https://connect.mindcloud.co/v2/universal/apps/sponsy/actions/get-publication-placement/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sponsy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sponsy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sponsy/latest/actions/get-publication-placement?connectionId=$CONNECTION_ID&publicationId=string&placementId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sponsy/actions/get-publication-placement/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "publicationId": "string",
+    "placementId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "publicationId": "string",
-  "placementId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sponsy/latest/actions/get-publication-placement?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sponsy/actions/get-publication-placement/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "publicationId": "string",
+      "placementId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

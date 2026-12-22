@@ -11,57 +11,62 @@ Create, search, and publish markdown notes and sites
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/collectedNotes/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/collectedNotes/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Note Links HTML](actions/get-note-links-html.md) | GET |  |
-| [List Note Links](actions/list-note-links.md) | GET |  |
+| [Get Note Links HTML](actions/get-note-links-html.md) | read |  |
+| [List Note Links](actions/list-note-links.md) | read |  |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST |  |
-| [Create Note in First Site](actions/create-note-in-first-site.md) | POST |  |
-| [Delete Note](actions/delete-note.md) | DELETE |  |
-| [Get Note JSON](actions/get-note-json.md) | GET |  |
-| [Get Note Markdown](actions/get-note-markdown.md) | GET |  |
-| [Get Note Text](actions/get-note-text.md) | GET |  |
-| [Get Rendered Note Body](actions/get-rendered-note-body.md) | GET |  |
-| [List Note References](actions/list-note-references.md) | GET |  |
-| [List Notes](actions/list-notes.md) | GET |  |
-| [Reorder Notes](actions/reorder-notes.md) | PUT |  |
-| [Search Notes](actions/search-notes.md) | GET |  |
-| [Update Note](actions/update-note.md) | PUT |  |
+| [Create Note](actions/create-note.md) | create |  |
+| [Create Note in First Site](actions/create-note-in-first-site.md) | create |  |
+| [Delete Note](actions/delete-note.md) | delete |  |
+| [Get Note JSON](actions/get-note-json.md) | read |  |
+| [Get Note Markdown](actions/get-note-markdown.md) | read |  |
+| [Get Note Text](actions/get-note-text.md) | read |  |
+| [Get Rendered Note Body](actions/get-rendered-note-body.md) | read |  |
+| [List Note References](actions/list-note-references.md) | read |  |
+| [List Notes](actions/list-notes.md) | read |  |
+| [Reorder Notes](actions/reorder-notes.md) | update |  |
+| [Search Notes](actions/search-notes.md) | read |  |
+| [Update Note](actions/update-note.md) | update |  |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Site](actions/create-site.md) | POST |  |
-| [Get Site](actions/get-site.md) | GET |  |
-| [Get Site JSON](actions/get-site-json.md) | GET |  |
-| [Get Site Markdown](actions/get-site-markdown.md) | GET |  |
-| [Get Site RSS Feed](actions/get-site-rss-feed.md) | GET |  |
-| [List Sites](actions/list-sites.md) | GET |  |
+| [Create Site](actions/create-site.md) | create |  |
+| [Get Site](actions/get-site.md) | read |  |
+| [Get Site JSON](actions/get-site-json.md) | read |  |
+| [Get Site Markdown](actions/get-site-markdown.md) | read |  |
+| [Get Site RSS Feed](actions/get-site-rss-feed.md) | read |  |
+| [List Sites](actions/list-sites.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 

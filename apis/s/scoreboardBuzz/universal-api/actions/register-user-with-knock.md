@@ -3,31 +3,33 @@
 Creates a Knock registration for the authenticated user in Scoreboard Buzz.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/scoreboardBuzz/latest/actions/register-user-with-knock
+POST https://connect.mindcloud.co/v2/universal/apps/scoreboardBuzz/actions/register-user-with-knock/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Scoreboard Buzz `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Scoreboard Buzz `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scoreboardBuzz/latest/actions/register-user-with-knock" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scoreboardBuzz/actions/register-user-with-knock/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scoreboardBuzz/latest/actions/register-user-with-knock', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scoreboardBuzz/actions/register-user-with-knock/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

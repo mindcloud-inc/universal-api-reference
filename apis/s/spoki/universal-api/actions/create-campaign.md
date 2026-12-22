@@ -3,30 +3,32 @@
 Creates a campaign from an existing automation or template.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/spoki/latest/actions/create-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/spoki/actions/create-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Spoki `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Spoki `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/spoki/latest/actions/create-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/spoki/actions/create-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "scheduledDatetime": "2026-05-07T12:00:00.000Z",
-  "status": "string",
-  "lists[]": [
-    1
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "scheduledDatetime": "2026-05-07T12:00:00.000Z",
+    "status": "string",
+    "lists[]": [
+      1
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/spoki/latest/actions/create-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/spoki/actions/create-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/spoki/la
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "scheduledDatetime": "2026-05-07T12:00:00.000Z",
-    "status": "string",
-    "lists[]": [1]
+    arguments: {
+      "name": "Ava Chen",
+      "scheduledDatetime": "2026-05-07T12:00:00.000Z",
+      "status": "string",
+      "lists[]": [1]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

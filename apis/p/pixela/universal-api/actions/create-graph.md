@@ -3,30 +3,32 @@
 Creates a new graph definition in Pixela.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pixela/latest/actions/create-graph
+POST https://connect.mindcloud.co/v2/universal/apps/pixela/actions/create-graph/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pixela `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pixela `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pixela/latest/actions/create-graph" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pixela/actions/create-graph/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "username": "Ava Chen",
-  "id": "string",
-  "name": "Ava Chen",
-  "unit": "string",
-  "type": "string",
-  "color": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "username": "Ava Chen",
+    "id": "string",
+    "name": "Ava Chen",
+    "unit": "string",
+    "type": "string",
+    "color": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pixela/latest/actions/create-graph', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pixela/actions/create-graph/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pixela/l
   },
   body: JSON.stringify({
     connectionId,
-    "username": "Ava Chen",
-    "id": "string",
-    "name": "Ava Chen",
-    "unit": "string",
-    "type": "string",
-    "color": "string"
+    arguments: {
+      "username": "Ava Chen",
+      "id": "string",
+      "name": "Ava Chen",
+      "unit": "string",
+      "type": "string",
+      "color": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

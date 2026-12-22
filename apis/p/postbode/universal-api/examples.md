@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Postbode connection described in [a
 Retrieves available mailboxes from the Postbode API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/postbode/latest/actions/list-mailboxes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postbode/actions/list-mailboxes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/postbode/latest/actions/list-mailboxes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postbode/actions/list-mailboxes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,22 +58,24 @@ See the full [List Mailboxes action reference](actions/list-mailboxes.md), or [t
 Creates a draft letter in a Postbode mailbox.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postbode/latest/actions/create-letter-draft" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postbode/actions/create-letter-draft/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mailboxId": "155198",
-  "documents[]": [
-    {}
-  ],
-  "documents[].name": "letter.pdf",
-  "documents[].content": "Base64-encoded PDF"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mailboxId": "155198",
+    "documents[]": [
+      {}
+    ],
+    "documents[].name": "letter.pdf",
+    "documents[].content": "Base64-encoded PDF"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postbode/latest/actions/create-letter-draft', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postbode/actions/create-letter-draft/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,10 +83,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/postbode
   },
   body: JSON.stringify({
     connectionId,
-    "mailboxId": "155198",
-    "documents[]": [{}],
-    "documents[].name": "letter.pdf",
-    "documents[].content": "Base64-encoded PDF"
+    arguments: {
+      "mailboxId": "155198",
+      "documents[]": [{}],
+      "documents[].name": "letter.pdf",
+      "documents[].content": "Base64-encoded PDF"
+    }
   })
 });
 

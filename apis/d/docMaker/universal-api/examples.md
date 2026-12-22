@@ -7,20 +7,30 @@ These examples use the MindCloud API key and DocMaker connection described in [a
 Retrieves result file details from a DocMaker job.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/get-job-result-file-details?connectionId=$CONNECTION_ID&jobId=7f901fa7-4cb5-46d3-9a83-c9f5a0c860a2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/get-job-result-file-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "7f901fa7-4cb5-46d3-9a83-c9f5a0c860a2"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "7f901fa7-4cb5-46d3-9a83-c9f5a0c860a2"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/get-job-result-file-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/get-job-result-file-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "7f901fa7-4cb5-46d3-9a83-c9f5a0c860a2"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,18 +68,20 @@ See the full [Get Job Result File Details action reference](actions/get-job-resu
 Creates a DOCX from a DOCX template URL in DocMaker.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/create-docx-from-docx-template-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/create-docx-from-docx-template-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "templateUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "templateUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/create-docx-from-docx-template-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/create-docx-from-docx-template-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,8 +89,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docMaker
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "templateUrl": "https://example.com"
+    arguments: {
+      "name": "Ava Chen",
+      "templateUrl": "https://example.com"
+    }
   })
 });
 

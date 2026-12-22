@@ -11,22 +11,29 @@ Embed Sellfy stores and products on your website
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get oEmbed](actions/get-oembed.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sellfy/latest/actions/get-oembed?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fdemo.sellfy.store%2Fp%2Fbottle-mockup%2F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sellfy/actions/get-oembed/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://demo.sellfy.store/p/bottle-mockup/"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Embed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get oEmbed](actions/get-oembed.md) | GET | Retrieves oEmbed data from Sellfy for a store or product URL. |
+| [Get oEmbed](actions/get-oembed.md) | read | Retrieves oEmbed data from Sellfy for a store or product URL. |
 

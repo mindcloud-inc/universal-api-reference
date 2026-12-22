@@ -10,75 +10,80 @@ Automate EV charging, dashboards, and Monta charge point data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Application](actions/get-current-application.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/monta/latest/actions/get-current-application?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monta/actions/get-current-application/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Afir Charge Point
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List AFIR Charge Points](actions/list-afir-charge-points.md) | GET | Retrieves AFIR-compliant charge points from Monta. |
+| [List AFIR Charge Points](actions/list-afir-charge-points.md) | read | Retrieves AFIR-compliant charge points from Monta. |
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Application](actions/get-current-application.md) | GET | Retrieves the current application from Monta. |
+| [Get Current Application](actions/get-current-application.md) | read | Retrieves the current application from Monta. |
 
 ### Charge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Charge](actions/get-charge.md) | GET | Retrieves a charge from Monta. |
-| [List Charges](actions/list-charges.md) | GET | Retrieves charges from Monta. |
-| [Start Charge](actions/start-charge.md) | POST | Starts a new charge in Monta. |
-| [Stop Charge](actions/stop-charge.md) | PUT | Stops an active charge in Monta. |
+| [Get Charge](actions/get-charge.md) | read | Retrieves a charge from Monta. |
+| [List Charges](actions/list-charges.md) | read | Retrieves charges from Monta. |
+| [Start Charge](actions/start-charge.md) | create | Starts a new charge in Monta. |
+| [Stop Charge](actions/stop-charge.md) | update | Stops an active charge in Monta. |
 
 ### Charge Kwh Consumption
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Charge KWh Consumption](actions/get-charge-kwh-consumption.md) | GET | Retrieves charge consumption breakdowns from Monta. |
+| [Get Charge KWh Consumption](actions/get-charge-kwh-consumption.md) | read | Retrieves charge consumption breakdowns from Monta. |
 
 ### Charge Point
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Charge Point](actions/get-charge-point.md) | GET | Retrieves a charge point from Monta. |
-| [List Charge Points](actions/list-charge-points.md) | GET | Retrieves charge points from Monta. |
+| [Get Charge Point](actions/get-charge-point.md) | read | Retrieves a charge point from Monta. |
+| [List Charge Points](actions/list-charge-points.md) | read | Retrieves charge points from Monta. |
 
 ### Detected Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Location](actions/detect-location.md) | GET | Detects a user's location by IP address in Monta. |
+| [Detect Location](actions/detect-location.md) | read | Detects a user's location by IP address in Monta. |
 
 ### Evse Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get EVSE Status](actions/get-evse-status.md) | GET | Retrieves dynamic EVSE status from Monta. |
+| [Get EVSE Status](actions/get-evse-status.md) | read | Retrieves dynamic EVSE status from Monta. |
 
 ### Wallet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Personal Wallet](actions/get-personal-wallet.md) | GET | Retrieves your personal team wallet from Monta. |
+| [Get Personal Wallet](actions/get-personal-wallet.md) | read | Retrieves your personal team wallet from Monta. |
 
 ### Wallet Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Wallet Transaction](actions/get-wallet-transaction.md) | GET | Retrieves a wallet transaction from Monta. |
-| [List Wallet Transactions](actions/list-wallet-transactions.md) | GET | Retrieves wallet transactions from Monta. |
+| [Get Wallet Transaction](actions/get-wallet-transaction.md) | read | Retrieves a wallet transaction from Monta. |
+| [List Wallet Transactions](actions/list-wallet-transactions.md) | read | Retrieves wallet transactions from Monta. |
 

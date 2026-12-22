@@ -11,130 +11,135 @@ vionvi CRM is a tenant-scoped CRM API for managing clients, leads, contracts, ta
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Show Current User](actions/show-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vionviCRM/latest/actions/show-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vionviCRM/actions/show-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Catalogs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Catalog Items](actions/list-catalog-items.md) | GET | Retrieves catalog items from vionvi CRM. |
+| [List Catalog Items](actions/list-catalog-items.md) | read | Retrieves catalog items from vionvi CRM. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves organizations from vionvi CRM. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves organizations from vionvi CRM. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Clients](actions/list-clients.md) | GET | Retrieves clients from vionvi CRM. |
+| [List Clients](actions/list-clients.md) | read | Retrieves clients from vionvi CRM. |
 
 ### Contracts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contracts](actions/list-contracts.md) | GET | Retrieves contracts from vionvi CRM. |
+| [List Contracts](actions/list-contracts.md) | read | Retrieves contracts from vionvi CRM. |
 
 ### Conversations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chats](actions/list-chats.md) | GET | Retrieves chats from vionvi CRM. |
+| [List Chats](actions/list-chats.md) | read | Retrieves chats from vionvi CRM. |
 
 ### Data Sources
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sources](actions/list-sources.md) | GET | Retrieves sources from vionvi CRM. |
+| [List Sources](actions/list-sources.md) | read | Retrieves sources from vionvi CRM. |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Leads](actions/list-leads.md) | GET | Retrieves leads from vionvi CRM. |
+| [List Leads](actions/list-leads.md) | read | Retrieves leads from vionvi CRM. |
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Clients](actions/count-clients.md) | GET | Retrieves the client count from vionvi CRM. |
-| [Count Contracts](actions/count-contracts.md) | GET | Retrieves the contract count from vionvi CRM. |
-| [Count Leads](actions/count-leads.md) | GET | Retrieves the lead count from vionvi CRM. |
-| [Count Payments](actions/count-payments.md) | GET | Retrieves the payment count from vionvi CRM. |
-| [Count Tasks](actions/count-tasks.md) | GET | Retrieves the task count from vionvi CRM. |
-| [Count Users](actions/count-users.md) | GET | Retrieves the user count from vionvi CRM. |
+| [Count Clients](actions/count-clients.md) | read | Retrieves the client count from vionvi CRM. |
+| [Count Contracts](actions/count-contracts.md) | read | Retrieves the contract count from vionvi CRM. |
+| [Count Leads](actions/count-leads.md) | read | Retrieves the lead count from vionvi CRM. |
+| [Count Payments](actions/count-payments.md) | read | Retrieves the payment count from vionvi CRM. |
+| [Count Tasks](actions/count-tasks.md) | read | Retrieves the task count from vionvi CRM. |
+| [Count Users](actions/count-users.md) | read | Retrieves the user count from vionvi CRM. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves currencies from vionvi CRM. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves currencies from vionvi CRM. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payments from vionvi CRM. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payments from vionvi CRM. |
 
 ### Permissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Permissions](actions/list-permissions.md) | GET | Retrieves permissions from vionvi CRM. |
+| [List Permissions](actions/list-permissions.md) | read | Retrieves permissions from vionvi CRM. |
 
 ### Pipelines
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Funnels](actions/list-funnels.md) | GET | Retrieves funnels from vionvi CRM. |
+| [List Funnels](actions/list-funnels.md) | read | Retrieves funnels from vionvi CRM. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from vionvi CRM. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from vionvi CRM. |
 
 ### Roles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Roles](actions/list-roles.md) | GET | Retrieves roles from vionvi CRM. |
+| [List Roles](actions/list-roles.md) | read | Retrieves roles from vionvi CRM. |
 
 ### Services
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Services](actions/list-services.md) | GET | Retrieves services from vionvi CRM. |
+| [List Services](actions/list-services.md) | read | Retrieves services from vionvi CRM. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Task Statuses](actions/list-task-statuses.md) | GET | Retrieves task statuses from vionvi CRM. |
+| [List Task Statuses](actions/list-task-statuses.md) | read | Retrieves task statuses from vionvi CRM. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves tasks from vionvi CRM. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves tasks from vionvi CRM. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from vionvi CRM. |
-| [Show Current User](actions/show-current-user.md) | GET | Retrieves the current user from vionvi CRM. |
+| [List Users](actions/list-users.md) | read | Retrieves users from vionvi CRM. |
+| [Show Current User](actions/show-current-user.md) | read | Retrieves the current user from vionvi CRM. |
 

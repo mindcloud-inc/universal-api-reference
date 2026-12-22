@@ -3,39 +3,43 @@
 Updates an existing record in a KIS data table.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/kIS/latest/actions/update-record
+POST https://connect.mindcloud.co/v2/universal/apps/kIS/actions/update-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KIS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KIS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/kIS/latest/actions/update-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kIS/actions/update-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recordId": "string",
-  "collectionName": "Ava Chen",
-  "documents[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recordId": "string",
+    "collectionName": "Ava Chen",
+    "documents[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kIS/latest/actions/update-record', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kIS/actions/update-record/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "recordId": "string",
-    "collectionName": "Ava Chen",
-    "documents[]": [{}]
+    arguments: {
+      "recordId": "string",
+      "collectionName": "Ava Chen",
+      "documents[]": [{}]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Botbaba connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/botbaba/latest/actions/list-bots?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botbaba/actions/list-bots/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/botbaba/latest/actions/list-bots?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botbaba/actions/list-bots/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,18 +54,20 @@ See the full [List Bots action reference](actions/list-bots.md), or [try it inte
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botbaba/latest/actions/create-bot-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botbaba/actions/create-bot-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "botId": 1,
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "botId": 1,
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botbaba/latest/actions/create-bot-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botbaba/actions/create-bot-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,8 +75,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/botbaba/
   },
   body: JSON.stringify({
     connectionId,
-    "botId": 1,
-    "name": "Ava Chen"
+    arguments: {
+      "botId": 1,
+      "name": "Ava Chen"
+    }
   })
 });
 

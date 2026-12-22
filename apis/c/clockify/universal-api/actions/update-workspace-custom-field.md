@@ -3,39 +3,43 @@
 Updates a workspace custom field in Clockify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/clockify/latest/actions/update-workspace-custom-field
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/update-workspace-custom-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/update-workspace-custom-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/update-workspace-custom-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": "string",
-  "customFieldId": "string",
-  "name": "Example Name",
-  "type": "STANDARD"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string",
+    "customFieldId": "string",
+    "name": "Example Name",
+    "type": "STANDARD"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clockify/latest/actions/update-workspace-custom-field', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/update-workspace-custom-field/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": "string",
-    "customFieldId": "string",
-    "name": "Example Name",
-    "type": "STANDARD"
+    arguments: {
+      "workspaceId": "string",
+      "customFieldId": "string",
+      "name": "Example Name",
+      "type": "STANDARD"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

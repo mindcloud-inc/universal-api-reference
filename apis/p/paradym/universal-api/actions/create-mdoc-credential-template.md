@@ -3,29 +3,31 @@
 Creates an mdoc credential template in Paradym.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/paradym/latest/actions/create-mdoc-credential-template
+POST https://connect.mindcloud.co/v2/universal/apps/paradym/actions/create-mdoc-credential-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Paradym `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Paradym `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/paradym/latest/actions/create-mdoc-credential-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paradym/actions/create-mdoc-credential-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "MindCloud Test Mdoc 20260402",
-  "type": "org.mindcloud.test.card",
-  "validUntil.future.years": "1",
-  "issuer.keyType": "0",
-  "attributes": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "MindCloud Test Mdoc 20260402",
+    "type": "org.mindcloud.test.card",
+    "validUntil.future.years": "1",
+    "issuer.keyType": "0",
+    "attributes": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/paradym/latest/actions/create-mdoc-credential-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paradym/actions/create-mdoc-credential-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/paradym/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "MindCloud Test Mdoc 20260402",
-    "type": "org.mindcloud.test.card",
-    "validUntil.future.years": "1",
-    "issuer.keyType": "0",
-    "attributes": {}
+    arguments: {
+      "name": "MindCloud Test Mdoc 20260402",
+      "type": "org.mindcloud.test.card",
+      "validUntil.future.years": "1",
+      "issuer.keyType": "0",
+      "attributes": {}
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

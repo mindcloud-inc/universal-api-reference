@@ -3,27 +3,29 @@
 Creates a new issue on GitHub.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gitHubUtils/latest/actions/create-issue
+POST https://connect.mindcloud.co/v2/universal/apps/gitHubUtils/actions/create-issue/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GitHub Utils `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GitHub Utils `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gitHubUtils/latest/actions/create-issue" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gitHubUtils/actions/create-issue/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "owner": "string",
-  "repo": "string",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "owner": "string",
+    "repo": "string",
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gitHubUtils/latest/actions/create-issue', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gitHubUtils/actions/create-issue/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gitHubUt
   },
   body: JSON.stringify({
     connectionId,
-    "owner": "string",
-    "repo": "string",
-    "title": "string"
+    arguments: {
+      "owner": "string",
+      "repo": "string",
+      "title": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

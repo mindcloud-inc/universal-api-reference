@@ -7,21 +7,30 @@ These examples use the MindCloud API key and TLY Link Shortener connection descr
 Retrieves short links from TLY Link Shortener.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tLYLinkShortener/latest/actions/list-short-links?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tLYLinkShortener/actions/list-short-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tLYLinkShortener/latest/actions/list-short-links?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tLYLinkShortener/actions/list-short-links/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,19 +73,21 @@ See the full [List Short Links action reference](actions/list-short-links.md), o
 Creates short links in bulk in TLY Link Shortener.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tLYLinkShortener/latest/actions/bulk-shorten-links" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tLYLinkShortener/actions/bulk-shorten-links/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "links[]": [
-    "https://example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "links[]": [
+      "https://example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tLYLinkShortener/latest/actions/bulk-shorten-links', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tLYLinkShortener/actions/bulk-shorten-links/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -84,7 +95,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tLYLinkS
   },
   body: JSON.stringify({
     connectionId,
-    "links[]": ["https://example.com"]
+    arguments: {
+      "links[]": ["https://example.com"]
+    }
   })
 });
 

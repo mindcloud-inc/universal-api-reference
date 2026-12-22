@@ -3,30 +3,32 @@
 Creates a new email campaign in Go4Clients.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-email-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-email-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Go4Clients `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Go4Clients `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-email-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-email-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Spring promo",
-  "fromName": "MindCloud Marketing",
-  "fromEmail": "campaigns@example.com",
-  "replyEmail": "support@example.com",
-  "subject": "Your April update",
-  "template": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Spring promo",
+    "fromName": "MindCloud Marketing",
+    "fromEmail": "campaigns@example.com",
+    "replyEmail": "support@example.com",
+    "subject": "Your April update",
+    "template": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-email-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-email-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clien
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Spring promo",
-    "fromName": "MindCloud Marketing",
-    "fromEmail": "campaigns@example.com",
-    "replyEmail": "support@example.com",
-    "subject": "Your April update",
-    "template": "[object Object]"
+    arguments: {
+      "name": "Spring promo",
+      "fromName": "MindCloud Marketing",
+      "fromEmail": "campaigns@example.com",
+      "replyEmail": "support@example.com",
+      "subject": "Your April update",
+      "template": "[object Object]"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

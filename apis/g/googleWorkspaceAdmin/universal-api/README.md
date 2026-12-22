@@ -11,72 +11,79 @@ Google Workspace Admin SDK scaffold for user directory automation.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleWorkspaceAdmin/latest/actions/list-users?connectionId=$CONNECTION_ID&customer=my_customer" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleWorkspaceAdmin/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customer": "my_customer"
+  }
+}'
 ```
 
 ## Actions (26)
 
 ### Group Members
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Group Member](actions/add-group-member.md) | POST | Adds a member to a Google Workspace Admin group. |
-| [Check Group Membership](actions/check-group-membership.md) | GET | Checks whether a user belongs to a group in Google Workspace Admin. |
-| [Get Group Member](actions/get-group-member.md) | GET | Retrieves a member from a Google Workspace Admin group. |
-| [List Group Members](actions/list-group-members.md) | GET | Retrieves members from a Google Workspace Admin group. |
-| [Remove Group Member](actions/remove-group-member.md) | DELETE | Removes a member from a Google Workspace Admin group. |
-| [Update Group Member](actions/update-group-member.md) | PUT | Updates a member in a Google Workspace Admin group. |
+| [Add Group Member](actions/add-group-member.md) | create | Adds a member to a Google Workspace Admin group. |
+| [Check Group Membership](actions/check-group-membership.md) | read | Checks whether a user belongs to a group in Google Workspace Admin. |
+| [Get Group Member](actions/get-group-member.md) | read | Retrieves a member from a Google Workspace Admin group. |
+| [List Group Members](actions/list-group-members.md) | read | Retrieves members from a Google Workspace Admin group. |
+| [Remove Group Member](actions/remove-group-member.md) | delete | Removes a member from a Google Workspace Admin group. |
+| [Update Group Member](actions/update-group-member.md) | update | Updates a member in a Google Workspace Admin group. |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST | Creates a new group in Google Workspace Admin. |
-| [Delete Group](actions/delete-group.md) | DELETE | Deletes an existing group from Google Workspace Admin. |
-| [Get Group](actions/get-group.md) | GET | Retrieves a group from Google Workspace Admin. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves groups from Google Workspace Admin. |
-| [Update Group](actions/update-group.md) | PUT | Updates an existing group in Google Workspace Admin. |
+| [Create Group](actions/create-group.md) | create | Creates a new group in Google Workspace Admin. |
+| [Delete Group](actions/delete-group.md) | delete | Deletes an existing group from Google Workspace Admin. |
+| [Get Group](actions/get-group.md) | read | Retrieves a group from Google Workspace Admin. |
+| [List Groups](actions/list-groups.md) | read | Retrieves groups from Google Workspace Admin. |
+| [Update Group](actions/update-group.md) | update | Updates an existing group in Google Workspace Admin. |
 
 ### Org Units
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Organizational Unit](actions/add-organizational-unit.md) | POST | Creates an organizational unit in Google Workspace Admin. |
-| [Get Organizational Unit](actions/get-organizational-unit.md) | GET | Retrieves an organizational unit from Google Workspace Admin. |
-| [List Organizational Units](actions/list-organizational-units.md) | GET | Retrieves organizational units from Google Workspace Admin. |
-| [Remove Organizational Unit](actions/remove-organizational-unit.md) | DELETE | Deletes an organizational unit from Google Workspace Admin. |
-| [Update Organizational Unit](actions/update-organizational-unit.md) | PUT | Updates an organizational unit in Google Workspace Admin. |
+| [Add Organizational Unit](actions/add-organizational-unit.md) | create | Creates an organizational unit in Google Workspace Admin. |
+| [Get Organizational Unit](actions/get-organizational-unit.md) | read | Retrieves an organizational unit from Google Workspace Admin. |
+| [List Organizational Units](actions/list-organizational-units.md) | read | Retrieves organizational units from Google Workspace Admin. |
+| [Remove Organizational Unit](actions/remove-organizational-unit.md) | delete | Deletes an organizational unit from Google Workspace Admin. |
+| [Update Organizational Unit](actions/update-organizational-unit.md) | update | Updates an organizational unit in Google Workspace Admin. |
 
 ### User Aliases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User Alias](actions/add-user-alias.md) | POST | Adds a user alias in Google Workspace Admin. |
-| [List User Aliases](actions/list-user-aliases.md) | GET | Retrieves a user's aliases from Google Workspace Admin. |
-| [Remove User Alias](actions/remove-user-alias.md) | DELETE | Deletes a user alias from Google Workspace Admin. |
+| [Add User Alias](actions/add-user-alias.md) | create | Adds a user alias in Google Workspace Admin. |
+| [List User Aliases](actions/list-user-aliases.md) | read | Retrieves a user's aliases from Google Workspace Admin. |
+| [Remove User Alias](actions/remove-user-alias.md) | delete | Deletes a user alias from Google Workspace Admin. |
 
 ### User Photos
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Photo](actions/get-user-photo.md) | GET | Retrieves a user's photo from Google Workspace Admin. |
+| [Get User Photo](actions/get-user-photo.md) | read | Retrieves a user's photo from Google Workspace Admin. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in Google Workspace Admin. |
-| [Delete User](actions/delete-user.md) | DELETE | Deletes an existing user from Google Workspace Admin. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Google Workspace Admin. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Google Workspace Admin. |
-| [Undelete User](actions/undelete-user.md) | PUT | Restores a deleted user in Google Workspace Admin. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in Google Workspace Admin. |
+| [Create User](actions/create-user.md) | create | Creates a new user in Google Workspace Admin. |
+| [Delete User](actions/delete-user.md) | delete | Deletes an existing user from Google Workspace Admin. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Google Workspace Admin. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Google Workspace Admin. |
+| [Undelete User](actions/undelete-user.md) | update | Restores a deleted user in Google Workspace Admin. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in Google Workspace Admin. |
 

@@ -3,39 +3,43 @@
 Updates an existing entry in a Memento Database library.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mementoDatabase/latest/actions/update-entry
+POST https://connect.mindcloud.co/v2/universal/apps/mementoDatabase/actions/update-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Memento Database `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Memento Database `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mementoDatabase/latest/actions/update-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mementoDatabase/actions/update-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "libraryId": "string",
-  "entryId": "string",
-  "fields[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "libraryId": "string",
+    "entryId": "string",
+    "fields[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mementoDatabase/latest/actions/update-entry', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mementoDatabase/actions/update-entry/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "libraryId": "string",
-    "entryId": "string",
-    "fields[]": [{}]
+    arguments: {
+      "libraryId": "string",
+      "entryId": "string",
+      "fields[]": [{}]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

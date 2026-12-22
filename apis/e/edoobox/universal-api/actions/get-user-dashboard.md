@@ -3,28 +3,38 @@
 Retrieves a user dashboard from Edoobox.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/edoobox/latest/actions/get-user-dashboard
+POST https://connect.mindcloud.co/v2/universal/apps/edoobox/actions/get-user-dashboard/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Edoobox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Edoobox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/edoobox/latest/actions/get-user-dashboard?connectionId=$CONNECTION_ID&userId=user_3ede73bbc12f_17275262932" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/edoobox/actions/get-user-dashboard/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "user_3ede73bbc12f_17275262932"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userId": "user_3ede73bbc12f_17275262932"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/edoobox/latest/actions/get-user-dashboard?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/edoobox/actions/get-user-dashboard/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "user_3ede73bbc12f_17275262932"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

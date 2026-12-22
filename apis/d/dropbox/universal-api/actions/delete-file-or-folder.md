@@ -3,28 +3,38 @@
 Deletes an existing file or folder from Dropbox.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/dropbox/latest/actions/delete-file-or-folder
+POST https://connect.mindcloud.co/v2/universal/apps/dropbox/actions/delete-file-or-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dropbox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dropbox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/dropbox/latest/actions/delete-file-or-folder?connectionId=$CONNECTION_ID&path=%2FMindCloud%20Dropbox%20Test%2Fdropbox-stage3-20260306-171004%2Fmoved-target.txt" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dropbox/actions/delete-file-or-folder/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "path": "/MindCloud Dropbox Test/dropbox-stage3-20260306-171004/moved-target.txt"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "path": "/MindCloud Dropbox Test/dropbox-stage3-20260306-171004/moved-target.txt"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dropbox/latest/actions/delete-file-or-folder?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dropbox/actions/delete-file-or-folder/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "path": "/MindCloud Dropbox Test/dropbox-stage3-20260306-171004/moved-target.txt"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,32 +3,44 @@
 Retrieves website evolution for a PredictLeads company.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/predictLeads/latest/actions/list-company-website-evolution
+POST https://connect.mindcloud.co/v2/universal/apps/predictLeads/actions/list-company-website-evolution/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PredictLeads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PredictLeads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/predictLeads/latest/actions/list-company-website-evolution?connectionId=$CONNECTION_ID&limit=25&offset=0&companyIdOrDomain=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/predictLeads/actions/list-company-website-evolution/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyIdOrDomain": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "companyIdOrDomain": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/predictLeads/latest/actions/list-company-website-evolution?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/predictLeads/actions/list-company-website-evolution/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyIdOrDomain": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

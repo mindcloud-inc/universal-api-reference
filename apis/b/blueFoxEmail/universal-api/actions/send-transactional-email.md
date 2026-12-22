@@ -3,26 +3,28 @@
 Sends a transactional email through BlueFox Email.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/blueFoxEmail/latest/actions/send-transactional-email
+POST https://connect.mindcloud.co/v2/universal/apps/blueFoxEmail/actions/send-transactional-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BlueFox Email `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BlueFox Email `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/blueFoxEmail/latest/actions/send-transactional-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blueFoxEmail/actions/send-transactional-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "transactionalId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "transactionalId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blueFoxEmail/latest/actions/send-transactional-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blueFoxEmail/actions/send-transactional-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/blueFoxE
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "transactionalId": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "transactionalId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

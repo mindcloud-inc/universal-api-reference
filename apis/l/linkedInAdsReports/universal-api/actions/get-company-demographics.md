@@ -3,35 +3,52 @@
 Retrieves company demographics from LinkedIn Ads Reports.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/linkedInAdsReports/latest/actions/get-company-demographics
+POST https://connect.mindcloud.co/v2/universal/apps/linkedInAdsReports/actions/get-company-demographics/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LinkedIn Ads Reports `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LinkedIn Ads Reports `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linkedInAdsReports/latest/actions/get-company-demographics?connectionId=$CONNECTION_ID&facet=accounts%3DList(urn%253Ali%253AsponsoredAccount%253A123456)&startYear=2026&startMonth=4&startDay=1&endYear=2026&endMonth=4&endDay=26&timeGranularity=DAILY" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkedInAdsReports/actions/get-company-demographics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "facet": "accounts=List(urn%3Ali%3AsponsoredAccount%3A123456)",
+    "startYear": "2026",
+    "startMonth": "4",
+    "startDay": "1",
+    "endYear": "2026",
+    "endMonth": "4",
+    "endDay": "26",
+    "timeGranularity": "DAILY"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "facet": "accounts=List(urn%3Ali%3AsponsoredAccount%3A123456)",
-  "startYear": "2026",
-  "startMonth": "4",
-  "startDay": "1",
-  "endYear": "2026",
-  "endMonth": "4",
-  "endDay": "26",
-  "timeGranularity": "DAILY"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/linkedInAdsReports/latest/actions/get-company-demographics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkedInAdsReports/actions/get-company-demographics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "facet": "accounts=List(urn%3Ali%3AsponsoredAccount%3A123456)",
+      "startYear": "2026",
+      "startMonth": "4",
+      "startDay": "1",
+      "endYear": "2026",
+      "endMonth": "4",
+      "endDay": "26",
+      "timeGranularity": "DAILY"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -39,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

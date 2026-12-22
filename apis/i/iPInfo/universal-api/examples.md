@@ -7,19 +7,26 @@ These examples use the MindCloud API key and IPInfo connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iPInfo/latest/actions/get-lite-my-ip-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iPInfo/actions/get-lite-my-ip-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/iPInfo/latest/actions/get-lite-my-ip-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iPInfo/actions/get-lite-my-ip-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +60,19 @@ See the full [Get Lite My IP Details action reference](actions/get-lite-my-ip-de
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/iPInfo/latest/actions/create-ip-map" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iPInfo/actions/create-ip-map/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ipAddresses": "8.8.8.8\n1.1.1.1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ipAddresses": "8.8.8.8\n1.1.1.1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/iPInfo/latest/actions/create-ip-map', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iPInfo/actions/create-ip-map/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/iPInfo/l
   },
   body: JSON.stringify({
     connectionId,
-    "ipAddresses": "8.8.8.8\n1.1.1.1"
+    arguments: {
+      "ipAddresses": "8.8.8.8\n1.1.1.1"
+    }
   })
 });
 

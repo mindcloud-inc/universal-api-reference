@@ -11,43 +11,50 @@ Search the web, extract content, and run AI agents
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search](actions/search.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/youcom/latest/actions/search?connectionId=$CONNECTION_ID&query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/youcom/actions/search/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "string"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Images](actions/search-images.md) | GET | Retrieves image search results from You.com. |
+| [Search Images](actions/search-images.md) | read | Retrieves image search results from You.com. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ask Advanced Agent](actions/ask-advanced-agent.md) | GET | Retrieves an advanced agent response from You.com. |
-| [Ask Express Agent](actions/ask-express-agent.md) | GET | Retrieves an express agent response from You.com. |
+| [Ask Advanced Agent](actions/ask-advanced-agent.md) | read | Retrieves an advanced agent response from You.com. |
+| [Ask Express Agent](actions/ask-express-agent.md) | read | Retrieves an express agent response from You.com. |
 
 ### Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contents](actions/get-contents.md) | GET | Retrieves page contents from You.com. |
-| [Get Live News](actions/get-live-news.md) | GET | Retrieves live news results from You.com. |
-| [Search](actions/search.md) | GET | Retrieves search results from You.com. |
+| [Get Contents](actions/get-contents.md) | read | Retrieves page contents from You.com. |
+| [Get Live News](actions/get-live-news.md) | read | Retrieves live news results from You.com. |
+| [Search](actions/search.md) | read | Retrieves search results from You.com. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Research](actions/research.md) | GET | Retrieves a research report from You.com. |
+| [Research](actions/research.md) | read | Retrieves a research report from You.com. |
 

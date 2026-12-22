@@ -3,30 +3,32 @@
 Processes uploaded files for an iLovePDFv2 task.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/iLovePDFv2/latest/actions/process-task
+POST https://connect.mindcloud.co/v2/universal/apps/iLovePDFv2/actions/process-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a iLovePDFv2 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a iLovePDFv2 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/iLovePDFv2/latest/actions/process-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iLovePDFv2/actions/process-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "server": "string",
-  "task": "string",
-  "tool": "string",
-  "files[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "server": "string",
+    "task": "string",
+    "tool": "string",
+    "files[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/iLovePDFv2/latest/actions/process-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iLovePDFv2/actions/process-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/iLovePDF
   },
   body: JSON.stringify({
     connectionId,
-    "server": "string",
-    "task": "string",
-    "tool": "string",
-    "files[]": [{}]
+    arguments: {
+      "server": "string",
+      "task": "string",
+      "tool": "string",
+      "files[]": [{}]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

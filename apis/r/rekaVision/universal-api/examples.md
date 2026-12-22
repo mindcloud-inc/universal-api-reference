@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Reka Vision connection described in
 Retrieves the feature catalog from Reka Vision.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rekaVision/latest/actions/get-feature-catalog-v2?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rekaVision/actions/get-feature-catalog-v2/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rekaVision/latest/actions/get-feature-catalog-v2?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rekaVision/actions/get-feature-catalog-v2/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,19 +61,21 @@ See the full [Get Feature Catalog (V2) action reference](actions/get-feature-cat
 Creates highlight reels in Reka Vision.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rekaVision/latest/actions/create-reel-v1" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rekaVision/actions/create-reel-v1/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "videoUrls[]": [
-    "https://example.com"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "videoUrls[]": [
+      "https://example.com"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rekaVision/latest/actions/create-reel-v1', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rekaVision/actions/create-reel-v1/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,7 +83,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rekaVisi
   },
   body: JSON.stringify({
     connectionId,
-    "videoUrls[]": ["https://example.com"]
+    arguments: {
+      "videoUrls[]": ["https://example.com"]
+    }
   })
 });
 

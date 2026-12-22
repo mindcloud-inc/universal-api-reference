@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Electricity Maps connection describ
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/electricityMaps/latest/actions/get-latest-carbon-intensity?connectionId=$CONNECTION_ID&zone=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/electricityMaps/actions/get-latest-carbon-intensity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "zone": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "zone": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/electricityMaps/latest/actions/get-latest-carbon-intensity?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/electricityMaps/actions/get-latest-carbon-intensity/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "zone": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -11,95 +11,100 @@ Send faxes and manage Documo contacts, webhooks, and metadata
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/documo/latest/actions/list-contacts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documo/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### API Keys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create API Key](actions/create-api-key.md) | POST | Creates a new API key in Documo. |
-| [List API Keys](actions/list-api-keys.md) | GET | Retrieves API key records from Documo. |
+| [Create API Key](actions/create-api-key.md) | create | Creates a new API key in Documo. |
+| [List API Keys](actions/list-api-keys.md) | read | Retrieves API key records from Documo. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Documo. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Documo. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contact records from your Documo account. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Documo. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Documo. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from Documo. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contact records from your Documo account. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Documo. |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Custom Field](actions/archive-custom-field.md) | PUT | Archives an existing custom field in Documo. |
-| [Create Custom Field](actions/create-custom-field.md) | POST | Creates a new custom field in Documo. |
-| [Delete Custom Field](actions/delete-custom-field.md) | DELETE | Deletes an existing custom field from Documo. |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves custom field records from Documo. |
+| [Archive Custom Field](actions/archive-custom-field.md) | update | Archives an existing custom field in Documo. |
+| [Create Custom Field](actions/create-custom-field.md) | create | Creates a new custom field in Documo. |
+| [Delete Custom Field](actions/delete-custom-field.md) | delete | Deletes an existing custom field from Documo. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves custom field records from Documo. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload File](actions/upload-file.md) | POST | Uploads a new file to Documo. |
+| [Upload File](actions/upload-file.md) | create | Uploads a new file to Documo. |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST | Creates a new folder in Documo. |
-| [Get Folder Info](actions/get-folder-info.md) | GET | Retrieves folder details and counts from Documo. |
+| [Create Folder](actions/create-folder.md) | create | Creates a new folder in Documo. |
+| [Get Folder Info](actions/get-folder-info.md) | read | Retrieves folder details and counts from Documo. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Fax](actions/send-fax.md) | POST | Creates a new fax message in Documo. |
+| [Send Fax](actions/send-fax.md) | create | Creates a new fax message in Documo. |
 
 ### Phone Numbers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Fax Number](actions/validate-fax-number.md) | GET | Validates a fax number in Documo. |
+| [Validate Fax Number](actions/validate-fax-number.md) | read | Validates a fax number in Documo. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a new tag in Documo. |
-| [Delete Tag](actions/delete-tag.md) | DELETE | Deletes an existing tag from Documo. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves available tag records from Documo. |
+| [Create Tag](actions/create-tag.md) | create | Creates a new tag in Documo. |
+| [Delete Tag](actions/delete-tag.md) | delete | Deletes an existing tag from Documo. |
+| [List Tags](actions/list-tags.md) | read | Retrieves available tag records from Documo. |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cover Pages](actions/list-cover-pages.md) | GET | Retrieves cover page templates from Documo. |
+| [List Cover Pages](actions/list-cover-pages.md) | read | Retrieves cover page templates from Documo. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves current user details from Documo. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves current user details from Documo. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Documo. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Documo. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhook endpoint records from Documo. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Documo. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Documo. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Documo. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhook endpoint records from Documo. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Documo. |
 

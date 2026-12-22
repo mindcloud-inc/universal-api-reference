@@ -3,29 +3,40 @@
 Retrieves study data for a participant in Castor EDC.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/castorEDC/latest/actions/get-participant-study-data-collection
+POST https://connect.mindcloud.co/v2/universal/apps/castorEDC/actions/get-participant-study-data-collection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Castor EDC `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Castor EDC `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/castorEDC/latest/actions/get-participant-study-data-collection?connectionId=$CONNECTION_ID&studyId=string&participantId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/castorEDC/actions/get-participant-study-data-collection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "studyId": "string",
+    "participantId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "studyId": "string",
-  "participantId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/castorEDC/latest/actions/get-participant-study-data-collection?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/castorEDC/actions/get-participant-study-data-collection/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "studyId": "string",
+      "participantId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

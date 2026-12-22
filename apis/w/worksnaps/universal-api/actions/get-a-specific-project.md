@@ -3,28 +3,38 @@
 Retrieves a specific project from Worksnaps.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/worksnaps/latest/actions/get-a-specific-project
+POST https://connect.mindcloud.co/v2/universal/apps/worksnaps/actions/get-a-specific-project/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Worksnaps `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Worksnaps `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/worksnaps/latest/actions/get-a-specific-project?connectionId=$CONNECTION_ID&project_id=124838" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/worksnaps/actions/get-a-specific-project/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project_id": "124838"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "project_id": "124838"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/worksnaps/latest/actions/get-a-specific-project?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/worksnaps/actions/get-a-specific-project/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "project_id": "124838"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

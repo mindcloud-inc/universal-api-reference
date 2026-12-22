@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zoho Cliq connection described in [
 Retrieves the current user status from Zoho Cliq.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoCliq/latest/actions/retrieve-current-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCliq/actions/retrieve-current-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoCliq/latest/actions/retrieve-current-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCliq/actions/retrieve-current-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,29 +55,33 @@ See the full [Retrieve Current Status action reference](actions/retrieve-current
 Adds members to a Zoho Cliq channel.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoCliq/latest/actions/add-channel-members" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCliq/actions/add-channel-members/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channelId": "string",
-  "userIds[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channelId": "string",
+    "userIds[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCliq/latest/actions/add-channel-members', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCliq/actions/add-channel-members/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "channelId": "string",
-    "userIds[]": ["string"]
+    arguments: {
+      "channelId": "string",
+      "userIds[]": ["string"]
+    }
   })
 });
 

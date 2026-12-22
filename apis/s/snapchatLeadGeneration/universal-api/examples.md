@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Snapchat Lead Generation connection
 Retrieves lead generation forms from Snapchat Lead Generation.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/snapchatLeadGeneration/latest/actions/list-lead-generation-forms?connectionId=$CONNECTION_ID&adAccountId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snapchatLeadGeneration/actions/list-lead-generation-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "adAccountId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "adAccountId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/snapchatLeadGeneration/latest/actions/list-lead-generation-forms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/snapchatLeadGeneration/actions/list-lead-generation-forms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "adAccountId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -75,18 +85,20 @@ See the full [List Lead Generation Forms action reference](actions/list-lead-gen
 Creates a lead generation ad in Snapchat Lead Generation.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/snapchatLeadGeneration/latest/actions/create-lead-generation-ad" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snapchatLeadGeneration/actions/create-lead-generation-ad/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "adSquadId": "string",
-  "ads": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "adSquadId": "string",
+    "ads": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/snapchatLeadGeneration/latest/actions/create-lead-generation-ad', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/snapchatLeadGeneration/actions/create-lead-generation-ad/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -94,8 +106,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/snapchat
   },
   body: JSON.stringify({
     connectionId,
-    "adSquadId": "string",
-    "ads": {}
+    arguments: {
+      "adSquadId": "string",
+      "ads": {}
+    }
   })
 });
 

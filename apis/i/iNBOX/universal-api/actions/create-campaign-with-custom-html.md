@@ -3,31 +3,33 @@
 Creates a new INBOX campaign from custom HTML.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/create-campaign-with-custom-html
+POST https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/create-campaign-with-custom-html/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a INBOX `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a INBOX `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/create-campaign-with-custom-html" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/create-campaign-with-custom-html/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/create-campaign-with-custom-html', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/create-campaign-with-custom-html/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

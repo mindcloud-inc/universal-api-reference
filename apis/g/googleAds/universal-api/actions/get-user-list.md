@@ -3,30 +3,42 @@
 Retrieves a user list from Google Ads.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/get-user-list
+POST https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/get-user-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Ads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Ads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/get-user-list?connectionId=$CONNECTION_ID&customerId=1234567890&userListId=1111111111&query=SELECT%20user_list.id%2C%20user_list.name%2C%20user_list.resource_name%20FROM%20user_list%20WHERE%20user_list.id%20%3D%201234567890%20LIMIT%201" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/get-user-list/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "1234567890",
+    "userListId": "1111111111",
+    "query": "SELECT user_list.id, user_list.name, user_list.resource_name FROM user_list WHERE user_list.id = 1234567890 LIMIT 1"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "customerId": "1234567890",
-  "userListId": "1111111111",
-  "query": "SELECT user_list.id, user_list.name, user_list.resource_name FROM user_list WHERE user_list.id = 1234567890 LIMIT 1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleAds/latest/actions/get-user-list?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleAds/actions/get-user-list/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customerId": "1234567890",
+      "userListId": "1111111111",
+      "query": "SELECT user_list.id, user_list.name, user_list.resource_name FROM user_list WHERE user_list.id = 1234567890 LIMIT 1"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 Forwards a message in Umbler Talk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/umblerTalk/latest/actions/forward-message
+POST https://connect.mindcloud.co/v2/universal/apps/umblerTalk/actions/forward-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Umbler Talk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Umbler Talk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/umblerTalk/latest/actions/forward-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/umblerTalk/actions/forward-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatId": "string",
-  "id": "string",
-  "organizationId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatId": "string",
+    "id": "string",
+    "organizationId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/umblerTalk/latest/actions/forward-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/umblerTalk/actions/forward-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/umblerTa
   },
   body: JSON.stringify({
     connectionId,
-    "chatId": "string",
-    "id": "string",
-    "organizationId": "string"
+    arguments: {
+      "chatId": "string",
+      "id": "string",
+      "organizationId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

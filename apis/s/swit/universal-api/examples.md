@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Swit connection described in [authe
 Retrieves teams and member IDs from Swit.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/swit/latest/actions/list-teams?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/swit/actions/list-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/swit/latest/actions/list-teams?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/swit/actions/list-teams/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,29 +63,33 @@ See the full [List Teams action reference](actions/list-teams.md), or [try it in
 Adds users to a team in Swit.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/swit/latest/actions/add-users-to-team" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/swit/actions/add-users-to-team/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "teamId": "string",
-  "userIds[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": "string",
+    "userIds[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/swit/latest/actions/add-users-to-team', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/swit/actions/add-users-to-team/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "teamId": "string",
-    "userIds[]": ["string"]
+    arguments: {
+      "teamId": "string",
+      "userIds[]": ["string"]
+    }
   })
 });
 

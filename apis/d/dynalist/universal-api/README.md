@@ -11,72 +11,77 @@ Dynalist is an outlining and note organization service for documents, folders, i
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Documents And Folders](actions/list-documents-and-folders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dynalist/latest/actions/list-documents-and-folders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynalist/actions/list-documents-and-folders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Read Document](actions/read-document.md) | GET | Retrieves a document from Dynalist. |
+| [Read Document](actions/read-document.md) | read | Retrieves a document from Dynalist. |
 
 ### Document Node
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Edit Document Nodes](actions/batch-edit-document-nodes.md) | PUT | Updates multiple document nodes in Dynalist. |
-| [Delete Node](actions/delete-node.md) | DELETE | Deletes a document node from Dynalist. |
-| [Insert Node](actions/insert-node.md) | POST | Creates a new document node in Dynalist. |
-| [Move Node](actions/move-node.md) | PUT | Moves a document node in Dynalist. |
-| [Update Node](actions/update-node.md) | PUT | Updates a document node in Dynalist. |
+| [Batch Edit Document Nodes](actions/batch-edit-document-nodes.md) | update | Updates multiple document nodes in Dynalist. |
+| [Delete Node](actions/delete-node.md) | delete | Deletes a document node from Dynalist. |
+| [Insert Node](actions/insert-node.md) | create | Creates a new document node in Dynalist. |
+| [Move Node](actions/move-node.md) | update | Moves a document node in Dynalist. |
+| [Update Node](actions/update-node.md) | update | Updates a document node in Dynalist. |
 
 ### Document Or Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Documents And Folders](actions/list-documents-and-folders.md) | GET | Retrieves documents and folders from Dynalist. |
+| [List Documents And Folders](actions/list-documents-and-folders.md) | read | Retrieves documents and folders from Dynalist. |
 
 ### Document Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Documents For Updates](actions/check-documents-for-updates.md) | GET | Checks Dynalist documents for updates. |
+| [Check Documents For Updates](actions/check-documents-for-updates.md) | read | Checks Dynalist documents for updates. |
 
 ### File Or Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Edit Files And Folders](actions/batch-edit-files-and-folders.md) | PUT | Updates multiple files and folders in Dynalist. |
-| [Create File](actions/create-file.md) | POST | Creates a new file or folder in Dynalist. |
-| [Move File](actions/move-file.md) | PUT | Moves a file or folder in Dynalist. |
-| [Rename File](actions/rename-file.md) | PUT | Renames a file or folder in Dynalist. |
+| [Batch Edit Files And Folders](actions/batch-edit-files-and-folders.md) | update | Updates multiple files and folders in Dynalist. |
+| [Create File](actions/create-file.md) | create | Creates a new file or folder in Dynalist. |
+| [Move File](actions/move-file.md) | update | Moves a file or folder in Dynalist. |
+| [Rename File](actions/rename-file.md) | update | Renames a file or folder in Dynalist. |
 
 ### Inbox Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Item To Inbox](actions/send-item-to-inbox.md) | POST | Creates a new inbox item in Dynalist. |
+| [Send Item To Inbox](actions/send-item-to-inbox.md) | create | Creates a new inbox item in Dynalist. |
 
 ### Preference
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Preference](actions/get-preference.md) | GET | Retrieves a preference value from Dynalist. |
-| [Set Preference](actions/set-preference.md) | PUT | Updates a preference value in Dynalist. |
+| [Get Preference](actions/get-preference.md) | read | Retrieves a preference value from Dynalist. |
+| [Set Preference](actions/set-preference.md) | update | Updates a preference value in Dynalist. |
 
 ### Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload File](actions/upload-file.md) | POST | Uploads a file to Dynalist. |
+| [Upload File](actions/upload-file.md) | create | Uploads a file to Dynalist. |
 

@@ -3,28 +3,30 @@
 Creates a new vend transaction in Dataway.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dataway/latest/actions/vend-service
+POST https://connect.mindcloud.co/v2/universal/apps/dataway/actions/vend-service/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dataway `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dataway `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dataway/latest/actions/vend-service" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataway/actions/vend-service/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "service_slug": "string",
-  "biller_identifier": "string",
-  "amount": "string",
-  "reference": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "service_slug": "string",
+    "biller_identifier": "string",
+    "amount": "string",
+    "reference": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataway/latest/actions/vend-service', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataway/actions/vend-service/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dataway/
   },
   body: JSON.stringify({
     connectionId,
-    "service_slug": "string",
-    "biller_identifier": "string",
-    "amount": "string",
-    "reference": "string"
+    arguments: {
+      "service_slug": "string",
+      "biller_identifier": "string",
+      "amount": "string",
+      "reference": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

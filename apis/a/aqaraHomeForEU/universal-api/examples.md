@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Aqara Home for EU connection descri
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aqaraHomeForEU/latest/actions/query-device-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForEU/actions/query-device-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aqaraHomeForEU/latest/actions/query-device-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForEU/actions/query-device-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,23 +59,25 @@ See the full [Get Device Info action reference](actions/query-device-info.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aqaraHomeForEU/latest/actions/config-auth-create-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForEU/actions/config-auth-create-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aqaraHomeForEU/latest/actions/config-auth-create-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aqaraHomeForEU/actions/config-auth-create-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

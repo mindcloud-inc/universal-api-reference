@@ -11,23 +11,30 @@ Check whether UK VAT registration numbers are valid, retrieve registered busines
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check VAT Registration](actions/check-vat-registration.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uKCheckVAT/latest/actions/check-vat-registration?connectionId=$CONNECTION_ID&targetVrn=553557881" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uKCheckVAT/actions/check-vat-registration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetVrn": "553557881"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Vat Registered Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check VAT Registration](actions/check-vat-registration.md) | GET |  |
-| [Check VAT Registration With Reference Number](actions/check-vat-registration-with-reference-number.md) | GET |  |
+| [Check VAT Registration](actions/check-vat-registration.md) | read |  |
+| [Check VAT Registration With Reference Number](actions/check-vat-registration-with-reference-number.md) | read |  |
 

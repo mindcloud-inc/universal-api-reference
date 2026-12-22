@@ -11,181 +11,186 @@ Codeberg is a Forgejo-powered source code hosting platform for repositories, iss
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/codeberg/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/codeberg/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Activitypub
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get ActivityPub Instance Actor](actions/get-activitypub-instance-actor.md) | GET |  |
+| [Get ActivityPub Instance Actor](actions/get-activitypub-instance-actor.md) | read |  |
 
 ### Artifact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Current User Quota Artifacts](actions/list-current-user-quota-artifacts.md) | GET |  |
+| [List Current User Quota Artifacts](actions/list-current-user-quota-artifacts.md) | read |  |
 
 ### Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Current User Quota Attachments](actions/list-current-user-quota-attachments.md) | GET |  |
+| [List Current User Quota Attachments](actions/list-current-user-quota-attachments.md) | read |  |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Emails](actions/list-user-emails.md) | GET |  |
+| [List User Emails](actions/list-user-emails.md) | read |  |
 
 ### Gpg Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Current User GPG Keys](actions/list-current-user-gpg-keys.md) | GET |  |
+| [List Current User GPG Keys](actions/list-current-user-gpg-keys.md) | read |  |
 
 ### Instance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Node Info](actions/get-node-info.md) | GET |  |
+| [Get Node Info](actions/get-node-info.md) | read |  |
 
 ### Issue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Issues](actions/search-issues.md) | GET |  |
+| [Search Issues](actions/search-issues.md) | read |  |
 
 ### Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check New Notifications](actions/check-new-notifications.md) | GET |  |
-| [List Notifications](actions/list-notifications.md) | GET |  |
+| [Check New Notifications](actions/check-new-notifications.md) | read |  |
+| [List Notifications](actions/list-notifications.md) | read |  |
 
 ### Oauth2 Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User OAuth2 Applications](actions/list-user-oauth2-applications.md) | GET |  |
+| [List User OAuth2 Applications](actions/list-user-oauth2-applications.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Current User Organizations](actions/list-current-user-organizations.md) | GET |  |
-| [List Organizations](actions/list-organizations.md) | GET |  |
+| [List Current User Organizations](actions/list-current-user-organizations.md) | read |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
 
 ### Package
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Current User Quota Packages](actions/list-current-user-quota-packages.md) | GET |  |
+| [List Current User Quota Packages](actions/list-current-user-quota-packages.md) | read |  |
 
 ### Public Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Current User Public Keys](actions/list-current-user-public-keys.md) | GET |  |
+| [List Current User Public Keys](actions/list-current-user-public-keys.md) | read |  |
 
 ### Quota
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User Quota](actions/get-current-user-quota.md) | GET |  |
+| [Get Current User Quota](actions/get-current-user-quota.md) | read |  |
 
 ### Repository
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Current User Repositories](actions/list-current-user-repositories.md) | GET |  |
-| [List Starred Repositories](actions/list-starred-repositories.md) | GET |  |
-| [List Watched Repositories](actions/list-watched-repositories.md) | GET |  |
-| [Search Repositories](actions/search-repositories.md) | GET |  |
+| [List Current User Repositories](actions/list-current-user-repositories.md) | read |  |
+| [List Starred Repositories](actions/list-starred-repositories.md) | read |  |
+| [List Watched Repositories](actions/list-watched-repositories.md) | read |  |
+| [Search Repositories](actions/search-repositories.md) | read |  |
 
 ### Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Settings](actions/get-api-settings.md) | GET |  |
-| [Get Attachment Settings](actions/get-attachment-settings.md) | GET |  |
-| [Get Repository Settings](actions/get-repository-settings.md) | GET |  |
-| [Get UI Settings](actions/get-ui-settings.md) | GET |  |
+| [Get API Settings](actions/get-api-settings.md) | read |  |
+| [Get Attachment Settings](actions/get-attachment-settings.md) | read |  |
+| [Get Repository Settings](actions/get-repository-settings.md) | read |  |
+| [Get UI Settings](actions/get-ui-settings.md) | read |  |
 
 ### Signing Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default GPG Signing Key](actions/get-default-gpg-signing-key.md) | GET |  |
-| [Get Default SSH Signing Key](actions/get-default-ssh-signing-key.md) | GET |  |
+| [Get Default GPG Signing Key](actions/get-default-gpg-signing-key.md) | read |  |
+| [Get Default SSH Signing Key](actions/get-default-ssh-signing-key.md) | read |  |
 
 ### Stopwatch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Stopwatches](actions/list-stopwatches.md) | GET |  |
+| [List Stopwatches](actions/list-stopwatches.md) | read |  |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Teams](actions/list-user-teams.md) | GET |  |
+| [List User Teams](actions/list-user-teams.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Gitignore Templates](actions/list-gitignore-templates.md) | GET |  |
-| [List Label Templates](actions/list-label-templates.md) | GET |  |
-| [List License Templates](actions/list-license-templates.md) | GET |  |
+| [List Gitignore Templates](actions/list-gitignore-templates.md) | read |  |
+| [List Label Templates](actions/list-label-templates.md) | read |  |
+| [List License Templates](actions/list-license-templates.md) | read |  |
 
 ### Tracked Time
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Tracked Times](actions/list-user-tracked-times.md) | GET |  |
+| [List User Tracked Times](actions/list-user-tracked-times.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [List Blocked Users](actions/list-blocked-users.md) | GET |  |
-| [List Current User Followers](actions/list-current-user-followers.md) | GET |  |
-| [List Current User Following](actions/list-current-user-following.md) | GET |  |
-| [Search Users](actions/search-users.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [List Blocked Users](actions/list-blocked-users.md) | read |  |
+| [List Current User Followers](actions/list-current-user-followers.md) | read |  |
+| [List Current User Following](actions/list-current-user-following.md) | read |  |
+| [Search Users](actions/search-users.md) | read |  |
 
 ### User Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User Settings](actions/get-current-user-settings.md) | GET |  |
+| [Get Current User Settings](actions/get-current-user-settings.md) | read |  |
 
 ### Variable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Actions Variables](actions/list-user-actions-variables.md) | GET |  |
+| [List User Actions Variables](actions/list-user-actions-variables.md) | read |  |
 
 ### Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Forgejo Version](actions/get-forgejo-version.md) | GET |  |
+| [Get Forgejo Version](actions/get-forgejo-version.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Current User Webhooks](actions/list-current-user-webhooks.md) | GET |  |
+| [List Current User Webhooks](actions/list-current-user-webhooks.md) | read |  |
 

@@ -3,26 +3,28 @@
 Creates a dispute for a rejected submission in TaskForce.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/taskForce/latest/actions/create-dispute
+POST https://connect.mindcloud.co/v2/universal/apps/taskForce/actions/create-dispute/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TaskForce `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TaskForce `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/taskForce/latest/actions/create-dispute" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/taskForce/actions/create-dispute/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reason": "string",
-  "submissionId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reason": "string",
+    "submissionId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/taskForce/latest/actions/create-dispute', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/taskForce/actions/create-dispute/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/taskForc
   },
   body: JSON.stringify({
     connectionId,
-    "reason": "string",
-    "submissionId": "string"
+    arguments: {
+      "reason": "string",
+      "submissionId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

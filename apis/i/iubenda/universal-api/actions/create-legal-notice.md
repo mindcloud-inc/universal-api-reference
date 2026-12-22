@@ -3,26 +3,28 @@
 Creates a legal notice in iubenda.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/iubenda/latest/actions/create-legal-notice
+POST https://connect.mindcloud.co/v2/universal/apps/iubenda/actions/create-legal-notice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a iubenda `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a iubenda `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/iubenda/latest/actions/create-legal-notice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iubenda/actions/create-legal-notice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "identifier": "privacy_policy_v1",
-  "content": "We collect your email address to send product updates."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "privacy_policy_v1",
+    "content": "We collect your email address to send product updates."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/iubenda/latest/actions/create-legal-notice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iubenda/actions/create-legal-notice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/iubenda/
   },
   body: JSON.stringify({
     connectionId,
-    "identifier": "privacy_policy_v1",
-    "content": "We collect your email address to send product updates."
+    arguments: {
+      "identifier": "privacy_policy_v1",
+      "content": "We collect your email address to send product updates."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

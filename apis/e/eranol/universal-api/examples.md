@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Eranol connection described in [aut
 Verifies whether your Eranol API key is valid.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eranol/latest/actions/verify-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eranol/actions/verify-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eranol/latest/actions/verify-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eranol/actions/verify-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [Verify API Key action reference](actions/verify-api-key.md), or [t
 Creates a background audio job in Eranol.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eranol/latest/actions/add-background-audio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eranol/actions/add-background-audio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "video_url": "https://example.com",
-  "bg_audio_url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "video_url": "https://example.com",
+    "bg_audio_url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eranol/latest/actions/add-background-audio', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eranol/actions/add-background-audio/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eranol/l
   },
   body: JSON.stringify({
     connectionId,
-    "video_url": "https://example.com",
-    "bg_audio_url": "https://example.com"
+    arguments: {
+      "video_url": "https://example.com",
+      "bg_audio_url": "https://example.com"
+    }
   })
 });
 

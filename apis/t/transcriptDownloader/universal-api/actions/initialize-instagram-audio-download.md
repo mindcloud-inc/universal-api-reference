@@ -3,25 +3,27 @@
 Creates an Instagram audio download in Transcript Downloader.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/initialize-instagram-audio-download
+POST https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/initialize-instagram-audio-download/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Transcript Downloader `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Transcript Downloader `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/initialize-instagram-audio-download" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/initialize-instagram-audio-download/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/initialize-instagram-audio-download', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/initialize-instagram-audio-download/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/transcri
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com"
+    arguments: {
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

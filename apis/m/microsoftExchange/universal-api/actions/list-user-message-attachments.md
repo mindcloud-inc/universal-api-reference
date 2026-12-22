@@ -3,29 +3,40 @@
 Finds the attachments on a message in a user's mailbox.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/list-user-message-attachments
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/list-user-message-attachments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Exchange `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Exchange `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/list-user-message-attachments?connectionId=$CONNECTION_ID&userIdOrPrincipalName=user%40company.com%20or%20Entra%20user%20id&messageId=AAMkAG..." \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/list-user-message-attachments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userIdOrPrincipalName": "user@company.com or Entra user id",
+    "messageId": "AAMkAG..."
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userIdOrPrincipalName": "user@company.com or Entra user id",
-  "messageId": "AAMkAG..."
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/list-user-message-attachments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/list-user-message-attachments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userIdOrPrincipalName": "user@company.com or Entra user id",
+      "messageId": "AAMkAG..."
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

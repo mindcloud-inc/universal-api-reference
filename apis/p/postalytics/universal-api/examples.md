@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Postalytics connection described in
 Retrieves your authenticated Postalytics account details.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/postalytics/latest/actions/get-my-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postalytics/actions/get-my-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/postalytics/latest/actions/get-my-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postalytics/actions/get-my-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,23 +64,25 @@ See the full [Get My Account action reference](actions/get-my-account.md), or [t
 Creates a suppression list in Postalytics.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postalytics/latest/actions/create-suppression-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postalytics/actions/create-suppression-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postalytics/latest/actions/create-suppression-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postalytics/actions/create-suppression-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

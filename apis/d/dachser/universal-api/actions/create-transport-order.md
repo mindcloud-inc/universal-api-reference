@@ -3,33 +3,35 @@
 Creates a new transport order in Dachser.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dachser/latest/actions/create-transport-order
+POST https://connect.mindcloud.co/v2/universal/apps/dachser/actions/create-transport-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dachser `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dachser `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dachser/latest/actions/create-transport-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dachser/actions/create-transport-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "basket": "string",
-  "transportDate": "2026-05-07T12:00:00.000Z",
-  "division": "string",
-  "product": "string",
-  "term": "string",
-  "consignee": {},
-  "transportOrderLines[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "basket": "string",
+    "transportDate": "2026-05-07T12:00:00.000Z",
+    "division": "string",
+    "product": "string",
+    "term": "string",
+    "consignee": {},
+    "transportOrderLines[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dachser/latest/actions/create-transport-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dachser/actions/create-transport-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -37,13 +39,15 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dachser/
   },
   body: JSON.stringify({
     connectionId,
-    "basket": "string",
-    "transportDate": "2026-05-07T12:00:00.000Z",
-    "division": "string",
-    "product": "string",
-    "term": "string",
-    "consignee": {},
-    "transportOrderLines[]": [{}]
+    arguments: {
+      "basket": "string",
+      "transportDate": "2026-05-07T12:00:00.000Z",
+      "division": "string",
+      "product": "string",
+      "term": "string",
+      "consignee": {},
+      "transportOrderLines[]": [{}]
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

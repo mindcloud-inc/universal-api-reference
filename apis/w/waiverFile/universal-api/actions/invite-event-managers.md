@@ -3,28 +3,30 @@
 Invites event managers to an event in WaiverFile.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/invite-event-managers
+POST https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/invite-event-managers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WaiverFile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WaiverFile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/invite-event-managers" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/invite-event-managers/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventID": "string",
-  "emailAddresses": "ava@example.com",
-  "managerEmailMessage": "ava@example.com",
-  "skipSendingEmailIfAccountExists": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventID": "string",
+    "emailAddresses": "ava@example.com",
+    "managerEmailMessage": "ava@example.com",
+    "skipSendingEmailIfAccountExists": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/invite-event-managers', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/invite-event-managers/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/waiverFi
   },
   body: JSON.stringify({
     connectionId,
-    "eventID": "string",
-    "emailAddresses": "ava@example.com",
-    "managerEmailMessage": "ava@example.com",
-    "skipSendingEmailIfAccountExists": true
+    arguments: {
+      "eventID": "string",
+      "emailAddresses": "ava@example.com",
+      "managerEmailMessage": "ava@example.com",
+      "skipSendingEmailIfAccountExists": true
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

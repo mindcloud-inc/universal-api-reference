@@ -7,22 +7,34 @@ These examples use the MindCloud API key and Google Cloud Pub/Sub connection des
 Retrieves topics from Google Cloud Pub/Sub.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleCloudPubSub/latest/actions/list-topics?connectionId=$CONNECTION_ID&limit=25&offset=0&project=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleCloudPubSub/actions/list-topics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "project": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleCloudPubSub/latest/actions/list-topics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleCloudPubSub/actions/list-topics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "project": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -132,25 +144,29 @@ See the full [List Topics action reference](actions/list-topics.md), or [try it 
 Acknowledges subscription messages in Google Cloud Pub/Sub.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/googleCloudPubSub/latest/actions/acknowledge-messages" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleCloudPubSub/actions/acknowledge-messages/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subscription": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscription": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleCloudPubSub/latest/actions/acknowledge-messages', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleCloudPubSub/actions/acknowledge-messages/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "subscription": "string"
+    arguments: {
+      "subscription": "string"
+    }
   })
 });
 

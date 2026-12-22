@@ -3,28 +3,38 @@
 Retrieves a saved audience from Reddit Ads.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/redditAds/latest/actions/get-saved-audience
+POST https://connect.mindcloud.co/v2/universal/apps/redditAds/actions/get-saved-audience/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Reddit Ads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Reddit Ads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/redditAds/latest/actions/get-saved-audience?connectionId=$CONNECTION_ID&savedAudienceId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/redditAds/actions/get-saved-audience/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "savedAudienceId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "savedAudienceId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/redditAds/latest/actions/get-saved-audience?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/redditAds/actions/get-saved-audience/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "savedAudienceId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

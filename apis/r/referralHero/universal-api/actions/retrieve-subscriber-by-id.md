@@ -3,29 +3,40 @@
 Retrieves a subscriber from ReferralHero by ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/referralHero/latest/actions/retrieve-subscriber-by-id
+POST https://connect.mindcloud.co/v2/universal/apps/referralHero/actions/retrieve-subscriber-by-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ReferralHero `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ReferralHero `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/referralHero/latest/actions/retrieve-subscriber-by-id?connectionId=$CONNECTION_ID&subscriberId=string&uuid=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/referralHero/actions/retrieve-subscriber-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscriberId": "string",
+    "uuid": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "subscriberId": "string",
-  "uuid": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/referralHero/latest/actions/retrieve-subscriber-by-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/referralHero/actions/retrieve-subscriber-by-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "subscriberId": "string",
+      "uuid": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

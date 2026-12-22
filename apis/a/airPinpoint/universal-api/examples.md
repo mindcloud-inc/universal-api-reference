@@ -7,21 +7,30 @@ These examples use the MindCloud API key and AirPinpoint connection described in
 Retrieves trackable devices linked to AirPinpoint.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/list-trackables?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/list-trackables/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/list-trackables?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/list-trackables/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -75,23 +84,25 @@ See the full [List Trackables action reference](actions/list-trackables.md), or 
 Creates a geofence for AirPinpoint trackables.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/create-geofence" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/create-geofence/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "latitude": 1,
-  "longitude": 1,
-  "name": "Ava Chen",
-  "radius": 1,
-  "trackableId[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "latitude": 1,
+    "longitude": 1,
+    "name": "Ava Chen",
+    "radius": 1,
+    "trackableId[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/create-geofence', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/create-geofence/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -99,11 +110,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/airPinpo
   },
   body: JSON.stringify({
     connectionId,
-    "latitude": 1,
-    "longitude": 1,
-    "name": "Ava Chen",
-    "radius": 1,
-    "trackableId[]": ["string"]
+    arguments: {
+      "latitude": 1,
+      "longitude": 1,
+      "name": "Ava Chen",
+      "radius": 1,
+      "trackableId[]": ["string"]
+    }
   })
 });
 

@@ -3,25 +3,27 @@
 Creates a new favorite design in PostcardMania.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/postcardMania/latest/actions/add-favorite
+POST https://connect.mindcloud.co/v2/universal/apps/postcardMania/actions/add-favorite/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PostcardMania `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PostcardMania `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postcardMania/latest/actions/add-favorite" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postcardMania/actions/add-favorite/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "designID": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "designID": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postcardMania/latest/actions/add-favorite', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postcardMania/actions/add-favorite/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/postcard
   },
   body: JSON.stringify({
     connectionId,
-    "designID": 1
+    arguments: {
+      "designID": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

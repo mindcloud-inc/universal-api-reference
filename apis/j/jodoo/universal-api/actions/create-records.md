@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/jodoo/latest/actions/create-records
+POST https://connect.mindcloud.co/v2/universal/apps/jodoo/actions/create-records/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jodoo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jodoo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jodoo/latest/actions/create-records" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jodoo/actions/create-records/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "69c4042cce7f5503d03455c1",
-  "entryId": "63e809d2b8c3070007093940",
-  "dataList": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "69c4042cce7f5503d03455c1",
+    "entryId": "63e809d2b8c3070007093940",
+    "dataList": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jodoo/latest/actions/create-records', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jodoo/actions/create-records/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jodoo/la
   },
   body: JSON.stringify({
     connectionId,
-    "appId": "69c4042cce7f5503d03455c1",
-    "entryId": "63e809d2b8c3070007093940",
-    "dataList": "[object Object]"
+    arguments: {
+      "appId": "69c4042cce7f5503d03455c1",
+      "entryId": "63e809d2b8c3070007093940",
+      "dataList": "[object Object]"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

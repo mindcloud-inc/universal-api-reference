@@ -11,33 +11,38 @@ Manage calendar events and scheduling
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Calendar Configuration](actions/get-calendar-configuration.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/teamUp/latest/actions/get-calendar-configuration?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teamUp/actions/get-calendar-configuration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Calendar Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in TeamUp. |
-| [Delete Event](actions/delete-event.md) | DELETE | Deletes an existing event from TeamUp. |
-| [Get Event](actions/get-event.md) | GET | Retrieves a single event from TeamUp. |
-| [Get Event Page URL](actions/get-event-page-url.md) | GET | Retrieves the page URL for a TeamUp event. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from a TeamUp calendar by date range. |
-| [Update Event](actions/update-event.md) | PUT | Updates an existing event in TeamUp. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in TeamUp. |
+| [Delete Event](actions/delete-event.md) | delete | Deletes an existing event from TeamUp. |
+| [Get Event](actions/get-event.md) | read | Retrieves a single event from TeamUp. |
+| [Get Event Page URL](actions/get-event-page-url.md) | read | Retrieves the page URL for a TeamUp event. |
+| [List Events](actions/list-events.md) | read | Retrieves events from a TeamUp calendar by date range. |
+| [Update Event](actions/update-event.md) | update | Updates an existing event in TeamUp. |
 
 ### Calendars
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calendar Configuration](actions/get-calendar-configuration.md) | GET | Retrieves configuration for a TeamUp calendar. |
+| [Get Calendar Configuration](actions/get-calendar-configuration.md) | read | Retrieves configuration for a TeamUp calendar. |
 

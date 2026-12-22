@@ -11,60 +11,65 @@ BulkSMS.com provides a JSON REST API for sending and receiving SMS messages, man
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Profile](actions/get-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bulkSMS/latest/actions/get-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bulkSMS/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Attachment Upload Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Attachment Upload URL](actions/create-attachment-upload-url.md) | POST | Creates a signed BulkSMS attachment upload URL. |
+| [Create Attachment Upload URL](actions/create-attachment-upload-url.md) | create | Creates a signed BulkSMS attachment upload URL. |
 
 ### Blocked Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Blocked Numbers](actions/create-blocked-numbers.md) | POST | Creates blocked phone numbers in BulkSMS. |
-| [List Blocked Numbers](actions/list-blocked-numbers.md) | GET | Retrieves blocked phone numbers from BulkSMS. |
+| [Create Blocked Numbers](actions/create-blocked-numbers.md) | create | Creates blocked phone numbers in BulkSMS. |
+| [List Blocked Numbers](actions/list-blocked-numbers.md) | read | Retrieves blocked phone numbers from BulkSMS. |
 
 ### Credit Transfer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Transfer Credits](actions/transfer-credits.md) | POST | Transfers credits to another BulkSMS account. |
+| [Transfer Credits](actions/transfer-credits.md) | create | Transfers credits to another BulkSMS account. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Related Messages](actions/list-related-messages.md) | GET | Retrieves received messages related to a sent BulkSMS message. |
-| [Retrieve Messages](actions/retrieve-messages.md) | GET | Retrieves sent or received messages from BulkSMS. |
-| [Send Messages](actions/send-messages.md) | POST | Sends one or more messages through BulkSMS. |
-| [Show Message](actions/show-message.md) | GET | Retrieves a message from BulkSMS by ID. |
+| [List Related Messages](actions/list-related-messages.md) | read | Retrieves received messages related to a sent BulkSMS message. |
+| [Retrieve Messages](actions/retrieve-messages.md) | read | Retrieves sent or received messages from BulkSMS. |
+| [Send Messages](actions/send-messages.md) | create | Sends one or more messages through BulkSMS. |
+| [Show Message](actions/show-message.md) | read | Retrieves a message from BulkSMS by ID. |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile](actions/get-profile.md) | GET | Retrieves your account profile from BulkSMS. |
+| [Get Profile](actions/get-profile.md) | read | Retrieves your account profile from BulkSMS. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in BulkSMS. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from BulkSMS. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks configured for your BulkSMS account. |
-| [Read Webhook](actions/read-webhook.md) | GET | Retrieves a webhook from BulkSMS by ID. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in BulkSMS. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in BulkSMS. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from BulkSMS. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks configured for your BulkSMS account. |
+| [Read Webhook](actions/read-webhook.md) | read | Retrieves a webhook from BulkSMS by ID. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in BulkSMS. |
 

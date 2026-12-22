@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Listclean connection described in [
 Retrieves remaining account credits from Listclean.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/listclean/latest/actions/get-remaining-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/listclean/actions/get-remaining-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/listclean/latest/actions/get-remaining-credits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/listclean/actions/get-remaining-credits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,21 +53,23 @@ See the full [Get Remaining Credits action reference](actions/get-remaining-cred
 Starts a CSV upload in Listclean.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/listclean/latest/actions/start-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/listclean/actions/start-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filename": "My file.csv",
-  "file_type": "csv",
-  "total_chunk_count": "24",
-  "max_chunk_size": "64000",
-  "email_column_index": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "My file.csv",
+    "file_type": "csv",
+    "total_chunk_count": "24",
+    "max_chunk_size": "64000",
+    "email_column_index": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/listclean/latest/actions/start-upload', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/listclean/actions/start-upload/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,11 +77,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/listclea
   },
   body: JSON.stringify({
     connectionId,
-    "filename": "My file.csv",
-    "file_type": "csv",
-    "total_chunk_count": "24",
-    "max_chunk_size": "64000",
-    "email_column_index": "0"
+    arguments: {
+      "filename": "My file.csv",
+      "file_type": "csv",
+      "total_chunk_count": "24",
+      "max_chunk_size": "64000",
+      "email_column_index": "0"
+    }
   })
 });
 

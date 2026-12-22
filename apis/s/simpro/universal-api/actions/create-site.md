@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/simpro/latest/actions/create-site
+POST https://connect.mindcloud.co/v2/universal/apps/simpro/actions/create-site/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Simpro `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Simpro `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/simpro/latest/actions/create-site" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simpro/actions/create-site/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": "0",
-  "Name": "MindCloud Test Site"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "0",
+    "Name": "MindCloud Test Site"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/simpro/latest/actions/create-site', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/simpro/actions/create-site/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/simpro/l
   },
   body: JSON.stringify({
     connectionId,
-    "companyId": "0",
-    "Name": "MindCloud Test Site"
+    arguments: {
+      "companyId": "0",
+      "Name": "MindCloud Test Site"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

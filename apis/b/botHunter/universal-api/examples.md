@@ -7,20 +7,30 @@ These examples use the MindCloud API key and BotHunter connection described in [
 Retrieves a BotHunter community variable value.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/get-community-variable?connectionId=$CONNECTION_ID&varId=607d97c6a01c6a25972ed95e" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/get-community-variable/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "varId": "607d97c6a01c6a25972ed95e"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "varId": "607d97c6a01c6a25972ed95e"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/get-community-variable?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/get-community-variable/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "varId": "607d97c6a01c6a25972ed95e"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +58,21 @@ See the full [Get Community Variable action reference](actions/get-community-var
 Creates a BotHunter bot enrollment for a user in a specified channel.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/add-user-to-bot" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/add-user-to-bot/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "botId": "607d97c6a01c6a25972ed95e",
-  "uid": "102036383",
-  "channel": "VK"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "botId": "607d97c6a01c6a25972ed95e",
+    "uid": "102036383",
+    "channel": "VK"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/add-user-to-bot', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/add-user-to-bot/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +80,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/botHunte
   },
   body: JSON.stringify({
     connectionId,
-    "botId": "607d97c6a01c6a25972ed95e",
-    "uid": "102036383",
-    "channel": "VK"
+    arguments: {
+      "botId": "607d97c6a01c6a25972ed95e",
+      "uid": "102036383",
+      "channel": "VK"
+    }
   })
 });
 

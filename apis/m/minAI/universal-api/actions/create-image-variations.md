@@ -3,25 +3,27 @@
 Creates image variations from an uploaded image in 1minAI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/minAI/latest/actions/create-image-variations
+POST https://connect.mindcloud.co/v2/universal/apps/minAI/actions/create-image-variations/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 1minAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 1minAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/minAI/latest/actions/create-image-variations" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/minAI/actions/create-image-variations/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageUrl": "images/2025_10_22_11_15_29_408_cat.png"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageUrl": "images/2025_10_22_11_15_29_408_cat.png"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/minAI/latest/actions/create-image-variations', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/minAI/actions/create-image-variations/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/minAI/la
   },
   body: JSON.stringify({
     connectionId,
-    "imageUrl": "images/2025_10_22_11_15_29_408_cat.png"
+    arguments: {
+      "imageUrl": "images/2025_10_22_11_15_29_408_cat.png"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,62 +11,69 @@ Extract transcripts, audio, and profile metadata from YouTube and Instagram
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get YouTube Channel Profile](actions/get-you-tube-channel-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/transcriptDownloader/latest/actions/get-you-tube-channel-profile?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/transcriptDownloader/actions/get-you-tube-channel-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (11)
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get YouTube Channel Profile](actions/get-you-tube-channel-profile.md) | GET | Retrieves a YouTube channel profile from Transcript Downloader. |
+| [Get YouTube Channel Profile](actions/get-you-tube-channel-profile.md) | read | Retrieves a YouTube channel profile from Transcript Downloader. |
 
 ### Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Download](actions/get-download.md) | GET | Retrieves a download from Transcript Downloader. |
-| [Initialize Instagram Audio Download](actions/initialize-instagram-audio-download.md) | POST | Creates an Instagram audio download in Transcript Downloader. |
-| [Initialize YouTube Audio Download](actions/initialize-you-tube-audio-download.md) | POST | Creates a YouTube audio download in Transcript Downloader. |
+| [Get Download](actions/get-download.md) | read | Retrieves a download from Transcript Downloader. |
+| [Initialize Instagram Audio Download](actions/initialize-instagram-audio-download.md) | create | Creates an Instagram audio download in Transcript Downloader. |
+| [Initialize YouTube Audio Download](actions/initialize-you-tube-audio-download.md) | create | Creates a YouTube audio download in Transcript Downloader. |
 
 ### Instagram Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Instagram Content](actions/get-instagram-content.md) | GET | Retrieves Instagram content metadata from Transcript Downloader. |
-| [List Instagram Posts and Reels](actions/list-instagram-posts-and-reels.md) | GET | Retrieves Instagram posts and reels from Transcript Downloader. |
+| [Get Instagram Content](actions/get-instagram-content.md) | read | Retrieves Instagram content metadata from Transcript Downloader. |
+| [List Instagram Posts and Reels](actions/list-instagram-posts-and-reels.md) | read | Retrieves Instagram posts and reels from Transcript Downloader. |
 
 ### Instagram Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Instagram Profile](actions/get-instagram-profile.md) | GET | Retrieves an Instagram profile from Transcript Downloader. |
+| [Get Instagram Profile](actions/get-instagram-profile.md) | read | Retrieves an Instagram profile from Transcript Downloader. |
 
 ### Speaker Transcript
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transcript with Speaker Labels](actions/create-transcript-with-speaker-labels.md) | POST | Creates a transcript with speaker labels in Transcript Downloader. |
+| [Create Transcript with Speaker Labels](actions/create-transcript-with-speaker-labels.md) | create | Creates a transcript with speaker labels in Transcript Downloader. |
 
 ### Transcript
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create YouTube Transcript](actions/create-you-tube-transcript.md) | POST | Creates a YouTube transcript in Transcript Downloader. |
-| [Get YouTube Transcript](actions/get-you-tube-transcript.md) | GET | Retrieves a YouTube transcript from Transcript Downloader. |
+| [Create YouTube Transcript](actions/create-you-tube-transcript.md) | create | Creates a YouTube transcript in Transcript Downloader. |
+| [Get YouTube Transcript](actions/get-you-tube-transcript.md) | read | Retrieves a YouTube transcript from Transcript Downloader. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Webhook URL](actions/test-webhook-url.md) | POST | Tests a webhook URL in Transcript Downloader. |
+| [Test Webhook URL](actions/test-webhook-url.md) | create | Tests a webhook URL in Transcript Downloader. |
 

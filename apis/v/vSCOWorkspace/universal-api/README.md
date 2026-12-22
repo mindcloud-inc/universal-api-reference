@@ -11,86 +11,91 @@ Manage studio leads, jobs, galleries, orders, and payments
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Studio](actions/get-my-studio.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vSCOWorkspace/latest/actions/get-my-studio?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vSCOWorkspace/actions/get-my-studio/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in VSCO Workspace. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from VSCO Workspace. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from VSCO Workspace. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in VSCO Workspace. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in VSCO Workspace. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from VSCO Workspace. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from VSCO Workspace. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in VSCO Workspace. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in VSCO Workspace. |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from VSCO Workspace. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from VSCO Workspace. |
-| [Update Event](actions/update-event.md) | PUT | Updates an existing event in VSCO Workspace. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in VSCO Workspace. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from VSCO Workspace. |
+| [List Events](actions/list-events.md) | read | Retrieves events from VSCO Workspace. |
+| [Update Event](actions/update-event.md) | update | Updates an existing event in VSCO Workspace. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create File](actions/create-file.md) | POST | Creates a new file in VSCO Workspace. |
-| [Get File](actions/get-file.md) | GET | Retrieves a file from VSCO Workspace. |
-| [List Files](actions/list-files.md) | GET | Retrieves files from VSCO Workspace. |
+| [Create File](actions/create-file.md) | create | Creates a new file in VSCO Workspace. |
+| [Get File](actions/get-file.md) | read | Retrieves a file from VSCO Workspace. |
+| [List Files](actions/list-files.md) | read | Retrieves files from VSCO Workspace. |
 
 ### Gallery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Gallery](actions/create-gallery.md) | POST | Creates a new gallery in VSCO Workspace. |
-| [Get Gallery](actions/get-gallery.md) | GET | Retrieves a gallery from VSCO Workspace. |
-| [List Galleries](actions/list-galleries.md) | GET | Retrieves galleries from VSCO Workspace. |
-| [Update Gallery](actions/update-gallery.md) | PUT | Updates an existing gallery in VSCO Workspace. |
+| [Create Gallery](actions/create-gallery.md) | create | Creates a new gallery in VSCO Workspace. |
+| [Get Gallery](actions/get-gallery.md) | read | Retrieves a gallery from VSCO Workspace. |
+| [List Galleries](actions/list-galleries.md) | read | Retrieves galleries from VSCO Workspace. |
+| [Update Gallery](actions/update-gallery.md) | update | Updates an existing gallery in VSCO Workspace. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST | Creates a new job in VSCO Workspace. |
-| [Get Job](actions/get-job.md) | GET | Retrieves a job from VSCO Workspace. |
-| [List Jobs](actions/list-jobs.md) | GET | Retrieves jobs from VSCO Workspace. |
-| [Update Job](actions/update-job.md) | PUT | Updates an existing job in VSCO Workspace. |
+| [Create Job](actions/create-job.md) | create | Creates a new job in VSCO Workspace. |
+| [Get Job](actions/get-job.md) | read | Retrieves a job from VSCO Workspace. |
+| [List Jobs](actions/list-jobs.md) | read | Retrieves jobs from VSCO Workspace. |
+| [Update Job](actions/update-job.md) | update | Updates an existing job in VSCO Workspace. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order for Job](actions/create-order-for-job.md) | POST | Creates a new order for a job in VSCO Workspace. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from VSCO Workspace. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from VSCO Workspace. |
-| [List Orders for Job](actions/list-orders-for-job.md) | GET | Retrieves orders for a job in VSCO Workspace. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in VSCO Workspace. |
+| [Create Order for Job](actions/create-order-for-job.md) | create | Creates a new order for a job in VSCO Workspace. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from VSCO Workspace. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from VSCO Workspace. |
+| [List Orders for Job](actions/list-orders-for-job.md) | read | Retrieves orders for a job in VSCO Workspace. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in VSCO Workspace. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Apply Payment to Order](actions/apply-payment-to-order.md) | POST | Applies a payment to an order in VSCO Workspace. |
-| [Create Payment](actions/create-payment.md) | POST | Creates a new payment in VSCO Workspace. |
-| [Get Payment](actions/get-payment.md) | GET | Retrieves a payment from VSCO Workspace. |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payments from VSCO Workspace. |
-| [List Payments for Job](actions/list-payments-for-job.md) | GET | Retrieves payments for a job in VSCO Workspace. |
+| [Apply Payment to Order](actions/apply-payment-to-order.md) | create | Applies a payment to an order in VSCO Workspace. |
+| [Create Payment](actions/create-payment.md) | create | Creates a new payment in VSCO Workspace. |
+| [Get Payment](actions/get-payment.md) | read | Retrieves a payment from VSCO Workspace. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payments from VSCO Workspace. |
+| [List Payments for Job](actions/list-payments-for-job.md) | read | Retrieves payments for a job in VSCO Workspace. |
 
 ### Studio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Studio](actions/get-my-studio.md) | GET | Retrieves your studio details from VSCO Workspace. |
+| [Get My Studio](actions/get-my-studio.md) | read | Retrieves your studio details from VSCO Workspace. |
 

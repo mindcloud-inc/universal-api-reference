@@ -3,28 +3,30 @@
 Restarts an archived chat in LiveChat.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/liveChat/latest/actions/resume-chat
+POST https://connect.mindcloud.co/v2/universal/apps/liveChat/actions/resume-chat/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LiveChat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LiveChat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/liveChat/latest/actions/resume-chat" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/liveChat/actions/resume-chat/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chat": {},
-  "chat.id": "string",
-  "chat.users[].id": "string",
-  "chat.users[].type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chat": {},
+    "chat.id": "string",
+    "chat.users[].id": "string",
+    "chat.users[].type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/liveChat/latest/actions/resume-chat', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/liveChat/actions/resume-chat/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/liveChat
   },
   body: JSON.stringify({
     connectionId,
-    "chat": {},
-    "chat.id": "string",
-    "chat.users[].id": "string",
-    "chat.users[].type": "string"
+    arguments: {
+      "chat": {},
+      "chat.id": "string",
+      "chat.users[].id": "string",
+      "chat.users[].type": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

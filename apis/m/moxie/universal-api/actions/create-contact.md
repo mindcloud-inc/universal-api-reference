@@ -3,26 +3,28 @@
 Creates a new contact in Moxie.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/moxie/latest/actions/create-contact
+POST https://connect.mindcloud.co/v2/universal/apps/moxie/actions/create-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Moxie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Moxie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/moxie/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moxie/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "first": "string",
-  "last": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "first": "string",
+    "last": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moxie/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moxie/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/moxie/la
   },
   body: JSON.stringify({
     connectionId,
-    "first": "string",
-    "last": "string"
+    arguments: {
+      "first": "string",
+      "last": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

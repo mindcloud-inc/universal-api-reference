@@ -3,27 +3,29 @@
 Sends an email from a template in Zoho ZeptoMail.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoZeptoMail/latest/actions/send-email-with-template
+POST https://connect.mindcloud.co/v2/universal/apps/zohoZeptoMail/actions/send-email-with-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho ZeptoMail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho ZeptoMail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoZeptoMail/latest/actions/send-email-with-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoZeptoMail/actions/send-email-with-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateKey": "string",
-  "from.address": "string",
-  "to[].emailAddress.address": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateKey": "string",
+    "from.address": "string",
+    "to[].emailAddress.address": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoZeptoMail/latest/actions/send-email-with-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoZeptoMail/actions/send-email-with-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoZept
   },
   body: JSON.stringify({
     connectionId,
-    "templateKey": "string",
-    "from.address": "string",
-    "to[].emailAddress.address": "ava@example.com"
+    arguments: {
+      "templateKey": "string",
+      "from.address": "string",
+      "to[].emailAddress.address": "ava@example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

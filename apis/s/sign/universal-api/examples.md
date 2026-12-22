@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Sign connection described in [authe
 Retrieves templates from CM.com Sign.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sign/latest/actions/get-all-templates?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sign/actions/get-all-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sign/latest/actions/get-all-templates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sign/actions/get-all-templates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,23 +61,25 @@ See the full [Get all templates action reference](actions/get-all-templates.md),
 Creates a webhook in CM.com Sign.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sign/latest/actions/add-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sign/actions/add-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sign/latest/actions/add-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sign/actions/add-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

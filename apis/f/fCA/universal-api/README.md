@@ -11,151 +11,156 @@ Access the UK Financial Conduct Authority Financial Services Register to search 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List regulated markets](actions/list-regulated-markets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fCA/latest/actions/list-regulated-markets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fCA/actions/list-regulated-markets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Appointed Representative
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm appointed representatives](actions/list-firm-appointed-representatives.md) | GET |  |
+| [List firm appointed representatives](actions/list-firm-appointed-representatives.md) | read |  |
 
 ### Controlled Function
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm controlled functions](actions/list-firm-controlled-functions.md) | GET |  |
+| [List firm controlled functions](actions/list-firm-controlled-functions.md) | read |  |
 
 ### Firm
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get firm](actions/get-firm.md) | GET |  |
-| [Search firms](actions/search-firms.md) | GET |  |
+| [Get firm](actions/get-firm.md) | read |  |
+| [Search firms](actions/search-firms.md) | read |  |
 
 ### Firm Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm addresses](actions/list-firm-addresses.md) | GET |  |
+| [List firm addresses](actions/list-firm-addresses.md) | read |  |
 
 ### Firm Disciplinary History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm disciplinary history](actions/list-firm-disciplinary-history.md) | GET |  |
+| [List firm disciplinary history](actions/list-firm-disciplinary-history.md) | read |  |
 
 ### Firm Exclusion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm exclusions](actions/list-firm-exclusions.md) | GET |  |
+| [List firm exclusions](actions/list-firm-exclusions.md) | read |  |
 
 ### Firm Individual
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm individuals](actions/list-firm-individuals.md) | GET |  |
+| [List firm individuals](actions/list-firm-individuals.md) | read |  |
 
 ### Firm Name
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm names](actions/list-firm-names.md) | GET |  |
+| [List firm names](actions/list-firm-names.md) | read |  |
 
 ### Firm Passport
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm passports](actions/list-firm-passports.md) | GET |  |
+| [List firm passports](actions/list-firm-passports.md) | read |  |
 
 ### Firm Passport Permission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm passport permissions](actions/list-firm-passport-permissions.md) | GET |  |
+| [List firm passport permissions](actions/list-firm-passport-permissions.md) | read |  |
 
 ### Firm Permission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm permissions](actions/list-firm-permissions.md) | GET |  |
+| [List firm permissions](actions/list-firm-permissions.md) | read |  |
 
 ### Firm Regulator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm regulators](actions/list-firm-regulators.md) | GET |  |
+| [List firm regulators](actions/list-firm-regulators.md) | read |  |
 
 ### Firm Requirement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm requirements](actions/list-firm-requirements.md) | GET |  |
+| [List firm requirements](actions/list-firm-requirements.md) | read |  |
 
 ### Firm Waiver
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm waivers](actions/list-firm-waivers.md) | GET |  |
+| [List firm waivers](actions/list-firm-waivers.md) | read |  |
 
 ### Fund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get fund](actions/get-fund.md) | GET |  |
-| [Search funds](actions/search-funds.md) | GET |  |
+| [Get fund](actions/get-fund.md) | read |  |
+| [Search funds](actions/search-funds.md) | read |  |
 
 ### Fund Name
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List fund names](actions/list-fund-names.md) | GET |  |
+| [List fund names](actions/list-fund-names.md) | read |  |
 
 ### Individual
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get individual](actions/get-individual.md) | GET |  |
-| [Search individuals](actions/search-individuals.md) | GET |  |
+| [Get individual](actions/get-individual.md) | read |  |
+| [Search individuals](actions/search-individuals.md) | read |  |
 
 ### Individual Controlled Function
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List individual controlled functions](actions/list-individual-controlled-functions.md) | GET |  |
+| [List individual controlled functions](actions/list-individual-controlled-functions.md) | read |  |
 
 ### Individual Disciplinary History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List individual disciplinary history](actions/list-individual-disciplinary-history.md) | GET |  |
+| [List individual disciplinary history](actions/list-individual-disciplinary-history.md) | read |  |
 
 ### Investment Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List firm requirement investment types](actions/list-firm-requirement-investment-types.md) | GET |  |
+| [List firm requirement investment types](actions/list-firm-requirement-investment-types.md) | read |  |
 
 ### Regulated Market
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List regulated markets](actions/list-regulated-markets.md) | GET |  |
+| [List regulated markets](actions/list-regulated-markets.md) | read |  |
 
 ### Subfund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List fund subfunds](actions/list-fund-subfunds.md) | GET |  |
+| [List fund subfunds](actions/list-fund-subfunds.md) | read |  |
 

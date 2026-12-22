@@ -11,75 +11,80 @@ ClinicalTrials.gov is the U.S. National Library of Medicine's public registry an
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get API Version](actions/get-api-version.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clinicalTrialsgov/latest/actions/get-api-version?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clinicalTrialsgov/actions/get-api-version/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Database Statistic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Database Size Statistics](actions/get-database-size-statistics.md) | GET |  |
+| [Get Database Size Statistics](actions/get-database-size-statistics.md) | read |  |
 
 ### Enum
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Enums](actions/get-enums.md) | GET |  |
+| [Get Enums](actions/get-enums.md) | read |  |
 
 ### Field Size Statistic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Field Size Statistics](actions/get-field-size-statistics.md) | GET |  |
+| [Get Field Size Statistics](actions/get-field-size-statistics.md) | read |  |
 
 ### Field Value Statistic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Field Value Statistics](actions/get-field-value-statistics.md) | GET |  |
+| [Get Field Value Statistics](actions/get-field-value-statistics.md) | read |  |
 
 ### Metadata Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Studies Metadata](actions/get-studies-metadata.md) | GET |  |
+| [Get Studies Metadata](actions/get-studies-metadata.md) | read |  |
 
 ### Search Area
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Search Areas](actions/get-search-areas.md) | GET |  |
+| [Get Search Areas](actions/get-search-areas.md) | read |  |
 
 ### Study
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Study](actions/get-study.md) | GET |  |
-| [Search Studies](actions/search-studies.md) | GET |  |
+| [Get Study](actions/get-study.md) | read |  |
+| [Search Studies](actions/search-studies.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Study CSV](actions/get-study-csv.md) | GET |  |
-| [Get Study FHIR JSON](actions/get-study-fhir-json.md) | GET |  |
-| [Get Study JSON ZIP](actions/get-study-json-zip.md) | GET |  |
-| [Get Study RIS](actions/get-study-ris.md) | GET |  |
-| [Search Studies CSV](actions/search-studies-csv.md) | GET |  |
+| [Get Study CSV](actions/get-study-csv.md) | read |  |
+| [Get Study FHIR JSON](actions/get-study-fhir-json.md) | read |  |
+| [Get Study JSON ZIP](actions/get-study-json-zip.md) | read |  |
+| [Get Study RIS](actions/get-study-ris.md) | read |  |
+| [Search Studies CSV](actions/search-studies-csv.md) | read |  |
 
 ### Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Version](actions/get-api-version.md) | GET |  |
+| [Get API Version](actions/get-api-version.md) | read |  |
 

@@ -3,29 +3,40 @@
 Deletes a line item from a document in Veryfi.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/delete-api-v8-partner-documents-document-id-line-items-line-item-id
+POST https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/delete-api-v8-partner-documents-document-id-line-items-line-item-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Veryfi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Veryfi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/delete-api-v8-partner-documents-document-id-line-items-line-item-id?connectionId=$CONNECTION_ID&documentId=string&lineItemId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/delete-api-v8-partner-documents-document-id-line-items-line-item-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string",
+    "lineItemId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "documentId": "string",
-  "lineItemId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/delete-api-v8-partner-documents-document-id-line-items-line-item-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/delete-api-v8-partner-documents-document-id-line-items-line-item-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentId": "string",
+      "lineItemId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

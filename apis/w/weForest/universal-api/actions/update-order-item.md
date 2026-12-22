@@ -3,37 +3,41 @@
 Updates an existing tree-planting order item in WeForest.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/weForest/latest/actions/update-order-item
+POST https://connect.mindcloud.co/v2/universal/apps/weForest/actions/update-order-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WeForest `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WeForest `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/weForest/latest/actions/update-order-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weForest/actions/update-order-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": 1,
-  "itemId": 1,
-  "quantity": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": 1,
+    "itemId": 1,
+    "quantity": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/weForest/latest/actions/update-order-item', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weForest/actions/update-order-item/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "orderId": 1,
-    "itemId": 1,
-    "quantity": 1
+    arguments: {
+      "orderId": 1,
+      "itemId": 1,
+      "quantity": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,113 +11,118 @@ Manage Zoho Desk tickets, contacts, accounts, departments, organization metadata
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoDesk/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoDesk/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (32)
 
 ### Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account](actions/create-account.md) | POST |  |
-| [Get Account](actions/get-account.md) | GET |  |
-| [List Accounts](actions/list-accounts.md) | GET |  |
-| [Search Accounts](actions/search-accounts.md) | GET |  |
-| [Update Account](actions/update-account.md) | PUT |  |
+| [Create Account](actions/create-account.md) | create |  |
+| [Get Account](actions/get-account.md) | read |  |
+| [List Accounts](actions/list-accounts.md) | read |  |
+| [Search Accounts](actions/search-accounts.md) | read |  |
+| [Update Account](actions/update-account.md) | update |  |
 
 ### Channels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Channels](actions/list-channels.md) | GET | Retrieve currently installed channels including `System`, `Channel Integration` and `Instant Messaging` channels. |
+| [List Channels](actions/list-channels.md) | read | Retrieve currently installed channels including `System`, `Channel Integration` and `Instant Messaging` channels. |
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ticket Comment](actions/create-ticket-comment.md) | POST |  |
-| [List Ticket Comments](actions/list-ticket-comments.md) | GET |  |
+| [Create Ticket Comment](actions/create-ticket-comment.md) | create |  |
+| [List Ticket Comments](actions/list-ticket-comments.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Search Contacts](actions/search-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Search Contacts](actions/search-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organization Fields In Module](actions/list-organization-fields-in-module.md) | GET |  |
+| [List Organization Fields In Module](actions/list-organization-fields-in-module.md) | read |  |
 
 ### Departments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Department](actions/get-department.md) | GET |  |
-| [List Departments](actions/list-departments.md) | GET |  |
+| [Get Department](actions/get-department.md) | read |  |
+| [List Departments](actions/list-departments.md) | read |  |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Layouts](actions/list-layouts.md) | GET | Retrieve a list of all the layouts configured for a module. |
+| [List Layouts](actions/list-layouts.md) | read | Retrieve a list of all the layouts configured for a module. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
 
 ### Threads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Threads](actions/list-threads.md) | GET |  |
+| [List Threads](actions/list-threads.md) | read |  |
 
 ### Ticket Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Associate Tag](actions/associate-tag.md) | POST | This API adds a single tag or multiple tags to a ticket. |
-| [Dissociate Tag](actions/dissociate-tag.md) | POST | This API removes a single tag or multiple tags from a ticket. |
-| [List Tags on a Ticket](actions/list-tags-on-a-ticket.md) | GET | This API lists tags associated with a ticket. |
-| [Search Tags](actions/search-tags.md) | GET | This API searches for tags added in your help desk portal |
-| [List Ticket Tags](actions/search-tags-copy.md) | GET | This API searches for tags added in your help desk portal |
+| [Associate Tag](actions/associate-tag.md) | create | This API adds a single tag or multiple tags to a ticket. |
+| [Dissociate Tag](actions/dissociate-tag.md) | create | This API removes a single tag or multiple tags from a ticket. |
+| [List Tags on a Ticket](actions/list-tags-on-a-ticket.md) | read | This API lists tags associated with a ticket. |
+| [Search Tags](actions/search-tags.md) | read | This API searches for tags added in your help desk portal |
+| [List Ticket Tags](actions/search-tags-copy.md) | read | This API searches for tags added in your help desk portal |
 
 ### Tickets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ticket](actions/create-ticket.md) | POST |  |
-| [Get Ticket](actions/get-ticket.md) | GET |  |
-| [List Tickets](actions/list-tickets.md) | GET | List Tickets with optional filters |
-| [Move Ticket](actions/move-ticket.md) | PUT |  |
-| [Search Tickets](actions/search-tickets.md) | GET |  |
-| [Update Ticket](actions/update-ticket.md) | PUT |  |
+| [Create Ticket](actions/create-ticket.md) | create |  |
+| [Get Ticket](actions/get-ticket.md) | read |  |
+| [List Tickets](actions/list-tickets.md) | read | List Tickets with optional filters |
+| [Move Ticket](actions/move-ticket.md) | update |  |
+| [Search Tickets](actions/search-tickets.md) | read |  |
+| [Update Ticket](actions/update-ticket.md) | update |  |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET | Retrieve the configuration details and permissions defined for the profile of the currently logged in user. |
+| [Get My Profile](actions/get-my-profile.md) | read | Retrieve the configuration details and permissions defined for the profile of the currently logged in user. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 

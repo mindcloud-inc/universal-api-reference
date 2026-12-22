@@ -11,106 +11,117 @@ Manage affiliates, orders, payouts, and referral activity
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Affiliates](actions/list-affiliates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goAffPro/latest/actions/list-affiliates?connectionId=$CONNECTION_ID&limit=25&offset=0&fields%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goAffPro/actions/list-affiliates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fields[]": [
+      "string"
+    ]
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (25)
 
 ### Affiliate Customer Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Affiliate Customer Connections](actions/list-affiliate-customer-connections.md) | GET | Retrieves affiliate customer connections from GoAffPro. |
+| [List Affiliate Customer Connections](actions/list-affiliate-customer-connections.md) | read | Retrieves affiliate customer connections from GoAffPro. |
 
 ### Affiliates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Affiliate](actions/create-affiliate.md) | POST | Creates a new affiliate in GoAffPro. |
-| [List Affiliates](actions/list-affiliates.md) | GET | Retrieves a list of affiliates from GoAffPro. |
-| [Search Affiliates](actions/search-affiliates.md) | GET | Finds affiliates in GoAffPro by keyword. |
-| [Update Affiliate](actions/update-affiliate.md) | PUT | Updates an existing affiliate in GoAffPro. |
+| [Create Affiliate](actions/create-affiliate.md) | create | Creates a new affiliate in GoAffPro. |
+| [List Affiliates](actions/list-affiliates.md) | read | Retrieves a list of affiliates from GoAffPro. |
+| [Search Affiliates](actions/search-affiliates.md) | read | Finds affiliates in GoAffPro by keyword. |
+| [Update Affiliate](actions/update-affiliate.md) | update | Updates an existing affiliate in GoAffPro. |
 
 ### Coupons
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Affiliate Coupons](actions/list-affiliate-coupons.md) | GET | Retrieves an affiliate's coupons from GoAffPro. |
-| [List Coupon Codes](actions/list-coupon-codes.md) | GET | Retrieves assigned coupon codes from GoAffPro. |
+| [List Affiliate Coupons](actions/list-affiliate-coupons.md) | read | Retrieves an affiliate's coupons from GoAffPro. |
+| [List Coupon Codes](actions/list-coupon-codes.md) | read | Retrieves assigned coupon codes from GoAffPro. |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Groups](actions/list-groups.md) | GET | Retrieves configured affiliate groups from GoAffPro. |
+| [List Groups](actions/list-groups.md) | read | Retrieves configured affiliate groups from GoAffPro. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a manual affiliate order and commission in GoAffPro. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves a list of affiliate orders from GoAffPro. |
-| [Recalculate Order Commission](actions/recalculate-order-commission.md) | PUT | Recalculates commission for an order in GoAffPro. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in GoAffPro. |
+| [Create Order](actions/create-order.md) | create | Creates a manual affiliate order and commission in GoAffPro. |
+| [List Orders](actions/list-orders.md) | read | Retrieves a list of affiliate orders from GoAffPro. |
+| [Recalculate Order Commission](actions/recalculate-order-commission.md) | update | Recalculates commission for an order in GoAffPro. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in GoAffPro. |
 
 ### Payment Requests
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Requests](actions/list-payment-requests.md) | GET | Retrieves affiliate payment requests from GoAffPro. |
-| [Update Payment Request](actions/update-payment-request.md) | PUT | Updates an affiliate payment request in GoAffPro. |
+| [List Payment Requests](actions/list-payment-requests.md) | read | Retrieves affiliate payment requests from GoAffPro. |
+| [Update Payment Request](actions/update-payment-request.md) | update | Updates an affiliate payment request in GoAffPro. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment Request](actions/create-payment-request.md) | POST | Creates a new payment request in GoAffPro. |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payment history entries from GoAffPro. |
+| [Create Payment Request](actions/create-payment-request.md) | create | Creates a new payment request in GoAffPro. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payment history entries from GoAffPro. |
 
 ### Payouts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pending Payouts](actions/list-pending-payouts.md) | GET | Retrieves pending affiliate payouts from GoAffPro. |
+| [List Pending Payouts](actions/list-pending-payouts.md) | read | Retrieves pending affiliate payouts from GoAffPro. |
 
 ### Referral Codes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Affiliate Referral Codes](actions/list-affiliate-referral-codes.md) | GET | Retrieves an affiliate's referral codes from GoAffPro. |
-| [Replace Affiliate Referral Codes](actions/replace-affiliate-referral-codes.md) | PUT | Replaces an affiliate's referral codes in GoAffPro. |
+| [List Affiliate Referral Codes](actions/list-affiliate-referral-codes.md) | read | Retrieves an affiliate's referral codes from GoAffPro. |
+| [Replace Affiliate Referral Codes](actions/replace-affiliate-referral-codes.md) | update | Replaces an affiliate's referral codes in GoAffPro. |
 
 ### Rewards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Give Reward](actions/give-reward.md) | POST | Creates a reward for an affiliate in GoAffPro. |
-| [List Rewards](actions/list-rewards.md) | GET | Retrieves a list of affiliate rewards from GoAffPro. |
-| [Update Reward](actions/update-reward.md) | PUT | Updates an existing reward in GoAffPro. |
+| [Give Reward](actions/give-reward.md) | create | Creates a reward for an affiliate in GoAffPro. |
+| [List Rewards](actions/list-rewards.md) | read | Retrieves a list of affiliate rewards from GoAffPro. |
+| [Update Reward](actions/update-reward.md) | update | Updates an existing reward in GoAffPro. |
 
 ### Traffic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Traffic](actions/list-traffic.md) | GET | Retrieves affiliate traffic data from GoAffPro. |
+| [List Traffic](actions/list-traffic.md) | read | Retrieves affiliate traffic data from GoAffPro. |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves transaction log entries from GoAffPro. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves transaction log entries from GoAffPro. |
 
 ### Unpaid Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Unpaid Transactions](actions/list-unpaid-transactions.md) | GET | Retrieves unpaid affiliate transactions from GoAffPro. |
+| [List Unpaid Transactions](actions/list-unpaid-transactions.md) | read | Retrieves unpaid affiliate transactions from GoAffPro. |
 

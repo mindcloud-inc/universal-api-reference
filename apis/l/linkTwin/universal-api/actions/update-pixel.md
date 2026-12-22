@@ -3,35 +3,39 @@
 Updates an existing pixel in LinkTwin.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/linkTwin/latest/actions/update-pixel
+POST https://connect.mindcloud.co/v2/universal/apps/linkTwin/actions/update-pixel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LinkTwin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LinkTwin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/linkTwin/latest/actions/update-pixel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkTwin/actions/update-pixel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "493",
-  "tag": "GTM-TEMP999"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "493",
+    "tag": "GTM-TEMP999"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkTwin/latest/actions/update-pixel', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkTwin/actions/update-pixel/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "493",
-    "tag": "GTM-TEMP999"
+    arguments: {
+      "id": "493",
+      "tag": "GTM-TEMP999"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

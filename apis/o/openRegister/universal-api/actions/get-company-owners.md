@@ -3,28 +3,38 @@
 Retrieves a company's owners from OpenRegister.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openRegister/latest/actions/get-company-owners
+POST https://connect.mindcloud.co/v2/universal/apps/openRegister/actions/get-company-owners/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpenRegister `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpenRegister `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openRegister/latest/actions/get-company-owners?connectionId=$CONNECTION_ID&companyId=DE-HRB-D2601-145602" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openRegister/actions/get-company-owners/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "DE-HRB-D2601-145602"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "companyId": "DE-HRB-D2601-145602"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openRegister/latest/actions/get-company-owners?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openRegister/actions/get-company-owners/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyId": "DE-HRB-D2601-145602"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

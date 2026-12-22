@@ -11,26 +11,33 @@ CNPJá provides real-time Brazilian CNPJ and registry lookup APIs for company of
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Office by Tax ID](actions/get-office-by-tax-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cNPJ/latest/actions/get-office-by-tax-id?connectionId=$CONNECTION_ID&taxId=37335118000180" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cNPJ/actions/get-office-by-tax-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taxId": "37335118000180"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Office by Tax ID](actions/get-office-by-tax-id.md) | GET | Retrieves office details by tax ID from CNPJá. |
-| [Get Office Geocoding](actions/get-office-geocoding.md) | GET | Retrieves office geocoding details from CNPJá. |
-| [Get Office State Registrations](actions/get-office-state-registrations.md) | GET | Retrieves office state registrations from CNPJá. |
-| [Get Office SUFRAMA](actions/get-office-suframa.md) | GET | Retrieves office SUFRAMA details from CNPJá. |
-| [Get Office Tax Regime](actions/get-office-tax-regime.md) | GET | Retrieves office tax regime details from CNPJá. |
+| [Get Office by Tax ID](actions/get-office-by-tax-id.md) | read | Retrieves office details by tax ID from CNPJá. |
+| [Get Office Geocoding](actions/get-office-geocoding.md) | read | Retrieves office geocoding details from CNPJá. |
+| [Get Office State Registrations](actions/get-office-state-registrations.md) | read | Retrieves office state registrations from CNPJá. |
+| [Get Office SUFRAMA](actions/get-office-suframa.md) | read | Retrieves office SUFRAMA details from CNPJá. |
+| [Get Office Tax Regime](actions/get-office-tax-regime.md) | read | Retrieves office tax regime details from CNPJá. |
 

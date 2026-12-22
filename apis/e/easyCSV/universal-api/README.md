@@ -10,20 +10,22 @@ Upload CSV, XLSX, and Google Sheets data into EasyCSV workflows, trigger hosted 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Generate CSV File](actions/generate-csv-file.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/easyCSV/latest/actions/generate-csv-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyCSV/actions/generate-csv-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "generatorId": "string",
-  "data": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "generatorId": "string",
+    "data": "string"
+  }
 }'
 ```
 
@@ -31,13 +33,13 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/easyCSV/latest/actions/g
 
 ### Csv File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate CSV File](actions/generate-csv-file.md) | POST | Creates a CSV file in EasyCSV from JSON data. |
+| [Generate CSV File](actions/generate-csv-file.md) | create | Creates a CSV file in EasyCSV from JSON data. |
 
 ### Sheet Import
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import CSV File From URL](actions/import-csv-file-from-url.md) | POST | Imports a CSV file into EasyCSV from a public URL. |
+| [Import CSV File From URL](actions/import-csv-file-from-url.md) | create | Imports a CSV file into EasyCSV from a public URL. |
 

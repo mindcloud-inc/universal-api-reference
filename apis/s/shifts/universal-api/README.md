@@ -11,116 +11,123 @@ Restaurant workforce platform for scheduling, time punches, labor, user, role, d
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Contacts](actions/get-user-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shifts/latest/actions/get-user-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shifts/actions/get-user-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Assignment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Assignments](actions/list-assignments.md) | GET | Lists a user's assignments in 7shifts. |
+| [List Assignments](actions/list-assignments.md) | read | Lists a user's assignments in 7shifts. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Companies](actions/list-companies.md) | GET | Lists the company records in 7shifts. |
-| [Retrieve Company](actions/retrieve-company.md) | GET | Retrieves a company record from 7shifts. |
-| [Retrieve Labor Settings](actions/retrieve-labor-settings.md) | GET | Retrieves company labor settings from 7shifts. |
+| [List Companies](actions/list-companies.md) | read | Lists the company records in 7shifts. |
+| [Retrieve Company](actions/retrieve-company.md) | read | Retrieves a company record from 7shifts. |
+| [Retrieve Labor Settings](actions/retrieve-labor-settings.md) | read | Retrieves company labor settings from 7shifts. |
 
 ### Compensations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User Wage](actions/create-user-wage.md) | POST | Creates a new user wage in 7shifts. |
-| [List User Wages](actions/list-user-wages.md) | GET | Lists a user's wages in 7shifts. |
+| [Create User Wage](actions/create-user-wage.md) | create | Creates a new user wage in 7shifts. |
+| [List User Wages](actions/list-user-wages.md) | read | Lists a user's wages in 7shifts. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Contacts](actions/get-user-contacts.md) | GET | Lists the user contacts in 7shifts. |
-| [Retrieve User Contact](actions/retrieve-user-contact.md) | GET | Retrieves a user contact from 7shifts. |
+| [Get User Contacts](actions/get-user-contacts.md) | read | Lists the user contacts in 7shifts. |
+| [Retrieve User Contact](actions/retrieve-user-contact.md) | read | Retrieves a user contact from 7shifts. |
 
 ### Departments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Department](actions/create-department.md) | POST | Creates a new department in 7shifts. |
-| [List Departments](actions/list-departments.md) | GET | Lists the department records in 7shifts. |
-| [Retrieve Department](actions/retrieve-department.md) | GET | Retrieves current department details from 7shifts. |
-| [Update Department](actions/update-department.md) | PUT | Updates an existing department in 7shifts. |
+| [Create Department](actions/create-department.md) | create | Creates a new department in 7shifts. |
+| [List Departments](actions/list-departments.md) | read | Lists the department records in 7shifts. |
+| [Retrieve Department](actions/retrieve-department.md) | read | Retrieves current department details from 7shifts. |
+| [Update Department](actions/update-department.md) | update | Updates an existing department in 7shifts. |
 
 ### Employment Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Employment Record](actions/create-employment-record.md) | POST | Creates a new employment record in 7shifts. |
-| [List Employment Records](actions/list-employment-records.md) | GET | Lists the employment records in 7shifts. |
+| [Create Employment Record](actions/create-employment-record.md) | create | Creates a new employment record in 7shifts. |
+| [List Employment Records](actions/list-employment-records.md) | read | Lists the employment records in 7shifts. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Location](actions/create-location.md) | POST | Creates a new location in 7shifts. |
-| [List Locations](actions/list-locations.md) | GET | Lists the location records in 7shifts. |
-| [List Users Authorized Locations](actions/list-users-authorized-locations.md) | GET | Lists a user's authorized locations in 7shifts. |
-| [Retrieve Location](actions/retrieve-location.md) | GET | Retrieves current location details from 7shifts. |
-| [Update Location](actions/update-location.md) | PUT | Updates an existing location in 7shifts. |
+| [Create Location](actions/create-location.md) | create | Creates a new location in 7shifts. |
+| [List Locations](actions/list-locations.md) | read | Lists the location records in 7shifts. |
+| [List Users Authorized Locations](actions/list-users-authorized-locations.md) | read | Lists a user's authorized locations in 7shifts. |
+| [Retrieve Location](actions/retrieve-location.md) | read | Retrieves current location details from 7shifts. |
+| [Update Location](actions/update-location.md) | update | Updates an existing location in 7shifts. |
 
 ### Role Assignment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Role Assignment](actions/create-role-assignment.md) | POST | Creates a role assignment in 7shifts. |
-| [List Role Assignments](actions/list-role-assignments.md) | GET | Lists a user's role assignments in 7shifts. |
+| [Create Role Assignment](actions/create-role-assignment.md) | create | Creates a role assignment in 7shifts. |
+| [List Role Assignments](actions/list-role-assignments.md) | read | Lists a user's role assignments in 7shifts. |
 
 ### Roles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Role](actions/create-role.md) | POST | Creates a new role in 7shifts. |
-| [List Roles](actions/list-roles.md) | GET | Lists the role records in 7shifts. |
-| [Retrieve Role](actions/retrieve-role.md) | GET | Retrieves current role details from 7shifts. |
-| [Update Role](actions/update-role.md) | PUT | Updates an existing role in 7shifts. |
+| [Create Role](actions/create-role.md) | create | Creates a new role in 7shifts. |
+| [List Roles](actions/list-roles.md) | read | Lists the role records in 7shifts. |
+| [Retrieve Role](actions/retrieve-role.md) | read | Retrieves current role details from 7shifts. |
+| [Update Role](actions/update-role.md) | update | Updates an existing role in 7shifts. |
 
 ### Shift
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Shift](actions/create-shift.md) | POST | Creates a new shift in 7shifts. |
-| [Delete Shift](actions/delete-shift.md) | DELETE | Deletes an existing shift from 7shifts. |
-| [List Shifts](actions/list-shifts.md) | GET | Lists the shift records in 7shifts. |
-| [Retrieve Shift](actions/retrieve-shift.md) | GET | Retrieves current shift details from 7shifts. |
-| [Update Shift](actions/update-shift.md) | PUT | Updates an existing shift in 7shifts. |
+| [Create Shift](actions/create-shift.md) | create | Creates a new shift in 7shifts. |
+| [Delete Shift](actions/delete-shift.md) | delete | Deletes an existing shift from 7shifts. |
+| [List Shifts](actions/list-shifts.md) | read | Lists the shift records in 7shifts. |
+| [Retrieve Shift](actions/retrieve-shift.md) | read | Retrieves current shift details from 7shifts. |
+| [Update Shift](actions/update-shift.md) | update | Updates an existing shift in 7shifts. |
 
 ### Time Punch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Time Punch](actions/create-time-punch.md) | POST | Creates a new time punch in 7shifts. |
-| [List Time Punches](actions/list-time-punches.md) | GET | Lists the time punches in 7shifts. |
-| [Retrieve Time Punch](actions/retrieve-time-punch.md) | GET | Retrieves a time punch from 7shifts. |
-| [Update Time Punch](actions/update-time-punch.md) | PUT | Updates an existing time punch in 7shifts. |
+| [Create Time Punch](actions/create-time-punch.md) | create | Creates a new time punch in 7shifts. |
+| [List Time Punches](actions/list-time-punches.md) | read | Lists the time punches in 7shifts. |
+| [Retrieve Time Punch](actions/retrieve-time-punch.md) | read | Retrieves a time punch from 7shifts. |
+| [Update Time Punch](actions/update-time-punch.md) | update | Updates an existing time punch in 7shifts. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in 7shifts. |
-| [Deactivate User](actions/deactivate-user.md) | DELETE | Deactivates an existing user in 7shifts. |
-| [List Users](actions/list-users.md) | GET | Lists the user records in 7shifts. |
-| [Retrieve Identity](actions/retrieve-identity.md) | GET | Retrieves current identity details from 7shifts. |
-| [Retrieve User](actions/retrieve-user.md) | GET | Retrieves current user details from 7shifts. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in 7shifts. |
+| [Create User](actions/create-user.md) | create | Creates a new user in 7shifts. |
+| [Deactivate User](actions/deactivate-user.md) | delete | Deactivates an existing user in 7shifts. |
+| [List Users](actions/list-users.md) | read | Lists the user records in 7shifts. |
+| [Retrieve Identity](actions/retrieve-identity.md) | read | Retrieves current identity details from 7shifts. |
+| [Retrieve User](actions/retrieve-user.md) | read | Retrieves current user details from 7shifts. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in 7shifts. |
 

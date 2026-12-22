@@ -3,26 +3,28 @@
 Creates a chat completion in ProxyAPI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/proxyAPI/latest/actions/create-chat-completion
+POST https://connect.mindcloud.co/v2/universal/apps/proxyAPI/actions/create-chat-completion/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProxyAPI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProxyAPI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/proxyAPI/latest/actions/create-chat-completion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proxyAPI/actions/create-chat-completion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "openrouter/openrouter/free",
-  "messages[0].content": "Say hello in five words."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "openrouter/openrouter/free",
+    "messages[0].content": "Say hello in five words."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/proxyAPI/latest/actions/create-chat-completion', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/proxyAPI/actions/create-chat-completion/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/proxyAPI
   },
   body: JSON.stringify({
     connectionId,
-    "model": "openrouter/openrouter/free",
-    "messages[0].content": "Say hello in five words."
+    arguments: {
+      "model": "openrouter/openrouter/free",
+      "messages[0].content": "Say hello in five words."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

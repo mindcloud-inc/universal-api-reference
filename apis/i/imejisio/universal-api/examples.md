@@ -7,17 +7,19 @@ These examples use the MindCloud API key and Imejis.io connection described in [
 Creates a rendered image in Imejis.io by design ID.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/imejisio/latest/actions/render-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imejisio/actions/render-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "designId": "HxQGYmW6hKu-HAORyRazt"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "designId": "HxQGYmW6hKu-HAORyRazt"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/imejisio/latest/actions/render-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/imejisio/actions/render-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/imejisio
   },
   body: JSON.stringify({
     connectionId,
-    "designId": "HxQGYmW6hKu-HAORyRazt"
+    arguments: {
+      "designId": "HxQGYmW6hKu-HAORyRazt"
+    }
   })
 });
 

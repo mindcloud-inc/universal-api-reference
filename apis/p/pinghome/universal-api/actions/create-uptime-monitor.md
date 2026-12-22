@@ -3,42 +3,20 @@
 Creates a new uptime monitor in Pinghome.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-uptime-monitor
+POST https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-uptime-monitor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinghome `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinghome `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-uptime-monitor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-uptime-monitor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "gracePeriod": "0",
-  "isAdvanced": "false",
-  "method": "GET",
-  "name": "Pinghome Homepage",
-  "notFollowRedirect": "false",
-  "recoveryPeriod": "0",
-  "regions[]": "eu-central-1",
-  "serviceId": "b4cc5758-7443-40f6-8009-55961a3cfc09",
-  "skipSslError": "false",
-  "type": "http",
-  "url": "https://www.pinghome.io"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-uptime-monitor', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "gracePeriod": "0",
     "isAdvanced": "false",
     "method": "GET",
@@ -50,6 +28,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome
     "skipSslError": "false",
     "type": "http",
     "url": "https://www.pinghome.io"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-uptime-monitor/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "gracePeriod": "0",
+      "isAdvanced": "false",
+      "method": "GET",
+      "name": "Pinghome Homepage",
+      "notFollowRedirect": "false",
+      "recoveryPeriod": "0",
+      "regions[]": "eu-central-1",
+      "serviceId": "b4cc5758-7443-40f6-8009-55961a3cfc09",
+      "skipSslError": "false",
+      "type": "http",
+      "url": "https://www.pinghome.io"
+    }
   })
 });
 
@@ -58,7 +62,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

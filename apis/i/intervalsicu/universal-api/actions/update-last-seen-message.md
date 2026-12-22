@@ -3,31 +3,33 @@
 Updates a chat last seen message in Intervals.icu.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/intervalsicu/latest/actions/update-last-seen-message
+POST https://connect.mindcloud.co/v2/universal/apps/intervalsicu/actions/update-last-seen-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Intervals.icu `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Intervals.icu `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/intervalsicu/latest/actions/update-last-seen-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intervalsicu/actions/update-last-seen-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/intervalsicu/latest/actions/update-last-seen-message', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intervalsicu/actions/update-last-seen-message/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

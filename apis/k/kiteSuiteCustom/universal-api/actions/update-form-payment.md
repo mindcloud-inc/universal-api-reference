@@ -3,74 +3,20 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/update-form-payment
+POST https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/update-form-payment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kite Suite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kite Suite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/update-form-payment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/update-form-payment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "id": "string",
-  "title": "string",
-  "subTitle": "string",
-  "placeholder": "string",
-  "defaultValue": "string",
-  "validationType": "string",
-  "CharLimit": 1,
-  "mcqLimit": 1,
-  "currencyType": "string",
-  "addressLabels": {},
-  "options[]": [
-    "string"
-  ],
-  "temsConditionText": "string",
-  "temsConditionLink": "https://example.com",
-  "isRequired": true,
-  "isShrinked": true,
-  "isHidden": true,
-  "iconAvatar": "string",
-  "iconAvatarZoom": 1,
-  "verticleAlignment": "string",
-  "horizontallyAlignment": "string",
-  "imageAlignment": "string",
-  "isReadOnly": true,
-  "HeadingSize": "string",
-  "labelAlignment": "string",
-  "socialLinks": {},
-  "fileTypeSupport[]": [
-    "string"
-  ],
-  "uploadType": "string",
-  "myProducts": {},
-  "paymentCurrency": "string",
-  "paymentType": "string",
-  "paymentMode": "string",
-  "productView": "string",
-  "shipping": {},
-  "tax": {},
-  "isShowSearch": true,
-  "isShowFilter": true,
-  "invoice": {},
-  "defaultDiscount": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/update-form-payment', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "body": {},
     "id": "string",
     "title": "string",
@@ -82,7 +28,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuit
     "mcqLimit": 1,
     "currencyType": "string",
     "addressLabels": {},
-    "options[]": ["string"],
+    "options[]": [
+      "string"
+    ],
     "temsConditionText": "string",
     "temsConditionLink": "https://example.com",
     "isRequired": true,
@@ -97,7 +45,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuit
     "HeadingSize": "string",
     "labelAlignment": "string",
     "socialLinks": {},
-    "fileTypeSupport[]": ["string"],
+    "fileTypeSupport[]": [
+      "string"
+    ],
     "uploadType": "string",
     "myProducts": {},
     "paymentCurrency": "string",
@@ -110,6 +60,60 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuit
     "isShowFilter": true,
     "invoice": {},
     "defaultDiscount": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/update-form-payment/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "body": {},
+      "id": "string",
+      "title": "string",
+      "subTitle": "string",
+      "placeholder": "string",
+      "defaultValue": "string",
+      "validationType": "string",
+      "CharLimit": 1,
+      "mcqLimit": 1,
+      "currencyType": "string",
+      "addressLabels": {},
+      "options[]": ["string"],
+      "temsConditionText": "string",
+      "temsConditionLink": "https://example.com",
+      "isRequired": true,
+      "isShrinked": true,
+      "isHidden": true,
+      "iconAvatar": "string",
+      "iconAvatarZoom": 1,
+      "verticleAlignment": "string",
+      "horizontallyAlignment": "string",
+      "imageAlignment": "string",
+      "isReadOnly": true,
+      "HeadingSize": "string",
+      "labelAlignment": "string",
+      "socialLinks": {},
+      "fileTypeSupport[]": ["string"],
+      "uploadType": "string",
+      "myProducts": {},
+      "paymentCurrency": "string",
+      "paymentType": "string",
+      "paymentMode": "string",
+      "productView": "string",
+      "shipping": {},
+      "tax": {},
+      "isShowSearch": true,
+      "isShowFilter": true,
+      "invoice": {},
+      "defaultDiscount": 1
+    }
   })
 });
 
@@ -118,7 +122,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

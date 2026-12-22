@@ -3,40 +3,20 @@
 Adds a contact to a postal campaign in gyfti.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gyfti/latest/actions/add-contact-to-postal-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/gyfti/actions/add-contact-to-postal-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a gyfti `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a gyfti `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gyfti/latest/actions/add-contact-to-postal-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gyfti/actions/add-contact-to-postal-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaign": "string",
-  "contactEmail": "ava@example.com",
-  "contactFirstname": "Ava",
-  "contactLastname": "Chen",
-  "address": "string",
-  "phone": "string",
-  "city": "string",
-  "postalCode": "string",
-  "country": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gyfti/latest/actions/add-contact-to-postal-campaign', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "campaign": "string",
     "contactEmail": "ava@example.com",
     "contactFirstname": "Ava",
@@ -46,6 +26,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gyfti/la
     "city": "string",
     "postalCode": "string",
     "country": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gyfti/actions/add-contact-to-postal-campaign/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "campaign": "string",
+      "contactEmail": "ava@example.com",
+      "contactFirstname": "Ava",
+      "contactLastname": "Chen",
+      "address": "string",
+      "phone": "string",
+      "city": "string",
+      "postalCode": "string",
+      "country": "string"
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

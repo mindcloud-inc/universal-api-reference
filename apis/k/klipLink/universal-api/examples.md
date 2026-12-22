@@ -7,19 +7,26 @@ These examples use the MindCloud API key and KlipLink connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/klipLink/latest/actions/list-links?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/klipLink/actions/list-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/klipLink/latest/actions/list-links?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/klipLink/actions/list-links/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [List Links action reference](actions/list-links.md), or [try it in
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/klipLink/latest/actions/create-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/klipLink/actions/create-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "destinationUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "destinationUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/klipLink/latest/actions/create-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/klipLink/actions/create-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/klipLink
   },
   body: JSON.stringify({
     connectionId,
-    "destinationUrl": "https://example.com"
+    arguments: {
+      "destinationUrl": "https://example.com"
+    }
   })
 });
 

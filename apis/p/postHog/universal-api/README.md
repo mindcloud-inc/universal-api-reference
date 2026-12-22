@@ -11,59 +11,64 @@ Analyze product usage, replay sessions, run experiments, and capture events.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Organizations](actions/list-organizations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/postHog/latest/actions/list-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postHog/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Activity Log](actions/list-activity-log.md) | GET | Retrieves activity log entries from a PostHog project. |
+| [List Activity Log](actions/list-activity-log.md) | read | Retrieves activity log entries from a PostHog project. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves organizations from PostHog. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves organizations from PostHog. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Persons](actions/list-persons.md) | GET | Retrieves persons from a PostHog project. |
+| [List Persons](actions/list-persons.md) | read | Retrieves persons from a PostHog project. |
 
 ### Organization Invite
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add or Invite Members](actions/add-or-invite-members.md) | POST | Creates an organization invite in PostHog. |
+| [Add or Invite Members](actions/add-or-invite-members.md) | create | Creates an organization invite in PostHog. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from a PostHog organization. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from a PostHog organization. |
 
 ### Query
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query](actions/query.md) | GET | Retrieves query results from a PostHog project. |
+| [Query](actions/query.md) | read | Retrieves query results from a PostHog project. |
 
 ### Recordings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Session Recording](actions/get-session-recording.md) | GET | Retrieves a session recording from a PostHog project. |
-| [List Session Recordings](actions/list-session-recordings.md) | GET | Retrieves session recordings from a PostHog project. |
+| [Get Session Recording](actions/get-session-recording.md) | read | Retrieves a session recording from a PostHog project. |
+| [List Session Recordings](actions/list-session-recordings.md) | read | Retrieves session recordings from a PostHog project. |
 

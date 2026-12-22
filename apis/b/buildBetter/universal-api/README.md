@@ -11,81 +11,86 @@ Query calls, signals, people, companies, and documents
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Recent Calls](actions/list-recent-calls.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/buildBetter/latest/actions/list-recent-calls?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildBetter/actions/list-recent-calls/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Call By ID](actions/get-call-by-id.md) | GET |  |
-| [Get Call Details With Participants](actions/get-call-details-with-participants.md) | GET |  |
-| [Get Call Transcript](actions/get-call-transcript.md) | GET |  |
-| [List Calls by Date Range](actions/list-calls-by-date-range.md) | GET |  |
-| [List Calls by Participant Email](actions/list-calls-by-participant-email.md) | GET |  |
-| [List Calls Paginated](actions/list-calls-paginated.md) | GET |  |
-| [List Recent Calls](actions/list-recent-calls.md) | GET |  |
-| [Search Calls By Title](actions/search-calls-by-title.md) | GET |  |
+| [Get Call By ID](actions/get-call-by-id.md) | read |  |
+| [Get Call Details With Participants](actions/get-call-details-with-participants.md) | read |  |
+| [Get Call Transcript](actions/get-call-transcript.md) | read |  |
+| [List Calls by Date Range](actions/list-calls-by-date-range.md) | read |  |
+| [List Calls by Participant Email](actions/list-calls-by-participant-email.md) | read |  |
+| [List Calls Paginated](actions/list-calls-paginated.md) | read |  |
+| [List Recent Calls](actions/list-recent-calls.md) | read |  |
+| [Search Calls By Title](actions/search-calls-by-title.md) | read |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST |  |
-| [Get Company By ID](actions/get-company-by-id.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
-| [Search Companies By Name Or Domain](actions/search-companies-by-name-or-domain.md) | GET |  |
-| [Update Company](actions/update-company.md) | PUT |  |
+| [Create Company](actions/create-company.md) | create |  |
+| [Get Company By ID](actions/get-company-by-id.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
+| [Search Companies By Name Or Domain](actions/search-companies-by-name-or-domain.md) | read |  |
+| [Update Company](actions/update-company.md) | update |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person](actions/create-person.md) | POST |  |
-| [Get Person By ID](actions/get-person-by-id.md) | GET |  |
-| [List People](actions/list-people.md) | GET |  |
-| [List People by Company](actions/list-people-by-company.md) | GET |  |
-| [Search People By Name](actions/search-people-by-name.md) | GET |  |
-| [Update Person](actions/update-person.md) | PUT |  |
+| [Create Person](actions/create-person.md) | create |  |
+| [Get Person By ID](actions/get-person-by-id.md) | read |  |
+| [List People](actions/list-people.md) | read |  |
+| [List People by Company](actions/list-people-by-company.md) | read |  |
+| [Search People By Name](actions/search-people-by-name.md) | read |  |
+| [Update Person](actions/update-person.md) | update |  |
 
 ### Conversations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Conversations](actions/list-conversations.md) | GET |  |
+| [List Conversations](actions/list-conversations.md) | read |  |
 
 ### Custom Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Signal By ID](actions/get-signal-by-id.md) | GET |  |
-| [List Recent Signals](actions/list-recent-signals.md) | GET |  |
-| [List Signals by Date Range](actions/list-signals-by-date-range.md) | GET |  |
-| [List Signals by Sentiment](actions/list-signals-by-sentiment.md) | GET |  |
-| [List Signals by Type](actions/list-signals-by-type.md) | GET |  |
-| [List Signals for Call](actions/list-signals-for-call.md) | GET |  |
-| [Search Signals By Summary Phrase](actions/search-signals-by-summary-phrase.md) | GET |  |
+| [Get Signal By ID](actions/get-signal-by-id.md) | read |  |
+| [List Recent Signals](actions/list-recent-signals.md) | read |  |
+| [List Signals by Date Range](actions/list-signals-by-date-range.md) | read |  |
+| [List Signals by Sentiment](actions/list-signals-by-sentiment.md) | read |  |
+| [List Signals by Type](actions/list-signals-by-type.md) | read |  |
+| [List Signals for Call](actions/list-signals-for-call.md) | read |  |
+| [Search Signals By Summary Phrase](actions/search-signals-by-summary-phrase.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document By ID](actions/get-document-by-id.md) | GET |  |
-| [List Documents](actions/list-documents.md) | GET |  |
+| [Get Document By ID](actions/get-document-by-id.md) | read |  |
+| [List Documents](actions/list-documents.md) | read |  |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Folders](actions/list-folders.md) | GET |  |
+| [List Folders](actions/list-folders.md) | read |  |
 

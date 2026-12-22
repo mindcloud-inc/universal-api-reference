@@ -3,25 +3,27 @@
 Creates a bulk validation list in validTo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/validTo/latest/actions/create-bulk-validation-list
+POST https://connect.mindcloud.co/v2/universal/apps/validTo/actions/create-bulk-validation-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a validTo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a validTo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/validTo/latest/actions/create-bulk-validation-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/validTo/actions/create-bulk-validation-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "local_file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "local_file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/validTo/latest/actions/create-bulk-validation-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/validTo/actions/create-bulk-validation-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/validTo/
   },
   body: JSON.stringify({
     connectionId,
-    "local_file": "string"
+    arguments: {
+      "local_file": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -10,37 +10,42 @@ Manage invitations and autojoin domain configuration in Vortex.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Autojoin Domain By Id](actions/get-autojoin-domain-by-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vortex/latest/actions/get-autojoin-domain-by-id?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vortex/actions/get-autojoin-domain-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Accept Invitation](actions/accept-invitation.md) | PUT |  |
-| [Configure Autojoin Domains](actions/configure-autojoin-domains.md) | POST |  |
-| [Create Invitation](actions/create-invitation.md) | POST |  |
-| [Delete Autojoin Domain](actions/delete-autojoin-domain.md) | DELETE |  |
-| [Delete Invitation](actions/delete-invitation.md) | DELETE |  |
-| [Delete Invitations By Group](actions/delete-invitations-by-group.md) | DELETE |  |
-| [Delete Invitations By Scope](actions/delete-invitations-by-scope.md) | DELETE |  |
-| [Get Autojoin Domain By Id](actions/get-autojoin-domain-by-id.md) | GET |  |
-| [Get Autojoin Domains By Scope](actions/get-autojoin-domains-by-scope.md) | GET |  |
-| [Get Autojoin Invitations By Domain](actions/get-autojoin-invitations-by-domain.md) | GET |  |
-| [Get Invitation](actions/get-invitation.md) | GET |  |
-| [List Open Invitations By Group](actions/list-open-invitations-by-group.md) | GET |  |
-| [List Open Invitations By Scope](actions/list-open-invitations-by-scope.md) | GET |  |
-| [List Open Invitations For Invitee](actions/list-open-invitations-for-invitee.md) | GET |  |
-| [Reinvite Invitation](actions/reinvite-invitation.md) | PUT |  |
-| [Sync Internal Invitation Decision](actions/sync-internal-invitation-decision.md) | PUT |  |
+| [Accept Invitation](actions/accept-invitation.md) | update |  |
+| [Configure Autojoin Domains](actions/configure-autojoin-domains.md) | create |  |
+| [Create Invitation](actions/create-invitation.md) | create |  |
+| [Delete Autojoin Domain](actions/delete-autojoin-domain.md) | delete |  |
+| [Delete Invitation](actions/delete-invitation.md) | delete |  |
+| [Delete Invitations By Group](actions/delete-invitations-by-group.md) | delete |  |
+| [Delete Invitations By Scope](actions/delete-invitations-by-scope.md) | delete |  |
+| [Get Autojoin Domain By Id](actions/get-autojoin-domain-by-id.md) | read |  |
+| [Get Autojoin Domains By Scope](actions/get-autojoin-domains-by-scope.md) | read |  |
+| [Get Autojoin Invitations By Domain](actions/get-autojoin-invitations-by-domain.md) | read |  |
+| [Get Invitation](actions/get-invitation.md) | read |  |
+| [List Open Invitations By Group](actions/list-open-invitations-by-group.md) | read |  |
+| [List Open Invitations By Scope](actions/list-open-invitations-by-scope.md) | read |  |
+| [List Open Invitations For Invitee](actions/list-open-invitations-for-invitee.md) | read |  |
+| [Reinvite Invitation](actions/reinvite-invitation.md) | update |  |
+| [Sync Internal Invitation Decision](actions/sync-internal-invitation-decision.md) | update |  |
 

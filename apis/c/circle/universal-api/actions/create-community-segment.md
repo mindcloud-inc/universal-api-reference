@@ -3,27 +3,29 @@
 Creates a new community segment in Circle.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/circle/latest/actions/create-community-segment
+POST https://connect.mindcloud.co/v2/universal/apps/circle/actions/create-community-segment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Circle `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Circle `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/circle/latest/actions/create-community-segment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circle/actions/create-community-segment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "visible": true,
-  "rules": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "visible": true,
+    "rules": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/circle/latest/actions/create-community-segment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circle/actions/create-community-segment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/circle/l
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "visible": true,
-    "rules": {}
+    arguments: {
+      "title": "string",
+      "visible": true,
+      "rules": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

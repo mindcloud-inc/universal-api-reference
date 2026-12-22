@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Convertio connection described in [
 Retrieves conversions and statuses from Convertio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/convertio/latest/actions/list-conversions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convertio/actions/list-conversions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/convertio/latest/actions/list-conversions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convertio/actions/list-conversions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +57,19 @@ See the full [List Conversions action reference](actions/list-conversions.md), o
 Starts a conversion in Convertio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/convertio/latest/actions/start-conversion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convertio/actions/start-conversion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "outputFormat": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "outputFormat": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/convertio/latest/actions/start-conversion', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convertio/actions/start-conversion/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +77,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/converti
   },
   body: JSON.stringify({
     connectionId,
-    "outputFormat": "string"
+    arguments: {
+      "outputFormat": "string"
+    }
   })
 });
 

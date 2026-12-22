@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Sendblue connection described in [a
 Retrieves a contact from Sendblue by phone number.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/get-contact?connectionId=$CONNECTION_ID&phoneNumber=%2B14155550123" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/get-contact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phoneNumber": "+14155550123"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "phoneNumber": "+14155550123"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/get-contact?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/get-contact/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "phoneNumber": "+14155550123"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,19 +65,21 @@ See the full [Get Contact action reference](actions/get-contact.md), or [try it 
 Adds webhooks to Sendblue.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/add-webhooks" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/add-webhooks/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "webhooks[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhooks[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendblue/latest/actions/add-webhooks', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendblue/actions/add-webhooks/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,7 +87,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendblue
   },
   body: JSON.stringify({
     connectionId,
-    "webhooks[]": ["string"]
+    arguments: {
+      "webhooks[]": ["string"]
+    }
   })
 });
 

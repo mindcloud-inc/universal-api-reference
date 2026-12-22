@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Veryfi OCR connection described in 
 Finds documents in Veryfi OCR.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/veryfiOCR/latest/actions/search-documents?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veryfiOCR/actions/search-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/veryfiOCR/latest/actions/search-documents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veryfiOCR/actions/search-documents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,25 +62,29 @@ See the full [Search Documents action reference](actions/search-documents.md), o
 Adds a tag to a document in Veryfi OCR.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/veryfiOCR/latest/actions/add-tag-to-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veryfiOCR/actions/add-tag-to-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/veryfiOCR/latest/actions/add-tag-to-document', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veryfiOCR/actions/add-tag-to-document/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "documentId": "string"
+    arguments: {
+      "documentId": "string"
+    }
   })
 });
 

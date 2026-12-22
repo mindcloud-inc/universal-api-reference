@@ -3,28 +3,38 @@
 Retrieves MyAPI custom account attributes from KickFire.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/kickFire/latest/actions/get-my-api-data
+POST https://connect.mindcloud.co/v2/universal/apps/kickFire/actions/get-my-api-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KickFire `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KickFire `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kickFire/latest/actions/get-my-api-data?connectionId=$CONNECTION_ID&keyField=twitter.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kickFire/actions/get-my-api-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "keyField": "twitter.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "keyField": "twitter.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kickFire/latest/actions/get-my-api-data?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kickFire/actions/get-my-api-data/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "keyField": "twitter.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

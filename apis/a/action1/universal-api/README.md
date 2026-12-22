@@ -11,130 +11,135 @@ Manage endpoints, deploy patches, run automations, and track vulnerabilities
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User Settings](actions/get-current-user-settings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/action1/latest/actions/get-current-user-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/action1/actions/get-current-user-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Audit Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Audit Events](actions/list-audit-events.md) | GET | Retrieves audit trail events from Action1. |
+| [List Audit Events](actions/list-audit-events.md) | read | Retrieves audit trail events from Action1. |
 
 ### Automation Instance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Automation Instances](actions/list-automation-instances.md) | GET | Retrieves automation instances from Action1 for an organization. |
+| [List Automation Instances](actions/list-automation-instances.md) | read | Retrieves automation instances from Action1 for an organization. |
 
 ### Automation Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Automation Schedules](actions/list-automation-schedules.md) | GET | Retrieves automation schedules from Action1 for an organization. |
+| [List Automation Schedules](actions/list-automation-schedules.md) | read | Retrieves automation schedules from Action1 for an organization. |
 
 ### Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Endpoint](actions/get-endpoint.md) | GET | Retrieves a managed endpoint from Action1 by ID. |
-| [List Endpoints](actions/list-endpoints.md) | GET | Retrieves managed endpoints from Action1 for an organization. |
+| [Get Endpoint](actions/get-endpoint.md) | read | Retrieves a managed endpoint from Action1 by ID. |
+| [List Endpoints](actions/list-endpoints.md) | read | Retrieves managed endpoints from Action1 for an organization. |
 
 ### Endpoint Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Endpoint Group](actions/get-endpoint-group.md) | GET | Retrieves an endpoint group from Action1 by ID. |
-| [List Endpoint Groups](actions/list-endpoint-groups.md) | GET | Retrieves endpoint groups from Action1 for an organization. |
+| [Get Endpoint Group](actions/get-endpoint-group.md) | read | Retrieves an endpoint group from Action1 by ID. |
+| [List Endpoint Groups](actions/list-endpoint-groups.md) | read | Retrieves endpoint groups from Action1 for an organization. |
 
 ### Endpoint Group Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Endpoint Group Contents](actions/list-endpoint-group-contents.md) | GET | Retrieves endpoint group contents from Action1 by group ID. |
+| [List Endpoint Group Contents](actions/list-endpoint-group-contents.md) | read | Retrieves endpoint group contents from Action1 by group ID. |
 
 ### Endpoint Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Endpoint Status](actions/check-endpoint-status.md) | GET | Retrieves endpoint addition status from Action1 for an organization. |
+| [Check Endpoint Status](actions/check-endpoint-status.md) | read | Retrieves endpoint addition status from Action1 for an organization. |
 
 ### Installed Software Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Endpoint Installed Software Rows](actions/list-endpoint-installed-software-rows.md) | GET | Retrieves installed software rows from Action1 for a specific endpoint. |
-| [List Installed Software Rows](actions/list-installed-software-rows.md) | GET | Retrieves installed software rows from Action1 for an organization. |
+| [List Endpoint Installed Software Rows](actions/list-endpoint-installed-software-rows.md) | read | Retrieves installed software rows from Action1 for a specific endpoint. |
+| [List Installed Software Rows](actions/list-installed-software-rows.md) | read | Retrieves installed software rows from Action1 for an organization. |
 
 ### Missing Update
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Missing Update](actions/get-missing-update.md) | GET | Retrieves available update versions from Action1 for a package. |
-| [List Endpoint Missing Updates](actions/list-endpoint-missing-updates.md) | GET | Retrieves missing updates from Action1 for a specific endpoint. |
-| [List Missing Updates](actions/list-missing-updates.md) | GET | Retrieves missing updates from Action1 for an organization. |
+| [Get Missing Update](actions/get-missing-update.md) | read | Retrieves available update versions from Action1 for a package. |
+| [List Endpoint Missing Updates](actions/list-endpoint-missing-updates.md) | read | Retrieves missing updates from Action1 for a specific endpoint. |
+| [List Missing Updates](actions/list-missing-updates.md) | read | Retrieves missing updates from Action1 for an organization. |
 
 ### Missing Update Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Missing Update Version Endpoints](actions/list-missing-update-version-endpoints.md) | GET | Retrieves endpoints missing a specific update version in Action1. |
+| [List Missing Update Version Endpoints](actions/list-missing-update-version-endpoints.md) | read | Retrieves endpoints missing a specific update version in Action1. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves organizations from the current Action1 enterprise. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves organizations from the current Action1 enterprise. |
 
 ### Remediation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Vulnerability Remediations](actions/list-vulnerability-remediations.md) | GET | Retrieves vulnerability remediation history from Action1. |
+| [List Vulnerability Remediations](actions/list-vulnerability-remediations.md) | read | Retrieves vulnerability remediation history from Action1. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reports](actions/list-reports.md) | GET | Retrieves all enterprise reports from Action1. |
+| [List Reports](actions/list-reports.md) | read | Retrieves all enterprise reports from Action1. |
 
 ### Report Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Report Rows](actions/get-report-rows.md) | GET | Retrieves report rows from Action1 for a report. |
+| [Get Report Rows](actions/get-report-rows.md) | read | Retrieves report rows from Action1 for a report. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search](actions/search.md) | GET | Finds Action1 objects in an organization by query. |
+| [Search](actions/search.md) | read | Finds Action1 objects in an organization by query. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User Settings](actions/get-current-user-settings.md) | GET | Retrieves current user settings from Action1. |
+| [Get Current User Settings](actions/get-current-user-settings.md) | read | Retrieves current user settings from Action1. |
 
 ### Vulnerability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vulnerability](actions/get-vulnerability.md) | GET | Retrieves vulnerability details from Action1 by CVE ID. |
-| [List Vulnerabilities](actions/list-vulnerabilities.md) | GET | Retrieves vulnerabilities from Action1 for an organization. |
+| [Get Vulnerability](actions/get-vulnerability.md) | read | Retrieves vulnerability details from Action1 by CVE ID. |
+| [List Vulnerabilities](actions/list-vulnerabilities.md) | read | Retrieves vulnerabilities from Action1 for an organization. |
 
 ### Vulnerability Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Vulnerability Endpoints](actions/list-vulnerability-endpoints.md) | GET | Retrieves endpoints affected by a vulnerability in Action1. |
+| [List Vulnerability Endpoints](actions/list-vulnerability-endpoints.md) | read | Retrieves endpoints affected by a vulnerability in Action1. |
 

@@ -3,28 +3,38 @@
 Retrieves a professional cost estimate from Availity.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/availity/latest/actions/get-professional-cost-estimate
+POST https://connect.mindcloud.co/v2/universal/apps/availity/actions/get-professional-cost-estimate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Availity `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Availity `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/availity/latest/actions/get-professional-cost-estimate?connectionId=$CONNECTION_ID&id=efe8b6ab-e47d-4975-aa73-adda35311850" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/availity/actions/get-professional-cost-estimate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "efe8b6ab-e47d-4975-aa73-adda35311850"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "efe8b6ab-e47d-4975-aa73-adda35311850"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/availity/latest/actions/get-professional-cost-estimate?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/availity/actions/get-professional-cost-estimate/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "efe8b6ab-e47d-4975-aa73-adda35311850"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

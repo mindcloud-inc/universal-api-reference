@@ -3,36 +3,52 @@
 Retrieves a total stats report from Zoho PageSense.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/total-stats-report
+POST https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/total-stats-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho PageSense `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho PageSense `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`), [sorting](../sorting.md) (`sort`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/total-stats-report?connectionId=$CONNECTION_ID&limit=25&offset=0&portalName=Ava%20Chen&fullTrackingReports.startDate=2026-05-07T12%3A00%3A00.000Z&fullTrackingReports.endDate=2026-05-07T12%3A00%3A00.000Z&fullTrackingReports.primaryDimension=string&fullTrackingReports.metrics=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/total-stats-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "portalName": "Ava Chen",
+    "fullTrackingReports.startDate": "2026-05-07T12:00:00.000Z",
+    "fullTrackingReports.endDate": "2026-05-07T12:00:00.000Z",
+    "fullTrackingReports.primaryDimension": "string",
+    "fullTrackingReports.metrics": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "portalName": "Ava Chen",
-  "fullTrackingReports.startDate": "2026-05-07T12:00:00.000Z",
-  "fullTrackingReports.endDate": "2026-05-07T12:00:00.000Z",
-  "fullTrackingReports.primaryDimension": "string",
-  "fullTrackingReports.metrics": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/total-stats-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/total-stats-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "portalName": "Ava Chen",
+      "fullTrackingReports.startDate": "2026-05-07T12:00:00.000Z",
+      "fullTrackingReports.endDate": "2026-05-07T12:00:00.000Z",
+      "fullTrackingReports.primaryDimension": "string",
+      "fullTrackingReports.metrics": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -40,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

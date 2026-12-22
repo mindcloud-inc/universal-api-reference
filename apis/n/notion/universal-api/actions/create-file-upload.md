@@ -3,26 +3,28 @@
 Initiates a new file upload in Notion.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/notion/latest/actions/create-file-upload
+POST https://connect.mindcloud.co/v2/universal/apps/notion/actions/create-file-upload/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Notion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Notion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/notion/latest/actions/create-file-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/notion/actions/create-file-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filename": "Ava Chen",
-  "contentType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filename": "Ava Chen",
+    "contentType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/notion/latest/actions/create-file-upload', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/notion/actions/create-file-upload/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/notion/l
   },
   body: JSON.stringify({
     connectionId,
-    "filename": "Ava Chen",
-    "contentType": "string"
+    arguments: {
+      "filename": "Ava Chen",
+      "contentType": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,30 +3,42 @@
 Retrieves email engagements from Klenty.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/klenty/latest/actions/get-email-engagements
+POST https://connect.mindcloud.co/v2/universal/apps/klenty/actions/get-email-engagements/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Klenty `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Klenty `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/klenty/latest/actions/get-email-engagements?connectionId=$CONNECTION_ID&cadenceName=Ava%20Chen&endDate=string&startDate=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/klenty/actions/get-email-engagements/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cadenceName": "Ava Chen",
+    "endDate": "string",
+    "startDate": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "cadenceName": "Ava Chen",
-  "endDate": "string",
-  "startDate": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/klenty/latest/actions/get-email-engagements?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/klenty/actions/get-email-engagements/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "cadenceName": "Ava Chen",
+      "endDate": "string",
+      "startDate": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

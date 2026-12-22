@@ -3,32 +3,44 @@
 Retrieves test cases in a QADeputy test suite.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/qADeputy/latest/actions/list-test-suite-test-cases
+POST https://connect.mindcloud.co/v2/universal/apps/qADeputy/actions/list-test-suite-test-cases/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QADeputy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QADeputy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/qADeputy/latest/actions/list-test-suite-test-cases?connectionId=$CONNECTION_ID&limit=25&offset=0&testSuiteId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qADeputy/actions/list-test-suite-test-cases/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "testSuiteId": 1
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "testSuiteId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/qADeputy/latest/actions/list-test-suite-test-cases?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qADeputy/actions/list-test-suite-test-cases/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "testSuiteId": 1
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

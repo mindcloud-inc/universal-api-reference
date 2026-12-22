@@ -3,41 +3,64 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/mailform/latest/actions/get-rate
+POST https://connect.mindcloud.co/v2/universal/apps/mailform/actions/get-rate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mailform `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mailform `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailform/latest/actions/get-rate?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com%2Fdocument.pdf&service=USPS_FIRST_CLASS&toName=Frank%20White&toAddress1=607%20North%20Avenue&toCity=Wakefield&toState=MA&toPostcode=01880&toCountry=US&fromName=Joe%20Green&fromAddress1=607%20North%20Avenue&fromCity=Wakefield&fromState=MA&fromPostcode=01880&fromCountry=US" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailform/actions/get-rate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/document.pdf",
+    "service": "USPS_FIRST_CLASS",
+    "toName": "Frank White",
+    "toAddress1": "607 North Avenue",
+    "toCity": "Wakefield",
+    "toState": "MA",
+    "toPostcode": "01880",
+    "toCountry": "US",
+    "fromName": "Joe Green",
+    "fromAddress1": "607 North Avenue",
+    "fromCity": "Wakefield",
+    "fromState": "MA",
+    "fromPostcode": "01880",
+    "fromCountry": "US"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://example.com/document.pdf",
-  "service": "USPS_FIRST_CLASS",
-  "toName": "Frank White",
-  "toAddress1": "607 North Avenue",
-  "toCity": "Wakefield",
-  "toState": "MA",
-  "toPostcode": "01880",
-  "toCountry": "US",
-  "fromName": "Joe Green",
-  "fromAddress1": "607 North Avenue",
-  "fromCity": "Wakefield",
-  "fromState": "MA",
-  "fromPostcode": "01880",
-  "fromCountry": "US"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mailform/latest/actions/get-rate?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailform/actions/get-rate/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://example.com/document.pdf",
+      "service": "USPS_FIRST_CLASS",
+      "toName": "Frank White",
+      "toAddress1": "607 North Avenue",
+      "toCity": "Wakefield",
+      "toState": "MA",
+      "toPostcode": "01880",
+      "toCountry": "US",
+      "fromName": "Joe Green",
+      "fromAddress1": "607 North Avenue",
+      "fromCity": "Wakefield",
+      "fromState": "MA",
+      "fromPostcode": "01880",
+      "fromCountry": "US"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -45,7 +68,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

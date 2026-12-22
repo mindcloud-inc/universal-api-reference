@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Daytona connection described in [au
 Retrieves the current API key details from Daytona.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/daytona/latest/actions/get-current-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/daytona/actions/get-current-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/daytona/latest/actions/get-current-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/daytona/actions/get-current-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,25 +61,29 @@ See the full [Get Current API Key action reference](actions/get-current-api-key.
 Archives a sandbox in Daytona.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/daytona/latest/actions/archive-sandbox" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/daytona/actions/archive-sandbox/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sandboxIdOrName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sandboxIdOrName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/daytona/latest/actions/archive-sandbox', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/daytona/actions/archive-sandbox/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "sandboxIdOrName": "Ava Chen"
+    arguments: {
+      "sandboxIdOrName": "Ava Chen"
+    }
   })
 });
 

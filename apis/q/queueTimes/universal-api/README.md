@@ -8,28 +8,35 @@ Read public theme-park group, park, and live queue-time data. Data provided by Q
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Park Queue Times](actions/get-park-queue-times.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/queueTimes/latest/actions/get-park-queue-times?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/queueTimes/actions/get-park-queue-times/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Park
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Park Groups and Parks](actions/list-park-groups-and-parks.md) | GET |  |
+| [List Park Groups and Parks](actions/list-park-groups-and-parks.md) | read |  |
 
 ### Ride Queue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Park Queue Times](actions/get-park-queue-times.md) | GET |  |
+| [Get Park Queue Times](actions/get-park-queue-times.md) | read |  |
 

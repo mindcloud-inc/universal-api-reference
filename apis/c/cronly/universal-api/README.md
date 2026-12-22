@@ -11,80 +11,85 @@ Monitor cron jobs, manage projects, and receive notifications for failures and r
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cronly/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cronly/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET |  |
+| [Get Company](actions/get-company.md) | read |  |
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Server](actions/create-server.md) | POST |  |
-| [Get Server](actions/get-server.md) | GET |  |
-| [List Servers](actions/list-servers.md) | GET |  |
+| [Create Server](actions/create-server.md) | create |  |
+| [Get Server](actions/get-server.md) | read |  |
+| [List Servers](actions/list-servers.md) | read |  |
 
 ### Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create SSL Certificate Monitor](actions/create-ssl-certificate-monitor.md) | POST |  |
-| [Delete SSL Certificate Monitor](actions/delete-ssl-certificate-monitor.md) | DELETE |  |
-| [Get SSL Certificate Monitor](actions/get-ssl-certificate-monitor.md) | GET |  |
-| [List SSL Certificate Monitors](actions/list-ssl-certificate-monitors.md) | GET |  |
+| [Create SSL Certificate Monitor](actions/create-ssl-certificate-monitor.md) | create |  |
+| [Delete SSL Certificate Monitor](actions/delete-ssl-certificate-monitor.md) | delete |  |
+| [Get SSL Certificate Monitor](actions/get-ssl-certificate-monitor.md) | read |  |
+| [List SSL Certificate Monitors](actions/list-ssl-certificate-monitors.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Backup](actions/create-backup.md) | POST |  |
-| [Delete Backup](actions/delete-backup.md) | DELETE |  |
-| [Get Backup](actions/get-backup.md) | GET |  |
-| [List Backups](actions/list-backups.md) | GET |  |
+| [Create Backup](actions/create-backup.md) | create |  |
+| [Delete Backup](actions/delete-backup.md) | delete |  |
+| [Get Backup](actions/get-backup.md) | read |  |
+| [List Backups](actions/list-backups.md) | read |  |
 
 ### Monitors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job Monitor](actions/create-job-monitor.md) | POST |  |
-| [Delete Job Monitor](actions/delete-job-monitor.md) | DELETE |  |
-| [Get Job Monitor](actions/get-job-monitor.md) | GET |  |
-| [List Job Monitors](actions/list-job-monitors.md) | GET |  |
-| [Send Monitor Pulse](actions/send-monitor-pulse.md) | PUT |  |
+| [Create Job Monitor](actions/create-job-monitor.md) | create |  |
+| [Delete Job Monitor](actions/delete-job-monitor.md) | delete |  |
+| [Get Job Monitor](actions/get-job-monitor.md) | read |  |
+| [List Job Monitors](actions/list-job-monitors.md) | read |  |
+| [Send Monitor Pulse](actions/send-monitor-pulse.md) | update |  |
 
 ### Notifications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notifications](actions/list-notifications.md) | GET |  |
+| [List Notifications](actions/list-notifications.md) | read |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
-| [Delete Project](actions/delete-project.md) | DELETE |  |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [Delete Project](actions/delete-project.md) | delete |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 

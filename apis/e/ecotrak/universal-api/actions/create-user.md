@@ -3,39 +3,20 @@
 Creates a new user in Ecotrak.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ecotrak/latest/actions/create-user
+POST https://connect.mindcloud.co/v2/universal/apps/ecotrak/actions/create-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ecotrak `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ecotrak `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ecotrak/latest/actions/create-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ecotrak/actions/create-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": 1,
-  "email": "ava@example.com",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "jobTitleId": 1,
-  "ssoUser": true,
-  "timezone": "string",
-  "nteLimit": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ecotrak/latest/actions/create-user', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "companyId": 1,
     "email": "ava@example.com",
     "firstName": "Ava",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ecotrak/
     "ssoUser": true,
     "timezone": "string",
     "nteLimit": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ecotrak/actions/create-user/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyId": 1,
+      "email": "ava@example.com",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "jobTitleId": 1,
+      "ssoUser": true,
+      "timezone": "string",
+      "nteLimit": 1
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

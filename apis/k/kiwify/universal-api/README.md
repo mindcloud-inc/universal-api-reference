@@ -11,87 +11,92 @@ Kiwify lets creators sell digital products, manage affiliates, monitor sales, pa
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Payouts](actions/list-payouts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kiwify/latest/actions/list-payouts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiwify/actions/list-payouts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Details](actions/get-account-details.md) | GET | Retrieves account details from Kiwify. |
+| [Get Account Details](actions/get-account-details.md) | read | Retrieves account details from Kiwify. |
 
 ### Affiliate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Affiliate](actions/get-affiliate.md) | GET | Retrieves an affiliate from Kiwify. |
-| [List Affiliates](actions/list-affiliates.md) | GET | Retrieves affiliates from Kiwify. |
-| [Update Affiliate](actions/update-affiliate.md) | PUT | Updates an existing affiliate in Kiwify. |
+| [Get Affiliate](actions/get-affiliate.md) | read | Retrieves an affiliate from Kiwify. |
+| [List Affiliates](actions/list-affiliates.md) | read | Retrieves affiliates from Kiwify. |
+| [Update Affiliate](actions/update-affiliate.md) | update | Updates an existing affiliate in Kiwify. |
 
 ### Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance](actions/get-balance.md) | GET | Retrieves a balance from Kiwify. |
-| [List Balances](actions/list-balances.md) | GET | Retrieves balances from Kiwify. |
+| [Get Balance](actions/get-balance.md) | read | Retrieves a balance from Kiwify. |
+| [List Balances](actions/list-balances.md) | read | Retrieves balances from Kiwify. |
 
 ### Event Participant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Participants](actions/list-event-participants.md) | GET | Retrieves event participants from Kiwify. |
+| [List Event Participants](actions/list-event-participants.md) | read | Retrieves event participants from Kiwify. |
 
 ### Payout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payout](actions/create-payout.md) | POST | Creates a payout in Kiwify. |
-| [Get Payout](actions/get-payout.md) | GET | Retrieves a payout from Kiwify. |
-| [List Payouts](actions/list-payouts.md) | GET | Retrieves payouts from Kiwify. |
+| [Create Payout](actions/create-payout.md) | create | Creates a payout in Kiwify. |
+| [Get Payout](actions/get-payout.md) | read | Retrieves a payout from Kiwify. |
+| [List Payouts](actions/list-payouts.md) | read | Retrieves payouts from Kiwify. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Kiwify. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Kiwify. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Kiwify. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Kiwify. |
 
 ### Sale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sale](actions/get-sale.md) | GET | Retrieves a sale from Kiwify. |
-| [List Sales](actions/list-sales.md) | GET | Retrieves sales from Kiwify. |
+| [Get Sale](actions/get-sale.md) | read | Retrieves a sale from Kiwify. |
+| [List Sales](actions/list-sales.md) | read | Retrieves sales from Kiwify. |
 
 ### Sale Refund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sale Refund](actions/create-sale-refund.md) | POST | Creates a sale refund in Kiwify. |
+| [Create Sale Refund](actions/create-sale-refund.md) | create | Creates a sale refund in Kiwify. |
 
 ### Sale Statistic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sales Stats](actions/get-sales-stats.md) | GET | Retrieves sales statistics from Kiwify. |
+| [Get Sales Stats](actions/get-sales-stats.md) | read | Retrieves sales statistics from Kiwify. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a webhook in Kiwify. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Kiwify. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from Kiwify. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Kiwify. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Kiwify. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a webhook in Kiwify. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Kiwify. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from Kiwify. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Kiwify. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Kiwify. |
 

@@ -3,26 +3,28 @@
 Creates a signal endpoint token for a specific signal endpoint in Unleash.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/unleash/latest/actions/createsignalendpointtoken
+POST https://connect.mindcloud.co/v2/universal/apps/unleash/actions/createsignalendpointtoken/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unleash `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unleash `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/unleash/latest/actions/createsignalendpointtoken" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unleash/actions/createsignalendpointtoken/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "signalEndpointId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {},
+    "signalEndpointId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unleash/latest/actions/createsignalendpointtoken', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unleash/actions/createsignalendpointtoken/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/unleash/
   },
   body: JSON.stringify({
     connectionId,
-    "body": {},
-    "signalEndpointId": "string"
+    arguments: {
+      "body": {},
+      "signalEndpointId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

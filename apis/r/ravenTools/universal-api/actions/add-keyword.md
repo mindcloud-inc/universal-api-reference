@@ -3,26 +3,28 @@
 Creates a new keyword for a domain in Raven Tools.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/add-keyword
+POST https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/add-keyword/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Raven Tools `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Raven Tools `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/add-keyword" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/add-keyword/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "mindcloud.co",
-  "keyword": "seo automation"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "mindcloud.co",
+    "keyword": "seo automation"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/add-keyword', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/add-keyword/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ravenToo
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "mindcloud.co",
-    "keyword": "seo automation"
+    arguments: {
+      "domain": "mindcloud.co",
+      "keyword": "seo automation"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

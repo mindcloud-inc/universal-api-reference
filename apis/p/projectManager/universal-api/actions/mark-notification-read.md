@@ -3,25 +3,27 @@
 Marks a notification as read in ProjectManager.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/mark-notification-read
+POST https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/mark-notification-read/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProjectManager `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProjectManager `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/mark-notification-read" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/mark-notification-read/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "77777777-7777-7777-7777-777777777777"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "77777777-7777-7777-7777-777777777777"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/mark-notification-read', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/mark-notification-read/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/projectM
   },
   body: JSON.stringify({
     connectionId,
-    "id": "77777777-7777-7777-7777-777777777777"
+    arguments: {
+      "id": "77777777-7777-7777-7777-777777777777"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

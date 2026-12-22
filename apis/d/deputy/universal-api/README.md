@@ -11,100 +11,105 @@ Schedule staff, track time, and manage leave with Deputy
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Employees](actions/list-employees.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/deputy/latest/actions/list-employees?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deputy/actions/list-employees/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a single contact from Deputy. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves the contact list from Deputy. |
-| [Search Contacts](actions/search-contacts.md) | GET | Finds matching contact records in Deputy. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a single contact from Deputy. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves the contact list from Deputy. |
+| [Search Contacts](actions/search-contacts.md) | read | Finds matching contact records in Deputy. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves the country list from Deputy. |
+| [List Countries](actions/list-countries.md) | read | Retrieves the country list from Deputy. |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Custom Field](actions/get-custom-field.md) | GET | Retrieves a single custom field from Deputy. |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves the custom field list from Deputy. |
-| [Search Custom Fields](actions/search-custom-fields.md) | GET | Finds matching custom fields in Deputy. |
+| [Get Custom Field](actions/get-custom-field.md) | read | Retrieves a single custom field from Deputy. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves the custom field list from Deputy. |
+| [Search Custom Fields](actions/search-custom-fields.md) | read | Finds matching custom fields in Deputy. |
 
 ### Employee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Employee](actions/create-employee.md) | POST | Creates a new employee in Deputy. |
-| [Get Employee](actions/get-employee.md) | GET | Retrieves a single employee from Deputy. |
-| [List Employees](actions/list-employees.md) | GET | Retrieves the employee list from Deputy. |
-| [Search Employees](actions/search-employees.md) | GET | Finds matching employee records in Deputy. |
+| [Create Employee](actions/create-employee.md) | create | Creates a new employee in Deputy. |
+| [Get Employee](actions/get-employee.md) | read | Retrieves a single employee from Deputy. |
+| [List Employees](actions/list-employees.md) | read | Retrieves the employee list from Deputy. |
+| [Search Employees](actions/search-employees.md) | read | Finds matching employee records in Deputy. |
 
 ### Employee Pay Condition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Pay Conditions](actions/list-employee-pay-conditions.md) | GET | Retrieves employee pay conditions from Deputy. |
+| [List Employee Pay Conditions](actions/list-employee-pay-conditions.md) | read | Retrieves employee pay conditions from Deputy. |
 
 ### Labor Model Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Labor Model Rules](actions/list-labor-model-rules.md) | GET | Retrieves labor model rules from Deputy. |
+| [List Labor Model Rules](actions/list-labor-model-rules.md) | read | Retrieves labor model rules from Deputy. |
 
 ### Leave Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Leave Request](actions/create-leave-request.md) | POST | Creates a new leave request in Deputy. |
-| [Get Leave Request](actions/get-leave-request.md) | GET | Retrieves a single leave request from Deputy. |
-| [List Leave Requests](actions/list-leave-requests.md) | GET | Retrieves the leave request list from Deputy. |
-| [Search Leave Requests](actions/search-leave-requests.md) | GET | Finds matching leave requests in Deputy. |
+| [Create Leave Request](actions/create-leave-request.md) | create | Creates a new leave request in Deputy. |
+| [Get Leave Request](actions/get-leave-request.md) | read | Retrieves a single leave request from Deputy. |
+| [List Leave Requests](actions/list-leave-requests.md) | read | Retrieves the leave request list from Deputy. |
+| [Search Leave Requests](actions/search-leave-requests.md) | read | Finds matching leave requests in Deputy. |
 
 ### Sales Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sales Data](actions/list-sales-data.md) | GET | Retrieves raw sales metrics from Deputy. |
+| [List Sales Data](actions/list-sales-data.md) | read | Retrieves raw sales metrics from Deputy. |
 
 ### Shift
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Shift](actions/add-shift.md) | POST | Creates a new shift in Deputy. |
-| [List Shifts](actions/list-shifts.md) | GET | Retrieves the shift list from Deputy. |
+| [Add Shift](actions/add-shift.md) | create | Creates a new shift in Deputy. |
+| [List Shifts](actions/list-shifts.md) | read | Retrieves the shift list from Deputy. |
 
 ### State
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List States](actions/list-states.md) | GET | Retrieves the state list from Deputy. |
+| [List States](actions/list-states.md) | read | Retrieves the state list from Deputy. |
 
 ### Timesheet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Timesheet Details](actions/get-timesheet-details.md) | GET | Retrieves detailed timesheet data from Deputy. |
-| [List Timesheets](actions/list-timesheets.md) | GET | Retrieves the timesheet list from Deputy. |
+| [Get Timesheet Details](actions/get-timesheet-details.md) | read | Retrieves detailed timesheet data from Deputy. |
+| [List Timesheets](actions/list-timesheets.md) | read | Retrieves the timesheet list from Deputy. |
 
 ### Timesheet Pay Return
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Timesheet Pay Returns](actions/list-timesheet-pay-returns.md) | GET | Retrieves timesheet pay returns from Deputy. |
+| [List Timesheet Pay Returns](actions/list-timesheet-pay-returns.md) | read | Retrieves timesheet pay returns from Deputy. |
 

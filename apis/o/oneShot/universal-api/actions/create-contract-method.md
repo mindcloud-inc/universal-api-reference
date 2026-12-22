@@ -3,40 +3,20 @@
 Creates a new contract method endpoint in 1Shot API.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/oneShot/latest/actions/create-contract-method
+POST https://connect.mindcloud.co/v2/universal/apps/oneShot/actions/create-contract-method/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 1Shot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 1Shot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oneShot/latest/actions/create-contract-method" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneShot/actions/create-contract-method/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "businessId": "string",
-  "chainId": 1,
-  "contractAddress": "string",
-  "walletId": "string",
-  "name": "Ava Chen",
-  "description": "string",
-  "functionName": "Ava Chen",
-  "stateMutability": "string",
-  "inputs": {}
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneShot/latest/actions/create-contract-method', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "businessId": "string",
     "chainId": 1,
     "contractAddress": "string",
@@ -46,6 +26,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oneShot/
     "functionName": "Ava Chen",
     "stateMutability": "string",
     "inputs": {}
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneShot/actions/create-contract-method/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "businessId": "string",
+      "chainId": 1,
+      "contractAddress": "string",
+      "walletId": "string",
+      "name": "Ava Chen",
+      "description": "string",
+      "functionName": "Ava Chen",
+      "stateMutability": "string",
+      "inputs": {}
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

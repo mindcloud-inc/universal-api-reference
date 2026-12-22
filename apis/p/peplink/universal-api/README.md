@@ -8,28 +8,33 @@ Extend your router’s capabilities and enable outdoor use.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List All Products](actions/list-all-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/peplink/latest/actions/list-all-products?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peplink/actions/list-all-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Devices](actions/check-devices.md) | GET |  |
-| [Create Order](actions/create-order.md) | POST |  |
-| [Create Order PO File](actions/create-order-po-file.md) | POST | Create a customer PO File for an order. |
-| [Get Order](actions/get-order.md) | GET |  |
-| [List All Products](actions/list-all-products.md) | GET |  |
-| [Search Devices](actions/search-devices.md) | GET |  |
-| [Update customer PO number](actions/update-customer-po-number.md) | POST | Update customer PO number for an order. |
+| [Check Devices](actions/check-devices.md) | read |  |
+| [Create Order](actions/create-order.md) | create |  |
+| [Create Order PO File](actions/create-order-po-file.md) | create | Create a customer PO File for an order. |
+| [Get Order](actions/get-order.md) | read |  |
+| [List All Products](actions/list-all-products.md) | read |  |
+| [Search Devices](actions/search-devices.md) | read |  |
+| [Update customer PO number](actions/update-customer-po-number.md) | create | Update customer PO number for an order. |
 

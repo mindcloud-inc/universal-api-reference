@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Dev.to connection described in [aut
 Retrieves the authenticated Dev.to user.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/devto/latest/actions/get-authenticated-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/devto/actions/get-authenticated-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/devto/latest/actions/get-authenticated-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/devto/actions/get-authenticated-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +59,21 @@ See the full [Get Authenticated User action reference](actions/get-authenticated
 Creates a reaction to an article, comment, or user in Dev.to.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/devto/latest/actions/create-reaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/devto/actions/create-reaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "category": "0",
-  "reactableId": 1,
-  "reactableType": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "category": "0",
+    "reactableId": 1,
+    "reactableType": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/devto/latest/actions/create-reaction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/devto/actions/create-reaction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/devto/la
   },
   body: JSON.stringify({
     connectionId,
-    "category": "0",
-    "reactableId": 1,
-    "reactableType": "0"
+    arguments: {
+      "category": "0",
+      "reactableId": 1,
+      "reactableType": "0"
+    }
   })
 });
 

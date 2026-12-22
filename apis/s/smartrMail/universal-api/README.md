@@ -11,38 +11,43 @@ Manage subscriber lists and subscribers in SmartrMail
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Subscriber Lists](actions/list-subscriber-lists.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartrMail/latest/actions/list-subscriber-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartrMail/actions/list-subscriber-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Subscribers to List](actions/add-subscribers-to-list.md) | POST | Adds subscribers to a specific SmartrMail list. |
-| [Get Subscriber](actions/get-subscriber.md) | GET | Retrieves a subscriber from SmartrMail by identifier. |
-| [List Subscribers in List](actions/list-subscribers-in-list.md) | GET | Retrieves subscribers from a specific SmartrMail list. |
-| [Remove Subscriber From List](actions/remove-subscriber-from-list.md) | DELETE | Removes a subscriber from a specific SmartrMail list. |
-| [Resubscribe Subscriber](actions/resubscribe-subscriber.md) | PUT | Resubscribes a subscriber in SmartrMail by identifier. |
-| [Unsubscribe Subscriber](actions/unsubscribe-subscriber.md) | PUT | Unsubscribes a subscriber in SmartrMail by identifier. |
-| [Update Subscriber](actions/update-subscriber.md) | PUT | Updates an existing subscriber in SmartrMail. |
+| [Add Subscribers to List](actions/add-subscribers-to-list.md) | create | Adds subscribers to a specific SmartrMail list. |
+| [Get Subscriber](actions/get-subscriber.md) | read | Retrieves a subscriber from SmartrMail by identifier. |
+| [List Subscribers in List](actions/list-subscribers-in-list.md) | read | Retrieves subscribers from a specific SmartrMail list. |
+| [Remove Subscriber From List](actions/remove-subscriber-from-list.md) | delete | Removes a subscriber from a specific SmartrMail list. |
+| [Resubscribe Subscriber](actions/resubscribe-subscriber.md) | update | Resubscribes a subscriber in SmartrMail by identifier. |
+| [Unsubscribe Subscriber](actions/unsubscribe-subscriber.md) | update | Unsubscribes a subscriber in SmartrMail by identifier. |
+| [Update Subscriber](actions/update-subscriber.md) | update | Updates an existing subscriber in SmartrMail. |
 
 ### Subscriber List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscriber List](actions/create-subscriber-list.md) | POST | Creates a new subscriber list in SmartrMail. |
-| [Delete Subscriber List](actions/delete-subscriber-list.md) | DELETE | Deletes an existing subscriber list from SmartrMail. |
-| [Get Subscriber List](actions/get-subscriber-list.md) | GET | Retrieves a subscriber list from SmartrMail. |
-| [List Subscriber Lists](actions/list-subscriber-lists.md) | GET | Retrieves subscriber lists from your SmartrMail account. |
-| [Update Subscriber List](actions/update-subscriber-list.md) | PUT | Updates an existing subscriber list in SmartrMail. |
+| [Create Subscriber List](actions/create-subscriber-list.md) | create | Creates a new subscriber list in SmartrMail. |
+| [Delete Subscriber List](actions/delete-subscriber-list.md) | delete | Deletes an existing subscriber list from SmartrMail. |
+| [Get Subscriber List](actions/get-subscriber-list.md) | read | Retrieves a subscriber list from SmartrMail. |
+| [List Subscriber Lists](actions/list-subscriber-lists.md) | read | Retrieves subscriber lists from your SmartrMail account. |
+| [Update Subscriber List](actions/update-subscriber-list.md) | update | Updates an existing subscriber list in SmartrMail. |
 

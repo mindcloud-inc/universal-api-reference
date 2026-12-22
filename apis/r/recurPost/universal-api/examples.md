@@ -7,19 +7,26 @@ These examples use the MindCloud API key and RecurPost connection described in [
 Verifies RecurPost API credentials.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/recurPost/latest/actions/user-login?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recurPost/actions/user-login/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/recurPost/latest/actions/user-login?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recurPost/actions/user-login/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,18 +55,20 @@ See the full [User Login action reference](actions/user-login.md), or [try it in
 Creates library content in RecurPost.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/recurPost/latest/actions/add-content-to-library" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recurPost/actions/add-content-to-library/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recurPost/latest/actions/add-content-to-library', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recurPost/actions/add-content-to-library/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/recurPos
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "message": "string"
+    arguments: {
+      "id": "string",
+      "message": "string"
+    }
   })
 });
 

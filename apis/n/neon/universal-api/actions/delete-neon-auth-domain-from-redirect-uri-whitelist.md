@@ -3,30 +3,44 @@
 Deletes trusted redirect URI domain from Neon.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/neon/latest/actions/delete-neon-auth-domain-from-redirect-uri-whitelist
+POST https://connect.mindcloud.co/v2/universal/apps/neon/actions/delete-neon-auth-domain-from-redirect-uri-whitelist/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Neon `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Neon `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/neon/latest/actions/delete-neon-auth-domain-from-redirect-uri-whitelist?connectionId=$CONNECTION_ID&project_id=string&auth_provider=0&domains%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neon/actions/delete-neon-auth-domain-from-redirect-uri-whitelist/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project_id": "string",
+    "auth_provider": "0",
+    "domains[]": [
+      {}
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "project_id": "string",
-  "auth_provider": "0",
-  "domains[]": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/neon/latest/actions/delete-neon-auth-domain-from-redirect-uri-whitelist?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neon/actions/delete-neon-auth-domain-from-redirect-uri-whitelist/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "project_id": "string",
+      "auth_provider": "0",
+      "domains[]": [{}]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

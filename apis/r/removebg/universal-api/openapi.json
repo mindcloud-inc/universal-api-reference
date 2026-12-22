@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/removebg/latest/actions/get-account": {
-      "get": {
+    "/v2/universal/apps/removebg/actions/get-account/run": {
+      "post": {
         "operationId": "removebg.get-account",
         "summary": "Get Account",
         "description": "Retrieves account credit balances from Remove.bg.",
@@ -33,26 +33,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -62,8 +68,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -120,121 +125,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/removebg/latest/actions/remove-background": {
+    "/v2/universal/apps/removebg/actions/remove-background/run": {
       "post": {
         "operationId": "removebg.remove-background",
         "summary": "Remove Background",
@@ -253,134 +170,137 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "connectionId"
-                ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "imageUrl": {
-                    "type": "string",
-                    "description": "Source image URL. Provide exactly one image source."
-                  },
-                  "imageFileB64": {
-                    "type": "string",
-                    "description": "Base64-encoded source image. Provide exactly one image source.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "size": {
-                    "type": "string",
-                    "description": "Maximum output image resolution.",
-                    "enum": [
-                      "auto",
-                      "full",
-                      "preview"
-                    ],
-                    "default": "preview"
-                  },
-                  "type": {
-                    "type": "string",
-                    "description": "Detect or set the foreground type.",
-                    "enum": [
-                      "animal",
-                      "auto",
-                      "car",
-                      "graphic",
-                      "person",
-                      "product",
-                      "transportation"
-                    ],
-                    "default": "auto"
-                  },
-                  "typeLevel": {
-                    "type": "string",
-                    "description": "Classification level for the detected foreground type.",
-                    "enum": [
-                      "1",
-                      "2",
-                      "latest",
-                      "none"
-                    ],
-                    "default": "1"
-                  },
-                  "format": {
-                    "type": "string",
-                    "description": "Result image format.",
-                    "enum": [
-                      "auto",
-                      "jpg",
-                      "png",
-                      "webp",
-                      "zip"
-                    ],
-                    "default": "auto"
-                  },
-                  "roi": {
-                    "type": "string",
-                    "description": "Rectangle region where foreground detection is allowed.",
-                    "default": "0% 0% 100% 100%",
-                    "x-mindcloud-advanced": true
-                  },
-                  "crop": {
-                    "type": "boolean",
-                    "description": "Crop empty regions from the result.",
-                    "default": false
-                  },
-                  "cropMargin": {
-                    "type": "string",
-                    "description": "Margin to add around the cropped subject.",
-                    "default": "0",
-                    "x-mindcloud-advanced": true
-                  },
-                  "scale": {
-                    "type": "string",
-                    "description": "Scale the subject relative to the image size.",
-                    "default": "original",
-                    "x-mindcloud-advanced": true
-                  },
-                  "position": {
-                    "type": "string",
-                    "description": "Position the subject within the image canvas.",
-                    "default": "original",
-                    "x-mindcloud-advanced": true
-                  },
-                  "channels": {
-                    "type": "string",
-                    "description": "Return the final image or only the alpha mask.",
-                    "enum": [
-                      "alpha",
-                      "rgba"
-                    ],
-                    "default": "rgba",
-                    "x-mindcloud-advanced": true
-                  },
-                  "shadowType": {
-                    "type": "string",
-                    "description": "Generate shadows based on the detected or selected foreground type.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "shadowOpacity": {
-                    "type": "string",
-                    "description": "Shadow darkness from 0 to 100 or auto.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "semitransparency": {
-                    "type": "boolean",
-                    "description": "Keep semi-transparent regions in the result where supported.",
-                    "default": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "bgColor": {
-                    "type": "string",
-                    "description": "Solid background color to add behind the subject.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "bgImageUrl": {
-                    "type": "string",
-                    "description": "Background image URL to place behind the subject.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "imageUrl": {
+                        "type": "string",
+                        "description": "Source image URL. Provide exactly one image source."
+                      },
+                      "imageFileB64": {
+                        "type": "string",
+                        "description": "Base64-encoded source image. Provide exactly one image source.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "size": {
+                        "type": "string",
+                        "description": "Maximum output image resolution.",
+                        "enum": [
+                          "auto",
+                          "full",
+                          "preview"
+                        ],
+                        "default": "preview"
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "Detect or set the foreground type.",
+                        "enum": [
+                          "animal",
+                          "auto",
+                          "car",
+                          "graphic",
+                          "person",
+                          "product",
+                          "transportation"
+                        ],
+                        "default": "auto"
+                      },
+                      "typeLevel": {
+                        "type": "string",
+                        "description": "Classification level for the detected foreground type.",
+                        "enum": [
+                          "1",
+                          "2",
+                          "latest",
+                          "none"
+                        ],
+                        "default": "1"
+                      },
+                      "format": {
+                        "type": "string",
+                        "description": "Result image format.",
+                        "enum": [
+                          "auto",
+                          "jpg",
+                          "png",
+                          "webp",
+                          "zip"
+                        ],
+                        "default": "auto"
+                      },
+                      "roi": {
+                        "type": "string",
+                        "description": "Rectangle region where foreground detection is allowed.",
+                        "default": "0% 0% 100% 100%",
+                        "x-mindcloud-advanced": true
+                      },
+                      "crop": {
+                        "type": "boolean",
+                        "description": "Crop empty regions from the result.",
+                        "default": false
+                      },
+                      "cropMargin": {
+                        "type": "string",
+                        "description": "Margin to add around the cropped subject.",
+                        "default": "0",
+                        "x-mindcloud-advanced": true
+                      },
+                      "scale": {
+                        "type": "string",
+                        "description": "Scale the subject relative to the image size.",
+                        "default": "original",
+                        "x-mindcloud-advanced": true
+                      },
+                      "position": {
+                        "type": "string",
+                        "description": "Position the subject within the image canvas.",
+                        "default": "original",
+                        "x-mindcloud-advanced": true
+                      },
+                      "channels": {
+                        "type": "string",
+                        "description": "Return the final image or only the alpha mask.",
+                        "enum": [
+                          "alpha",
+                          "rgba"
+                        ],
+                        "default": "rgba",
+                        "x-mindcloud-advanced": true
+                      },
+                      "shadowType": {
+                        "type": "string",
+                        "description": "Generate shadows based on the detected or selected foreground type.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "shadowOpacity": {
+                        "type": "string",
+                        "description": "Shadow darkness from 0 to 100 or auto.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "semitransparency": {
+                        "type": "boolean",
+                        "description": "Keep semi-transparent regions in the result where supported.",
+                        "default": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "bgColor": {
+                        "type": "string",
+                        "description": "Solid background color to add behind the subject.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "bgImageUrl": {
+                        "type": "string",
+                        "description": "Background image URL to place behind the subject.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -397,8 +317,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -440,121 +359,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/removebg/latest/actions/submit-improvement": {
+    "/v2/universal/apps/removebg/actions/submit-improvement/run": {
       "post": {
         "operationId": "removebg.submit-improvement",
         "summary": "Submit Improvement",
@@ -573,30 +404,33 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "connectionId"
-                ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "imageUrl": {
-                    "type": "string",
-                    "description": "Source image URL. Provide exactly one image source."
-                  },
-                  "imageFileB64": {
-                    "type": "string",
-                    "description": "Base64-encoded source image. Provide exactly one image source.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "imageFilename": {
-                    "type": "string",
-                    "description": "Filename to use when the submitted image data does not include one."
-                  },
-                  "tag": {
-                    "type": "string",
-                    "description": "Group related submissions with a shared tag."
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "imageUrl": {
+                        "type": "string",
+                        "description": "Source image URL. Provide exactly one image source."
+                      },
+                      "imageFileB64": {
+                        "type": "string",
+                        "description": "Base64-encoded source image. Provide exactly one image source.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "imageFilename": {
+                        "type": "string",
+                        "description": "Filename to use when the submitted image data does not include one."
+                      },
+                      "tag": {
+                        "type": "string",
+                        "description": "Group related submissions with a shared tag."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -613,8 +447,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -644,122 +477,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

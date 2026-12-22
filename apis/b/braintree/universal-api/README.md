@@ -11,44 +11,49 @@ Run Braintree payment, customer, subscription, and transaction workflows through
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Ping](actions/ping.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/braintree/latest/actions/ping?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/braintree/actions/ping/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Client Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client Token](actions/create-client-token.md) | POST | Creates a new client token in Braintree. |
+| [Create Client Token](actions/create-client-token.md) | create | Creates a new client token in Braintree. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Braintree. |
-| [Delete Customer](actions/delete-customer.md) | DELETE | Deletes an existing customer from Braintree. |
-| [Search Customers](actions/search-customers.md) | GET | Finds customers in Braintree by search criteria. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Braintree. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Braintree. |
+| [Delete Customer](actions/delete-customer.md) | delete | Deletes an existing customer from Braintree. |
+| [Search Customers](actions/search-customers.md) | read | Finds customers in Braintree by search criteria. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Braintree. |
 
 ### Query
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping](actions/ping.md) | GET | Retrieves a ping response from Braintree. |
+| [Ping](actions/ping.md) | read | Retrieves a ping response from Braintree. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Transaction](actions/find-transaction.md) | GET | Retrieves a transaction from Braintree by ID. |
-| [Search Transactions](actions/search-transactions.md) | GET | Finds transactions in Braintree by search criteria. |
+| [Find Transaction](actions/find-transaction.md) | read | Retrieves a transaction from Braintree by ID. |
+| [Search Transactions](actions/search-transactions.md) | read | Finds transactions in Braintree by search criteria. |
 

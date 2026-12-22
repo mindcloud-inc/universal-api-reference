@@ -7,21 +7,32 @@ These examples use the MindCloud API key and MerrenIO connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/merrenIO/latest/actions/filter-compare-and-export-responses?connectionId=$CONNECTION_ID&type=question&surveyId=680000000000000000000000" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/merrenIO/actions/filter-compare-and-export-responses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "question",
+    "surveyId": "680000000000000000000000"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "type": "question",
-  "surveyId": "680000000000000000000000"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/merrenIO/latest/actions/filter-compare-and-export-responses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/merrenIO/actions/filter-compare-and-export-responses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "type": "question",
+      "surveyId": "680000000000000000000000"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,18 +55,20 @@ See the full [Filter Compare And Export Responses action reference](actions/filt
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/merrenIO/latest/actions/add-section" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/merrenIO/actions/add-section/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.title": "string",
-  "input.surveyId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.title": "string",
+    "input.surveyId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/merrenIO/latest/actions/add-section', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/merrenIO/actions/add-section/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/merrenIO
   },
   body: JSON.stringify({
     connectionId,
-    "input.title": "string",
-    "input.surveyId": "string"
+    arguments: {
+      "input.title": "string",
+      "input.surveyId": "string"
+    }
   })
 });
 

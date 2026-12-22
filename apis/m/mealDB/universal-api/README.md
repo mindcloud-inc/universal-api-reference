@@ -9,46 +9,53 @@ MealDB through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Filter Meals by Area](actions/filter-meals-by-area.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mealDB/latest/actions/filter-meals-by-area?connectionId=$CONNECTION_ID&area=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mealDB/actions/filter-meals-by-area/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "area": "string"
+  }
+}'
 ```
 
 ## Actions (10)
 
 ### Area
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Meal Areas](actions/list-meal-areas.md) | GET |  |
+| [List Meal Areas](actions/list-meal-areas.md) | read |  |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Meal Categories](actions/list-meal-categories.md) | GET |  |
+| [List Meal Categories](actions/list-meal-categories.md) | read |  |
 
 ### Ingredient
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Meal Ingredients](actions/list-meal-ingredients.md) | GET |  |
+| [List Meal Ingredients](actions/list-meal-ingredients.md) | read |  |
 
 ### Meal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Filter Meals by Area](actions/filter-meals-by-area.md) | GET |  |
-| [Filter Meals by Category](actions/filter-meals-by-category.md) | GET |  |
-| [Filter Meals by Ingredient](actions/filter-meals-by-ingredient.md) | GET |  |
-| [Get Meal by ID](actions/get-meal-by-id.md) | GET |  |
-| [Get Random Meal](actions/get-random-meal.md) | GET |  |
-| [Search Meals by First Letter](actions/search-meals-by-first-letter.md) | GET |  |
-| [Search Meals by Name](actions/search-meals-by-name.md) | GET |  |
+| [Filter Meals by Area](actions/filter-meals-by-area.md) | read |  |
+| [Filter Meals by Category](actions/filter-meals-by-category.md) | read |  |
+| [Filter Meals by Ingredient](actions/filter-meals-by-ingredient.md) | read |  |
+| [Get Meal by ID](actions/get-meal-by-id.md) | read |  |
+| [Get Random Meal](actions/get-random-meal.md) | read |  |
+| [Search Meals by First Letter](actions/search-meals-by-first-letter.md) | read |  |
+| [Search Meals by Name](actions/search-meals-by-name.md) | read |  |
 

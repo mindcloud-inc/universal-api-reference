@@ -11,22 +11,29 @@ Read historical 2018 Central Park squirrel sightings from the NYC Open Data Socr
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List squirrel sightings](actions/list-squirrel-sightings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nYCSquirrelCensus/latest/actions/list-squirrel-sightings?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nYCSquirrelCensus/actions/list-squirrel-sightings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (1)
 
 ### Squirrel Sighting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List squirrel sightings](actions/list-squirrel-sightings.md) | GET |  |
+| [List squirrel sightings](actions/list-squirrel-sightings.md) | read |  |
 

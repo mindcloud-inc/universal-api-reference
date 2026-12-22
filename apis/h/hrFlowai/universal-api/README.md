@@ -11,40 +11,45 @@ Search, parse, enrich, and manage candidate and job data with HrFlow.ai's recrui
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate Credentials](actions/validate-credentials.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hrFlowai/latest/actions/validate-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hrFlowai/actions/validate-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Board
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Boards](actions/list-boards.md) | GET | Retrieves boards for the authenticated HrFlow.ai team. |
+| [List Boards](actions/list-boards.md) | read | Retrieves boards for the authenticated HrFlow.ai team. |
 
 ### Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sources](actions/list-sources.md) | GET | Retrieves sources for the authenticated HrFlow.ai team. |
+| [List Sources](actions/list-sources.md) | read | Retrieves sources for the authenticated HrFlow.ai team. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Credentials](actions/validate-credentials.md) | GET | Verifies HrFlow.ai API credentials and retrieves team details. |
+| [Validate Credentials](actions/validate-credentials.md) | read | Verifies HrFlow.ai API credentials and retrieves team details. |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workflows](actions/list-workflows.md) | GET | Retrieves workflows for the authenticated HrFlow.ai team. |
+| [List Workflows](actions/list-workflows.md) | read | Retrieves workflows for the authenticated HrFlow.ai team. |
 

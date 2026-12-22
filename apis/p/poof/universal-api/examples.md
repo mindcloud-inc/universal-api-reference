@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Poof connection described in [authe
 Retrieves a price quote from Poof.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/poof/latest/actions/fetch-price?connectionId=$CONNECTION_ID&crypto=bitcoin" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/poof/actions/fetch-price/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "crypto": "bitcoin"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "crypto": "bitcoin"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/poof/latest/actions/fetch-price?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/poof/actions/fetch-price/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "crypto": "bitcoin"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,17 +53,19 @@ See the full [Fetch Price action reference](actions/fetch-price.md), or [try it 
 Creates a new wallet in Poof.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/poof/latest/actions/create-a-wallet" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/poof/actions/create-a-wallet/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "currency": "polygon"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "currency": "polygon"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/poof/latest/actions/create-a-wallet', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/poof/actions/create-a-wallet/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/poof/lat
   },
   body: JSON.stringify({
     connectionId,
-    "currency": "polygon"
+    arguments: {
+      "currency": "polygon"
+    }
   })
 });
 

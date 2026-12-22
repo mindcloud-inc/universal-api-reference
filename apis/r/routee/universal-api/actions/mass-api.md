@@ -3,33 +3,35 @@
 Creates a mass data request in Routee.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/routee/latest/actions/mass-api
+POST https://connect.mindcloud.co/v2/universal/apps/routee/actions/mass-api/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Routee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Routee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/routee/latest/actions/mass-api" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/routee/actions/mass-api/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data[]": [
-    {}
-  ],
-  "uuid": "string",
-  "name": "Ava Chen",
-  "description": "string",
-  "object[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data[]": [
+      {}
+    ],
+    "uuid": "string",
+    "name": "Ava Chen",
+    "description": "string",
+    "object[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/routee/latest/actions/mass-api', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/routee/actions/mass-api/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -37,11 +39,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/routee/l
   },
   body: JSON.stringify({
     connectionId,
-    "data[]": [{}],
-    "uuid": "string",
-    "name": "Ava Chen",
-    "description": "string",
-    "object[]": [{}]
+    arguments: {
+      "data[]": [{}],
+      "uuid": "string",
+      "name": "Ava Chen",
+      "description": "string",
+      "object[]": [{}]
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

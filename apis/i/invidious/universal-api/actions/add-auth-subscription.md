@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/invidious/latest/actions/add-auth-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/invidious/actions/add-auth-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Invidious `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Invidious `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/invidious/latest/actions/add-auth-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/invidious/actions/add-auth-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/invidious/latest/actions/add-auth-subscription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/invidious/actions/add-auth-subscription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/invidiou
   },
   body: JSON.stringify({
     connectionId,
-    "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw"
+    arguments: {
+      "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

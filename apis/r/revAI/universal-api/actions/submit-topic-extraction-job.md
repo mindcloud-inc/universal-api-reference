@@ -3,25 +3,27 @@
 Creates a topic extraction job in Rev AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/revAI/latest/actions/submit-topic-extraction-job
+POST https://connect.mindcloud.co/v2/universal/apps/revAI/actions/submit-topic-extraction-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rev AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rev AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/revAI/latest/actions/submit-topic-extraction-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/revAI/actions/submit-topic-extraction-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/revAI/latest/actions/submit-topic-extraction-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/revAI/actions/submit-topic-extraction-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/revAI/la
   },
   body: JSON.stringify({
     connectionId,
-    "text": "string"
+    arguments: {
+      "text": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

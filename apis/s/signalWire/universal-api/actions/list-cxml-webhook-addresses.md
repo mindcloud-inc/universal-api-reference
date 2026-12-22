@@ -3,28 +3,38 @@
 Retrieves cXML webhook addresses from SignalWire.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/signalWire/latest/actions/list-cxml-webhook-addresses
+POST https://connect.mindcloud.co/v2/universal/apps/signalWire/actions/list-cxml-webhook-addresses/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SignalWire `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SignalWire `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/signalWire/latest/actions/list-cxml-webhook-addresses?connectionId=$CONNECTION_ID&cxmlWebhookId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signalWire/actions/list-cxml-webhook-addresses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cxmlWebhookId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "cxmlWebhookId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/signalWire/latest/actions/list-cxml-webhook-addresses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signalWire/actions/list-cxml-webhook-addresses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "cxmlWebhookId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

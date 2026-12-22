@@ -3,41 +3,45 @@
 Updates all records in a QuintaDB form.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/quintaDB/latest/actions/update-all-records
+POST https://connect.mindcloud.co/v2/universal/apps/quintaDB/actions/update-all-records/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QuintaDB `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QuintaDB `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/quintaDB/latest/actions/update-all-records" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quintaDB/actions/update-all-records/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "app_id": "string",
-  "confirm_action": "string",
-  "entity_id": "string",
-  "update_id": "string",
-  "update_term": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "app_id": "string",
+    "confirm_action": "string",
+    "entity_id": "string",
+    "update_id": "string",
+    "update_term": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quintaDB/latest/actions/update-all-records', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quintaDB/actions/update-all-records/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "app_id": "string",
-    "confirm_action": "string",
-    "entity_id": "string",
-    "update_id": "string",
-    "update_term": "string"
+    arguments: {
+      "app_id": "string",
+      "confirm_action": "string",
+      "entity_id": "string",
+      "update_id": "string",
+      "update_term": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

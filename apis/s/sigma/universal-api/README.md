@@ -11,166 +11,171 @@ Sigma is a cloud analytics platform for workbooks, datasets, connections, teams,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Connections](actions/list-connections.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sigma/latest/actions/list-connections?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sigma/actions/list-connections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Account Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Types](actions/list-account-types.md) | GET |  |
+| [List Account Types](actions/list-account-types.md) | read |  |
 
 ### Account Type Permission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Type Permissions](actions/list-account-type-permissions.md) | GET |  |
+| [List Account Type Permissions](actions/list-account-type-permissions.md) | read |  |
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Connection](actions/get-connection.md) | GET |  |
+| [Get Connection](actions/get-connection.md) | read |  |
 
 ### Connection Grant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connection Grants](actions/list-connection-grants.md) | GET |  |
+| [List Connection Grants](actions/list-connection-grants.md) | read |  |
 
 ### Connection Path Grant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connection Path Grants](actions/list-connection-path-grants.md) | GET |  |
+| [List Connection Path Grants](actions/list-connection-path-grants.md) | read |  |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Connection Path](actions/get-connection-path.md) | GET |  |
-| [List Connection Paths](actions/list-connection-paths.md) | GET |  |
-| [List Connection Table Columns](actions/list-connection-table-columns.md) | GET |  |
-| [List Connections](actions/list-connections.md) | GET |  |
-| [Test Connection](actions/test-connection.md) | GET |  |
+| [Get Connection Path](actions/get-connection-path.md) | read |  |
+| [List Connection Paths](actions/list-connection-paths.md) | read |  |
+| [List Connection Table Columns](actions/list-connection-table-columns.md) | read |  |
+| [List Connections](actions/list-connections.md) | read |  |
+| [Test Connection](actions/test-connection.md) | read |  |
 
 ### Data Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Data Models](actions/list-data-models.md) | GET |  |
+| [List Data Models](actions/list-data-models.md) | read |  |
 
 ### Dataset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Datasets](actions/list-datasets.md) | GET |  |
+| [List Datasets](actions/list-datasets.md) | read |  |
 
 ### Deployable Tenant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Deployable Tenants](actions/list-deployable-tenants.md) | GET |  |
+| [List Deployable Tenants](actions/list-deployable-tenants.md) | read |  |
 
 ### Deployment Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Deployment Policies](actions/list-deployment-policies.md) | GET |  |
+| [List Deployment Policies](actions/list-deployment-policies.md) | read |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Files](actions/list-files.md) | GET |  |
+| [List Files](actions/list-files.md) | read |  |
 
 ### Grant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Grants](actions/list-grants.md) | GET |  |
+| [List Grants](actions/list-grants.md) | read |  |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Members](actions/list-members.md) | GET |  |
-| [List Members (Paginated)](actions/list-members-paginated.md) | GET |  |
+| [List Members](actions/list-members.md) | read |  |
+| [List Members (Paginated)](actions/list-members-paginated.md) | read |  |
 
 ### Organization Translation File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organization Translation Files](actions/list-organization-translation-files.md) | GET |  |
+| [List Organization Translation Files](actions/list-organization-translation-files.md) | read |  |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reports](actions/list-reports.md) | GET |  |
+| [List Reports](actions/list-reports.md) | read |  |
 
 ### Saml Service Provider
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SAML Service Providers](actions/list-saml-service-providers.md) | GET |  |
+| [List SAML Service Providers](actions/list-saml-service-providers.md) | read |  |
 
 ### Shared Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Shared Templates](actions/list-shared-templates.md) | GET |  |
+| [List Shared Templates](actions/list-shared-templates.md) | read |  |
 
 ### Source Swap Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Source Swap Policies](actions/list-source-swap-policies.md) | GET |  |
+| [List Source Swap Policies](actions/list-source-swap-policies.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET |  |
-| [List Teams (Paginated)](actions/list-teams-paginated.md) | GET |  |
+| [List Teams](actions/list-teams.md) | read |  |
+| [List Teams (Paginated)](actions/list-teams-paginated.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [List Templates](actions/list-templates.md) | read |  |
 
 ### Tenant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tenants](actions/list-tenants.md) | GET |  |
+| [List Tenants](actions/list-tenants.md) | read |  |
 
 ### User Attribute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Attributes](actions/list-user-attributes.md) | GET |  |
+| [List User Attributes](actions/list-user-attributes.md) | read |  |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspaces (Paginated)](actions/list-workspaces-paginated.md) | GET |  |
+| [List Workspaces (Paginated)](actions/list-workspaces-paginated.md) | read |  |
 

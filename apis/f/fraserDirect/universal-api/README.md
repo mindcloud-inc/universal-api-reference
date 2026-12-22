@@ -10,38 +10,46 @@ Fraser Direct warehouse management and fulfillment API for orders, shipment look
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get inventory](actions/get-inventory.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fraserDirect/latest/actions/get-inventory?connectionId=$CONNECTION_ID&groupByLot=N&includeInPick=N" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fraserDirect/actions/get-inventory/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupByLot": "N",
+    "includeInPick": "N"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Inventory Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get inventory](actions/get-inventory.md) | GET |  |
-| [Get inventory adjustments](actions/get-inventory-adjustments.md) | GET |  |
+| [Get inventory](actions/get-inventory.md) | read |  |
+| [Get inventory adjustments](actions/get-inventory-adjustments.md) | read |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create order](actions/create-order.md) | POST |  |
-| [Create purchase order](actions/create-purchase-order.md) | POST |  |
-| [Get order information](actions/get-order-information.md) | GET |  |
+| [Create order](actions/create-order.md) | create |  |
+| [Create purchase order](actions/create-purchase-order.md) | create |  |
+| [Get order information](actions/get-order-information.md) | read |  |
 
 ### Shipments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get order shipping information](actions/get-order-shipping-information.md) | GET |  |
-| [Get purchase order information](actions/get-purchase-order-information.md) | GET |  |
+| [Get order shipping information](actions/get-order-shipping-information.md) | read |  |
+| [Get purchase order information](actions/get-purchase-order-information.md) | read |  |
 

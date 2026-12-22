@@ -3,33 +3,46 @@
 Retrieves users from a Blaze AI group.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/blazeAI/latest/actions/list-group-users
+POST https://connect.mindcloud.co/v2/universal/apps/blazeAI/actions/list-group-users/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Blaze AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Blaze AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/blazeAI/latest/actions/list-group-users?connectionId=$CONNECTION_ID&limit=25&offset=0&workspace_id=994619&group_id=994233" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blazeAI/actions/list-group-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspace_id": "994619",
+    "group_id": "994233"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "workspace_id": "994619",
-  "group_id": "994233"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/blazeAI/latest/actions/list-group-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blazeAI/actions/list-group-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspace_id": "994619",
+      "group_id": "994233"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -37,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

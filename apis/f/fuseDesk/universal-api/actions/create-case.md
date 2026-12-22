@@ -3,28 +3,30 @@
 Creates a new case in FuseDesk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fuseDesk/latest/actions/create-case
+POST https://connect.mindcloud.co/v2/universal/apps/fuseDesk/actions/create-case/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FuseDesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FuseDesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fuseDesk/latest/actions/create-case" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fuseDesk/actions/create-case/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "departmentId": 1,
-  "details": "string",
-  "openedBy": "string",
-  "summary": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "departmentId": 1,
+    "details": "string",
+    "openedBy": "string",
+    "summary": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fuseDesk/latest/actions/create-case', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fuseDesk/actions/create-case/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fuseDesk
   },
   body: JSON.stringify({
     connectionId,
-    "departmentId": 1,
-    "details": "string",
-    "openedBy": "string",
-    "summary": "string"
+    arguments: {
+      "departmentId": 1,
+      "details": "string",
+      "openedBy": "string",
+      "summary": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

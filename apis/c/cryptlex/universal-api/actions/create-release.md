@@ -3,31 +3,33 @@
 Creates a release in Cryptlex.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cryptlex/latest/actions/create-release
+POST https://connect.mindcloud.co/v2/universal/apps/cryptlex/actions/create-release/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cryptlex `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cryptlex `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cryptlex/latest/actions/create-release" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cryptlex/actions/create-release/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channel": "string",
-  "name": "Ava Chen",
-  "productId": "string",
-  "version": "string",
-  "platforms[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channel": "string",
+    "name": "Ava Chen",
+    "productId": "string",
+    "version": "string",
+    "platforms[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cryptlex/latest/actions/create-release', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cryptlex/actions/create-release/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cryptlex
   },
   body: JSON.stringify({
     connectionId,
-    "channel": "string",
-    "name": "Ava Chen",
-    "productId": "string",
-    "version": "string",
-    "platforms[]": ["string"]
+    arguments: {
+      "channel": "string",
+      "name": "Ava Chen",
+      "productId": "string",
+      "version": "string",
+      "platforms[]": ["string"]
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

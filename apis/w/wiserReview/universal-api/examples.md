@@ -7,21 +7,30 @@ These examples use the MindCloud API key and WiserReview connection described in
 Retrieves reviews from WiserReview.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wiserReview/latest/actions/list-reviews?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wiserReview/actions/list-reviews/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wiserReview/latest/actions/list-reviews?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wiserReview/actions/list-reviews/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -66,23 +75,25 @@ See the full [List Reviews action reference](actions/list-reviews.md), or [try i
 Creates a new review in WiserReview.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wiserReview/latest/actions/create-review" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wiserReview/actions/create-review/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wiserReview/latest/actions/create-review', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wiserReview/actions/create-review/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

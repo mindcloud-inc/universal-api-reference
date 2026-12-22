@@ -11,38 +11,43 @@ X (formerly Twitter) API integration for posting and managing content.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/x/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/x/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Append Media Upload](actions/append-media-upload.md) | PUT |  |
-| [Finalize Media Upload](actions/finalize-media-upload.md) | PUT |  |
-| [Get Media Upload Status](actions/get-media-upload-status.md) | GET |  |
-| [Initialize Media Upload](actions/initialize-media-upload.md) | POST |  |
-| [Upload Media](actions/upload-media.md) | POST |  |
+| [Append Media Upload](actions/append-media-upload.md) | update |  |
+| [Finalize Media Upload](actions/finalize-media-upload.md) | update |  |
+| [Get Media Upload Status](actions/get-media-upload-status.md) | read |  |
+| [Initialize Media Upload](actions/initialize-media-upload.md) | create |  |
+| [Upload Media](actions/upload-media.md) | create |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Post](actions/create-post.md) | POST |  |
+| [Create Post](actions/create-post.md) | create |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET |  |
+| [Get My Profile](actions/get-my-profile.md) | read |  |
 

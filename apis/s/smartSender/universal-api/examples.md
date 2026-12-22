@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Smart Sender connection described i
 Retrieves project contacts from Smart Sender.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartSender/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSender/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartSender/latest/actions/list-contacts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSender/actions/list-contacts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,18 +73,20 @@ See the full [List Contacts action reference](actions/list-contacts.md), or [try
 Adds a funnel subscription to a contact in Smart Sender.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartSender/latest/actions/add-contact-funnel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSender/actions/add-contact-funnel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactId": "string",
-  "serviceKey": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "string",
+    "serviceKey": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSender/latest/actions/add-contact-funnel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSender/actions/add-contact-funnel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,8 +94,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSen
   },
   body: JSON.stringify({
     connectionId,
-    "contactId": "string",
-    "serviceKey": "string"
+    arguments: {
+      "contactId": "string",
+      "serviceKey": "string"
+    }
   })
 });
 

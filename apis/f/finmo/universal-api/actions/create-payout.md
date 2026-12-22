@@ -3,30 +3,32 @@
 Creates a new payout in Finmo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/finmo/latest/actions/create-payout
+POST https://connect.mindcloud.co/v2/universal/apps/finmo/actions/create-payout/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Finmo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Finmo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/finmo/latest/actions/create-payout" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finmo/actions/create-payout/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "senderAmount": 1,
-  "senderCurrency": "string",
-  "beneficiaryAmount": 1,
-  "beneficiaryCurrency": "string",
-  "payoutMethodName": "Ava Chen",
-  "purposeCode": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "senderAmount": 1,
+    "senderCurrency": "string",
+    "beneficiaryAmount": 1,
+    "beneficiaryCurrency": "string",
+    "payoutMethodName": "Ava Chen",
+    "purposeCode": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/finmo/latest/actions/create-payout', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/finmo/actions/create-payout/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/finmo/la
   },
   body: JSON.stringify({
     connectionId,
-    "senderAmount": 1,
-    "senderCurrency": "string",
-    "beneficiaryAmount": 1,
-    "beneficiaryCurrency": "string",
-    "payoutMethodName": "Ava Chen",
-    "purposeCode": "string"
+    arguments: {
+      "senderAmount": 1,
+      "senderCurrency": "string",
+      "beneficiaryAmount": 1,
+      "beneficiaryCurrency": "string",
+      "payoutMethodName": "Ava Chen",
+      "purposeCode": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

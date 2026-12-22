@@ -11,42 +11,47 @@ Access OptiMonk Public Reporting API data for account usage, campaigns, leads, a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/optiMonk/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/optiMonk/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves account details from OptiMonk. |
+| [Get Account](actions/get-account.md) | read | Retrieves account details from OptiMonk. |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign](actions/get-campaign.md) | GET | Retrieves a campaign from OptiMonk. |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves a list of campaigns from OptiMonk. |
+| [Get Campaign](actions/get-campaign.md) | read | Retrieves a campaign from OptiMonk. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves a list of campaigns from OptiMonk. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Leads](actions/list-leads.md) | GET | Retrieves leads from OptiMonk. |
+| [List Leads](actions/list-leads.md) | read | Retrieves leads from OptiMonk. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Report](actions/get-campaign-report.md) | GET | Retrieves a campaign report from OptiMonk. |
-| [Get Overall Report](actions/get-overall-report.md) | GET | Retrieves the overall report from OptiMonk. |
+| [Get Campaign Report](actions/get-campaign-report.md) | read | Retrieves a campaign report from OptiMonk. |
+| [Get Overall Report](actions/get-overall-report.md) | read | Retrieves the overall report from OptiMonk. |
 

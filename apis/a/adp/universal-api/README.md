@@ -11,125 +11,132 @@ Experience better HR and payroll
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Business Units](actions/list-business-units.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/adp/latest/actions/list-business-units?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/adp/actions/list-business-units/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Worker](actions/get-worker.md) | GET |  |
-| [List Workers](actions/get-workers.md) | GET | Request the list of all available workers. |
+| [Get Worker](actions/get-worker.md) | read |  |
+| [List Workers](actions/get-workers.md) | read | Request the list of all available workers. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Associate Work Locations](actions/list-associate-work-locations.md) | GET | Associate Work Locations |
-| [List Business Units](actions/list-business-units.md) | GET | Associate Business Units |
+| [List Associate Work Locations](actions/list-associate-work-locations.md) | read | Associate Work Locations |
+| [List Business Units](actions/list-business-units.md) | read | Associate Business Units |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pay Data Input](actions/list-pay-data-input.md) | GET |  |
+| [List Pay Data Input](actions/list-pay-data-input.md) | read |  |
 
 ### Pay Statement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Worker Pay Statement](actions/list-worker-pay-statement-by-uri.md) | GET |  |
-| [List Worker Pay Statements](actions/list-worker-pay-statements.md) | GET |  |
+| [Get Worker Pay Statement](actions/list-worker-pay-statement-by-uri.md) | read |  |
+| [List Worker Pay Statements](actions/list-worker-pay-statements.md) | read |  |
 
 ### Payroll Allocation Earning
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payroll Allocation Earnings](actions/list-payroll-allocation-earnings.md) | GET |  |
+| [List Payroll Allocation Earnings](actions/list-payroll-allocation-earnings.md) | read |  |
 
 ### Payroll Group Pay Period
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payroll Groups](actions/list-payroll-groups.md) | GET |  |
+| [List Payroll Groups](actions/list-payroll-groups.md) | read |  |
 
 ### Payroll Group Pay Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payroll Group Pay Schedule](actions/get-payroll-group-pay-schedule.md) | GET |  |
+| [Get Payroll Group Pay Schedule](actions/get-payroll-group-pay-schedule.md) | read |  |
 
 ### Payroll Output
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payroll Earning Allocations](actions/get-payroll-earning-allocations.md) | GET |  |
-| [Get Payroll Output](actions/get-payroll-output.md) | GET |  |
-| [List Payroll Outputs](actions/list-payroll-outputs.md) | GET |  |
+| [Get Payroll Earning Allocations](actions/get-payroll-earning-allocations.md) | read |  |
+| [Get Payroll Output](actions/get-payroll-output.md) | read |  |
+| [List Payroll Outputs](actions/list-payroll-outputs.md) | read |  |
 
 ### Payroll Summary Earning
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payroll Summary Earnings](actions/list-payroll-summary-earnings.md) | GET |  |
+| [List Payroll Summary Earnings](actions/list-payroll-summary-earnings.md) | read |  |
 
 ### Payrolls
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payroll Batch](actions/create-payroll-batch.md) | POST |  |
-| [Get Payroll Metadata](actions/get-payroll-meta-data.md) | GET |  |
+| [Create Payroll Batch](actions/create-payroll-batch.md) | create |  |
+| [Get Payroll Metadata](actions/get-payroll-meta-data.md) | read |  |
 
 ### Time Off Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Worker Time Off Balances](actions/list-worker-time-off-balances.md) | GET |  |
+| [List Worker Time Off Balances](actions/list-worker-time-off-balances.md) | read |  |
 
 ### Time Off Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Worker Time Off Requests](actions/list-worker-time-off-requests.md) | GET |  |
+| [List Worker Time Off Requests](actions/list-worker-time-off-requests.md) | read |  |
 
 ### Timesheets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Time Card](actions/create-time-card.md) | POST |  |
-| [List Time Cards by Associate ID](actions/list-time-cards-by-associate-id.md) | GET | Getting all presence time entries for an employee and for a given period. |
+| [Create Time Card](actions/create-time-card.md) | create |  |
+| [List Time Cards by Associate ID](actions/list-time-cards-by-associate-id.md) | read | Getting all presence time entries for an employee and for a given period. |
 
 ### Worker Additional Remuneration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Worker Additional Remunerations](actions/list-worker-additional-remunerations.md) | GET |  |
+| [List Worker Additional Remunerations](actions/list-worker-additional-remunerations.md) | read |  |
 
 ### Worker Leave
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Worker Leaves](actions/list-worker-leaves.md) | GET |  |
+| [List Worker Leaves](actions/list-worker-leaves.md) | read |  |
 
 ### Worker Payroll Instruction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Worker Payroll Instructions](actions/list-worker-payroll-instructions.md) | GET |  |
+| [List Worker Payroll Instructions](actions/list-worker-payroll-instructions.md) | read |  |
 
 ### Worker Reportable Benefits Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Worker Reportable Benefits Metadata](actions/get-worker-reportable-benefits-meta.md) | GET |  |
+| [Get Worker Reportable Benefits Metadata](actions/get-worker-reportable-benefits-meta.md) | read |  |
 

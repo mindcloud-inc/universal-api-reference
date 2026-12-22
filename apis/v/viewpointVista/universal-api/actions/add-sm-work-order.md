@@ -3,28 +3,30 @@
 Adds a Service Management work order header and automatically creates default Scope 1 in SMWorkOrderScope.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-sm-work-order
+POST https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-sm-work-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Viewpoint Vista `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Viewpoint Vista `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-sm-work-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-sm-work-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sMCo": 1,
-  "serviceCenter": "string",
-  "customer": 1,
-  "workOrderType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sMCo": 1,
+    "serviceCenter": "string",
+    "customer": 1,
+    "workOrderType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-sm-work-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-sm-work-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpoin
   },
   body: JSON.stringify({
     connectionId,
-    "sMCo": 1,
-    "serviceCenter": "string",
-    "customer": 1,
-    "workOrderType": "string"
+    arguments: {
+      "sMCo": 1,
+      "serviceCenter": "string",
+      "customer": 1,
+      "workOrderType": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

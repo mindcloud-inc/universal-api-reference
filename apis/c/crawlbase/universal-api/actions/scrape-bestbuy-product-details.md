@@ -3,28 +3,38 @@
 Retrieves Best Buy product details from Crawlbase.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-bestbuy-product-details
+POST https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-bestbuy-product-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crawlbase `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crawlbase `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-bestbuy-product-details?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fwww.bestbuy.com%2Fsite%2Fmeta-quest-3%2F6596938.p" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-bestbuy-product-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://www.bestbuy.com/site/meta-quest-3/6596938.p"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://www.bestbuy.com/site/meta-quest-3/6596938.p"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/crawlbase/latest/actions/scrape-bestbuy-product-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crawlbase/actions/scrape-bestbuy-product-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://www.bestbuy.com/site/meta-quest-3/6596938.p"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

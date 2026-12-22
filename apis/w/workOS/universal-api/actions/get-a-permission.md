@@ -3,29 +3,39 @@
 Retrieves a permission from your WorkOS environment.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/workOS/latest/actions/get-a-permission
+POST https://connect.mindcloud.co/v2/universal/apps/workOS/actions/get-a-permission/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WorkOS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WorkOS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/workOS/latest/actions/get-a-permission?connectionId=$CONNECTION_ID&slug=string&slug=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/workOS/actions/get-a-permission/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "slug": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "slug": "string",
-  "slug": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/workOS/latest/actions/get-a-permission?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/workOS/actions/get-a-permission/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "slug": "string",
+      "slug": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +43,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

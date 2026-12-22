@@ -3,28 +3,38 @@
 Retrieves the progress status of a bulk validation job in ClearoutPhone.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/clearoutPhone/latest/actions/get-bulk-phone-number-validation-progress-status
+POST https://connect.mindcloud.co/v2/universal/apps/clearoutPhone/actions/get-bulk-phone-number-validation-progress-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ClearoutPhone `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ClearoutPhone `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clearoutPhone/latest/actions/get-bulk-phone-number-validation-progress-status?connectionId=$CONNECTION_ID&listId=5cc81d0589c374444f03a5a4" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clearoutPhone/actions/get-bulk-phone-number-validation-progress-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": "5cc81d0589c374444f03a5a4"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "listId": "5cc81d0589c374444f03a5a4"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clearoutPhone/latest/actions/get-bulk-phone-number-validation-progress-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clearoutPhone/actions/get-bulk-phone-number-validation-progress-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "listId": "5cc81d0589c374444f03a5a4"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

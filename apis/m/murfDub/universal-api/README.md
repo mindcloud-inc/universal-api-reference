@@ -11,49 +11,54 @@ Create, track, and manage dubbed media jobs and projects
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Destination Languages](actions/list-destination-languages.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/murfDub/latest/actions/list-destination-languages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/murfDub/actions/list-destination-languages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Dub
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dubbing Job With Project ID](actions/create-dubbing-job-with-project-id.md) | POST | Creates a dubbing job in Murf Dub from a project. |
+| [Create Dubbing Job With Project ID](actions/create-dubbing-job-with-project-id.md) | create | Creates a dubbing job in Murf Dub from a project. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dubbing Job](actions/create-dubbing-job.md) | POST | Creates a dubbing job in Murf Dub. |
+| [Create Dubbing Job](actions/create-dubbing-job.md) | create | Creates a dubbing job in Murf Dub. |
 
 ### Languages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Destination Languages](actions/list-destination-languages.md) | GET | Retrieves destination languages from Murf Dub. |
-| [List Source Languages](actions/list-source-languages.md) | GET | Retrieves source languages from Murf Dub. |
+| [List Destination Languages](actions/list-destination-languages.md) | read | Retrieves destination languages from Murf Dub. |
+| [List Source Languages](actions/list-source-languages.md) | read | Retrieves source languages from Murf Dub. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dubbing Project](actions/create-dubbing-project.md) | POST | Creates a dubbing project in Murf Dub. |
-| [List Dubbing Projects](actions/list-dubbing-projects.md) | GET | Retrieves dubbing projects from Murf Dub. |
-| [Update Dubbing Project](actions/update-dubbing-project.md) | PUT | Updates a dubbing project in Murf Dub. |
+| [Create Dubbing Project](actions/create-dubbing-project.md) | create | Creates a dubbing project in Murf Dub. |
+| [List Dubbing Projects](actions/list-dubbing-projects.md) | read | Retrieves dubbing projects from Murf Dub. |
+| [Update Dubbing Project](actions/update-dubbing-project.md) | update | Updates a dubbing project in Murf Dub. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dubbing Job Status](actions/get-dubbing-job-status.md) | GET | Retrieves a Murf Dub job status. |
+| [Get Dubbing Job Status](actions/get-dubbing-job-status.md) | read | Retrieves a Murf Dub job status. |
 

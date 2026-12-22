@@ -3,29 +3,31 @@
 Creates a new job in Flatfile.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/create-job
+POST https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/create-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Flatfile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Flatfile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/create-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/create-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "operation": "submitActionFg",
-  "source": {
-    "spaceId": "us_spc_mindcloud_flatfile"
-  },
-  "type": "workbook"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "operation": "submitActionFg",
+    "source": {
+      "spaceId": "us_spc_mindcloud_flatfile"
+    },
+    "type": "workbook"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/create-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/create-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/flatfile
   },
   body: JSON.stringify({
     connectionId,
-    "operation": "submitActionFg",
-    "source": {"spaceId":"us_spc_mindcloud_flatfile"},
-    "type": "workbook"
+    arguments: {
+      "operation": "submitActionFg",
+      "source": {"spaceId":"us_spc_mindcloud_flatfile"},
+      "type": "workbook"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

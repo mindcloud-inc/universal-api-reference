@@ -11,75 +11,80 @@ Manage inventory catalog, contacts, sales orders, packages, shipments, and invoi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Organizations](actions/list-organizations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/list-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Zoho Inventory. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Zoho Inventory. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Zoho Inventory. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Zoho Inventory. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Zoho Inventory. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Zoho Inventory. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from Zoho Inventory. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Zoho Inventory. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST | Creates a new invoice in Zoho Inventory. |
-| [Get Invoice](actions/get-invoice.md) | GET | Retrieves an invoice from Zoho Inventory. |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from Zoho Inventory. |
-| [Update Invoice](actions/update-invoice.md) | PUT | Updates an existing invoice in Zoho Inventory. |
+| [Create Invoice](actions/create-invoice.md) | create | Creates a new invoice in Zoho Inventory. |
+| [Get Invoice](actions/get-invoice.md) | read | Retrieves an invoice from Zoho Inventory. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from Zoho Inventory. |
+| [Update Invoice](actions/update-invoice.md) | update | Updates an existing invoice in Zoho Inventory. |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Item](actions/create-item.md) | POST | Creates a new item in Zoho Inventory. |
-| [Get Item](actions/get-item.md) | GET | Retrieves an item from Zoho Inventory. |
-| [List Items](actions/list-items.md) | GET | Retrieves items from Zoho Inventory. |
-| [Update Item](actions/update-item.md) | PUT | Updates an existing item in Zoho Inventory. |
+| [Create Item](actions/create-item.md) | create | Creates a new item in Zoho Inventory. |
+| [Get Item](actions/get-item.md) | read | Retrieves an item from Zoho Inventory. |
+| [List Items](actions/list-items.md) | read | Retrieves items from Zoho Inventory. |
+| [Update Item](actions/update-item.md) | update | Updates an existing item in Zoho Inventory. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves organizations from Zoho Inventory. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves organizations from Zoho Inventory. |
 
 ### Package
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Package](actions/create-package.md) | POST | Creates a new package in Zoho Inventory. |
-| [Get Package](actions/get-package.md) | GET | Retrieves a package from Zoho Inventory. |
-| [List Packages](actions/list-packages.md) | GET | Retrieves packages from Zoho Inventory. |
+| [Create Package](actions/create-package.md) | create | Creates a new package in Zoho Inventory. |
+| [Get Package](actions/get-package.md) | read | Retrieves a package from Zoho Inventory. |
+| [List Packages](actions/list-packages.md) | read | Retrieves packages from Zoho Inventory. |
 
 ### Sales Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Confirm Sales Order](actions/confirm-sales-order.md) | PUT | Marks a sales order as confirmed in Zoho Inventory. |
-| [Create Sales Order](actions/create-sales-order.md) | POST | Creates a new sales order in Zoho Inventory. |
-| [Get Sales Order](actions/get-sales-order.md) | GET | Retrieves a sales order from Zoho Inventory. |
-| [List Sales Orders](actions/list-sales-orders.md) | GET | Retrieves sales orders from Zoho Inventory. |
-| [Update Sales Order](actions/update-sales-order.md) | PUT | Updates an existing sales order in Zoho Inventory. |
+| [Confirm Sales Order](actions/confirm-sales-order.md) | update | Marks a sales order as confirmed in Zoho Inventory. |
+| [Create Sales Order](actions/create-sales-order.md) | create | Creates a new sales order in Zoho Inventory. |
+| [Get Sales Order](actions/get-sales-order.md) | read | Retrieves a sales order from Zoho Inventory. |
+| [List Sales Orders](actions/list-sales-orders.md) | read | Retrieves sales orders from Zoho Inventory. |
+| [Update Sales Order](actions/update-sales-order.md) | update | Updates an existing sales order in Zoho Inventory. |
 
 ### Shipment Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Shipment Order](actions/create-shipment-order.md) | POST | Creates a new shipment order in Zoho Inventory. |
-| [Get Shipment Order](actions/get-shipment-order.md) | GET | Retrieves a shipment order from Zoho Inventory. |
-| [Mark Shipment Order Delivered](actions/mark-shipment-order-delivered.md) | PUT | Marks a shipment order as delivered in Zoho Inventory. |
+| [Create Shipment Order](actions/create-shipment-order.md) | create | Creates a new shipment order in Zoho Inventory. |
+| [Get Shipment Order](actions/get-shipment-order.md) | read | Retrieves a shipment order from Zoho Inventory. |
+| [Mark Shipment Order Delivered](actions/mark-shipment-order-delivered.md) | update | Marks a shipment order as delivered in Zoho Inventory. |
 

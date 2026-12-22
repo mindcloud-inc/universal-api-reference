@@ -3,39 +3,43 @@
 Updates an existing project NFT in Underdog Protocol.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/underdogProtocol/latest/actions/update-project-nft
+POST https://connect.mindcloud.co/v2/universal/apps/underdogProtocol/actions/update-project-nft/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Underdog Protocol `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Underdog Protocol `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/underdogProtocol/latest/actions/update-project-nft" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/underdogProtocol/actions/update-project-nft/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transferable": "n",
-  "projectId": 1,
-  "nftId": 1,
-  "image": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transferable": "n",
+    "projectId": 1,
+    "nftId": 1,
+    "image": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/underdogProtocol/latest/actions/update-project-nft', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/underdogProtocol/actions/update-project-nft/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "transferable": "n",
-    "projectId": 1,
-    "nftId": 1,
-    "image": "string"
+    arguments: {
+      "transferable": "n",
+      "projectId": 1,
+      "nftId": 1,
+      "image": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

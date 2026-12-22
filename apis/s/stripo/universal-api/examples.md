@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Stripo connection described in [aut
 Validates a Stripo API token.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stripo/latest/actions/validate-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stripo/actions/validate-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/stripo/latest/actions/validate-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stripo/actions/validate-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,31 +55,35 @@ See the full [Validate Token action reference](actions/validate-token.md), or [t
 Applies email translations from a JSON file in Stripo.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/stripo/latest/actions/apply-email-translations-json" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stripo/actions/apply-email-translations-json/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string",
-  "id": 1,
-  "targetLanguages[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string",
+    "id": 1,
+    "targetLanguages[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stripo/latest/actions/apply-email-translations-json', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stripo/actions/apply-email-translations-json/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string",
-    "id": 1,
-    "targetLanguages[]": ["string"]
+    arguments: {
+      "file": "string",
+      "id": 1,
+      "targetLanguages[]": ["string"]
+    }
   })
 });
 

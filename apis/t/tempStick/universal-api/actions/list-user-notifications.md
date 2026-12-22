@@ -3,29 +3,40 @@
 Retrieves the last seven days of Temp Stick user notifications.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/list-user-notifications
+POST https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/list-user-notifications/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Temp Stick `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Temp Stick `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/list-user-notifications?connectionId=$CONNECTION_ID&itemsPerPage=10&page=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/list-user-notifications/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "itemsPerPage": "10",
+    "page": "0"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "itemsPerPage": "10",
-  "page": "0"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/list-user-notifications?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/list-user-notifications/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "itemsPerPage": "10",
+      "page": "0"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,163 +11,168 @@ Generate headers, proxy requests, and monitor and schedule scrapers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Browser Headers](actions/list-browser-headers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapeOps/latest/actions/list-browser-headers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeOps/actions/list-browser-headers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (27)
 
 ### Amazon Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Amazon Product](actions/get-amazon-product.md) | GET | Retrieves Amazon product data from ScrapeOps. |
+| [Get Amazon Product](actions/get-amazon-product.md) | read | Retrieves Amazon product data from ScrapeOps. |
 
 ### Amazon Product Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Amazon Products](actions/search-amazon-products.md) | GET | Retrieves Amazon search results from ScrapeOps. |
+| [Search Amazon Products](actions/search-amazon-products.md) | read | Retrieves Amazon search results from ScrapeOps. |
 
 ### Browser Header
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Browser Headers](actions/list-browser-headers.md) | GET | Retrieves fake browser headers from ScrapeOps. |
+| [List Browser Headers](actions/list-browser-headers.md) | read | Retrieves fake browser headers from ScrapeOps. |
 
 ### Ebay Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ebay Categories](actions/list-ebay-categories.md) | GET | Retrieves eBay category data from ScrapeOps. |
+| [List Ebay Categories](actions/list-ebay-categories.md) | read | Retrieves eBay category data from ScrapeOps. |
 
 ### Ebay Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ebay Feedback](actions/list-ebay-feedback.md) | GET | Retrieves eBay feedback from ScrapeOps. |
+| [List Ebay Feedback](actions/list-ebay-feedback.md) | read | Retrieves eBay feedback from ScrapeOps. |
 
 ### Ebay Listing Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Ebay Listings](actions/search-ebay-listings.md) | GET | Retrieves eBay search results from ScrapeOps. |
+| [Search Ebay Listings](actions/search-ebay-listings.md) | read | Retrieves eBay search results from ScrapeOps. |
 
 ### Ebay Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ebay Product](actions/get-ebay-product.md) | GET | Retrieves eBay product data from ScrapeOps. |
+| [Get Ebay Product](actions/get-ebay-product.md) | read | Retrieves eBay product data from ScrapeOps. |
 
 ### Ebay Store
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ebay Store](actions/get-ebay-store.md) | GET | Retrieves eBay store data from ScrapeOps. |
+| [Get Ebay Store](actions/get-ebay-store.md) | read | Retrieves eBay store data from ScrapeOps. |
 
 ### Indeed Company Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Indeed Companies](actions/search-indeed-companies.md) | GET | Retrieves Indeed company search results from ScrapeOps. |
+| [Search Indeed Companies](actions/search-indeed-companies.md) | read | Retrieves Indeed company search results from ScrapeOps. |
 
 ### Indeed Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Indeed Job](actions/get-indeed-job.md) | GET | Retrieves Indeed job details from ScrapeOps. |
+| [Get Indeed Job](actions/get-indeed-job.md) | read | Retrieves Indeed job details from ScrapeOps. |
 
 ### Indeed Job Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Indeed Jobs](actions/search-indeed-jobs.md) | GET | Retrieves Indeed job search results from ScrapeOps. |
+| [Search Indeed Jobs](actions/search-indeed-jobs.md) | read | Retrieves Indeed job search results from ScrapeOps. |
 
 ### Parsed Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch And Parse Url With Custom Parser](actions/fetch-and-parse-url-with-custom-parser.md) | GET | Fetches and parses a URL with a ScrapeOps custom parser. |
-| [Parse Html With Custom Parser](actions/parse-html-with-custom-parser.md) | GET | Parses HTML with a ScrapeOps custom parser. |
+| [Fetch And Parse Url With Custom Parser](actions/fetch-and-parse-url-with-custom-parser.md) | read | Fetches and parses a URL with a ScrapeOps custom parser. |
+| [Parse Html With Custom Parser](actions/parse-html-with-custom-parser.md) | read | Parses HTML with a ScrapeOps custom parser. |
 
 ### Proxy Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Url Via Proxy Api Aggregator](actions/fetch-url-via-proxy-api-aggregator.md) | GET | Fetches a URL through the ScrapeOps proxy aggregator. |
+| [Fetch Url Via Proxy Api Aggregator](actions/fetch-url-via-proxy-api-aggregator.md) | read | Fetches a URL through the ScrapeOps proxy aggregator. |
 
 ### Scheduled Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scheduled Job](actions/create-scheduled-job.md) | POST | Creates a scheduled job in ScrapeOps. |
-| [Delete Scheduled Job](actions/delete-scheduled-job.md) | DELETE | Deletes a scheduled job from ScrapeOps. |
-| [List All Scheduled Jobs](actions/list-all-scheduled-jobs.md) | GET | Retrieves scheduled jobs from ScrapeOps. |
+| [Create Scheduled Job](actions/create-scheduled-job.md) | create | Creates a scheduled job in ScrapeOps. |
+| [Delete Scheduled Job](actions/delete-scheduled-job.md) | delete | Deletes a scheduled job from ScrapeOps. |
+| [List All Scheduled Jobs](actions/list-all-scheduled-jobs.md) | read | Retrieves scheduled jobs from ScrapeOps. |
 
 ### Server
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Servers](actions/list-servers.md) | GET | Retrieves scraper servers from ScrapeOps. |
+| [List Servers](actions/list-servers.md) | read | Retrieves scraper servers from ScrapeOps. |
 
 ### Spider
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spiders By Server Id](actions/list-spiders-by-server-id.md) | GET | Retrieves spiders for a ScrapeOps server. |
+| [List Spiders By Server Id](actions/list-spiders-by-server-id.md) | read | Retrieves spiders for a ScrapeOps server. |
 
 ### Spider Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run Spider](actions/run-spider.md) | POST | Runs a spider on a ScrapeOps server. |
+| [Run Spider](actions/run-spider.md) | create | Runs a spider on a ScrapeOps server. |
 
 ### User Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fake User Agents](actions/list-fake-user-agents.md) | GET | Retrieves fake user agents from ScrapeOps. |
+| [List Fake User Agents](actions/list-fake-user-agents.md) | read | Retrieves fake user agents from ScrapeOps. |
 
 ### Walmart Browse Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Browse Walmart Products](actions/browse-walmart-products.md) | GET | Retrieves Walmart browse results from ScrapeOps. |
+| [Browse Walmart Products](actions/browse-walmart-products.md) | read | Retrieves Walmart browse results from ScrapeOps. |
 
 ### Walmart Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Walmart Categories](actions/list-walmart-categories.md) | GET | Retrieves Walmart category data from ScrapeOps. |
+| [List Walmart Categories](actions/list-walmart-categories.md) | read | Retrieves Walmart category data from ScrapeOps. |
 
 ### Walmart Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Walmart Product](actions/get-walmart-product.md) | GET | Retrieves Walmart product data from ScrapeOps. |
+| [Get Walmart Product](actions/get-walmart-product.md) | read | Retrieves Walmart product data from ScrapeOps. |
 
 ### Walmart Product Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Walmart Products](actions/search-walmart-products.md) | GET | Retrieves Walmart search results from ScrapeOps. |
+| [Search Walmart Products](actions/search-walmart-products.md) | read | Retrieves Walmart search results from ScrapeOps. |
 
 ### Walmart Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Walmart Reviews](actions/list-walmart-reviews.md) | GET | Retrieves Walmart reviews from ScrapeOps. |
+| [List Walmart Reviews](actions/list-walmart-reviews.md) | read | Retrieves Walmart reviews from ScrapeOps. |
 
 ### Walmart Shop Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Walmart Shop Results](actions/list-walmart-shop-results.md) | GET | Retrieves Walmart shop results from ScrapeOps. |
+| [List Walmart Shop Results](actions/list-walmart-shop-results.md) | read | Retrieves Walmart shop results from ScrapeOps. |
 

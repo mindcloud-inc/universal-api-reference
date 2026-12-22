@@ -3,28 +3,38 @@
 Permanently deletes a task's files from Conversion Tools.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/conversionTools/latest/actions/delete-task-files-immediately
+POST https://connect.mindcloud.co/v2/universal/apps/conversionTools/actions/delete-task-files-immediately/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Conversion Tools `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Conversion Tools `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/conversionTools/latest/actions/delete-task-files-immediately?connectionId=$CONNECTION_ID&taskId=28f2f333593949fe9b33c859c6d339de" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/conversionTools/actions/delete-task-files-immediately/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "28f2f333593949fe9b33c859c6d339de"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "taskId": "28f2f333593949fe9b33c859c6d339de"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/conversionTools/latest/actions/delete-task-files-immediately?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/conversionTools/actions/delete-task-files-immediately/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "taskId": "28f2f333593949fe9b33c859c6d339de"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

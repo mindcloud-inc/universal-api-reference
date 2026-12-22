@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Samedi connection described in [aut
 Retrieves health insurances from Samedi.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/samedi/latest/actions/list-health-insurances?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/samedi/actions/list-health-insurances/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/samedi/latest/actions/list-health-insurances?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/samedi/actions/list-health-insurances/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,19 +56,21 @@ See the full [List Health Insurances action reference](actions/list-health-insur
 Books an appointment in Samedi.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/samedi/latest/actions/book-appointment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/samedi/actions/book-appointment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventCategoryId": "string",
-  "eventTypeId": "string",
-  "startsAt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventCategoryId": "string",
+    "eventTypeId": "string",
+    "startsAt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/samedi/latest/actions/book-appointment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/samedi/actions/book-appointment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,9 +78,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/samedi/l
   },
   body: JSON.stringify({
     connectionId,
-    "eventCategoryId": "string",
-    "eventTypeId": "string",
-    "startsAt": "string"
+    arguments: {
+      "eventCategoryId": "string",
+      "eventTypeId": "string",
+      "startsAt": "string"
+    }
   })
 });
 

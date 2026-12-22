@@ -3,57 +3,20 @@
 Updates an existing supplier in Zahara.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zahara/latest/actions/update-supplier
+POST https://connect.mindcloud.co/v2/universal/apps/zahara/actions/update-supplier/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zahara `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zahara `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zahara/latest/actions/update-supplier" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zahara/actions/update-supplier/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "supplierId": "729006",
-  "address": {},
-  "businessUnitId": 1,
-  "contactName": "Ava Chen",
-  "countryCode": "string",
-  "countryCodeId": 1,
-  "defaultNominalCode": "string",
-  "defaultPaymentTerms": 1,
-  "paymentTermStartType": 1,
-  "paymentTermDaysNumber": 1,
-  "paymentTermType": 1,
-  "defaultTaxCode": "string",
-  "email": "ava@example.com",
-  "referenceNumber": "string",
-  "supplierName": "Ava Chen",
-  "void": true,
-  "isActive": true,
-  "defaultCostCode": "string",
-  "defaultCurrencyId": 1,
-  "trustedStatus": true,
-  "supplierRecordId": 1,
-  "defaultNominalCodeId": 1,
-  "defaultTaxCodeId": 1,
-  "defaultCostCodeId": 1,
-  "lastUpdated": "string",
-  "dateCreated": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zahara/latest/actions/update-supplier', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "supplierId": "729006",
     "address": {},
     "businessUnitId": 1,
@@ -80,6 +43,47 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zahara/l
     "defaultCostCodeId": 1,
     "lastUpdated": "string",
     "dateCreated": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zahara/actions/update-supplier/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "supplierId": "729006",
+      "address": {},
+      "businessUnitId": 1,
+      "contactName": "Ava Chen",
+      "countryCode": "string",
+      "countryCodeId": 1,
+      "defaultNominalCode": "string",
+      "defaultPaymentTerms": 1,
+      "paymentTermStartType": 1,
+      "paymentTermDaysNumber": 1,
+      "paymentTermType": 1,
+      "defaultTaxCode": "string",
+      "email": "ava@example.com",
+      "referenceNumber": "string",
+      "supplierName": "Ava Chen",
+      "void": true,
+      "isActive": true,
+      "defaultCostCode": "string",
+      "defaultCurrencyId": 1,
+      "trustedStatus": true,
+      "supplierRecordId": 1,
+      "defaultNominalCodeId": 1,
+      "defaultTaxCodeId": 1,
+      "defaultCostCodeId": 1,
+      "lastUpdated": "string",
+      "dateCreated": "string"
+    }
   })
 });
 
@@ -88,7 +92,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Creates a new calendar event in Instructure Canvas.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/instructure/latest/actions/create-calendar-event
+POST https://connect.mindcloud.co/v2/universal/apps/instructure/actions/create-calendar-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Instructure `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Instructure `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/instructure/latest/actions/create-calendar-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instructure/actions/create-calendar-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contextCode": "course_1",
-  "endAt": "2026-04-10T16:00:00Z",
-  "startAt": "2026-04-10T15:00:00Z",
-  "title": "MindCloud Validation Event"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contextCode": "course_1",
+    "endAt": "2026-04-10T16:00:00Z",
+    "startAt": "2026-04-10T15:00:00Z",
+    "title": "MindCloud Validation Event"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/instructure/latest/actions/create-calendar-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instructure/actions/create-calendar-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/instruct
   },
   body: JSON.stringify({
     connectionId,
-    "contextCode": "course_1",
-    "endAt": "2026-04-10T16:00:00Z",
-    "startAt": "2026-04-10T15:00:00Z",
-    "title": "MindCloud Validation Event"
+    arguments: {
+      "contextCode": "course_1",
+      "endAt": "2026-04-10T16:00:00Z",
+      "startAt": "2026-04-10T15:00:00Z",
+      "title": "MindCloud Validation Event"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

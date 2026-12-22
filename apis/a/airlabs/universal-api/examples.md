@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Airlabs connection described in [au
 Retrieves API status details from Airlabs.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airlabs/latest/actions/ping-airlabs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airlabs/actions/ping-airlabs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/airlabs/latest/actions/ping-airlabs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airlabs/actions/ping-airlabs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [Ping Airlabs action reference](actions/ping-airlabs.md), or [try i
 Creates a flight alert listener in Airlabs.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/airlabs/latest/actions/create-flight-alert-listener" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airlabs/actions/create-flight-alert-listener/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "webhookUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhookUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/airlabs/latest/actions/create-flight-alert-listener', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airlabs/actions/create-flight-alert-listener/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/airlabs/
   },
   body: JSON.stringify({
     connectionId,
-    "webhookUrl": "https://example.com"
+    arguments: {
+      "webhookUrl": "https://example.com"
+    }
   })
 });
 

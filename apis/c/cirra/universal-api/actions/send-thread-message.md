@@ -3,26 +3,28 @@
 Adds a message to a Cirra thread and starts a run.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cirra/latest/actions/send-thread-message
+POST https://connect.mindcloud.co/v2/universal/apps/cirra/actions/send-thread-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cirra `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cirra `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cirra/latest/actions/send-thread-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cirra/actions/send-thread-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "threadId": "string",
-  "content": "Draft a concise update for the customer"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "threadId": "string",
+    "content": "Draft a concise update for the customer"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cirra/latest/actions/send-thread-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cirra/actions/send-thread-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cirra/la
   },
   body: JSON.stringify({
     connectionId,
-    "threadId": "string",
-    "content": "Draft a concise update for the customer"
+    arguments: {
+      "threadId": "string",
+      "content": "Draft a concise update for the customer"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

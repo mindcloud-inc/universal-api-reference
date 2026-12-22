@@ -3,35 +3,39 @@
 Responds to an open request in Password Pusher.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/respond-to-request
+POST https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/respond-to-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Password Pusher `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Password Pusher `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/respond-to-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/respond-to-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "urlToken": "orpw2wkg00vpn0a",
-  "request.response": "The requested credential is..."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "urlToken": "orpw2wkg00vpn0a",
+    "request.response": "The requested credential is..."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/respond-to-request', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/respond-to-request/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "urlToken": "orpw2wkg00vpn0a",
-    "request.response": "The requested credential is..."
+    arguments: {
+      "urlToken": "orpw2wkg00vpn0a",
+      "request.response": "The requested credential is..."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

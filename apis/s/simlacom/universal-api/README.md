@@ -11,136 +11,141 @@ Omnichannel AI-powered CRM platform to automate communications, track team perfo
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current API Credentials](actions/get-current-api-credentials.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/simlacom/latest/actions/get-current-api-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simlacom/actions/get-current-api-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Api Credentials
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current API Credentials](actions/get-current-api-credentials.md) | GET | Retrieves current API access details from Simla.com. |
+| [Get Current API Credentials](actions/get-current-api-credentials.md) | read | Retrieves current API access details from Simla.com. |
 
 ### Cost Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cost Groups](actions/list-cost-groups.md) | GET | Retrieves cost group records from Simla.com. |
+| [List Cost Groups](actions/list-cost-groups.md) | read | Retrieves cost group records from Simla.com. |
 
 ### Cost Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cost Items](actions/list-cost-items.md) | GET | Retrieves cost item records from Simla.com. |
+| [List Cost Items](actions/list-cost-items.md) | read | Retrieves cost item records from Simla.com. |
 
 ### Countries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves available country codes from Simla.com. |
+| [List Countries](actions/list-countries.md) | read | Retrieves available country codes from Simla.com. |
 
 ### Couriers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Couriers](actions/list-couriers.md) | GET | Retrieves courier reference records from Simla.com. |
+| [List Couriers](actions/list-couriers.md) | read | Retrieves courier reference records from Simla.com. |
 
 ### Currencies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves currency reference records from Simla.com. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves currency reference records from Simla.com. |
 
 ### Delivery Services
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Delivery Services](actions/list-delivery-services.md) | GET | Retrieves delivery service records from Simla.com. |
+| [List Delivery Services](actions/list-delivery-services.md) | read | Retrieves delivery service records from Simla.com. |
 
 ### Delivery Types
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Delivery Types](actions/list-delivery-types.md) | GET | Retrieves delivery type records from Simla.com. |
+| [List Delivery Types](actions/list-delivery-types.md) | read | Retrieves delivery type records from Simla.com. |
 
 ### Legal Entities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Legal Entities](actions/list-legal-entities.md) | GET | Retrieves legal entity records from Simla.com. |
+| [List Legal Entities](actions/list-legal-entities.md) | read | Retrieves legal entity records from Simla.com. |
 
 ### Order Methods
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Methods](actions/list-order-methods.md) | GET | Retrieves order method records from Simla.com. |
+| [List Order Methods](actions/list-order-methods.md) | read | Retrieves order method records from Simla.com. |
 
 ### Order Types
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Types](actions/list-order-types.md) | GET | Retrieves order type records from Simla.com. |
+| [List Order Types](actions/list-order-types.md) | read | Retrieves order type records from Simla.com. |
 
 ### Payment Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Statuses](actions/list-payment-statuses.md) | GET | Retrieves payment status records from Simla.com. |
+| [List Payment Statuses](actions/list-payment-statuses.md) | read | Retrieves payment status records from Simla.com. |
 
 ### Payment Types
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Types](actions/list-payment-types.md) | GET | Retrieves payment type records from Simla.com. |
+| [List Payment Types](actions/list-payment-types.md) | read | Retrieves payment type records from Simla.com. |
 
 ### Price Types
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Price Types](actions/list-price-types.md) | GET | Retrieves price type records from Simla.com. |
+| [List Price Types](actions/list-price-types.md) | read | Retrieves price type records from Simla.com. |
 
 ### Product Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Product Statuses](actions/list-product-statuses.md) | GET | Retrieves order item statuses from Simla.com. |
+| [List Product Statuses](actions/list-product-statuses.md) | read | Retrieves order item statuses from Simla.com. |
 
 ### Sites
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sites](actions/list-sites.md) | GET | Retrieves site reference records from Simla.com. |
+| [List Sites](actions/list-sites.md) | read | Retrieves site reference records from Simla.com. |
 
 ### Status Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Status Groups](actions/list-status-groups.md) | GET | Retrieves order status groups from Simla.com. |
+| [List Status Groups](actions/list-status-groups.md) | read | Retrieves order status groups from Simla.com. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Statuses](actions/list-statuses.md) | GET | Retrieves order status records from Simla.com. |
+| [List Statuses](actions/list-statuses.md) | read | Retrieves order status records from Simla.com. |
 
 ### Stores
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Stores](actions/list-stores.md) | GET | Retrieves warehouse reference records from Simla.com. |
+| [List Stores](actions/list-stores.md) | read | Retrieves warehouse reference records from Simla.com. |
 
 ### Units
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Units](actions/list-units.md) | GET | Retrieves unit reference records from Simla.com. |
+| [List Units](actions/list-units.md) | read | Retrieves unit reference records from Simla.com. |
 

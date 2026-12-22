@@ -11,130 +11,135 @@ Create voices, generate speech, dub media, and transcribe audio
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Models](actions/list-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Dialogue Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dialogue](actions/create-dialogue.md) | POST | Creates dialogue audio from text in ElevenLabs. |
+| [Create Dialogue](actions/create-dialogue.md) | create | Creates dialogue audio from text in ElevenLabs. |
 
 ### Dialogue Audio Stream
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Stream Dialogue](actions/stream-dialogue.md) | POST | Streams dialogue audio from text in ElevenLabs. |
+| [Stream Dialogue](actions/stream-dialogue.md) | create | Streams dialogue audio from text in ElevenLabs. |
 
 ### Forced Alignment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Forced Alignment](actions/create-forced-alignment.md) | POST | Creates forced alignment data from audio in ElevenLabs. |
+| [Create Forced Alignment](actions/create-forced-alignment.md) | create | Creates forced alignment data from audio in ElevenLabs. |
 
 ### History Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get History Item](actions/get-history-item.md) | GET | Retrieves a generated audio item from ElevenLabs. |
-| [List Generated Items](actions/list-generated-items.md) | GET | Retrieves previously generated audio from ElevenLabs. |
+| [Get History Item](actions/get-history-item.md) | read | Retrieves a generated audio item from ElevenLabs. |
+| [List Generated Items](actions/list-generated-items.md) | read | Retrieves previously generated audio from ElevenLabs. |
 
 ### Isolated Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Isolate Audio](actions/isolate-audio.md) | POST | Removes background noise from audio in ElevenLabs. |
+| [Isolate Audio](actions/isolate-audio.md) | create | Removes background noise from audio in ElevenLabs. |
 
 ### Isolated Audio Stream
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Stream Audio Isolation](actions/stream-audio-isolation.md) | POST | Streams audio with background noise removed from ElevenLabs. |
+| [Stream Audio Isolation](actions/stream-audio-isolation.md) | create | Streams audio with background noise removed from ElevenLabs. |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Models](actions/list-models.md) | GET | Retrieves a list of models from ElevenLabs. |
+| [List Models](actions/list-models.md) | read | Retrieves a list of models from ElevenLabs. |
 
 ### Single Use Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Single Use Token](actions/create-single-use-token.md) | POST | Creates a single-use token in ElevenLabs. |
+| [Create Single Use Token](actions/create-single-use-token.md) | create | Creates a single-use token in ElevenLabs. |
 
 ### Sound Effect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sound Effect](actions/create-sound-effect.md) | POST | Creates sound effect audio from text in ElevenLabs. |
+| [Create Sound Effect](actions/create-sound-effect.md) | create | Creates sound effect audio from text in ElevenLabs. |
 
 ### Speech Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Speech To Speech](actions/convert-speech-to-speech.md) | POST | Transforms audio from one voice to another in ElevenLabs. |
-| [Create Speech](actions/create-speech.md) | POST | Creates speech audio from text in ElevenLabs. |
+| [Convert Speech To Speech](actions/convert-speech-to-speech.md) | create | Transforms audio from one voice to another in ElevenLabs. |
+| [Create Speech](actions/create-speech.md) | create | Creates speech audio from text in ElevenLabs. |
 
 ### Speech Audio Stream
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Stream Speech](actions/stream-speech.md) | POST | Streams speech audio from text in ElevenLabs. |
-| [Stream Speech To Speech](actions/stream-speech-to-speech.md) | POST | Streams audio transformed between voices in ElevenLabs. |
+| [Stream Speech](actions/stream-speech.md) | create | Streams speech audio from text in ElevenLabs. |
+| [Stream Speech To Speech](actions/stream-speech-to-speech.md) | create | Streams audio transformed between voices in ElevenLabs. |
 
 ### Speech Timing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Speech with Timing](actions/create-speech-with-timing.md) | POST | Creates speech audio with timestamps in ElevenLabs. |
+| [Create Speech with Timing](actions/create-speech-with-timing.md) | create | Creates speech audio with timestamps in ElevenLabs. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Subscription](actions/get-user-subscription.md) | GET | Retrieves a user subscription from ElevenLabs. |
+| [Get User Subscription](actions/get-user-subscription.md) | read | Retrieves a user subscription from ElevenLabs. |
 
 ### Transcript
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transcript](actions/create-transcript.md) | POST | Creates a transcript from audio or video in ElevenLabs. |
-| [Delete Transcript](actions/delete-transcript.md) | DELETE | Deletes an existing transcript from ElevenLabs. |
-| [Get Transcript](actions/get-transcript.md) | GET | Retrieves a transcript from ElevenLabs. |
+| [Create Transcript](actions/create-transcript.md) | create | Creates a transcript from audio or video in ElevenLabs. |
+| [Delete Transcript](actions/delete-transcript.md) | delete | Deletes an existing transcript from ElevenLabs. |
+| [Get Transcript](actions/get-transcript.md) | read | Retrieves a transcript from ElevenLabs. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from ElevenLabs. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from ElevenLabs. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Voice](actions/get-voice.md) | GET | Retrieves a voice from ElevenLabs. |
-| [List Voices](actions/list-voices.md) | GET | Retrieves a list of voices from ElevenLabs. |
+| [Get Voice](actions/get-voice.md) | read | Retrieves a voice from ElevenLabs. |
+| [List Voices](actions/list-voices.md) | read | Retrieves a list of voices from ElevenLabs. |
 
 ### Voice Sample Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Voice Sample Audio](actions/get-voice-sample-audio.md) | GET | Retrieves voice sample audio from ElevenLabs. |
+| [Get Voice Sample Audio](actions/get-voice-sample-audio.md) | read | Retrieves voice sample audio from ElevenLabs. |
 
 ### Voice Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Voice Settings](actions/get-voice-settings.md) | GET | Retrieves voice settings from ElevenLabs. |
+| [Get Voice Settings](actions/get-voice-settings.md) | read | Retrieves voice settings from ElevenLabs. |
 

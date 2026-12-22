@@ -3,30 +3,32 @@
 Creates a phone number in the current SeaX workspace.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/seaX/latest/actions/create-phone
+POST https://connect.mindcloud.co/v2/universal/apps/seaX/actions/create-phone/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SeaX `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SeaX `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/seaX/latest/actions/create-phone" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seaX/actions/create-phone/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "enabledDncReply": true,
-  "enabledGenericReply": true,
-  "name": "Ava Chen",
-  "phone": "string",
-  "source": {},
-  "type": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "enabledDncReply": true,
+    "enabledGenericReply": true,
+    "name": "Ava Chen",
+    "phone": "string",
+    "source": {},
+    "type": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/seaX/latest/actions/create-phone', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seaX/actions/create-phone/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/seaX/lat
   },
   body: JSON.stringify({
     connectionId,
-    "enabledDncReply": true,
-    "enabledGenericReply": true,
-    "name": "Ava Chen",
-    "phone": "string",
-    "source": {},
-    "type": {}
+    arguments: {
+      "enabledDncReply": true,
+      "enabledGenericReply": true,
+      "name": "Ava Chen",
+      "phone": "string",
+      "source": {},
+      "type": {}
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

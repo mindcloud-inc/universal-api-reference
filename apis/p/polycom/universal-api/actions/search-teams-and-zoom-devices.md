@@ -3,31 +3,44 @@
 Searches Poly Lens devices whose active application is Microsoft or Zoom.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/polycom/latest/actions/search-teams-and-zoom-devices
+POST https://connect.mindcloud.co/v2/universal/apps/polycom/actions/search-teams-and-zoom-devices/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Polycom `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Polycom `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/polycom/latest/actions/search-teams-and-zoom-devices?connectionId=$CONNECTION_ID&query=query%20msftAndZoomDevices(%24params%3A%20DeviceFindArgs)%20%7B%20deviceSearch(params%3A%20%24params)%20%7B%20edges%20%7B%20node%20%7B%20name%20id%20connected%20serialNumber%20hardwareModel%20activeApplicationName%20activeApplicationVersion%20room%20%7B%20name%20floor%20%7D%20connections%20%7B%20name%20id%20connected%20%7D%20%7D%20%7D%20pageInfo%20%7B%20countOnPage%20totalCount%20hasNextPage%20nextToken%20%7D%20%7D%20%7D&variables.params.filter.OR%5B0%5D.contains=Zoom&variables.params.filter.OR%5B1%5D.contains=Microsoft&variables.params.sort.fields%5B0%5D.name=id" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/polycom/actions/search-teams-and-zoom-devices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query msftAndZoomDevices($params: DeviceFindArgs) { deviceSearch(params: $params) { edges { node { name id connected serialNumber hardwareModel activeApplicationName activeApplicationVersion room { name floor } connections { name id connected } } } pageInfo { countOnPage totalCount hasNextPage nextToken } } }",
+    "variables.params.filter.OR[0].contains": "Zoom",
+    "variables.params.filter.OR[1].contains": "Microsoft",
+    "variables.params.sort.fields[0].name": "id"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "query msftAndZoomDevices($params: DeviceFindArgs) { deviceSearch(params: $params) { edges { node { name id connected serialNumber hardwareModel activeApplicationName activeApplicationVersion room { name floor } connections { name id connected } } } pageInfo { countOnPage totalCount hasNextPage nextToken } } }",
-  "variables.params.filter.OR[0].contains": "Zoom",
-  "variables.params.filter.OR[1].contains": "Microsoft",
-  "variables.params.sort.fields[0].name": "id"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/polycom/latest/actions/search-teams-and-zoom-devices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/polycom/actions/search-teams-and-zoom-devices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "query msftAndZoomDevices($params: DeviceFindArgs) { deviceSearch(params: $params) { edges { node { name id connected serialNumber hardwareModel activeApplicationName activeApplicationVersion room { name floor } connections { name id connected } } } pageInfo { countOnPage totalCount hasNextPage nextToken } } }",
+      "variables.params.filter.OR[0].contains": "Zoom",
+      "variables.params.filter.OR[1].contains": "Microsoft",
+      "variables.params.sort.fields[0].name": "id"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

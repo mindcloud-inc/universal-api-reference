@@ -3,29 +3,40 @@
 Retrieves stop predictions from NextBus for multiple stops.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/nextBus/latest/actions/get-predictions-for-multiple-stops
+POST https://connect.mindcloud.co/v2/universal/apps/nextBus/actions/get-predictions-for-multiple-stops/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NextBus `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NextBus `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nextBus/latest/actions/get-predictions-for-multiple-stops?connectionId=$CONNECTION_ID&agencyTag=glendale&routeAndStop=01%7Cgtc_d" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextBus/actions/get-predictions-for-multiple-stops/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agencyTag": "glendale",
+    "routeAndStop": "01|gtc_d"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "agencyTag": "glendale",
-  "routeAndStop": "01|gtc_d"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nextBus/latest/actions/get-predictions-for-multiple-stops?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextBus/actions/get-predictions-for-multiple-stops/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "agencyTag": "glendale",
+      "routeAndStop": "01|gtc_d"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,32 @@ These examples use the MindCloud API key and OneMap SG connection described in [
 Retrieves the status of a OneMap SG theme.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/check-theme-status?connectionId=$CONNECTION_ID&queryName=kindergartens&dateTime=2023-06-15T16%3A00%3A00.000Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/check-theme-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "queryName": "kindergartens",
+    "dateTime": "2023-06-15T16:00:00.000Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "queryName": "kindergartens",
-  "dateTime": "2023-06-15T16:00:00.000Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/check-theme-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/check-theme-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "queryName": "kindergartens",
+      "dateTime": "2023-06-15T16:00:00.000Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,23 +59,25 @@ See the full [Check Theme Status action reference](actions/check-theme-status.md
 Creates an authentication token in OneMap SG.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/get-auth-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/get-auth-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/get-auth-token', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/get-auth-token/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

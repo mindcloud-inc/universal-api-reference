@@ -11,141 +11,148 @@ Open accounts, move money, and manage entities and transfers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Financial Institutions](actions/list-financial-institutions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/column/latest/actions/list-financial-institutions?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/column/actions/list-financial-institutions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Account Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account Number](actions/create-account-number.md) | POST |  |
-| [List Account Numbers](actions/list-account-numbers.md) | GET |  |
+| [Create Account Number](actions/create-account-number.md) | create |  |
+| [List Account Numbers](actions/list-account-numbers.md) | read |  |
 
 ### Ach Transfer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel ACH Transfer](actions/cancel-ach-transfer.md) | PUT |  |
-| [Create ACH Transfer](actions/create-ach-transfer.md) | POST |  |
-| [Get ACH Transfer](actions/get-ach-transfer.md) | GET |  |
-| [List ACH Transfers](actions/list-ach-transfers.md) | GET |  |
+| [Cancel ACH Transfer](actions/cancel-ach-transfer.md) | update |  |
+| [Create ACH Transfer](actions/create-ach-transfer.md) | create |  |
+| [Get ACH Transfer](actions/get-ach-transfer.md) | read |  |
+| [List ACH Transfers](actions/list-ach-transfers.md) | read |  |
 
 ### Ach Transfer Reversal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Reverse ACH Transfer](actions/reverse-ach-transfer.md) | POST |  |
+| [Reverse ACH Transfer](actions/reverse-ach-transfer.md) | create |  |
 
 ### Additional Requirements
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Additional Requirements](actions/get-additional-requirements.md) | GET |  |
-| [Submit Additional Requirements](actions/submit-additional-requirements.md) | PUT |  |
+| [Get Additional Requirements](actions/get-additional-requirements.md) | read |  |
+| [Submit Additional Requirements](actions/submit-additional-requirements.md) | update |  |
 
 ### Associated Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Link Associated Person](actions/link-associated-person.md) | POST |  |
-| [List Associated Persons](actions/list-associated-persons.md) | GET |  |
+| [Link Associated Person](actions/link-associated-person.md) | create |  |
+| [List Associated Persons](actions/list-associated-persons.md) | read |  |
 
 ### Bank Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bank Account](actions/create-bank-account.md) | POST |  |
-| [Get Bank Account](actions/get-bank-account.md) | GET |  |
-| [List Bank Accounts](actions/list-bank-accounts.md) | GET |  |
-| [Update Bank Account](actions/update-bank-account.md) | PUT |  |
+| [Create Bank Account](actions/create-bank-account.md) | create |  |
+| [Get Bank Account](actions/get-bank-account.md) | read |  |
+| [List Bank Accounts](actions/list-bank-accounts.md) | read |  |
+| [Update Bank Account](actions/update-bank-account.md) | update |  |
 
 ### Book Transfer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Book Transfer](actions/cancel-book-transfer.md) | PUT |  |
-| [Create Book Transfer](actions/create-book-transfer.md) | POST |  |
-| [Get Book Transfer](actions/get-book-transfer.md) | GET |  |
-| [List Book Transfers](actions/list-book-transfers.md) | GET |  |
+| [Cancel Book Transfer](actions/cancel-book-transfer.md) | update |  |
+| [Create Book Transfer](actions/create-book-transfer.md) | create |  |
+| [Get Book Transfer](actions/get-book-transfer.md) | read |  |
+| [List Book Transfers](actions/list-book-transfers.md) | read |  |
 
 ### Business Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Business Entity](actions/create-business-entity.md) | POST |  |
-| [Update Business Entity](actions/update-business-entity.md) | PUT |  |
+| [Create Business Entity](actions/create-business-entity.md) | create |  |
+| [Update Business Entity](actions/update-business-entity.md) | update |  |
 
 ### Counterparty
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Counterparty](actions/create-counterparty.md) | POST |  |
-| [Get Counterparty](actions/get-counterparty.md) | GET |  |
-| [List Counterparties](actions/list-counterparties.md) | GET |  |
+| [Create Counterparty](actions/create-counterparty.md) | create |  |
+| [Get Counterparty](actions/get-counterparty.md) | read |  |
+| [List Counterparties](actions/list-counterparties.md) | read |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document](actions/get-document.md) | GET |  |
-| [List Documents](actions/list-documents.md) | GET |  |
-| [Upload Document](actions/upload-document.md) | POST |  |
+| [Get Document](actions/get-document.md) | read |  |
+| [List Documents](actions/list-documents.md) | read |  |
+| [Upload Document](actions/upload-document.md) | create |  |
 
 ### Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Entity](actions/get-entity.md) | GET |  |
-| [List Entities](actions/list-entities.md) | GET |  |
+| [Get Entity](actions/get-entity.md) | read |  |
+| [List Entities](actions/list-entities.md) | read |  |
 
 ### Entity Compliance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Entity Compliance](actions/get-entity-compliance.md) | GET |  |
+| [Get Entity Compliance](actions/get-entity-compliance.md) | read |  |
 
 ### Evidence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Evidence With File Upload](actions/create-evidence-with-file-upload.md) | POST |  |
-| [List Entity Evidence](actions/list-entity-evidence.md) | GET |  |
+| [Create Evidence With File Upload](actions/create-evidence-with-file-upload.md) | create |  |
+| [List Entity Evidence](actions/list-entity-evidence.md) | read |  |
 
 ### Financial Institution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Financial Institution](actions/get-financial-institution.md) | GET |  |
-| [List Financial Institutions](actions/list-financial-institutions.md) | GET |  |
+| [Get Financial Institution](actions/get-financial-institution.md) | read |  |
+| [List Financial Institutions](actions/list-financial-institutions.md) | read |  |
 
 ### Person Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person Entity](actions/create-person-entity.md) | POST |  |
-| [Update Person Entity](actions/update-person-entity.md) | PUT |  |
+| [Create Person Entity](actions/create-person-entity.md) | create |  |
+| [Update Person Entity](actions/update-person-entity.md) | update |  |
 
 ### Transfer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Transfers](actions/list-all-transfers.md) | GET |  |
+| [List All Transfers](actions/list-all-transfers.md) | read |  |
 
 ### Wire Transfer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Wire Transfer](actions/create-wire-transfer.md) | POST |  |
-| [Get Wire Transfer](actions/get-wire-transfer.md) | GET |  |
-| [List Wire Transfers](actions/list-wire-transfers.md) | GET |  |
+| [Create Wire Transfer](actions/create-wire-transfer.md) | create |  |
+| [Get Wire Transfer](actions/get-wire-transfer.md) | read |  |
+| [List Wire Transfers](actions/list-wire-transfers.md) | read |  |
 

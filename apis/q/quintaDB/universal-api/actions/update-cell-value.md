@@ -3,37 +3,41 @@
 Updates a single cell value in QuintaDB.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/quintaDB/latest/actions/update-cell-value
+POST https://connect.mindcloud.co/v2/universal/apps/quintaDB/actions/update-cell-value/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QuintaDB `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QuintaDB `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/quintaDB/latest/actions/update-cell-value" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quintaDB/actions/update-cell-value/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dtype_id": "string",
-  "property_id": "string",
-  "val": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dtype_id": "string",
+    "property_id": "string",
+    "val": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quintaDB/latest/actions/update-cell-value', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quintaDB/actions/update-cell-value/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "dtype_id": "string",
-    "property_id": "string",
-    "val": "string"
+    arguments: {
+      "dtype_id": "string",
+      "property_id": "string",
+      "val": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

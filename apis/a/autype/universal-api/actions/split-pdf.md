@@ -3,28 +3,30 @@
 Creates a PDF split job in Autype.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/autype/latest/actions/split-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/autype/actions/split-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Autype `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Autype `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/autype/latest/actions/split-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/autype/actions/split-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileId": "string",
-  "ranges[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileId": "string",
+    "ranges[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/autype/latest/actions/split-pdf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/autype/actions/split-pdf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/autype/l
   },
   body: JSON.stringify({
     connectionId,
-    "fileId": "string",
-    "ranges[]": ["string"]
+    arguments: {
+      "fileId": "string",
+      "ranges[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

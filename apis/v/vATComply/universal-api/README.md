@@ -11,76 +11,81 @@ Validate VAT numbers and IBANs, and fetch VAT and FX rates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check API Health](actions/check-api-health.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vATComply/latest/actions/check-api-health?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vATComply/actions/check-api-health/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Api Information
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Information](actions/get-api-information.md) | GET | Retrieves API information from VAT Comply. |
+| [Get API Information](actions/get-api-information.md) | read | Retrieves API information from VAT Comply. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves a list of countries from VAT Comply. |
+| [List Countries](actions/list-countries.md) | read | Retrieves a list of countries from VAT Comply. |
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves supported currencies from VAT Comply. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves supported currencies from VAT Comply. |
 
 ### Exchange Rates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Exchange Rates](actions/get-exchange-rates.md) | GET | Retrieves exchange rates from VAT Comply. |
+| [Get Exchange Rates](actions/get-exchange-rates.md) | read | Retrieves exchange rates from VAT Comply. |
 
 ### Geolocation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Geolocate Request IP](actions/geolocate-request-ip.md) | GET | Retrieves request IP geolocation from VAT Comply. |
+| [Geolocate Request IP](actions/geolocate-request-ip.md) | read | Retrieves request IP geolocation from VAT Comply. |
 
 ### Health Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check API Health](actions/check-api-health.md) | GET | Retrieves API health status from VAT Comply. |
+| [Check API Health](actions/check-api-health.md) | read | Retrieves API health status from VAT Comply. |
 
 ### Iban Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate IBAN](actions/validate-iban.md) | GET | Validates an IBAN in VAT Comply. |
+| [Validate IBAN](actions/validate-iban.md) | read | Validates an IBAN in VAT Comply. |
 
 ### Readiness Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check API Readiness](actions/check-api-readiness.md) | GET | Retrieves API readiness status from VAT Comply. |
+| [Check API Readiness](actions/check-api-readiness.md) | read | Retrieves API readiness status from VAT Comply. |
 
 ### Vat Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List VAT Rates](actions/list-vat-rates.md) | GET | Retrieves VAT rates from VAT Comply. |
+| [List VAT Rates](actions/list-vat-rates.md) | read | Retrieves VAT rates from VAT Comply. |
 
 ### Vat Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate VAT Number](actions/validate-vat-number.md) | GET | Validates a VAT number in VAT Comply. |
+| [Validate VAT Number](actions/validate-vat-number.md) | read | Validates a VAT number in VAT Comply. |
 

@@ -3,28 +3,30 @@
 Adds leads to a campaign or list in Instantly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/instantly/latest/actions/add-leads-to-campaign-or-list
+POST https://connect.mindcloud.co/v2/universal/apps/instantly/actions/add-leads-to-campaign-or-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Instantly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Instantly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/instantly/latest/actions/add-leads-to-campaign-or-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instantly/actions/add-leads-to-campaign-or-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "leads[]": [
-    {}
-  ],
-  "listId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "leads[]": [
+      {}
+    ],
+    "listId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/instantly/latest/actions/add-leads-to-campaign-or-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instantly/actions/add-leads-to-campaign-or-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/instantl
   },
   body: JSON.stringify({
     connectionId,
-    "leads[]": [{}],
-    "listId": "string"
+    arguments: {
+      "leads[]": [{}],
+      "listId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

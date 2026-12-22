@@ -3,27 +3,29 @@
 Finds prospects in SmartReach, or creates them if needed.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smartReach/latest/actions/add-or-update-prospects
+POST https://connect.mindcloud.co/v2/universal/apps/smartReach/actions/add-or-update-prospects/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SmartReach `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SmartReach `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartReach/latest/actions/add-or-update-prospects" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartReach/actions/add-or-update-prospects/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prospects[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prospects[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartReach/latest/actions/add-or-update-prospects', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartReach/actions/add-or-update-prospects/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartRea
   },
   body: JSON.stringify({
     connectionId,
-    "prospects[]": [{}]
+    arguments: {
+      "prospects[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

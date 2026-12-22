@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Chainstream connection described in
 Retrieves supported blockchains from Chainstream.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chainstream/latest/actions/list-blockchains?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chainstream/actions/list-blockchains/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chainstream/latest/actions/list-blockchains?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chainstream/actions/list-blockchains/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [List Blockchains action reference](actions/list-blockchains.md), o
 Calculates wallet token PnL in Chainstream.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chainstream/latest/actions/calculate-wallet-pnl" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chainstream/actions/calculate-wallet-pnl/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chain": "string",
-  "walletAddress": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chain": "string",
+    "walletAddress": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chainstream/latest/actions/calculate-wallet-pnl', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chainstream/actions/calculate-wallet-pnl/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chainstr
   },
   body: JSON.stringify({
     connectionId,
-    "chain": "string",
-    "walletAddress": "string"
+    arguments: {
+      "chain": "string",
+      "walletAddress": "string"
+    }
   })
 });
 

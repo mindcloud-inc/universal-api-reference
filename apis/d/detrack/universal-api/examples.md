@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Detrack connection described in [au
 Retrieves a list of depots from Detrack.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/detrack/latest/actions/list-depots?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/detrack/actions/list-depots/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/detrack/latest/actions/list-depots?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/detrack/actions/list-depots/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,19 +72,21 @@ See the full [List Depots action reference](actions/list-depots.md), or [try it 
 Creates multiple jobs in Detrack at once.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/detrack/latest/actions/batch-create-jobs" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/detrack/actions/batch-create-jobs/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/detrack/latest/actions/batch-create-jobs', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/detrack/actions/batch-create-jobs/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,7 +94,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/detrack/
   },
   body: JSON.stringify({
     connectionId,
-    "data[]": [{}]
+    arguments: {
+      "data[]": [{}]
+    }
   })
 });
 

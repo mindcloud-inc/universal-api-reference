@@ -3,33 +3,37 @@
 Updates an existing number in Routee.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/routee/latest/actions/update-a-number
+POST https://connect.mindcloud.co/v2/universal/apps/routee/actions/update-a-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Routee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Routee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/routee/latest/actions/update-a-number" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/routee/actions/update-a-number/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "msisdn": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "msisdn": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/routee/latest/actions/update-a-number', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/routee/actions/update-a-number/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "msisdn": "string"
+    arguments: {
+      "msisdn": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,22 +7,34 @@ These examples use the MindCloud API key and CoordinateHQ connection described i
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/coordinateHQ/latest/actions/download-task-file?connectionId=$CONNECTION_ID&project_id=string&task_id=string&file_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coordinateHQ/actions/download-task-file/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project_id": "string",
+    "task_id": "string",
+    "file_id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "project_id": "string",
-  "task_id": "string",
-  "file_id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/coordinateHQ/latest/actions/download-task-file?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coordinateHQ/actions/download-task-file/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "project_id": "string",
+      "task_id": "string",
+      "file_id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -78,17 +90,19 @@ See the full [Download Task File action reference](actions/download-task-file.md
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/coordinateHQ/latest/actions/add-organization-stakeholder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coordinateHQ/actions/add-organization-stakeholder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/coordinateHQ/latest/actions/add-organization-stakeholder', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coordinateHQ/actions/add-organization-stakeholder/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -96,7 +110,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/coordina
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "string"
+    arguments: {
+      "organizationId": "string"
+    }
   })
 });
 

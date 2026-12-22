@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Lettermint connection described in 
 Retrieves Lettermint API status and authentication check results.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lettermint/latest/actions/ping-api?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lettermint/actions/ping-api/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lettermint/latest/actions/ping-api?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lettermint/actions/ping-api/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,21 +53,23 @@ See the full [Ping API action reference](actions/ping-api.md), or [try it intera
 Sends a single email through Lettermint.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lettermint/latest/actions/send-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lettermint/actions/send-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "string",
-  "subject": "string",
-  "to[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "string",
+    "subject": "string",
+    "to[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lettermint/latest/actions/send-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lettermint/actions/send-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +77,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lettermi
   },
   body: JSON.stringify({
     connectionId,
-    "from": "string",
-    "subject": "string",
-    "to[]": ["string"]
+    arguments: {
+      "from": "string",
+      "subject": "string",
+      "to[]": ["string"]
+    }
   })
 });
 

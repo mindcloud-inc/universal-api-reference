@@ -7,20 +7,30 @@ These examples use the MindCloud API key and PlagiarismCheck.org connection desc
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/plagiarismCheckorg/latest/actions/validate-plagiarism-text-before-submit?connectionId=$CONNECTION_ID&text=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/plagiarismCheckorg/actions/validate-plagiarism-text-before-submit/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/plagiarismCheckorg/latest/actions/validate-plagiarism-text-before-submit?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/plagiarismCheckorg/actions/validate-plagiarism-text-before-submit/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +61,20 @@ See the full [Validate Plagiarism Text Before Submit action reference](actions/v
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/plagiarismCheckorg/latest/actions/submit-ai-check-for-b2b-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/plagiarismCheckorg/actions/submit-ai-check-for-b2b-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "string",
-  "groupId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string",
+    "groupId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/plagiarismCheckorg/latest/actions/submit-ai-check-for-b2b-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/plagiarismCheckorg/actions/submit-ai-check-for-b2b-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/plagiari
   },
   body: JSON.stringify({
     connectionId,
-    "text": "string",
-    "groupId": 1
+    arguments: {
+      "text": "string",
+      "groupId": 1
+    }
   })
 });
 

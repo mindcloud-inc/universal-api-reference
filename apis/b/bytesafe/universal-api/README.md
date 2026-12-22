@@ -10,162 +10,167 @@ Bytesafe is a secure package registry and dependency firewall platform for manag
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Authenticated User](actions/get-authenticated-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bytesafe/latest/actions/get-authenticated-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bytesafe/actions/get-authenticated-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (31)
 
 ### Advisory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Advisory](actions/get-advisory.md) | GET | Retrieves a vulnerability advisory from Bytesafe. |
-| [List Latest Advisories](actions/list-latest-advisories.md) | GET | Retrieves the latest advisories from Bytesafe. |
+| [Get Advisory](actions/get-advisory.md) | read | Retrieves a vulnerability advisory from Bytesafe. |
+| [List Latest Advisories](actions/list-latest-advisories.md) | read | Retrieves the latest advisories from Bytesafe. |
 
 ### Artifact Credential
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Artifact Credentials](actions/list-artifact-credentials.md) | GET |  |
+| [List Artifact Credentials](actions/list-artifact-credentials.md) | read |  |
 
 ### Integrations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get GitHub Integration Status](actions/get-git-hub-integration-status.md) | GET | Retrieves GitHub integration status from Bytesafe. |
-| [Get Slack Integration Status](actions/get-slack-integration-status.md) | GET | Retrieves Slack integration status from Bytesafe. |
+| [Get GitHub Integration Status](actions/get-git-hub-integration-status.md) | read | Retrieves GitHub integration status from Bytesafe. |
+| [Get Slack Integration Status](actions/get-slack-integration-status.md) | read | Retrieves Slack integration status from Bytesafe. |
 
 ### Invitations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Invites](actions/list-team-invites.md) | GET | Retrieves team invites from your Bytesafe workspace. |
+| [List Team Invites](actions/list-team-invites.md) | read | Retrieves team invites from your Bytesafe workspace. |
 
 ### Issue Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Issue Count](actions/get-issue-count.md) | GET | Retrieves an issue count from Bytesafe reports. |
+| [Get Issue Count](actions/get-issue-count.md) | read | Retrieves an issue count from Bytesafe reports. |
 
 ### Issues
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Issue](actions/get-issue.md) | GET | Retrieves issue details from your Bytesafe workspace. |
-| [List Issues](actions/list-issues.md) | GET | Retrieves issues from your Bytesafe workspace. |
+| [Get Issue](actions/get-issue.md) | read | Retrieves issue details from your Bytesafe workspace. |
+| [List Issues](actions/list-issues.md) | read | Retrieves issues from your Bytesafe workspace. |
 
 ### License
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get License](actions/get-license.md) | GET | Retrieves package license details from Bytesafe. |
-| [List Licenses](actions/list-licenses.md) | GET | Retrieves package licenses from your Bytesafe workspace. |
+| [Get License](actions/get-license.md) | read | Retrieves package license details from Bytesafe. |
+| [List Licenses](actions/list-licenses.md) | read | Retrieves package licenses from your Bytesafe workspace. |
 
 ### Licensed Package
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Licensed Packages](actions/list-licensed-packages.md) | GET | Retrieves licensed packages from a Bytesafe registry. |
+| [List Licensed Packages](actions/list-licensed-packages.md) | read | Retrieves licensed packages from a Bytesafe registry. |
 
 ### Limit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Limits](actions/get-limits.md) | GET |  |
+| [Get Limits](actions/get-limits.md) | read |  |
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Storage Metrics](actions/get-storage-metrics.md) | GET | Retrieves storage metrics from Bytesafe dashboards. |
-| [Initialize Metrics](actions/initialize-metrics.md) | GET |  |
+| [Get Storage Metrics](actions/get-storage-metrics.md) | read | Retrieves storage metrics from Bytesafe dashboards. |
+| [Initialize Metrics](actions/initialize-metrics.md) | read |  |
 
 ### Notifications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notifications](actions/list-notifications.md) | GET | Retrieves notifications from your Bytesafe account. |
+| [List Notifications](actions/list-notifications.md) | read | Retrieves notifications from your Bytesafe account. |
 
 ### Package
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Package](actions/get-package.md) | GET | Retrieves package details from a Bytesafe registry. |
+| [Get Package](actions/get-package.md) | read | Retrieves package details from a Bytesafe registry. |
 
 ### Package Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Package Activity](actions/list-package-activity.md) | GET | Retrieves package activity from Bytesafe dashboards. |
+| [List Package Activity](actions/list-package-activity.md) | read | Retrieves package activity from Bytesafe dashboards. |
 
 ### Policies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get License Policy](actions/get-license-policy.md) | GET | Retrieves a license compliance policy from Bytesafe. |
-| [List License Policies](actions/list-license-policies.md) | GET | Retrieves license compliance policies from Bytesafe. |
+| [Get License Policy](actions/get-license-policy.md) | read | Retrieves a license compliance policy from Bytesafe. |
+| [List License Policies](actions/list-license-policies.md) | read | Retrieves license compliance policies from Bytesafe. |
 
 ### Quarantined Package
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Quarantined Packages](actions/list-quarantined-packages.md) | GET | Retrieves quarantined packages from a Bytesafe registry. |
+| [List Quarantined Packages](actions/list-quarantined-packages.md) | read | Retrieves quarantined packages from a Bytesafe registry. |
 
 ### Registry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Registry](actions/get-registry.md) | GET | Retrieves a registry from your Bytesafe workspace. |
-| [List Registries](actions/list-registries.md) | GET | Retrieves registries from your Bytesafe workspace. |
+| [Get Registry](actions/get-registry.md) | read | Retrieves a registry from your Bytesafe workspace. |
+| [List Registries](actions/list-registries.md) | read | Retrieves registries from your Bytesafe workspace. |
 
 ### Registry Graph
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Registry Graph](actions/get-registry-graph.md) | GET | Retrieves a registry graph from Bytesafe dashboards. |
+| [Get Registry Graph](actions/get-registry-graph.md) | read | Retrieves a registry graph from Bytesafe dashboards. |
 
 ### Repositories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Source Repositories](actions/list-source-repositories.md) | GET |  |
+| [List Source Repositories](actions/list-source-repositories.md) | read |  |
 
 ### Roles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List IAM Roles](actions/list-iam-roles.md) | GET | Retrieves role-based access control roles from Bytesafe. |
+| [List IAM Roles](actions/list-iam-roles.md) | read | Retrieves role-based access control roles from Bytesafe. |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sessions](actions/list-sessions.md) | GET |  |
+| [List Sessions](actions/list-sessions.md) | read |  |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscriptions](actions/list-subscriptions.md) | GET |  |
+| [List Subscriptions](actions/list-subscriptions.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authenticated User](actions/get-authenticated-user.md) | GET | Retrieves the authenticated user from your Bytesafe workspace. |
-| [List Team Members](actions/list-team-members.md) | GET | Retrieves team members from your Bytesafe workspace. |
+| [Get Authenticated User](actions/get-authenticated-user.md) | read | Retrieves the authenticated user from your Bytesafe workspace. |
+| [List Team Members](actions/list-team-members.md) | read | Retrieves team members from your Bytesafe workspace. |
 
 ### Vulnerabilities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vulnerability](actions/get-vulnerability.md) | GET | Retrieves vulnerability details from the Bytesafe advisory database. |
+| [Get Vulnerability](actions/get-vulnerability.md) | read | Retrieves vulnerability details from the Bytesafe advisory database. |
 

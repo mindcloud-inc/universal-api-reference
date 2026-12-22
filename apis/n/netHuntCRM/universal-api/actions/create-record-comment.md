@@ -3,26 +3,28 @@
 Creates a record comment in NetHunt CRM.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/netHuntCRM/latest/actions/create-record-comment
+POST https://connect.mindcloud.co/v2/universal/apps/netHuntCRM/actions/create-record-comment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NetHunt CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NetHunt CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/netHuntCRM/latest/actions/create-record-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/netHuntCRM/actions/create-record-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recordId": "string",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recordId": "string",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/netHuntCRM/latest/actions/create-record-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/netHuntCRM/actions/create-record-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/netHuntC
   },
   body: JSON.stringify({
     connectionId,
-    "recordId": "string",
-    "text": "string"
+    arguments: {
+      "recordId": "string",
+      "text": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

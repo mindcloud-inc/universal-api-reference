@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Productlane connection described in
 Retrieves companies from your Productlane workspace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/productlane/latest/actions/list-companies?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productlane/actions/list-companies/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/productlane/latest/actions/list-companies?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/productlane/actions/list-companies/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -78,18 +87,20 @@ See the full [List Companies action reference](actions/list-companies.md), or [t
 Creates a new changelog in Productlane.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/productlane/latest/actions/create-changelog" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productlane/actions/create-changelog/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/productlane/latest/actions/create-changelog', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/productlane/actions/create-changelog/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -97,8 +108,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/productl
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "content": "string"
+    arguments: {
+      "title": "string",
+      "content": "string"
+    }
   })
 });
 

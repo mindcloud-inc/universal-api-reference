@@ -3,28 +3,38 @@
 Retrieves routes from Track-POD by date.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/trackPOD/latest/actions/list-routes-by-date
+POST https://connect.mindcloud.co/v2/universal/apps/trackPOD/actions/list-routes-by-date/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Track-POD `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Track-POD `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trackPOD/latest/actions/list-routes-by-date?connectionId=$CONNECTION_ID&date=2026-03-23T00%3A00%3A00Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trackPOD/actions/list-routes-by-date/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "date": "2026-03-23T00:00:00Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "date": "2026-03-23T00:00:00Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/trackPOD/latest/actions/list-routes-by-date?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trackPOD/actions/list-routes-by-date/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "date": "2026-03-23T00:00:00Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

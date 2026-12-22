@@ -10,116 +10,123 @@ UiPath Orchestrator manages automation folders, assets, queues, jobs, robots, ma
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get asset](actions/get-asset.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uiPathOrchestrator/latest/actions/get-asset?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uiPathOrchestrator/actions/get-asset/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ## Actions (30)
 
 ### Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create asset](actions/create-asset.md) | POST |  |
-| [Delete asset](actions/delete-asset.md) | DELETE |  |
-| [Get asset](actions/get-asset.md) | GET |  |
-| [List assets](actions/list-assets.md) | GET |  |
-| [Update asset](actions/update-asset.md) | PUT |  |
+| [Create asset](actions/create-asset.md) | create |  |
+| [Delete asset](actions/delete-asset.md) | delete |  |
+| [Get asset](actions/get-asset.md) | read |  |
+| [List assets](actions/list-assets.md) | read |  |
+| [Update asset](actions/update-asset.md) | update |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get folder](actions/get-folder.md) | GET |  |
-| [List folders](actions/list-folders.md) | GET |  |
+| [Get folder](actions/get-folder.md) | read |  |
+| [List folders](actions/list-folders.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get job](actions/get-job.md) | GET |  |
-| [List jobs](actions/list-jobs.md) | GET |  |
-| [Start jobs](actions/start-jobs.md) | POST |  |
-| [Stop job](actions/stop-job.md) | PUT |  |
+| [Get job](actions/get-job.md) | read |  |
+| [List jobs](actions/list-jobs.md) | read |  |
+| [Start jobs](actions/start-jobs.md) | create |  |
+| [Stop job](actions/stop-job.md) | update |  |
 
 ### Machine
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get machine](actions/get-machine.md) | GET |  |
-| [List machines](actions/list-machines.md) | GET |  |
+| [Get machine](actions/get-machine.md) | read |  |
+| [List machines](actions/list-machines.md) | read |  |
 
 ### Process
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get process](actions/get-process.md) | GET |  |
-| [List processes](actions/list-processes.md) | GET |  |
+| [Get process](actions/get-process.md) | read |  |
+| [List processes](actions/list-processes.md) | read |  |
 
 ### Queue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create queue](actions/create-queue.md) | POST |  |
-| [Get queue](actions/get-queue.md) | GET |  |
-| [List queues](actions/list-queues.md) | GET |  |
+| [Create queue](actions/create-queue.md) | create |  |
+| [Get queue](actions/get-queue.md) | read |  |
+| [List queues](actions/list-queues.md) | read |  |
 
 ### Queue Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get queue item](actions/get-queue-item.md) | GET |  |
-| [List queue items](actions/list-queue-items.md) | GET |  |
+| [Get queue item](actions/get-queue-item.md) | read |  |
+| [List queue items](actions/list-queue-items.md) | read |  |
 
 ### Robot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get robot](actions/get-robot.md) | GET |  |
-| [List robots](actions/list-robots.md) | GET |  |
+| [Get robot](actions/get-robot.md) | read |  |
+| [List robots](actions/list-robots.md) | read |  |
 
 ### Runtime License
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List runtime licenses](actions/list-runtime-licenses.md) | GET |  |
+| [List runtime licenses](actions/list-runtime-licenses.md) | read |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get schedule](actions/get-schedule.md) | GET |  |
-| [List schedules](actions/list-schedules.md) | GET |  |
+| [Get schedule](actions/get-schedule.md) | read |  |
+| [List schedules](actions/list-schedules.md) | read |  |
 
 ### Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List settings](actions/list-settings.md) | GET |  |
+| [List settings](actions/list-settings.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get task](actions/get-task.md) | GET |  |
-| [List tasks across folders](actions/list-tasks-across-folders.md) | GET |  |
+| [Get task](actions/get-task.md) | read |  |
+| [List tasks across folders](actions/list-tasks-across-folders.md) | read |  |
 
 ### Tenant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List tenants](actions/list-tenants.md) | GET |  |
+| [List tenants](actions/list-tenants.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List users](actions/list-users.md) | GET |  |
+| [List users](actions/list-users.md) | read |  |
 

@@ -11,84 +11,89 @@ Manage leads, opportunities, accounts, contacts, and sales records in Microsoft 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftDynamics365Sales/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365Sales/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET |  |
-| [List Accounts](actions/list-accounts.md) | GET |  |
-| [Update Account](actions/update-account.md) | PUT |  |
+| [Get Account](actions/get-account.md) | read |  |
+| [List Accounts](actions/list-accounts.md) | read |  |
+| [Update Account](actions/update-account.md) | update |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Custom Records
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Custom Record](actions/get-custom-record.md) | GET |  |
-| [List Custom Records](actions/list-custom-records.md) | GET |  |
-| [Update Custom Record](actions/update-custom-record.md) | PUT |  |
+| [Get Custom Record](actions/get-custom-record.md) | read |  |
+| [List Custom Records](actions/list-custom-records.md) | read |  |
+| [Update Custom Record](actions/update-custom-record.md) | update |  |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Lead](actions/get-lead.md) | GET |  |
-| [List Leads](actions/list-leads.md) | GET |  |
-| [Update Lead](actions/update-lead.md) | PUT |  |
+| [Get Lead](actions/get-lead.md) | read |  |
+| [List Leads](actions/list-leads.md) | read |  |
+| [Update Lead](actions/update-lead.md) | update |  |
 
 ### Opportunities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Opportunity](actions/create-opportunity.md) | POST |  |
-| [Get Opportunity](actions/get-opportunity.md) | GET |  |
-| [List Opportunities](actions/list-opportunities.md) | GET |  |
-| [Update Opportunity](actions/update-opportunity.md) | PUT |  |
+| [Create Opportunity](actions/create-opportunity.md) | create |  |
+| [Get Opportunity](actions/get-opportunity.md) | read |  |
+| [List Opportunities](actions/list-opportunities.md) | read |  |
+| [Update Opportunity](actions/update-opportunity.md) | update |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account](actions/create-account.md) | POST |  |
-| [Create Competitor](actions/create-competitor.md) | POST |  |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Create Property](actions/create-property.md) | POST |  |
-| [Create Property Contact](actions/create-property-contact.md) | POST |  |
-| [Lose Opportunity](actions/lose-opportunity.md) | PUT |  |
-| [Win Opportunity](actions/win-opportunity.md) | PUT |  |
+| [Create Account](actions/create-account.md) | create |  |
+| [Create Competitor](actions/create-competitor.md) | create |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Create Property](actions/create-property.md) | create |  |
+| [Create Property Contact](actions/create-property-contact.md) | create |  |
+| [Lose Opportunity](actions/lose-opportunity.md) | update |  |
+| [Win Opportunity](actions/win-opportunity.md) | update |  |
 
 ### Table Definitions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Table Definition](actions/get-table-definition.md) | GET |  |
-| [List Table Columns](actions/list-table-columns.md) | GET |  |
-| [List Tables](actions/list-tables.md) | GET |  |
+| [Get Table Definition](actions/get-table-definition.md) | read |  |
+| [List Table Columns](actions/list-table-columns.md) | read |  |
+| [List Tables](actions/list-tables.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 

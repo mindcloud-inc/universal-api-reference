@@ -3,25 +3,27 @@
 Creates a tree in your Woztell workspace.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/woztell/latest/actions/create-tree
+POST https://connect.mindcloud.co/v2/universal/apps/woztell/actions/create-tree/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Woztell `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Woztell `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/woztell/latest/actions/create-tree" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/woztell/actions/create-tree/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.input.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.input.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/woztell/latest/actions/create-tree', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/woztell/actions/create-tree/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/woztell/
   },
   body: JSON.stringify({
     connectionId,
-    "variables.input.name": "Ava Chen"
+    arguments: {
+      "variables.input.name": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

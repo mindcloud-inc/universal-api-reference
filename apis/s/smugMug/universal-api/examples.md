@@ -7,20 +7,30 @@ These examples use the MindCloud API key and SmugMug connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smugMug/latest/actions/get-user?connectionId=$CONNECTION_ID&nickname=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smugMug/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "nickname": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "nickname": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smugMug/latest/actions/get-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smugMug/actions/get-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "nickname": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();

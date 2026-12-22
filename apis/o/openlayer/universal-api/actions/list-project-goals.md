@@ -3,29 +3,40 @@
 Retrieves goals for a project in Openlayer.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/list-project-goals
+POST https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/list-project-goals/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Openlayer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Openlayer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/list-project-goals?connectionId=$CONNECTION_ID&projectId=2fcd0a42-23a7-44bb-b4fa-4fc3168fe248&workspaceId=b9ef2789-e1dd-4946-9ab0-189dcee20750" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/list-project-goals/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "2fcd0a42-23a7-44bb-b4fa-4fc3168fe248",
+    "workspaceId": "b9ef2789-e1dd-4946-9ab0-189dcee20750"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "2fcd0a42-23a7-44bb-b4fa-4fc3168fe248",
-  "workspaceId": "b9ef2789-e1dd-4946-9ab0-189dcee20750"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/list-project-goals?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/list-project-goals/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "2fcd0a42-23a7-44bb-b4fa-4fc3168fe248",
+      "workspaceId": "b9ef2789-e1dd-4946-9ab0-189dcee20750"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,52 +11,57 @@ Extract website HTML, text, and structured data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Page HTML](actions/get-page-html.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webScrapingAI/latest/actions/get-page-html?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webScrapingAI/actions/get-page-html/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Page Answer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ask Questions About a Page](actions/ask-questions-about-a-page.md) | GET |  |
+| [Ask Questions About a Page](actions/ask-questions-about-a-page.md) | read |  |
 
 ### Page Html
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page HTML](actions/get-page-html.md) | GET |  |
+| [Get Page HTML](actions/get-page-html.md) | read |  |
 
 ### Page Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page Text](actions/get-page-text.md) | GET |  |
+| [Get Page Text](actions/get-page-text.md) | read |  |
 
 ### Selected Html
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Selected HTML](actions/get-selected-html.md) | GET |  |
+| [Get Selected HTML](actions/get-selected-html.md) | read |  |
 
 ### Selected Html Fragments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Selected HTML For Multiple Selectors](actions/get-selected-html-for-multiple-selectors.md) | GET |  |
+| [Get Selected HTML For Multiple Selectors](actions/get-selected-html-for-multiple-selectors.md) | read |  |
 
 ### Structured Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Structured Fields](actions/extract-structured-fields.md) | GET |  |
+| [Extract Structured Fields](actions/extract-structured-fields.md) | read |  |
 

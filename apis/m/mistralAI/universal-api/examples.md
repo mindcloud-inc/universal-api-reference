@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Mistral AI connection described in 
 Retrieves available models from Mistral AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mistralAI/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mistralAI/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mistralAI/latest/actions/list-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mistralAI/actions/list-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,20 +56,22 @@ See the full [List Models action reference](actions/list-models.md), or [try it 
 Creates an agent completion in Mistral AI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mistralAI/latest/actions/agents-completion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mistralAI/actions/agents-completion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "messages[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "messages[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mistralAI/latest/actions/agents-completion', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mistralAI/actions/agents-completion/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +79,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mistralA
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "messages[]": [{}]
+    arguments: {
+      "agentId": "string",
+      "messages[]": [{}]
+    }
   })
 });
 

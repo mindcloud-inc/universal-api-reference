@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Keap connection described in [authe
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/keap/latest/actions/get-company?connectionId=$CONNECTION_ID&company_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/keap/actions/get-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "company_id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "company_id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/keap/latest/actions/get-company?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/keap/actions/get-company/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "company_id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,27 +58,31 @@ See the full [Get Company action reference](actions/get-company.md), or [try it 
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/keap/latest/actions/apply-tag-to-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/keap/actions/apply-tag-to-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contact_ids": "string",
-  "tag_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contact_ids": "string",
+    "tag_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/keap/latest/actions/apply-tag-to-contacts', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/keap/actions/apply-tag-to-contacts/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "contact_ids": "string",
-    "tag_id": "string"
+    arguments: {
+      "contact_ids": "string",
+      "tag_id": "string"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Tally connection described in [auth
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tally/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tally/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tally/latest/actions/get-user-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tally/actions/get-user-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -92,19 +99,21 @@ See the full [Get User Info action reference](actions/get-user-info.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tally/latest/actions/create-invite" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tally/actions/create-invite/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "string",
-  "workspaceIds": "string",
-  "emails": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "string",
+    "workspaceIds": "string",
+    "emails": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tally/latest/actions/create-invite', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tally/actions/create-invite/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -112,9 +121,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tally/la
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "string",
-    "workspaceIds": "string",
-    "emails": "ava@example.com"
+    arguments: {
+      "organizationId": "string",
+      "workspaceIds": "string",
+      "emails": "ava@example.com"
+    }
   })
 });
 

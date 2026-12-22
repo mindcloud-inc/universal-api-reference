@@ -7,21 +7,30 @@ These examples use the MindCloud API key and CRM Messaging connection described 
 Retrieves messages from CRM Messaging.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cRMMessaging/latest/actions/list-messages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cRMMessaging/actions/list-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cRMMessaging/latest/actions/list-messages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cRMMessaging/actions/list-messages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,17 +67,19 @@ See the full [List Messages action reference](actions/list-messages.md), or [try
 Creates a new contact in CRM Messaging.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cRMMessaging/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cRMMessaging/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "phone": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phone": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cRMMessaging/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cRMMessaging/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,7 +87,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cRMMessa
   },
   body: JSON.stringify({
     connectionId,
-    "phone": "string"
+    arguments: {
+      "phone": "string"
+    }
   })
 });
 

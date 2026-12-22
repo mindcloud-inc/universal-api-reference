@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Lexware Office connection described
 Retrieves profile information from Lexware Office.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/retrieve-profile-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/retrieve-profile-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/retrieve-profile-information?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/retrieve-profile-information/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,21 +65,23 @@ See the full [Retrieve Profile Information action reference](actions/retrieve-pr
 Creates a new article in Lexware Office.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/create-article" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/create-article/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "type": "string",
-  "unitName": "Ava Chen",
-  "price.leadingPrice": "NET",
-  "price.taxRate": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "type": "string",
+    "unitName": "Ava Chen",
+    "price.leadingPrice": "NET",
+    "price.taxRate": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/create-article', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/create-article/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,11 +89,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lexwareO
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "type": "string",
-    "unitName": "Ava Chen",
-    "price.leadingPrice": "NET",
-    "price.taxRate": 1
+    arguments: {
+      "title": "string",
+      "type": "string",
+      "unitName": "Ava Chen",
+      "price.leadingPrice": "NET",
+      "price.taxRate": 1
+    }
   })
 });
 

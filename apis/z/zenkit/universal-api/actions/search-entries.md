@@ -3,35 +3,56 @@
 Searches for items in Zenkit.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/search-entries
+POST https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/search-entries/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zenkit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zenkit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/search-entries?connectionId=$CONNECTION_ID&excludeListEntryUUIDs%5B%5D=string&includeRelatedListElements=true&includeRelatedLists=true&includeRelatedWorkspaces=true&limit=1&preferredListIds%5B%5D=string&query=string&searchInArchive=true" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/search-entries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "excludeListEntryUUIDs[]": [
+      "string"
+    ],
+    "includeRelatedListElements": true,
+    "includeRelatedLists": true,
+    "includeRelatedWorkspaces": true,
+    "limit": 1,
+    "preferredListIds[]": [
+      "string"
+    ],
+    "query": "string",
+    "searchInArchive": true
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "excludeListEntryUUIDs[]": "string",
-  "includeRelatedListElements": "true",
-  "includeRelatedLists": "true",
-  "includeRelatedWorkspaces": "true",
-  "limit": "1",
-  "preferredListIds[]": "string",
-  "query": "string",
-  "searchInArchive": "true"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/search-entries?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/search-entries/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "excludeListEntryUUIDs[]": ["string"],
+      "includeRelatedListElements": true,
+      "includeRelatedLists": true,
+      "includeRelatedWorkspaces": true,
+      "limit": 1,
+      "preferredListIds[]": ["string"],
+      "query": "string",
+      "searchInArchive": true
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -39,7 +60,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

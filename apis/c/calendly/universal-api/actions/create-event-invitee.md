@@ -3,39 +3,20 @@
 Creates an event invitee in Calendly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-event-invitee
+POST https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-event-invitee/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calendly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calendly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-event-invitee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-event-invitee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event_type": "https://api.calendly.com/event_types/8d38b11a-269e-4878-ab4a-12048b63906d",
-  "start_time": "2026-03-03T15:00:00Z",
-  "end_time": "2026-03-03T15:30:00Z",
-  "invitee": {},
-  "invitee.name": "Test Invitee",
-  "invitee.email": "apps+invitee@mindcloud.co",
-  "location": {},
-  "location.kind": "google_conference"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-event-invitee', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "event_type": "https://api.calendly.com/event_types/8d38b11a-269e-4878-ab4a-12048b63906d",
     "start_time": "2026-03-03T15:00:00Z",
     "end_time": "2026-03-03T15:30:00Z",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/calendly
     "invitee.email": "apps+invitee@mindcloud.co",
     "location": {},
     "location.kind": "google_conference"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-event-invitee/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "event_type": "https://api.calendly.com/event_types/8d38b11a-269e-4878-ab4a-12048b63906d",
+      "start_time": "2026-03-03T15:00:00Z",
+      "end_time": "2026-03-03T15:30:00Z",
+      "invitee": {},
+      "invitee.name": "Test Invitee",
+      "invitee.email": "apps+invitee@mindcloud.co",
+      "location": {},
+      "location.kind": "google_conference"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

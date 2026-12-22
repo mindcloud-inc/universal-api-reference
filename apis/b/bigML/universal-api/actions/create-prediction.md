@@ -3,26 +3,28 @@
 Creates a prediction in BigML.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-prediction
+POST https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-prediction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BigML `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BigML `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-prediction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-prediction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "modelId": "model/69cd1234abcd1234abcd1234",
-  "inputDataJson": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "modelId": "model/69cd1234abcd1234abcd1234",
+    "inputDataJson": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-prediction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-prediction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bigML/la
   },
   body: JSON.stringify({
     connectionId,
-    "modelId": "model/69cd1234abcd1234abcd1234",
-    "inputDataJson": "[object Object]"
+    arguments: {
+      "modelId": "model/69cd1234abcd1234abcd1234",
+      "inputDataJson": "[object Object]"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

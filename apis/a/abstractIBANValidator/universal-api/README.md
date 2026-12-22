@@ -10,22 +10,29 @@ Validate International Bank Account Numbers (IBANs) with Abstract's IBAN Validat
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate IBAN](actions/validate-iban.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abstractIBANValidator/latest/actions/validate-iban?connectionId=$CONNECTION_ID&iban=BE71096123456769" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abstractIBANValidator/actions/validate-iban/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "iban": "BE71096123456769"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Iban Validation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate IBAN](actions/validate-iban.md) | GET |  |
+| [Validate IBAN](actions/validate-iban.md) | read |  |
 

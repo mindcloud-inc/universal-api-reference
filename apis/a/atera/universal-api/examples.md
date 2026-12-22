@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Atera connection described in [auth
 Retrieves account details from Atera.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/atera/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atera/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/atera/latest/actions/get-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/atera/actions/get-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,18 +59,20 @@ See the full [Get account info action reference](actions/get-account-info.md), o
 Creates a comment on a specific Atera ticket.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/atera/latest/actions/add-ticket-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atera/actions/add-ticket-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ticketId": 1,
-  "commentText": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ticketId": 1,
+    "commentText": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/atera/latest/actions/add-ticket-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/atera/actions/add-ticket-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,8 +80,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/atera/la
   },
   body: JSON.stringify({
     connectionId,
-    "ticketId": 1,
-    "commentText": "string"
+    arguments: {
+      "ticketId": 1,
+      "commentText": "string"
+    }
   })
 });
 

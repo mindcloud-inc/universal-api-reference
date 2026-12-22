@@ -11,80 +11,85 @@ Manage users, locks, permissions, and access groups
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kleverKey/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kleverKey/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Access Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Access Group](actions/add-access-group.md) | POST |  |
-| [Get Access Group](actions/get-access-group.md) | GET |  |
-| [List Access Groups](actions/list-access-groups.md) | GET |  |
-| [Update Access Group Partially](actions/update-access-group-partially.md) | PUT |  |
+| [Add Access Group](actions/add-access-group.md) | create |  |
+| [Get Access Group](actions/get-access-group.md) | read |  |
+| [List Access Groups](actions/list-access-groups.md) | read |  |
+| [Update Access Group Partially](actions/update-access-group-partially.md) | update |  |
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Manage Bookings](actions/manage-bookings.md) | POST |  |
+| [Manage Bookings](actions/manage-bookings.md) | create |  |
 
 ### Invitation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invitation](actions/get-invitation.md) | GET |  |
-| [Invite User](actions/invite-user.md) | POST |  |
-| [List Invitations](actions/list-invitations.md) | GET |  |
-| [Resend Invitation](actions/resend-invitation.md) | PUT |  |
+| [Get Invitation](actions/get-invitation.md) | read |  |
+| [Invite User](actions/invite-user.md) | create |  |
+| [List Invitations](actions/list-invitations.md) | read |  |
+| [Resend Invitation](actions/resend-invitation.md) | update |  |
 
 ### Lock
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Lock](actions/get-lock.md) | GET |  |
-| [List Locks](actions/list-locks.md) | GET |  |
+| [Get Lock](actions/get-lock.md) | read |  |
+| [List Locks](actions/list-locks.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Organization](actions/create-organization.md) | POST |  |
-| [Get Organization](actions/get-organization.md) | GET |  |
+| [Create Organization](actions/create-organization.md) | create |  |
+| [Get Organization](actions/get-organization.md) | read |  |
 
 ### Permission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Grant Permission](actions/grant-permission.md) | POST |  |
-| [List Permissions](actions/list-permissions.md) | GET |  |
-| [Revoke Permission](actions/revoke-permission.md) | DELETE |  |
+| [Grant Permission](actions/grant-permission.md) | create |  |
+| [List Permissions](actions/list-permissions.md) | read |  |
+| [Revoke Permission](actions/revoke-permission.md) | delete |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Managed User](actions/add-managed-user.md) | POST |  |
-| [Delete Managed User](actions/delete-managed-user.md) | DELETE |  |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
-| [Update Managed User](actions/update-managed-user.md) | PUT |  |
+| [Add Managed User](actions/add-managed-user.md) | create |  |
+| [Delete Managed User](actions/delete-managed-user.md) | delete |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
+| [Update Managed User](actions/update-managed-user.md) | update |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Webhook](actions/add-webhook.md) | POST |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Add Webhook](actions/add-webhook.md) | create |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 

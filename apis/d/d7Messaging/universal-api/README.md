@@ -11,72 +11,77 @@ D7 Messaging lets teams send SMS, OTP, WhatsApp, and Viber messages, fetch prici
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get SMS Pricing](actions/get-sms-pricing.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/d7Messaging/latest/actions/get-sms-pricing?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/d7Messaging/actions/get-sms-pricing/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Otp Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get OTP Status](actions/get-otp-status.md) | GET | Retrieves OTP status from D7 Messaging. |
-| [Resend OTP](actions/resend-otp.md) | POST | Resends a one-time password through D7 Messaging. |
-| [Send OTP](actions/send-otp.md) | POST | Sends a one-time password through D7 Messaging. |
-| [Verify OTP](actions/verify-otp.md) | POST | Verifies a one-time password in D7 Messaging. |
+| [Get OTP Status](actions/get-otp-status.md) | read | Retrieves OTP status from D7 Messaging. |
+| [Resend OTP](actions/resend-otp.md) | create | Resends a one-time password through D7 Messaging. |
+| [Send OTP](actions/send-otp.md) | create | Sends a one-time password through D7 Messaging. |
+| [Verify OTP](actions/verify-otp.md) | create | Verifies a one-time password in D7 Messaging. |
 
 ### Sms Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SMS Status](actions/get-sms-status.md) | GET | Retrieves SMS delivery status from D7 Messaging. |
-| [Send SMS](actions/send-sms.md) | POST | Sends an SMS message through D7 Messaging. |
+| [Get SMS Status](actions/get-sms-status.md) | read | Retrieves SMS delivery status from D7 Messaging. |
+| [Send SMS](actions/send-sms.md) | create | Sends an SMS message through D7 Messaging. |
 
 ### Sms Pricing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SMS Pricing](actions/get-sms-pricing.md) | GET | Retrieves SMS pricing from D7 Messaging. |
+| [Get SMS Pricing](actions/get-sms-pricing.md) | read | Retrieves SMS pricing from D7 Messaging. |
 
 ### Viber Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Viber Status](actions/get-viber-status.md) | GET | Retrieves Viber delivery status from D7 Messaging. |
-| [Send Viber Message](actions/send-viber-message.md) | POST | Sends a Viber message through D7 Messaging. |
+| [Get Viber Status](actions/get-viber-status.md) | read | Retrieves Viber delivery status from D7 Messaging. |
+| [Send Viber Message](actions/send-viber-message.md) | create | Sends a Viber message through D7 Messaging. |
 
 ### Whatsapp Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download WhatsApp Media](actions/download-whats-app-media.md) | GET | Downloads WhatsApp media from D7 Messaging. |
+| [Download WhatsApp Media](actions/download-whats-app-media.md) | read | Downloads WhatsApp media from D7 Messaging. |
 
 ### Whatsapp Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get WhatsApp Status](actions/get-whats-app-status.md) | GET | Retrieves WhatsApp delivery status from D7 Messaging. |
-| [Mark WhatsApp Message as Read](actions/mark-whats-app-message-as-read.md) | PUT | Marks a WhatsApp message as read in D7 Messaging. |
-| [Send WhatsApp Audio Message](actions/send-whats-app-audio-message.md) | POST | Sends a WhatsApp audio message through D7 Messaging. |
-| [Send WhatsApp Authentication Template Message](actions/send-whats-app-authentication-template-message.md) | POST | Sends a WhatsApp authentication template message through D7 Messaging. |
-| [Send WhatsApp Carousel Template Message](actions/send-whats-app-carousel-template-message.md) | POST | Sends a WhatsApp carousel template message through D7 Messaging. |
-| [Send WhatsApp Contacts Message](actions/send-whats-app-contacts-message.md) | POST | Sends a WhatsApp contacts message through D7 Messaging. |
-| [Send WhatsApp Custom Template Message](actions/send-whats-app-custom-template-message.md) | POST | Sends a WhatsApp custom template message through D7 Messaging. |
-| [Send WhatsApp Document Message](actions/send-whats-app-document-message.md) | POST | Sends a WhatsApp document message through D7 Messaging. |
-| [Send WhatsApp Flows Template Message](actions/send-whats-app-flows-template-message.md) | POST | Sends a WhatsApp flows template message through D7 Messaging. |
-| [Send WhatsApp Generic Attachment Message](actions/send-whats-app-generic-attachment-message.md) | POST | Sends a WhatsApp attachment message through D7 Messaging. |
-| [Send WhatsApp Image Message](actions/send-whats-app-image-message.md) | POST | Sends a WhatsApp image message through D7 Messaging. |
-| [Send WhatsApp Interactive CTA URL Message](actions/send-whats-app-interactive-ctaurl-message.md) | POST | Sends a WhatsApp interactive CTA URL message through D7 Messaging. |
-| [Send WhatsApp Limited Time Offer Template Message](actions/send-whats-app-limited-time-offer-template-message.md) | POST | Sends a WhatsApp limited-time offer template message through D7 Messaging. |
-| [Send WhatsApp Location Message](actions/send-whats-app-location-message.md) | POST | Sends a WhatsApp location message through D7 Messaging. |
-| [Send WhatsApp Text Message](actions/send-whats-app-text-message.md) | POST | Sends a WhatsApp text message through D7 Messaging. |
-| [Send WhatsApp Video Message](actions/send-whats-app-video-message.md) | POST | Sends a WhatsApp video message through D7 Messaging. |
+| [Get WhatsApp Status](actions/get-whats-app-status.md) | read | Retrieves WhatsApp delivery status from D7 Messaging. |
+| [Mark WhatsApp Message as Read](actions/mark-whats-app-message-as-read.md) | update | Marks a WhatsApp message as read in D7 Messaging. |
+| [Send WhatsApp Audio Message](actions/send-whats-app-audio-message.md) | create | Sends a WhatsApp audio message through D7 Messaging. |
+| [Send WhatsApp Authentication Template Message](actions/send-whats-app-authentication-template-message.md) | create | Sends a WhatsApp authentication template message through D7 Messaging. |
+| [Send WhatsApp Carousel Template Message](actions/send-whats-app-carousel-template-message.md) | create | Sends a WhatsApp carousel template message through D7 Messaging. |
+| [Send WhatsApp Contacts Message](actions/send-whats-app-contacts-message.md) | create | Sends a WhatsApp contacts message through D7 Messaging. |
+| [Send WhatsApp Custom Template Message](actions/send-whats-app-custom-template-message.md) | create | Sends a WhatsApp custom template message through D7 Messaging. |
+| [Send WhatsApp Document Message](actions/send-whats-app-document-message.md) | create | Sends a WhatsApp document message through D7 Messaging. |
+| [Send WhatsApp Flows Template Message](actions/send-whats-app-flows-template-message.md) | create | Sends a WhatsApp flows template message through D7 Messaging. |
+| [Send WhatsApp Generic Attachment Message](actions/send-whats-app-generic-attachment-message.md) | create | Sends a WhatsApp attachment message through D7 Messaging. |
+| [Send WhatsApp Image Message](actions/send-whats-app-image-message.md) | create | Sends a WhatsApp image message through D7 Messaging. |
+| [Send WhatsApp Interactive CTA URL Message](actions/send-whats-app-interactive-ctaurl-message.md) | create | Sends a WhatsApp interactive CTA URL message through D7 Messaging. |
+| [Send WhatsApp Limited Time Offer Template Message](actions/send-whats-app-limited-time-offer-template-message.md) | create | Sends a WhatsApp limited-time offer template message through D7 Messaging. |
+| [Send WhatsApp Location Message](actions/send-whats-app-location-message.md) | create | Sends a WhatsApp location message through D7 Messaging. |
+| [Send WhatsApp Text Message](actions/send-whats-app-text-message.md) | create | Sends a WhatsApp text message through D7 Messaging. |
+| [Send WhatsApp Video Message](actions/send-whats-app-video-message.md) | create | Sends a WhatsApp video message through D7 Messaging. |
 

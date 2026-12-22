@@ -11,226 +11,231 @@ urlscan.io provides APIs for submitting website scans, retrieving scan results, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Quotas](actions/get-quotas.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/urlscanio/latest/actions/get-quotas?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/urlscanio/actions/get-quotas/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (50)
 
 ### Brand
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Brands](actions/list-available-brands.md) | GET |  |
+| [List Available Brands](actions/list-available-brands.md) | read |  |
 
 ### Brand Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Brand Summary](actions/list-brand-summary.md) | GET |  |
+| [List Brand Summary](actions/list-brand-summary.md) | read |  |
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Channel](actions/create-channel.md) | POST |  |
-| [Get Channel](actions/get-channel.md) | GET |  |
-| [List Channels](actions/list-channels.md) | GET |  |
-| [Update Channel](actions/update-channel.md) | PUT |  |
+| [Create Channel](actions/create-channel.md) | create |  |
+| [Get Channel](actions/get-channel.md) | read |  |
+| [List Channels](actions/list-channels.md) | read |  |
+| [Update Channel](actions/update-channel.md) | update |  |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Countries](actions/list-available-countries.md) | GET | Retrieves available scan countries from urlscan.io. |
+| [List Available Countries](actions/list-available-countries.md) | read | Retrieves available scan countries from urlscan.io. |
 
 ### Data Dump File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Data Dump Files](actions/list-data-dump-files.md) | GET |  |
+| [List Data Dump Files](actions/list-data-dump-files.md) | read |  |
 
 ### Data Dump Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Data Dump Link](actions/get-data-dump-link.md) | GET |  |
+| [Get Data Dump Link](actions/get-data-dump-link.md) | read |  |
 
 ### Dom Snapshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get DOM Snapshot](actions/get-dom-snapshot.md) | GET | Retrieves a scan DOM snapshot from urlscan.io. |
+| [Get DOM Snapshot](actions/get-dom-snapshot.md) | read | Retrieves a scan DOM snapshot from urlscan.io. |
 
 ### File Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download File](actions/download-file.md) | GET | Retrieves a file from urlscan.io by file hash. |
+| [Download File](actions/download-file.md) | read | Retrieves a file from urlscan.io by file hash. |
 
 ### Hostname History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Hostname History](actions/get-hostname-history.md) | GET |  |
+| [Get Hostname History](actions/get-hostname-history.md) | read |  |
 
 ### Incident
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Close Incident](actions/close-incident.md) | PUT | Updates an incident by closing it in urlscan.io. |
-| [Copy Incident](actions/copy-incident.md) | POST | Creates a copy of an incident in urlscan.io. |
-| [Create Incident](actions/create-incident.md) | POST | Creates a new incident in urlscan.io. |
-| [Fork Incident](actions/fork-incident.md) | POST | Creates a fork of an incident in urlscan.io. |
-| [Get Incident](actions/get-incident.md) | GET | Retrieves an existing incident from urlscan.io. |
-| [Restart Incident](actions/restart-incident.md) | PUT | Updates an incident by restarting it in urlscan.io. |
-| [Update Incident](actions/update-incident.md) | PUT | Updates an existing incident in urlscan.io. |
+| [Close Incident](actions/close-incident.md) | update | Updates an incident by closing it in urlscan.io. |
+| [Copy Incident](actions/copy-incident.md) | create | Creates a copy of an incident in urlscan.io. |
+| [Create Incident](actions/create-incident.md) | create | Creates a new incident in urlscan.io. |
+| [Fork Incident](actions/fork-incident.md) | create | Creates a fork of an incident in urlscan.io. |
+| [Get Incident](actions/get-incident.md) | read | Retrieves an existing incident from urlscan.io. |
+| [Restart Incident](actions/restart-incident.md) | update | Updates an incident by restarting it in urlscan.io. |
+| [Update Incident](actions/update-incident.md) | update | Updates an existing incident in urlscan.io. |
 
 ### Incident State
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Incident States](actions/get-incident-states.md) | GET | Retrieves states for an incident in urlscan.io. |
+| [Get Incident States](actions/get-incident-states.md) | read | Retrieves states for an incident in urlscan.io. |
 
 ### Live Scan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Discard Live Scan](actions/discard-live-scan.md) | DELETE |  |
-| [Run Live Scan](actions/run-live-scan.md) | POST |  |
-| [Store Live Scan](actions/store-live-scan.md) | PUT |  |
+| [Discard Live Scan](actions/discard-live-scan.md) | delete |  |
+| [Run Live Scan](actions/run-live-scan.md) | create |  |
+| [Store Live Scan](actions/store-live-scan.md) | update |  |
 
 ### Live Scan Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Live Scan Resource](actions/get-live-scan-resource.md) | GET |  |
+| [Get Live Scan Resource](actions/get-live-scan-resource.md) | read |  |
 
 ### Live Scan Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Submit Live Scan Task](actions/submit-live-scan-task.md) | POST |  |
+| [Submit Live Scan Task](actions/submit-live-scan-task.md) | create |  |
 
 ### Live Scanner
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Live Scanners](actions/list-live-scanners.md) | GET |  |
+| [List Live Scanners](actions/list-live-scanners.md) | read |  |
 
 ### Malicious Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Malicious Lookup](actions/get-malicious-lookup.md) | GET |  |
+| [Get Malicious Lookup](actions/get-malicious-lookup.md) | read |  |
 
 ### Phishing Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Phishfeed Results](actions/get-phishfeed-results.md) | GET |  |
+| [Get Phishfeed Results](actions/get-phishfeed-results.md) | read |  |
 
 ### Quota
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Quotas](actions/get-quotas.md) | GET | Retrieves your current API quotas from urlscan.io. |
+| [Get Quotas](actions/get-quotas.md) | read | Retrieves your current API quotas from urlscan.io. |
 
 ### Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Response Content](actions/get-response-content.md) | GET |  |
+| [Get Response Content](actions/get-response-content.md) | read |  |
 
 ### Saved Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Saved Search](actions/create-saved-search.md) | POST |  |
-| [Delete Saved Search](actions/delete-saved-search.md) | DELETE |  |
-| [List Saved Searches](actions/list-saved-searches.md) | GET |  |
-| [Update Saved Search](actions/update-saved-search.md) | PUT |  |
+| [Create Saved Search](actions/create-saved-search.md) | create |  |
+| [Delete Saved Search](actions/delete-saved-search.md) | delete |  |
+| [List Saved Searches](actions/list-saved-searches.md) | read |  |
+| [Update Saved Search](actions/update-saved-search.md) | update |  |
 
 ### Saved Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Saved Search Results](actions/get-saved-search-results.md) | GET |  |
+| [Get Saved Search Results](actions/get-saved-search-results.md) | read |  |
 
 ### Scan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Submit Scan](actions/submit-scan.md) | POST | Creates a new scan in urlscan.io. |
+| [Submit Scan](actions/submit-scan.md) | create | Creates a new scan in urlscan.io. |
 
 ### Scan Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Scan Result](actions/get-scan-result.md) | GET | Retrieves a scan result from urlscan.io. |
+| [Get Scan Result](actions/get-scan-result.md) | read | Retrieves a scan result from urlscan.io. |
 
 ### Scan Visibility
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Reset Result Visibility](actions/reset-result-visibility.md) | DELETE | Deletes a scan result visibility override in urlscan.io. |
-| [Update Result Visibility](actions/update-result-visibility.md) | PUT | Updates a scan result's visibility in urlscan.io. |
+| [Reset Result Visibility](actions/reset-result-visibility.md) | delete | Deletes a scan result visibility override in urlscan.io. |
+| [Update Result Visibility](actions/update-result-visibility.md) | update | Updates a scan result's visibility in urlscan.io. |
 
 ### Screenshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Screenshot](actions/get-screenshot.md) | GET | Retrieves a scan screenshot from urlscan.io. |
+| [Get Screenshot](actions/get-screenshot.md) | read | Retrieves a scan screenshot from urlscan.io. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Historical Results](actions/search-historical-results.md) | GET | Retrieves historical scan results from urlscan.io. |
+| [Search Historical Results](actions/search-historical-results.md) | read | Retrieves historical scan results from urlscan.io. |
 
 ### Similar Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Similar Results](actions/get-similar-results.md) | GET |  |
+| [Get Similar Results](actions/get-similar-results.md) | read |  |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscription](actions/create-subscription.md) | POST |  |
-| [Delete Subscription](actions/delete-subscription.md) | DELETE |  |
-| [List Subscriptions](actions/list-subscriptions.md) | GET |  |
-| [Update Subscription](actions/update-subscription.md) | PUT |  |
+| [Create Subscription](actions/create-subscription.md) | create |  |
+| [Delete Subscription](actions/delete-subscription.md) | delete |  |
+| [List Subscriptions](actions/list-subscriptions.md) | read |  |
+| [Update Subscription](actions/update-subscription.md) | update |  |
 
 ### Subscription Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subscription Results](actions/get-subscription-results.md) | GET |  |
+| [Get Subscription Results](actions/get-subscription-results.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 
 ### User Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Agents](actions/list-user-agents.md) | GET |  |
+| [List User Agents](actions/list-user-agents.md) | read |  |
 
 ### Watchable Attribute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Watchable Attributes](actions/list-watchable-attributes.md) | GET | Retrieves watchable incident attributes from urlscan.io. |
+| [List Watchable Attributes](actions/list-watchable-attributes.md) | read | Retrieves watchable incident attributes from urlscan.io. |
 

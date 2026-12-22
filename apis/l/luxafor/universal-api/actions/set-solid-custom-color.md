@@ -3,33 +3,37 @@
 Updates a Luxafor device to a custom solid color.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/luxafor/latest/actions/set-solid-custom-color
+POST https://connect.mindcloud.co/v2/universal/apps/luxafor/actions/set-solid-custom-color/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Luxafor `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Luxafor `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/luxafor/latest/actions/set-solid-custom-color" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/luxafor/actions/set-solid-custom-color/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "actionFields.customColor": "ff0000"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "actionFields.customColor": "ff0000"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/luxafor/latest/actions/set-solid-custom-color', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/luxafor/actions/set-solid-custom-color/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "actionFields.customColor": "ff0000"
+    arguments: {
+      "actionFields.customColor": "ff0000"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

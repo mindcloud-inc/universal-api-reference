@@ -7,20 +7,30 @@ These examples use the MindCloud API key and PeopleDB connection described in [a
 Retrieves contact info from PeopleDB by GitHub username.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/peopleDB/latest/actions/get-contact-info-by-git-hub-username?connectionId=$CONNECTION_ID&githubLogin=e.g.%20dhh" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peopleDB/actions/get-contact-info-by-git-hub-username/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "githubLogin": "e.g. dhh"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "githubLogin": "e.g. dhh"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/peopleDB/latest/actions/get-contact-info-by-git-hub-username?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peopleDB/actions/get-contact-info-by-git-hub-username/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "githubLogin": "e.g. dhh"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,17 +75,19 @@ See the full [Get Contact Info by GitHub Username action reference](actions/get-
 Validates an email address in PeopleDB via POST.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/peopleDB/latest/actions/validate-email-address-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peopleDB/actions/validate-email-address-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailAddress": "e.g. user@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailAddress": "e.g. user@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/peopleDB/latest/actions/validate-email-address-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peopleDB/actions/validate-email-address-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,7 +95,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/peopleDB
   },
   body: JSON.stringify({
     connectionId,
-    "emailAddress": "e.g. user@example.com"
+    arguments: {
+      "emailAddress": "e.g. user@example.com"
+    }
   })
 });
 

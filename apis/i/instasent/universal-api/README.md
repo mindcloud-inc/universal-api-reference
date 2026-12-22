@@ -11,65 +11,70 @@ Instasent is an SMS marketing and audience engagement platform for managing proj
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/instasent/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instasent/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Audiences
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Aggregate Audience](actions/aggregate-audience.md) | GET |  |
-| [Get Audience Contact](actions/get-audience-contact.md) | GET |  |
-| [Get Audience Contact by User ID](actions/get-audience-contact-by-user-id.md) | GET |  |
-| [Get Project Attribute Specs](actions/get-project-attribute-specs.md) | GET |  |
-| [Scroll Audience](actions/scroll-audience.md) | GET |  |
-| [Search Audience](actions/search-audience.md) | GET |  |
-| [Search Audience by Email](actions/search-audience-by-email.md) | GET |  |
-| [Search Audience by Phone](actions/search-audience-by-phone.md) | GET |  |
+| [Aggregate Audience](actions/aggregate-audience.md) | read |  |
+| [Get Audience Contact](actions/get-audience-contact.md) | read |  |
+| [Get Audience Contact by User ID](actions/get-audience-contact-by-user-id.md) | read |  |
+| [Get Project Attribute Specs](actions/get-project-attribute-specs.md) | read |  |
+| [Scroll Audience](actions/scroll-audience.md) | read |  |
+| [Search Audience](actions/search-audience.md) | read |  |
+| [Search Audience by Email](actions/search-audience-by-email.md) | read |  |
+| [Search Audience by Phone](actions/search-audience-by-phone.md) | read |  |
 
 ### Data Sources
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Datasource](actions/create-datasource.md) | POST |  |
-| [Delete Stream Record](actions/delete-stream-record.md) | DELETE |  |
-| [Get Datasource](actions/get-datasource.md) | GET |  |
-| [Get Datasource Stats](actions/get-datasource-stats.md) | GET |  |
-| [Get Datasource Stream](actions/get-datasource-stream.md) | GET |  |
-| [Get Datasource Stream Specs](actions/get-datasource-stream-specs.md) | GET |  |
-| [Get Stream Contact](actions/get-stream-contact.md) | GET |  |
-| [List Datasources](actions/list-datasources.md) | GET |  |
-| [Push Stream Data](actions/push-stream-data.md) | POST |  |
+| [Create Datasource](actions/create-datasource.md) | create |  |
+| [Delete Stream Record](actions/delete-stream-record.md) | delete |  |
+| [Get Datasource](actions/get-datasource.md) | read |  |
+| [Get Datasource Stats](actions/get-datasource-stats.md) | read |  |
+| [Get Datasource Stream](actions/get-datasource-stream.md) | read |  |
+| [Get Datasource Stream Specs](actions/get-datasource-stream-specs.md) | read |  |
+| [Get Stream Contact](actions/get-stream-contact.md) | read |  |
+| [List Datasources](actions/list-datasources.md) | read |  |
+| [Push Stream Data](actions/push-stream-data.md) | create |  |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Parameter Specs](actions/get-event-parameter-specs.md) | GET |  |
-| [Get Project Event Specs](actions/get-project-event-specs.md) | GET |  |
+| [Get Event Parameter Specs](actions/get-event-parameter-specs.md) | read |  |
+| [Get Project Event Specs](actions/get-project-event-specs.md) | read |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SMS](actions/get-sms.md) | GET |  |
-| [List SMS Senders](actions/list-sms-senders.md) | GET |  |
-| [Send Direct SMS](actions/send-direct-sms.md) | POST |  |
+| [Get SMS](actions/get-sms.md) | read |  |
+| [List SMS Senders](actions/list-sms-senders.md) | read |  |
+| [Send Direct SMS](actions/send-direct-sms.md) | create |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Info](actions/get-project-info.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [Get Project Info](actions/get-project-info.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
 

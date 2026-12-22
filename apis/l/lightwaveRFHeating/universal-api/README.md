@@ -10,43 +10,48 @@ Control and inspect LightwaveRF Smart Series heating context, rooms, features, f
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Info](actions/get-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lightwaveRFHeating/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lightwaveRFHeating/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Read Heating Features](actions/batch-read-heating-features.md) | GET | Retrieves multiple heating features from LightwaveRF Heating. |
-| [Batch Read Heating Historical Data](actions/batch-read-heating-historical-data.md) | GET | Retrieves historical heating data from LightwaveRF Heating in batch. |
-| [Batch Write Heating Features](actions/batch-write-heating-features.md) | PUT | Updates multiple heating features in LightwaveRF Heating. |
-| [Get Heating Feature](actions/get-heating-feature.md) | GET | Retrieves a heating feature from LightwaveRF Heating. |
-| [Read Heating Historical Data](actions/read-heating-historical-data.md) | GET | Retrieves historical heating data from LightwaveRF Heating. |
-| [Set Heating Feature](actions/set-heating-feature.md) | PUT | Updates an existing heating feature in LightwaveRF Heating. |
+| [Batch Read Heating Features](actions/batch-read-heating-features.md) | read | Retrieves multiple heating features from LightwaveRF Heating. |
+| [Batch Read Heating Historical Data](actions/batch-read-heating-historical-data.md) | read | Retrieves historical heating data from LightwaveRF Heating in batch. |
+| [Batch Write Heating Features](actions/batch-write-heating-features.md) | update | Updates multiple heating features in LightwaveRF Heating. |
+| [Get Heating Feature](actions/get-heating-feature.md) | read | Retrieves a heating feature from LightwaveRF Heating. |
+| [Read Heating Historical Data](actions/read-heating-historical-data.md) | read | Retrieves historical heating data from LightwaveRF Heating. |
+| [Set Heating Feature](actions/set-heating-feature.md) | update | Updates an existing heating feature in LightwaveRF Heating. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Room](actions/get-room.md) | GET | Retrieves a room from LightwaveRF Heating. |
-| [Get Structure](actions/get-structure.md) | GET | Retrieves a structure from LightwaveRF Heating. |
-| [List Heating Hierarchy](actions/list-heating-hierarchy.md) | GET | Retrieves the heating hierarchy from LightwaveRF Heating. |
-| [List Rooms](actions/list-rooms.md) | GET | Retrieves account rooms from LightwaveRF Heating. |
-| [List Structures](actions/list-structures.md) | GET | Retrieves account structures from LightwaveRF Heating. |
+| [Get Room](actions/get-room.md) | read | Retrieves a room from LightwaveRF Heating. |
+| [Get Structure](actions/get-structure.md) | read | Retrieves a structure from LightwaveRF Heating. |
+| [List Heating Hierarchy](actions/list-heating-hierarchy.md) | read | Retrieves the heating hierarchy from LightwaveRF Heating. |
+| [List Rooms](actions/list-rooms.md) | read | Retrieves account rooms from LightwaveRF Heating. |
+| [List Structures](actions/list-structures.md) | read | Retrieves account structures from LightwaveRF Heating. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET | Retrieves the current user's account details from LightwaveRF Heating. |
+| [Get User Info](actions/get-user-info.md) | read | Retrieves the current user's account details from LightwaveRF Heating. |
 

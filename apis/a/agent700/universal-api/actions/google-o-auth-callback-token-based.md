@@ -3,31 +3,33 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/agent700/latest/actions/google-o-auth-callback-token-based
+POST https://connect.mindcloud.co/v2/universal/apps/agent700/actions/google-o-auth-callback-token-based/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agent700 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agent700 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/agent700/latest/actions/google-o-auth-callback-token-based" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agent700/actions/google-o-auth-callback-token-based/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agent700/latest/actions/google-o-auth-callback-token-based', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agent700/actions/google-o-auth-callback-token-based/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

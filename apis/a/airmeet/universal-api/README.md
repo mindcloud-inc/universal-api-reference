@@ -11,104 +11,109 @@ Create, manage, and analyze Airmeet events and registrations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Airmeets](actions/list-airmeets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airmeet/latest/actions/list-airmeets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airmeet/actions/list-airmeets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Obtain Access Token](actions/obtain-access-token.md) | POST | Creates a new access token in Airmeet. |
+| [Obtain Access Token](actions/obtain-access-token.md) | create | Creates a new access token in Airmeet. |
 
 ### Attendance Records
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Booth Attendees](actions/list-booth-attendees.md) | GET | Finds booth attendance records in Airmeet. |
-| [List Event Replay Attendees](actions/list-event-replay-attendees.md) | GET | Finds event replay attendees in Airmeet. |
+| [List Booth Attendees](actions/list-booth-attendees.md) | read | Finds booth attendance records in Airmeet. |
+| [List Event Replay Attendees](actions/list-event-replay-attendees.md) | read | Finds event replay attendees in Airmeet. |
 
 ### Attendees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Authorized Attendee](actions/add-authorized-attendee.md) | POST | Creates an authorized attendee in Airmeet. |
-| [Block Attendee](actions/block-attendee.md) | PUT | Blocks attendee access in a specific Airmeet. |
-| [List Event Attendees](actions/list-event-attendees.md) | GET | Finds event attendance records in Airmeet. |
-| [List Participants](actions/list-participants.md) | GET | Finds participants in a specific Airmeet event. |
-| [List Session Attendees](actions/list-session-attendees.md) | GET | Finds session attendance records in Airmeet. |
-| [Unblock Attendee](actions/unblock-attendee.md) | PUT | Restores attendee access in a specific Airmeet. |
+| [Add Authorized Attendee](actions/add-authorized-attendee.md) | create | Creates an authorized attendee in Airmeet. |
+| [Block Attendee](actions/block-attendee.md) | update | Blocks attendee access in a specific Airmeet. |
+| [List Event Attendees](actions/list-event-attendees.md) | read | Finds event attendance records in Airmeet. |
+| [List Participants](actions/list-participants.md) | read | Finds participants in a specific Airmeet event. |
+| [List Session Attendees](actions/list-session-attendees.md) | read | Finds session attendance records in Airmeet. |
+| [Unblock Attendee](actions/unblock-attendee.md) | update | Restores attendee access in a specific Airmeet. |
 
 ### Attribution Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Registration UTMs](actions/list-registration-ut-ms.md) | GET | Finds registration UTM data in Airmeet. |
+| [List Registration UTMs](actions/list-registration-ut-ms.md) | read | Finds registration UTM data in Airmeet. |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Registration Fields](actions/list-custom-registration-fields.md) | GET | Finds custom registration fields in an Airmeet. |
+| [List Custom Registration Fields](actions/list-custom-registration-fields.md) | read | Finds custom registration fields in an Airmeet. |
 
 ### Custom Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Booth](actions/create-booth.md) | POST | Creates a new booth in Airmeet. |
-| [List Booths](actions/list-booths.md) | GET | Finds booths in a specific Airmeet event. |
-| [List Event Tracks](actions/list-event-tracks.md) | GET | Finds event tracks in a specific Airmeet. |
-| [List Poll Responses](actions/list-poll-responses.md) | GET | Finds poll responses in a specific Airmeet. |
-| [List Questions Asked](actions/list-questions-asked.md) | GET | Finds questions asked in a specific Airmeet. |
+| [Create Booth](actions/create-booth.md) | create | Creates a new booth in Airmeet. |
+| [List Booths](actions/list-booths.md) | read | Finds booths in a specific Airmeet event. |
+| [List Event Tracks](actions/list-event-tracks.md) | read | Finds event tracks in a specific Airmeet. |
+| [List Poll Responses](actions/list-poll-responses.md) | read | Finds poll responses in a specific Airmeet. |
+| [List Questions Asked](actions/list-questions-asked.md) | read | Finds questions asked in a specific Airmeet. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Airmeet](actions/create-airmeet.md) | POST | Creates a new event in Airmeet. |
-| [Duplicate Event](actions/duplicate-event.md) | POST | Creates a duplicate event in Airmeet. |
-| [List Airmeets](actions/list-airmeets.md) | GET | Finds Airmeet events accessible to your token. |
-| [List Events in Series](actions/list-events-in-series.md) | GET | Finds events in an Airmeet event series. |
-| [Update Airmeet Status](actions/update-airmeet-status.md) | PUT | Updates the status of an Airmeet event. |
+| [Create Airmeet](actions/create-airmeet.md) | create | Creates a new event in Airmeet. |
+| [Duplicate Event](actions/duplicate-event.md) | create | Creates a duplicate event in Airmeet. |
+| [List Airmeets](actions/list-airmeets.md) | read | Finds Airmeet events accessible to your token. |
+| [List Events in Series](actions/list-events-in-series.md) | read | Finds events in an Airmeet event series. |
+| [Update Airmeet Status](actions/update-airmeet-status.md) | update | Updates the status of an Airmeet event. |
 
 ### Landing Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Customize Event Landing Page](actions/customize-event-landing-page.md) | PUT | Updates an event landing page in Airmeet. |
+| [Customize Event Landing Page](actions/customize-event-landing-page.md) | update | Updates an event landing page in Airmeet. |
 
 ### Programs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Series](actions/list-event-series.md) | GET | Finds event series in an Airmeet community. |
+| [List Event Series](actions/list-event-series.md) | read | Finds event series in an Airmeet community. |
 
 ### Recordings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Session Recordings](actions/list-session-recordings.md) | GET | Finds session recording links in Airmeet. |
+| [List Session Recordings](actions/list-session-recordings.md) | read | Finds session recording links in Airmeet. |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Session](actions/create-session.md) | POST | Creates a new session in Airmeet. |
-| [Delete Session](actions/delete-session.md) | DELETE | Deletes an existing session from Airmeet. |
-| [List Sessions](actions/list-sessions.md) | GET | Finds sessions in a specific Airmeet event. |
+| [Create Session](actions/create-session.md) | create | Creates a new session in Airmeet. |
+| [Delete Session](actions/delete-session.md) | delete | Deletes an existing session from Airmeet. |
+| [List Sessions](actions/list-sessions.md) | read | Finds sessions in a specific Airmeet event. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Speaker](actions/add-speaker.md) | POST | Creates a new speaker in Airmeet. |
+| [Add Speaker](actions/add-speaker.md) | create | Creates a new speaker in Airmeet. |
 

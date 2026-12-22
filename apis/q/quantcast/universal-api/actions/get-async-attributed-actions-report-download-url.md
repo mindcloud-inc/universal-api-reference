@@ -3,29 +3,40 @@
 Retrieves an async attributed actions report download URL from Quantcast.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/get-async-attributed-actions-report-download-url
+POST https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/get-async-attributed-actions-report-download-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Quantcast `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Quantcast `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/get-async-attributed-actions-report-download-url?connectionId=$CONNECTION_ID&entity=%7Btype%3AACCOUNT%2Cid%3A9974296%7D&reportRequestId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/get-async-attributed-actions-report-download-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entity": "{type:ACCOUNT,id:9974296}",
+    "reportRequestId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "entity": "{type:ACCOUNT,id:9974296}",
-  "reportRequestId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/get-async-attributed-actions-report-download-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/get-async-attributed-actions-report-download-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "entity": "{type:ACCOUNT,id:9974296}",
+      "reportRequestId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

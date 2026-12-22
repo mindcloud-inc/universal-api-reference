@@ -3,26 +3,28 @@
 Creates speech audio in Uberduck from input text.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/uberduck/latest/actions/text-to-speech
+POST https://connect.mindcloud.co/v2/universal/apps/uberduck/actions/text-to-speech/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Uberduck `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Uberduck `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uberduck/latest/actions/text-to-speech" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uberduck/actions/text-to-speech/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "string",
-  "voice": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string",
+    "voice": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uberduck/latest/actions/text-to-speech', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uberduck/actions/text-to-speech/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uberduck
   },
   body: JSON.stringify({
     connectionId,
-    "text": "string",
-    "voice": "string"
+    arguments: {
+      "text": "string",
+      "voice": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

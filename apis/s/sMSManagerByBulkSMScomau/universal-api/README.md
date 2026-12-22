@@ -11,160 +11,165 @@ SMS Manager by BulkSMS.com.au provides a REST API for validating API keys, check
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify API Key](actions/verify-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSManagerByBulkSMScomau/latest/actions/verify-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSManagerByBulkSMScomau/actions/verify-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (39)
 
 ### Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Accessible Accounts](actions/list-accessible-accounts.md) | GET |  |
-| [List Shared Accounts](actions/list-shared-accounts.md) | GET |  |
+| [List Accessible Accounts](actions/list-accessible-accounts.md) | read |  |
+| [List Shared Accounts](actions/list-shared-accounts.md) | read |  |
 
 ### API Keys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify API Key](actions/verify-api-key.md) | GET |  |
+| [Verify API Key](actions/verify-api-key.md) | read |  |
 
 ### Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Client Configuration](actions/get-client-configuration.md) | GET |  |
+| [Get Client Configuration](actions/get-client-configuration.md) | read |  |
 
 ### Company Infos
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Settings](actions/get-account-settings.md) | GET |  |
+| [Get Account Settings](actions/get-account-settings.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Contacts](actions/export-contacts.md) | GET |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [Get Message Recipients](actions/get-message-recipients.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [List Group Contacts](actions/list-group-contacts.md) | GET |  |
+| [Export Contacts](actions/export-contacts.md) | read |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [Get Message Recipients](actions/get-message-recipients.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [List Group Contacts](actions/list-group-contacts.md) | read |  |
 
 ### Conversations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chat Conversations](actions/list-chat-conversations.md) | GET |  |
+| [List Chat Conversations](actions/list-chat-conversations.md) | read |  |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Contact Fields](actions/list-custom-contact-fields.md) | GET |  |
+| [List Custom Contact Fields](actions/list-custom-contact-fields.md) | read |  |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sample Automation Event Data](actions/get-sample-automation-event-data.md) | GET |  |
+| [Get Sample Automation Event Data](actions/get-sample-automation-event-data.md) | read |  |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group](actions/get-group.md) | GET |  |
-| [List Groups](actions/list-groups.md) | GET |  |
+| [Get Group](actions/get-group.md) | read |  |
+| [List Groups](actions/list-groups.md) | read |  |
 
 ### Invitations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Pending Invitations](actions/get-my-pending-invitations.md) | GET |  |
-| [List Pending Invitations](actions/list-pending-invitations.md) | GET |  |
+| [Get My Pending Invitations](actions/get-my-pending-invitations.md) | read |  |
+| [List Pending Invitations](actions/list-pending-invitations.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [View Invoice](actions/view-invoice.md) | GET |  |
+| [View Invoice](actions/view-invoice.md) | read |  |
 
 ### Keywords
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Keyword](actions/get-keyword.md) | GET |  |
-| [List Keywords](actions/list-keywords.md) | GET |  |
+| [Get Keyword](actions/get-keyword.md) | read |  |
+| [List Keywords](actions/list-keywords.md) | read |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Message History](actions/export-message-history.md) | GET |  |
-| [Get Chat Message History](actions/get-chat-message-history.md) | GET |  |
-| [Get Message](actions/get-message.md) | GET |  |
-| [Get Message Details](actions/get-message-details.md) | GET |  |
-| [Get Message History](actions/get-message-history.md) | GET |  |
-| [Get Message Replies](actions/get-message-replies.md) | GET |  |
-| [List Incoming Messages](actions/list-incoming-messages.md) | GET |  |
+| [Export Message History](actions/export-message-history.md) | read |  |
+| [Get Chat Message History](actions/get-chat-message-history.md) | read |  |
+| [Get Message](actions/get-message.md) | read |  |
+| [Get Message Details](actions/get-message-details.md) | read |  |
+| [Get Message History](actions/get-message-history.md) | read |  |
+| [Get Message Replies](actions/get-message-replies.md) | read |  |
+| [List Incoming Messages](actions/list-incoming-messages.md) | read |  |
 
 ### Payment Methods
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payment Details](actions/get-payment-details.md) | GET |  |
-| [Get Stored Payment Cards](actions/get-stored-payment-cards.md) | GET |  |
+| [Get Payment Details](actions/get-payment-details.md) | read |  |
+| [Get Stored Payment Cards](actions/get-stored-payment-cards.md) | read |  |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Auto Top-Up Settings](actions/get-auto-top-up-settings.md) | GET |  |
-| [List Credit Purchase History](actions/list-credit-purchase-history.md) | GET |  |
+| [Get Auto Top-Up Settings](actions/get-auto-top-up-settings.md) | read |  |
+| [List Credit Purchase History](actions/list-credit-purchase-history.md) | read |  |
 
 ### Permissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Available Permissions](actions/get-available-permissions.md) | GET |  |
+| [Get Available Permissions](actions/get-available-permissions.md) | read |  |
 
 ### Phone Numbers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blocked Number](actions/get-blocked-number.md) | GET |  |
-| [List Blocked Numbers](actions/list-blocked-numbers.md) | GET |  |
+| [Get Blocked Number](actions/get-blocked-number.md) | read |  |
+| [List Blocked Numbers](actions/list-blocked-numbers.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Message Statistics](actions/get-message-statistics.md) | GET |  |
+| [Get Message Statistics](actions/get-message-statistics.md) | read |  |
 
 ### Subscription Plans
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Credit Packages](actions/list-credit-packages.md) | GET |  |
+| [List Credit Packages](actions/list-credit-packages.md) | read |  |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Automation Subscription](actions/get-automation-subscription.md) | GET |  |
-| [List Automation Subscriptions](actions/list-automation-subscriptions.md) | GET |  |
+| [Get Automation Subscription](actions/get-automation-subscription.md) | read |  |
+| [List Automation Subscriptions](actions/list-automation-subscriptions.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Members](actions/list-team-members.md) | GET |  |
+| [List Team Members](actions/list-team-members.md) | read |  |
 

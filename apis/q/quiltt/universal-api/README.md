@@ -11,47 +11,52 @@ Quiltt is a unified open banking API for profile management, connector orchestra
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Profiles](actions/list-profiles.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quiltt/latest/actions/list-profiles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quiltt/actions/list-profiles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Straddle Processor Token](actions/create-straddle-processor-token.md) | POST |  |
+| [Create Straddle Processor Token](actions/create-straddle-processor-token.md) | create |  |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Session Token](actions/check-session-token.md) | GET |  |
-| [Issue Session Token](actions/issue-session-token.md) | POST |  |
-| [Issue Session Token For New Profile](actions/issue-session-token-for-new-profile.md) | POST |  |
-| [Revoke Session Token](actions/revoke-session-token.md) | DELETE |  |
+| [Check Session Token](actions/check-session-token.md) | read |  |
+| [Issue Session Token](actions/issue-session-token.md) | create |  |
+| [Issue Session Token For New Profile](actions/issue-session-token-for-new-profile.md) | create |  |
+| [Revoke Session Token](actions/revoke-session-token.md) | delete |  |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Subscription](actions/create-webhook-subscription.md) | POST |  |
+| [Create Webhook Subscription](actions/create-webhook-subscription.md) | create |  |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Profile](actions/create-profile.md) | POST |  |
-| [Delete Profile](actions/delete-profile.md) | DELETE |  |
-| [Get Profile](actions/get-profile.md) | GET |  |
-| [List Profiles](actions/list-profiles.md) | GET |  |
-| [Update Profile](actions/update-profile.md) | PUT |  |
+| [Create Profile](actions/create-profile.md) | create |  |
+| [Delete Profile](actions/delete-profile.md) | delete |  |
+| [Get Profile](actions/get-profile.md) | read |  |
+| [List Profiles](actions/list-profiles.md) | read |  |
+| [Update Profile](actions/update-profile.md) | update |  |
 

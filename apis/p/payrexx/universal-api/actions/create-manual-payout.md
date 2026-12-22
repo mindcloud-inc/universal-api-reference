@@ -3,27 +3,29 @@
 Creates a manual payout in Payrexx.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/create-manual-payout
+POST https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/create-manual-payout/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Payrexx `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Payrexx `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/create-manual-payout" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/create-manual-payout/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "pspId": 1,
-  "amount": 1,
-  "currency": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pspId": 1,
+    "amount": 1,
+    "currency": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/create-manual-payout', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/create-manual-payout/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/payrexx/
   },
   body: JSON.stringify({
     connectionId,
-    "pspId": 1,
-    "amount": 1,
-    "currency": "string"
+    arguments: {
+      "pspId": 1,
+      "amount": 1,
+      "currency": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

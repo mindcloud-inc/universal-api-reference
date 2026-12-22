@@ -3,28 +3,38 @@
 Retrieves voices from Hume AI.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/humeAI/latest/actions/list-voices
+POST https://connect.mindcloud.co/v2/universal/apps/humeAI/actions/list-voices/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hume AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hume AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/humeAI/latest/actions/list-voices?connectionId=$CONNECTION_ID&provider=CUSTOM_VOICE" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/humeAI/actions/list-voices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "provider": "CUSTOM_VOICE"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "provider": "CUSTOM_VOICE"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/humeAI/latest/actions/list-voices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/humeAI/actions/list-voices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "provider": "CUSTOM_VOICE"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

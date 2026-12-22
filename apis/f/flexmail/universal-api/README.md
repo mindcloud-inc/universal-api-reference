@@ -11,90 +11,97 @@ Manage contacts, opt-ins, imports, and webhooks in Flexmail
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flexmail/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flexmail/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Flexmail. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact record from Flexmail. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contact records from your Flexmail account. |
-| [Replace Contact](actions/replace-contact.md) | PUT | Replaces an existing contact in Flexmail. |
-| [Unsubscribe Contact](actions/unsubscribe-contact.md) | PUT | Unsubscribes an existing contact from Flexmail communications. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Flexmail. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Flexmail. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact record from Flexmail. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contact records from your Flexmail account. |
+| [Replace Contact](actions/replace-contact.md) | update | Replaces an existing contact in Flexmail. |
+| [Unsubscribe Contact](actions/unsubscribe-contact.md) | update | Unsubscribes an existing contact from Flexmail communications. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Flexmail. |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves available custom fields from Flexmail. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves available custom fields from Flexmail. |
 
 ### Data Sources
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sources](actions/list-sources.md) | GET | Retrieves available contact sources from Flexmail. |
+| [List Sources](actions/list-sources.md) | read | Retrieves available contact sources from Flexmail. |
 
 ### Form Submissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Submit Opt-In](actions/submit-opt-in.md) | POST | Creates an opt-in form submission in Flexmail. |
+| [Submit Opt-In](actions/submit-opt-in.md) | create | Creates an opt-in form submission in Flexmail. |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Opt-In Forms](actions/list-opt-in-forms.md) | GET | Retrieves opt-in forms from your Flexmail account. |
+| [List Opt-In Forms](actions/list-opt-in-forms.md) | read | Retrieves opt-in forms from your Flexmail account. |
 
 ### Import Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact Import Records](actions/add-contact-import-records.md) | PUT | Adds records to a contact import in Flexmail. |
-| [Create Contact Import](actions/create-contact-import.md) | POST | Creates a new contact import in Flexmail. |
-| [Get Contact Import](actions/get-contact-import.md) | GET | Retrieves a contact import from Flexmail. |
-| [Start Contact Import](actions/start-contact-import.md) | PUT | Starts a contact import in Flexmail. |
+| [Add Contact Import Records](actions/add-contact-import-records.md) | update | Adds records to a contact import in Flexmail. |
+| [Create Contact Import](actions/create-contact-import.md) | create | Creates a new contact import in Flexmail. |
+| [Get Contact Import](actions/get-contact-import.md) | read | Retrieves a contact import from Flexmail. |
+| [Start Contact Import](actions/start-contact-import.md) | update | Starts a contact import in Flexmail. |
 
 ### Segments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Segments](actions/list-segments.md) | GET | Retrieves available contact segments from Flexmail. |
+| [List Segments](actions/list-segments.md) | read | Retrieves available contact segments from Flexmail. |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Interest Subscription](actions/create-interest-subscription.md) | POST | Creates an interest subscription for a contact in Flexmail. |
-| [Delete Interest Subscription](actions/delete-interest-subscription.md) | DELETE | Deletes an interest subscription from a contact in Flexmail. |
-| [List Contact Interest Subscriptions](actions/list-contact-interest-subscriptions.md) | GET | Retrieves interest subscriptions for a contact from Flexmail. |
+| [Create Interest Subscription](actions/create-interest-subscription.md) | create | Creates an interest subscription for a contact in Flexmail. |
+| [Delete Interest Subscription](actions/delete-interest-subscription.md) | delete | Deletes an interest subscription from a contact in Flexmail. |
+| [List Contact Interest Subscriptions](actions/list-contact-interest-subscriptions.md) | read | Retrieves interest subscriptions for a contact from Flexmail. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Interests](actions/list-interests.md) | GET | Retrieves available contact interests from Flexmail. |
+| [List Interests](actions/list-interests.md) | read | Retrieves available contact interests from Flexmail. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Flexmail. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes a webhook endpoint from Flexmail. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook endpoint from Flexmail. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves configured webhook endpoints from Flexmail. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Flexmail. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Flexmail. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes a webhook endpoint from Flexmail. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook endpoint from Flexmail. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves configured webhook endpoints from Flexmail. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Flexmail. |
 

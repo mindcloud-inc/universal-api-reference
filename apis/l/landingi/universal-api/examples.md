@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Landingi connection described in [a
 Retrieves programmatic landing page processes from Landingi.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/landingi/latest/actions/list-programmatic-processes?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/landingi/actions/list-programmatic-processes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/landingi/latest/actions/list-programmatic-processes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/landingi/actions/list-programmatic-processes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,22 +65,24 @@ See the full [List Programmatic Processes action reference](actions/list-program
 Starts a programmatic landing page process in Landingi.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/landingi/latest/actions/start-programmatic-process" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/landingi/actions/start-programmatic-process/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceLandingPageUuid": "string",
-  "name": "Ava Chen",
-  "immediatePublication": true,
-  "variants[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceLandingPageUuid": "string",
+    "name": "Ava Chen",
+    "immediatePublication": true,
+    "variants[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/landingi/latest/actions/start-programmatic-process', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/landingi/actions/start-programmatic-process/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,10 +90,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/landingi
   },
   body: JSON.stringify({
     connectionId,
-    "sourceLandingPageUuid": "string",
-    "name": "Ava Chen",
-    "immediatePublication": true,
-    "variants[]": [{}]
+    arguments: {
+      "sourceLandingPageUuid": "string",
+      "name": "Ava Chen",
+      "immediatePublication": true,
+      "variants[]": [{}]
+    }
   })
 });
 

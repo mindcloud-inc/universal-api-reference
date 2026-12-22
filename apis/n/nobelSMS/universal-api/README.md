@@ -11,61 +11,68 @@ Send campaigns, automate notifications, and manage SMS delivery with NobelSMS
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Balances](actions/list-balances.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nobelSMS/latest/actions/list-balances?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nobelSMS/actions/list-balances/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (20)
 
 ### Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance](actions/get-balance.md) | GET | Retrieves a balance from NobelSMS by ID. |
-| [List Balances](actions/list-balances.md) | GET | Retrieves balances from NobelSMS. |
+| [Get Balance](actions/get-balance.md) | read | Retrieves a balance from NobelSMS by ID. |
+| [List Balances](actions/list-balances.md) | read | Retrieves balances from NobelSMS. |
 
 ### Blacklistentry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Blacklist Entry](actions/create-blacklist-entry.md) | POST | Creates a new blacklist entry in NobelSMS. |
-| [Delete Blacklist Entry](actions/delete-blacklist-entry.md) | DELETE | Deletes a blacklist entry from NobelSMS. |
-| [List Blacklist Entries](actions/list-blacklist-entries.md) | GET | Retrieves blacklist entries from NobelSMS. |
+| [Create Blacklist Entry](actions/create-blacklist-entry.md) | create | Creates a new blacklist entry in NobelSMS. |
+| [Delete Blacklist Entry](actions/delete-blacklist-entry.md) | delete | Deletes a blacklist entry from NobelSMS. |
+| [List Blacklist Entries](actions/list-blacklist-entries.md) | read | Retrieves blacklist entries from NobelSMS. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in NobelSMS. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from NobelSMS. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from NobelSMS by ID. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from NobelSMS. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in NobelSMS. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in NobelSMS. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from NobelSMS. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from NobelSMS by ID. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from NobelSMS. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in NobelSMS. |
 
 ### Smstemplate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create SMS Template](actions/create-sms-template.md) | POST | Creates a new SMS template in NobelSMS. |
-| [Delete SMS Template](actions/delete-sms-template.md) | DELETE | Deletes an existing SMS template from NobelSMS. |
-| [Get SMS Template](actions/get-sms-template.md) | GET | Retrieves an SMS template from NobelSMS by ID. |
-| [List SMS Templates](actions/list-sms-templates.md) | GET | Retrieves SMS templates from NobelSMS. |
-| [Update SMS Template](actions/update-sms-template.md) | PUT | Updates an existing SMS template in NobelSMS. |
+| [Create SMS Template](actions/create-sms-template.md) | create | Creates a new SMS template in NobelSMS. |
+| [Delete SMS Template](actions/delete-sms-template.md) | delete | Deletes an existing SMS template from NobelSMS. |
+| [Get SMS Template](actions/get-sms-template.md) | read | Retrieves an SMS template from NobelSMS by ID. |
+| [List SMS Templates](actions/list-sms-templates.md) | read | Retrieves SMS templates from NobelSMS. |
+| [Update SMS Template](actions/update-sms-template.md) | update | Updates an existing SMS template in NobelSMS. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a new tag in NobelSMS. |
-| [Delete Tag](actions/delete-tag.md) | DELETE | Deletes an existing tag from NobelSMS. |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a tag from NobelSMS by ID. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from NobelSMS. |
-| [Update Tag](actions/update-tag.md) | PUT | Updates an existing tag in NobelSMS. |
+| [Create Tag](actions/create-tag.md) | create | Creates a new tag in NobelSMS. |
+| [Delete Tag](actions/delete-tag.md) | delete | Deletes an existing tag from NobelSMS. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a tag from NobelSMS by ID. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from NobelSMS. |
+| [Update Tag](actions/update-tag.md) | update | Updates an existing tag in NobelSMS. |
 

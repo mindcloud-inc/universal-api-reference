@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ComPDFKit PDF Editor connection des
 Retrieves remaining asset balances from ComPDFKit PDF Editor.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/comPDFKitPDFEditor/latest/actions/get-asset-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/comPDFKitPDFEditor/actions/get-asset-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/comPDFKitPDFEditor/latest/actions/get-asset-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/comPDFKitPDFEditor/actions/get-asset-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [Get Asset Details action reference](actions/get-asset-details.md),
 Creates a watermarking task in ComPDFKit PDF Editor.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/comPDFKitPDFEditor/latest/actions/add-watermark" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/comPDFKitPDFEditor/actions/add-watermark/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/comPDFKitPDFEditor/latest/actions/add-watermark', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/comPDFKitPDFEditor/actions/add-watermark/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/comPDFKi
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string"
+    arguments: {
+      "file": "string"
+    }
   })
 });
 

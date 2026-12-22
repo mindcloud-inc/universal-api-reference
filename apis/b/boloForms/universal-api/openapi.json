@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/boloForms/latest/actions/get-form-responses": {
-      "get": {
+    "/v2/universal/apps/boloForms/actions/get-form-responses/run": {
+      "post": {
         "operationId": "boloForms.get-form-responses",
         "summary": "Get Form Responses",
         "description": "Retrieves responses from a BoloForms form.",
@@ -33,67 +33,56 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "formId",
-            "in": "query",
-            "required": true,
-            "description": "ID of the form to retrieve responses for",
-            "schema": {
-              "type": "string",
-              "description": "ID of the form to retrieve responses for"
-            }
-          },
-          {
-            "name": "responseId",
-            "in": "query",
-            "required": false,
-            "description": "Specific response ID to retrieve",
-            "schema": {
-              "type": "string",
-              "description": "Specific response ID to retrieve",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "description": "Page number for pagination",
-            "schema": {
-              "type": "number",
-              "description": "Page number for pagination"
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Number of responses per page",
-            "schema": {
-              "type": "number",
-              "description": "Number of responses per page"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "formId"
+                    ],
+                    "properties": {
+                      "formId": {
+                        "type": "string",
+                        "description": "ID of the form to retrieve responses for"
+                      },
+                      "responseId": {
+                        "type": "string",
+                        "description": "Specific response ID to retrieve",
+                        "x-mindcloud-advanced": true
+                      },
+                      "page": {
+                        "type": "number",
+                        "description": "Page number for pagination"
+                      },
+                      "limit": {
+                        "type": "number",
+                        "description": "Number of responses per page"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -103,8 +92,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -151,122 +139,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/boloForms/latest/actions/get-template-respondents": {
-      "get": {
+    "/v2/universal/apps/boloForms/actions/get-template-respondents/run": {
+      "post": {
         "operationId": "boloForms.get-template-respondents",
         "summary": "Get Template Respondents",
         "description": "Retrieves respondents for a BoloForms template.",
@@ -278,67 +178,56 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "templateId",
-            "in": "query",
-            "required": true,
-            "description": "Template ID to retrieve respondents for",
-            "schema": {
-              "type": "string",
-              "description": "Template ID to retrieve respondents for"
-            }
-          },
-          {
-            "name": "respondentDocumentId",
-            "in": "query",
-            "required": false,
-            "description": "Specific respondent ID to retrieve",
-            "schema": {
-              "type": "string",
-              "description": "Specific respondent ID to retrieve",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "description": "Page number for pagination",
-            "schema": {
-              "type": "number",
-              "description": "Page number for pagination"
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Number of respondents per page",
-            "schema": {
-              "type": "number",
-              "description": "Number of respondents per page"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "templateId"
+                    ],
+                    "properties": {
+                      "templateId": {
+                        "type": "string",
+                        "description": "Template ID to retrieve respondents for"
+                      },
+                      "respondentDocumentId": {
+                        "type": "string",
+                        "description": "Specific respondent ID to retrieve",
+                        "x-mindcloud-advanced": true
+                      },
+                      "page": {
+                        "type": "number",
+                        "description": "Page number for pagination"
+                      },
+                      "limit": {
+                        "type": "number",
+                        "description": "Number of respondents per page"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -348,8 +237,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -420,122 +308,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/boloForms/latest/actions/list-documents": {
-      "get": {
+    "/v2/universal/apps/boloForms/actions/list-documents/run": {
+      "post": {
         "operationId": "boloForms.list-documents",
         "summary": "List Documents",
         "description": "Retrieves documents from BoloForms.",
@@ -547,26 +347,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -576,8 +382,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -688,121 +493,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/boloForms/latest/actions/send-template-for-signing": {
+    "/v2/universal/apps/boloForms/actions/send-template-for-signing/run": {
       "post": {
         "operationId": "boloForms.send-template-for-signing",
         "summary": "Send Template For Signing",
@@ -822,102 +539,110 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "documentId",
-                  "signingType",
-                  "receiversList[]",
-                  "receiversList[].name",
-                  "receiversList[].email",
-                  "customVariables[].varName",
-                  "customVariables[].varValue"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "documentId": {
-                    "type": "string",
-                    "description": "ID of the document template"
-                  },
-                  "signingType": {
-                    "type": "string",
-                    "description": "Must be PDF_TEMPLATE or FORM_TEMPLATE",
-                    "enum": [
-                      "0",
-                      "1"
-                    ]
-                  },
-                  "receiversList[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "description": "List of receivers who need to sign the document"
-                  },
-                  "receiversList[].name": {
-                    "type": "string",
-                    "description": "Name of the person"
-                  },
-                  "receiversList[].email": {
-                    "type": "string",
-                    "description": "Email of the person, it will send an email to the customer for signing"
-                  },
-                  "receiversList[].roleTitle": {
-                    "type": "string",
-                    "description": "Must exactly match the role added while uploading PDF template in BoloSign dashboard",
-                    "x-mindcloud-advanced": true
-                  },
-                  "receiversList[].subject": {
-                    "type": "string",
-                    "description": "Optional custom subject for this receiver",
-                    "x-mindcloud-advanced": true
-                  },
-                  "receiversList[].message": {
-                    "type": "string",
-                    "description": "Optional custom message for this receiver",
-                    "x-mindcloud-advanced": true
-                  },
-                  "mailData": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Global mail subject and message fallback values",
-                    "x-mindcloud-advanced": true
-                  },
-                  "mailData.subject": {
-                    "type": "string",
-                    "description": "Global subject used when receiver-specific subject is not provided",
-                    "x-mindcloud-advanced": true
-                  },
-                  "mailData.message": {
-                    "type": "string",
-                    "description": "Global message used when receiver-specific message is not provided",
-                    "x-mindcloud-advanced": true
-                  },
-                  "customVariables[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                    "required": [
+                      "documentId",
+                      "signingType",
+                      "receiversList[]",
+                      "receiversList[].name",
+                      "receiversList[].email",
+                      "customVariables[].varName",
+                      "customVariables[].varValue"
+                    ],
+                    "properties": {
+                      "documentId": {
+                        "type": "string",
+                        "description": "ID of the document template"
+                      },
+                      "signingType": {
+                        "type": "string",
+                        "description": "Must be PDF_TEMPLATE or FORM_TEMPLATE",
+                        "enum": [
+                          "0",
+                          "1"
+                        ]
+                      },
+                      "receiversList[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "List of receivers who need to sign the document"
+                      },
+                      "receiversList[].name": {
+                        "type": "string",
+                        "description": "Name of the person"
+                      },
+                      "receiversList[].email": {
+                        "type": "string",
+                        "description": "Email of the person, it will send an email to the customer for signing"
+                      },
+                      "receiversList[].roleTitle": {
+                        "type": "string",
+                        "description": "Must exactly match the role added while uploading PDF template in BoloSign dashboard",
+                        "x-mindcloud-advanced": true
+                      },
+                      "receiversList[].subject": {
+                        "type": "string",
+                        "description": "Optional custom subject for this receiver",
+                        "x-mindcloud-advanced": true
+                      },
+                      "receiversList[].message": {
+                        "type": "string",
+                        "description": "Optional custom message for this receiver",
+                        "x-mindcloud-advanced": true
+                      },
+                      "mailData": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Global mail subject and message fallback values",
+                        "x-mindcloud-advanced": true
+                      },
+                      "mailData.subject": {
+                        "type": "string",
+                        "description": "Global subject used when receiver-specific subject is not provided",
+                        "x-mindcloud-advanced": true
+                      },
+                      "mailData.message": {
+                        "type": "string",
+                        "description": "Global message used when receiver-specific message is not provided",
+                        "x-mindcloud-advanced": true
+                      },
+                      "customVariables[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Optional custom variables to be replaced in the template",
+                        "x-mindcloud-advanced": true
+                      },
+                      "customVariables[].varName": {
+                        "type": "string",
+                        "description": "Variable name in square brackets, must match template exactly",
+                        "x-mindcloud-advanced": true
+                      },
+                      "customVariables[].varValue": {
+                        "type": "string",
+                        "description": "Value to be assigned to the variable",
+                        "x-mindcloud-advanced": true
+                      },
+                      "pdfData": {
+                        "type": "string",
+                        "description": "Base64-encoded PDF data for PDF template sends",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "Optional custom variables to be replaced in the template",
-                    "x-mindcloud-advanced": true
-                  },
-                  "customVariables[].varName": {
-                    "type": "string",
-                    "description": "Variable name in square brackets, must match template exactly",
-                    "x-mindcloud-advanced": true
-                  },
-                  "customVariables[].varValue": {
-                    "type": "string",
-                    "description": "Value to be assigned to the variable",
-                    "x-mindcloud-advanced": true
-                  },
-                  "pdfData": {
-                    "type": "string",
-                    "description": "Base64-encoded PDF data for PDF template sends",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -934,8 +659,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -986,122 +710,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

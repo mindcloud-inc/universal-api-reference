@@ -3,28 +3,30 @@
 Creates a new configuration in HoneyHive.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/create-configuration
+POST https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/create-configuration/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HoneyHive `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HoneyHive `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/create-configuration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/create-configuration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "project": "string",
-  "name": "Ava Chen",
-  "provider": "string",
-  "parameters": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project": "string",
+    "name": "Ava Chen",
+    "provider": "string",
+    "parameters": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/honeyHive/latest/actions/create-configuration', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/honeyHive/actions/create-configuration/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/honeyHiv
   },
   body: JSON.stringify({
     connectionId,
-    "project": "string",
-    "name": "Ava Chen",
-    "provider": "string",
-    "parameters": {}
+    arguments: {
+      "project": "string",
+      "name": "Ava Chen",
+      "provider": "string",
+      "parameters": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

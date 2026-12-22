@@ -3,26 +3,28 @@
 Creates a new shopping list item in Checkpad.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mOONTOShoppingListsCheckpad/latest/actions/add-list-item
+POST https://connect.mindcloud.co/v2/universal/apps/mOONTOShoppingListsCheckpad/actions/add-list-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MOONTO Shopping Lists - Checkpad `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MOONTO Shopping Lists - Checkpad `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mOONTOShoppingListsCheckpad/latest/actions/add-list-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mOONTOShoppingListsCheckpad/actions/add-list-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "list_id": "string",
-  "item": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "list_id": "string",
+    "item": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mOONTOShoppingListsCheckpad/latest/actions/add-list-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mOONTOShoppingListsCheckpad/actions/add-list-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mOONTOSh
   },
   body: JSON.stringify({
     connectionId,
-    "list_id": "string",
-    "item": "string"
+    arguments: {
+      "list_id": "string",
+      "item": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

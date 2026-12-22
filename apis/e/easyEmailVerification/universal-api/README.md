@@ -11,38 +11,43 @@ Verify emails and manage bulk verification jobs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Bulk Jobs](actions/list-bulk-jobs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/easyEmailVerification/latest/actions/list-bulk-jobs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyEmailVerification/actions/list-bulk-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Bulk Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Bulk Verification Job](actions/delete-bulk-verification-job.md) | DELETE | Deletes a bulk verification job from Easy Email Verification. |
-| [Get Bulk Job Status](actions/get-bulk-job-status.md) | GET | Retrieves a bulk job status from Easy Email Verification. |
-| [List Bulk Jobs](actions/list-bulk-jobs.md) | GET | Retrieves all bulk job statuses from Easy Email Verification. |
-| [Upload Bulk Email File](actions/upload-bulk-email-file.md) | POST | Creates a bulk verification job in Easy Email Verification. |
+| [Delete Bulk Verification Job](actions/delete-bulk-verification-job.md) | delete | Deletes a bulk verification job from Easy Email Verification. |
+| [Get Bulk Job Status](actions/get-bulk-job-status.md) | read | Retrieves a bulk job status from Easy Email Verification. |
+| [List Bulk Jobs](actions/list-bulk-jobs.md) | read | Retrieves all bulk job statuses from Easy Email Verification. |
+| [Upload Bulk Email File](actions/upload-bulk-email-file.md) | create | Creates a bulk verification job in Easy Email Verification. |
 
 ### Bulk Result File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Processed Results File](actions/download-processed-results-file.md) | GET | Retrieves a processed bulk results file from Easy Email Verification. |
+| [Download Processed Results File](actions/download-processed-results-file.md) | read | Retrieves a processed bulk results file from Easy Email Verification. |
 
 ### Verification Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email](actions/verify-email.md) | GET | Retrieves an email verification result from Easy Email Verification. |
-| [Verify Email List](actions/verify-email-list.md) | GET | Retrieves verification results for up to 50 emails in Easy Email Verification. |
+| [Verify Email](actions/verify-email.md) | read | Retrieves an email verification result from Easy Email Verification. |
+| [Verify Email List](actions/verify-email-list.md) | read | Retrieves verification results for up to 50 emails in Easy Email Verification. |
 

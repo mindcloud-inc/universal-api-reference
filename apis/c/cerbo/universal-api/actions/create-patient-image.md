@@ -3,27 +3,29 @@
 Creates a new patient image in Cerbo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/create-patient-image
+POST https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/create-patient-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cerbo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cerbo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/create-patient-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/create-patient-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "pt_id": 1,
-  "mime_type": "string",
-  "base64_content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pt_id": 1,
+    "mime_type": "string",
+    "base64_content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cerbo/latest/actions/create-patient-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cerbo/actions/create-patient-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cerbo/la
   },
   body: JSON.stringify({
     connectionId,
-    "pt_id": 1,
-    "mime_type": "string",
-    "base64_content": "string"
+    arguments: {
+      "pt_id": 1,
+      "mime_type": "string",
+      "base64_content": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

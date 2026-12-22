@@ -3,35 +3,39 @@
 Updates an existing post in Ghost.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/ghost/latest/actions/update-post
+POST https://connect.mindcloud.co/v2/universal/apps/ghost/actions/update-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ghost `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ghost `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ghost/latest/actions/update-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ghost/actions/update-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "69b2ea278186310001a3956b",
-  "posts[].updatedAt": "2026-03-12T16:30:31.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "69b2ea278186310001a3956b",
+    "posts[].updatedAt": "2026-03-12T16:30:31.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ghost/latest/actions/update-post', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ghost/actions/update-post/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "69b2ea278186310001a3956b",
-    "posts[].updatedAt": "2026-03-12T16:30:31.000Z"
+    arguments: {
+      "id": "69b2ea278186310001a3956b",
+      "posts[].updatedAt": "2026-03-12T16:30:31.000Z"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

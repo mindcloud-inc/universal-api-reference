@@ -3,26 +3,28 @@
 Loads a pulse gate in Statsig.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/statsig/latest/actions/load-pulse-gate-post-console-v1-gates-id-load-pulse
+POST https://connect.mindcloud.co/v2/universal/apps/statsig/actions/load-pulse-gate-post-console-v1-gates-id-load-pulse/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Statsig `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Statsig `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/statsig/latest/actions/load-pulse-gate-post-console-v1-gates-id-load-pulse" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statsig/actions/load-pulse-gate-post-console-v1-gates-id-load-pulse/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "ruleId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "ruleId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/statsig/latest/actions/load-pulse-gate-post-console-v1-gates-id-load-pulse', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statsig/actions/load-pulse-gate-post-console-v1-gates-id-load-pulse/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/statsig/
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "ruleId": "string"
+    arguments: {
+      "id": "string",
+      "ruleId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

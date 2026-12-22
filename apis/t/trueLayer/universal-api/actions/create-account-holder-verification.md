@@ -3,31 +3,33 @@
 Creates an account holder verification in TrueLayer.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/trueLayer/latest/actions/create-account-holder-verification
+POST https://connect.mindcloud.co/v2/universal/apps/trueLayer/actions/create-account-holder-verification/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TrueLayer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TrueLayer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/trueLayer/latest/actions/create-account-holder-verification" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trueLayer/actions/create-account-holder-verification/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trueLayer/latest/actions/create-account-holder-verification', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trueLayer/actions/create-account-holder-verification/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/create-sale-fulfillment-pack
+POST https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/create-sale-fulfillment-pack/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cin7 Core `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cin7 Core `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/create-sale-fulfillment-pack" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/create-sale-fulfillment-pack/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "status": "string",
-  "taskID": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "status": "string",
+    "taskID": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cin7core/latest/actions/create-sale-fulfillment-pack', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cin7core/actions/create-sale-fulfillment-pack/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cin7core
   },
   body: JSON.stringify({
     connectionId,
-    "status": "string",
-    "taskID": "string"
+    arguments: {
+      "status": "string",
+      "taskID": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

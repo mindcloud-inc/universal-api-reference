@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Hamsa connection described in [auth
 Retrieves a project from Hamsa by API key.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/get-project-by-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/get-project-by-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/get-project-by-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/get-project-by-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,18 +57,20 @@ See the full [Get Project By API Key action reference](actions/get-project-by-ap
 Assigns a phone number to a Hamsa voice agent.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/assign-phone-number-to-voice-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/assign-phone-number-to-voice-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "phoneNumber": "string",
-  "voiceAgentId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phoneNumber": "string",
+    "voiceAgentId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/assign-phone-number-to-voice-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/assign-phone-number-to-voice-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/la
   },
   body: JSON.stringify({
     connectionId,
-    "phoneNumber": "string",
-    "voiceAgentId": "string"
+    arguments: {
+      "phoneNumber": "string",
+      "voiceAgentId": "string"
+    }
   })
 });
 

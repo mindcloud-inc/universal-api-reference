@@ -3,28 +3,38 @@
 Retrieves widget ideas for a roadmap from the roadmap API.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/userVitals/latest/actions/get-widget-ideas
+POST https://connect.mindcloud.co/v2/universal/apps/userVitals/actions/get-widget-ideas/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UserVitals `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UserVitals `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/userVitals/latest/actions/get-widget-ideas?connectionId=$CONNECTION_ID&roadmapId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userVitals/actions/get-widget-ideas/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "roadmapId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "roadmapId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/userVitals/latest/actions/get-widget-ideas?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/userVitals/actions/get-widget-ideas/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "roadmapId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

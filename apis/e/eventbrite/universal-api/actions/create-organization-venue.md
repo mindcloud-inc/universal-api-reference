@@ -3,38 +3,20 @@
 Creates a new organization venue in Eventbrite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eventbrite/latest/actions/create-organization-venue
+POST https://connect.mindcloud.co/v2/universal/apps/eventbrite/actions/create-organization-venue/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Eventbrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Eventbrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eventbrite/latest/actions/create-organization-venue" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventbrite/actions/create-organization-venue/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "string",
-  "venue.address.address1": "string",
-  "venue.address.city": "string",
-  "venue.address.country": "string",
-  "venue.address.postalCode": "string",
-  "venue.address.region": "string",
-  "venue.name": "Ava Chen"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eventbrite/latest/actions/create-organization-venue', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "organizationId": "string",
     "venue.address.address1": "string",
     "venue.address.city": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eventbri
     "venue.address.postalCode": "string",
     "venue.address.region": "string",
     "venue.name": "Ava Chen"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventbrite/actions/create-organization-venue/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "organizationId": "string",
+      "venue.address.address1": "string",
+      "venue.address.city": "string",
+      "venue.address.country": "string",
+      "venue.address.postalCode": "string",
+      "venue.address.region": "string",
+      "venue.name": "Ava Chen"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

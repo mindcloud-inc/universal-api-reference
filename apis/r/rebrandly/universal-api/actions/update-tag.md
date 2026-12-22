@@ -3,37 +3,41 @@
 Updates an existing tag in Rebrandly.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/update-tag
+POST https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/update-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rebrandly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rebrandly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/update-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/update-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "cfa87d9986144793b8608026ef7aa50e",
-  "name": "mc-tag-0422155742-updated",
-  "color": "FF9900"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "cfa87d9986144793b8608026ef7aa50e",
+    "name": "mc-tag-0422155742-updated",
+    "color": "FF9900"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/update-tag', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/update-tag/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "cfa87d9986144793b8608026ef7aa50e",
-    "name": "mc-tag-0422155742-updated",
-    "color": "FF9900"
+    arguments: {
+      "id": "cfa87d9986144793b8608026ef7aa50e",
+      "name": "mc-tag-0422155742-updated",
+      "color": "FF9900"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

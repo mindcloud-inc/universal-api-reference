@@ -3,43 +3,47 @@
 Updates an existing sales shipment in Unleashed.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/unleashed/latest/actions/update-sales-shipment
+POST https://connect.mindcloud.co/v2/universal/apps/unleashed/actions/update-sales-shipment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unleashed `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unleashed `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/unleashed/latest/actions/update-sales-shipment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unleashed/actions/update-sales-shipment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "salesShipmentGuid": "string",
-  "guid": "string",
-  "shipmentStatus": "string",
-  "salesShipmentLines[].product.productCode": "string",
-  "salesShipmentLines[].shipmentQty": 1,
-  "salesShipmentLines[].salesOrderLineNumber": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unleashed/latest/actions/update-sales-shipment', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "salesShipmentGuid": "string",
     "guid": "string",
     "shipmentStatus": "string",
     "salesShipmentLines[].product.productCode": "string",
     "salesShipmentLines[].shipmentQty": 1,
     "salesShipmentLines[].salesOrderLineNumber": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unleashed/actions/update-sales-shipment/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "salesShipmentGuid": "string",
+      "guid": "string",
+      "shipmentStatus": "string",
+      "salesShipmentLines[].product.productCode": "string",
+      "salesShipmentLines[].shipmentQty": 1,
+      "salesShipmentLines[].salesOrderLineNumber": 1
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

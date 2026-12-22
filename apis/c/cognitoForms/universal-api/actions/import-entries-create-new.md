@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cognitoForms/latest/actions/import-entries-create-new
+POST https://connect.mindcloud.co/v2/universal/apps/cognitoForms/actions/import-entries-create-new/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cognito Forms `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cognito Forms `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cognitoForms/latest/actions/import-entries-create-new" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cognitoForms/actions/import-entries-create-new/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string",
-  "entries": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string",
+    "entries": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cognitoForms/latest/actions/import-entries-create-new', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cognitoForms/actions/import-entries-create-new/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cognitoF
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string",
-    "entries": "string"
+    arguments: {
+      "formId": "string",
+      "entries": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

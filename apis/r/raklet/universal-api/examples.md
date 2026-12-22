@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Raklet connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/raklet/latest/actions/get-organisation-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/raklet/actions/get-organisation-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/raklet/latest/actions/get-organisation-settings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/raklet/actions/get-organisation-settings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -135,20 +142,22 @@ See the full [Get organisation settings action reference](actions/get-organisati
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/raklet/latest/actions/add-contact-address" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/raklet/actions/add-contact-address/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organisationMembershipId": "string",
-  "details": "string",
-  "city": "string",
-  "country": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organisationMembershipId": "string",
+    "details": "string",
+    "city": "string",
+    "country": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/raklet/latest/actions/add-contact-address', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/raklet/actions/add-contact-address/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -156,10 +165,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/raklet/l
   },
   body: JSON.stringify({
     connectionId,
-    "organisationMembershipId": "string",
-    "details": "string",
-    "city": "string",
-    "country": "string"
+    arguments: {
+      "organisationMembershipId": "string",
+      "details": "string",
+      "city": "string",
+      "country": "string"
+    }
   })
 });
 

@@ -7,17 +7,19 @@ These examples use the MindCloud API key and QR Api connection described in [aut
 Creates a QR code for an email address in QR Api.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qRApi/latest/actions/create-email-qr-code" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qRApi/actions/create-email-qr-code/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "address": "hello@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "hello@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qRApi/latest/actions/create-email-qr-code', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qRApi/actions/create-email-qr-code/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qRApi/la
   },
   body: JSON.stringify({
     connectionId,
-    "address": "hello@example.com"
+    arguments: {
+      "address": "hello@example.com"
+    }
   })
 });
 

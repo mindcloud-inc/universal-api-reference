@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PassKit Membership connection descr
 Retrieves membership programs from PassKit Membership.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/passKitMembership/latest/actions/list-programs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passKitMembership/actions/list-programs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/passKitMembership/latest/actions/list-programs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/passKitMembership/actions/list-programs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,20 +62,22 @@ See the full [List Programs action reference](actions/list-programs.md), or [try
 Creates a member in PassKit Membership.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/passKitMembership/latest/actions/create-member" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passKitMembership/actions/create-member/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "displayName": "Ava Chen",
-  "externalId": "string",
-  "programId": "string",
-  "tierId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "displayName": "Ava Chen",
+    "externalId": "string",
+    "programId": "string",
+    "tierId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/passKitMembership/latest/actions/create-member', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/passKitMembership/actions/create-member/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,10 +85,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/passKitM
   },
   body: JSON.stringify({
     connectionId,
-    "displayName": "Ava Chen",
-    "externalId": "string",
-    "programId": "string",
-    "tierId": "string"
+    arguments: {
+      "displayName": "Ava Chen",
+      "externalId": "string",
+      "programId": "string",
+      "tierId": "string"
+    }
   })
 });
 

@@ -3,26 +3,28 @@
 Sends an email from a MailoPost template.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mailoPost/latest/actions/send-email-template-message
+POST https://connect.mindcloud.co/v2/universal/apps/mailoPost/actions/send-email-template-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MailoPost `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MailoPost `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailoPost/latest/actions/send-email-template-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailoPost/actions/send-email-template-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "string",
-  "to": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "string",
+    "to": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailoPost/latest/actions/send-email-template-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailoPost/actions/send-email-template-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mailoPos
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "string",
-    "to": "string"
+    arguments: {
+      "templateId": "string",
+      "to": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-organization-group
+POST https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-organization-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CircleCI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CircleCI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-organization-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-organization-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "org_id": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "org_id": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-organization-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-organization-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/circleCI
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "org_id": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16"
+    arguments: {
+      "name": "Ava Chen",
+      "org_id": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,113 +11,120 @@ Convert, identify, and manage documents and knowledge bases
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Document Types](actions/list-document-types.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docutray/latest/actions/list-document-types?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docutray/actions/list-document-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (27)
 
 ### Conversion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Start Document Conversion](actions/convert-document-async.md) | POST |  |
+| [Start Document Conversion](actions/convert-document-async.md) | create |  |
 
 ### Conversion Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Conversion Status](actions/get-conversion-status.md) | GET |  |
+| [Get Conversion Status](actions/get-conversion-status.md) | read |  |
 
 ### Converted Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Document](actions/convert-document.md) | POST |  |
+| [Convert Document](actions/convert-document.md) | create |  |
 
 ### Document Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document Type](actions/create-document-type.md) | POST |  |
-| [Get Document Type](actions/get-document-type.md) | GET |  |
-| [List Document Types](actions/list-document-types.md) | GET |  |
-| [Update Document Type](actions/update-document-type.md) | PUT |  |
+| [Create Document Type](actions/create-document-type.md) | create |  |
+| [Get Document Type](actions/get-document-type.md) | read |  |
+| [List Document Types](actions/list-document-types.md) | read |  |
+| [Update Document Type](actions/update-document-type.md) | update |  |
 
 ### Document Type Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Document Type](actions/validate-document.md) | GET |  |
+| [Validate Document Type](actions/validate-document.md) | read |  |
 
 ### Identification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Start Document Identification](actions/identify-document-async.md) | POST |  |
+| [Start Document Identification](actions/identify-document-async.md) | create |  |
 
 ### Identification Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Identify Document](actions/identify-document.md) | POST |  |
+| [Identify Document](actions/identify-document.md) | create |  |
 
 ### Identification Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Identification Status](actions/get-identification-status.md) | GET |  |
+| [Get Identification Status](actions/get-identification-status.md) | read |  |
 
 ### Knowledge Base
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Knowledge Base](actions/create-knowledge-base.md) | POST |  |
-| [Delete Knowledge Base](actions/delete-knowledge-base.md) | DELETE |  |
-| [Get Knowledge Base](actions/get-knowledge-base.md) | GET |  |
-| [List Knowledge Bases](actions/list-knowledge-bases.md) | GET |  |
-| [Update Knowledge Base](actions/update-knowledge-base.md) | PUT |  |
+| [Create Knowledge Base](actions/create-knowledge-base.md) | create |  |
+| [Delete Knowledge Base](actions/delete-knowledge-base.md) | delete |  |
+| [Get Knowledge Base](actions/get-knowledge-base.md) | read |  |
+| [List Knowledge Bases](actions/list-knowledge-bases.md) | read |  |
+| [Update Knowledge Base](actions/update-knowledge-base.md) | update |  |
 
 ### Knowledge Base Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Upload Knowledge Base Documents](actions/bulk-upload-knowledge-base-documents.md) | POST |  |
-| [Delete Knowledge Base Document](actions/delete-knowledge-base-document.md) | DELETE |  |
-| [Get Knowledge Base Document](actions/get-knowledge-base-document.md) | GET |  |
-| [List Knowledge Base Documents](actions/list-knowledge-base-documents.md) | GET |  |
-| [Update Knowledge Base Document](actions/update-knowledge-base-document.md) | PUT |  |
-| [Upload Knowledge Base Document](actions/upload-knowledge-base-document.md) | POST |  |
+| [Bulk Upload Knowledge Base Documents](actions/bulk-upload-knowledge-base-documents.md) | create |  |
+| [Delete Knowledge Base Document](actions/delete-knowledge-base-document.md) | delete |  |
+| [Get Knowledge Base Document](actions/get-knowledge-base-document.md) | read |  |
+| [List Knowledge Base Documents](actions/list-knowledge-base-documents.md) | read |  |
+| [Update Knowledge Base Document](actions/update-knowledge-base-document.md) | update |  |
+| [Upload Knowledge Base Document](actions/upload-knowledge-base-document.md) | create |  |
 
 ### Knowledge Base Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Advanced Search Knowledge Base](actions/search-knowledge-base.md) | GET |  |
-| [Search Knowledge Base](actions/search-knowledge-base-get.md) | GET |  |
+| [Advanced Search Knowledge Base](actions/search-knowledge-base.md) | read |  |
+| [Search Knowledge Base](actions/search-knowledge-base-get.md) | read |  |
 
 ### Knowledge Base Sync
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sync Knowledge Base](actions/sync-knowledge-base.md) | POST |  |
+| [Sync Knowledge Base](actions/sync-knowledge-base.md) | create |  |
 
 ### Step Execution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Start Step Execution](actions/execute-step-async.md) | POST |  |
+| [Start Step Execution](actions/execute-step-async.md) | create |  |
 
 ### Step Execution Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Step Execution Status](actions/get-step-execution-status.md) | GET |  |
+| [Get Step Execution Status](actions/get-step-execution-status.md) | read |  |
 

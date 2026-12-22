@@ -11,30 +11,35 @@ Ticket Generator helps teams generate secure event tickets with QR codes, ticket
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Event Details](actions/get-event-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ticketGenerator/latest/actions/get-event-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ticketGenerator/actions/get-event-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Details](actions/get-event-details.md) | GET | Retrieves active event details and ticket categories from Ticket Generator. |
+| [Get Event Details](actions/get-event-details.md) | read | Retrieves active event details and ticket categories from Ticket Generator. |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ticket QR Data](actions/create-ticket-qr-data.md) | POST | Creates ticket QR code data and ticket ID in Ticket Generator. |
-| [Create Ticket URL](actions/create-ticket-url.md) | POST | Creates a QR code ticket URL in Ticket Generator. |
-| [Send Ticket](actions/send-ticket.md) | POST | Sends a ticket by email, SMS, or WhatsApp in Ticket Generator. |
+| [Create Ticket QR Data](actions/create-ticket-qr-data.md) | create | Creates ticket QR code data and ticket ID in Ticket Generator. |
+| [Create Ticket URL](actions/create-ticket-url.md) | create | Creates a QR code ticket URL in Ticket Generator. |
+| [Send Ticket](actions/send-ticket.md) | create | Sends a ticket by email, SMS, or WhatsApp in Ticket Generator. |
 

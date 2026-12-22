@@ -3,28 +3,38 @@
 Retrieves a course module lesson from Mentortools.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/mentortools/latest/actions/get-course-module-lesson
+POST https://connect.mindcloud.co/v2/universal/apps/mentortools/actions/get-course-module-lesson/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mentortools `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mentortools `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mentortools/latest/actions/get-course-module-lesson?connectionId=$CONNECTION_ID&lessonId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mentortools/actions/get-course-module-lesson/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lessonId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "lessonId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mentortools/latest/actions/get-course-module-lesson?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mentortools/actions/get-course-module-lesson/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "lessonId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

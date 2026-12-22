@@ -3,27 +3,29 @@
 Creates a speech audio file in TypeCast.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/typeCast/latest/actions/text-to-speech
+POST https://connect.mindcloud.co/v2/universal/apps/typeCast/actions/text-to-speech/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TypeCast `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TypeCast `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/typeCast/latest/actions/text-to-speech" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/typeCast/actions/text-to-speech/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "voiceId": "string",
-  "text": "string",
-  "model": "ssfm-v21"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "voiceId": "string",
+    "text": "string",
+    "model": "ssfm-v21"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/typeCast/latest/actions/text-to-speech', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/typeCast/actions/text-to-speech/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/typeCast
   },
   body: JSON.stringify({
     connectionId,
-    "voiceId": "string",
-    "text": "string",
-    "model": "ssfm-v21"
+    arguments: {
+      "voiceId": "string",
+      "text": "string",
+      "model": "ssfm-v21"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

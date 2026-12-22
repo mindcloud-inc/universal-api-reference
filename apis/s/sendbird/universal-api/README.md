@@ -11,89 +11,94 @@ Sendbird Chat Platform API for managing users, channels, messages, moderation, a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendbird/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendbird/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (48)
 
 ### Announcements
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Announcement](actions/get-announcement.md) | GET |  |
-| [List Announcements](actions/list-announcements.md) | GET |  |
+| [Get Announcement](actions/get-announcement.md) | read |  |
+| [List Announcements](actions/list-announcements.md) | read |  |
 
 ### Channels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Accept Group Channel Invitation](actions/accept-group-channel-invitation.md) | PUT |  |
-| [Create Group Channel](actions/create-group-channel.md) | POST |  |
-| [Create Group Channel Metacounters](actions/create-group-channel-metacounters.md) | POST |  |
-| [Create Group Channel Metadata](actions/create-group-channel-metadata.md) | POST |  |
-| [Create Open Channel](actions/create-open-channel.md) | POST |  |
-| [Decline Group Channel Invitation](actions/decline-group-channel-invitation.md) | PUT |  |
-| [Delete Group Channel](actions/delete-group-channel.md) | DELETE |  |
-| [Delete Group Channel Metacounters](actions/delete-group-channel-metacounters.md) | DELETE |  |
-| [Delete Group Channel Metadata](actions/delete-group-channel-metadata.md) | DELETE |  |
-| [Delete Open Channel](actions/delete-open-channel.md) | DELETE |  |
-| [Get Group Channel](actions/get-group-channel.md) | GET |  |
-| [Get Open Channel](actions/get-open-channel.md) | GET |  |
-| [Hide Group Channel](actions/hide-group-channel.md) | PUT |  |
-| [Invite Group Channel Members](actions/invite-group-channel-members.md) | POST |  |
-| [Join Group Channel](actions/join-group-channel.md) | PUT |  |
-| [Leave Group Channel](actions/leave-group-channel.md) | PUT |  |
-| [List Group Channels](actions/list-group-channels.md) | GET |  |
-| [List Group Channels By User](actions/list-group-channels-by-user.md) | GET |  |
-| [List Open Channels](actions/list-open-channels.md) | GET |  |
-| [Reset Group Channel User History](actions/reset-group-channel-user-history.md) | PUT |  |
-| [Unhide Group Channel](actions/unhide-group-channel.md) | DELETE |  |
-| [Update Group Channel](actions/update-group-channel.md) | PUT |  |
-| [Update Group Channel Metacounters](actions/update-group-channel-metacounters.md) | PUT |  |
-| [Update Group Channel Metadata](actions/update-group-channel-metadata.md) | PUT |  |
-| [Update Open Channel](actions/update-open-channel.md) | PUT |  |
+| [Accept Group Channel Invitation](actions/accept-group-channel-invitation.md) | update |  |
+| [Create Group Channel](actions/create-group-channel.md) | create |  |
+| [Create Group Channel Metacounters](actions/create-group-channel-metacounters.md) | create |  |
+| [Create Group Channel Metadata](actions/create-group-channel-metadata.md) | create |  |
+| [Create Open Channel](actions/create-open-channel.md) | create |  |
+| [Decline Group Channel Invitation](actions/decline-group-channel-invitation.md) | update |  |
+| [Delete Group Channel](actions/delete-group-channel.md) | delete |  |
+| [Delete Group Channel Metacounters](actions/delete-group-channel-metacounters.md) | delete |  |
+| [Delete Group Channel Metadata](actions/delete-group-channel-metadata.md) | delete |  |
+| [Delete Open Channel](actions/delete-open-channel.md) | delete |  |
+| [Get Group Channel](actions/get-group-channel.md) | read |  |
+| [Get Open Channel](actions/get-open-channel.md) | read |  |
+| [Hide Group Channel](actions/hide-group-channel.md) | update |  |
+| [Invite Group Channel Members](actions/invite-group-channel-members.md) | create |  |
+| [Join Group Channel](actions/join-group-channel.md) | update |  |
+| [Leave Group Channel](actions/leave-group-channel.md) | update |  |
+| [List Group Channels](actions/list-group-channels.md) | read |  |
+| [List Group Channels By User](actions/list-group-channels-by-user.md) | read |  |
+| [List Open Channels](actions/list-open-channels.md) | read |  |
+| [Reset Group Channel User History](actions/reset-group-channel-user-history.md) | update |  |
+| [Unhide Group Channel](actions/unhide-group-channel.md) | delete |  |
+| [Update Group Channel](actions/update-group-channel.md) | update |  |
+| [Update Group Channel Metacounters](actions/update-group-channel-metacounters.md) | update |  |
+| [Update Group Channel Metadata](actions/update-group-channel-metadata.md) | update |  |
+| [Update Open Channel](actions/update-open-channel.md) | update |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reports](actions/list-reports.md) | GET |  |
+| [List Reports](actions/list-reports.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group Channel Custom Type](actions/create-group-channel-custom-type.md) | POST |  |
-| [Delete Group Channel Custom Type](actions/delete-group-channel-custom-type.md) | DELETE |  |
-| [Get Bot](actions/get-bot.md) | GET |  |
-| [Get Channel Invitation Preference](actions/get-channel-invitation-preference.md) | GET |  |
-| [Get Group Channel Custom Type](actions/get-group-channel-custom-type.md) | GET |  |
-| [Get Poll](actions/get-poll.md) | GET |  |
-| [List Bots](actions/list-bots.md) | GET |  |
-| [List Data Exports](actions/list-data-exports.md) | GET |  |
-| [List Group Channel Custom Types](actions/list-group-channel-custom-types.md) | GET |  |
-| [List Polls](actions/list-polls.md) | GET |  |
-| [Update Channel Invitation Preference](actions/update-channel-invitation-preference.md) | PUT |  |
-| [Update Group Channel Custom Type](actions/update-group-channel-custom-type.md) | PUT |  |
+| [Create Group Channel Custom Type](actions/create-group-channel-custom-type.md) | create |  |
+| [Delete Group Channel Custom Type](actions/delete-group-channel-custom-type.md) | delete |  |
+| [Get Bot](actions/get-bot.md) | read |  |
+| [Get Channel Invitation Preference](actions/get-channel-invitation-preference.md) | read |  |
+| [Get Group Channel Custom Type](actions/get-group-channel-custom-type.md) | read |  |
+| [Get Poll](actions/get-poll.md) | read |  |
+| [List Bots](actions/list-bots.md) | read |  |
+| [List Data Exports](actions/list-data-exports.md) | read |  |
+| [List Group Channel Custom Types](actions/list-group-channel-custom-types.md) | read |  |
+| [List Polls](actions/list-polls.md) | read |  |
+| [Update Channel Invitation Preference](actions/update-channel-invitation-preference.md) | update |  |
+| [Update Group Channel Custom Type](actions/update-group-channel-custom-type.md) | update |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Group Channel Member](actions/check-group-channel-member.md) | GET |  |
-| [Create User](actions/create-user.md) | POST |  |
-| [Delete User](actions/delete-user.md) | DELETE |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Group Channel Members](actions/list-group-channel-members.md) | GET |  |
-| [List Open Channel Participants](actions/list-open-channel-participants.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Check Group Channel Member](actions/check-group-channel-member.md) | read |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Delete User](actions/delete-user.md) | delete |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Group Channel Members](actions/list-group-channel-members.md) | read |  |
+| [List Open Channel Participants](actions/list-open-channel-participants.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
+| [Update User](actions/update-user.md) | update |  |
 

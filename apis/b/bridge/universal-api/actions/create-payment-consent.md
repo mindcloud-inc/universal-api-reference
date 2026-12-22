@@ -3,30 +3,32 @@
 Creates a payment consent in Bridge.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bridge/latest/actions/create-payment-consent
+POST https://connect.mindcloud.co/v2/universal/apps/bridge/actions/create-payment-consent/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bridge `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bridge `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bridge/latest/actions/create-payment-consent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bridge/actions/create-payment-consent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "externalReference": "string",
-  "redirectUrl": "https://example.com",
-  "transactions[]": [
-    {}
-  ],
-  "user.email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "externalReference": "string",
+    "redirectUrl": "https://example.com",
+    "transactions[]": [
+      {}
+    ],
+    "user.email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bridge/latest/actions/create-payment-consent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bridge/actions/create-payment-consent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,11 +36,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bridge/l
   },
   body: JSON.stringify({
     connectionId,
-    "externalReference": "string",
-    "redirectUrl": "https://example.com",
-    "transactions[]": [{}],
-    "transactions[]": [{}],
-    "user.email": "ava@example.com"
+    arguments: {
+      "externalReference": "string",
+      "redirectUrl": "https://example.com",
+      "transactions[]": [{}],
+      "transactions[]": [{}],
+      "user.email": "ava@example.com"
+    }
   })
 });
 
@@ -47,7 +51,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

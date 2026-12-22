@@ -3,37 +3,41 @@
 Updates records in a table in Zoho Sheet.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/update-records-in-table
+POST https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/update-records-in-table/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Sheet `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Sheet `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/update-records-in-table" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/update-records-in-table/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "resourceId": "string",
-  "tableName": "Ava Chen",
-  "data": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "resourceId": "string",
+    "tableName": "Ava Chen",
+    "data": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoSheet/latest/actions/update-records-in-table', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoSheet/actions/update-records-in-table/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "resourceId": "string",
-    "tableName": "Ava Chen",
-    "data": "string"
+    arguments: {
+      "resourceId": "string",
+      "tableName": "Ava Chen",
+      "data": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

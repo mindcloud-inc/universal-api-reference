@@ -3,28 +3,38 @@
 Retrieves channel settings by link from ShipWise.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/shipWise/latest/actions/get-channel-settings-by-link-v2
+POST https://connect.mindcloud.co/v2/universal/apps/shipWise/actions/get-channel-settings-by-link-v2/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ShipWise `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ShipWise `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shipWise/latest/actions/get-channel-settings-by-link-v2?connectionId=$CONNECTION_ID&linkId=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipWise/actions/get-channel-settings-by-link-v2/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "linkId": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "linkId": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shipWise/latest/actions/get-channel-settings-by-link-v2?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipWise/actions/get-channel-settings-by-link-v2/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "linkId": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

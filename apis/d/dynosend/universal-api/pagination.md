@@ -1,19 +1,28 @@
 # Dynosend Universal API Pagination
 
-Paginated list actions accept `limit` and `offset` as query parameters. MindCloud translates them into whatever pagination model Dynosend expects, so the request shape stays the same even when the native API uses pages or cursors.
+Paginated list actions accept `limit` and `offset` in the JSON body. MindCloud translates them into whatever pagination model Dynosend expects, so the request shape stays the same even when the native API uses pages or cursors.
 
-| Parameter | Description |
+| Body field | Description |
 | --- | --- |
 | `limit` | Maximum number of records to return |
 | `offset` | Number of records to skip |
 
-Start with `offset=0`, add `limit` to the offset after each page, and stop when a page returns fewer rows than requested.
+Start with `"offset": 0`, add `limit` to the offset after each page, and stop when a page returns fewer rows than requested.
 
 ## Example
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/list-contacts?connectionId=$CONNECTION_ID&limit=25&offset=0&audienceUid=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audienceUid": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Dynosend actions that support pagination

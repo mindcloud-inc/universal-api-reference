@@ -3,28 +3,38 @@
 Retrieves capabilities for a deployment from Datarobot.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/datarobot/latest/actions/list-deployment-capabilities
+POST https://connect.mindcloud.co/v2/universal/apps/datarobot/actions/list-deployment-capabilities/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Datarobot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Datarobot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datarobot/latest/actions/list-deployment-capabilities?connectionId=$CONNECTION_ID&deploymentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datarobot/actions/list-deployment-capabilities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "deploymentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "deploymentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/datarobot/latest/actions/list-deployment-capabilities?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datarobot/actions/list-deployment-capabilities/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "deploymentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

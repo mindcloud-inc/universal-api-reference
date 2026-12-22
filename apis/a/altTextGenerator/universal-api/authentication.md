@@ -1,6 +1,6 @@
 # Alt Text Generator Universal API Authentication
 
-Every Alt Text Generator API request through MindCloud uses a MindCloud API key and the `connectionId` of a Alt Text Generator connection.
+Every Alt Text Generator API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Alt Text Generator connection runs it.
 
 ## How it works
 
@@ -9,4 +9,4 @@ Every Alt Text Generator API request through MindCloud uses a MindCloud API key 
 3. Open [Connections](https://app.mindcloud.co/credentials) and create your Alt Text Generator connection.
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Alt Text Generator has a default connection or only one valid connection.

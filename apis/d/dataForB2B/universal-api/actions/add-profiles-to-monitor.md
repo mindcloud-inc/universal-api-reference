@@ -3,35 +3,39 @@
 Adds profiles to monitoring in DataForB2B.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/add-profiles-to-monitor
+POST https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/add-profiles-to-monitor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DataForB2B `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DataForB2B `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/add-profiles-to-monitor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/add-profiles-to-monitor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "profileIds": [
-    "https://www.linkedin.com/in/satyanadella/"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileIds": [
+      "https://www.linkedin.com/in/satyanadella/"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataForB2B/latest/actions/add-profiles-to-monitor', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataForB2B/actions/add-profiles-to-monitor/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "profileIds": ["https://www.linkedin.com/in/satyanadella/"]
+    arguments: {
+      "profileIds": ["https://www.linkedin.com/in/satyanadella/"]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

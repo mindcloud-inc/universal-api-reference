@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Sympla connection described in [aut
 Retrieves the organizer's events from Sympla.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sympla/latest/actions/list-events?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sympla/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sympla/latest/actions/list-events?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sympla/actions/list-events/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,27 +57,31 @@ See the full [List Events action reference](actions/list-events.md), or [try it 
 Checks in a participant in Sympla by participant ID.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/sympla/latest/actions/check-in-participant" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sympla/actions/check-in-participant/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventId": "string",
-  "participantId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventId": "string",
+    "participantId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sympla/latest/actions/check-in-participant', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sympla/actions/check-in-participant/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "eventId": "string",
-    "participantId": 1
+    arguments: {
+      "eventId": "string",
+      "participantId": 1
+    }
   })
 });
 

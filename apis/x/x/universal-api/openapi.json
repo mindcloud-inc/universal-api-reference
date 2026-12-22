@@ -3,7 +3,7 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "X Universal API",
-    "version": "0.0.6",
+    "version": "0.0.8",
     "description": "X (formerly Twitter) API integration for posting and managing content."
   },
   "servers": [
@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/x/latest/actions/append-media-upload": {
-      "put": {
+    "/v2/universal/apps/x/actions/append-media-upload/run": {
+      "post": {
         "operationId": "x.append-media-upload",
         "summary": "Append Media Upload",
         "externalDocs": {
@@ -39,27 +39,35 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "id",
-                  "media",
-                  "segmentIndex"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "id": {
-                    "type": "string",
-                    "description": "Media ID returned by Initialize Media Upload."
-                  },
-                  "media": {
-                    "type": "string",
-                    "description": "Base64-encoded chunk contents for JSON upload."
-                  },
-                  "segmentIndex": {
-                    "type": "number",
-                    "description": "Zero-based chunk index, 0–9999."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "media",
+                      "segmentIndex"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Media ID returned by Initialize Media Upload."
+                      },
+                      "media": {
+                        "type": "string",
+                        "description": "Base64-encoded chunk contents for JSON upload."
+                      },
+                      "segmentIndex": {
+                        "type": "number",
+                        "description": "Zero-based chunk index, 0–9999."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -76,8 +84,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -102,121 +109,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/x/latest/actions/create-post": {
+    "/v2/universal/apps/x/actions/create-post/run": {
       "post": {
         "operationId": "x.create-post",
         "summary": "Create Post",
@@ -234,207 +153,231 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "connectionId"
-                ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "text": {
-                    "type": "string",
-                    "description": "Text of the post. Required unless media is supplied; leave empty for a media-only post."
-                  },
-                  "media": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true
-                  },
-                  "media.mediaIds[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "description": "Text of the post. X takes up to 280 characters, or longer when the account has X Premium. Required unless media is supplied; leave empty for a media-only post."
+                      },
+                      "media": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "media.mediaIds[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Uploaded media IDs. Required when Media is provided. Up to 20 images, one GIF, or one video."
+                      },
+                      "media.taggedUserIds[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to ten user IDs to tag.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.title": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.description": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.previewMediaId": {
+                        "type": "string",
+                        "description": "Uploaded media used as the preview image.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.embeddable": {
+                        "type": "boolean",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.callToActions": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Call-to-action buttons on attached media.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.callToActions.visitSite": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Visit Site call to action.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.callToActions.visitSite.url": {
+                        "type": "string",
+                        "description": "HTTPS destination URL. Required when Visit Site is supplied.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.callToActions.watchNow": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Watch Now call to action.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.callToActions.watchNow.url": {
+                        "type": "string",
+                        "description": "HTTPS destination URL. Required when Watch Now is supplied.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.callToActions.appInstall": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Provide at least one store ID.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.callToActions.appInstall.appStoreId": {
+                        "type": "string",
+                        "description": "Apple App Store iPhone app ID.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.callToActions.appInstall.ipadAppStoreId": {
+                        "type": "string",
+                        "description": "Apple App Store iPad app ID.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "media.callToActions.appInstall.playStoreId": {
+                        "type": "string",
+                        "description": "Google Play Store app ID.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "reply": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "reply.inReplyToTweetId": {
+                        "type": "string",
+                        "description": "Post to reply to. Required when Reply is supplied."
+                      },
+                      "reply.excludeReplyUserIds[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Users to exclude from the reply thread.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "poll": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "poll.options[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Two to four choices, each 1–25 characters. Required when Poll is supplied."
+                      },
+                      "poll.durationMinutes": {
+                        "type": "number",
+                        "description": "Poll duration, 5–10080 minutes. Required when Poll is supplied."
+                      },
+                      "communityId": {
+                        "type": "string",
+                        "description": "Community where the post is created."
+                      },
+                      "replySettings": {
+                        "type": "string",
+                        "description": "Who can reply.",
+                        "enum": [
+                          "following",
+                          "mentionedUsers",
+                          "subscribers",
+                          "verified"
+                        ],
+                        "x-mindcloud-advanced": true
+                      },
+                      "madeWithAi": {
+                        "type": "boolean",
+                        "description": "Disclose AI-generated media."
+                      },
+                      "paidPartnership": {
+                        "type": "boolean",
+                        "description": "Disclose a paid partnership."
+                      },
+                      "quoteTweetId": {
+                        "type": "string",
+                        "description": "Post to quote. Requires X Enterprise API access.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "editOptions": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Edit an existing post instead of creating a new one.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "editOptions.previousPostId": {
+                        "type": "string",
+                        "description": "Post being edited. Required when Edit Options is supplied.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "geo": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "geo.placeId": {
+                        "type": "string",
+                        "description": "Place for geo tagging; account must permit geolocation.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "forSuperFollowersOnly": {
+                        "type": "boolean",
+                        "description": "Restrict the post to subscribers.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "shareWithFollowers": {
+                        "type": "boolean",
+                        "description": "Share an exclusive post with all followers.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "cardUri": {
+                        "type": "string",
+                        "description": "Card URI parameter.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "directMessageDeepLink": {
+                        "type": "string",
+                        "description": "Direct message deep link.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "nullcast": {
+                        "type": "boolean",
+                        "description": "Do not display this post in the public timeline.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "clip": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Share a clip of another post’s video. Cannot be combined with media, a poll, a card, a quoted post, or a direct message deep link.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "clip.postId": {
+                        "type": "string",
+                        "description": "Post whose video is clipped. It must have exactly one video, longer than 2 minutes. Required when Clip is supplied.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "clip.startSeconds": {
+                        "type": "number",
+                        "description": "Second of the video where the clip starts. Required when Clip is supplied.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "clip.endSeconds": {
+                        "type": "number",
+                        "description": "Second of the video where the clip ends. A clip is 5–60 seconds and at most 30% of the video. Required when Clip is supplied.",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "Uploaded media IDs. Required when Media is provided. Up to four images, one GIF, or one video."
-                  },
-                  "media.taggedUserIds[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Up to ten user IDs to tag.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.title": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.description": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.previewMediaId": {
-                    "type": "string",
-                    "description": "Uploaded media used as the preview image.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.embeddable": {
-                    "type": "boolean",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.callToActions": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Call-to-action buttons on attached media.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.callToActions.visitSite": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Visit Site call to action.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.callToActions.visitSite.url": {
-                    "type": "string",
-                    "description": "HTTPS destination URL. Required when Visit Site is supplied.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.callToActions.watchNow": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Watch Now call to action.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.callToActions.watchNow.url": {
-                    "type": "string",
-                    "description": "HTTPS destination URL. Required when Watch Now is supplied.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.callToActions.appInstall": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Provide at least one store ID.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.callToActions.appInstall.appStoreId": {
-                    "type": "string",
-                    "description": "Apple App Store iPhone app ID.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.callToActions.appInstall.ipadAppStoreId": {
-                    "type": "string",
-                    "description": "Apple App Store iPad app ID.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "media.callToActions.appInstall.playStoreId": {
-                    "type": "string",
-                    "description": "Google Play Store app ID.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "reply": {
-                    "type": "object",
-                    "additionalProperties": true
-                  },
-                  "reply.inReplyToTweetId": {
-                    "type": "string",
-                    "description": "Post to reply to. Required when Reply is supplied."
-                  },
-                  "reply.excludeReplyUserIds[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Users to exclude from the reply thread.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "poll": {
-                    "type": "object",
-                    "additionalProperties": true
-                  },
-                  "poll.options[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Two to four choices, each 1–25 characters. Required when Poll is supplied."
-                  },
-                  "poll.durationMinutes": {
-                    "type": "number",
-                    "description": "Poll duration, 5–10080 minutes. Required when Poll is supplied."
-                  },
-                  "communityId": {
-                    "type": "string",
-                    "description": "Community where the post is created."
-                  },
-                  "replySettings": {
-                    "type": "string",
-                    "description": "Who can reply.",
-                    "enum": [
-                      "following",
-                      "mentionedUsers",
-                      "subscribers",
-                      "verified"
-                    ],
-                    "x-mindcloud-advanced": true
-                  },
-                  "madeWithAi": {
-                    "type": "boolean",
-                    "description": "Disclose AI-generated media."
-                  },
-                  "paidPartnership": {
-                    "type": "boolean",
-                    "description": "Disclose a paid partnership."
-                  },
-                  "quoteTweetId": {
-                    "type": "string",
-                    "description": "Post to quote. Requires X Enterprise API access.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "editOptions": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Edit an existing post instead of creating a new one.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "editOptions.previousPostId": {
-                    "type": "string",
-                    "description": "Post being edited. Required when Edit Options is supplied.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "geo": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "geo.placeId": {
-                    "type": "string",
-                    "description": "Place for geo tagging; account must permit geolocation.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "forSuperFollowersOnly": {
-                    "type": "boolean",
-                    "description": "Restrict the post to subscribers.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "shareWithFollowers": {
-                    "type": "boolean",
-                    "description": "Share an exclusive post with all followers.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "cardUri": {
-                    "type": "string",
-                    "description": "Card URI parameter.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "directMessageDeepLink": {
-                    "type": "string",
-                    "description": "Direct message deep link.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "nullcast": {
-                    "type": "boolean",
-                    "description": "Do not display this post in the public timeline.",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -451,8 +394,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -477,122 +419,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/x/latest/actions/finalize-media-upload": {
-      "put": {
+    "/v2/universal/apps/x/actions/finalize-media-upload/run": {
+      "post": {
         "operationId": "x.finalize-media-upload",
         "summary": "Finalize Media Upload",
         "externalDocs": {
@@ -610,17 +464,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "id"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "id": {
-                    "type": "string",
-                    "description": "Media ID returned by Initialize Media Upload."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "id"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Media ID returned by Initialize Media Upload."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -637,8 +499,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -663,122 +524,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/x/latest/actions/get-media-upload-status": {
-      "get": {
+    "/v2/universal/apps/x/actions/get-media-upload-status/run": {
+      "post": {
         "operationId": "x.get-media-upload-status",
         "summary": "Get Media Upload Status",
         "externalDocs": {
@@ -789,34 +562,42 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "mediaId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "mediaId"
+                    ],
+                    "properties": {
+                      "mediaId": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -826,8 +607,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -852,122 +632,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/x/latest/actions/get-my-profile": {
-      "get": {
+    "/v2/universal/apps/x/actions/get-my-profile/run": {
+      "post": {
         "operationId": "x.get-my-profile",
         "summary": "Get My Profile",
         "externalDocs": {
@@ -978,26 +670,116 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "userFields": {
+                        "type": "string",
+                        "enum": [
+                          "active_follower_count",
+                          "confirmed_email",
+                          "connection_status",
+                          "created_at",
+                          "description",
+                          "entities",
+                          "id",
+                          "is_identity_verified",
+                          "location",
+                          "name",
+                          "org_only",
+                          "parody",
+                          "profile_banner_url",
+                          "profile_image_url",
+                          "protected",
+                          "public_metrics",
+                          "receives_your_chat",
+                          "receives_your_dm",
+                          "subscriber_count",
+                          "subscribes_to_you",
+                          "subscription",
+                          "subscription_type",
+                          "url",
+                          "username",
+                          "verified",
+                          "verified_followers_count",
+                          "verified_type",
+                          "withheld"
+                        ],
+                        "x-mindcloud-advanced": true,
+                        "description": "Pass multiple values separated by `,`."
+                      },
+                      "expansions": {
+                        "type": "string",
+                        "enum": [
+                          "affiliation",
+                          "most_recent_post_id",
+                          "pinned_post_id"
+                        ],
+                        "x-mindcloud-advanced": true,
+                        "description": "Pass multiple values separated by `,`."
+                      },
+                      "postFields": {
+                        "type": "string",
+                        "description": "Fields for the posts returned by Expansions. Pass multiple values separated by `,`.",
+                        "enum": [
+                          "article",
+                          "article_title",
+                          "attachments",
+                          "card_uri",
+                          "community_id",
+                          "context_annotations",
+                          "conversation_id",
+                          "created_at",
+                          "display_text_range",
+                          "edit_controls",
+                          "entities",
+                          "geo",
+                          "id",
+                          "lang",
+                          "matched_media_notes",
+                          "media_metadata",
+                          "non_public_metrics",
+                          "note_post",
+                          "note_request_suggestions",
+                          "organic_metrics",
+                          "paid_partnership",
+                          "possibly_sensitive",
+                          "promoted_metrics",
+                          "public_metrics",
+                          "reply_settings",
+                          "scopes",
+                          "source",
+                          "suggested_source_links",
+                          "suggested_source_links_with_counts",
+                          "text",
+                          "withheld"
+                        ],
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1007,8 +789,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1033,121 +814,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/x/latest/actions/initialize-media-upload": {
+    "/v2/universal/apps/x/actions/initialize-media-upload/run": {
       "post": {
         "operationId": "x.initialize-media-upload",
         "summary": "Initialize Media Upload",
@@ -1165,65 +858,68 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "connectionId"
-                ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "totalBytes": {
-                    "type": "number",
-                    "description": "Exact total file size in bytes; maximum 17179869184, subject to account limits."
-                  },
-                  "mediaType": {
-                    "type": "string",
-                    "description": "MIME type of the uploaded file.",
-                    "enum": [
-                      "image/bmp",
-                      "image/gif",
-                      "image/jpeg",
-                      "image/pjpeg",
-                      "image/png",
-                      "image/tiff",
-                      "image/webp",
-                      "model/gltf-binary",
-                      "model/vnd.usdz+zip",
-                      "text/srt",
-                      "text/vtt",
-                      "video/mp2t",
-                      "video/mp4",
-                      "video/quicktime",
-                      "video/webm"
-                    ]
-                  },
-                  "mediaCategory": {
-                    "type": "string",
-                    "description": "Use tweet_video for a regular video post.",
-                    "enum": [
-                      "amplify_video",
-                      "dm_gif",
-                      "dm_image",
-                      "dm_video",
-                      "subtitles",
-                      "tweet_gif",
-                      "tweet_image",
-                      "tweet_video"
-                    ]
-                  },
-                  "additionalOwners[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "totalBytes": {
+                        "type": "number",
+                        "description": "Exact total file size in bytes; maximum 17179869184, subject to account limits."
+                      },
+                      "mediaType": {
+                        "type": "string",
+                        "description": "MIME type of the uploaded file.",
+                        "enum": [
+                          "image/bmp",
+                          "image/gif",
+                          "image/jpeg",
+                          "image/pjpeg",
+                          "image/png",
+                          "image/tiff",
+                          "image/webp",
+                          "model/gltf-binary",
+                          "model/vnd.usdz+zip",
+                          "text/srt",
+                          "text/vtt",
+                          "video/mp2t",
+                          "video/mp4",
+                          "video/quicktime",
+                          "video/webm"
+                        ]
+                      },
+                      "mediaCategory": {
+                        "type": "string",
+                        "description": "Use tweet_video for a regular video post.",
+                        "enum": [
+                          "amplify_video",
+                          "dm_gif",
+                          "dm_image",
+                          "dm_video",
+                          "subtitles",
+                          "tweet_gif",
+                          "tweet_image",
+                          "tweet_video"
+                        ]
+                      },
+                      "additionalOwners[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "User IDs granted access to the uploaded media.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "shared": {
+                        "type": "boolean",
+                        "description": "Whether this media is shared.",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "User IDs granted access to the uploaded media.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "shared": {
-                    "type": "boolean",
-                    "description": "Whether this media is shared.",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1240,8 +936,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1266,121 +961,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/x/latest/actions/upload-media": {
+    "/v2/universal/apps/x/actions/upload-media/run": {
       "post": {
         "operationId": "x.upload-media",
         "summary": "Upload Media",
@@ -1399,35 +1006,43 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "media",
-                  "mediaCategory"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "media": {
-                    "type": "string",
-                    "description": "Base64-encoded file contents for the JSON upload request."
-                  },
-                  "mediaCategory": {
-                    "type": "string",
-                    "enum": [
-                      "dm_gif",
-                      "dm_image",
-                      "dm_video",
-                      "subtitles",
-                      "tweet_gif",
-                      "tweet_image",
-                      "tweet_video"
-                    ]
-                  },
-                  "additionalOwners": {
-                    "type": "string",
-                    "description": "User IDs that can use this media, sent as a comma-separated list. Pass multiple values separated by `,`.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "media",
+                      "mediaCategory"
+                    ],
+                    "properties": {
+                      "media": {
+                        "type": "string",
+                        "description": "Base64-encoded file contents for the JSON upload request."
+                      },
+                      "mediaCategory": {
+                        "type": "string",
+                        "enum": [
+                          "dm_gif",
+                          "dm_image",
+                          "dm_video",
+                          "subtitles",
+                          "tweet_gif",
+                          "tweet_image",
+                          "tweet_video"
+                        ]
+                      },
+                      "additionalOwners": {
+                        "type": "string",
+                        "description": "User IDs that can use this media, sent as a comma-separated list. Pass multiple values separated by `,`.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1444,8 +1059,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1470,122 +1084,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

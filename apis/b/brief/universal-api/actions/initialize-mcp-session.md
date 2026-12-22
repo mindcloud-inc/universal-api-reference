@@ -3,27 +3,29 @@
 Creates an MCP session in Brief.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/brief/latest/actions/initialize-mcp-session
+POST https://connect.mindcloud.co/v2/universal/apps/brief/actions/initialize-mcp-session/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Brief `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Brief `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/brief/latest/actions/initialize-mcp-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brief/actions/initialize-mcp-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "initialize",
-  "params.clientInfo.name": "mindcloud",
-  "params.clientInfo.version": "1.0.0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "initialize",
+    "params.clientInfo.name": "mindcloud",
+    "params.clientInfo.version": "1.0.0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/brief/latest/actions/initialize-mcp-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/brief/actions/initialize-mcp-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/brief/la
   },
   body: JSON.stringify({
     connectionId,
-    "id": "initialize",
-    "params.clientInfo.name": "mindcloud",
-    "params.clientInfo.version": "1.0.0"
+    arguments: {
+      "id": "initialize",
+      "params.clientInfo.name": "mindcloud",
+      "params.clientInfo.version": "1.0.0"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

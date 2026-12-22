@@ -11,40 +11,45 @@ Generate speech, transform audio, translate text, and manage voices
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Voices](actions/list-voices.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/murfCore/latest/actions/list-voices?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/murfCore/actions/list-voices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Speech
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Synthesize Speech](actions/synthesize-speech.md) | POST | Synthesizes speech from text in Murf Core. |
+| [Synthesize Speech](actions/synthesize-speech.md) | create | Synthesizes speech from text in Murf Core. |
 
 ### Translation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Translate Text](actions/translate-text.md) | POST | Translates text into another language with Murf Core. |
+| [Translate Text](actions/translate-text.md) | create | Translates text into another language with Murf Core. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Voices](actions/list-voices.md) | GET | Retrieves available voices from Murf Core. |
+| [List Voices](actions/list-voices.md) | read | Retrieves available voices from Murf Core. |
 
 ### Voice Conversion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Voice Changer](actions/voice-changer.md) | POST | Converts audio to another voice with Murf Core. |
+| [Voice Changer](actions/voice-changer.md) | create | Converts audio to another voice with Murf Core. |
 

@@ -11,101 +11,106 @@ Bolna is a Voice AI platform for creating, configuring, and managing voice AI ag
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Details](actions/get-user-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bolna/latest/actions/get-user-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bolna/actions/get-user-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agent](actions/create-agent.md) | POST | Creates a new voice AI agent in Bolna. |
-| [Get Agent](actions/get-agent.md) | GET | Retrieves a specific Bolna voice AI agent. |
-| [List Agents](actions/list-agents.md) | GET | Retrieves all voice AI agents in your Bolna account. |
-| [Patch Update Agent](actions/patch-update-agent.md) | PUT | Updates selected fields on an existing Bolna voice AI agent. |
-| [Update Agent](actions/update-agent.md) | PUT | Updates an existing voice AI agent in Bolna. |
+| [Create Agent](actions/create-agent.md) | create | Creates a new voice AI agent in Bolna. |
+| [Get Agent](actions/get-agent.md) | read | Retrieves a specific Bolna voice AI agent. |
+| [List Agents](actions/list-agents.md) | read | Retrieves all voice AI agents in your Bolna account. |
+| [Patch Update Agent](actions/patch-update-agent.md) | update | Updates selected fields on an existing Bolna voice AI agent. |
+| [Update Agent](actions/update-agent.md) | update | Updates an existing voice AI agent in Bolna. |
 
 ### Agent Delete Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Agent](actions/delete-agent.md) | DELETE | Deletes an existing voice AI agent from Bolna. |
+| [Delete Agent](actions/delete-agent.md) | delete | Deletes an existing voice AI agent from Bolna. |
 
 ### Agent Stop Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Stop Agent Calls](actions/stop-agent-calls.md) | PUT | Stops queued calls for a specific Bolna agent. |
+| [Stop Agent Calls](actions/stop-agent-calls.md) | update | Stops queued calls for a specific Bolna agent. |
 
 ### Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Agent Batches](actions/list-agent-batches.md) | GET | Retrieves all batches for a specific Bolna agent. |
+| [List Agent Batches](actions/list-agent-batches.md) | read | Retrieves all batches for a specific Bolna agent. |
 
 ### Execution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Agent Executions](actions/list-all-agent-executions.md) | GET | Retrieves execution records for a specific Bolna agent. |
+| [List All Agent Executions](actions/list-all-agent-executions.md) | read | Retrieves execution records for a specific Bolna agent. |
 
 ### Knowledgebase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Knowledgebase from URL](actions/create-knowledgebase-from-url.md) | POST | Creates a new knowledgebase in Bolna from a URL. |
-| [Get Knowledgebase](actions/get-knowledgebase.md) | GET | Retrieves a specific knowledgebase from your Bolna account. |
-| [List All Knowledgebases](actions/list-all-knowledgebases.md) | GET | Retrieves all knowledgebases in your Bolna account. |
+| [Create Knowledgebase from URL](actions/create-knowledgebase-from-url.md) | create | Creates a new knowledgebase in Bolna from a URL. |
+| [Get Knowledgebase](actions/get-knowledgebase.md) | read | Retrieves a specific knowledgebase from your Bolna account. |
+| [List All Knowledgebases](actions/list-all-knowledgebases.md) | read | Retrieves all knowledgebases in your Bolna account. |
 
 ### Knowledgebase Delete Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Knowledgebase](actions/delete-knowledgebase.md) | DELETE | Deletes an existing knowledgebase from your Bolna account. |
+| [Delete Knowledgebase](actions/delete-knowledgebase.md) | delete | Deletes an existing knowledgebase from your Bolna account. |
 
 ### Phone Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Phone Numbers](actions/list-phone-numbers.md) | GET | Retrieves phone numbers configured in your Bolna account. |
-| [Search Phone Numbers](actions/search-phone-numbers.md) | GET | Finds available phone numbers by region, locality, or pattern. |
+| [List Phone Numbers](actions/list-phone-numbers.md) | read | Retrieves phone numbers configured in your Bolna account. |
+| [Search Phone Numbers](actions/search-phone-numbers.md) | read | Finds available phone numbers by region, locality, or pattern. |
 
 ### Provider
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Providers](actions/list-providers.md) | GET | Retrieves providers configured in your Bolna account. |
+| [List Providers](actions/list-providers.md) | read | Retrieves providers configured in your Bolna account. |
 
 ### Sip Trunk
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SIP Trunks](actions/list-sip-trunks.md) | GET | Retrieves SIP trunks configured in your Bolna account. |
+| [List SIP Trunks](actions/list-sip-trunks.md) | read | Retrieves SIP trunks configured in your Bolna account. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Details](actions/get-user-details.md) | GET | Retrieves your Bolna account details and usage limits. |
+| [Get User Details](actions/get-user-details.md) | read | Retrieves your Bolna account details and usage limits. |
 
 ### Violation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Violations](actions/list-violations.md) | GET | Retrieves violations for your Bolna account. |
+| [List Violations](actions/list-violations.md) | read | Retrieves violations for your Bolna account. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Voices](actions/list-all-voices.md) | GET | Retrieves all voices available in your Bolna account. |
+| [List All Voices](actions/list-all-voices.md) | read | Retrieves all voices available in your Bolna account. |
 

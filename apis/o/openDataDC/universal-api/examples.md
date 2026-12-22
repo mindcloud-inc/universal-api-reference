@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Open Data DC connection described i
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/get-location-by-address?connectionId=$CONNECTION_ID&address=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/get-location-by-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "address": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/get-location-by-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/get-location-by-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "address": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,17 +73,19 @@ See the full [Get Location By Address action reference](actions/get-location-by-
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/create-location-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/create-location-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "address_base64": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address_base64": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/create-location-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/create-location-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,7 +93,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openData
   },
   body: JSON.stringify({
     connectionId,
-    "address_base64": "string"
+    arguments: {
+      "address_base64": "string"
+    }
   })
 });
 

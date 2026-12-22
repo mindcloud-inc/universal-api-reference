@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Matomo connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/matomo/latest/actions/get-matomo-version?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/matomo/actions/get-matomo-version/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/matomo/latest/actions/get-matomo-version?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/matomo/actions/get-matomo-version/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,30 +53,12 @@ See the full [Get Matomo Version action reference](actions/get-matomo-version.md
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/matomo/latest/actions/ab-testing-add-experiment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/matomo/actions/ab-testing-add-experiment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "idSite": "1",
-  "name": "Ava Chen",
-  "hypothesis": "string",
-  "description": "string",
-  "variations": "string",
-  "includedTargets": "string",
-  "successMetrics": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/matomo/latest/actions/ab-testing-add-experiment', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "idSite": "1",
     "name": "Ava Chen",
     "hypothesis": "string",
@@ -77,6 +66,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/matomo/l
     "variations": "string",
     "includedTargets": "string",
     "successMetrics": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/matomo/actions/ab-testing-add-experiment/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "idSite": "1",
+      "name": "Ava Chen",
+      "hypothesis": "string",
+      "description": "string",
+      "variations": "string",
+      "includedTargets": "string",
+      "successMetrics": "string"
+    }
   })
 });
 

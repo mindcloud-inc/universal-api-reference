@@ -3,37 +3,41 @@
 Removes multiple administrators from a department in OfficeMaps.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/officeMaps/latest/actions/bulk-remove-department-administrators
+POST https://connect.mindcloud.co/v2/universal/apps/officeMaps/actions/bulk-remove-department-administrators/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OfficeMaps `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OfficeMaps `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/officeMaps/latest/actions/bulk-remove-department-administrators" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/officeMaps/actions/bulk-remove-department-administrators/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "departmentId": "string",
-  "operations[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "departmentId": "string",
+    "operations[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/officeMaps/latest/actions/bulk-remove-department-administrators', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/officeMaps/actions/bulk-remove-department-administrators/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "departmentId": "string",
-    "operations[]": [{}]
+    arguments: {
+      "departmentId": "string",
+      "operations[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

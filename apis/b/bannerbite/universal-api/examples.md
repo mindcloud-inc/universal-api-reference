@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Bannerbite connection described in 
 Retrieves a list of projects from Bannerbite.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bannerbite/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bannerbite/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bannerbite/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bannerbite/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,19 +49,21 @@ See the full [List Projects action reference](actions/list-projects.md), or [try
 Creates an image or video render job in Bannerbite.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bannerbite/latest/actions/generate-image-or-video" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bannerbite/actions/generate-image-or-video/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sceneData": {},
-  "type": "image",
-  "uid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sceneData": {},
+    "type": "image",
+    "uid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bannerbite/latest/actions/generate-image-or-video', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bannerbite/actions/generate-image-or-video/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,9 +71,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bannerbi
   },
   body: JSON.stringify({
     connectionId,
-    "sceneData": {},
-    "type": "image",
-    "uid": "string"
+    arguments: {
+      "sceneData": {},
+      "type": "image",
+      "uid": "string"
+    }
   })
 });
 

@@ -3,39 +3,43 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/merrenIO/latest/actions/manually-edit-translations
+POST https://connect.mindcloud.co/v2/universal/apps/merrenIO/actions/manually-edit-translations/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MerrenIO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MerrenIO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/merrenIO/latest/actions/manually-edit-translations" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/merrenIO/actions/manually-edit-translations/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "surveyId": "680000000000000000000000",
-  "questionId": "690000000000000000000000",
-  "languageType": "Spanish",
-  "translatedText": "Texto traducido"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "surveyId": "680000000000000000000000",
+    "questionId": "690000000000000000000000",
+    "languageType": "Spanish",
+    "translatedText": "Texto traducido"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/merrenIO/latest/actions/manually-edit-translations', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/merrenIO/actions/manually-edit-translations/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "surveyId": "680000000000000000000000",
-    "questionId": "690000000000000000000000",
-    "languageType": "Spanish",
-    "translatedText": "Texto traducido"
+    arguments: {
+      "surveyId": "680000000000000000000000",
+      "questionId": "690000000000000000000000",
+      "languageType": "Spanish",
+      "translatedText": "Texto traducido"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

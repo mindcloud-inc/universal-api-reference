@@ -11,90 +11,97 @@ Browse, scrape, search, and automate the web
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Fetch Web Page](actions/fetch-web-page.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hyperbrowser/latest/actions/fetch-web-page?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperbrowser/actions/fetch-web-page/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Browser Use Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Browser Use Task Status and Results](actions/get-browser-use-task-status-and-results.md) | GET |  |
-| [Start Browser Use Task](actions/start-browser-use-task.md) | POST |  |
-| [Stop Browser Use Task](actions/stop-browser-use-task.md) | PUT |  |
+| [Get Browser Use Task Status and Results](actions/get-browser-use-task-status-and-results.md) | read |  |
+| [Start Browser Use Task](actions/start-browser-use-task.md) | create |  |
+| [Stop Browser Use Task](actions/stop-browser-use-task.md) | update |  |
 
 ### Crawl Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Crawl Job Status and Results](actions/get-crawl-job-status-and-results.md) | GET |  |
-| [Start Crawl Job](actions/start-crawl-job.md) | POST |  |
+| [Get Crawl Job Status and Results](actions/get-crawl-job-status-and-results.md) | read |  |
+| [Start Crawl Job](actions/start-crawl-job.md) | create |  |
 
 ### Extract Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Extract Job Status and Results](actions/get-extract-job-status-and-results.md) | GET |  |
-| [Start Extract Job](actions/start-extract-job.md) | POST |  |
+| [Get Extract Job Status and Results](actions/get-extract-job-status-and-results.md) | read |  |
+| [Start Extract Job](actions/start-extract-job.md) | create |  |
 
 ### Hyperagent Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get HyperAgent Task Status and Results](actions/get-hyperagent-task-status-and-results.md) | GET |  |
-| [Start HyperAgent Task](actions/start-hyperagent-task.md) | POST |  |
-| [Stop HyperAgent Task](actions/stop-hyperagent-task.md) | PUT |  |
+| [Get HyperAgent Task Status and Results](actions/get-hyperagent-task-status-and-results.md) | read |  |
+| [Start HyperAgent Task](actions/start-hyperagent-task.md) | create |  |
+| [Stop HyperAgent Task](actions/stop-hyperagent-task.md) | update |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Profile](actions/create-profile.md) | POST |  |
-| [Delete Profile](actions/delete-profile.md) | DELETE |  |
-| [Get Profile](actions/get-profile.md) | GET |  |
-| [List Profiles](actions/list-profiles.md) | GET |  |
+| [Create Profile](actions/create-profile.md) | create |  |
+| [Delete Profile](actions/delete-profile.md) | delete |  |
+| [Get Profile](actions/get-profile.md) | read |  |
+| [List Profiles](actions/list-profiles.md) | read |  |
 
 ### Scrape Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scrape Job](actions/create-scrape-job.md) | POST |  |
-| [Get Scrape Job Status and Result](actions/get-scrape-job-status-and-result.md) | GET |  |
+| [Create Scrape Job](actions/create-scrape-job.md) | create |  |
+| [Get Scrape Job Status and Result](actions/get-scrape-job-status-and-result.md) | read |  |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search the Web](actions/search-the-web.md) | GET |  |
+| [Search the Web](actions/search-the-web.md) | read |  |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Session](actions/create-session.md) | POST |  |
-| [Get Session](actions/get-session.md) | GET |  |
-| [List Sessions](actions/list-sessions.md) | GET |  |
-| [Stop Session](actions/stop-session.md) | PUT |  |
+| [Create Session](actions/create-session.md) | create |  |
+| [Get Session](actions/get-session.md) | read |  |
+| [List Sessions](actions/list-sessions.md) | read |  |
+| [Stop Session](actions/stop-session.md) | update |  |
 
 ### Web Crawl Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Web Crawl Job Results](actions/get-web-crawl-job-results.md) | GET |  |
-| [Start Web Crawl Job](actions/start-web-crawl-job.md) | POST |  |
+| [Get Web Crawl Job Results](actions/get-web-crawl-job-results.md) | read |  |
+| [Start Web Crawl Job](actions/start-web-crawl-job.md) | create |  |
 
 ### Web Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Web Page](actions/fetch-web-page.md) | GET |  |
+| [Fetch Web Page](actions/fetch-web-page.md) | read |  |
 

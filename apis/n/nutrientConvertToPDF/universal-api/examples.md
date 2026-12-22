@@ -7,23 +7,25 @@ These examples use the MindCloud API key and Nutrient - Convert to PDF connectio
 Creates a PDF document from an HTML file in Nutrient.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nutrientConvertToPDF/latest/actions/convert-html-file-to-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nutrientConvertToPDF/actions/convert-html-file-to-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nutrientConvertToPDF/latest/actions/convert-html-file-to-pdf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nutrientConvertToPDF/actions/convert-html-file-to-pdf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

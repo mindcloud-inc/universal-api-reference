@@ -3,29 +3,40 @@
 Removes a project team member from Mendix.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/mendix/latest/actions/remove-project-member
+POST https://connect.mindcloud.co/v2/universal/apps/mendix/actions/remove-project-member/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mendix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mendix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/mendix/latest/actions/remove-project-member?connectionId=$CONNECTION_ID&projectId=d92064a5-b1fd-4be4-97db-53fc90201d1c&userId=6f173f40-9e5d-4be0-b698-9ab965c0a31d" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mendix/actions/remove-project-member/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "d92064a5-b1fd-4be4-97db-53fc90201d1c",
+    "userId": "6f173f40-9e5d-4be0-b698-9ab965c0a31d"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "d92064a5-b1fd-4be4-97db-53fc90201d1c",
-  "userId": "6f173f40-9e5d-4be0-b698-9ab965c0a31d"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mendix/latest/actions/remove-project-member?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mendix/actions/remove-project-member/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "d92064a5-b1fd-4be4-97db-53fc90201d1c",
+      "userId": "6f173f40-9e5d-4be0-b698-9ab965c0a31d"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

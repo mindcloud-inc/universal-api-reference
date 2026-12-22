@@ -3,29 +3,40 @@
 Retrieves a walking, driving, or cycling route from OneMap SG.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/route-walk-drive-cycle
+POST https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/route-walk-drive-cycle/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OneMap SG `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OneMap SG `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/route-walk-drive-cycle?connectionId=$CONNECTION_ID&start=1.319728%2C103.8421&end=1.319728905%2C103.8421581" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/route-walk-drive-cycle/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "start": "1.319728,103.8421",
+    "end": "1.319728905,103.8421581"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "start": "1.319728,103.8421",
-  "end": "1.319728905,103.8421581"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/route-walk-drive-cycle?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/route-walk-drive-cycle/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "start": "1.319728,103.8421",
+      "end": "1.319728905,103.8421581"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

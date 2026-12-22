@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Dataway connection described in [au
 Retrieves the current vendor balance from Dataway.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataway/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataway/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dataway/latest/actions/get-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataway/actions/get-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,20 +56,22 @@ See the full [Get Balance action reference](actions/get-balance.md), or [try it 
 Creates a new vend transaction in Dataway.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dataway/latest/actions/vend-service" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataway/actions/vend-service/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "service_slug": "string",
-  "biller_identifier": "string",
-  "amount": "string",
-  "reference": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "service_slug": "string",
+    "biller_identifier": "string",
+    "amount": "string",
+    "reference": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataway/latest/actions/vend-service', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataway/actions/vend-service/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,10 +79,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dataway/
   },
   body: JSON.stringify({
     connectionId,
-    "service_slug": "string",
-    "biller_identifier": "string",
-    "amount": "string",
-    "reference": "string"
+    arguments: {
+      "service_slug": "string",
+      "biller_identifier": "string",
+      "amount": "string",
+      "reference": "string"
+    }
   })
 });
 

@@ -3,29 +3,40 @@
 
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/instatus/latest/actions/delete-maintenance
+POST https://connect.mindcloud.co/v2/universal/apps/instatus/actions/delete-maintenance/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Instatus `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Instatus `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/instatus/latest/actions/delete-maintenance?connectionId=$CONNECTION_ID&pageId=string&maintenanceId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instatus/actions/delete-maintenance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pageId": "string",
+    "maintenanceId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "pageId": "string",
-  "maintenanceId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/instatus/latest/actions/delete-maintenance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instatus/actions/delete-maintenance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "pageId": "string",
+      "maintenanceId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

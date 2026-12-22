@@ -11,69 +11,76 @@ Manage rental inventory, orders, customers, and payments
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Items](actions/list-items.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/booqable/latest/actions/list-items?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/booqable/actions/list-items/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (23)
 
 ### Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Availability](actions/get-product-availability.md) | GET | Retrieves availability for a product in Booqable. |
+| [Get Product Availability](actions/get-product-availability.md) | read | Retrieves availability for a product in Booqable. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Booqable. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Booqable. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customer records from Booqable. |
-| [Search Customers](actions/search-customers.md) | GET | Finds customers in Booqable by search criteria. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Booqable. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Booqable. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Booqable. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customer records from Booqable. |
+| [Search Customers](actions/search-customers.md) | read | Finds customers in Booqable by search criteria. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Booqable. |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Item](actions/get-item.md) | GET | Retrieves an item from Booqable. |
-| [List Items](actions/list-items.md) | GET | Retrieves item records from Booqable. |
-| [Search Items](actions/search-items.md) | GET | Finds items in Booqable by search criteria. |
+| [Get Item](actions/get-item.md) | read | Retrieves an item from Booqable. |
+| [List Items](actions/list-items.md) | read | Retrieves item records from Booqable. |
+| [Search Items](actions/search-items.md) | read | Finds items in Booqable by search criteria. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in Booqable. |
-| [Get New Order](actions/get-new-order.md) | GET | Retrieves an existing or new order for the current employee in Booqable. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Booqable. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves order records from Booqable. |
-| [Search Orders](actions/search-orders.md) | GET | Finds orders in Booqable by search criteria. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in Booqable. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in Booqable. |
+| [Get New Order](actions/get-new-order.md) | read | Retrieves an existing or new order for the current employee in Booqable. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Booqable. |
+| [List Orders](actions/list-orders.md) | read | Retrieves order records from Booqable. |
+| [Search Orders](actions/search-orders.md) | read | Finds orders in Booqable by search criteria. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in Booqable. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in Booqable. |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Booqable. |
-| [List Products](actions/list-products.md) | GET | Retrieves product records from Booqable. |
-| [Search Products](actions/search-products.md) | GET | Finds products in Booqable by search criteria. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in Booqable. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in Booqable. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Booqable. |
+| [List Products](actions/list-products.md) | read | Retrieves product records from Booqable. |
+| [Search Products](actions/search-products.md) | read | Finds products in Booqable by search criteria. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in Booqable. |
 
 ### Stock Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stock Item](actions/get-stock-item.md) | GET | Retrieves a stock item from Booqable. |
-| [List Stock Items](actions/list-stock-items.md) | GET | Retrieves stock item records from Booqable. |
-| [Update Stock Item](actions/update-stock-item.md) | PUT | Updates an existing stock item in Booqable. |
+| [Get Stock Item](actions/get-stock-item.md) | read | Retrieves a stock item from Booqable. |
+| [List Stock Items](actions/list-stock-items.md) | read | Retrieves stock item records from Booqable. |
+| [Update Stock Item](actions/update-stock-item.md) | update | Updates an existing stock item in Booqable. |
 

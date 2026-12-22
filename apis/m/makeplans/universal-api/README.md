@@ -11,80 +11,85 @@ Scheduling and booking platform for appointments, classes, events, customers, re
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Services](actions/list-services.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/makeplans/latest/actions/list-services?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/makeplans/actions/list-services/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Booking](actions/cancel-booking.md) | PUT | Cancels an existing booking in Makeplans. |
-| [Create Booking](actions/create-booking.md) | POST | Creates a new booking in Makeplans. |
-| [Get Booking](actions/get-booking.md) | GET | Retrieves a booking from Makeplans. |
-| [List Bookings](actions/list-bookings.md) | GET | Retrieves bookings from Makeplans. |
-| [Update Booking](actions/update-booking.md) | PUT | Updates an existing booking in Makeplans. |
+| [Cancel Booking](actions/cancel-booking.md) | update | Cancels an existing booking in Makeplans. |
+| [Create Booking](actions/create-booking.md) | create | Creates a new booking in Makeplans. |
+| [Get Booking](actions/get-booking.md) | read | Retrieves a booking from Makeplans. |
+| [List Bookings](actions/list-bookings.md) | read | Retrieves bookings from Makeplans. |
+| [Update Booking](actions/update-booking.md) | update | Updates an existing booking in Makeplans. |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from Makeplans. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from Makeplans. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in Makeplans. |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from Makeplans. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from Makeplans. |
-| [Update Event](actions/update-event.md) | PUT | Updates an existing event in Makeplans. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in Makeplans. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from Makeplans. |
+| [List Events](actions/list-events.md) | read | Retrieves events from Makeplans. |
+| [Update Event](actions/update-event.md) | update | Updates an existing event in Makeplans. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Makeplans. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Makeplans. |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person](actions/create-person.md) | POST | Creates a new person in Makeplans. |
-| [Get Person](actions/get-person.md) | GET | Retrieves a person from Makeplans. |
-| [List People](actions/list-people.md) | GET | Retrieves people from Makeplans. |
-| [Update Person](actions/update-person.md) | PUT | Updates an existing person in Makeplans. |
+| [Create Person](actions/create-person.md) | create | Creates a new person in Makeplans. |
+| [Get Person](actions/get-person.md) | read | Retrieves a person from Makeplans. |
+| [List People](actions/list-people.md) | read | Retrieves people from Makeplans. |
+| [Update Person](actions/update-person.md) | update | Updates an existing person in Makeplans. |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Resource](actions/create-resource.md) | POST | Creates a new resource in Makeplans. |
-| [Get Resource](actions/get-resource.md) | GET | Retrieves a resource from Makeplans. |
-| [List Resources](actions/list-resources.md) | GET | Retrieves resources from Makeplans. |
-| [Update Resource](actions/update-resource.md) | PUT | Updates an existing resource in Makeplans. |
+| [Create Resource](actions/create-resource.md) | create | Creates a new resource in Makeplans. |
+| [Get Resource](actions/get-resource.md) | read | Retrieves a resource from Makeplans. |
+| [List Resources](actions/list-resources.md) | read | Retrieves resources from Makeplans. |
+| [Update Resource](actions/update-resource.md) | update | Updates an existing resource in Makeplans. |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Service](actions/create-service.md) | POST | Creates a new service in Makeplans. |
-| [Get Service](actions/get-service.md) | GET | Retrieves a service from Makeplans. |
-| [List Services](actions/list-services.md) | GET | Retrieves services from Makeplans. |
-| [Update Service](actions/update-service.md) | PUT | Updates an existing service in Makeplans. |
+| [Create Service](actions/create-service.md) | create | Creates a new service in Makeplans. |
+| [Get Service](actions/get-service.md) | read | Retrieves a service from Makeplans. |
+| [List Services](actions/list-services.md) | read | Retrieves services from Makeplans. |
+| [Update Service](actions/update-service.md) | update | Updates an existing service in Makeplans. |
 
 ### Slot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Service Slots](actions/list-service-slots.md) | GET | Retrieves available service slots from Makeplans. |
+| [List Service Slots](actions/list-service-slots.md) | read | Retrieves available service slots from Makeplans. |
 

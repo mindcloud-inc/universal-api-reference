@@ -3,30 +3,42 @@
 Retrieves the sales plot series report from MoySklad.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/get-sales-plot-series-report
+POST https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/get-sales-plot-series-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MoySklad `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MoySklad `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/get-sales-plot-series-report?connectionId=$CONNECTION_ID&interval=day&momentFrom=2026-01-01%2000%3A00%3A00&momentTo=2026-12-31%2023%3A59%3A59" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/get-sales-plot-series-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "interval": "day",
+    "momentFrom": "2026-01-01 00:00:00",
+    "momentTo": "2026-12-31 23:59:59"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "interval": "day",
-  "momentFrom": "2026-01-01 00:00:00",
-  "momentTo": "2026-12-31 23:59:59"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/moySklad/latest/actions/get-sales-plot-series-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moySklad/actions/get-sales-plot-series-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "interval": "day",
+      "momentFrom": "2026-01-01 00:00:00",
+      "momentTo": "2026-12-31 23:59:59"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

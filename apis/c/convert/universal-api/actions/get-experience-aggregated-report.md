@@ -3,29 +3,40 @@
 Retrieves an aggregated report for a Convert experience.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/convert/latest/actions/get-experience-aggregated-report
+POST https://connect.mindcloud.co/v2/universal/apps/convert/actions/get-experience-aggregated-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Convert `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Convert `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/convert/latest/actions/get-experience-aggregated-report?connectionId=$CONNECTION_ID&projectId=string&experienceId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convert/actions/get-experience-aggregated-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "experienceId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "string",
-  "experienceId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/convert/latest/actions/get-experience-aggregated-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convert/actions/get-experience-aggregated-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "string",
+      "experienceId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

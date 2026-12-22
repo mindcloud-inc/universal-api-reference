@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Karma CRM connection described in [
 Retrieves social account types from Karma CRM.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/karmaCRM/latest/actions/list-social-account-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/karmaCRM/actions/list-social-account-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/karmaCRM/latest/actions/list-social-account-types?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/karmaCRM/actions/list-social-account-types/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [List Social Account Types action reference](actions/list-social-ac
 Applies a campaign to a record in Karma CRM.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/karmaCRM/latest/actions/apply-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/karmaCRM/actions/apply-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignEntry": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignEntry": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/karmaCRM/latest/actions/apply-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/karmaCRM/actions/apply-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/karmaCRM
   },
   body: JSON.stringify({
     connectionId,
-    "campaignEntry": {}
+    arguments: {
+      "campaignEntry": {}
+    }
   })
 });
 

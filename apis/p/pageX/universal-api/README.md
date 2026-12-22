@@ -11,18 +11,19 @@ PageX is a CRM and digital-business platform for managing leads, landing pages, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Add Lead](actions/add-lead.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pageX/latest/actions/add-lead" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pageX/actions/add-lead/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
@@ -30,7 +31,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/pageX/latest/actions/add
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Lead](actions/add-lead.md) | POST |  |
+| [Add Lead](actions/add-lead.md) | create |  |
 

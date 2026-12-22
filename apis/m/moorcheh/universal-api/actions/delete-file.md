@@ -3,29 +3,40 @@
 Deletes files from a Moorcheh namespace in storage.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/moorcheh/latest/actions/delete-file
+POST https://connect.mindcloud.co/v2/universal/apps/moorcheh/actions/delete-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Moorcheh `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Moorcheh `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/moorcheh/latest/actions/delete-file?connectionId=$CONNECTION_ID&namespace_name=Ava%20Chen&file_name=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moorcheh/actions/delete-file/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "namespace_name": "Ava Chen",
+    "file_name": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "namespace_name": "Ava Chen",
-  "file_name": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/moorcheh/latest/actions/delete-file?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moorcheh/actions/delete-file/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "namespace_name": "Ava Chen",
+      "file_name": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

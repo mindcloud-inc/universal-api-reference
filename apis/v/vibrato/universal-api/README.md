@@ -11,64 +11,69 @@ Vibrato provides an API for managing AI phone calls, contacts, reusable task tem
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vibrato/latest/actions/list-contacts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vibrato/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create call](actions/create-call.md) | POST | Creates a new call in Vibrato. |
-| [Delete call](actions/delete-call.md) | DELETE | Deletes an existing call from Vibrato. |
-| [End call](actions/end-call.md) | PUT | Ends an existing call in Vibrato. |
-| [List calls](actions/list-calls.md) | GET | Retrieves a list of calls from Vibrato. |
-| [Retrieve call](actions/retrieve-call.md) | GET | Retrieves a specific call from Vibrato. |
-| [Update call](actions/update-call.md) | PUT | Updates an existing call in Vibrato. |
+| [Create call](actions/create-call.md) | create | Creates a new call in Vibrato. |
+| [Delete call](actions/delete-call.md) | delete | Deletes an existing call from Vibrato. |
+| [End call](actions/end-call.md) | update | Ends an existing call in Vibrato. |
+| [List calls](actions/list-calls.md) | read | Retrieves a list of calls from Vibrato. |
+| [Retrieve call](actions/retrieve-call.md) | read | Retrieves a specific call from Vibrato. |
+| [Update call](actions/update-call.md) | update | Updates an existing call in Vibrato. |
 
 ### Call Transcript
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get call transcript](actions/get-call-transcript.md) | GET | Retrieves the transcript for a specific Vibrato call. |
+| [Get call transcript](actions/get-call-transcript.md) | read | Retrieves the transcript for a specific Vibrato call. |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create campaign](actions/create-campaign.md) | POST | Creates a new campaign in Vibrato. |
-| [Delete campaign](actions/delete-campaign.md) | DELETE | Deletes an existing campaign from Vibrato. |
-| [List campaigns](actions/list-campaigns.md) | GET | Retrieves a list of campaigns from Vibrato. |
-| [Retrieve campaign](actions/retrieve-campaign.md) | GET | Retrieves a specific campaign from Vibrato. |
-| [Update campaign](actions/update-campaign.md) | PUT | Updates an existing campaign in Vibrato. |
+| [Create campaign](actions/create-campaign.md) | create | Creates a new campaign in Vibrato. |
+| [Delete campaign](actions/delete-campaign.md) | delete | Deletes an existing campaign from Vibrato. |
+| [List campaigns](actions/list-campaigns.md) | read | Retrieves a list of campaigns from Vibrato. |
+| [Retrieve campaign](actions/retrieve-campaign.md) | read | Retrieves a specific campaign from Vibrato. |
+| [Update campaign](actions/update-campaign.md) | update | Updates an existing campaign in Vibrato. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create contact](actions/create-contact.md) | POST | Creates a new contact in Vibrato. |
-| [Delete contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Vibrato. |
-| [List contacts](actions/list-contacts.md) | GET | Retrieves a list of contacts from Vibrato. |
-| [Retrieve contact](actions/retrieve-contact.md) | GET | Retrieves a specific contact from Vibrato. |
-| [Update contact](actions/update-contact.md) | PUT | Updates an existing contact in Vibrato. |
+| [Create contact](actions/create-contact.md) | create | Creates a new contact in Vibrato. |
+| [Delete contact](actions/delete-contact.md) | delete | Deletes an existing contact from Vibrato. |
+| [List contacts](actions/list-contacts.md) | read | Retrieves a list of contacts from Vibrato. |
+| [Retrieve contact](actions/retrieve-contact.md) | read | Retrieves a specific contact from Vibrato. |
+| [Update contact](actions/update-contact.md) | update | Updates an existing contact in Vibrato. |
 
 ### Task Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create task template](actions/create-task-template.md) | POST | Creates a new task template in Vibrato. |
-| [Create task template from call](actions/create-task-template-from-call.md) | POST | Creates a task template from a Vibrato call. |
-| [Delete task template](actions/delete-task-template.md) | DELETE | Deletes an existing task template from Vibrato. |
-| [List task templates](actions/list-task-templates.md) | GET | Retrieves a list of task templates from Vibrato. |
-| [Retrieve task template](actions/retrieve-task-template.md) | GET | Retrieves a specific task template from Vibrato. |
-| [Update task template](actions/update-task-template.md) | PUT | Updates an existing task template in Vibrato. |
+| [Create task template](actions/create-task-template.md) | create | Creates a new task template in Vibrato. |
+| [Create task template from call](actions/create-task-template-from-call.md) | create | Creates a task template from a Vibrato call. |
+| [Delete task template](actions/delete-task-template.md) | delete | Deletes an existing task template from Vibrato. |
+| [List task templates](actions/list-task-templates.md) | read | Retrieves a list of task templates from Vibrato. |
+| [Retrieve task template](actions/retrieve-task-template.md) | read | Retrieves a specific task template from Vibrato. |
+| [Update task template](actions/update-task-template.md) | update | Updates an existing task template in Vibrato. |
 

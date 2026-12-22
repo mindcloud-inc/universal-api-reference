@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Circle connection described in [aut
 Retrieves basic post details from Circle by ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/circle/latest/actions/get-basic-post?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circle/actions/get-basic-post/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/circle/latest/actions/get-basic-post?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circle/actions/get-basic-post/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -87,18 +97,20 @@ See the full [Get Basic Post action reference](actions/get-basic-post.md), or [t
 Creates a new space membership in Circle.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/circle/latest/actions/add-space-member" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circle/actions/add-space-member/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "spaceId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "spaceId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/circle/latest/actions/add-space-member', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circle/actions/add-space-member/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -106,8 +118,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/circle/l
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "spaceId": 1
+    arguments: {
+      "email": "ava@example.com",
+      "spaceId": 1
+    }
   })
 });
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Storyscale connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/storyscale/latest/actions/search-experiences-sequences-and-assets?connectionId=$CONNECTION_ID&query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/storyscale/actions/search-experiences-sequences-and-assets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/storyscale/latest/actions/search-experiences-sequences-and-assets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/storyscale/actions/search-experiences-sequences-and-assets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,23 +58,25 @@ See the full [Search Experiences, Sequences, and Assets action reference](action
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/storyscale/latest/actions/add-assets-to-sequences" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/storyscale/actions/add-assets-to-sequences/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/storyscale/latest/actions/add-assets-to-sequences', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/storyscale/actions/add-assets-to-sequences/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

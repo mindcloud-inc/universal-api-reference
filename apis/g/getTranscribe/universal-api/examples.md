@@ -7,19 +7,26 @@ These examples use the MindCloud API key and GetTranscribe connection described 
 Retrieves folders from GetTranscribe.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/getTranscribe/latest/actions/list-folders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/getTranscribe/actions/list-folders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/getTranscribe/latest/actions/list-folders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/getTranscribe/actions/list-folders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,17 +59,19 @@ See the full [List Folders action reference](actions/list-folders.md), or [try i
 Creates a folder in GetTranscribe.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/getTranscribe/latest/actions/create-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/getTranscribe/actions/create-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/getTranscribe/latest/actions/create-folder', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/getTranscribe/actions/create-folder/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,7 +79,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/getTrans
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

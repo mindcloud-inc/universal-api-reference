@@ -11,101 +11,106 @@ Revel Digital is a digital signage and media distribution platform with REST API
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Details](actions/get-account-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/revelDigital/latest/actions/get-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/revelDigital/actions/get-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Actions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Commands to Multiple Devices](actions/send-commands-to-multiple-devices.md) | POST |  |
+| [Send Commands to Multiple Devices](actions/send-commands-to-multiple-devices.md) | create |  |
 
 ### Alerts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Alert](actions/get-alert.md) | GET |  |
-| [List Alerts](actions/list-alerts.md) | GET |  |
-| [Update Alert](actions/update-alert.md) | PUT |  |
+| [Get Alert](actions/get-alert.md) | read |  |
+| [List Alerts](actions/list-alerts.md) | read |  |
+| [Update Alert](actions/update-alert.md) | update |  |
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Media Item](actions/get-media-item.md) | GET |  |
-| [List Media](actions/list-media.md) | GET |  |
-| [Update Media Item](actions/update-media-item.md) | PUT |  |
+| [Get Media Item](actions/get-media-item.md) | read |  |
+| [List Media](actions/list-media.md) | read |  |
+| [Update Media Item](actions/update-media-item.md) | update |  |
 
 ### Audit Logs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Audit Event](actions/get-audit-event.md) | GET |  |
-| [List Audit Events](actions/list-audit-events.md) | GET |  |
+| [Get Audit Event](actions/get-audit-event.md) | read |  |
+| [List Audit Events](actions/list-audit-events.md) | read |  |
 
 ### Datasets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Data Table](actions/create-data-table.md) | POST |  |
-| [Get Data Table](actions/get-data-table.md) | GET |  |
-| [List Data Tables](actions/list-data-tables.md) | GET |  |
-| [Update Data Table](actions/update-data-table.md) | PUT |  |
+| [Create Data Table](actions/create-data-table.md) | create |  |
+| [Get Data Table](actions/get-data-table.md) | read |  |
+| [List Data Tables](actions/list-data-tables.md) | read |  |
+| [Update Data Table](actions/update-data-table.md) | update |  |
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Device](actions/get-device.md) | GET |  |
-| [List Devices](actions/list-devices.md) | GET |  |
-| [Update Device](actions/update-device.md) | PUT |  |
+| [Get Device](actions/get-device.md) | read |  |
+| [List Devices](actions/list-devices.md) | read |  |
+| [Update Device](actions/update-device.md) | update |  |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Device Groups](actions/list-device-groups.md) | GET |  |
+| [List Device Groups](actions/list-device-groups.md) | read |  |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Data Table Row](actions/create-data-table-row.md) | POST |  |
-| [Delete Data Table Row](actions/delete-data-table-row.md) | DELETE |  |
-| [Get Data Table Row](actions/get-data-table-row.md) | GET |  |
-| [List Data Table Rows](actions/list-data-table-rows.md) | GET |  |
-| [Update Data Table Row](actions/update-data-table-row.md) | PUT |  |
+| [Create Data Table Row](actions/create-data-table-row.md) | create |  |
+| [Delete Data Table Row](actions/delete-data-table-row.md) | delete |  |
+| [Get Data Table Row](actions/get-data-table-row.md) | read |  |
+| [List Data Table Rows](actions/list-data-table-rows.md) | read |  |
+| [Update Data Table Row](actions/update-data-table-row.md) | update |  |
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Playlist](actions/get-playlist.md) | GET |  |
-| [List Playlists](actions/list-playlists.md) | GET |  |
-| [Replace Playlist](actions/replace-playlist.md) | PUT |  |
+| [Get Playlist](actions/get-playlist.md) | read |  |
+| [List Playlists](actions/list-playlists.md) | read |  |
+| [Replace Playlist](actions/replace-playlist.md) | update |  |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Details](actions/get-account-details.md) | GET |  |
-| [List Organizations](actions/list-organizations.md) | GET |  |
-| [Update Account](actions/update-account.md) | PUT |  |
+| [Get Account Details](actions/get-account-details.md) | read |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
+| [Update Account](actions/update-account.md) | update |  |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Schedule](actions/get-schedule.md) | GET |  |
-| [List Schedules](actions/list-schedules.md) | GET |  |
+| [Get Schedule](actions/get-schedule.md) | read |  |
+| [List Schedules](actions/list-schedules.md) | read |  |
 

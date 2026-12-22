@@ -11,96 +11,101 @@ Rocketadmin is an AI-powered admin panel for databases with REST API access for 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check API Key](actions/check-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rocketadmin/latest/actions/check-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rocketadmin/actions/check-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check API Key](actions/check-api-key.md) | GET |  |
-| [Create API Key](actions/create-api-key.md) | POST |  |
-| [Delete API Key](actions/delete-api-key.md) | DELETE |  |
-| [Get API Key](actions/get-api-key.md) | GET |  |
-| [List API Keys](actions/list-api-keys.md) | GET |  |
+| [Check API Key](actions/check-api-key.md) | read |  |
+| [Create API Key](actions/create-api-key.md) | create |  |
+| [Delete API Key](actions/delete-api-key.md) | delete |  |
+| [Get API Key](actions/get-api-key.md) | read |  |
+| [List API Keys](actions/list-api-keys.md) | read |  |
 
 ### Audit Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connection Logs](actions/list-connection-logs.md) | GET |  |
+| [List Connection Logs](actions/list-connection-logs.md) | read |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Company](actions/get-current-company.md) | GET |  |
-| [Get Current Company Full Info](actions/get-current-company-full-info.md) | GET |  |
+| [Get Current Company](actions/get-current-company.md) | read |  |
+| [Get Current Company Full Info](actions/get-current-company-full-info.md) | read |  |
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Connection](actions/get-connection.md) | GET |  |
-| [Get Connection Properties](actions/get-connection-properties.md) | GET |  |
-| [List Connections](actions/list-connections.md) | GET |  |
+| [Get Connection](actions/get-connection.md) | read |  |
+| [Get Connection Properties](actions/get-connection-properties.md) | read |  |
+| [List Connections](actions/list-connections.md) | read |  |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connection Groups](actions/list-connection-groups.md) | GET |  |
+| [List Connection Groups](actions/list-connection-groups.md) | read |  |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Table Row](actions/add-table-row.md) | POST |  |
-| [Delete Table Row](actions/delete-table-row.md) | DELETE |  |
-| [Delete Table Rows](actions/delete-table-rows.md) | DELETE |  |
-| [Get Table Row By Primary Key](actions/get-table-row-by-primary-key.md) | GET |  |
-| [List Table Rows](actions/list-table-rows.md) | GET |  |
-| [Search Table Rows](actions/search-table-rows.md) | GET |  |
-| [Update Table Row](actions/update-table-row.md) | PUT |  |
-| [Update Table Rows](actions/update-table-rows.md) | PUT |  |
+| [Add Table Row](actions/add-table-row.md) | create |  |
+| [Delete Table Row](actions/delete-table-row.md) | delete |  |
+| [Delete Table Rows](actions/delete-table-rows.md) | delete |  |
+| [Get Table Row By Primary Key](actions/get-table-row-by-primary-key.md) | read |  |
+| [List Table Rows](actions/list-table-rows.md) | read |  |
+| [Search Table Rows](actions/search-table-rows.md) | read |  |
+| [Update Table Row](actions/update-table-row.md) | update |  |
+| [Update Table Rows](actions/update-table-rows.md) | update |  |
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Table Structure](actions/get-table-structure.md) | GET |  |
-| [List Connection Tables](actions/list-connection-tables.md) | GET |  |
-| [List Connection Tables V2](actions/list-connection-tables-v2.md) | GET |  |
+| [Get Table Structure](actions/get-table-structure.md) | read |  |
+| [List Connection Tables](actions/list-connection-tables.md) | read |  |
+| [List Connection Tables V2](actions/list-connection-tables-v2.md) | read |  |
 
 ### Queries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Table Filter](actions/get-table-filter.md) | GET |  |
-| [List Table Filters](actions/list-table-filters.md) | GET |  |
+| [Get Table Filter](actions/get-table-filter.md) | read |  |
+| [List Table Filters](actions/list-table-filters.md) | read |  |
 
 ### Query
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Saved Queries](actions/list-saved-queries.md) | GET |  |
+| [List Saved Queries](actions/list-saved-queries.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Get User Session Settings](actions/get-user-session-settings.md) | GET |  |
-| [List Company Users](actions/list-company-users.md) | GET |  |
-| [List Connection Users](actions/list-connection-users.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Get User Session Settings](actions/get-user-session-settings.md) | read |  |
+| [List Company Users](actions/list-company-users.md) | read |  |
+| [List Connection Users](actions/list-connection-users.md) | read |  |
 

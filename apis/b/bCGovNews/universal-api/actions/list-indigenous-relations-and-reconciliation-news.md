@@ -3,27 +3,34 @@
 Retrieves Indigenous Relations and Reconciliation announcements from BC Gov News.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/bCGovNews/latest/actions/list-indigenous-relations-and-reconciliation-news
+POST https://connect.mindcloud.co/v2/universal/apps/bCGovNews/actions/list-indigenous-relations-and-reconciliation-news/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BC Gov News `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BC Gov News `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bCGovNews/latest/actions/list-indigenous-relations-and-reconciliation-news?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bCGovNews/actions/list-indigenous-relations-and-reconciliation-news/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bCGovNews/latest/actions/list-indigenous-relations-and-reconciliation-news?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bCGovNews/actions/list-indigenous-relations-and-reconciliation-news/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();

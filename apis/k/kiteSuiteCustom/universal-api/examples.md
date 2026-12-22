@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Kite Suite connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/list-teams?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/list-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/list-teams?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/list-teams/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,22 +63,24 @@ See the full [List Teams action reference](actions/list-teams.md), or [try it in
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/a-pi-to-create-a-new-gantt-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/a-pi-to-create-a-new-gantt-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "title": "string",
-  "projectID": "string",
-  "createdBy": "string",
-  "isEnable": true,
-  "view": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {},
+    "title": "string",
+    "projectID": "string",
+    "createdBy": "string",
+    "isEnable": true,
+    "view": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/a-pi-to-create-a-new-gantt-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/a-pi-to-create-a-new-gantt-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,12 +88,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuit
   },
   body: JSON.stringify({
     connectionId,
-    "body": {},
-    "title": "string",
-    "projectID": "string",
-    "createdBy": "string",
-    "isEnable": true,
-    "view": "string"
+    arguments: {
+      "body": {},
+      "title": "string",
+      "projectID": "string",
+      "createdBy": "string",
+      "isEnable": true,
+      "view": "string"
+    }
   })
 });
 

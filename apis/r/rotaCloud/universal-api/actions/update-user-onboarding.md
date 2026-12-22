@@ -3,44 +3,20 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/rotaCloud/latest/actions/update-user-onboarding
+POST https://connect.mindcloud.co/v2/universal/apps/rotaCloud/actions/update-user-onboarding/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RotaCloud `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RotaCloud `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rotaCloud/latest/actions/update-user-onboarding" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rotaCloud/actions/update-user-onboarding/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1,
-  "title": "string",
-  "gender": "string",
-  "dob": "string",
-  "address1": "string",
-  "address2": "string",
-  "county": "string",
-  "phone": "string",
-  "postcode": "string",
-  "city": "string",
-  "emergencyContactName": "Ava Chen",
-  "emergencyContactPhone": "string",
-  "emergencyContactRelationship": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rotaCloud/latest/actions/update-user-onboarding', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "id": 1,
     "title": "string",
     "gender": "string",
@@ -54,6 +30,34 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rotaClou
     "emergencyContactName": "Ava Chen",
     "emergencyContactPhone": "string",
     "emergencyContactRelationship": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rotaCloud/actions/update-user-onboarding/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": 1,
+      "title": "string",
+      "gender": "string",
+      "dob": "string",
+      "address1": "string",
+      "address2": "string",
+      "county": "string",
+      "phone": "string",
+      "postcode": "string",
+      "city": "string",
+      "emergencyContactName": "Ava Chen",
+      "emergencyContactPhone": "string",
+      "emergencyContactRelationship": "string"
+    }
   })
 });
 
@@ -62,7 +66,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SalesapCRM connection described in 
 Retrieves the current token details from SalesapCRM.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesapCRM/latest/actions/get-current-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesapCRM/actions/get-current-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/salesapCRM/latest/actions/get-current-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesapCRM/actions/get-current-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,17 +64,19 @@ See the full [Get Current Token action reference](actions/get-current-token.md),
 Creates a company in SalesapCRM.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salesapCRM/latest/actions/create-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesapCRM/actions/create-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesapCRM/latest/actions/create-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesapCRM/actions/create-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,7 +84,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salesapC
   },
   body: JSON.stringify({
     connectionId,
-    "data": {}
+    arguments: {
+      "data": {}
+    }
   })
 });
 

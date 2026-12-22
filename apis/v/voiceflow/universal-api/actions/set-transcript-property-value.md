@@ -3,27 +3,29 @@
 Sets a transcript property value in Voiceflow.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/voiceflow/latest/actions/set-transcript-property-value
+POST https://connect.mindcloud.co/v2/universal/apps/voiceflow/actions/set-transcript-property-value/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Voiceflow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Voiceflow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voiceflow/latest/actions/set-transcript-property-value" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voiceflow/actions/set-transcript-property-value/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "propertyId": "prop_1234567890",
-  "transcriptId": "transcript_1234567890",
-  "value": "pass"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "propertyId": "prop_1234567890",
+    "transcriptId": "transcript_1234567890",
+    "value": "pass"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceflow/latest/actions/set-transcript-property-value', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voiceflow/actions/set-transcript-property-value/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceflo
   },
   body: JSON.stringify({
     connectionId,
-    "propertyId": "prop_1234567890",
-    "transcriptId": "transcript_1234567890",
-    "value": "pass"
+    arguments: {
+      "propertyId": "prop_1234567890",
+      "transcriptId": "transcript_1234567890",
+      "value": "pass"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

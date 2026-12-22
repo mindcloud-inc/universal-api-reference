@@ -3,29 +3,40 @@
 
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/placker/latest/actions/remove-card-label
+POST https://connect.mindcloud.co/v2/universal/apps/placker/actions/remove-card-label/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Placker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Placker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/placker/latest/actions/remove-card-label?connectionId=$CONNECTION_ID&card=12345&label=bug" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placker/actions/remove-card-label/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "card": "12345",
+    "label": "bug"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "card": "12345",
-  "label": "bug"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/placker/latest/actions/remove-card-label?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/placker/actions/remove-card-label/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "card": "12345",
+      "label": "bug"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

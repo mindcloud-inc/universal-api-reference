@@ -11,116 +11,121 @@ Productify.ai is an API-first product data platform for transforming product ima
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Balance](actions/get-account-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/productifyai/latest/actions/get-account-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productifyai/actions/get-account-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Account Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Balance](actions/get-account-balance.md) | GET |  |
+| [Get Account Balance](actions/get-account-balance.md) | read |  |
 
 ### Batch Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Digitisation Batch](actions/create-digitisation-batch.md) | POST |  |
-| [Create Ecommerce Batch](actions/create-ecommerce-batch.md) | POST |  |
-| [Create Generate Batch](actions/create-generate-batch.md) | POST |  |
-| [Create Text Transform Batch](actions/create-text-transform-batch.md) | POST |  |
+| [Create Digitisation Batch](actions/create-digitisation-batch.md) | create |  |
+| [Create Ecommerce Batch](actions/create-ecommerce-batch.md) | create |  |
+| [Create Generate Batch](actions/create-generate-batch.md) | create |  |
+| [Create Text Transform Batch](actions/create-text-transform-batch.md) | create |  |
 
 ### Batch Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Digitisation Batch Results](actions/get-digitisation-batch-results.md) | GET |  |
-| [Get Digitisation Batch Results With GET](actions/get-digitisation-batch-results-with-get.md) | GET |  |
-| [Get Ecommerce Batch Results](actions/get-ecommerce-batch-results.md) | GET |  |
-| [Get Generate Batch Results](actions/get-generate-batch-results.md) | GET |  |
-| [Get Generate Batch Results With GET](actions/get-generate-batch-results-with-get.md) | GET |  |
-| [Get Text Transform Batch Results](actions/get-text-transform-batch-results.md) | GET |  |
-| [Get Text Transform Batch Results With GET](actions/get-text-transform-batch-results-with-get.md) | GET |  |
+| [Get Digitisation Batch Results](actions/get-digitisation-batch-results.md) | read |  |
+| [Get Digitisation Batch Results With GET](actions/get-digitisation-batch-results-with-get.md) | read |  |
+| [Get Ecommerce Batch Results](actions/get-ecommerce-batch-results.md) | read |  |
+| [Get Generate Batch Results](actions/get-generate-batch-results.md) | read |  |
+| [Get Generate Batch Results With GET](actions/get-generate-batch-results-with-get.md) | read |  |
+| [Get Text Transform Batch Results](actions/get-text-transform-batch-results.md) | read |  |
+| [Get Text Transform Batch Results With GET](actions/get-text-transform-batch-results-with-get.md) | read |  |
 
 ### Batch Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Batch Status](actions/get-batch-status.md) | GET |  |
+| [Get Batch Status](actions/get-batch-status.md) | read |  |
 
 ### Bonus Tier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bonus Tiers](actions/list-bonus-tiers.md) | GET |  |
+| [List Bonus Tiers](actions/list-bonus-tiers.md) | read |  |
 
 ### Extraction Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Perform Digitisation Extract](actions/perform-digitisation-extract.md) | POST |  |
+| [Perform Digitisation Extract](actions/perform-digitisation-extract.md) | create |  |
 
 ### Health Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Health](actions/check-health.md) | GET |  |
+| [Check Health](actions/check-health.md) | read |  |
 
 ### Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Languages](actions/list-supported-languages.md) | GET |  |
+| [List Supported Languages](actions/list-supported-languages.md) | read |  |
 
 ### Operation Cost
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Operation Costs](actions/list-operation-costs.md) | GET |  |
+| [List Operation Costs](actions/list-operation-costs.md) | read |  |
 
 ### Product Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Product Categories](actions/list-product-categories.md) | GET |  |
+| [List Product Categories](actions/list-product-categories.md) | read |  |
 
 ### Product Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Perform Ecommerce Generate](actions/perform-ecommerce-generate.md) | POST |  |
-| [Perform Generate](actions/perform-generate.md) | POST |  |
+| [Perform Ecommerce Generate](actions/perform-ecommerce-generate.md) | create |  |
+| [Perform Generate](actions/perform-generate.md) | create |  |
 
 ### System Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run System Test](actions/run-system-test.md) | GET |  |
+| [Run System Test](actions/run-system-test.md) | read |  |
 
 ### Taxonomy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Taxonomies](actions/list-taxonomies.md) | GET |  |
+| [List Taxonomies](actions/list-taxonomies.md) | read |  |
 
 ### Text Transform Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Perform Text Transform](actions/perform-text-transform.md) | POST |  |
+| [Perform Text Transform](actions/perform-text-transform.md) | create |  |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workspace Details](actions/get-workspace-details.md) | GET |  |
+| [Get Workspace Details](actions/get-workspace-details.md) | read |  |
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and smsmode connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smsmode/latest/actions/list-organisations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smsmode/actions/list-organisations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smsmode/latest/actions/list-organisations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smsmode/actions/list-organisations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -93,20 +102,22 @@ See the full [List Organisations action reference](actions/list-organisations.md
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smsmode/latest/actions/create-channel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smsmode/actions/create-channel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organisationId": "string",
-  "name": "Ava Chen",
-  "type": "string",
-  "flow": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organisationId": "string",
+    "name": "Ava Chen",
+    "type": "string",
+    "flow": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smsmode/latest/actions/create-channel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smsmode/actions/create-channel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -114,10 +125,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smsmode/
   },
   body: JSON.stringify({
     connectionId,
-    "organisationId": "string",
-    "name": "Ava Chen",
-    "type": "string",
-    "flow": "string"
+    arguments: {
+      "organisationId": "string",
+      "name": "Ava Chen",
+      "type": "string",
+      "flow": "string"
+    }
   })
 });
 

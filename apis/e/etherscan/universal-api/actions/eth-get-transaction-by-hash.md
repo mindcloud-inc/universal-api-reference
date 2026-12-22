@@ -3,28 +3,38 @@
 Retrieves a transaction by hash from Etherscan.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/etherscan/latest/actions/eth-get-transaction-by-hash
+POST https://connect.mindcloud.co/v2/universal/apps/etherscan/actions/eth-get-transaction-by-hash/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Etherscan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Etherscan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/etherscan/latest/actions/eth-get-transaction-by-hash?connectionId=$CONNECTION_ID&transactionHash=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/etherscan/actions/eth-get-transaction-by-hash/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transactionHash": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "transactionHash": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/etherscan/latest/actions/eth-get-transaction-by-hash?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/etherscan/actions/eth-get-transaction-by-hash/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "transactionHash": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

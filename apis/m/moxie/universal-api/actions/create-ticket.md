@@ -3,28 +3,30 @@
 Creates a new ticket in Moxie.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/moxie/latest/actions/create-ticket
+POST https://connect.mindcloud.co/v2/universal/apps/moxie/actions/create-ticket/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Moxie `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Moxie `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/moxie/latest/actions/create-ticket" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moxie/actions/create-ticket/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userEmail": "ava@example.com",
-  "ticketType": "string",
-  "subject": "string",
-  "comment": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userEmail": "ava@example.com",
+    "ticketType": "string",
+    "subject": "string",
+    "comment": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moxie/latest/actions/create-ticket', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moxie/actions/create-ticket/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/moxie/la
   },
   body: JSON.stringify({
     connectionId,
-    "userEmail": "ava@example.com",
-    "ticketType": "string",
-    "subject": "string",
-    "comment": "string"
+    arguments: {
+      "userEmail": "ava@example.com",
+      "ticketType": "string",
+      "subject": "string",
+      "comment": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

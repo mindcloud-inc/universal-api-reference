@@ -11,86 +11,91 @@ Manage governed infrastructure access, sessions, and service accounts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Info](actions/get-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hoops/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hoops/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Agent Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agent Key](actions/create-agent-key.md) | POST |  |
-| [Delete Agent Key](actions/delete-agent-key.md) | DELETE |  |
-| [List Agent Keys](actions/list-agent-keys.md) | GET |  |
+| [Create Agent Key](actions/create-agent-key.md) | create |  |
+| [Delete Agent Key](actions/delete-agent-key.md) | delete |  |
+| [List Agent Keys](actions/list-agent-keys.md) | read |  |
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Connection](actions/create-connection.md) | POST |  |
-| [Delete Connection](actions/delete-connection.md) | DELETE |  |
-| [Get Connection](actions/get-connection.md) | GET |  |
-| [List Connections](actions/list-connections.md) | GET |  |
-| [Test Connection](actions/test-connection.md) | GET |  |
-| [Update Connection](actions/update-connection.md) | PUT |  |
+| [Create Connection](actions/create-connection.md) | create |  |
+| [Delete Connection](actions/delete-connection.md) | delete |  |
+| [Get Connection](actions/get-connection.md) | read |  |
+| [List Connections](actions/list-connections.md) | read |  |
+| [Test Connection](actions/test-connection.md) | read |  |
+| [Update Connection](actions/update-connection.md) | update |  |
 
 ### Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Review](actions/get-review.md) | GET |  |
-| [List Reviews](actions/list-reviews.md) | GET |  |
-| [Update Review Status](actions/update-review-status.md) | PUT |  |
+| [Get Review](actions/get-review.md) | read |  |
+| [List Reviews](actions/list-reviews.md) | read |  |
+| [Update Review Status](actions/update-review-status.md) | update |  |
 
 ### Runbook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Runbooks](actions/list-runbooks.md) | GET |  |
-| [Runbook Exec](actions/runbook-exec.md) | POST |  |
+| [List Runbooks](actions/list-runbooks.md) | read |  |
+| [Runbook Exec](actions/runbook-exec.md) | create |  |
 
 ### Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search](actions/search.md) | GET |  |
+| [Search](actions/search.md) | read |  |
 
 ### Service Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Service Account](actions/create-service-account.md) | POST |  |
-| [List Service Accounts](actions/list-service-accounts.md) | GET |  |
-| [Update Service Account](actions/update-service-account.md) | PUT |  |
+| [Create Service Account](actions/create-service-account.md) | create |  |
+| [List Service Accounts](actions/list-service-accounts.md) | read |  |
+| [Update Service Account](actions/update-service-account.md) | update |  |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Session](actions/create-session.md) | POST |  |
-| [Get Session](actions/get-session.md) | GET |  |
-| [Kill Session](actions/kill-session.md) | DELETE |  |
-| [List Sessions](actions/list-sessions.md) | GET |  |
-| [Reviewed Exec](actions/reviewed-exec.md) | PUT |  |
-| [Update Session Metadata](actions/update-session-metadata.md) | PUT |  |
+| [Create Session](actions/create-session.md) | create |  |
+| [Get Session](actions/get-session.md) | read |  |
+| [Kill Session](actions/kill-session.md) | delete |  |
+| [List Sessions](actions/list-sessions.md) | read |  |
+| [Reviewed Exec](actions/reviewed-exec.md) | update |  |
+| [Update Session Metadata](actions/update-session-metadata.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST |  |
-| [Delete User](actions/delete-user.md) | DELETE |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [Get User Info](actions/get-user-info.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Delete User](actions/delete-user.md) | delete |  |
+| [Get User](actions/get-user.md) | read |  |
+| [Get User Info](actions/get-user-info.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
+| [Update User](actions/update-user.md) | update |  |
 

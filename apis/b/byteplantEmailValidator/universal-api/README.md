@@ -11,28 +11,35 @@ Validate email addresses and detect disposable, fake, and mistyped emails
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Email Address](actions/verify-email-address.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/byteplantEmailValidator/latest/actions/verify-email-address?connectionId=$CONNECTION_ID&emailAddress=name%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/byteplantEmailValidator/actions/verify-email-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailAddress": "name@example.com"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email Address](actions/verify-email-address.md) | GET | Retrieves email deliverability details from Byteplant Email Validator. |
+| [Verify Email Address](actions/verify-email-address.md) | read | Retrieves email deliverability details from Byteplant Email Validator. |
 
 ### Validation Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bulk Email Validation Task](actions/create-bulk-email-validation-task.md) | POST | Creates a bulk email validation task in Byteplant Email Validator. |
+| [Create Bulk Email Validation Task](actions/create-bulk-email-validation-task.md) | create | Creates a bulk email validation task in Byteplant Email Validator. |
 

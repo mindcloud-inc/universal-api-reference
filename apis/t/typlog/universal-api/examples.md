@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Typlog connection described in [aut
 Retrieves sites from Typlog.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/typlog/latest/actions/list-sites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/typlog/actions/list-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/typlog/latest/actions/list-sites?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/typlog/actions/list-sites/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,21 +68,23 @@ See the full [List Sites action reference](actions/list-sites.md), or [try it in
 Creates a new episode in Typlog.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/typlog/latest/actions/create-episode" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/typlog/actions/create-episode/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "siteId": "4863",
-  "title": "Episode One",
-  "slug": "episode-one",
-  "lang": "en",
-  "format": "markdown"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "siteId": "4863",
+    "title": "Episode One",
+    "slug": "episode-one",
+    "lang": "en",
+    "format": "markdown"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/typlog/latest/actions/create-episode', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/typlog/actions/create-episode/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,11 +92,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/typlog/l
   },
   body: JSON.stringify({
     connectionId,
-    "siteId": "4863",
-    "title": "Episode One",
-    "slug": "episode-one",
-    "lang": "en",
-    "format": "markdown"
+    arguments: {
+      "siteId": "4863",
+      "title": "Episode One",
+      "slug": "episode-one",
+      "lang": "en",
+      "format": "markdown"
+    }
   })
 });
 

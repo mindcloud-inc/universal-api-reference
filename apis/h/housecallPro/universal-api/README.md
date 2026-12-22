@@ -11,79 +11,86 @@ Manage customers, jobs, estimates, employees, and schedules
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Customers](actions/list-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/housecallPro/latest/actions/list-customers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/housecallPro/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (23)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET |  |
+| [Get Company](actions/get-company.md) | read |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
 
 ### Employee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employees](actions/list-employees.md) | GET |  |
+| [List Employees](actions/list-employees.md) | read |  |
 
 ### Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Update Estimate Option Line Items](actions/bulk-update-estimate-option-line-items.md) | PUT |  |
-| [Create Estimate](actions/create-estimate.md) | POST |  |
-| [Get Estimate](actions/get-estimate.md) | GET |  |
-| [List Estimates](actions/list-estimates.md) | GET |  |
+| [Bulk Update Estimate Option Line Items](actions/bulk-update-estimate-option-line-items.md) | update |  |
+| [Create Estimate](actions/create-estimate.md) | create |  |
+| [Get Estimate](actions/get-estimate.md) | read |  |
+| [List Estimates](actions/list-estimates.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
-| [List Job Invoices](actions/list-job-invoices.md) | GET |  |
-| [Preview Invoice by UUID](actions/preview-invoice-by-uuid.md) | GET |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
+| [List Job Invoices](actions/list-job-invoices.md) | read |  |
+| [Preview Invoice by UUID](actions/preview-invoice-by-uuid.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST |  |
-| [Get Job](actions/get-job.md) | GET |  |
-| [List Jobs](actions/list-jobs.md) | GET |  |
-| [Update Job Schedule](actions/update-job-schedule.md) | PUT |  |
+| [Create Job](actions/create-job.md) | create |  |
+| [Get Job](actions/get-job.md) | read |  |
+| [List Jobs](actions/list-jobs.md) | read |  |
+| [Update Job Schedule](actions/update-job-schedule.md) | update |  |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Lead to Estimate or Job](actions/convert-lead-to-estimate-or-job.md) | POST |  |
-| [Create Lead](actions/create-lead.md) | POST |  |
-| [Get Lead](actions/get-lead.md) | GET |  |
-| [List Leads](actions/list-leads.md) | GET |  |
+| [Convert Lead to Estimate or Job](actions/convert-lead-to-estimate-or-job.md) | create |  |
+| [Create Lead](actions/create-lead.md) | create |  |
+| [Get Lead](actions/get-lead.md) | read |  |
+| [List Leads](actions/list-leads.md) | read |  |
 
 ### Schedule Window
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Schedule Windows](actions/schedule-windows.md) | GET |  |
+| [Schedule Windows](actions/schedule-windows.md) | read |  |
 

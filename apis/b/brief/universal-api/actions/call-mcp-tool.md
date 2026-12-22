@@ -3,30 +3,42 @@
 Calls an MCP tool in Brief by name.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/brief/latest/actions/call-mcp-tool
+POST https://connect.mindcloud.co/v2/universal/apps/brief/actions/call-mcp-tool/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Brief `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Brief `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/brief/latest/actions/call-mcp-tool?connectionId=$CONNECTION_ID&id=tool-call&mcpSessionId=string&params.name=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brief/actions/call-mcp-tool/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "tool-call",
+    "mcpSessionId": "string",
+    "params.name": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "tool-call",
-  "mcpSessionId": "string",
-  "params.name": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/brief/latest/actions/call-mcp-tool?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/brief/actions/call-mcp-tool/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "tool-call",
+      "mcpSessionId": "string",
+      "params.name": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

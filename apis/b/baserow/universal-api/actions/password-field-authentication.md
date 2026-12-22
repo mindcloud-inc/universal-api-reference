@@ -3,30 +3,42 @@
 Checks a Baserow row against a password field.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/baserow/latest/actions/password-field-authentication
+POST https://connect.mindcloud.co/v2/universal/apps/baserow/actions/password-field-authentication/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Baserow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Baserow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/baserow/latest/actions/password-field-authentication?connectionId=$CONNECTION_ID&fieldId=1&rowId=1&password=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/baserow/actions/password-field-authentication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fieldId": 1,
+    "rowId": 1,
+    "password": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fieldId": "1",
-  "rowId": "1",
-  "password": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/baserow/latest/actions/password-field-authentication?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/baserow/actions/password-field-authentication/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fieldId": 1,
+      "rowId": 1,
+      "password": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

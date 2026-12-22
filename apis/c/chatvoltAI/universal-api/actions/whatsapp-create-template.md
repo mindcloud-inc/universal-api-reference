@@ -3,31 +3,33 @@
 Creates a meta Template in Chatvolt AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/whatsapp-create-template
+POST https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/whatsapp-create-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chatvolt AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chatvolt AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/whatsapp-create-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/whatsapp-create-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "name": "Ava Chen",
-  "category": "string",
-  "language": "string",
-  "components[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "name": "Ava Chen",
+    "category": "string",
+    "language": "string",
+    "components[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/whatsapp-create-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/whatsapp-create-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chatvolt
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "name": "Ava Chen",
-    "category": "string",
-    "language": "string",
-    "components[]": [{}]
+    arguments: {
+      "agentId": "string",
+      "name": "Ava Chen",
+      "category": "string",
+      "language": "string",
+      "components[]": [{}]
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

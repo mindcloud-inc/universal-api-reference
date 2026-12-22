@@ -3,29 +3,40 @@
 Retrieves past review responses from gotoHuman.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/gotoHuman/latest/actions/fetch-responses
+POST https://connect.mindcloud.co/v2/universal/apps/gotoHuman/actions/fetch-responses/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a gotoHuman `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a gotoHuman `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gotoHuman/latest/actions/fetch-responses?connectionId=$CONNECTION_ID&formId=string&fieldIds=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gotoHuman/actions/fetch-responses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string",
+    "fieldIds": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "formId": "string",
-  "fieldIds": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gotoHuman/latest/actions/fetch-responses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gotoHuman/actions/fetch-responses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "formId": "string",
+      "fieldIds": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

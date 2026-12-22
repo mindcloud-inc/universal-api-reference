@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SigningHub connection described in 
 Retrieves account details from SigningHub.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/get-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/get-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -231,32 +238,12 @@ See the full [Get Account action reference](actions/get-account.md), or [try it 
 Adds a digital signature field in SigningHub.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/add-digital-signature-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/add-digital-signature-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "packageId": "11191528",
-  "documentId": "13459082",
-  "order": "1",
-  "pageNo": "1",
-  "levelOfAssurance": "ELECTRONIC_SIGNATURE",
-  "x": "40",
-  "y": "100",
-  "width": "150",
-  "height": "40"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/add-digital-signature-field', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "packageId": "11191528",
     "documentId": "13459082",
     "order": "1",
@@ -266,6 +253,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/signingH
     "y": "100",
     "width": "150",
     "height": "40"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/add-digital-signature-field/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "packageId": "11191528",
+      "documentId": "13459082",
+      "order": "1",
+      "pageNo": "1",
+      "levelOfAssurance": "ELECTRONIC_SIGNATURE",
+      "x": "40",
+      "y": "100",
+      "width": "150",
+      "height": "40"
+    }
   })
 });
 

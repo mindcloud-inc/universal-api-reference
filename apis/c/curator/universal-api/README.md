@@ -11,49 +11,54 @@ Manage Curator feeds, sources, posts, and custom posts through the Curator REST 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Feeds](actions/list-feeds.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/curator/latest/actions/list-feeds?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/curator/actions/list-feeds/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Ads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ad](actions/create-ad.md) | POST | Creates an ad or custom post in Curator. |
-| [Delete Ad](actions/delete-ad.md) | DELETE | Deletes an existing ad or custom post from Curator. |
-| [List Ads](actions/list-ads.md) | GET | Retrieves ads and custom posts from Curator. |
-| [Update Ad](actions/update-ad.md) | PUT | Updates an existing ad or custom post in Curator. |
+| [Create Ad](actions/create-ad.md) | create | Creates an ad or custom post in Curator. |
+| [Delete Ad](actions/delete-ad.md) | delete | Deletes an existing ad or custom post from Curator. |
+| [List Ads](actions/list-ads.md) | read | Retrieves ads and custom posts from Curator. |
+| [Update Ad](actions/update-ad.md) | update | Updates an existing ad or custom post in Curator. |
 
 ### Channels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Feed](actions/create-feed.md) | POST | Creates a feed in Curator. |
-| [Delete Feed](actions/delete-feed.md) | DELETE | Deletes an existing feed from Curator. |
-| [List Feeds](actions/list-feeds.md) | GET | Retrieves feeds from Curator. |
-| [Update Feed](actions/update-feed.md) | PUT | Updates an existing feed in Curator. |
+| [Create Feed](actions/create-feed.md) | create | Creates a feed in Curator. |
+| [Delete Feed](actions/delete-feed.md) | delete | Deletes an existing feed from Curator. |
+| [List Feeds](actions/list-feeds.md) | read | Retrieves feeds from Curator. |
+| [Update Feed](actions/update-feed.md) | update | Updates an existing feed in Curator. |
 
 ### Data Sources
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Source](actions/create-source.md) | POST | Creates a source for a feed in Curator. |
-| [Delete Source](actions/delete-source.md) | DELETE | Deletes an existing source from Curator. |
-| [List Sources](actions/list-sources.md) | GET | Retrieves sources from Curator. |
-| [Update Source](actions/update-source.md) | PUT | Updates an existing source in Curator. |
+| [Create Source](actions/create-source.md) | create | Creates a source for a feed in Curator. |
+| [Delete Source](actions/delete-source.md) | delete | Deletes an existing source from Curator. |
+| [List Sources](actions/list-sources.md) | read | Retrieves sources from Curator. |
+| [Update Source](actions/update-source.md) | update | Updates an existing source in Curator. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Posts](actions/list-posts.md) | GET | Retrieves posts for a feed in Curator. |
+| [List Posts](actions/list-posts.md) | read | Retrieves posts for a feed in Curator. |
 

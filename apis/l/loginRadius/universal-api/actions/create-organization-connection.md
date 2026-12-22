@@ -3,27 +3,29 @@
 Creates a new organization connection in LoginRadius.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-organization-connection
+POST https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-organization-connection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LoginRadius `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LoginRadius `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-organization-connection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-organization-connection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "string",
-  "name": "Ava Chen",
-  "orgId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "string",
+    "name": "Ava Chen",
+    "orgId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/create-organization-connection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/create-organization-connection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRad
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "string",
-    "name": "Ava Chen",
-    "orgId": "string"
+    arguments: {
+      "domain": "string",
+      "name": "Ava Chen",
+      "orgId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 Creates a new account in your Appwrite project.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/account-create
+POST https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/account-create/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Appwrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Appwrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/account-create" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/account-create/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": "string",
-  "email": "ava@example.com",
-  "password": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "string",
+    "email": "ava@example.com",
+    "password": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/account-create', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/account-create/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/appwrite
   },
   body: JSON.stringify({
     connectionId,
-    "userId": "string",
-    "email": "ava@example.com",
-    "password": "string"
+    arguments: {
+      "userId": "string",
+      "email": "ava@example.com",
+      "password": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

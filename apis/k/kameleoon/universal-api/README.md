@@ -11,123 +11,130 @@ Kameleoon is an experimentation and personalization platform. This app wraps Kam
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get all accounts](actions/get-all-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kameleoon/latest/actions/get-all-accounts?connectionId=$CONNECTION_ID&paramsIo=page%3D1%2C%20perPage%3D20" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kameleoon/actions/get-all-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "paramsIo": "page=1, perPage=20"
+  }
+}'
 ```
 
 ## Actions (22)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create account](actions/create-account.md) | POST |  |
-| [Delete account](actions/delete-account.md) | DELETE |  |
-| [Get account](actions/get-account.md) | GET |  |
-| [Update account](actions/update-account.md) | PUT |  |
+| [Create account](actions/create-account.md) | create |  |
+| [Delete account](actions/delete-account.md) | delete |  |
+| [Get account](actions/get-account.md) | read |  |
+| [Update account](actions/update-account.md) | update |  |
 
 ### Block
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all studio recommender blocks](actions/get-all-studio-recommender-blocks.md) | GET |  |
+| [Get all studio recommender blocks](actions/get-all-studio-recommender-blocks.md) | read |  |
 
 ### Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all custom data](actions/get-all-custom-data.md) | GET |  |
+| [Get all custom data](actions/get-all-custom-data.md) | read |  |
 
 ### Experiment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all experiments](actions/get-all-experiments.md) | GET |  |
+| [Get all experiments](actions/get-all-experiments.md) | read |  |
 
 ### Goal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all goals](actions/get-all-goals.md) | GET |  |
+| [Get all goals](actions/get-all-goals.md) | read |  |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all images](actions/get-all-images.md) | GET |  |
+| [Get all images](actions/get-all-images.md) | read |  |
 
 ### Moment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all key moments](actions/get-all-key-moments.md) | GET |  |
+| [Get all key moments](actions/get-all-key-moments.md) | read |  |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all key pages](actions/get-all-key-pages.md) | GET |  |
+| [Get all key pages](actions/get-all-key-pages.md) | read |  |
 
 ### Personalization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all personalizations](actions/get-all-personalizations.md) | GET |  |
+| [Get all personalizations](actions/get-all-personalizations.md) | read |  |
 
 ### Referrer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all referrers](actions/get-all-referrers.md) | GET |  |
+| [Get all referrers](actions/get-all-referrers.md) | read |  |
 
 ### Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all targeting rules](actions/get-all-targeting-rules.md) | GET |  |
+| [Get all targeting rules](actions/get-all-targeting-rules.md) | read |  |
 
 ### Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all segments](actions/get-all-segments.md) | GET |  |
+| [Get all segments](actions/get-all-segments.md) | read |  |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all sites](actions/get-all-sites.md) | GET |  |
+| [Get all sites](actions/get-all-sites.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all tags](actions/get-all-tags.md) | GET |  |
+| [Get all tags](actions/get-all-tags.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all accounts](actions/get-all-accounts.md) | GET |  |
+| [Get all accounts](actions/get-all-accounts.md) | read |  |
 
 ### Variation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all variations](actions/get-all-variations.md) | GET |  |
+| [Get all variations](actions/get-all-variations.md) | read |  |
 
 ### Widget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get all widget studio templates](actions/get-all-widget-studio-templates.md) | GET |  |
-| [Get all widget studios](actions/get-all-widget-studios.md) | GET |  |
-| [Get all widget templates](actions/get-all-widget-templates.md) | GET |  |
+| [Get all widget studio templates](actions/get-all-widget-studio-templates.md) | read |  |
+| [Get all widget studios](actions/get-all-widget-studios.md) | read |  |
+| [Get all widget templates](actions/get-all-widget-templates.md) | read |  |
 

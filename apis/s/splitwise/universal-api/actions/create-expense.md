@@ -3,28 +3,30 @@
 Creates a new expense in Splitwise.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/splitwise/latest/actions/create-expense
+POST https://connect.mindcloud.co/v2/universal/apps/splitwise/actions/create-expense/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Splitwise `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Splitwise `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/splitwise/latest/actions/create-expense" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/splitwise/actions/create-expense/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cost": "string",
-  "description": "string",
-  "groupId": 1,
-  "splitEqually": "true"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cost": "string",
+    "description": "string",
+    "groupId": 1,
+    "splitEqually": "true"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/splitwise/latest/actions/create-expense', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/splitwise/actions/create-expense/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/splitwis
   },
   body: JSON.stringify({
     connectionId,
-    "cost": "string",
-    "description": "string",
-    "groupId": 1,
-    "splitEqually": "true"
+    arguments: {
+      "cost": "string",
+      "description": "string",
+      "groupId": 1,
+      "splitEqually": "true"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,62 +11,67 @@ Freedcamp project management integration with secured API key authentication.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/freedcamp/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freedcamp/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST | Creates a new task comment in Freedcamp. |
+| [Create Comment](actions/create-comment.md) | create | Creates a new task comment in Freedcamp. |
 
 ### Milestone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Milestones](actions/list-milestones.md) | GET | Retrieves a list of milestones from Freedcamp. |
+| [List Milestones](actions/list-milestones.md) | read | Retrieves a list of milestones from Freedcamp. |
 
 ### Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notifications](actions/list-notifications.md) | GET | Retrieves unread notifications across projects from Freedcamp. |
+| [List Notifications](actions/list-notifications.md) | read | Retrieves unread notifications across projects from Freedcamp. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Projects](actions/list-projects.md) | GET | Retrieves a list of projects from Freedcamp. |
+| [List Projects](actions/list-projects.md) | read | Retrieves a list of projects from Freedcamp. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in Freedcamp. |
-| [Delete Task](actions/delete-task.md) | DELETE | Deletes an existing task from Freedcamp. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from Freedcamp by task ID. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves a list of tasks from Freedcamp. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in Freedcamp. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in Freedcamp. |
+| [Delete Task](actions/delete-task.md) | delete | Deletes an existing task from Freedcamp. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from Freedcamp by task ID. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves a list of tasks from Freedcamp. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in Freedcamp. |
 
 ### Time Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Time Records](actions/list-time-records.md) | GET | Retrieves a list of time records from Freedcamp. |
+| [List Time Records](actions/list-time-records.md) | read | Retrieves a list of time records from Freedcamp. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Freedcamp. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Freedcamp. |
 

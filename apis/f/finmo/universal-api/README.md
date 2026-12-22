@@ -11,80 +11,87 @@ Manage wallets, customers, payins, payouts, and refunds
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Wallets](actions/list-wallets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/finmo/latest/actions/list-wallets?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finmo/actions/list-wallets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Finmo. |
-| [Disable Customer](actions/disable-customer.md) | PUT | Disables an existing customer in Finmo. |
-| [Enable Customer](actions/enable-customer.md) | PUT | Enables an existing customer in Finmo. |
-| [Get Customer](actions/get-customer.md) | GET | Finds a customer in Finmo by ID. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from the Finmo platform. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Finmo. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Finmo. |
+| [Disable Customer](actions/disable-customer.md) | update | Disables an existing customer in Finmo. |
+| [Enable Customer](actions/enable-customer.md) | update | Enables an existing customer in Finmo. |
+| [Get Customer](actions/get-customer.md) | read | Finds a customer in Finmo by ID. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from the Finmo platform. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Finmo. |
 
 ### Payin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payin](actions/create-payin.md) | POST | Creates a new payin in Finmo. |
-| [List Payins](actions/list-payins.md) | GET | Retrieves payins from the Finmo platform. |
-| [Retrieve Payin](actions/retrieve-payin.md) | GET | Finds a payin in Finmo by ID. |
+| [Create Payin](actions/create-payin.md) | create | Creates a new payin in Finmo. |
+| [List Payins](actions/list-payins.md) | read | Retrieves payins from the Finmo platform. |
+| [Retrieve Payin](actions/retrieve-payin.md) | read | Finds a payin in Finmo by ID. |
 
 ### Payout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payout](actions/create-payout.md) | POST | Creates a new payout in Finmo. |
-| [List Payouts](actions/list-payouts.md) | GET | Retrieves payouts from the Finmo platform. |
-| [Retrieve Payout](actions/retrieve-payout.md) | GET | Finds a payout in Finmo by ID. |
+| [Create Payout](actions/create-payout.md) | create | Creates a new payout in Finmo. |
+| [List Payouts](actions/list-payouts.md) | read | Retrieves payouts from the Finmo platform. |
+| [Retrieve Payout](actions/retrieve-payout.md) | read | Finds a payout in Finmo by ID. |
 
 ### Payout Beneficiary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payout Beneficiary](actions/create-payout-beneficiary.md) | POST | Creates a new payout beneficiary in Finmo. |
-| [List Payout Beneficiaries](actions/list-payout-beneficiaries.md) | GET | Retrieves payout beneficiaries from the Finmo platform. |
+| [Create Payout Beneficiary](actions/create-payout-beneficiary.md) | create | Creates a new payout beneficiary in Finmo. |
+| [List Payout Beneficiaries](actions/list-payout-beneficiaries.md) | read | Retrieves payout beneficiaries from the Finmo platform. |
 
 ### Payout Sender
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payout Sender](actions/create-payout-sender.md) | POST | Creates a new payout sender in Finmo. |
-| [List Payout Senders](actions/list-payout-senders.md) | GET | Retrieves payout senders from the Finmo platform. |
+| [Create Payout Sender](actions/create-payout-sender.md) | create | Creates a new payout sender in Finmo. |
+| [List Payout Senders](actions/list-payout-senders.md) | read | Retrieves payout senders from the Finmo platform. |
 
 ### Refund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Refund](actions/create-refund.md) | POST | Creates a new refund in Finmo. |
-| [List Refunds](actions/list-refunds.md) | GET | Retrieves refunds from the Finmo platform. |
-| [Retrieve Refund](actions/retrieve-refund.md) | GET | Finds a refund in Finmo by ID. |
+| [Create Refund](actions/create-refund.md) | create | Creates a new refund in Finmo. |
+| [List Refunds](actions/list-refunds.md) | read | Retrieves refunds from the Finmo platform. |
+| [Retrieve Refund](actions/retrieve-refund.md) | read | Finds a refund in Finmo by ID. |
 
 ### Virtual Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Virtual Account](actions/create-virtual-account.md) | POST | Creates a new virtual account in Finmo. |
-| [Delete Virtual Account](actions/delete-virtual-account.md) | DELETE | Deletes an existing virtual account from Finmo. |
-| [Get Virtual Account](actions/get-virtual-account.md) | GET | Finds a virtual account in Finmo by ID. |
-| [List Virtual Accounts](actions/list-virtual-accounts.md) | GET | Retrieves virtual accounts from the Finmo platform. |
+| [Create Virtual Account](actions/create-virtual-account.md) | create | Creates a new virtual account in Finmo. |
+| [Delete Virtual Account](actions/delete-virtual-account.md) | delete | Deletes an existing virtual account from Finmo. |
+| [Get Virtual Account](actions/get-virtual-account.md) | read | Finds a virtual account in Finmo by ID. |
+| [List Virtual Accounts](actions/list-virtual-accounts.md) | read | Retrieves virtual accounts from the Finmo platform. |
 
 ### Wallet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Wallets](actions/list-wallets.md) | GET | Retrieves wallets from the Finmo platform. |
+| [List Wallets](actions/list-wallets.md) | read | Retrieves wallets from the Finmo platform. |
 

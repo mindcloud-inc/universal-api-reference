@@ -3,31 +3,33 @@
 Creates a synchronous render in Urlbox.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/urlbox/latest/actions/create-synchronous-render
+POST https://connect.mindcloud.co/v2/universal/apps/urlbox/actions/create-synchronous-render/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Urlbox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Urlbox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/urlbox/latest/actions/create-synchronous-render" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/urlbox/actions/create-synchronous-render/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/urlbox/latest/actions/create-synchronous-render', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/urlbox/actions/create-synchronous-render/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 
@@ -36,7 +38,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

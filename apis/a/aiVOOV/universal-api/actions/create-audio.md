@@ -3,26 +3,28 @@
 Creates audio from multiple voice and text inputs in AiVOOV.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/aiVOOV/latest/actions/create-audio
+POST https://connect.mindcloud.co/v2/universal/apps/aiVOOV/actions/create-audio/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AiVOOV `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AiVOOV `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aiVOOV/latest/actions/create-audio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aiVOOV/actions/create-audio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "voiceIds": "string",
-  "texts[]": "Hello from MindCloud"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "voiceIds": "string",
+    "texts[]": "Hello from MindCloud"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aiVOOV/latest/actions/create-audio', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aiVOOV/actions/create-audio/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aiVOOV/l
   },
   body: JSON.stringify({
     connectionId,
-    "voiceIds": "string",
-    "texts[]": "Hello from MindCloud"
+    arguments: {
+      "voiceIds": "string",
+      "texts[]": "Hello from MindCloud"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

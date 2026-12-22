@@ -11,43 +11,48 @@ Validate email addresses and manage bulk verification lists
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credit Balance](actions/get-credit-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/validTo/latest/actions/get-credit-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/validTo/actions/get-credit-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Bulk Validation List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bulk Validation List](actions/create-bulk-validation-list.md) | POST | Creates a bulk validation list in validTo. |
-| [Delete Bulk Validation List](actions/delete-bulk-validation-list.md) | DELETE | Deletes a bulk validation list from validTo. |
-| [Get Bulk Validation Progress](actions/get-bulk-validation-progress.md) | GET | Retrieves bulk validation progress from validTo. |
-| [Start Bulk Validation](actions/start-bulk-validation.md) | PUT | Starts a bulk validation list in validTo. |
+| [Create Bulk Validation List](actions/create-bulk-validation-list.md) | create | Creates a bulk validation list in validTo. |
+| [Delete Bulk Validation List](actions/delete-bulk-validation-list.md) | delete | Deletes a bulk validation list from validTo. |
+| [Get Bulk Validation Progress](actions/get-bulk-validation-progress.md) | read | Retrieves bulk validation progress from validTo. |
+| [Start Bulk Validation](actions/start-bulk-validation.md) | update | Starts a bulk validation list in validTo. |
 
 ### Bulk Validation Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Bulk Validation Results](actions/download-bulk-validation-results.md) | GET | Retrieves bulk validation results from validTo. |
+| [Download Bulk Validation Results](actions/download-bulk-validation-results.md) | read | Retrieves bulk validation results from validTo. |
 
 ### Credit Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credit Balance](actions/get-credit-balance.md) | GET | Retrieves your credit balance from validTo. |
+| [Get Credit Balance](actions/get-credit-balance.md) | read | Retrieves your credit balance from validTo. |
 
 ### Email Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email Address](actions/verify-email-address.md) | GET | Verifies an email address with validTo. |
+| [Verify Email Address](actions/verify-email-address.md) | read | Verifies an email address with validTo. |
 

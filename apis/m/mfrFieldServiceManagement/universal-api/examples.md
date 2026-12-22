@@ -7,21 +7,30 @@ These examples use the MindCloud API key and mfr Field Service Management connec
 Retrieves service requests from mfr Field Service Management.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mfrFieldServiceManagement/latest/actions/list-service-requests?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mfrFieldServiceManagement/actions/list-service-requests/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mfrFieldServiceManagement/latest/actions/list-service-requests?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mfrFieldServiceManagement/actions/list-service-requests/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -72,21 +81,23 @@ See the full [List Service Requests action reference](actions/list-service-reque
 Creates an appointment in mfr Field Service Management.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mfrFieldServiceManagement/latest/actions/create-appointment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mfrFieldServiceManagement/actions/create-appointment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "string",
-  "state": "string",
-  "startDateTime": "2026-05-07T12:00:00.000Z",
-  "endDateTime": "2026-05-07T12:00:00.000Z",
-  "contactId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "string",
+    "state": "string",
+    "startDateTime": "2026-05-07T12:00:00.000Z",
+    "endDateTime": "2026-05-07T12:00:00.000Z",
+    "contactId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mfrFieldServiceManagement/latest/actions/create-appointment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mfrFieldServiceManagement/actions/create-appointment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -94,11 +105,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mfrField
   },
   body: JSON.stringify({
     connectionId,
-    "type": "string",
-    "state": "string",
-    "startDateTime": "2026-05-07T12:00:00.000Z",
-    "endDateTime": "2026-05-07T12:00:00.000Z",
-    "contactId": "string"
+    arguments: {
+      "type": "string",
+      "state": "string",
+      "startDateTime": "2026-05-07T12:00:00.000Z",
+      "endDateTime": "2026-05-07T12:00:00.000Z",
+      "contactId": "string"
+    }
   })
 });
 

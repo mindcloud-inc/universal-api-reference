@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Pipeless Recommendations connection
 Retrieves recent events from Pipeless Recommendations.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/get-recent-events?connectionId=$CONNECTION_ID&appId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/get-recent-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "appId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/get-recent-events?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/get-recent-events/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "appId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,17 +75,19 @@ See the full [Get Recent Events action reference](actions/get-recent-events.md),
 Creates a new event in Pipeless Recommendations.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/create-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/create-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "1885"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "1885"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/create-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/create-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,7 +95,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pipeless
   },
   body: JSON.stringify({
     connectionId,
-    "appId": "1885"
+    arguments: {
+      "appId": "1885"
+    }
   })
 });
 

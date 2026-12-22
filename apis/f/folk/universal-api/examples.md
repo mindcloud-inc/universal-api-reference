@@ -7,21 +7,30 @@ These examples use the MindCloud API key and folk connection described in [authe
 Retrieves a list of people from folk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/folk/latest/actions/list-people?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/folk/actions/list-people/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/folk/latest/actions/list-people?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/folk/actions/list-people/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -77,17 +86,19 @@ See the full [List People action reference](actions/list-people.md), or [try it 
 Creates a new company in folk.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/folk/latest/actions/create-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/folk/actions/create-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/folk/latest/actions/create-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/folk/actions/create-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -95,7 +106,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/folk/lat
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

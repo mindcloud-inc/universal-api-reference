@@ -11,96 +11,101 @@ Nexiopay provides payment processing, tokenization, terminal, alternative paymen
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Who am I](actions/who-am-i.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nexiopay/latest/actions/who-am-i?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nexiopay/actions/who-am-i/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Alternative Payment Methods
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Capture an APM transaction](actions/capture-an-apm-transaction.md) | PUT |  |
-| [Create APM one-time-use token](actions/create-apm-one-time-use-token.md) | POST |  |
-| [Get APM iframe](actions/get-apm-iframe.md) | GET |  |
-| [Refund an APM transaction](actions/refund-an-apm-transaction.md) | POST |  |
-| [Run APM transaction](actions/run-apm-transaction.md) | POST |  |
-| [View APM transaction async status](actions/view-apm-transaction-async-status.md) | GET |  |
-| [Void an APM transaction](actions/void-an-apm-transaction.md) | PUT |  |
+| [Capture an APM transaction](actions/capture-an-apm-transaction.md) | update |  |
+| [Create APM one-time-use token](actions/create-apm-one-time-use-token.md) | create |  |
+| [Get APM iframe](actions/get-apm-iframe.md) | read |  |
+| [Refund an APM transaction](actions/refund-an-apm-transaction.md) | create |  |
+| [Run APM transaction](actions/run-apm-transaction.md) | create |  |
+| [View APM transaction async status](actions/view-apm-transaction-async-status.md) | read |  |
+| [Void an APM transaction](actions/void-an-apm-transaction.md) | update |  |
 
 ### Ecommerce
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Capture a transaction](actions/capture-a-transaction.md) | PUT |  |
-| [Create one-time-use token](actions/create-one-time-use-token.md) | POST |  |
-| [Delete card tokens](actions/delete-card-tokens.md) | DELETE |  |
-| [Refund a transaction](actions/refund-a-transaction.md) | POST |  |
-| [Run card transaction](actions/run-card-transaction.md) | POST |  |
-| [Run card transaction with iframe](actions/run-card-transaction-with-iframe.md) | GET |  |
-| [Run echeck transaction](actions/run-echeck-transaction.md) | POST |  |
-| [Run echeck transaction with iframe](actions/run-echeck-transaction-with-iframe.md) | GET |  |
-| [Save card token](actions/save-card-token.md) | POST |  |
-| [Save card token with iframe](actions/save-card-token-with-iframe.md) | GET |  |
-| [Save echeck token](actions/save-echeck-token.md) | POST |  |
-| [Save echeck token with iframe](actions/save-echeck-token-with-iframe.md) | GET |  |
-| [Update card token](actions/update-card-token.md) | PUT |  |
-| [View card token details](actions/view-card-token-details.md) | GET |  |
-| [View card tokens](actions/view-card-tokens.md) | GET |  |
-| [View currency conversion rates](actions/view-currency-conversion-rates.md) | GET |  |
-| [View echeck token details](actions/view-echeck-token-details.md) | GET |  |
-| [View surcharge recommendation](actions/view-surcharge-recommendation.md) | GET |  |
-| [View transaction async status](actions/view-transaction-async-status.md) | GET |  |
-| [Void a transaction](actions/void-a-transaction.md) | PUT |  |
+| [Capture a transaction](actions/capture-a-transaction.md) | update |  |
+| [Create one-time-use token](actions/create-one-time-use-token.md) | create |  |
+| [Delete card tokens](actions/delete-card-tokens.md) | delete |  |
+| [Refund a transaction](actions/refund-a-transaction.md) | create |  |
+| [Run card transaction](actions/run-card-transaction.md) | create |  |
+| [Run card transaction with iframe](actions/run-card-transaction-with-iframe.md) | read |  |
+| [Run echeck transaction](actions/run-echeck-transaction.md) | create |  |
+| [Run echeck transaction with iframe](actions/run-echeck-transaction-with-iframe.md) | read |  |
+| [Save card token](actions/save-card-token.md) | create |  |
+| [Save card token with iframe](actions/save-card-token-with-iframe.md) | read |  |
+| [Save echeck token](actions/save-echeck-token.md) | create |  |
+| [Save echeck token with iframe](actions/save-echeck-token-with-iframe.md) | read |  |
+| [Update card token](actions/update-card-token.md) | update |  |
+| [View card token details](actions/view-card-token-details.md) | read |  |
+| [View card tokens](actions/view-card-tokens.md) | read |  |
+| [View currency conversion rates](actions/view-currency-conversion-rates.md) | read |  |
+| [View echeck token details](actions/view-echeck-token-details.md) | read |  |
+| [View surcharge recommendation](actions/view-surcharge-recommendation.md) | read |  |
+| [View transaction async status](actions/view-transaction-async-status.md) | read |  |
+| [Void a transaction](actions/void-a-transaction.md) | update |  |
 
 ### Merchant Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [View merchants by ID](actions/view-merchants-by-id.md) | GET |  |
+| [View merchants by ID](actions/view-merchants-by-id.md) | read |  |
 
 ### Payouts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [View payouts](actions/view-payouts.md) | GET |  |
+| [View payouts](actions/view-payouts.md) | read |  |
 
 ### Recipients
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [View recipients](actions/view-recipients.md) | GET |  |
+| [View recipients](actions/view-recipients.md) | read |  |
 
 ### Retail
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create simple login](actions/create-simple-login.md) | POST |  |
-| [Deregister terminal](actions/deregister-terminal.md) | DELETE |  |
-| [Pair terminal](actions/pair-terminal.md) | POST |  |
-| [Process transaction from terminal](actions/process-transaction-from-terminal.md) | POST |  |
-| [Register terminal](actions/register-terminal.md) | POST |  |
-| [View terminal list](actions/view-terminal-list.md) | GET |  |
-| [View terminal transaction status](actions/view-terminal-transaction-status.md) | GET |  |
+| [Create simple login](actions/create-simple-login.md) | create |  |
+| [Deregister terminal](actions/deregister-terminal.md) | delete |  |
+| [Pair terminal](actions/pair-terminal.md) | create |  |
+| [Process transaction from terminal](actions/process-transaction-from-terminal.md) | create |  |
+| [Register terminal](actions/register-terminal.md) | create |  |
+| [View terminal list](actions/view-terminal-list.md) | read |  |
+| [View terminal transaction status](actions/view-terminal-transaction-status.md) | read |  |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [View transaction by payment ID](actions/view-transaction-by-payment-id.md) | GET |  |
-| [View transactions](actions/view-transactions.md) | GET |  |
+| [View transaction by payment ID](actions/view-transaction-by-payment-id.md) | read |  |
+| [View transactions](actions/view-transactions.md) | read |  |
 
 ### User Management
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Who am I](actions/who-am-i.md) | GET |  |
+| [Who am I](actions/who-am-i.md) | read |  |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Spoonacular Meal Planner connection
 Finds recipes in Spoonacular Meal Planner by ingredients.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/spoonacularMealPlanner/latest/actions/search-recipes-by-ingredients?connectionId=$CONNECTION_ID&ingredients=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/spoonacularMealPlanner/actions/search-recipes-by-ingredients/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ingredients": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "ingredients": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/spoonacularMealPlanner/latest/actions/search-recipes-by-ingredients?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/spoonacularMealPlanner/actions/search-recipes-by-ingredients/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "ingredients": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -62,23 +72,25 @@ See the full [Search Recipes by Ingredients action reference](actions/search-rec
 Creates a meal plan template in Spoonacular Meal Planner.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/spoonacularMealPlanner/latest/actions/add-meal-plan-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/spoonacularMealPlanner/actions/add-meal-plan-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/spoonacularMealPlanner/latest/actions/add-meal-plan-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/spoonacularMealPlanner/actions/add-meal-plan-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -11,111 +11,116 @@ Manage stories, epics, projects, and workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shortcut/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortcut/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Epic Comments](actions/list-epic-comments.md) | GET |  |
-| [List Story Comments](actions/list-story-comments.md) | GET |  |
+| [List Epic Comments](actions/list-epic-comments.md) | read |  |
+| [List Story Comments](actions/list-story-comments.md) | read |  |
 
 ### Epic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Epic](actions/create-epic.md) | POST |  |
-| [Get Epic](actions/get-epic.md) | GET |  |
-| [List Epics](actions/list-epics.md) | GET |  |
-| [List Milestone Epics](actions/list-milestone-epics.md) | GET |  |
-| [List Objective Epics](actions/list-objective-epics.md) | GET |  |
-| [Update Epic](actions/update-epic.md) | PUT |  |
+| [Create Epic](actions/create-epic.md) | create |  |
+| [Get Epic](actions/get-epic.md) | read |  |
+| [List Epics](actions/list-epics.md) | read |  |
+| [List Milestone Epics](actions/list-milestone-epics.md) | read |  |
+| [List Objective Epics](actions/list-objective-epics.md) | read |  |
+| [Update Epic](actions/update-epic.md) | update |  |
 
 ### Epic Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Epic Comment](actions/create-epic-comment.md) | POST |  |
-| [Update Epic Comment](actions/update-epic-comment.md) | PUT |  |
+| [Create Epic Comment](actions/create-epic-comment.md) | create |  |
+| [Update Epic Comment](actions/update-epic-comment.md) | update |  |
 
 ### Iteration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Iteration](actions/create-iteration.md) | POST |  |
-| [Get Iteration](actions/get-iteration.md) | GET |  |
-| [List Iterations](actions/list-iterations.md) | GET |  |
-| [Update Iteration](actions/update-iteration.md) | PUT |  |
+| [Create Iteration](actions/create-iteration.md) | create |  |
+| [Get Iteration](actions/get-iteration.md) | read |  |
+| [List Iterations](actions/list-iterations.md) | read |  |
+| [Update Iteration](actions/update-iteration.md) | update |  |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Member Info](actions/get-current-member-info.md) | GET |  |
-| [Get Member](actions/get-member.md) | GET |  |
-| [List Members](actions/list-members.md) | GET |  |
+| [Get Current Member Info](actions/get-current-member-info.md) | read |  |
+| [Get Member](actions/get-member.md) | read |  |
+| [List Members](actions/list-members.md) | read |  |
 
 ### Milestone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Milestone](actions/create-milestone.md) | POST |  |
-| [Get Milestone](actions/get-milestone.md) | GET |  |
-| [List Milestones](actions/list-milestones.md) | GET |  |
-| [Update Milestone](actions/update-milestone.md) | PUT |  |
+| [Create Milestone](actions/create-milestone.md) | create |  |
+| [Get Milestone](actions/get-milestone.md) | read |  |
+| [List Milestones](actions/list-milestones.md) | read |  |
+| [Update Milestone](actions/update-milestone.md) | update |  |
 
 ### Objective
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Objective](actions/create-objective.md) | POST |  |
-| [Get Objective](actions/get-objective.md) | GET |  |
-| [List Objectives](actions/list-objectives.md) | GET |  |
-| [Update Objective](actions/update-objective.md) | PUT |  |
+| [Create Objective](actions/create-objective.md) | create |  |
+| [Get Objective](actions/get-objective.md) | read |  |
+| [List Objectives](actions/list-objectives.md) | read |  |
+| [Update Objective](actions/update-objective.md) | update |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
-| [Update Project](actions/update-project.md) | PUT |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
+| [Update Project](actions/update-project.md) | update |  |
 
 ### Story
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Story](actions/create-story.md) | POST |  |
-| [Get Story](actions/get-story.md) | GET |  |
-| [List Epic Stories](actions/list-epic-stories.md) | GET |  |
-| [List Iteration Stories](actions/list-iteration-stories.md) | GET |  |
-| [List Project Stories](actions/list-project-stories.md) | GET |  |
-| [Search Stories](actions/search-stories.md) | GET |  |
-| [Update Story](actions/update-story.md) | PUT |  |
+| [Create Story](actions/create-story.md) | create |  |
+| [Get Story](actions/get-story.md) | read |  |
+| [List Epic Stories](actions/list-epic-stories.md) | read |  |
+| [List Iteration Stories](actions/list-iteration-stories.md) | read |  |
+| [List Project Stories](actions/list-project-stories.md) | read |  |
+| [Search Stories](actions/search-stories.md) | read |  |
+| [Update Story](actions/update-story.md) | update |  |
 
 ### Story Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Story Comment](actions/create-story-comment.md) | POST |  |
-| [Update Story Comment](actions/update-story-comment.md) | PUT |  |
+| [Create Story Comment](actions/create-story-comment.md) | create |  |
+| [Update Story Comment](actions/update-story-comment.md) | update |  |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow](actions/get-workflow.md) | GET |  |
-| [List Workflows](actions/list-workflows.md) | GET |  |
+| [Get Workflow](actions/get-workflow.md) | read |  |
+| [List Workflows](actions/list-workflows.md) | read |  |
 

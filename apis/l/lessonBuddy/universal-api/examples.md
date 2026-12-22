@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LessonBuddy connection described in
 Retrieves published locations from LessonBuddy.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lessonBuddy/latest/actions/list-published-locations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lessonBuddy/actions/list-published-locations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lessonBuddy/latest/actions/list-published-locations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lessonBuddy/actions/list-published-locations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,20 +65,22 @@ See the full [List Published Locations action reference](actions/list-published-
 Creates a new lead in LessonBuddy.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lessonBuddy/latest/actions/create-lead" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lessonBuddy/actions/create-lead/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "locationId": 1,
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "emailAddress": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "locationId": 1,
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "emailAddress": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lessonBuddy/latest/actions/create-lead', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lessonBuddy/actions/create-lead/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,10 +88,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lessonBu
   },
   body: JSON.stringify({
     connectionId,
-    "locationId": 1,
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "emailAddress": "ava@example.com"
+    arguments: {
+      "locationId": 1,
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "emailAddress": "ava@example.com"
+    }
   })
 });
 

@@ -11,79 +11,84 @@ Manage learning spaces, events, attendance, recordings, and transcripts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Custom Attributes](actions/list-custom-attributes.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pencilSpaces/latest/actions/list-custom-attributes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pencilSpaces/actions/list-custom-attributes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (18)
 
 ### Attributes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Attributes](actions/list-custom-attributes.md) | GET |  |
+| [List Custom Attributes](actions/list-custom-attributes.md) | read |  |
 
 ### Audit Entries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Audit History](actions/get-audit-history.md) | GET |  |
+| [Get Audit History](actions/get-audit-history.md) | read |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST |  |
-| [Delete Event](actions/delete-event.md) | DELETE |  |
-| [Get Event](actions/get-event.md) | GET |  |
-| [Update Event](actions/update-event.md) | PUT |  |
+| [Create Event](actions/create-event.md) | create |  |
+| [Delete Event](actions/delete-event.md) | delete |  |
+| [Get Event](actions/get-event.md) | read |  |
+| [Update Event](actions/update-event.md) | update |  |
 
 ### Recordings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Space Recordings](actions/list-space-recordings.md) | GET |  |
+| [List Space Recordings](actions/list-space-recordings.md) | read |  |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Session](actions/delete-session.md) | DELETE |  |
-| [End Ongoing Session](actions/end-ongoing-session.md) | PUT |  |
-| [Get Session](actions/get-session.md) | GET |  |
+| [Delete Session](actions/delete-session.md) | delete |  |
+| [End Ongoing Session](actions/end-ongoing-session.md) | update |  |
+| [Get Session](actions/get-session.md) | read |  |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sessions](actions/list-sessions.md) | GET |  |
+| [List Sessions](actions/list-sessions.md) | read |  |
 
 ### Space
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Space](actions/create-space.md) | POST |  |
-| [Delete Space](actions/delete-space.md) | DELETE |  |
-| [Get Space](actions/get-space.md) | GET |  |
-| [Update Space](actions/update-space.md) | PUT |  |
-| [Update Space User Roles](actions/update-space-user-roles.md) | PUT |  |
+| [Create Space](actions/create-space.md) | create |  |
+| [Delete Space](actions/delete-space.md) | delete |  |
+| [Get Space](actions/get-space.md) | read |  |
+| [Update Space](actions/update-space.md) | update |  |
+| [Update Space User Roles](actions/update-space-user-roles.md) | update |  |
 
 ### Space Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Space Settings](actions/update-space-settings.md) | PUT |  |
+| [Update Space Settings](actions/update-space-settings.md) | update |  |
 
 ### Spaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spaces](actions/list-spaces.md) | GET |  |
+| [List Spaces](actions/list-spaces.md) | read |  |
 

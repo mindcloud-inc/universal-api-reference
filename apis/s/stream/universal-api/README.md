@@ -11,80 +11,85 @@ Manage Stream chat users, channels, messages, and moderation
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get App Settings](actions/get-app-settings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stream/latest/actions/get-app-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stream/actions/get-app-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get App Settings](actions/get-app-settings.md) | GET | Retrieves app settings from Stream. |
+| [Get App Settings](actions/get-app-settings.md) | read | Retrieves app settings from Stream. |
 
 ### Channels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Or Create Channel](actions/get-or-create-channel.md) | POST | Finds a channel in Stream, or creates it if needed. |
-| [Hide Channel](actions/hide-channel.md) | PUT | Hides a channel in Stream. |
-| [Search Channels](actions/search-channels.md) | GET | Finds channels in Stream by filter criteria. |
-| [Show Channel](actions/show-channel.md) | PUT | Shows a hidden channel in Stream. |
-| [Update Channel](actions/update-channel.md) | PUT | Updates an existing channel in Stream. |
+| [Get Or Create Channel](actions/get-or-create-channel.md) | create | Finds a channel in Stream, or creates it if needed. |
+| [Hide Channel](actions/hide-channel.md) | update | Hides a channel in Stream. |
+| [Search Channels](actions/search-channels.md) | read | Finds channels in Stream by filter criteria. |
+| [Show Channel](actions/show-channel.md) | update | Shows a hidden channel in Stream. |
+| [Update Channel](actions/update-channel.md) | update | Updates an existing channel in Stream. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send User Event](actions/send-user-event.md) | POST | Sends a custom event to a user in Stream. |
+| [Send User Event](actions/send-user-event.md) | create | Sends a custom event to a user in Stream. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Poll](actions/create-poll.md) | POST | Creates a new poll in Stream. |
-| [Search Polls](actions/search-polls.md) | GET | Finds polls in Stream by filter criteria. |
+| [Create Poll](actions/create-poll.md) | create | Creates a new poll in Stream. |
+| [Search Polls](actions/search-polls.md) | read | Finds polls in Stream by filter criteria. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Message](actions/delete-message.md) | DELETE | Deletes an existing message from Stream. |
-| [Get Message](actions/get-message.md) | GET | Retrieves a message from Stream. |
-| [List Channel Messages](actions/list-channel-messages.md) | GET | Retrieves messages from a specific channel in Stream. |
-| [List Message Replies](actions/list-message-replies.md) | GET | Retrieves replies from a message thread in Stream. |
-| [Search Messages](actions/search-messages.md) | GET | Finds messages in Stream by search criteria. |
-| [Send Message](actions/send-message.md) | POST | Creates a new message in Stream. |
-| [Update Message](actions/update-message.md) | PUT | Updates an existing message in Stream. |
+| [Delete Message](actions/delete-message.md) | delete | Deletes an existing message from Stream. |
+| [Get Message](actions/get-message.md) | read | Retrieves a message from Stream. |
+| [List Channel Messages](actions/list-channel-messages.md) | read | Retrieves messages from a specific channel in Stream. |
+| [List Message Replies](actions/list-message-replies.md) | read | Retrieves replies from a message thread in Stream. |
+| [Search Messages](actions/search-messages.md) | read | Finds messages in Stream by search criteria. |
+| [Send Message](actions/send-message.md) | create | Creates a new message in Stream. |
+| [Update Message](actions/update-message.md) | update | Updates an existing message in Stream. |
 
 ### Reactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Reaction](actions/delete-reaction.md) | DELETE | Deletes a reaction from a Stream message. |
-| [Send Reaction](actions/send-reaction.md) | POST | Creates a reaction for a Stream message. |
+| [Delete Reaction](actions/delete-reaction.md) | delete | Deletes a reaction from a Stream message. |
+| [Send Reaction](actions/send-reaction.md) | create | Creates a reaction for a Stream message. |
 
 ### Threads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Threads](actions/search-threads.md) | GET | Finds threads in Stream by filter criteria. |
+| [Search Threads](actions/search-threads.md) | read | Finds threads in Stream by filter criteria. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ban User](actions/ban-user.md) | PUT | Bans a user in Stream. |
-| [Deactivate User](actions/deactivate-user.md) | PUT | Deactivates a user in Stream. |
-| [Reactivate User](actions/reactivate-user.md) | PUT | Reactivates a user in Stream. |
-| [Unban User](actions/unban-user.md) | PUT | Unbans a user in Stream. |
-| [Upsert Users](actions/upsert-users.md) | PUT | Creates or updates users in Stream. |
+| [Ban User](actions/ban-user.md) | update | Bans a user in Stream. |
+| [Deactivate User](actions/deactivate-user.md) | update | Deactivates a user in Stream. |
+| [Reactivate User](actions/reactivate-user.md) | update | Reactivates a user in Stream. |
+| [Unban User](actions/unban-user.md) | update | Unbans a user in Stream. |
+| [Upsert Users](actions/upsert-users.md) | update | Creates or updates users in Stream. |
 

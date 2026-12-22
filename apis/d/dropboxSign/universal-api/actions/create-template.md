@@ -3,48 +3,23 @@
 Creates a template in Dropbox Sign.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dropboxSign/latest/actions/create-template
+POST https://connect.mindcloud.co/v2/universal/apps/dropboxSign/actions/create-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dropbox Sign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dropbox Sign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dropboxSign/latest/actions/create-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dropboxSign/actions/create-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file_urls[]": [
-    "https://example.com"
-  ],
-  "title": "string",
-  "signer_roles[].name": "Ava Chen",
-  "signer_roles[].order": 1,
-  "form_fields_per_document[].document_index": 1,
-  "form_fields_per_document[].api_id": "string",
-  "form_fields_per_document[].type": "string",
-  "form_fields_per_document[].required": true,
-  "form_fields_per_document[].signer": "string",
-  "form_fields_per_document[].width": 1,
-  "form_fields_per_document[].height": 1,
-  "form_fields_per_document[].x": 1,
-  "form_fields_per_document[].y": 1,
-  "form_fields_per_document[].page": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dropboxSign/latest/actions/create-template', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
-    "file_urls[]": ["https://example.com"],
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file_urls[]": [
+      "https://example.com"
+    ],
     "title": "string",
     "signer_roles[].name": "Ava Chen",
     "signer_roles[].order": 1,
@@ -58,6 +33,35 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dropboxS
     "form_fields_per_document[].x": 1,
     "form_fields_per_document[].y": 1,
     "form_fields_per_document[].page": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dropboxSign/actions/create-template/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "file_urls[]": ["https://example.com"],
+      "title": "string",
+      "signer_roles[].name": "Ava Chen",
+      "signer_roles[].order": 1,
+      "form_fields_per_document[].document_index": 1,
+      "form_fields_per_document[].api_id": "string",
+      "form_fields_per_document[].type": "string",
+      "form_fields_per_document[].required": true,
+      "form_fields_per_document[].signer": "string",
+      "form_fields_per_document[].width": 1,
+      "form_fields_per_document[].height": 1,
+      "form_fields_per_document[].x": 1,
+      "form_fields_per_document[].y": 1,
+      "form_fields_per_document[].page": 1
+    }
   })
 });
 
@@ -66,7 +70,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

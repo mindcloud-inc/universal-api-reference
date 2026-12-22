@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zoho Creator connection described i
 Retrieves accessible applications from Zoho Creator.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoCreator/latest/actions/get-applications?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCreator/actions/get-applications/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoCreator/latest/actions/get-applications?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCreator/actions/get-applications/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,22 +56,24 @@ See the full [Get Applications action reference](actions/get-applications.md), o
 Creates new records in a Zoho Creator form.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoCreator/latest/actions/add-records" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCreator/actions/add-records/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountOwnerName": "Ava Chen",
-  "appLinkName": "https://example.com",
-  "formLinkName": "https://example.com",
-  "data[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountOwnerName": "Ava Chen",
+    "appLinkName": "https://example.com",
+    "formLinkName": "https://example.com",
+    "data[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCreator/latest/actions/add-records', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCreator/actions/add-records/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,10 +81,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCrea
   },
   body: JSON.stringify({
     connectionId,
-    "accountOwnerName": "Ava Chen",
-    "appLinkName": "https://example.com",
-    "formLinkName": "https://example.com",
-    "data[]": [{}]
+    arguments: {
+      "accountOwnerName": "Ava Chen",
+      "appLinkName": "https://example.com",
+      "formLinkName": "https://example.com",
+      "data[]": [{}]
+    }
   })
 });
 

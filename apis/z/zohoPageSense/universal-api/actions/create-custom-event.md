@@ -3,27 +3,29 @@
 Creates a custom event in Zoho PageSense.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/create-custom-event
+POST https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/create-custom-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho PageSense `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho PageSense `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/create-custom-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/create-custom-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "portalName": "Ava Chen",
-  "customevent.eventName": "Ava Chen",
-  "customevent.projectLinkname": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "portalName": "Ava Chen",
+    "customevent.eventName": "Ava Chen",
+    "customevent.projectLinkname": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/create-custom-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/create-custom-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoPage
   },
   body: JSON.stringify({
     connectionId,
-    "portalName": "Ava Chen",
-    "customevent.eventName": "Ava Chen",
-    "customevent.projectLinkname": "https://example.com"
+    arguments: {
+      "portalName": "Ava Chen",
+      "customevent.eventName": "Ava Chen",
+      "customevent.projectLinkname": "https://example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

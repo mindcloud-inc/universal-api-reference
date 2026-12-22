@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ThriveDesk connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/thriveDesk/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/thriveDesk/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/thriveDesk/latest/actions/get-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/thriveDesk/actions/get-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,17 +62,19 @@ See the full [Get Account action reference](actions/get-account.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/thriveDesk/latest/actions/accept-user-invitation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/thriveDesk/actions/accept-user-invitation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "token": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "token": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/thriveDesk/latest/actions/accept-user-invitation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/thriveDesk/actions/accept-user-invitation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,7 +82,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/thriveDe
   },
   body: JSON.stringify({
     connectionId,
-    "token": "string"
+    arguments: {
+      "token": "string"
+    }
   })
 });
 

@@ -3,37 +3,41 @@
 Updates collection royalties in Crossmint.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/set-royalties
+POST https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/set-royalties/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crossmint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crossmint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/set-royalties" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/set-royalties/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "collectionId": "string",
-  "recipients[0].address": "0x1234567890123456789012345678901234567890",
-  "recipients[0].basisPoints": "100"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collectionId": "string",
+    "recipients[0].address": "0x1234567890123456789012345678901234567890",
+    "recipients[0].basisPoints": "100"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/crossmint/latest/actions/set-royalties', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crossmint/actions/set-royalties/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "collectionId": "string",
-    "recipients[0].address": "0x1234567890123456789012345678901234567890",
-    "recipients[0].basisPoints": "100"
+    arguments: {
+      "collectionId": "string",
+      "recipients[0].address": "0x1234567890123456789012345678901234567890",
+      "recipients[0].basisPoints": "100"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

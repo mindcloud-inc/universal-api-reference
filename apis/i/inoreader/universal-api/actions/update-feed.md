@@ -3,35 +3,39 @@
 Updates an existing feed subscription in Inoreader.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/inoreader/latest/actions/update-feed
+POST https://connect.mindcloud.co/v2/universal/apps/inoreader/actions/update-feed/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Inoreader `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Inoreader `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/inoreader/latest/actions/update-feed" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inoreader/actions/update-feed/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "action": "string",
-  "streamId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "action": "string",
+    "streamId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/inoreader/latest/actions/update-feed', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inoreader/actions/update-feed/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "action": "string",
-    "streamId": "string"
+    arguments: {
+      "action": "string",
+      "streamId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

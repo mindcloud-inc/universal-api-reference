@@ -3,30 +3,42 @@
 Retrieves columns from a Google Sheets worksheet.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/googleSheets/latest/actions/list-spreadsheet-columns
+POST https://connect.mindcloud.co/v2/universal/apps/googleSheets/actions/list-spreadsheet-columns/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Sheets `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Sheets `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleSheets/latest/actions/list-spreadsheet-columns?connectionId=$CONNECTION_ID&spreadsheetId=Select%20a%20spreadsheet%2C%20or%20click%20%7B%7D%20to%20paste%20a%20spreadsheet%20ID&worksheet=Select%20a%20worksheet%2C%20or%20click%20%7B%7D%20to%20enter%20the%20worksheet%20name&columns=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleSheets/actions/list-spreadsheet-columns/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID",
+    "worksheet": "Select a worksheet, or click {} to enter the worksheet name",
+    "columns": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID",
-  "worksheet": "Select a worksheet, or click {} to enter the worksheet name",
-  "columns": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleSheets/latest/actions/list-spreadsheet-columns?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleSheets/actions/list-spreadsheet-columns/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "spreadsheetId": "Select a spreadsheet, or click {} to paste a spreadsheet ID",
+      "worksheet": "Select a worksheet, or click {} to enter the worksheet name",
+      "columns": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

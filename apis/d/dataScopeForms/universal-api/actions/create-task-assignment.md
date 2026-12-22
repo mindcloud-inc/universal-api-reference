@@ -3,27 +3,29 @@
 Creates a task assignment in DataScope Forms.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dataScopeForms/latest/actions/create-task-assignment
+POST https://connect.mindcloud.co/v2/universal/apps/dataScopeForms/actions/create-task-assignment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DataScope Forms `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DataScope Forms `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dataScopeForms/latest/actions/create-task-assignment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataScopeForms/actions/create-task-assignment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "date": "string",
-  "form_id": 1,
-  "user_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "date": "string",
+    "form_id": 1,
+    "user_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataScopeForms/latest/actions/create-task-assignment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataScopeForms/actions/create-task-assignment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dataScop
   },
   body: JSON.stringify({
     connectionId,
-    "date": "string",
-    "form_id": 1,
-    "user_id": "string"
+    arguments: {
+      "date": "string",
+      "form_id": 1,
+      "user_id": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PDF-API.io connection described in 
 Retrieves a list of templates from PDF-API.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFAPIio/latest/actions/list-templates?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFAPIio/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pDFAPIio/latest/actions/list-templates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFAPIio/actions/list-templates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,21 +62,23 @@ See the full [List Templates action reference](actions/list-templates.md), or [t
 Creates one PDF document from multiple templates in PDF-API.io.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pDFAPIio/latest/actions/merge-templates" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFAPIio/actions/merge-templates/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templates[]": [
-    {}
-  ],
-  "templates[].id": 1,
-  "templates[].data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templates[]": [
+      {}
+    ],
+    "templates[].id": 1,
+    "templates[].data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFAPIio/latest/actions/merge-templates', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFAPIio/actions/merge-templates/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,9 +86,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFAPIio
   },
   body: JSON.stringify({
     connectionId,
-    "templates[]": [{}],
-    "templates[].id": 1,
-    "templates[].data": {}
+    arguments: {
+      "templates[]": [{}],
+      "templates[].id": 1,
+      "templates[].data": {}
+    }
   })
 });
 

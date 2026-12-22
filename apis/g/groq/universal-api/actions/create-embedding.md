@@ -3,26 +3,28 @@
 Creates an embedding in Groq.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/groq/latest/actions/create-embedding
+POST https://connect.mindcloud.co/v2/universal/apps/groq/actions/create-embedding/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Groq `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Groq `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/groq/latest/actions/create-embedding" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/groq/actions/create-embedding/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "string",
-  "input": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "string",
+    "input": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/groq/latest/actions/create-embedding', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/groq/actions/create-embedding/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/groq/lat
   },
   body: JSON.stringify({
     connectionId,
-    "model": "string",
-    "input": "string"
+    arguments: {
+      "model": "string",
+      "input": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,33 +3,37 @@
 Updates a help center article in Productlane.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/productlane/latest/actions/update-doc-article
+POST https://connect.mindcloud.co/v2/universal/apps/productlane/actions/update-doc-article/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Productlane `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Productlane `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/productlane/latest/actions/update-doc-article" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productlane/actions/update-doc-article/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "95697bff-03d3-4ca1-b079-a153436116ba"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "95697bff-03d3-4ca1-b079-a153436116ba"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/productlane/latest/actions/update-doc-article', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/productlane/actions/update-doc-article/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "95697bff-03d3-4ca1-b079-a153436116ba"
+    arguments: {
+      "id": "95697bff-03d3-4ca1-b079-a153436116ba"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

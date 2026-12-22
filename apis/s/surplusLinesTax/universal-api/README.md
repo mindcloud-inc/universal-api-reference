@@ -11,28 +11,35 @@ REST API for surplus lines tax calculations across all 50 U.S. states, DC, Puert
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Historical Surplus Lines Tax Rates](actions/retrieve-historical-surplus-lines-tax-rates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/surplusLinesTax/latest/actions/retrieve-historical-surplus-lines-tax-rates?connectionId=$CONNECTION_ID&state=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/surplusLinesTax/actions/retrieve-historical-surplus-lines-tax-rates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "state": "string"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Historical Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Historical Surplus Lines Tax Rates](actions/retrieve-historical-surplus-lines-tax-rates.md) | GET |  |
+| [Retrieve Historical Surplus Lines Tax Rates](actions/retrieve-historical-surplus-lines-tax-rates.md) | read |  |
 
 ### Tax Calculation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Surplus Lines Taxes](actions/calculate-surplus-lines-taxes.md) | POST |  |
+| [Calculate Surplus Lines Taxes](actions/calculate-surplus-lines-taxes.md) | create |  |
 

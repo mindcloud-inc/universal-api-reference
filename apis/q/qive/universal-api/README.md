@@ -11,76 +11,81 @@ Qive is a Brazilian fiscal document automation API for retrieving, uploading, an
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Companies](actions/get-companies.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/qive/latest/actions/get-companies?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qive/actions/get-companies/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Companies](actions/get-companies.md) | GET |  |
+| [Get Companies](actions/get-companies.md) | read |  |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Properties](actions/list-properties.md) | GET |  |
+| [List Properties](actions/list-properties.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Authorized CTes](actions/list-authorized-ctes.md) | GET |  |
-| [List Authorized NFes](actions/list-authorized-nfes.md) | GET |  |
-| [List Emitted NFes](actions/list-emitted-nfes.md) | GET |  |
-| [List Emitted NFSes](actions/list-emitted-nfses.md) | GET |  |
-| [List NFe Manifests](actions/list-nfe-manifests.md) | GET |  |
-| [List NFe Manifests V2](actions/list-nfe-manifests-v2.md) | GET |  |
-| [List Not-Taker CTe-OS](actions/list-not-taker-cte-os.md) | GET |  |
-| [List Not-Taker CTes](actions/list-not-taker-ctes.md) | GET |  |
-| [List Received NFes](actions/list-received-nfes.md) | GET |  |
-| [List Received NFSes](actions/list-received-nfses.md) | GET |  |
-| [List Received NFSes V2](actions/list-received-nfses-v2.md) | GET |  |
-| [List Taker CTe-OS](actions/list-taker-cte-os.md) | GET |  |
-| [List Taker CTes](actions/list-taker-ctes.md) | GET |  |
-| [List Transporter NFes](actions/list-transporter-nfes.md) | GET |  |
+| [List Authorized CTes](actions/list-authorized-ctes.md) | read |  |
+| [List Authorized NFes](actions/list-authorized-nfes.md) | read |  |
+| [List Emitted NFes](actions/list-emitted-nfes.md) | read |  |
+| [List Emitted NFSes](actions/list-emitted-nfses.md) | read |  |
+| [List NFe Manifests](actions/list-nfe-manifests.md) | read |  |
+| [List NFe Manifests V2](actions/list-nfe-manifests-v2.md) | read |  |
+| [List Not-Taker CTe-OS](actions/list-not-taker-cte-os.md) | read |  |
+| [List Not-Taker CTes](actions/list-not-taker-ctes.md) | read |  |
+| [List Received NFes](actions/list-received-nfes.md) | read |  |
+| [List Received NFSes](actions/list-received-nfses.md) | read |  |
+| [List Received NFSes V2](actions/list-received-nfses-v2.md) | read |  |
+| [List Taker CTe-OS](actions/list-taker-cte-os.md) | read |  |
+| [List Taker CTes](actions/list-taker-ctes.md) | read |  |
+| [List Transporter NFes](actions/list-transporter-nfes.md) | read |  |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List CTe Events](actions/list-cte-events.md) | GET |  |
-| [List CTe Events V2](actions/list-cte-events-v2.md) | GET |  |
-| [List CTe-OS Events](actions/list-cte-os-events.md) | GET |  |
-| [List NFe Events V2](actions/list-nfe-events-v2.md) | GET |  |
-| [List NFSe Events](actions/list-nfse-events.md) | GET |  |
+| [List CTe Events](actions/list-cte-events.md) | read |  |
+| [List CTe Events V2](actions/list-cte-events-v2.md) | read |  |
+| [List CTe-OS Events](actions/list-cte-os-events.md) | read |  |
+| [List NFe Events V2](actions/list-nfe-events-v2.md) | read |  |
+| [List NFSe Events](actions/list-nfse-events.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get DACTe](actions/get-dacte.md) | GET |  |
-| [Get DACTe-OS](actions/get-dacte-os.md) | GET |  |
-| [Get DANFe](actions/get-danfe.md) | GET |  |
-| [Get DANFSe](actions/get-danfse.md) | GET |  |
-| [Get Emitted NFSe Manual PDF](actions/get-emitted-nfse-manual-pdf.md) | GET |  |
-| [Get Received NFSe Manual PDF](actions/get-received-nfse-manual-pdf.md) | GET |  |
+| [Get DACTe](actions/get-dacte.md) | read |  |
+| [Get DACTe-OS](actions/get-dacte-os.md) | read |  |
+| [Get DANFe](actions/get-danfe.md) | read |  |
+| [Get DANFSe](actions/get-danfse.md) | read |  |
+| [Get Emitted NFSe Manual PDF](actions/get-emitted-nfse-manual-pdf.md) | read |  |
+| [Get Received NFSe Manual PDF](actions/get-received-nfse-manual-pdf.md) | read |  |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CTe Upload Status](actions/get-cte-upload-status.md) | GET |  |
-| [Get NFe Manifest Status](actions/get-nfe-manifest-status.md) | GET |  |
-| [Get NFe Upload Status](actions/get-nfe-upload-status.md) | GET |  |
+| [Get CTe Upload Status](actions/get-cte-upload-status.md) | read |  |
+| [Get NFe Manifest Status](actions/get-nfe-manifest-status.md) | read |  |
+| [Get NFe Upload Status](actions/get-nfe-upload-status.md) | read |  |
 

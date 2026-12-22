@@ -3,25 +3,27 @@
 Approves a bill in Bill.com.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/billcom/latest/actions/approve-bill
+POST https://connect.mindcloud.co/v2/universal/apps/billcom/actions/approve-bill/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BILL Payables & Receivables `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BILL Payables & Receivables `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/billcom/latest/actions/approve-bill" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billcom/actions/approve-bill/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "objectId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "objectId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/billcom/latest/actions/approve-bill', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billcom/actions/approve-bill/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/billcom/
   },
   body: JSON.stringify({
     connectionId,
-    "objectId": "string"
+    arguments: {
+      "objectId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

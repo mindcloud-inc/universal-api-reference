@@ -11,91 +11,96 @@ Timewax is resource planning software for service organizations, with APIs for p
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Authentication Token](actions/get-authentication-token.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timewax/latest/actions/get-authentication-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timewax/actions/get-authentication-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authentication Token](actions/get-authentication-token.md) | GET | Retrieves an authentication token from Timewax. |
+| [Get Authentication Token](actions/get-authentication-token.md) | read | Retrieves an authentication token from Timewax. |
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST | Creates a new client in Timewax. |
-| [Get Client](actions/get-client.md) | GET | Retrieves a client from Timewax. |
-| [List Clients](actions/list-clients.md) | GET | Retrieves all clients from Timewax. |
-| [Update Client](actions/update-client.md) | PUT | Updates an existing client in Timewax. |
+| [Create Client](actions/create-client.md) | create | Creates a new client in Timewax. |
+| [Get Client](actions/get-client.md) | read | Retrieves a client from Timewax. |
+| [List Clients](actions/list-clients.md) | read | Retrieves all clients from Timewax. |
+| [Update Client](actions/update-client.md) | update | Updates an existing client in Timewax. |
 
 ### Department
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Department](actions/create-department.md) | POST | Creates a new department in Timewax. |
-| [Get Department](actions/get-department.md) | GET | Retrieves a department from Timewax. |
-| [List Departments](actions/list-departments.md) | GET | Retrieves all departments from Timewax. |
-| [Update Department](actions/update-department.md) | PUT | Updates an existing department in Timewax. |
+| [Create Department](actions/create-department.md) | create | Creates a new department in Timewax. |
+| [Get Department](actions/get-department.md) | read | Retrieves a department from Timewax. |
+| [List Departments](actions/list-departments.md) | read | Retrieves all departments from Timewax. |
+| [Update Department](actions/update-department.md) | update | Updates an existing department in Timewax. |
 
 ### Planning Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Planning Booking](actions/create-planning-booking.md) | POST | Creates a new planning booking in Timewax. |
-| [List Changed Planning Bookings](actions/list-changed-planning-bookings.md) | GET | Retrieves changed planning bookings from Timewax by date range. |
-| [List Planning Bookings](actions/list-planning-bookings.md) | GET | Retrieves planning booking records from Timewax. |
+| [Create Planning Booking](actions/create-planning-booking.md) | create | Creates a new planning booking in Timewax. |
+| [List Changed Planning Bookings](actions/list-changed-planning-bookings.md) | read | Retrieves changed planning bookings from Timewax by date range. |
+| [List Planning Bookings](actions/list-planning-bookings.md) | read | Retrieves planning booking records from Timewax. |
 
 ### Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Position](actions/create-position.md) | POST | Creates a new position in Timewax. |
-| [Update Position](actions/update-position.md) | PUT | Updates an existing position in Timewax. |
+| [Create Position](actions/create-position.md) | create | Creates a new position in Timewax. |
+| [Update Position](actions/update-position.md) | update | Updates an existing position in Timewax. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Timewax. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Timewax. |
-| [List Changed Projects](actions/list-changed-projects.md) | GET | Retrieves changed projects from Timewax by date range. |
-| [List Inactive Projects](actions/list-inactive-projects.md) | GET | Retrieves all inactive projects from Timewax. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves all projects from Timewax. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Timewax. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Timewax. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Timewax. |
+| [List Changed Projects](actions/list-changed-projects.md) | read | Retrieves changed projects from Timewax by date range. |
+| [List Inactive Projects](actions/list-inactive-projects.md) | read | Retrieves all inactive projects from Timewax. |
+| [List Projects](actions/list-projects.md) | read | Retrieves all projects from Timewax. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Timewax. |
 
 ### Project Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project Activity](actions/create-project-activity.md) | POST | Creates a new project activity in Timewax. |
-| [Get Project Activity](actions/get-project-activity.md) | GET | Retrieves a project activity from Timewax. |
-| [List Project Activities](actions/list-project-activities.md) | GET | Retrieves all project activities from Timewax. |
-| [Update Project Activity](actions/update-project-activity.md) | PUT | Updates an existing project activity in Timewax. |
+| [Create Project Activity](actions/create-project-activity.md) | create | Creates a new project activity in Timewax. |
+| [Get Project Activity](actions/get-project-activity.md) | read | Retrieves a project activity from Timewax. |
+| [List Project Activities](actions/list-project-activities.md) | read | Retrieves all project activities from Timewax. |
+| [Update Project Activity](actions/update-project-activity.md) | update | Updates an existing project activity in Timewax. |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Resource](actions/create-resource.md) | POST | Creates a new resource in Timewax. |
-| [Get Resource](actions/get-resource.md) | GET | Retrieves a resource from Timewax. |
-| [List Resources](actions/list-resources.md) | GET | Retrieves all resource records from Timewax. |
-| [Update Resource](actions/update-resource.md) | PUT | Updates an existing resource in Timewax. |
+| [Create Resource](actions/create-resource.md) | create | Creates a new resource in Timewax. |
+| [Get Resource](actions/get-resource.md) | read | Retrieves a resource from Timewax. |
+| [List Resources](actions/list-resources.md) | read | Retrieves all resource records from Timewax. |
+| [Update Resource](actions/update-resource.md) | update | Updates an existing resource in Timewax. |
 
 ### Time Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Time Entry](actions/create-time-entry.md) | POST | Creates a new time entry in Timewax. |
-| [List Time Entries](actions/list-time-entries.md) | GET | Retrieves time entry records from Timewax. |
+| [Create Time Entry](actions/create-time-entry.md) | create | Creates a new time entry in Timewax. |
+| [List Time Entries](actions/list-time-entries.md) | read | Retrieves time entry records from Timewax. |
 

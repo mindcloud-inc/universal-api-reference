@@ -8,53 +8,62 @@ CoordinateHQ through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Download Task File](actions/download-task-file.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/coordinateHQ/latest/actions/download-task-file?connectionId=$CONNECTION_ID&project_id=string&task_id=string&file_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coordinateHQ/actions/download-task-file/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project_id": "string",
+    "task_id": "string",
+    "file_id": "string"
+  }
+}'
 ```
 
 ## Actions (12)
 
 ### Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Entity](actions/list-entity.md) | GET |  |
+| [List Entity](actions/list-entity.md) | read |  |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Group](actions/list-project-group.md) | GET |  |
+| [List Project Group](actions/list-project-group.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Organization Stakeholder](actions/add-organization-stakeholder.md) | POST |  |
-| [Add Project to Organization](actions/add-project-to-organization.md) | POST |  |
-| [Create Organization](actions/create-organization.md) | POST |  |
-| [List Organizations](actions/list-organizations.md) | GET |  |
+| [Add Organization Stakeholder](actions/add-organization-stakeholder.md) | create |  |
+| [Add Project to Organization](actions/add-project-to-organization.md) | create |  |
+| [Create Organization](actions/create-organization.md) | create |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Attach Task File](actions/attach-task-file.md) | POST |  |
-| [Download Task File](actions/download-task-file.md) | GET |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [List Project Tasks](actions/list-project-tasks.md) | GET |  |
+| [Attach Task File](actions/attach-task-file.md) | create |  |
+| [Download Task File](actions/download-task-file.md) | read |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [List Project Tasks](actions/list-project-tasks.md) | read |  |
 

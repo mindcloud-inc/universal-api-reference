@@ -11,70 +11,75 @@ Freshdesk: Manage tickets, contacts, and support conversations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Currently Authenticated Agent](actions/get-currently-authenticated-agent.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/freshdesk/latest/actions/get-currently-authenticated-agent?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freshdesk/actions/get-currently-authenticated-agent/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agent](actions/get-agent.md) | GET | Retrieves an agent from Freshdesk by ID. |
-| [Get Currently Authenticated Agent](actions/get-currently-authenticated-agent.md) | GET | Retrieves the currently authenticated agent from Freshdesk. |
-| [List Agents](actions/list-agents.md) | GET | Retrieves a list of agents from Freshdesk. |
+| [Get Agent](actions/get-agent.md) | read | Retrieves an agent from Freshdesk by ID. |
+| [Get Currently Authenticated Agent](actions/get-currently-authenticated-agent.md) | read | Retrieves the currently authenticated agent from Freshdesk. |
+| [List Agents](actions/list-agents.md) | read | Retrieves a list of agents from Freshdesk. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST | Creates a new company in Freshdesk. |
-| [Delete Company](actions/delete-company.md) | DELETE | Deletes an existing company from Freshdesk. |
-| [Get Company](actions/get-company.md) | GET | Retrieves a company from Freshdesk by ID. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves a list of companies from Freshdesk. |
-| [Update Company](actions/update-company.md) | PUT | Updates an existing company in Freshdesk. |
+| [Create Company](actions/create-company.md) | create | Creates a new company in Freshdesk. |
+| [Delete Company](actions/delete-company.md) | delete | Deletes an existing company from Freshdesk. |
+| [Get Company](actions/get-company.md) | read | Retrieves a company from Freshdesk by ID. |
+| [List Companies](actions/list-companies.md) | read | Retrieves a list of companies from Freshdesk. |
+| [Update Company](actions/update-company.md) | update | Updates an existing company in Freshdesk. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Freshdesk. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Freshdesk by ID. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves a list of contacts from Freshdesk. |
-| [Soft Delete a Contact](actions/soft-delete-a-contact.md) | DELETE | Deletes a contact from Freshdesk without permanently removing it. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Freshdesk. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Freshdesk. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Freshdesk by ID. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves a list of contacts from Freshdesk. |
+| [Soft Delete a Contact](actions/soft-delete-a-contact.md) | delete | Deletes a contact from Freshdesk without permanently removing it. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Freshdesk. |
 
 ### Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST | Creates a note on a Freshdesk ticket. |
-| [Create Reply](actions/create-reply.md) | POST | Creates a reply to a Freshdesk ticket. |
-| [List Ticket Conversations](actions/list-ticket-conversations.md) | GET | Retrieves ticket conversations from Freshdesk by ticket ID. |
-| [Update Conversation](actions/update-conversation.md) | PUT | Updates an existing conversation in Freshdesk. |
+| [Create Note](actions/create-note.md) | create | Creates a note on a Freshdesk ticket. |
+| [Create Reply](actions/create-reply.md) | create | Creates a reply to a Freshdesk ticket. |
+| [List Ticket Conversations](actions/list-ticket-conversations.md) | read | Retrieves ticket conversations from Freshdesk by ticket ID. |
+| [Update Conversation](actions/update-conversation.md) | update | Updates an existing conversation in Freshdesk. |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ticket](actions/create-ticket.md) | POST | Creates a new ticket in Freshdesk. |
-| [Delete Ticket](actions/delete-ticket.md) | DELETE | Deletes an existing ticket from Freshdesk. |
-| [Get Ticket](actions/get-ticket.md) | GET | Retrieves a ticket from Freshdesk by ID. |
-| [List Tickets](actions/list-tickets.md) | GET | Retrieves a list of tickets from Freshdesk. |
-| [Search Tickets](actions/search-tickets.md) | GET | Finds tickets in Freshdesk by query. |
-| [Update Ticket](actions/update-ticket.md) | PUT | Updates an existing ticket in Freshdesk. |
+| [Create Ticket](actions/create-ticket.md) | create | Creates a new ticket in Freshdesk. |
+| [Delete Ticket](actions/delete-ticket.md) | delete | Deletes an existing ticket from Freshdesk. |
+| [Get Ticket](actions/get-ticket.md) | read | Retrieves a ticket from Freshdesk by ID. |
+| [List Tickets](actions/list-tickets.md) | read | Retrieves a list of tickets from Freshdesk. |
+| [Search Tickets](actions/search-tickets.md) | read | Finds tickets in Freshdesk by query. |
+| [Update Ticket](actions/update-ticket.md) | update | Updates an existing ticket in Freshdesk. |
 
 ### Time Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Time Entries](actions/list-ticket-time-entries.md) | GET | Retrieves time entries for a Freshdesk ticket. |
+| [List Ticket Time Entries](actions/list-ticket-time-entries.md) | read | Retrieves time entries for a Freshdesk ticket. |
 

@@ -11,80 +11,85 @@ Manage Teamhood workspaces, boards, rows, items, attachments, users, logs, and t
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Workspaces](actions/list-workspaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/teamhood/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teamhood/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (19)
 
 ### Attachments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Attachment](actions/delete-attachment.md) | DELETE | Deletes an attachment from Teamhood. |
-| [Download Attachment Content](actions/download-attachment-content.md) | GET | Downloads uploaded attachment content from Teamhood. |
-| [Get Attachment](actions/get-attachment.md) | GET | Retrieves attachment metadata from Teamhood by ID. |
-| [List Item Attachments](actions/list-item-attachments.md) | GET | Retrieves attachments for a Teamhood item. |
+| [Delete Attachment](actions/delete-attachment.md) | delete | Deletes an attachment from Teamhood. |
+| [Download Attachment Content](actions/download-attachment-content.md) | read | Downloads uploaded attachment content from Teamhood. |
+| [Get Attachment](actions/get-attachment.md) | read | Retrieves attachment metadata from Teamhood by ID. |
+| [List Item Attachments](actions/list-item-attachments.md) | read | Retrieves attachments for a Teamhood item. |
 
 ### Board
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspace Boards](actions/list-workspace-boards.md) | GET | Retrieves boards for a Teamhood workspace. |
+| [List Workspace Boards](actions/list-workspace-boards.md) | read | Retrieves boards for a Teamhood workspace. |
 
 ### Boards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Board Rows](actions/list-board-rows.md) | GET | Retrieves rows for a Teamhood board. |
-| [List Board Templates](actions/list-board-templates.md) | GET | Retrieves available board templates from Teamhood. |
+| [List Board Rows](actions/list-board-rows.md) | read | Retrieves rows for a Teamhood board. |
+| [List Board Templates](actions/list-board-templates.md) | read | Retrieves available board templates from Teamhood. |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Items](actions/query-items.md) | GET | Finds items in Teamhood by query filters. |
+| [Query Items](actions/query-items.md) | read | Finds items in Teamhood by query filters. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Item](actions/create-item.md) | POST | Creates a new item in Teamhood. |
-| [Delete Item](actions/delete-item.md) | DELETE | Deletes an existing item from Teamhood. |
-| [Get Item](actions/get-item.md) | GET | Retrieves item details from Teamhood by ID. |
-| [List Item Activities](actions/list-item-activities.md) | GET | Retrieves Teamhood item activities for a board and time range. |
-| [List Timelogs](actions/list-timelogs.md) | GET | Retrieves timelogs from Teamhood by request filters. |
-| [Update Item](actions/update-item.md) | PUT | Updates an existing item in Teamhood. |
+| [Create Item](actions/create-item.md) | create | Creates a new item in Teamhood. |
+| [Delete Item](actions/delete-item.md) | delete | Deletes an existing item from Teamhood. |
+| [Get Item](actions/get-item.md) | read | Retrieves item details from Teamhood by ID. |
+| [List Item Activities](actions/list-item-activities.md) | read | Retrieves Teamhood item activities for a board and time range. |
+| [List Timelogs](actions/list-timelogs.md) | read | Retrieves timelogs from Teamhood by request filters. |
+| [Update Item](actions/update-item.md) | update | Updates an existing item in Teamhood. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Board Statuses](actions/list-board-statuses.md) | GET | Retrieves statuses for a Teamhood board. |
+| [List Board Statuses](actions/list-board-statuses.md) | read | Retrieves statuses for a Teamhood board. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves all available users from Teamhood. |
+| [List Users](actions/list-users.md) | read | Retrieves all available users from Teamhood. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workspace](actions/get-workspace.md) | GET | Retrieves workspace details from Teamhood by ID. |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves all accessible workspaces from Teamhood. |
+| [Get Workspace](actions/get-workspace.md) | read | Retrieves workspace details from Teamhood by ID. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves all accessible workspaces from Teamhood. |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspace Templates](actions/list-workspace-templates.md) | GET | Retrieves available workspace templates from Teamhood. |
+| [List Workspace Templates](actions/list-workspace-templates.md) | read | Retrieves available workspace templates from Teamhood. |
 

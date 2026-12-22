@@ -3,29 +3,40 @@
 Retrieves an address from Precisely by PreciselyID or EIR code.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/precisely/latest/actions/key-lookup
+POST https://connect.mindcloud.co/v2/universal/apps/precisely/actions/key-lookup/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Precisely `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Precisely `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/precisely/latest/actions/key-lookup?connectionId=$CONNECTION_ID&key=string&type=PB_KEY" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/precisely/actions/key-lookup/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "key": "string",
+    "type": "PB_KEY"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "key": "string",
-  "type": "PB_KEY"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/precisely/latest/actions/key-lookup?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/precisely/actions/key-lookup/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "key": "string",
+      "type": "PB_KEY"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,57 +11,62 @@ Access Cohere's chat, embeddings, reranking, tokenization, dataset, connector, f
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Models](actions/list-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cohere/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cohere/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Datasets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Dataset](actions/delete-dataset.md) | DELETE | Deletes a dataset from Cohere. |
-| [Get Dataset](actions/get-dataset.md) | GET | Retrieves a dataset from Cohere. |
-| [Get Dataset Usage](actions/get-dataset-usage.md) | GET | Retrieves dataset usage details from Cohere. |
-| [List Datasets](actions/list-datasets.md) | GET | Lists available training datasets in Cohere. |
+| [Delete Dataset](actions/delete-dataset.md) | delete | Deletes a dataset from Cohere. |
+| [Get Dataset](actions/get-dataset.md) | read | Retrieves a dataset from Cohere. |
+| [Get Dataset Usage](actions/get-dataset-usage.md) | read | Retrieves dataset usage details from Cohere. |
+| [List Datasets](actions/list-datasets.md) | read | Lists available training datasets in Cohere. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detokenize](actions/detokenize.md) | GET | Converts Cohere token IDs back into text. |
-| [Embed](actions/embed.md) | GET | Generates embeddings for text or images in Cohere. |
-| [Rerank](actions/rerank.md) | GET | Reranks documents in Cohere for a search query. |
-| [Tokenize](actions/tokenize.md) | GET | Tokenizes text into Cohere token IDs. |
+| [Detokenize](actions/detokenize.md) | read | Converts Cohere token IDs back into text. |
+| [Embed](actions/embed.md) | read | Generates embeddings for text or images in Cohere. |
+| [Rerank](actions/rerank.md) | read | Reranks documents in Cohere for a search query. |
+| [Tokenize](actions/tokenize.md) | read | Tokenizes text into Cohere token IDs. |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Embed Job](actions/cancel-embed-job.md) | PUT | Cancels an embed job in Cohere. |
-| [Create Embed Job](actions/create-embed-job.md) | POST | Creates a new embed job in Cohere. |
-| [Get Batch](actions/get-batch.md) | GET | Retrieves a batch from Cohere. |
-| [Get Embed Job](actions/get-embed-job.md) | GET | Retrieves an embed job from Cohere. |
-| [List Batches](actions/list-batches.md) | GET | Lists batch jobs in Cohere. |
-| [List Embed Jobs](actions/list-embed-jobs.md) | GET | Lists embed jobs in Cohere. |
+| [Cancel Embed Job](actions/cancel-embed-job.md) | update | Cancels an embed job in Cohere. |
+| [Create Embed Job](actions/create-embed-job.md) | create | Creates a new embed job in Cohere. |
+| [Get Batch](actions/get-batch.md) | read | Retrieves a batch from Cohere. |
+| [Get Embed Job](actions/get-embed-job.md) | read | Retrieves an embed job from Cohere. |
+| [List Batches](actions/list-batches.md) | read | Lists batch jobs in Cohere. |
+| [List Embed Jobs](actions/list-embed-jobs.md) | read | Lists embed jobs in Cohere. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chat](actions/chat.md) | GET | Generates a chat response in Cohere. |
+| [Chat](actions/chat.md) | read | Generates a chat response in Cohere. |
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Models](actions/list-models.md) | GET | Lists available AI models in Cohere. |
+| [List Models](actions/list-models.md) | read | Lists available AI models in Cohere. |
 

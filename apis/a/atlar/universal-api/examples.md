@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Atlar connection described in [auth
 Retrieves accounts from Atlar.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/atlar/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atlar/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/atlar/latest/actions/list-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/atlar/actions/list-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +58,20 @@ See the full [List accounts action reference](actions/list-accounts.md), or [try
 Approves a credit transfer in Atlar.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/atlar/latest/actions/approve-credit-transfer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atlar/actions/approve-credit-transfer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "approvalStepId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "approvalStepId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/atlar/latest/actions/approve-credit-transfer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/atlar/actions/approve-credit-transfer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +79,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/atlar/la
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "approvalStepId": "string"
+    arguments: {
+      "id": "string",
+      "approvalStepId": "string"
+    }
   })
 });
 

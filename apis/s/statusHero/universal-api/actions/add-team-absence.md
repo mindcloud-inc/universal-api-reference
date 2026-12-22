@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/statusHero/latest/actions/add-team-absence
+POST https://connect.mindcloud.co/v2/universal/apps/statusHero/actions/add-team-absence/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Status Hero `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Status Hero `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/statusHero/latest/actions/add-team-absence" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statusHero/actions/add-team-absence/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "date": "2026-12-31"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "date": "2026-12-31"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/statusHero/latest/actions/add-team-absence', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statusHero/actions/add-team-absence/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/statusHe
   },
   body: JSON.stringify({
     connectionId,
-    "date": "2026-12-31"
+    arguments: {
+      "date": "2026-12-31"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

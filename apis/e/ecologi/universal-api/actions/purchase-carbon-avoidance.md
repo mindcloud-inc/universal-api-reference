@@ -3,26 +3,28 @@
 Purchases carbon avoidance through Ecologi.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ecologi/latest/actions/purchase-carbon-avoidance
+POST https://connect.mindcloud.co/v2/universal/apps/ecologi/actions/purchase-carbon-avoidance/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ecologi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ecologi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ecologi/latest/actions/purchase-carbon-avoidance" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ecologi/actions/purchase-carbon-avoidance/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "number": "10",
-  "units": "KG"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "number": "10",
+    "units": "KG"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ecologi/latest/actions/purchase-carbon-avoidance', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ecologi/actions/purchase-carbon-avoidance/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ecologi/
   },
   body: JSON.stringify({
     connectionId,
-    "number": "10",
-    "units": "KG"
+    arguments: {
+      "number": "10",
+      "units": "KG"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

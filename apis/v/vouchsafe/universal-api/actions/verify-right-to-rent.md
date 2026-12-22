@@ -3,28 +3,30 @@
 Verifies right to rent with a UK eVisa in Vouchsafe.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vouchsafe/latest/actions/verify-right-to-rent
+POST https://connect.mindcloud.co/v2/universal/apps/vouchsafe/actions/verify-right-to-rent/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vouchsafe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vouchsafe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vouchsafe/latest/actions/verify-right-to-rent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vouchsafe/actions/verify-right-to-rent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "payload.role": "Agent",
-  "payload.companyName": "Ava Chen",
-  "payload.dateOfBirth": "string",
-  "payload.shareCode": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "payload.role": "Agent",
+    "payload.companyName": "Ava Chen",
+    "payload.dateOfBirth": "string",
+    "payload.shareCode": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vouchsafe/latest/actions/verify-right-to-rent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vouchsafe/actions/verify-right-to-rent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vouchsaf
   },
   body: JSON.stringify({
     connectionId,
-    "payload.role": "Agent",
-    "payload.companyName": "Ava Chen",
-    "payload.dateOfBirth": "string",
-    "payload.shareCode": "string"
+    arguments: {
+      "payload.role": "Agent",
+      "payload.companyName": "Ava Chen",
+      "payload.dateOfBirth": "string",
+      "payload.shareCode": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,43 +3,47 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/bSCDesigner/latest/actions/update-indicator-initiative
+POST https://connect.mindcloud.co/v2/universal/apps/bSCDesigner/actions/update-indicator-initiative/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BSC Designer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BSC Designer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/bSCDesigner/latest/actions/update-indicator-initiative" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bSCDesigner/actions/update-indicator-initiative/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "docId": "string",
-  "guid": "string",
-  "initiativeGuid": "string",
-  "name": "Ava Chen",
-  "status": "string",
-  "initiativeType": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bSCDesigner/latest/actions/update-indicator-initiative', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "docId": "string",
     "guid": "string",
     "initiativeGuid": "string",
     "name": "Ava Chen",
     "status": "string",
     "initiativeType": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bSCDesigner/actions/update-indicator-initiative/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "docId": "string",
+      "guid": "string",
+      "initiativeGuid": "string",
+      "name": "Ava Chen",
+      "status": "string",
+      "initiativeType": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

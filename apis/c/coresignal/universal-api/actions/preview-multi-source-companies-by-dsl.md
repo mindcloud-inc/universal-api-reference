@@ -3,28 +3,38 @@
 Previews multi-source companies in Coresignal from an Elasticsearch DSL query.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/preview-multi-source-companies-by-dsl
+POST https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/preview-multi-source-companies-by-dsl/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Coresignal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Coresignal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/preview-multi-source-companies-by-dsl?connectionId=$CONNECTION_ID&query=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/preview-multi-source-companies-by-dsl/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": {}
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/preview-multi-source-companies-by-dsl?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/preview-multi-source-companies-by-dsl/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": {}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

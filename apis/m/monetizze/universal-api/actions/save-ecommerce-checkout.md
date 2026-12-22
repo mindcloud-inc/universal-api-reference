@@ -3,25 +3,27 @@
 Creates an ecommerce checkout in Monetizze.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/save-ecommerce-checkout
+POST https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/save-ecommerce-checkout/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Monetizze `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Monetizze `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/save-ecommerce-checkout" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/save-ecommerce-checkout/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "payload": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "payload": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/save-ecommerce-checkout', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/save-ecommerce-checkout/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/monetizz
   },
   body: JSON.stringify({
     connectionId,
-    "payload": {}
+    arguments: {
+      "payload": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

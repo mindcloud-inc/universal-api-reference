@@ -3,29 +3,40 @@
 Retrieves a recent form submission from CaptureIQ.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/captureIQ/latest/actions/retrieve-recent-form-submission
+POST https://connect.mindcloud.co/v2/universal/apps/captureIQ/actions/retrieve-recent-form-submission/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CaptureIQ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CaptureIQ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/captureIQ/latest/actions/retrieve-recent-form-submission?connectionId=$CONNECTION_ID&workspaceId=68aec99d31016ef98d09fae3&formId=8feddac1-6f57-4c83-96ad-5767af6d2a4f" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/captureIQ/actions/retrieve-recent-form-submission/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "68aec99d31016ef98d09fae3",
+    "formId": "8feddac1-6f57-4c83-96ad-5767af6d2a4f"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workspaceId": "68aec99d31016ef98d09fae3",
-  "formId": "8feddac1-6f57-4c83-96ad-5767af6d2a4f"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/captureIQ/latest/actions/retrieve-recent-form-submission?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/captureIQ/actions/retrieve-recent-form-submission/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceId": "68aec99d31016ef98d09fae3",
+      "formId": "8feddac1-6f57-4c83-96ad-5767af6d2a4f"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

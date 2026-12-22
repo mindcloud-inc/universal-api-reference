@@ -11,115 +11,120 @@ ClickSend SMS is a messaging API for sending, receiving, and managing global SMS
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Calculate SMS Campaign Price](actions/calculate-sms-campaign-price.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clickSendSMS/latest/actions/calculate-sms-campaign-price?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clickSendSMS/actions/calculate-sms-campaign-price/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (29)
 
 ### Alpha Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Alpha Tag](actions/request-alpha-tag.md) | POST | Requests a new alpha tag in ClickSend SMS. |
+| [Request Alpha Tag](actions/request-alpha-tag.md) | create | Requests a new alpha tag in ClickSend SMS. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in a ClickSend SMS list. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from a ClickSend SMS list. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in a ClickSend SMS list. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from a ClickSend SMS list. |
 
 ### Contact Import
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Contacts](actions/import-contacts.md) | POST | Imports contacts into a ClickSend SMS list. |
+| [Import Contacts](actions/import-contacts.md) | create | Imports contacts into a ClickSend SMS list. |
 
 ### Inbound Sms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inbound SMS](actions/get-inbound-sms.md) | GET | Retrieves an inbound SMS message from ClickSend SMS. |
-| [List Inbound SMS](actions/list-inbound-sms.md) | GET | Retrieves inbound SMS messages from ClickSend SMS. |
-| [Mark Inbound SMS as Read](actions/mark-inbound-sms-as-read.md) | PUT | Marks inbound SMS messages as read in ClickSend SMS. |
+| [Get Inbound SMS](actions/get-inbound-sms.md) | read | Retrieves an inbound SMS message from ClickSend SMS. |
+| [List Inbound SMS](actions/list-inbound-sms.md) | read | Retrieves inbound SMS messages from ClickSend SMS. |
+| [Mark Inbound SMS as Read](actions/mark-inbound-sms-as-read.md) | update | Marks inbound SMS messages as read in ClickSend SMS. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List](actions/create-list.md) | POST | Creates a new contact list in ClickSend SMS. |
-| [List Contact Lists](actions/list-contact-lists.md) | GET | Retrieves contact lists from ClickSend SMS. |
+| [Create List](actions/create-list.md) | create | Creates a new contact list in ClickSend SMS. |
+| [List Contact Lists](actions/list-contact-lists.md) | read | Retrieves contact lists from ClickSend SMS. |
 
 ### Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Numbers](actions/list-numbers.md) | GET | Retrieves dedicated numbers from ClickSend SMS. |
+| [List Numbers](actions/list-numbers.md) | read | Retrieves dedicated numbers from ClickSend SMS. |
 
 ### Sms Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel SMS Campaign](actions/cancel-sms-campaign.md) | PUT | Cancels an existing SMS campaign in ClickSend SMS. |
-| [Get SMS Campaign](actions/get-sms-campaign.md) | GET | Retrieves an SMS campaign from ClickSend SMS. |
-| [List SMS Campaigns](actions/list-sms-campaigns.md) | GET | Retrieves SMS campaigns from ClickSend SMS. |
-| [Send SMS Campaign](actions/send-sms-campaign.md) | POST | Creates and sends an SMS campaign in ClickSend SMS. |
-| [Update SMS Campaign](actions/update-sms-campaign.md) | PUT | Updates an existing SMS campaign in ClickSend SMS. |
+| [Cancel SMS Campaign](actions/cancel-sms-campaign.md) | update | Cancels an existing SMS campaign in ClickSend SMS. |
+| [Get SMS Campaign](actions/get-sms-campaign.md) | read | Retrieves an SMS campaign from ClickSend SMS. |
+| [List SMS Campaigns](actions/list-sms-campaigns.md) | read | Retrieves SMS campaigns from ClickSend SMS. |
+| [Send SMS Campaign](actions/send-sms-campaign.md) | create | Creates and sends an SMS campaign in ClickSend SMS. |
+| [Update SMS Campaign](actions/update-sms-campaign.md) | update | Updates an existing SMS campaign in ClickSend SMS. |
 
 ### Sms Campaign Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate SMS Campaign Price](actions/calculate-sms-campaign-price.md) | GET | Calculates SMS campaign pricing in ClickSend SMS. |
+| [Calculate SMS Campaign Price](actions/calculate-sms-campaign-price.md) | read | Calculates SMS campaign pricing in ClickSend SMS. |
 
 ### Sms History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SMS History](actions/list-sms-history.md) | GET | Retrieves SMS history from ClickSend SMS. |
+| [List SMS History](actions/list-sms-history.md) | read | Retrieves SMS history from ClickSend SMS. |
 
 ### Sms History Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export SMS History](actions/export-sms-history.md) | GET | Exports SMS history from ClickSend SMS. |
+| [Export SMS History](actions/export-sms-history.md) | read | Exports SMS history from ClickSend SMS. |
 
 ### Sms Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel SMS](actions/cancel-sms.md) | PUT | Cancels an SMS message in ClickSend SMS. |
-| [Send SMS](actions/send-sms.md) | POST | Creates a new SMS message in ClickSend SMS. |
+| [Cancel SMS](actions/cancel-sms.md) | update | Cancels an SMS message in ClickSend SMS. |
+| [Send SMS](actions/send-sms.md) | create | Creates a new SMS message in ClickSend SMS. |
 
 ### Sms Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate SMS Price](actions/calculate-sms-price.md) | GET | Calculates SMS pricing in ClickSend SMS. |
+| [Calculate SMS Price](actions/calculate-sms-price.md) | read | Calculates SMS pricing in ClickSend SMS. |
 
 ### Sms Receipt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SMS Receipt](actions/get-sms-receipt.md) | GET | Retrieves an SMS receipt from ClickSend SMS. |
-| [List SMS Receipts](actions/list-sms-receipts.md) | GET | Retrieves SMS receipts from ClickSend SMS. |
-| [Mark SMS Receipt As Read](actions/mark-sms-receipt-as-read.md) | PUT | Marks SMS receipts as read in ClickSend SMS. |
+| [Get SMS Receipt](actions/get-sms-receipt.md) | read | Retrieves an SMS receipt from ClickSend SMS. |
+| [List SMS Receipts](actions/list-sms-receipts.md) | read | Retrieves SMS receipts from ClickSend SMS. |
+| [Mark SMS Receipt As Read](actions/mark-sms-receipt-as-read.md) | update | Marks SMS receipts as read in ClickSend SMS. |
 
 ### Sms Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create SMS Template](actions/create-sms-template.md) | POST | Creates a new SMS template in ClickSend SMS. |
-| [Delete SMS Template](actions/delete-sms-template.md) | DELETE | Deletes an existing SMS template from ClickSend SMS. |
-| [Get SMS Template](actions/get-sms-template.md) | GET | Retrieves an SMS template from ClickSend SMS. |
-| [List SMS Templates](actions/list-sms-templates.md) | GET | Retrieves SMS templates from ClickSend SMS. |
-| [Update SMS Template](actions/update-sms-template.md) | PUT | Updates an existing SMS template in ClickSend SMS. |
+| [Create SMS Template](actions/create-sms-template.md) | create | Creates a new SMS template in ClickSend SMS. |
+| [Delete SMS Template](actions/delete-sms-template.md) | delete | Deletes an existing SMS template from ClickSend SMS. |
+| [Get SMS Template](actions/get-sms-template.md) | read | Retrieves an SMS template from ClickSend SMS. |
+| [List SMS Templates](actions/list-sms-templates.md) | read | Retrieves SMS templates from ClickSend SMS. |
+| [Update SMS Template](actions/update-sms-template.md) | update | Updates an existing SMS template in ClickSend SMS. |
 

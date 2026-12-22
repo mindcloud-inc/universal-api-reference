@@ -7,20 +7,30 @@ These examples use the MindCloud API key and ReleaseNotes connection described i
 Retrieves the latest release from ReleaseNotes.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/releaseNotes/latest/actions/get-latest-release?connectionId=$CONNECTION_ID&projectId=11233" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/releaseNotes/actions/get-latest-release/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "11233"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "11233"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/releaseNotes/latest/actions/get-latest-release?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/releaseNotes/actions/get-latest-release/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "11233"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -69,18 +79,20 @@ See the full [Get Latest Release action reference](actions/get-latest-release.md
 Creates a new notes feed item in ReleaseNotes.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/releaseNotes/latest/actions/add-to-notes-feed" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/releaseNotes/actions/add-to-notes-feed/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "11233",
-  "notes": "Released a small dashboard performance improvement and filter fix."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "11233",
+    "notes": "Released a small dashboard performance improvement and filter fix."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/releaseNotes/latest/actions/add-to-notes-feed', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/releaseNotes/actions/add-to-notes-feed/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -88,8 +100,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/releaseN
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "11233",
-    "notes": "Released a small dashboard performance improvement and filter fix."
+    arguments: {
+      "projectId": "11233",
+      "notes": "Released a small dashboard performance improvement and filter fix."
+    }
   })
 });
 

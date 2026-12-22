@@ -11,22 +11,29 @@ Validate email addresses in real time with the ValidEmail API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Email](actions/verify-email.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/validEmail/latest/actions/verify-email?connectionId=$CONNECTION_ID&email=name%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/validEmail/actions/verify-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "name@example.com"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Email Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email](actions/verify-email.md) | GET | Verifies an email address with ValidEmail. |
+| [Verify Email](actions/verify-email.md) | read | Verifies an email address with ValidEmail. |
 

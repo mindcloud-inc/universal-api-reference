@@ -11,95 +11,100 @@ Rithum DSCO provides commerce operations APIs for suppliers and retailers to man
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test Connection](actions/test-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rithumDSCOV2/latest/actions/test-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rithumDSCOV2/actions/test-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Assortment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Assortment](actions/create-assortment.md) | POST | Creates an assortment in Rithum DSCO. |
-| [Delete Assortment](actions/delete-assortment.md) | DELETE | Deletes an assortment from Rithum DSCO. |
-| [Get Assortment](actions/get-assortment.md) | GET | Retrieves an assortment from Rithum DSCO. |
-| [List Assortments](actions/get-assortments.md) | GET | Lists assortments in Rithum DSCO. |
-| [Update Assortment](actions/update-assortment.md) | PUT | Updates an assortment in Rithum DSCO. |
+| [Create Assortment](actions/create-assortment.md) | create | Creates an assortment in Rithum DSCO. |
+| [Delete Assortment](actions/delete-assortment.md) | delete | Deletes an assortment from Rithum DSCO. |
+| [Get Assortment](actions/get-assortment.md) | read | Retrieves an assortment from Rithum DSCO. |
+| [List Assortments](actions/get-assortments.md) | read | Lists assortments in Rithum DSCO. |
+| [Update Assortment](actions/update-assortment.md) | update | Updates an assortment in Rithum DSCO. |
 
 ### Catalog Change Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Catalog Change Log](actions/get-catalog-change-log.md) | GET | Retrieves the catalog change log from Rithum DSCO. |
+| [Get Catalog Change Log](actions/get-catalog-change-log.md) | read | Retrieves the catalog change log from Rithum DSCO. |
 
 ### Catalog Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Catalog Object](actions/get-catalog-by-id.md) | GET | Retrieves a catalog item from Rithum DSCO. |
-| [Update Catalog Small Batch](actions/update-catalog-small-batch.md) | PUT | Updates catalog items in a small batch in Rithum DSCO. |
+| [Get Catalog Object](actions/get-catalog-by-id.md) | read | Retrieves a catalog item from Rithum DSCO. |
+| [Update Catalog Small Batch](actions/update-catalog-small-batch.md) | update | Updates catalog items in a small batch in Rithum DSCO. |
 
 ### Connection Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Connection](actions/test-connection.md) | GET | Retrieves a hello-world response from Rithum DSCO. |
+| [Test Connection](actions/test-connection.md) | read | Retrieves a hello-world response from Rithum DSCO. |
 
 ### Inventory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inventory Object](actions/get-inventory-by-id.md) | GET | Retrieves an inventory record from Rithum DSCO. |
-| [Update Single Inventory](actions/single-item.md) | PUT | Updates a single inventory record in Rithum DSCO. |
+| [Get Inventory Object](actions/get-inventory-by-id.md) | read | Retrieves an inventory record from Rithum DSCO. |
+| [Update Single Inventory](actions/single-item.md) | update | Updates a single inventory record in Rithum DSCO. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice Small Batch](actions/create-invoice-small-batch.md) | POST |  |
-| [Get Invoice](actions/get-invoice-by-id.md) | GET | Retrieves an invoice from Rithum DSCO. |
-| [Create Invoice](actions/single-invoice.md) | POST | Creates an invoice in Rithum DSCO. |
+| [Create Invoice Small Batch](actions/create-invoice-small-batch.md) | create |  |
+| [Get Invoice](actions/get-invoice-by-id.md) | read | Retrieves an invoice from Rithum DSCO. |
+| [Create Invoice](actions/single-invoice.md) | create | Creates an invoice in Rithum DSCO. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Acknowledge Orders](actions/acknowledge-orders.md) | PUT | Acknowledges orders in Rithum DSCO. |
-| [Create Order](actions/create-order.md) | POST | Creates an order in Rithum DSCO. |
-| [Get Order](actions/get-order-by-id.md) | GET | Retrieves an order from Rithum DSCO. |
-| [List Orders](actions/list-orders.md) | GET | Lists orders in Rithum DSCO. |
+| [Acknowledge Orders](actions/acknowledge-orders.md) | update | Acknowledges orders in Rithum DSCO. |
+| [Create Order](actions/create-order.md) | create | Creates an order in Rithum DSCO. |
+| [Get Order](actions/get-order-by-id.md) | read | Retrieves an order from Rithum DSCO. |
+| [List Orders](actions/list-orders.md) | read | Lists orders in Rithum DSCO. |
 
 ### Order Change Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Change Log](actions/get-order-change-log.md) | GET | Retrieves the order change log from Rithum DSCO. |
+| [Get Order Change Log](actions/get-order-change-log.md) | read | Retrieves the order change log from Rithum DSCO. |
 
 ### Order Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Acknowledge Order Items](actions/acknowledge-order-items.md) | PUT | Acknowledges order items in Rithum DSCO. |
-| [Cancel Order Item](actions/cancel-order-item.md) | PUT | Cancels an order item in Rithum DSCO. |
+| [Acknowledge Order Items](actions/acknowledge-order-items.md) | update | Acknowledges order items in Rithum DSCO. |
+| [Cancel Order Item](actions/cancel-order-item.md) | update | Cancels an order item in Rithum DSCO. |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Shipment Small Batch](actions/create-shipment-small-batch.md) | POST |  |
-| [Create Shipment](actions/single-shipment.md) | POST | Creates a shipment in Rithum DSCO. |
+| [Create Shipment Small Batch](actions/create-shipment-small-batch.md) | create |  |
+| [Create Shipment](actions/single-shipment.md) | create | Creates a shipment in Rithum DSCO. |
 
 ### Warehouse
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Warehouses](actions/get-warehouses.md) | GET | Lists warehouses in Rithum DSCO. |
+| [Get Warehouses](actions/get-warehouses.md) | read | Lists warehouses in Rithum DSCO. |
 

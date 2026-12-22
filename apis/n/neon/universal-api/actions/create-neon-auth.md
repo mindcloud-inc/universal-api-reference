@@ -3,27 +3,29 @@
 Enables Neon Auth for a branch in Neon.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/neon/latest/actions/create-neon-auth
+POST https://connect.mindcloud.co/v2/universal/apps/neon/actions/create-neon-auth/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Neon `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Neon `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/neon/latest/actions/create-neon-auth" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neon/actions/create-neon-auth/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "project_id": "string",
-  "branch_id": "string",
-  "auth_provider": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project_id": "string",
+    "branch_id": "string",
+    "auth_provider": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/neon/latest/actions/create-neon-auth', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neon/actions/create-neon-auth/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/neon/lat
   },
   body: JSON.stringify({
     connectionId,
-    "project_id": "string",
-    "branch_id": "string",
-    "auth_provider": "0"
+    arguments: {
+      "project_id": "string",
+      "branch_id": "string",
+      "auth_provider": "0"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

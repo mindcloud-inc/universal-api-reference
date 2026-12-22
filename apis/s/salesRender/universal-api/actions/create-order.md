@@ -3,25 +3,27 @@
 Creates a new order in SalesRender.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/salesRender/latest/actions/create-order
+POST https://connect.mindcloud.co/v2/universal/apps/salesRender/actions/create-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SalesRender `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SalesRender `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salesRender/latest/actions/create-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesRender/actions/create-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": "mutation CreateOrder($input: AddOrderInput!) {\n  orderMutation {\n    addOrder(input: $input) {\n      id\n      createdAt\n      updatedAt\n      exception\n    }\n  }\n}"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "mutation CreateOrder($input: AddOrderInput!) {\n  orderMutation {\n    addOrder(input: $input) {\n      id\n      createdAt\n      updatedAt\n      exception\n    }\n  }\n}"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesRender/latest/actions/create-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesRender/actions/create-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salesRen
   },
   body: JSON.stringify({
     connectionId,
-    "query": "mutation CreateOrder($input: AddOrderInput!) {\n  orderMutation {\n    addOrder(input: $input) {\n      id\n      createdAt\n      updatedAt\n      exception\n    }\n  }\n}"
+    arguments: {
+      "query": "mutation CreateOrder($input: AddOrderInput!) {\n  orderMutation {\n    addOrder(input: $input) {\n      id\n      createdAt\n      updatedAt\n      exception\n    }\n  }\n}"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

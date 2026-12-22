@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Anyleads connection described in [a
 Retrieves email verification status from Anyleads.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/anyleads/latest/actions/verify-email-state?connectionId=$CONNECTION_ID&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/anyleads/actions/verify-email-state/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/anyleads/latest/actions/verify-email-state?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/anyleads/actions/verify-email-state/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,17 +53,19 @@ See the full [Verify Email State action reference](actions/verify-email-state.md
 Creates a domain unsubscribe entry in Anyleads.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/anyleads/latest/actions/add-domain-unsubscribe" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/anyleads/actions/add-domain-unsubscribe/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/anyleads/latest/actions/add-domain-unsubscribe', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/anyleads/actions/add-domain-unsubscribe/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/anyleads
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "string"
+    arguments: {
+      "domain": "string"
+    }
   })
 });
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Sleekplan connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sleekplan/latest/actions/list-updates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sleekplan/actions/list-updates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sleekplan/latest/actions/list-updates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sleekplan/actions/list-updates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,17 +69,19 @@ See the full [List Updates action reference](actions/list-updates.md), or [try i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sleekplan/latest/actions/create-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sleekplan/actions/create-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "postId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "postId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sleekplan/latest/actions/create-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sleekplan/actions/create-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,7 +89,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sleekpla
   },
   body: JSON.stringify({
     connectionId,
-    "postId": "string"
+    arguments: {
+      "postId": "string"
+    }
   })
 });
 

@@ -3,31 +3,33 @@
 Executes the LPUSHX command in Upstash Redis to push to head if list exists.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/upstashRedis/latest/actions/lpushx
+POST https://connect.mindcloud.co/v2/universal/apps/upstashRedis/actions/lpushx/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Upstash Redis `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Upstash Redis `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/upstashRedis/latest/actions/lpushx" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upstashRedis/actions/lpushx/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upstashRedis/latest/actions/lpushx', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upstashRedis/actions/lpushx/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

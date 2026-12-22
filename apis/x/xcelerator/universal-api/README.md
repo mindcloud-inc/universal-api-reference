@@ -10,47 +10,57 @@ The Definitive Delivery Management and Optimization Solution
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get All Orders](actions/get-all-orders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xcelerator/latest/actions/get-all-orders?connectionId=$CONNECTION_ID&limit=25&offset=0&fromDate=2026-05-07T12%3A00%3A00.000Z&toDate=2026-05-07T12%3A00%3A00.000Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xcelerator/actions/get-all-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fromDate": "2026-05-07T12:00:00.000Z",
+    "toDate": "2026-05-07T12:00:00.000Z"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (11)
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Orders](actions/create-orders.md) | POST |  |
-| [Get All Orders](actions/get-all-orders.md) | GET | Get all orders for a given date range (max 7 days) |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [Get Invoices](actions/get-invoices.md) | GET |  |
-| [Get Order](actions/get-order.md) | GET |  |
-| [Get Package Types](actions/get-package-types.md) | GET |  |
-| [Get Service Types](actions/get-service-types.md) | GET |  |
-| [Get Vehicle Types](actions/get-vehicle-types.md) | GET |  |
+| [Create Orders](actions/create-orders.md) | create |  |
+| [Get All Orders](actions/get-all-orders.md) | read | Get all orders for a given date range (max 7 days) |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [Get Invoices](actions/get-invoices.md) | read |  |
+| [Get Order](actions/get-order.md) | read |  |
+| [Get Package Types](actions/get-package-types.md) | read |  |
+| [Get Service Types](actions/get-service-types.md) | read |  |
+| [Get Vehicle Types](actions/get-vehicle-types.md) | read |  |
 
 ### Sales Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Image](actions/get-order-image.md) | GET | Get order Image |
+| [Get Order Image](actions/get-order-image.md) | read | Get order Image |
 
 ### Shipping Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Label](actions/get-label.md) | GET |  |
+| [Get Label](actions/get-label.md) | read |  |
 
 ### Shpping
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Completed Orders](actions/get-completed-orders.md) | GET | Get all completed orders |
+| [Get Completed Orders](actions/get-completed-orders.md) | read | Get all completed orders |
 

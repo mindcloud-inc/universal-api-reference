@@ -3,29 +3,31 @@
 Matches a standardization to candidates in DocuPipe.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docuPipe/latest/actions/match-a-standardization-to-a-list-of-candidates
+POST https://connect.mindcloud.co/v2/universal/apps/docuPipe/actions/match-a-standardization-to-a-list-of-candidates/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DocuPipe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DocuPipe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docuPipe/latest/actions/match-a-standardization-to-a-list-of-candidates" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docuPipe/actions/match-a-standardization-to-a-list-of-candidates/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "standardizationId": "string",
-  "matchCandidates[]": [
-    {}
-  ],
-  "instructions": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "standardizationId": "string",
+    "matchCandidates[]": [
+      {}
+    ],
+    "instructions": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docuPipe/latest/actions/match-a-standardization-to-a-list-of-candidates', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docuPipe/actions/match-a-standardization-to-a-list-of-candidates/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docuPipe
   },
   body: JSON.stringify({
     connectionId,
-    "standardizationId": "string",
-    "matchCandidates[]": [{}],
-    "instructions": "string"
+    arguments: {
+      "standardizationId": "string",
+      "matchCandidates[]": [{}],
+      "instructions": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,31 +3,40 @@
 Retrieves invoices from ServiceTitan.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/get-invoices
+POST https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/get-invoices/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ServiceTitan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ServiceTitan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/get-invoices?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/get-invoices/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/servicetitan/latest/actions/get-invoices?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/servicetitan/actions/get-invoices/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -57,6 +66,7 @@ Arguments are sent as query string parameters ([conventions](../arguments.md)).
 | `totalGreater` | number | no | Retrieve all invoices with a total greater than or equal to the input value. |
 | `statuses` | list | no | One of: `Exported`, `Pending`, `Posted`. |
 | `createdOnOrAfter` | string | no | Return items created on or after certain date/time (in UTC) |
+| `modifiedBefore` | string | no |  |
 
 ## Response
 

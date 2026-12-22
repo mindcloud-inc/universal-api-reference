@@ -3,37 +3,41 @@
 Adds leads to a campaign in Hey Reach.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/heyReach/latest/actions/add-leads-to-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/heyReach/actions/add-leads-to-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hey Reach `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hey Reach `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/heyReach/latest/actions/add-leads-to-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/heyReach/actions/add-leads-to-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": 1,
-  "accountLeadPairs[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": 1,
+    "accountLeadPairs[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/heyReach/latest/actions/add-leads-to-campaign', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/heyReach/actions/add-leads-to-campaign/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": 1,
-    "accountLeadPairs[]": [{}]
+    arguments: {
+      "campaignId": 1,
+      "accountLeadPairs[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

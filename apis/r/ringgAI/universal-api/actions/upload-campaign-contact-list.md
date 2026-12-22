@@ -3,39 +3,20 @@
 Uploads a campaign contact list to Ringg AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ringgAI/latest/actions/upload-campaign-contact-list
+POST https://connect.mindcloud.co/v2/universal/apps/ringgAI/actions/upload-campaign-contact-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ringg AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ringg AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ringgAI/latest/actions/upload-campaign-contact-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ringgAI/actions/upload-campaign-contact-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variablesMap": "string",
-  "agentId": "string",
-  "callConfig": "string",
-  "countryCode": "string",
-  "campaignStartTime": "string",
-  "campaignEndTime": "string",
-  "campaignName": "Ava Chen",
-  "file": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ringgAI/latest/actions/upload-campaign-contact-list', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "variablesMap": "string",
     "agentId": "string",
     "callConfig": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ringgAI/
     "campaignEndTime": "string",
     "campaignName": "Ava Chen",
     "file": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ringgAI/actions/upload-campaign-contact-list/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "variablesMap": "string",
+      "agentId": "string",
+      "callConfig": "string",
+      "countryCode": "string",
+      "campaignStartTime": "string",
+      "campaignEndTime": "string",
+      "campaignName": "Ava Chen",
+      "file": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

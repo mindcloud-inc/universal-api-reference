@@ -3,28 +3,30 @@
 Creates an analytics crawled pages export in Prerender.io.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/prerenderio/latest/actions/post-v3-analytics-crawled-pages-export
+POST https://connect.mindcloud.co/v2/universal/apps/prerenderio/actions/post-v3-analytics-crawled-pages-export/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Prerender.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Prerender.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/prerenderio/latest/actions/post-v3-analytics-crawled-pages-export" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prerenderio/actions/post-v3-analytics-crawled-pages-export/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cache_hit": 1,
-  "crawlers": "string",
-  "date_from": "string",
-  "date_to": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cache_hit": 1,
+    "crawlers": "string",
+    "date_from": "string",
+    "date_to": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/prerenderio/latest/actions/post-v3-analytics-crawled-pages-export', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prerenderio/actions/post-v3-analytics-crawled-pages-export/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/prerende
   },
   body: JSON.stringify({
     connectionId,
-    "cache_hit": 1,
-    "crawlers": "string",
-    "date_from": "string",
-    "date_to": "string"
+    arguments: {
+      "cache_hit": 1,
+      "crawlers": "string",
+      "date_from": "string",
+      "date_to": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

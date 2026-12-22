@@ -7,42 +7,46 @@ These examples use the MindCloud API key and Nutrient - Watermark to PDF connect
 Updates a PDF with an image watermark in Nutrient.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/nutrientWatermarkToPDF/latest/actions/add-image-watermark-to-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nutrientWatermarkToPDF/actions/add-image-watermark-to-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "document": "string",
-  "logo": "string",
-  "instructions": {
-    "parts": [
-      {
-        "file": "document"
-      }
-    ],
-    "actions": [
-      {
-        "type": "watermark",
-        "image": "logo",
-        "width": "50%"
-      }
-    ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "document": "string",
+    "logo": "string",
+    "instructions": {
+      "parts": [
+        {
+          "file": "document"
+        }
+      ],
+      "actions": [
+        {
+          "type": "watermark",
+          "image": "logo",
+          "width": "50%"
+        }
+      ]
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nutrientWatermarkToPDF/latest/actions/add-image-watermark-to-pdf', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nutrientWatermarkToPDF/actions/add-image-watermark-to-pdf/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "document": "string",
-    "logo": "string",
-    "instructions": {"parts":[{"file":"document"}],"actions":[{"type":"watermark","image":"logo","width":"50%"}]}
+    arguments: {
+      "document": "string",
+      "logo": "string",
+      "instructions": {"parts":[{"file":"document"}],"actions":[{"type":"watermark","image":"logo","width":"50%"}]}
+    }
   })
 });
 

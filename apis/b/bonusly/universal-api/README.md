@@ -11,172 +11,177 @@ Bonusly is an employee recognition and rewards platform for peer-to-peer recogni
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Me](actions/me.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bonusly/latest/actions/me?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bonusly/actions/me/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (46)
 
 ### Achievement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Achievements](actions/list-achievements.md) | GET | Retrieves achievements from Bonusly. |
-| [List User Achievements](actions/list-user-achievements.md) | GET | Retrieves achievements for a Bonusly user. |
+| [List Achievements](actions/list-achievements.md) | read | Retrieves achievements from Bonusly. |
+| [List User Achievements](actions/list-user-achievements.md) | read | Retrieves achievements for a Bonusly user. |
 
 ### Analytics Leaderboard
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Leaderboards](actions/leaderboards.md) | GET | Retrieves leaderboard analytics from Bonusly. |
+| [Leaderboards](actions/leaderboards.md) | read | Retrieves leaderboard analytics from Bonusly. |
 
 ### Analytics Trend
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trends](actions/trends.md) | GET | Retrieves trend analytics from Bonusly. |
+| [Trends](actions/trends.md) | read | Retrieves trend analytics from Bonusly. |
 
 ### Analytics Word
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Popular Words](actions/get-popular-words.md) | GET | Retrieves popular words analytics from Bonusly. |
+| [Get Popular Words](actions/get-popular-words.md) | read | Retrieves popular words analytics from Bonusly. |
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List API Keys](actions/list-api-keys.md) | GET | Retrieves API keys from Bonusly. |
+| [List API Keys](actions/list-api-keys.md) | read | Retrieves API keys from Bonusly. |
 
 ### Bonus
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bonus](actions/create-bonus.md) | POST | Creates a new bonus in Bonusly. |
-| [List Bonuses](actions/list-bonuses.md) | GET | Retrieves bonuses from Bonusly. |
-| [List User Bonuses](actions/list-user-bonuses.md) | GET | Retrieves bonuses for a Bonusly user. |
-| [Retrieve Bonus](actions/retrieve-bonus.md) | GET | Retrieves a bonus from Bonusly. |
+| [Create Bonus](actions/create-bonus.md) | create | Creates a new bonus in Bonusly. |
+| [List Bonuses](actions/list-bonuses.md) | read | Retrieves bonuses from Bonusly. |
+| [List User Bonuses](actions/list-user-bonuses.md) | read | Retrieves bonuses for a Bonusly user. |
+| [Retrieve Bonus](actions/retrieve-bonus.md) | read | Retrieves a bonus from Bonusly. |
 
 ### Bonus Feed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [XML List Bonuses](actions/xml-list-bonuses.md) | GET | Retrieves bonuses from Bonusly as an Atom feed. |
+| [XML List Bonuses](actions/xml-list-bonuses.md) | read | Retrieves bonuses from Bonusly as an Atom feed. |
 
 ### Custom Reward Redemption
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve Custom Reward Redemptions](actions/approve-custom-reward-redemptions.md) | PUT | Approves custom reward redemptions in Bonusly. |
-| [Fulfill Custom Reward Redemptions](actions/fulfill-custom-reward-redemptions.md) | PUT | Fulfills custom reward redemptions in Bonusly. |
-| [List Custom Rewards Redemptions](actions/list-custom-rewards-redemptions.md) | GET | Retrieves custom reward redemptions from Bonusly. |
+| [Approve Custom Reward Redemptions](actions/approve-custom-reward-redemptions.md) | update | Approves custom reward redemptions in Bonusly. |
+| [Fulfill Custom Reward Redemptions](actions/fulfill-custom-reward-redemptions.md) | update | Fulfills custom reward redemptions in Bonusly. |
+| [List Custom Rewards Redemptions](actions/list-custom-rewards-redemptions.md) | read | Retrieves custom reward redemptions from Bonusly. |
 
 ### Participation Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Participation Rates](actions/get-participation-rates.md) | GET | Retrieves participation rates from Bonusly. |
+| [Get Participation Rates](actions/get-participation-rates.md) | read | Retrieves participation rates from Bonusly. |
 
 ### Recognition Add-on
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Recognition Add-ons](actions/get-recognition-add-ons.md) | GET | Retrieves recognition add-on analytics from Bonusly. |
+| [Get Recognition Add-ons](actions/get-recognition-add-ons.md) | read | Retrieves recognition add-on analytics from Bonusly. |
 
 ### Recognition Hashtag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Value Hashtags Received](actions/get-company-value-hashtags-received.md) | GET | Retrieves company value hashtag analytics from Bonusly. |
-| [Get Hashtags Received](actions/get-hashtags-received.md) | GET | Retrieves received hashtag analytics from Bonusly. |
+| [Get Company Value Hashtags Received](actions/get-company-value-hashtags-received.md) | read | Retrieves company value hashtag analytics from Bonusly. |
+| [Get Hashtags Received](actions/get-hashtags-received.md) | read | Retrieves received hashtag analytics from Bonusly. |
 
 ### Recognition Points
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Points Received](actions/get-points-received.md) | GET | Retrieves received points analytics from Bonusly. |
+| [Get Points Received](actions/get-points-received.md) | read | Retrieves received points analytics from Bonusly. |
 
 ### Recognition Rate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Recognition Rates](actions/get-recognition-rates.md) | GET | Retrieves recognition rates from Bonusly. |
+| [Get Recognition Rates](actions/get-recognition-rates.md) | read | Retrieves recognition rates from Bonusly. |
 
 ### Recognition Received
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Recognition Received](actions/get-recognition-received.md) | GET | Retrieves received recognition analytics from Bonusly. |
+| [Get Recognition Received](actions/get-recognition-received.md) | read | Retrieves received recognition analytics from Bonusly. |
 
 ### Recognition User Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Count](actions/get-user-count.md) | GET | Retrieves recognition user counts from Bonusly. |
+| [Get User Count](actions/get-user-count.md) | read | Retrieves recognition user counts from Bonusly. |
 
 ### Redemption
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Redemption](actions/create-redemption.md) | POST | Creates a redemption for a Bonusly user. |
-| [List Redemptions](actions/list-redemptions.md) | GET | Retrieves redemptions from Bonusly. |
-| [List User Redemptions](actions/list-user-redemptions.md) | GET | Retrieves redemptions for a Bonusly user. |
-| [Retrieve Redemption](actions/retrieve-redemption.md) | GET | Retrieves a redemption from Bonusly. |
+| [Create Redemption](actions/create-redemption.md) | create | Creates a redemption for a Bonusly user. |
+| [List Redemptions](actions/list-redemptions.md) | read | Retrieves redemptions from Bonusly. |
+| [List User Redemptions](actions/list-user-redemptions.md) | read | Retrieves redemptions for a Bonusly user. |
+| [Retrieve Redemption](actions/retrieve-redemption.md) | read | Retrieves a redemption from Bonusly. |
 
 ### Reward
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Rewards](actions/list-rewards.md) | GET | Retrieves rewards from Bonusly. |
-| [Retrieve Reward](actions/retrieve-reward.md) | GET | Retrieves a reward from Bonusly. |
+| [List Rewards](actions/list-rewards.md) | read | Retrieves rewards from Bonusly. |
+| [Retrieve Reward](actions/retrieve-reward.md) | read | Retrieves a reward from Bonusly. |
 
 ### Scim Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SCIM Schemas](actions/list-scim-schemas.md) | GET | Retrieves SCIM schemas from Bonusly. |
+| [List SCIM Schemas](actions/list-scim-schemas.md) | read | Retrieves SCIM schemas from Bonusly. |
 
 ### Scim Service Provider Config
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SCIM Metadata](actions/get-scim-metadata.md) | GET | Retrieves SCIM service provider metadata from Bonusly. |
+| [Get SCIM Metadata](actions/get-scim-metadata.md) | read | Retrieves SCIM service provider metadata from Bonusly. |
 
 ### Scim User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [SCIM Activate Or Deactivate User](actions/scim-activate-or-deactivate-user.md) | DELETE | Activates or deactivates a SCIM user in Bonusly. |
-| [SCIM Create User](actions/scim-create-user.md) | POST | Creates a new SCIM user in Bonusly. |
-| [SCIM List Users](actions/scim-list-users.md) | GET | Retrieves SCIM users from Bonusly. |
-| [SCIM Retrieve User](actions/scim-retrieve-user.md) | GET | Retrieves a SCIM user from Bonusly. |
-| [SCIM Update User](actions/scim-update-user.md) | PUT | Updates an existing SCIM user in Bonusly. |
+| [SCIM Activate Or Deactivate User](actions/scim-activate-or-deactivate-user.md) | delete | Activates or deactivates a SCIM user in Bonusly. |
+| [SCIM Create User](actions/scim-create-user.md) | create | Creates a new SCIM user in Bonusly. |
+| [SCIM List Users](actions/scim-list-users.md) | read | Retrieves SCIM users from Bonusly. |
+| [SCIM Retrieve User](actions/scim-retrieve-user.md) | read | Retrieves a SCIM user from Bonusly. |
+| [SCIM Update User](actions/scim-update-user.md) | update | Updates an existing SCIM user in Bonusly. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Admin Create User](actions/admin-create-user.md) | POST | Creates a new user in Bonusly. |
-| [Admin Deactivate User](actions/admin-deactivate-user.md) | DELETE | Deactivates an existing user in Bonusly. |
-| [Admin Update User](actions/admin-update-user.md) | PUT | Updates an existing user in Bonusly. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Bonusly. |
-| [Me](actions/me.md) | GET | Retrieves the authenticated user from Bonusly. |
-| [Retrieve User](actions/retrieve-user.md) | GET | Retrieves a user from Bonusly. |
-| [Search Users](actions/search-users.md) | GET | Finds users in Bonusly by search term. |
+| [Admin Create User](actions/admin-create-user.md) | create | Creates a new user in Bonusly. |
+| [Admin Deactivate User](actions/admin-deactivate-user.md) | delete | Deactivates an existing user in Bonusly. |
+| [Admin Update User](actions/admin-update-user.md) | update | Updates an existing user in Bonusly. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Bonusly. |
+| [Me](actions/me.md) | read | Retrieves the authenticated user from Bonusly. |
+| [Retrieve User](actions/retrieve-user.md) | read | Retrieves a user from Bonusly. |
+| [Search Users](actions/search-users.md) | read | Finds users in Bonusly by search term. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Bonusly. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Bonusly. |
-| [Remove Webhook](actions/remove-webhook.md) | DELETE | Deletes an existing webhook from Bonusly. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Bonusly. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Bonusly. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Bonusly. |
+| [Remove Webhook](actions/remove-webhook.md) | delete | Deletes an existing webhook from Bonusly. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Bonusly. |
 

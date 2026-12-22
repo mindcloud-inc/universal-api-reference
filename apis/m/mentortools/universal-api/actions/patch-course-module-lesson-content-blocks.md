@@ -3,37 +3,41 @@
 Updates lesson content blocks in Mentortools, creating new ones when needed.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mentortools/latest/actions/patch-course-module-lesson-content-blocks
+POST https://connect.mindcloud.co/v2/universal/apps/mentortools/actions/patch-course-module-lesson-content-blocks/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mentortools `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mentortools `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mentortools/latest/actions/patch-course-module-lesson-content-blocks" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mentortools/actions/patch-course-module-lesson-content-blocks/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "lessonId": 1,
-  "contentBlocks[].blockType": "string",
-  "contentBlocks[].order": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lessonId": 1,
+    "contentBlocks[].blockType": "string",
+    "contentBlocks[].order": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mentortools/latest/actions/patch-course-module-lesson-content-blocks', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mentortools/actions/patch-course-module-lesson-content-blocks/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "lessonId": 1,
-    "contentBlocks[].blockType": "string",
-    "contentBlocks[].order": 1
+    arguments: {
+      "lessonId": 1,
+      "contentBlocks[].blockType": "string",
+      "contentBlocks[].order": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

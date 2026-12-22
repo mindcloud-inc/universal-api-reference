@@ -3,26 +3,28 @@
 Creates a new connection in Prisma Postgres.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/prismaPostgres/latest/actions/create-connection
+POST https://connect.mindcloud.co/v2/universal/apps/prismaPostgres/actions/create-connection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Prisma Postgres `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Prisma Postgres `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/prismaPostgres/latest/actions/create-connection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prismaPostgres/actions/create-connection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "databaseId": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "databaseId": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/prismaPostgres/latest/actions/create-connection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prismaPostgres/actions/create-connection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/prismaPo
   },
   body: JSON.stringify({
     connectionId,
-    "databaseId": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "databaseId": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

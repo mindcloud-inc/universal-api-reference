@@ -3,39 +3,43 @@
 Updates an existing link in Rebrandly.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/update-link
+POST https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/update-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rebrandly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rebrandly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/update-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/update-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "3f45c115e8e349f0b6a8e193693b7cda",
-  "destination": "https://example.com/rebrandly-stage3",
-  "title": "MindCloud Stage 3 Link Updated",
-  "favourite": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "3f45c115e8e349f0b6a8e193693b7cda",
+    "destination": "https://example.com/rebrandly-stage3",
+    "title": "MindCloud Stage 3 Link Updated",
+    "favourite": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/update-link', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/update-link/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "3f45c115e8e349f0b6a8e193693b7cda",
-    "destination": "https://example.com/rebrandly-stage3",
-    "title": "MindCloud Stage 3 Link Updated",
-    "favourite": true
+    arguments: {
+      "id": "3f45c115e8e349f0b6a8e193693b7cda",
+      "destination": "https://example.com/rebrandly-stage3",
+      "title": "MindCloud Stage 3 Link Updated",
+      "favourite": true
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

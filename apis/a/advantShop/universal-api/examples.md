@@ -7,19 +7,26 @@ These examples use the MindCloud API key and AdvantShop connection described in 
 Retrieves store initialization data from AdvantShop.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/advantShop/latest/actions/initialize-store?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/advantShop/actions/initialize-store/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/advantShop/latest/actions/initialize-store?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/advantShop/actions/initialize-store/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,27 +58,31 @@ See the full [Initialize Store action reference](actions/initialize-store.md), o
 Updates an order status in AdvantShop.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/advantShop/latest/actions/change-order-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/advantShop/actions/change-order-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": 1,
-  "statusId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": 1,
+    "statusId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/advantShop/latest/actions/change-order-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/advantShop/actions/change-order-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "orderId": 1,
-    "statusId": 1
+    arguments: {
+      "orderId": 1,
+      "statusId": 1
+    }
   })
 });
 

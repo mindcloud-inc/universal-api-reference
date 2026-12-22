@@ -3,29 +3,40 @@
 Retrieves a rendered preview for a Recommand document.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/recommand/latest/actions/render-document-preview
+POST https://connect.mindcloud.co/v2/universal/apps/recommand/actions/render-document-preview/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Recommand `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Recommand `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/recommand/latest/actions/render-document-preview?connectionId=$CONNECTION_ID&documentid=string&type=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recommand/actions/render-document-preview/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentid": "string",
+    "type": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "documentid": "string",
-  "type": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/recommand/latest/actions/render-document-preview?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recommand/actions/render-document-preview/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentid": "string",
+      "type": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

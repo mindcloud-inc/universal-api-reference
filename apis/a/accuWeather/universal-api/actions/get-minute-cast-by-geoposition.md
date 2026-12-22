@@ -3,28 +3,38 @@
 Retrieves MinuteCast data from AccuWeather by geoposition.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/get-minute-cast-by-geoposition
+POST https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/get-minute-cast-by-geoposition/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AccuWeather `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AccuWeather `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/get-minute-cast-by-geoposition?connectionId=$CONNECTION_ID&q=40.779%2C-73.969" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/get-minute-cast-by-geoposition/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "40.779,-73.969"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "q": "40.779,-73.969"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/accuWeather/latest/actions/get-minute-cast-by-geoposition?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/accuWeather/actions/get-minute-cast-by-geoposition/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "q": "40.779,-73.969"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,40 @@
 Retrieves an import job status from INBOX.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/get-import-status
+POST https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/get-import-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a INBOX `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a INBOX `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/get-import-status?connectionId=$CONNECTION_ID&contactListId=string&importId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/get-import-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactListId": "string",
+    "importId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "contactListId": "string",
-  "importId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/get-import-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/get-import-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "contactListId": "string",
+      "importId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

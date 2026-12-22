@@ -11,151 +11,156 @@ Run AI inference and manage DeepInfra models
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List OpenAI Models](actions/list-open-ai-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/deepInfra/latest/actions/list-open-ai-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepInfra/actions/list-open-ai-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Account](actions/get-current-account.md) | GET |  |
+| [Get Current Account](actions/get-current-account.md) | read |  |
 
 ### Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List OpenAI Batches](actions/list-open-ai-batches.md) | GET |  |
+| [List OpenAI Batches](actions/list-open-ai-batches.md) | read |  |
 
 ### Cli Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CLI Version](actions/get-cli-version.md) | GET |  |
+| [Get CLI Version](actions/get-cli-version.md) | read |  |
 
 ### Deployment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deployment Status](actions/get-deployment-status.md) | GET |  |
-| [List Deployments](actions/list-deployments.md) | GET |  |
+| [Get Deployment Status](actions/get-deployment-status.md) | read |  |
+| [List Deployments](actions/list-deployments.md) | read |  |
 
 ### Deployment Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Deployment Logs](actions/query-deployment-logs.md) | GET |  |
+| [Query Deployment Logs](actions/query-deployment-logs.md) | read |  |
 
 ### Deployment Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Deployment Models](actions/list-deployment-models.md) | GET |  |
+| [List Deployment Models](actions/list-deployment-models.md) | read |  |
 
 ### Deployment Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deployment Stats](actions/get-deployment-stats.md) | GET |  |
+| [Get Deployment Stats](actions/get-deployment-stats.md) | read |  |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Email Values](actions/list-account-email-values.md) | GET |  |
+| [List Account Email Values](actions/list-account-email-values.md) | read |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Files](actions/list-files.md) | GET |  |
+| [List Files](actions/list-files.md) | read |  |
 
 ### Gpu Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deployment GPU Availability](actions/get-deployment-gpu-availability.md) | GET |  |
+| [Get Deployment GPU Availability](actions/get-deployment-gpu-availability.md) | read |  |
 
 ### Gpu Limit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account GPU Limit](actions/get-account-gpu-limit.md) | GET |  |
+| [Get Account GPU Limit](actions/get-account-gpu-limit.md) | read |  |
 
 ### Inference Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Inference Logs](actions/query-inference-logs.md) | GET |  |
+| [Query Inference Logs](actions/query-inference-logs.md) | read |  |
 
 ### Lora Adapter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get LoRA](actions/get-lora.md) | GET |  |
-| [Get LoRA Status](actions/get-lora-status.md) | GET |  |
-| [List Model LoRAs](actions/list-model-loras.md) | GET |  |
-| [List User LoRAs](actions/list-user-loras.md) | GET |  |
+| [Get LoRA](actions/get-lora.md) | read |  |
+| [Get LoRA Status](actions/get-lora-status.md) | read |  |
+| [List Model LoRAs](actions/list-model-loras.md) | read |  |
+| [List User LoRAs](actions/list-user-loras.md) | read |  |
 
 ### Lora Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List LoRA Models](actions/list-lora-models.md) | GET |  |
+| [List LoRA Models](actions/list-lora-models.md) | read |  |
 
 ### Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Live Metrics](actions/get-live-metrics.md) | GET |  |
+| [Get Live Metrics](actions/get-live-metrics.md) | read |  |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Model Info](actions/get-model-info.md) | GET |  |
-| [List Featured Models](actions/list-featured-models.md) | GET |  |
-| [List Models](actions/list-models.md) | GET |  |
-| [List OpenAI Models](actions/list-open-ai-models.md) | GET |  |
-| [List OpenRouter Models](actions/list-open-router-models.md) | GET |  |
+| [Get Model Info](actions/get-model-info.md) | read |  |
+| [List Featured Models](actions/list-featured-models.md) | read |  |
+| [List Models](actions/list-models.md) | read |  |
+| [List OpenAI Models](actions/list-open-ai-models.md) | read |  |
+| [List OpenRouter Models](actions/list-open-router-models.md) | read |  |
 
 ### Model Family
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Model Family](actions/get-model-family.md) | GET |  |
-| [List Model Families](actions/list-model-families.md) | GET |  |
+| [Get Model Family](actions/get-model-family.md) | read |  |
+| [List Model Families](actions/list-model-families.md) | read |  |
 
 ### Model Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Model Schema](actions/get-model-schema.md) | GET |  |
+| [Get Model Schema](actions/get-model-schema.md) | read |  |
 
 ### Model Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Model Versions](actions/get-model-versions.md) | GET |  |
+| [Get Model Versions](actions/get-model-versions.md) | read |  |
 
 ### Private Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Private Models](actions/list-private-models.md) | GET |  |
+| [List Private Models](actions/list-private-models.md) | read |  |
 
 ### Rate Limit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Rate Limit](actions/get-account-rate-limit.md) | GET |  |
+| [Get Account Rate Limit](actions/get-account-rate-limit.md) | read |  |
 

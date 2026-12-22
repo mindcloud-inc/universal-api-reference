@@ -7,20 +7,30 @@ These examples use the MindCloud API key and finaX connection described in [auth
 Retrieves invoice JSON from CII or UBL XML in finaX.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/finaX/latest/actions/cii-or-ubl-to-json?connectionId=$CONNECTION_ID&file=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finaX/actions/cii-or-ubl-to-json/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "file": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/finaX/latest/actions/cii-or-ubl-to-json?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/finaX/actions/cii-or-ubl-to-json/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "file": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -99,17 +109,19 @@ See the full [CII Or UBL To JSON action reference](actions/cii-or-ubl-to-json.md
 Creates CII invoice XML from JSON in finaX.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/finaX/latest/actions/cii-invoice-xml" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finaX/actions/cii-invoice-xml/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "invoice": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "invoice": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/finaX/latest/actions/cii-invoice-xml', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/finaX/actions/cii-invoice-xml/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -117,7 +129,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/finaX/la
   },
   body: JSON.stringify({
     connectionId,
-    "invoice": {}
+    arguments: {
+      "invoice": {}
+    }
   })
 });
 

@@ -3,42 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/add-coupon
+POST https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/add-coupon/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kite Suite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kite Suite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/add-coupon" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/add-coupon/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "element": "string",
-  "name": "Ava Chen",
-  "code": "string",
-  "couponLimit": 1,
-  "limitDate": "string",
-  "limitValue": 1,
-  "type": "string",
-  "discountRate": 1,
-  "discountAmt": 1,
-  "applyTo": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuiteCustom/latest/actions/add-coupon', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "body": {},
     "element": "string",
     "name": "Ava Chen",
@@ -50,6 +28,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kiteSuit
     "discountRate": 1,
     "discountAmt": 1,
     "applyTo": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kiteSuiteCustom/actions/add-coupon/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "body": {},
+      "element": "string",
+      "name": "Ava Chen",
+      "code": "string",
+      "couponLimit": 1,
+      "limitDate": "string",
+      "limitValue": 1,
+      "type": "string",
+      "discountRate": 1,
+      "discountAmt": 1,
+      "applyTo": "string"
+    }
   })
 });
 
@@ -58,7 +62,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

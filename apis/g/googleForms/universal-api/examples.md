@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Google Forms connection described i
 Retrieves a form from Google Forms.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleForms/latest/actions/get-form?connectionId=$CONNECTION_ID&formId=1FAIpQLSdExampleFormId" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleForms/actions/get-form/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "1FAIpQLSdExampleFormId"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "formId": "1FAIpQLSdExampleFormId"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/googleForms/latest/actions/get-form?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleForms/actions/get-form/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "formId": "1FAIpQLSdExampleFormId"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -62,29 +72,33 @@ See the full [Get Form action reference](actions/get-form.md), or [try it intera
 Adds multiple questions to a form in Google Forms.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/googleForms/latest/actions/add-questions-to-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleForms/actions/add-questions-to-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string",
-  "questions[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string",
+    "questions[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleForms/latest/actions/add-questions-to-form', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleForms/actions/add-questions-to-form/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string",
-    "questions[]": [{}]
+    arguments: {
+      "formId": "string",
+      "questions[]": [{}]
+    }
   })
 });
 

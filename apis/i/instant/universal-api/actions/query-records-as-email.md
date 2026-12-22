@@ -3,29 +3,40 @@
 Retrieves records from Instant as a user by email.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/instant/latest/actions/query-records-as-email
+POST https://connect.mindcloud.co/v2/universal/apps/instant/actions/query-records-as-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Instant `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Instant `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/instant/latest/actions/query-records-as-email?connectionId=$CONNECTION_ID&query=%5Bobject%20Object%5D&asEmail=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instant/actions/query-records-as-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": {},
+    "asEmail": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "[object Object]",
-  "asEmail": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/instant/latest/actions/query-records-as-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instant/actions/query-records-as-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": {},
+      "asEmail": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,35 +11,40 @@ Chatnode lets you build AI agents trained on your data and access them through a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Authenticate Me](actions/authenticate-me.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatnode/latest/actions/authenticate-me?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatnode/actions/authenticate-me/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Leads](actions/get-leads.md) | GET |  |
+| [Get Leads](actions/get-leads.md) | read |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Chat History](actions/get-chat-history.md) | GET |  |
-| [Send Message](actions/send-message.md) | POST |  |
+| [Get Chat History](actions/get-chat-history.md) | read |  |
+| [Send Message](actions/send-message.md) | create |  |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate Me](actions/authenticate-me.md) | GET |  |
+| [Authenticate Me](actions/authenticate-me.md) | read |  |
 

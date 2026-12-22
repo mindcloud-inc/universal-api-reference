@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Dovetail connection described in [a
 Retrieves projects from your Dovetail workspace.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dovetail/latest/actions/list-projects?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dovetail/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dovetail/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dovetail/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,18 +53,20 @@ See the full [List Projects action reference](actions/list-projects.md), or [try
 Creates a new contact in your Dovetail workspace.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dovetail/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dovetail/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dovetail/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dovetail/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dovetail
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "name": "Ava Chen"
+    arguments: {
+      "email": "ava@example.com",
+      "name": "Ava Chen"
+    }
   })
 });
 

@@ -3,25 +3,27 @@
 Creates a bulk validation job in no2bounce.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/no2bounce/latest/actions/submit-bulk-validation
+POST https://connect.mindcloud.co/v2/universal/apps/no2bounce/actions/submit-bulk-validation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a no2bounce `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a no2bounce `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/no2bounce/latest/actions/submit-bulk-validation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/no2bounce/actions/submit-bulk-validation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailList[]": "Add one or more email addresses"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailList[]": "Add one or more email addresses"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/no2bounce/latest/actions/submit-bulk-validation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/no2bounce/actions/submit-bulk-validation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/no2bounc
   },
   body: JSON.stringify({
     connectionId,
-    "emailList[]": "Add one or more email addresses"
+    arguments: {
+      "emailList[]": "Add one or more email addresses"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

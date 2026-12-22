@@ -7,20 +7,30 @@ These examples use the MindCloud API key and TrackYourSocials connection describ
 Retrieves engagement metrics for a social media post from TrackYourSocials.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trackYourSocials/latest/actions/get-post-analytics?connectionId=$CONNECTION_ID&mediaLink=https%3A%2F%2Finstagram.com%2Fp%2FABC123" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trackYourSocials/actions/get-post-analytics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mediaLink": "https://instagram.com/p/ABC123"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "mediaLink": "https://instagram.com/p/ABC123"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/trackYourSocials/latest/actions/get-post-analytics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trackYourSocials/actions/get-post-analytics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "mediaLink": "https://instagram.com/p/ABC123"
+    }
+  })
 });
 
 const { success, data } = await response.json();

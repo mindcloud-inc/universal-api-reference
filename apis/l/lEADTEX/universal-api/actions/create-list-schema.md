@@ -3,27 +3,29 @@
 Creates a new list schema in LEADTEX.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lEADTEX/latest/actions/create-list-schema
+POST https://connect.mindcloud.co/v2/universal/apps/lEADTEX/actions/create-list-schema/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LEADTEX `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LEADTEX `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lEADTEX/latest/actions/create-list-schema" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lEADTEX/actions/create-list-schema/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fields": {},
-  "is_menu": true,
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fields": {},
+    "is_menu": true,
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lEADTEX/latest/actions/create-list-schema', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lEADTEX/actions/create-list-schema/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lEADTEX/
   },
   body: JSON.stringify({
     connectionId,
-    "fields": {},
-    "is_menu": true,
-    "name": "Ava Chen"
+    arguments: {
+      "fields": {},
+      "is_menu": true,
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

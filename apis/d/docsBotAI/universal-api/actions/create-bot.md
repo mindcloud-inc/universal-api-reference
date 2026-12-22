@@ -3,25 +3,27 @@
 Creates a new bot in DocsBot AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docsBotAI/latest/actions/create-bot
+POST https://connect.mindcloud.co/v2/universal/apps/docsBotAI/actions/create-bot/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DocsBot AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DocsBot AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docsBotAI/latest/actions/create-bot" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docsBotAI/actions/create-bot/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "teamId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docsBotAI/latest/actions/create-bot', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docsBotAI/actions/create-bot/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docsBotA
   },
   body: JSON.stringify({
     connectionId,
-    "teamId": "string"
+    arguments: {
+      "teamId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

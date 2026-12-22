@@ -3,41 +3,45 @@
 Updates an existing campaign in Mailchimp.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/update-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/update-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mailchimp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mailchimp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/update-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/update-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaign_id": "string",
-  "settings": {},
-  "settings.subject_line": "string",
-  "settings.from_name": "Ava Chen",
-  "settings.reply_to": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaign_id": "string",
+    "settings": {},
+    "settings.subject_line": "string",
+    "settings.from_name": "Ava Chen",
+    "settings.reply_to": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailChimp/latest/actions/update-campaign', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailChimp/actions/update-campaign/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "campaign_id": "string",
-    "settings": {},
-    "settings.subject_line": "string",
-    "settings.from_name": "Ava Chen",
-    "settings.reply_to": "string"
+    arguments: {
+      "campaign_id": "string",
+      "settings": {},
+      "settings.subject_line": "string",
+      "settings.from_name": "Ava Chen",
+      "settings.reply_to": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

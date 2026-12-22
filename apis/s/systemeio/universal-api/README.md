@@ -11,92 +11,99 @@ Build funnels, send campaigns, automate marketing, and sell courses.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Tags](actions/list-tags.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/systemeio/latest/actions/list-tags?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/systemeio/actions/list-tags/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (31)
 
 ### Community
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Communities](actions/list-communities.md) | GET | Retrieves the collection of communities from Systeme.io. |
+| [List Communities](actions/list-communities.md) | read | Retrieves the collection of communities from Systeme.io. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact Tag](actions/add-contact-tag.md) | PUT | Assigns a tag to a contact in Systeme.io. |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Systeme.io. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Systeme.io. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact resource from Systeme.io. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves the collection of contacts from Systeme.io. |
-| [Remove Contact Tag](actions/remove-contact-tag.md) | DELETE | Removes a tag from a contact in Systeme.io. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Systeme.io. |
+| [Add Contact Tag](actions/add-contact-tag.md) | update | Assigns a tag to a contact in Systeme.io. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Systeme.io. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from Systeme.io. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact resource from Systeme.io. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves the collection of contacts from Systeme.io. |
+| [Remove Contact Tag](actions/remove-contact-tag.md) | delete | Removes a tag from a contact in Systeme.io. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Systeme.io. |
 
 ### Contact Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact Field](actions/create-contact-field.md) | POST | Creates a contact field in Systeme.io. |
-| [Delete Contact Field](actions/delete-contact-field.md) | DELETE | Deletes an existing contact field from Systeme.io. |
-| [List Contact Fields](actions/list-contact-fields.md) | GET | Retrieves the collection of contact fields from Systeme.io. |
-| [Update Contact Field](actions/update-contact-field.md) | PUT | Updates an existing contact field in Systeme.io. |
+| [Create Contact Field](actions/create-contact-field.md) | create | Creates a contact field in Systeme.io. |
+| [Delete Contact Field](actions/delete-contact-field.md) | delete | Deletes an existing contact field from Systeme.io. |
+| [List Contact Fields](actions/list-contact-fields.md) | read | Retrieves the collection of contact fields from Systeme.io. |
+| [Update Contact Field](actions/update-contact-field.md) | update | Updates an existing contact field in Systeme.io. |
 
 ### Course
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Courses](actions/list-courses.md) | GET | Retrieves the collection of courses from Systeme.io. |
+| [List Courses](actions/list-courses.md) | read | Retrieves the collection of courses from Systeme.io. |
 
 ### Enrollment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Course Enrollment](actions/create-course-enrollment.md) | POST | Creates a course enrollment in Systeme.io. |
-| [Delete Enrollment](actions/delete-enrollment.md) | DELETE | Deletes an existing enrollment from Systeme.io. |
-| [List Enrollments](actions/list-enrollments.md) | GET | Retrieves the collection of enrollments from Systeme.io. |
+| [Create Course Enrollment](actions/create-course-enrollment.md) | create | Creates a course enrollment in Systeme.io. |
+| [Delete Enrollment](actions/delete-enrollment.md) | delete | Deletes an existing enrollment from Systeme.io. |
+| [List Enrollments](actions/list-enrollments.md) | read | Retrieves the collection of enrollments from Systeme.io. |
 
 ### Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Community Membership](actions/create-community-membership.md) | POST | Creates a membership in a Systeme.io community. |
-| [Delete Community Membership](actions/delete-community-membership.md) | DELETE | Deletes an existing community membership from Systeme.io. |
-| [List Community Memberships](actions/list-community-memberships.md) | GET | Retrieves the collection of community memberships from Systeme.io. |
+| [Create Community Membership](actions/create-community-membership.md) | create | Creates a membership in a Systeme.io community. |
+| [Delete Community Membership](actions/delete-community-membership.md) | delete | Deletes an existing community membership from Systeme.io. |
+| [List Community Memberships](actions/list-community-memberships.md) | read | Retrieves the collection of community memberships from Systeme.io. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Subscription](actions/cancel-subscription.md) | PUT | Cancels an existing subscription in Systeme.io. |
-| [List Payment Subscriptions](actions/list-payment-subscriptions.md) | GET | Retrieves payment subscriptions from Systeme.io for a contact. |
+| [Cancel Subscription](actions/cancel-subscription.md) | update | Cancels an existing subscription in Systeme.io. |
+| [List Payment Subscriptions](actions/list-payment-subscriptions.md) | read | Retrieves payment subscriptions from Systeme.io for a contact. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a new tag in Systeme.io. |
-| [Delete Tag](actions/delete-tag.md) | DELETE | Deletes an existing tag from Systeme.io. |
-| [Get Tag](actions/get-tag.md) | GET | Retrieves a tag resource from Systeme.io. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves the collection of tags from Systeme.io. |
-| [Update Tag](actions/update-tag.md) | PUT | Updates an existing tag in Systeme.io. |
+| [Create Tag](actions/create-tag.md) | create | Creates a new tag in Systeme.io. |
+| [Delete Tag](actions/delete-tag.md) | delete | Deletes an existing tag from Systeme.io. |
+| [Get Tag](actions/get-tag.md) | read | Retrieves a tag resource from Systeme.io. |
+| [List Tags](actions/list-tags.md) | read | Retrieves the collection of tags from Systeme.io. |
+| [Update Tag](actions/update-tag.md) | update | Updates an existing tag in Systeme.io. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Systeme.io. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Systeme.io. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook resource from Systeme.io. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves the collection of webhooks from Systeme.io. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Systeme.io. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Systeme.io. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Systeme.io. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook resource from Systeme.io. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves the collection of webhooks from Systeme.io. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Systeme.io. |
 

@@ -3,27 +3,29 @@
 Creates a QA source for a chatbot in GPT Chatbot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gPTChatbot/latest/actions/create-qa-source
+POST https://connect.mindcloud.co/v2/universal/apps/gPTChatbot/actions/create-qa-source/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GPT Chatbot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GPT Chatbot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gPTChatbot/latest/actions/create-qa-source" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gPTChatbot/actions/create-qa-source/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "answer": "string",
-  "chatbotUuid": "string",
-  "question": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "answer": "string",
+    "chatbotUuid": "string",
+    "question": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gPTChatbot/latest/actions/create-qa-source', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gPTChatbot/actions/create-qa-source/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gPTChatb
   },
   body: JSON.stringify({
     connectionId,
-    "answer": "string",
-    "chatbotUuid": "string",
-    "question": "string"
+    arguments: {
+      "answer": "string",
+      "chatbotUuid": "string",
+      "question": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

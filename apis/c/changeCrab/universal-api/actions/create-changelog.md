@@ -3,26 +3,28 @@
 Creates a new changelog in ChangeCrab.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/create-changelog
+POST https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/create-changelog/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChangeCrab `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChangeCrab `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/create-changelog" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/create-changelog/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "e.g. Product Updates",
-  "team": "e.g. 101038"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "e.g. Product Updates",
+    "team": "e.g. 101038"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/create-changelog', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/create-changelog/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/changeCr
   },
   body: JSON.stringify({
     connectionId,
-    "name": "e.g. Product Updates",
-    "team": "e.g. 101038"
+    arguments: {
+      "name": "e.g. Product Updates",
+      "team": "e.g. 101038"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -5,29 +5,31 @@ By using this endpoint, users can UPDATE the details of receipt orders if the ID
 Users can CREATE receipt order details unless the Warehouse Receipt Order Detail ID is not added to the request.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/logiwaLegacyWMS/latest/actions/update-receipt-order-detail
+POST https://connect.mindcloud.co/v2/universal/apps/logiwaLegacyWMS/actions/update-receipt-order-detail/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Logiwa Legacy WMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Logiwa Legacy WMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/logiwaLegacyWMS/latest/actions/update-receipt-order-detail" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logiwaLegacyWMS/actions/update-receipt-order-detail/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inventoryItemID": 1,
-  "inventoryItemPackTypeID": 1,
-  "plannedCUQuantity": 1,
-  "plannedPackQuantity": 1,
-  "warehouseReceiptID": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inventoryItemID": 1,
+    "inventoryItemPackTypeID": 1,
+    "plannedCUQuantity": 1,
+    "plannedPackQuantity": 1,
+    "warehouseReceiptID": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/logiwaLegacyWMS/latest/actions/update-receipt-order-detail', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/logiwaLegacyWMS/actions/update-receipt-order-detail/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/logiwaLe
   },
   body: JSON.stringify({
     connectionId,
-    "inventoryItemID": 1,
-    "inventoryItemPackTypeID": 1,
-    "plannedCUQuantity": 1,
-    "plannedPackQuantity": 1,
-    "warehouseReceiptID": 1
+    arguments: {
+      "inventoryItemID": 1,
+      "inventoryItemPackTypeID": 1,
+      "plannedCUQuantity": 1,
+      "plannedPackQuantity": 1,
+      "warehouseReceiptID": 1
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

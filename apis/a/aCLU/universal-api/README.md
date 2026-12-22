@@ -11,29 +11,36 @@ ACLU update-app persistence probe
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Node By NID](actions/get-node-by-nid.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aCLU/latest/actions/get-node-by-nid?connectionId=$CONNECTION_ID&nid=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aCLU/actions/get-node-by-nid/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "nid": 1
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Nodes By Type](actions/list-nodes-by-type.md) | GET | Retrieves Torture Database nodes by content type. |
-| [Search Nodes](actions/search-nodes.md) | GET | Finds Torture Database nodes by keyword and filters. |
+| [List Nodes By Type](actions/list-nodes-by-type.md) | read | Retrieves Torture Database nodes by content type. |
+| [Search Nodes](actions/search-nodes.md) | read | Finds Torture Database nodes by keyword and filters. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Node By NID](actions/get-node-by-nid.md) | GET | Retrieves a Torture Database node by numeric ID. |
+| [Get Node By NID](actions/get-node-by-nid.md) | read | Retrieves a Torture Database node by numeric ID. |
 

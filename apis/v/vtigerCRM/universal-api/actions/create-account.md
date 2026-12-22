@@ -3,27 +3,29 @@
 Creates a new account in Vtiger CRM.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vtigerCRM/latest/actions/create-account
+POST https://connect.mindcloud.co/v2/universal/apps/vtigerCRM/actions/create-account/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vtiger CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vtiger CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vtigerCRM/latest/actions/create-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vtigerCRM/actions/create-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "element": {
-    "accountname": "Stage3 Default Account"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "element": {
+      "accountname": "Stage3 Default Account"
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vtigerCRM/latest/actions/create-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vtigerCRM/actions/create-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vtigerCR
   },
   body: JSON.stringify({
     connectionId,
-    "element": {"accountname":"Stage3 Default Account"}
+    arguments: {
+      "element": {"accountname":"Stage3 Default Account"}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

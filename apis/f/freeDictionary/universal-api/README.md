@@ -10,23 +10,31 @@ Free Dictionary wraps the public Free Dictionary API so you can look up English 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Word Entries](actions/get-word-entries.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/freeDictionary/latest/actions/get-word-entries?connectionId=$CONNECTION_ID&language=string&word=example%3A%20hello" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freeDictionary/actions/get-word-entries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "language": "string",
+    "word": "example: hello"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Dictionary Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Word Entries](actions/get-word-entries.md) | GET |  |
-| [Get Word Entries (Legacy v1)](actions/get-word-entries-legacy-v1.md) | GET |  |
+| [Get Word Entries](actions/get-word-entries.md) | read |  |
+| [Get Word Entries (Legacy v1)](actions/get-word-entries-legacy-v1.md) | read |  |
 

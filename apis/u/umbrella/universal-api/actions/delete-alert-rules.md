@@ -3,28 +3,38 @@
 Deletes existing alert rules from Umbrella.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/umbrella/latest/actions/delete-alert-rules
+POST https://connect.mindcloud.co/v2/universal/apps/umbrella/actions/delete-alert-rules/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Umbrella `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Umbrella `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/umbrella/latest/actions/delete-alert-rules?connectionId=$CONNECTION_ID&ruleIds=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/umbrella/actions/delete-alert-rules/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ruleIds": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "ruleIds": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/umbrella/latest/actions/delete-alert-rules?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/umbrella/actions/delete-alert-rules/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "ruleIds": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

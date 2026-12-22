@@ -3,35 +3,39 @@
 Opts a subscriber into a chat sequence in Marketing Master IO.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/marketingMasterIO/latest/actions/opt-in-chat-sequence-subscriber
+POST https://connect.mindcloud.co/v2/universal/apps/marketingMasterIO/actions/opt-in-chat-sequence-subscriber/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Marketing Master IO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Marketing Master IO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/marketingMasterIO/latest/actions/opt-in-chat-sequence-subscriber" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/marketingMasterIO/actions/opt-in-chat-sequence-subscriber/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chat_sequence_id": "string",
-  "subscriber_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chat_sequence_id": "string",
+    "subscriber_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/marketingMasterIO/latest/actions/opt-in-chat-sequence-subscriber', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/marketingMasterIO/actions/opt-in-chat-sequence-subscriber/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "chat_sequence_id": "string",
-    "subscriber_id": "string"
+    arguments: {
+      "chat_sequence_id": "string",
+      "subscriber_id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

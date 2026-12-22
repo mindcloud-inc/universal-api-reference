@@ -11,30 +11,35 @@ Manage projects, tasks, comments, and time tracking
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/freelo/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freelo/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Projects](actions/list-all-projects.md) | GET | Retrieves all accessible projects from Freelo. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves own active projects from Freelo. |
+| [List All Projects](actions/list-all-projects.md) | read | Retrieves all accessible projects from Freelo. |
+| [List Projects](actions/list-projects.md) | read | Retrieves own active projects from Freelo. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the authenticated user from Freelo. |
-| [List Users](actions/list-users.md) | GET | Retrieves visible coworkers from Freelo. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the authenticated user from Freelo. |
+| [List Users](actions/list-users.md) | read | Retrieves visible coworkers from Freelo. |
 

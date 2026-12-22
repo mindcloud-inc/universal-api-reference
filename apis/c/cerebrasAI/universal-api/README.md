@@ -11,128 +11,133 @@ Cerebras AI provides high-performance inference APIs for chat completions, text 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Models](actions/list-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cerebrasAI/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cerebrasAI/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (32)
 
 ### Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Batch](actions/cancel-batch.md) | DELETE | Deletes a batch in Cerebras AI by cancelling it. |
-| [Create Batch](actions/create-batch.md) | POST | Creates a batch in Cerebras AI. |
-| [List Batches](actions/list-batches.md) | GET | Retrieves batches from Cerebras AI. |
-| [Retrieve Batch](actions/retrieve-batch.md) | GET | Retrieves a batch from Cerebras AI. |
+| [Cancel Batch](actions/cancel-batch.md) | delete | Deletes a batch in Cerebras AI by cancelling it. |
+| [Create Batch](actions/create-batch.md) | create | Creates a batch in Cerebras AI. |
+| [List Batches](actions/list-batches.md) | read | Retrieves batches from Cerebras AI. |
+| [Retrieve Batch](actions/retrieve-batch.md) | read | Retrieves a batch from Cerebras AI. |
 
 ### Batch Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Batch Results](actions/retrieve-batch-results.md) | GET | Retrieves batch results from Cerebras AI. |
+| [Retrieve Batch Results](actions/retrieve-batch-results.md) | read | Retrieves batch results from Cerebras AI. |
 
 ### Chat Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Chat Completion](actions/create-chat-completion.md) | POST | Creates a chat completion in Cerebras AI. |
+| [Create Chat Completion](actions/create-chat-completion.md) | create | Creates a chat completion in Cerebras AI. |
 
 ### Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Completion](actions/create-completion.md) | POST | Creates a completion in Cerebras AI. |
+| [Create Completion](actions/create-completion.md) | create | Creates a completion in Cerebras AI. |
 
 ### Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Endpoints](actions/list-endpoints.md) | GET | Retrieves endpoints from Cerebras AI. |
-| [Retrieve Endpoint Status](actions/retrieve-endpoint-status.md) | GET | Retrieves endpoint status from Cerebras AI. |
+| [List Endpoints](actions/list-endpoints.md) | read | Retrieves endpoints from Cerebras AI. |
+| [Retrieve Endpoint Status](actions/retrieve-endpoint-status.md) | read | Retrieves endpoint status from Cerebras AI. |
 
 ### Endpoint Deployment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Deploy Model To Endpoint](actions/deploy-model-to-endpoint.md) | POST | Creates a model deployment to an endpoint in Cerebras AI. |
+| [Deploy Model To Endpoint](actions/deploy-model-to-endpoint.md) | create | Creates a model deployment to an endpoint in Cerebras AI. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete File](actions/delete-file.md) | DELETE | Deletes a file from Cerebras AI. |
-| [List Files](actions/list-files.md) | GET | Retrieves files from Cerebras AI. |
-| [Retrieve File](actions/retrieve-file.md) | GET | Retrieves a file from Cerebras AI. |
-| [Upload File](actions/upload-file.md) | POST | Creates a file in Cerebras AI. |
+| [Delete File](actions/delete-file.md) | delete | Deletes a file from Cerebras AI. |
+| [List Files](actions/list-files.md) | read | Retrieves files from Cerebras AI. |
+| [Retrieve File](actions/retrieve-file.md) | read | Retrieves a file from Cerebras AI. |
+| [Upload File](actions/upload-file.md) | create | Creates a file in Cerebras AI. |
 
 ### File Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve File Content](actions/retrieve-file-content.md) | GET | Retrieves file content from Cerebras AI. |
+| [Retrieve File Content](actions/retrieve-file-content.md) | read | Retrieves file content from Cerebras AI. |
 
 ### Huggingface Public Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Models (HuggingFace)](actions/list-public-models-hugging-face.md) | GET | Retrieves HuggingFace-formatted public models from Cerebras AI. |
-| [Retrieve Public Model (HuggingFace)](actions/retrieve-public-model-hugging-face.md) | GET | Retrieves a HuggingFace-formatted public model from Cerebras AI. |
+| [List Public Models (HuggingFace)](actions/list-public-models-hugging-face.md) | read | Retrieves HuggingFace-formatted public models from Cerebras AI. |
+| [Retrieve Public Model (HuggingFace)](actions/retrieve-public-model-hugging-face.md) | read | Retrieves a HuggingFace-formatted public model from Cerebras AI. |
 
 ### Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Metrics](actions/retrieve-metrics.md) | GET | Retrieves metrics from Cerebras AI. |
+| [Retrieve Metrics](actions/retrieve-metrics.md) | read | Retrieves metrics from Cerebras AI. |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Models](actions/list-models.md) | GET | Retrieves models from Cerebras AI. |
-| [Retrieve Model](actions/retrieve-model.md) | GET | Retrieves a model from Cerebras AI. |
+| [List Models](actions/list-models.md) | read | Retrieves models from Cerebras AI. |
+| [Retrieve Model](actions/retrieve-model.md) | read | Retrieves a model from Cerebras AI. |
 
 ### Model Architecture
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Model Architectures](actions/list-model-architectures.md) | GET | Retrieves model architectures from Cerebras AI. |
+| [List Model Architectures](actions/list-model-architectures.md) | read | Retrieves model architectures from Cerebras AI. |
 
 ### Model Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Model Version](actions/delete-model-version.md) | DELETE | Deletes a model version from Cerebras AI. |
-| [List Model Versions](actions/list-model-versions.md) | GET | Retrieves model versions from Cerebras AI. |
-| [Update Model Version Aliases](actions/update-model-version-aliases.md) | PUT | Updates model version aliases in Cerebras AI. |
-| [Upload Model Version](actions/upload-model-version.md) | POST | Creates a model version in Cerebras AI. |
+| [Delete Model Version](actions/delete-model-version.md) | delete | Deletes a model version from Cerebras AI. |
+| [List Model Versions](actions/list-model-versions.md) | read | Retrieves model versions from Cerebras AI. |
+| [Update Model Version Aliases](actions/update-model-version-aliases.md) | update | Updates model version aliases in Cerebras AI. |
+| [Upload Model Version](actions/upload-model-version.md) | create | Creates a model version in Cerebras AI. |
 
 ### Model Version Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Model Version Status](actions/retrieve-model-version-status.md) | GET | Retrieves model version status from Cerebras AI. |
+| [Retrieve Model Version Status](actions/retrieve-model-version-status.md) | read | Retrieves model version status from Cerebras AI. |
 
 ### Openrouter Public Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Models (OpenRouter)](actions/list-public-models-open-router.md) | GET | Retrieves OpenRouter-formatted public models from Cerebras AI. |
-| [Retrieve Public Model (OpenRouter)](actions/retrieve-public-model-open-router.md) | GET | Retrieves an OpenRouter-formatted public model from Cerebras AI. |
+| [List Public Models (OpenRouter)](actions/list-public-models-open-router.md) | read | Retrieves OpenRouter-formatted public models from Cerebras AI. |
+| [Retrieve Public Model (OpenRouter)](actions/retrieve-public-model-open-router.md) | read | Retrieves an OpenRouter-formatted public model from Cerebras AI. |
 
 ### Public Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Public Models](actions/list-public-models.md) | GET | Retrieves public models from Cerebras AI. |
-| [List Public Models (Generic Format)](actions/list-public-models-by-format.md) | GET | Retrieves public models from Cerebras AI by format. |
-| [Retrieve Public Model](actions/retrieve-public-model.md) | GET | Retrieves a public model from Cerebras AI. |
-| [Retrieve Public Model (Generic Format)](actions/retrieve-public-model-by-format.md) | GET | Retrieves a public model from Cerebras AI by format. |
+| [List Public Models](actions/list-public-models.md) | read | Retrieves public models from Cerebras AI. |
+| [List Public Models (Generic Format)](actions/list-public-models-by-format.md) | read | Retrieves public models from Cerebras AI by format. |
+| [Retrieve Public Model](actions/retrieve-public-model.md) | read | Retrieves a public model from Cerebras AI. |
+| [Retrieve Public Model (Generic Format)](actions/retrieve-public-model-by-format.md) | read | Retrieves a public model from Cerebras AI by format. |
 

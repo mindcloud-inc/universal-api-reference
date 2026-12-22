@@ -3,28 +3,38 @@
 Retrieves reveal or enrich job status from Enrich.so.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/enrich/latest/actions/poll-reveal-or-enrich-job
+POST https://connect.mindcloud.co/v2/universal/apps/enrich/actions/poll-reveal-or-enrich-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Enrich.so `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Enrich.so `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/enrich/latest/actions/poll-reveal-or-enrich-job?connectionId=$CONNECTION_ID&jobId=665a1f4e2c3b7800129dce04" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/enrich/actions/poll-reveal-or-enrich-job/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "665a1f4e2c3b7800129dce04"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "665a1f4e2c3b7800129dce04"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/enrich/latest/actions/poll-reveal-or-enrich-job?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/enrich/actions/poll-reveal-or-enrich-job/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "665a1f4e2c3b7800129dce04"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

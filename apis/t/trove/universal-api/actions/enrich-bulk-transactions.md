@@ -3,31 +3,33 @@
 Creates a bulk transaction enrichment request in Trove.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/trove/latest/actions/enrich-bulk-transactions
+POST https://connect.mindcloud.co/v2/universal/apps/trove/actions/enrich-bulk-transactions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Trove `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Trove `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/trove/latest/actions/enrich-bulk-transactions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trove/actions/enrich-bulk-transactions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transactions[]": [
-    {}
-  ],
-  "transactions[].description": "string",
-  "transactions[].amount": 1,
-  "transactions[].date": "2026-05-07T12:00:00.000Z",
-  "transactions[].user_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transactions[]": [
+      {}
+    ],
+    "transactions[].description": "string",
+    "transactions[].amount": 1,
+    "transactions[].date": "2026-05-07T12:00:00.000Z",
+    "transactions[].user_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trove/latest/actions/enrich-bulk-transactions', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trove/actions/enrich-bulk-transactions/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/trove/la
   },
   body: JSON.stringify({
     connectionId,
-    "transactions[]": [{}],
-    "transactions[].description": "string",
-    "transactions[].amount": 1,
-    "transactions[].date": "2026-05-07T12:00:00.000Z",
-    "transactions[].user_id": "string"
+    arguments: {
+      "transactions[]": [{}],
+      "transactions[].description": "string",
+      "transactions[].amount": 1,
+      "transactions[].date": "2026-05-07T12:00:00.000Z",
+      "transactions[].user_id": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

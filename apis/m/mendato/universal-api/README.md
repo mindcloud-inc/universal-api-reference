@@ -11,90 +11,95 @@ Mendato is a field service and business operations platform for cleaning and fac
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company](actions/get-company.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mendato/latest/actions/get-company?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mendato/actions/get-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Appointments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Operation](actions/get-operation.md) | GET |  |
-| [List Operations](actions/list-operations.md) | GET |  |
-| [List Unassigned Operations](actions/list-unassigned-operations.md) | GET |  |
+| [Get Operation](actions/get-operation.md) | read |  |
+| [List Operations](actions/list-operations.md) | read |  |
+| [List Unassigned Operations](actions/list-unassigned-operations.md) | read |  |
 
 ### Attendance Records
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Time Records](actions/list-time-records.md) | GET |  |
+| [List Time Records](actions/list-time-records.md) | read |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET |  |
+| [Get Company](actions/get-company.md) | read |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Employee](actions/get-employee.md) | GET |  |
-| [Get Next Employee Personnel Number](actions/get-next-employee-personnel-number.md) | GET |  |
-| [List Employees](actions/list-employees.md) | GET |  |
+| [Get Employee](actions/get-employee.md) | read |  |
+| [Get Next Employee Personnel Number](actions/get-next-employee-personnel-number.md) | read |  |
+| [List Employees](actions/list-employees.md) | read |  |
 
 ### Estimates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Estimate](actions/create-estimate.md) | POST |  |
-| [Get Estimate](actions/get-estimate.md) | GET |  |
-| [List Estimates](actions/list-estimates.md) | GET |  |
+| [Create Estimate](actions/create-estimate.md) | create |  |
+| [Get Estimate](actions/get-estimate.md) | read |  |
+| [List Estimates](actions/list-estimates.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST |  |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [Create Invoice](actions/create-invoice.md) | create |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Object](actions/get-object.md) | GET |  |
-| [List Objects](actions/list-objects.md) | GET |  |
+| [Get Object](actions/get-object.md) | read |  |
+| [List Objects](actions/list-objects.md) | read |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order](actions/get-order.md) | GET |  |
-| [List Orders](actions/list-orders.md) | GET |  |
+| [Get Order](actions/get-order.md) | read |  |
+| [List Orders](actions/list-orders.md) | read |  |
 
 ### Tickets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ticket](actions/get-ticket.md) | GET |  |
-| [List Tickets](actions/list-tickets.md) | GET |  |
+| [Get Ticket](actions/get-ticket.md) | read |  |
+| [List Tickets](actions/list-tickets.md) | read |  |
 

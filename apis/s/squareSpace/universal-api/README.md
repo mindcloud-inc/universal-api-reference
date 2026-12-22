@@ -11,88 +11,93 @@ Squarespace Commerce API integration for reading and managing commerce data (ord
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Basic Site Information](actions/retrieve-basic-site-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/retrieve-basic-site-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/retrieve-basic-site-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (27)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Product Image](actions/delete-product-image.md) | DELETE | Deletes a product image from Squarespace. |
-| [Get Image Processing Status](actions/get-image-processing-status.md) | GET | Retrieves product image processing status from Squarespace. |
-| [Reorder Product Image](actions/reorder-product-image.md) | PUT | Updates product image order in Squarespace. |
-| [Update Product Image](actions/update-product-image.md) | PUT | Updates a product image in Squarespace. |
-| [Upload Product Image](actions/upload-product-image.md) | POST | Uploads a product image to Squarespace. |
+| [Delete Product Image](actions/delete-product-image.md) | delete | Deletes a product image from Squarespace. |
+| [Get Image Processing Status](actions/get-image-processing-status.md) | read | Retrieves product image processing status from Squarespace. |
+| [Reorder Product Image](actions/reorder-product-image.md) | update | Updates product image order in Squarespace. |
+| [Update Product Image](actions/update-product-image.md) | update | Updates a product image in Squarespace. |
+| [Upload Product Image](actions/upload-product-image.md) | create | Uploads a product image to Squarespace. |
 
 ### Catalogs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Store Pages](actions/list-store-pages.md) | GET | Retrieves store pages from Squarespace. |
+| [List Store Pages](actions/list-store-pages.md) | read | Retrieves store pages from Squarespace. |
 
 ### Company Infos
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Basic Site Information](actions/retrieve-basic-site-information.md) | GET | Retrieves basic site information from Squarespace. |
+| [Retrieve Basic Site Information](actions/retrieve-basic-site-information.md) | read | Retrieves basic site information from Squarespace. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profiles](actions/get-profiles.md) | GET | Retrieves customer profiles from Squarespace by ID. |
-| [List Profiles](actions/list-profiles.md) | GET | Retrieves customer profiles from Squarespace. |
+| [Get Profiles](actions/get-profiles.md) | read | Retrieves customer profiles from Squarespace by ID. |
+| [List Profiles](actions/list-profiles.md) | read | Retrieves customer profiles from Squarespace. |
 
 ### Inventories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Adjust Stock Quantities](actions/adjust-stock-quantities.md) | PUT | Updates stock quantities in Squarespace. |
-| [Get Inventory](actions/get-inventory.md) | GET | Retrieves inventory from Squarespace by ID. |
-| [List Inventory](actions/list-inventory.md) | GET | Retrieves inventory from Squarespace. |
+| [Adjust Stock Quantities](actions/adjust-stock-quantities.md) | update | Updates stock quantities in Squarespace. |
+| [Get Inventory](actions/get-inventory.md) | read | Retrieves inventory from Squarespace by ID. |
+| [List Inventory](actions/list-inventory.md) | read | Retrieves inventory from Squarespace. |
 
 ### Product Variants
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Product Image to Variant](actions/assign-product-image-to-variant.md) | PUT | Updates a product variant image in Squarespace. |
-| [Create Product Variant](actions/create-product-variant.md) | POST | Creates a product variant in Squarespace. |
-| [Delete Product Variant](actions/delete-product-variant.md) | DELETE | Deletes a product variant from Squarespace. |
-| [Update Product Variant](actions/update-product-variant.md) | PUT | Updates a product variant in Squarespace. |
+| [Assign Product Image to Variant](actions/assign-product-image-to-variant.md) | update | Updates a product variant image in Squarespace. |
+| [Create Product Variant](actions/create-product-variant.md) | create | Creates a product variant in Squarespace. |
+| [Delete Product Variant](actions/delete-product-variant.md) | delete | Deletes a product variant from Squarespace. |
+| [Update Product Variant](actions/update-product-variant.md) | update | Updates a product variant in Squarespace. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a product in Squarespace. |
-| [Delete Product](actions/delete-product.md) | DELETE | Deletes a product from Squarespace. |
-| [Get Products](actions/get-products.md) | GET | Retrieves products from Squarespace by ID. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Squarespace. |
-| [Update Product](actions/update-product.md) | PUT | Updates a product in Squarespace. |
+| [Create Product](actions/create-product.md) | create | Creates a product in Squarespace. |
+| [Delete Product](actions/delete-product.md) | delete | Deletes a product from Squarespace. |
+| [Get Products](actions/get-products.md) | read | Retrieves products from Squarespace by ID. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Squarespace. |
+| [Update Product](actions/update-product.md) | update | Updates a product in Squarespace. |
 
 ### Sales Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates an order in Squarespace. |
-| [Fulfill Order](actions/fulfill-order.md) | PUT | Updates order fulfillments in Squarespace. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Squarespace. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Squarespace. |
+| [Create Order](actions/create-order.md) | create | Creates an order in Squarespace. |
+| [Fulfill Order](actions/fulfill-order.md) | update | Updates order fulfillments in Squarespace. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Squarespace. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Squarespace. |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transactions](actions/get-transactions.md) | GET | Retrieves transactions from Squarespace by ID. |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves transactions from Squarespace. |
+| [Get Transactions](actions/get-transactions.md) | read | Retrieves transactions from Squarespace by ID. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves transactions from Squarespace. |
 

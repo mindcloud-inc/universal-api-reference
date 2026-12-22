@@ -3,27 +3,29 @@
 Creates a questionnaire record in Conveyor.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/conveyor/latest/actions/create-questionnaire
+POST https://connect.mindcloud.co/v2/universal/apps/conveyor/actions/create-questionnaire/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Conveyor `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Conveyor `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/conveyor/latest/actions/create-questionnaire" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/conveyor/actions/create-questionnaire/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "string",
-  "email": "ava@example.com",
-  "originalFormat": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "string",
+    "email": "ava@example.com",
+    "originalFormat": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/conveyor/latest/actions/create-questionnaire', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/conveyor/actions/create-questionnaire/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/conveyor
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "string",
-    "email": "ava@example.com",
-    "originalFormat": "string"
+    arguments: {
+      "domain": "string",
+      "email": "ava@example.com",
+      "originalFormat": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

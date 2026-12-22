@@ -3,26 +3,28 @@
 Creates a business avatar image in DeepImage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/business-avatar-generation
+POST https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/business-avatar-generation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DeepImage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DeepImage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/business-avatar-generation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/business-avatar-generation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://deep-image.ai/api-example3.jpg",
-  "background.generate.description": "Woman in a beige pantsuit, arms in pockets, looking professional, standing near a bookshelf."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://deep-image.ai/api-example3.jpg",
+    "background.generate.description": "Woman in a beige pantsuit, arms in pockets, looking professional, standing near a bookshelf."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImage/latest/actions/business-avatar-generation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deepImage/actions/business-avatar-generation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deepImag
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://deep-image.ai/api-example3.jpg",
-    "background.generate.description": "Woman in a beige pantsuit, arms in pockets, looking professional, standing near a bookshelf."
+    arguments: {
+      "url": "https://deep-image.ai/api-example3.jpg",
+      "background.generate.description": "Woman in a beige pantsuit, arms in pockets, looking professional, standing near a bookshelf."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

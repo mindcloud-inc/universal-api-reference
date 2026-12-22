@@ -11,92 +11,97 @@
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Statuses](actions/list-statuses.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pm/latest/actions/list-statuses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pm/actions/list-statuses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (31)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Activity](actions/create-activity.md) | POST | Creates a new activity in 5pm. |
-| [List Activities](actions/list-activities.md) | GET | Retrieves activities from 5pm. |
-| [Remove Activity](actions/remove-activity.md) | DELETE | Deletes an existing activity from 5pm. |
-| [Update Activity](actions/update-activity.md) | PUT | Updates an existing activity in 5pm. |
+| [Create Activity](actions/create-activity.md) | create | Creates a new activity in 5pm. |
+| [List Activities](actions/list-activities.md) | read | Retrieves activities from 5pm. |
+| [Remove Activity](actions/remove-activity.md) | delete | Deletes an existing activity from 5pm. |
+| [Update Activity](actions/update-activity.md) | update | Updates an existing activity in 5pm. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Attach Files](actions/attach-files.md) | POST | Uploads files to an activity in 5pm. |
-| [Download File](actions/download-file.md) | GET | Downloads an activity file from 5pm. |
-| [List Files](actions/list-files.md) | GET | Retrieves activity files from 5pm. |
-| [Remove File](actions/remove-file.md) | DELETE | Deletes an activity file from 5pm. |
+| [Attach Files](actions/attach-files.md) | create | Uploads files to an activity in 5pm. |
+| [Download File](actions/download-file.md) | read | Downloads an activity file from 5pm. |
+| [List Files](actions/list-files.md) | read | Retrieves activity files from 5pm. |
+| [Remove File](actions/remove-file.md) | delete | Deletes an activity file from 5pm. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST | Creates a new project group in 5pm. |
-| [List All Groups](actions/list-all-groups.md) | GET | Retrieves all project groups from 5pm. |
-| [Update Group](actions/update-group.md) | PUT | Updates an existing project group in 5pm. |
+| [Create Group](actions/create-group.md) | create | Creates a new project group in 5pm. |
+| [List All Groups](actions/list-all-groups.md) | read | Retrieves all project groups from 5pm. |
+| [Update Group](actions/update-group.md) | update | Updates an existing project group in 5pm. |
 
 ### Priority
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Priorities](actions/list-priorities.md) | GET | Retrieves task priorities from 5pm. |
+| [List Priorities](actions/list-priorities.md) | read | Retrieves task priorities from 5pm. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in 5pm. |
-| [Get Project By Id](actions/get-project-by-id.md) | GET | Retrieves a project from 5pm by ID. |
-| [List All Projects](actions/list-all-projects.md) | GET | Retrieves all projects from 5pm. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from 5pm. |
-| [Remove Project](actions/remove-project.md) | DELETE | Deletes an existing project from 5pm. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in 5pm. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in 5pm. |
+| [Get Project By Id](actions/get-project-by-id.md) | read | Retrieves a project from 5pm by ID. |
+| [List All Projects](actions/list-all-projects.md) | read | Retrieves all projects from 5pm. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from 5pm. |
+| [Remove Project](actions/remove-project.md) | delete | Deletes an existing project from 5pm. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in 5pm. |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sign In](actions/sign-in.md) | GET | Signs in to 5pm and returns a session ID. |
+| [Sign In](actions/sign-in.md) | read | Signs in to 5pm and returns a session ID. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Statuses](actions/list-statuses.md) | GET | Retrieves project statuses from 5pm. |
+| [List Statuses](actions/list-statuses.md) | read | Retrieves project statuses from 5pm. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in 5pm. |
-| [Get Task By Id](actions/get-task-by-id.md) | GET | Retrieves a task from 5pm by ID. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves tasks from 5pm. |
-| [Remove Task](actions/remove-task.md) | DELETE | Deletes an existing task from 5pm. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in 5pm. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in 5pm. |
+| [Get Task By Id](actions/get-task-by-id.md) | read | Retrieves a task from 5pm by ID. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves tasks from 5pm. |
+| [Remove Task](actions/remove-task.md) | delete | Deletes an existing task from 5pm. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in 5pm. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in 5pm. |
-| [Get User By Email](actions/get-user-by-email.md) | GET | Retrieves a user from 5pm by email address. |
-| [Get User By Id](actions/get-user-by-id.md) | GET | Retrieves a user from 5pm by ID. |
-| [List All Users](actions/list-all-users.md) | GET | Retrieves all users from 5pm. |
-| [Remove User](actions/remove-user.md) | DELETE | Deletes an existing user from 5pm. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in 5pm. |
+| [Create User](actions/create-user.md) | create | Creates a new user in 5pm. |
+| [Get User By Email](actions/get-user-by-email.md) | read | Retrieves a user from 5pm by email address. |
+| [Get User By Id](actions/get-user-by-id.md) | read | Retrieves a user from 5pm by ID. |
+| [List All Users](actions/list-all-users.md) | read | Retrieves all users from 5pm. |
+| [Remove User](actions/remove-user.md) | delete | Deletes an existing user from 5pm. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in 5pm. |
 

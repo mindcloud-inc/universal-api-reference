@@ -7,21 +7,32 @@ These examples use the MindCloud API key and OpenWeather connection described in
 Retrieves current weather from OpenWeather by coordinates.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openWeather/latest/actions/get-current-weather?connectionId=$CONNECTION_ID&lat=1&lon=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openWeather/actions/get-current-weather/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lat": 1,
+    "lon": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "lat": "1",
-  "lon": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openWeather/latest/actions/get-current-weather?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openWeather/actions/get-current-weather/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "lat": 1,
+      "lon": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -62,17 +73,19 @@ See the full [Get Current Weather action reference](actions/get-current-weather.
 Creates a solar location in OpenWeather.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openWeather/latest/actions/create-solar-location" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openWeather/actions/create-solar-location/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "coordinates": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "coordinates": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openWeather/latest/actions/create-solar-location', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openWeather/actions/create-solar-location/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,7 +93,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openWeat
   },
   body: JSON.stringify({
     connectionId,
-    "coordinates": {}
+    arguments: {
+      "coordinates": {}
+    }
   })
 });
 

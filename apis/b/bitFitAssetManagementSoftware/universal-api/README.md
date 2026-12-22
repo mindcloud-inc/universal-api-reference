@@ -11,121 +11,128 @@ BitFit Asset Management Software integrates with the BitFit asset management API
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Assets](actions/list-assets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bitFitAssetManagementSoftware/latest/actions/list-assets?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bitFitAssetManagementSoftware/actions/list-assets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (30)
 
 ### Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Assets](actions/list-assets.md) | GET |  |
+| [List Assets](actions/list-assets.md) | read |  |
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Asset](actions/get-asset.md) | GET |  |
+| [Get Asset](actions/get-asset.md) | read |  |
 
 ### Attachments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Attachment](actions/get-attachment.md) | GET |  |
-| [List Attachments](actions/list-attachments.md) | GET |  |
+| [Get Attachment](actions/get-attachment.md) | read |  |
+| [List Attachments](actions/list-attachments.md) | read |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
+| [Get Company](actions/get-company.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
 
 ### Dashboards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Widget](actions/get-widget.md) | GET |  |
-| [List Widgets](actions/list-widgets.md) | GET |  |
+| [Get Widget](actions/get-widget.md) | read |  |
+| [List Widgets](actions/list-widgets.md) | read |  |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group](actions/get-group.md) | GET |  |
-| [List Groups](actions/list-groups.md) | GET |  |
+| [Get Group](actions/get-group.md) | read |  |
+| [List Groups](actions/list-groups.md) | read |  |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Consumable](actions/get-consumable.md) | GET |  |
-| [List Consumables](actions/list-consumables.md) | GET |  |
+| [Get Consumable](actions/get-consumable.md) | read |  |
+| [List Consumables](actions/list-consumables.md) | read |  |
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get List](actions/get-list.md) | GET |  |
-| [List Lists](actions/list-lists.md) | GET |  |
+| [Get List](actions/get-list.md) | read |  |
+| [List Lists](actions/list-lists.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Location](actions/get-location.md) | GET |  |
-| [List Locations](actions/list-locations.md) | GET |  |
+| [Get Location](actions/get-location.md) | read |  |
+| [List Locations](actions/list-locations.md) | read |  |
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Config](actions/get-config.md) | GET |  |
-| [List Configs](actions/list-configs.md) | GET |  |
+| [Get Config](actions/get-config.md) | read |  |
+| [List Configs](actions/list-configs.md) | read |  |
 
 ### Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page](actions/get-page.md) | GET |  |
-| [List Pages](actions/list-pages.md) | GET |  |
+| [Get Page](actions/get-page.md) | read |  |
+| [List Pages](actions/list-pages.md) | read |  |
 
 ### Roles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Role](actions/get-role.md) | GET |  |
-| [List Roles](actions/list-roles.md) | GET |  |
+| [Get Role](actions/get-role.md) | read |  |
+| [List Roles](actions/list-roles.md) | read |  |
 
 ### Service Requests
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Request](actions/get-request.md) | GET |  |
-| [List Requests](actions/list-requests.md) | GET |  |
+| [Get Request](actions/get-request.md) | read |  |
+| [List Requests](actions/list-requests.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inventory Rule](actions/get-inventory-rule.md) | GET |  |
-| [Get Widget Config](actions/get-widget-config.md) | GET |  |
-| [List Inventory Rules](actions/list-inventory-rules.md) | GET |  |
-| [List Widget Configs](actions/list-widget-configs.md) | GET |  |
+| [Get Inventory Rule](actions/get-inventory-rule.md) | read |  |
+| [Get Widget Config](actions/get-widget-config.md) | read |  |
+| [List Inventory Rules](actions/list-inventory-rules.md) | read |  |
+| [List Widget Configs](actions/list-widget-configs.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 

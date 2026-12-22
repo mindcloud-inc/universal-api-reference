@@ -3,33 +3,35 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eProtect/latest/actions/create-catalog-item-with-sds-attachment
+POST https://connect.mindcloud.co/v2/universal/apps/eProtect/actions/create-catalog-item-with-sds-attachment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 3E Protect `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 3E Protect `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eProtect/latest/actions/create-catalog-item-with-sds-attachment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eProtect/actions/create-catalog-item-with-sds-attachment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileBytes": "string",
-  "fileName": "Ava Chen",
-  "manufacturerName": "Ava Chen",
-  "materialName": "Ava Chen",
-  "obtainmentTypes[]": [
-    {}
-  ],
-  "source": "string",
-  "identifier": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileBytes": "string",
+    "fileName": "Ava Chen",
+    "manufacturerName": "Ava Chen",
+    "materialName": "Ava Chen",
+    "obtainmentTypes[]": [
+      {}
+    ],
+    "source": "string",
+    "identifier": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eProtect/latest/actions/create-catalog-item-with-sds-attachment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eProtect/actions/create-catalog-item-with-sds-attachment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -37,13 +39,15 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eProtect
   },
   body: JSON.stringify({
     connectionId,
-    "fileBytes": "string",
-    "fileName": "Ava Chen",
-    "manufacturerName": "Ava Chen",
-    "materialName": "Ava Chen",
-    "obtainmentTypes[]": [{}],
-    "source": "string",
-    "identifier": "string"
+    arguments: {
+      "fileBytes": "string",
+      "fileName": "Ava Chen",
+      "manufacturerName": "Ava Chen",
+      "materialName": "Ava Chen",
+      "obtainmentTypes[]": [{}],
+      "source": "string",
+      "identifier": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

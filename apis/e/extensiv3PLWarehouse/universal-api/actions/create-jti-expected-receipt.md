@@ -3,43 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/extensiv3PLWarehouse/latest/actions/create-jti-expected-receipt
+POST https://connect.mindcloud.co/v2/universal/apps/extensiv3PLWarehouse/actions/create-jti-expected-receipt/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Extensiv 3PL Warehouse `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Extensiv 3PL Warehouse `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/extensiv3PLWarehouse/latest/actions/create-jti-expected-receipt" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/extensiv3PLWarehouse/actions/create-jti-expected-receipt/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerIdentifier": {},
-  "facilityIdentifier": {},
-  "referenceNum": "string",
-  "expectedDate": "string",
-  "carrier": "string",
-  "scacCode": "string",
-  "warehouseTransactionSourceEnum": 1,
-  "transactionEntryType": 1,
-  "isReturn": true,
-  "receiveItems[]": [
-    {}
-  ]
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/extensiv3PLWarehouse/latest/actions/create-jti-expected-receipt', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "customerIdentifier": {},
     "facilityIdentifier": {},
     "referenceNum": "string",
@@ -49,7 +26,34 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/extensiv
     "warehouseTransactionSourceEnum": 1,
     "transactionEntryType": 1,
     "isReturn": true,
-    "receiveItems[]": [{}]
+    "receiveItems[]": [
+      {}
+    ]
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/extensiv3PLWarehouse/actions/create-jti-expected-receipt/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customerIdentifier": {},
+      "facilityIdentifier": {},
+      "referenceNum": "string",
+      "expectedDate": "string",
+      "carrier": "string",
+      "scacCode": "string",
+      "warehouseTransactionSourceEnum": 1,
+      "transactionEntryType": 1,
+      "isReturn": true,
+      "receiveItems[]": [{}]
+    }
   })
 });
 
@@ -58,7 +62,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

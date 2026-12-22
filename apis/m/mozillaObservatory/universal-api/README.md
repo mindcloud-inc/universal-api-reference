@@ -11,19 +11,21 @@ Scan websites for HTTP security issues
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Scan website](actions/scan-website.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mozillaObservatory/latest/actions/scan-website" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mozillaObservatory/actions/scan-website/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "host": "example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "host": "example.com"
+  }
 }'
 ```
 
@@ -31,7 +33,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/mozillaObservatory/lates
 
 ### Website
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Scan website](actions/scan-website.md) | POST | Creates a new website scan in Mozilla Observatory. |
+| [Scan website](actions/scan-website.md) | create | Creates a new website scan in Mozilla Observatory. |
 

@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Comfy.ICU connection described in [
 Retrieves a workflow run status from Comfy.ICU.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/comfyICU/latest/actions/get-run-status?connectionId=$CONNECTION_ID&workflowId=6bAK1X_Y7QERnV30MZdo2&runId=APCmAT2lf8O6sAgk2Svf2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/comfyICU/actions/get-run-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "6bAK1X_Y7QERnV30MZdo2",
+    "runId": "APCmAT2lf8O6sAgk2Svf2"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workflowId": "6bAK1X_Y7QERnV30MZdo2",
-  "runId": "APCmAT2lf8O6sAgk2Svf2"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/comfyICU/latest/actions/get-run-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/comfyICU/actions/get-run-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workflowId": "6bAK1X_Y7QERnV30MZdo2",
+      "runId": "APCmAT2lf8O6sAgk2Svf2"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -82,18 +93,20 @@ See the full [Get Run Status action reference](actions/get-run-status.md), or [t
 Creates a new workflow run in Comfy.ICU.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/comfyICU/latest/actions/run-workflow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/comfyICU/actions/run-workflow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workflowId": "6bAK1X_Y7QERnV30MZdo2",
-  "prompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "6bAK1X_Y7QERnV30MZdo2",
+    "prompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/comfyICU/latest/actions/run-workflow', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/comfyICU/actions/run-workflow/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -101,8 +114,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/comfyICU
   },
   body: JSON.stringify({
     connectionId,
-    "workflowId": "6bAK1X_Y7QERnV30MZdo2",
-    "prompt": "string"
+    arguments: {
+      "workflowId": "6bAK1X_Y7QERnV30MZdo2",
+      "prompt": "string"
+    }
   })
 });
 

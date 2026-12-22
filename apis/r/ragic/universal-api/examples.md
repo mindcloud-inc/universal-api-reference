@@ -7,23 +7,36 @@ These examples use the MindCloud API key and Ragic connection described in [auth
 Retrieves records from Ragic.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ragic/latest/actions/list-records?connectionId=$CONNECTION_ID&limit=25&offset=0&tabFolderPath=ragic-setup&sheetIndex=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ragic/actions/list-records/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tabFolderPath": "ragic-setup",
+    "sheetIndex": "1"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "tabFolderPath": "ragic-setup",
-  "sheetIndex": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ragic/latest/actions/list-records?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ragic/actions/list-records/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "tabFolderPath": "ragic-setup",
+      "sheetIndex": "1"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,31 +59,35 @@ See the full [List Records action reference](actions/list-records.md), or [try i
 Adds a comment to a record in Ragic.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ragic/latest/actions/add-record-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ragic/actions/add-record-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tabFolderPath": "ragic-setup",
-  "sheetIndex": "8",
-  "recordId": "0",
-  "comment": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tabFolderPath": "ragic-setup",
+    "sheetIndex": "8",
+    "recordId": "0",
+    "comment": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ragic/latest/actions/add-record-comment', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ragic/actions/add-record-comment/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "tabFolderPath": "ragic-setup",
-    "sheetIndex": "8",
-    "recordId": "0",
-    "comment": "string"
+    arguments: {
+      "tabFolderPath": "ragic-setup",
+      "sheetIndex": "8",
+      "recordId": "0",
+      "comment": "string"
+    }
   })
 });
 

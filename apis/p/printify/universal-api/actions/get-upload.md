@@ -3,28 +3,38 @@
 Retrieves an upload from Printify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/printify/latest/actions/get-upload
+POST https://connect.mindcloud.co/v2/universal/apps/printify/actions/get-upload/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Printify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Printify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/printify/latest/actions/get-upload?connectionId=$CONNECTION_ID&image_id=69d963664abf53269b1252a5" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printify/actions/get-upload/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "image_id": "69d963664abf53269b1252a5"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "image_id": "69d963664abf53269b1252a5"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/printify/latest/actions/get-upload?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printify/actions/get-upload/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "image_id": "69d963664abf53269b1252a5"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

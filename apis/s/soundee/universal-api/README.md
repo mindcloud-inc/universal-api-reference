@@ -11,51 +11,56 @@ Soundee is a social music platform that connects artists with producers and offe
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/soundee/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/soundee/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves your Soundee producer account details. |
+| [Get Account](actions/get-account.md) | read | Retrieves your Soundee producer account details. |
 
 ### Cart Abandonment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Cart Abandonment](actions/get-cart-abandonment.md) | GET | Retrieves an abandoned cart from Soundee by ID or token. |
-| [List Cart Abandonments](actions/list-cart-abandonments.md) | GET | Retrieves abandoned cart records from Soundee. |
+| [Get Cart Abandonment](actions/get-cart-abandonment.md) | read | Retrieves an abandoned cart from Soundee by ID or token. |
+| [List Cart Abandonments](actions/list-cart-abandonments.md) | read | Retrieves abandoned cart records from Soundee. |
 
 ### Coupon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Coupon](actions/create-coupon.md) | POST | Creates a new coupon in Soundee. |
-| [Get Coupon](actions/get-coupon.md) | GET | Retrieves a coupon code from Soundee. |
-| [List Coupons](actions/list-coupons.md) | GET | Retrieves your coupon codes from Soundee. |
-| [Update Coupon](actions/update-coupon.md) | PUT | Updates an existing coupon in Soundee. |
+| [Create Coupon](actions/create-coupon.md) | create | Creates a new coupon in Soundee. |
+| [Get Coupon](actions/get-coupon.md) | read | Retrieves a coupon code from Soundee. |
+| [List Coupons](actions/list-coupons.md) | read | Retrieves your coupon codes from Soundee. |
+| [Update Coupon](actions/update-coupon.md) | update | Updates an existing coupon in Soundee. |
 
 ### Email Capture
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Email Captures](actions/list-email-captures.md) | GET | Retrieves captured email records from Soundee. |
+| [List Email Captures](actions/list-email-captures.md) | read | Retrieves captured email records from Soundee. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves a transaction record from Soundee. |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves your transaction records from Soundee. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves a transaction record from Soundee. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves your transaction records from Soundee. |
 

@@ -3,27 +3,29 @@
 Creates a new facility in Recreation.gov.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/recreationgov/latest/actions/create-facility
+POST https://connect.mindcloud.co/v2/universal/apps/recreationgov/actions/create-facility/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Recreation.gov `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Recreation.gov `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/recreationgov/latest/actions/create-facility" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recreationgov/actions/create-facility/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "description": "string",
-  "directions": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "description": "string",
+    "directions": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recreationgov/latest/actions/create-facility', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recreationgov/actions/create-facility/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,12 +33,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/recreati
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "name": "Ava Chen",
-    "description": "string",
-    "description": "string",
-    "directions": "string",
-    "directions": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "name": "Ava Chen",
+      "description": "string",
+      "description": "string",
+      "directions": "string",
+      "directions": "string"
+    }
   })
 });
 
@@ -45,7 +49,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,152 +11,157 @@ Manage MindCloud workflows, runs, connections, members, roles, environments, API
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mindCloud/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mindCloud/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (46)
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create API Key](actions/create-api-key.md) | POST |  |
-| [List API Keys](actions/list-api-keys.md) | GET |  |
-| [Revoke API Key](actions/revoke-api-key.md) | DELETE |  |
+| [Create API Key](actions/create-api-key.md) | create |  |
+| [List API Keys](actions/list-api-keys.md) | read |  |
+| [Revoke API Key](actions/revoke-api-key.md) | delete |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Platform Companies](actions/list-platform-companies.md) | GET |  |
-| [Update Company](actions/update-company.md) | PUT |  |
+| [List Platform Companies](actions/list-platform-companies.md) | read |  |
+| [Update Company](actions/update-company.md) | update |  |
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Connection](actions/delete-connection.md) | DELETE |  |
-| [Get Connection](actions/get-connection.md) | GET |  |
-| [List Connections](actions/list-connections.md) | GET |  |
-| [Test Connection](actions/test-connection.md) | GET |  |
+| [Delete Connection](actions/delete-connection.md) | delete |  |
+| [Get Connection](actions/get-connection.md) | read |  |
+| [List Connections](actions/list-connections.md) | read |  |
+| [Test Connection](actions/test-connection.md) | read |  |
 
 ### Current User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
 
 ### Environment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Environments](actions/list-environments.md) | GET |  |
+| [List Environments](actions/list-environments.md) | read |  |
 
 ### Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Invite Members](actions/invite-members.md) | POST |  |
-| [List Members](actions/list-members.md) | GET |  |
-| [Remove Member](actions/remove-member.md) | DELETE |  |
-| [Update Member Role](actions/update-member-role.md) | PUT |  |
+| [Invite Members](actions/invite-members.md) | create |  |
+| [List Members](actions/list-members.md) | read |  |
+| [Remove Member](actions/remove-member.md) | delete |  |
+| [Update Member Role](actions/update-member-role.md) | update |  |
 
 ### Role
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Role](actions/create-role.md) | POST |  |
-| [Delete Role](actions/delete-role.md) | DELETE |  |
-| [Get Role](actions/get-role.md) | GET |  |
-| [List Roles](actions/list-roles.md) | GET |  |
-| [Update Role](actions/update-role.md) | PUT |  |
+| [Create Role](actions/create-role.md) | create |  |
+| [Delete Role](actions/delete-role.md) | delete |  |
+| [Get Role](actions/get-role.md) | read |  |
+| [List Roles](actions/list-roles.md) | read |  |
+| [Update Role](actions/update-role.md) | update |  |
 
 ### Universal Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Universal Action](actions/get-universal-action.md) | GET |  |
-| [List Universal Actions](actions/list-universal-actions.md) | GET |  |
-| [Run Universal Action](actions/run-universal-action.md) | POST |  |
+| [Get Universal Action](actions/get-universal-action.md) | read |  |
+| [List Universal Actions](actions/list-universal-actions.md) | read |  |
+| [Run Universal Action](actions/run-universal-action.md) | create |  |
 
 ### Universal App
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Universal Apps](actions/list-universal-apps.md) | GET |  |
+| [List Universal Apps](actions/list-universal-apps.md) | read |  |
 
 ### Usage Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Daily Usage](actions/get-daily-usage.md) | GET |  |
-| [Get Usage](actions/get-usage.md) | GET |  |
+| [Get Daily Usage](actions/get-daily-usage.md) | read |  |
+| [Get Usage](actions/get-usage.md) | read |  |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workflow](actions/create-workflow.md) | POST |  |
-| [Delete Workflow](actions/delete-workflow.md) | DELETE |  |
-| [Duplicate Workflow](actions/duplicate-workflow.md) | POST |  |
-| [Get Workflow](actions/get-workflow.md) | GET |  |
-| [List Workflows](actions/list-workflows.md) | GET |  |
-| [Update Workflow](actions/update-workflow.md) | PUT |  |
+| [Create Workflow](actions/create-workflow.md) | create |  |
+| [Delete Workflow](actions/delete-workflow.md) | delete |  |
+| [Duplicate Workflow](actions/duplicate-workflow.md) | create |  |
+| [Get Workflow](actions/get-workflow.md) | read |  |
+| [List Workflows](actions/list-workflows.md) | read |  |
+| [Update Workflow](actions/update-workflow.md) | update |  |
 
 ### Workflow Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Run](actions/cancel-run.md) | PUT |  |
-| [Get Run](actions/get-run.md) | GET |  |
-| [List Workflow Runs](actions/list-workflow-runs.md) | GET |  |
-| [Run Workflow](actions/run-workflow.md) | POST |  |
+| [Cancel Run](actions/cancel-run.md) | update |  |
+| [Get Run](actions/get-run.md) | read |  |
+| [List Workflow Runs](actions/list-workflow-runs.md) | read |  |
+| [Run Workflow](actions/run-workflow.md) | create |  |
 
 ### Workflow Run Operation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Run Operations](actions/list-run-operations.md) | GET |  |
+| [List Run Operations](actions/list-run-operations.md) | read |  |
 
 ### Workflow Run Step
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Run Step](actions/get-run-step.md) | GET |  |
-| [List Run Steps](actions/list-run-steps.md) | GET |  |
+| [Get Run Step](actions/get-run-step.md) | read |  |
+| [List Run Steps](actions/list-run-steps.md) | read |  |
 
 ### Workflow Runs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Runs](actions/list-all-runs.md) | GET |  |
-| [List Failed Runs](actions/list-failed-runs.md) | GET |  |
-| [List Hourly Workflow Activity](actions/list-hourly-workflow-activity.md) | GET |  |
-| [List Workflow Activity](actions/list-workflow-activity.md) | GET |  |
+| [List All Runs](actions/list-all-runs.md) | read |  |
+| [List Failed Runs](actions/list-failed-runs.md) | read |  |
+| [List Hourly Workflow Activity](actions/list-hourly-workflow-activity.md) | read |  |
+| [List Workflow Activity](actions/list-workflow-activity.md) | read |  |
 
 ### Workflow Step
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Step Schema](actions/get-step-schema.md) | GET |  |
+| [Get Step Schema](actions/get-step-schema.md) | read |  |
 
 ### Workflow Usage Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow Usage](actions/get-workflow-usage.md) | GET |  |
+| [Get Workflow Usage](actions/get-workflow-usage.md) | read |  |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List All Workflow Steps](actions/list-all-workflow-steps.md) | GET |  |
+| [List All Workflow Steps](actions/list-all-workflow-steps.md) | read |  |
 

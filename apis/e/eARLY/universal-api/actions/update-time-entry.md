@@ -3,39 +3,43 @@
 Updates a time entry in EARLY.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/eARLY/latest/actions/update-time-entry
+POST https://connect.mindcloud.co/v2/universal/apps/eARLY/actions/update-time-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EARLY `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EARLY `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/eARLY/latest/actions/update-time-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eARLY/actions/update-time-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "timeEntryId": "string",
-  "activityId": "string",
-  "startedAt": "string",
-  "stoppedAt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "timeEntryId": "string",
+    "activityId": "string",
+    "startedAt": "string",
+    "stoppedAt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eARLY/latest/actions/update-time-entry', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eARLY/actions/update-time-entry/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "timeEntryId": "string",
-    "activityId": "string",
-    "startedAt": "string",
-    "stoppedAt": "string"
+    arguments: {
+      "timeEntryId": "string",
+      "activityId": "string",
+      "startedAt": "string",
+      "stoppedAt": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

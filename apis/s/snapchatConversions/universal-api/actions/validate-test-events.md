@@ -3,35 +3,56 @@
 Validates test conversion events in Snapchat Conversions.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/snapchatConversions/latest/actions/validate-test-events
+POST https://connect.mindcloud.co/v2/universal/apps/snapchatConversions/actions/validate-test-events/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Snapchat Conversions `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Snapchat Conversions `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/snapchatConversions/latest/actions/validate-test-events?connectionId=$CONNECTION_ID&assetId=string&data%5B%5D=%5Bobject%20Object%5D&data%5B%5D.eventName=Ava%20Chen&data%5B%5D.eventTime=1&data%5B%5D.actionSource=string&data%5B%5D.eventSourceUrl=https%3A%2F%2Fexample.com&data%5B%5D.userData=%5Bobject%20Object%5D&data%5B%5D.userData.em%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snapchatConversions/actions/validate-test-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "assetId": "string",
+    "data[]": [
+      {}
+    ],
+    "data[].eventName": "Ava Chen",
+    "data[].eventTime": 1,
+    "data[].actionSource": "string",
+    "data[].eventSourceUrl": "https://example.com",
+    "data[].userData": {},
+    "data[].userData.em[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "assetId": "string",
-  "data[]": "[object Object]",
-  "data[].eventName": "Ava Chen",
-  "data[].eventTime": "1",
-  "data[].actionSource": "string",
-  "data[].eventSourceUrl": "https://example.com",
-  "data[].userData": "[object Object]",
-  "data[].userData.em[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/snapchatConversions/latest/actions/validate-test-events?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/snapchatConversions/actions/validate-test-events/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "assetId": "string",
+      "data[]": [{}],
+      "data[].eventName": "Ava Chen",
+      "data[].eventTime": 1,
+      "data[].actionSource": "string",
+      "data[].eventSourceUrl": "https://example.com",
+      "data[].userData": {},
+      "data[].userData.em[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -39,7 +60,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

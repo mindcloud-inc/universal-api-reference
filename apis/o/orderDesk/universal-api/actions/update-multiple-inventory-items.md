@@ -3,37 +3,41 @@
 Updates multiple inventory items in Order Desk.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/orderDesk/latest/actions/update-multiple-inventory-items
+POST https://connect.mindcloud.co/v2/universal/apps/orderDesk/actions/update-multiple-inventory-items/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Order Desk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Order Desk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/orderDesk/latest/actions/update-multiple-inventory-items" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orderDesk/actions/update-multiple-inventory-items/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inventoryItems[].id": "string",
-  "inventoryItems[].name": "Ava Chen",
-  "inventoryItems[].code": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inventoryItems[].id": "string",
+    "inventoryItems[].name": "Ava Chen",
+    "inventoryItems[].code": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/orderDesk/latest/actions/update-multiple-inventory-items', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/orderDesk/actions/update-multiple-inventory-items/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "inventoryItems[].id": "string",
-    "inventoryItems[].name": "Ava Chen",
-    "inventoryItems[].code": "string"
+    arguments: {
+      "inventoryItems[].id": "string",
+      "inventoryItems[].name": "Ava Chen",
+      "inventoryItems[].code": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

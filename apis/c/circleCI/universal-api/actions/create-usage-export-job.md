@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-usage-export-job
+POST https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-usage-export-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CircleCI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CircleCI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-usage-export-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-usage-export-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "end": "2026-04-07T23:59:59Z",
-  "org_id": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16",
-  "start": "2026-04-01T00:00:00Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "end": "2026-04-07T23:59:59Z",
+    "org_id": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16",
+    "start": "2026-04-01T00:00:00Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-usage-export-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-usage-export-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/circleCI
   },
   body: JSON.stringify({
     connectionId,
-    "end": "2026-04-07T23:59:59Z",
-    "org_id": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16",
-    "start": "2026-04-01T00:00:00Z"
+    arguments: {
+      "end": "2026-04-07T23:59:59Z",
+      "org_id": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16",
+      "start": "2026-04-01T00:00:00Z"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

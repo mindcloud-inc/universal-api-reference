@@ -7,21 +7,30 @@ These examples use the MindCloud API key and AntsRoute connection described in [
 Finds orders in AntsRoute by selected criteria.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/antsRoute/latest/actions/list-orders?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/antsRoute/actions/list-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/antsRoute/latest/actions/list-orders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/antsRoute/actions/list-orders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,20 +53,22 @@ See the full [List Orders action reference](actions/list-orders.md), or [try it 
 Creates a new customer in AntsRoute.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/antsRoute/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/antsRoute/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "address": "string",
-  "lastName": "Chen",
-  "latitude": 1,
-  "longitude": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "string",
+    "lastName": "Chen",
+    "latitude": 1,
+    "longitude": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/antsRoute/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/antsRoute/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,10 +76,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/antsRout
   },
   body: JSON.stringify({
     connectionId,
-    "address": "string",
-    "lastName": "Chen",
-    "latitude": 1,
-    "longitude": 1
+    arguments: {
+      "address": "string",
+      "lastName": "Chen",
+      "latitude": 1,
+      "longitude": 1
+    }
   })
 });
 

@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/salebot/latest/actions/send-callback-by-platform-id
+POST https://connect.mindcloud.co/v2/universal/apps/salebot/actions/send-callback-by-platform-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Salebot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Salebot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/salebot/latest/actions/send-callback-by-platform-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salebot/actions/send-callback-by-platform-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "platformIds[]": [
-    "string"
-  ],
-  "callbackText": "string",
-  "groupId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "platformIds[]": [
+      "string"
+    ],
+    "callbackText": "string",
+    "groupId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salebot/latest/actions/send-callback-by-platform-id', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salebot/actions/send-callback-by-platform-id/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/salebot/
   },
   body: JSON.stringify({
     connectionId,
-    "platformIds[]": ["string"],
-    "callbackText": "string",
-    "groupId": 1
+    arguments: {
+      "platformIds[]": ["string"],
+      "callbackText": "string",
+      "groupId": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

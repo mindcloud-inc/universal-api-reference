@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Camio connection described in [auth
 Retrieves connected cameras from Camio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/camio/latest/actions/list-connected-cameras?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/camio/actions/list-connected-cameras/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/camio/latest/actions/list-connected-cameras?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/camio/actions/list-connected-cameras/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +58,19 @@ See the full [List Connected Cameras action reference](actions/list-connected-ca
 Creates a Camio in Camio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/camio/latest/actions/create-camio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/camio/actions/create-camio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/camio/latest/actions/create-camio', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/camio/actions/create-camio/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +78,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/camio/la
   },
   body: JSON.stringify({
     connectionId,
-    "query": {}
+    arguments: {
+      "query": {}
+    }
   })
 });
 

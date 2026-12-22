@@ -7,19 +7,26 @@ These examples use the MindCloud API key and MQTT connection described in [authe
 Retrieves MQTT roles from HiveMQ Cloud.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mQTT/latest/actions/list-mqtt-roles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mQTT/actions/list-mqtt-roles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mQTT/latest/actions/list-mqtt-roles?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mQTT/actions/list-mqtt-roles/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,27 +61,31 @@ See the full [List MQTT Roles action reference](actions/list-mqtt-roles.md), or 
 Updates an MQTT role in HiveMQ Cloud by attaching a permission.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mQTT/latest/actions/attach-permission-to-role" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mQTT/actions/attach-permission-to-role/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "permissionId": 1,
-  "roleId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "permissionId": 1,
+    "roleId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mQTT/latest/actions/attach-permission-to-role', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mQTT/actions/attach-permission-to-role/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "permissionId": 1,
-    "roleId": 1
+    arguments: {
+      "permissionId": 1,
+      "roleId": 1
+    }
   })
 });
 

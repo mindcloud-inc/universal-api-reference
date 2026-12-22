@@ -11,34 +11,41 @@ Create, manage, and organize short links and tags
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Links](actions/list-links.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ygy/latest/actions/list-links?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ygy/actions/list-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (8)
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Short Link](actions/create-short-link.md) | POST | Creates a new short link in y.gy. |
-| [Delete Short Link](actions/delete-short-link.md) | DELETE | Deletes an existing short link from y.gy. |
-| [Get Short Link](actions/get-short-link.md) | GET | Retrieves a short link from y.gy. |
-| [List Links](actions/list-links.md) | GET | Retrieves short links from y.gy. |
-| [Update Short Link](actions/update-short-link.md) | PUT | Updates an existing short link in y.gy. |
+| [Create Short Link](actions/create-short-link.md) | create | Creates a new short link in y.gy. |
+| [Delete Short Link](actions/delete-short-link.md) | delete | Deletes an existing short link from y.gy. |
+| [Get Short Link](actions/get-short-link.md) | read | Retrieves a short link from y.gy. |
+| [List Links](actions/list-links.md) | read | Retrieves short links from y.gy. |
+| [Update Short Link](actions/update-short-link.md) | update | Updates an existing short link in y.gy. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a new tag in y.gy. |
-| [Delete Tag](actions/delete-tag.md) | DELETE | Deletes an existing tag from y.gy. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from y.gy. |
+| [Create Tag](actions/create-tag.md) | create | Creates a new tag in y.gy. |
+| [Delete Tag](actions/delete-tag.md) | delete | Deletes an existing tag from y.gy. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from y.gy. |
 

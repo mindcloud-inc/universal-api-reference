@@ -3,35 +3,39 @@
 Reports a booking no-show in Channex.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/channex/latest/actions/report-booking-no-show
+POST https://connect.mindcloud.co/v2/universal/apps/channex/actions/report-booking-no-show/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Channex `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Channex `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/channex/latest/actions/report-booking-no-show" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/channex/actions/report-booking-no-show/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bookingId": "string",
-  "noShowReport": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bookingId": "string",
+    "noShowReport": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/channex/latest/actions/report-booking-no-show', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/channex/actions/report-booking-no-show/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "bookingId": "string",
-    "noShowReport": {}
+    arguments: {
+      "bookingId": "string",
+      "noShowReport": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zoho Recruit connection described i
 Retrieves all modules from Zoho Recruit.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoRecruit/latest/actions/list-modules?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoRecruit/actions/list-modules/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoRecruit/latest/actions/list-modules?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoRecruit/actions/list-modules/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,29 +68,33 @@ See the full [List Modules action reference](actions/list-modules.md), or [try i
 Adds tags to a Zoho Recruit record.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoRecruit/latest/actions/add-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoRecruit/actions/add-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "moduleApiName": "Ava Chen",
-  "recordId": "string",
-  "tagNames": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "moduleApiName": "Ava Chen",
+    "recordId": "string",
+    "tagNames": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoRecruit/latest/actions/add-tags', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoRecruit/actions/add-tags/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "moduleApiName": "Ava Chen",
-    "recordId": "string",
-    "tagNames": "Ava Chen"
+    arguments: {
+      "moduleApiName": "Ava Chen",
+      "recordId": "string",
+      "tagNames": "Ava Chen"
+    }
   })
 });
 

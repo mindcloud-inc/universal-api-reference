@@ -11,76 +11,81 @@ Billforward: Manage subscriptions, billing, and customer accounts.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Accounts](actions/list-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/billforward/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billforward/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Account](actions/create-account.md) | POST | Creates a new account in Billforward. |
-| [Find Account By Email](actions/find-account-by-email.md) | GET | Finds an account in Billforward by email address. |
-| [Get Account](actions/get-account.md) | GET | Retrieves an account from Billforward. |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves accounts from Billforward. |
-| [Update Account](actions/update-account.md) | PUT | Updates an existing account in Billforward. |
+| [Create Account](actions/create-account.md) | create | Creates a new account in Billforward. |
+| [Find Account By Email](actions/find-account-by-email.md) | read | Finds an account in Billforward by email address. |
+| [Get Account](actions/get-account.md) | read | Retrieves an account from Billforward. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves accounts from Billforward. |
+| [Update Account](actions/update-account.md) | update | Updates an existing account in Billforward. |
 
 ### Credit Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Credit To Account](actions/add-credit-to-account.md) | POST | Creates a new credit note for a Billforward account. |
-| [Get Credit Note](actions/get-credit-note.md) | GET | Retrieves a credit note from Billforward. |
-| [List Account Credit Notes](actions/list-account-credit-notes.md) | GET | Retrieves credit notes for a Billforward account. |
-| [List Credit Notes](actions/list-credit-notes.md) | GET | Retrieves credit notes from Billforward. |
+| [Add Credit To Account](actions/add-credit-to-account.md) | create | Creates a new credit note for a Billforward account. |
+| [Get Credit Note](actions/get-credit-note.md) | read | Retrieves a credit note from Billforward. |
+| [List Account Credit Notes](actions/list-account-credit-notes.md) | read | Retrieves credit notes for a Billforward account. |
+| [List Credit Notes](actions/list-credit-notes.md) | read | Retrieves credit notes from Billforward. |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Invoices](actions/list-account-invoices.md) | GET | Retrieves invoices for a Billforward account. |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from Billforward. |
+| [List Account Invoices](actions/list-account-invoices.md) | read | Retrieves invoices for a Billforward account. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from Billforward. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payments from Billforward. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payments from Billforward. |
 
 ### Payment Method
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Methods](actions/list-payment-methods.md) | GET | Retrieves payment methods from Billforward. |
+| [List Payment Methods](actions/list-payment-methods.md) | read | Retrieves payment methods from Billforward. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in Billforward. |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Billforward. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Billforward. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in Billforward. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Billforward. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Billforward. |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile](actions/get-profile.md) | GET | Retrieves a profile from Billforward. |
-| [List Profiles](actions/list-profiles.md) | GET | Retrieves profiles from Billforward. |
-| [List Profiles By Account](actions/list-profiles-by-account.md) | GET | Retrieves profiles for a Billforward account. |
+| [Get Profile](actions/get-profile.md) | read | Retrieves a profile from Billforward. |
+| [List Profiles](actions/list-profiles.md) | read | Retrieves profiles from Billforward. |
+| [List Profiles By Account](actions/list-profiles-by-account.md) | read | Retrieves profiles for a Billforward account. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves subscriptions from Billforward. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves subscriptions from Billforward. |
 

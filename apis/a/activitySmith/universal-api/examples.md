@@ -7,25 +7,29 @@ These examples use the MindCloud API key and ActivitySmith connection described 
 Ends an existing Live Activity in ActivitySmith.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/activitySmith/latest/actions/end-live-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/activitySmith/actions/end-live-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "activityId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activityId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/activitySmith/latest/actions/end-live-activity', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/activitySmith/actions/end-live-activity/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "activityId": "string"
+    arguments: {
+      "activityId": "string"
+    }
   })
 });
 

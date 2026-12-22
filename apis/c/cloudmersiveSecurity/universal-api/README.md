@@ -11,70 +11,77 @@ Detects and blocks security threats in strings, URLs, and IP addresses using Clo
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check IP Bot Status](actions/check-ip-bot-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudmersiveSecurity/latest/actions/check-ip-bot-status?connectionId=$CONNECTION_ID&ipAddress=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudmersiveSecurity/actions/check-ip-bot-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ipAddress": "string"
+  }
+}'
 ```
 
 ## Actions (9)
 
 ### Ip Bot Check Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check IP Bot Status](actions/check-ip-bot-status.md) | GET | Checks an IP address for bot threats in Cloudmersive Security. |
+| [Check IP Bot Status](actions/check-ip-bot-status.md) | read | Checks an IP address for bot threats in Cloudmersive Security. |
 
 ### Ip Threat Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check IP Threat](actions/check-ip-threat.md) | GET | Checks an IP address for threats in Cloudmersive Security. |
+| [Check IP Threat](actions/check-ip-threat.md) | read | Checks an IP address for threats in Cloudmersive Security. |
 
 ### Json Threat Detection Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect JSON Insecure Deserialization](actions/detect-json-insecure-deserialization.md) | GET | Detects JSON insecure deserialization attacks in Cloudmersive Security. |
+| [Detect JSON Insecure Deserialization](actions/detect-json-insecure-deserialization.md) | read | Detects JSON insecure deserialization attacks in Cloudmersive Security. |
 
 ### Sql Injection Detection Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect SQL Injection](actions/detect-sql-injection.md) | GET | Detects SQL injection threats in Cloudmersive Security. |
+| [Detect SQL Injection](actions/detect-sql-injection.md) | read | Detects SQL injection threats in Cloudmersive Security. |
 
 ### Ssrf Url Threat Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect SSRF URL Threat](actions/detect-ssrf-url-threat.md) | GET | Checks a URL for SSRF threats in Cloudmersive Security. |
+| [Detect SSRF URL Threat](actions/detect-ssrf-url-threat.md) | read | Checks a URL for SSRF threats in Cloudmersive Security. |
 
 ### Threat Detection Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Threats in Text](actions/detect-threats-in-text.md) | GET | Detects threats in text with Cloudmersive Security. |
+| [Detect Threats in Text](actions/detect-threats-in-text.md) | read | Detects threats in text with Cloudmersive Security. |
 
 ### Tor Node Check Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Tor Exit Node](actions/check-tor-exit-node.md) | GET | Checks whether an IP is a Tor node in Cloudmersive Security. |
+| [Check Tor Exit Node](actions/check-tor-exit-node.md) | read | Checks whether an IP is a Tor node in Cloudmersive Security. |
 
 ### Xss Detection Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect and Normalize XSS](actions/detect-and-normalize-xss.md) | GET | Detects and normalizes XSS threats in Cloudmersive Security. |
+| [Detect and Normalize XSS](actions/detect-and-normalize-xss.md) | read | Detects and normalizes XSS threats in Cloudmersive Security. |
 
 ### Xxe Detection Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect XXE in XML](actions/detect-xxe-in-xml.md) | GET | Detects XXE threats in XML with Cloudmersive Security. |
+| [Detect XXE in XML](actions/detect-xxe-in-xml.md) | read | Detects XXE threats in XML with Cloudmersive Security. |
 

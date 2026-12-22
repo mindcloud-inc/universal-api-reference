@@ -3,26 +3,28 @@
 This API adds a single tag or multiple tags to a ticket.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoDesk/latest/actions/associate-tag
+POST https://connect.mindcloud.co/v2/universal/apps/zohoDesk/actions/associate-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Desk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Desk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoDesk/latest/actions/associate-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoDesk/actions/associate-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ticketId": "string",
-  "tags": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ticketId": "string",
+    "tags": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoDesk/latest/actions/associate-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoDesk/actions/associate-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoDesk
   },
   body: JSON.stringify({
     connectionId,
-    "ticketId": "string",
-    "tags": "string"
+    arguments: {
+      "ticketId": "string",
+      "tags": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

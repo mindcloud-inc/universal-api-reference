@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/atriomail/latest/actions/create-mailbox
+POST https://connect.mindcloud.co/v2/universal/apps/atriomail/actions/create-mailbox/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Atriomail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Atriomail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/atriomail/latest/actions/create-mailbox" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atriomail/actions/create-mailbox/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domainId": 1,
-  "localPart": "string",
-  "name": "Ava Chen",
-  "password": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domainId": 1,
+    "localPart": "string",
+    "name": "Ava Chen",
+    "password": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/atriomail/latest/actions/create-mailbox', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/atriomail/actions/create-mailbox/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/atriomai
   },
   body: JSON.stringify({
     connectionId,
-    "domainId": 1,
-    "localPart": "string",
-    "name": "Ava Chen",
-    "password": "string"
+    arguments: {
+      "domainId": 1,
+      "localPart": "string",
+      "name": "Ava Chen",
+      "password": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

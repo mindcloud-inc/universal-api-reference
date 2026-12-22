@@ -3,27 +3,29 @@
 Creates a coupon in Checkout Page.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/create-coupon
+POST https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/create-coupon/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Checkout Page `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Checkout Page `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/create-coupon" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/create-coupon/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "label": "string",
-  "code": "string",
-  "duration": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "label": "string",
+    "code": "string",
+    "duration": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/create-coupon', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/create-coupon/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/checkout
   },
   body: JSON.stringify({
     connectionId,
-    "label": "string",
-    "code": "string",
-    "duration": "string"
+    arguments: {
+      "label": "string",
+      "code": "string",
+      "duration": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

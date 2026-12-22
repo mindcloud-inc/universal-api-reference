@@ -3,28 +3,38 @@
 Retrieves 120-hour pollen forecasts in Ambee by place name.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ambee/latest/actions/retrieve-pollen120hr-forecast-by-place
+POST https://connect.mindcloud.co/v2/universal/apps/ambee/actions/retrieve-pollen120hr-forecast-by-place/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ambee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ambee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ambee/latest/actions/retrieve-pollen120hr-forecast-by-place?connectionId=$CONNECTION_ID&place=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ambee/actions/retrieve-pollen120hr-forecast-by-place/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "place": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "place": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ambee/latest/actions/retrieve-pollen120hr-forecast-by-place?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ambee/actions/retrieve-pollen120hr-forecast-by-place/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "place": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

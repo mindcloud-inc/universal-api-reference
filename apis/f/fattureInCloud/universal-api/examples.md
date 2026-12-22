@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Fatture in Cloud connection describ
 Retrieves the user's companies from Fatture in Cloud.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fattureInCloud/latest/actions/list-user-companies?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fattureInCloud/actions/list-user-companies/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fattureInCloud/latest/actions/list-user-companies?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fattureInCloud/actions/list-user-companies/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -77,18 +84,20 @@ See the full [List User Companies action reference](actions/list-user-companies.
 Creates a new client in Fatture in Cloud.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fattureInCloud/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fattureInCloud/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": 1,
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": 1,
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fattureInCloud/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fattureInCloud/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -96,8 +105,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fattureI
   },
   body: JSON.stringify({
     connectionId,
-    "companyId": 1,
-    "data": {}
+    arguments: {
+      "companyId": 1,
+      "data": {}
+    }
   })
 });
 

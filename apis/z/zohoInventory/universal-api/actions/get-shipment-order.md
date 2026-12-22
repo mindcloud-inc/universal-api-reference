@@ -3,29 +3,40 @@
 Retrieves a shipment order from Zoho Inventory.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/get-shipment-order
+POST https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/get-shipment-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Inventory `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Inventory `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/get-shipment-order?connectionId=$CONNECTION_ID&shipmentOrderId=string&organizationId=%7B%7Bcredentials.organizationId%7D%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/get-shipment-order/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "shipmentOrderId": "string",
+    "organizationId": "{{credentials.organizationId}}"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "shipmentOrderId": "string",
-  "organizationId": "{{credentials.organizationId}}"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/get-shipment-order?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/get-shipment-order/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "shipmentOrderId": "string",
+      "organizationId": "{{credentials.organizationId}}"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

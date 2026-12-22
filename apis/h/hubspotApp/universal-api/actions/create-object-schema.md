@@ -3,28 +3,30 @@
 Creates a new object schema in HubSpot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions/create-object-schema
+POST https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/create-object-schema/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HubSpot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HubSpot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions/create-object-schema" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/create-object-schema/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "labels": {},
-  "labels.singular": "string",
-  "labels.plural": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "labels": {},
+    "labels.singular": "string",
+    "labels.plural": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions/create-object-schema', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/create-object-schema/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hubspotA
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "labels": {},
-    "labels.singular": "string",
-    "labels.plural": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "labels": {},
+      "labels.singular": "string",
+      "labels.plural": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

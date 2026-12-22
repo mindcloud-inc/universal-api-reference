@@ -11,34 +11,39 @@ Run, embed, and integrate MindStudio AI agents
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Load App](actions/load-app.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mindStudio/latest/actions/load-app?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mindStudio/actions/load-app/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### App
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Load App](actions/load-app.md) | GET | Retrieves app details from MindStudio. |
+| [Load App](actions/load-app.md) | read | Retrieves app details from MindStudio. |
 
 ### App Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run App](actions/run-app.md) | POST | Runs an app in MindStudio. |
+| [Run App](actions/run-app.md) | create | Runs an app in MindStudio. |
 
 ### Signed Access Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Signed Access URL](actions/generate-signed-access-url.md) | POST | Creates a signed access URL for a MindStudio agent. |
+| [Generate Signed Access URL](actions/generate-signed-access-url.md) | create | Creates a signed access URL for a MindStudio agent. |
 

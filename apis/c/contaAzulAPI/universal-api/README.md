@@ -11,133 +11,138 @@ Conta Azul Pro ERP API for people, inventory, sales, finance, contracts, acquitt
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Connected Company](actions/get-connected-company.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/contaAzulAPI/latest/actions/get-connected-company?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/contaAzulAPI/actions/get-connected-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (37)
 
 ### Bank Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Financial Account Current Balance](actions/get-financial-account-current-balance.md) | GET |  |
-| [List Financial Accounts](actions/list-financial-accounts.md) | GET |  |
+| [Get Financial Account Current Balance](actions/get-financial-account-current-balance.md) | read |  |
+| [List Financial Accounts](actions/list-financial-accounts.md) | read |  |
 
 ### Bills
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Accounts Payable](actions/search-accounts-payable.md) | GET |  |
+| [Search Accounts Payable](actions/search-accounts-payable.md) | read |  |
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET |  |
-| [List DRE Categories](actions/list-dre-categories.md) | GET |  |
-| [List Ecommerce Categories](actions/list-ecommerce-categories.md) | GET |  |
-| [List Product Categories](actions/list-product-categories.md) | GET |  |
-| [List Product CESTs](actions/list-product-cests.md) | GET |  |
-| [List Product NCMs](actions/list-product-ncms.md) | GET |  |
+| [List Categories](actions/list-categories.md) | read |  |
+| [List DRE Categories](actions/list-dre-categories.md) | read |  |
+| [List Ecommerce Categories](actions/list-ecommerce-categories.md) | read |  |
+| [List Product Categories](actions/list-product-categories.md) | read |  |
+| [List Product CESTs](actions/list-product-cests.md) | read |  |
+| [List Product NCMs](actions/list-product-ncms.md) | read |  |
 
 ### Company Infos
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Connected Company](actions/get-connected-company.md) | GET |  |
+| [Get Connected Company](actions/get-connected-company.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Person](actions/get-person.md) | GET |  |
-| [Get Person By Legacy ID](actions/get-person-by-legacy-id.md) | GET |  |
-| [List People](actions/list-people.md) | GET |  |
+| [Get Person](actions/get-person.md) | read |  |
+| [Get Person By Legacy ID](actions/get-person-by-legacy-id.md) | read |  |
+| [List People](actions/list-people.md) | read |  |
 
 ### Contracts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Next Contract Number](actions/get-next-contract-number.md) | GET |  |
-| [List Contracts](actions/list-contracts.md) | GET |  |
+| [Get Next Contract Number](actions/get-next-contract-number.md) | read |  |
+| [List Contracts](actions/list-contracts.md) | read |  |
 
 ### Cost Centers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cost Centers](actions/list-cost-centers.md) | GET |  |
+| [List Cost Centers](actions/list-cost-centers.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sale Printable](actions/get-sale-printable.md) | GET |  |
+| [Get Sale Printable](actions/get-sale-printable.md) | read |  |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Salespeople](actions/list-salespeople.md) | GET |  |
+| [List Salespeople](actions/list-salespeople.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice By Key](actions/get-invoice-by-key.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
-| [List Service Invoices](actions/list-service-invoices.md) | GET |  |
-| [Search Accounts Receivable](actions/search-accounts-receivable.md) | GET |  |
+| [Get Invoice By Key](actions/get-invoice-by-key.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
+| [List Service Invoices](actions/list-service-invoices.md) | read |  |
+| [Search Accounts Receivable](actions/search-accounts-receivable.md) | read |  |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Financial Installment](actions/get-financial-installment.md) | GET |  |
-| [List Changed Financial Events](actions/list-changed-financial-events.md) | GET |  |
-| [List Financial Event Installments](actions/list-financial-event-installments.md) | GET |  |
-| [List Financial Transfers](actions/list-financial-transfers.md) | GET |  |
+| [Get Financial Installment](actions/get-financial-installment.md) | read |  |
+| [List Changed Financial Events](actions/list-changed-financial-events.md) | read |  |
+| [List Financial Event Installments](actions/list-financial-event-installments.md) | read |  |
+| [List Financial Transfers](actions/list-financial-transfers.md) | read |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Ecommerce Brands](actions/list-ecommerce-brands.md) | GET |  |
-| [List Product Units Of Measure](actions/list-product-units-of-measure.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Ecommerce Brands](actions/list-ecommerce-brands.md) | read |  |
+| [List Product Units Of Measure](actions/list-product-units-of-measure.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Opening Balances](actions/list-opening-balances.md) | GET |  |
+| [List Opening Balances](actions/list-opening-balances.md) | read |  |
 
 ### Sales Order Lines
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sale Items](actions/list-sale-items.md) | GET |  |
+| [List Sale Items](actions/list-sale-items.md) | read |  |
 
 ### Sales Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Next Sale Number](actions/get-next-sale-number.md) | GET |  |
-| [Get Sale](actions/get-sale.md) | GET |  |
-| [Search Sales](actions/search-sales.md) | GET |  |
+| [Get Next Sale Number](actions/get-next-sale-number.md) | read |  |
+| [Get Sale](actions/get-sale.md) | read |  |
+| [Search Sales](actions/search-sales.md) | read |  |
 
 ### Settlements
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Acquittance](actions/get-acquittance.md) | GET |  |
-| [List Acquittances By Installment](actions/list-acquittances-by-installment.md) | GET |  |
+| [Get Acquittance](actions/get-acquittance.md) | read |  |
+| [List Acquittances By Installment](actions/list-acquittances-by-installment.md) | read |  |
 

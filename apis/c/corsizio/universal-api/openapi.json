@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/corsizio/latest/actions/get-account-details": {
-      "get": {
+    "/v2/universal/apps/corsizio/actions/get-account-details/run": {
+      "post": {
         "operationId": "corsizio.get-account-details",
         "summary": "Get Account Details",
         "description": "Retrieves account details from a Corsizio account.",
@@ -33,26 +33,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -62,8 +68,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -244,122 +249,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/corsizio/latest/actions/get-attendee-details": {
-      "get": {
+    "/v2/universal/apps/corsizio/actions/get-attendee-details/run": {
+      "post": {
         "operationId": "corsizio.get-attendee-details",
         "summary": "Get Attendee Details",
         "description": "Retrieves an attendee from Corsizio by ID.",
@@ -371,65 +288,60 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "in": "query",
-            "required": true,
-            "description": "The attendee ID to request.",
-            "schema": {
-              "type": "string",
-              "description": "The attendee ID to request."
-            }
-          },
-          {
-            "name": "include",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated values: payment, activity, details.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated values: payment, activity, details. Pass multiple values separated by `,`.",
-              "enum": [
-                "activity",
-                "details",
-                "payment"
-              ]
-            }
-          },
-          {
-            "name": "expand",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated values: event, account.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated values: event, account. Pass multiple values separated by `,`.",
-              "enum": [
-                "account",
-                "event"
-              ]
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "id"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "The attendee ID to request."
+                      },
+                      "include": {
+                        "type": "string",
+                        "description": "Comma-separated values: payment, activity, details. Pass multiple values separated by `,`.",
+                        "enum": [
+                          "activity",
+                          "details",
+                          "payment"
+                        ]
+                      },
+                      "expand": {
+                        "type": "string",
+                        "description": "Comma-separated values: event, account. Pass multiple values separated by `,`.",
+                        "enum": [
+                          "account",
+                          "event"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -439,8 +351,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -966,122 +877,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/corsizio/latest/actions/get-event-details": {
-      "get": {
+    "/v2/universal/apps/corsizio/actions/get-event-details/run": {
+      "post": {
         "operationId": "corsizio.get-event-details",
         "summary": "Get Event Details",
         "description": "Retrieves an event from Corsizio by ID.",
@@ -1093,67 +916,62 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "in": "query",
-            "required": true,
-            "description": "The event ID to request.",
-            "schema": {
-              "type": "string",
-              "description": "The event ID to request."
-            }
-          },
-          {
-            "name": "include",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated values: filters, stats, attendees, payment.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated values: filters, stats, attendees, payment. Pass multiple values separated by `,`.",
-              "enum": [
-                "attendees",
-                "filters",
-                "payment",
-                "stats"
-              ]
-            }
-          },
-          {
-            "name": "expand",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated values: filters, instructors, account.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated values: filters, instructors, account. Pass multiple values separated by `,`.",
-              "enum": [
-                "account",
-                "filters",
-                "instructors"
-              ]
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "id"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "The event ID to request."
+                      },
+                      "include": {
+                        "type": "string",
+                        "description": "Comma-separated values: filters, stats, attendees, payment. Pass multiple values separated by `,`.",
+                        "enum": [
+                          "attendees",
+                          "filters",
+                          "payment",
+                          "stats"
+                        ]
+                      },
+                      "expand": {
+                        "type": "string",
+                        "description": "Comma-separated values: filters, instructors, account. Pass multiple values separated by `,`.",
+                        "enum": [
+                          "account",
+                          "filters",
+                          "instructors"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1163,8 +981,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1830,122 +1647,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/corsizio/latest/actions/list-attendees": {
-      "get": {
+    "/v2/universal/apps/corsizio/actions/list-attendees/run": {
+      "post": {
         "operationId": "corsizio.list-attendees",
         "summary": "List Attendees",
         "description": "Retrieves attendees from a Corsizio account.",
@@ -1957,125 +1686,80 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "description": "Attendee status filter such as active, waiting, paid, owing, or any.",
-            "schema": {
-              "type": "string",
-              "description": "Attendee status filter such as active, waiting, paid, owing, or any. Pass multiple values separated by `,`."
-            }
-          },
-          {
-            "name": "date",
-            "in": "query",
-            "required": false,
-            "description": "Date range like 2026-03-01:2026-03-31.",
-            "schema": {
-              "type": "string",
-              "description": "Date range like 2026-03-01:2026-03-31."
-            }
-          },
-          {
-            "name": "event",
-            "in": "query",
-            "required": false,
-            "description": "Filter by a specific event ID.",
-            "schema": {
-              "type": "string",
-              "description": "Filter by a specific event ID."
-            }
-          },
-          {
-            "name": "coupon",
-            "in": "query",
-            "required": false,
-            "description": "Filter by a specific coupon code.",
-            "schema": {
-              "type": "string",
-              "description": "Filter by a specific coupon code."
-            }
-          },
-          {
-            "name": "search",
-            "in": "query",
-            "required": false,
-            "description": "Search by attendee name, email, phone, or exact attendee ID.",
-            "schema": {
-              "type": "string",
-              "description": "Search by attendee name, email, phone, or exact attendee ID."
-            }
-          },
-          {
-            "name": "include",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated values: payment, activity, details.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated values: payment, activity, details. Pass multiple values separated by `,`.",
-              "enum": [
-                "activity",
-                "details",
-                "payment"
-              ]
-            }
-          },
-          {
-            "name": "expand",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated values: event, account.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated values: event, account. Pass multiple values separated by `,`.",
-              "enum": [
-                "account",
-                "event"
-              ]
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of records to return.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Number of records to skip before returning results.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "description": "Attendee status filter such as active, waiting, paid, owing, or any. Pass multiple values separated by `,`."
+                      },
+                      "date": {
+                        "type": "string",
+                        "description": "Date range like 2026-03-01:2026-03-31."
+                      },
+                      "event": {
+                        "type": "string",
+                        "description": "Filter by a specific event ID."
+                      },
+                      "coupon": {
+                        "type": "string",
+                        "description": "Filter by a specific coupon code."
+                      },
+                      "search": {
+                        "type": "string",
+                        "description": "Search by attendee name, email, phone, or exact attendee ID."
+                      },
+                      "include": {
+                        "type": "string",
+                        "description": "Comma-separated values: payment, activity, details. Pass multiple values separated by `,`.",
+                        "enum": [
+                          "activity",
+                          "details",
+                          "payment"
+                        ]
+                      },
+                      "expand": {
+                        "type": "string",
+                        "description": "Comma-separated values: event, account. Pass multiple values separated by `,`.",
+                        "enum": [
+                          "account",
+                          "event"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum number of records to return."
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of records to skip before returning results."
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2085,8 +1769,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2612,122 +2295,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/corsizio/latest/actions/list-events": {
-      "get": {
+    "/v2/universal/apps/corsizio/actions/list-events/run": {
+      "post": {
         "operationId": "corsizio.list-events",
         "summary": "List Events",
         "description": "Retrieves events from a Corsizio account.",
@@ -2739,201 +2334,121 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "order",
-            "in": "query",
-            "required": false,
-            "description": "Sort order such as startDate, endDate, created, or -endDate.",
-            "schema": {
-              "type": "string",
-              "description": "Sort order such as startDate, endDate, created, or -endDate.",
-              "enum": [
-                "-created",
-                "-endDate",
-                "-startDate",
-                "created",
-                "endDate",
-                "startDate"
-              ]
-            }
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "description": "Event status filter such as published, draft, archived, deleted, or any.",
-            "schema": {
-              "type": "string",
-              "description": "Event status filter such as published, draft, archived, deleted, or any.",
-              "enum": [
-                "any",
-                "archived",
-                "deleted",
-                "draft",
-                "published"
-              ]
-            }
-          },
-          {
-            "name": "date",
-            "in": "query",
-            "required": false,
-            "description": "Date range like 2026-03-01:2026-03-31.",
-            "schema": {
-              "type": "string",
-              "description": "Date range like 2026-03-01:2026-03-31."
-            }
-          },
-          {
-            "name": "price",
-            "in": "query",
-            "required": false,
-            "description": "Price range like 50:200 or :300.",
-            "schema": {
-              "type": "string",
-              "description": "Price range like 50:200 or :300."
-            }
-          },
-          {
-            "name": "category",
-            "in": "query",
-            "required": false,
-            "description": "Filter by a category ID from Corsizio account setup.",
-            "schema": {
-              "type": "string",
-              "description": "Filter by a category ID from Corsizio account setup."
-            }
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": false,
-            "description": "Filter by a location ID from Corsizio account setup.",
-            "schema": {
-              "type": "string",
-              "description": "Filter by a location ID from Corsizio account setup."
-            }
-          },
-          {
-            "name": "age",
-            "in": "query",
-            "required": false,
-            "description": "Filter by an age group ID from Corsizio account setup.",
-            "schema": {
-              "type": "string",
-              "description": "Filter by an age group ID from Corsizio account setup."
-            }
-          },
-          {
-            "name": "gender",
-            "in": "query",
-            "required": false,
-            "description": "Filter by a gender ID from Corsizio account setup.",
-            "schema": {
-              "type": "string",
-              "description": "Filter by a gender ID from Corsizio account setup."
-            }
-          },
-          {
-            "name": "level",
-            "in": "query",
-            "required": false,
-            "description": "Filter by a level ID from Corsizio account setup.",
-            "schema": {
-              "type": "string",
-              "description": "Filter by a level ID from Corsizio account setup."
-            }
-          },
-          {
-            "name": "search",
-            "in": "query",
-            "required": false,
-            "description": "Search by event name or exact event ID.",
-            "schema": {
-              "type": "string",
-              "description": "Search by event name or exact event ID."
-            }
-          },
-          {
-            "name": "include",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated values: details, filters, stats, config.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated values: details, filters, stats, config. Pass multiple values separated by `,`.",
-              "enum": [
-                "config",
-                "details",
-                "filters",
-                "stats"
-              ]
-            }
-          },
-          {
-            "name": "expand",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated values: filters, instructors, account.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated values: filters, instructors, account. Pass multiple values separated by `,`.",
-              "enum": [
-                "account",
-                "filters",
-                "instructors"
-              ]
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of records to return.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Number of records to skip before returning results.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "required": false,
-            "description": "Fields to sort by, with an optional direction for each field.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "order": {
+                        "type": "string",
+                        "description": "Sort order such as startDate, endDate, created, or -endDate.",
+                        "enum": [
+                          "-created",
+                          "-endDate",
+                          "-startDate",
+                          "created",
+                          "endDate",
+                          "startDate"
+                        ]
+                      },
+                      "status": {
+                        "type": "string",
+                        "description": "Event status filter such as published, draft, archived, deleted, or any.",
+                        "enum": [
+                          "any",
+                          "archived",
+                          "deleted",
+                          "draft",
+                          "published"
+                        ]
+                      },
+                      "date": {
+                        "type": "string",
+                        "description": "Date range like 2026-03-01:2026-03-31."
+                      },
+                      "price": {
+                        "type": "string",
+                        "description": "Price range like 50:200 or :300."
+                      },
+                      "category": {
+                        "type": "string",
+                        "description": "Filter by a category ID from Corsizio account setup."
+                      },
+                      "location": {
+                        "type": "string",
+                        "description": "Filter by a location ID from Corsizio account setup."
+                      },
+                      "age": {
+                        "type": "string",
+                        "description": "Filter by an age group ID from Corsizio account setup."
+                      },
+                      "gender": {
+                        "type": "string",
+                        "description": "Filter by a gender ID from Corsizio account setup."
+                      },
+                      "level": {
+                        "type": "string",
+                        "description": "Filter by a level ID from Corsizio account setup."
+                      },
+                      "search": {
+                        "type": "string",
+                        "description": "Search by event name or exact event ID."
+                      },
+                      "include": {
+                        "type": "string",
+                        "description": "Comma-separated values: details, filters, stats, config. Pass multiple values separated by `,`.",
+                        "enum": [
+                          "config",
+                          "details",
+                          "filters",
+                          "stats"
+                        ]
+                      },
+                      "expand": {
+                        "type": "string",
+                        "description": "Comma-separated values: filters, instructors, account. Pass multiple values separated by `,`.",
+                        "enum": [
+                          "account",
+                          "filters",
+                          "instructors"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum number of records to return."
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of records to skip before returning results."
+                  },
+                  "sort": {
+                    "type": "string",
+                    "description": "Comma-separated fields to sort by. Prefix a field with - for descending order."
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2943,8 +2458,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3063,122 +2577,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

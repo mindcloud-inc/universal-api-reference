@@ -3,39 +3,43 @@
 Moves deals between columns in BoardCRM.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/boardCRM/latest/actions/change-deal-column
+POST https://connect.mindcloud.co/v2/universal/apps/boardCRM/actions/change-deal-column/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BoardCRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BoardCRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/boardCRM/latest/actions/change-deal-column" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boardCRM/actions/change-deal-column/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "columnIdFrom": 1,
-  "columnIdTo": 1,
-  "ids[]": [
-    1
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "columnIdFrom": 1,
+    "columnIdTo": 1,
+    "ids[]": [
+      1
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/boardCRM/latest/actions/change-deal-column', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/boardCRM/actions/change-deal-column/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "columnIdFrom": 1,
-    "columnIdTo": 1,
-    "ids[]": [1]
+    arguments: {
+      "columnIdFrom": 1,
+      "columnIdTo": 1,
+      "ids[]": [1]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

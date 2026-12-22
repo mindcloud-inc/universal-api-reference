@@ -11,35 +11,40 @@ Create event sign ups, track responses, and manage contacts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Communities](actions/list-communities.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lome/latest/actions/list-communities?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lome/actions/list-communities/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Community
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Communities](actions/list-communities.md) | GET | Retrieves your hosted communities from Lome. |
+| [List Communities](actions/list-communities.md) | read | Retrieves your hosted communities from Lome. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Lome. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Lome. |
 
 ### Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Recent Community Responses](actions/list-recent-community-responses.md) | GET | Retrieves recent responses for a specific Lome community. |
-| [List Recent Responses](actions/list-recent-responses.md) | GET | Retrieves sign up form responses from the last 24 hours in Lome. |
+| [List Recent Community Responses](actions/list-recent-community-responses.md) | read | Retrieves recent responses for a specific Lome community. |
+| [List Recent Responses](actions/list-recent-responses.md) | read | Retrieves sign up form responses from the last 24 hours in Lome. |
 

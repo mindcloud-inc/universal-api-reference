@@ -3,35 +3,39 @@
 Updates an existing stage in vPlan.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-stage
+POST https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/update-stage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a vPlan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a vPlan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-stage" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/update-stage/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "bf97f40c-bd8c-4141-aa02-f9c267939b88",
-  "name": "Codex Action Stage Updated"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "bf97f40c-bd8c-4141-aa02-f9c267939b88",
+    "name": "Codex Action Stage Updated"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-stage', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/update-stage/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "bf97f40c-bd8c-4141-aa02-f9c267939b88",
-    "name": "Codex Action Stage Updated"
+    arguments: {
+      "id": "bf97f40c-bd8c-4141-aa02-f9c267939b88",
+      "name": "Codex Action Stage Updated"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

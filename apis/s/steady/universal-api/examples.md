@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Steady connection described in [aut
 Retrieves publication details for a Steady publication.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/steady/latest/actions/get-publication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/steady/actions/get-publication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/steady/latest/actions/get-publication?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/steady/actions/get-publication/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,25 +60,29 @@ See the full [Get Publication action reference](actions/get-publication.md), or 
 Cancels a Steady subscription at the current term's end.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/steady/latest/actions/cancel-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/steady/actions/cancel-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subscriptionId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subscriptionId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/steady/latest/actions/cancel-subscription', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/steady/actions/cancel-subscription/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "subscriptionId": "string"
+    arguments: {
+      "subscriptionId": "string"
+    }
   })
 });
 

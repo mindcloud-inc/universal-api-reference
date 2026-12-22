@@ -3,33 +3,37 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/proxiedMail/latest/actions/update-proxy-binding
+POST https://connect.mindcloud.co/v2/universal/apps/proxiedMail/actions/update-proxy-binding/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProxiedMail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProxiedMail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/proxiedMail/latest/actions/update-proxy-binding" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proxiedMail/actions/update-proxy-binding/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "proxyBindingId": "A8AEDDF2-F100-0000-00000BAE"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "proxyBindingId": "A8AEDDF2-F100-0000-00000BAE"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/proxiedMail/latest/actions/update-proxy-binding', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/proxiedMail/actions/update-proxy-binding/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "proxyBindingId": "A8AEDDF2-F100-0000-00000BAE"
+    arguments: {
+      "proxyBindingId": "A8AEDDF2-F100-0000-00000BAE"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

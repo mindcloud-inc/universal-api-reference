@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Shorten.REST connection described i
 Retrieves aliases from Shorten.REST for a specific domain.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shortenREST/latest/actions/list-aliases-by-domain?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortenREST/actions/list-aliases-by-domain/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shortenREST/latest/actions/list-aliases-by-domain?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shortenREST/actions/list-aliases-by-domain/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,23 +57,25 @@ See the full [List Aliases by Domain action reference](actions/list-aliases-by-d
 Creates a new alias in Shorten.REST.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shortenREST/latest/actions/create-alias" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortenREST/actions/create-alias/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shortenREST/latest/actions/create-alias', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shortenREST/actions/create-alias/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

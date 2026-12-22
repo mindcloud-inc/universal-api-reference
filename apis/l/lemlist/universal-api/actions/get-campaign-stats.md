@@ -3,30 +3,42 @@
 Retrieves statistics for a lemlist campaign.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/get-campaign-stats
+POST https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/get-campaign-stats/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a lemlist `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a lemlist `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/get-campaign-stats?connectionId=$CONNECTION_ID&campaignId=67618ad126d28d06429eb1c4&startDate=2025-01-01T00%3A00%3A00.000Z&endDate=2025-01-31T23%3A59%3A59.999Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/get-campaign-stats/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "67618ad126d28d06429eb1c4",
+    "startDate": "2025-01-01T00:00:00.000Z",
+    "endDate": "2025-01-31T23:59:59.999Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "campaignId": "67618ad126d28d06429eb1c4",
-  "startDate": "2025-01-01T00:00:00.000Z",
-  "endDate": "2025-01-31T23:59:59.999Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lemlist/latest/actions/get-campaign-stats?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lemlist/actions/get-campaign-stats/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "campaignId": "67618ad126d28d06429eb1c4",
+      "startDate": "2025-01-01T00:00:00.000Z",
+      "endDate": "2025-01-31T23:59:59.999Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

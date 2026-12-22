@@ -3,27 +3,29 @@
 Creates a new page break in Clappia.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clappia/latest/actions/add-page-break
+POST https://connect.mindcloud.co/v2/universal/apps/clappia/actions/add-page-break/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clappia `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clappia `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clappia/latest/actions/add-page-break" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clappia/actions/add-page-break/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "string",
-  "pageIndex": 1,
-  "sectionIndex": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string",
+    "pageIndex": 1,
+    "sectionIndex": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clappia/latest/actions/add-page-break', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clappia/actions/add-page-break/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clappia/
   },
   body: JSON.stringify({
     connectionId,
-    "appId": "string",
-    "pageIndex": 1,
-    "sectionIndex": 1
+    arguments: {
+      "appId": "string",
+      "pageIndex": 1,
+      "sectionIndex": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

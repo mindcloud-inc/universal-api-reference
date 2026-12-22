@@ -11,88 +11,95 @@ Access current DailyMed Structured Product Labeling (SPL) information, including
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List SPLs](actions/list-spls.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dailyMed/latest/actions/list-spls?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dailyMed/actions/list-spls/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (12)
 
 ### Application Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Application Numbers](actions/list-application-numbers.md) | GET | Retrieves application numbers from DailyMed. |
+| [List Application Numbers](actions/list-application-numbers.md) | read | Retrieves application numbers from DailyMed. |
 
 ### Drug Class
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Drug Classes](actions/list-drug-classes.md) | GET | Retrieves drug classes from DailyMed. |
+| [List Drug Classes](actions/list-drug-classes.md) | read | Retrieves drug classes from DailyMed. |
 
 ### Drug Name
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Drug Names](actions/list-drug-names.md) | GET | Retrieves drug names from DailyMed. |
+| [List Drug Names](actions/list-drug-names.md) | read | Retrieves drug names from DailyMed. |
 
 ### Ndc
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List NDCs](actions/list-ndcs.md) | GET | Retrieves NDCs from DailyMed. |
+| [List NDCs](actions/list-ndcs.md) | read | Retrieves NDCs from DailyMed. |
 
 ### Rxcui
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List RxCUIs](actions/list-rxcuis.md) | GET | Retrieves RxCUIs from DailyMed. |
+| [List RxCUIs](actions/list-rxcuis.md) | read | Retrieves RxCUIs from DailyMed. |
 
 ### Spl
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SPLs](actions/list-spls.md) | GET | Retrieves SPLs from DailyMed. |
+| [List SPLs](actions/list-spls.md) | read | Retrieves SPLs from DailyMed. |
 
 ### Spl History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SPL History](actions/list-spl-history.md) | GET | Retrieves SPL version history from DailyMed. |
+| [List SPL History](actions/list-spl-history.md) | read | Retrieves SPL version history from DailyMed. |
 
 ### Spl Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SPL Media](actions/list-spl-media.md) | GET | Retrieves SPL media from DailyMed. |
+| [List SPL Media](actions/list-spl-media.md) | read | Retrieves SPL media from DailyMed. |
 
 ### Spl Ndc
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SPL NDCs](actions/list-spl-ndcs.md) | GET | Retrieves NDCs for an SPL from DailyMed. |
+| [List SPL NDCs](actions/list-spl-ndcs.md) | read | Retrieves NDCs for an SPL from DailyMed. |
 
 ### Spl Packaging
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SPL Packaging](actions/list-spl-packaging.md) | GET | Retrieves SPL packaging details from DailyMed. |
+| [List SPL Packaging](actions/list-spl-packaging.md) | read | Retrieves SPL packaging details from DailyMed. |
 
 ### Spl Xml Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SPL XML Document](actions/get-spl-xml-document.md) | GET | Retrieves an SPL XML document from DailyMed. |
+| [Get SPL XML Document](actions/get-spl-xml-document.md) | read | Retrieves an SPL XML document from DailyMed. |
 
 ### Unii
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List UNIIs](actions/list-uniis.md) | GET | Retrieves UNIIs from DailyMed. |
+| [List UNIIs](actions/list-uniis.md) | read | Retrieves UNIIs from DailyMed. |
 

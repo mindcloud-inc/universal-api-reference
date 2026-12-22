@@ -3,35 +3,39 @@
 Increments a customer item quantity in Cheddar.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/cheddar/latest/actions/add-item-quantity
+POST https://connect.mindcloud.co/v2/universal/apps/cheddar/actions/add-item-quantity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cheddar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cheddar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cheddar/latest/actions/add-item-quantity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cheddar/actions/add-item-quantity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerCode": "string",
-  "itemCode": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerCode": "string",
+    "itemCode": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cheddar/latest/actions/add-item-quantity', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cheddar/actions/add-item-quantity/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "customerCode": "string",
-    "itemCode": "string"
+    arguments: {
+      "customerCode": "string",
+      "itemCode": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

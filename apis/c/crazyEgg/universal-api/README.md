@@ -11,50 +11,55 @@ Crazy Egg snapshot management and conversion tracking wrapper.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Authenticate API Signature](actions/authenticate-api-signature.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/crazyEgg/latest/actions/authenticate-api-signature?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crazyEgg/actions/authenticate-api-signature/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Api Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check API Status](actions/check-api-status.md) | GET |  |
+| [Check API Status](actions/check-api-status.md) | read |  |
 
 ### Conversion Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Conversion](actions/track-conversion.md) | POST |  |
+| [Track Conversion](actions/track-conversion.md) | create |  |
 
 ### Signature Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate API Signature](actions/authenticate-api-signature.md) | GET |  |
+| [Authenticate API Signature](actions/authenticate-api-signature.md) | read |  |
 
 ### Snapshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Snapshot](actions/create-snapshot.md) | POST |  |
-| [Get Snapshot](actions/get-snapshot.md) | GET |  |
-| [Restart Snapshot](actions/restart-snapshot.md) | PUT |  |
-| [Stop Snapshot](actions/stop-snapshot.md) | PUT |  |
-| [Update Snapshot](actions/update-snapshot.md) | PUT |  |
+| [Create Snapshot](actions/create-snapshot.md) | create |  |
+| [Get Snapshot](actions/get-snapshot.md) | read |  |
+| [Restart Snapshot](actions/restart-snapshot.md) | update |  |
+| [Stop Snapshot](actions/stop-snapshot.md) | update |  |
+| [Update Snapshot](actions/update-snapshot.md) | update |  |
 
 ### Snapshots
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Snapshots](actions/list-snapshots.md) | GET |  |
+| [List Snapshots](actions/list-snapshots.md) | read |  |
 

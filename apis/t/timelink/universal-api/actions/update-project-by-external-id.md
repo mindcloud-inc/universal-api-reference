@@ -3,33 +3,37 @@
 Updates an existing project in Timelink by external ID.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/timelink/latest/actions/update-project-by-external-id
+POST https://connect.mindcloud.co/v2/universal/apps/timelink/actions/update-project-by-external-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timelink `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timelink `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/timelink/latest/actions/update-project-by-external-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timelink/actions/update-project-by-external-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "extId": "stage3-project-001"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "extId": "stage3-project-001"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/timelink/latest/actions/update-project-by-external-id', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timelink/actions/update-project-by-external-id/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "extId": "stage3-project-001"
+    arguments: {
+      "extId": "stage3-project-001"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

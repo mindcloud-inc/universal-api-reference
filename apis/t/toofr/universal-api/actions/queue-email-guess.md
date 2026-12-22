@@ -3,28 +3,30 @@
 Queues an email guess in Toofr for callback delivery.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/toofr/latest/actions/queue-email-guess
+POST https://connect.mindcloud.co/v2/universal/apps/toofr/actions/queue-email-guess/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Toofr `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Toofr `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/toofr/latest/actions/queue-email-guess" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/toofr/actions/queue-email-guess/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "callbackUrl": "https://example.com",
-  "companyName": "Ava Chen",
-  "firstName": "Ava",
-  "lastName": "Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "callbackUrl": "https://example.com",
+    "companyName": "Ava Chen",
+    "firstName": "Ava",
+    "lastName": "Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/toofr/latest/actions/queue-email-guess', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/toofr/actions/queue-email-guess/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/toofr/la
   },
   body: JSON.stringify({
     connectionId,
-    "callbackUrl": "https://example.com",
-    "companyName": "Ava Chen",
-    "firstName": "Ava",
-    "lastName": "Chen"
+    arguments: {
+      "callbackUrl": "https://example.com",
+      "companyName": "Ava Chen",
+      "firstName": "Ava",
+      "lastName": "Chen"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

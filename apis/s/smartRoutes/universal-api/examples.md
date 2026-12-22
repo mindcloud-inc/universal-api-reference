@@ -7,21 +7,30 @@ These examples use the MindCloud API key and SmartRoutes connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartRoutes/latest/actions/list-customers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartRoutes/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartRoutes/latest/actions/list-customers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartRoutes/actions/list-customers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,19 +69,21 @@ See the full [List Customers action reference](actions/list-customers.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartRoutes/latest/actions/create-vehicle" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartRoutes/actions/create-vehicle/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "availability": "0",
-  "startLocation": "0",
-  "endLocation": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "availability": "0",
+    "startLocation": "0",
+    "endLocation": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartRoutes/latest/actions/create-vehicle', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartRoutes/actions/create-vehicle/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,9 +91,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartRou
   },
   body: JSON.stringify({
     connectionId,
-    "availability": "0",
-    "startLocation": "0",
-    "endLocation": "0"
+    arguments: {
+      "availability": "0",
+      "startLocation": "0",
+      "endLocation": "0"
+    }
   })
 });
 

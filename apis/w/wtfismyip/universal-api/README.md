@@ -10,30 +10,35 @@ View the public IP and network context seen by the wtfismyip request runner.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Runner IP as Text](actions/get-runner-ip-as-text.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wtfismyip/latest/actions/get-runner-ip-as-text?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wtfismyip/actions/get-runner-ip-as-text/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Ip Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Runner IP as Text](actions/get-runner-ip-as-text.md) | GET |  |
+| [Get Runner IP as Text](actions/get-runner-ip-as-text.md) | read |  |
 
 ### Ip Information
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Runner IP Information](actions/get-runner-ip-information.md) | GET |  |
-| [Get Runner IP Information as XML](actions/get-runner-ip-information-as-xml.md) | GET |  |
-| [Get Runner IP Information as YAML](actions/get-runner-ip-information-as-yaml.md) | GET |  |
+| [Get Runner IP Information](actions/get-runner-ip-information.md) | read |  |
+| [Get Runner IP Information as XML](actions/get-runner-ip-information-as-xml.md) | read |  |
+| [Get Runner IP Information as YAML](actions/get-runner-ip-information-as-yaml.md) | read |  |
 

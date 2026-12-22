@@ -3,31 +3,33 @@
 Updates column cascade settings in a SeaTable base.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/update-column-cascade-settings
+POST https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/update-column-cascade-settings/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SeaTable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SeaTable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/update-column-cascade-settings" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/update-column-cascade-settings/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/update-column-cascade-settings', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/update-column-cascade-settings/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

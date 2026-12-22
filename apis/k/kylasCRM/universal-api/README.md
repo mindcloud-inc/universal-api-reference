@@ -11,83 +11,88 @@ Manage contacts, tasks, meetings, users, notes, pipelines, and CRM configuration
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Lead Duplicates](actions/check-lead-duplicates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kylasCRM/latest/actions/check-lead-duplicates?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kylasCRM/actions/check-lead-duplicates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (32)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Kylas CRM. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Kylas CRM by ID. |
-| [Get Contact Layout](actions/get-contact-layout.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Lookup Contacts](actions/lookup-contacts.md) | GET |  |
-| [Search Contacts](actions/search-contacts.md) | GET | Finds contacts in Kylas CRM by search filters. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Kylas CRM. |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from Kylas CRM. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Kylas CRM by ID. |
+| [Get Contact Layout](actions/get-contact-layout.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Lookup Contacts](actions/lookup-contacts.md) | read |  |
+| [Search Contacts](actions/search-contacts.md) | read | Finds contacts in Kylas CRM by search filters. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Kylas CRM. |
 
 ### Deals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup Deals](actions/lookup-deals.md) | GET |  |
-| [Search Deals](actions/search-deals.md) | GET | Finds deals in Kylas CRM by search filters. |
+| [Lookup Deals](actions/lookup-deals.md) | read |  |
+| [Search Deals](actions/search-deals.md) | read | Finds deals in Kylas CRM by search filters. |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Lead Duplicates](actions/check-lead-duplicates.md) | GET |  |
-| [Create Lead](actions/create-lead.md) | POST | Creates a new lead in Kylas CRM. |
-| [Delete Lead](actions/delete-lead.md) | DELETE | Deletes an existing lead from Kylas CRM. |
-| [Get Lead](actions/get-lead.md) | GET | Retrieves a lead from Kylas CRM by ID. |
-| [Get Lead Layout](actions/get-lead-layout.md) | GET | Retrieves lead form fields from Kylas CRM. |
-| [Lookup Leads](actions/lookup-leads.md) | GET |  |
-| [Search Leads](actions/search-leads.md) | GET | Finds leads in Kylas CRM by search filters. |
-| [Update Lead](actions/update-lead.md) | PUT | Updates an existing lead in Kylas CRM. |
+| [Check Lead Duplicates](actions/check-lead-duplicates.md) | read |  |
+| [Create Lead](actions/create-lead.md) | create | Creates a new lead in Kylas CRM. |
+| [Delete Lead](actions/delete-lead.md) | delete | Deletes an existing lead from Kylas CRM. |
+| [Get Lead](actions/get-lead.md) | read | Retrieves a lead from Kylas CRM by ID. |
+| [Get Lead Layout](actions/get-lead-layout.md) | read | Retrieves lead form fields from Kylas CRM. |
+| [Lookup Leads](actions/lookup-leads.md) | read |  |
+| [Search Leads](actions/search-leads.md) | read | Finds leads in Kylas CRM by search filters. |
+| [Update Lead](actions/update-lead.md) | update | Updates an existing lead in Kylas CRM. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Task Create Layout](actions/get-task-create-layout.md) | GET | Retrieves task form fields from Kylas CRM. |
-| [List Tasks](actions/list-tasks.md) | GET |  |
+| [Get Task Create Layout](actions/get-task-create-layout.md) | read | Retrieves task form fields from Kylas CRM. |
+| [List Tasks](actions/list-tasks.md) | read |  |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET |  |
-| [Lookup Teams](actions/lookup-teams.md) | GET |  |
+| [List Teams](actions/list-teams.md) | read |  |
+| [Lookup Teams](actions/lookup-teams.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Currencies](actions/add-currencies.md) | POST |  |
-| [List Active Currencies](actions/list-active-currencies.md) | GET |  |
-| [List Fields](actions/list-fields.md) | GET |  |
-| [Lookup Deal Pipelines](actions/lookup-deal-pipelines.md) | GET |  |
-| [Lookup Lead Pipelines](actions/lookup-lead-pipelines.md) | GET |  |
-| [Search Pipelines](actions/search-pipelines.md) | GET |  |
+| [Add Currencies](actions/add-currencies.md) | create |  |
+| [List Active Currencies](actions/list-active-currencies.md) | read |  |
+| [List Fields](actions/list-fields.md) | read |  |
+| [Lookup Deal Pipelines](actions/lookup-deal-pipelines.md) | read |  |
+| [Lookup Lead Pipelines](actions/lookup-lead-pipelines.md) | read |  |
+| [Search Pipelines](actions/search-pipelines.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Kylas CRM by ID. |
-| [List Users](actions/list-users.md) | GET |  |
-| [Lookup Users](actions/lookup-users.md) | GET |  |
-| [Search Users](actions/search-users.md) | GET |  |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Kylas CRM by ID. |
+| [List Users](actions/list-users.md) | read |  |
+| [Lookup Users](actions/lookup-users.md) | read |  |
+| [Search Users](actions/search-users.md) | read |  |
 

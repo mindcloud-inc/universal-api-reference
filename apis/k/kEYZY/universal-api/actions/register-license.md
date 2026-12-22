@@ -3,27 +3,29 @@
 Registers a new customer to a KEYZY license.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/kEYZY/latest/actions/register-license
+POST https://connect.mindcloud.co/v2/universal/apps/kEYZY/actions/register-license/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KEYZY `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KEYZY `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kEYZY/latest/actions/register-license" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kEYZY/actions/register-license/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "name": "Ava Chen",
-  "skuNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "name": "Ava Chen",
+    "skuNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kEYZY/latest/actions/register-license', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kEYZY/actions/register-license/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kEYZY/la
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "name": "Ava Chen",
-    "skuNumber": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "name": "Ava Chen",
+      "skuNumber": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

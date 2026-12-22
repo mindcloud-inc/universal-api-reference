@@ -11,85 +11,90 @@ Send SMS and verification codes, run number lookups, place voice calls, and mana
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Balance](actions/get-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/moceanAPI/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moceanAPI/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (34)
 
 ### Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Hang Up Call](actions/hang-up-call.md) | PUT |  |
-| [Voice Call Collect Digits](actions/voice-call-collect-digits.md) | POST |  |
-| [Voice Call Play Audio](actions/voice-call-play-audio.md) | POST |  |
-| [Voice Call Record Call](actions/voice-call-record-call.md) | POST |  |
-| [Voice Call Say Message](actions/voice-call-say-message.md) | POST |  |
-| [Voice Call Transfer](actions/voice-call-transfer.md) | POST |  |
+| [Hang Up Call](actions/hang-up-call.md) | update |  |
+| [Voice Call Collect Digits](actions/voice-call-collect-digits.md) | create |  |
+| [Voice Call Play Audio](actions/voice-call-play-audio.md) | create |  |
+| [Voice Call Record Call](actions/voice-call-record-call.md) | create |  |
+| [Voice Call Say Message](actions/voice-call-say-message.md) | create |  |
+| [Voice Call Transfer](actions/voice-call-transfer.md) | create |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download WhatsApp Rich Media](actions/download-whatsapp-rich-media.md) | GET |  |
-| [Get Message Status](actions/get-message-status.md) | GET |  |
-| [Resend Verify Code SMS](actions/resend-verify-code-sms.md) | POST |  |
-| [Resend Verify Code SMS With Lookup](actions/resend-verify-code-sms-with-lookup.md) | POST |  |
-| [Send Binary SMS](actions/send-binary-sms.md) | POST |  |
-| [Send Bulk SMS](actions/send-bulk-sms.md) | POST |  |
-| [Send Flash SMS](actions/send-flash-sms.md) | POST |  |
-| [Send Scheduled SMS](actions/send-scheduled-sms.md) | POST |  |
-| [Send SMS](actions/send-sms.md) | POST |  |
-| [Send SMS With Delivery Report](actions/send-sms-with-delivery-report.md) | POST |  |
-| [Send Unicode SMS](actions/send-unicode-sms.md) | POST |  |
-| [Send Verify Code SMS](actions/send-verify-code-sms.md) | POST |  |
-| [Send Verify Code SMS With Lookup](actions/send-verify-code-sms-with-lookup.md) | POST |  |
-| [Send Verify Code Telegram](actions/send-verify-code-telegram.md) | POST |  |
+| [Download WhatsApp Rich Media](actions/download-whatsapp-rich-media.md) | read |  |
+| [Get Message Status](actions/get-message-status.md) | read |  |
+| [Resend Verify Code SMS](actions/resend-verify-code-sms.md) | create |  |
+| [Resend Verify Code SMS With Lookup](actions/resend-verify-code-sms-with-lookup.md) | create |  |
+| [Send Binary SMS](actions/send-binary-sms.md) | create |  |
+| [Send Bulk SMS](actions/send-bulk-sms.md) | create |  |
+| [Send Flash SMS](actions/send-flash-sms.md) | create |  |
+| [Send Scheduled SMS](actions/send-scheduled-sms.md) | create |  |
+| [Send SMS](actions/send-sms.md) | create |  |
+| [Send SMS With Delivery Report](actions/send-sms-with-delivery-report.md) | create |  |
+| [Send Unicode SMS](actions/send-unicode-sms.md) | create |  |
+| [Send Verify Code SMS](actions/send-verify-code-sms.md) | create |  |
+| [Send Verify Code SMS With Lookup](actions/send-verify-code-sms-with-lookup.md) | create |  |
+| [Send Verify Code Telegram](actions/send-verify-code-telegram.md) | create |  |
 
 ### Phone Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Async Number Lookup](actions/request-async-number-lookup.md) | GET |  |
-| [Request Number Lookup](actions/request-number-lookup.md) | GET |  |
+| [Request Async Number Lookup](actions/request-async-number-lookup.md) | read |  |
+| [Request Number Lookup](actions/request-number-lookup.md) | read |  |
 
 ### Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Pricing](actions/get-account-pricing.md) | GET |  |
-| [Get Number Lookup Pricing](actions/get-number-lookup-pricing.md) | GET |  |
-| [Get SMS Pricing](actions/get-sms-pricing.md) | GET |  |
-| [Get Verify Pricing](actions/get-verify-pricing.md) | GET |  |
+| [Get Account Pricing](actions/get-account-pricing.md) | read |  |
+| [Get Number Lookup Pricing](actions/get-number-lookup-pricing.md) | read |  |
+| [Get SMS Pricing](actions/get-sms-pricing.md) | read |  |
+| [Get Verify Pricing](actions/get-verify-pricing.md) | read |  |
 
 ### Recording
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Recording](actions/download-recording.md) | GET |  |
+| [Download Recording](actions/download-recording.md) | read |  |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Verify Code](actions/check-verify-code.md) | GET |  |
-| [Get Balance](actions/get-balance.md) | GET |  |
+| [Check Verify Code](actions/check-verify-code.md) | read |  |
+| [Get Balance](actions/get-balance.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create WhatsApp Template](actions/create-whatsapp-template.md) | POST |  |
-| [Delete WhatsApp Template](actions/delete-whatsapp-template.md) | DELETE |  |
-| [Edit WhatsApp Template](actions/edit-whatsapp-template.md) | PUT |  |
-| [Get WhatsApp Template](actions/get-whatsapp-template.md) | GET |  |
-| [List WhatsApp Templates](actions/list-whatsapp-templates.md) | GET |  |
+| [Create WhatsApp Template](actions/create-whatsapp-template.md) | create |  |
+| [Delete WhatsApp Template](actions/delete-whatsapp-template.md) | delete |  |
+| [Edit WhatsApp Template](actions/edit-whatsapp-template.md) | update |  |
+| [Get WhatsApp Template](actions/get-whatsapp-template.md) | read |  |
+| [List WhatsApp Templates](actions/list-whatsapp-templates.md) | read |  |
 

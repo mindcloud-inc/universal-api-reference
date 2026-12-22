@@ -7,19 +7,26 @@ These examples use the MindCloud API key and NiftyImages connection described in
 Retrieves widgets from NiftyImages.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/niftyImages/latest/actions/list-widgets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/niftyImages/actions/list-widgets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/niftyImages/latest/actions/list-widgets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/niftyImages/actions/list-widgets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,18 +54,20 @@ See the full [List Widgets action reference](actions/list-widgets.md), or [try i
 Creates a new map location in NiftyImages.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/niftyImages/latest/actions/add-map-location" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/niftyImages/actions/add-map-location/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com",
-  "Address": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com",
+    "Address": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/niftyImages/latest/actions/add-map-location', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/niftyImages/actions/add-map-location/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,8 +75,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/niftyIma
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com",
-    "Address": "string"
+    arguments: {
+      "url": "https://example.com",
+      "Address": "string"
+    }
   })
 });
 

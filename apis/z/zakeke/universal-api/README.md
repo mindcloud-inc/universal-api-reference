@@ -11,97 +11,102 @@ Visual commerce platform for product customization, 3D configuration, orders, de
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Seller Setup Status](actions/retrieve-seller-setup-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zakeke/latest/actions/retrieve-seller-setup-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zakeke/actions/retrieve-seller-setup-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Designs](actions/count-designs.md) | GET |  |
-| [Duplicate Design](actions/duplicate-design.md) | POST |  |
-| [Retrieve Design By ID](actions/retrieve-design-by-id.md) | GET |  |
-| [Retrieve Design Items](actions/retrieve-design-items.md) | GET |  |
-| [Retrieve Print-Ready File](actions/retrieve-print-ready-file.md) | GET |  |
-| [Retrieve Print-Ready ZIP](actions/retrieve-print-ready-zip.md) | GET |  |
+| [Count Designs](actions/count-designs.md) | read |  |
+| [Duplicate Design](actions/duplicate-design.md) | create |  |
+| [Retrieve Design By ID](actions/retrieve-design-by-id.md) | read |  |
+| [Retrieve Design Items](actions/retrieve-design-items.md) | read |  |
+| [Retrieve Print-Ready File](actions/retrieve-print-ready-file.md) | read |  |
+| [Retrieve Print-Ready ZIP](actions/retrieve-print-ready-zip.md) | read |  |
 
 ### Carts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Composition Cart Info](actions/retrieve-composition-cart-info.md) | GET |  |
+| [Retrieve Composition Cart Info](actions/retrieve-composition-cart-info.md) | read |  |
 
 ### Csv Import Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Import Status](actions/check-import-status.md) | GET |  |
+| [Check Import Status](actions/check-import-status.md) | read |  |
 
 ### Csv Import Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Products Via CSV](actions/import-products-via-csv.md) | POST |  |
+| [Import Products Via CSV](actions/import-products-via-csv.md) | create |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Register Order](actions/register-order.md) | POST |  |
-| [Retrieve Order By Code](actions/retrieve-order-by-code.md) | GET |  |
-| [Retrieve Order By ID](actions/retrieve-order-by-id.md) | GET |  |
+| [Register Order](actions/register-order.md) | create |  |
+| [Retrieve Order By Code](actions/retrieve-order-by-code.md) | read |  |
+| [Retrieve Order By ID](actions/retrieve-order-by-id.md) | read |  |
 
 ### Provider Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Provider Products](actions/import-provider-products.md) | POST |  |
-| [Update Provider Products](actions/update-provider-products.md) | PUT |  |
+| [Import Provider Products](actions/import-provider-products.md) | create |  |
+| [Update Provider Products](actions/update-provider-products.md) | update |  |
 
 ### Provider Product Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Provider Product Templates](actions/import-provider-product-templates.md) | POST |  |
+| [Import Provider Product Templates](actions/import-provider-product-templates.md) | create |  |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Seller Setup Status](actions/retrieve-seller-setup-status.md) | GET |  |
+| [Retrieve Seller Setup Status](actions/retrieve-seller-setup-status.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Templates By Code](actions/delete-templates-by-code.md) | DELETE |  |
+| [Delete Templates By Code](actions/delete-templates-by-code.md) | delete |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Composition By ID](actions/retrieve-composition-by-id.md) | GET |  |
+| [Retrieve Composition By ID](actions/retrieve-composition-by-id.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers Who Created Compositions](actions/list-customers-who-created-compositions.md) | GET |  |
-| [List Customers Who Created Designs](actions/list-customers-who-created-designs.md) | GET |  |
+| [List Customers Who Created Compositions](actions/list-customers-who-created-compositions.md) | read |  |
+| [List Customers Who Created Designs](actions/list-customers-who-created-designs.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Register Webhook](actions/register-webhook.md) | POST |  |
+| [Register Webhook](actions/register-webhook.md) | create |  |
 

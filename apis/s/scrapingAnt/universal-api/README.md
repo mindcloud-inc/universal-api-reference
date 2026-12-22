@@ -11,50 +11,55 @@ ScrapingAnt is a web scraping API for retrieving web page content through manage
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get API Credits Usage](actions/get-api-credits-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapingAnt/latest/actions/get-api-credits-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapingAnt/actions/get-api-credits-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Api Credits Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Credits Usage](actions/get-api-credits-usage.md) | GET | Retrieves subscription status and API credits from ScrapingAnt. |
+| [Get API Credits Usage](actions/get-api-credits-usage.md) | read | Retrieves subscription status and API credits from ScrapingAnt. |
 
 ### Extended Web Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Scrape URL With Extended JSON](actions/scrape-url-with-extended-json.md) | GET | Retrieves extended JSON page data from ScrapingAnt. |
+| [Scrape URL With Extended JSON](actions/scrape-url-with-extended-json.md) | read | Retrieves extended JSON page data from ScrapingAnt. |
 
 ### Markdown Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Markdown From URL](actions/extract-markdown-from-url.md) | GET | Retrieves scraped Markdown from a URL in ScrapingAnt. |
+| [Extract Markdown From URL](actions/extract-markdown-from-url.md) | read | Retrieves scraped Markdown from a URL in ScrapingAnt. |
 
 ### Structured Extraction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Structured Data From URL](actions/extract-structured-data-from-url.md) | GET | Retrieves AI-extracted structured data from a URL in ScrapingAnt. |
+| [Extract Structured Data From URL](actions/extract-structured-data-from-url.md) | read | Retrieves AI-extracted structured data from a URL in ScrapingAnt. |
 
 ### Web Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Scrape URL](actions/scrape-url.md) | GET | Retrieves scraped page HTML from ScrapingAnt. |
-| [Scrape URL With DELETE](actions/scrape-url-with-delete.md) | DELETE | Scrapes a URL with a forwarded DELETE request in ScrapingAnt. |
-| [Scrape URL With PATCH](actions/scrape-url-with-patch.md) | PUT |  |
-| [Scrape URL With POST](actions/scrape-url-with-post.md) | POST | Scrapes a URL with a forwarded POST request in ScrapingAnt. |
-| [Scrape URL With PUT](actions/scrape-url-with-put.md) | PUT | Scrapes a URL with a forwarded PUT request in ScrapingAnt. |
+| [Scrape URL](actions/scrape-url.md) | read | Retrieves scraped page HTML from ScrapingAnt. |
+| [Scrape URL With DELETE](actions/scrape-url-with-delete.md) | delete | Scrapes a URL with a forwarded DELETE request in ScrapingAnt. |
+| [Scrape URL With PATCH](actions/scrape-url-with-patch.md) | update |  |
+| [Scrape URL With POST](actions/scrape-url-with-post.md) | create | Scrapes a URL with a forwarded POST request in ScrapingAnt. |
+| [Scrape URL With PUT](actions/scrape-url-with-put.md) | update | Scrapes a URL with a forwarded PUT request in ScrapingAnt. |
 

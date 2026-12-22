@@ -3,30 +3,32 @@
 Creates a webhook subscription in Calendly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-webhook-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-webhook-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calendly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calendly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-webhook-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-webhook-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com/webhooks/calendly",
-  "events[]": [
-    "string"
-  ],
-  "organization": "https://api.calendly.com/organizations/e684df12-9454-43ef-8fc4-2d0faa4ec21e",
-  "scope": "organization"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/webhooks/calendly",
+    "events[]": [
+      "string"
+    ],
+    "organization": "https://api.calendly.com/organizations/e684df12-9454-43ef-8fc4-2d0faa4ec21e",
+    "scope": "organization"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/calendly/latest/actions/create-webhook-subscription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calendly/actions/create-webhook-subscription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/calendly
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com/webhooks/calendly",
-    "events[]": ["string"],
-    "organization": "https://api.calendly.com/organizations/e684df12-9454-43ef-8fc4-2d0faa4ec21e",
-    "scope": "organization"
+    arguments: {
+      "url": "https://example.com/webhooks/calendly",
+      "events[]": ["string"],
+      "organization": "https://api.calendly.com/organizations/e684df12-9454-43ef-8fc4-2d0faa4ec21e",
+      "scope": "organization"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

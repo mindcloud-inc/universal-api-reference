@@ -3,33 +3,35 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/modelry/latest/actions/create-product
+POST https://connect.mindcloud.co/v2/universal/apps/modelry/actions/create-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Modelry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Modelry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/modelry/latest/actions/create-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/modelry/actions/create-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "product.title": "string",
-  "product.sku": "string",
-  "product.description": "string",
-  "product.batchId": "string",
-  "product.tags[]": [
-    "string"
-  ],
-  "product.dimensions": "string",
-  "product.externalUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "product.title": "string",
+    "product.sku": "string",
+    "product.description": "string",
+    "product.batchId": "string",
+    "product.tags[]": [
+      "string"
+    ],
+    "product.dimensions": "string",
+    "product.externalUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/modelry/latest/actions/create-product', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/modelry/actions/create-product/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -37,13 +39,15 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/modelry/
   },
   body: JSON.stringify({
     connectionId,
-    "product.title": "string",
-    "product.sku": "string",
-    "product.description": "string",
-    "product.batchId": "string",
-    "product.tags[]": ["string"],
-    "product.dimensions": "string",
-    "product.externalUrl": "https://example.com"
+    arguments: {
+      "product.title": "string",
+      "product.sku": "string",
+      "product.description": "string",
+      "product.batchId": "string",
+      "product.tags[]": ["string"],
+      "product.dimensions": "string",
+      "product.externalUrl": "https://example.com"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

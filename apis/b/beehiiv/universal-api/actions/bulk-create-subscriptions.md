@@ -3,28 +3,30 @@
 Creates subscriptions in bulk in Beehiiv.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/bulk-create-subscriptions
+POST https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/bulk-create-subscriptions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Beehiiv `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Beehiiv `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/bulk-create-subscriptions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/bulk-create-subscriptions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "publicationId": "string",
-  "subscriptions[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "publicationId": "string",
+    "subscriptions[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/bulk-create-subscriptions', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/bulk-create-subscriptions/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/beehiiv/
   },
   body: JSON.stringify({
     connectionId,
-    "publicationId": "string",
-    "subscriptions[]": [{}]
+    arguments: {
+      "publicationId": "string",
+      "subscriptions[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

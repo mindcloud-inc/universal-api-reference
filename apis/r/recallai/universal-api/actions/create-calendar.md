@@ -3,28 +3,30 @@
 Creates a new calendar in Recallai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/recallai/latest/actions/create-calendar
+POST https://connect.mindcloud.co/v2/universal/apps/recallai/actions/create-calendar/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Recallai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Recallai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/recallai/latest/actions/create-calendar" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recallai/actions/create-calendar/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "oauthClientId": "string",
-  "oauthClientSecret": "string",
-  "oauthRefreshToken": "string",
-  "platform": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "oauthClientId": "string",
+    "oauthClientSecret": "string",
+    "oauthRefreshToken": "string",
+    "platform": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recallai/latest/actions/create-calendar', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recallai/actions/create-calendar/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/recallai
   },
   body: JSON.stringify({
     connectionId,
-    "oauthClientId": "string",
-    "oauthClientSecret": "string",
-    "oauthRefreshToken": "string",
-    "platform": "string"
+    arguments: {
+      "oauthClientId": "string",
+      "oauthClientSecret": "string",
+      "oauthRefreshToken": "string",
+      "platform": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

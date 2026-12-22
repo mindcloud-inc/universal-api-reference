@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Rocketadmin connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rocketadmin/latest/actions/check-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rocketadmin/actions/check-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rocketadmin/latest/actions/check-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rocketadmin/actions/check-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,20 @@ See the full [Check API Key action reference](actions/check-api-key.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rocketadmin/latest/actions/add-table-row" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rocketadmin/actions/add-table-row/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "string",
-  "tableName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "connectionId": "string",
+    "tableName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rocketadmin/latest/actions/add-table-row', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rocketadmin/actions/add-table-row/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,8 +75,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rocketad
   },
   body: JSON.stringify({
     connectionId,
-    "connectionId": "string",
-    "tableName": "Ava Chen"
+    arguments: {
+      "connectionId": "string",
+      "tableName": "Ava Chen"
+    }
   })
 });
 

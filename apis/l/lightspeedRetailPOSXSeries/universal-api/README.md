@@ -11,84 +11,89 @@ Manage products, customers, sales, suppliers, and stores
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Retailer](actions/get-retailer.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lightspeedRetailPOSXSeries/latest/actions/get-retailer?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lightspeedRetailPOSXSeries/actions/get-retailer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Retailer](actions/get-retailer.md) | GET | Retrieves retailer information from Lightspeed Retail POS (X-Series). |
+| [Get Retailer](actions/get-retailer.md) | read | Retrieves retailer information from Lightspeed Retail POS (X-Series). |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Lightspeed Retail POS (X-Series). |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Lightspeed Retail POS (X-Series). |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Lightspeed Retail POS (X-Series). |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Lightspeed Retail POS (X-Series). |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Lightspeed Retail POS (X-Series). |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Lightspeed Retail POS (X-Series). |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Lightspeed Retail POS (X-Series). |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Lightspeed Retail POS (X-Series). |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Outlet](actions/get-outlet.md) | GET | Retrieves an outlet from Lightspeed Retail POS (X-Series). |
-| [List Outlets](actions/list-outlets.md) | GET | Retrieves outlets from Lightspeed Retail POS (X-Series). |
+| [Get Outlet](actions/get-outlet.md) | read | Retrieves an outlet from Lightspeed Retail POS (X-Series). |
+| [List Outlets](actions/list-outlets.md) | read | Retrieves outlets from Lightspeed Retail POS (X-Series). |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in Lightspeed Retail POS (X-Series). |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Lightspeed Retail POS (X-Series). |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Lightspeed Retail POS (X-Series). |
+| [Create Product](actions/create-product.md) | create | Creates a new product in Lightspeed Retail POS (X-Series). |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Lightspeed Retail POS (X-Series). |
+| [List Products](actions/list-products.md) | read | Retrieves products from Lightspeed Retail POS (X-Series). |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sales](actions/list-sales.md) | GET | Retrieves sales from Lightspeed Retail POS (X-Series). |
+| [List Sales](actions/list-sales.md) | read | Retrieves sales from Lightspeed Retail POS (X-Series). |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Register](actions/get-register.md) | GET | Retrieves a register from Lightspeed Retail POS (X-Series). |
-| [List Registers](actions/list-registers.md) | GET | Retrieves registers from Lightspeed Retail POS (X-Series). |
+| [Get Register](actions/get-register.md) | read | Retrieves a register from Lightspeed Retail POS (X-Series). |
+| [List Registers](actions/list-registers.md) | read | Retrieves registers from Lightspeed Retail POS (X-Series). |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Lightspeed Retail POS (X-Series). |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Lightspeed Retail POS (X-Series). |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Lightspeed Retail POS (X-Series). |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Lightspeed Retail POS (X-Series). |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Lightspeed Retail POS (X-Series). |
+| [List Users](actions/list-users.md) | read | Retrieves users from Lightspeed Retail POS (X-Series). |
 
 ### Vendors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Supplier](actions/create-supplier.md) | POST | Creates a new supplier in Lightspeed Retail POS (X-Series). |
-| [Get Supplier](actions/get-supplier.md) | GET | Retrieves a supplier from Lightspeed Retail POS (X-Series). |
-| [List Suppliers](actions/list-suppliers.md) | GET | Retrieves suppliers from Lightspeed Retail POS (X-Series). |
+| [Create Supplier](actions/create-supplier.md) | create | Creates a new supplier in Lightspeed Retail POS (X-Series). |
+| [Get Supplier](actions/get-supplier.md) | read | Retrieves a supplier from Lightspeed Retail POS (X-Series). |
+| [List Suppliers](actions/list-suppliers.md) | read | Retrieves suppliers from Lightspeed Retail POS (X-Series). |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Lightspeed Retail POS (X-Series). |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from Lightspeed Retail POS (X-Series). |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Lightspeed Retail POS (X-Series). |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Lightspeed Retail POS (X-Series). |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Lightspeed Retail POS (X-Series). |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from Lightspeed Retail POS (X-Series). |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Lightspeed Retail POS (X-Series). |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Lightspeed Retail POS (X-Series). |
 

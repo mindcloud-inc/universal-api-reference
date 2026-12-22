@@ -3,35 +3,39 @@
 Updates the current signing turn expiration in Modusign.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/modusign/latest/actions/update-current-signing-turn-expiration
+POST https://connect.mindcloud.co/v2/universal/apps/modusign/actions/update-current-signing-turn-expiration/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Modusign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Modusign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/modusign/latest/actions/update-current-signing-turn-expiration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/modusign/actions/update-current-signing-turn-expiration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "datetime": "string",
-  "documentId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datetime": "string",
+    "documentId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/modusign/latest/actions/update-current-signing-turn-expiration', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/modusign/actions/update-current-signing-turn-expiration/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "datetime": "string",
-    "documentId": "string"
+    arguments: {
+      "datetime": "string",
+      "documentId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

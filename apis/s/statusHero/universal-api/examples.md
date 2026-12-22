@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Status Hero connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/statusHero/latest/actions/list-members?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statusHero/actions/list-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/statusHero/latest/actions/list-members?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statusHero/actions/list-members/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,18 +61,20 @@ See the full [List members action reference](actions/list-members.md), or [try i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/statusHero/latest/actions/add-member-absence" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statusHero/actions/add-member-absence/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "1e1a64b7-54e0-4f5f-a492-7edc28c86094",
-  "date": "2026-12-31"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "1e1a64b7-54e0-4f5f-a492-7edc28c86094",
+    "date": "2026-12-31"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/statusHero/latest/actions/add-member-absence', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statusHero/actions/add-member-absence/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/statusHe
   },
   body: JSON.stringify({
     connectionId,
-    "id": "1e1a64b7-54e0-4f5f-a492-7edc28c86094",
-    "date": "2026-12-31"
+    arguments: {
+      "id": "1e1a64b7-54e0-4f5f-a492-7edc28c86094",
+      "date": "2026-12-31"
+    }
   })
 });
 

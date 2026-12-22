@@ -3,30 +3,40 @@
 Retrieves an ingestion schedule from Statsig.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/statsig/latest/actions/read-ingestion-schedule-get-console-v1-ingestion-schedule
+POST https://connect.mindcloud.co/v2/universal/apps/statsig/actions/read-ingestion-schedule-get-console-v1-ingestion-schedule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Statsig `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Statsig `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [filtering](../filtering.md) (`where`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/statsig/latest/actions/read-ingestion-schedule-get-console-v1-ingestion-schedule?connectionId=$CONNECTION_ID&dataset=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statsig/actions/read-ingestion-schedule-get-console-v1-ingestion-schedule/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataset": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "dataset": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/statsig/latest/actions/read-ingestion-schedule-get-console-v1-ingestion-schedule?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statsig/actions/read-ingestion-schedule-get-console-v1-ingestion-schedule/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "dataset": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

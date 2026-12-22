@@ -3,28 +3,38 @@
 Deletes an asynchronous distance job from Geocodio.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/geocodio/latest/actions/delete-distance-job
+POST https://connect.mindcloud.co/v2/universal/apps/geocodio/actions/delete-distance-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Geocodio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Geocodio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/geocodio/latest/actions/delete-distance-job?connectionId=$CONNECTION_ID&identifier=abc123xyz" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geocodio/actions/delete-distance-job/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "abc123xyz"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "identifier": "abc123xyz"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/geocodio/latest/actions/delete-distance-job?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/geocodio/actions/delete-distance-job/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "identifier": "abc123xyz"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

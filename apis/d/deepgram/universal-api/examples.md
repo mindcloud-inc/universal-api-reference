@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Deepgram connection described in [a
 Retrieves API token details from Deepgram.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/deepgram/latest/actions/get-token-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepgram/actions/get-token-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/deepgram/latest/actions/get-token-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deepgram/actions/get-token-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,19 +62,21 @@ See the full [Get Token Details action reference](actions/get-token-details.md),
 Creates a new project API key in Deepgram.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/deepgram/latest/actions/create-project-key" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deepgram/actions/create-project-key/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "scopes": "string",
-  "expirationDate": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "scopes": "string",
+    "expirationDate": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deepgram/latest/actions/create-project-key', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deepgram/actions/create-project-key/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,9 +84,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/deepgram
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "scopes": "string",
-    "expirationDate": "string"
+    arguments: {
+      "projectId": "string",
+      "scopes": "string",
+      "expirationDate": "string"
+    }
   })
 });
 

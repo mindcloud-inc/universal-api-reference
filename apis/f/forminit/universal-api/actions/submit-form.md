@@ -3,26 +3,28 @@
 Creates a new submission for a Forminit form.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/forminit/latest/actions/submit-form
+POST https://connect.mindcloud.co/v2/universal/apps/forminit/actions/submit-form/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Forminit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Forminit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/forminit/latest/actions/submit-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/forminit/actions/submit-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "kua953xaju5",
-  "blocks": "[object Object],[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "kua953xaju5",
+    "blocks": "[object Object],[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/forminit/latest/actions/submit-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/forminit/actions/submit-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/forminit
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "kua953xaju5",
-    "blocks": "[object Object],[object Object]"
+    arguments: {
+      "formId": "kua953xaju5",
+      "blocks": "[object Object],[object Object]"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

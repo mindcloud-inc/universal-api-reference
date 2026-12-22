@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/proxiedMail/latest/actions/authenticate-with-username-and-password
+POST https://connect.mindcloud.co/v2/universal/apps/proxiedMail/actions/authenticate-with-username-and-password/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProxiedMail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProxiedMail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/proxiedMail/latest/actions/authenticate-with-username-and-password" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proxiedMail/actions/authenticate-with-username-and-password/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "username": "apps@mindcloud.co",
-  "password": "account password"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "username": "apps@mindcloud.co",
+    "password": "account password"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/proxiedMail/latest/actions/authenticate-with-username-and-password', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/proxiedMail/actions/authenticate-with-username-and-password/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/proxiedM
   },
   body: JSON.stringify({
     connectionId,
-    "username": "apps@mindcloud.co",
-    "password": "account password"
+    arguments: {
+      "username": "apps@mindcloud.co",
+      "password": "account password"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

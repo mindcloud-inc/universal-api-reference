@@ -3,37 +3,41 @@
 Modifies a language in your Kontent.ai environment.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/kontentai/latest/actions/modify-management-language
+POST https://connect.mindcloud.co/v2/universal/apps/kontentai/actions/modify-management-language/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Kontent.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Kontent.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/kontentai/latest/actions/modify-management-language" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kontentai/actions/modify-management-language/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "languageIdentifier": "string",
-  "operations[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "languageIdentifier": "string",
+    "operations[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kontentai/latest/actions/modify-management-language', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kontentai/actions/modify-management-language/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "languageIdentifier": "string",
-    "operations[]": [{}]
+    arguments: {
+      "languageIdentifier": "string",
+      "operations[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

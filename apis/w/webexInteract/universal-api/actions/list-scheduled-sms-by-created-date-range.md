@@ -3,33 +3,46 @@
 Finds scheduled SMS requests in Webex Interact by created date range.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/webexInteract/latest/actions/list-scheduled-sms-by-created-date-range
+POST https://connect.mindcloud.co/v2/universal/apps/webexInteract/actions/list-scheduled-sms-by-created-date-range/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Webex Interact `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Webex Interact `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`), [sorting](../sorting.md) (`sort`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webexInteract/latest/actions/list-scheduled-sms-by-created-date-range?connectionId=$CONNECTION_ID&limit=25&offset=0&created_at_start=2026-05-07T12%3A00%3A00.000Z&created_at_end=2026-05-07T12%3A00%3A00.000Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webexInteract/actions/list-scheduled-sms-by-created-date-range/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "created_at_start": "2026-05-07T12:00:00.000Z",
+    "created_at_end": "2026-05-07T12:00:00.000Z"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "created_at_start": "2026-05-07T12:00:00.000Z",
-  "created_at_end": "2026-05-07T12:00:00.000Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/webexInteract/latest/actions/list-scheduled-sms-by-created-date-range?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webexInteract/actions/list-scheduled-sms-by-created-date-range/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "created_at_start": "2026-05-07T12:00:00.000Z",
+      "created_at_end": "2026-05-07T12:00:00.000Z"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -37,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

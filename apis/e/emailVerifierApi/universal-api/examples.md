@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Email Verifier Api connection descr
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emailVerifierApi/latest/actions/verify-email-get?connectionId=$CONNECTION_ID&email=name%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailVerifierApi/actions/verify-email-get/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "name@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "name@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/emailVerifierApi/latest/actions/verify-email-get?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emailVerifierApi/actions/verify-email-get/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "name@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,17 +75,19 @@ See the full [Verify Email (GET) action reference](actions/verify-email-get.md),
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/emailVerifierApi/latest/actions/verify-email-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailVerifierApi/actions/verify-email-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "name@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "name@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/emailVerifierApi/latest/actions/verify-email-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emailVerifierApi/actions/verify-email-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,7 +95,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/emailVer
   },
   body: JSON.stringify({
     connectionId,
-    "email": "name@example.com"
+    arguments: {
+      "email": "name@example.com"
+    }
   })
 });
 

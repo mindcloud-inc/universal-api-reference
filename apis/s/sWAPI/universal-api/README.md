@@ -10,58 +10,65 @@ Retrieve Star Wars reference data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Film](actions/get-film.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sWAPI/latest/actions/get-film?connectionId=$CONNECTION_ID&id=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sWAPI/actions/get-film/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
+}'
 ```
 
 ## Actions (12)
 
 ### Films
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Film](actions/get-film.md) | GET |  |
-| [List Films](actions/list-films.md) | GET |  |
+| [Get Film](actions/get-film.md) | read |  |
+| [List Films](actions/list-films.md) | read |  |
 
 ### People
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Person](actions/get-person.md) | GET |  |
-| [List People](actions/list-people.md) | GET |  |
+| [Get Person](actions/get-person.md) | read |  |
+| [List People](actions/list-people.md) | read |  |
 
 ### Planets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Planet](actions/get-planet.md) | GET |  |
-| [List Planets](actions/list-planets.md) | GET |  |
+| [Get Planet](actions/get-planet.md) | read |  |
+| [List Planets](actions/list-planets.md) | read |  |
 
 ### Species
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Species](actions/get-species.md) | GET |  |
-| [List Species](actions/list-species.md) | GET |  |
+| [Get Species](actions/get-species.md) | read |  |
+| [List Species](actions/list-species.md) | read |  |
 
 ### Starships
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Starship](actions/get-starship.md) | GET |  |
-| [List Starships](actions/list-starships.md) | GET |  |
+| [Get Starship](actions/get-starship.md) | read |  |
+| [List Starships](actions/list-starships.md) | read |  |
 
 ### Vehicles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vehicle](actions/get-vehicle.md) | GET |  |
-| [List Vehicles](actions/list-vehicles.md) | GET |  |
+| [Get Vehicle](actions/get-vehicle.md) | read |  |
+| [List Vehicles](actions/list-vehicles.md) | read |  |
 

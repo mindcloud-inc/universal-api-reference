@@ -3,37 +3,41 @@
 Updates a document property in a presentation in Aspose.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/aspose/latest/actions/update-document-property
+POST https://connect.mindcloud.co/v2/universal/apps/aspose/actions/update-document-property/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Aspose `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Aspose `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/aspose/latest/actions/update-document-property" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aspose/actions/update-document-property/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "propertyName": "Ava Chen",
-  "property": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "propertyName": "Ava Chen",
+    "property": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aspose/latest/actions/update-document-property', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aspose/actions/update-document-property/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "propertyName": "Ava Chen",
-    "property": {}
+    arguments: {
+      "name": "Ava Chen",
+      "propertyName": "Ava Chen",
+      "property": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

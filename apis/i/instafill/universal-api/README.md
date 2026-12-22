@@ -11,104 +11,109 @@ Upload forms, manage reusable profiles, create filling sessions, and run PDF uti
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Details](actions/get-account-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/instafill/latest/actions/get-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instafill/actions/get-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Details](actions/get-account-details.md) | GET |  |
+| [Get Account Details](actions/get-account-details.md) | read |  |
 
 ### Conversion Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Form](actions/convert-form.md) | POST |  |
-| [Get Conversion Status](actions/get-conversion-status.md) | GET |  |
+| [Convert Form](actions/convert-form.md) | create |  |
+| [Get Conversion Status](actions/get-conversion-status.md) | read |  |
 
 ### Flat Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Flat PDF](actions/check-flat.md) | POST |  |
+| [Check Flat PDF](actions/check-flat.md) | create |  |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form](actions/get-form.md) | GET |  |
-| [List Forms](actions/list-forms.md) | GET |  |
-| [Search Forms](actions/search-forms.md) | GET |  |
-| [Upload Form](actions/upload-form.md) | POST |  |
+| [Get Form](actions/get-form.md) | read |  |
+| [List Forms](actions/list-forms.md) | read |  |
+| [Search Forms](actions/search-forms.md) | read |  |
+| [Upload Form](actions/upload-form.md) | create |  |
 
 ### Make Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Make Hook](actions/delete-make-hook.md) | DELETE |  |
-| [Subscribe Make Hook](actions/subscribe-make-hook.md) | POST |  |
+| [Delete Make Hook](actions/delete-make-hook.md) | delete |  |
+| [Subscribe Make Hook](actions/subscribe-make-hook.md) | create |  |
 
 ### N8n Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete n8n Hook](actions/delete-n8n-hook.md) | DELETE |  |
-| [Subscribe n8n Hook](actions/subscribe-n8n-hook.md) | POST |  |
+| [Delete n8n Hook](actions/delete-n8n-hook.md) | delete |  |
+| [Subscribe n8n Hook](actions/subscribe-n8n-hook.md) | create |  |
 
 ### Power Automate Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Power Automate Hook](actions/delete-power-automate-hook.md) | DELETE |  |
-| [Subscribe Power Automate Hook](actions/subscribe-power-automate-hook.md) | POST |  |
+| [Delete Power Automate Hook](actions/delete-power-automate-hook.md) | delete |  |
+| [Subscribe Power Automate Hook](actions/subscribe-power-automate-hook.md) | create |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Profile](actions/create-profile.md) | POST |  |
-| [Delete Profile](actions/delete-profile.md) | DELETE |  |
-| [Get Profile](actions/get-profile.md) | GET |  |
-| [List Profiles](actions/list-profiles.md) | GET |  |
-| [Update Profile Name](actions/update-profile-name.md) | PUT |  |
-| [Update Profile Text Info](actions/update-profile-text-info.md) | PUT |  |
+| [Create Profile](actions/create-profile.md) | create |  |
+| [Delete Profile](actions/delete-profile.md) | delete |  |
+| [Get Profile](actions/get-profile.md) | read |  |
+| [List Profiles](actions/list-profiles.md) | read |  |
+| [Update Profile Name](actions/update-profile-name.md) | update |  |
+| [Update Profile Text Info](actions/update-profile-text-info.md) | update |  |
 
 ### Profile File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Profile File](actions/delete-profile-file.md) | DELETE |  |
-| [Upload Profile File](actions/upload-profile-file.md) | POST |  |
+| [Delete Profile File](actions/delete-profile-file.md) | delete |  |
+| [Upload Profile File](actions/upload-profile-file.md) | create |  |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Session](actions/create-session.md) | POST |  |
-| [Get Session](actions/get-session.md) | GET |  |
-| [List Sessions](actions/list-sessions.md) | GET |  |
+| [Create Session](actions/create-session.md) | create |  |
+| [Get Session](actions/get-session.md) | read |  |
+| [List Sessions](actions/list-sessions.md) | read |  |
 
 ### Zapier Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Zapier Hook](actions/delete-zapier-hook.md) | DELETE |  |
-| [Subscribe Zapier Hook](actions/subscribe-zapier-hook.md) | POST |  |
+| [Delete Zapier Hook](actions/delete-zapier-hook.md) | delete |  |
+| [Subscribe Zapier Hook](actions/subscribe-zapier-hook.md) | create |  |
 
 ### Zapier Hook Sample
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Zapier Hook Sample](actions/get-zapier-hook-sample.md) | GET |  |
+| [Get Zapier Hook Sample](actions/get-zapier-hook-sample.md) | read |  |
 

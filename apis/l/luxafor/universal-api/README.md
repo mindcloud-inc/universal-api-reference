@@ -11,19 +11,21 @@ Control Luxafor busy lights with colors, blinking, and patterns
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Blink Device](actions/blink-device.md):
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/luxafor/latest/actions/blink-device" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/luxafor/actions/blink-device/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "actionFields.color": "red"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "actionFields.color": "red"
+  }
 }'
 ```
 
@@ -31,10 +33,10 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/luxafor/latest/actions/bl
 
 ### Device
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Blink Device](actions/blink-device.md) | PUT | Updates a Luxafor device by blinking it. |
-| [Play Pattern](actions/play-pattern.md) | PUT | Updates a Luxafor device by playing a pattern. |
-| [Set Solid Base Color](actions/set-solid-base-color.md) | PUT | Updates a Luxafor device to a preset solid color. |
-| [Set Solid Custom Color](actions/set-solid-custom-color.md) | PUT | Updates a Luxafor device to a custom solid color. |
+| [Blink Device](actions/blink-device.md) | update | Updates a Luxafor device by blinking it. |
+| [Play Pattern](actions/play-pattern.md) | update | Updates a Luxafor device by playing a pattern. |
+| [Set Solid Base Color](actions/set-solid-base-color.md) | update | Updates a Luxafor device to a preset solid color. |
+| [Set Solid Custom Color](actions/set-solid-custom-color.md) | update | Updates a Luxafor device to a custom solid color. |
 

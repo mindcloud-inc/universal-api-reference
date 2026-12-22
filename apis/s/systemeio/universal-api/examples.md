@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Systeme.io connection described in 
 Retrieves the collection of tags from Systeme.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/systemeio/latest/actions/list-tags?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/systemeio/actions/list-tags/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/systemeio/latest/actions/list-tags?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/systemeio/actions/list-tags/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,27 +59,31 @@ See the full [List Tags action reference](actions/list-tags.md), or [try it inte
 Assigns a tag to a contact in Systeme.io.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/systemeio/latest/actions/add-contact-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/systemeio/actions/add-contact-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "tagId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "tagId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/systemeio/latest/actions/add-contact-tag', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/systemeio/actions/add-contact-tag/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "tagId": 1
+    arguments: {
+      "id": "string",
+      "tagId": 1
+    }
   })
 });
 

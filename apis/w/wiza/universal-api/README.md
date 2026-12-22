@@ -11,46 +11,51 @@ Find and verify contact information for sales and recruiting prospects
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wiza/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wiza/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Company Enrichment](actions/company-enrichment.md) | GET | Retrieves enriched company data from Wiza. |
+| [Company Enrichment](actions/company-enrichment.md) | read | Retrieves enriched company data from Wiza. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Individual Reveal](actions/get-individual-reveal.md) | GET | Retrieves an individual reveal from Wiza. |
-| [Get List Contacts](actions/get-list-contacts.md) | GET | Retrieves contacts for a Wiza list. |
-| [Prospect Search](actions/prospect-search.md) | GET | Finds the number of matching prospects in Wiza. |
-| [Start Individual Reveal](actions/start-individual-reveal.md) | POST | Starts an individual reveal in Wiza. |
+| [Get Individual Reveal](actions/get-individual-reveal.md) | read | Retrieves an individual reveal from Wiza. |
+| [Get List Contacts](actions/get-list-contacts.md) | read | Retrieves contacts for a Wiza list. |
+| [Prospect Search](actions/prospect-search.md) | read | Finds the number of matching prospects in Wiza. |
+| [Start Individual Reveal](actions/start-individual-reveal.md) | create | Starts an individual reveal in Wiza. |
 
 ### Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credits](actions/get-credits.md) | GET | Retrieves your remaining Wiza credits. |
+| [Get Credits](actions/get-credits.md) | read | Retrieves your remaining Wiza credits. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Continue Prospect Search](actions/continue-prospect-search.md) | POST | Continues a previous prospect search in Wiza. |
-| [Create List](actions/create-list.md) | POST | Creates a Wiza list of people to enrich. |
-| [Create Prospect List](actions/create-prospect-list.md) | POST | Creates a Wiza prospect list from filters. |
-| [Get List](actions/get-list.md) | GET | Retrieves a Wiza list by ID. |
+| [Continue Prospect Search](actions/continue-prospect-search.md) | create | Continues a previous prospect search in Wiza. |
+| [Create List](actions/create-list.md) | create | Creates a Wiza list of people to enrich. |
+| [Create Prospect List](actions/create-prospect-list.md) | create | Creates a Wiza prospect list from filters. |
+| [Get List](actions/get-list.md) | read | Retrieves a Wiza list by ID. |
 

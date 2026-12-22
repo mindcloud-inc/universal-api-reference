@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mihuAI/latest/actions/initiate-a-new-call
+POST https://connect.mindcloud.co/v2/universal/apps/mihuAI/actions/initiate-a-new-call/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mihu AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mihu AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mihuAI/latest/actions/initiate-a-new-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mihuAI/actions/initiate-a-new-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "participant.number": "string",
-  "prompt.overwrite": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "participant.number": "string",
+    "prompt.overwrite": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mihuAI/latest/actions/initiate-a-new-call', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mihuAI/actions/initiate-a-new-call/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mihuAI/l
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "participant.number": "string",
-    "prompt.overwrite": true
+    arguments: {
+      "agentId": "string",
+      "participant.number": "string",
+      "prompt.overwrite": true
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,31 +3,44 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/kYVE/latest/actions/check-can-vote
+POST https://connect.mindcloud.co/v2/universal/apps/kYVE/actions/check-can-vote/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KYVE `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KYVE `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kYVE/latest/actions/check-can-vote?connectionId=$CONNECTION_ID&poolId=string&staker=string&voter=string&storageId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kYVE/actions/check-can-vote/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "poolId": "string",
+    "staker": "string",
+    "voter": "string",
+    "storageId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "poolId": "string",
-  "staker": "string",
-  "voter": "string",
-  "storageId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kYVE/latest/actions/check-can-vote?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kYVE/actions/check-can-vote/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "poolId": "string",
+      "staker": "string",
+      "voter": "string",
+      "storageId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,30 +3,32 @@
 Creates a new beneficiary in CoinGate.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/create-beneficiary
+POST https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/create-beneficiary/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CoinGate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CoinGate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/create-beneficiary" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/create-beneficiary/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "beneficiaryType": "string",
-  "email": "ava@example.com",
-  "country": "string",
-  "currencyId": 1,
-  "platformId": 1,
-  "cryptoAddress": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "beneficiaryType": "string",
+    "email": "ava@example.com",
+    "country": "string",
+    "currencyId": 1,
+    "platformId": 1,
+    "cryptoAddress": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/create-beneficiary', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/create-beneficiary/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/coinGate
   },
   body: JSON.stringify({
     connectionId,
-    "beneficiaryType": "string",
-    "email": "ava@example.com",
-    "country": "string",
-    "currencyId": 1,
-    "platformId": 1,
-    "cryptoAddress": "string"
+    arguments: {
+      "beneficiaryType": "string",
+      "email": "ava@example.com",
+      "country": "string",
+      "currencyId": 1,
+      "platformId": 1,
+      "cryptoAddress": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

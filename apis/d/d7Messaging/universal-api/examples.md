@@ -7,19 +7,26 @@ These examples use the MindCloud API key and D7 Messaging connection described i
 Retrieves SMS pricing from D7 Messaging.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/d7Messaging/latest/actions/get-sms-pricing?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/d7Messaging/actions/get-sms-pricing/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/d7Messaging/latest/actions/get-sms-pricing?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/d7Messaging/actions/get-sms-pricing/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,25 +60,29 @@ See the full [Get SMS Pricing action reference](actions/get-sms-pricing.md), or 
 Marks a WhatsApp message as read in D7 Messaging.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/d7Messaging/latest/actions/mark-whats-app-message-as-read" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/d7Messaging/actions/mark-whats-app-message-as-read/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messageId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messageId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/d7Messaging/latest/actions/mark-whats-app-message-as-read', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/d7Messaging/actions/mark-whats-app-message-as-read/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "messageId": "string"
+    arguments: {
+      "messageId": "string"
+    }
   })
 });
 

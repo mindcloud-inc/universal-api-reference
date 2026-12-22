@@ -3,37 +3,41 @@
 Adds sources to a knowledge base in Retell AI.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/retellAI/latest/actions/add-knowledge-base-sources
+POST https://connect.mindcloud.co/v2/universal/apps/retellAI/actions/add-knowledge-base-sources/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Retell AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Retell AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/retellAI/latest/actions/add-knowledge-base-sources" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/retellAI/actions/add-knowledge-base-sources/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "knowledgeBaseId": "string",
-  "knowledgeBaseTexts[].title": "string",
-  "knowledgeBaseTexts[].text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "knowledgeBaseId": "string",
+    "knowledgeBaseTexts[].title": "string",
+    "knowledgeBaseTexts[].text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/retellAI/latest/actions/add-knowledge-base-sources', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/retellAI/actions/add-knowledge-base-sources/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "knowledgeBaseId": "string",
-    "knowledgeBaseTexts[].title": "string",
-    "knowledgeBaseTexts[].text": "string"
+    arguments: {
+      "knowledgeBaseId": "string",
+      "knowledgeBaseTexts[].title": "string",
+      "knowledgeBaseTexts[].text": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

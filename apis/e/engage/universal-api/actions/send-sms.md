@@ -3,28 +3,30 @@
 Sends a transactional SMS through Engage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/engage/latest/actions/send-sms
+POST https://connect.mindcloud.co/v2/universal/apps/engage/actions/send-sms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Engage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Engage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/engage/latest/actions/send-sms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/engage/actions/send-sms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "string",
-  "source": "string",
-  "to": "string",
-  "body": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "string",
+    "source": "string",
+    "to": "string",
+    "body": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/engage/latest/actions/send-sms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/engage/actions/send-sms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/engage/l
   },
   body: JSON.stringify({
     connectionId,
-    "from": "string",
-    "source": "string",
-    "to": "string",
-    "body": "string"
+    arguments: {
+      "from": "string",
+      "source": "string",
+      "to": "string",
+      "body": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

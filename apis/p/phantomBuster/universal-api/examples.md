@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PhantomBuster connection described 
 Retrieves branches from PhantomBuster.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/phantomBuster/latest/actions/list-branches?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/phantomBuster/actions/list-branches/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/phantomBuster/latest/actions/list-branches?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/phantomBuster/actions/list-branches/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [List Branches action reference](actions/list-branches.md), or [try
 Launches an agent in PhantomBuster.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/phantomBuster/latest/actions/launch-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/phantomBuster/actions/launch-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/phantomBuster/latest/actions/launch-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/phantomBuster/actions/launch-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/phantomB
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

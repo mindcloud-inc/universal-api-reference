@@ -3,31 +3,44 @@
 Retrieves contact segments from Benchmark Email.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/benchmarkEmail/latest/actions/list-contact-segments
+POST https://connect.mindcloud.co/v2/universal/apps/benchmarkEmail/actions/list-contact-segments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Benchmark Email `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Benchmark Email `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/benchmarkEmail/latest/actions/list-contact-segments?connectionId=$CONNECTION_ID&filter=string&orderBy=Name&pageSize=100&sortOrder=ASC" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/benchmarkEmail/actions/list-contact-segments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filter": "string",
+    "orderBy": "Name",
+    "pageSize": "100",
+    "sortOrder": "ASC"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filter": "string",
-  "orderBy": "Name",
-  "pageSize": "100",
-  "sortOrder": "ASC"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/benchmarkEmail/latest/actions/list-contact-segments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/benchmarkEmail/actions/list-contact-segments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filter": "string",
+      "orderBy": "Name",
+      "pageSize": "100",
+      "sortOrder": "ASC"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

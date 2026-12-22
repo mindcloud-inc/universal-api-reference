@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Blooio Messaging connection describ
 Retrieves the current authentication context from Blooio Messaging.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/blooioMessaging/latest/actions/get-current-authentication-context?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blooioMessaging/actions/get-current-authentication-context/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/blooioMessaging/latest/actions/get-current-authentication-context?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blooioMessaging/actions/get-current-authentication-context/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,25 +63,29 @@ See the full [Get Current Authentication Context action reference](actions/get-c
 Adds tags to a contact in Blooio Messaging.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/blooioMessaging/latest/actions/add-contact-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blooioMessaging/actions/add-contact-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "identifier": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blooioMessaging/latest/actions/add-contact-tags', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blooioMessaging/actions/add-contact-tags/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "identifier": "string"
+    arguments: {
+      "identifier": "string"
+    }
   })
 });
 

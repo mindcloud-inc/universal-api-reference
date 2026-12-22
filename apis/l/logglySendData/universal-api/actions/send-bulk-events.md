@@ -3,27 +3,29 @@
 Creates bulk log events in Loggly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/logglySendData/latest/actions/send-bulk-events
+POST https://connect.mindcloud.co/v2/universal/apps/logglySendData/actions/send-bulk-events/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Loggly (Send Data) `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Loggly (Send Data) `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/logglySendData/latest/actions/send-bulk-events" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logglySendData/actions/send-bulk-events/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerToken": "123e4567-e89b-12d3-a456-426614174000",
-  "tagPath": "app/server",
-  "events": "first event line\\nsecond event line"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerToken": "123e4567-e89b-12d3-a456-426614174000",
+    "tagPath": "app/server",
+    "events": "first event line\\nsecond event line"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/logglySendData/latest/actions/send-bulk-events', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/logglySendData/actions/send-bulk-events/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/logglySe
   },
   body: JSON.stringify({
     connectionId,
-    "customerToken": "123e4567-e89b-12d3-a456-426614174000",
-    "tagPath": "app/server",
-    "events": "first event line\\nsecond event line"
+    arguments: {
+      "customerToken": "123e4567-e89b-12d3-a456-426614174000",
+      "tagPath": "app/server",
+      "events": "first event line\\nsecond event line"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

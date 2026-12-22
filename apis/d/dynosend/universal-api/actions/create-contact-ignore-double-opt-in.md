@@ -3,26 +3,28 @@
 Creates a new contact in Dynosend without double opt-in.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/create-contact-ignore-double-opt-in
+POST https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/create-contact-ignore-double-opt-in/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dynosend `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dynosend `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/create-contact-ignore-double-opt-in" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/create-contact-ignore-double-opt-in/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "audienceUid": "string",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "audienceUid": "string",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dynosend/latest/actions/create-contact-ignore-double-opt-in', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynosend/actions/create-contact-ignore-double-opt-in/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dynosend
   },
   body: JSON.stringify({
     connectionId,
-    "audienceUid": "string",
-    "email": "ava@example.com"
+    arguments: {
+      "audienceUid": "string",
+      "email": "ava@example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

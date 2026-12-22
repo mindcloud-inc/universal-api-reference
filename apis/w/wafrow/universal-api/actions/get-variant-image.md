@@ -3,29 +3,40 @@
 Retrieves a rendered variant image from Wafrow.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/wafrow/latest/actions/get-variant-image
+POST https://connect.mindcloud.co/v2/universal/apps/wafrow/actions/get-variant-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wafrow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wafrow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wafrow/latest/actions/get-variant-image?connectionId=$CONNECTION_ID&templateId=string&campaignId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wafrow/actions/get-variant-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "string",
+    "campaignId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "templateId": "string",
-  "campaignId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wafrow/latest/actions/get-variant-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wafrow/actions/get-variant-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "templateId": "string",
+      "campaignId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

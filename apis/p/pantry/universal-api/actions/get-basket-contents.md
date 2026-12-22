@@ -3,28 +3,38 @@
 Retrieves basket contents from Pantry.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pantry/latest/actions/get-basket-contents
+POST https://connect.mindcloud.co/v2/universal/apps/pantry/actions/get-basket-contents/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pantry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pantry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pantry/latest/actions/get-basket-contents?connectionId=$CONNECTION_ID&basketName=ProjectSettings" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pantry/actions/get-basket-contents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "basketName": "ProjectSettings"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "basketName": "ProjectSettings"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pantry/latest/actions/get-basket-contents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pantry/actions/get-basket-contents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "basketName": "ProjectSettings"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

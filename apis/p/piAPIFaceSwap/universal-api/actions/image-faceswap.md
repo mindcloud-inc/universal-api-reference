@@ -3,26 +3,28 @@
 Creates an image faceswap task in PiAPI/FaceSwap.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIFaceSwap/latest/actions/image-faceswap
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIFaceSwap/actions/image-faceswap/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/FaceSwap `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/FaceSwap `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIFaceSwap/latest/actions/image-faceswap" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIFaceSwap/actions/image-faceswap/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.targetImage": "string",
-  "input.swapImage": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.targetImage": "string",
+    "input.swapImage": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIFaceSwap/latest/actions/image-faceswap', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIFaceSwap/actions/image-faceswap/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIFac
   },
   body: JSON.stringify({
     connectionId,
-    "input.targetImage": "string",
-    "input.swapImage": "string"
+    arguments: {
+      "input.targetImage": "string",
+      "input.swapImage": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

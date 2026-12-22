@@ -3,35 +3,39 @@
 Updates a subscription payment in Peach with a new recurring sum.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/peach/latest/actions/update-subscription-additional-sum
+POST https://connect.mindcloud.co/v2/universal/apps/peach/actions/update-subscription-additional-sum/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Peach `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Peach `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/peach/latest/actions/update-subscription-additional-sum" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peach/actions/update-subscription-additional-sum/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "paymentId": "string",
-  "updatedSum": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "paymentId": "string",
+    "updatedSum": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/peach/latest/actions/update-subscription-additional-sum', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peach/actions/update-subscription-additional-sum/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "paymentId": "string",
-    "updatedSum": 1
+    arguments: {
+      "paymentId": "string",
+      "updatedSum": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

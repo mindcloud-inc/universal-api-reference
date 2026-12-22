@@ -3,29 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/epicorProphet21/latest/actions/get-data-view-record
+POST https://connect.mindcloud.co/v2/universal/apps/epicorProphet21/actions/get-data-view-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Epicor Prophet 21 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Epicor Prophet 21 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/epicorProphet21/latest/actions/get-data-view-record?connectionId=$CONNECTION_ID&view=p21_view_oe_hdr&key='1001234'" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/epicorProphet21/actions/get-data-view-record/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "view": "p21_view_oe_hdr",
+    "key": "'\''1001234'\''"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "view": "p21_view_oe_hdr",
-  "key": "'1001234'"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/epicorProphet21/latest/actions/get-data-view-record?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/epicorProphet21/actions/get-data-view-record/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "view": "p21_view_oe_hdr",
+      "key": "'1001234'"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Jostle connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jostle/latest/actions/list-enterprise-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jostle/actions/list-enterprise-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/jostle/latest/actions/list-enterprise-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jostle/actions/list-enterprise-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +55,21 @@ See the full [List Enterprise Users action reference](actions/list-enterprise-us
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jostle/latest/actions/attach-file-to-task-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jostle/actions/attach-file-to-task-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": "string",
-  "commentId": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string",
+    "commentId": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jostle/latest/actions/attach-file-to-task-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jostle/actions/attach-file-to-task-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +77,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jostle/l
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": "string",
-    "commentId": "string",
-    "url": "https://example.com"
+    arguments: {
+      "taskId": "string",
+      "commentId": "string",
+      "url": "https://example.com"
+    }
   })
 });
 

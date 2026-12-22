@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Canny connection described in [auth
 Retrieves all available boards from Canny.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/canny/latest/actions/list-boards?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/canny/actions/list-boards/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/canny/latest/actions/list-boards?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/canny/actions/list-boards/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,25 +60,29 @@ See the full [List Boards action reference](actions/list-boards.md), or [try it 
 Updates a post category in Canny.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/canny/latest/actions/change-post-category" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/canny/actions/change-post-category/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "postID": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "postID": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/canny/latest/actions/change-post-category', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/canny/actions/change-post-category/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "postID": "string"
+    arguments: {
+      "postID": "string"
+    }
   })
 });
 

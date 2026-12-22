@@ -3,26 +3,28 @@
 Creates a report in Webshipper.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/webshipper/latest/actions/create-report
+POST https://connect.mindcloud.co/v2/universal/apps/webshipper/actions/create-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Webshipper `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Webshipper `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/webshipper/latest/actions/create-report" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webshipper/actions/create-report/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data.type": "reports",
-  "data.relationships.reportType.data.type": "report_types"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data.type": "reports",
+    "data.relationships.reportType.data.type": "report_types"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webshipper/latest/actions/create-report', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webshipper/actions/create-report/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/webshipp
   },
   body: JSON.stringify({
     connectionId,
-    "data.type": "reports",
-    "data.relationships.reportType.data.type": "report_types"
+    arguments: {
+      "data.type": "reports",
+      "data.relationships.reportType.data.type": "report_types"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,30 @@
 Validates an external order in Fourthwall before creation.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/validate-external-order
+POST https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/validate-external-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fourthwall `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fourthwall `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/validate-external-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/validate-external-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "items[]": [
-    {}
-  ],
-  "shippingAddress": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "items[]": [
+      {}
+    ],
+    "shippingAddress": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fourthwall/latest/actions/validate-external-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fourthwall/actions/validate-external-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fourthwa
   },
   body: JSON.stringify({
     connectionId,
-    "items[]": [{}],
-    "shippingAddress": {}
+    arguments: {
+      "items[]": [{}],
+      "shippingAddress": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,35 +3,39 @@
 Moves an existing folder in GatherContent.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/gatherContent/latest/actions/move-folder
+POST https://connect.mindcloud.co/v2/universal/apps/gatherContent/actions/move-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GatherContent `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GatherContent `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/gatherContent/latest/actions/move-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gatherContent/actions/move-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "folder_uuid": "string",
-  "parent_uuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "folder_uuid": "string",
+    "parent_uuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gatherContent/latest/actions/move-folder', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gatherContent/actions/move-folder/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "folder_uuid": "string",
-    "parent_uuid": "string"
+    arguments: {
+      "folder_uuid": "string",
+      "parent_uuid": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

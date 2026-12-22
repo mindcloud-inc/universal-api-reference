@@ -3,25 +3,27 @@
 This API accepts a payload that initiates a new transaction.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sPSCommerce/latest/actions/create-transaction
+POST https://connect.mindcloud.co/v2/universal/apps/sPSCommerce/actions/create-transaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SPS Commerce `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SPS Commerce `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sPSCommerce/latest/actions/create-transaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sPSCommerce/actions/create-transaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filePath": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filePath": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sPSCommerce/latest/actions/create-transaction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sPSCommerce/actions/create-transaction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sPSComme
   },
   body: JSON.stringify({
     connectionId,
-    "filePath": "string"
+    arguments: {
+      "filePath": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

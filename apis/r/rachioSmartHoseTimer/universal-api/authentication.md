@@ -1,6 +1,6 @@
 # Rachio Smart Hose Timer Universal API Authentication
 
-Every Rachio Smart Hose Timer API request through MindCloud uses a MindCloud API key and the `connectionId` of a Rachio Smart Hose Timer connection.
+Every Rachio Smart Hose Timer API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Rachio Smart Hose Timer connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every Rachio Smart Hose Timer API request through MindCloud uses a MindCloud API
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [Rachio Smart Hose Timer action](README.md#actions-28) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Rachio Smart Hose Timer has a default connection or only one valid connection.

@@ -3,28 +3,38 @@
 Deletes an existing template from Wooxy.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/wooxy/latest/actions/delete-template
+POST https://connect.mindcloud.co/v2/universal/apps/wooxy/actions/delete-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wooxy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wooxy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/wooxy/latest/actions/delete-template?connectionId=$CONNECTION_ID&templateId=69d68c4e4f47c8e4a60ee99f" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wooxy/actions/delete-template/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "69d68c4e4f47c8e4a60ee99f"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "templateId": "69d68c4e4f47c8e4a60ee99f"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wooxy/latest/actions/delete-template?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wooxy/actions/delete-template/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "templateId": "69d68c4e4f47c8e4a60ee99f"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

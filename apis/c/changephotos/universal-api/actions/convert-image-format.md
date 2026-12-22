@@ -3,26 +3,28 @@
 Creates an image in a new format in change.photos.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/changephotos/latest/actions/convert-image-format
+POST https://connect.mindcloud.co/v2/universal/apps/changephotos/actions/convert-image-format/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a change.photos `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a change.photos `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/changephotos/latest/actions/convert-image-format" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/changephotos/actions/convert-image-format/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com/photo.jpg",
-  "format": "webp"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/photo.jpg",
+    "format": "webp"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/changephotos/latest/actions/convert-image-format', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/changephotos/actions/convert-image-format/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/changeph
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com/photo.jpg",
-    "format": "webp"
+    arguments: {
+      "url": "https://example.com/photo.jpg",
+      "format": "webp"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

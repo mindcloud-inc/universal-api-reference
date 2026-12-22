@@ -3,25 +3,27 @@
 Starts or continues a gateway application in Paycove.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/paycove/latest/actions/start-or-continue-gateway-application
+POST https://connect.mindcloud.co/v2/universal/apps/paycove/actions/start-or-continue-gateway-application/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Paycove `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Paycove `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/paycove/latest/actions/start-or-continue-gateway-application" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paycove/actions/start-or-continue-gateway-application/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uniqueAccountId": "c992329175ebd88509430024bcaba5da"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uniqueAccountId": "c992329175ebd88509430024bcaba5da"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/paycove/latest/actions/start-or-continue-gateway-application', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paycove/actions/start-or-continue-gateway-application/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/paycove/
   },
   body: JSON.stringify({
     connectionId,
-    "uniqueAccountId": "c992329175ebd88509430024bcaba5da"
+    arguments: {
+      "uniqueAccountId": "c992329175ebd88509430024bcaba5da"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

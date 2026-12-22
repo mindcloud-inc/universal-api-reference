@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/dealMachine/latest/actions/update-lead-custom-field
+POST https://connect.mindcloud.co/v2/universal/apps/dealMachine/actions/update-lead-custom-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DealMachine `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DealMachine `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dealMachine/latest/actions/update-lead-custom-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dealMachine/actions/update-lead-custom-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "leadId": "123456",
-  "customFieldId": "58",
-  "value": "Interested in cash offer"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "leadId": "123456",
+    "customFieldId": "58",
+    "value": "Interested in cash offer"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dealMachine/latest/actions/update-lead-custom-field', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dealMachine/actions/update-lead-custom-field/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "leadId": "123456",
-    "customFieldId": "58",
-    "value": "Interested in cash offer"
+    arguments: {
+      "leadId": "123456",
+      "customFieldId": "58",
+      "value": "Interested in cash offer"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

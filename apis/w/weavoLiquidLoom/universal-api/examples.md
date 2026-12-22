@@ -7,17 +7,19 @@ These examples use the MindCloud API key and Weavo Liquid Loom connection descri
 Creates JSON output from CSV in Weavo Liquid Loom.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/weavoLiquidLoom/latest/actions/csv-to-json" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weavoLiquidLoom/actions/csv-to-json/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inputString": "Paste CSV input"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inputString": "Paste CSV input"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/weavoLiquidLoom/latest/actions/csv-to-json', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weavoLiquidLoom/actions/csv-to-json/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/weavoLiq
   },
   body: JSON.stringify({
     connectionId,
-    "inputString": "Paste CSV input"
+    arguments: {
+      "inputString": "Paste CSV input"
+    }
   })
 });
 

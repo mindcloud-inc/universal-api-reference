@@ -7,19 +7,26 @@ These examples use the MindCloud API key and RapidoForm connection described in 
 Retrieves all available forms from RapidoForm.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rapidoForm/latest/actions/list-forms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rapidoForm/actions/list-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rapidoForm/latest/actions/list-forms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rapidoForm/actions/list-forms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +60,19 @@ See the full [List Forms action reference](actions/list-forms.md), or [try it in
 Creates a new form in RapidoForm.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rapidoForm/latest/actions/create-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rapidoForm/actions/create-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "surveyName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "surveyName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rapidoForm/latest/actions/create-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rapidoForm/actions/create-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rapidoFo
   },
   body: JSON.stringify({
     connectionId,
-    "surveyName": "Ava Chen"
+    arguments: {
+      "surveyName": "Ava Chen"
+    }
   })
 });
 

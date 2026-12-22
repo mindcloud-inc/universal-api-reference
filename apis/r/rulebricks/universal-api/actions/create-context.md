@@ -3,27 +3,29 @@
 Creates a new context in Rulebricks.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rulebricks/latest/actions/create-context
+POST https://connect.mindcloud.co/v2/universal/apps/rulebricks/actions/create-context/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rulebricks `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rulebricks `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rulebricks/latest/actions/create-context" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rulebricks/actions/create-context/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "identity_fact": "string",
-  "name": "Ava Chen",
-  "schema": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identity_fact": "string",
+    "name": "Ava Chen",
+    "schema": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rulebricks/latest/actions/create-context', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rulebricks/actions/create-context/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rulebric
   },
   body: JSON.stringify({
     connectionId,
-    "identity_fact": "string",
-    "name": "Ava Chen",
-    "schema": {}
+    arguments: {
+      "identity_fact": "string",
+      "name": "Ava Chen",
+      "schema": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

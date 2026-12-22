@@ -11,51 +11,56 @@ Belong is a token-gated events, memberships, and venue engagement platform with 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User Profile](actions/get-current-user-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/belong/latest/actions/get-current-user-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/belong/actions/get-current-user-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Address Suggestions](actions/search-address-suggestions.md) | GET | Finds address suggestions in Belong by search text. |
+| [Search Address Suggestions](actions/search-address-suggestions.md) | read | Finds address suggestions in Belong by search text. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from Belong by ID or slug. |
-| [List Events](actions/list-events.md) | GET | Retrieves all available events from Belong. |
-| [Search Nearby Events](actions/search-nearby-events.md) | GET | Finds nearby events in Belong by coordinates. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from Belong by ID or slug. |
+| [List Events](actions/list-events.md) | read | Retrieves all available events from Belong. |
+| [Search Nearby Events](actions/search-nearby-events.md) | read | Finds nearby events in Belong by coordinates. |
 
 ### Hub
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Hub](actions/get-hub.md) | GET | Retrieves a hub from Belong by ID or slug. |
-| [List Hubs](actions/list-hubs.md) | GET | Retrieves all available hubs from Belong. |
-| [List Related Hubs](actions/list-related-hubs.md) | GET | Retrieves related hubs from Belong by hub ID or slug. |
+| [Get Hub](actions/get-hub.md) | read | Retrieves a hub from Belong by ID or slug. |
+| [List Hubs](actions/list-hubs.md) | read | Retrieves all available hubs from Belong. |
+| [List Related Hubs](actions/list-related-hubs.md) | read | Retrieves related hubs from Belong by hub ID or slug. |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Note](actions/get-note.md) | GET | Retrieves a note from Belong by ID. |
-| [List Notes](actions/list-notes.md) | GET | Retrieves all note entries from Belong. |
+| [Get Note](actions/get-note.md) | read | Retrieves a note from Belong by ID. |
+| [List Notes](actions/list-notes.md) | read | Retrieves all note entries from Belong. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User Profile](actions/get-current-user-profile.md) | GET | Retrieves the current user profile from Belong. |
+| [Get Current User Profile](actions/get-current-user-profile.md) | read | Retrieves the current user profile from Belong. |
 

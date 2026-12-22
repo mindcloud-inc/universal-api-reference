@@ -3,29 +3,40 @@
 Retrieves LinkedIn posts from Agent.ai by profile URL.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/agentai/latest/actions/get-linkedin-activity
+POST https://connect.mindcloud.co/v2/universal/apps/agentai/actions/get-linkedin-activity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agent.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agent.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agentai/latest/actions/get-linkedin-activity?connectionId=$CONNECTION_ID&profileUrls=https%3A%2F%2Fexample.com&numPosts=3" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agentai/actions/get-linkedin-activity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileUrls": "https://example.com",
+    "numPosts": "3"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "profileUrls": "https://example.com",
-  "numPosts": "3"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agentai/latest/actions/get-linkedin-activity?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agentai/actions/get-linkedin-activity/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "profileUrls": "https://example.com",
+      "numPosts": "3"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

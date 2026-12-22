@@ -3,30 +3,32 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pickyAssist/latest/actions/template-api-request-text
+POST https://connect.mindcloud.co/v2/universal/apps/pickyAssist/actions/template-api-request-text/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Picky Assist `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Picky Assist `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pickyAssist/latest/actions/template-api-request-text" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pickyAssist/actions/template-api-request-text/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "message_type": 1,
-  "category": 1,
-  "messages[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "message_type": 1,
+    "category": 1,
+    "messages[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pickyAssist/latest/actions/template-api-request-text', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pickyAssist/actions/template-api-request-text/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pickyAss
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "message_type": 1,
-    "category": 1,
-    "messages[]": [{}]
+    arguments: {
+      "name": "Ava Chen",
+      "message_type": 1,
+      "category": 1,
+      "messages[]": [{}]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

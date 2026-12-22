@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Bexio connection described in [auth
 Retrieves a contact from Bexio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bexio/latest/actions/get-contact?connectionId=$CONNECTION_ID&contactId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bexio/actions/get-contact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "1"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "contactId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bexio/latest/actions/get-contact?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bexio/actions/get-contact/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "contactId": "1"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -79,20 +89,22 @@ See the full [Get Contact action reference](actions/get-contact.md), or [try it 
 Creates a contact in Bexio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bexio/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bexio/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactTypeId": "1",
-  "name1": "Example Company",
-  "userId": "1",
-  "ownerId": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactTypeId": "1",
+    "name1": "Example Company",
+    "userId": "1",
+    "ownerId": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bexio/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bexio/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -100,10 +112,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bexio/la
   },
   body: JSON.stringify({
     connectionId,
-    "contactTypeId": "1",
-    "name1": "Example Company",
-    "userId": "1",
-    "ownerId": "1"
+    arguments: {
+      "contactTypeId": "1",
+      "name1": "Example Company",
+      "userId": "1",
+      "ownerId": "1"
+    }
   })
 });
 

@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Datastreamer connection described i
 Finds jobs in Datastreamer by Lucene query.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datastreamer/latest/actions/search-jobs?connectionId=$CONNECTION_ID&query=%5Bobject%20Object%5D&query.query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datastreamer/actions/search-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": {},
+    "query.query": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "[object Object]",
-  "query.query": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/datastreamer/latest/actions/search-jobs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datastreamer/actions/search-jobs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": {},
+      "query.query": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,23 +55,25 @@ See the full [Search Jobs action reference](actions/search-jobs.md), or [try it 
 Creates a Bluesky live feed job in Datastreamer.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/datastreamer/latest/actions/create-bluesky-live-feed-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datastreamer/actions/create-bluesky-live-feed-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/datastreamer/latest/actions/create-bluesky-live-feed-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datastreamer/actions/create-bluesky-live-feed-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

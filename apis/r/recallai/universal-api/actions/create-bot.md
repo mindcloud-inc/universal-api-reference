@@ -3,25 +3,27 @@
 Creates a new bot in Recallai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/recallai/latest/actions/create-bot
+POST https://connect.mindcloud.co/v2/universal/apps/recallai/actions/create-bot/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Recallai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Recallai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/recallai/latest/actions/create-bot" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recallai/actions/create-bot/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "meetingUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "meetingUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recallai/latest/actions/create-bot', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recallai/actions/create-bot/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/recallai
   },
   body: JSON.stringify({
     connectionId,
-    "meetingUrl": "https://example.com"
+    arguments: {
+      "meetingUrl": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

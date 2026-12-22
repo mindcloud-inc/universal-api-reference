@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zoomTeamChat/latest/actions/upload-chat-file
+POST https://connect.mindcloud.co/v2/universal/apps/zoomTeamChat/actions/upload-chat-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoom Team Chat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoom Team Chat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zoomTeamChat/latest/actions/upload-chat-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zoomTeamChat/actions/upload-chat-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": "me"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "me"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zoomTeamChat/latest/actions/upload-chat-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zoomTeamChat/actions/upload-chat-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zoomTeam
   },
   body: JSON.stringify({
     connectionId,
-    "userId": "me"
+    arguments: {
+      "userId": "me"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,34 +3,50 @@
 Retrieves a file from a Zoho Creator subform record.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/zohoCreator/latest/actions/download-file-from-subform
+POST https://connect.mindcloud.co/v2/universal/apps/zohoCreator/actions/download-file-from-subform/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Creator `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Creator `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoCreator/latest/actions/download-file-from-subform?connectionId=$CONNECTION_ID&accountOwnerName=Ava%20Chen&appLinkName=https%3A%2F%2Fexample.com&fieldLinkName=https%3A%2F%2Fexample.com&recordId=string&reportLinkName=https%3A%2F%2Fexample.com&subformLinkName=https%3A%2F%2Fexample.com&subformRecordId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCreator/actions/download-file-from-subform/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountOwnerName": "Ava Chen",
+    "appLinkName": "https://example.com",
+    "fieldLinkName": "https://example.com",
+    "recordId": "string",
+    "reportLinkName": "https://example.com",
+    "subformLinkName": "https://example.com",
+    "subformRecordId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accountOwnerName": "Ava Chen",
-  "appLinkName": "https://example.com",
-  "fieldLinkName": "https://example.com",
-  "recordId": "string",
-  "reportLinkName": "https://example.com",
-  "subformLinkName": "https://example.com",
-  "subformRecordId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoCreator/latest/actions/download-file-from-subform?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCreator/actions/download-file-from-subform/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountOwnerName": "Ava Chen",
+      "appLinkName": "https://example.com",
+      "fieldLinkName": "https://example.com",
+      "recordId": "string",
+      "reportLinkName": "https://example.com",
+      "subformLinkName": "https://example.com",
+      "subformRecordId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -38,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

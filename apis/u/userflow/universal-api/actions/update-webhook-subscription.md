@@ -3,33 +3,37 @@
 Updates an existing webhook subscription in Userflow.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/userflow/latest/actions/update-webhook-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/userflow/actions/update-webhook-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Userflow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Userflow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/userflow/latest/actions/update-webhook-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userflow/actions/update-webhook-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "webhookSubscriptionId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "webhookSubscriptionId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/userflow/latest/actions/update-webhook-subscription', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/userflow/actions/update-webhook-subscription/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "webhookSubscriptionId": "string"
+    arguments: {
+      "webhookSubscriptionId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

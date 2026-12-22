@@ -7,20 +7,30 @@ These examples use the MindCloud API key and MealDB connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mealDB/latest/actions/filter-meals-by-area?connectionId=$CONNECTION_ID&area=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mealDB/actions/filter-meals-by-area/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "area": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "area": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mealDB/latest/actions/filter-meals-by-area?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mealDB/actions/filter-meals-by-area/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "area": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -11,22 +11,29 @@ Search Talk Python To Me episodes and transcript content from the public Talk Py
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Episodes and Transcripts](actions/search-episodes-and-transcripts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/talkPythonToMe/latest/actions/search-episodes-and-transcripts?connectionId=$CONNECTION_ID&query=python-testing" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/talkPythonToMe/actions/search-episodes-and-transcripts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "python-testing"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Episodes and Transcripts](actions/search-episodes-and-transcripts.md) | GET | Finds episodes and transcripts in Talk Python To Me. |
+| [Search Episodes and Transcripts](actions/search-episodes-and-transcripts.md) | read | Finds episodes and transcripts in Talk Python To Me. |
 

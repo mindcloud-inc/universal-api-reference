@@ -11,98 +11,105 @@ Harvestr is product management software for high-growth B2B SaaS teams, with API
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Messages](actions/list-messages.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/harvestr/latest/actions/list-messages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harvestr/actions/list-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (32)
 
 ### Attribute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Attributes](actions/list-company-attributes.md) | GET |  |
-| [List User Attributes](actions/list-user-attributes.md) | GET |  |
+| [List Company Attributes](actions/list-company-attributes.md) | read |  |
+| [List User Attributes](actions/list-user-attributes.md) | read |  |
 
 ### Attribute Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Attribute Values](actions/list-company-attribute-values.md) | GET |  |
-| [List User Attribute Values](actions/list-user-attribute-values.md) | GET |  |
-| [Update Company Attribute Values](actions/update-company-attribute-values.md) | PUT |  |
-| [Update User Attribute Values](actions/update-user-attribute-values.md) | PUT |  |
+| [List Company Attribute Values](actions/list-company-attribute-values.md) | read |  |
+| [List User Attribute Values](actions/list-user-attribute-values.md) | read |  |
+| [Update Company Attribute Values](actions/update-company-attribute-values.md) | update |  |
+| [Update User Attribute Values](actions/update-user-attribute-values.md) | update |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST |  |
-| [List Companies](actions/list-companies.md) | GET |  |
-| [Retrieve Company](actions/retrieve-company.md) | GET |  |
-| [Update Company](actions/update-company.md) | PUT |  |
+| [Create Company](actions/create-company.md) | create |  |
+| [List Companies](actions/list-companies.md) | read |  |
+| [Retrieve Company](actions/retrieve-company.md) | read |  |
+| [Update Company](actions/update-company.md) | update |  |
 
 ### Component
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Components](actions/list-components.md) | GET |  |
-| [Retrieve Component](actions/retrieve-component.md) | GET |  |
+| [List Components](actions/list-components.md) | read |  |
+| [Retrieve Component](actions/retrieve-component.md) | read |  |
 
 ### Custom Inbox
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Inboxes](actions/list-custom-inboxes.md) | GET |  |
+| [List Custom Inboxes](actions/list-custom-inboxes.md) | read |  |
 
 ### Discovery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Discoveries](actions/list-discoveries.md) | GET |  |
-| [Retrieve Discovery](actions/retrieve-discovery.md) | GET |  |
-| [Update Discovery](actions/update-discovery.md) | PUT |  |
+| [List Discoveries](actions/list-discoveries.md) | read |  |
+| [Retrieve Discovery](actions/retrieve-discovery.md) | read |  |
+| [Update Discovery](actions/update-discovery.md) | update |  |
 
 ### Discovery State
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Discovery State](actions/get-discovery-state.md) | GET |  |
-| [List Discovery States](actions/list-discovery-states.md) | GET |  |
-| [Retrieve Discovery State](actions/retrieve-discovery-state.md) | GET |  |
+| [Get Discovery State](actions/get-discovery-state.md) | read |  |
+| [List Discovery States](actions/list-discovery-states.md) | read |  |
+| [Retrieve Discovery State](actions/retrieve-discovery-state.md) | read |  |
 
 ### Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Feedback](actions/create-feedback.md) | POST |  |
-| [List Discovery Feedback](actions/list-discovery-feedback.md) | GET |  |
-| [List Feedback](actions/list-feedback.md) | GET |  |
-| [List Message Feedback](actions/list-message-feedback.md) | GET |  |
-| [Retrieve Feedback](actions/retrieve-feedback.md) | GET |  |
+| [Create Feedback](actions/create-feedback.md) | create |  |
+| [List Discovery Feedback](actions/list-discovery-feedback.md) | read |  |
+| [List Feedback](actions/list-feedback.md) | read |  |
+| [List Message Feedback](actions/list-message-feedback.md) | read |  |
+| [Retrieve Feedback](actions/retrieve-feedback.md) | read |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Message](actions/create-message.md) | POST |  |
-| [List Messages](actions/list-messages.md) | GET |  |
-| [Retrieve Message](actions/retrieve-message.md) | GET |  |
-| [Update Message](actions/update-message.md) | PUT |  |
+| [Create Message](actions/create-message.md) | create |  |
+| [List Messages](actions/list-messages.md) | read |  |
+| [Retrieve Message](actions/retrieve-message.md) | read |  |
+| [Update Message](actions/update-message.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST |  |
-| [List Users](actions/list-users.md) | GET |  |
-| [Retrieve User](actions/retrieve-user.md) | GET |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Create User](actions/create-user.md) | create |  |
+| [List Users](actions/list-users.md) | read |  |
+| [Retrieve User](actions/retrieve-user.md) | read |  |
+| [Update User](actions/update-user.md) | update |  |
 

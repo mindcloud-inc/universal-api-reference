@@ -11,90 +11,97 @@ Manage subscribers, send campaigns, automate emails, and grow audiences.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Subscribers](actions/list-subscribers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailerLite/latest/actions/list-subscribers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailerLite/actions/list-subscribers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (29)
 
 ### Automation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Draft Automation](actions/create-draft-automation.md) | POST | Creates a draft automation in MailerLite. |
-| [Get Automation](actions/get-automation.md) | GET | Retrieves a single automation from MailerLite. |
-| [List Automations](actions/list-automations.md) | GET | Retrieves a page of automations from MailerLite. |
+| [Create Draft Automation](actions/create-draft-automation.md) | create | Creates a draft automation in MailerLite. |
+| [Get Automation](actions/get-automation.md) | read | Retrieves a single automation from MailerLite. |
+| [List Automations](actions/list-automations.md) | read | Retrieves a page of automations from MailerLite. |
 
 ### Automation Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Automation Subscriber Activity](actions/get-automation-subscriber-activity.md) | GET | Retrieves subscriber activity for an automation in MailerLite. |
+| [Get Automation Subscriber Activity](actions/get-automation-subscriber-activity.md) | read | Retrieves subscriber activity for an automation in MailerLite. |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Ready Campaign](actions/cancel-ready-campaign.md) | PUT | Cancels a ready campaign in MailerLite. |
-| [Create Campaign](actions/create-campaign.md) | POST | Creates a new campaign in MailerLite. |
-| [Get Campaign](actions/get-campaign.md) | GET | Retrieves a single campaign from MailerLite. |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaigns from MailerLite by status or type. |
-| [Schedule Campaign](actions/schedule-campaign.md) | PUT | Schedules a campaign in MailerLite, or sends it immediately. |
-| [Update Campaign](actions/update-campaign.md) | PUT | Updates a draft campaign in MailerLite. |
+| [Cancel Ready Campaign](actions/cancel-ready-campaign.md) | update | Cancels a ready campaign in MailerLite. |
+| [Create Campaign](actions/create-campaign.md) | create | Creates a new campaign in MailerLite. |
+| [Get Campaign](actions/get-campaign.md) | read | Retrieves a single campaign from MailerLite. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaigns from MailerLite by status or type. |
+| [Schedule Campaign](actions/schedule-campaign.md) | update | Schedules a campaign in MailerLite, or sends it immediately. |
+| [Update Campaign](actions/update-campaign.md) | update | Updates a draft campaign in MailerLite. |
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Field](actions/create-field.md) | POST | Creates a subscriber field in MailerLite. |
-| [List Fields](actions/list-fields.md) | GET | Retrieves all subscriber fields from MailerLite. |
+| [Create Field](actions/create-field.md) | create | Creates a subscriber field in MailerLite. |
+| [List Fields](actions/list-fields.md) | read | Retrieves all subscriber fields from MailerLite. |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Subscriber to Group](actions/assign-subscriber-to-group.md) | PUT | Assigns an existing subscriber to a group in MailerLite. |
-| [Create Group](actions/create-group.md) | POST | Creates a new group in MailerLite. |
-| [Import Bulk Subscribers to Group](actions/import-bulk-subscribers-to-group.md) | PUT | Imports multiple subscribers into a group in MailerLite. |
-| [List Group Subscribers](actions/list-group-subscribers.md) | GET | Retrieves subscribers from a specific group in MailerLite. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves a page of groups from MailerLite. |
-| [Unassign Subscriber from Group](actions/unassign-subscriber-from-group.md) | DELETE | Removes a subscriber from a group in MailerLite. |
-| [Update Group](actions/update-group.md) | PUT | Updates an existing group in MailerLite. |
+| [Assign Subscriber to Group](actions/assign-subscriber-to-group.md) | update | Assigns an existing subscriber to a group in MailerLite. |
+| [Create Group](actions/create-group.md) | create | Creates a new group in MailerLite. |
+| [Import Bulk Subscribers to Group](actions/import-bulk-subscribers-to-group.md) | update | Imports multiple subscribers into a group in MailerLite. |
+| [List Group Subscribers](actions/list-group-subscribers.md) | read | Retrieves subscribers from a specific group in MailerLite. |
+| [List Groups](actions/list-groups.md) | read | Retrieves a page of groups from MailerLite. |
+| [Unassign Subscriber from Group](actions/unassign-subscriber-from-group.md) | delete | Removes a subscriber from a group in MailerLite. |
+| [Update Group](actions/update-group.md) | update | Updates an existing group in MailerLite. |
 
 ### Segments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Segments](actions/list-segments.md) | GET | Retrieves a page of segments from MailerLite. |
+| [List Segments](actions/list-segments.md) | read | Retrieves a page of segments from MailerLite. |
 
 ### Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Upsert Subscriber](actions/create-or-upsert-subscriber.md) | POST | Creates a subscriber in MailerLite, or updates one with the same email. |
-| [Delete Subscriber](actions/delete-subscriber.md) | DELETE | Deletes a subscriber from MailerLite while keeping their information. |
-| [Forget Subscriber](actions/forget-subscriber.md) | DELETE | Deletes a subscriber from MailerLite and permanently removes their data. |
-| [Get Subscriber](actions/get-subscriber.md) | GET | Retrieves a subscriber from MailerLite by ID or email. |
-| [List Subscribers](actions/list-subscribers.md) | GET | Retrieves a page of subscribers from MailerLite. |
-| [Update Subscriber](actions/update-subscriber.md) | PUT | Updates an existing subscriber in MailerLite. |
+| [Create or Upsert Subscriber](actions/create-or-upsert-subscriber.md) | create | Creates a subscriber in MailerLite, or updates one with the same email. |
+| [Delete Subscriber](actions/delete-subscriber.md) | delete | Deletes a subscriber from MailerLite while keeping their information. |
+| [Forget Subscriber](actions/forget-subscriber.md) | delete | Deletes a subscriber from MailerLite and permanently removes their data. |
+| [Get Subscriber](actions/get-subscriber.md) | read | Retrieves a subscriber from MailerLite by ID or email. |
+| [List Subscribers](actions/list-subscribers.md) | read | Retrieves a page of subscribers from MailerLite. |
+| [Update Subscriber](actions/update-subscriber.md) | update | Updates an existing subscriber in MailerLite. |
 
 ### Subscriber Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subscriber Activity](actions/get-subscriber-activity.md) | GET | Retrieves activity for a subscriber in MailerLite. |
+| [Get Subscriber Activity](actions/get-subscriber-activity.md) | read | Retrieves activity for a subscriber in MailerLite. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in MailerLite. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves all webhook endpoints from MailerLite. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in MailerLite. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves all webhook endpoints from MailerLite. |
 

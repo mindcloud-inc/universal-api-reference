@@ -7,25 +7,29 @@ These examples use the MindCloud API key and Robots for Power BI connection desc
 Disables a playlist in Robots for Power BI.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/robotsForPowerBI/latest/actions/disable-playlist" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/robotsForPowerBI/actions/disable-playlist/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "00000000-0000-0000-0000-000000000000"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "00000000-0000-0000-0000-000000000000"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/robotsForPowerBI/latest/actions/disable-playlist', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/robotsForPowerBI/actions/disable-playlist/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "00000000-0000-0000-0000-000000000000"
+    arguments: {
+      "id": "00000000-0000-0000-0000-000000000000"
+    }
   })
 });
 

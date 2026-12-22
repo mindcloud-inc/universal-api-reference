@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Harpoon connection described in [au
 Retrieves projects from Harpoon.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/harpoon/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harpoon/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/harpoon/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/harpoon/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -74,17 +81,19 @@ See the full [List Projects action reference](actions/list-projects.md), or [try
 Clones a time entry in Harpoon with zero hours.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/harpoon/latest/actions/clone-time-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harpoon/actions/clone-time-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/harpoon/latest/actions/clone-time-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/harpoon/actions/clone-time-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -92,7 +101,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/harpoon/
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

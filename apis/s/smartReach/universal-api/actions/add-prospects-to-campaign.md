@@ -3,28 +3,30 @@
 Adds prospects to a campaign in SmartReach.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smartReach/latest/actions/add-prospects-to-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/smartReach/actions/add-prospects-to-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SmartReach `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SmartReach `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartReach/latest/actions/add-prospects-to-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartReach/actions/add-prospects-to-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "string",
-  "prospectIds[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "string",
+    "prospectIds[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartReach/latest/actions/add-prospects-to-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartReach/actions/add-prospects-to-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartRea
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": "string",
-    "prospectIds[]": ["string"]
+    arguments: {
+      "campaignId": "string",
+      "prospectIds[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

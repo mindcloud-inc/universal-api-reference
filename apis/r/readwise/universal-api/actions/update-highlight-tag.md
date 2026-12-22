@@ -3,37 +3,41 @@
 Updates an existing tag on a Readwise highlight.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/readwise/latest/actions/update-highlight-tag
+POST https://connect.mindcloud.co/v2/universal/apps/readwise/actions/update-highlight-tag/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Readwise `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Readwise `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/readwise/latest/actions/update-highlight-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/readwise/actions/update-highlight-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "highlightId": 1,
-  "tagId": 1,
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "highlightId": 1,
+    "tagId": 1,
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/readwise/latest/actions/update-highlight-tag', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/readwise/actions/update-highlight-tag/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "highlightId": 1,
-    "tagId": 1,
-    "name": "Ava Chen"
+    arguments: {
+      "highlightId": 1,
+      "tagId": 1,
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,121 +11,126 @@ Autotask: Manage companies, opportunities, projects, contacts, resources, and at
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test Connection](actions/test-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/autotask/latest/actions/test-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/autotask/actions/test-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (35)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
+| [Get Company](actions/get-company.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Contacts](actions/count-contacts.md) | GET |  |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [Get Contact Entity Information](actions/get-contact-entity-information.md) | GET |  |
-| [Get Contact Fields](actions/get-contact-fields.md) | GET |  |
-| [Get Contact User-Defined Fields](actions/get-contact-user-defined-fields.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Count Contacts](actions/count-contacts.md) | read |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [Get Contact Entity Information](actions/get-contact-entity-information.md) | read |  |
+| [Get Contact Fields](actions/get-contact-fields.md) | read |  |
+| [Get Contact User-Defined Fields](actions/get-contact-user-defined-fields.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Opportunity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Opportunities](actions/count-opportunities.md) | GET |  |
-| [Create Opportunity](actions/create-opportunity.md) | POST |  |
-| [Get Opportunity](actions/get-opportunity.md) | GET |  |
-| [List Opportunities](actions/list-opportunities.md) | GET |  |
-| [Update Opportunity](actions/update-opportunity.md) | PUT |  |
+| [Count Opportunities](actions/count-opportunities.md) | read |  |
+| [Create Opportunity](actions/create-opportunity.md) | create |  |
+| [Get Opportunity](actions/get-opportunity.md) | read |  |
+| [List Opportunities](actions/list-opportunities.md) | read |  |
+| [Update Opportunity](actions/update-opportunity.md) | update |  |
 
 ### Opportunity Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Opportunity Attachment](actions/create-opportunity-attachment.md) | POST |  |
-| [Get Opportunity Attachment](actions/get-opportunity-attachment.md) | GET |  |
-| [List Opportunity Attachments](actions/list-opportunity-attachments.md) | GET |  |
+| [Create Opportunity Attachment](actions/create-opportunity-attachment.md) | create |  |
+| [Get Opportunity Attachment](actions/get-opportunity-attachment.md) | read |  |
+| [List Opportunity Attachments](actions/list-opportunity-attachments.md) | read |  |
 
 ### Opportunity Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Opportunity Category](actions/get-opportunity-category.md) | GET |  |
-| [List Opportunity Categories](actions/list-opportunity-categories.md) | GET |  |
+| [Get Opportunity Category](actions/get-opportunity-category.md) | read |  |
+| [List Opportunity Categories](actions/list-opportunity-categories.md) | read |  |
 
 ### Opportunity Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Opportunity Fields](actions/get-opportunity-fields.md) | GET |  |
+| [Get Opportunity Fields](actions/get-opportunity-fields.md) | read |  |
 
 ### Opportunity User-defined Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Opportunity User-Defined Fields](actions/get-opportunity-user-defined-fields.md) | GET |  |
+| [Get Opportunity User-Defined Fields](actions/get-opportunity-user-defined-fields.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Projects](actions/count-projects.md) | GET |  |
-| [Get Project](actions/get-project.md) | GET |  |
-| [Get Project Entity Information](actions/get-project-entity-information.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
-| [Update Project](actions/update-project.md) | PUT |  |
+| [Count Projects](actions/count-projects.md) | read |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [Get Project Entity Information](actions/get-project-entity-information.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
+| [Update Project](actions/update-project.md) | update |  |
 
 ### Project Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Attachment](actions/get-project-attachment.md) | GET |  |
-| [List Project Attachments](actions/list-project-attachments.md) | GET |  |
+| [Get Project Attachment](actions/get-project-attachment.md) | read |  |
+| [List Project Attachments](actions/list-project-attachments.md) | read |  |
 
 ### Project Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Fields](actions/get-project-fields.md) | GET |  |
+| [Get Project Fields](actions/get-project-fields.md) | read |  |
 
 ### Project User-defined Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project User-Defined Fields](actions/get-project-user-defined-fields.md) | GET |  |
+| [Get Project User-Defined Fields](actions/get-project-user-defined-fields.md) | read |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
+| [Create Project](actions/create-project.md) | create |  |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Resources](actions/list-resources.md) | GET |  |
+| [List Resources](actions/list-resources.md) | read |  |
 
 ### Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Connection](actions/test-connection.md) | GET |  |
+| [Test Connection](actions/test-connection.md) | read |  |
 

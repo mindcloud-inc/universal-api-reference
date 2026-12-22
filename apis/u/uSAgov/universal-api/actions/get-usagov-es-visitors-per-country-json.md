@@ -3,27 +3,34 @@
 Retrieves Spanish site visitors by country from USA.gov.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/uSAgov/latest/actions/get-usagov-es-visitors-per-country-json
+POST https://connect.mindcloud.co/v2/universal/apps/uSAgov/actions/get-usagov-es-visitors-per-country-json/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a USA.gov `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a USA.gov `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uSAgov/latest/actions/get-usagov-es-visitors-per-country-json?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uSAgov/actions/get-usagov-es-visitors-per-country-json/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uSAgov/latest/actions/get-usagov-es-visitors-per-country-json?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uSAgov/actions/get-usagov-es-visitors-per-country-json/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();

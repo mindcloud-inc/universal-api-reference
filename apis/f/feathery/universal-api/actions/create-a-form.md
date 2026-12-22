@@ -3,32 +3,34 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/feathery/latest/actions/create-a-form
+POST https://connect.mindcloud.co/v2/universal/apps/feathery/actions/create-a-form/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Feathery `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Feathery `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/feathery/latest/actions/create-a-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feathery/actions/create-a-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "form_name": "Ava Chen",
-  "template_form_id": "string",
-  "steps[]": [
-    {}
-  ],
-  "navigation_rules[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "form_name": "Ava Chen",
+    "template_form_id": "string",
+    "steps[]": [
+      {}
+    ],
+    "navigation_rules[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/feathery/latest/actions/create-a-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feathery/actions/create-a-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -36,10 +38,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/feathery
   },
   body: JSON.stringify({
     connectionId,
-    "form_name": "Ava Chen",
-    "template_form_id": "string",
-    "steps[]": [{}],
-    "navigation_rules[]": [{}]
+    arguments: {
+      "form_name": "Ava Chen",
+      "template_form_id": "string",
+      "steps[]": [{}],
+      "navigation_rules[]": [{}]
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Creates a talking-head video for a photo avatar in GAN.AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/create-photo-avatar-inference
+POST https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/create-photo-avatar-inference/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GAN.AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GAN.AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/create-photo-avatar-inference" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/create-photo-avatar-inference/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "photoAvatarId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "photoAvatarId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/create-photo-avatar-inference', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/create-photo-avatar-inference/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gANAI/la
   },
   body: JSON.stringify({
     connectionId,
-    "photoAvatarId": "string"
+    arguments: {
+      "photoAvatarId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/surplusLinesTax/latest/actions/calculate-surplus-lines-taxes": {
+    "/v2/universal/apps/surplusLinesTax/actions/calculate-surplus-lines-taxes/run": {
       "post": {
         "operationId": "surplusLinesTax.calculate-surplus-lines-taxes",
         "summary": "Calculate Surplus Lines Taxes",
@@ -39,69 +39,77 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "state",
-                  "premium"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "state": {
-                    "type": "string",
-                    "description": "State name or two-letter abbreviation."
-                  },
-                  "premium": {
-                    "type": "number",
-                    "description": "Premium amount in USD."
-                  },
-                  "effectiveDate": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "Historical calculation date in YYYY-MM-DD format.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "year": {
-                    "type": "number",
-                    "description": "Tax year used for Iowa's phased-down rates.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "wetMarine": {
-                    "type": "boolean",
-                    "description": "Use Alaska's wet marine tax treatment.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "fireInsurance": {
-                    "type": "boolean",
-                    "description": "Apply fire insurance rules where supported.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "electronicFiling": {
-                    "type": "boolean",
-                    "description": "Apply electronic filing rules where supported.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "fireMarshalRate": {
-                    "type": "number",
-                    "description": "Fire marshal tax rate as a decimal between 0 and 0.01 for Illinois.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "medicalMalpractice": {
-                    "type": "boolean",
-                    "description": "Apply Puerto Rico medical malpractice exemption.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "workersComp": {
-                    "type": "boolean",
-                    "description": "Apply Virginia workers compensation exemption.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "newBusiness": {
-                    "type": "boolean",
-                    "description": "Include Oregon's new or renewal policy service charge.",
-                    "default": true,
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "state",
+                      "premium"
+                    ],
+                    "properties": {
+                      "state": {
+                        "type": "string",
+                        "description": "State name or two-letter abbreviation."
+                      },
+                      "premium": {
+                        "type": "number",
+                        "description": "Premium amount in USD."
+                      },
+                      "effectiveDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Historical calculation date in YYYY-MM-DD format.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "year": {
+                        "type": "number",
+                        "description": "Tax year used for Iowa's phased-down rates.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "wetMarine": {
+                        "type": "boolean",
+                        "description": "Use Alaska's wet marine tax treatment.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "fireInsurance": {
+                        "type": "boolean",
+                        "description": "Apply fire insurance rules where supported.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "electronicFiling": {
+                        "type": "boolean",
+                        "description": "Apply electronic filing rules where supported.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "fireMarshalRate": {
+                        "type": "number",
+                        "description": "Fire marshal tax rate as a decimal between 0 and 0.01 for Illinois.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "medicalMalpractice": {
+                        "type": "boolean",
+                        "description": "Apply Puerto Rico medical malpractice exemption.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "workersComp": {
+                        "type": "boolean",
+                        "description": "Apply Virginia workers compensation exemption.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "newBusiness": {
+                        "type": "boolean",
+                        "description": "Include Oregon's new or renewal policy service charge.",
+                        "default": true,
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -118,8 +126,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -245,122 +252,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/surplusLinesTax/latest/actions/retrieve-historical-surplus-lines-tax-rates": {
-      "get": {
+    "/v2/universal/apps/surplusLinesTax/actions/retrieve-historical-surplus-lines-tax-rates/run": {
+      "post": {
         "operationId": "surplusLinesTax.retrieve-historical-surplus-lines-tax-rates",
         "summary": "Retrieve Historical Surplus Lines Tax Rates",
         "externalDocs": {
@@ -371,46 +290,47 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "state",
-            "in": "query",
-            "required": true,
-            "description": "State name or two-letter abbreviation.",
-            "schema": {
-              "type": "string",
-              "description": "State name or two-letter abbreviation."
-            }
-          },
-          {
-            "name": "date",
-            "in": "query",
-            "required": false,
-            "description": "Optional historical lookup date in YYYY-MM-DD format. Leave blank to use the current date according to the human docs page.",
-            "schema": {
-              "type": "string",
-              "description": "Optional historical lookup date in YYYY-MM-DD format. Leave blank to use the current date according to the human docs page."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "state"
+                    ],
+                    "properties": {
+                      "state": {
+                        "type": "string",
+                        "description": "State name or two-letter abbreviation."
+                      },
+                      "date": {
+                        "type": "string",
+                        "description": "Optional historical lookup date in YYYY-MM-DD format. Leave blank to use the current date according to the human docs page."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -420,8 +340,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -567,122 +486,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

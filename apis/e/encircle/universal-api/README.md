@@ -11,90 +11,97 @@ Document claims, inspections, equipment, and restoration field data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Find Claim Assignments](actions/find-claim-assignments.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/encircle/latest/actions/find-claim-assignments?connectionId=$CONNECTION_ID&propertyClaimId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encircle/actions/find-claim-assignments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "propertyClaimId": 1
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Equipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Equipment](actions/find-equipment.md) | GET | Retrieves equipment from Encircle. |
+| [Find Equipment](actions/find-equipment.md) | read | Retrieves equipment from Encircle. |
 
 ### Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Claim Media](actions/find-claim-media.md) | GET | Retrieves claim media from Encircle. |
+| [Find Claim Media](actions/find-claim-media.md) | read | Retrieves claim media from Encircle. |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Claim Note](actions/create-claim-note.md) | POST | Creates a claim note in Encircle. |
-| [Find Claim Notes](actions/find-claim-notes.md) | GET | Retrieves claim notes from Encircle. |
-| [Get Claim Note](actions/get-claim-note.md) | GET | Retrieves a claim note from Encircle by ID. |
-| [Update Claim Note](actions/update-claim-note.md) | PUT | Updates a claim note in Encircle. |
+| [Create Claim Note](actions/create-claim-note.md) | create | Creates a claim note in Encircle. |
+| [Find Claim Notes](actions/find-claim-notes.md) | read | Retrieves claim notes from Encircle. |
+| [Get Claim Note](actions/get-claim-note.md) | read | Retrieves a claim note from Encircle by ID. |
+| [Update Claim Note](actions/update-claim-note.md) | update | Updates a claim note in Encircle. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Organizations](actions/find-organizations.md) | GET | Retrieves organizations from Encircle. |
+| [Find Organizations](actions/find-organizations.md) | read | Retrieves organizations from Encircle. |
 
 ### Organization Brand
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Organization Brands](actions/find-organization-brands.md) | GET | Retrieves organization brands from Encircle. |
+| [Find Organization Brands](actions/find-organization-brands.md) | read | Retrieves organization brands from Encircle. |
 
 ### Property Claim
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Property Claim](actions/create-property-claim.md) | POST | Creates a property claim in Encircle. |
-| [Find Property Claims](actions/find-property-claims.md) | GET | Retrieves property claims from Encircle. |
-| [Get Property Claim](actions/get-property-claim.md) | GET | Retrieves a property claim from Encircle by ID. |
-| [Update Property Claim](actions/update-property-claim.md) | PUT | Updates a property claim in Encircle. |
+| [Create Property Claim](actions/create-property-claim.md) | create | Creates a property claim in Encircle. |
+| [Find Property Claims](actions/find-property-claims.md) | read | Retrieves property claims from Encircle. |
+| [Get Property Claim](actions/get-property-claim.md) | read | Retrieves a property claim from Encircle by ID. |
+| [Update Property Claim](actions/update-property-claim.md) | update | Updates a property claim in Encircle. |
 
 ### Property Inspection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Property Inspection](actions/create-property-inspection.md) | POST | Creates a property inspection in Encircle. |
-| [Find Property Inspections](actions/find-property-inspections.md) | GET | Retrieves property inspections from Encircle. |
-| [Get Property Inspection](actions/get-property-inspection.md) | GET | Retrieves a property inspection from Encircle by ID. |
-| [Update Property Inspection](actions/update-property-inspection.md) | PUT | Updates a property inspection in Encircle. |
+| [Create Property Inspection](actions/create-property-inspection.md) | create | Creates a property inspection in Encircle. |
+| [Find Property Inspections](actions/find-property-inspections.md) | read | Retrieves property inspections from Encircle. |
+| [Get Property Inspection](actions/get-property-inspection.md) | read | Retrieves a property inspection from Encircle by ID. |
+| [Update Property Inspection](actions/update-property-inspection.md) | update | Updates a property inspection in Encircle. |
 
 ### Room
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Claim Rooms](actions/find-claim-rooms.md) | GET | Retrieves claim rooms from Encircle. |
-| [Find Inspection Rooms](actions/find-inspection-rooms.md) | GET | Retrieves inspection rooms from Encircle. |
+| [Find Claim Rooms](actions/find-claim-rooms.md) | read | Retrieves claim rooms from Encircle. |
+| [Find Inspection Rooms](actions/find-inspection-rooms.md) | read | Retrieves inspection rooms from Encircle. |
 
 ### Structure
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Claim Structures](actions/find-claim-structures.md) | GET | Retrieves claim structures from Encircle. |
-| [Find Inspection Structures](actions/find-inspection-structures.md) | GET | Retrieves inspection structures from Encircle. |
+| [Find Claim Structures](actions/find-claim-structures.md) | read | Retrieves claim structures from Encircle. |
+| [Find Inspection Structures](actions/find-inspection-structures.md) | read | Retrieves inspection structures from Encircle. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign User To Claim](actions/assign-user-to-claim.md) | POST | Assigns a user to a property claim in Encircle. |
-| [Find Claim Assignments](actions/find-claim-assignments.md) | GET | Retrieves claim assignments from Encircle. |
-| [Find Inspection Assignments](actions/find-inspection-assignments.md) | GET | Retrieves inspection assignments from Encircle. |
-| [Unassign User From Claim](actions/unassign-user-from-claim.md) | DELETE | Unassigns a user from a property claim in Encircle. |
+| [Assign User To Claim](actions/assign-user-to-claim.md) | create | Assigns a user to a property claim in Encircle. |
+| [Find Claim Assignments](actions/find-claim-assignments.md) | read | Retrieves claim assignments from Encircle. |
+| [Find Inspection Assignments](actions/find-inspection-assignments.md) | read | Retrieves inspection assignments from Encircle. |
+| [Unassign User From Claim](actions/unassign-user-from-claim.md) | delete | Unassigns a user from a property claim in Encircle. |
 

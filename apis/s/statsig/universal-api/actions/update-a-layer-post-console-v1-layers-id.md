@@ -3,37 +3,41 @@
 Updates a layer in Statsig.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-a-layer-post-console-v1-layers-id
+POST https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-a-layer-post-console-v1-layers-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Statsig `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Statsig `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-a-layer-post-console-v1-layers-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-a-layer-post-console-v1-layers-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "description": "string",
-  "parameters": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "description": "string",
+    "parameters": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-a-layer-post-console-v1-layers-id', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-a-layer-post-console-v1-layers-id/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "description": "string",
-    "parameters": "string"
+    arguments: {
+      "id": "string",
+      "description": "string",
+      "parameters": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

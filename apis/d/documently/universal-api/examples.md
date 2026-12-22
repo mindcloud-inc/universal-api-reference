@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Documently connection described in 
 Retrieves projects from Documently.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/documently/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documently/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/documently/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documently/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,19 +60,21 @@ See the full [List Projects action reference](actions/list-projects.md), or [try
 Creates a new branch in Documently.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/documently/latest/actions/create-branch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documently/actions/create-branch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "project": "string",
-  "status": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "project": "string",
+    "status": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/documently/latest/actions/create-branch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documently/actions/create-branch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,9 +82,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/document
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "project": "string",
-    "status": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "project": "string",
+      "status": "string"
+    }
   })
 });
 

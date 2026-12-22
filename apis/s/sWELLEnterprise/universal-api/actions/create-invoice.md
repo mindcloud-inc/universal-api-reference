@@ -3,27 +3,29 @@
 Creates a new invoice in SWELLEnterprise.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sWELLEnterprise/latest/actions/create-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/sWELLEnterprise/actions/create-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SWELLEnterprise `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SWELLEnterprise `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sWELLEnterprise/latest/actions/create-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sWELLEnterprise/actions/create-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "invoiceNumber": "string",
-  "status": "string",
-  "invoiceDate": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "invoiceNumber": "string",
+    "status": "string",
+    "invoiceDate": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sWELLEnterprise/latest/actions/create-invoice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sWELLEnterprise/actions/create-invoice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sWELLEnt
   },
   body: JSON.stringify({
     connectionId,
-    "invoiceNumber": "string",
-    "status": "string",
-    "invoiceDate": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "invoiceNumber": "string",
+      "status": "string",
+      "invoiceDate": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,44 +3,20 @@
 Updates an existing event in Zoho Connect.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zohoConnect/latest/actions/update-event
+POST https://connect.mindcloud.co/v2/universal/apps/zohoConnect/actions/update-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Connect `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Connect `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zohoConnect/latest/actions/update-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoConnect/actions/update-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "scopeId": "string",
-  "streamId": "string",
-  "title": "string",
-  "startYear": 1,
-  "startMonth": 1,
-  "startDate": 1,
-  "startHour": 1,
-  "startMin": 1,
-  "endYear": 1,
-  "endMonth": 1,
-  "endDate": 1,
-  "endHour": 1,
-  "endMin": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoConnect/latest/actions/update-event', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "scopeId": "string",
     "streamId": "string",
     "title": "string",
@@ -54,6 +30,34 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoConn
     "endDate": 1,
     "endHour": 1,
     "endMin": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoConnect/actions/update-event/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "scopeId": "string",
+      "streamId": "string",
+      "title": "string",
+      "startYear": 1,
+      "startMonth": 1,
+      "startDate": 1,
+      "startHour": 1,
+      "startMin": 1,
+      "endYear": 1,
+      "endMonth": 1,
+      "endDate": 1,
+      "endHour": 1,
+      "endMin": 1
+    }
   })
 });
 
@@ -62,7 +66,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

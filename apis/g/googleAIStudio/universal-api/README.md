@@ -11,54 +11,61 @@ Generate multimodal content, embeddings, files, and batch jobs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Models](actions/list-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleAIStudio/latest/actions/list-models?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleAIStudio/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (18)
 
 ### Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Batch](actions/cancel-batch.md) | PUT | Cancels a batch operation in Google AI Studio. |
-| [Delete Batch](actions/delete-batch.md) | DELETE | Deletes a batch operation from Google AI Studio. |
-| [Get Batch](actions/get-batch.md) | GET | Retrieves a batch operation from Google AI Studio. |
-| [List Batches](actions/list-batches.md) | GET | Retrieves batch operations from Google AI Studio. |
+| [Cancel Batch](actions/cancel-batch.md) | update | Cancels a batch operation in Google AI Studio. |
+| [Delete Batch](actions/delete-batch.md) | delete | Deletes a batch operation from Google AI Studio. |
+| [Get Batch](actions/get-batch.md) | read | Retrieves a batch operation from Google AI Studio. |
+| [List Batches](actions/list-batches.md) | read | Retrieves batch operations from Google AI Studio. |
 
 ### Cached Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Cached Content](actions/create-cached-content.md) | POST | Creates a cached content entry in Google AI Studio. |
-| [Delete Cached Content](actions/delete-cached-content.md) | DELETE | Deletes a cached content entry from Google AI Studio. |
-| [Get Cached Content](actions/get-cached-content.md) | GET | Retrieves a cached content entry from Google AI Studio. |
-| [List Cached Contents](actions/list-cached-contents.md) | GET | Retrieves cached content entries from Google AI Studio. |
-| [Update Cached Content](actions/update-cached-content.md) | PUT | Updates cached content expiration in Google AI Studio. |
+| [Create Cached Content](actions/create-cached-content.md) | create | Creates a cached content entry in Google AI Studio. |
+| [Delete Cached Content](actions/delete-cached-content.md) | delete | Deletes a cached content entry from Google AI Studio. |
+| [Get Cached Content](actions/get-cached-content.md) | read | Retrieves a cached content entry from Google AI Studio. |
+| [List Cached Contents](actions/list-cached-contents.md) | read | Retrieves cached content entries from Google AI Studio. |
+| [Update Cached Content](actions/update-cached-content.md) | update | Updates cached content expiration in Google AI Studio. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete File](actions/delete-file.md) | DELETE | Deletes a file from Google AI Studio. |
-| [Get File](actions/get-file.md) | GET | Retrieves file metadata from Google AI Studio. |
-| [List Files](actions/list-files.md) | GET | Retrieves file metadata for your Google AI Studio project. |
+| [Delete File](actions/delete-file.md) | delete | Deletes a file from Google AI Studio. |
+| [Get File](actions/get-file.md) | read | Retrieves file metadata from Google AI Studio. |
+| [List Files](actions/list-files.md) | read | Retrieves file metadata for your Google AI Studio project. |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Tokens](actions/count-tokens.md) | GET | Counts prompt tokens for a Gemini model in Google AI Studio. |
-| [Embed Content](actions/embed-content.md) | POST | Generates text embeddings with a Gemini model in Google AI Studio. |
-| [Generate Content](actions/generate-content.md) | POST | Generates content with a Gemini model in Google AI Studio. |
-| [Get Model](actions/get-model.md) | GET | Retrieves a Gemini model from Google AI Studio. |
-| [List Models](actions/list-models.md) | GET | Retrieves available Gemini models from Google AI Studio. |
-| [Stream Generate Content](actions/stream-generate-content.md) | POST | Generates streamed content with a Gemini model in Google AI Studio. |
+| [Count Tokens](actions/count-tokens.md) | read | Counts prompt tokens for a Gemini model in Google AI Studio. |
+| [Embed Content](actions/embed-content.md) | create | Generates text embeddings with a Gemini model in Google AI Studio. |
+| [Generate Content](actions/generate-content.md) | create | Generates content with a Gemini model in Google AI Studio. |
+| [Get Model](actions/get-model.md) | read | Retrieves a Gemini model from Google AI Studio. |
+| [List Models](actions/list-models.md) | read | Retrieves available Gemini models from Google AI Studio. |
+| [Stream Generate Content](actions/stream-generate-content.md) | create | Generates streamed content with a Gemini model in Google AI Studio. |
 

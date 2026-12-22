@@ -11,43 +11,48 @@ Bannerbite auto-generates bite-sized images and videos from projects, bites, and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bannerbite/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bannerbite/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Bite
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bite](actions/get-bite.md) | GET | Retrieves a bite from Bannerbite by ID. |
-| [List Bites](actions/list-bites.md) | GET | Retrieves bites from a Bannerbite project. |
+| [Get Bite](actions/get-bite.md) | read | Retrieves a bite from Bannerbite by ID. |
+| [List Bites](actions/list-bites.md) | read | Retrieves bites from a Bannerbite project. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Bannerbite by ID. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves a list of projects from Bannerbite. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Bannerbite by ID. |
+| [List Projects](actions/list-projects.md) | read | Retrieves a list of projects from Bannerbite. |
 
 ### Render Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Image Or Video](actions/generate-image-or-video.md) | POST | Creates an image or video render job in Bannerbite. |
-| [Render From Make](actions/render-from-make.md) | POST | Creates a Make render job in Bannerbite. |
+| [Generate Image Or Video](actions/generate-image-or-video.md) | create | Creates an image or video render job in Bannerbite. |
+| [Render From Make](actions/render-from-make.md) | create | Creates a Make render job in Bannerbite. |
 
 ### Scene Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Scene Data](actions/get-scene-data.md) | GET | Retrieves scene data for a Bannerbite bite. |
+| [Get Scene Data](actions/get-scene-data.md) | read | Retrieves scene data for a Bannerbite bite. |
 

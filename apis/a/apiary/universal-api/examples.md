@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Apiary connection described in [aut
 Finds APIs in your Apiary account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/apiary/latest/actions/list-ap-is?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apiary/actions/list-ap-is/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/apiary/latest/actions/list-ap-is?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apiary/actions/list-ap-is/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,29 +49,33 @@ See the full [List APIs action reference](actions/list-ap-is.md), or [try it int
 Publishes an API blueprint in Apiary.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/apiary/latest/actions/publish-blueprint" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apiary/actions/publish-blueprint/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "apiName": "mindcloudapp",
-  "code": "string",
-  "shouldCommit": "no"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "apiName": "mindcloudapp",
+    "code": "string",
+    "shouldCommit": "no"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apiary/latest/actions/publish-blueprint', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apiary/actions/publish-blueprint/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "apiName": "mindcloudapp",
-    "code": "string",
-    "shouldCommit": "no"
+    arguments: {
+      "apiName": "mindcloudapp",
+      "code": "string",
+      "shouldCommit": "no"
+    }
   })
 });
 

@@ -12,7 +12,7 @@
       "format": "openapi",
       "url": "https://api.x.com/2/openapi.json"
     },
-    "version": "0.0.6",
+    "version": "0.0.8",
     "authentication": [
       {
         "type": "oAuth2",
@@ -20,7 +20,7 @@
         "description": "OAuth 2.0 user-context authentication for X API",
         "notes": "Use OAuth 2.0 Authorization Code with PKCE for user-context requests. X implements refresh token rotation. App-only bearer tokens are not valid for posting user Tweets/Posts. Store the new refresh token on every refresh.",
         "notesVariant": "info",
-        "scopes": "tweet.read tweet.write users.read like.write offline.access media.write",
+        "scopes": "tweet.read tweet.write users.read like.write offline.access media",
         "documentationUrl": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
         "oauth": {
           "authorizeUrl": "https://x.com/i/oauth2/authorize",
@@ -54,7 +54,8 @@
         },
         "responses": [
           {
-            "parser": "auto"
+            "parser": "auto",
+            "cursorKey": "meta.nextToken"
           }
         ]
       }
@@ -161,8 +162,7 @@
               "dataType": "string",
               "location": "body",
               "required": false,
-              "description": "Text of the post. Required unless media is supplied; leave empty for a media-only post.",
-              "maxLength": 280
+              "description": "Text of the post. X takes up to 280 characters, or longer when the account has X Premium. Required unless media is supplied; leave empty for a media-only post."
             },
             {
               "key": "media",
@@ -179,7 +179,7 @@
               "itemDataType": "string",
               "location": "body",
               "required": false,
-              "description": "Uploaded media IDs. Required when Media is provided. Up to four images, one GIF, or one video."
+              "description": "Uploaded media IDs. Required when Media is provided. Up to 20 images, one GIF, or one video."
             },
             {
               "key": "media.tagged_user_ids[]",
@@ -482,6 +482,41 @@
               "location": "body",
               "required": false,
               "description": "Do not display this post in the public timeline."
+            },
+            {
+              "key": "clip",
+              "name": "Clip",
+              "dataType": "object",
+              "location": "body",
+              "required": false,
+              "description": "Share a clip of another post’s video. Cannot be combined with media, a poll, a card, a quoted post, or a direct message deep link."
+            },
+            {
+              "key": "clip.post_id",
+              "internalKey": "clip.postId",
+              "name": "Post ID",
+              "dataType": "string",
+              "location": "body",
+              "required": false,
+              "description": "Post whose video is clipped. It must have exactly one video, longer than 2 minutes. Required when Clip is supplied."
+            },
+            {
+              "key": "clip.start_seconds",
+              "internalKey": "clip.startSeconds",
+              "name": "Start Seconds",
+              "dataType": "number",
+              "location": "body",
+              "required": false,
+              "description": "Second of the video where the clip starts. Required when Clip is supplied."
+            },
+            {
+              "key": "clip.end_seconds",
+              "internalKey": "clip.endSeconds",
+              "name": "End Seconds",
+              "dataType": "number",
+              "location": "body",
+              "required": false,
+              "description": "Second of the video where the clip ends. A clip is 5–60 seconds and at most 30% of the video. Required when Clip is supplied."
             }
           ]
         },
@@ -496,7 +531,7 @@
             "name": "Text",
             "dataType": "string",
             "required": false,
-            "description": "Text of the post. Required unless media is supplied; leave empty for a media-only post."
+            "description": "Text of the post. X takes up to 280 characters, or longer when the account has X Premium. Required unless media is supplied; leave empty for a media-only post."
           },
           {
             "key": "media",
@@ -510,7 +545,7 @@
             "dataType": "array",
             "itemDataType": "string",
             "required": false,
-            "description": "Uploaded media IDs. Required when Media is provided. Up to four images, one GIF, or one video."
+            "description": "Uploaded media IDs. Required when Media is provided. Up to 20 images, one GIF, or one video."
           },
           {
             "key": "media.taggedUserIds[]",
@@ -779,6 +814,38 @@
             "required": false,
             "advanced": true,
             "description": "Do not display this post in the public timeline."
+          },
+          {
+            "key": "clip",
+            "name": "Clip",
+            "dataType": "object",
+            "required": false,
+            "advanced": true,
+            "description": "Share a clip of another post’s video. Cannot be combined with media, a poll, a card, a quoted post, or a direct message deep link."
+          },
+          {
+            "key": "clip.postId",
+            "name": "Post ID",
+            "dataType": "string",
+            "required": false,
+            "advanced": true,
+            "description": "Post whose video is clipped. It must have exactly one video, longer than 2 minutes. Required when Clip is supplied."
+          },
+          {
+            "key": "clip.startSeconds",
+            "name": "Start Seconds",
+            "dataType": "number",
+            "required": false,
+            "advanced": true,
+            "description": "Second of the video where the clip starts. Required when Clip is supplied."
+          },
+          {
+            "key": "clip.endSeconds",
+            "name": "End Seconds",
+            "dataType": "number",
+            "required": false,
+            "advanced": true,
+            "description": "Second of the video where the clip ends. A clip is 5–60 seconds and at most 30% of the video. Required when Clip is supplied."
           }
         ],
         "responseSchema": []
@@ -866,19 +933,234 @@
         "operation": "read",
         "method": "GET",
         "model": "user",
-        "documentationUrl": "https://docs.x.com/x-api/users/lookup/api-reference/get-users-me",
+        "documentationUrl": "https://docs.x.com/x-api/users/get-my-user",
         "native": {
           "method": "GET",
           "path": "/2/users/me",
           "baseUrl": "https://api.x.com",
-          "apiType": "rest"
+          "apiType": "rest",
+          "arguments": [
+            {
+              "key": "user.fields",
+              "internalKey": "userFields",
+              "name": "User Fields",
+              "dataType": "list",
+              "itemDataType": "string",
+              "location": "query",
+              "required": false,
+              "enumValues": [
+                "active_follower_count",
+                "confirmed_email",
+                "connection_status",
+                "created_at",
+                "description",
+                "entities",
+                "id",
+                "is_identity_verified",
+                "location",
+                "name",
+                "org_only",
+                "parody",
+                "profile_banner_url",
+                "profile_image_url",
+                "protected",
+                "public_metrics",
+                "receives_your_chat",
+                "receives_your_dm",
+                "subscriber_count",
+                "subscribes_to_you",
+                "subscription",
+                "subscription_type",
+                "url",
+                "username",
+                "verified",
+                "verified_followers_count",
+                "verified_type",
+                "withheld"
+              ],
+              "multipleValues": {
+                "format": "string",
+                "delimiter": ","
+              }
+            },
+            {
+              "key": "expansions",
+              "name": "Expansions",
+              "dataType": "list",
+              "itemDataType": "string",
+              "location": "query",
+              "required": false,
+              "enumValues": [
+                "affiliation",
+                "most_recent_post_id",
+                "pinned_post_id"
+              ],
+              "multipleValues": {
+                "format": "string",
+                "delimiter": ","
+              }
+            },
+            {
+              "key": "post.fields",
+              "internalKey": "postFields",
+              "name": "Post Fields",
+              "dataType": "list",
+              "itemDataType": "string",
+              "location": "query",
+              "required": false,
+              "description": "Fields for the posts returned by Expansions.",
+              "enumValues": [
+                "article",
+                "article_title",
+                "attachments",
+                "card_uri",
+                "community_id",
+                "context_annotations",
+                "conversation_id",
+                "created_at",
+                "display_text_range",
+                "edit_controls",
+                "entities",
+                "geo",
+                "id",
+                "lang",
+                "matched_media_notes",
+                "media_metadata",
+                "non_public_metrics",
+                "note_post",
+                "note_request_suggestions",
+                "organic_metrics",
+                "paid_partnership",
+                "possibly_sensitive",
+                "promoted_metrics",
+                "public_metrics",
+                "reply_settings",
+                "scopes",
+                "source",
+                "suggested_source_links",
+                "suggested_source_links_with_counts",
+                "text",
+                "withheld"
+              ],
+              "multipleValues": {
+                "format": "string",
+                "delimiter": ","
+              }
+            }
+          ]
         },
         "supports": {
           "pagination": false,
           "filtering": false,
           "sorting": false
         },
-        "arguments": [],
+        "arguments": [
+          {
+            "key": "userFields",
+            "name": "User Fields",
+            "dataType": "list",
+            "itemDataType": "string",
+            "required": false,
+            "advanced": true,
+            "enumValues": [
+              "active_follower_count",
+              "confirmed_email",
+              "connection_status",
+              "created_at",
+              "description",
+              "entities",
+              "id",
+              "is_identity_verified",
+              "location",
+              "name",
+              "org_only",
+              "parody",
+              "profile_banner_url",
+              "profile_image_url",
+              "protected",
+              "public_metrics",
+              "receives_your_chat",
+              "receives_your_dm",
+              "subscriber_count",
+              "subscribes_to_you",
+              "subscription",
+              "subscription_type",
+              "url",
+              "username",
+              "verified",
+              "verified_followers_count",
+              "verified_type",
+              "withheld"
+            ],
+            "multipleValues": {
+              "format": "string",
+              "delimiter": ","
+            }
+          },
+          {
+            "key": "expansions",
+            "name": "Expansions",
+            "dataType": "list",
+            "itemDataType": "string",
+            "required": false,
+            "advanced": true,
+            "enumValues": [
+              "affiliation",
+              "most_recent_post_id",
+              "pinned_post_id"
+            ],
+            "multipleValues": {
+              "format": "string",
+              "delimiter": ","
+            }
+          },
+          {
+            "key": "postFields",
+            "name": "Post Fields",
+            "dataType": "list",
+            "itemDataType": "string",
+            "required": false,
+            "advanced": true,
+            "description": "Fields for the posts returned by Expansions.",
+            "enumValues": [
+              "article",
+              "article_title",
+              "attachments",
+              "card_uri",
+              "community_id",
+              "context_annotations",
+              "conversation_id",
+              "created_at",
+              "display_text_range",
+              "edit_controls",
+              "entities",
+              "geo",
+              "id",
+              "lang",
+              "matched_media_notes",
+              "media_metadata",
+              "non_public_metrics",
+              "note_post",
+              "note_request_suggestions",
+              "organic_metrics",
+              "paid_partnership",
+              "possibly_sensitive",
+              "promoted_metrics",
+              "public_metrics",
+              "reply_settings",
+              "scopes",
+              "source",
+              "suggested_source_links",
+              "suggested_source_links_with_counts",
+              "text",
+              "withheld"
+            ],
+            "multipleValues": {
+              "format": "string",
+              "delimiter": ","
+            }
+          }
+        ],
         "responseSchema": []
       },
       {

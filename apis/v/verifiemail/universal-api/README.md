@@ -11,35 +11,42 @@ Validate email addresses and check email-authentication domain health with the v
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate Email](actions/validate-email.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/verifiemail/latest/actions/validate-email?connectionId=$CONNECTION_ID&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verifiemail/actions/validate-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ## Actions (4)
 
 ### Bulk Email Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Validate Emails](actions/bulk-validate-emails.md) | GET | Retrieves bulk email validation results from verifi.email using a JSON array. |
-| [Bulk Validate Emails CSV](actions/bulk-validate-emails-csv.md) | GET | Retrieves bulk email validation results from verifi.email using the emails query parameter. |
+| [Bulk Validate Emails](actions/bulk-validate-emails.md) | read | Retrieves bulk email validation results from verifi.email using a JSON array. |
+| [Bulk Validate Emails CSV](actions/bulk-validate-emails-csv.md) | read | Retrieves bulk email validation results from verifi.email using the emails query parameter. |
 
 ### Domain Health
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Domain Health](actions/check-domain-health.md) | GET | Check a domain's email-authentication health and return SPF, DKIM, DMARC, and BIMI scores with recommendations. |
+| [Check Domain Health](actions/check-domain-health.md) | read | Check a domain's email-authentication health and return SPF, DKIM, DMARC, and BIMI scores with recommendations. |
 
 ### Email Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Email](actions/validate-email.md) | GET | Validate a single email address and return deliverability checks, including syntax, MX, spoofing, and disposable-provider details. |
+| [Validate Email](actions/validate-email.md) | read | Validate a single email address and return deliverability checks, including syntax, MX, spoofing, and disposable-provider details. |
 

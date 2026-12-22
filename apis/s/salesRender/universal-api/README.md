@@ -11,94 +11,101 @@ Manage SalesRender CRM data, orders, users, items, and settings
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Customers](actions/list-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesRender/latest/actions/list-customers?connectionId=$CONNECTION_ID&query=query%20%7B%20customersFetcher%20%7B%20customers%20%7B%20id%20email%20registeredAt%20%7D%20%7D%20%7D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesRender/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "query { customersFetcher { customers { id email registeredAt } } }"
+  }
+}'
 ```
 
 ## Actions (18)
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Item Categories](actions/list-item-categories.md) | GET | Retrieves item categories from SalesRender. |
+| [List Item Categories](actions/list-item-categories.md) | read | Retrieves item categories from SalesRender. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET | Retrieves company details from SalesRender. |
+| [Get Company](actions/get-company.md) | read | Retrieves company details from SalesRender. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from SalesRender. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from SalesRender. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Item](actions/create-item.md) | POST | Creates a new item in SalesRender. |
-| [List Items](actions/list-items.md) | GET | Retrieves items from SalesRender. |
-| [Update Item](actions/update-item.md) | PUT | Updates an existing item in SalesRender. |
+| [Create Item](actions/create-item.md) | create | Creates a new item in SalesRender. |
+| [List Items](actions/list-items.md) | read | Retrieves items from SalesRender. |
+| [Update Item](actions/update-item.md) | update | Updates an existing item in SalesRender. |
 
 ### Offers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Offers](actions/list-offers.md) | GET | Retrieves offers from SalesRender. |
+| [List Offers](actions/list-offers.md) | read | Retrieves offers from SalesRender. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in SalesRender. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from SalesRender. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in SalesRender. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in SalesRender. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from SalesRender. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in SalesRender. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from SalesRender. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from SalesRender. |
 
 ### Roles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Roles](actions/list-roles.md) | GET | Retrieves roles from SalesRender. |
+| [List Roles](actions/list-roles.md) | read | Retrieves roles from SalesRender. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Statuses](actions/list-statuses.md) | GET | Retrieves statuses from SalesRender. |
+| [List Statuses](actions/list-statuses.md) | read | Retrieves statuses from SalesRender. |
 
 ### Target
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Targets](actions/list-targets.md) | GET | Retrieves targets from SalesRender. |
+| [List Targets](actions/list-targets.md) | read | Retrieves targets from SalesRender. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in SalesRender. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from SalesRender. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in SalesRender. |
+| [Create User](actions/create-user.md) | create | Creates a new user in SalesRender. |
+| [List Users](actions/list-users.md) | read | Retrieves users from SalesRender. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in SalesRender. |
 
 ### Warehouses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Warehouses](actions/list-warehouses.md) | GET | Retrieves warehouses from SalesRender. |
+| [List Warehouses](actions/list-warehouses.md) | read | Retrieves warehouses from SalesRender. |
 

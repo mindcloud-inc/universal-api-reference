@@ -3,28 +3,38 @@
 Retrieves a Stiply sign request by key.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/stiply/latest/actions/get-sign-request-by-key
+POST https://connect.mindcloud.co/v2/universal/apps/stiply/actions/get-sign-request-by-key/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stiply `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stiply `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stiply/latest/actions/get-sign-request-by-key?connectionId=$CONNECTION_ID&signRequestKey=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stiply/actions/get-sign-request-by-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "signRequestKey": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "signRequestKey": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/stiply/latest/actions/get-sign-request-by-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stiply/actions/get-sign-request-by-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "signRequestKey": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

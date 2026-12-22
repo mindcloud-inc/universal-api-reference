@@ -3,37 +3,41 @@
 Creates or updates customer ingest aliases in Metronome.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/metronome/latest/actions/set-customer-ingest-aliases
+POST https://connect.mindcloud.co/v2/universal/apps/metronome/actions/set-customer-ingest-aliases/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Metronome `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Metronome `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/metronome/latest/actions/set-customer-ingest-aliases" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/metronome/actions/set-customer-ingest-aliases/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": "string",
-  "ingestAliases[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "string",
+    "ingestAliases[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/metronome/latest/actions/set-customer-ingest-aliases', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/metronome/actions/set-customer-ingest-aliases/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "customerId": "string",
-    "ingestAliases[]": ["string"]
+    arguments: {
+      "customerId": "string",
+      "ingestAliases[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

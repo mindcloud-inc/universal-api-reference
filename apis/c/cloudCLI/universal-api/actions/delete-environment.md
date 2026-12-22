@@ -3,28 +3,38 @@
 Deletes an existing environment from Cloud CLI.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/delete-environment
+POST https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/delete-environment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cloud CLI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cloud CLI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/delete-environment?connectionId=$CONNECTION_ID&id=46ce370c-f611-40e0-9764-ed0032dc76fa" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/delete-environment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "46ce370c-f611-40e0-9764-ed0032dc76fa"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "46ce370c-f611-40e0-9764-ed0032dc76fa"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/delete-environment?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/delete-environment/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "46ce370c-f611-40e0-9764-ed0032dc76fa"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

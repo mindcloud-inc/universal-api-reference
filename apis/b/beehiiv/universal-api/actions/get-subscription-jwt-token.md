@@ -3,29 +3,40 @@
 Generates a subscription JWT token in Beehiiv.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/get-subscription-jwt-token
+POST https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/get-subscription-jwt-token/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Beehiiv `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Beehiiv `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/get-subscription-jwt-token?connectionId=$CONNECTION_ID&publicationId=string&subscriptionId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/get-subscription-jwt-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "publicationId": "string",
+    "subscriptionId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "publicationId": "string",
-  "subscriptionId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/beehiiv/latest/actions/get-subscription-jwt-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beehiiv/actions/get-subscription-jwt-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "publicationId": "string",
+      "subscriptionId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

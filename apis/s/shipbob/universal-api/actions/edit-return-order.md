@@ -3,49 +3,53 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/shipbob/latest/actions/edit-return-order
+POST https://connect.mindcloud.co/v2/universal/apps/shipbob/actions/edit-return-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ShipBob `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ShipBob `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/shipbob/latest/actions/edit-return-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shipbob/actions/edit-return-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "123456",
-  "fulfillmentCenter": {},
-  "fulfillmentCenter.id": 1,
-  "inventory[]": [
-    {}
-  ],
-  "inventory[].id": 1,
-  "inventory[].quantity": "1",
-  "inventory[].requestedAction": "0",
-  "referenceId": "RETURN101"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "123456",
+    "fulfillmentCenter": {},
+    "fulfillmentCenter.id": 1,
+    "inventory[]": [
+      {}
+    ],
+    "inventory[].id": 1,
+    "inventory[].quantity": "1",
+    "inventory[].requestedAction": "0",
+    "referenceId": "RETURN101"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shipbob/latest/actions/edit-return-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shipbob/actions/edit-return-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "123456",
-    "fulfillmentCenter": {},
-    "fulfillmentCenter.id": 1,
-    "inventory[]": [{}],
-    "inventory[].id": 1,
-    "inventory[].quantity": "1",
-    "inventory[].requestedAction": "0",
-    "referenceId": "RETURN101"
+    arguments: {
+      "id": "123456",
+      "fulfillmentCenter": {},
+      "fulfillmentCenter.id": 1,
+      "inventory[]": [{}],
+      "inventory[].id": 1,
+      "inventory[].quantity": "1",
+      "inventory[].requestedAction": "0",
+      "referenceId": "RETURN101"
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,49 +3,23 @@
 Sends transactional email through Routee's SendGrid compatibility layer.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/routee/latest/actions/send-transactional-email-via-sendgrid-compatibility-layer
+POST https://connect.mindcloud.co/v2/universal/apps/routee/actions/send-transactional-email-via-sendgrid-compatibility-layer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Routee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Routee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/routee/latest/actions/send-transactional-email-via-sendgrid-compatibility-layer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/routee/actions/send-transactional-email-via-sendgrid-compatibility-layer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "personalizations[].to[]": [
-    {}
-  ],
-  "personalizations[].to[].email": "ava@example.com",
-  "personalizations[].cc[].email": "ava@example.com",
-  "personalizations[].bcc[].email": "ava@example.com",
-  "attachments[].filename": "Ava Chen",
-  "attachments[].type": "string",
-  "attachments[].content": "string",
-  "replyTo.email": "ava@example.com",
-  "from": {},
-  "from.email": "ava@example.com",
-  "content[]": [
-    {}
-  ],
-  "content[].type": "string",
-  "content[].value": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/routee/latest/actions/send-transactional-email-via-sendgrid-compatibility-layer', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
-    "personalizations[].to[]": [{}],
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "personalizations[].to[]": [
+      {}
+    ],
     "personalizations[].to[].email": "ava@example.com",
     "personalizations[].cc[].email": "ava@example.com",
     "personalizations[].bcc[].email": "ava@example.com",
@@ -55,9 +29,39 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/routee/l
     "replyTo.email": "ava@example.com",
     "from": {},
     "from.email": "ava@example.com",
-    "content[]": [{}],
+    "content[]": [
+      {}
+    ],
     "content[].type": "string",
     "content[].value": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/routee/actions/send-transactional-email-via-sendgrid-compatibility-layer/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "personalizations[].to[]": [{}],
+      "personalizations[].to[].email": "ava@example.com",
+      "personalizations[].cc[].email": "ava@example.com",
+      "personalizations[].bcc[].email": "ava@example.com",
+      "attachments[].filename": "Ava Chen",
+      "attachments[].type": "string",
+      "attachments[].content": "string",
+      "replyTo.email": "ava@example.com",
+      "from": {},
+      "from.email": "ava@example.com",
+      "content[]": [{}],
+      "content[].type": "string",
+      "content[].value": "string"
+    }
   })
 });
 
@@ -66,7 +70,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

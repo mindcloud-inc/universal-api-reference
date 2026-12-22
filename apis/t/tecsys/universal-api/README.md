@@ -9,35 +9,42 @@ Search item master records in Tecsys DMS using the itopia web service.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Customers](actions/search-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tecsys/latest/actions/search-customers?connectionId=$CONNECTION_ID&customer=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tecsys/actions/search-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customer": "string"
+  }
+}'
 ```
 
 ## Actions (4)
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Customers](actions/search-customers.md) | GET |  |
+| [Search Customers](actions/search-customers.md) | read |  |
 
 ### Inventory Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Items](actions/search-items.md) | GET |  |
+| [Search Items](actions/search-items.md) | read |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Staging Order](actions/create-or-update-staging-order.md) | POST |  |
-| [Create Staging Order](actions/new-action1.md) | POST |  |
+| [Create or Update Staging Order](actions/create-or-update-staging-order.md) | create |  |
+| [Create Staging Order](actions/new-action1.md) | create |  |
 

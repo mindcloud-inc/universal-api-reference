@@ -3,28 +3,38 @@
 Counts admin users in a selected Poly Lens tenant.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/polycom/latest/actions/count-tenant-admins
+POST https://connect.mindcloud.co/v2/universal/apps/polycom/actions/count-tenant-admins/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Polycom `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Polycom `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/polycom/latest/actions/count-tenant-admins?connectionId=$CONNECTION_ID&variables.params.grants%5B0%5D.resourceId=500c2d28-df9c-491a-84d7-a02ff4b2036d" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/polycom/actions/count-tenant-admins/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.params.grants[0].resourceId": "500c2d28-df9c-491a-84d7-a02ff4b2036d"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "variables.params.grants[0].resourceId": "500c2d28-df9c-491a-84d7-a02ff4b2036d"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/polycom/latest/actions/count-tenant-admins?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/polycom/actions/count-tenant-admins/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "variables.params.grants[0].resourceId": "500c2d28-df9c-491a-84d7-a02ff4b2036d"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

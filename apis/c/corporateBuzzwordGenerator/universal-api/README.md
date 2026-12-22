@@ -11,22 +11,27 @@ Generate random corporate buzzwords and jargon
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Generate Corporate Buzzword](actions/generate-corporate-buzzword.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/corporateBuzzwordGenerator/latest/actions/generate-corporate-buzzword?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/corporateBuzzwordGenerator/actions/generate-corporate-buzzword/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Corporate Buzzword
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Corporate Buzzword](actions/generate-corporate-buzzword.md) | GET | Retrieves a random corporate buzzword phrase from Corporate Buzzword Generator. |
+| [Generate Corporate Buzzword](actions/generate-corporate-buzzword.md) | read | Retrieves a random corporate buzzword phrase from Corporate Buzzword Generator. |
 

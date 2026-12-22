@@ -11,126 +11,131 @@ Expensify is an expense management platform. This app wraps the Expensify Integr
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Policies](actions/list-policies.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/expensify/latest/actions/list-policies?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/expensify/actions/list-policies/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Domain Card
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Domain Cards](actions/list-domain-cards.md) | GET | Retrieves domain cards from Expensify. |
+| [List Domain Cards](actions/list-domain-cards.md) | read | Retrieves domain cards from Expensify. |
 
 ### Downloaded File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Generated File](actions/download-generated-file.md) | GET | Retrieves a generated file from Expensify. |
+| [Download Generated File](actions/download-generated-file.md) | read | Retrieves a generated file from Expensify. |
 
 ### Employee Sync Preview
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Dry Run Domain Group Assignment](actions/dry-run-domain-group-assignment.md) | GET | Retrieves a dry-run domain group assignment result from Expensify. |
-| [Dry Run Employee Sync](actions/dry-run-employee-sync.md) | GET | Retrieves a dry-run employee sync result from Expensify. |
-| [Dry Run Employee Sync From SFTP](actions/dry-run-employee-sync-from-sftp.md) | GET | Retrieves a dry-run employee sync from SFTP in Expensify. |
-| [Dry Run Employee Sync From URL](actions/dry-run-employee-sync-from-url.md) | GET | Retrieves a dry-run employee sync from a URL in Expensify. |
-| [Dry Run Employee Terminations](actions/dry-run-employee-terminations.md) | GET | Retrieves a dry-run employee termination result from Expensify. |
+| [Dry Run Domain Group Assignment](actions/dry-run-domain-group-assignment.md) | read | Retrieves a dry-run domain group assignment result from Expensify. |
+| [Dry Run Employee Sync](actions/dry-run-employee-sync.md) | read | Retrieves a dry-run employee sync result from Expensify. |
+| [Dry Run Employee Sync From SFTP](actions/dry-run-employee-sync-from-sftp.md) | read | Retrieves a dry-run employee sync from SFTP in Expensify. |
+| [Dry Run Employee Sync From URL](actions/dry-run-employee-sync-from-url.md) | read | Retrieves a dry-run employee sync from a URL in Expensify. |
+| [Dry Run Employee Terminations](actions/dry-run-employee-terminations.md) | read | Retrieves a dry-run employee termination result from Expensify. |
 
 ### Employee Sync Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Employees To Domain Groups](actions/assign-employees-to-domain-groups.md) | PUT | Updates employee domain group assignments in Expensify. |
-| [Sync Additional Policy Memberships](actions/sync-additional-policy-memberships.md) | PUT | Updates additional policy memberships in Expensify. |
-| [Sync Employee Default Tags](actions/sync-employee-default-tags.md) | PUT | Updates employee default tags in Expensify. |
-| [Sync Employee Primary Policies](actions/sync-employee-primary-policies.md) | PUT | Updates employee primary policies in Expensify. |
-| [Sync Employee Roles](actions/sync-employee-roles.md) | PUT | Updates employee roles in Expensify. |
-| [Sync Employees](actions/sync-employees.md) | PUT | Updates employees in Expensify. |
-| [Sync Employees From SFTP](actions/sync-employees-from-sftp.md) | PUT | Updates employees in Expensify from SFTP. |
-| [Sync Employees From URL](actions/sync-employees-from-url.md) | PUT | Updates employees in Expensify from a URL. |
-| [Terminate Employees](actions/terminate-employees.md) | PUT | Updates employee terminations in Expensify. |
+| [Assign Employees To Domain Groups](actions/assign-employees-to-domain-groups.md) | update | Updates employee domain group assignments in Expensify. |
+| [Sync Additional Policy Memberships](actions/sync-additional-policy-memberships.md) | update | Updates additional policy memberships in Expensify. |
+| [Sync Employee Default Tags](actions/sync-employee-default-tags.md) | update | Updates employee default tags in Expensify. |
+| [Sync Employee Primary Policies](actions/sync-employee-primary-policies.md) | update | Updates employee primary policies in Expensify. |
+| [Sync Employee Roles](actions/sync-employee-roles.md) | update | Updates employee roles in Expensify. |
+| [Sync Employees](actions/sync-employees.md) | update | Updates employees in Expensify. |
+| [Sync Employees From SFTP](actions/sync-employees-from-sftp.md) | update | Updates employees in Expensify from SFTP. |
+| [Sync Employees From URL](actions/sync-employees-from-url.md) | update | Updates employees in Expensify from a URL. |
+| [Terminate Employees](actions/terminate-employees.md) | update | Updates employee terminations in Expensify. |
 
 ### Expense
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Expenses](actions/create-expenses.md) | POST | Creates new expenses in Expensify. |
+| [Create Expenses](actions/create-expenses.md) | create | Creates new expenses in Expensify. |
 
 ### Expense Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Expense Rule](actions/create-expense-rule.md) | POST | Creates a new expense rule in Expensify. |
-| [Update Expense Rule](actions/update-expense-rule.md) | PUT | Updates an existing expense rule in Expensify. |
+| [Create Expense Rule](actions/create-expense-rule.md) | create | Creates a new expense rule in Expensify. |
+| [Update Expense Rule](actions/update-expense-rule.md) | update | Updates an existing expense rule in Expensify. |
 
 ### Generated File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Reports](actions/export-reports.md) | GET | Retrieves exported reports from Expensify. |
+| [Export Reports](actions/export-reports.md) | read | Retrieves exported reports from Expensify. |
 
 ### Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Policy](actions/create-policy.md) | POST | Creates a new policy in Expensify. |
-| [List Policies](actions/list-policies.md) | GET | Retrieves policies from Expensify. |
+| [Create Policy](actions/create-policy.md) | create | Creates a new policy in Expensify. |
+| [List Policies](actions/list-policies.md) | read | Retrieves policies from Expensify. |
 
 ### Policy Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Policy Categories](actions/update-policy-categories.md) | PUT | Updates policy categories in Expensify. |
+| [Update Policy Categories](actions/update-policy-categories.md) | update | Updates policy categories in Expensify. |
 
 ### Policy Details
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Policies](actions/get-policies.md) | GET | Retrieves specific policies from Expensify. |
+| [Get Policies](actions/get-policies.md) | read | Retrieves specific policies from Expensify. |
 
 ### Policy Report Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Policy Report Fields](actions/update-policy-report-fields.md) | PUT | Updates policy report fields in Expensify. |
+| [Update Policy Report Fields](actions/update-policy-report-fields.md) | update | Updates policy report fields in Expensify. |
 
 ### Policy Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Policy Tags](actions/update-policy-tags.md) | PUT | Updates policy tags in Expensify. |
+| [Update Policy Tags](actions/update-policy-tags.md) | update | Updates policy tags in Expensify. |
 
 ### Reconciliation File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run Reconciliation Export](actions/run-reconciliation-export.md) | GET | Retrieves a reconciliation export from Expensify. |
+| [Run Reconciliation Export](actions/run-reconciliation-export.md) | read | Retrieves a reconciliation export from Expensify. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Report](actions/create-report.md) | POST | Creates a new report in Expensify. |
+| [Create Report](actions/create-report.md) | create | Creates a new report in Expensify. |
 
 ### Report Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Report Status](actions/update-report-status.md) | PUT | Updates a report status in Expensify. |
+| [Update Report Status](actions/update-report-status.md) | update | Updates a report status in Expensify. |
 
 ### Tag Approver
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Tag Approvers](actions/update-tag-approvers.md) | PUT | Updates tag approvers in Expensify. |
+| [Update Tag Approvers](actions/update-tag-approvers.md) | update | Updates tag approvers in Expensify. |
 

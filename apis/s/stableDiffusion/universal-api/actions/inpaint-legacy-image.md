@@ -3,28 +3,30 @@
 Inpaints an image with the legacy Stable Diffusion endpoint.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/stableDiffusion/latest/actions/inpaint-legacy-image
+POST https://connect.mindcloud.co/v2/universal/apps/stableDiffusion/actions/inpaint-legacy-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stable Diffusion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stable Diffusion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stableDiffusion/latest/actions/inpaint-legacy-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stableDiffusion/actions/inpaint-legacy-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "image": "string",
-  "mode": "search",
-  "prompt": "string",
-  "search_prompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "image": "string",
+    "mode": "search",
+    "prompt": "string",
+    "search_prompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stableDiffusion/latest/actions/inpaint-legacy-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stableDiffusion/actions/inpaint-legacy-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stableDi
   },
   body: JSON.stringify({
     connectionId,
-    "image": "string",
-    "mode": "search",
-    "prompt": "string",
-    "search_prompt": "string"
+    arguments: {
+      "image": "string",
+      "mode": "search",
+      "prompt": "string",
+      "search_prompt": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -10,19 +10,21 @@ Automate PowerBI Robots playlist operations from MindCloud, including enabling, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Disable playlist](actions/disable-playlist.md):
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/robotsForPowerBI/latest/actions/disable-playlist" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/robotsForPowerBI/actions/disable-playlist/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "00000000-0000-0000-0000-000000000000"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "00000000-0000-0000-0000-000000000000"
+  }
 }'
 ```
 
@@ -30,14 +32,14 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/robotsForPowerBI/latest/a
 
 ### Playlist
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Disable playlist](actions/disable-playlist.md) | PUT | Disables a playlist in Robots for Power BI. |
-| [Enable playlist](actions/enable-playlist.md) | PUT | Enables a playlist in Robots for Power BI. |
+| [Disable playlist](actions/disable-playlist.md) | update | Disables a playlist in Robots for Power BI. |
+| [Enable playlist](actions/enable-playlist.md) | update | Enables a playlist in Robots for Power BI. |
 
 ### Playlist Execution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Execute playlist](actions/execute-playlist.md) | POST | Executes a playlist in Robots for Power BI. |
+| [Execute playlist](actions/execute-playlist.md) | create | Executes a playlist in Robots for Power BI. |
 

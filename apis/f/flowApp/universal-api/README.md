@@ -11,58 +11,63 @@ Webinar platform for managing Flow events, registrants, operators, surveys, and 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Operators](actions/list-operators.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flowApp/latest/actions/list-operators?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowApp/actions/list-operators/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Event Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Attendee Chat CSV](actions/get-attendee-chat-csv.md) | GET |  |
-| [Get Event Summary CSV](actions/get-event-summary-csv.md) | GET |  |
-| [Get Operator Chat CSV](actions/get-operator-chat-csv.md) | GET |  |
-| [Get Registrants CSV](actions/get-registrants-csv.md) | GET |  |
+| [Get Attendee Chat CSV](actions/get-attendee-chat-csv.md) | read |  |
+| [Get Event Summary CSV](actions/get-event-summary-csv.md) | read |  |
+| [Get Operator Chat CSV](actions/get-operator-chat-csv.md) | read |  |
+| [Get Registrants CSV](actions/get-registrants-csv.md) | read |  |
 
 ### Event Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST |  |
-| [Get Event](actions/get-event.md) | GET |  |
-| [List Events](actions/list-events.md) | GET |  |
+| [Create Event](actions/create-event.md) | create |  |
+| [Get Event](actions/get-event.md) | read |  |
+| [List Events](actions/list-events.md) | read |  |
 
 ### Operator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Operators](actions/list-operators.md) | GET |  |
+| [List Operators](actions/list-operators.md) | read |  |
 
 ### Registrant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Registrant](actions/create-registrant.md) | POST |  |
-| [List Registrants](actions/list-registrants.md) | GET |  |
+| [Create Registrant](actions/create-registrant.md) | create |  |
+| [List Registrants](actions/list-registrants.md) | read |  |
 
 ### Survey
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Surveys](actions/list-event-surveys.md) | GET |  |
+| [List Event Surveys](actions/list-event-surveys.md) | read |  |
 
 ### Survey Response Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Survey Responses CSV](actions/get-survey-responses-csv.md) | GET |  |
+| [Get Survey Responses CSV](actions/get-survey-responses-csv.md) | read |  |
 

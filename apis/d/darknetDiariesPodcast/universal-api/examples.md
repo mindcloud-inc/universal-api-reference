@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Darknet Diaries Podcast connection 
 Retrieves a podcast episode by GUID from Darknet Diaries Podcast.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/darknetDiariesPodcast/latest/actions/get-episode-by-guid?connectionId=$CONNECTION_ID&guid=prx_7057_cb64ead7-d1f0-41c4-885c-84ce8b3e42d9" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/darknetDiariesPodcast/actions/get-episode-by-guid/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "guid": "prx_7057_cb64ead7-d1f0-41c4-885c-84ce8b3e42d9"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "guid": "prx_7057_cb64ead7-d1f0-41c4-885c-84ce8b3e42d9"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/darknetDiariesPodcast/latest/actions/get-episode-by-guid?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/darknetDiariesPodcast/actions/get-episode-by-guid/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "guid": "prx_7057_cb64ead7-d1f0-41c4-885c-84ce8b3e42d9"
+    }
+  })
 });
 
 const { success, data } = await response.json();

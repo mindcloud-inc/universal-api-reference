@@ -3,28 +3,30 @@
 Creates a qualification requirement in Clicksign.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clicksign/latest/actions/create-qualification-requirement
+POST https://connect.mindcloud.co/v2/universal/apps/clicksign/actions/create-qualification-requirement/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clicksign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clicksign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clicksign/latest/actions/create-qualification-requirement" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clicksign/actions/create-qualification-requirement/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data.attributes.role": "string",
-  "data.relationships.document.data.id": "string",
-  "data.relationships.signer.data.id": "string",
-  "envelopeId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data.attributes.role": "string",
+    "data.relationships.document.data.id": "string",
+    "data.relationships.signer.data.id": "string",
+    "envelopeId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clicksign/latest/actions/create-qualification-requirement', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clicksign/actions/create-qualification-requirement/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clicksig
   },
   body: JSON.stringify({
     connectionId,
-    "data.attributes.role": "string",
-    "data.relationships.document.data.id": "string",
-    "data.relationships.signer.data.id": "string",
-    "envelopeId": "string"
+    arguments: {
+      "data.attributes.role": "string",
+      "data.relationships.document.data.id": "string",
+      "data.relationships.signer.data.id": "string",
+      "envelopeId": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Creates member share and portal URLs in Referral Rock.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/referralRock/latest/actions/create-member-access-urls
+POST https://connect.mindcloud.co/v2/universal/apps/referralRock/actions/create-member-access-urls/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Referral Rock `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Referral Rock `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/referralRock/latest/actions/create-member-access-urls" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/referralRock/actions/create-member-access-urls/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "memberQuery": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "memberQuery": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/referralRock/latest/actions/create-member-access-urls', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/referralRock/actions/create-member-access-urls/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/referral
   },
   body: JSON.stringify({
     connectionId,
-    "memberQuery": "string"
+    arguments: {
+      "memberQuery": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

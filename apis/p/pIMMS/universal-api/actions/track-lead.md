@@ -3,26 +3,28 @@
 Creates a new tracked lead event in PIMMS.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pIMMS/latest/actions/track-lead
+POST https://connect.mindcloud.co/v2/universal/apps/pIMMS/actions/track-lead/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PIMMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PIMMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pIMMS/latest/actions/track-lead" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pIMMS/actions/track-lead/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "clickId": "string",
-  "eventName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "clickId": "string",
+    "eventName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pIMMS/latest/actions/track-lead', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pIMMS/actions/track-lead/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pIMMS/la
   },
   body: JSON.stringify({
     connectionId,
-    "clickId": "string",
-    "eventName": "Ava Chen"
+    arguments: {
+      "clickId": "string",
+      "eventName": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

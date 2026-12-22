@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Api2Convert connection described in
 Retrieves active contract details from Api2Convert.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/api2Convert/latest/actions/get-contracts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/api2Convert/actions/get-contracts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/api2Convert/latest/actions/get-contracts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/api2Convert/actions/get-contracts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [Get Contracts action reference](actions/get-contracts.md), or [try
 Creates a new job in Api2Convert.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/api2Convert/latest/actions/create-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/api2Convert/actions/create-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "job": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "job": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/api2Convert/latest/actions/create-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/api2Convert/actions/create-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/api2Conv
   },
   body: JSON.stringify({
     connectionId,
-    "job": {}
+    arguments: {
+      "job": {}
+    }
   })
 });
 

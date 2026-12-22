@@ -3,31 +3,33 @@
 Extends a cache value TTL in Backendless.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/backendless/latest/actions/extend-cache-ttl
+POST https://connect.mindcloud.co/v2/universal/apps/backendless/actions/extend-cache-ttl/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Backendless `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Backendless `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/backendless/latest/actions/extend-cache-ttl" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/backendless/actions/extend-cache-ttl/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/backendless/latest/actions/extend-cache-ttl', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/backendless/actions/extend-cache-ttl/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

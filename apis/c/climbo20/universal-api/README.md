@@ -11,41 +11,46 @@ Manage Climbo agency clients, plans, and webhook subscriptions through the publi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Plans](actions/list-plans.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/climbo20/latest/actions/list-plans?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/climbo20/actions/list-plans/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Client](actions/add-client.md) | POST | Creates a new client in Climbo 2.0. |
-| [Change Client Plan](actions/change-client-plan.md) | PUT | Updates a client's plan in Climbo 2.0. |
-| [Change Client Status](actions/change-client-status.md) | PUT | Updates a client's status in Climbo 2.0. |
-| [Delete Client](actions/delete-client.md) | DELETE | Deletes a client from Climbo 2.0. |
-| [Get Client](actions/get-client.md) | GET | Retrieves a client from Climbo 2.0. |
-| [List Clients](actions/list-clients.md) | GET | Retrieves agency clients from Climbo 2.0. |
+| [Add Client](actions/add-client.md) | create | Creates a new client in Climbo 2.0. |
+| [Change Client Plan](actions/change-client-plan.md) | update | Updates a client's plan in Climbo 2.0. |
+| [Change Client Status](actions/change-client-status.md) | update | Updates a client's status in Climbo 2.0. |
+| [Delete Client](actions/delete-client.md) | delete | Deletes a client from Climbo 2.0. |
+| [Get Client](actions/get-client.md) | read | Retrieves a client from Climbo 2.0. |
+| [List Clients](actions/list-clients.md) | read | Retrieves agency clients from Climbo 2.0. |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Plan](actions/get-plan.md) | GET | Retrieves a subscription plan from Climbo 2.0. |
-| [List Plans](actions/list-plans.md) | GET | Retrieves subscription plans from Climbo 2.0. |
+| [Get Plan](actions/get-plan.md) | read | Retrieves a subscription plan from Climbo 2.0. |
+| [List Plans](actions/list-plans.md) | read | Retrieves subscription plans from Climbo 2.0. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subscription](actions/create-subscription.md) | POST | Creates a webhook subscription in Climbo 2.0. |
-| [Delete Subscription](actions/delete-subscription.md) | DELETE | Deletes a webhook subscription from Climbo 2.0. |
+| [Create Subscription](actions/create-subscription.md) | create | Creates a webhook subscription in Climbo 2.0. |
+| [Delete Subscription](actions/delete-subscription.md) | delete | Deletes a webhook subscription from Climbo 2.0. |
 

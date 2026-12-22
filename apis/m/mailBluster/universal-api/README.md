@@ -11,51 +11,56 @@ Manage MailBluster email marketing resources including leads, custom fields, pro
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Fields](actions/list-fields.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailBluster/latest/actions/list-fields?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailBluster/actions/list-fields/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fields](actions/list-fields.md) | GET | Retrieves all custom fields from MailBluster. |
+| [List Fields](actions/list-fields.md) | read | Retrieves all custom fields from MailBluster. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lead](actions/create-lead.md) | POST | Creates a new lead in MailBluster. |
-| [Delete Lead](actions/delete-lead.md) | DELETE | Deletes an existing lead from MailBluster by lead hash. |
-| [Get Lead](actions/get-lead.md) | GET | Retrieves a lead from MailBluster by lead hash. |
-| [Update Lead](actions/update-lead.md) | PUT | Updates an existing lead in MailBluster by lead hash. |
+| [Create Lead](actions/create-lead.md) | create | Creates a new lead in MailBluster. |
+| [Delete Lead](actions/delete-lead.md) | delete | Deletes an existing lead from MailBluster by lead hash. |
+| [Get Lead](actions/get-lead.md) | read | Retrieves a lead from MailBluster by lead hash. |
+| [Update Lead](actions/update-lead.md) | update | Updates an existing lead in MailBluster by lead hash. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in MailBluster. |
-| [Delete Order](actions/delete-order.md) | DELETE | Deletes an existing order from MailBluster. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from MailBluster. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves a page of orders from MailBluster. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in MailBluster. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in MailBluster. |
+| [Delete Order](actions/delete-order.md) | delete | Deletes an existing order from MailBluster. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from MailBluster. |
+| [List Orders](actions/list-orders.md) | read | Retrieves a page of orders from MailBluster. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in MailBluster. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in MailBluster. |
-| [Delete Product](actions/delete-product.md) | DELETE | Deletes an existing product from MailBluster. |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from MailBluster. |
-| [List Products](actions/list-products.md) | GET | Retrieves a page of products from MailBluster. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in MailBluster. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in MailBluster. |
+| [Delete Product](actions/delete-product.md) | delete | Deletes an existing product from MailBluster. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from MailBluster. |
+| [List Products](actions/list-products.md) | read | Retrieves a page of products from MailBluster. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in MailBluster. |
 

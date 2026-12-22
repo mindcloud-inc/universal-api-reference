@@ -3,26 +3,28 @@
 Creates ticket QR code data and ticket ID in Ticket Generator.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ticketGenerator/latest/actions/create-ticket-qr-data
+POST https://connect.mindcloud.co/v2/universal/apps/ticketGenerator/actions/create-ticket-qr-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ticket Generator `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ticket Generator `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ticketGenerator/latest/actions/create-ticket-qr-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ticketGenerator/actions/create-ticket-qr-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventId": "string",
-  "width": "300"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventId": "string",
+    "width": "300"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ticketGenerator/latest/actions/create-ticket-qr-data', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ticketGenerator/actions/create-ticket-qr-data/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ticketGe
   },
   body: JSON.stringify({
     connectionId,
-    "eventId": "string",
-    "width": "300"
+    arguments: {
+      "eventId": "string",
+      "width": "300"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

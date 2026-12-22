@@ -3,25 +3,27 @@
 Creates a new order for a job in VSCO Workspace.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vSCOWorkspace/latest/actions/create-order-for-job
+POST https://connect.mindcloud.co/v2/universal/apps/vSCOWorkspace/actions/create-order-for-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a VSCO Workspace `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a VSCO Workspace `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vSCOWorkspace/latest/actions/create-order-for-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vSCOWorkspace/actions/create-order-for-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jobId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vSCOWorkspace/latest/actions/create-order-for-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vSCOWorkspace/actions/create-order-for-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vSCOWork
   },
   body: JSON.stringify({
     connectionId,
-    "jobId": "string"
+    arguments: {
+      "jobId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

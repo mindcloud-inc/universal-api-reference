@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/release-payment
+POST https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/release-payment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Acumatica `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Acumatica `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/release-payment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/release-payment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entity.Type.value": "Payment",
-  "entity.ReferenceNbr.value": "000123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entity.Type.value": "Payment",
+    "entity.ReferenceNbr.value": "000123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/acumatica/latest/actions/release-payment', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/acumatica/actions/release-payment/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "entity.Type.value": "Payment",
-    "entity.ReferenceNbr.value": "000123"
+    arguments: {
+      "entity.Type.value": "Payment",
+      "entity.ReferenceNbr.value": "000123"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Shippo - Legacy connection describe
 Retrieves carrier accounts connected to your Shippo account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shippo/latest/actions/list-carrier-accounts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shippo/actions/list-carrier-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shippo/latest/actions/list-carrier-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shippo/actions/list-carrier-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -71,23 +80,25 @@ See the full [List Carrier Accounts action reference](actions/list-carrier-accou
 Creates a shipping label in one Shippo API call.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shippo/latest/actions/create-insta-label" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shippo/actions/create-insta-label/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shippo/latest/actions/create-insta-label', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shippo/actions/create-insta-label/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -11,57 +11,64 @@ Enrich person, company, and IP data with People Data Labs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Clean Location](actions/clean-location.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/peopleDataLabs/latest/actions/clean-location?connectionId=$CONNECTION_ID&location=san%20francisco%2C%20california%2C%20united%20states" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peopleDataLabs/actions/clean-location/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "location": "san francisco, california, united states"
+  }
+}'
 ```
 
 ## Actions (11)
 
 ### Autocomplete Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Autocomplete](actions/autocomplete.md) | GET |  |
+| [Autocomplete](actions/autocomplete.md) | read |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Enrich Companies](actions/bulk-enrich-companies.md) | GET |  |
-| [Clean Company](actions/clean-company.md) | GET |  |
-| [Enrich Company](actions/enrich-company.md) | GET |  |
-| [Search Companies](actions/search-companies.md) | GET |  |
+| [Bulk Enrich Companies](actions/bulk-enrich-companies.md) | read |  |
+| [Clean Company](actions/clean-company.md) | read |  |
+| [Enrich Company](actions/enrich-company.md) | read |  |
+| [Search Companies](actions/search-companies.md) | read |  |
 
 ### Ip
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich IP](actions/enrich-ip.md) | GET |  |
+| [Enrich IP](actions/enrich-ip.md) | read |  |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clean Location](actions/clean-location.md) | GET |  |
+| [Clean Location](actions/clean-location.md) | read |  |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Enrich People](actions/bulk-enrich-people.md) | GET |  |
-| [Enrich Person](actions/enrich-person.md) | GET |  |
-| [Search People](actions/search-people.md) | GET |  |
+| [Bulk Enrich People](actions/bulk-enrich-people.md) | read |  |
+| [Enrich Person](actions/enrich-person.md) | read |  |
+| [Search People](actions/search-people.md) | read |  |
 
 ### School
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clean School](actions/clean-school.md) | GET |  |
+| [Clean School](actions/clean-school.md) | read |  |
 

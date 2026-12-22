@@ -3,28 +3,38 @@
 Retrieves a specific environment from Flatfile.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/get-environment
+POST https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/get-environment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Flatfile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Flatfile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/get-environment?connectionId=$CONNECTION_ID&environmentId=us_env_EDBDJn35" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/get-environment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "environmentId": "us_env_EDBDJn35"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "environmentId": "us_env_EDBDJn35"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/get-environment?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/get-environment/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "environmentId": "us_env_EDBDJn35"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

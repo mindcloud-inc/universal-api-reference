@@ -3,26 +3,28 @@
 Initializes an image upload in LinkedIn.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/linkedin/latest/actions/initialize-image-upload
+POST https://connect.mindcloud.co/v2/universal/apps/linkedin/actions/initialize-image-upload/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LinkedIn `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LinkedIn `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linkedin/latest/actions/initialize-image-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkedin/actions/initialize-image-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "initializeUploadRequest": {},
-  "initializeUploadRequest.owner": "urn:li:person:vdyhqnicOV"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "initializeUploadRequest": {},
+    "initializeUploadRequest.owner": "urn:li:person:vdyhqnicOV"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkedin/latest/actions/initialize-image-upload', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkedin/actions/initialize-image-upload/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/linkedin
   },
   body: JSON.stringify({
     connectionId,
-    "initializeUploadRequest": {},
-    "initializeUploadRequest.owner": "urn:li:person:vdyhqnicOV"
+    arguments: {
+      "initializeUploadRequest": {},
+      "initializeUploadRequest.owner": "urn:li:person:vdyhqnicOV"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

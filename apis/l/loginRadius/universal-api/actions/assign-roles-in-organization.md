@@ -3,37 +3,41 @@
 Updates a user's organization roles in LoginRadius.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/assign-roles-in-organization
+POST https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/assign-roles-in-organization/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LoginRadius `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LoginRadius `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/assign-roles-in-organization" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/assign-roles-in-organization/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orgId": "string",
-  "roleId": "string",
-  "uid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orgId": "string",
+    "roleId": "string",
+    "uid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/assign-roles-in-organization', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/assign-roles-in-organization/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "orgId": "string",
-    "roleId": "string",
-    "uid": "string"
+    arguments: {
+      "orgId": "string",
+      "roleId": "string",
+      "uid": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,105 +11,110 @@ Robopost helps teams create, schedule, publish, and automate social media conten
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate API Key](actions/validate-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/robopost/latest/actions/validate-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/robopost/actions/validate-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Aggregated Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Aggregated Analytics by ID](actions/get-aggregated-analytics-by-id.md) | GET | Retrieves aggregated analytics from Robopost by ID. |
-| [List Aggregated Analytics](actions/list-aggregated-analytics.md) | GET | Retrieves aggregated analytics from Robopost. |
+| [Get Aggregated Analytics by ID](actions/get-aggregated-analytics-by-id.md) | read | Retrieves aggregated analytics from Robopost by ID. |
+| [List Aggregated Analytics](actions/list-aggregated-analytics.md) | read | Retrieves aggregated analytics from Robopost. |
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Channels](actions/list-channels.md) | GET | Retrieves channels from Robopost. |
+| [List Channels](actions/list-channels.md) | read | Retrieves channels from Robopost. |
 
 ### Health Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping](actions/ping.md) | GET | Retrieves health check status from Robopost. |
+| [Ping](actions/ping.md) | read | Retrieves health check status from Robopost. |
 
 ### Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Media](actions/upload-media.md) | POST | Uploads media to Robopost. |
+| [Upload Media](actions/upload-media.md) | create | Uploads media to Robopost. |
 
 ### Post Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Post Collections](actions/list-post-collections.md) | GET | Retrieves post collections from Robopost. |
+| [List Post Collections](actions/list-post-collections.md) | read | Retrieves post collections from Robopost. |
 
 ### Scheduled Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scheduled Posts](actions/create-scheduled-posts.md) | POST | Creates scheduled posts in Robopost. |
+| [Create Scheduled Posts](actions/create-scheduled-posts.md) | create | Creates scheduled posts in Robopost. |
 
 ### Social Inbox Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Social Inbox Item](actions/get-social-inbox-item.md) | GET | Retrieves a social inbox item from Robopost. |
-| [List Social Inbox Items](actions/list-social-inbox-items.md) | GET | Retrieves social inbox items from Robopost. |
+| [Get Social Inbox Item](actions/get-social-inbox-item.md) | read | Retrieves a social inbox item from Robopost. |
+| [List Social Inbox Items](actions/list-social-inbox-items.md) | read | Retrieves social inbox items from Robopost. |
 
 ### Social Inbox Thread
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List GMB Threads for One Channel](actions/list-gmb-threads-for-one-channel.md) | GET | Retrieves Google Business threads for one Robopost channel. |
-| [List Social Inbox Threads Grouped by Post](actions/list-social-inbox-threads-grouped-by-post.md) | GET | Retrieves social inbox threads grouped by post from Robopost. |
+| [List GMB Threads for One Channel](actions/list-gmb-threads-for-one-channel.md) | read | Retrieves Google Business threads for one Robopost channel. |
+| [List Social Inbox Threads Grouped by Post](actions/list-social-inbox-threads-grouped-by-post.md) | read | Retrieves social inbox threads grouped by post from Robopost. |
 
 ### Social Inbox Unread Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Unread Count](actions/get-unread-count.md) | GET | Retrieves the unread inbox count from Robopost. |
+| [Get Unread Count](actions/get-unread-count.md) | read | Retrieves the unread inbox count from Robopost. |
 
 ### Social Inbox Unread Counts By Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Unread Count by Channel](actions/get-unread-count-by-channel.md) | GET | Retrieves unread inbox counts by channel from Robopost. |
+| [Get Unread Count by Channel](actions/get-unread-count-by-channel.md) | read | Retrieves unread inbox counts by channel from Robopost. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate API Key](actions/validate-api-key.md) | GET | Retrieves API key validation details from Robopost. |
+| [Validate API Key](actions/validate-api-key.md) | read | Retrieves API key validation details from Robopost. |
 
 ### Video Series
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Video Series](actions/create-video-series.md) | POST | Creates a video series in Robopost. |
-| [Delete Video Series](actions/delete-video-series.md) | DELETE | Deletes an existing video series from Robopost. |
-| [Get Video Series](actions/get-video-series.md) | GET | Retrieves a video series from Robopost. |
-| [List Video Series](actions/list-video-series.md) | GET | Retrieves video series from Robopost. |
-| [Update Video Series](actions/update-video-series.md) | PUT | Updates an existing video series in Robopost. |
+| [Create Video Series](actions/create-video-series.md) | create | Creates a video series in Robopost. |
+| [Delete Video Series](actions/delete-video-series.md) | delete | Deletes an existing video series from Robopost. |
+| [Get Video Series](actions/get-video-series.md) | read | Retrieves a video series from Robopost. |
+| [List Video Series](actions/list-video-series.md) | read | Retrieves video series from Robopost. |
+| [Update Video Series](actions/update-video-series.md) | update | Updates an existing video series in Robopost. |
 
 ### Video Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Video Task](actions/cancel-video-task.md) | DELETE | Deletes an existing video task from Robopost. |
-| [Create Video Generation Task](actions/create-video-generation-task.md) | POST | Creates a video generation task in Robopost. |
-| [Get Video Task](actions/get-video-task.md) | GET | Retrieves a video task from Robopost. |
-| [Get Video Task Details](actions/get-video-task-details.md) | GET | Retrieves video task details from Robopost. |
-| [List Video Tasks](actions/list-video-tasks.md) | GET | Retrieves video tasks from Robopost. |
+| [Cancel Video Task](actions/cancel-video-task.md) | delete | Deletes an existing video task from Robopost. |
+| [Create Video Generation Task](actions/create-video-generation-task.md) | create | Creates a video generation task in Robopost. |
+| [Get Video Task](actions/get-video-task.md) | read | Retrieves a video task from Robopost. |
+| [Get Video Task Details](actions/get-video-task-details.md) | read | Retrieves video task details from Robopost. |
+| [List Video Tasks](actions/list-video-tasks.md) | read | Retrieves video tasks from Robopost. |
 

@@ -3,31 +3,33 @@
 Creates an app authentication in Shuffler.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/shuffler/latest/actions/create-app-authentication
+POST https://connect.mindcloud.co/v2/universal/apps/shuffler/actions/create-app-authentication/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shuffler `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shuffler `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shuffler/latest/actions/create-app-authentication" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shuffler/actions/create-app-authentication/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shuffler/latest/actions/create-app-authentication', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shuffler/actions/create-app-authentication/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

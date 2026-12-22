@@ -11,52 +11,57 @@ Plan routes, optimize deliveries, manage visits, and track drivers and vehicles 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/simpliRoute/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simpliRoute/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves the authenticated account from SimpliRoute. |
+| [Get Account](actions/get-account.md) | read | Retrieves the authenticated account from SimpliRoute. |
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Vehicle](actions/create-vehicle.md) | POST | Creates a new vehicle in SimpliRoute. |
-| [Delete Vehicle](actions/delete-vehicle.md) | DELETE | Deletes an existing vehicle from SimpliRoute. |
-| [Update Vehicle](actions/update-vehicle.md) | PUT | Updates an existing vehicle in SimpliRoute. |
+| [Create Vehicle](actions/create-vehicle.md) | create | Creates a new vehicle in SimpliRoute. |
+| [Delete Vehicle](actions/delete-vehicle.md) | delete | Deletes an existing vehicle from SimpliRoute. |
+| [Update Vehicle](actions/update-vehicle.md) | update | Updates an existing vehicle in SimpliRoute. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a driver from SimpliRoute by ID. |
-| [List Users](actions/list-users.md) | GET | Retrieves drivers from SimpliRoute. |
+| [Get User](actions/get-user.md) | read | Retrieves a driver from SimpliRoute by ID. |
+| [List Users](actions/list-users.md) | read | Retrieves drivers from SimpliRoute. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new driver in SimpliRoute. |
-| [Delete User](actions/delete-user.md) | DELETE | Deletes an existing driver from SimpliRoute. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing driver in SimpliRoute. |
+| [Create User](actions/create-user.md) | create | Creates a new driver in SimpliRoute. |
+| [Delete User](actions/delete-user.md) | delete | Deletes an existing driver from SimpliRoute. |
+| [Update User](actions/update-user.md) | update | Updates an existing driver in SimpliRoute. |
 
 ### Vehicle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vehicle](actions/get-vehicle.md) | GET | Retrieves a vehicle from SimpliRoute by ID. |
-| [List Vehicles](actions/list-vehicles.md) | GET | Retrieves vehicles from SimpliRoute. |
+| [Get Vehicle](actions/get-vehicle.md) | read | Retrieves a vehicle from SimpliRoute by ID. |
+| [List Vehicles](actions/list-vehicles.md) | read | Retrieves vehicles from SimpliRoute. |
 

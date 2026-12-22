@@ -3,35 +3,39 @@
 Converts an optimized image in Tinify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/tinify/latest/actions/convert-image
+POST https://connect.mindcloud.co/v2/universal/apps/tinify/actions/convert-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Tinify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Tinify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/tinify/latest/actions/convert-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tinify/actions/convert-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "outputId": "zr1jp6xybr82ge0s683x67rgwsawjw4z",
-  "convert.type": "image/webp"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "outputId": "zr1jp6xybr82ge0s683x67rgwsawjw4z",
+    "convert.type": "image/webp"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tinify/latest/actions/convert-image', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tinify/actions/convert-image/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "outputId": "zr1jp6xybr82ge0s683x67rgwsawjw4z",
-    "convert.type": "image/webp"
+    arguments: {
+      "outputId": "zr1jp6xybr82ge0s683x67rgwsawjw4z",
+      "convert.type": "image/webp"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

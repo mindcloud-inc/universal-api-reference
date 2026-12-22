@@ -11,54 +11,59 @@ All-in-one AI platform for text generation, image generation, video generation, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Presets](actions/list-presets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/easyPeasyAI/latest/actions/list-presets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyPeasyAI/actions/list-presets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Chat
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chat Completions](actions/chat-completions.md) | POST | Creates a chat completion in Easy-Peasy.AI. |
+| [Chat Completions](actions/chat-completions.md) | create | Creates a chat completion in Easy-Peasy.AI. |
 
 ### Sound
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Sound Effect](actions/generate-sound-effect.md) | POST | Generates a sound effect in Easy-Peasy.AI. |
+| [Generate Sound Effect](actions/generate-sound-effect.md) | create | Generates a sound effect in Easy-Peasy.AI. |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Presets](actions/list-presets.md) | GET | Retrieves text generation presets from Easy-Peasy.AI. |
+| [List Presets](actions/list-presets.md) | read | Retrieves text generation presets from Easy-Peasy.AI. |
 
 ### Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Text](actions/generate-text.md) | POST | Generates text in Easy-Peasy.AI from a preset. |
-| [Generate Text-to-Speech](actions/generate-text-to-speech.md) | POST | Generates speech audio in Easy-Peasy.AI from text. |
+| [Generate Text](actions/generate-text.md) | create | Generates text in Easy-Peasy.AI from a preset. |
+| [Generate Text-to-Speech](actions/generate-text-to-speech.md) | create | Generates speech audio in Easy-Peasy.AI from text. |
 
 ### Tts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get TTS Configuration](actions/get-tts-configuration.md) | GET | Retrieves TTS voice configuration from Easy-Peasy.AI. |
-| [Get TTS Voices](actions/get-tts-voices.md) | GET | Retrieves TTS voices from Easy-Peasy.AI. |
+| [Get TTS Configuration](actions/get-tts-configuration.md) | read | Retrieves TTS voice configuration from Easy-Peasy.AI. |
+| [Get TTS Voices](actions/get-tts-voices.md) | read | Retrieves TTS voices from Easy-Peasy.AI. |
 
 ### Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Talking Video](actions/generate-talking-video.md) | POST | Generates a talking video in Easy-Peasy.AI. |
+| [Generate Talking Video](actions/generate-talking-video.md) | create | Generates a talking video in Easy-Peasy.AI. |
 

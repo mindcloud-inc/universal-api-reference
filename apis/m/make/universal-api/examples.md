@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Make connection described in [authe
 Returns current authorization details for the authenticated user, including the token scopes and authentication method used.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/make/latest/actions/get-current-authorization?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/make/actions/get-current-authorization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/make/latest/actions/get-current-authorization?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/make/actions/get-current-authorization/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [Get Current Authorization action reference](actions/get-current-au
 Creates a scenario folder in the specified team.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/make/latest/actions/create-scenario-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/make/actions/create-scenario-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "teamId": 1,
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": 1,
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/make/latest/actions/create-scenario-folder', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/make/actions/create-scenario-folder/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/make/lat
   },
   body: JSON.stringify({
     connectionId,
-    "teamId": 1,
-    "name": "Ava Chen"
+    arguments: {
+      "teamId": 1,
+      "name": "Ava Chen"
+    }
   })
 });
 

@@ -3,33 +3,37 @@
 Updates an existing blacklist in Magileads.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/magileads/latest/actions/update-blacklist
+POST https://connect.mindcloud.co/v2/universal/apps/magileads/actions/update-blacklist/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Magileads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Magileads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/magileads/latest/actions/update-blacklist" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/magileads/actions/update-blacklist/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "blacklist_id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "blacklist_id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/magileads/latest/actions/update-blacklist', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/magileads/actions/update-blacklist/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "blacklist_id": 1
+    arguments: {
+      "blacklist_id": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

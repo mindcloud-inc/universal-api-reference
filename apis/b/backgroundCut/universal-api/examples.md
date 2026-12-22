@@ -7,17 +7,19 @@ These examples use the MindCloud API key and BackgroundCut connection described 
 Generates an alpha mask in BackgroundCut from a base64 image.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/backgroundCut/latest/actions/generate-alpha-mask-from-base64-v2" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/backgroundCut/actions/generate-alpha-mask-from-base64-v2/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageFileB64": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageFileB64": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/backgroundCut/latest/actions/generate-alpha-mask-from-base64-v2', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/backgroundCut/actions/generate-alpha-mask-from-base64-v2/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/backgrou
   },
   body: JSON.stringify({
     connectionId,
-    "imageFileB64": "string"
+    arguments: {
+      "imageFileB64": "string"
+    }
   })
 });
 

@@ -11,70 +11,75 @@ Send, sign, and manage envelopes, templates, and signed documents
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Envelopes](actions/list-envelopes.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/signPlus/latest/actions/list-envelopes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signPlus/actions/list-envelopes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Annotation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Envelope Annotation](actions/add-envelope-annotation.md) | POST |  |
-| [List Envelope Annotations](actions/list-envelope-annotations.md) | GET |  |
+| [Add Envelope Annotation](actions/add-envelope-annotation.md) | create |  |
+| [List Envelope Annotations](actions/list-envelope-annotations.md) | read |  |
 
 ### Certificate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Envelope Certificate](actions/get-envelope-certificate.md) | GET |  |
+| [Get Envelope Certificate](actions/get-envelope-certificate.md) | read |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Envelope Document](actions/add-envelope-document.md) | POST |  |
-| [Get Envelope Document](actions/get-envelope-document.md) | GET |  |
-| [List Envelope Documents](actions/list-envelope-documents.md) | GET |  |
+| [Add Envelope Document](actions/add-envelope-document.md) | create |  |
+| [Get Envelope Document](actions/get-envelope-document.md) | read |  |
+| [List Envelope Documents](actions/list-envelope-documents.md) | read |  |
 
 ### Envelope
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Envelope Signing Steps](actions/add-envelope-signing-steps.md) | PUT |  |
-| [Create Envelope](actions/create-envelope.md) | POST |  |
-| [Create Envelope from Template](actions/create-envelope-from-template.md) | POST |  |
-| [Duplicate Envelope](actions/duplicate-envelope.md) | POST |  |
-| [Get Envelope](actions/get-envelope.md) | GET |  |
-| [List Envelopes](actions/list-envelopes.md) | GET |  |
-| [Rename Envelope](actions/rename-envelope.md) | PUT |  |
-| [Send Envelope](actions/send-envelope.md) | PUT |  |
-| [Set Envelope Comment](actions/set-envelope-comment.md) | PUT |  |
-| [Set Envelope Dynamic Fields](actions/set-envelope-dynamic-fields.md) | PUT |  |
-| [Set Envelope Expiration Date](actions/set-envelope-expiration-date.md) | PUT |  |
-| [Set Envelope Legality Level](actions/set-envelope-legality-level.md) | PUT |  |
-| [Set Envelope Notification](actions/set-envelope-notification.md) | PUT |  |
-| [Void Envelope](actions/void-envelope.md) | PUT |  |
+| [Add Envelope Signing Steps](actions/add-envelope-signing-steps.md) | update |  |
+| [Create Envelope](actions/create-envelope.md) | create |  |
+| [Create Envelope from Template](actions/create-envelope-from-template.md) | create |  |
+| [Duplicate Envelope](actions/duplicate-envelope.md) | create |  |
+| [Get Envelope](actions/get-envelope.md) | read |  |
+| [List Envelopes](actions/list-envelopes.md) | read |  |
+| [Rename Envelope](actions/rename-envelope.md) | update |  |
+| [Send Envelope](actions/send-envelope.md) | update |  |
+| [Set Envelope Comment](actions/set-envelope-comment.md) | update |  |
+| [Set Envelope Dynamic Fields](actions/set-envelope-dynamic-fields.md) | update |  |
+| [Set Envelope Expiration Date](actions/set-envelope-expiration-date.md) | update |  |
+| [Set Envelope Legality Level](actions/set-envelope-legality-level.md) | update |  |
+| [Set Envelope Notification](actions/set-envelope-notification.md) | update |  |
+| [Void Envelope](actions/void-envelope.md) | update |  |
 
 ### Signed Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Signed Document](actions/get-signed-document.md) | GET |  |
-| [List Signed Documents](actions/list-signed-documents.md) | GET |  |
+| [Get Signed Document](actions/get-signed-document.md) | read |  |
+| [List Signed Documents](actions/list-signed-documents.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST |  |
-| [Get Template](actions/get-template.md) | GET |  |
+| [Create Template](actions/create-template.md) | create |  |
+| [Get Template](actions/get-template.md) | read |  |
 

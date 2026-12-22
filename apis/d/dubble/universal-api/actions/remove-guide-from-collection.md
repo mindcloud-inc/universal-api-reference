@@ -3,29 +3,40 @@
 Removes a guide from a collection in Dubble.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/dubble/latest/actions/remove-guide-from-collection
+POST https://connect.mindcloud.co/v2/universal/apps/dubble/actions/remove-guide-from-collection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dubble `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dubble `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/dubble/latest/actions/remove-guide-from-collection?connectionId=$CONNECTION_ID&collectionId=string&guideId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dubble/actions/remove-guide-from-collection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collectionId": "string",
+    "guideId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "collectionId": "string",
-  "guideId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dubble/latest/actions/remove-guide-from-collection?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dubble/actions/remove-guide-from-collection/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "collectionId": "string",
+      "guideId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

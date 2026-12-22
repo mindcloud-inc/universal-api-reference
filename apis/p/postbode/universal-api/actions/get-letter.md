@@ -3,29 +3,40 @@
 Retrieves a letter from a specific Postbode mailbox.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/postbode/latest/actions/get-letter
+POST https://connect.mindcloud.co/v2/universal/apps/postbode/actions/get-letter/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Postbode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Postbode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/postbode/latest/actions/get-letter?connectionId=$CONNECTION_ID&mailboxId=155198&letterId=2486674" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postbode/actions/get-letter/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mailboxId": "155198",
+    "letterId": "2486674"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "mailboxId": "155198",
-  "letterId": "2486674"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/postbode/latest/actions/get-letter?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postbode/actions/get-letter/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "mailboxId": "155198",
+      "letterId": "2486674"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

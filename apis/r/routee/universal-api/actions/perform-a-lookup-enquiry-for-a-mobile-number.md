@@ -3,25 +3,27 @@
 Creates a number lookup request in Routee.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/routee/latest/actions/perform-a-lookup-enquiry-for-a-mobile-number
+POST https://connect.mindcloud.co/v2/universal/apps/routee/actions/perform-a-lookup-enquiry-for-a-mobile-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Routee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Routee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/routee/latest/actions/perform-a-lookup-enquiry-for-a-mobile-number" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/routee/actions/perform-a-lookup-enquiry-for-a-mobile-number/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "to": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "to": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/routee/latest/actions/perform-a-lookup-enquiry-for-a-mobile-number', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/routee/actions/perform-a-lookup-enquiry-for-a-mobile-number/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/routee/l
   },
   body: JSON.stringify({
     connectionId,
-    "to": "string"
+    arguments: {
+      "to": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

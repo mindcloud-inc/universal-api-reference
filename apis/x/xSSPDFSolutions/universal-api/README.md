@@ -11,20 +11,22 @@ PDF document automation tools from Cross Service Solutions, including PDF merge,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Ask PDF With AI](actions/ask-pdf-with-ai.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xSSPDFSolutions/latest/actions/ask-pdf-with-ai" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xSSPDFSolutions/actions/ask-pdf-with-ai/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "Upload a PDF, or use the default sample PDF URL.",
-  "questtext": "Ask a question about the PDF."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "Upload a PDF, or use the default sample PDF URL.",
+    "questtext": "Ask a question about the PDF."
+  }
 }'
 ```
 
@@ -32,49 +34,49 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/xSSPDFSolutions/latest/a
 
 ### Compressed Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Compress PDF](actions/compress-pdf.md) | POST | Creates a compressed PDF in XSS PDF Solutions. |
+| [Compress PDF](actions/compress-pdf.md) | create | Creates a compressed PDF in XSS PDF Solutions. |
 
 ### Converted Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert to PDF](actions/convert-to-pdf.md) | POST | Creates a PDF in XSS PDF Solutions. |
+| [Convert to PDF](actions/convert-to-pdf.md) | create | Creates a PDF in XSS PDF Solutions. |
 
 ### Flattened Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Flatten PDF](actions/flatten-pdf.md) | POST | Creates a flattened PDF in XSS PDF Solutions. |
+| [Flatten PDF](actions/flatten-pdf.md) | create | Creates a flattened PDF in XSS PDF Solutions. |
 
 ### Merged Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Merge Multiple PDFs](actions/merge-multiple-pd-fs.md) | POST | Creates a merged PDF in XSS PDF Solutions. |
+| [Merge Multiple PDFs](actions/merge-multiple-pd-fs.md) | create | Creates a merged PDF in XSS PDF Solutions. |
 
 ### Pdf Ai Question
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ask PDF With AI](actions/ask-pdf-with-ai.md) | POST | Creates answers from a PDF in XSS PDF Solutions. |
+| [Ask PDF With AI](actions/ask-pdf-with-ai.md) | create | Creates answers from a PDF in XSS PDF Solutions. |
 
 ### Pdf Without Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove Metadata from PDF](actions/remove-metadata-from-pdf.md) | POST | Creates a PDF without metadata in XSS PDF Solutions. |
+| [Remove Metadata from PDF](actions/remove-metadata-from-pdf.md) | create | Creates a PDF without metadata in XSS PDF Solutions. |
 
 ### Protected Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Protect PDF](actions/protect-pdf.md) | POST | Creates a protected PDF in XSS PDF Solutions. |
+| [Protect PDF](actions/protect-pdf.md) | create | Creates a protected PDF in XSS PDF Solutions. |
 
 ### Unlocked Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Unlock PDF](actions/unlock-pdf.md) | POST | Creates an unlocked PDF in XSS PDF Solutions. |
+| [Unlock PDF](actions/unlock-pdf.md) | create | Creates an unlocked PDF in XSS PDF Solutions. |
 

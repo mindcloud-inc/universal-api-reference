@@ -11,101 +11,106 @@ Search, retrieve, download, and generate creative assets
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Resources](actions/search-resources.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/freepik/latest/actions/search-resources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freepik/actions/search-resources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Icon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Icon](actions/get-icon.md) | GET | Retrieves detailed icon information from Freepik. |
-| [Search Icons](actions/search-icons.md) | GET | Finds Freepik icons by search term and filters. |
+| [Get Icon](actions/get-icon.md) | read | Retrieves detailed icon information from Freepik. |
+| [Search Icons](actions/search-icons.md) | read | Finds Freepik icons by search term and filters. |
 
 ### Icon Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Icon](actions/download-icon.md) | GET | Retrieves a Freepik icon download URL. |
+| [Download Icon](actions/download-icon.md) | read | Retrieves a Freepik icon download URL. |
 
 ### Lora
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List LoRAs](actions/list-loras.md) | GET |  |
+| [List LoRAs](actions/list-loras.md) | read |  |
 
 ### Music Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Music](actions/download-music.md) | GET | Retrieves a Freepik music download URL. |
+| [Download Music](actions/download-music.md) | read | Retrieves a Freepik music download URL. |
 
 ### Music Track
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Music](actions/get-music.md) | GET | Retrieves detailed music information from Freepik. |
-| [Search Music](actions/search-music.md) | GET | Finds Freepik music by search term and filters. |
+| [Get Music](actions/get-music.md) | read | Retrieves detailed music information from Freepik. |
+| [Search Music](actions/search-music.md) | read | Finds Freepik music by search term and filters. |
 
 ### Prompt Improvement Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Improve Prompt](actions/improve-prompt.md) | POST |  |
+| [Improve Prompt](actions/improve-prompt.md) | create |  |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Resource](actions/get-resource.md) | GET | Retrieves detailed resource information from Freepik. |
-| [Search Resources](actions/search-resources.md) | GET | Finds Freepik resources by search term and filters. |
+| [Get Resource](actions/get-resource.md) | read | Retrieves detailed resource information from Freepik. |
+| [Search Resources](actions/search-resources.md) | read | Finds Freepik resources by search term and filters. |
 
 ### Resource Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Resource](actions/download-resource.md) | GET | Retrieves a Freepik resource download URL. |
+| [Download Resource](actions/download-resource.md) | read | Retrieves a Freepik resource download URL. |
 
 ### Resource Download Format
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Resource Download Format](actions/get-resource-download-format.md) | GET | Retrieves a Freepik resource download in a specified format. |
+| [Get Resource Download Format](actions/get-resource-download-format.md) | read | Retrieves a Freepik resource download in a specified format. |
 
 ### Sound Effect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sound Effect](actions/get-sound-effect.md) | GET |  |
-| [Search Sound Effects](actions/search-sound-effects.md) | GET |  |
+| [Get Sound Effect](actions/get-sound-effect.md) | read |  |
+| [Search Sound Effects](actions/search-sound-effects.md) | read |  |
 
 ### Sound Effect Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Sound Effect](actions/download-sound-effect.md) | GET |  |
+| [Download Sound Effect](actions/download-sound-effect.md) | read |  |
 
 ### Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Video](actions/get-video.md) | GET | Retrieves detailed video information from Freepik. |
-| [Search Videos](actions/search-videos.md) | GET | Finds Freepik videos by search term and filters. |
+| [Get Video](actions/get-video.md) | read | Retrieves detailed video information from Freepik. |
+| [Search Videos](actions/search-videos.md) | read | Finds Freepik videos by search term and filters. |
 
 ### Workflow App
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow App](actions/get-workflow-app.md) | GET |  |
-| [List My Workflow Apps](actions/list-my-workflow-apps.md) | GET |  |
-| [List Workflow Apps](actions/list-workflow-apps.md) | GET |  |
+| [Get Workflow App](actions/get-workflow-app.md) | read |  |
+| [List My Workflow Apps](actions/list-my-workflow-apps.md) | read |  |
+| [List Workflow Apps](actions/list-workflow-apps.md) | read |  |
 

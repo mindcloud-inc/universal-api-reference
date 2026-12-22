@@ -3,35 +3,39 @@
 Updates a conversation name in Dify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/dify/latest/actions/rename-conversation
+POST https://connect.mindcloud.co/v2/universal/apps/dify/actions/rename-conversation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dify/latest/actions/rename-conversation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dify/actions/rename-conversation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "conversationId": "string",
-  "user": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conversationId": "string",
+    "user": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dify/latest/actions/rename-conversation', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dify/actions/rename-conversation/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "conversationId": "string",
-    "user": "string"
+    arguments: {
+      "conversationId": "string",
+      "user": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

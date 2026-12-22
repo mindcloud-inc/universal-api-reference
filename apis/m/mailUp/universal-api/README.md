@@ -11,70 +11,75 @@ Manage MailUp lists, subscribers, campaigns, sends, and delivery reporting
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Lists](actions/list-lists.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailUp/latest/actions/list-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailUp/actions/list-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Authentication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Authentication Details](actions/get-authentication-details.md) | GET | Retrieves authenticated user and console details from MailUp. |
-| [Get Authentication Info](actions/get-authentication-info.md) | GET | Retrieves authenticated user and console info from MailUp. |
+| [Get Authentication Details](actions/get-authentication-details.md) | read | Retrieves authenticated user and console details from MailUp. |
+| [Get Authentication Info](actions/get-authentication-info.md) | read | Retrieves authenticated user and console info from MailUp. |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Email](actions/create-email.md) | POST | Creates a new email message in MailUp. |
-| [Get Email](actions/get-email.md) | GET | Retrieves an email message from MailUp. |
-| [Get Email Send History](actions/get-email-send-history.md) | GET | Retrieves send history for a MailUp email. |
-| [List Emails](actions/list-emails.md) | GET | Retrieves email messages from a MailUp list. |
-| [Send Email](actions/send-email.md) | POST | Sends an email message to a MailUp list. |
-| [Update Email](actions/update-email.md) | PUT | Updates an existing email message in MailUp. |
+| [Create Email](actions/create-email.md) | create | Creates a new email message in MailUp. |
+| [Get Email](actions/get-email.md) | read | Retrieves an email message from MailUp. |
+| [Get Email Send History](actions/get-email-send-history.md) | read | Retrieves send history for a MailUp email. |
+| [List Emails](actions/list-emails.md) | read | Retrieves email messages from a MailUp list. |
+| [Send Email](actions/send-email.md) | create | Sends an email message to a MailUp list. |
+| [Update Email](actions/update-email.md) | update | Updates an existing email message in MailUp. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST | Creates a new group in a MailUp list. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves groups from a MailUp list. |
+| [Create Group](actions/create-group.md) | create | Creates a new group in a MailUp list. |
+| [List Groups](actions/list-groups.md) | read | Retrieves groups from a MailUp list. |
 
 ### Import
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Import](actions/get-import.md) | GET | Retrieves an import job from MailUp. |
-| [List Imports](actions/list-imports.md) | GET | Retrieves existing import jobs from MailUp. |
+| [Get Import](actions/get-import.md) | read | Retrieves an import job from MailUp. |
+| [List Imports](actions/list-imports.md) | read | Retrieves existing import jobs from MailUp. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List](actions/create-list.md) | POST | Creates a new list in MailUp. |
-| [Get List](actions/get-list.md) | GET | Retrieves a list from MailUp by list ID. |
-| [List Lists](actions/list-lists.md) | GET | Retrieves existing mailing lists from MailUp. |
-| [Update List](actions/update-list.md) | PUT | Updates an existing list in MailUp. |
+| [Create List](actions/create-list.md) | create | Creates a new list in MailUp. |
+| [Get List](actions/get-list.md) | read | Retrieves a list from MailUp by list ID. |
+| [List Lists](actions/list-lists.md) | read | Retrieves existing mailing lists from MailUp. |
+| [Update List](actions/update-list.md) | update | Updates an existing list in MailUp. |
 
 ### Recipient
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Recipient](actions/import-recipient.md) | POST | Imports a recipient into a MailUp list. |
-| [Import Recipients](actions/import-recipients.md) | POST | Imports recipients into a MailUp list. |
-| [List Pending Recipients](actions/list-pending-recipients.md) | GET | Retrieves pending recipients from a MailUp list. |
-| [List Recipient Opt-ins](actions/list-recipient-opt-ins.md) | GET | Retrieves recipient opt-in details from a MailUp list. |
-| [List Subscribed Recipients](actions/list-subscribed-recipients.md) | GET | Retrieves subscribed recipients from a MailUp list. |
-| [List Unsubscribed Recipients](actions/list-unsubscribed-recipients.md) | GET | Retrieves unsubscribed recipients from a MailUp list. |
-| [Subscribe Recipient](actions/subscribe-recipient.md) | PUT | Subscribes a recipient to a MailUp list. |
-| [Unsubscribe Recipient](actions/unsubscribe-recipient.md) | DELETE | Unsubscribes a recipient from a MailUp list. |
+| [Import Recipient](actions/import-recipient.md) | create | Imports a recipient into a MailUp list. |
+| [Import Recipients](actions/import-recipients.md) | create | Imports recipients into a MailUp list. |
+| [List Pending Recipients](actions/list-pending-recipients.md) | read | Retrieves pending recipients from a MailUp list. |
+| [List Recipient Opt-ins](actions/list-recipient-opt-ins.md) | read | Retrieves recipient opt-in details from a MailUp list. |
+| [List Subscribed Recipients](actions/list-subscribed-recipients.md) | read | Retrieves subscribed recipients from a MailUp list. |
+| [List Unsubscribed Recipients](actions/list-unsubscribed-recipients.md) | read | Retrieves unsubscribed recipients from a MailUp list. |
+| [Subscribe Recipient](actions/subscribe-recipient.md) | update | Subscribes a recipient to a MailUp list. |
+| [Unsubscribe Recipient](actions/unsubscribe-recipient.md) | delete | Unsubscribes a recipient from a MailUp list. |
 

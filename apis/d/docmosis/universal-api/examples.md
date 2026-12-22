@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Docmosis connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/get-environment-summary?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/get-environment-summary/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/get-environment-summary?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/get-environment-summary/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -67,18 +74,20 @@ See the full [Get Environment Summary action reference](actions/get-environment-
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/convert-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/convert-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "https://files.catbox.moe/50iz06.xlsx",
-  "outputName": "docmosis-convert-output.pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "https://files.catbox.moe/50iz06.xlsx",
+    "outputName": "docmosis-convert-output.pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/convert-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/convert-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -86,8 +95,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docmosis
   },
   body: JSON.stringify({
     connectionId,
-    "file": "https://files.catbox.moe/50iz06.xlsx",
-    "outputName": "docmosis-convert-output.pdf"
+    arguments: {
+      "file": "https://files.catbox.moe/50iz06.xlsx",
+      "outputName": "docmosis-convert-output.pdf"
+    }
   })
 });
 

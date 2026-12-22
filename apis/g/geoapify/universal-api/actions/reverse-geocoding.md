@@ -3,29 +3,40 @@
 Finds addresses in Geoapify by coordinates.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/geoapify/latest/actions/reverse-geocoding
+POST https://connect.mindcloud.co/v2/universal/apps/geoapify/actions/reverse-geocoding/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Geoapify Geocode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Geoapify Geocode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/geoapify/latest/actions/reverse-geocoding?connectionId=$CONNECTION_ID&lat=52.47944744483806&lon=-1.908554017329216" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geoapify/actions/reverse-geocoding/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lat": "52.47944744483806",
+    "lon": "-1.908554017329216"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "lat": "52.47944744483806",
-  "lon": "-1.908554017329216"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/geoapify/latest/actions/reverse-geocoding?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/geoapify/actions/reverse-geocoding/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "lat": "52.47944744483806",
+      "lon": "-1.908554017329216"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

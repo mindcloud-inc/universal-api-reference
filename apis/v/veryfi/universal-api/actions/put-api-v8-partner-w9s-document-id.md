@@ -3,54 +3,20 @@
 Updates an existing W-9 in Veryfi.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/put-api-v8-partner-w9s-document-id
+POST https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/put-api-v8-partner-w9s-document-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Veryfi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Veryfi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/put-api-v8-partner-w9s-document-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/put-api-v8-partner-w9s-document-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string",
-  "accountNumbers": {},
-  "address1": {},
-  "address2": {},
-  "businessName": {},
-  "cCorp": "string",
-  "ein": 1,
-  "exemptPayeeCode": {},
-  "exemption": {},
-  "individual": "string",
-  "llc": "string",
-  "llcType": "string",
-  "name": {},
-  "otherDescription": {},
-  "other": "string",
-  "partnership": "string",
-  "requester": {},
-  "sCorp": "string",
-  "signatureDate": {},
-  "signature": "string",
-  "ssn": 1,
-  "trustEstate": "string",
-  "3bForeign": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/veryfi/latest/actions/put-api-v8-partner-w9s-document-id', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "documentId": "string",
     "accountNumbers": {},
     "address1": {},
@@ -74,6 +40,44 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/veryfi/l
     "ssn": 1,
     "trustEstate": "string",
     "3bForeign": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veryfi/actions/put-api-v8-partner-w9s-document-id/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentId": "string",
+      "accountNumbers": {},
+      "address1": {},
+      "address2": {},
+      "businessName": {},
+      "cCorp": "string",
+      "ein": 1,
+      "exemptPayeeCode": {},
+      "exemption": {},
+      "individual": "string",
+      "llc": "string",
+      "llcType": "string",
+      "name": {},
+      "otherDescription": {},
+      "other": "string",
+      "partnership": "string",
+      "requester": {},
+      "sCorp": "string",
+      "signatureDate": {},
+      "signature": "string",
+      "ssn": 1,
+      "trustEstate": "string",
+      "3bForeign": "string"
+    }
   })
 });
 
@@ -82,7 +86,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

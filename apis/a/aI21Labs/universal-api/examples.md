@@ -7,19 +7,26 @@ These examples use the MindCloud API key and AI21 Labs connection described in [
 Retrieves documents from your AI21 Labs library.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aI21Labs/latest/actions/list-library-files?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aI21Labs/actions/list-library-files/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aI21Labs/latest/actions/list-library-files?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aI21Labs/actions/list-library-files/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,17 +66,19 @@ See the full [List Library Files action reference](actions/list-library-files.md
 Creates a sentiment analysis run in AI21 Labs.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aI21Labs/latest/actions/analyze-sentiment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aI21Labs/actions/analyze-sentiment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input": "Paste the customer feedback, review, message, or text to analyze."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input": "Paste the customer feedback, review, message, or text to analyze."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aI21Labs/latest/actions/analyze-sentiment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aI21Labs/actions/analyze-sentiment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,7 +86,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aI21Labs
   },
   body: JSON.stringify({
     connectionId,
-    "input": "Paste the customer feedback, review, message, or text to analyze."
+    arguments: {
+      "input": "Paste the customer feedback, review, message, or text to analyze."
+    }
   })
 });
 

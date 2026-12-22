@@ -11,75 +11,82 @@ Perigon is a news intelligence API for searching articles, stories, sources, jou
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Articles](actions/search-articles.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/perigon/latest/actions/search-articles?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/perigon/actions/search-articles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (14)
 
 ### Articles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Articles](actions/search-articles.md) | GET | Finds news articles in Perigon by keywords and filters. |
-| [Vector Search Articles](actions/vector-search-articles.md) | GET | Finds Perigon articles by semantic similarity to a prompt. |
+| [Search Articles](actions/search-articles.md) | read | Finds news articles in Perigon by keywords and filters. |
+| [Vector Search Articles](actions/vector-search-articles.md) | read | Finds Perigon articles by semantic similarity to a prompt. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Companies](actions/search-companies.md) | GET | Finds companies in Perigon by name, symbol, or domain. |
+| [Search Companies](actions/search-companies.md) | read | Finds companies in Perigon by name, symbol, or domain. |
 
 ### Journalists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Journalist By ID](actions/get-journalist-by-id.md) | GET | Retrieves a journalist profile from Perigon by ID. |
-| [Search Journalists](actions/search-journalists.md) | GET | Finds journalists in Perigon by name, source, or topic. |
+| [Get Journalist By ID](actions/get-journalist-by-id.md) | read | Retrieves a journalist profile from Perigon by ID. |
+| [Search Journalists](actions/search-journalists.md) | read | Finds journalists in Perigon by name, source, or topic. |
 
 ### People
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search People](actions/search-people.md) | GET | Finds people in Perigon by name or Wikidata details. |
+| [Search People](actions/search-people.md) | read | Finds people in Perigon by name or Wikidata details. |
 
 ### Sources
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Sources](actions/search-sources.md) | GET | Finds media sources in Perigon by attributes and filters. |
+| [Search Sources](actions/search-sources.md) | read | Finds media sources in Perigon by attributes and filters. |
 
 ### Stories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Story Counts](actions/get-story-counts.md) | GET | Retrieves Perigon story counts grouped by filters or dimensions. |
-| [Get Story History](actions/get-story-history.md) | GET | Retrieves historical changes for Perigon stories over time. |
-| [Search Stories](actions/search-stories.md) | GET | Finds clustered news stories in Perigon by keywords and filters. |
+| [Get Story Counts](actions/get-story-counts.md) | read | Retrieves Perigon story counts grouped by filters or dimensions. |
+| [Get Story History](actions/get-story-history.md) | read | Retrieves historical changes for Perigon stories over time. |
+| [Search Stories](actions/search-stories.md) | read | Finds clustered news stories in Perigon by keywords and filters. |
 
 ### Summaries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Summarizer](actions/search-summarizer.md) | GET | Generates Perigon news summaries from a custom prompt. |
+| [Search Summarizer](actions/search-summarizer.md) | read | Generates Perigon news summaries from a custom prompt. |
 
 ### Topics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Topics](actions/search-topics.md) | GET | Finds topics in Perigon by name or category. |
+| [Search Topics](actions/search-topics.md) | read | Finds topics in Perigon by name or category. |
 
 ### Wikipedia
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Wikipedia](actions/search-wikipedia.md) | GET | Finds Wikipedia pages through Perigon by text or metadata. |
-| [Vector Search Wikipedia](actions/vector-search-wikipedia.md) | GET | Finds Wikipedia pages by semantic similarity through Perigon. |
+| [Search Wikipedia](actions/search-wikipedia.md) | read | Finds Wikipedia pages through Perigon by text or metadata. |
+| [Vector Search Wikipedia](actions/vector-search-wikipedia.md) | read | Finds Wikipedia pages by semantic similarity through Perigon. |
 

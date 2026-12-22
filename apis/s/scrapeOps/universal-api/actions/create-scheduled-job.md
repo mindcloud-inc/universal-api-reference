@@ -3,27 +3,29 @@
 Creates a scheduled job in ScrapeOps.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/scrapeOps/latest/actions/create-scheduled-job
+POST https://connect.mindcloud.co/v2/universal/apps/scrapeOps/actions/create-scheduled-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ScrapeOps `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ScrapeOps `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scrapeOps/latest/actions/create-scheduled-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeOps/actions/create-scheduled-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "serverId": 1,
-  "serverSpiderId": 1,
-  "cronToken": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "serverId": 1,
+    "serverSpiderId": 1,
+    "cronToken": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeOps/latest/actions/create-scheduled-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeOps/actions/create-scheduled-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeOp
   },
   body: JSON.stringify({
     connectionId,
-    "serverId": 1,
-    "serverSpiderId": 1,
-    "cronToken": "string"
+    arguments: {
+      "serverId": 1,
+      "serverSpiderId": 1,
+      "cronToken": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

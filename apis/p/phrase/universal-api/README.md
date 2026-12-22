@@ -11,48 +11,53 @@ Manage Phrase Strings projects, locales, keys, and translations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Accounts](actions/list-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/phrase/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/phrase/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves a single account from Phrase. |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves a list of accounts from Phrase. |
+| [Get Account](actions/get-account.md) | read | Retrieves a single account from Phrase. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves a list of accounts from Phrase. |
 
 ### Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Keys](actions/list-keys.md) | GET | Retrieves translation keys for a project from Phrase. |
+| [List Keys](actions/list-keys.md) | read | Retrieves translation keys for a project from Phrase. |
 
 ### Locale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Locales](actions/list-locales.md) | GET | Retrieves locales for a project from Phrase. |
+| [List Locales](actions/list-locales.md) | read | Retrieves locales for a project from Phrase. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a single project from Phrase. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves a list of projects from Phrase. |
+| [Get Project](actions/get-project.md) | read | Retrieves a single project from Phrase. |
+| [List Projects](actions/list-projects.md) | read | Retrieves a list of projects from Phrase. |
 
 ### Translation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Translations](actions/list-translations.md) | GET | Retrieves translations for a project from Phrase. |
+| [List Translations](actions/list-translations.md) | read | Retrieves translations for a project from Phrase. |
 

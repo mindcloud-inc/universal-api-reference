@@ -11,51 +11,56 @@ Generate images and videos from reusable templates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Usage](actions/get-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/duply/latest/actions/get-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/duply/actions/get-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Authentication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Authentication](actions/test-authentication.md) | GET | Tests the connected Duply API credentials. |
+| [Test Authentication](actions/test-authentication.md) | read | Tests the connected Duply API credentials. |
 
 ### Generated Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Image](actions/generate-image.md) | POST | Creates a generated image from a Duply template. |
-| [Get Generated Image Detail](actions/get-generated-image-detail.md) | GET | Retrieves details for a generated image from Duply. |
-| [List Generated Images](actions/list-generated-images.md) | GET | Retrieves your generated images from Duply. |
+| [Generate Image](actions/generate-image.md) | create | Creates a generated image from a Duply template. |
+| [Get Generated Image Detail](actions/get-generated-image-detail.md) | read | Retrieves details for a generated image from Duply. |
+| [List Generated Images](actions/list-generated-images.md) | read | Retrieves your generated images from Duply. |
 
 ### Generated Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Video](actions/generate-video.md) | POST | Creates a generated video from a Duply template. |
-| [Get Generated Video Detail](actions/get-generated-video-detail.md) | GET | Retrieves details for a generated video from Duply. |
-| [List Generated Videos](actions/list-generated-videos.md) | GET | Retrieves your generated videos from Duply. |
+| [Generate Video](actions/generate-video.md) | create | Creates a generated video from a Duply template. |
+| [Get Generated Video Detail](actions/get-generated-video-detail.md) | read | Retrieves details for a generated video from Duply. |
+| [List Generated Videos](actions/list-generated-videos.md) | read | Retrieves your generated videos from Duply. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template Detail](actions/get-template-detail.md) | GET | Retrieves details for a Duply template. |
-| [List My Templates](actions/list-my-templates.md) | GET | Retrieves your saved templates from Duply. |
+| [Get Template Detail](actions/get-template-detail.md) | read | Retrieves details for a Duply template. |
+| [List My Templates](actions/list-my-templates.md) | read | Retrieves your saved templates from Duply. |
 
 ### Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage](actions/get-usage.md) | GET | Retrieves your current usage from Duply. |
+| [Get Usage](actions/get-usage.md) | read | Retrieves your current usage from Duply. |
 

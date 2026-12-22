@@ -11,37 +11,44 @@ Send messages, manage spaces and memberships, and work with conversations in Goo
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Spaces](actions/list-spaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleChat/latest/actions/list-spaces?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleChat/actions/list-spaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (6)
 
 ### Channels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Direct Message](actions/find-direct-message.md) | GET | Finds an existing Google Chat direct message with a user. |
-| [Get Space](actions/get-space.md) | GET | Retrieves details about a Google Chat space. |
-| [List Spaces](actions/list-spaces.md) | GET | Retrieves Google Chat spaces the caller is a member of. |
+| [Find Direct Message](actions/find-direct-message.md) | read | Finds an existing Google Chat direct message with a user. |
+| [Get Space](actions/get-space.md) | read | Retrieves details about a Google Chat space. |
+| [List Spaces](actions/list-spaces.md) | read | Retrieves Google Chat spaces the caller is a member of. |
 
 ### Memberships
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Membership](actions/get-membership.md) | GET | Retrieves details about a Google Chat membership. |
-| [List Memberships](actions/list-memberships.md) | GET | Retrieves memberships in a Google Chat space. |
+| [Get Membership](actions/get-membership.md) | read | Retrieves details about a Google Chat membership. |
+| [List Memberships](actions/list-memberships.md) | read | Retrieves memberships in a Google Chat space. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Message](actions/create-message.md) | POST | Creates a message in a Google Chat space. |
+| [Create Message](actions/create-message.md) | create | Creates a message in a Google Chat space. |
 

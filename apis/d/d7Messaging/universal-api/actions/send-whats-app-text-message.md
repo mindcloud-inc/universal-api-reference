@@ -3,27 +3,29 @@
 Sends a WhatsApp text message through D7 Messaging.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/d7Messaging/latest/actions/send-whats-app-text-message
+POST https://connect.mindcloud.co/v2/universal/apps/d7Messaging/actions/send-whats-app-text-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a D7 Messaging `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a D7 Messaging `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/d7Messaging/latest/actions/send-whats-app-text-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/d7Messaging/actions/send-whats-app-text-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messages[0].originator": "string",
-  "messages[0].recipients[0].recipient": "string",
-  "messages[0].content.text.body": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messages[0].originator": "string",
+    "messages[0].recipients[0].recipient": "string",
+    "messages[0].content.text.body": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/d7Messaging/latest/actions/send-whats-app-text-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/d7Messaging/actions/send-whats-app-text-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/d7Messag
   },
   body: JSON.stringify({
     connectionId,
-    "messages[0].originator": "string",
-    "messages[0].recipients[0].recipient": "string",
-    "messages[0].content.text.body": "string"
+    arguments: {
+      "messages[0].originator": "string",
+      "messages[0].recipients[0].recipient": "string",
+      "messages[0].content.text.body": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

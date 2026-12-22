@@ -3,29 +3,40 @@
 Checks feature gates in Statsig.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/statsig/latest/actions/check-feature-gates-post-v1-check-gate
+POST https://connect.mindcloud.co/v2/universal/apps/statsig/actions/check-feature-gates-post-v1-check-gate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Statsig `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Statsig `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/statsig/latest/actions/check-feature-gates-post-v1-check-gate?connectionId=$CONNECTION_ID&gateName=Ava%20Chen&user=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statsig/actions/check-feature-gates-post-v1-check-gate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "gateName": "Ava Chen",
+    "user": {}
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "gateName": "Ava Chen",
-  "user": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/statsig/latest/actions/check-feature-gates-post-v1-check-gate?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statsig/actions/check-feature-gates-post-v1-check-gate/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "gateName": "Ava Chen",
+      "user": {}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

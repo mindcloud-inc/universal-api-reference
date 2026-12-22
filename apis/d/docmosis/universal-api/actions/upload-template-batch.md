@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/upload-template-batch
+POST https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/upload-template-batch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Docmosis `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Docmosis `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/upload-template-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/upload-template-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateZip": "Upload a .zip file of templates"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateZip": "Upload a .zip file of templates"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/upload-template-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/upload-template-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docmosis
   },
   body: JSON.stringify({
     connectionId,
-    "templateZip": "Upload a .zip file of templates"
+    arguments: {
+      "templateZip": "Upload a .zip file of templates"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

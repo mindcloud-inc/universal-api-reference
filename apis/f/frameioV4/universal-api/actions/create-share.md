@@ -3,27 +3,29 @@
 Creates a new share in Frame.io v4.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/frameioV4/latest/actions/create-share
+POST https://connect.mindcloud.co/v2/universal/apps/frameioV4/actions/create-share/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Frame.io v4 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Frame.io v4 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/frameioV4/latest/actions/create-share" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/frameioV4/actions/create-share/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "projectId": "string",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "projectId": "string",
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/frameioV4/latest/actions/create-share', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/frameioV4/actions/create-share/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/frameioV
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "string",
-    "projectId": "string",
-    "data": {}
+    arguments: {
+      "accountId": "string",
+      "projectId": "string",
+      "data": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

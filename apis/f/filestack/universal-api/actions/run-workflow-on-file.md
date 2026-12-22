@@ -3,28 +3,30 @@
 Runs a workflow on a file in Filestack.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/filestack/latest/actions/run-workflow-on-file
+POST https://connect.mindcloud.co/v2/universal/apps/filestack/actions/run-workflow-on-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Filestack `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Filestack `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/filestack/latest/actions/run-workflow-on-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filestack/actions/run-workflow-on-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workflowId": "67d273c3-249c-4192-b228-9c3e1d003963",
-  "handle": "pR4oeS63QLmYIFNs2ZvZ",
-  "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
-  "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "67d273c3-249c-4192-b228-9c3e1d003963",
+    "handle": "pR4oeS63QLmYIFNs2ZvZ",
+    "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
+    "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/filestack/latest/actions/run-workflow-on-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filestack/actions/run-workflow-on-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/filestac
   },
   body: JSON.stringify({
     connectionId,
-    "workflowId": "67d273c3-249c-4192-b228-9c3e1d003963",
-    "handle": "pR4oeS63QLmYIFNs2ZvZ",
-    "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
-    "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
+    arguments: {
+      "workflowId": "67d273c3-249c-4192-b228-9c3e1d003963",
+      "handle": "pR4oeS63QLmYIFNs2ZvZ",
+      "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
+      "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

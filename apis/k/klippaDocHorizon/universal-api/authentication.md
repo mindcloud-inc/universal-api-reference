@@ -1,6 +1,6 @@
 # Klippa DocHorizon Universal API Authentication
 
-Every Klippa DocHorizon API request through MindCloud uses a MindCloud API key and the `connectionId` of a Klippa DocHorizon connection.
+Every Klippa DocHorizon API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Klippa DocHorizon connection runs it.
 
 ## How it works
 
@@ -9,4 +9,4 @@ Every Klippa DocHorizon API request through MindCloud uses a MindCloud API key a
 3. Open [Connections](https://app.mindcloud.co/credentials) and create your Klippa DocHorizon connection.
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Klippa DocHorizon has a default connection or only one valid connection.

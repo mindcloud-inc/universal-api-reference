@@ -7,19 +7,26 @@ These examples use the MindCloud API key and HyperDone connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hyperDone/latest/actions/get-board-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperDone/actions/get-board-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hyperDone/latest/actions/get-board-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperDone/actions/get-board-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [Get Board Info action reference](actions/get-board-info.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hyperDone/latest/actions/create-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperDone/actions/create-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskName": "Weekly planning task"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskName": "Weekly planning task"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperDone/latest/actions/create-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hyperDone/actions/create-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hyperDon
   },
   body: JSON.stringify({
     connectionId,
-    "taskName": "Weekly planning task"
+    arguments: {
+      "taskName": "Weekly planning task"
+    }
   })
 });
 

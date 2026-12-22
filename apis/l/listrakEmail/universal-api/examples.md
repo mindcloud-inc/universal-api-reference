@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Listrak Email connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/listrakEmail/latest/actions/get-list?connectionId=$CONNECTION_ID&listID=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/listrakEmail/actions/get-list/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listID": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "listID": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/listrakEmail/latest/actions/get-list?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/listrakEmail/actions/get-list/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "listID": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -70,22 +80,24 @@ See the full [Get List action reference](actions/get-list.md), or [try it intera
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/listrakEmail/latest/actions/send-transactional-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/listrakEmail/actions/send-transactional-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listId": 1,
-  "transactionalMessageId": 1,
-  "emailAddress": "customer@example.com",
-  "segmentationFieldValues[]": "[object Object]",
-  "segmentationFieldValues[].segmentationFieldId": 1,
-  "segmentationFieldValues[].value": "1004827"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": 1,
+    "transactionalMessageId": 1,
+    "emailAddress": "customer@example.com",
+    "segmentationFieldValues[]": "[object Object]",
+    "segmentationFieldValues[].segmentationFieldId": 1,
+    "segmentationFieldValues[].value": "1004827"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/listrakEmail/latest/actions/send-transactional-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/listrakEmail/actions/send-transactional-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -93,12 +105,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/listrakE
   },
   body: JSON.stringify({
     connectionId,
-    "listId": 1,
-    "transactionalMessageId": 1,
-    "emailAddress": "customer@example.com",
-    "segmentationFieldValues[]": "[object Object]",
-    "segmentationFieldValues[].segmentationFieldId": 1,
-    "segmentationFieldValues[].value": "1004827"
+    arguments: {
+      "listId": 1,
+      "transactionalMessageId": 1,
+      "emailAddress": "customer@example.com",
+      "segmentationFieldValues[]": "[object Object]",
+      "segmentationFieldValues[].segmentationFieldId": 1,
+      "segmentationFieldValues[].value": "1004827"
+    }
   })
 });
 

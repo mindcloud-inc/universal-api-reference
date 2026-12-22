@@ -3,25 +3,27 @@
 Creates a one-time scheduling link in NeetoCal.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/create-one-time-scheduling-link
+POST https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/create-one-time-scheduling-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NeetoCal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NeetoCal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/create-one-time-scheduling-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/create-one-time-scheduling-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "meeting_sid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "meeting_sid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/create-one-time-scheduling-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/create-one-time-scheduling-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/neetoCal
   },
   body: JSON.stringify({
     connectionId,
-    "meeting_sid": "string"
+    arguments: {
+      "meeting_sid": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

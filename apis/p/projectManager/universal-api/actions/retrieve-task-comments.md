@@ -3,28 +3,38 @@
 Retrieves task comments from ProjectManager.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/retrieve-task-comments
+POST https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/retrieve-task-comments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProjectManager `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProjectManager `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/retrieve-task-comments?connectionId=$CONNECTION_ID&taskId=22222222-2222-2222-2222-222222222222" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/retrieve-task-comments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "22222222-2222-2222-2222-222222222222"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "taskId": "22222222-2222-2222-2222-222222222222"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/retrieve-task-comments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/retrieve-task-comments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "taskId": "22222222-2222-2222-2222-222222222222"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Validates a feature import data in Unleash.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/unleash/latest/actions/post-api-admin-features-batch-validate
+POST https://connect.mindcloud.co/v2/universal/apps/unleash/actions/post-api-admin-features-batch-validate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Unleash `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Unleash `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/unleash/latest/actions/post-api-admin-features-batch-validate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unleash/actions/post-api-admin-features-batch-validate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unleash/latest/actions/post-api-admin-features-batch-validate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unleash/actions/post-api-admin-features-batch-validate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/unleash/
   },
   body: JSON.stringify({
     connectionId,
-    "body": {}
+    arguments: {
+      "body": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

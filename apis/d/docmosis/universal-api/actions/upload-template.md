@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/upload-template
+POST https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/upload-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Docmosis `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Docmosis `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/upload-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/upload-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateFile": "https://resources.docmosis.com/Integrations/FormAssembly/LetterTemplateForFormAssembly.docx"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateFile": "https://resources.docmosis.com/Integrations/FormAssembly/LetterTemplateForFormAssembly.docx"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docmosis/latest/actions/upload-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docmosis/actions/upload-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docmosis
   },
   body: JSON.stringify({
     connectionId,
-    "templateFile": "https://resources.docmosis.com/Integrations/FormAssembly/LetterTemplateForFormAssembly.docx"
+    arguments: {
+      "templateFile": "https://resources.docmosis.com/Integrations/FormAssembly/LetterTemplateForFormAssembly.docx"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

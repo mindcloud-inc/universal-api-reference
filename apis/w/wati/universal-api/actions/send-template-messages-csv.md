@@ -3,27 +3,29 @@
 Sends template messages from a CSV file in Wati.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wati/latest/actions/send-template-messages-csv
+POST https://connect.mindcloud.co/v2/universal/apps/wati/actions/send-template-messages-csv/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wati `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wati `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wati/latest/actions/send-template-messages-csv" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wati/actions/send-template-messages-csv/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateName": "Ava Chen",
-  "broadcastName": "Ava Chen",
-  "whatsapp_numbers_csv": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateName": "Ava Chen",
+    "broadcastName": "Ava Chen",
+    "whatsapp_numbers_csv": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wati/latest/actions/send-template-messages-csv', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wati/actions/send-template-messages-csv/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wati/lat
   },
   body: JSON.stringify({
     connectionId,
-    "templateName": "Ava Chen",
-    "broadcastName": "Ava Chen",
-    "whatsapp_numbers_csv": "string"
+    arguments: {
+      "templateName": "Ava Chen",
+      "broadcastName": "Ava Chen",
+      "whatsapp_numbers_csv": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,96 +11,101 @@ PassKit Event Tickets lets teams create, manage, validate, redeem, and analyze P
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Profile](actions/get-user-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/passKitEventTickets/latest/actions/get-user-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passKitEventTickets/actions/get-user-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (45)
 
 ### Custom Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Copy Production](actions/copy-production.md) | POST | Creates a copy of a production in PassKit. |
-| [Create Production](actions/create-production.md) | POST | Creates a new production in PassKit. |
-| [Delete Production](actions/delete-production.md) | DELETE | Deletes an existing production from PassKit. |
-| [Get Production](actions/get-production.md) | GET | Retrieves production details from PassKit. |
-| [List Productions](actions/list-productions.md) | GET | Retrieves productions from PassKit. |
-| [Patch Production](actions/patch-production.md) | PUT | Partially updates an existing production in PassKit. |
-| [Update Production](actions/update-production.md) | PUT | Fully updates an existing production in PassKit. |
+| [Copy Production](actions/copy-production.md) | create | Creates a copy of a production in PassKit. |
+| [Create Production](actions/create-production.md) | create | Creates a new production in PassKit. |
+| [Delete Production](actions/delete-production.md) | delete | Deletes an existing production from PassKit. |
+| [Get Production](actions/get-production.md) | read | Retrieves production details from PassKit. |
+| [List Productions](actions/list-productions.md) | read | Retrieves productions from PassKit. |
+| [Patch Production](actions/patch-production.md) | update | Partially updates an existing production in PassKit. |
+| [Update Production](actions/update-production.md) | update | Fully updates an existing production in PassKit. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in PassKit. |
-| [Delete Event](actions/delete-event.md) | DELETE | Deletes an existing event from PassKit. |
-| [Get Event](actions/get-event.md) | GET | Retrieves event details from PassKit. |
-| [Get Event Details](actions/get-event-details.md) | GET | Retrieves an event by start date and venue from PassKit. |
-| [List Events](actions/list-events.md) | GET | Retrieves events for a production from PassKit. |
-| [Patch Event](actions/patch-event.md) | PUT | Partially updates an existing event in PassKit. |
-| [Update Event](actions/update-event.md) | PUT | Fully updates an existing event in PassKit. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in PassKit. |
+| [Delete Event](actions/delete-event.md) | delete | Deletes an existing event from PassKit. |
+| [Get Event](actions/get-event.md) | read | Retrieves event details from PassKit. |
+| [Get Event Details](actions/get-event-details.md) | read | Retrieves an event by start date and venue from PassKit. |
+| [List Events](actions/list-events.md) | read | Retrieves events for a production from PassKit. |
+| [Patch Event](actions/patch-event.md) | update | Partially updates an existing event in PassKit. |
+| [Update Event](actions/update-event.md) | update | Fully updates an existing event in PassKit. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Venue](actions/create-venue.md) | POST | Creates a new venue in PassKit. |
-| [Delete Venue](actions/delete-venue.md) | DELETE | Deletes an existing venue from PassKit. |
-| [Get Venue](actions/get-venue.md) | GET | Retrieves venue details from PassKit. |
-| [List Venues](actions/list-venues.md) | GET | Retrieves venues from PassKit. |
-| [Patch Venue](actions/patch-venue.md) | PUT | Partially updates an existing venue in PassKit. |
-| [Update Venue](actions/update-venue.md) | PUT | Fully updates an existing venue in PassKit. |
+| [Create Venue](actions/create-venue.md) | create | Creates a new venue in PassKit. |
+| [Delete Venue](actions/delete-venue.md) | delete | Deletes an existing venue from PassKit. |
+| [Get Venue](actions/get-venue.md) | read | Retrieves venue details from PassKit. |
+| [List Venues](actions/list-venues.md) | read | Retrieves venues from PassKit. |
+| [Patch Venue](actions/patch-venue.md) | update | Partially updates an existing venue in PassKit. |
+| [Update Venue](actions/update-venue.md) | update | Fully updates an existing venue in PassKit. |
 
 ### Production Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Production Analytics](actions/get-production-analytics.md) | GET | Retrieves production analytics from PassKit. |
+| [Get Production Analytics](actions/get-production-analytics.md) | read | Retrieves production analytics from PassKit. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Tickets](actions/count-tickets.md) | GET | Retrieves a filtered ticket count from PassKit. |
+| [Count Tickets](actions/count-tickets.md) | read | Retrieves a filtered ticket count from PassKit. |
 
 ### Tickets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Delete Tickets](actions/bulk-delete-tickets.md) | DELETE | Deletes multiple tickets from PassKit. |
-| [Create Ticket](actions/create-ticket.md) | POST | Creates a new ticket in PassKit. |
-| [Create Ticket By Id](actions/create-ticket-by-id.md) | POST | Creates a new ticket in PassKit by user-defined IDs. |
-| [Create Ticket Pass](actions/create-ticket-pass.md) | POST | Retrieves event ticket passes from PassKit. |
-| [Create Ticket Type](actions/create-ticket-type.md) | POST | Creates a new ticket type in PassKit. |
-| [Delete Ticket](actions/delete-ticket.md) | DELETE | Deletes an existing ticket from PassKit. |
-| [Delete Ticket Type](actions/delete-ticket-type.md) | DELETE | Deletes an existing ticket type from PassKit. |
-| [Delete Tickets By Order Number](actions/delete-tickets-by-order-number.md) | DELETE | Deletes tickets by order number from PassKit. |
-| [Get Ticket By Id](actions/get-ticket-by-id.md) | GET | Retrieves a ticket by ID from PassKit. |
-| [Get Ticket By Ticket Number](actions/get-ticket-by-ticket-number.md) | GET | Retrieves a ticket by ticket number from PassKit. |
-| [Get Ticket Type By Id](actions/get-ticket-type-by-id.md) | GET | Retrieves a ticket type by ID from PassKit. |
-| [Get Ticket Type By Uid](actions/get-ticket-type-by-uid.md) | GET | Retrieves a ticket type by user-defined ID from PassKit. |
-| [List Ticket Types](actions/list-ticket-types.md) | GET | Retrieves ticket types from PassKit. |
-| [List Tickets](actions/list-tickets.md) | GET | Retrieves tickets for a production from PassKit. |
-| [List Tickets By Order Number](actions/list-tickets-by-order-number.md) | GET | Retrieves tickets by order number from PassKit. |
-| [Patch Ticket Type](actions/patch-ticket-type.md) | PUT | Partially updates an existing ticket type in PassKit. |
-| [Redeem Ticket](actions/redeem-ticket.md) | PUT | Redeems an existing ticket in PassKit. |
-| [Redeem Tickets By Order Number](actions/redeem-tickets-by-order-number.md) | PUT | Redeems tickets by order number in PassKit. |
-| [Update Ticket](actions/update-ticket.md) | PUT | Updates an existing ticket in PassKit. |
-| [Update Ticket Person](actions/update-ticket-person.md) | PUT | Updates ticket holder information in PassKit. |
-| [Update Ticket Type](actions/update-ticket-type.md) | PUT | Updates an existing ticket type in PassKit. |
-| [Validate Ticket](actions/validate-ticket.md) | PUT | Validates an existing ticket in PassKit. |
+| [Bulk Delete Tickets](actions/bulk-delete-tickets.md) | delete | Deletes multiple tickets from PassKit. |
+| [Create Ticket](actions/create-ticket.md) | create | Creates a new ticket in PassKit. |
+| [Create Ticket By Id](actions/create-ticket-by-id.md) | create | Creates a new ticket in PassKit by user-defined IDs. |
+| [Create Ticket Pass](actions/create-ticket-pass.md) | create | Retrieves event ticket passes from PassKit. |
+| [Create Ticket Type](actions/create-ticket-type.md) | create | Creates a new ticket type in PassKit. |
+| [Delete Ticket](actions/delete-ticket.md) | delete | Deletes an existing ticket from PassKit. |
+| [Delete Ticket Type](actions/delete-ticket-type.md) | delete | Deletes an existing ticket type from PassKit. |
+| [Delete Tickets By Order Number](actions/delete-tickets-by-order-number.md) | delete | Deletes tickets by order number from PassKit. |
+| [Get Ticket By Id](actions/get-ticket-by-id.md) | read | Retrieves a ticket by ID from PassKit. |
+| [Get Ticket By Ticket Number](actions/get-ticket-by-ticket-number.md) | read | Retrieves a ticket by ticket number from PassKit. |
+| [Get Ticket Type By Id](actions/get-ticket-type-by-id.md) | read | Retrieves a ticket type by ID from PassKit. |
+| [Get Ticket Type By Uid](actions/get-ticket-type-by-uid.md) | read | Retrieves a ticket type by user-defined ID from PassKit. |
+| [List Ticket Types](actions/list-ticket-types.md) | read | Retrieves ticket types from PassKit. |
+| [List Tickets](actions/list-tickets.md) | read | Retrieves tickets for a production from PassKit. |
+| [List Tickets By Order Number](actions/list-tickets-by-order-number.md) | read | Retrieves tickets by order number from PassKit. |
+| [Patch Ticket Type](actions/patch-ticket-type.md) | update | Partially updates an existing ticket type in PassKit. |
+| [Redeem Ticket](actions/redeem-ticket.md) | update | Redeems an existing ticket in PassKit. |
+| [Redeem Tickets By Order Number](actions/redeem-tickets-by-order-number.md) | update | Redeems tickets by order number in PassKit. |
+| [Update Ticket](actions/update-ticket.md) | update | Updates an existing ticket in PassKit. |
+| [Update Ticket Person](actions/update-ticket-person.md) | update | Updates ticket holder information in PassKit. |
+| [Update Ticket Type](actions/update-ticket-type.md) | update | Updates an existing ticket type in PassKit. |
+| [Validate Ticket](actions/validate-ticket.md) | update | Validates an existing ticket in PassKit. |
 
 ### User Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Profile](actions/get-user-profile.md) | GET | Retrieves your user profile from PassKit. |
+| [Get User Profile](actions/get-user-profile.md) | read | Retrieves your user profile from PassKit. |
 

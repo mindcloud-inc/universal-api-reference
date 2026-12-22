@@ -11,19 +11,21 @@ Trigger preconfigured digital signage actions in Look CMS using a Look Action AP
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Trigger Action](actions/trigger-action.md):
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/lookDigitalSignage/latest/actions/trigger-action" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lookDigitalSignage/actions/trigger-action/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "actionLink": "https://...your-look-action-link..."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "actionLink": "https://...your-look-action-link..."
+  }
 }'
 ```
 
@@ -31,7 +33,7 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/lookDigitalSignage/latest
 
 ### Actions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trigger Action](actions/trigger-action.md) | PUT | Triggers a configured action in Look Digital Signage. |
+| [Trigger Action](actions/trigger-action.md) | update | Triggers a configured action in Look Digital Signage. |
 

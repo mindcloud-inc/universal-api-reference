@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SE Ranking Project connection descr
 Retrieves your SE Ranking user profile.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sERankingProject/latest/actions/get-user-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sERankingProject/actions/get-user-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sERankingProject/latest/actions/get-user-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sERankingProject/actions/get-user-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,18 +57,20 @@ See the full [Get User Profile action reference](actions/get-user-profile.md), o
 Creates a tracked competitor in SE Ranking.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sERankingProject/latest/actions/add-competitor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sERankingProject/actions/add-competitor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "site_id": 1,
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "site_id": 1,
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sERankingProject/latest/actions/add-competitor', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sERankingProject/actions/add-competitor/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sERankin
   },
   body: JSON.stringify({
     connectionId,
-    "site_id": 1,
-    "url": "https://example.com"
+    arguments: {
+      "site_id": 1,
+      "url": "https://example.com"
+    }
   })
 });
 

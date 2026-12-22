@@ -11,87 +11,92 @@ Run Strale capabilities, search solutions, and verify transactions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Wallet Balance](actions/get-wallet-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/strale/latest/actions/get-wallet-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/strale/actions/get-wallet-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (16)
 
 ### Audit Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Reissue Audit Token](actions/reissue-audit-token.md) | POST | Reissues an audit token for a transaction in Strale. |
+| [Reissue Audit Token](actions/reissue-audit-token.md) | create | Reissues an audit token for a transaction in Strale. |
 
 ### Capability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Capability](actions/get-capability.md) | GET | Retrieves a capability from Strale. |
-| [List Capabilities](actions/list-capabilities.md) | GET | Retrieves capabilities from Strale. |
+| [Get Capability](actions/get-capability.md) | read | Retrieves a capability from Strale. |
+| [List Capabilities](actions/list-capabilities.md) | read | Retrieves capabilities from Strale. |
 
 ### Execution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Execute Capability](actions/execute-capability.md) | POST | Executes a capability in Strale. |
-| [Execute Task](actions/execute-task.md) | POST | Executes a task in Strale using semantic matching. |
+| [Execute Capability](actions/execute-capability.md) | create | Executes a capability in Strale. |
+| [Execute Task](actions/execute-task.md) | create | Executes a task in Strale using semantic matching. |
 
 ### Quality Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Capability Quality](actions/get-capability-quality.md) | GET | Retrieves a capability quality score from Strale. |
+| [Get Capability Quality](actions/get-capability-quality.md) | read | Retrieves a capability quality score from Strale. |
 
 ### Solution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Solution](actions/get-solution.md) | GET | Retrieves a solution from Strale. |
-| [List Solutions](actions/list-solutions.md) | GET | Retrieves solutions from Strale. |
+| [Get Solution](actions/get-solution.md) | read | Retrieves a solution from Strale. |
+| [List Solutions](actions/list-solutions.md) | read | Retrieves solutions from Strale. |
 
 ### Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Suggest Capability](actions/suggest-capability.md) | GET | Suggests capabilities or solutions in Strale for a query. |
-| [Typeahead Search](actions/typeahead-search.md) | GET | Finds capabilities or solutions in Strale by keyword. |
+| [Suggest Capability](actions/suggest-capability.md) | read | Suggests capabilities or solutions in Strale for a query. |
+| [Typeahead Search](actions/typeahead-search.md) | read | Finds capabilities or solutions in Strale by keyword. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves a transaction from Strale. |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves transactions from Strale. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves a transaction from Strale. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves transactions from Strale. |
 
 ### Transaction Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Transaction Integrity](actions/verify-transaction-integrity.md) | GET | Verifies a transaction integrity trail in Strale. |
+| [Verify Transaction Integrity](actions/verify-transaction-integrity.md) | read | Verifies a transaction integrity trail in Strale. |
 
 ### Wallet Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Wallet Balance](actions/get-wallet-balance.md) | GET | Retrieves your wallet balance from Strale. |
+| [Get Wallet Balance](actions/get-wallet-balance.md) | read | Retrieves your wallet balance from Strale. |
 
 ### Wallet Top-up
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Wallet Top-Up](actions/create-wallet-top-up.md) | POST | Creates a wallet top-up checkout session in Strale. |
+| [Create Wallet Top-Up](actions/create-wallet-top-up.md) | create | Creates a wallet top-up checkout session in Strale. |
 
 ### Wallet Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Wallet Transactions](actions/list-wallet-transactions.md) | GET | Retrieves wallet transactions from Strale. |
+| [List Wallet Transactions](actions/list-wallet-transactions.md) | read | Retrieves wallet transactions from Strale. |
 

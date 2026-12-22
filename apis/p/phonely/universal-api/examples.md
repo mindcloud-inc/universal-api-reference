@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Phonely connection described in [au
 Retrieves an agent from Phonely.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/phonely/latest/actions/get-agent?connectionId=$CONNECTION_ID&uid=string&agentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/phonely/actions/get-agent/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "string",
+    "agentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "uid": "string",
-  "agentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/phonely/latest/actions/get-agent?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/phonely/actions/get-agent/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "uid": "string",
+      "agentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,19 +61,21 @@ See the full [Get Agent action reference](actions/get-agent.md), or [try it inte
 Adds documents to a Phonely agent.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/phonely/latest/actions/add-agent-documents" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/phonely/actions/add-agent-documents/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uid": "W4LT4yDethRPfyCn9YAEVeIqrDf1",
-  "agentId": "nlBwoRo2blPKAKB29rQZ",
-  "files": "https://example.com/knowledge.txt"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "W4LT4yDethRPfyCn9YAEVeIqrDf1",
+    "agentId": "nlBwoRo2blPKAKB29rQZ",
+    "files": "https://example.com/knowledge.txt"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/phonely/latest/actions/add-agent-documents', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/phonely/actions/add-agent-documents/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,9 +83,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/phonely/
   },
   body: JSON.stringify({
     connectionId,
-    "uid": "W4LT4yDethRPfyCn9YAEVeIqrDf1",
-    "agentId": "nlBwoRo2blPKAKB29rQZ",
-    "files": "https://example.com/knowledge.txt"
+    arguments: {
+      "uid": "W4LT4yDethRPfyCn9YAEVeIqrDf1",
+      "agentId": "nlBwoRo2blPKAKB29rQZ",
+      "files": "https://example.com/knowledge.txt"
+    }
   })
 });
 

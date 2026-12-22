@@ -11,76 +11,81 @@ PassKit Coupons lets teams create and manage PassKit single-use coupon campaigns
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Profile](actions/get-user-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/passKitCoupons/latest/actions/get-user-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passKitCoupons/actions/get-user-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Coupon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Void Coupons](actions/bulk-void-coupons.md) | DELETE |  |
-| [Create Coupon](actions/create-coupon.md) | POST |  |
-| [Get Coupon by External ID](actions/get-coupon-by-external-id.md) | GET |  |
-| [Get Coupon by ID](actions/get-coupon-by-id.md) | GET |  |
-| [List Coupons](actions/list-coupons.md) | GET |  |
-| [Redeem Coupon](actions/redeem-coupon.md) | PUT |  |
-| [Update Coupon](actions/update-coupon.md) | PUT |  |
-| [Update Coupon External Id](actions/update-coupon-external-id.md) | PUT |  |
-| [Update Personal Information](actions/update-personal-information.md) | PUT |  |
-| [Void Coupon](actions/void-coupon.md) | DELETE |  |
+| [Bulk Void Coupons](actions/bulk-void-coupons.md) | delete |  |
+| [Create Coupon](actions/create-coupon.md) | create |  |
+| [Get Coupon by External ID](actions/get-coupon-by-external-id.md) | read |  |
+| [Get Coupon by ID](actions/get-coupon-by-id.md) | read |  |
+| [List Coupons](actions/list-coupons.md) | read |  |
+| [Redeem Coupon](actions/redeem-coupon.md) | update |  |
+| [Update Coupon](actions/update-coupon.md) | update |  |
+| [Update Coupon External Id](actions/update-coupon-external-id.md) | update |  |
+| [Update Personal Information](actions/update-personal-information.md) | update |  |
+| [Void Coupon](actions/void-coupon.md) | delete |  |
 
 ### Coupon Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Copy Campaign](actions/copy-campaign.md) | POST |  |
-| [Create Coupon Campaign](actions/create-coupon-campaign.md) | POST |  |
-| [Delete Coupon Campaign](actions/delete-coupon-campaign.md) | DELETE |  |
-| [Get Coupon Campaign](actions/get-coupon-campaign.md) | GET |  |
-| [List Coupon Campaigns](actions/list-coupon-campaigns.md) | GET |  |
-| [Update Coupon Campaign](actions/update-coupon-campaign.md) | PUT |  |
+| [Copy Campaign](actions/copy-campaign.md) | create |  |
+| [Create Coupon Campaign](actions/create-coupon-campaign.md) | create |  |
+| [Delete Coupon Campaign](actions/delete-coupon-campaign.md) | delete |  |
+| [Get Coupon Campaign](actions/get-coupon-campaign.md) | read |  |
+| [List Coupon Campaigns](actions/list-coupon-campaigns.md) | read |  |
+| [Update Coupon Campaign](actions/update-coupon-campaign.md) | update |  |
 
 ### Coupon Campaign Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Coupon Campaign Analytics](actions/get-coupon-campaign-analytics.md) | GET |  |
+| [Get Coupon Campaign Analytics](actions/get-coupon-campaign-analytics.md) | read |  |
 
 ### Coupon Campaign Meta Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Meta Keys for a Campaign](actions/get-meta-keys-for-a-campaign.md) | GET |  |
+| [Get Meta Keys for a Campaign](actions/get-meta-keys-for-a-campaign.md) | read |  |
 
 ### Coupon Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Coupons](actions/count-coupons.md) | GET |  |
+| [Count Coupons](actions/count-coupons.md) | read |  |
 
 ### Coupon Offer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Coupon Offer](actions/create-coupon-offer.md) | POST |  |
-| [Delete Coupon Offer](actions/delete-coupon-offer.md) | DELETE |  |
-| [Get Coupon Offer](actions/get-coupon-offer.md) | GET |  |
-| [List Coupon Offers](actions/list-coupon-offers.md) | GET |  |
-| [Update Coupon Offer](actions/update-coupon-offer.md) | PUT |  |
+| [Create Coupon Offer](actions/create-coupon-offer.md) | create |  |
+| [Delete Coupon Offer](actions/delete-coupon-offer.md) | delete |  |
+| [Get Coupon Offer](actions/get-coupon-offer.md) | read |  |
+| [List Coupon Offers](actions/list-coupon-offers.md) | read |  |
+| [Update Coupon Offer](actions/update-coupon-offer.md) | update |  |
 
 ### User Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Profile](actions/get-user-profile.md) | GET |  |
+| [Get User Profile](actions/get-user-profile.md) | read |  |
 

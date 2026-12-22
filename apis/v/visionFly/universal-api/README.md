@@ -11,68 +11,73 @@ Upload, transform, and generate responsive image source sets with VisionFly's im
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test API Key](actions/test-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/visionFly/latest/actions/test-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/visionFly/actions/test-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Api
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Root Info](actions/get-root-info.md) | GET | Retrieves API details from VisionFly. |
+| [Get Root Info](actions/get-root-info.md) | read | Retrieves API details from VisionFly. |
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test API Key](actions/test-api-key.md) | GET | Retrieves authentication details from VisionFly. |
+| [Test API Key](actions/test-api-key.md) | read | Retrieves authentication details from VisionFly. |
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Image from CDN](actions/delete-image-from-cdn.md) | DELETE | Deletes an image from the VisionFly CDN. |
-| [Delete Multiple Images](actions/delete-multiple-images.md) | DELETE | Deletes multiple images from the VisionFly CDN. |
-| [List User Images](actions/list-user-images.md) | GET | Retrieves user images from the VisionFly CDN. |
-| [Serve CDN Image](actions/serve-cdn-image.md) | GET | Retrieves an image from the VisionFly CDN. |
-| [Upload Image to CDN](actions/upload-image-to-cdn.md) | POST | Uploads an image to the VisionFly CDN. |
+| [Delete Image from CDN](actions/delete-image-from-cdn.md) | delete | Deletes an image from the VisionFly CDN. |
+| [Delete Multiple Images](actions/delete-multiple-images.md) | delete | Deletes multiple images from the VisionFly CDN. |
+| [List User Images](actions/list-user-images.md) | read | Retrieves user images from the VisionFly CDN. |
+| [Serve CDN Image](actions/serve-cdn-image.md) | read | Retrieves an image from the VisionFly CDN. |
+| [Upload Image to CDN](actions/upload-image-to-cdn.md) | create | Uploads an image to the VisionFly CDN. |
 
 ### Passport Specs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Passport Photo Specifications](actions/get-passport-photo-specifications.md) | GET | Retrieves passport photo specifications from VisionFly. |
+| [Get Passport Photo Specifications](actions/get-passport-photo-specifications.md) | read | Retrieves passport photo specifications from VisionFly. |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Plans](actions/get-plans.md) | GET | Retrieves subscription plans from VisionFly. |
+| [Get Plans](actions/get-plans.md) | read | Retrieves subscription plans from VisionFly. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from VisionFly. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from VisionFly. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health Check](actions/health-check.md) | GET | Retrieves the current service status from VisionFly. |
+| [Health Check](actions/health-check.md) | read | Retrieves the current service status from VisionFly. |
 
 ### Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage Statistics](actions/get-usage-statistics.md) | GET | Retrieves usage statistics from VisionFly. |
+| [Get Usage Statistics](actions/get-usage-statistics.md) | read | Retrieves usage statistics from VisionFly. |
 

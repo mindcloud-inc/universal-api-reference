@@ -7,17 +7,19 @@ These examples use the MindCloud API key and ScreenshotAPI connection described 
 Creates extracted page HTML in ScreenshotAPI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/screenshotAPI/latest/actions/extract-html" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/screenshotAPI/actions/extract-html/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/screenshotAPI/latest/actions/extract-html', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/screenshotAPI/actions/extract-html/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -25,7 +27,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/screensh
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com"
+    arguments: {
+      "url": "https://example.com"
+    }
   })
 });
 

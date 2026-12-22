@@ -3,31 +3,33 @@
 Creates multiple bookmark links in LinkAce.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/linkAce/latest/actions/bulk-store-links
+POST https://connect.mindcloud.co/v2/universal/apps/linkAce/actions/bulk-store-links/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LinkAce `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LinkAce `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linkAce/latest/actions/bulk-store-links" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkAce/actions/bulk-store-links/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkAce/latest/actions/bulk-store-links', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkAce/actions/bulk-store-links/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

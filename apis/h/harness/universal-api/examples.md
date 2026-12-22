@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Harness connection described in [au
 Retrieves the current user from Harness.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/harness/latest/actions/get-current-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harness/actions/get-current-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/harness/latest/actions/get-current-user-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/harness/actions/get-current-user-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,18 +57,20 @@ See the full [Get Current User Info action reference](actions/get-current-user-i
 Creates a new connector in Harness.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/harness/latest/actions/create-connector" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harness/actions/create-connector/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "connector.identifier": "string",
-  "connector.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "connector.identifier": "string",
+    "connector.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/harness/latest/actions/create-connector', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/harness/actions/create-connector/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/harness/
   },
   body: JSON.stringify({
     connectionId,
-    "connector.identifier": "string",
-    "connector.name": "Ava Chen"
+    arguments: {
+      "connector.identifier": "string",
+      "connector.name": "Ava Chen"
+    }
   })
 });
 

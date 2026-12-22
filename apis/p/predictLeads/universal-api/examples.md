@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PredictLeads connection described i
 Retrieves API subscription details from the PredictLeads API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/predictLeads/latest/actions/retrieve-api-subscription-information?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/predictLeads/actions/retrieve-api-subscription-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/predictLeads/latest/actions/retrieve-api-subscription-information?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/predictLeads/actions/retrieve-api-subscription-information/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,17 +49,19 @@ See the full [Retrieve API Subscription Information action reference](actions/re
 Follows a company in the PredictLeads API.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/predictLeads/latest/actions/follow-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/predictLeads/actions/follow-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyIdOrDomain": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyIdOrDomain": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/predictLeads/latest/actions/follow-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/predictLeads/actions/follow-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -60,7 +69,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/predictL
   },
   body: JSON.stringify({
     connectionId,
-    "companyIdOrDomain": "string"
+    arguments: {
+      "companyIdOrDomain": "string"
+    }
   })
 });
 

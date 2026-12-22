@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/facebook/latest/actions/create-instagram-image-story-container
+POST https://connect.mindcloud.co/v2/universal/apps/facebook/actions/create-instagram-image-story-container/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Facebook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Facebook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/facebook/latest/actions/create-instagram-image-story-container" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/facebook/actions/create-instagram-image-story-container/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "instagramAccountId": "string",
-  "imageUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "instagramAccountId": "string",
+    "imageUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/facebook/latest/actions/create-instagram-image-story-container', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/facebook/actions/create-instagram-image-story-container/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/facebook
   },
   body: JSON.stringify({
     connectionId,
-    "instagramAccountId": "string",
-    "imageUrl": "https://example.com"
+    arguments: {
+      "instagramAccountId": "string",
+      "imageUrl": "https://example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

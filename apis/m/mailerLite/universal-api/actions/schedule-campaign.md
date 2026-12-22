@@ -3,41 +3,45 @@
 Schedules a campaign in MailerLite, or sends it immediately.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mailerLite/latest/actions/schedule-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/mailerLite/actions/schedule-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MailerLite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MailerLite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mailerLite/latest/actions/schedule-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailerLite/actions/schedule-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "123456789",
-  "delivery": "scheduled",
-  "schedule.date": "2026-03-06",
-  "schedule.hours": "09",
-  "schedule.minutes": "30"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "123456789",
+    "delivery": "scheduled",
+    "schedule.date": "2026-03-06",
+    "schedule.hours": "09",
+    "schedule.minutes": "30"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailerLite/latest/actions/schedule-campaign', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailerLite/actions/schedule-campaign/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": "123456789",
-    "delivery": "scheduled",
-    "schedule.date": "2026-03-06",
-    "schedule.hours": "09",
-    "schedule.minutes": "30"
+    arguments: {
+      "campaignId": "123456789",
+      "delivery": "scheduled",
+      "schedule.date": "2026-03-06",
+      "schedule.hours": "09",
+      "schedule.minutes": "30"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

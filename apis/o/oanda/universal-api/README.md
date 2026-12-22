@@ -11,59 +11,66 @@ Get OANDA Exchange Rates API datasets, currencies, historical rates, supported f
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Remaining Quotes](actions/get-remaining-quotes.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oanda/latest/actions/get-remaining-quotes?connectionId=$CONNECTION_ID&ext=json" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oanda/actions/get-remaining-quotes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ext": "json"
+  }
+}'
 ```
 
 ## Actions (13)
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves supported currency codes from Oanda. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves supported currency codes from Oanda. |
 
 ### Datasets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dataset](actions/get-dataset.md) | GET | Retrieves exchange-rate dataset details from Oanda. |
+| [Get Dataset](actions/get-dataset.md) | read | Retrieves exchange-rate dataset details from Oanda. |
 
 ### Exchange Rates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Aggregated Rates](actions/get-aggregated-rates.md) | GET | Retrieves aggregated candle rates from Oanda. |
-| [Get Candle Rate](actions/get-candle-rate.md) | GET | Retrieves one daily candle rate from Oanda. |
-| [Get Candle Series](actions/get-candle-series.md) | GET | Retrieves daily candle rates from Oanda over a time range. |
-| [Get Forward Rate](actions/get-forward-rate.md) | GET | Retrieves forward rates from Oanda by tenor. |
-| [Get Rates](actions/get-rates.md) | GET | Retrieves exchange rates from Oanda for one base currency. |
-| [Get Spot Rates](actions/get-spot-rates.md) | GET | Retrieves spot exchange rates from Oanda. |
-| [Get Supported Forwards](actions/get-supported-forwards.md) | GET | Retrieves supported forward tenors from Oanda. |
-| [Stream Rates](actions/stream-rates.md) | GET | Streams live exchange rates from Oanda. |
+| [Get Aggregated Rates](actions/get-aggregated-rates.md) | read | Retrieves aggregated candle rates from Oanda. |
+| [Get Candle Rate](actions/get-candle-rate.md) | read | Retrieves one daily candle rate from Oanda. |
+| [Get Candle Series](actions/get-candle-series.md) | read | Retrieves daily candle rates from Oanda over a time range. |
+| [Get Forward Rate](actions/get-forward-rate.md) | read | Retrieves forward rates from Oanda by tenor. |
+| [Get Rates](actions/get-rates.md) | read | Retrieves exchange rates from Oanda for one base currency. |
+| [Get Spot Rates](actions/get-spot-rates.md) | read | Retrieves spot exchange rates from Oanda. |
+| [Get Supported Forwards](actions/get-supported-forwards.md) | read | Retrieves supported forward tenors from Oanda. |
+| [Stream Rates](actions/stream-rates.md) | read | Streams live exchange rates from Oanda. |
 
 ### Order Book
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Book](actions/get-order-book.md) | GET | Retrieves order book snapshots from Oanda. |
+| [Get Order Book](actions/get-order-book.md) | read | Retrieves order book snapshots from Oanda. |
 
 ### Position Book
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Position Book](actions/get-position-book.md) | GET | Retrieves position book snapshots from Oanda. |
+| [Get Position Book](actions/get-position-book.md) | read | Retrieves position book snapshots from Oanda. |
 
 ### Usage Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Remaining Quotes](actions/get-remaining-quotes.md) | GET | Retrieves remaining quote usage from Oanda. |
+| [Get Remaining Quotes](actions/get-remaining-quotes.md) | read | Retrieves remaining quote usage from Oanda. |
 

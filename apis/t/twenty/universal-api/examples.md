@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Twenty connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/twenty/latest/actions/list-people?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/twenty/actions/list-people/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/twenty/latest/actions/list-people?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/twenty/actions/list-people/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -96,17 +103,19 @@ See the full [List People action reference](actions/list-people.md), or [try it 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/twenty/latest/actions/create-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/twenty/actions/create-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "idealCustomerProfile": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idealCustomerProfile": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/twenty/latest/actions/create-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/twenty/actions/create-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -114,7 +123,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/twenty/l
   },
   body: JSON.stringify({
     connectionId,
-    "idealCustomerProfile": true
+    arguments: {
+      "idealCustomerProfile": true
+    }
   })
 });
 

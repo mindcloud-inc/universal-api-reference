@@ -3,27 +3,29 @@
 Adds members to a group in Poodll.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/poodll/latest/actions/add-group-members
+POST https://connect.mindcloud.co/v2/universal/apps/poodll/actions/add-group-members/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Poodll `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Poodll `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/poodll/latest/actions/add-group-members" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/poodll/actions/add-group-members/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "members[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "members[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/poodll/latest/actions/add-group-members', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/poodll/actions/add-group-members/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/poodll/l
   },
   body: JSON.stringify({
     connectionId,
-    "members[]": [{}]
+    arguments: {
+      "members[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

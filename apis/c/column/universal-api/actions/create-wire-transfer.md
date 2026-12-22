@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/column/latest/actions/create-wire-transfer
+POST https://connect.mindcloud.co/v2/universal/apps/column/actions/create-wire-transfer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Column `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Column `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/column/latest/actions/create-wire-transfer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/column/actions/create-wire-transfer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "amount": 1,
-  "currencyCode": "USD",
-  "counterpartyId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "amount": 1,
+    "currencyCode": "USD",
+    "counterpartyId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/column/latest/actions/create-wire-transfer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/column/actions/create-wire-transfer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/column/l
   },
   body: JSON.stringify({
     connectionId,
-    "amount": 1,
-    "currencyCode": "USD",
-    "counterpartyId": "string"
+    arguments: {
+      "amount": 1,
+      "currencyCode": "USD",
+      "counterpartyId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

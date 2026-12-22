@@ -3,28 +3,38 @@
 Retrieves transport orders from a specific Dachser basket.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dachser/latest/actions/list-transport-orders-by-basket
+POST https://connect.mindcloud.co/v2/universal/apps/dachser/actions/list-transport-orders-by-basket/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dachser `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dachser `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dachser/latest/actions/list-transport-orders-by-basket?connectionId=$CONNECTION_ID&basket=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dachser/actions/list-transport-orders-by-basket/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "basket": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "basket": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dachser/latest/actions/list-transport-orders-by-basket?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dachser/actions/list-transport-orders-by-basket/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "basket": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,38 @@
 Retrieves a place from Ideal Postcodes by place ID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/idealPostcodes/latest/actions/resolve-place
+POST https://connect.mindcloud.co/v2/universal/apps/idealPostcodes/actions/resolve-place/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ideal Postcodes `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ideal Postcodes `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/idealPostcodes/latest/actions/resolve-place?connectionId=$CONNECTION_ID&place=geonames_2643743" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/idealPostcodes/actions/resolve-place/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "place": "geonames_2643743"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "place": "geonames_2643743"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/idealPostcodes/latest/actions/resolve-place?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/idealPostcodes/actions/resolve-place/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "place": "geonames_2643743"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

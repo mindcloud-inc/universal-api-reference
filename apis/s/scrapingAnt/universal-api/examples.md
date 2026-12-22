@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ScrapingAnt connection described in
 Retrieves subscription status and API credits from ScrapingAnt.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapingAnt/latest/actions/get-api-credits-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapingAnt/actions/get-api-credits-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scrapingAnt/latest/actions/get-api-credits-usage?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapingAnt/actions/get-api-credits-usage/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,25 +57,29 @@ See the full [Get API Credits Usage action reference](actions/get-api-credits-us
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/scrapingAnt/latest/actions/scrape-url-with-patch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapingAnt/actions/scrape-url-with-patch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com/api/item/123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/api/item/123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapingAnt/latest/actions/scrape-url-with-patch', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapingAnt/actions/scrape-url-with-patch/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com/api/item/123"
+    arguments: {
+      "url": "https://example.com/api/item/123"
+    }
   })
 });
 

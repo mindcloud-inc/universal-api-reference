@@ -7,19 +7,26 @@ These examples use the MindCloud API key and FileCloud connection described in [
 Retrieves resource types from FileCloud.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fileCloud/latest/actions/list-resource-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fileCloud/actions/list-resource-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fileCloud/latest/actions/list-resource-types?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fileCloud/actions/list-resource-types/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,17 +59,19 @@ See the full [List Resource Types action reference](actions/list-resource-types.
 Creates a new group in FileCloud.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fileCloud/latest/actions/create-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fileCloud/actions/create-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "displayName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "displayName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fileCloud/latest/actions/create-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fileCloud/actions/create-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,7 +79,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fileClou
   },
   body: JSON.stringify({
     connectionId,
-    "displayName": "Ava Chen"
+    arguments: {
+      "displayName": "Ava Chen"
+    }
   })
 });
 

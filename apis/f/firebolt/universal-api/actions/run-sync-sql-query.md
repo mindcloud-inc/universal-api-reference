@@ -3,29 +3,40 @@
 Retrieves synchronous query results from Firebolt.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/run-sync-sql-query
+POST https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/run-sync-sql-query/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Firebolt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Firebolt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/run-sync-sql-query?connectionId=$CONNECTION_ID&engineUrl=01abcde12345.api.us-east-1.app.firebolt.io&sqlQuery=SELECT%2042%20AS%20answer" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/run-sync-sql-query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engineUrl": "01abcde12345.api.us-east-1.app.firebolt.io",
+    "sqlQuery": "SELECT 42 AS answer"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "engineUrl": "01abcde12345.api.us-east-1.app.firebolt.io",
-  "sqlQuery": "SELECT 42 AS answer"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/run-sync-sql-query?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/run-sync-sql-query/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "engineUrl": "01abcde12345.api.us-east-1.app.firebolt.io",
+      "sqlQuery": "SELECT 42 AS answer"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

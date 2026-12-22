@@ -3,26 +3,28 @@
 Redeems a reward item for a user in Absinthe.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/absinthe/latest/actions/redeem-an-item
+POST https://connect.mindcloud.co/v2/universal/apps/absinthe/actions/redeem-an-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Absinthe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Absinthe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/absinthe/latest/actions/redeem-an-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/absinthe/actions/redeem-an-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": "string",
-  "inventoryItemId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "string",
+    "inventoryItemId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/absinthe/latest/actions/redeem-an-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/absinthe/actions/redeem-an-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/absinthe
   },
   body: JSON.stringify({
     connectionId,
-    "userId": "string",
-    "inventoryItemId": "string"
+    arguments: {
+      "userId": "string",
+      "inventoryItemId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

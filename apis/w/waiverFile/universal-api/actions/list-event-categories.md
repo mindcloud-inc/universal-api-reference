@@ -3,28 +3,38 @@
 Retrieves event categories from WaiverFile.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/list-event-categories
+POST https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/list-event-categories/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WaiverFile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WaiverFile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/list-event-categories?connectionId=$CONNECTION_ID&includeDisabledCategories=true" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/list-event-categories/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "includeDisabledCategories": true
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "includeDisabledCategories": "true"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/waiverFile/latest/actions/list-event-categories?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waiverFile/actions/list-event-categories/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "includeDisabledCategories": true
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

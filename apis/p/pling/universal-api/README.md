@@ -10,51 +10,56 @@ Access public Pling content, category, license, recommendation, comment, event, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get API Configuration](actions/get-api-configuration.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pling/latest/actions/get-api-configuration?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pling/actions/get-api-configuration/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Content](actions/get-content.md) | GET | Retrieves public content details from Pling. |
-| [List Content](actions/list-content.md) | GET | Retrieves public content listings from Pling. |
-| [List Content By Category](actions/list-content-by-category.md) | GET | Retrieves public content from Pling by category. |
-| [List Content By User](actions/list-content-by-user.md) | GET | Retrieves public content from Pling by username. |
-| [List Popular Content](actions/list-popular-content.md) | GET | Retrieves popular public content from Pling. |
-| [Search Content](actions/search-content.md) | GET | Finds public content in Pling by search text. |
+| [Get Content](actions/get-content.md) | read | Retrieves public content details from Pling. |
+| [List Content](actions/list-content.md) | read | Retrieves public content listings from Pling. |
+| [List Content By Category](actions/list-content-by-category.md) | read | Retrieves public content from Pling by category. |
+| [List Content By User](actions/list-content-by-user.md) | read | Retrieves public content from Pling by username. |
+| [List Popular Content](actions/list-popular-content.md) | read | Retrieves popular public content from Pling. |
+| [Search Content](actions/search-content.md) | read | Finds public content in Pling by search text. |
 
 ### Content Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Content Categories](actions/list-content-categories.md) | GET | Retrieves public content categories from Pling. |
+| [List Content Categories](actions/list-content-categories.md) | read | Retrieves public content categories from Pling. |
 
 ### Content Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Content Comments](actions/list-content-comments.md) | GET | Retrieves public content comments from Pling. |
+| [List Content Comments](actions/list-content-comments.md) | read | Retrieves public content comments from Pling. |
 
 ### Content Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Content Download](actions/get-content-download.md) | GET | Retrieves a content download URL from Pling. |
+| [Get Content Download](actions/get-content-download.md) | read | Retrieves a content download URL from Pling. |
 
 ### Ocs Configuration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Configuration](actions/get-api-configuration.md) | GET | Retrieves OCS API configuration details from Pling. |
+| [Get API Configuration](actions/get-api-configuration.md) | read | Retrieves OCS API configuration details from Pling. |
 

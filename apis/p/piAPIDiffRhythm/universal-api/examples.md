@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PiAPI/DiffRhythm connection describ
 Retrieves your account information from PiAPI/DiffRhythm.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPIDiffRhythm/latest/actions/piapi-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIDiffRhythm/actions/piapi-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/piAPIDiffRhythm/latest/actions/piapi-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIDiffRhythm/actions/piapi-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,18 +67,20 @@ See the full [PiAPI Account Info action reference](actions/piapi-account-info.md
 Creates a temporary file upload in PiAPI/DiffRhythm.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIDiffRhythm/latest/actions/file-upload-api" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIDiffRhythm/actions/file-upload-api/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileName": "Ava Chen",
-  "fileData": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileName": "Ava Chen",
+    "fileData": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIDiffRhythm/latest/actions/file-upload-api', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIDiffRhythm/actions/file-upload-api/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,8 +88,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIDif
   },
   body: JSON.stringify({
     connectionId,
-    "fileName": "Ava Chen",
-    "fileData": "string"
+    arguments: {
+      "fileName": "Ava Chen",
+      "fileData": "string"
+    }
   })
 });
 

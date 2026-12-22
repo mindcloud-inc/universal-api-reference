@@ -11,99 +11,104 @@ Manage Intruder targets, scans, and vulnerability issues
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Health](actions/check-health.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/intruder/latest/actions/check-health?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intruder/actions/check-health/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Api
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Target API Schema](actions/add-target-api-schema.md) | POST |  |
-| [Update Target API Schema](actions/update-target-api-schema.md) | PUT |  |
+| [Add Target API Schema](actions/add-target-api-schema.md) | create |  |
+| [Update Target API Schema](actions/update-target-api-schema.md) | update |  |
 
 ### Api Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Target API Schema](actions/delete-target-api-schema.md) | DELETE |  |
-| [List Target API Schemas](actions/list-target-api-schemas.md) | GET |  |
+| [Delete Target API Schema](actions/delete-target-api-schema.md) | delete |  |
+| [List Target API Schemas](actions/list-target-api-schemas.md) | read |  |
 
 ### Health
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Health](actions/check-health.md) | GET |  |
+| [Check Health](actions/check-health.md) | read |  |
 
 ### Issue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Issues](actions/list-issues.md) | GET |  |
-| [Snooze Issue](actions/snooze-issue.md) | PUT |  |
+| [List Issues](actions/list-issues.md) | read |  |
+| [Snooze Issue](actions/snooze-issue.md) | update |  |
 
 ### License
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Licenses](actions/list-licenses.md) | GET |  |
+| [List Licenses](actions/list-licenses.md) | read |  |
 
 ### Occurrence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Issue Occurrences](actions/list-issue-occurrences.md) | GET |  |
-| [List Occurrence Scanner Output](actions/list-occurrence-scanner-output.md) | GET |  |
-| [Snooze Issue Occurrence](actions/snooze-issue-occurrence.md) | PUT |  |
+| [List Issue Occurrences](actions/list-issue-occurrences.md) | read |  |
+| [List Occurrence Scanner Output](actions/list-occurrence-scanner-output.md) | read |  |
+| [Snooze Issue Occurrence](actions/snooze-issue-occurrence.md) | update |  |
 
 ### Scan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Scan](actions/cancel-scan.md) | PUT |  |
-| [Create Scan Schedule](actions/create-scan-schedule.md) | POST |  |
-| [Delete Scan Schedule](actions/delete-scan-schedule.md) | DELETE |  |
-| [List Scans](actions/list-scans.md) | GET |  |
-| [Retrieve Scan Details](actions/retrieve-scan-details.md) | GET |  |
-| [Start Scan](actions/start-scan.md) | POST |  |
-| [Update Scan Schedule](actions/update-scan-schedule.md) | PUT |  |
+| [Cancel Scan](actions/cancel-scan.md) | update |  |
+| [Create Scan Schedule](actions/create-scan-schedule.md) | create |  |
+| [Delete Scan Schedule](actions/delete-scan-schedule.md) | delete |  |
+| [List Scans](actions/list-scans.md) | read |  |
+| [Retrieve Scan Details](actions/retrieve-scan-details.md) | read |  |
+| [Start Scan](actions/start-scan.md) | create |  |
+| [Update Scan Schedule](actions/update-scan-schedule.md) | update |  |
 
 ### Scan Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Scan Schedules](actions/list-scan-schedules.md) | GET |  |
+| [List Scan Schedules](actions/list-scan-schedules.md) | read |  |
 
 ### Target
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Target](actions/add-target.md) | POST |  |
-| [Bulk Add Targets](actions/bulk-add-targets.md) | POST |  |
-| [Delete Target](actions/delete-target.md) | DELETE |  |
-| [List Targets](actions/list-targets.md) | GET |  |
+| [Add Target](actions/add-target.md) | create |  |
+| [Bulk Add Targets](actions/bulk-add-targets.md) | create |  |
+| [Delete Target](actions/delete-target.md) | delete |  |
+| [List Targets](actions/list-targets.md) | read |  |
 
 ### Target Authentication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Target Authentication](actions/add-target-authentication.md) | POST |  |
-| [Delete Target Authentication](actions/delete-target-authentication.md) | DELETE |  |
-| [List Target Authentications](actions/list-target-authentications.md) | GET |  |
-| [Update Target Authentication](actions/update-target-authentication.md) | PUT |  |
+| [Add Target Authentication](actions/add-target-authentication.md) | create |  |
+| [Delete Target Authentication](actions/delete-target-authentication.md) | delete |  |
+| [List Target Authentications](actions/list-target-authentications.md) | read |  |
+| [Update Target Authentication](actions/update-target-authentication.md) | update |  |
 
 ### Target Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Target Tag](actions/delete-target-tag.md) | DELETE |  |
+| [Delete Target Tag](actions/delete-target-tag.md) | delete |  |
 

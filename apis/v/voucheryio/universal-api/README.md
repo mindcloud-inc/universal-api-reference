@@ -11,108 +11,113 @@ Create and automate coupons, referrals, and loyalty promotions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User and Project](actions/get-current-user-and-project.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/voucheryio/latest/actions/get-current-user-and-project?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voucheryio/actions/get-current-user-and-project/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (42)
 
 ### Aggregated Campaign Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Aggregated Campaign Statistics](actions/list-aggregated-campaign-statistics.md) | GET |  |
+| [List Aggregated Campaign Statistics](actions/list-aggregated-campaign-statistics.md) | read |  |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign](actions/create-campaign.md) | POST |  |
-| [Delete Campaign](actions/delete-campaign.md) | DELETE |  |
-| [Get Campaign](actions/get-campaign.md) | GET |  |
-| [List Campaigns](actions/list-campaigns.md) | GET |  |
-| [Update Campaign](actions/update-campaign.md) | PUT |  |
+| [Create Campaign](actions/create-campaign.md) | create |  |
+| [Delete Campaign](actions/delete-campaign.md) | delete |  |
+| [Get Campaign](actions/get-campaign.md) | read |  |
+| [List Campaigns](actions/list-campaigns.md) | read |  |
+| [Update Campaign](actions/update-campaign.md) | update |  |
 
 ### Campaign Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Statistics](actions/get-campaign-statistics.md) | GET |  |
-| [List Campaign Statistics](actions/list-campaign-statistics.md) | GET |  |
+| [Get Campaign Statistics](actions/get-campaign-statistics.md) | read |  |
+| [List Campaign Statistics](actions/list-campaign-statistics.md) | read |  |
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Distribute Campaign Vouchers](actions/distribute-campaign-vouchers.md) | GET |  |
+| [Distribute Campaign Vouchers](actions/distribute-campaign-vouchers.md) | read |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [Find Customers By Segment](actions/find-customers-by-segment.md) | GET |  |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [Find Customers By Segment](actions/find-customers-by-segment.md) | read |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Redemption By Redemption ID](actions/cancel-redemption-by-redemption-id.md) | DELETE |  |
-| [Confirm Redemption By Transaction ID](actions/confirm-redemption-by-transaction-id.md) | PUT |  |
-| [Create Redemption](actions/create-redemption.md) | POST |  |
-| [Create Voucher](actions/create-voucher.md) | POST |  |
-| [Generate Voucher Code](actions/generate-voucher-code.md) | POST |  |
-| [Get Redemption](actions/get-redemption.md) | GET |  |
-| [Get Voucher](actions/get-voucher.md) | GET |  |
-| [Get Voucher Details](actions/get-voucher-details.md) | GET |  |
-| [List Available Vouchers For Customer](actions/list-available-vouchers-for-customer.md) | GET |  |
-| [List Campaign Redemptions](actions/list-campaign-redemptions.md) | GET |  |
-| [List Campaign Vouchers](actions/list-campaign-vouchers.md) | GET |  |
-| [List Customer Redemptions](actions/list-customer-redemptions.md) | GET |  |
-| [List Customer Vouchers](actions/list-customer-vouchers.md) | GET |  |
-| [Validate Voucher](actions/validate-voucher.md) | PUT |  |
+| [Cancel Redemption By Redemption ID](actions/cancel-redemption-by-redemption-id.md) | delete |  |
+| [Confirm Redemption By Transaction ID](actions/confirm-redemption-by-transaction-id.md) | update |  |
+| [Create Redemption](actions/create-redemption.md) | create |  |
+| [Create Voucher](actions/create-voucher.md) | create |  |
+| [Generate Voucher Code](actions/generate-voucher-code.md) | create |  |
+| [Get Redemption](actions/get-redemption.md) | read |  |
+| [Get Voucher](actions/get-voucher.md) | read |  |
+| [Get Voucher Details](actions/get-voucher-details.md) | read |  |
+| [List Available Vouchers For Customer](actions/list-available-vouchers-for-customer.md) | read |  |
+| [List Campaign Redemptions](actions/list-campaign-redemptions.md) | read |  |
+| [List Campaign Vouchers](actions/list-campaign-vouchers.md) | read |  |
+| [List Customer Redemptions](actions/list-customer-redemptions.md) | read |  |
+| [List Customer Vouchers](actions/list-customer-vouchers.md) | read |  |
+| [Validate Voucher](actions/validate-voucher.md) | update |  |
 
 ### Reward
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign Reward](actions/create-campaign-reward.md) | POST |  |
-| [Get Reward](actions/get-reward.md) | GET |  |
-| [List Campaign Rewards](actions/list-campaign-rewards.md) | GET |  |
-| [Update Reward](actions/update-reward.md) | PUT |  |
+| [Create Campaign Reward](actions/create-campaign-reward.md) | create |  |
+| [Get Reward](actions/get-reward.md) | read |  |
+| [List Campaign Rewards](actions/list-campaign-rewards.md) | read |  |
+| [Update Reward](actions/update-reward.md) | update |  |
 
 ### Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Rule](actions/create-rule.md) | POST |  |
-| [Get Rule](actions/get-rule.md) | GET |  |
-| [List Campaign Rules](actions/list-campaign-rules.md) | GET |  |
-| [Update Rule](actions/update-rule.md) | PUT |  |
+| [Create Rule](actions/create-rule.md) | create |  |
+| [Get Rule](actions/get-rule.md) | read |  |
+| [List Campaign Rules](actions/list-campaign-rules.md) | read |  |
+| [Update Rule](actions/update-rule.md) | update |  |
 
 ### User Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User and Project](actions/get-current-user-and-project.md) | GET |  |
+| [Get Current User and Project](actions/get-current-user-and-project.md) | read |  |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workflow](actions/create-workflow.md) | POST |  |
-| [Delete Workflow](actions/delete-workflow.md) | DELETE |  |
-| [Get Workflow](actions/get-workflow.md) | GET |  |
-| [List Available Events](actions/list-available-events.md) | GET |  |
-| [List Workflows](actions/list-workflows.md) | GET |  |
+| [Create Workflow](actions/create-workflow.md) | create |  |
+| [Delete Workflow](actions/delete-workflow.md) | delete |  |
+| [Get Workflow](actions/get-workflow.md) | read |  |
+| [List Available Events](actions/list-available-events.md) | read |  |
+| [List Workflows](actions/list-workflows.md) | read |  |
 

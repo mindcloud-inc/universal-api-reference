@@ -11,106 +11,111 @@ Manage workspaces, records, lists, comments, documents, and automations in Blue.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/blue/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blue/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET | Retrieves a company from Blue by ID. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves companies from your Blue account. |
+| [Get Company](actions/get-company.md) | read | Retrieves a company from Blue by ID. |
+| [List Companies](actions/list-companies.md) | read | Retrieves companies from your Blue account. |
 
 ### Company Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Invoices](actions/list-company-invoices.md) | GET | Retrieves invoices for a Blue company. |
+| [List Company Invoices](actions/list-company-invoices.md) | read | Retrieves invoices for a Blue company. |
 
 ### Company User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Users](actions/list-company-users.md) | GET | Retrieves users for a Blue company. |
+| [List Company Users](actions/list-company-users.md) | read | Retrieves users for a Blue company. |
 
 ### Dashboard
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Dashboards](actions/list-dashboards.md) | GET | Retrieves dashboards from a Blue company. |
+| [List Dashboards](actions/list-dashboards.md) | read | Retrieves dashboards from a Blue company. |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Folders](actions/list-project-folders.md) | GET | Retrieves project folders from a Blue company. |
+| [List Project Folders](actions/list-project-folders.md) | read | Retrieves project folders from a Blue company. |
 
 ### Invitation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List My Invitations](actions/list-my-invitations.md) | GET | Retrieves your pending invitations from Blue. |
+| [List My Invitations](actions/list-my-invitations.md) | read | Retrieves your pending invitations from Blue. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Links](actions/list-links.md) | GET | Retrieves links from a Blue company. |
+| [List Links](actions/list-links.md) | read | Retrieves links from a Blue company. |
 
 ### Notification Option
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notification Options](actions/list-notification-options.md) | GET | Retrieves available notification options from Blue. |
+| [List Notification Options](actions/list-notification-options.md) | read | Retrieves available notification options from Blue. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Blue. |
-| [Delete Project](actions/delete-project.md) | DELETE | Deletes an existing project from Blue. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects for a Blue company. |
-| [List Recent Projects](actions/list-recent-projects.md) | GET | Retrieves recent projects from Blue. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Blue. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Blue. |
+| [Delete Project](actions/delete-project.md) | delete | Deletes an existing project from Blue. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects for a Blue company. |
+| [List Recent Projects](actions/list-recent-projects.md) | read | Retrieves recent projects from Blue. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Blue. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reports](actions/list-reports.md) | GET | Retrieves reports from a Blue company. |
+| [List Reports](actions/list-reports.md) | read | Retrieves reports from a Blue company. |
 
 ### Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stats](actions/get-stats.md) | GET | Retrieves account summary stats from Blue. |
+| [Get Stats](actions/get-stats.md) | read | Retrieves account summary stats from Blue. |
 
 ### Subscription Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Available Subscription Plans](actions/list-available-subscription-plans.md) | GET | Retrieves available subscription plans from Blue. |
+| [List Available Subscription Plans](actions/list-available-subscription-plans.md) | read | Retrieves available subscription plans from Blue. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Blue. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Blue by ID. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Blue. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Blue by ID. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves configured webhooks from Blue. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves configured webhooks from Blue. |
 

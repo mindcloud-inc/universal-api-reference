@@ -11,22 +11,29 @@ Group-first client onboarding and engagement automation for Australian accountin
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Client Groups](actions/list-client-groups.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nagaris/latest/actions/list-client-groups?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nagaris/actions/list-client-groups/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (1)
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Client Groups](actions/list-client-groups.md) | GET | Finds client groups in Nagaris by filters. |
+| [List Client Groups](actions/list-client-groups.md) | read | Finds client groups in Nagaris by filters. |
 

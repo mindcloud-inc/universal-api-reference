@@ -8,25 +8,32 @@ Cirra MCP Tests - Do Not Delete through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Pagination Cursor](actions/pagination-cursor.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cirraMcpTests/latest/actions/pagination-cursor?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cirraMcpTests/actions/pagination-cursor/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (4)
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Pagination Cursor](actions/pagination-cursor.md) | GET |  |
-| [Pagination Offset](actions/pagination-offset.md) | GET |  |
-| [Pagination Page 1 Index](actions/pagination-page-one-index.md) | GET |  |
-| [Pagination Page 0 Index](actions/pagination-page-zero-index.md) | GET |  |
+| [Pagination Cursor](actions/pagination-cursor.md) | read |  |
+| [Pagination Offset](actions/pagination-offset.md) | read |  |
+| [Pagination Page 1 Index](actions/pagination-page-one-index.md) | read |  |
+| [Pagination Page 0 Index](actions/pagination-page-zero-index.md) | read |  |
 

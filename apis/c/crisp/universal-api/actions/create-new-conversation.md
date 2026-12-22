@@ -3,25 +3,27 @@
 Creates a new conversation in Crisp.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/crisp/latest/actions/create-new-conversation
+POST https://connect.mindcloud.co/v2/universal/apps/crisp/actions/create-new-conversation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Crisp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Crisp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/crisp/latest/actions/create-new-conversation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/crisp/actions/create-new-conversation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "websiteId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "websiteId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/crisp/latest/actions/create-new-conversation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/crisp/actions/create-new-conversation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/crisp/la
   },
   body: JSON.stringify({
     connectionId,
-    "websiteId": "string"
+    arguments: {
+      "websiteId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

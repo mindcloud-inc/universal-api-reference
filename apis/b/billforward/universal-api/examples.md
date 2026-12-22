@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Billforward connection described in
 Retrieves accounts from Billforward.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/billforward/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billforward/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/billforward/latest/actions/list-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billforward/actions/list-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,20 +49,22 @@ See the full [List Accounts action reference](actions/list-accounts.md), or [try
 Creates a new credit note for a Billforward account.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/billforward/latest/actions/add-credit-to-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billforward/actions/add-credit-to-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "description": "string",
-  "value": 1,
-  "currency": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "description": "string",
+    "value": 1,
+    "currency": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/billforward/latest/actions/add-credit-to-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billforward/actions/add-credit-to-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,10 +72,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/billforw
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "string",
-    "description": "string",
-    "value": 1,
-    "currency": "string"
+    arguments: {
+      "accountId": "string",
+      "description": "string",
+      "value": 1,
+      "currency": "string"
+    }
   })
 });
 

@@ -3,26 +3,28 @@
 Creates a customer note in GorillaDesk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gorillaDesk/latest/actions/create-customer-note
+POST https://connect.mindcloud.co/v2/universal/apps/gorillaDesk/actions/create-customer-note/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GorillaDesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GorillaDesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gorillaDesk/latest/actions/create-customer-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gorillaDesk/actions/create-customer-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "string",
-  "customerId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "string",
+    "customerId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gorillaDesk/latest/actions/create-customer-note', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gorillaDesk/actions/create-customer-note/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gorillaD
   },
   body: JSON.stringify({
     connectionId,
-    "content": "string",
-    "customerId": "string"
+    arguments: {
+      "content": "string",
+      "customerId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

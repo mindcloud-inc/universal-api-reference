@@ -3,41 +3,45 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/apolloio/latest/actions/add-records-to-a-list
+POST https://connect.mindcloud.co/v2/universal/apps/apolloio/actions/add-records-to-a-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Apollo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Apollo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/apolloio/latest/actions/add-records-to-a-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apolloio/actions/add-records-to-a-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "entityIds[]": [
-    "string"
-  ],
-  "labelNames[]": [
-    "Ava Chen"
-  ],
-  "modality": "accounts"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entityIds[]": [
+      "string"
+    ],
+    "labelNames[]": [
+      "Ava Chen"
+    ],
+    "modality": "accounts"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apolloio/latest/actions/add-records-to-a-list', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apolloio/actions/add-records-to-a-list/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "entityIds[]": ["string"],
-    "labelNames[]": ["Ava Chen"],
-    "modality": "accounts"
+    arguments: {
+      "entityIds[]": ["string"],
+      "labelNames[]": ["Ava Chen"],
+      "modality": "accounts"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and MyHR connection described in [authe
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/myHR/latest/actions/list-employment-statuses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/myHR/actions/list-employment-statuses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/myHR/latest/actions/list-employment-statuses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/myHR/actions/list-employment-statuses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,27 +56,31 @@ See the full [List Employment Statuses action reference](actions/list-employment
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/myHR/latest/actions/activate-employee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/myHR/actions/activate-employee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dateEffective": "string",
-  "employeePid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dateEffective": "string",
+    "employeePid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/myHR/latest/actions/activate-employee', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/myHR/actions/activate-employee/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "dateEffective": "string",
-    "employeePid": "string"
+    arguments: {
+      "dateEffective": "string",
+      "employeePid": "string"
+    }
   })
 });
 

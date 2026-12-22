@@ -3,35 +3,39 @@
 Moves users between accounts in Frontegg.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/move-users-between-tenants
+POST https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/move-users-between-tenants/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Frontegg `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Frontegg `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/move-users-between-tenants" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/move-users-between-tenants/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "srcTenantId": "string",
-  "targetTenantId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "srcTenantId": "string",
+    "targetTenantId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/frontegg/latest/actions/move-users-between-tenants', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/frontegg/actions/move-users-between-tenants/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "srcTenantId": "string",
-    "targetTenantId": "string"
+    arguments: {
+      "srcTenantId": "string",
+      "targetTenantId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

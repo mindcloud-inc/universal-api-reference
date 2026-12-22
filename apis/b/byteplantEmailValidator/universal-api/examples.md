@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Byteplant Email Validator connectio
 Retrieves email deliverability details from Byteplant Email Validator.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/byteplantEmailValidator/latest/actions/verify-email-address?connectionId=$CONNECTION_ID&emailAddress=name%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/byteplantEmailValidator/actions/verify-email-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailAddress": "name@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "emailAddress": "name@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/byteplantEmailValidator/latest/actions/verify-email-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/byteplantEmailValidator/actions/verify-email-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "emailAddress": "name@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,17 +62,19 @@ See the full [Verify Email Address action reference](actions/verify-email-addres
 Creates a bulk email validation task in Byteplant Email Validator.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/byteplantEmailValidator/latest/actions/create-bulk-email-validation-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/byteplantEmailValidator/actions/create-bulk-email-validation-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emailsCsv": "Email\nsupport@byteplant.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailsCsv": "Email\nsupport@byteplant.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/byteplantEmailValidator/latest/actions/create-bulk-email-validation-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/byteplantEmailValidator/actions/create-bulk-email-validation-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,7 +82,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/byteplan
   },
   body: JSON.stringify({
     connectionId,
-    "emailsCsv": "Email\nsupport@byteplant.com"
+    arguments: {
+      "emailsCsv": "Email\nsupport@byteplant.com"
+    }
   })
 });
 

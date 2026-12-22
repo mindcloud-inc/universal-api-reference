@@ -3,31 +3,33 @@
 Publishes a message to ntfy without Firebase delivery.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ntfy/latest/actions/publish-without-firebase
+POST https://connect.mindcloud.co/v2/universal/apps/ntfy/actions/publish-without-firebase/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ntfy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ntfy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ntfy/latest/actions/publish-without-firebase" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ntfy/actions/publish-without-firebase/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ntfy/latest/actions/publish-without-firebase', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ntfy/actions/publish-without-firebase/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

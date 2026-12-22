@@ -3,29 +3,40 @@
 Retrieves API usage information from KickFire.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/kickFire/latest/actions/get-api-usage
+POST https://connect.mindcloud.co/v2/universal/apps/kickFire/actions/get-api-usage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KickFire `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KickFire `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kickFire/latest/actions/get-api-usage?connectionId=$CONNECTION_ID&edate=2026-04-02&sdate=2026-04-01" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kickFire/actions/get-api-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "edate": "2026-04-02",
+    "sdate": "2026-04-01"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "edate": "2026-04-02",
-  "sdate": "2026-04-01"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kickFire/latest/actions/get-api-usage?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kickFire/actions/get-api-usage/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "edate": "2026-04-02",
+      "sdate": "2026-04-01"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

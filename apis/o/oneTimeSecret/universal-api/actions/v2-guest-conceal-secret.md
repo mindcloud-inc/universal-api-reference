@@ -3,26 +3,28 @@
 Creates a guest secret from provided content in One-Time Secret.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/oneTimeSecret/latest/actions/v2-guest-conceal-secret
+POST https://connect.mindcloud.co/v2/universal/apps/oneTimeSecret/actions/v2-guest-conceal-secret/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a One-Time Secret `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a One-Time Secret `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oneTimeSecret/latest/actions/v2-guest-conceal-secret" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneTimeSecret/actions/v2-guest-conceal-secret/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "secret.shareDomain": "us.onetimesecret.com",
-  "secret.secret": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "secret.shareDomain": "us.onetimesecret.com",
+    "secret.secret": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneTimeSecret/latest/actions/v2-guest-conceal-secret', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneTimeSecret/actions/v2-guest-conceal-secret/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oneTimeS
   },
   body: JSON.stringify({
     connectionId,
-    "secret.shareDomain": "us.onetimesecret.com",
-    "secret.secret": "string"
+    arguments: {
+      "secret.shareDomain": "us.onetimesecret.com",
+      "secret.secret": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

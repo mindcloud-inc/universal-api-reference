@@ -7,19 +7,26 @@ These examples use the MindCloud API key and fal.ai connection described in [aut
 Retrieves fal.ai platform metadata and webhook IP ranges.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/falai/latest/actions/get-platform-metadata?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/falai/actions/get-platform-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/falai/latest/actions/get-platform-metadata?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/falai/actions/get-platform-metadata/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [Get Platform Metadata action reference](actions/get-platform-metad
 Creates an API key in fal.ai.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/falai/latest/actions/create-api-key" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/falai/actions/create-api-key/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "alias": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "alias": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/falai/latest/actions/create-api-key', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/falai/actions/create-api-key/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/falai/la
   },
   body: JSON.stringify({
     connectionId,
-    "alias": "string"
+    arguments: {
+      "alias": "string"
+    }
   })
 });
 

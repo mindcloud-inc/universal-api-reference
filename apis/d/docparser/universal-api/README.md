@@ -11,65 +11,72 @@ Extract structured data from PDFs, images, and business documents with Docparser
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Data Of Multiple Documents](actions/get-data-of-multiple-documents.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docparser/latest/actions/get-data-of-multiple-documents?connectionId=$CONNECTION_ID&parserId=tiumtyrcddpn" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docparser/actions/get-data-of-multiple-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parserId": "tiumtyrcddpn"
+  }
+}'
 ```
 
 ## Actions (19)
 
 ### Api Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping](actions/ping.md) | GET | Checks Docparser API authentication. |
+| [Ping](actions/ping.md) | read | Checks Docparser API authentication. |
 
 ### Document Parser
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Document Parsers](actions/list-document-parsers.md) | GET | Retrieves document parsers from Docparser. |
+| [List Document Parsers](actions/list-document-parsers.md) | read | Retrieves document parsers from Docparser. |
 
 ### Document Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document Status](actions/get-document-status.md) | GET | Retrieves status details for a Docparser document. |
+| [Get Document Status](actions/get-document-status.md) | read | Retrieves status details for a Docparser document. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Document From URL](actions/fetch-document-from-url.md) | POST | Fetches a document from a URL into a Docparser parser. |
-| [Fetch Document From URL With Remote ID](actions/fetch-document-from-url-with-remote-id.md) | POST | Fetches a document from a URL into a Docparser parser and assigns a remote ID. |
-| [Re-Integrate Data](actions/re-integrate-data.md) | PUT | Schedules Docparser documents for re-integration. |
-| [Re-Parse Data](actions/re-parse-data.md) | PUT | Schedules Docparser documents for re-parsing. |
-| [Upload Document By Content](actions/upload-document-by-content.md) | POST | Uploads document content to a Docparser parser. |
-| [Upload Document By Content With Remote ID](actions/upload-document-by-content-with-remote-id.md) | POST | Uploads document content to a Docparser parser and assigns a remote ID. |
-| [Upload Document From Local Path](actions/upload-document-from-local-path.md) | POST | Uploads a local document to a Docparser parser. |
-| [Upload Document From Local Path With Remote ID](actions/upload-document-from-local-path-with-remote-id.md) | POST | Uploads a local document to a Docparser parser and assigns a remote ID. |
+| [Fetch Document From URL](actions/fetch-document-from-url.md) | create | Fetches a document from a URL into a Docparser parser. |
+| [Fetch Document From URL With Remote ID](actions/fetch-document-from-url-with-remote-id.md) | create | Fetches a document from a URL into a Docparser parser and assigns a remote ID. |
+| [Re-Integrate Data](actions/re-integrate-data.md) | update | Schedules Docparser documents for re-integration. |
+| [Re-Parse Data](actions/re-parse-data.md) | update | Schedules Docparser documents for re-parsing. |
+| [Upload Document By Content](actions/upload-document-by-content.md) | create | Uploads document content to a Docparser parser. |
+| [Upload Document By Content With Remote ID](actions/upload-document-by-content-with-remote-id.md) | create | Uploads document content to a Docparser parser and assigns a remote ID. |
+| [Upload Document From Local Path](actions/upload-document-from-local-path.md) | create | Uploads a local document to a Docparser parser. |
+| [Upload Document From Local Path With Remote ID](actions/upload-document-from-local-path-with-remote-id.md) | create | Uploads a local document to a Docparser parser and assigns a remote ID. |
 
 ### Parsed Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Data Of Multiple Documents](actions/get-data-of-multiple-documents.md) | GET | Retrieves parsed data for multiple Docparser documents. |
-| [Get Data Of Multiple Documents By Remote ID](actions/get-data-of-multiple-documents-by-remote-id.md) | GET | Retrieves parsed data for Docparser documents by remote ID. |
-| [Get Data Of One Document](actions/get-data-of-one-document.md) | GET | Retrieves parsed data for one Docparser document. |
-| [Get Data Of One Document Including Children](actions/get-data-of-one-document-including-children.md) | GET | Retrieves parsed data for one Docparser document including child parser results. |
-| [Get Flat Data Of Multiple Documents](actions/get-flat-data-of-multiple-documents.md) | GET | Retrieves flat parsed data for multiple Docparser documents. |
-| [Get Flat Data Of One Document](actions/get-flat-data-of-one-document.md) | GET | Retrieves flat parsed data for one Docparser document. |
-| [Get Sorted Data Of Multiple Documents](actions/get-sorted-data-of-multiple-documents.md) | GET | Retrieves sorted parsed data for multiple Docparser documents. |
+| [Get Data Of Multiple Documents](actions/get-data-of-multiple-documents.md) | read | Retrieves parsed data for multiple Docparser documents. |
+| [Get Data Of Multiple Documents By Remote ID](actions/get-data-of-multiple-documents-by-remote-id.md) | read | Retrieves parsed data for Docparser documents by remote ID. |
+| [Get Data Of One Document](actions/get-data-of-one-document.md) | read | Retrieves parsed data for one Docparser document. |
+| [Get Data Of One Document Including Children](actions/get-data-of-one-document-including-children.md) | read | Retrieves parsed data for one Docparser document including child parser results. |
+| [Get Flat Data Of Multiple Documents](actions/get-flat-data-of-multiple-documents.md) | read | Retrieves flat parsed data for multiple Docparser documents. |
+| [Get Flat Data Of One Document](actions/get-flat-data-of-one-document.md) | read | Retrieves flat parsed data for one Docparser document. |
+| [Get Sorted Data Of Multiple Documents](actions/get-sorted-data-of-multiple-documents.md) | read | Retrieves sorted parsed data for multiple Docparser documents. |
 
 ### Parser Model Layout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Parser Model Layouts](actions/list-parser-model-layouts.md) | GET | Retrieves parser model layouts from Docparser. |
+| [List Parser Model Layouts](actions/list-parser-model-layouts.md) | read | Retrieves parser model layouts from Docparser. |
 

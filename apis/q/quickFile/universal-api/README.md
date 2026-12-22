@@ -11,114 +11,119 @@ QuickFile is a cloud accounting platform for invoicing, banking, purchases, supp
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Details](actions/get-account-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quickFile/latest/actions/get-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickFile/actions/get-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Chart Of Accounts](actions/get-chart-of-accounts.md) | GET |  |
-| [List Bank Account Balances](actions/list-bank-account-balances.md) | GET |  |
-| [List Bank Accounts](actions/list-bank-accounts.md) | GET |  |
+| [Get Chart Of Accounts](actions/get-chart-of-accounts.md) | read |  |
+| [List Bank Account Balances](actions/list-bank-account-balances.md) | read |  |
+| [List Bank Accounts](actions/list-bank-accounts.md) | read |  |
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST |  |
-| [Search Events](actions/search-events.md) | GET |  |
+| [Create Note](actions/create-note.md) | create |  |
+| [Search Events](actions/search-events.md) | read |  |
 
 ### Balance Sheets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance Sheet](actions/get-balance-sheet.md) | GET |  |
+| [Get Balance Sheet](actions/get-balance-sheet.md) | read |  |
 
 ### Company Infos
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Details](actions/get-account-details.md) | GET |  |
+| [Get Account Details](actions/get-account-details.md) | read |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST |  |
-| [Get Client](actions/get-client.md) | GET |  |
-| [Search Clients](actions/search-clients.md) | GET |  |
-| [Update Client](actions/update-client.md) | PUT |  |
+| [Create Client](actions/create-client.md) | create |  |
+| [Get Client](actions/get-client.md) | read |  |
+| [Search Clients](actions/search-clients.md) | read |  |
+| [Update Client](actions/update-client.md) | update |  |
 
 ### Expenses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Purchase](actions/get-purchase.md) | GET |  |
-| [Search Purchases](actions/search-purchases.md) | GET |  |
+| [Get Purchase](actions/get-purchase.md) | read |  |
+| [Search Purchases](actions/search-purchases.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice PDF](actions/get-invoice-pdf.md) | GET |  |
+| [Get Invoice PDF](actions/get-invoice-pdf.md) | read |  |
 
 ### Income Statements
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profit And Loss](actions/get-profit-and-loss.md) | GET |  |
+| [Get Profit And Loss](actions/get-profit-and-loss.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [Search Invoices](actions/search-invoices.md) | GET |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [Search Invoices](actions/search-invoices.md) | read |  |
 
 ### Journal Entries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Journal](actions/get-journal.md) | GET |  |
-| [Search Journals](actions/search-journals.md) | GET |  |
+| [Get Journal](actions/get-journal.md) | read |  |
+| [Search Journals](actions/search-journals.md) | read |  |
 
 ### Payment Methods
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payment Methods](actions/list-payment-methods.md) | GET |  |
+| [List Payment Methods](actions/list-payment-methods.md) | read |  |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment](actions/create-payment.md) | POST |  |
-| [Get Payment](actions/get-payment.md) | GET |  |
-| [Search Payments](actions/search-payments.md) | GET |  |
+| [Create Payment](actions/create-payment.md) | create |  |
+| [Get Payment](actions/get-payment.md) | read |  |
+| [Search Payments](actions/search-payments.md) | read |  |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Bank Transactions](actions/search-bank-transactions.md) | GET |  |
+| [Search Bank Transactions](actions/search-bank-transactions.md) | read |  |
 
 ### Vendors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Supplier](actions/create-supplier.md) | POST |  |
-| [Get Supplier](actions/get-supplier.md) | GET |  |
-| [Search Suppliers](actions/search-suppliers.md) | GET |  |
-| [Update Supplier](actions/update-supplier.md) | PUT |  |
+| [Create Supplier](actions/create-supplier.md) | create |  |
+| [Get Supplier](actions/get-supplier.md) | read |  |
+| [Search Suppliers](actions/search-suppliers.md) | read |  |
+| [Update Supplier](actions/update-supplier.md) | update |  |
 

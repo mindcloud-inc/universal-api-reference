@@ -10,188 +10,193 @@ PPM Express is an online project portfolio management platform. This app wraps t
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pPMExpress/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pPMExpress/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (37)
 
 ### Administrative Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Administrative Categories](actions/list-administrative-categories.md) | GET |  |
+| [List Administrative Categories](actions/list-administrative-categories.md) | read |  |
 
 ### Calendar Exception
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Global Calendar Exceptions](actions/list-global-calendar-exceptions.md) | GET |  |
+| [List Global Calendar Exceptions](actions/list-global-calendar-exceptions.md) | read |  |
 
 ### Challenge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Challenge](actions/get-challenge.md) | GET |  |
-| [List Challenges](actions/list-challenges.md) | GET |  |
+| [Get Challenge](actions/get-challenge.md) | read |  |
+| [List Challenges](actions/list-challenges.md) | read |  |
 
 ### Challenge Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Challenge Fields](actions/list-challenge-fields.md) | GET |  |
+| [List Challenge Fields](actions/list-challenge-fields.md) | read |  |
 
 ### Deliverable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Deliverable](actions/get-project-deliverable.md) | GET |  |
-| [List Project Deliverables](actions/list-project-deliverables.md) | GET |  |
+| [Get Project Deliverable](actions/get-project-deliverable.md) | read |  |
+| [List Project Deliverables](actions/list-project-deliverables.md) | read |  |
 
 ### Idea
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Idea](actions/get-idea.md) | GET |  |
-| [List Ideas](actions/list-ideas.md) | GET |  |
+| [Get Idea](actions/get-idea.md) | read |  |
+| [List Ideas](actions/list-ideas.md) | read |  |
 
 ### Idea Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Idea Fields](actions/list-idea-fields.md) | GET |  |
+| [List Idea Fields](actions/list-idea-fields.md) | read |  |
 
 ### Key Date
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Key Date](actions/get-project-key-date.md) | GET |  |
-| [List Project Key Dates](actions/list-project-key-dates.md) | GET |  |
+| [Get Project Key Date](actions/get-project-key-date.md) | read |  |
+| [List Project Key Dates](actions/list-project-key-dates.md) | read |  |
 
 ### Key Date Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Key Date Fields](actions/list-key-date-fields.md) | GET |  |
+| [List Key Date Fields](actions/list-key-date-fields.md) | read |  |
 
 ### Portfolio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Portfolio](actions/get-portfolio.md) | GET |  |
-| [List Portfolios](actions/list-portfolios.md) | GET |  |
+| [Get Portfolio](actions/get-portfolio.md) | read |  |
+| [List Portfolios](actions/list-portfolios.md) | read |  |
 
 ### Portfolio Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Portfolio Fields](actions/list-portfolio-fields.md) | GET |  |
+| [List Portfolio Fields](actions/list-portfolio-fields.md) | read |  |
 
 ### Program
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Program](actions/get-program.md) | GET |  |
-| [List Programs](actions/list-programs.md) | GET |  |
+| [Get Program](actions/get-program.md) | read |  |
+| [List Programs](actions/list-programs.md) | read |  |
 
 ### Program Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Program Fields](actions/list-program-fields.md) | GET |  |
+| [List Program Fields](actions/list-program-fields.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Project Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Fields](actions/list-project-fields.md) | GET |  |
+| [List Project Fields](actions/list-project-fields.md) | read |  |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Resource](actions/get-resource.md) | GET |  |
-| [List Resources](actions/list-resources.md) | GET |  |
+| [Get Resource](actions/get-resource.md) | read |  |
+| [List Resources](actions/list-resources.md) | read |  |
 
 ### Resource Calendar Exception
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Resource Calendar Exceptions](actions/list-resource-calendar-exceptions.md) | GET |  |
+| [List Resource Calendar Exceptions](actions/list-resource-calendar-exceptions.md) | read |  |
 
 ### Resource Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Resource Fields](actions/list-resource-fields.md) | GET |  |
+| [List Resource Fields](actions/list-resource-fields.md) | read |  |
 
 ### Resource Work Week Hours
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Resource Work Week Hours](actions/get-resource-work-week-hours.md) | GET |  |
+| [Get Resource Work Week Hours](actions/get-resource-work-week-hours.md) | read |  |
 
 ### Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Settings](actions/get-settings.md) | GET |  |
+| [Get Settings](actions/get-settings.md) | read |  |
 
 ### Stage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Process Stages](actions/list-project-process-stages.md) | GET |  |
+| [List Project Process Stages](actions/list-project-process-stages.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Tasks](actions/list-project-tasks.md) | GET |  |
+| [List Project Tasks](actions/list-project-tasks.md) | read |  |
 
 ### Task Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Task Fields](actions/list-task-fields.md) | GET |  |
+| [List Task Fields](actions/list-task-fields.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Task](actions/get-project-task.md) | GET |  |
+| [Get Project Task](actions/get-project-task.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 
 ### Work Week Hours
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Global Work Week Hours](actions/get-global-work-week-hours.md) | GET |  |
+| [Get Global Work Week Hours](actions/get-global-work-week-hours.md) | read |  |
 

@@ -3,30 +3,32 @@
 Sends an interactive list message in Wati.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wati/latest/actions/send-interactive-list-message
+POST https://connect.mindcloud.co/v2/universal/apps/wati/actions/send-interactive-list-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wati `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wati `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wati/latest/actions/send-interactive-list-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wati/actions/send-interactive-list-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "whatsappNumber": "string",
-  "body": "string",
-  "buttonText": "string",
-  "sections[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "whatsappNumber": "string",
+    "body": "string",
+    "buttonText": "string",
+    "sections[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wati/latest/actions/send-interactive-list-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wati/actions/send-interactive-list-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wati/lat
   },
   body: JSON.stringify({
     connectionId,
-    "whatsappNumber": "string",
-    "body": "string",
-    "buttonText": "string",
-    "sections[]": [{}]
+    arguments: {
+      "whatsappNumber": "string",
+      "body": "string",
+      "buttonText": "string",
+      "sections[]": [{}]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

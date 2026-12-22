@@ -3,27 +3,29 @@
 Fires a custom event in Wooxy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wooxy/latest/actions/fire-event
+POST https://connect.mindcloud.co/v2/universal/apps/wooxy/actions/fire-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wooxy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wooxy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wooxy/latest/actions/fire-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wooxy/actions/fire-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "sender.example.com",
-  "customEvent": "Stage3PurchaseUpdated20260408",
-  "contact": "apps@mindcloud.co"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "sender.example.com",
+    "customEvent": "Stage3PurchaseUpdated20260408",
+    "contact": "apps@mindcloud.co"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wooxy/latest/actions/fire-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wooxy/actions/fire-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wooxy/la
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "sender.example.com",
-    "customEvent": "Stage3PurchaseUpdated20260408",
-    "contact": "apps@mindcloud.co"
+    arguments: {
+      "domain": "sender.example.com",
+      "customEvent": "Stage3PurchaseUpdated20260408",
+      "contact": "apps@mindcloud.co"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

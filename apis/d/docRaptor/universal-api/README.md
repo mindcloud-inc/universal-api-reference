@@ -11,53 +11,60 @@ DocRaptor converts HTML into PDF, XLS, and XLSX documents through a REST API, in
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Documents](actions/list-documents.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docRaptor/latest/actions/list-documents?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docRaptor/actions/list-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (7)
 
 ### Async Document Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Async Document Status](actions/get-async-document-status.md) | GET | Retrieves async document job status from DocRaptor. |
+| [Get Async Document Status](actions/get-async-document-status.md) | read | Retrieves async document job status from DocRaptor. |
 
 ### Async Pdf Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Async PDF from HTML Content](actions/create-async-pdf-from-html-content.md) | POST | Creates an async PDF in DocRaptor from HTML content. |
+| [Create Async PDF from HTML Content](actions/create-async-pdf-from-html-content.md) | create | Creates an async PDF in DocRaptor from HTML content. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Documents](actions/list-documents.md) | GET | Retrieves paginated document records from DocRaptor. |
+| [List Documents](actions/list-documents.md) | read | Retrieves paginated document records from DocRaptor. |
 
 ### Ip Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List DocRaptor IP Addresses](actions/list-docraptor-ip-addresses.md) | GET | Retrieves the current DocRaptor IP addresses. |
+| [List DocRaptor IP Addresses](actions/list-docraptor-ip-addresses.md) | read | Retrieves the current DocRaptor IP addresses. |
 
 ### Pdf Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create PDF from HTML Content](actions/create-pdf-from-html-content.md) | POST | Creates a PDF in DocRaptor from HTML content. |
-| [Create PDF from URL](actions/create-pdf-from-url.md) | POST | Creates a PDF in DocRaptor from a URL. |
+| [Create PDF from HTML Content](actions/create-pdf-from-html-content.md) | create | Creates a PDF in DocRaptor from HTML content. |
+| [Create PDF from URL](actions/create-pdf-from-url.md) | create | Creates a PDF in DocRaptor from a URL. |
 
 ### Xlsx Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create XLSX from HTML Content](actions/create-xlsx-from-html-content.md) | POST | Creates an XLSX document in DocRaptor from HTML content. |
+| [Create XLSX from HTML Content](actions/create-xlsx-from-html-content.md) | create | Creates an XLSX document in DocRaptor from HTML content. |
 

@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/matomo/latest/actions/sites-manager-set-global-query-param-exclusion
+POST https://connect.mindcloud.co/v2/universal/apps/matomo/actions/sites-manager-set-global-query-param-exclusion/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Matomo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Matomo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/matomo/latest/actions/sites-manager-set-global-query-param-exclusion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/matomo/actions/sites-manager-set-global-query-param-exclusion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "exclusionType": "string",
-  "?string queryParamsToExclude": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "exclusionType": "string",
+    "?string queryParamsToExclude": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/matomo/latest/actions/sites-manager-set-global-query-param-exclusion', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/matomo/actions/sites-manager-set-global-query-param-exclusion/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "exclusionType": "string",
-    "?string queryParamsToExclude": "string"
+    arguments: {
+      "exclusionType": "string",
+      "?string queryParamsToExclude": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

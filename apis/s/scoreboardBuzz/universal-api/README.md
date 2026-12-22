@@ -11,57 +11,62 @@ Track activities, manage games, and score team performance
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scoreboardBuzz/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scoreboardBuzz/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Recent Activities](actions/list-recent-activities.md) | GET | Retrieves recent activities from Scoreboard Buzz. |
-| [Score Activities](actions/score-activities.md) | POST | Creates scored activities in Scoreboard Buzz in one request. |
+| [List Recent Activities](actions/list-recent-activities.md) | read | Retrieves recent activities from Scoreboard Buzz. |
+| [Score Activities](actions/score-activities.md) | create | Creates scored activities in Scoreboard Buzz in one request. |
 
 ### Game
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Game Payload](actions/get-game-payload.md) | GET | Retrieves a game payload from Scoreboard Buzz. |
-| [List Games](actions/list-games.md) | GET | Retrieves games from Scoreboard Buzz. |
-| [List Recent Game Ended Events](actions/list-recent-game-ended-events.md) | GET | Retrieves recent game-ended events from Scoreboard Buzz. |
+| [Get Game Payload](actions/get-game-payload.md) | read | Retrieves a game payload from Scoreboard Buzz. |
+| [List Games](actions/list-games.md) | read | Retrieves games from Scoreboard Buzz. |
+| [List Recent Game Ended Events](actions/list-recent-game-ended-events.md) | read | Retrieves recent game-ended events from Scoreboard Buzz. |
 
 ### Trackable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Trackables](actions/list-trackables.md) | GET | Retrieves trackables from Scoreboard Buzz. |
+| [List Trackables](actions/list-trackables.md) | read | Retrieves trackables from Scoreboard Buzz. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Scoreboard Buzz. |
-| [Register User With Knock](actions/register-user-with-knock.md) | POST | Creates a Knock registration for the authenticated user in Scoreboard Buzz. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Scoreboard Buzz. |
+| [Register User With Knock](actions/register-user-with-knock.md) | create | Creates a Knock registration for the authenticated user in Scoreboard Buzz. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Subscription](actions/create-webhook-subscription.md) | POST | Creates a webhook subscription in Scoreboard Buzz. |
-| [Remove Webhook Subscription](actions/remove-webhook-subscription.md) | DELETE | Deletes a webhook subscription from Scoreboard Buzz. |
+| [Create Webhook Subscription](actions/create-webhook-subscription.md) | create | Creates a webhook subscription in Scoreboard Buzz. |
+| [Remove Webhook Subscription](actions/remove-webhook-subscription.md) | delete | Deletes a webhook subscription from Scoreboard Buzz. |
 
 ### Webhook Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | GET | Retrieves webhook subscriptions from Scoreboard Buzz. |
+| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | read | Retrieves webhook subscriptions from Scoreboard Buzz. |
 

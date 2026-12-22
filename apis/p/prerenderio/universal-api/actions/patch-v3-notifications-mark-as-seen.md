@@ -3,33 +3,37 @@
 Updates notifications as seen in Prerender.io.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/prerenderio/latest/actions/patch-v3-notifications-mark-as-seen
+POST https://connect.mindcloud.co/v2/universal/apps/prerenderio/actions/patch-v3-notifications-mark-as-seen/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Prerender.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Prerender.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/prerenderio/latest/actions/patch-v3-notifications-mark-as-seen" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prerenderio/actions/patch-v3-notifications-mark-as-seen/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "loginUserNotificationIds": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "loginUserNotificationIds": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/prerenderio/latest/actions/patch-v3-notifications-mark-as-seen', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prerenderio/actions/patch-v3-notifications-mark-as-seen/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "loginUserNotificationIds": "string"
+    arguments: {
+      "loginUserNotificationIds": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

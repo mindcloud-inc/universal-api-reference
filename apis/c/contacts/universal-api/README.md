@@ -11,51 +11,56 @@ Manage contacts, tags, teams, and contact photos
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/contacts/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/contacts/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves current account details from Contacts+. |
+| [Get Account](actions/get-account.md) | read | Retrieves current account details from Contacts+. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Contacts+. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Contacts+. |
-| [List Contacts by ID](actions/list-contacts-by-id.md) | GET | Retrieves contacts from Contacts+ by ID. |
-| [Manage Contact Tags](actions/manage-contact-tags.md) | PUT | Adds or removes tags on Contacts+ contacts. |
-| [Scroll Contacts](actions/scroll-contacts.md) | GET | Retrieves contacts from Contacts+ using a scroll cursor. |
-| [Search Contacts](actions/search-contacts.md) | GET | Finds contacts in Contacts+ by search query. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Contacts+. |
-| [Upload Contact Photo](actions/upload-contact-photo.md) | PUT | Uploads a photo for an existing Contacts+ contact. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Contacts+. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from Contacts+. |
+| [List Contacts by ID](actions/list-contacts-by-id.md) | read | Retrieves contacts from Contacts+ by ID. |
+| [Manage Contact Tags](actions/manage-contact-tags.md) | update | Adds or removes tags on Contacts+ contacts. |
+| [Scroll Contacts](actions/scroll-contacts.md) | read | Retrieves contacts from Contacts+ using a scroll cursor. |
+| [Search Contacts](actions/search-contacts.md) | read | Finds contacts in Contacts+ by search query. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Contacts+. |
+| [Upload Contact Photo](actions/upload-contact-photo.md) | update | Uploads a photo for an existing Contacts+ contact. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST | Creates a new tag in Contacts+. |
-| [Delete Tag](actions/delete-tag.md) | DELETE | Deletes an existing tag from Contacts+. |
-| [List Tags by ID](actions/list-tags-by-id.md) | GET | Retrieves tags from Contacts+ by ID. |
-| [Scroll Tags](actions/scroll-tags.md) | GET | Retrieves tags from Contacts+ using a scroll cursor. |
-| [Update Tag](actions/update-tag.md) | PUT | Updates an existing tag in Contacts+. |
+| [Create Tag](actions/create-tag.md) | create | Creates a new tag in Contacts+. |
+| [Delete Tag](actions/delete-tag.md) | delete | Deletes an existing tag from Contacts+. |
+| [List Tags by ID](actions/list-tags-by-id.md) | read | Retrieves tags from Contacts+ by ID. |
+| [Scroll Tags](actions/scroll-tags.md) | read | Retrieves tags from Contacts+ using a scroll cursor. |
+| [Update Tag](actions/update-tag.md) | update | Updates an existing tag in Contacts+. |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET | Retrieves available team details from Contacts+. |
+| [List Teams](actions/list-teams.md) | read | Retrieves available team details from Contacts+. |
 

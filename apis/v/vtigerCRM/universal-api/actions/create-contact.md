@@ -3,29 +3,31 @@
 Creates a new contact in Vtiger CRM.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vtigerCRM/latest/actions/create-contact
+POST https://connect.mindcloud.co/v2/universal/apps/vtigerCRM/actions/create-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vtiger CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vtiger CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vtigerCRM/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vtigerCRM/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "element": {
-    "email": "oneshot.create.contact.action.20260320@mindcloud.co",
-    "lastname": "Create Contact Action 2026-03-20",
-    "firstname": "OneShot"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "element": {
+      "email": "oneshot.create.contact.action.20260320@mindcloud.co",
+      "lastname": "Create Contact Action 2026-03-20",
+      "firstname": "OneShot"
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vtigerCRM/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vtigerCRM/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,7 +35,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vtigerCR
   },
   body: JSON.stringify({
     connectionId,
-    "element": {"email":"oneshot.create.contact.action.20260320@mindcloud.co","lastname":"Create Contact Action 2026-03-20","firstname":"OneShot"}
+    arguments: {
+      "element": {"email":"oneshot.create.contact.action.20260320@mindcloud.co","lastname":"Create Contact Action 2026-03-20","firstname":"OneShot"}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

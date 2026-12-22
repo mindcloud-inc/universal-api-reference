@@ -11,44 +11,49 @@ Create fundraisers, collect donations, and manage donation widgets
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Widget Styles](actions/list-widget-styles.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whyDonate/latest/actions/list-widget-styles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whyDonate/actions/list-widget-styles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Donation Values](actions/get-donation-values.md) | GET |  |
-| [Get Fundraiser Details](actions/get-fundraiser-details.md) | GET |  |
-| [Get Widget Donation Values](actions/get-widget-donation-values.md) | GET |  |
-| [List User Fundraisers](actions/list-user-fundraisers.md) | GET |  |
+| [Get Donation Values](actions/get-donation-values.md) | read |  |
+| [Get Fundraiser Details](actions/get-fundraiser-details.md) | read |  |
+| [Get Widget Donation Values](actions/get-widget-donation-values.md) | read |  |
+| [List User Fundraisers](actions/list-user-fundraisers.md) | read |  |
 
 ### Checkouts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payment Status](actions/get-payment-status.md) | GET |  |
+| [Get Payment Status](actions/get-payment-status.md) | read |  |
 
 ### Collections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Widget Shortcodes](actions/list-widget-shortcodes.md) | GET |  |
-| [List Widget Styles](actions/list-widget-styles.md) | GET |  |
+| [List Widget Shortcodes](actions/list-widget-shortcodes.md) | read |  |
+| [List Widget Styles](actions/list-widget-styles.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Widget Style](actions/get-widget-style.md) | GET |  |
+| [Get Widget Style](actions/get-widget-style.md) | read |  |
 

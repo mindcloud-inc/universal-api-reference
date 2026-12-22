@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Trafft connection described in [aut
 Retrieves customers from Trafft.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trafft/latest/actions/list-customers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trafft/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/trafft/latest/actions/list-customers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trafft/actions/list-customers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,21 +66,23 @@ See the full [List Customers action reference](actions/list-customers.md), or [t
 Creates a new booking in Trafft.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/trafft/latest/actions/create-booking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trafft/actions/create-booking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "service": 1,
-  "employee": 1,
-  "date": "string",
-  "time": "string",
-  "customer": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "service": 1,
+    "employee": 1,
+    "date": "string",
+    "time": "string",
+    "customer": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trafft/latest/actions/create-booking', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trafft/actions/create-booking/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,11 +90,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/trafft/l
   },
   body: JSON.stringify({
     connectionId,
-    "service": 1,
-    "employee": 1,
-    "date": "string",
-    "time": "string",
-    "customer": 1
+    arguments: {
+      "service": 1,
+      "employee": 1,
+      "date": "string",
+      "time": "string",
+      "customer": 1
+    }
   })
 });
 

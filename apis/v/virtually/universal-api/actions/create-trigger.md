@@ -3,32 +3,34 @@
 Creates a new trigger in Virtually.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-trigger
+POST https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-trigger/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Virtually `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Virtually `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-trigger" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-trigger/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "clauses[]": [
-    {}
-  ],
-  "logicalOp": "and",
-  "clauses[].event": "string",
-  "clauses[].quantity": 1,
-  "clauses[].comparisonOp": "string",
-  "clauses[].trailingDays": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "clauses[]": [
+      {}
+    ],
+    "logicalOp": "and",
+    "clauses[].event": "string",
+    "clauses[].quantity": 1,
+    "clauses[].comparisonOp": "string",
+    "clauses[].trailingDays": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-trigger', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-trigger/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -36,12 +38,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/virtuall
   },
   body: JSON.stringify({
     connectionId,
-    "clauses[]": [{}],
-    "logicalOp": "and",
-    "clauses[].event": "string",
-    "clauses[].quantity": 1,
-    "clauses[].comparisonOp": "string",
-    "clauses[].trailingDays": 1
+    arguments: {
+      "clauses[]": [{}],
+      "logicalOp": "and",
+      "clauses[].event": "string",
+      "clauses[].quantity": 1,
+      "clauses[].comparisonOp": "string",
+      "clauses[].trailingDays": 1
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

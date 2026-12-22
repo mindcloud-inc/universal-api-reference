@@ -11,22 +11,27 @@ ProBackup is a SaaS backup and restore platform for cloud apps. Verified externa
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Platforms](actions/list-platforms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/proBackup/latest/actions/list-platforms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proBackup/actions/list-platforms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Platform
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Platforms](actions/list-platforms.md) | GET | Retrieves active backup platforms from ProBackup. |
+| [List Platforms](actions/list-platforms.md) | read | Retrieves active backup platforms from ProBackup. |
 

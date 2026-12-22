@@ -3,26 +3,28 @@
 Creates a draft forward of a message in Microsoft Exchange, without sending it. Use Update Draft Message to change recipients, CC, subject, or body, then Send Draft Message to send it.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/create-forward-draft
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/create-forward-draft/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Exchange `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Exchange `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/create-forward-draft" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/create-forward-draft/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messageId": "AAMkAG...",
-  "toRecipients": "jamie@mindcloud.co, other@mindcloud.co"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messageId": "AAMkAG...",
+    "toRecipients": "jamie@mindcloud.co, other@mindcloud.co"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/create-forward-draft', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/create-forward-draft/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
   },
   body: JSON.stringify({
     connectionId,
-    "messageId": "AAMkAG...",
-    "toRecipients": "jamie@mindcloud.co, other@mindcloud.co"
+    arguments: {
+      "messageId": "AAMkAG...",
+      "toRecipients": "jamie@mindcloud.co, other@mindcloud.co"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

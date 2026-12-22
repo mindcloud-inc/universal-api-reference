@@ -11,19 +11,21 @@ Honeybadger lets teams report errors, deployments, check-ins, source maps, and c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Ping Check-in](actions/ping-check-in.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/honeybadger/latest/actions/ping-check-in" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/honeybadger/actions/ping-check-in/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "checkInId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "checkInId": "string"
+  }
 }'
 ```
 
@@ -31,33 +33,33 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/honeybadger/latest/actio
 
 ### Alerts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Report Error](actions/report-error.md) | POST | Reports an application error to Honeybadger. |
+| [Report Error](actions/report-error.md) | create | Reports an application error to Honeybadger. |
 
 ### Deployments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Report Deployment](actions/report-deployment.md) | POST | Reports an application deployment to Honeybadger. |
+| [Report Deployment](actions/report-deployment.md) | create | Reports an application deployment to Honeybadger. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Report Event](actions/report-event.md) | POST | Reports monitoring events to Honeybadger Insights. |
+| [Report Event](actions/report-event.md) | create | Reports monitoring events to Honeybadger Insights. |
 
 ### File Versions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Source Map](actions/upload-source-map.md) | POST | Uploads a source map to Honeybadger. |
+| [Upload Source Map](actions/upload-source-map.md) | create | Uploads a source map to Honeybadger. |
 
 ### Monitors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping Check-in](actions/ping-check-in.md) | POST | Reports a check-in to Honeybadger by ID. |
-| [Ping Check-in by Slug](actions/ping-check-in-by-slug.md) | POST | Reports a check-in to Honeybadger by slug. |
-| [Report Check-in Details](actions/report-check-in-details.md) | POST | Reports check-in details to Honeybadger by ID. |
+| [Ping Check-in](actions/ping-check-in.md) | create | Reports a check-in to Honeybadger by ID. |
+| [Ping Check-in by Slug](actions/ping-check-in-by-slug.md) | create | Reports a check-in to Honeybadger by slug. |
+| [Report Check-in Details](actions/report-check-in-details.md) | create | Reports check-in details to Honeybadger by ID. |
 

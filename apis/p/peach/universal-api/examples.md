@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Peach connection described in [auth
 Retrieves transaction records from Peach.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/peach/latest/actions/list-transactions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peach/actions/list-transactions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/peach/latest/actions/list-transactions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peach/actions/list-transactions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -73,25 +80,29 @@ See the full [List Transactions action reference](actions/list-transactions.md),
 Updates a subscription payment in Peach by canceling it.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/peach/latest/actions/cancel-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peach/actions/cancel-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "paymentId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "paymentId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/peach/latest/actions/cancel-subscription', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peach/actions/cancel-subscription/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "paymentId": "string"
+    arguments: {
+      "paymentId": "string"
+    }
   })
 });
 

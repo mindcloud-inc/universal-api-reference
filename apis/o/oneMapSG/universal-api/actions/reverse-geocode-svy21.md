@@ -3,28 +3,38 @@
 Retrieves an address from OneMap SG by SVY21 coordinates.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/reverse-geocode-svy21
+POST https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/reverse-geocode-svy21/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OneMap SG `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OneMap SG `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/reverse-geocode-svy21?connectionId=$CONNECTION_ID&location=24291.97788882387%2C31373.0117224489" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/reverse-geocode-svy21/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "location": "24291.97788882387,31373.0117224489"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "location": "24291.97788882387,31373.0117224489"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneMapSG/latest/actions/reverse-geocode-svy21?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneMapSG/actions/reverse-geocode-svy21/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "location": "24291.97788882387,31373.0117224489"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

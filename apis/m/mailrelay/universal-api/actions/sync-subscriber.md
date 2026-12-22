@@ -3,26 +3,28 @@
 Finds a subscriber in Mailrelay, or creates one if no match is found.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mailrelay/latest/actions/sync-subscriber
+POST https://connect.mindcloud.co/v2/universal/apps/mailrelay/actions/sync-subscriber/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mailrelay `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mailrelay `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailrelay/latest/actions/sync-subscriber" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailrelay/actions/sync-subscriber/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "apps+mailrelay-subscriber-20260408@mindcloud.co",
-  "status": "active"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "apps+mailrelay-subscriber-20260408@mindcloud.co",
+    "status": "active"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailrelay/latest/actions/sync-subscriber', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailrelay/actions/sync-subscriber/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mailrela
   },
   body: JSON.stringify({
     connectionId,
-    "email": "apps+mailrelay-subscriber-20260408@mindcloud.co",
-    "status": "active"
+    arguments: {
+      "email": "apps+mailrelay-subscriber-20260408@mindcloud.co",
+      "status": "active"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

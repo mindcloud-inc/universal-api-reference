@@ -7,19 +7,26 @@ These examples use the MindCloud API key and gotoHuman connection described in [
 Retrieves review templates from gotoHuman.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gotoHuman/latest/actions/list-review-forms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gotoHuman/actions/list-review-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gotoHuman/latest/actions/list-review-forms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gotoHuman/actions/list-review-forms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,18 +55,20 @@ See the full [List Review Forms action reference](actions/list-review-forms.md),
 Creates a new review request in gotoHuman.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gotoHuman/latest/actions/create-review-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gotoHuman/actions/create-review-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string",
-  "fields": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string",
+    "fields": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gotoHuman/latest/actions/create-review-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gotoHuman/actions/create-review-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gotoHuma
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string",
-    "fields": "string"
+    arguments: {
+      "formId": "string",
+      "fields": "string"
+    }
   })
 });
 

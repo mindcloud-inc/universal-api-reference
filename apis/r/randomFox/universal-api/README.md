@@ -10,23 +10,28 @@ Retrieve random fox-image URLs and their shareable RandomFox page links.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Random Fox](actions/get-random-fox.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/randomFox/latest/actions/get-random-fox?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/randomFox/actions/get-random-fox/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Fox
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Fox](actions/get-random-fox.md) | GET |  |
-| [Get Random Foxes](actions/get-random-foxes.md) | GET |  |
+| [Get Random Fox](actions/get-random-fox.md) | read |  |
+| [Get Random Foxes](actions/get-random-foxes.md) | read |  |
 

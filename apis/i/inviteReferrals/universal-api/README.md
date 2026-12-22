@@ -11,22 +11,24 @@ InviteReferrals referral marketing API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Add Conversion](actions/add-conversion.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/inviteReferrals/latest/actions/add-conversion" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inviteReferrals/actions/add-conversion/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": "string",
-  "campaignId": 1,
-  "refereeName": "Ava Chen",
-  "refereeEmail": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderId": "string",
+    "campaignId": 1,
+    "refereeName": "Ava Chen",
+    "refereeEmail": "ava@example.com"
+  }
 }'
 ```
 
@@ -34,8 +36,8 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/inviteReferrals/latest/a
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Conversion](actions/add-conversion.md) | POST |  |
-| [Approve Or Reject Conversion](actions/approve-or-reject-conversion.md) | PUT |  |
+| [Add Conversion](actions/add-conversion.md) | create |  |
+| [Approve Or Reject Conversion](actions/approve-or-reject-conversion.md) | update |  |
 

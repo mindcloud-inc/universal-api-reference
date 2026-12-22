@@ -10,27 +10,34 @@ Generate documented Waze deep link URLs for search, map display, favorites, and 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Address](actions/search-address.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wazeDeepLinks/latest/actions/search-address?connectionId=$CONNECTION_ID&q=66%20Acacia%20Avenue" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wazeDeepLinks/actions/search-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "66 Acacia Avenue"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Navigate To Coordinates](actions/navigate-to-coordinates.md) | GET | Generates a Waze navigation URL for map coordinates. |
-| [Navigate To Favorite](actions/navigate-to-favorite.md) | GET | Generates a Waze navigation URL to a saved favorite. |
-| [Search Address](actions/search-address.md) | GET | Generates a Waze deep link URL to search an address. |
-| [Search And Navigate](actions/search-and-navigate.md) | GET | Generates a Waze navigation URL from a search query. |
-| [Show Location On Map](actions/show-location-on-map.md) | GET | Generates a Waze map URL for coordinates and zoom. |
-| [Show Map At Zoom Level](actions/show-map-at-zoom-level.md) | GET | Generates a Waze map URL for a zoom level. |
+| [Navigate To Coordinates](actions/navigate-to-coordinates.md) | read | Generates a Waze navigation URL for map coordinates. |
+| [Navigate To Favorite](actions/navigate-to-favorite.md) | read | Generates a Waze navigation URL to a saved favorite. |
+| [Search Address](actions/search-address.md) | read | Generates a Waze deep link URL to search an address. |
+| [Search And Navigate](actions/search-and-navigate.md) | read | Generates a Waze navigation URL from a search query. |
+| [Show Location On Map](actions/show-location-on-map.md) | read | Generates a Waze map URL for coordinates and zoom. |
+| [Show Map At Zoom Level](actions/show-map-at-zoom-level.md) | read | Generates a Waze map URL for a zoom level. |
 

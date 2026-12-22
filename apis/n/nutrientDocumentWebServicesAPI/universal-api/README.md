@@ -11,44 +11,53 @@ Cloud-based document processing APIs for PDF generation, conversion, OCR, redact
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Analyze Build Request](actions/analyze-build-request.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nutrientDocumentWebServicesAPI/latest/actions/analyze-build-request?connectionId=$CONNECTION_ID&parts%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nutrientDocumentWebServicesAPI/actions/analyze-build-request/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parts[]": [
+      {}
+    ]
+  }
+}'
 ```
 
 ## Actions (13)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Information](actions/get-account-information.md) | GET | Retrieves account information from Nutrient Document Web Services API. |
+| [Get Account Information](actions/get-account-information.md) | read | Retrieves account information from Nutrient Document Web Services API. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Watermark](actions/add-watermark.md) | PUT | Updates a document with watermarks in Nutrient Document Web Services API. |
-| [AI Redact Sensitive Information](actions/ai-redact-sensitive-information.md) | PUT | Updates a document by redacting sensitive information in Nutrient Document Web Services API. |
-| [Analyze Build Request](actions/analyze-build-request.md) | GET | Analyzes a document build request in Nutrient Document Web Services API. |
-| [Build Document](actions/build-document.md) | POST | Creates a processed document in Nutrient Document Web Services API. |
-| [Convert HTML to PDF](actions/convert-html-to-pdf.md) | POST | Creates a PDF document from HTML in Nutrient Document Web Services API. |
-| [Convert to PDF](actions/convert-to-pdf.md) | POST | Creates a PDF document in Nutrient Document Web Services API. |
-| [Digitally Sign PDF](actions/digitally-sign-pdf.md) | PUT | Updates a PDF document with a digital signature in Nutrient Document Web Services API. |
-| [PDF/UA Auto-Tagging](actions/pdf-ua-auto-tagging.md) | POST | Creates a PDF/UA document in Nutrient Document Web Services API. |
-| [Perform OCR](actions/perform-ocr.md) | POST | Creates a searchable document with OCR in Nutrient Document Web Services API. |
-| [Redact Documents](actions/redact-documents.md) | PUT | Updates a document with redactions in Nutrient Document Web Services API. |
+| [Add Watermark](actions/add-watermark.md) | update | Updates a document with watermarks in Nutrient Document Web Services API. |
+| [AI Redact Sensitive Information](actions/ai-redact-sensitive-information.md) | update | Updates a document by redacting sensitive information in Nutrient Document Web Services API. |
+| [Analyze Build Request](actions/analyze-build-request.md) | read | Analyzes a document build request in Nutrient Document Web Services API. |
+| [Build Document](actions/build-document.md) | create | Creates a processed document in Nutrient Document Web Services API. |
+| [Convert HTML to PDF](actions/convert-html-to-pdf.md) | create | Creates a PDF document from HTML in Nutrient Document Web Services API. |
+| [Convert to PDF](actions/convert-to-pdf.md) | create | Creates a PDF document in Nutrient Document Web Services API. |
+| [Digitally Sign PDF](actions/digitally-sign-pdf.md) | update | Updates a PDF document with a digital signature in Nutrient Document Web Services API. |
+| [PDF/UA Auto-Tagging](actions/pdf-ua-auto-tagging.md) | create | Creates a PDF/UA document in Nutrient Document Web Services API. |
+| [Perform OCR](actions/perform-ocr.md) | create | Creates a searchable document with OCR in Nutrient Document Web Services API. |
+| [Redact Documents](actions/redact-documents.md) | update | Updates a document with redactions in Nutrient Document Web Services API. |
 
 ### Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate API Token](actions/generate-api-token.md) | POST | Creates an API token in Nutrient Document Web Services API. |
-| [Revoke API Token](actions/revoke-api-token.md) | DELETE | Deletes an API token from Nutrient Document Web Services API. |
+| [Generate API Token](actions/generate-api-token.md) | create | Creates an API token in Nutrient Document Web Services API. |
+| [Revoke API Token](actions/revoke-api-token.md) | delete | Deletes an API token from Nutrient Document Web Services API. |
 

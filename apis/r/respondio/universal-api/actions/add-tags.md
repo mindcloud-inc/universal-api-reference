@@ -3,26 +3,28 @@
 Adds tags to a contact in respond.io.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/respondio/latest/actions/add-tags
+POST https://connect.mindcloud.co/v2/universal/apps/respondio/actions/add-tags/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a respond.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a respond.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/respondio/latest/actions/add-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/respondio/actions/add-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "identifier": "string",
-  "tags": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "string",
+    "tags": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/respondio/latest/actions/add-tags', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/respondio/actions/add-tags/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/respondi
   },
   body: JSON.stringify({
     connectionId,
-    "identifier": "string",
-    "tags": "string"
+    arguments: {
+      "identifier": "string",
+      "tags": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

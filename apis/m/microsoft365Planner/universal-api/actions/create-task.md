@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/microsoft365Planner/latest/actions/create-task
+POST https://connect.mindcloud.co/v2/universal/apps/microsoft365Planner/actions/create-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft 365 Planner `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft 365 Planner `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/microsoft365Planner/latest/actions/create-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Planner/actions/create-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "Update client list",
-  "planId": "xqQg5FS2LkCp935s-FIFm2QAFkHM"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "Update client list",
+    "planId": "xqQg5FS2LkCp935s-FIFm2QAFkHM"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoft365Planner/latest/actions/create-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365Planner/actions/create-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
   },
   body: JSON.stringify({
     connectionId,
-    "title": "Update client list",
-    "planId": "xqQg5FS2LkCp935s-FIFm2QAFkHM"
+    arguments: {
+      "title": "Update client list",
+      "planId": "xqQg5FS2LkCp935s-FIFm2QAFkHM"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

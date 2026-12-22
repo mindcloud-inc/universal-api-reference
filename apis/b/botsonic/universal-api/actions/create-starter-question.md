@@ -3,26 +3,28 @@
 Creates a new starter question in Botsonic.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/botsonic/latest/actions/create-starter-question
+POST https://connect.mindcloud.co/v2/universal/apps/botsonic/actions/create-starter-question/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Botsonic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Botsonic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botsonic/latest/actions/create-starter-question" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botsonic/actions/create-starter-question/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "question": "What can you help with?",
-  "answer": "I can answer questions about this business."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "question": "What can you help with?",
+    "answer": "I can answer questions about this business."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botsonic/latest/actions/create-starter-question', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botsonic/actions/create-starter-question/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/botsonic
   },
   body: JSON.stringify({
     connectionId,
-    "question": "What can you help with?",
-    "answer": "I can answer questions about this business."
+    arguments: {
+      "question": "What can you help with?",
+      "answer": "I can answer questions about this business."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

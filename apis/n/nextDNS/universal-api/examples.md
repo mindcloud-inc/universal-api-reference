@@ -7,20 +7,30 @@ These examples use the MindCloud API key and NextDNS connection described in [au
 Retrieves a configuration profile from NextDNS.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nextDNS/latest/actions/get-profile?connectionId=$CONNECTION_ID&profileId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextDNS/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "profileId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nextDNS/latest/actions/get-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextDNS/actions/get-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "profileId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,18 +73,20 @@ See the full [Get Profile action reference](actions/get-profile.md), or [try it 
 Creates an allowlist domain entry in a NextDNS profile.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nextDNS/latest/actions/add-allowlist-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextDNS/actions/add-allowlist-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "profileId": "string",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileId": "string",
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nextDNS/latest/actions/add-allowlist-domain', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextDNS/actions/add-allowlist-domain/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -82,8 +94,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nextDNS/
   },
   body: JSON.stringify({
     connectionId,
-    "profileId": "string",
-    "id": "string"
+    arguments: {
+      "profileId": "string",
+      "id": "string"
+    }
   })
 });
 

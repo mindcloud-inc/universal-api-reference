@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/create-zone-lookup
+POST https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/create-zone-lookup/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Open Data DC `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Open Data DC `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/create-zone-lookup" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/create-zone-lookup/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "zone": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "zone": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openDataDC/latest/actions/create-zone-lookup', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openDataDC/actions/create-zone-lookup/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openData
   },
   body: JSON.stringify({
     connectionId,
-    "zone": "string"
+    arguments: {
+      "zone": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

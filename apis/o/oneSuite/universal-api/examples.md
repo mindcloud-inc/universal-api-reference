@@ -7,19 +7,26 @@ These examples use the MindCloud API key and OneSuite connection described in [a
 Retrieves opportunity stages from OneSuite.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/get-opportunity-stages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/get-opportunity-stages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/get-opportunity-stages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/get-opportunity-stages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,27 +65,31 @@ See the full [Get Opportunity Stages action reference](actions/get-opportunity-s
 Connects an opportunity to a company in OneSuite.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/connect-opportunity-to-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/connect-opportunity-to-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "opportunityId": "cmo7h1vjm02stbo05mhgr2rmy",
-  "companyId": "cmo7gzxna02smbo056u59sb9y"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "opportunityId": "cmo7h1vjm02stbo05mhgr2rmy",
+    "companyId": "cmo7gzxna02smbo056u59sb9y"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneSuite/latest/actions/connect-opportunity-to-company', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneSuite/actions/connect-opportunity-to-company/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "opportunityId": "cmo7h1vjm02stbo05mhgr2rmy",
-    "companyId": "cmo7gzxna02smbo056u59sb9y"
+    arguments: {
+      "opportunityId": "cmo7h1vjm02stbo05mhgr2rmy",
+      "companyId": "cmo7gzxna02smbo056u59sb9y"
+    }
   })
 });
 

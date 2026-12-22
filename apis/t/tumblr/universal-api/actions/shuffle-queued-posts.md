@@ -3,33 +3,37 @@
 Shuffles queued posts in a Tumblr blog.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/shuffle-queued-posts
+POST https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/shuffle-queued-posts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Tumblr `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Tumblr `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/shuffle-queued-posts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/shuffle-queued-posts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "blogIdentifier": "mindcloudapps"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "blogIdentifier": "mindcloudapps"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tumblr/latest/actions/shuffle-queued-posts', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tumblr/actions/shuffle-queued-posts/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "blogIdentifier": "mindcloudapps"
+    arguments: {
+      "blogIdentifier": "mindcloudapps"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

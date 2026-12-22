@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Emporix Commerce Engine connection 
 Retrieves products from Emporix Commerce Engine.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emporixCommerceEngine/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emporixCommerceEngine/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/emporixCommerceEngine/latest/actions/list-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emporixCommerceEngine/actions/list-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,17 +72,19 @@ See the full [List Products action reference](actions/list-products.md), or [try
 Adds an item to a cart in Emporix Commerce Engine.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/emporixCommerceEngine/latest/actions/add-cart-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emporixCommerceEngine/actions/add-cart-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cartId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cartId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/emporixCommerceEngine/latest/actions/add-cart-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emporixCommerceEngine/actions/add-cart-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,7 +92,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/emporixC
   },
   body: JSON.stringify({
     connectionId,
-    "cartId": "string"
+    arguments: {
+      "cartId": "string"
+    }
   })
 });
 

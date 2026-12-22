@@ -11,24 +11,29 @@ Generate intentionally insulting/offensive phrases in a selected supported langu
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Generate Insult (JSON)](actions/generate-insult-json.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/evilInsult/latest/actions/generate-insult-json?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/evilInsult/actions/generate-insult-json/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Queries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Insult (JSON)](actions/generate-insult-json.md) | GET |  |
-| [Generate Insult (Text)](actions/generate-insult-text.md) | GET |  |
-| [Generate Insult (XML)](actions/generate-insult-xml.md) | GET |  |
+| [Generate Insult (JSON)](actions/generate-insult-json.md) | read |  |
+| [Generate Insult (Text)](actions/generate-insult-text.md) | read |  |
+| [Generate Insult (XML)](actions/generate-insult-xml.md) | read |  |
 

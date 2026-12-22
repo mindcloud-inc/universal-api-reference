@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Spoonacular connection described in
 Analyzes a recipe search query in Spoonacular.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/spoonacular/latest/actions/analyze-a-recipe-search-query?connectionId=$CONNECTION_ID&q=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/spoonacular/actions/analyze-a-recipe-search-query/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "q": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/spoonacular/latest/actions/analyze-a-recipe-search-query?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/spoonacular/actions/analyze-a-recipe-search-query/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "q": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,19 +59,21 @@ See the full [Analyze a Recipe Search Query action reference](actions/analyze-a-
 Creates a custom food in Spoonacular.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/spoonacular/latest/actions/add-custom-foods" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/spoonacular/actions/add-custom-foods/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hash": "string",
-  "requestBody": "string",
-  "username": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hash": "string",
+    "requestBody": "string",
+    "username": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/spoonacular/latest/actions/add-custom-foods', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/spoonacular/actions/add-custom-foods/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/spoonacu
   },
   body: JSON.stringify({
     connectionId,
-    "hash": "string",
-    "requestBody": "string",
-    "username": "Ava Chen"
+    arguments: {
+      "hash": "string",
+      "requestBody": "string",
+      "username": "Ava Chen"
+    }
   })
 });
 

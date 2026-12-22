@@ -3,29 +3,31 @@
 Creates a template in Gupshup.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gupshup/latest/actions/create-template
+POST https://connect.mindcloud.co/v2/universal/apps/gupshup/actions/create-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Gupshup `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Gupshup `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gupshup/latest/actions/create-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gupshup/actions/create-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "string",
-  "languageCode": "string",
-  "content": "string",
-  "category": "string",
-  "elementName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string",
+    "languageCode": "string",
+    "content": "string",
+    "category": "string",
+    "elementName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gupshup/latest/actions/create-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gupshup/actions/create-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gupshup/
   },
   body: JSON.stringify({
     connectionId,
-    "appId": "string",
-    "languageCode": "string",
-    "content": "string",
-    "category": "string",
-    "elementName": "Ava Chen"
+    arguments: {
+      "appId": "string",
+      "languageCode": "string",
+      "content": "string",
+      "category": "string",
+      "elementName": "Ava Chen"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,30 +3,32 @@
 Creates a new customer in GorillaDesk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gorillaDesk/latest/actions/create-customer
+POST https://connect.mindcloud.co/v2/universal/apps/gorillaDesk/actions/create-customer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GorillaDesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GorillaDesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gorillaDesk/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gorillaDesk/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Ava",
-  "location": {},
-  "location.addressLine1": "string",
-  "location.city": "string",
-  "location.state": "string",
-  "location.zip": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava",
+    "location": {},
+    "location.addressLine1": "string",
+    "location.city": "string",
+    "location.state": "string",
+    "location.zip": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gorillaDesk/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gorillaDesk/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gorillaD
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "Ava",
-    "location": {},
-    "location.addressLine1": "string",
-    "location.city": "string",
-    "location.state": "string",
-    "location.zip": "string"
+    arguments: {
+      "firstName": "Ava",
+      "location": {},
+      "location.addressLine1": "string",
+      "location.city": "string",
+      "location.state": "string",
+      "location.zip": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

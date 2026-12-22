@@ -3,31 +3,33 @@
 Creates or updates a stopwords set in Typesense.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/typesense/latest/actions/upsert-stopwords-set
+POST https://connect.mindcloud.co/v2/universal/apps/typesense/actions/upsert-stopwords-set/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Typesense `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Typesense `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/typesense/latest/actions/upsert-stopwords-set" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/typesense/actions/upsert-stopwords-set/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/typesense/latest/actions/upsert-stopwords-set', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/typesense/actions/upsert-stopwords-set/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

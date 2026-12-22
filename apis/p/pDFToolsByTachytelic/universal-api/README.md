@@ -10,28 +10,36 @@ Free PDF utility actions for merging, splitting, extracting pages and text, opti
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Extract PDF Pages](actions/extract-pdf-pages.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFToolsByTachytelic/latest/actions/extract-pdf-pages?connectionId=$CONNECTION_ID&pdfFileContent=Base64%20PDF%20content&pageRange=1-3%2C7" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFToolsByTachytelic/actions/extract-pdf-pages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pdfFileContent": "Base64 PDF content",
+    "pageRange": "1-3,7"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract PDF Pages](actions/extract-pdf-pages.md) | GET |  |
-| [Extract Text from PDF](actions/extract-text-from-pdf.md) | GET |  |
-| [Get PDF Info](actions/get-pdf-info.md) | GET |  |
-| [Merge PDFs](actions/merge-pdfs.md) | GET |  |
-| [Optimize PDF](actions/optimize-pdf.md) | GET |  |
-| [Set PDF Metadata](actions/set-pdf-metadata.md) | GET |  |
-| [Split PDF](actions/split-pdf.md) | GET |  |
+| [Extract PDF Pages](actions/extract-pdf-pages.md) | read |  |
+| [Extract Text from PDF](actions/extract-text-from-pdf.md) | read |  |
+| [Get PDF Info](actions/get-pdf-info.md) | read |  |
+| [Merge PDFs](actions/merge-pdfs.md) | read |  |
+| [Optimize PDF](actions/optimize-pdf.md) | read |  |
+| [Set PDF Metadata](actions/set-pdf-metadata.md) | read |  |
+| [Split PDF](actions/split-pdf.md) | read |  |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Tinify connection described in [aut
 Downloads an optimized image from Tinify.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tinify/latest/actions/download-optimized-image?connectionId=$CONNECTION_ID&outputId=zr1jp6xybr82ge0s683x67rgwsawjw4z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tinify/actions/download-optimized-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "outputId": "zr1jp6xybr82ge0s683x67rgwsawjw4z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "outputId": "zr1jp6xybr82ge0s683x67rgwsawjw4z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tinify/latest/actions/download-optimized-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tinify/actions/download-optimized-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "outputId": "zr1jp6xybr82ge0s683x67rgwsawjw4z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +60,19 @@ See the full [Download Optimized Image action reference](actions/download-optimi
 Compresses an uploaded image file in Tinify.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tinify/latest/actions/compress-image-from-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tinify/actions/compress-image-from-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "Upload a PNG, JPEG, WebP, or AVIF image file"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "Upload a PNG, JPEG, WebP, or AVIF image file"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tinify/latest/actions/compress-image-from-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tinify/actions/compress-image-from-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tinify/l
   },
   body: JSON.stringify({
     connectionId,
-    "file": "Upload a PNG, JPEG, WebP, or AVIF image file"
+    arguments: {
+      "file": "Upload a PNG, JPEG, WebP, or AVIF image file"
+    }
   })
 });
 

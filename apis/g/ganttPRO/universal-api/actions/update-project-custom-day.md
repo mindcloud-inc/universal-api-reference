@@ -3,33 +3,37 @@
 Updates a custom day in a GanttPRO project calendar.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/ganttPRO/latest/actions/update-project-custom-day
+POST https://connect.mindcloud.co/v2/universal/apps/ganttPRO/actions/update-project-custom-day/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GanttPRO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GanttPRO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ganttPRO/latest/actions/update-project-custom-day" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ganttPRO/actions/update-project-custom-day/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customDayId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customDayId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ganttPRO/latest/actions/update-project-custom-day', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ganttPRO/actions/update-project-custom-day/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "customDayId": 1
+    arguments: {
+      "customDayId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

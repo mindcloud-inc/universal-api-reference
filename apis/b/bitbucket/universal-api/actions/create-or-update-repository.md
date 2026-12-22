@@ -3,27 +3,29 @@
 Creates or updates a repository in Bitbucket.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bitbucket/latest/actions/create-or-update-repository
+POST https://connect.mindcloud.co/v2/universal/apps/bitbucket/actions/create-or-update-repository/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bitbucket `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bitbucket `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bitbucket/latest/actions/create-or-update-repository" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bitbucket/actions/create-or-update-repository/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspace": "string",
-  "repo_slug": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspace": "string",
+    "repo_slug": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bitbucket/latest/actions/create-or-update-repository', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bitbucket/actions/create-or-update-repository/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bitbucke
   },
   body: JSON.stringify({
     connectionId,
-    "workspace": "string",
-    "repo_slug": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "workspace": "string",
+      "repo_slug": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,39 +3,20 @@
 Creates a new user with Scrypt password in your Appwrite project.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/users-create-scrypt-user
+POST https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/users-create-scrypt-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Appwrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Appwrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/users-create-scrypt-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/users-create-scrypt-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": "string",
-  "email": "ava@example.com",
-  "password": "string",
-  "passwordSalt": "string",
-  "passwordCpu": 1,
-  "passwordMemory": 1,
-  "passwordParallel": 1,
-  "passwordLength": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/appwrite/latest/actions/users-create-scrypt-user', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "userId": "string",
     "email": "ava@example.com",
     "password": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/appwrite
     "passwordMemory": 1,
     "passwordParallel": 1,
     "passwordLength": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appwrite/actions/users-create-scrypt-user/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "string",
+      "email": "ava@example.com",
+      "password": "string",
+      "passwordSalt": "string",
+      "passwordCpu": 1,
+      "passwordMemory": 1,
+      "passwordParallel": 1,
+      "passwordLength": 1
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

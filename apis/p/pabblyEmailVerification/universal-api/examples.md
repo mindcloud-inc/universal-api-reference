@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Pabbly Email Verification connectio
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pabblyEmailVerification/latest/actions/verify-single-email?connectionId=$CONNECTION_ID&email=johnfabric%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pabblyEmailVerification/actions/verify-single-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "johnfabric@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "johnfabric@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pabblyEmailVerification/latest/actions/verify-single-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pabblyEmailVerification/actions/verify-single-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "johnfabric@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -11,26 +11,31 @@ PhoneBurner lets teams manage dial sessions, contacts, folders, tags, and relate
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/phoneBurner/latest/actions/list-contacts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/phoneBurner/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in PhoneBurner. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from PhoneBurner. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves a list of contacts from PhoneBurner. |
-| [Retrieve Contact](actions/retrieve-contact.md) | GET | Retrieves a specific contact from PhoneBurner. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in PhoneBurner. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in PhoneBurner. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from PhoneBurner. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves a list of contacts from PhoneBurner. |
+| [Retrieve Contact](actions/retrieve-contact.md) | read | Retrieves a specific contact from PhoneBurner. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in PhoneBurner. |
 

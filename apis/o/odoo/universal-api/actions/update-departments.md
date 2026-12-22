@@ -3,37 +3,41 @@
 Updates existing departments in Odoo.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/odoo/latest/actions/update-departments
+POST https://connect.mindcloud.co/v2/universal/apps/odoo/actions/update-departments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Odoo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Odoo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/odoo/latest/actions/update-departments" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/odoo/actions/update-departments/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ids[]": [
-    1
-  ],
-  "vals": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ids[]": [
+      1
+    ],
+    "vals": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/odoo/latest/actions/update-departments', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/odoo/actions/update-departments/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "ids[]": [1],
-    "vals": {}
+    arguments: {
+      "ids[]": [1],
+      "vals": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

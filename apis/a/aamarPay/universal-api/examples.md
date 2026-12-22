@@ -7,20 +7,30 @@ These examples use the MindCloud API key and aamarPay connection described in [a
 Retrieves transaction details from aamarPay by merchant transaction ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aamarPay/latest/actions/search-transaction?connectionId=$CONNECTION_ID&requestId=1231231773" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aamarPay/actions/search-transaction/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestId": "1231231773"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "requestId": "1231231773"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aamarPay/latest/actions/search-transaction?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aamarPay/actions/search-transaction/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "requestId": "1231231773"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -107,36 +117,12 @@ See the full [Search Transaction action reference](actions/search-transaction.md
 Creates a payment request in aamarPay using form data.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aamarPay/latest/actions/initiate-payment-form-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aamarPay/actions/initiate-payment-form-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transactionId": "codex-form-20260407-1",
-  "successUrl": "https://example.com/success",
-  "failUrl": "https://example.com/fail",
-  "cancelUrl": "https://example.com/cancel",
-  "amount": "10.0",
-  "currency": "BDT",
-  "description": "Test transaction",
-  "customerName": "Codex Test",
-  "customerEmail": "test@example.com",
-  "customerAddress1": "House 1",
-  "customerCity": "Dhaka",
-  "customerCountry": "Bangladesh",
-  "customerPhone": "+8801704"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aamarPay/latest/actions/initiate-payment-form-data', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "transactionId": "codex-form-20260407-1",
     "successUrl": "https://example.com/success",
     "failUrl": "https://example.com/fail",
@@ -150,6 +136,34 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aamarPay
     "customerCity": "Dhaka",
     "customerCountry": "Bangladesh",
     "customerPhone": "+8801704"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aamarPay/actions/initiate-payment-form-data/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "transactionId": "codex-form-20260407-1",
+      "successUrl": "https://example.com/success",
+      "failUrl": "https://example.com/fail",
+      "cancelUrl": "https://example.com/cancel",
+      "amount": "10.0",
+      "currency": "BDT",
+      "description": "Test transaction",
+      "customerName": "Codex Test",
+      "customerEmail": "test@example.com",
+      "customerAddress1": "House 1",
+      "customerCity": "Dhaka",
+      "customerCountry": "Bangladesh",
+      "customerPhone": "+8801704"
+    }
   })
 });
 

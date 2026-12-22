@@ -3,30 +3,42 @@
 Retrieves sandbox metrics from Daytona.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/daytona/latest/actions/get-sandbox-metrics
+POST https://connect.mindcloud.co/v2/universal/apps/daytona/actions/get-sandbox-metrics/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Daytona `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Daytona `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/daytona/latest/actions/get-sandbox-metrics?connectionId=$CONNECTION_ID&sandboxId=string&from=2026-05-07T12%3A00%3A00.000Z&to=2026-05-07T12%3A00%3A00.000Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/daytona/actions/get-sandbox-metrics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sandboxId": "string",
+    "from": "2026-05-07T12:00:00.000Z",
+    "to": "2026-05-07T12:00:00.000Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sandboxId": "string",
-  "from": "2026-05-07T12:00:00.000Z",
-  "to": "2026-05-07T12:00:00.000Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/daytona/latest/actions/get-sandbox-metrics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/daytona/actions/get-sandbox-metrics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sandboxId": "string",
+      "from": "2026-05-07T12:00:00.000Z",
+      "to": "2026-05-07T12:00:00.000Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

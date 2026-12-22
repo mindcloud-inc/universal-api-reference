@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Tender Support connection described
 Retrieves site details from Tender Support.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tenderSupport/latest/actions/get-site?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tenderSupport/actions/get-site/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tenderSupport/latest/actions/get-site?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tenderSupport/actions/get-site/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,19 +62,21 @@ See the full [Get Site action reference](actions/get-site.md), or [try it intera
 Creates a new user in Tender Support.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tenderSupport/latest/actions/create-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tenderSupport/actions/create-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "password": "string",
-  "passwordConfirmation": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "password": "string",
+    "passwordConfirmation": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tenderSupport/latest/actions/create-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tenderSupport/actions/create-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,9 +84,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tenderSu
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "password": "string",
-    "passwordConfirmation": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "password": "string",
+      "passwordConfirmation": "string"
+    }
   })
 });
 

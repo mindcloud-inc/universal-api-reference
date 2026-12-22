@@ -7,19 +7,26 @@ These examples use the MindCloud API key and JetAPI connection described in [aut
 Retrieves account details from JetAPI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jetAPI/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jetAPI/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/jetAPI/latest/actions/get-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jetAPI/actions/get-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [Get Account action reference](actions/get-account.md), or [try it 
 Creates a new bulk delivery in JetAPI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jetAPI/latest/actions/create-bulk-delivery" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jetAPI/actions/create-bulk-delivery/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "Bulk message",
-  "phonesNumbers[]": "995598464533"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "Bulk message",
+    "phonesNumbers[]": "995598464533"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jetAPI/latest/actions/create-bulk-delivery', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jetAPI/actions/create-bulk-delivery/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jetAPI/l
   },
   body: JSON.stringify({
     connectionId,
-    "text": "Bulk message",
-    "phonesNumbers[]": "995598464533"
+    arguments: {
+      "text": "Bulk message",
+      "phonesNumbers[]": "995598464533"
+    }
   })
 });
 

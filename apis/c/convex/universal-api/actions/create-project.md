@@ -3,26 +3,28 @@
 Creates a new project in Convex.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/convex/latest/actions/create-project
+POST https://connect.mindcloud.co/v2/universal/apps/convex/actions/create-project/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Convex `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Convex `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/convex/latest/actions/create-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convex/actions/create-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "teamId": 1,
-  "projectName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": 1,
+    "projectName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/convex/latest/actions/create-project', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convex/actions/create-project/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/convex/l
   },
   body: JSON.stringify({
     connectionId,
-    "teamId": 1,
-    "projectName": "Ava Chen"
+    arguments: {
+      "teamId": 1,
+      "projectName": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

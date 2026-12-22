@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Webpushr connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webpushr/latest/actions/get-subscriber-count?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webpushr/actions/get-subscriber-count/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/webpushr/latest/actions/get-subscriber-count?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webpushr/actions/get-subscriber-count/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,19 +54,21 @@ See the full [Get Subscriber Count action reference](actions/get-subscriber-coun
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/webpushr/latest/actions/send-push-to-all-subscribers" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webpushr/actions/send-push-to-all-subscribers/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "message": "string",
-  "targetUrl": "https://example.com",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "message": "string",
+    "targetUrl": "https://example.com",
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webpushr/latest/actions/send-push-to-all-subscribers', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webpushr/actions/send-push-to-all-subscribers/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,9 +76,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/webpushr
   },
   body: JSON.stringify({
     connectionId,
-    "message": "string",
-    "targetUrl": "https://example.com",
-    "title": "string"
+    arguments: {
+      "message": "string",
+      "targetUrl": "https://example.com",
+      "title": "string"
+    }
   })
 });
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and AssemblyAI connection described in 
 Retrieves transcript records from your AssemblyAI account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/assemblyAI/latest/actions/list-transcripts?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/assemblyAI/actions/list-transcripts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/assemblyAI/latest/actions/list-transcripts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/assemblyAI/actions/list-transcripts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,18 +68,20 @@ See the full [List Transcripts action reference](actions/list-transcripts.md), o
 Creates speech understanding output from an AssemblyAI transcript.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/assemblyAI/latest/actions/process-speech-understanding" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/assemblyAI/actions/process-speech-understanding/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transcriptId": "string",
-  "speechUnderstanding": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transcriptId": "string",
+    "speechUnderstanding": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/assemblyAI/latest/actions/process-speech-understanding', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/assemblyAI/actions/process-speech-understanding/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,8 +89,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/assembly
   },
   body: JSON.stringify({
     connectionId,
-    "transcriptId": "string",
-    "speechUnderstanding": {}
+    arguments: {
+      "transcriptId": "string",
+      "speechUnderstanding": {}
+    }
   })
 });
 

@@ -11,23 +11,30 @@ OpenCage Geocoding API for forward and reverse geocoding using worldwide open da
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Forward Geocode](actions/forward-geocode.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openCage/latest/actions/forward-geocode?connectionId=$CONNECTION_ID&q=Frauenplan%201%2C%2099423%20Weimar%2C%20Germany" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openCage/actions/forward-geocode/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "Frauenplan 1, 99423 Weimar, Germany"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Forward Geocode](actions/forward-geocode.md) | GET | Finds location details in OpenCage by address or place name. |
-| [Reverse Geocode](actions/reverse-geocode.md) | GET | Retrieves location details from OpenCage by coordinates. |
+| [Forward Geocode](actions/forward-geocode.md) | read | Finds location details in OpenCage by address or place name. |
+| [Reverse Geocode](actions/reverse-geocode.md) | read | Retrieves location details from OpenCage by coordinates. |
 

@@ -3,35 +3,39 @@
 Creates or updates a user in Specific by email.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/specific/latest/actions/upsert-user-by-email
+POST https://connect.mindcloud.co/v2/universal/apps/specific/actions/upsert-user-by-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Specific `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Specific `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/specific/latest/actions/upsert-user-by-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/specific/actions/upsert-user-by-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables.email": "ava@example.com",
-  "variables.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.email": "ava@example.com",
+    "variables.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/specific/latest/actions/upsert-user-by-email', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/specific/actions/upsert-user-by-email/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "variables.email": "ava@example.com",
-    "variables.name": "Ava Chen"
+    arguments: {
+      "variables.email": "ava@example.com",
+      "variables.name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,39 +11,44 @@ Generate low-latency AI speech, voice clones, and real-time text-to-speech with 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Account Info](actions/account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lMNT/latest/actions/account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lMNT/actions/account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Account Info](actions/account-info.md) | GET | Retrieves your account details from LMNT. |
+| [Account Info](actions/account-info.md) | read | Retrieves your account details from LMNT. |
 
 ### Speech
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Speech (Bytes)](actions/generate-speech-bytes.md) | POST | Creates streaming speech audio from text in LMNT. |
-| [Generate Speech (Detailed)](actions/generate-speech-detailed.md) | POST | Creates timestamped speech output from text in LMNT. |
+| [Generate Speech (Bytes)](actions/generate-speech-bytes.md) | create | Creates streaming speech audio from text in LMNT. |
+| [Generate Speech (Detailed)](actions/generate-speech-detailed.md) | create | Creates timestamped speech output from text in LMNT. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Voice](actions/create-voice.md) | POST | Creates a new voice in LMNT. |
-| [Delete Voice](actions/delete-voice.md) | DELETE | Deletes an existing voice from LMNT. |
-| [List Voices](actions/list-voices.md) | GET | Retrieves a list of available voices from LMNT. |
-| [Update Voice](actions/update-voice.md) | PUT | Updates an existing voice in LMNT. |
-| [Voice Info](actions/voice-info.md) | GET | Retrieves details for a specific voice from LMNT. |
+| [Create Voice](actions/create-voice.md) | create | Creates a new voice in LMNT. |
+| [Delete Voice](actions/delete-voice.md) | delete | Deletes an existing voice from LMNT. |
+| [List Voices](actions/list-voices.md) | read | Retrieves a list of available voices from LMNT. |
+| [Update Voice](actions/update-voice.md) | update | Updates an existing voice in LMNT. |
+| [Voice Info](actions/voice-info.md) | read | Retrieves details for a specific voice from LMNT. |
 

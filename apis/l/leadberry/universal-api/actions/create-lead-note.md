@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/leadberry/latest/actions/create-lead-note
+POST https://connect.mindcloud.co/v2/universal/apps/leadberry/actions/create-lead-note/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leadberry `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leadberry `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leadberry/latest/actions/create-lead-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leadberry/actions/create-lead-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "note": "string",
-  "isp": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "note": "string",
+    "isp": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leadberry/latest/actions/create-lead-note', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leadberry/actions/create-lead-note/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leadberr
   },
   body: JSON.stringify({
     connectionId,
-    "note": "string",
-    "isp": "string"
+    arguments: {
+      "note": "string",
+      "isp": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

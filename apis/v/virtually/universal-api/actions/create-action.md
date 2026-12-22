@@ -3,29 +3,31 @@
 Creates a new action in Virtually.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-action
+POST https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-action/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Virtually `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Virtually `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-action" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-action/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "message": {},
-  "message.subject": "string",
-  "message.content": "string",
-  "channel": {},
-  "channel.type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "message": {},
+    "message.subject": "string",
+    "message.content": "string",
+    "channel": {},
+    "channel.type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/virtually/latest/actions/create-action', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/virtually/actions/create-action/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/virtuall
   },
   body: JSON.stringify({
     connectionId,
-    "message": {},
-    "message.subject": "string",
-    "message.content": "string",
-    "channel": {},
-    "channel.type": "string"
+    arguments: {
+      "message": {},
+      "message.subject": "string",
+      "message.content": "string",
+      "channel": {},
+      "channel.type": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

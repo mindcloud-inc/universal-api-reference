@@ -7,21 +7,30 @@ These examples use the MindCloud API key and ADP connection described in [authen
 Associate Business Units
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/adp/latest/actions/list-business-units?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/adp/actions/list-business-units/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/adp/latest/actions/list-business-units?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/adp/actions/list-business-units/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,18 +53,20 @@ See the full [List Business Units action reference](actions/list-business-units.
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/adp/latest/actions/create-payroll-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/adp/actions/create-payroll-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyCode": "string",
-  "batchID": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyCode": "string",
+    "batchID": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/adp/latest/actions/create-payroll-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/adp/actions/create-payroll-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/adp/late
   },
   body: JSON.stringify({
     connectionId,
-    "companyCode": "string",
-    "batchID": "string"
+    arguments: {
+      "companyCode": "string",
+      "batchID": "string"
+    }
   })
 });
 

@@ -3,26 +3,28 @@
 Creates an input file for a job in Api2Convert.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/api2Convert/latest/actions/create-job-input
+POST https://connect.mindcloud.co/v2/universal/apps/api2Convert/actions/create-job-input/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Api2Convert `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Api2Convert `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/api2Convert/latest/actions/create-job-input" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/api2Convert/actions/create-job-input/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jobId": "string",
-  "inputFile": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "string",
+    "inputFile": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/api2Convert/latest/actions/create-job-input', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/api2Convert/actions/create-job-input/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/api2Conv
   },
   body: JSON.stringify({
     connectionId,
-    "jobId": "string",
-    "inputFile": {}
+    arguments: {
+      "jobId": "string",
+      "inputFile": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

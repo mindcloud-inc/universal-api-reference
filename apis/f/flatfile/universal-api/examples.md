@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Flatfile connection described in [a
 Retrieves a list of environments from Flatfile.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/list-environments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/list-environments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/list-environments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/list-environments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,25 +56,29 @@ See the full [List Environments action reference](actions/list-environments.md),
 Acknowledges a specific job in Flatfile.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/acknowledge-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/acknowledge-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jobId": "us_job_mindcloud_flatfile"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "us_job_mindcloud_flatfile"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flatfile/latest/actions/acknowledge-job', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flatfile/actions/acknowledge-job/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "jobId": "us_job_mindcloud_flatfile"
+    arguments: {
+      "jobId": "us_job_mindcloud_flatfile"
+    }
   })
 });
 

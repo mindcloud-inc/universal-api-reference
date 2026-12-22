@@ -7,22 +7,34 @@ These examples use the MindCloud API key and Encodian - Utilities connection des
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/encodianUtilities/latest/actions/utilities-array-add-items?connectionId=$CONNECTION_ID&data=string&items=string&itemPosition=Last" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianUtilities/actions/utilities-array-add-items/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": "string",
+    "items": "string",
+    "itemPosition": "Last"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "data": "string",
-  "items": "string",
-  "itemPosition": "Last"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/encodianUtilities/latest/actions/utilities-array-add-items?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianUtilities/actions/utilities-array-add-items/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "data": "string",
+      "items": "string",
+      "itemPosition": "Last"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,17 +68,19 @@ See the full [Utilities - Array Add Items action reference](actions/utilities-ar
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianUtilities/latest/actions/utilities-create-guid" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianUtilities/actions/utilities-create-guid/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "case": "Lower"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "case": "Lower"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianUtilities/latest/actions/utilities-create-guid', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianUtilities/actions/utilities-create-guid/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,7 +88,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "case": "Lower"
+    arguments: {
+      "case": "Lower"
+    }
   })
 });
 

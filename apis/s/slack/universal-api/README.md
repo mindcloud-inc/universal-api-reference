@@ -11,114 +11,121 @@ Chat in channels, share knowledge, automate workflows, and join huddles.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/slack/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/slack/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (43)
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Channel](actions/create-channel.md) | POST | Creates a new channel in Slack. |
-| [Get Channel Information](actions/get-channel-information.md) | GET | Retrieves conversation details from a Slack workspace. |
-| [Join Channel](actions/join-channel.md) | PUT | Joins an existing conversation in Slack. |
-| [Leave Channel](actions/leave-channel.md) | DELETE | Leaves an existing conversation in Slack. |
-| [List Channels](actions/list-channels.md) | GET | Retrieves channels from a Slack workspace. |
-| [Set Channel Topic](actions/set-channel-topic.md) | PUT | Updates a conversation topic in Slack. |
+| [Create Channel](actions/create-channel.md) | create | Creates a new channel in Slack. |
+| [Get Channel Information](actions/get-channel-information.md) | read | Retrieves conversation details from a Slack workspace. |
+| [Join Channel](actions/join-channel.md) | update | Joins an existing conversation in Slack. |
+| [Leave Channel](actions/leave-channel.md) | delete | Leaves an existing conversation in Slack. |
+| [List Channels](actions/list-channels.md) | read | Retrieves channels from a Slack workspace. |
+| [Set Channel Topic](actions/set-channel-topic.md) | update | Updates a conversation topic in Slack. |
 
 ### Conversations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Open Conversation](actions/open-conversation.md) | POST | Opens or resumes a direct conversation in Slack. |
+| [Open Conversation](actions/open-conversation.md) | create | Opens or resumes a direct conversation in Slack. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Complete File Upload](actions/complete-file-upload.md) | POST |  |
-| [Delete File](actions/delete-file.md) | DELETE | Deletes an existing file from Slack. |
-| [Get File Information](actions/get-file-information.md) | GET | Retrieves file details from a Slack workspace. |
-| [Get File Upload URL](actions/get-file-upload-url.md) | POST |  |
-| [List Files](actions/list-files.md) | GET | Retrieves files from a Slack workspace. |
-| [Upload File Bytes](actions/upload-file-bytes.md) | POST |  |
+| [Complete File Upload](actions/complete-file-upload.md) | create |  |
+| [Delete File](actions/delete-file.md) | delete | Deletes an existing file from Slack. |
+| [Get File Information](actions/get-file-information.md) | read | Retrieves file details from a Slack workspace. |
+| [Get File Upload URL](actions/get-file-upload-url.md) | create |  |
+| [List Files](actions/list-files.md) | read | Retrieves files from a Slack workspace. |
+| [Upload File Bytes](actions/upload-file-bytes.md) | create |  |
 
 ### List Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List Item](actions/create-list-item.md) | POST |  |
-| [Delete List Item](actions/delete-list-item.md) | DELETE |  |
-| [Delete List Items](actions/delete-list-items.md) | DELETE |  |
-| [Get List Item](actions/get-list-item.md) | GET |  |
-| [List Items](actions/list-items.md) | GET |  |
-| [Update List Item Cells](actions/update-list-item-cells.md) | PUT |  |
+| [Create List Item](actions/create-list-item.md) | create |  |
+| [Delete List Item](actions/delete-list-item.md) | delete |  |
+| [Delete List Items](actions/delete-list-items.md) | delete |  |
+| [Get List Item](actions/get-list-item.md) | read |  |
+| [List Items](actions/list-items.md) | read |  |
+| [Update List Item Cells](actions/update-list-item-cells.md) | update |  |
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List](actions/create-list.md) | POST |  |
-| [Update List](actions/update-list.md) | PUT |  |
+| [Create List](actions/create-list.md) | create |  |
+| [Update List](actions/update-list.md) | update |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Message](actions/delete-message.md) | DELETE | Deletes an existing message from Slack. |
-| [List Channel Messages](actions/list-channel-messages.md) | GET | Retrieves channel messages and events from Slack. |
+| [Delete Message](actions/delete-message.md) | delete | Deletes an existing message from Slack. |
+| [List Channel Messages](actions/list-channel-messages.md) | read | Retrieves channel messages and events from Slack. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Scheduled Message](actions/delete-scheduled-message.md) | DELETE | Deletes a scheduled message from Slack. |
-| [List Message Replies](actions/list-message-replies.md) | GET | Retrieves replies from a Slack conversation thread. |
-| [List Scheduled Messages](actions/list-scheduled-messages.md) | GET | Retrieves scheduled messages from a Slack workspace. |
-| [Schedule Message](actions/schedule-message.md) | POST | Creates a scheduled message in Slack. |
-| [Send Channel Message](actions/send-channel-message.md) | POST | Creates a new message in a Slack channel. |
-| [Send Channel Message with Blocks](actions/send-channel-message-with-blocks.md) | POST |  |
-| [Send User Message](actions/send-user-message.md) | POST | Creates a new direct message in Slack. |
-| [Update Message](actions/update-message.md) | PUT | Updates an existing message in Slack. |
+| [Delete Scheduled Message](actions/delete-scheduled-message.md) | delete | Deletes a scheduled message from Slack. |
+| [List Message Replies](actions/list-message-replies.md) | read | Retrieves replies from a Slack conversation thread. |
+| [List Scheduled Messages](actions/list-scheduled-messages.md) | read | Retrieves scheduled messages from a Slack workspace. |
+| [Schedule Message](actions/schedule-message.md) | create | Creates a scheduled message in Slack. |
+| [Send Channel Message](actions/send-channel-message.md) | create | Creates a new message in a Slack channel. |
+| [Send Channel Message with Blocks](actions/send-channel-message-with-blocks.md) | create |  |
+| [Send User Message](actions/send-user-message.md) | create | Creates a new direct message in Slack. |
+| [Update Message](actions/update-message.md) | update | Updates an existing message in Slack. |
 
 ### Reaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Reaction](actions/add-reaction.md) | POST | Adds a reaction to an item in Slack. |
-| [List Message Reactions](actions/list-message-reactions.md) | GET | Retrieves reactions for an item in Slack. |
-| [List User Reactions](actions/list-user-reactions.md) | GET | Retrieves reactions made by a Slack user. |
-| [Remove Reaction](actions/remove-reaction.md) | DELETE | Removes a reaction from an item in Slack. |
+| [Add Reaction](actions/add-reaction.md) | create | Adds a reaction to an item in Slack. |
+| [List Message Reactions](actions/list-message-reactions.md) | read | Retrieves reactions for an item in Slack. |
+| [List User Reactions](actions/list-user-reactions.md) | read | Retrieves reactions made by a Slack user. |
+| [Remove Reaction](actions/remove-reaction.md) | delete | Removes a reaction from an item in Slack. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Set Presence](actions/set-status.md) | PUT | Updates the current user's Slack presence. |
+| [Set Presence](actions/set-status.md) | update | Updates the current user's Slack presence. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Invite User to Channel](actions/invite-user-to-channel.md) | POST | Invites users to a Slack channel. |
-| [Search Channels and Users](actions/search-channels-and-users.md) | GET | Finds Slack channels and users by search query. |
+| [Invite User to Channel](actions/invite-user-to-channel.md) | create | Invites users to a Slack channel. |
+| [Search Channels and Users](actions/search-channels-and-users.md) | read | Finds Slack channels and users by search query. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Information](actions/get-user-information.md) | GET | Retrieves user details from a Slack workspace. |
-| [Kick User From Channel](actions/kick-user-from-channel.md) | DELETE | Removes a user from a Slack conversation. |
-| [List Channel Members](actions/list-channel-members.md) | GET | Retrieves conversation members from a Slack workspace. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from a Slack workspace. |
-| [Search User By Email](actions/search-user-by-email.md) | GET | Finds a Slack user by email address. |
+| [Get User Information](actions/get-user-information.md) | read | Retrieves user details from a Slack workspace. |
+| [Kick User From Channel](actions/kick-user-from-channel.md) | delete | Removes a user from a Slack conversation. |
+| [List Channel Members](actions/list-channel-members.md) | read | Retrieves conversation members from a Slack workspace. |
+| [List Users](actions/list-users.md) | read | Retrieves users from a Slack workspace. |
+| [Search User By Email](actions/search-user-by-email.md) | read | Finds a Slack user by email address. |
 

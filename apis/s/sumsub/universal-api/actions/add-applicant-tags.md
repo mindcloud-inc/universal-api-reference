@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sumsub/latest/actions/add-applicant-tags
+POST https://connect.mindcloud.co/v2/universal/apps/sumsub/actions/add-applicant-tags/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sumsub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sumsub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sumsub/latest/actions/add-applicant-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sumsub/actions/add-applicant-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "applicantId": "69e9345fee2635bd19c36a69",
-  "tags[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "applicantId": "69e9345fee2635bd19c36a69",
+    "tags[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sumsub/latest/actions/add-applicant-tags', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sumsub/actions/add-applicant-tags/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sumsub/l
   },
   body: JSON.stringify({
     connectionId,
-    "applicantId": "69e9345fee2635bd19c36a69",
-    "tags[]": ["string"]
+    arguments: {
+      "applicantId": "69e9345fee2635bd19c36a69",
+      "tags[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

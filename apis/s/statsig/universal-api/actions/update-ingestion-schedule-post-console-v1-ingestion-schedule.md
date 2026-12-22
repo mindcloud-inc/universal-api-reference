@@ -3,33 +3,37 @@
 Updates an ingestion schedule in Statsig.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-ingestion-schedule-post-console-v1-ingestion-schedule
+POST https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-ingestion-schedule-post-console-v1-ingestion-schedule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Statsig `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Statsig `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-ingestion-schedule-post-console-v1-ingestion-schedule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-ingestion-schedule-post-console-v1-ingestion-schedule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dataset": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataset": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-ingestion-schedule-post-console-v1-ingestion-schedule', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-ingestion-schedule-post-console-v1-ingestion-schedule/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "dataset": "string"
+    arguments: {
+      "dataset": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

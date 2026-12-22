@@ -3,25 +3,27 @@
 Creates a project in Awork.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/awork/latest/actions/create-project
+POST https://connect.mindcloud.co/v2/universal/apps/awork/actions/create-project/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Awork `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Awork `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/awork/latest/actions/create-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/awork/actions/create-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "MindCloud API project validation 2026-03-20"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "MindCloud API project validation 2026-03-20"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/awork/latest/actions/create-project', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/awork/actions/create-project/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/awork/la
   },
   body: JSON.stringify({
     connectionId,
-    "name": "MindCloud API project validation 2026-03-20"
+    arguments: {
+      "name": "MindCloud API project validation 2026-03-20"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

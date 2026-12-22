@@ -3,26 +3,28 @@
 Creates a cover comparison for two PDFs.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/comPDFKitPDFConverter/latest/actions/pdf-cover-compare
+POST https://connect.mindcloud.co/v2/universal/apps/comPDFKitPDFConverter/actions/pdf-cover-compare/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ComPDFKit PDF Converter `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ComPDFKit PDF Converter `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/comPDFKitPDFConverter/latest/actions/pdf-cover-compare" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/comPDFKitPDFConverter/actions/pdf-cover-compare/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file1": "string",
-  "file2": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file1": "string",
+    "file2": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/comPDFKitPDFConverter/latest/actions/pdf-cover-compare', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/comPDFKitPDFConverter/actions/pdf-cover-compare/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/comPDFKi
   },
   body: JSON.stringify({
     connectionId,
-    "file1": "string",
-    "file2": "string"
+    arguments: {
+      "file1": "string",
+      "file2": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

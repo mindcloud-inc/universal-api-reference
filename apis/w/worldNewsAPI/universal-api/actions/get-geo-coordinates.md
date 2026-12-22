@@ -3,28 +3,38 @@
 Retrieves geo coordinates for a location from World News API.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/worldNewsAPI/latest/actions/get-geo-coordinates
+POST https://connect.mindcloud.co/v2/universal/apps/worldNewsAPI/actions/get-geo-coordinates/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a World News API `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a World News API `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/worldNewsAPI/latest/actions/get-geo-coordinates?connectionId=$CONNECTION_ID&location=Buenos%20Aires%2C%20Argentina" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/worldNewsAPI/actions/get-geo-coordinates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "location": "Buenos Aires, Argentina"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "location": "Buenos Aires, Argentina"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/worldNewsAPI/latest/actions/get-geo-coordinates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/worldNewsAPI/actions/get-geo-coordinates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "location": "Buenos Aires, Argentina"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

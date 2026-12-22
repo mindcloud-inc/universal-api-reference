@@ -11,37 +11,42 @@ SMSINDIAHUB (India) is an India-focused A2P messaging provider offering domestic
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Balance](actions/check-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSINDIAHUBIndia/latest/actions/check-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSINDIAHUBIndia/actions/check-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Balance](actions/check-balance.md) | GET |  |
+| [Check Balance](actions/check-balance.md) | read |  |
 
 ### Domestic Sms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Delivery Status](actions/check-delivery-status.md) | GET |  |
-| [Schedule Promotional SMS](actions/schedule-promotional-sms.md) | POST |  |
-| [Schedule Transactional SMS](actions/schedule-transactional-sms.md) | POST |  |
-| [Send Group SMS](actions/send-group-sms.md) | POST |  |
-| [Send Promotional Flash SMS](actions/send-promotional-flash-sms.md) | POST |  |
-| [Send Promotional SMS](actions/send-promotional-sms.md) | POST |  |
-| [Send Promotional Unicode SMS](actions/send-promotional-unicode-sms.md) | POST |  |
-| [Send Transactional Flash SMS](actions/send-transactional-flash-sms.md) | POST |  |
-| [Send Transactional SMS](actions/send-transactional-sms.md) | POST |  |
-| [Send Transactional Unicode SMS](actions/send-transactional-unicode-sms.md) | POST |  |
+| [Check Delivery Status](actions/check-delivery-status.md) | read |  |
+| [Schedule Promotional SMS](actions/schedule-promotional-sms.md) | create |  |
+| [Schedule Transactional SMS](actions/schedule-transactional-sms.md) | create |  |
+| [Send Group SMS](actions/send-group-sms.md) | create |  |
+| [Send Promotional Flash SMS](actions/send-promotional-flash-sms.md) | create |  |
+| [Send Promotional SMS](actions/send-promotional-sms.md) | create |  |
+| [Send Promotional Unicode SMS](actions/send-promotional-unicode-sms.md) | create |  |
+| [Send Transactional Flash SMS](actions/send-transactional-flash-sms.md) | create |  |
+| [Send Transactional SMS](actions/send-transactional-sms.md) | create |  |
+| [Send Transactional Unicode SMS](actions/send-transactional-unicode-sms.md) | create |  |
 

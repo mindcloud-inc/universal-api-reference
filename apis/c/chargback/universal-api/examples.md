@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Chargback connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chargback/latest/actions/list-business-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargback/actions/list-business-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chargback/latest/actions/list-business-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chargback/actions/list-business-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,27 +58,31 @@ See the full [List Business Accounts action reference](actions/list-business-acc
 Updates an existing alert status in Chargback.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/chargback/latest/actions/change-alert-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargback/actions/change-alert-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "external_id": "string",
-  "status": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "external_id": "string",
+    "status": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chargback/latest/actions/change-alert-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chargback/actions/change-alert-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "external_id": "string",
-    "status": "string"
+    arguments: {
+      "external_id": "string",
+      "status": "string"
+    }
   })
 });
 

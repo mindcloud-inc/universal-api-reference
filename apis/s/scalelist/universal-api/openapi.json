@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/scalelist/latest/actions/find-email": {
-      "get": {
+    "/v2/universal/apps/scalelist/actions/find-email/run": {
+      "post": {
         "operationId": "scalelist.find-email",
         "summary": "Find Email",
         "description": "Finds a contact email in Scalelist.",
@@ -33,76 +33,53 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fullName",
-            "in": "query",
-            "required": false,
-            "description": "Full name of the person to look up.",
-            "schema": {
-              "type": "string",
-              "description": "Full name of the person to look up."
-            }
-          },
-          {
-            "name": "firstName",
-            "in": "query",
-            "required": false,
-            "description": "First name of the person to look up.",
-            "schema": {
-              "type": "string",
-              "description": "First name of the person to look up."
-            }
-          },
-          {
-            "name": "lastName",
-            "in": "query",
-            "required": false,
-            "description": "Last name of the person to look up.",
-            "schema": {
-              "type": "string",
-              "description": "Last name of the person to look up."
-            }
-          },
-          {
-            "name": "companyName",
-            "in": "query",
-            "required": false,
-            "description": "Company name to help the lookup.",
-            "schema": {
-              "type": "string",
-              "description": "Company name to help the lookup."
-            }
-          },
-          {
-            "name": "companyWebsite",
-            "in": "query",
-            "required": false,
-            "description": "Company website to help the lookup.",
-            "schema": {
-              "type": "string",
-              "description": "Company website to help the lookup."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "fullName": {
+                        "type": "string",
+                        "description": "Full name of the person to look up."
+                      },
+                      "firstName": {
+                        "type": "string",
+                        "description": "First name of the person to look up."
+                      },
+                      "lastName": {
+                        "type": "string",
+                        "description": "Last name of the person to look up."
+                      },
+                      "companyName": {
+                        "type": "string",
+                        "description": "Company name to help the lookup."
+                      },
+                      "companyWebsite": {
+                        "type": "string",
+                        "description": "Company website to help the lookup."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -112,8 +89,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -156,122 +132,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/scalelist/latest/actions/find-phone": {
-      "get": {
+    "/v2/universal/apps/scalelist/actions/find-phone/run": {
+      "post": {
         "operationId": "scalelist.find-phone",
         "summary": "Find Phone",
         "description": "Finds a contact phone number in Scalelist.",
@@ -283,126 +171,73 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "linkedinProfileUrl",
-            "in": "query",
-            "required": false,
-            "description": "LinkedIn profile URL of the person.",
-            "schema": {
-              "type": "string",
-              "description": "LinkedIn profile URL of the person."
-            }
-          },
-          {
-            "name": "linkedinId",
-            "in": "query",
-            "required": false,
-            "description": "LinkedIn ID of the person.",
-            "schema": {
-              "type": "string",
-              "description": "LinkedIn ID of the person."
-            }
-          },
-          {
-            "name": "email",
-            "in": "query",
-            "required": false,
-            "description": "Email address of the person.",
-            "schema": {
-              "type": "string",
-              "description": "Email address of the person."
-            }
-          },
-          {
-            "name": "fullName",
-            "in": "query",
-            "required": false,
-            "description": "Full name of the person to look up.",
-            "schema": {
-              "type": "string",
-              "description": "Full name of the person to look up."
-            }
-          },
-          {
-            "name": "firstName",
-            "in": "query",
-            "required": false,
-            "description": "First name of the person to look up.",
-            "schema": {
-              "type": "string",
-              "description": "First name of the person to look up."
-            }
-          },
-          {
-            "name": "lastName",
-            "in": "query",
-            "required": false,
-            "description": "Last name of the person to look up.",
-            "schema": {
-              "type": "string",
-              "description": "Last name of the person to look up."
-            }
-          },
-          {
-            "name": "companyName",
-            "in": "query",
-            "required": false,
-            "description": "Company name to help the lookup.",
-            "schema": {
-              "type": "string",
-              "description": "Company name to help the lookup."
-            }
-          },
-          {
-            "name": "companyWebsite",
-            "in": "query",
-            "required": false,
-            "description": "Company website to help the lookup.",
-            "schema": {
-              "type": "string",
-              "description": "Company website to help the lookup."
-            }
-          },
-          {
-            "name": "jobTitle",
-            "in": "query",
-            "required": false,
-            "description": "Job title of the person.",
-            "schema": {
-              "type": "string",
-              "description": "Job title of the person."
-            }
-          },
-          {
-            "name": "city",
-            "in": "query",
-            "required": false,
-            "description": "City of the person.",
-            "schema": {
-              "type": "string",
-              "description": "City of the person."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "linkedinProfileUrl": {
+                        "type": "string",
+                        "description": "LinkedIn profile URL of the person."
+                      },
+                      "linkedinId": {
+                        "type": "string",
+                        "description": "LinkedIn ID of the person."
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "Email address of the person."
+                      },
+                      "fullName": {
+                        "type": "string",
+                        "description": "Full name of the person to look up."
+                      },
+                      "firstName": {
+                        "type": "string",
+                        "description": "First name of the person to look up."
+                      },
+                      "lastName": {
+                        "type": "string",
+                        "description": "Last name of the person to look up."
+                      },
+                      "companyName": {
+                        "type": "string",
+                        "description": "Company name to help the lookup."
+                      },
+                      "companyWebsite": {
+                        "type": "string",
+                        "description": "Company website to help the lookup."
+                      },
+                      "jobTitle": {
+                        "type": "string",
+                        "description": "Job title of the person."
+                      },
+                      "city": {
+                        "type": "string",
+                        "description": "City of the person."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -412,8 +247,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -448,122 +282,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

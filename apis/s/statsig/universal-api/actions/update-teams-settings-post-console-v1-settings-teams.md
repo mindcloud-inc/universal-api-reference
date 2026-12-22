@@ -3,33 +3,37 @@
 Updates team settings in Statsig.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-teams-settings-post-console-v1-settings-teams
+POST https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-teams-settings-post-console-v1-settings-teams/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Statsig `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Statsig `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-teams-settings-post-console-v1-settings-teams" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-teams-settings-post-console-v1-settings-teams/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "requireTeamsOnConfigs": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requireTeamsOnConfigs": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/statsig/latest/actions/update-teams-settings-post-console-v1-settings-teams', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/statsig/actions/update-teams-settings-post-console-v1-settings-teams/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "requireTeamsOnConfigs": true
+    arguments: {
+      "requireTeamsOnConfigs": true
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

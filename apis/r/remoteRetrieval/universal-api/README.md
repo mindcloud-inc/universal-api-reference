@@ -11,34 +11,39 @@ Remote Retrieval helps IT, HR, and operations teams recover company-owned device
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate User](actions/validate-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/remoteRetrieval/latest/actions/validate-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/remoteRetrieval/actions/validate-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Details](actions/get-company-details.md) | GET | Retrieves company details from Remote Retrieval. |
+| [Get Company Details](actions/get-company-details.md) | read | Retrieves company details from Remote Retrieval. |
 
 ### Device Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Device Prices](actions/get-device-prices.md) | GET | Retrieves device prices from Remote Retrieval. |
+| [Get Device Prices](actions/get-device-prices.md) | read | Retrieves device prices from Remote Retrieval. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate User](actions/validate-user.md) | GET | Validates a user in Remote Retrieval. |
+| [Validate User](actions/validate-user.md) | read | Validates a user in Remote Retrieval. |
 

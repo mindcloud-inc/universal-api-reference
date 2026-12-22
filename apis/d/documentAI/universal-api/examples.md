@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Document AI connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/documentAI/latest/actions/answer-document-questions?connectionId=$CONNECTION_ID&InputFile=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documentAI/actions/answer-document-questions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "InputFile": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "InputFile": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/documentAI/latest/actions/answer-document-questions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documentAI/actions/answer-document-questions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "InputFile": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +61,20 @@ See the full [Answer Document Questions action reference](actions/answer-documen
 Creates a document classification batch job in Document AI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/documentAI/latest/actions/start-document-classification-batch-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documentAI/actions/start-document-classification-batch-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "InputFile": "string",
-  "Categories": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "InputFile": "string",
+    "Categories": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/documentAI/latest/actions/start-document-classification-batch-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documentAI/actions/start-document-classification-batch-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +82,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/document
   },
   body: JSON.stringify({
     connectionId,
-    "InputFile": "string",
-    "Categories": "string"
+    arguments: {
+      "InputFile": "string",
+      "Categories": "string"
+    }
   })
 });
 

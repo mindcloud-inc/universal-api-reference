@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Eversign connection described in [a
 Retrieves business records from your Eversign account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eversign/latest/actions/list-businesses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eversign/actions/list-businesses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eversign/latest/actions/list-businesses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eversign/actions/list-businesses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,25 +59,29 @@ See the full [List Businesses action reference](actions/list-businesses.md), or 
 Cancels an existing document in Eversign.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/eversign/latest/actions/cancel-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eversign/actions/cancel-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentHash": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentHash": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eversign/latest/actions/cancel-document', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eversign/actions/cancel-document/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "documentHash": "string"
+    arguments: {
+      "documentHash": "string"
+    }
   })
 });
 

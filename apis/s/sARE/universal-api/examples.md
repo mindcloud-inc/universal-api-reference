@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SARE connection described in [authe
 Lists available group numbers in SARE.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sARE/latest/actions/list-available-group-numbers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sARE/actions/list-available-group-numbers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sARE/latest/actions/list-available-group-numbers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sARE/actions/list-available-group-numbers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,19 +57,21 @@ See the full [List Available Group Numbers action reference](actions/list-availa
 Creates new subscribers in SARE.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sARE/latest/actions/add-subscribers" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sARE/actions/add-subscribers/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emails[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sARE/latest/actions/add-subscribers', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sARE/actions/add-subscribers/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,7 +79,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sARE/lat
   },
   body: JSON.stringify({
     connectionId,
-    "emails[]": [{}]
+    arguments: {
+      "emails[]": [{}]
+    }
   })
 });
 

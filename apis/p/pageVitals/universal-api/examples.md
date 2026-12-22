@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PageVitals connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pageVitals/latest/actions/list-websites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pageVitals/actions/list-websites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pageVitals/latest/actions/list-websites?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pageVitals/actions/list-websites/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,18 +55,20 @@ See the full [List Websites action reference](actions/list-websites.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pageVitals/latest/actions/add-settings-pages" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pageVitals/actions/add-settings-pages/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "websiteId": "string",
-  "input[].url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "websiteId": "string",
+    "input[].url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pageVitals/latest/actions/add-settings-pages', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pageVitals/actions/add-settings-pages/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pageVita
   },
   body: JSON.stringify({
     connectionId,
-    "websiteId": "string",
-    "input[].url": "https://example.com"
+    arguments: {
+      "websiteId": "string",
+      "input[].url": "https://example.com"
+    }
   })
 });
 

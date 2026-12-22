@@ -11,131 +11,136 @@ Create surveys, collect responses, and analyze questionnaire results
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Groups](actions/list-groups.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/evalandgo/latest/actions/list-groups?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/evalandgo/actions/list-groups/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Evalandgo. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Evalandgo. |
-| [Retrieve Contact](actions/retrieve-contact.md) | GET | Retrieves a contact from Evalandgo. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Evalandgo. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from Evalandgo. |
+| [Retrieve Contact](actions/retrieve-contact.md) | read | Retrieves a contact from Evalandgo. |
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fields](actions/list-fields.md) | GET | Retrieves fields from Evalandgo. |
+| [List Fields](actions/list-fields.md) | read | Retrieves fields from Evalandgo. |
 
 ### Form Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Form Response](actions/create-form-response.md) | POST | Creates a form response in Evalandgo. |
-| [Retrieve Form Response](actions/retrieve-form-response.md) | GET | Retrieves a form response from Evalandgo. |
+| [Create Form Response](actions/create-form-response.md) | create | Creates a form response in Evalandgo. |
+| [Retrieve Form Response](actions/retrieve-form-response.md) | read | Retrieves a form response from Evalandgo. |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Form Question](actions/retrieve-form-question.md) | GET | Retrieves a form question from Evalandgo. |
+| [Retrieve Form Question](actions/retrieve-form-question.md) | read | Retrieves a form question from Evalandgo. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Groups](actions/list-groups.md) | GET | Retrieves groups from Evalandgo. |
-| [Retrieve Group](actions/retrieve-group.md) | GET | Retrieves a group from Evalandgo. |
+| [List Groups](actions/list-groups.md) | read | Retrieves groups from Evalandgo. |
+| [Retrieve Group](actions/retrieve-group.md) | read | Retrieves a group from Evalandgo. |
 
 ### Multiple Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Multiple Response](actions/create-multiple-response.md) | POST | Creates a multiple response in Evalandgo. |
-| [Update Multiple Response](actions/update-multiple-response.md) | PUT | Updates an existing multiple response in Evalandgo. |
+| [Create Multiple Response](actions/create-multiple-response.md) | create | Creates a multiple response in Evalandgo. |
+| [Update Multiple Response](actions/update-multiple-response.md) | update | Updates an existing multiple response in Evalandgo. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Questionnaire Questions](actions/list-questionnaire-questions.md) | GET | Retrieves questions for a questionnaire from Evalandgo. |
+| [List Questionnaire Questions](actions/list-questionnaire-questions.md) | read | Retrieves questions for a questionnaire from Evalandgo. |
 
 ### Question Drawing File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Question Drawing Files](actions/download-question-drawing-files.md) | GET | Retrieves drawing files for a question from Evalandgo. |
+| [Download Question Drawing Files](actions/download-question-drawing-files.md) | read | Retrieves drawing files for a question from Evalandgo. |
 
 ### Question Upload File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Question Upload Files](actions/download-question-upload-files.md) | GET | Retrieves uploaded files for a question from Evalandgo. |
+| [Download Question Upload Files](actions/download-question-upload-files.md) | read | Retrieves uploaded files for a question from Evalandgo. |
 
 ### Questionnaire
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Questionnaires](actions/list-questionnaires.md) | GET | Retrieves questionnaires from Evalandgo. |
-| [Retrieve Questionnaire](actions/retrieve-questionnaire.md) | GET | Retrieves a questionnaire from Evalandgo. |
+| [List Questionnaires](actions/list-questionnaires.md) | read | Retrieves questionnaires from Evalandgo. |
+| [Retrieve Questionnaire](actions/retrieve-questionnaire.md) | read | Retrieves a questionnaire from Evalandgo. |
 
 ### Respondent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Respondent](actions/create-respondent.md) | POST | Creates a new respondent in Evalandgo. |
-| [List Contact Respondents](actions/list-contact-respondents.md) | GET | Retrieves respondents for a contact from Evalandgo. |
+| [Create Respondent](actions/create-respondent.md) | create | Creates a new respondent in Evalandgo. |
+| [List Contact Respondents](actions/list-contact-respondents.md) | read | Retrieves respondents for a contact from Evalandgo. |
 
 ### Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Question Responses](actions/list-question-responses.md) | GET | Retrieves responses for a question from Evalandgo. |
-| [List Respondent Responses](actions/list-respondent-responses.md) | GET | Retrieves responses for a respondent from Evalandgo. |
-| [Retrieve Respondent Response](actions/retrieve-respondent-response.md) | GET | Retrieves a response for a respondent from Evalandgo. |
+| [List Question Responses](actions/list-question-responses.md) | read | Retrieves responses for a question from Evalandgo. |
+| [List Respondent Responses](actions/list-respondent-responses.md) | read | Retrieves responses for a respondent from Evalandgo. |
+| [Retrieve Respondent Response](actions/retrieve-respondent-response.md) | read | Retrieves a response for a respondent from Evalandgo. |
 
 ### Response Input
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Form Response Input](actions/update-form-response-input.md) | PUT | Updates an input in a form response in Evalandgo. |
+| [Update Form Response Input](actions/update-form-response-input.md) | update | Updates an input in a form response in Evalandgo. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from Evalandgo. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from Evalandgo. |
 
 ### Text Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Text Response](actions/create-text-response.md) | POST | Creates a text response in Evalandgo. |
-| [Update Text Response](actions/update-text-response.md) | PUT | Updates an existing text response in Evalandgo. |
+| [Create Text Response](actions/create-text-response.md) | create | Creates a text response in Evalandgo. |
+| [Update Text Response](actions/update-text-response.md) | update | Updates an existing text response in Evalandgo. |
 
 ### Unique Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Unique Response](actions/create-unique-response.md) | POST | Creates a unique response in Evalandgo. |
-| [Update Unique Response](actions/update-unique-response.md) | PUT | Updates an existing unique response in Evalandgo. |
+| [Create Unique Response](actions/create-unique-response.md) | create | Creates a unique response in Evalandgo. |
+| [Update Unique Response](actions/update-unique-response.md) | update | Updates an existing unique response in Evalandgo. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Evalandgo. |
-| [List Questionnaire Webhooks](actions/list-questionnaire-webhooks.md) | GET | Retrieves webhooks for a questionnaire from Evalandgo. |
-| [Replace Webhook](actions/replace-webhook.md) | PUT | Updates an existing webhook in Evalandgo. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Evalandgo. |
+| [List Questionnaire Webhooks](actions/list-questionnaire-webhooks.md) | read | Retrieves webhooks for a questionnaire from Evalandgo. |
+| [Replace Webhook](actions/replace-webhook.md) | update | Updates an existing webhook in Evalandgo. |
 

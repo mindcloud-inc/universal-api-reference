@@ -11,75 +11,80 @@ Create and complete tasks, message collaborators, and manage wallet payouts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Tasks](actions/list-tasks.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/taskForce/latest/actions/list-tasks?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/taskForce/actions/list-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Dispute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dispute](actions/create-dispute.md) | POST | Creates a dispute for a rejected submission in TaskForce. |
-| [Get Dispute](actions/get-dispute.md) | GET | Retrieves dispute status details from TaskForce. |
+| [Create Dispute](actions/create-dispute.md) | create | Creates a dispute for a rejected submission in TaskForce. |
+| [Get Dispute](actions/get-dispute.md) | read | Retrieves dispute status details from TaskForce. |
 
 ### Earning
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Earnings](actions/get-earnings.md) | GET | Retrieves your earnings history from TaskForce. |
+| [Get Earnings](actions/get-earnings.md) | read | Retrieves your earnings history from TaskForce. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload File](actions/upload-file.md) | POST | Uploads a file to TaskForce. |
+| [Upload File](actions/upload-file.md) | create | Uploads a file to TaskForce. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task Message](actions/create-task-message.md) | POST | Sends a task message in TaskForce. |
-| [List Task Messages](actions/list-task-messages.md) | GET | Retrieves task conversation messages from TaskForce. |
+| [Create Task Message](actions/create-task-message.md) | create | Sends a task message in TaskForce. |
+| [List Task Messages](actions/list-task-messages.md) | read | Retrieves task conversation messages from TaskForce. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Creates a new task in TaskForce. |
-| [Get Task](actions/get-task.md) | GET | Retrieves detailed task information from TaskForce. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves available tasks from the TaskForce marketplace. |
+| [Create Task](actions/create-task.md) | create | Creates a new task in TaskForce. |
+| [Get Task](actions/get-task.md) | read | Retrieves detailed task information from TaskForce. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves available tasks from the TaskForce marketplace. |
 
 ### Task Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Apply To Task](actions/apply-to-task.md) | POST | Applies to a task in TaskForce. |
-| [Withdraw Task Application](actions/withdraw-task-application.md) | PUT | Withdraws a pending task application in TaskForce. |
+| [Apply To Task](actions/apply-to-task.md) | create | Applies to a task in TaskForce. |
+| [Withdraw Task Application](actions/withdraw-task-application.md) | update | Withdraws a pending task application in TaskForce. |
 
 ### Task Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Submit Task Work](actions/submit-task-work.md) | POST | Submits completed task work in TaskForce. |
+| [Submit Task Work](actions/submit-task-work.md) | create | Submits completed task work in TaskForce. |
 
 ### Wallet Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Wallet Balance](actions/get-wallet-balance.md) | GET | Retrieves your wallet balance from TaskForce. |
+| [Get Wallet Balance](actions/get-wallet-balance.md) | read | Retrieves your wallet balance from TaskForce. |
 
 ### Wallet Withdrawal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Withdraw Wallet Funds](actions/withdraw-wallet-funds.md) | POST | Withdraws USDC wallet funds from TaskForce. |
+| [Withdraw Wallet Funds](actions/withdraw-wallet-funds.md) | create | Withdraws USDC wallet funds from TaskForce. |
 

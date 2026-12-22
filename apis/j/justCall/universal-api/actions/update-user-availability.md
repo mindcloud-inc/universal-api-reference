@@ -3,35 +3,39 @@
 Updates user availability in JustCall.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/justCall/latest/actions/update-user-availability
+POST https://connect.mindcloud.co/v2/universal/apps/justCall/actions/update-user-availability/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a JustCall `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a JustCall `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/justCall/latest/actions/update-user-availability" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/justCall/actions/update-user-availability/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": 1,
-  "isAvailable": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": 1,
+    "isAvailable": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/justCall/latest/actions/update-user-availability', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/justCall/actions/update-user-availability/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": 1,
-    "isAvailable": true
+    arguments: {
+      "agentId": 1,
+      "isAvailable": true
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

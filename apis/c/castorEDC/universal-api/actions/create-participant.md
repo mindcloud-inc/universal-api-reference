@@ -3,26 +3,28 @@
 Creates a participant in Castor EDC.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/castorEDC/latest/actions/create-participant
+POST https://connect.mindcloud.co/v2/universal/apps/castorEDC/actions/create-participant/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Castor EDC `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Castor EDC `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/castorEDC/latest/actions/create-participant" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/castorEDC/actions/create-participant/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "study_id": "string",
-  "site_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "study_id": "string",
+    "site_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/castorEDC/latest/actions/create-participant', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/castorEDC/actions/create-participant/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/castorED
   },
   body: JSON.stringify({
     connectionId,
-    "study_id": "string",
-    "site_id": "string"
+    arguments: {
+      "study_id": "string",
+      "site_id": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

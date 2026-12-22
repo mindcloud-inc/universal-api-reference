@@ -3,26 +3,28 @@
 Executes a template in Agilite by profile key.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/agilite/latest/actions/execute-template
+POST https://connect.mindcloud.co/v2/universal/apps/agilite/actions/execute-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agilite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agilite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/agilite/latest/actions/execute-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agilite/actions/execute-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "profileKey": "string",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileKey": "string",
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agilite/latest/actions/execute-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agilite/actions/execute-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/agilite/
   },
   body: JSON.stringify({
     connectionId,
-    "profileKey": "string",
-    "data": {}
+    arguments: {
+      "profileKey": "string",
+      "data": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

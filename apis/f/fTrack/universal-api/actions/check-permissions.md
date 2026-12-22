@@ -3,29 +3,40 @@
 Checks permissions in FTrack for an entity.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/check-permissions
+POST https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/check-permissions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FTrack `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FTrack `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/check-permissions?connectionId=$CONNECTION_ID&entityType=Task&entityData=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/check-permissions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entityType": "Task",
+    "entityData": {}
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "entityType": "Task",
-  "entityData": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fTrack/latest/actions/check-permissions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fTrack/actions/check-permissions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "entityType": "Task",
+      "entityData": {}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

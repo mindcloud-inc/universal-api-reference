@@ -11,69 +11,74 @@ Accept crypto payments with OxaPay merchant APIs, retrieve payment details, mana
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Payments](actions/list-payments.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oxaPayCryptoPaymentGateway/latest/actions/list-payments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oxaPayCryptoPaymentGateway/actions/list-payments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Accepted Currency List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Accepted Currencies](actions/list-accepted-currencies.md) | GET | Retrieves accepted currencies from OxaPay. |
+| [List Accepted Currencies](actions/list-accepted-currencies.md) | read | Retrieves accepted currencies from OxaPay. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Invoice](actions/generate-invoice.md) | POST | Creates a new invoice in OxaPay. |
-| [Generate White Label](actions/generate-white-label.md) | POST | Creates a new white-label payment in OxaPay. |
-| [Get Payment](actions/get-payment.md) | GET | Retrieves a payment from OxaPay. |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payments from OxaPay. |
+| [Generate Invoice](actions/generate-invoice.md) | create | Creates a new invoice in OxaPay. |
+| [Generate White Label](actions/generate-white-label.md) | create | Creates a new white-label payment in OxaPay. |
+| [Get Payment](actions/get-payment.md) | read | Retrieves a payment from OxaPay. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payments from OxaPay. |
 
 ### Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Prices](actions/list-prices.md) | GET | Retrieves prices from OxaPay. |
+| [List Prices](actions/list-prices.md) | read | Retrieves prices from OxaPay. |
 
 ### Static Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Static Address](actions/generate-static-address.md) | POST | Creates a new static address in OxaPay. |
-| [List Static Addresses](actions/list-static-addresses.md) | GET | Retrieves static addresses from OxaPay. |
-| [Revoke Static Address](actions/revoke-static-address.md) | DELETE | Deletes an existing static address from OxaPay. |
+| [Generate Static Address](actions/generate-static-address.md) | create | Creates a new static address in OxaPay. |
+| [List Static Addresses](actions/list-static-addresses.md) | read | Retrieves static addresses from OxaPay. |
+| [Revoke Static Address](actions/revoke-static-address.md) | delete | Deletes an existing static address from OxaPay. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get System Status](actions/get-system-status.md) | GET | Retrieves system status from OxaPay. |
+| [Get System Status](actions/get-system-status.md) | read | Retrieves system status from OxaPay. |
 
 ### Supported Currency Map
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Currencies](actions/list-supported-currencies.md) | GET | Retrieves supported currencies from OxaPay. |
+| [List Supported Currencies](actions/list-supported-currencies.md) | read | Retrieves supported currencies from OxaPay. |
 
 ### Supported Fiat Currency Map
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Fiat Currencies](actions/list-supported-fiat-currencies.md) | GET | Retrieves supported fiat currencies from OxaPay. |
+| [List Supported Fiat Currencies](actions/list-supported-fiat-currencies.md) | read | Retrieves supported fiat currencies from OxaPay. |
 
 ### Supported Network List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Supported Networks](actions/list-supported-networks.md) | GET | Retrieves supported networks from OxaPay. |
+| [List Supported Networks](actions/list-supported-networks.md) | read | Retrieves supported networks from OxaPay. |
 

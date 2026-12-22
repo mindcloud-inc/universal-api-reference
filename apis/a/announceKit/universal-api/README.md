@@ -11,35 +11,40 @@ AnnounceKit is a product communication platform for changelogs, announcements, i
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Active Project](actions/get-active-project.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/announceKit/latest/actions/get-active-project?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/announceKit/actions/get-active-project/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Labels](actions/list-labels.md) | GET | Retrieves labels for a project in AnnounceKit. |
+| [List Labels](actions/list-labels.md) | read | Retrieves labels for a project in AnnounceKit. |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Draft Post](actions/create-draft-post.md) | POST | Creates a draft post in AnnounceKit. |
-| [Publish Post](actions/publish-post.md) | POST | Creates and publishes a post in AnnounceKit. |
+| [Create Draft Post](actions/create-draft-post.md) | create | Creates a draft post in AnnounceKit. |
+| [Publish Post](actions/publish-post.md) | create | Creates and publishes a post in AnnounceKit. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Active Project](actions/get-active-project.md) | GET | Retrieves the active project from AnnounceKit. |
+| [Get Active Project](actions/get-active-project.md) | read | Retrieves the active project from AnnounceKit. |
 

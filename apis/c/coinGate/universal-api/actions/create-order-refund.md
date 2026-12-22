@@ -3,39 +3,20 @@
 Creates a refund for a specific CoinGate order.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/create-order-refund
+POST https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/create-order-refund/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CoinGate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CoinGate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/create-order-refund" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/create-order-refund/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderId": 1,
-  "amount": 1,
-  "address": "string",
-  "currencyId": 1,
-  "platformId": 1,
-  "reason": "string",
-  "email": "ava@example.com",
-  "ledgerAccountId": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/coinGate/latest/actions/create-order-refund', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "orderId": 1,
     "amount": 1,
     "address": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/coinGate
     "reason": "string",
     "email": "ava@example.com",
     "ledgerAccountId": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coinGate/actions/create-order-refund/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "orderId": 1,
+      "amount": 1,
+      "address": "string",
+      "currencyId": 1,
+      "platformId": 1,
+      "reason": "string",
+      "email": "ava@example.com",
+      "ledgerAccountId": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

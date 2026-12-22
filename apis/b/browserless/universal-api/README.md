@@ -11,83 +11,90 @@ Run browser automation and capture content, screenshots, PDFs, and downloads
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Web](actions/search-web.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/browserless/latest/actions/search-web?connectionId=$CONNECTION_ID&query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/browserless/actions/search-web/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "string"
+  }
+}'
 ```
 
 ## Actions (12)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page Content](actions/get-page-content.md) | GET | Retrieves rendered page content from Browserless. |
-| [Smart Scrape Url](actions/smart-scrape-url.md) | GET | Retrieves structured page data from a URL in Browserless. |
+| [Get Page Content](actions/get-page-content.md) | read | Retrieves rendered page content from Browserless. |
+| [Smart Scrape Url](actions/smart-scrape-url.md) | read | Retrieves structured page data from a URL in Browserless. |
 
 ### Downloaded File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download File](actions/download-file.md) | GET | Downloads a file through Browserless browser automation. |
+| [Download File](actions/download-file.md) | read | Downloads a file through Browserless browser automation. |
 
 ### Exported Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Url](actions/export-url.md) | GET | Downloads a URL in its native format from Browserless. |
+| [Export Url](actions/export-url.md) | read | Downloads a URL in its native format from Browserless. |
 
 ### Function Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run Browser Function](actions/run-browser-function.md) | GET | Runs custom browser code in Browserless. |
+| [Run Browser Function](actions/run-browser-function.md) | read | Runs custom browser code in Browserless. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Map Site Links](actions/map-site-links.md) | GET | Retrieves discovered site links from Browserless. |
+| [Map Site Links](actions/map-site-links.md) | read | Retrieves discovered site links from Browserless. |
 
 ### Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Pdf](actions/generate-pdf.md) | GET | Generates a PDF from a page in Browserless. |
+| [Generate Pdf](actions/generate-pdf.md) | read | Generates a PDF from a page in Browserless. |
 
 ### Performance Audit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run Performance Audit](actions/run-performance-audit.md) | GET | Retrieves Lighthouse audit results from Browserless. |
+| [Run Performance Audit](actions/run-performance-audit.md) | read | Retrieves Lighthouse audit results from Browserless. |
 
 ### Scrape Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Scrape Page Data](actions/scrape-page-data.md) | GET | Retrieves structured page data from Browserless using selectors. |
+| [Scrape Page Data](actions/scrape-page-data.md) | read | Retrieves structured page data from Browserless using selectors. |
 
 ### Screenshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Capture Screenshot](actions/capture-screenshot.md) | GET | Captures a page screenshot in Browserless. |
+| [Capture Screenshot](actions/capture-screenshot.md) | read | Captures a page screenshot in Browserless. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Web](actions/search-web.md) | GET | Retrieves web search results from Browserless. |
+| [Search Web](actions/search-web.md) | read | Retrieves web search results from Browserless. |
 
 ### Unblocked Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Unblock Url](actions/unblock-url.md) | GET | Retrieves page content from blocked sites in Browserless. |
+| [Unblock Url](actions/unblock-url.md) | read | Retrieves page content from blocked sites in Browserless. |
 

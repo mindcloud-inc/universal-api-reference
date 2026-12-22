@@ -3,29 +3,31 @@
 Creates project environment variables in Vercel.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vercel/latest/actions/create-project-env-vars
+POST https://connect.mindcloud.co/v2/universal/apps/vercel/actions/create-project-env-vars/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vercel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vercel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vercel/latest/actions/create-project-env-vars" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vercel/actions/create-project-env-vars/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "idOrName": "prj_1234567890",
-  "key": "MINDCLOUD_STAGE3_TOKEN",
-  "value": "test-value-123",
-  "type": "plain",
-  "target[0]": "preview"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idOrName": "prj_1234567890",
+    "key": "MINDCLOUD_STAGE3_TOKEN",
+    "value": "test-value-123",
+    "type": "plain",
+    "target[0]": "preview"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vercel/latest/actions/create-project-env-vars', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vercel/actions/create-project-env-vars/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vercel/l
   },
   body: JSON.stringify({
     connectionId,
-    "idOrName": "prj_1234567890",
-    "key": "MINDCLOUD_STAGE3_TOKEN",
-    "value": "test-value-123",
-    "type": "plain",
-    "target[0]": "preview"
+    arguments: {
+      "idOrName": "prj_1234567890",
+      "key": "MINDCLOUD_STAGE3_TOKEN",
+      "value": "test-value-123",
+      "type": "plain",
+      "target[0]": "preview"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

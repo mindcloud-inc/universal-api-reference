@@ -11,97 +11,104 @@ Reteach is a learning platform for building academies, managing courses, and org
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Customer](actions/get-customer.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reteach/latest/actions/get-customer?connectionId=$CONNECTION_ID&customerIdentifier=2bf64377-4a26-4439-9c69-323b9111ea70" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reteach/actions/get-customer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerIdentifier": "2bf64377-4a26-4439-9c69-323b9111ea70"
+  }
+}'
 ```
 
 ## Actions (21)
 
 ### Academy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Academy](actions/get-current-academy.md) | GET |  |
+| [Get Current Academy](actions/get-current-academy.md) | read |  |
 
 ### Course
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Course](actions/get-course.md) | GET |  |
-| [List Courses](actions/list-courses.md) | GET |  |
+| [Get Course](actions/get-course.md) | read |  |
+| [List Courses](actions/list-courses.md) | read |  |
 
 ### Course Invitation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Course Invitation](actions/get-course-invitation.md) | GET |  |
-| [List Course Invitations](actions/list-course-invitations.md) | GET |  |
+| [Get Course Invitation](actions/get-course-invitation.md) | read |  |
+| [List Course Invitations](actions/list-course-invitations.md) | read |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
 
 ### Customer Course Certificate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customer Course Certificates](actions/list-customer-course-certificates.md) | GET |  |
+| [List Customer Course Certificates](actions/list-customer-course-certificates.md) | read |  |
 
 ### Customer Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer Export](actions/get-customer-export.md) | GET |  |
-| [List Customer Exports](actions/list-customer-exports.md) | GET |  |
+| [Get Customer Export](actions/get-customer-export.md) | read |  |
+| [List Customer Exports](actions/list-customer-exports.md) | read |  |
 
 ### Customer Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer Group](actions/get-customer-group.md) | GET |  |
-| [List Customer Groups](actions/list-customer-groups.md) | GET |  |
+| [Get Customer Group](actions/get-customer-group.md) | read |  |
+| [List Customer Groups](actions/list-customer-groups.md) | read |  |
 
 ### Customer Import
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer Import](actions/get-customer-import.md) | GET |  |
-| [List Customer Imports](actions/list-customer-imports.md) | GET |  |
+| [Get Customer Import](actions/get-customer-import.md) | read |  |
+| [List Customer Imports](actions/list-customer-imports.md) | read |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get E-Commerce Order](actions/get-e-commerce-order.md) | GET |  |
-| [List E-Commerce Orders](actions/list-e-commerce-orders.md) | GET |  |
+| [Get E-Commerce Order](actions/get-e-commerce-order.md) | read |  |
+| [List E-Commerce Orders](actions/list-e-commerce-orders.md) | read |  |
 
 ### Participation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Participation](actions/get-participation.md) | GET |  |
-| [List Participations](actions/list-participations.md) | GET |  |
+| [Get Participation](actions/get-participation.md) | read |  |
+| [List Participations](actions/list-participations.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 

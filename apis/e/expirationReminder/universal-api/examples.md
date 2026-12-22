@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Expiration Reminder connection desc
 Retrieves contacts from Expiration Reminder.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/expirationReminder/latest/actions/list-contacts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/expirationReminder/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/expirationReminder/latest/actions/list-contacts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/expirationReminder/actions/list-contacts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,23 +68,25 @@ See the full [List Contacts action reference](actions/list-contacts.md), or [try
 Adds a file to an expiration item in Expiration Reminder.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/expirationReminder/latest/actions/add-file-to-expiration-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/expirationReminder/actions/add-file-to-expiration-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/expirationReminder/latest/actions/add-file-to-expiration-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/expirationReminder/actions/add-file-to-expiration-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

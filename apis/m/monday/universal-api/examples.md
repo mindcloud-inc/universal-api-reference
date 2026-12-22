@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Monday connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/monday/latest/actions/get-boards?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monday/actions/get-boards/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/monday/latest/actions/get-boards?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monday/actions/get-boards/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,18 +68,20 @@ See the full [Get Boards action reference](actions/get-boards.md), or [try it in
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/monday/latest/actions/create-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monday/actions/create-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "boardId": "123456",
-  "itemName": "Test 1234"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "boardId": "123456",
+    "itemName": "Test 1234"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/monday/latest/actions/create-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monday/actions/create-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,8 +89,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/monday/l
   },
   body: JSON.stringify({
     connectionId,
-    "boardId": "123456",
-    "itemName": "Test 1234"
+    arguments: {
+      "boardId": "123456",
+      "itemName": "Test 1234"
+    }
   })
 });
 

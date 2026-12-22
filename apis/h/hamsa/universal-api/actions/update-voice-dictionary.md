@@ -3,45 +3,49 @@
 Updates an existing voice dictionary in Hamsa.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/update-voice-dictionary
+POST https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/update-voice-dictionary/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hamsa `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hamsa `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/update-voice-dictionary" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/update-voice-dictionary/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "name": "Ava Chen",
-  "words[]": [
-    {}
-  ],
-  "words[].pronunciation": "string",
-  "words[].word": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "name": "Ava Chen",
+    "words[]": [
+      {}
+    ],
+    "words[].pronunciation": "string",
+    "words[].word": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hamsa/latest/actions/update-voice-dictionary', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hamsa/actions/update-voice-dictionary/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "name": "Ava Chen",
-    "words[]": [{}],
-    "words[].pronunciation": "string",
-    "words[].pronunciation": "string",
-    "words[].word": "string",
-    "words[].word": "string"
+    arguments: {
+      "id": "string",
+      "name": "Ava Chen",
+      "words[]": [{}],
+      "words[].pronunciation": "string",
+      "words[].pronunciation": "string",
+      "words[].word": "string",
+      "words[].word": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

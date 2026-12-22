@@ -11,22 +11,29 @@ Generate enriched link previews and metadata for URLs using Peekalink's Link Pre
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get a Link Preview](actions/get-link-preview.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/peekalink/latest/actions/get-link-preview?connectionId=$CONNECTION_ID&link=https%3A%2F%2Fwww.peekalink.io%2F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peekalink/actions/get-link-preview/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "link": "https://www.peekalink.io/"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get a Link Preview](actions/get-link-preview.md) | GET | Retrieves a link preview from Peekalink. |
+| [Get a Link Preview](actions/get-link-preview.md) | read | Retrieves a link preview from Peekalink. |
 

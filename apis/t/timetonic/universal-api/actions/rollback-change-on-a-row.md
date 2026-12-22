@@ -3,35 +3,39 @@
 Rolls back a row change in Timetonic.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/rollback-change-on-a-row
+POST https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/rollback-change-on-a-row/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timetonic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timetonic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/rollback-change-on-a-row" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/rollback-change-on-a-row/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bookOwner": "mindcloud",
-  "rowId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bookOwner": "mindcloud",
+    "rowId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/rollback-change-on-a-row', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/rollback-change-on-a-row/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "bookOwner": "mindcloud",
-    "rowId": "string"
+    arguments: {
+      "bookOwner": "mindcloud",
+      "rowId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

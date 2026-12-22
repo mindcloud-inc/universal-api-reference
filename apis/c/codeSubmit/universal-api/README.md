@@ -11,101 +11,106 @@ Create assessments, invite candidates, and track interview results
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/codeSubmit/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/codeSubmit/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Candidates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Invite Candidate](actions/invite-candidate.md) | POST |  |
-| [List Candidates](actions/list-candidates.md) | GET |  |
+| [Invite Candidate](actions/invite-candidate.md) | create |  |
+| [List Candidates](actions/list-candidates.md) | read |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Settings](actions/get-company-settings.md) | GET |  |
-| [Update Company](actions/update-company.md) | PUT |  |
-| [Update Company Settings](actions/update-company-settings.md) | PUT |  |
+| [Get Company Settings](actions/get-company-settings.md) | read |  |
+| [Update Company](actions/update-company.md) | update |  |
+| [Update Company Settings](actions/update-company-settings.md) | update |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Billing Customer](actions/get-billing-customer.md) | GET |  |
+| [Get Billing Customer](actions/get-billing-customer.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Integration](actions/create-integration.md) | POST |  |
-| [Create Talent Boost](actions/create-talent-boost.md) | POST |  |
-| [Create Talent Job](actions/create-talent-job.md) | POST |  |
-| [Delete Integration](actions/delete-integration.md) | DELETE |  |
-| [Get Talent Settings](actions/get-talent-settings.md) | GET |  |
-| [List Integrations](actions/list-integrations.md) | GET |  |
-| [List Talent Jobs](actions/list-talent-jobs.md) | GET |  |
-| [Open Billing Portal](actions/open-billing-portal.md) | POST |  |
-| [Update Integration](actions/update-integration.md) | PUT |  |
-| [Update Talent Settings](actions/update-talent-settings.md) | PUT |  |
+| [Create Integration](actions/create-integration.md) | create |  |
+| [Create Talent Boost](actions/create-talent-boost.md) | create |  |
+| [Create Talent Job](actions/create-talent-job.md) | create |  |
+| [Delete Integration](actions/delete-integration.md) | delete |  |
+| [Get Talent Settings](actions/get-talent-settings.md) | read |  |
+| [List Integrations](actions/list-integrations.md) | read |  |
+| [List Talent Jobs](actions/list-talent-jobs.md) | read |  |
+| [Open Billing Portal](actions/open-billing-portal.md) | create |  |
+| [Update Integration](actions/update-integration.md) | update |  |
+| [Update Talent Settings](actions/update-talent-settings.md) | update |  |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Subscription](actions/cancel-subscription.md) | DELETE |  |
-| [Get Subscription](actions/get-subscription.md) | GET |  |
-| [Update Subscription](actions/update-subscription.md) | PUT |  |
+| [Cancel Subscription](actions/cancel-subscription.md) | delete |  |
+| [Get Subscription](actions/get-subscription.md) | read |  |
+| [Update Subscription](actions/update-subscription.md) | update |  |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create CodePair Template](actions/create-code-pair-template.md) | POST |  |
+| [Create CodePair Template](actions/create-code-pair-template.md) | create |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change My Password](actions/change-my-password.md) | PUT |  |
-| [Create Assessment](actions/create-assessment.md) | POST |  |
-| [Create Bytes Assessment](actions/create-bytes-assessment.md) | POST |  |
-| [Create CodePair Session](actions/create-code-pair-session.md) | POST |  |
-| [Get Applicants Stats](actions/get-applicants-stats.md) | GET |  |
-| [Get Candidate Invite Trend](actions/get-candidate-invite-trend.md) | GET |  |
-| [Get Candidates Completed Stats](actions/get-candidates-completed-stats.md) | GET |  |
-| [Get Candidates Invited Stats](actions/get-candidates-invited-stats.md) | GET |  |
-| [Get My Settings](actions/get-my-settings.md) | GET |  |
-| [List Assessments](actions/list-assessments.md) | GET |  |
-| [List Library Challenges](actions/list-library-challenges.md) | GET |  |
-| [List Quick Create Languages](actions/list-quick-create-languages.md) | GET |  |
-| [Quick Create CodePair](actions/quick-create-code-pair.md) | POST |  |
-| [Request Library Challenge](actions/request-library-challenge.md) | POST |  |
-| [Update My Settings](actions/update-my-settings.md) | PUT |  |
+| [Change My Password](actions/change-my-password.md) | update |  |
+| [Create Assessment](actions/create-assessment.md) | create |  |
+| [Create Bytes Assessment](actions/create-bytes-assessment.md) | create |  |
+| [Create CodePair Session](actions/create-code-pair-session.md) | create |  |
+| [Get Applicants Stats](actions/get-applicants-stats.md) | read |  |
+| [Get Candidate Invite Trend](actions/get-candidate-invite-trend.md) | read |  |
+| [Get Candidates Completed Stats](actions/get-candidates-completed-stats.md) | read |  |
+| [Get Candidates Invited Stats](actions/get-candidates-invited-stats.md) | read |  |
+| [Get My Settings](actions/get-my-settings.md) | read |  |
+| [List Assessments](actions/list-assessments.md) | read |  |
+| [List Library Challenges](actions/list-library-challenges.md) | read |  |
+| [List Quick Create Languages](actions/list-quick-create-languages.md) | read |  |
+| [Quick Create CodePair](actions/quick-create-code-pair.md) | create |  |
+| [Request Library Challenge](actions/request-library-challenge.md) | create |  |
+| [Update My Settings](actions/update-my-settings.md) | update |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Invite Users](actions/bulk-invite-users.md) | POST |  |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Invite Company User](actions/invite-company-user.md) | POST |  |
-| [List Company Users](actions/list-company-users.md) | GET |  |
+| [Bulk Invite Users](actions/bulk-invite-users.md) | create |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Invite Company User](actions/invite-company-user.md) | create |  |
+| [List Company Users](actions/list-company-users.md) | read |  |
 

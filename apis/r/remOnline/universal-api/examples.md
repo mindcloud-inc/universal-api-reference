@@ -7,19 +7,26 @@ These examples use the MindCloud API key and RemOnline connection described in [
 Retrieves your company settings from RemOnline.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/remOnline/latest/actions/get-company-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/remOnline/actions/get-company-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/remOnline/latest/actions/get-company-settings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/remOnline/actions/get-company-settings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [Get Company Settings action reference](actions/get-company-setting
 Creates a new organization in RemOnline.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/remOnline/latest/actions/create-organization" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/remOnline/actions/create-organization/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "MindCloud Stage3 Organization"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "MindCloud Stage3 Organization"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/remOnline/latest/actions/create-organization', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/remOnline/actions/create-organization/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/remOnlin
   },
   body: JSON.stringify({
     connectionId,
-    "name": "MindCloud Stage3 Organization"
+    arguments: {
+      "name": "MindCloud Stage3 Organization"
+    }
   })
 });
 

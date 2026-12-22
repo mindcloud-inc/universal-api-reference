@@ -11,65 +11,70 @@ Run browser automation and inspect plan, browser, build, and session data in Bro
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Automate Plan Details](actions/get-automate-plan-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/browserStack/latest/actions/get-automate-plan-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/browserStack/actions/get-automate-plan-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (19)
 
 ### Automate Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Automate Plan Details](actions/get-automate-plan-details.md) | GET | Retrieves Automate plan details from BrowserStack. |
+| [Get Automate Plan Details](actions/get-automate-plan-details.md) | read | Retrieves Automate plan details from BrowserStack. |
 
 ### Browser
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Browser List](actions/get-browser-list.md) | GET | Retrieves available browsers and devices from BrowserStack Automate. |
+| [Get Browser List](actions/get-browser-list.md) | read | Retrieves available browsers and devices from BrowserStack Automate. |
 
 ### Build
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Build](actions/delete-build.md) | DELETE | Deletes an existing build from BrowserStack Automate. |
-| [List Builds](actions/list-builds.md) | GET | Retrieves build records from BrowserStack Automate. |
-| [Update Build Details](actions/update-build-details.md) | PUT | Updates an existing build in BrowserStack Automate. |
+| [Delete Build](actions/delete-build.md) | delete | Deletes an existing build from BrowserStack Automate. |
+| [List Builds](actions/list-builds.md) | read | Retrieves build records from BrowserStack Automate. |
+| [Update Build Details](actions/update-build-details.md) | update | Updates an existing build in BrowserStack Automate. |
 
 ### Media File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Media File](actions/delete-media-file.md) | DELETE | Deletes a media file from BrowserStack Automate. |
-| [List Uploaded Media Files](actions/list-uploaded-media-files.md) | GET | Retrieves uploaded media files from BrowserStack Automate. |
-| [Upload Media File](actions/upload-media-file.md) | POST | Uploads a media file to BrowserStack Automate. |
+| [Delete Media File](actions/delete-media-file.md) | delete | Deletes a media file from BrowserStack Automate. |
+| [List Uploaded Media Files](actions/list-uploaded-media-files.md) | read | Retrieves uploaded media files from BrowserStack Automate. |
+| [Upload Media File](actions/upload-media-file.md) | create | Uploads a media file to BrowserStack Automate. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Details](actions/get-project-details.md) | GET | Retrieves project details from BrowserStack Automate. |
-| [Get Project Status Badge Key](actions/get-project-status-badge-key.md) | GET | Retrieves a project status badge key from BrowserStack. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves project records from BrowserStack Automate. |
-| [Update Project Details](actions/update-project-details.md) | PUT | Updates an existing project in BrowserStack Automate. |
+| [Get Project Details](actions/get-project-details.md) | read | Retrieves project details from BrowserStack Automate. |
+| [Get Project Status Badge Key](actions/get-project-status-badge-key.md) | read | Retrieves a project status badge key from BrowserStack. |
+| [List Projects](actions/list-projects.md) | read | Retrieves project records from BrowserStack Automate. |
+| [Update Project Details](actions/update-project-details.md) | update | Updates an existing project in BrowserStack Automate. |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Session](actions/delete-session.md) | DELETE | Deletes an existing session from BrowserStack Automate. |
-| [Get Session Console Logs](actions/get-session-console-logs.md) | GET | Retrieves session console logs from BrowserStack Automate. |
-| [Get Session Details](actions/get-session-details.md) | GET | Retrieves session details from BrowserStack Automate. |
-| [Get Session Logs](actions/get-session-logs.md) | GET | Retrieves session logs from BrowserStack Automate. |
-| [Get Session Selenium Logs](actions/get-session-selenium-logs.md) | GET | Retrieves session Selenium logs from BrowserStack Automate. |
-| [List Sessions In Build](actions/list-sessions-in-build.md) | GET | Retrieves build session records from BrowserStack Automate. |
-| [Set Session Status](actions/set-session-status.md) | PUT | Updates a session status in BrowserStack Automate. |
+| [Delete Session](actions/delete-session.md) | delete | Deletes an existing session from BrowserStack Automate. |
+| [Get Session Console Logs](actions/get-session-console-logs.md) | read | Retrieves session console logs from BrowserStack Automate. |
+| [Get Session Details](actions/get-session-details.md) | read | Retrieves session details from BrowserStack Automate. |
+| [Get Session Logs](actions/get-session-logs.md) | read | Retrieves session logs from BrowserStack Automate. |
+| [Get Session Selenium Logs](actions/get-session-selenium-logs.md) | read | Retrieves session Selenium logs from BrowserStack Automate. |
+| [List Sessions In Build](actions/list-sessions-in-build.md) | read | Retrieves build session records from BrowserStack Automate. |
+| [Set Session Status](actions/set-session-status.md) | update | Updates a session status in BrowserStack Automate. |
 

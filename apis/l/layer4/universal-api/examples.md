@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Layer4 connection described in [aut
 Retrieves wallets from Layer4.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/layer4/latest/actions/list-wallets?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/layer4/actions/list-wallets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/layer4/latest/actions/list-wallets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/layer4/actions/list-wallets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,18 +63,20 @@ See the full [List Wallets action reference](actions/list-wallets.md), or [try i
 Creates a new record asynchronously in a Layer4 bucket.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/layer4/latest/actions/async-create-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/layer4/actions/async-create-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bucketId": "string",
-  "data": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bucketId": "string",
+    "data": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/layer4/latest/actions/async-create-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/layer4/actions/async-create-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,8 +84,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/layer4/l
   },
   body: JSON.stringify({
     connectionId,
-    "bucketId": "string",
-    "data": "string"
+    arguments: {
+      "bucketId": "string",
+      "data": "string"
+    }
   })
 });
 

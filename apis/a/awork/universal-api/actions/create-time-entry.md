@@ -3,28 +3,30 @@
 Creates a time entry in Awork using UTC start values.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/awork/latest/actions/create-time-entry
+POST https://connect.mindcloud.co/v2/universal/apps/awork/actions/create-time-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Awork `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Awork `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/awork/latest/actions/create-time-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/awork/actions/create-time-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "timezone": "UTC",
-  "typeOfWorkId": "7de34769-ae34-482f-97ab-295f9660ee2f",
-  "userId": "4ac8d1d3-64ca-4db7-b7e5-32226661cd76",
-  "startDateUtc": "2026-03-20T00:00:00Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "timezone": "UTC",
+    "typeOfWorkId": "7de34769-ae34-482f-97ab-295f9660ee2f",
+    "userId": "4ac8d1d3-64ca-4db7-b7e5-32226661cd76",
+    "startDateUtc": "2026-03-20T00:00:00Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/awork/latest/actions/create-time-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/awork/actions/create-time-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/awork/la
   },
   body: JSON.stringify({
     connectionId,
-    "timezone": "UTC",
-    "typeOfWorkId": "7de34769-ae34-482f-97ab-295f9660ee2f",
-    "userId": "4ac8d1d3-64ca-4db7-b7e5-32226661cd76",
-    "startDateUtc": "2026-03-20T00:00:00Z"
+    arguments: {
+      "timezone": "UTC",
+      "typeOfWorkId": "7de34769-ae34-482f-97ab-295f9660ee2f",
+      "userId": "4ac8d1d3-64ca-4db7-b7e5-32226661cd76",
+      "startDateUtc": "2026-03-20T00:00:00Z"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

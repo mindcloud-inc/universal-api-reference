@@ -11,76 +11,81 @@ Manage invoices, expenses, taxes, reconciliation, and financial reports
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Organizations](actions/list-organizations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoBooks/latest/actions/list-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoBooks/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Bill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bill](actions/create-bill.md) | POST |  |
-| [Get Bill](actions/get-bill.md) | GET |  |
-| [List Bills](actions/list-bills.md) | GET |  |
-| [Update Bill](actions/update-bill.md) | PUT |  |
+| [Create Bill](actions/create-bill.md) | create |  |
+| [Get Bill](actions/get-bill.md) | read |  |
+| [List Bills](actions/list-bills.md) | read |  |
+| [Update Bill](actions/update-bill.md) | update |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Customer Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer Payment](actions/create-customer-payment.md) | POST |  |
-| [List Customer Payments](actions/list-customer-payments.md) | GET |  |
-| [Retrieve Customer Payment](actions/retrieve-customer-payment.md) | GET |  |
-| [Update Customer Payment](actions/update-customer-payment.md) | PUT |  |
+| [Create Customer Payment](actions/create-customer-payment.md) | create |  |
+| [List Customer Payments](actions/list-customer-payments.md) | read |  |
+| [Retrieve Customer Payment](actions/retrieve-customer-payment.md) | read |  |
+| [Update Customer Payment](actions/update-customer-payment.md) | update |  |
 
 ### Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Estimate](actions/create-estimate.md) | POST |  |
-| [Get Estimate](actions/get-estimate.md) | GET |  |
-| [List Estimates](actions/list-estimates.md) | GET |  |
-| [Update Estimate](actions/update-estimate.md) | PUT |  |
+| [Create Estimate](actions/create-estimate.md) | create |  |
+| [Get Estimate](actions/get-estimate.md) | read |  |
+| [List Estimates](actions/list-estimates.md) | read |  |
+| [Update Estimate](actions/update-estimate.md) | update |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST |  |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
-| [Update Invoice](actions/update-invoice.md) | PUT |  |
+| [Create Invoice](actions/create-invoice.md) | create |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
+| [Update Invoice](actions/update-invoice.md) | update |  |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Item](actions/create-item.md) | POST |  |
-| [Get Item](actions/get-item.md) | GET |  |
-| [List Items](actions/list-items.md) | GET |  |
-| [Update Item](actions/update-item.md) | PUT |  |
+| [Create Item](actions/create-item.md) | create |  |
+| [Get Item](actions/get-item.md) | read |  |
+| [List Items](actions/list-items.md) | read |  |
+| [Update Item](actions/update-item.md) | update |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
 

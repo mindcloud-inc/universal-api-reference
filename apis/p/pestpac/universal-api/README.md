@@ -9,144 +9,149 @@ PestPac through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [CompanySetup](actions/company-setup.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pestpac/latest/actions/company-setup?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pestpac/actions/company-setup/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (38)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Access Token](actions/get-access-token.md) | POST |  |
+| [Get Access Token](actions/get-access-token.md) | create |  |
 
 ### Audit Logs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity Log](actions/get-activity-log.md) | GET |  |
+| [Get Activity Log](actions/get-activity-log.md) | read |  |
 
 ### Bill To
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bill](actions/get-bill.md) | GET |  |
+| [Get Bill](actions/get-bill.md) | read |  |
 
 ### Company Setup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [CompanySetup](actions/company-setup.md) | GET |  |
+| [CompanySetup](actions/company-setup.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [List Contacts by Location Id](actions/list-contacts-by-location-id.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [List Contacts by Location Id](actions/list-contacts-by-location-id.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [UserDefFields](actions/user-def-fields.md) | GET |  |
+| [UserDefFields](actions/user-def-fields.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST |  |
-| [Get Documents by Location ID](actions/get-documents-by-location-id.md) | GET |  |
-| [Update Document](actions/update-document.md) | PUT |  |
-| [Upload Document](actions/upload-document.md) | PUT |  |
+| [Create Document](actions/create-document.md) | create |  |
+| [Get Documents by Location ID](actions/get-documents-by-location-id.md) | read |  |
+| [Update Document](actions/update-document.md) | update |  |
+| [Upload Document](actions/upload-document.md) | update |  |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employees](actions/list-employees.md) | GET |  |
+| [List Employees](actions/list-employees.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoices](actions/get-invoices.md) | GET |  |
-| [Get Test](actions/get-test.md) | GET |  |
-| [List Invoices by ID](actions/list-invoices-by-id.md) | GET |  |
-| [List Unpaid Invoices by Location Id](actions/list-unpaid-invoices-by-location-id.md) | GET |  |
+| [Get Invoices](actions/get-invoices.md) | read |  |
+| [Get Test](actions/get-test.md) | read |  |
+| [List Invoices by ID](actions/list-invoices-by-id.md) | read |  |
+| [List Unpaid Invoices by Location Id](actions/list-unpaid-invoices-by-location-id.md) | read |  |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Leads](actions/leads.md) | GET |  |
+| [Leads](actions/leads.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Location](actions/create-location.md) | POST |  |
-| [Get Locations](actions/get-locations.md) | GET |  |
-| [List Location IDs](actions/list-location-i-ds.md) | GET |  |
-| [Update Location](actions/update-location.md) | PUT |  |
+| [Create Location](actions/create-location.md) | create |  |
+| [Get Locations](actions/get-locations.md) | read |  |
+| [List Location IDs](actions/list-location-i-ds.md) | read |  |
+| [Update Location](actions/update-location.md) | update |  |
 
 ### Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookups](actions/lookups.md) | GET |  |
+| [Lookups](actions/lookups.md) | read |  |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment](actions/create-payment.md) | POST |  |
-| [Get Payment History By BillToId](actions/get-payment-history-by-bill-to-id.md) | GET |  |
-| [Get Payments](actions/get-payments.md) | GET |  |
+| [Create Payment](actions/create-payment.md) | create |  |
+| [Get Payment History By BillToId](actions/get-payment-history-by-bill-to-id.md) | read |  |
+| [Get Payments](actions/get-payments.md) | read |  |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Schedules](actions/list-schedules.md) | GET |  |
+| [List Schedules](actions/list-schedules.md) | read |  |
 
 ### Service Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Service Orders](actions/get-orders.md) | GET |  |
-| [Get Service Order Attributes](actions/get-service-order-attributes.md) | GET |  |
-| [Get Service Orders by id](actions/get-service-orders-by-id.md) | GET |  |
-| [List Service Orders](actions/list-service-orders.md) | GET |  |
-| [List Service Orders by Location ID](actions/list-service-orders-by-location-id.md) | GET |  |
+| [Get Service Orders](actions/get-orders.md) | read |  |
+| [Get Service Order Attributes](actions/get-service-order-attributes.md) | read |  |
+| [Get Service Orders by id](actions/get-service-orders-by-id.md) | read |  |
+| [List Service Orders](actions/list-service-orders.md) | read |  |
+| [List Service Orders by Location ID](actions/list-service-orders-by-location-id.md) | read |  |
 
 ### Service Setup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Service Setups](actions/get-service-setups.md) | GET |  |
-| [List Service Setups by Location ID](actions/list-service-setups-by-location-id.md) | GET |  |
+| [Get Service Setups](actions/get-service-setups.md) | read |  |
+| [List Service Setups by Location ID](actions/list-service-setups-by-location-id.md) | read |  |
 
 ### Services
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Services](actions/get-services.md) | GET |  |
+| [Get Services](actions/get-services.md) | read |  |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Webhook](actions/update-webhook.md) | PUT |  |
-| [Get Webhooks](actions/web-hooks.md) | GET |  |
+| [Update Webhook](actions/update-webhook.md) | update |  |
+| [Get Webhooks](actions/web-hooks.md) | read |  |
 

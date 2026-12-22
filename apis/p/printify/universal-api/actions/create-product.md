@@ -3,38 +3,20 @@
 Creates a product in Printify.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/printify/latest/actions/create-product
+POST https://connect.mindcloud.co/v2/universal/apps/printify/actions/create-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Printify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Printify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/printify/latest/actions/create-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printify/actions/create-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "blueprint_id": "5",
-  "description": "MindCloud validator test product created by Codex.",
-  "print_areas": {},
-  "print_provider_id": "42",
-  "shop_id": "27141936",
-  "title": "MindCloud Printify Test Tee",
-  "variants": {}
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/printify/latest/actions/create-product', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "blueprint_id": "5",
     "description": "MindCloud validator test product created by Codex.",
     "print_areas": {},
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/printify
     "shop_id": "27141936",
     "title": "MindCloud Printify Test Tee",
     "variants": {}
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printify/actions/create-product/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "blueprint_id": "5",
+      "description": "MindCloud validator test product created by Codex.",
+      "print_areas": {},
+      "print_provider_id": "42",
+      "shop_id": "27141936",
+      "title": "MindCloud Printify Test Tee",
+      "variants": {}
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

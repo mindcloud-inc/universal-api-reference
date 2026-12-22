@@ -11,23 +11,30 @@ Convert Swagger definitions to OpenAPI 3.0
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Convert Definition by URL](actions/convert-definition-by-url.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/swaggerConverter/latest/actions/convert-definition-by-url?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fpetstore.swagger.io%2Fv2%2Fswagger.json" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/swaggerConverter/actions/convert-definition-by-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://petstore.swagger.io/v2/swagger.json"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Openapi Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Definition by Content](actions/convert-definition-by-content.md) | POST | Creates a converted OpenAPI document in Swagger Converter from input content. |
-| [Convert Definition by URL](actions/convert-definition-by-url.md) | GET | Retrieves a converted OpenAPI document from Swagger Converter by source URL. |
+| [Convert Definition by Content](actions/convert-definition-by-content.md) | create | Creates a converted OpenAPI document in Swagger Converter from input content. |
+| [Convert Definition by URL](actions/convert-definition-by-url.md) | read | Retrieves a converted OpenAPI document from Swagger Converter by source URL. |
 

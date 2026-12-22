@@ -3,37 +3,41 @@
 Sets a user preference in Next Cloud OCS.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/set-user-preference
+POST https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/set-user-preference/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Next Cloud OCS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Next Cloud OCS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/set-user-preference" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/set-user-preference/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "configKey": "string",
-  "configValue": "string",
-  "preferenceAppId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "configKey": "string",
+    "configValue": "string",
+    "preferenceAppId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/set-user-preference', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/set-user-preference/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "configKey": "string",
-    "configValue": "string",
-    "preferenceAppId": "string"
+    arguments: {
+      "configKey": "string",
+      "configValue": "string",
+      "preferenceAppId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

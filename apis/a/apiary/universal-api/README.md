@@ -11,32 +11,37 @@ Apiary is Oracle's API design and documentation platform. This app wraps the tok
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List APIs](actions/list-ap-is.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/apiary/latest/actions/list-ap-is?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apiary/actions/list-ap-is/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Blueprint Snapshot](actions/get-api-blueprint-snapshot.md) | GET |  |
-| [Get API Documentation Snapshot](actions/get-api-documentation-snapshot.md) | GET |  |
-| [Get API Summary](actions/get-api-summary.md) | GET |  |
-| [List APIs](actions/list-ap-is.md) | GET | Finds APIs in your Apiary account. |
+| [Get API Blueprint Snapshot](actions/get-api-blueprint-snapshot.md) | read |  |
+| [Get API Documentation Snapshot](actions/get-api-documentation-snapshot.md) | read |  |
+| [Get API Summary](actions/get-api-summary.md) | read |  |
+| [List APIs](actions/list-ap-is.md) | read | Finds APIs in your Apiary account. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Blueprint](actions/fetch-blueprint.md) | GET | Retrieves an API blueprint from Apiary by API name. |
-| [Publish Blueprint](actions/publish-blueprint.md) | PUT | Publishes an API blueprint in Apiary. |
+| [Fetch Blueprint](actions/fetch-blueprint.md) | read | Retrieves an API blueprint from Apiary by API name. |
+| [Publish Blueprint](actions/publish-blueprint.md) | update | Publishes an API blueprint in Apiary. |
 

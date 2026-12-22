@@ -3,28 +3,30 @@
 Creates a new column in a Smartsheet sheet.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/create-column
+POST https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/create-column/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smartsheet `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smartsheet `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/create-column" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/create-column/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sheetId": 1,
-  "index": 1,
-  "title": "string",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sheetId": 1,
+    "index": 1,
+    "title": "string",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSheet/latest/actions/create-column', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSheet/actions/create-column/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartShe
   },
   body: JSON.stringify({
     connectionId,
-    "sheetId": 1,
-    "index": 1,
-    "title": "string",
-    "type": "string"
+    arguments: {
+      "sheetId": 1,
+      "index": 1,
+      "title": "string",
+      "type": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

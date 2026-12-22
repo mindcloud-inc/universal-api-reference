@@ -11,79 +11,86 @@ Create courses, manage learners, and issue certificates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User by Email](actions/get-user-by-email.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/teachlrOrganizations/latest/actions/get-user-by-email?connectionId=$CONNECTION_ID&email=apps%40mindcloud.co" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teachlrOrganizations/actions/get-user-by-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "apps@mindcloud.co"
+  }
+}'
 ```
 
 ## Actions (38)
 
 ### Career
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Career Details Full](actions/get-career-details-full.md) | GET |  |
-| [List Careers](actions/list-careers.md) | GET |  |
-| [List Careers With Active Coupons](actions/list-careers-with-active-coupons.md) | GET |  |
-| [List Paginated Careers Without Embedded Courses](actions/list-paginated-careers-without-embedded-courses.md) | GET |  |
-| [List Public Library Careers](actions/list-public-library-careers.md) | GET |  |
+| [Get Career Details Full](actions/get-career-details-full.md) | read |  |
+| [List Careers](actions/list-careers.md) | read |  |
+| [List Careers With Active Coupons](actions/list-careers-with-active-coupons.md) | read |  |
+| [List Paginated Careers Without Embedded Courses](actions/list-paginated-careers-without-embedded-courses.md) | read |  |
+| [List Public Library Careers](actions/list-public-library-careers.md) | read |  |
 
 ### Course
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Course Details Full](actions/get-course-details-full.md) | GET |  |
-| [Get Course Details Localized](actions/get-course-details-localized.md) | GET |  |
-| [List Active Courses](actions/list-active-courses.md) | GET |  |
-| [List All Non-Expired Courses](actions/list-all-non-expired-courses.md) | GET |  |
-| [List Courses By Career](actions/list-courses-by-career.md) | GET |  |
-| [List Courses By Category And Subcategory](actions/list-courses-by-category-and-subcategory.md) | GET |  |
-| [List Courses By Instructor](actions/list-courses-by-instructor.md) | GET |  |
-| [List Courses With Active Coupons](actions/list-courses-with-active-coupons.md) | GET |  |
-| [List Deactivated Courses](actions/list-deactivated-courses.md) | GET |  |
-| [List Draft Courses](actions/list-draft-courses.md) | GET |  |
-| [List Paginated Courses](actions/list-paginated-courses.md) | GET |  |
-| [List Pending Courses](actions/list-pending-courses.md) | GET |  |
-| [List Public Library Courses](actions/list-public-library-courses.md) | GET |  |
-| [Search And Sort Courses](actions/search-and-sort-courses.md) | GET |  |
+| [Get Course Details Full](actions/get-course-details-full.md) | read |  |
+| [Get Course Details Localized](actions/get-course-details-localized.md) | read |  |
+| [List Active Courses](actions/list-active-courses.md) | read |  |
+| [List All Non-Expired Courses](actions/list-all-non-expired-courses.md) | read |  |
+| [List Courses By Career](actions/list-courses-by-career.md) | read |  |
+| [List Courses By Category And Subcategory](actions/list-courses-by-category-and-subcategory.md) | read |  |
+| [List Courses By Instructor](actions/list-courses-by-instructor.md) | read |  |
+| [List Courses With Active Coupons](actions/list-courses-with-active-coupons.md) | read |  |
+| [List Deactivated Courses](actions/list-deactivated-courses.md) | read |  |
+| [List Draft Courses](actions/list-draft-courses.md) | read |  |
+| [List Paginated Courses](actions/list-paginated-courses.md) | read |  |
+| [List Pending Courses](actions/list-pending-courses.md) | read |  |
+| [List Public Library Courses](actions/list-public-library-courses.md) | read |  |
+| [Search And Sort Courses](actions/search-and-sort-courses.md) | read |  |
 
 ### Meeting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Meeting](actions/create-meeting.md) | POST |  |
-| [Delete Meeting](actions/delete-meeting.md) | DELETE |  |
-| [Update Meeting](actions/update-meeting.md) | PUT |  |
+| [Create Meeting](actions/create-meeting.md) | create |  |
+| [Delete Meeting](actions/delete-meeting.md) | delete |  |
+| [Update Meeting](actions/update-meeting.md) | update |  |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Filter And Export Transactions](actions/filter-and-export-transactions.md) | GET |  |
-| [List Transactions](actions/list-transactions.md) | GET |  |
+| [Filter And Export Transactions](actions/filter-and-export-transactions.md) | read |  |
+| [List Transactions](actions/list-transactions.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User by Email](actions/get-user-by-email.md) | GET |  |
-| [Get User By Employee Number](actions/get-user-by-employee-number.md) | GET |  |
-| [Get User By External Id](actions/get-user-by-external-id.md) | GET |  |
-| [Get User By Identifier With Certificates](actions/get-user-by-identifier-with-certificates.md) | GET |  |
-| [Get User By Username](actions/get-user-by-username.md) | GET |  |
-| [Get User By Username With Certificates](actions/get-user-by-username-with-certificates.md) | GET |  |
-| [Get User By Username Without Teaching](actions/get-user-by-username-without-teaching.md) | GET |  |
-| [Invite Administrator](actions/invite-administrator.md) | POST |  |
-| [Invite Instructor](actions/invite-instructor.md) | POST |  |
-| [Invite User And Add To Groups](actions/invite-user-and-add-to-groups.md) | POST |  |
-| [Invite User And Subscribe To Careers](actions/invite-user-and-subscribe-to-careers.md) | POST |  |
-| [Invite User And Subscribe To Courses](actions/invite-user-and-subscribe-to-courses.md) | POST |  |
-| [Invite User And Sync Profile Fields](actions/invite-user-and-sync-profile-fields.md) | POST |  |
-| [Invite User With Role](actions/invite-user-with-role.md) | POST |  |
+| [Get User by Email](actions/get-user-by-email.md) | read |  |
+| [Get User By Employee Number](actions/get-user-by-employee-number.md) | read |  |
+| [Get User By External Id](actions/get-user-by-external-id.md) | read |  |
+| [Get User By Identifier With Certificates](actions/get-user-by-identifier-with-certificates.md) | read |  |
+| [Get User By Username](actions/get-user-by-username.md) | read |  |
+| [Get User By Username With Certificates](actions/get-user-by-username-with-certificates.md) | read |  |
+| [Get User By Username Without Teaching](actions/get-user-by-username-without-teaching.md) | read |  |
+| [Invite Administrator](actions/invite-administrator.md) | create |  |
+| [Invite Instructor](actions/invite-instructor.md) | create |  |
+| [Invite User And Add To Groups](actions/invite-user-and-add-to-groups.md) | create |  |
+| [Invite User And Subscribe To Careers](actions/invite-user-and-subscribe-to-careers.md) | create |  |
+| [Invite User And Subscribe To Courses](actions/invite-user-and-subscribe-to-courses.md) | create |  |
+| [Invite User And Sync Profile Fields](actions/invite-user-and-sync-profile-fields.md) | create |  |
+| [Invite User With Role](actions/invite-user-with-role.md) | create |  |
 

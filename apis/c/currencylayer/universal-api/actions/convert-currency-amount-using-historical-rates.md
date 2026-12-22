@@ -3,31 +3,44 @@
 Converts a currency amount using historical Currencylayer rates.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/currencylayer/latest/actions/convert-currency-amount-using-historical-rates
+POST https://connect.mindcloud.co/v2/universal/apps/currencylayer/actions/convert-currency-amount-using-historical-rates/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Currencylayer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Currencylayer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/currencylayer/latest/actions/convert-currency-amount-using-historical-rates?connectionId=$CONNECTION_ID&fromCurrency=string&toCurrency=string&amount=1&date=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/currencylayer/actions/convert-currency-amount-using-historical-rates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fromCurrency": "string",
+    "toCurrency": "string",
+    "amount": 1,
+    "date": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fromCurrency": "string",
-  "toCurrency": "string",
-  "amount": "1",
-  "date": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/currencylayer/latest/actions/convert-currency-amount-using-historical-rates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/currencylayer/actions/convert-currency-amount-using-historical-rates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fromCurrency": "string",
+      "toCurrency": "string",
+      "amount": 1,
+      "date": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

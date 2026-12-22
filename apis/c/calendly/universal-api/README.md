@@ -11,102 +11,107 @@ Schedule meetings, share booking links, automate reminders, and route invitees.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/calendly/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendly/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Type Available Times](actions/list-event-type-available-times.md) | GET | Retrieves available times for a Calendly event type. |
-| [List User Availability Schedules](actions/list-user-availability-schedules.md) | GET | Retrieves user availability schedules from Calendly. |
-| [List User Busy Times](actions/list-user-busy-times.md) | GET | Retrieves user busy times from Calendly. |
+| [List Event Type Available Times](actions/list-event-type-available-times.md) | read | Retrieves available times for a Calendly event type. |
+| [List User Availability Schedules](actions/list-user-availability-schedules.md) | read | Retrieves user availability schedules from Calendly. |
+| [List User Busy Times](actions/list-user-busy-times.md) | read | Retrieves user busy times from Calendly. |
 
 ### Event Invitee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event Invitee](actions/create-event-invitee.md) | POST | Creates an event invitee in Calendly. |
+| [Create Event Invitee](actions/create-event-invitee.md) | create | Creates an event invitee in Calendly. |
 
 ### Event Invitees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Invitee](actions/get-event-invitee.md) | GET | Retrieves an invitee for a Calendly event. |
-| [List Event Invitees](actions/list-event-invitees.md) | GET | Retrieves invitees for a Calendly event. |
+| [Get Event Invitee](actions/get-event-invitee.md) | read | Retrieves an invitee for a Calendly event. |
+| [List Event Invitees](actions/list-event-invitees.md) | read | Retrieves invitees for a Calendly event. |
 
 ### Event Types
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create One-Off Event Type](actions/create-one-off-event-type.md) | POST | Creates a one-off event type in Calendly. |
-| [Get Event Type](actions/get-event-type.md) | GET | Retrieves an event type from Calendly. |
-| [List Event Types](actions/list-event-types.md) | GET | Retrieves event types from Calendly. |
+| [Create One-Off Event Type](actions/create-one-off-event-type.md) | create | Creates a one-off event type in Calendly. |
+| [Get Event Type](actions/get-event-type.md) | read | Retrieves an event type from Calendly. |
+| [List Event Types](actions/list-event-types.md) | read | Retrieves event types from Calendly. |
 
 ### Invitee No Shows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invitee No Show](actions/create-invitee-no-show.md) | POST | Marks an invitee as a no-show in Calendly. |
-| [Get Invitee No Show](actions/get-invitee-no-show.md) | GET | Retrieves an invitee no-show from Calendly. |
-| [Unmark Invitee No Show](actions/unmark-invitee-no-show.md) | DELETE | Removes a no-show mark from a Calendly invitee. |
+| [Create Invitee No Show](actions/create-invitee-no-show.md) | create | Marks an invitee as a no-show in Calendly. |
+| [Get Invitee No Show](actions/get-invitee-no-show.md) | read | Retrieves an invitee no-show from Calendly. |
+| [Unmark Invitee No Show](actions/unmark-invitee-no-show.md) | delete | Removes a no-show mark from a Calendly invitee. |
 
 ### Organization Memberships
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organization Memberships](actions/list-organization-memberships.md) | GET | Retrieves organization memberships from Calendly. |
+| [List Organization Memberships](actions/list-organization-memberships.md) | read | Retrieves organization memberships from Calendly. |
 
 ### Routing Form Submissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Routing Form Submissions](actions/list-routing-form-submissions.md) | GET | Retrieves routing form submissions from Calendly. |
-| [Submit Routing Form](actions/submit-routing-form.md) | POST | Submits a routing form in Calendly. |
+| [List Routing Form Submissions](actions/list-routing-form-submissions.md) | read | Retrieves routing form submissions from Calendly. |
+| [Submit Routing Form](actions/submit-routing-form.md) | create | Submits a routing form in Calendly. |
 
 ### Routing Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Routing Form](actions/get-routing-form.md) | GET | Retrieves a routing form from Calendly. |
-| [List Routing Forms](actions/list-routing-forms.md) | GET | Retrieves routing forms from Calendly. |
+| [Get Routing Form](actions/get-routing-form.md) | read | Retrieves a routing form from Calendly. |
+| [List Routing Forms](actions/list-routing-forms.md) | read | Retrieves routing forms from Calendly. |
 
 ### Scheduled Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Event](actions/cancel-event.md) | POST | Cancels a scheduled event in Calendly. |
-| [Get Scheduled Event](actions/get-scheduled-event.md) | GET | Retrieves a scheduled event from Calendly. |
-| [List Scheduled Events](actions/list-scheduled-events.md) | GET | Retrieves scheduled events from Calendly. |
+| [Cancel Event](actions/cancel-event.md) | create | Cancels a scheduled event in Calendly. |
+| [Get Scheduled Event](actions/get-scheduled-event.md) | read | Retrieves a scheduled event from Calendly. |
+| [List Scheduled Events](actions/list-scheduled-events.md) | read | Retrieves scheduled events from Calendly. |
 
 ### Scheduling Links
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Single-Use Scheduling Link](actions/create-single-use-scheduling-link.md) | POST | Creates a single-use scheduling link in Calendly. |
+| [Create Single-Use Scheduling Link](actions/create-single-use-scheduling-link.md) | create | Creates a single-use scheduling link in Calendly. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the authenticated user from Calendly. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the authenticated user from Calendly. |
 
 ### Webhook Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Subscription](actions/create-webhook-subscription.md) | POST | Creates a webhook subscription in Calendly. |
-| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | DELETE | Deletes a webhook subscription from Calendly. |
-| [Get Webhook Subscription](actions/get-webhook-subscription.md) | GET | Retrieves a webhook subscription from Calendly. |
-| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | GET | Retrieves webhook subscriptions from Calendly. |
+| [Create Webhook Subscription](actions/create-webhook-subscription.md) | create | Creates a webhook subscription in Calendly. |
+| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | delete | Deletes a webhook subscription from Calendly. |
+| [Get Webhook Subscription](actions/get-webhook-subscription.md) | read | Retrieves a webhook subscription from Calendly. |
+| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | read | Retrieves webhook subscriptions from Calendly. |
 

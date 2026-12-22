@@ -11,111 +11,118 @@ Find keywords, generate SEO articles, and publish content to your CMS
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Jobs](actions/list-jobs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sEOTakeoff/latest/actions/list-jobs?connectionId=$CONNECTION_ID&tenantId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sEOTakeoff/actions/list-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tenantId": "string"
+  }
+}'
 ```
 
 ## Actions (20)
 
 ### Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Articles](actions/list-articles.md) | GET |  |
-| [Queue Article](actions/queue-article.md) | POST |  |
-| [Search Articles](actions/search-articles.md) | GET |  |
+| [List Articles](actions/list-articles.md) | read |  |
+| [Queue Article](actions/queue-article.md) | create |  |
+| [Search Articles](actions/search-articles.md) | read |  |
 
 ### Article Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Schedule Article](actions/schedule-article.md) | PUT |  |
+| [Schedule Article](actions/schedule-article.md) | update |  |
 
 ### Autocomplete Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Autocomplete Suggestions](actions/autocomplete-suggestions.md) | GET |  |
+| [Autocomplete Suggestions](actions/autocomplete-suggestions.md) | read |  |
 
 ### Backlink Network Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Backlink Network Stats](actions/get-backlink-network-stats.md) | GET |  |
+| [Get Backlink Network Stats](actions/get-backlink-network-stats.md) | read |  |
 
 ### Cluster
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Clusters](actions/list-clusters.md) | GET |  |
-| [List Clusters Dropdown](actions/list-clusters-dropdown.md) | GET |  |
-| [Search Clusters](actions/search-clusters.md) | GET |  |
+| [List Clusters](actions/list-clusters.md) | read |  |
+| [List Clusters Dropdown](actions/list-clusters-dropdown.md) | read |  |
+| [Search Clusters](actions/search-clusters.md) | read |  |
 
 ### Cluster Research
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Research Keywords](actions/research-keywords.md) | POST |  |
+| [Research Keywords](actions/research-keywords.md) | create |  |
 
 ### Generation Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Generation Job](actions/create-generation-job.md) | POST |  |
+| [Create Generation Job](actions/create-generation-job.md) | create |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Jobs](actions/list-jobs.md) | GET |  |
+| [List Jobs](actions/list-jobs.md) | read |  |
 
 ### Keyword
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Keywords](actions/list-keywords.md) | GET |  |
+| [List Keywords](actions/list-keywords.md) | read |  |
 
 ### Link Check Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Links](actions/check-links.md) | GET |  |
+| [Check Links](actions/check-links.md) | read |  |
 
 ### Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Plans](actions/list-plans.md) | GET |  |
+| [List Plans](actions/list-plans.md) | read |  |
 
 ### Quality Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Score Article Quality](actions/score-article-quality.md) | GET |  |
+| [Score Article Quality](actions/score-article-quality.md) | read |  |
 
 ### Queued Article Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Schedule Queued Article](actions/schedule-queued-article.md) | PUT |  |
+| [Schedule Queued Article](actions/schedule-queued-article.md) | update |  |
 
 ### Ranking Snapshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trigger Ranking Snapshot](actions/trigger-ranking-snapshot.md) | POST |  |
+| [Trigger Ranking Snapshot](actions/trigger-ranking-snapshot.md) | create |  |
 
 ### Website
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Websites](actions/list-websites.md) | GET |  |
-| [Search Websites](actions/search-websites.md) | GET |  |
+| [List Websites](actions/list-websites.md) | read |  |
+| [Search Websites](actions/search-websites.md) | read |  |
 

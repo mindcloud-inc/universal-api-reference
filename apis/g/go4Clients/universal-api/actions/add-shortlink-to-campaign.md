@@ -3,35 +3,39 @@
 Adds shortlinks to an existing Go4Clients campaign.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/add-shortlink-to-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/add-shortlink-to-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Go4Clients `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Go4Clients `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/add-shortlink-to-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/add-shortlink-to-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "shortlinkCampaignId": "69dd271fcc9a80000773ba02",
-  "key[]": "mindcloud-key-1,mindcloud-key-2"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "shortlinkCampaignId": "69dd271fcc9a80000773ba02",
+    "key[]": "mindcloud-key-1,mindcloud-key-2"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/add-shortlink-to-campaign', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/add-shortlink-to-campaign/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "shortlinkCampaignId": "69dd271fcc9a80000773ba02",
-    "key[]": "mindcloud-key-1,mindcloud-key-2"
+    arguments: {
+      "shortlinkCampaignId": "69dd271fcc9a80000773ba02",
+      "key[]": "mindcloud-key-1,mindcloud-key-2"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

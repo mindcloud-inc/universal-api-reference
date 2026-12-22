@@ -3,44 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zakeke/latest/actions/register-order
+POST https://connect.mindcloud.co/v2/universal/apps/zakeke/actions/register-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zakeke `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zakeke `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zakeke/latest/actions/register-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zakeke/actions/register-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderCode": "ORD-1001",
-  "orderDate": "2026-03-19T10:30:00Z",
-  "details[].orderDetailCode": "line-1",
-  "total": "149.99",
-  "details[].sku": "SKU-001",
-  "details[].designId": "000-RE1olDzbT234viB6D11a10",
-  "details[].modelUnitPrice": "99.99",
-  "details[].designUnitPrice": "50.00",
-  "details[].quantity": "1",
-  "compositionDetails[].orderDetailCode": "line-2",
-  "compositionDetails[].compositionId": "000-RE1olDzbT234viB6D11a10",
-  "compositionDetails[].unitPrice": "149.99",
-  "compositionDetails[].quantity": "1"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zakeke/latest/actions/register-order', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "orderCode": "ORD-1001",
     "orderDate": "2026-03-19T10:30:00Z",
     "details[].orderDetailCode": "line-1",
@@ -54,6 +30,34 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zakeke/l
     "compositionDetails[].compositionId": "000-RE1olDzbT234viB6D11a10",
     "compositionDetails[].unitPrice": "149.99",
     "compositionDetails[].quantity": "1"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zakeke/actions/register-order/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "orderCode": "ORD-1001",
+      "orderDate": "2026-03-19T10:30:00Z",
+      "details[].orderDetailCode": "line-1",
+      "total": "149.99",
+      "details[].sku": "SKU-001",
+      "details[].designId": "000-RE1olDzbT234viB6D11a10",
+      "details[].modelUnitPrice": "99.99",
+      "details[].designUnitPrice": "50.00",
+      "details[].quantity": "1",
+      "compositionDetails[].orderDetailCode": "line-2",
+      "compositionDetails[].compositionId": "000-RE1olDzbT234viB6D11a10",
+      "compositionDetails[].unitPrice": "149.99",
+      "compositionDetails[].quantity": "1"
+    }
   })
 });
 
@@ -62,7 +66,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

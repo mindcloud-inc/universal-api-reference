@@ -7,19 +7,26 @@ These examples use the MindCloud API key and vPlan connection described in [auth
 Retrieves authentication details from vPlan.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/retrieve-authentication-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/retrieve-authentication-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/retrieve-authentication-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/retrieve-authentication-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,19 +65,21 @@ See the full [Retrieve Authentication Details action reference](actions/retrieve
 Creates a new activity in vPlan.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/create-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "boardId": "85b9270e-b0f4-4f8c-b492-1fb8a19c984f",
-  "description": "Created through MindCloud action validation",
-  "name": "Codex Action Activity"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "boardId": "85b9270e-b0f4-4f8c-b492-1fb8a19c984f",
+    "description": "Created through MindCloud action validation",
+    "name": "Codex Action Activity"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/create-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,9 +87,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vPlan/la
   },
   body: JSON.stringify({
     connectionId,
-    "boardId": "85b9270e-b0f4-4f8c-b492-1fb8a19c984f",
-    "description": "Created through MindCloud action validation",
-    "name": "Codex Action Activity"
+    arguments: {
+      "boardId": "85b9270e-b0f4-4f8c-b492-1fb8a19c984f",
+      "description": "Created through MindCloud action validation",
+      "name": "Codex Action Activity"
+    }
   })
 });
 

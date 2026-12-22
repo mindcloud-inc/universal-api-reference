@@ -11,101 +11,106 @@ INBOX is an email marketing platform API for managing campaigns, newsletters, se
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get All Campaigns](actions/get-all-campaigns.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/get-all-campaigns?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/get-all-campaigns/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign With Custom HTML](actions/create-campaign-with-custom-html.md) | POST | Creates a new INBOX campaign from custom HTML. |
-| [Create Campaign With Newsletter](actions/create-campaign-with-newsletter.md) | POST | Creates a new INBOX campaign from a newsletter. |
-| [Get All Campaigns](actions/get-all-campaigns.md) | GET | Retrieves all campaign records from INBOX. |
-| [Get Campaign](actions/get-campaign.md) | GET | Retrieves an existing campaign from INBOX. |
+| [Create Campaign With Custom HTML](actions/create-campaign-with-custom-html.md) | create | Creates a new INBOX campaign from custom HTML. |
+| [Create Campaign With Newsletter](actions/create-campaign-with-newsletter.md) | create | Creates a new INBOX campaign from a newsletter. |
+| [Get All Campaigns](actions/get-all-campaigns.md) | read | Retrieves all campaign records from INBOX. |
+| [Get Campaign](actions/get-campaign.md) | read | Retrieves an existing campaign from INBOX. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change Contact Status](actions/change-contact-status.md) | PUT | Updates a contact status in INBOX. |
-| [Get All Contacts](actions/get-all-contacts.md) | GET | Retrieves all contact records from INBOX. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves an existing contact from INBOX. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in INBOX. |
+| [Change Contact Status](actions/change-contact-status.md) | update | Updates a contact status in INBOX. |
+| [Get All Contacts](actions/get-all-contacts.md) | read | Retrieves all contact records from INBOX. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves an existing contact from INBOX. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in INBOX. |
 
 ### Contact List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Single Contact To List](actions/add-single-contact-to-list.md) | POST | Adds a contact to an INBOX contact list. |
-| [Create Contact List](actions/create-contact-list.md) | POST | Creates a new contact list in INBOX. |
-| [Delete Contact List](actions/delete-contact-list.md) | DELETE | Deletes an existing contact list from INBOX. |
-| [Delete Single Contact From List](actions/delete-single-contact-from-list.md) | DELETE | Removes a contact from an INBOX contact list. |
-| [Get All Contact Lists](actions/get-all-contact-lists.md) | GET | Retrieves all contact lists from INBOX. |
-| [Replace Contact List](actions/replace-contact-list.md) | PUT | Replaces an existing contact list in INBOX. |
-| [Update Contact List](actions/update-contact-list.md) | PUT | Updates an existing contact list in INBOX. |
+| [Add Single Contact To List](actions/add-single-contact-to-list.md) | create | Adds a contact to an INBOX contact list. |
+| [Create Contact List](actions/create-contact-list.md) | create | Creates a new contact list in INBOX. |
+| [Delete Contact List](actions/delete-contact-list.md) | delete | Deletes an existing contact list from INBOX. |
+| [Delete Single Contact From List](actions/delete-single-contact-from-list.md) | delete | Removes a contact from an INBOX contact list. |
+| [Get All Contact Lists](actions/get-all-contact-lists.md) | read | Retrieves all contact lists from INBOX. |
+| [Replace Contact List](actions/replace-contact-list.md) | update | Replaces an existing contact list in INBOX. |
+| [Update Contact List](actions/update-contact-list.md) | update | Updates an existing contact list in INBOX. |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Field](actions/create-custom-field.md) | POST | Creates a new custom field in INBOX. |
-| [Delete Custom Field](actions/delete-custom-field.md) | DELETE | Deletes an existing custom field from INBOX. |
-| [Get All Custom Fields](actions/get-all-custom-fields.md) | GET | Retrieves all custom fields from INBOX. |
-| [Replace Custom Field](actions/replace-custom-field.md) | PUT | Replaces an existing custom field in INBOX. |
-| [Update Custom Field](actions/update-custom-field.md) | PUT | Updates an existing custom field in INBOX. |
+| [Create Custom Field](actions/create-custom-field.md) | create | Creates a new custom field in INBOX. |
+| [Delete Custom Field](actions/delete-custom-field.md) | delete | Deletes an existing custom field from INBOX. |
+| [Get All Custom Fields](actions/get-all-custom-fields.md) | read | Retrieves all custom fields from INBOX. |
+| [Replace Custom Field](actions/replace-custom-field.md) | update | Replaces an existing custom field in INBOX. |
+| [Update Custom Field](actions/update-custom-field.md) | update | Updates an existing custom field in INBOX. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST | Creates a new group in INBOX. |
-| [Delete Groups](actions/delete-groups.md) | DELETE | Deletes an existing group from INBOX. |
-| [Get All Groups](actions/get-all-groups.md) | GET | Retrieves all group records from INBOX. |
-| [Replace Group](actions/replace-group.md) | PUT | Replaces an existing group in INBOX. |
-| [Update Groups](actions/update-groups.md) | PUT | Updates an existing group in INBOX. |
+| [Create Group](actions/create-group.md) | create | Creates a new group in INBOX. |
+| [Delete Groups](actions/delete-groups.md) | delete | Deletes an existing group from INBOX. |
+| [Get All Groups](actions/get-all-groups.md) | read | Retrieves all group records from INBOX. |
+| [Replace Group](actions/replace-group.md) | update | Replaces an existing group in INBOX. |
+| [Update Groups](actions/update-groups.md) | update | Updates an existing group in INBOX. |
 
 ### Import Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Import Status](actions/get-import-status.md) | GET | Retrieves an import job status from INBOX. |
-| [Import Contacts To List](actions/import-contacts-to-list.md) | POST | Imports contacts into an INBOX contact list. |
+| [Get Import Status](actions/get-import-status.md) | read | Retrieves an import job status from INBOX. |
+| [Import Contacts To List](actions/import-contacts-to-list.md) | create | Imports contacts into an INBOX contact list. |
 
 ### Newsletter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Newsletter](actions/create-newsletter.md) | POST | Creates a new newsletter in INBOX. |
-| [Delete Newsletter](actions/delete-newsletter.md) | DELETE | Deletes an existing newsletter from INBOX. |
-| [Get All Newsletters](actions/get-all-newsletters.md) | GET | Retrieves all newsletter records from INBOX. |
-| [Get Newsletter](actions/get-newsletter.md) | GET | Retrieves an existing newsletter from INBOX. |
-| [Replace Newsletter](actions/replace-newsletter.md) | PUT | Replaces an existing newsletter in INBOX. |
-| [Update Newsletter](actions/update-newsletter.md) | PUT | Updates an existing newsletter in INBOX. |
+| [Create Newsletter](actions/create-newsletter.md) | create | Creates a new newsletter in INBOX. |
+| [Delete Newsletter](actions/delete-newsletter.md) | delete | Deletes an existing newsletter from INBOX. |
+| [Get All Newsletters](actions/get-all-newsletters.md) | read | Retrieves all newsletter records from INBOX. |
+| [Get Newsletter](actions/get-newsletter.md) | read | Retrieves an existing newsletter from INBOX. |
+| [Replace Newsletter](actions/replace-newsletter.md) | update | Replaces an existing newsletter in INBOX. |
+| [Update Newsletter](actions/update-newsletter.md) | update | Updates an existing newsletter in INBOX. |
 
 ### Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Segment](actions/delete-segment.md) | DELETE | Deletes an existing segment from INBOX. |
-| [Get All Segments](actions/get-all-segments.md) | GET | Retrieves all segment records from INBOX. |
+| [Delete Segment](actions/delete-segment.md) | delete | Deletes an existing segment from INBOX. |
+| [Get All Segments](actions/get-all-segments.md) | read | Retrieves all segment records from INBOX. |
 
 ### Sender
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sender](actions/create-sender.md) | POST | Creates a new sender in INBOX. |
-| [Delete Sender](actions/delete-sender.md) | DELETE | Deletes an existing sender from INBOX. |
-| [Get All Senders](actions/get-all-senders.md) | GET | Retrieves all sender records from INBOX. |
-| [Replace Sender](actions/replace-sender.md) | PUT | Replaces an existing sender in INBOX. |
-| [Update Sender](actions/update-sender.md) | PUT | Updates an existing sender in INBOX. |
+| [Create Sender](actions/create-sender.md) | create | Creates a new sender in INBOX. |
+| [Delete Sender](actions/delete-sender.md) | delete | Deletes an existing sender from INBOX. |
+| [Get All Senders](actions/get-all-senders.md) | read | Retrieves all sender records from INBOX. |
+| [Replace Sender](actions/replace-sender.md) | update | Replaces an existing sender in INBOX. |
+| [Update Sender](actions/update-sender.md) | update | Updates an existing sender in INBOX. |
 

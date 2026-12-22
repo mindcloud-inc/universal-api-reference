@@ -11,28 +11,33 @@ Bridge-hosted Zillow Public Records access. Requires a Bridge account plus appro
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List assessments](actions/list-assessments.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zillowPublicRecords/latest/actions/list-assessments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zillowPublicRecords/actions/list-assessments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List parcel transactions](actions/list-parcel-transactions.md) | GET | Retrieves parcel transactions from Zillow Public Records by parcel ID. |
+| [List parcel transactions](actions/list-parcel-transactions.md) | read | Retrieves parcel transactions from Zillow Public Records by parcel ID. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List assessments](actions/list-assessments.md) | GET | Retrieves public property assessments from Zillow Public Records. |
+| [List assessments](actions/list-assessments.md) | read | Retrieves public property assessments from Zillow Public Records. |
 

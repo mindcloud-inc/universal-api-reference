@@ -11,70 +11,77 @@ Engage is a customer engagement platform for managing users, lists, events, and 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/engage/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/engage/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Batch Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Queue Batch Request](actions/queue-batch-request.md) | POST | Queues batched user creates, updates, and events in Engage. |
+| [Queue Batch Request](actions/queue-batch-request.md) | create | Queues batched user creates, updates, and events in Engage. |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Email](actions/send-email.md) | POST | Sends a transactional email through Engage. |
+| [Send Email](actions/send-email.md) | create | Sends a transactional email through Engage. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track User Event](actions/track-user-event.md) | POST | Tracks a user event in Engage. |
+| [Track User Event](actions/track-user-event.md) | create | Tracks a user event in Engage. |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive List](actions/archive-list.md) | DELETE | Archives an existing list in Engage. |
-| [Create List](actions/create-list.md) | POST | Creates a new list in Engage. |
-| [Get List](actions/get-list.md) | GET | Retrieves a list from Engage by ID. |
-| [List Lists](actions/list-lists.md) | GET | Retrieves user lists from Engage with pagination. |
-| [Remove Subscriber from List](actions/remove-subscriber-from-list.md) | DELETE | Removes a subscriber from an Engage list. |
-| [Subscribe User to List](actions/subscribe-user-to-list.md) | POST | Subscribes a user to a list in Engage, creating them if needed. |
-| [Update List](actions/update-list.md) | PUT | Updates an existing list in Engage. |
-| [Update Subscriber Status](actions/update-subscriber-status.md) | PUT | Updates a user's subscription status for an Engage list. |
+| [Archive List](actions/archive-list.md) | delete | Archives an existing list in Engage. |
+| [Create List](actions/create-list.md) | create | Creates a new list in Engage. |
+| [Get List](actions/get-list.md) | read | Retrieves a list from Engage by ID. |
+| [List Lists](actions/list-lists.md) | read | Retrieves user lists from Engage with pagination. |
+| [Remove Subscriber from List](actions/remove-subscriber-from-list.md) | delete | Removes a subscriber from an Engage list. |
+| [Subscribe User to List](actions/subscribe-user-to-list.md) | create | Subscribes a user to a list in Engage, creating them if needed. |
+| [Update List](actions/update-list.md) | update | Updates an existing list in Engage. |
+| [Update Subscriber Status](actions/update-subscriber-status.md) | update | Updates a user's subscription status for an Engage list. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send SMS](actions/send-sms.md) | POST | Sends a transactional SMS through Engage. |
+| [Send SMS](actions/send-sms.md) | create | Sends a transactional SMS through Engage. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Customer to Accounts](actions/add-customer-to-accounts.md) | PUT | Adds a customer to one or more accounts in Engage. |
-| [Add User to Lists](actions/add-user-to-lists.md) | PUT | Adds a user to one or more lists in Engage. |
-| [Archive User](actions/archive-user.md) | DELETE | Archives a customer or account in Engage. |
-| [Change Account Role](actions/change-account-role.md) | PUT | Updates a customer's role in an Engage account. |
-| [Delete User](actions/delete-user.md) | DELETE | Deletes a customer or account from Engage. |
-| [List Account Members](actions/list-account-members.md) | GET | Retrieves members of an account from Engage. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Engage with optional email filtering. |
-| [Merge Users](actions/merge-users.md) | PUT | Merges one user into another in Engage. |
-| [Remove Customer from Account](actions/remove-customer-from-account.md) | DELETE | Removes a customer from an account in Engage. |
-| [Retrieve User](actions/retrieve-user.md) | GET | Retrieves a user from Engage by user ID. |
-| [Update User Attributes](actions/update-user-attributes.md) | PUT | Updates a user in Engage, or creates one if missing. |
-| [Update User Type](actions/update-user-type.md) | PUT | Converts a user between customer and account in Engage. |
+| [Add Customer to Accounts](actions/add-customer-to-accounts.md) | update | Adds a customer to one or more accounts in Engage. |
+| [Add User to Lists](actions/add-user-to-lists.md) | update | Adds a user to one or more lists in Engage. |
+| [Archive User](actions/archive-user.md) | delete | Archives a customer or account in Engage. |
+| [Change Account Role](actions/change-account-role.md) | update | Updates a customer's role in an Engage account. |
+| [Delete User](actions/delete-user.md) | delete | Deletes a customer or account from Engage. |
+| [List Account Members](actions/list-account-members.md) | read | Retrieves members of an account from Engage. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Engage with optional email filtering. |
+| [Merge Users](actions/merge-users.md) | update | Merges one user into another in Engage. |
+| [Remove Customer from Account](actions/remove-customer-from-account.md) | delete | Removes a customer from an account in Engage. |
+| [Retrieve User](actions/retrieve-user.md) | read | Retrieves a user from Engage by user ID. |
+| [Update User Attributes](actions/update-user-attributes.md) | update | Updates a user in Engage, or creates one if missing. |
+| [Update User Type](actions/update-user-type.md) | update | Converts a user between customer and account in Engage. |
 

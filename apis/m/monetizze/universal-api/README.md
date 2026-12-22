@@ -11,70 +11,80 @@ Manage Monetizze transactions, subscriptions, checkouts, and billing updates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Calculate Checkout Installments](actions/calculate-checkout-installments.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/monetizze/latest/actions/calculate-checkout-installments?connectionId=$CONNECTION_ID&ctk=string&reference=string&value=1&maxInstallments=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monetizze/actions/calculate-checkout-installments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ctk": "string",
+    "reference": "string",
+    "value": 1,
+    "maxInstallments": 1
+  }
+}'
 ```
 
 ## Actions (9)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Access Token](actions/generate-access-token.md) | GET | Retrieves an API access token from Monetizze. |
+| [Generate Access Token](actions/generate-access-token.md) | read | Retrieves an API access token from Monetizze. |
 
 ### Boleto
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Boleto Due Date](actions/update-boleto-due-date.md) | PUT | Updates a boleto due date in Monetizze. |
+| [Update Boleto Due Date](actions/update-boleto-due-date.md) | update | Updates a boleto due date in Monetizze. |
 
 ### Checkout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Save Ecommerce Checkout](actions/save-ecommerce-checkout.md) | POST | Creates an ecommerce checkout in Monetizze. |
+| [Save Ecommerce Checkout](actions/save-ecommerce-checkout.md) | create | Creates an ecommerce checkout in Monetizze. |
 
 ### Checkout Installment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Checkout Installments](actions/calculate-checkout-installments.md) | GET | Retrieves transparent checkout installment options from Monetizze. |
+| [Calculate Checkout Installments](actions/calculate-checkout-installments.md) | read | Retrieves transparent checkout installment options from Monetizze. |
 
 ### Checkout Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Checkout Key](actions/generate-checkout-key.md) | GET | Retrieves a transparent checkout key from Monetizze. |
+| [Generate Checkout Key](actions/generate-checkout-key.md) | read | Retrieves a transparent checkout key from Monetizze. |
 
 ### Checkout Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Process Transparent Checkout Order](actions/process-transparent-checkout-order.md) | POST | Creates a transparent checkout order in Monetizze. |
+| [Process Transparent Checkout Order](actions/process-transparent-checkout-order.md) | create | Creates a transparent checkout order in Monetizze. |
 
 ### Shipment Tracking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Sales Tracking](actions/update-sales-tracking.md) | PUT | Updates sales tracking codes in Monetizze. |
+| [Update Sales Tracking](actions/update-sales-tracking.md) | update | Updates sales tracking codes in Monetizze. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Subscription Plan](actions/update-subscription-plan.md) | PUT | Updates an existing subscription plan in Monetizze. |
+| [Update Subscription Plan](actions/update-subscription-plan.md) | update | Updates an existing subscription plan in Monetizze. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Transactions](actions/search-transactions.md) | GET | Finds transactions in Monetizze by product, email, date, or status. |
+| [Search Transactions](actions/search-transactions.md) | read | Finds transactions in Monetizze by product, email, date, or status. |
 

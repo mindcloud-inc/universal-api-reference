@@ -11,37 +11,44 @@ Manage issues, plan projects, track cycles, and ship product faster.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Teams](actions/list-teams.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/linear/latest/actions/list-teams?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linear/actions/list-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (6)
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Teams](actions/list-teams.md) | GET | Retrieves teams from Linear. |
-| [Query](actions/query.md) | GET | Makes an authenticated raw GraphQL request to Linear. |
+| [List Teams](actions/list-teams.md) | read | Retrieves teams from Linear. |
+| [Query](actions/query.md) | read | Makes an authenticated raw GraphQL request to Linear. |
 
 ### Tickets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Issue](actions/create-issue.md) | POST | Create Linear Issue. |
-| [List Issues](actions/list-issues.md) | GET | Search Linear Issues. |
-| [Update Issue](actions/update-issue.md) | GET | Update Linear Issue. |
+| [Create Issue](actions/create-issue.md) | create | Create Linear Issue. |
+| [List Issues](actions/list-issues.md) | read | Search Linear Issues. |
+| [Update Issue](actions/update-issue.md) | read | Update Linear Issue. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Linear. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Linear. |
 

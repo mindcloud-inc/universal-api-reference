@@ -3,27 +3,29 @@
 Creates a new mural in Mural by duplicating another mural.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mural/latest/actions/duplicate-mural
+POST https://connect.mindcloud.co/v2/universal/apps/mural/actions/duplicate-mural/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mural `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mural `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mural/latest/actions/duplicate-mural" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mural/actions/duplicate-mural/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "muralId": "string",
-  "roomId": 1,
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "muralId": "string",
+    "roomId": 1,
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mural/latest/actions/duplicate-mural', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mural/actions/duplicate-mural/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mural/la
   },
   body: JSON.stringify({
     connectionId,
-    "muralId": "string",
-    "roomId": 1,
-    "title": "string"
+    arguments: {
+      "muralId": "string",
+      "roomId": 1,
+      "title": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

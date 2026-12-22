@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wrangle/latest/actions/start-workflow
+POST https://connect.mindcloud.co/v2/universal/apps/wrangle/actions/start-workflow/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wrangle `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wrangle `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wrangle/latest/actions/start-workflow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wrangle/actions/start-workflow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workflowId": "workflow_uuid",
-  "requesterId": "U12345678",
-  "formFieldValues[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "workflow_uuid",
+    "requesterId": "U12345678",
+    "formFieldValues[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wrangle/latest/actions/start-workflow', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wrangle/actions/start-workflow/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wrangle/
   },
   body: JSON.stringify({
     connectionId,
-    "workflowId": "workflow_uuid",
-    "requesterId": "U12345678",
-    "formFieldValues[]": [{}]
+    arguments: {
+      "workflowId": "workflow_uuid",
+      "requesterId": "U12345678",
+      "formFieldValues[]": [{}]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,31 +3,33 @@
 Registers a Moodo box serial to the current account.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/moodoMoodoAIR/latest/actions/register-box-serial
+POST https://connect.mindcloud.co/v2/universal/apps/moodoMoodoAIR/actions/register-box-serial/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Moodo & Moodo AIR `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Moodo & Moodo AIR `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/moodoMoodoAIR/latest/actions/register-box-serial" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moodoMoodoAIR/actions/register-box-serial/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moodoMoodoAIR/latest/actions/register-box-serial', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moodoMoodoAIR/actions/register-box-serial/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

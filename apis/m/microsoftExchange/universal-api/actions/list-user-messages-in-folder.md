@@ -3,29 +3,40 @@
 Finds messages in a user's mail folder in Microsoft Exchange.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/list-user-messages-in-folder
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/list-user-messages-in-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Exchange `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Exchange `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/list-user-messages-in-folder?connectionId=$CONNECTION_ID&userIdOrPrincipalName=user%40company.com%20or%20Entra%20user%20id&mailFolderId=sentitems" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/list-user-messages-in-folder/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userIdOrPrincipalName": "user@company.com or Entra user id",
+    "mailFolderId": "sentitems"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userIdOrPrincipalName": "user@company.com or Entra user id",
-  "mailFolderId": "sentitems"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/microsoftExchange/latest/actions/list-user-messages-in-folder?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftExchange/actions/list-user-messages-in-folder/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userIdOrPrincipalName": "user@company.com or Entra user id",
+      "mailFolderId": "sentitems"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

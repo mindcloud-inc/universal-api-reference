@@ -3,46 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/finmei/latest/actions/create-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/finmei/actions/create-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Finmei `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Finmei `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/finmei/latest/actions/create-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finmei/actions/create-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "buyer": {},
-  "buyer.country": "string",
-  "buyer.first_name": "Ava",
-  "buyer.last_name": "Chen",
-  "buyer.type": "string",
-  "currency": "string",
-  "invoice_date": "string",
-  "products": {},
-  "products[].name": "Ava Chen",
-  "products[].price": 1,
-  "products[].quantity": 1,
-  "products[].units": "string",
-  "series": "string",
-  "type": "string",
-  "use_default_seller_info": true
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/finmei/latest/actions/create-invoice', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "buyer": {},
     "buyer.country": "string",
     "buyer.first_name": "Ava",
@@ -58,6 +32,36 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/finmei/l
     "series": "string",
     "type": "string",
     "use_default_seller_info": true
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/finmei/actions/create-invoice/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "buyer": {},
+      "buyer.country": "string",
+      "buyer.first_name": "Ava",
+      "buyer.last_name": "Chen",
+      "buyer.type": "string",
+      "currency": "string",
+      "invoice_date": "string",
+      "products": {},
+      "products[].name": "Ava Chen",
+      "products[].price": 1,
+      "products[].quantity": 1,
+      "products[].units": "string",
+      "series": "string",
+      "type": "string",
+      "use_default_seller_info": true
+    }
   })
 });
 
@@ -66,7 +70,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

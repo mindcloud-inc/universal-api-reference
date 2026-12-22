@@ -3,35 +3,39 @@
 Updates customer notes in Dukaan.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/update-customer-notes
+POST https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/update-customer-notes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dukaan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dukaan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/update-customer-notes" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/update-customer-notes/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "storeLeadId": "21881957",
-  "notes": "Added a customer note"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "storeLeadId": "21881957",
+    "notes": "Added a customer note"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dukaan/latest/actions/update-customer-notes', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dukaan/actions/update-customer-notes/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "storeLeadId": "21881957",
-    "notes": "Added a customer note"
+    arguments: {
+      "storeLeadId": "21881957",
+      "notes": "Added a customer note"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

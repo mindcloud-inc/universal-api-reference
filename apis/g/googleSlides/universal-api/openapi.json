@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/googleSlides/latest/actions/batch-update-presentation": {
-      "put": {
+    "/v2/universal/apps/googleSlides/actions/batch-update-presentation/run": {
+      "post": {
         "operationId": "googleSlides.batch-update-presentation",
         "summary": "Batch Update Presentation",
         "description": "Applies one or more batch update requests to a presentation in a single atomic call. Use the dedicated actions for common single changes.",
@@ -40,37 +40,45 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId",
-                  "requests[]"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "requests[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "description": "Batch update requests, each an object with one request type (for example createSlide, insertText, replaceAllText). The Request union has 49 request types, so items are passed as raw JSON."
-                  },
-                  "writeControl": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Optional conditional-write settings.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "writeControl.requiredRevisionId": {
-                    "type": "string",
-                    "description": "Only apply the update when this is still the latest revision of the presentation.",
-                    "x-mindcloud-advanced": true
+                    "required": [
+                      "presentationId",
+                      "requests[]"
+                    ],
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "requests[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Batch update requests, each an object with one request type (for example createSlide, insertText, replaceAllText). The Request union has 49 request types, so items are passed as raw JSON."
+                      },
+                      "writeControl": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Optional conditional-write settings.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "writeControl.requiredRevisionId": {
+                        "type": "string",
+                        "description": "Only apply the update when this is still the latest revision of the presentation.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -87,8 +95,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -141,121 +148,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/copy-presentation": {
+    "/v2/universal/apps/googleSlides/actions/copy-presentation/run": {
       "post": {
         "operationId": "googleSlides.copy-presentation",
         "summary": "Copy Presentation",
@@ -275,25 +194,33 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "fileId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "fileId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to copy."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "Title for the new copy. Google names it \"Copy of\" the original title when omitted."
-                  },
-                  "description": {
-                    "type": "string",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "fileId"
+                    ],
+                    "properties": {
+                      "fileId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to copy."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Title for the new copy. Google names it \"Copy of\" the original title when omitted."
+                      },
+                      "description": {
+                        "type": "string",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -310,8 +237,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -360,121 +286,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/create-image": {
+    "/v2/universal/apps/googleSlides/actions/create-image/run": {
       "post": {
         "operationId": "googleSlides.create-image",
         "summary": "Create Image",
@@ -494,119 +332,127 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId",
-                  "url",
-                  "elementProperties.pageObjectId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "url": {
-                    "type": "string",
-                    "description": "Public PNG, JPEG or GIF URL, at most 2 KB long. The image must be under 50 MB and 25 megapixels.",
-                    "example": "https://example.com/chart.png"
-                  },
-                  "elementProperties": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true
-                  },
-                  "elementProperties.pageObjectId": {
-                    "type": "string",
-                    "description": "The object ID of the slide the element is placed on.",
-                    "example": "p"
-                  },
-                  "elementProperties.size": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.width": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.width.magnitude": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.width.unit": {
-                    "type": "string",
-                    "enum": [
-                      "EMU",
-                      "PT",
-                      "UNIT_UNSPECIFIED"
+                    "required": [
+                      "presentationId",
+                      "url",
+                      "elementProperties.pageObjectId"
                     ],
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.height": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.height.magnitude": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.height.unit": {
-                    "type": "string",
-                    "enum": [
-                      "EMU",
-                      "PT",
-                      "UNIT_UNSPECIFIED"
-                    ],
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.scaleX": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.scaleY": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.shearX": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.shearY": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.translateX": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.translateY": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.unit": {
-                    "type": "string",
-                    "description": "Units for the translate elements.",
-                    "enum": [
-                      "EMU",
-                      "PT",
-                      "UNIT_UNSPECIFIED"
-                    ],
-                    "x-mindcloud-advanced": true
-                  },
-                  "objectId": {
-                    "type": "string",
-                    "description": "Optional custom ID for the new object: 5-50 characters, starting with a letter, digit or underscore. Generated when omitted.",
-                    "example": "myObject_01",
-                    "x-mindcloud-advanced": true
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "url": {
+                        "type": "string",
+                        "description": "Public PNG, JPEG or GIF URL, at most 2 KB long. The image must be under 50 MB and 25 megapixels.",
+                        "example": "https://example.com/chart.png"
+                      },
+                      "elementProperties": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "elementProperties.pageObjectId": {
+                        "type": "string",
+                        "description": "The object ID of the slide the element is placed on.",
+                        "example": "p"
+                      },
+                      "elementProperties.size": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.width": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.width.magnitude": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.width.unit": {
+                        "type": "string",
+                        "enum": [
+                          "EMU",
+                          "PT",
+                          "UNIT_UNSPECIFIED"
+                        ],
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.height": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.height.magnitude": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.height.unit": {
+                        "type": "string",
+                        "enum": [
+                          "EMU",
+                          "PT",
+                          "UNIT_UNSPECIFIED"
+                        ],
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.scaleX": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.scaleY": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.shearX": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.shearY": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.translateX": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.translateY": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.unit": {
+                        "type": "string",
+                        "description": "Units for the translate elements.",
+                        "enum": [
+                          "EMU",
+                          "PT",
+                          "UNIT_UNSPECIFIED"
+                        ],
+                        "x-mindcloud-advanced": true
+                      },
+                      "objectId": {
+                        "type": "string",
+                        "description": "Optional custom ID for the new object: 5-50 characters, starting with a letter, digit or underscore. Generated when omitted.",
+                        "example": "myObject_01",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -623,8 +469,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -688,121 +533,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/create-presentation": {
+    "/v2/universal/apps/googleSlides/actions/create-presentation/run": {
       "post": {
         "operationId": "googleSlides.create-presentation",
         "summary": "Create Presentation",
@@ -821,17 +578,20 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "connectionId"
-                ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "title": {
-                    "type": "string",
-                    "description": "The title for the new presentation."
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "The title for the new presentation."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -848,8 +608,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -921,121 +680,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/create-shape": {
+    "/v2/universal/apps/googleSlides/actions/create-shape/run": {
       "post": {
         "operationId": "googleSlides.create-shape",
         "summary": "Create Shape",
@@ -1055,112 +726,120 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId",
-                  "shapeType",
-                  "elementProperties.pageObjectId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "shapeType": {
-                    "type": "string",
-                    "description": "Shape type from the Slides shape type enum, for example TEXT_BOX, RECTANGLE, ROUND_RECTANGLE, ELLIPSE, TRIANGLE, RIGHT_ARROW, STAR_5, CLOUD or SPEECH.",
-                    "example": "TEXT_BOX"
-                  },
-                  "elementProperties": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true
-                  },
-                  "elementProperties.pageObjectId": {
-                    "type": "string",
-                    "description": "The object ID of the slide the element is placed on.",
-                    "example": "p"
-                  },
-                  "elementProperties.size": {
-                    "type": "object",
-                    "additionalProperties": true
-                  },
-                  "elementProperties.size.width": {
-                    "type": "object",
-                    "additionalProperties": true
-                  },
-                  "elementProperties.size.width.magnitude": {
-                    "type": "number"
-                  },
-                  "elementProperties.size.width.unit": {
-                    "type": "string",
-                    "enum": [
-                      "EMU",
-                      "PT",
-                      "UNIT_UNSPECIFIED"
-                    ]
-                  },
-                  "elementProperties.size.height": {
-                    "type": "object",
-                    "additionalProperties": true
-                  },
-                  "elementProperties.size.height.magnitude": {
-                    "type": "number"
-                  },
-                  "elementProperties.size.height.unit": {
-                    "type": "string",
-                    "enum": [
-                      "EMU",
-                      "PT",
-                      "UNIT_UNSPECIFIED"
-                    ]
-                  },
-                  "elementProperties.transform": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.scaleX": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.scaleY": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.shearX": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.shearY": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.translateX": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.translateY": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.unit": {
-                    "type": "string",
-                    "description": "Units for the translate elements.",
-                    "enum": [
-                      "EMU",
-                      "PT",
-                      "UNIT_UNSPECIFIED"
+                    "required": [
+                      "presentationId",
+                      "shapeType",
+                      "elementProperties.pageObjectId"
                     ],
-                    "x-mindcloud-advanced": true
-                  },
-                  "objectId": {
-                    "type": "string",
-                    "description": "Optional custom ID for the new object: 5-50 characters, starting with a letter, digit or underscore. Generated when omitted.",
-                    "example": "myObject_01",
-                    "x-mindcloud-advanced": true
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "shapeType": {
+                        "type": "string",
+                        "description": "Shape type from the Slides shape type enum, for example TEXT_BOX, RECTANGLE, ROUND_RECTANGLE, ELLIPSE, TRIANGLE, RIGHT_ARROW, STAR_5, CLOUD or SPEECH.",
+                        "example": "TEXT_BOX"
+                      },
+                      "elementProperties": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "elementProperties.pageObjectId": {
+                        "type": "string",
+                        "description": "The object ID of the slide the element is placed on.",
+                        "example": "p"
+                      },
+                      "elementProperties.size": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "elementProperties.size.width": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "elementProperties.size.width.magnitude": {
+                        "type": "number"
+                      },
+                      "elementProperties.size.width.unit": {
+                        "type": "string",
+                        "enum": [
+                          "EMU",
+                          "PT",
+                          "UNIT_UNSPECIFIED"
+                        ]
+                      },
+                      "elementProperties.size.height": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "elementProperties.size.height.magnitude": {
+                        "type": "number"
+                      },
+                      "elementProperties.size.height.unit": {
+                        "type": "string",
+                        "enum": [
+                          "EMU",
+                          "PT",
+                          "UNIT_UNSPECIFIED"
+                        ]
+                      },
+                      "elementProperties.transform": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.scaleX": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.scaleY": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.shearX": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.shearY": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.translateX": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.translateY": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.unit": {
+                        "type": "string",
+                        "description": "Units for the translate elements.",
+                        "enum": [
+                          "EMU",
+                          "PT",
+                          "UNIT_UNSPECIFIED"
+                        ],
+                        "x-mindcloud-advanced": true
+                      },
+                      "objectId": {
+                        "type": "string",
+                        "description": "Optional custom ID for the new object: 5-50 characters, starting with a letter, digit or underscore. Generated when omitted.",
+                        "example": "myObject_01",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1177,8 +856,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1242,121 +920,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/create-slide": {
+    "/v2/universal/apps/googleSlides/actions/create-slide/run": {
       "post": {
         "operationId": "googleSlides.create-slide",
         "summary": "Create Slide",
@@ -1376,106 +966,114 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "insertionIndex": {
-                    "type": "number",
-                    "description": "Zero-based position for the new slide. Appends to the end when omitted."
-                  },
-                  "slideLayoutReference": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true
-                  },
-                  "slideLayoutReference.predefinedLayout": {
-                    "type": "string",
-                    "description": "Predefined layout from the current master. Not every master contains every layout.",
-                    "enum": [
-                      "BIG_NUMBER",
-                      "BLANK",
-                      "CAPTION_ONLY",
-                      "MAIN_POINT",
-                      "ONE_COLUMN_TEXT",
-                      "PREDEFINED_LAYOUT_UNSPECIFIED",
-                      "SECTION_HEADER",
-                      "SECTION_TITLE_AND_DESCRIPTION",
-                      "TITLE",
-                      "TITLE_AND_BODY",
-                      "TITLE_AND_TWO_COLUMNS",
-                      "TITLE_ONLY"
+                    "required": [
+                      "presentationId"
                     ],
-                    "default": "BLANK"
-                  },
-                  "slideLayoutReference.layoutId": {
-                    "type": "string",
-                    "description": "Object ID of a layout in the presentation. Use instead of Predefined Layout.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "objectId": {
-                    "type": "string",
-                    "description": "Optional custom ID for the new object: 5-50 characters, starting with a letter, digit or underscore. Generated when omitted.",
-                    "example": "myObject_01",
-                    "x-mindcloud-advanced": true
-                  },
-                  "placeholderIdMappings[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "insertionIndex": {
+                        "type": "number",
+                        "description": "Zero-based position for the new slide. Appends to the end when omitted."
+                      },
+                      "slideLayoutReference": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "slideLayoutReference.predefinedLayout": {
+                        "type": "string",
+                        "description": "Predefined layout from the current master. Not every master contains every layout.",
+                        "enum": [
+                          "BIG_NUMBER",
+                          "BLANK",
+                          "CAPTION_ONLY",
+                          "MAIN_POINT",
+                          "ONE_COLUMN_TEXT",
+                          "PREDEFINED_LAYOUT_UNSPECIFIED",
+                          "SECTION_HEADER",
+                          "SECTION_TITLE_AND_DESCRIPTION",
+                          "TITLE",
+                          "TITLE_AND_BODY",
+                          "TITLE_AND_TWO_COLUMNS",
+                          "TITLE_ONLY"
+                        ],
+                        "default": "BLANK"
+                      },
+                      "slideLayoutReference.layoutId": {
+                        "type": "string",
+                        "description": "Object ID of a layout in the presentation. Use instead of Predefined Layout.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "objectId": {
+                        "type": "string",
+                        "description": "Optional custom ID for the new object: 5-50 characters, starting with a letter, digit or underscore. Generated when omitted.",
+                        "example": "myObject_01",
+                        "x-mindcloud-advanced": true
+                      },
+                      "placeholderIdMappings[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Assign your own object IDs to layout placeholders created on the slide, so later actions can target them.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "placeholderIdMappings[].objectId": {
+                        "type": "string",
+                        "description": "Custom ID for the placeholder created on the slide.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "placeholderIdMappings[].layoutPlaceholder": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "placeholderIdMappings[].layoutPlaceholder.type": {
+                        "type": "string",
+                        "enum": [
+                          "BODY",
+                          "CENTERED_TITLE",
+                          "CHART",
+                          "CLIP_ART",
+                          "DATE_AND_TIME",
+                          "DIAGRAM",
+                          "FOOTER",
+                          "HEADER",
+                          "MEDIA",
+                          "NONE",
+                          "OBJECT",
+                          "PICTURE",
+                          "SLIDE_IMAGE",
+                          "SLIDE_NUMBER",
+                          "SUBTITLE",
+                          "TABLE",
+                          "TITLE"
+                        ],
+                        "x-mindcloud-advanced": true
+                      },
+                      "placeholderIdMappings[].layoutPlaceholder.index": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "placeholderIdMappings[].layoutPlaceholderObjectId": {
+                        "type": "string",
+                        "description": "Object ID of the layout placeholder. Use instead of Layout Placeholder.",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "Assign your own object IDs to layout placeholders created on the slide, so later actions can target them.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "placeholderIdMappings[].objectId": {
-                    "type": "string",
-                    "description": "Custom ID for the placeholder created on the slide.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "placeholderIdMappings[].layoutPlaceholder": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "placeholderIdMappings[].layoutPlaceholder.type": {
-                    "type": "string",
-                    "enum": [
-                      "BODY",
-                      "CENTERED_TITLE",
-                      "CHART",
-                      "CLIP_ART",
-                      "DATE_AND_TIME",
-                      "DIAGRAM",
-                      "FOOTER",
-                      "HEADER",
-                      "MEDIA",
-                      "NONE",
-                      "OBJECT",
-                      "PICTURE",
-                      "SLIDE_IMAGE",
-                      "SLIDE_NUMBER",
-                      "SUBTITLE",
-                      "TABLE",
-                      "TITLE"
-                    ],
-                    "x-mindcloud-advanced": true
-                  },
-                  "placeholderIdMappings[].layoutPlaceholder.index": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "placeholderIdMappings[].layoutPlaceholderObjectId": {
-                    "type": "string",
-                    "description": "Object ID of the layout placeholder. Use instead of Layout Placeholder.",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1492,8 +1090,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1557,121 +1154,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/create-table": {
+    "/v2/universal/apps/googleSlides/actions/create-table/run": {
       "post": {
         "operationId": "googleSlides.create-table",
         "summary": "Create Table",
@@ -1691,123 +1200,131 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId",
-                  "rows",
-                  "columns",
-                  "elementProperties.pageObjectId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "rows": {
-                    "type": "number",
-                    "example": 3
-                  },
-                  "columns": {
-                    "type": "number",
-                    "example": 4
-                  },
-                  "elementProperties": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true
-                  },
-                  "elementProperties.pageObjectId": {
-                    "type": "string",
-                    "description": "The object ID of the slide the element is placed on.",
-                    "example": "p"
-                  },
-                  "elementProperties.size": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.width": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.width.magnitude": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.width.unit": {
-                    "type": "string",
-                    "enum": [
-                      "EMU",
-                      "PT",
-                      "UNIT_UNSPECIFIED"
+                    "required": [
+                      "presentationId",
+                      "rows",
+                      "columns",
+                      "elementProperties.pageObjectId"
                     ],
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.height": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.height.magnitude": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.size.height.unit": {
-                    "type": "string",
-                    "enum": [
-                      "EMU",
-                      "PT",
-                      "UNIT_UNSPECIFIED"
-                    ],
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.scaleX": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.scaleY": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.shearX": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.shearY": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.translateX": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.translateY": {
-                    "type": "number",
-                    "x-mindcloud-advanced": true
-                  },
-                  "elementProperties.transform.unit": {
-                    "type": "string",
-                    "description": "Units for the translate elements.",
-                    "enum": [
-                      "EMU",
-                      "PT",
-                      "UNIT_UNSPECIFIED"
-                    ],
-                    "x-mindcloud-advanced": true
-                  },
-                  "objectId": {
-                    "type": "string",
-                    "description": "Optional custom ID for the new object: 5-50 characters, starting with a letter, digit or underscore. Generated when omitted.",
-                    "example": "myObject_01",
-                    "x-mindcloud-advanced": true
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "rows": {
+                        "type": "number",
+                        "example": 3
+                      },
+                      "columns": {
+                        "type": "number",
+                        "example": 4
+                      },
+                      "elementProperties": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "elementProperties.pageObjectId": {
+                        "type": "string",
+                        "description": "The object ID of the slide the element is placed on.",
+                        "example": "p"
+                      },
+                      "elementProperties.size": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.width": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.width.magnitude": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.width.unit": {
+                        "type": "string",
+                        "enum": [
+                          "EMU",
+                          "PT",
+                          "UNIT_UNSPECIFIED"
+                        ],
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.height": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.height.magnitude": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.size.height.unit": {
+                        "type": "string",
+                        "enum": [
+                          "EMU",
+                          "PT",
+                          "UNIT_UNSPECIFIED"
+                        ],
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.scaleX": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.scaleY": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.shearX": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.shearY": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.translateX": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.translateY": {
+                        "type": "number",
+                        "x-mindcloud-advanced": true
+                      },
+                      "elementProperties.transform.unit": {
+                        "type": "string",
+                        "description": "Units for the translate elements.",
+                        "enum": [
+                          "EMU",
+                          "PT",
+                          "UNIT_UNSPECIFIED"
+                        ],
+                        "x-mindcloud-advanced": true
+                      },
+                      "objectId": {
+                        "type": "string",
+                        "description": "Optional custom ID for the new object: 5-50 characters, starting with a letter, digit or underscore. Generated when omitted.",
+                        "example": "myObject_01",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1824,8 +1341,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1889,122 +1405,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/delete-object": {
-      "delete": {
+    "/v2/universal/apps/googleSlides/actions/delete-object/run": {
+      "post": {
         "operationId": "googleSlides.delete-object",
         "summary": "Delete Object",
         "description": "Deletes a slide or page element from a presentation.",
@@ -2016,38 +1444,45 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "presentationId",
-            "in": "query",
-            "required": true,
-            "description": "The ID of the presentation to update.",
-            "schema": {
-              "type": "string",
-              "description": "The ID of the presentation to update."
-            }
-          },
-          {
-            "name": "objectId",
-            "in": "query",
-            "required": true,
-            "description": "Object ID of the slide or page element to delete.",
-            "schema": {
-              "type": "string",
-              "description": "Object ID of the slide or page element to delete.",
-              "example": "p"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "presentationId",
+                      "objectId"
+                    ],
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "objectId": {
+                        "type": "string",
+                        "description": "Object ID of the slide or page element to delete.",
+                        "example": "p"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2057,8 +1492,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2103,122 +1537,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/delete-presentation": {
-      "delete": {
+    "/v2/universal/apps/googleSlides/actions/delete-presentation/run": {
+      "post": {
         "operationId": "googleSlides.delete-presentation",
         "summary": "Delete Presentation",
         "description": "Deletes an existing presentation file from Google Slides.",
@@ -2230,27 +1576,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fileId",
-            "in": "query",
-            "required": true,
-            "description": "The ID of the presentation file to delete.",
-            "schema": {
-              "type": "string",
-              "description": "The ID of the presentation file to delete."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "fileId"
+                    ],
+                    "properties": {
+                      "fileId": {
+                        "type": "string",
+                        "description": "The ID of the presentation file to delete."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2260,8 +1618,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2286,122 +1643,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/delete-text": {
-      "put": {
+    "/v2/universal/apps/googleSlides/actions/delete-text/run": {
+      "post": {
         "operationId": "googleSlides.delete-text",
         "summary": "Delete Text",
         "description": "Deletes all or part of the text in a shape, text box, placeholder, or table cell.",
@@ -2420,61 +1689,69 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId",
-                  "objectId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "objectId": {
-                    "type": "string",
-                    "description": "Object ID of the shape or table to delete text from.",
-                    "example": "i0"
-                  },
-                  "textRange": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true
-                  },
-                  "textRange.type": {
-                    "type": "string",
-                    "description": "Fixed Range needs start and end index, From Start Index needs only start index, All needs neither.",
-                    "enum": [
-                      "ALL",
-                      "FIXED_RANGE",
-                      "FROM_START_INDEX",
-                      "RANGE_TYPE_UNSPECIFIED"
-                    ]
-                  },
-                  "textRange.startIndex": {
-                    "type": "number",
-                    "description": "Zero-based start of the range."
-                  },
-                  "textRange.endIndex": {
-                    "type": "number",
-                    "description": "Zero-based exclusive end of the range. Only for Fixed Range."
-                  },
-                  "cellLocation": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Only for table cells; Object ID must then be a table.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "cellLocation.rowIndex": {
-                    "type": "number",
-                    "description": "Zero-based row index.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "cellLocation.columnIndex": {
-                    "type": "number",
-                    "description": "Zero-based column index.",
-                    "x-mindcloud-advanced": true
+                    "required": [
+                      "presentationId",
+                      "objectId"
+                    ],
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "objectId": {
+                        "type": "string",
+                        "description": "Object ID of the shape or table to delete text from.",
+                        "example": "i0"
+                      },
+                      "textRange": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "textRange.type": {
+                        "type": "string",
+                        "description": "Fixed Range needs start and end index, From Start Index needs only start index, All needs neither.",
+                        "enum": [
+                          "ALL",
+                          "FIXED_RANGE",
+                          "FROM_START_INDEX",
+                          "RANGE_TYPE_UNSPECIFIED"
+                        ]
+                      },
+                      "textRange.startIndex": {
+                        "type": "number",
+                        "description": "Zero-based start of the range."
+                      },
+                      "textRange.endIndex": {
+                        "type": "number",
+                        "description": "Zero-based exclusive end of the range. Only for Fixed Range."
+                      },
+                      "cellLocation": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Only for table cells; Object ID must then be a table.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "cellLocation.rowIndex": {
+                        "type": "number",
+                        "description": "Zero-based row index.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "cellLocation.columnIndex": {
+                        "type": "number",
+                        "description": "Zero-based column index.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2491,8 +1768,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2537,121 +1813,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/duplicate-object": {
+    "/v2/universal/apps/googleSlides/actions/duplicate-object/run": {
       "post": {
         "operationId": "googleSlides.duplicate-object",
         "summary": "Duplicate Object",
@@ -2671,29 +1859,37 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId",
-                  "objectId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "objectId": {
-                    "type": "string",
-                    "description": "Object ID of the slide or page element to duplicate.",
-                    "example": "p"
-                  },
-                  "objectIds": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Map of original object IDs to the IDs to use for the duplicates, for example {\"p\": \"slideCopy_01\"}. Unmapped objects get random IDs.",
-                    "x-mindcloud-advanced": true
+                    "required": [
+                      "presentationId",
+                      "objectId"
+                    ],
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "objectId": {
+                        "type": "string",
+                        "description": "Object ID of the slide or page element to duplicate.",
+                        "example": "p"
+                      },
+                      "objectIds": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Map of original object IDs to the IDs to use for the duplicates, for example {\"p\": \"slideCopy_01\"}. Unmapped objects get random IDs.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2710,8 +1906,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2775,122 +1970,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/get-current-user": {
-      "get": {
+    "/v2/universal/apps/googleSlides/actions/get-current-user/run": {
+      "post": {
         "operationId": "googleSlides.get-current-user",
         "summary": "Get Current User",
         "description": "Retrieves the profile of the Google account that authorized the connection.",
@@ -2902,26 +2009,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2931,8 +2044,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2991,122 +2103,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/get-page": {
-      "get": {
+    "/v2/universal/apps/googleSlides/actions/get-page/run": {
+      "post": {
         "operationId": "googleSlides.get-page",
         "summary": "Get Page",
         "description": "Retrieves a presentation page from Google Slides.",
@@ -3118,46 +2142,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "presentationId",
-            "in": "query",
-            "required": true,
-            "description": "The ID of the presentation.",
-            "schema": {
-              "type": "string",
-              "description": "The ID of the presentation."
-            }
-          },
-          {
-            "name": "pageObjectId",
-            "in": "query",
-            "required": true,
-            "description": "The object ID of the page to retrieve.",
-            "schema": {
-              "type": "string",
-              "description": "The object ID of the page to retrieve."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "presentationId",
+                      "pageObjectId"
+                    ],
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation."
+                      },
+                      "pageObjectId": {
+                        "type": "string",
+                        "description": "The object ID of the page to retrieve."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3167,8 +2193,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3221,122 +2246,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/get-page-thumbnail": {
-      "get": {
+    "/v2/universal/apps/googleSlides/actions/get-page-thumbnail/run": {
+      "post": {
         "operationId": "googleSlides.get-page-thumbnail",
         "summary": "Get Page Thumbnail",
         "description": "Retrieves a page thumbnail URL from Google Slides.",
@@ -3348,46 +2285,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "presentationId",
-            "in": "query",
-            "required": true,
-            "description": "The ID of the presentation.",
-            "schema": {
-              "type": "string",
-              "description": "The ID of the presentation."
-            }
-          },
-          {
-            "name": "pageObjectId",
-            "in": "query",
-            "required": true,
-            "description": "The object ID of the page thumbnail to retrieve.",
-            "schema": {
-              "type": "string",
-              "description": "The object ID of the page thumbnail to retrieve."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "presentationId",
+                      "pageObjectId"
+                    ],
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation."
+                      },
+                      "pageObjectId": {
+                        "type": "string",
+                        "description": "The object ID of the page thumbnail to retrieve."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3397,8 +2336,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3437,122 +2375,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/get-presentation": {
-      "get": {
+    "/v2/universal/apps/googleSlides/actions/get-presentation/run": {
+      "post": {
         "operationId": "googleSlides.get-presentation",
         "summary": "Get Presentation",
         "description": "Retrieves a presentation from Google Slides.",
@@ -3564,36 +2414,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "presentationId",
-            "in": "query",
-            "required": true,
-            "description": "The ID of the presentation to retrieve.",
-            "schema": {
-              "type": "string",
-              "description": "The ID of the presentation to retrieve."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "presentationId"
+                    ],
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to retrieve."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3603,8 +2460,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3676,122 +2532,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/insert-text": {
-      "put": {
+    "/v2/universal/apps/googleSlides/actions/insert-text/run": {
+      "post": {
         "operationId": "googleSlides.insert-text",
         "summary": "Insert Text",
         "description": "Inserts text into a shape, text box, placeholder, or table cell on a slide.",
@@ -3810,48 +2578,56 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId",
-                  "objectId",
-                  "text"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "objectId": {
-                    "type": "string",
-                    "description": "Object ID of the shape or table to insert text into.",
-                    "example": "i0"
-                  },
-                  "text": {
-                    "type": "string",
-                    "description": "Text to insert. A newline starts a new paragraph."
-                  },
-                  "insertionIndex": {
-                    "type": "number",
-                    "description": "Zero-based index, in Unicode code units, where the text is inserted."
-                  },
-                  "cellLocation": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Only for table cells; Object ID must then be a table.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "cellLocation.rowIndex": {
-                    "type": "number",
-                    "description": "Zero-based row index.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "cellLocation.columnIndex": {
-                    "type": "number",
-                    "description": "Zero-based column index.",
-                    "x-mindcloud-advanced": true
+                    "required": [
+                      "presentationId",
+                      "objectId",
+                      "text"
+                    ],
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "objectId": {
+                        "type": "string",
+                        "description": "Object ID of the shape or table to insert text into.",
+                        "example": "i0"
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "Text to insert. A newline starts a new paragraph."
+                      },
+                      "insertionIndex": {
+                        "type": "number",
+                        "description": "Zero-based index, in Unicode code units, where the text is inserted."
+                      },
+                      "cellLocation": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Only for table cells; Object ID must then be a table.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "cellLocation.rowIndex": {
+                        "type": "number",
+                        "description": "Zero-based row index.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "cellLocation.columnIndex": {
+                        "type": "number",
+                        "description": "Zero-based column index.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3868,8 +2644,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3914,122 +2689,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/list-presentations": {
-      "get": {
+    "/v2/universal/apps/googleSlides/actions/list-presentations/run": {
+      "post": {
         "operationId": "googleSlides.list-presentations",
         "summary": "List Presentations",
         "description": "Lists the Google Slides presentations the connection can access, excluding trashed files.",
@@ -4041,58 +2728,49 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "orderBy",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated sort keys: createdTime, folder, modifiedByMeTime, modifiedTime, name, name_natural, quotaBytesUsed, recency, sharedWithMeTime, starred, viewedByMeTime. Append desc to reverse a key.",
-            "schema": {
-              "type": "string",
-              "description": "Comma-separated sort keys: createdTime, folder, modifiedByMeTime, modifiedTime, name, name_natural, quotaBytesUsed, recency, sharedWithMeTime, starred, viewedByMeTime. Append desc to reverse a key.",
-              "example": "modifiedTime desc",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of records to return.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Number of records to skip before returning results.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "orderBy": {
+                        "type": "string",
+                        "description": "Comma-separated sort keys: createdTime, folder, modifiedByMeTime, modifiedTime, name, name_natural, quotaBytesUsed, recency, sharedWithMeTime, starred, viewedByMeTime. Append desc to reverse a key.",
+                        "example": "modifiedTime desc",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum number of records to return."
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of records to skip before returning results."
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -4102,8 +2780,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4156,122 +2833,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/replace-all-shapes-with-image": {
-      "put": {
+    "/v2/universal/apps/googleSlides/actions/replace-all-shapes-with-image/run": {
+      "post": {
         "operationId": "googleSlides.replace-all-shapes-with-image",
         "summary": "Replace All Shapes with Image",
         "description": "Replaces every shape that contains a given text with an image, useful for filling image placeholders in templates.",
@@ -4290,60 +2879,68 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId",
-                  "containsText.text",
-                  "imageUrl"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "containsText": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true
-                  },
-                  "containsText.text": {
-                    "type": "string",
-                    "description": "The text to search for in shapes and tables.",
-                    "example": "{{customer_name}}"
-                  },
-                  "containsText.matchCase": {
-                    "type": "boolean",
-                    "description": "Whether the search is case sensitive."
-                  },
-                  "containsText.searchByRegex": {
-                    "type": "boolean",
-                    "description": "Treat the search text as a regular expression; backslashes must be escaped.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "imageUrl": {
-                    "type": "string",
-                    "description": "Public PNG, JPEG or GIF URL, at most 2 KB long. The image must be under 50 MB and 25 megapixels.",
-                    "example": "https://example.com/logo.png"
-                  },
-                  "imageReplaceMethod": {
-                    "type": "string",
-                    "description": "Center Inside fits the image inside the shape keeping its aspect ratio; Center Crop fills the shape and may crop the image.",
-                    "enum": [
-                      "CENTER_CROP",
-                      "CENTER_INSIDE",
-                      "IMAGE_REPLACE_METHOD_UNSPECIFIED"
+                    "required": [
+                      "presentationId",
+                      "containsText.text",
+                      "imageUrl"
                     ],
-                    "default": "CENTER_INSIDE"
-                  },
-                  "pageObjectIds[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "containsText": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "containsText.text": {
+                        "type": "string",
+                        "description": "The text to search for in shapes and tables.",
+                        "example": "{{customer_name}}"
+                      },
+                      "containsText.matchCase": {
+                        "type": "boolean",
+                        "description": "Whether the search is case sensitive."
+                      },
+                      "containsText.searchByRegex": {
+                        "type": "boolean",
+                        "description": "Treat the search text as a regular expression; backslashes must be escaped.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "imageUrl": {
+                        "type": "string",
+                        "description": "Public PNG, JPEG or GIF URL, at most 2 KB long. The image must be under 50 MB and 25 megapixels.",
+                        "example": "https://example.com/logo.png"
+                      },
+                      "imageReplaceMethod": {
+                        "type": "string",
+                        "description": "Center Inside fits the image inside the shape keeping its aspect ratio; Center Crop fills the shape and may crop the image.",
+                        "enum": [
+                          "CENTER_CROP",
+                          "CENTER_INSIDE",
+                          "IMAGE_REPLACE_METHOD_UNSPECIFIED"
+                        ],
+                        "default": "CENTER_INSIDE"
+                      },
+                      "pageObjectIds[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Limit the change to these slide IDs. Applies to all slides when empty.",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "Limit the change to these slide IDs. Applies to all slides when empty.",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4360,8 +2957,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4425,122 +3021,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/replace-all-text": {
-      "put": {
+    "/v2/universal/apps/googleSlides/actions/replace-all-text/run": {
+      "post": {
         "operationId": "googleSlides.replace-all-text",
         "summary": "Replace All Text",
         "description": "Replaces every occurrence of a text or pattern across the presentation, useful for filling template placeholders.",
@@ -4559,49 +3067,57 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId",
-                  "containsText.text",
-                  "replaceText"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "containsText": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true
-                  },
-                  "containsText.text": {
-                    "type": "string",
-                    "description": "The text to search for in shapes and tables.",
-                    "example": "{{customer_name}}"
-                  },
-                  "containsText.matchCase": {
-                    "type": "boolean",
-                    "description": "Whether the search is case sensitive."
-                  },
-                  "containsText.searchByRegex": {
-                    "type": "boolean",
-                    "description": "Treat the search text as a regular expression; backslashes must be escaped.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "replaceText": {
-                    "type": "string",
-                    "description": "Text that replaces each match."
-                  },
-                  "pageObjectIds[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
+                    "required": [
+                      "presentationId",
+                      "containsText.text",
+                      "replaceText"
+                    ],
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "containsText": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "containsText.text": {
+                        "type": "string",
+                        "description": "The text to search for in shapes and tables.",
+                        "example": "{{customer_name}}"
+                      },
+                      "containsText.matchCase": {
+                        "type": "boolean",
+                        "description": "Whether the search is case sensitive."
+                      },
+                      "containsText.searchByRegex": {
+                        "type": "boolean",
+                        "description": "Treat the search text as a regular expression; backslashes must be escaped.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "replaceText": {
+                        "type": "string",
+                        "description": "Text that replaces each match."
+                      },
+                      "pageObjectIds[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Limit the change to these slide IDs. Applies to all slides when empty.",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "Limit the change to these slide IDs. Applies to all slides when empty.",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4618,8 +3134,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4683,122 +3198,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/update-presentation": {
-      "put": {
+    "/v2/universal/apps/googleSlides/actions/update-presentation/run": {
+      "post": {
         "operationId": "googleSlides.update-presentation",
         "summary": "Update Presentation",
         "description": "Updates an existing presentation file in Google Slides.",
@@ -4817,22 +3244,30 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "fileId",
-                  "name"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "fileId": {
-                    "type": "string",
-                    "description": "The ID of the presentation file to update."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "The new file name for the presentation."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "fileId",
+                      "name"
+                    ],
+                    "properties": {
+                      "fileId": {
+                        "type": "string",
+                        "description": "The ID of the presentation file to update."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "The new file name for the presentation."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4849,8 +3284,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4893,122 +3327,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleSlides/latest/actions/update-slides-position": {
-      "put": {
+    "/v2/universal/apps/googleSlides/actions/update-slides-position/run": {
+      "post": {
         "operationId": "googleSlides.update-slides-position",
         "summary": "Update Slides Position",
         "description": "Moves one or more slides to a new position in the presentation.",
@@ -5027,30 +3373,38 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "presentationId",
-                  "slideObjectIds[]",
-                  "insertionIndex"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "presentationId": {
-                    "type": "string",
-                    "description": "The ID of the presentation to update."
-                  },
-                  "slideObjectIds[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "presentationId",
+                      "slideObjectIds[]",
+                      "insertionIndex"
+                    ],
+                    "properties": {
+                      "presentationId": {
+                        "type": "string",
+                        "description": "The ID of the presentation to update."
+                      },
+                      "slideObjectIds[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "IDs of the slides to move, in their current presentation order, without duplicates."
+                      },
+                      "insertionIndex": {
+                        "type": "number",
+                        "description": "Zero-based position to move the slides to, based on the order before the move. Must be between 0 and the slide count."
+                      }
                     },
-                    "description": "IDs of the slides to move, in their current presentation order, without duplicates."
-                  },
-                  "insertionIndex": {
-                    "type": "number",
-                    "description": "Zero-based position to move the slides to, based on the order before the move. Must be between 0 and the slide count."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -5067,8 +3421,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -5113,122 +3466,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

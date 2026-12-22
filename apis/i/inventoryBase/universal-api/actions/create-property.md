@@ -3,27 +3,29 @@
 Creates a new property record in InventoryBase.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/inventoryBase/latest/actions/create-property
+POST https://connect.mindcloud.co/v2/universal/apps/inventoryBase/actions/create-property/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InventoryBase `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InventoryBase `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/inventoryBase/latest/actions/create-property" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inventoryBase/actions/create-property/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "address": {},
-  "noOfBeds": 1,
-  "noOfBaths": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": {},
+    "noOfBeds": 1,
+    "noOfBaths": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/inventoryBase/latest/actions/create-property', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inventoryBase/actions/create-property/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/inventor
   },
   body: JSON.stringify({
     connectionId,
-    "address": {},
-    "noOfBeds": 1,
-    "noOfBaths": 1
+    arguments: {
+      "address": {},
+      "noOfBeds": 1,
+      "noOfBaths": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

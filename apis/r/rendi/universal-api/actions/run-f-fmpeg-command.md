@@ -3,27 +3,29 @@
 Submits an FFmpeg command for processing in Rendi.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rendi/latest/actions/run-f-fmpeg-command
+POST https://connect.mindcloud.co/v2/universal/apps/rendi/actions/run-f-fmpeg-command/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rendi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rendi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rendi/latest/actions/run-f-fmpeg-command" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rendi/actions/run-f-fmpeg-command/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ffmpegCommand": "-i {{in_1}} -vf scale=1280:720 {{out_1}}",
-  "inputFiles": "[object Object]",
-  "outputFiles": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ffmpegCommand": "-i {{in_1}} -vf scale=1280:720 {{out_1}}",
+    "inputFiles": "[object Object]",
+    "outputFiles": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rendi/latest/actions/run-f-fmpeg-command', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rendi/actions/run-f-fmpeg-command/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rendi/la
   },
   body: JSON.stringify({
     connectionId,
-    "ffmpegCommand": "-i {{in_1}} -vf scale=1280:720 {{out_1}}",
-    "inputFiles": "[object Object]",
-    "outputFiles": "[object Object]"
+    arguments: {
+      "ffmpegCommand": "-i {{in_1}} -vf scale=1280:720 {{out_1}}",
+      "inputFiles": "[object Object]",
+      "outputFiles": "[object Object]"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

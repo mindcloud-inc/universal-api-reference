@@ -11,23 +11,30 @@ Read random bunny metadata and media from the public Bunnies.io API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Random Bunny](actions/get-random-bunny.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bunniesio/latest/actions/get-random-bunny?connectionId=$CONNECTION_ID&media=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bunniesio/actions/get-random-bunny/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "media": "0"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Bunny
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Bunny](actions/get-random-bunny.md) | GET |  |
-| [Get Random Bunny Media](actions/get-random-bunny-media.md) | GET |  |
+| [Get Random Bunny](actions/get-random-bunny.md) | read |  |
+| [Get Random Bunny Media](actions/get-random-bunny-media.md) | read |  |
 

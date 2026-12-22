@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Sage Sales Management connection de
 Retrieves an account from Sage Sales Management.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sageSalesManagement/latest/actions/get-account?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sageSalesManagement/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sageSalesManagement/latest/actions/get-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sageSalesManagement/actions/get-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,18 +57,20 @@ See the full [Get Account action reference](actions/get-account.md), or [try it 
 Creates an account in Sage Sales Management.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sageSalesManagement/latest/actions/create-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sageSalesManagement/actions/create-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "salesRepId1": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "salesRepId1": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sageSalesManagement/latest/actions/create-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sageSalesManagement/actions/create-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sageSale
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "salesRepId1": 1
+    arguments: {
+      "name": "Ava Chen",
+      "salesRepId1": 1
+    }
   })
 });
 

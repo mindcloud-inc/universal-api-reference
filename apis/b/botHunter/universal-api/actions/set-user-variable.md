@@ -3,37 +3,41 @@
 Updates a BotHunter user variable value.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/set-user-variable
+POST https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/set-user-variable/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BotHunter `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BotHunter `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/set-user-variable" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/set-user-variable/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "varId": "607d97c6a01c6a25972ed95e",
-  "uid": "102036383",
-  "value": "new value"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "varId": "607d97c6a01c6a25972ed95e",
+    "uid": "102036383",
+    "value": "new value"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botHunter/latest/actions/set-user-variable', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botHunter/actions/set-user-variable/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "varId": "607d97c6a01c6a25972ed95e",
-    "uid": "102036383",
-    "value": "new value"
+    arguments: {
+      "varId": "607d97c6a01c6a25972ed95e",
+      "uid": "102036383",
+      "value": "new value"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

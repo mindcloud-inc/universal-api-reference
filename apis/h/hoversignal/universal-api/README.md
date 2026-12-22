@@ -11,106 +11,111 @@ Hoversignal API integration for hooks, signals, and lead access.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test API Key Authentication](actions/test-api-key-authentication.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hoversignal/latest/actions/test-api-key-authentication?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hoversignal/actions/test-api-key-authentication/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site Script Id](actions/get-site-script-id.md) | GET |  |
+| [Get Site Script Id](actions/get-site-script-id.md) | read |  |
 
 ### Easter Egg Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Easter Egg Hook](actions/create-easter-egg-hook.md) | POST |  |
-| [Delete Easter Egg Hook](actions/delete-easter-egg-hook.md) | DELETE |  |
-| [List Easter Egg Hooks](actions/list-easter-egg-hooks.md) | GET |  |
+| [Create Easter Egg Hook](actions/create-easter-egg-hook.md) | create |  |
+| [Delete Easter Egg Hook](actions/delete-easter-egg-hook.md) | delete |  |
+| [List Easter Egg Hooks](actions/list-easter-egg-hooks.md) | read |  |
 
 ### Feedback Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Feedback Hook](actions/create-feedback-hook.md) | POST |  |
-| [Delete Feedback Hook](actions/delete-feedback-hook.md) | DELETE |  |
-| [List Feedback Hooks](actions/list-feedback-hooks.md) | GET |  |
+| [Create Feedback Hook](actions/create-feedback-hook.md) | create |  |
+| [Delete Feedback Hook](actions/delete-feedback-hook.md) | delete |  |
+| [List Feedback Hooks](actions/list-feedback-hooks.md) | read |  |
 
 ### Form Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Form Hook](actions/create-form-hook.md) | POST |  |
-| [Delete Form Hook](actions/delete-form-hook.md) | DELETE |  |
-| [List Form Hooks](actions/list-form-hooks.md) | GET |  |
+| [Create Form Hook](actions/create-form-hook.md) | create |  |
+| [Delete Form Hook](actions/delete-form-hook.md) | delete |  |
+| [List Form Hooks](actions/list-form-hooks.md) | read |  |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Signal Leads](actions/list-signal-leads.md) | GET |  |
+| [List Signal Leads](actions/list-signal-leads.md) | read |  |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lottery Leads](actions/list-lottery-leads.md) | GET |  |
+| [List Lottery Leads](actions/list-lottery-leads.md) | read |  |
 
 ### Lottery Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lottery Hook](actions/create-lottery-hook.md) | POST |  |
-| [Delete Lottery Hook](actions/delete-lottery-hook.md) | DELETE |  |
-| [List Lottery Hooks](actions/list-lottery-hooks.md) | GET |  |
+| [Create Lottery Hook](actions/create-lottery-hook.md) | create |  |
+| [Delete Lottery Hook](actions/delete-lottery-hook.md) | delete |  |
+| [List Lottery Hooks](actions/list-lottery-hooks.md) | read |  |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test API Key Authentication](actions/test-api-key-authentication.md) | GET |  |
+| [Test API Key Authentication](actions/test-api-key-authentication.md) | read |  |
 
 ### Quiz Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Quiz Hook](actions/create-quiz-hook.md) | POST |  |
-| [Delete Quiz Hook](actions/delete-quiz-hook.md) | DELETE |  |
-| [List Quiz Hooks](actions/list-quiz-hooks.md) | GET |  |
+| [Create Quiz Hook](actions/create-quiz-hook.md) | create |  |
+| [Delete Quiz Hook](actions/delete-quiz-hook.md) | delete |  |
+| [List Quiz Hooks](actions/list-quiz-hooks.md) | read |  |
 
 ### Signal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Signal](actions/create-signal.md) | POST |  |
-| [Delete Signal](actions/delete-signal.md) | DELETE |  |
-| [Get Signal](actions/get-signal.md) | GET |  |
-| [List Signals](actions/list-signals.md) | GET |  |
-| [Update Signal](actions/update-signal.md) | PUT |  |
+| [Create Signal](actions/create-signal.md) | create |  |
+| [Delete Signal](actions/delete-signal.md) | delete |  |
+| [Get Signal](actions/get-signal.md) | read |  |
+| [List Signals](actions/list-signals.md) | read |  |
+| [Update Signal](actions/update-signal.md) | update |  |
 
 ### Signal Hook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Signal Hook](actions/create-signal-hook.md) | POST |  |
-| [Delete Signal Hook](actions/delete-signal-hook.md) | DELETE |  |
-| [List Signal Hooks](actions/list-signal-hooks.md) | GET |  |
+| [Create Signal Hook](actions/create-signal-hook.md) | create |  |
+| [Delete Signal Hook](actions/delete-signal-hook.md) | delete |  |
+| [List Signal Hooks](actions/list-signal-hooks.md) | read |  |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Spinner Hook](actions/create-spinner-hook.md) | POST |  |
-| [Delete Spinner Hook](actions/delete-spinner-hook.md) | DELETE |  |
-| [List Spinner Hooks](actions/list-spinner-hooks.md) | GET |  |
+| [Create Spinner Hook](actions/create-spinner-hook.md) | create |  |
+| [Delete Spinner Hook](actions/delete-spinner-hook.md) | delete |  |
+| [List Spinner Hooks](actions/list-spinner-hooks.md) | read |  |
 

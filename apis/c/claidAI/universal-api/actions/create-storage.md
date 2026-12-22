@@ -3,27 +3,29 @@
 Creates a storage connector in Claid AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/claidAI/latest/actions/create-storage
+POST https://connect.mindcloud.co/v2/universal/apps/claidAI/actions/create-storage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Claid AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Claid AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/claidAI/latest/actions/create-storage" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/claidAI/actions/create-storage/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "parameters": {},
-  "type": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "parameters": {},
+    "type": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/claidAI/latest/actions/create-storage', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/claidAI/actions/create-storage/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/claidAI/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "parameters": {},
-    "type": "0"
+    arguments: {
+      "name": "Ava Chen",
+      "parameters": {},
+      "type": "0"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

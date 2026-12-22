@@ -11,64 +11,71 @@ Access FDIC BankFind Suite public banking data for insured institutions, branch 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Bank Failures](actions/list-bank-failures.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fDIC/latest/actions/list-bank-failures?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fDIC/actions/list-bank-failures/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (8)
 
 ### Bank Failure
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bank Failures](actions/list-bank-failures.md) | GET | Retrieves failed bank records from FDIC. |
+| [List Bank Failures](actions/list-bank-failures.md) | read | Retrieves failed bank records from FDIC. |
 
 ### Demographics Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Demographics Summary](actions/list-demographics-summary.md) | GET | Retrieves demographic banking data from FDIC. |
+| [List Demographics Summary](actions/list-demographics-summary.md) | read | Retrieves demographic banking data from FDIC. |
 
 ### Financial Institution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Financial Institutions](actions/list-financial-institutions.md) | GET | Retrieves financial institutions from FDIC. |
+| [List Financial Institutions](actions/list-financial-institutions.md) | read | Retrieves financial institutions from FDIC. |
 
 ### Historical Aggregate Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Historical Aggregate Data](actions/list-historical-aggregate-data.md) | GET | Retrieves historical aggregate banking data from FDIC. |
+| [List Historical Aggregate Data](actions/list-historical-aggregate-data.md) | read | Retrieves historical aggregate banking data from FDIC. |
 
 ### Institution Financial
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Institution Financials](actions/list-institution-financials.md) | GET | Retrieves institution financial data from FDIC. |
+| [List Institution Financials](actions/list-institution-financials.md) | read | Retrieves institution financial data from FDIC. |
 
 ### Institution Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Institution Locations](actions/list-institution-locations.md) | GET | Retrieves institution locations from FDIC. |
+| [List Institution Locations](actions/list-institution-locations.md) | read | Retrieves institution locations from FDIC. |
 
 ### Structure Change Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Structure Change Events](actions/list-structure-change-events.md) | GET | Retrieves structure change events from FDIC. |
+| [List Structure Change Events](actions/list-structure-change-events.md) | read | Retrieves structure change events from FDIC. |
 
 ### Summary Of Deposits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Summary Of Deposits](actions/list-summary-of-deposits.md) | GET | Retrieves summary of deposits data from FDIC. |
+| [List Summary Of Deposits](actions/list-summary-of-deposits.md) | read | Retrieves summary of deposits data from FDIC. |
 

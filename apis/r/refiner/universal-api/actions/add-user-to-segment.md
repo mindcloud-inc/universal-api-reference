@@ -3,25 +3,27 @@
 Adds a user to a manual segment in Refiner.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/refiner/latest/actions/add-user-to-segment
+POST https://connect.mindcloud.co/v2/universal/apps/refiner/actions/add-user-to-segment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Refiner `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Refiner `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/refiner/latest/actions/add-user-to-segment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/refiner/actions/add-user-to-segment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "segmentUuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "segmentUuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/refiner/latest/actions/add-user-to-segment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/refiner/actions/add-user-to-segment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/refiner/
   },
   body: JSON.stringify({
     connectionId,
-    "segmentUuid": "string"
+    arguments: {
+      "segmentUuid": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

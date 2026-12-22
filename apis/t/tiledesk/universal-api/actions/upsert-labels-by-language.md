@@ -3,33 +3,37 @@
 Upserts labels for a language in Tiledesk.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/tiledesk/latest/actions/upsert-labels-by-language
+POST https://connect.mindcloud.co/v2/universal/apps/tiledesk/actions/upsert-labels-by-language/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Tiledesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Tiledesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/tiledesk/latest/actions/upsert-labels-by-language" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tiledesk/actions/upsert-labels-by-language/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "lang": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lang": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tiledesk/latest/actions/upsert-labels-by-language', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tiledesk/actions/upsert-labels-by-language/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "lang": "string"
+    arguments: {
+      "lang": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

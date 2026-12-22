@@ -11,109 +11,114 @@ Manage projects, track tasks, chat with teams, and automate work.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Authorized Workspaces](actions/list-authorized-workspaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clickUp/latest/actions/list-authorized-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clickUp/actions/list-authorized-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Attachments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task Attachment](actions/create-task-attachment.md) | POST | Uploads a file attachment to a ClickUp task. |
+| [Create Task Attachment](actions/create-task-attachment.md) | create | Uploads a file attachment to a ClickUp task. |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List List Custom Fields](actions/list-list-custom-fields.md) | GET | View the Custom Fields in a specific List. |
+| [List List Custom Fields](actions/list-list-custom-fields.md) | read | View the Custom Fields in a specific List. |
 
 ### Custom Field Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove Custom Field Value](actions/remove-custom-field-value.md) | DELETE | Remove data from a Custom field on a task. |
-| [Set Custom Field Value](actions/set-custom-field-value.md) | PUT | Add data to a Custom field on a task. |
+| [Remove Custom Field Value](actions/remove-custom-field-value.md) | delete | Remove data from a Custom field on a task. |
+| [Set Custom Field Value](actions/set-custom-field-value.md) | update | Add data to a Custom field on a task. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Workspace Docs](actions/search-workspace-docs.md) | GET | Finds Docs in a ClickUp Workspace. |
+| [Search Workspace Docs](actions/search-workspace-docs.md) | read | Finds Docs in a ClickUp Workspace. |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Folders](actions/list-folders.md) | GET | View the Folders in a Space. |
+| [List Folders](actions/list-folders.md) | read | View the Folders in a Space. |
 
 ### Lists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List](actions/create-list.md) | POST | Creates a new List in a ClickUp Folder. |
-| [Create List From Template](actions/create-list-from-template.md) | POST | Creates a List in ClickUp from a Folder template. |
-| [Get List](actions/get-list.md) | GET | Retrieves details for a List from ClickUp. |
-| [List Folderless Lists](actions/list-folderless-lists.md) | GET | View the Lists without a Folder |
-| [List Lists](actions/list-lists.md) | GET | View the Lists within a Folder. |
+| [Create List](actions/create-list.md) | create | Creates a new List in a ClickUp Folder. |
+| [Create List From Template](actions/create-list-from-template.md) | create | Creates a List in ClickUp from a Folder template. |
+| [Get List](actions/get-list.md) | read | Retrieves details for a List from ClickUp. |
+| [List Folderless Lists](actions/list-folderless-lists.md) | read | View the Lists without a Folder |
+| [List Lists](actions/list-lists.md) | read | View the Lists within a Folder. |
 
 ### Task Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Task Templates](actions/list-task-templates.md) | GET | Retrieves task templates from a ClickUp Workspace. |
+| [List Task Templates](actions/list-task-templates.md) | read | Retrieves task templates from a ClickUp Workspace. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST | Create a new task. |
-| [Create Task From Template](actions/create-task-from-template.md) | POST | Creates a task from a ClickUp task template. |
-| [Delete Task](actions/delete-task.md) | DELETE | Delete a task from Workspace. |
-| [Get Task](actions/get-task.md) | GET | Retrieves details for a task from ClickUp. |
-| [List Filtered Team Tasks](actions/list-filtered-team-tasks.md) | GET | View the tasks that meet specific criteria from a Workspace. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves tasks from a specific ClickUp List. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in ClickUp. |
+| [Create Task](actions/create-task.md) | create | Create a new task. |
+| [Create Task From Template](actions/create-task-from-template.md) | create | Creates a task from a ClickUp task template. |
+| [Delete Task](actions/delete-task.md) | delete | Delete a task from Workspace. |
+| [Get Task](actions/get-task.md) | read | Retrieves details for a task from ClickUp. |
+| [List Filtered Team Tasks](actions/list-filtered-team-tasks.md) | read | View the tasks that meet specific criteria from a Workspace. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves tasks from a specific ClickUp List. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in ClickUp. |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Authorized Workspaces](actions/list-authorized-workspaces.md) | GET | View the Workspaces available to the authenticated user. |
+| [List Authorized Workspaces](actions/list-authorized-workspaces.md) | read | View the Workspaces available to the authenticated user. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves details for a ClickUp Workspace user. |
+| [Get User](actions/get-user.md) | read | Retrieves details for a ClickUp Workspace user. |
 
 ### Views
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List View](actions/create-list-view.md) | POST | Creates a new view for a ClickUp List. |
-| [Get View Tasks](actions/get-view-tasks.md) | GET | Retrieves visible tasks from a ClickUp view. |
+| [Create List View](actions/create-list-view.md) | create | Creates a new view for a ClickUp List. |
+| [Get View Tasks](actions/get-view-tasks.md) | read | Retrieves visible tasks from a ClickUp view. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a webhook in ClickUp for selected events. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Delete a configured webhook in ClickUp. |
-| [List Webhook](actions/list-webhook.md) | GET | Lists a team webhooks in ClickUp for selected events. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Update a configured webhook in ClickUp. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a webhook in ClickUp for selected events. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Delete a configured webhook in ClickUp. |
+| [List Webhook](actions/list-webhook.md) | read | Lists a team webhooks in ClickUp for selected events. |
+| [Update Webhook](actions/update-webhook.md) | update | Update a configured webhook in ClickUp. |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spaces](actions/list-spaces.md) | GET | View the Spaces available in a Workspace. |
+| [List Spaces](actions/list-spaces.md) | read | View the Spaces available in a Workspace. |
 

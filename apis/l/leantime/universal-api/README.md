@@ -11,129 +11,134 @@ Manage strategy, plans, projects, tasks, and execution workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Project Types](actions/list-project-types.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leantime/latest/actions/list-project-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leantime/actions/list-project-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (48)
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST |  |
-| [Delete Client](actions/delete-client.md) | DELETE |  |
-| [Get Client](actions/get-client.md) | GET |  |
-| [List Clients](actions/list-clients.md) | GET |  |
-| [Update Client](actions/update-client.md) | PUT |  |
+| [Create Client](actions/create-client.md) | create |  |
+| [Delete Client](actions/delete-client.md) | delete |  |
+| [Get Client](actions/get-client.md) | read |  |
+| [List Clients](actions/list-clients.md) | read |  |
+| [Update Client](actions/update-client.md) | update |  |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Comment](actions/add-comment.md) | POST |  |
-| [List Comments](actions/list-comments.md) | GET |  |
+| [Add Comment](actions/add-comment.md) | create |  |
+| [List Comments](actions/list-comments.md) | read |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Files By Module](actions/list-files-by-module.md) | GET |  |
+| [List Files By Module](actions/list-files-by-module.md) | read |  |
 
 ### Milestone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Milestone](actions/create-milestone.md) | POST |  |
-| [Get Milestone Progress](actions/get-milestone-progress.md) | GET |  |
-| [List Milestones](actions/list-milestones.md) | GET |  |
-| [Update Milestone](actions/update-milestone.md) | PUT |  |
+| [Create Milestone](actions/create-milestone.md) | create |  |
+| [Get Milestone Progress](actions/get-milestone-progress.md) | read |  |
+| [List Milestones](actions/list-milestones.md) | read |  |
+| [Update Milestone](actions/update-milestone.md) | update |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Clock Status](actions/check-clock-status.md) | GET |  |
-| [Delete File](actions/delete-file.md) | DELETE |  |
-| [List Time Entries](actions/list-time-entries.md) | GET |  |
-| [Log Time](actions/log-time.md) | POST |  |
-| [Punch In](actions/punch-in.md) | POST |  |
-| [Punch Out](actions/punch-out.md) | PUT |  |
-| [Upload File](actions/upload-file.md) | POST |  |
-| [Upsert Time Entry](actions/upsert-time-entry.md) | POST |  |
+| [Check Clock Status](actions/check-clock-status.md) | read |  |
+| [Delete File](actions/delete-file.md) | delete |  |
+| [List Time Entries](actions/list-time-entries.md) | read |  |
+| [Log Time](actions/log-time.md) | create |  |
+| [Punch In](actions/punch-in.md) | create |  |
+| [Punch Out](actions/punch-out.md) | update |  |
+| [Upload File](actions/upload-file.md) | create |  |
+| [Upsert Time Entry](actions/upsert-time-entry.md) | create |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST |  |
-| [Duplicate Project](actions/duplicate-project.md) | POST |  |
-| [Get Project](actions/get-project.md) | GET |  |
-| [Get Project Progress](actions/get-project-progress.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
-| [Search Projects](actions/search-projects.md) | GET |  |
-| [Update Project](actions/update-project.md) | PUT |  |
+| [Create Project](actions/create-project.md) | create |  |
+| [Duplicate Project](actions/duplicate-project.md) | create |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [Get Project Progress](actions/get-project-progress.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
+| [Search Projects](actions/search-projects.md) | read |  |
+| [Update Project](actions/update-project.md) | update |  |
 
 ### Project Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Types](actions/list-project-types.md) | GET |  |
+| [List Project Types](actions/list-project-types.md) | read |  |
 
 ### Sprint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sprint](actions/create-sprint.md) | POST |  |
-| [List Sprints](actions/list-sprints.md) | GET |  |
-| [Update Sprint](actions/update-sprint.md) | PUT |  |
+| [Create Sprint](actions/create-sprint.md) | create |  |
+| [List Sprints](actions/list-sprints.md) | read |  |
+| [Update Sprint](actions/update-sprint.md) | update |  |
 
 ### Status Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Status Labels](actions/list-status-labels.md) | GET |  |
+| [List Status Labels](actions/list-status-labels.md) | read |  |
 
 ### Subtask
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subtasks](actions/list-subtasks.md) | GET |  |
-| [Upsert Subtask](actions/upsert-subtask.md) | PUT |  |
+| [List Subtasks](actions/list-subtasks.md) | read |  |
+| [Upsert Subtask](actions/upsert-subtask.md) | update |  |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ticket](actions/create-ticket.md) | POST |  |
-| [Delete Ticket](actions/delete-ticket.md) | DELETE |  |
-| [Get Ticket](actions/get-ticket.md) | GET |  |
-| [List Tickets](actions/list-tickets.md) | GET |  |
-| [Move Ticket](actions/move-ticket.md) | PUT |  |
-| [Search Tickets](actions/search-tickets.md) | GET |  |
-| [Update Ticket](actions/update-ticket.md) | PUT |  |
+| [Create Ticket](actions/create-ticket.md) | create |  |
+| [Delete Ticket](actions/delete-ticket.md) | delete |  |
+| [Get Ticket](actions/get-ticket.md) | read |  |
+| [List Tickets](actions/list-tickets.md) | read |  |
+| [Move Ticket](actions/move-ticket.md) | update |  |
+| [Search Tickets](actions/search-tickets.md) | read |  |
+| [Update Ticket](actions/update-ticket.md) | update |  |
 
 ### Ticket Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Types](actions/list-ticket-types.md) | GET |  |
+| [List Ticket Types](actions/list-ticket-types.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST |  |
-| [Delete User](actions/delete-user.md) | DELETE |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [Get User by Email](actions/get-user-by-email.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Delete User](actions/delete-user.md) | delete |  |
+| [Get User](actions/get-user.md) | read |  |
+| [Get User by Email](actions/get-user-by-email.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
+| [Update User](actions/update-user.md) | update |  |
 

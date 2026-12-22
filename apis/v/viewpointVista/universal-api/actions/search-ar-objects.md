@@ -3,30 +3,40 @@
 Search objects found in the Viewpoint® Vista™ Accounts Receivable (AR) programs.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/search-ar-objects
+POST https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/search-ar-objects/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Viewpoint Vista `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Viewpoint Vista `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [filtering](../filtering.md) (`where`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/search-ar-objects?connectionId=$CONNECTION_ID&object=batch_entries" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/search-ar-objects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "object": "batch_entries"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "object": "batch_entries"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/search-ar-objects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/search-ar-objects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "object": "batch_entries"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

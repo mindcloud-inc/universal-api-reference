@@ -3,37 +3,41 @@
 Updates a pixel in Pixela, or creates it if missing.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/pixela/latest/actions/update-pixel
+POST https://connect.mindcloud.co/v2/universal/apps/pixela/actions/update-pixel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pixela `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pixela `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pixela/latest/actions/update-pixel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pixela/actions/update-pixel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "username": "Ava Chen",
-  "graph_id": "string",
-  "date": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "username": "Ava Chen",
+    "graph_id": "string",
+    "date": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pixela/latest/actions/update-pixel', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pixela/actions/update-pixel/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "username": "Ava Chen",
-    "graph_id": "string",
-    "date": "string"
+    arguments: {
+      "username": "Ava Chen",
+      "graph_id": "string",
+      "date": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

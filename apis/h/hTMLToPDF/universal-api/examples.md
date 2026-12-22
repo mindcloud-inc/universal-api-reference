@@ -7,19 +7,26 @@ These examples use the MindCloud API key and HTML to PDF connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hTMLToPDF/latest/actions/validate-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hTMLToPDF/actions/validate-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hTMLToPDF/latest/actions/validate-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hTMLToPDF/actions/validate-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [Validate API Key action reference](actions/validate-api-key.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hTMLToPDF/latest/actions/generate-pdf-from-html" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hTMLToPDF/actions/generate-pdf-from-html/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "html": "<html><body><h1>Hello</h1></body></html>"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "html": "<html><body><h1>Hello</h1></body></html>"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hTMLToPDF/latest/actions/generate-pdf-from-html', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hTMLToPDF/actions/generate-pdf-from-html/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hTMLToPD
   },
   body: JSON.stringify({
     connectionId,
-    "html": "<html><body><h1>Hello</h1></body></html>"
+    arguments: {
+      "html": "<html><body><h1>Hello</h1></body></html>"
+    }
   })
 });
 

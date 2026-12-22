@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Hookdeck connection described in [a
 Retrieves connections from Hookdeck.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hookdeck/latest/actions/get-connections?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hookdeck/actions/get-connections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hookdeck/latest/actions/get-connections?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hookdeck/actions/get-connections/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,25 +70,29 @@ See the full [Get Connections action reference](actions/get-connections.md), or 
 Cancels a pending event in Hookdeck.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/hookdeck/latest/actions/cancel-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hookdeck/actions/cancel-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hookdeck/latest/actions/cancel-event', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hookdeck/actions/cancel-event/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

@@ -3,30 +3,42 @@
 Retrieves validation details for a city, state, and ZIP combination in Smarty-streets.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/validate-city-state-zip-combination
+POST https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/validate-city-state-zip-combination/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smarty-streets `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smarty-streets `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/validate-city-state-zip-combination?connectionId=$CONNECTION_ID&city=Mountain%20View&state=CA&zipcode=94035" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/validate-city-state-zip-combination/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "city": "Mountain View",
+    "state": "CA",
+    "zipcode": "94035"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "city": "Mountain View",
-  "state": "CA",
-  "zipcode": "94035"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/validate-city-state-zip-combination?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/validate-city-state-zip-combination/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "city": "Mountain View",
+      "state": "CA",
+      "zipcode": "94035"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

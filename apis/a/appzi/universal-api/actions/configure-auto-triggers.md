@@ -3,28 +3,38 @@
 Retrieves Appzi auto-trigger configuration guidance.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/appzi/latest/actions/configure-auto-triggers
+POST https://connect.mindcloud.co/v2/universal/apps/appzi/actions/configure-auto-triggers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Appzi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Appzi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/appzi/latest/actions/configure-auto-triggers?connectionId=$CONNECTION_ID&portalToken=fYbQ6" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/appzi/actions/configure-auto-triggers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "portalToken": "fYbQ6"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "portalToken": "fYbQ6"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/appzi/latest/actions/configure-auto-triggers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/appzi/actions/configure-auto-triggers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "portalToken": "fYbQ6"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

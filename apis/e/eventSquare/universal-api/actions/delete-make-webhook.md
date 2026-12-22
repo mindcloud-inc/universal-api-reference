@@ -3,29 +3,40 @@
 Deletes a Make webhook from EventSquare.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/eventSquare/latest/actions/delete-make-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/eventSquare/actions/delete-make-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EventSquare `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EventSquare `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/eventSquare/latest/actions/delete-make-webhook?connectionId=$CONNECTION_ID&type=0&url=https%3A%2F%2Fexample.com%2Fwebhooks%2Feventsquare" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventSquare/actions/delete-make-webhook/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "0",
+    "url": "https://example.com/webhooks/eventsquare"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "type": "0",
-  "url": "https://example.com/webhooks/eventsquare"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eventSquare/latest/actions/delete-make-webhook?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventSquare/actions/delete-make-webhook/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "type": "0",
+      "url": "https://example.com/webhooks/eventsquare"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

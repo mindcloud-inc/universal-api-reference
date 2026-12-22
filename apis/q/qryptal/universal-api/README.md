@@ -11,25 +11,33 @@ Generate, verify, and manage secure QR codes and documents
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Download QR Code Image](actions/download-qr-code-image.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/qryptal/latest/actions/download-qr-code-image?connectionId=$CONNECTION_ID&uid=1097580178100010000601672116&codeToken=C02%3ArFKsq1dyUmJZZFNze1Jr..." \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qryptal/actions/download-qr-code-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "1097580178100010000601672116",
+    "codeToken": "C02:rFKsq1dyUmJZZFNze1Jr..."
+  }
+}'
 ```
 
 ## Actions (4)
 
 ### Qryptal Qr Codes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download QR Code Image](actions/download-qr-code-image.md) | GET |  |
-| [Generate EDC QR Code With Attachments](actions/generate-edc-qr-code-with-attachments.md) | POST |  |
-| [Generate PDC QR Code](actions/generate-pdc-qr-code.md) | POST |  |
-| [Get QR Code Status](actions/get-qr-code-status.md) | GET |  |
+| [Download QR Code Image](actions/download-qr-code-image.md) | read |  |
+| [Generate EDC QR Code With Attachments](actions/generate-edc-qr-code-with-attachments.md) | create |  |
+| [Generate PDC QR Code](actions/generate-pdc-qr-code.md) | create |  |
+| [Get QR Code Status](actions/get-qr-code-status.md) | read |  |
 

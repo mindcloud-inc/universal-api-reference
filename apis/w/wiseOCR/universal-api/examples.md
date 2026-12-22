@@ -7,20 +7,30 @@ These examples use the MindCloud API key and WiseOCR connection described in [au
 Retrieves extracted receipt data from WiseOCR using text.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wiseOCR/latest/actions/extract-receipt-data-from-text?connectionId=$CONNECTION_ID&text=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wiseOCR/actions/extract-receipt-data-from-text/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wiseOCR/latest/actions/extract-receipt-data-from-text?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wiseOCR/actions/extract-receipt-data-from-text/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

@@ -3,26 +3,28 @@
 Creates a checkout session in Fiserv.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fiserv/latest/actions/create-checkout-session
+POST https://connect.mindcloud.co/v2/universal/apps/fiserv/actions/create-checkout-session/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fiserv `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fiserv `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fiserv/latest/actions/create-checkout-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fiserv/actions/create-checkout-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "xAccountId": "string",
-  "requestBody": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "xAccountId": "string",
+    "requestBody": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fiserv/latest/actions/create-checkout-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fiserv/actions/create-checkout-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fiserv/l
   },
   body: JSON.stringify({
     connectionId,
-    "xAccountId": "string",
-    "requestBody": {}
+    arguments: {
+      "xAccountId": "string",
+      "requestBody": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

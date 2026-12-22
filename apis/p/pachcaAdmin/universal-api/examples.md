@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Pachca (Admin) connection described
 Retrieves your profile from the Pachca Admin API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pachcaAdmin/latest/actions/get-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pachcaAdmin/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pachcaAdmin/latest/actions/get-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pachcaAdmin/actions/get-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,29 +72,33 @@ See the full [Get Profile action reference](actions/get-profile.md), or [try it 
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pachcaAdmin/latest/actions/add-chat-group-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pachcaAdmin/actions/add-chat-group-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupTagIds[]": [
-    1
-  ],
-  "id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupTagIds[]": [
+      1
+    ],
+    "id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pachcaAdmin/latest/actions/add-chat-group-tags', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pachcaAdmin/actions/add-chat-group-tags/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "groupTagIds[]": [1],
-    "id": 1
+    arguments: {
+      "groupTagIds[]": [1],
+      "id": 1
+    }
   })
 });
 

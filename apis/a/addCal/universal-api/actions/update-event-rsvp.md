@@ -3,31 +3,33 @@
 Updates an RSVP for a specific AddCal event.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/addCal/latest/actions/update-event-rsvp
+POST https://connect.mindcloud.co/v2/universal/apps/addCal/actions/update-event-rsvp/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AddCal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AddCal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/addCal/latest/actions/update-event-rsvp" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/addCal/actions/update-event-rsvp/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/addCal/latest/actions/update-event-rsvp', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/addCal/actions/update-event-rsvp/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,29 +3,40 @@
 Retrieves a retention report from Mixpanel.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/mixpanel/latest/actions/query-retention-report
+POST https://connect.mindcloud.co/v2/universal/apps/mixpanel/actions/query-retention-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mixpanel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mixpanel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mixpanel/latest/actions/query-retention-report?connectionId=$CONNECTION_ID&fromDate=2026-03-01&toDate=2026-03-12" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mixpanel/actions/query-retention-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fromDate": "2026-03-01",
+    "toDate": "2026-03-12"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fromDate": "2026-03-01",
-  "toDate": "2026-03-12"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mixpanel/latest/actions/query-retention-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mixpanel/actions/query-retention-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fromDate": "2026-03-01",
+      "toDate": "2026-03-12"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

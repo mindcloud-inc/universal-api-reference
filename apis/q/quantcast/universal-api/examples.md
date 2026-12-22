@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Quantcast connection described in [
 Retrieves organizations from Quantcast.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/list-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/list-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/list-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +58,19 @@ See the full [List Organizations action reference](actions/list-organizations.md
 Requests an async attributed actions report from Quantcast.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/request-async-attributed-actions-report" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/request-async-attributed-actions-report/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "attributedActionsReportRequest": "{entity:{type:ACCOUNT,id:9974296},dateRange:{absoluteDateRange:{startDate:\"2026-04-01\",endDate:\"2026-04-07\"},timezone:\"UTC\"},campaignIds:[],adsetIds:[]}"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "attributedActionsReportRequest": "{entity:{type:ACCOUNT,id:9974296},dateRange:{absoluteDateRange:{startDate:\"2026-04-01\",endDate:\"2026-04-07\"},timezone:\"UTC\"},campaignIds:[],adsetIds:[]}"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/request-async-attributed-actions-report', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/request-async-attributed-actions-report/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +78,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quantcas
   },
   body: JSON.stringify({
     connectionId,
-    "attributedActionsReportRequest": "{entity:{type:ACCOUNT,id:9974296},dateRange:{absoluteDateRange:{startDate:\"2026-04-01\",endDate:\"2026-04-07\"},timezone:\"UTC\"},campaignIds:[],adsetIds:[]}"
+    arguments: {
+      "attributedActionsReportRequest": "{entity:{type:ACCOUNT,id:9974296},dateRange:{absoluteDateRange:{startDate:\"2026-04-01\",endDate:\"2026-04-07\"},timezone:\"UTC\"},campaignIds:[],adsetIds:[]}"
+    }
   })
 });
 

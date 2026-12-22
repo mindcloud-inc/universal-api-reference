@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Gelato connection described in [aut
 Finds available product catalogs in Gelato.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gelato/latest/actions/list-catalogs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gelato/actions/list-catalogs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gelato/latest/actions/list-catalogs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gelato/actions/list-catalogs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,25 +57,29 @@ See the full [List Catalogs action reference](actions/list-catalogs.md), or [try
 Cancels an order in Gelato v2 by order reference ID.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/gelato/latest/actions/cancel-order-v2" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gelato/actions/cancel-order-v2/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderReferenceId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderReferenceId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gelato/latest/actions/cancel-order-v2', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gelato/actions/cancel-order-v2/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "orderReferenceId": "string"
+    arguments: {
+      "orderReferenceId": "string"
+    }
   })
 });
 

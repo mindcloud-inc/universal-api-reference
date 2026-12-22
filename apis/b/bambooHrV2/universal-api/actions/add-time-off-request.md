@@ -3,25 +3,27 @@
 Creates a time off request for an employee in BambooHR.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bambooHrV2/latest/actions/add-time-off-request
+POST https://connect.mindcloud.co/v2/universal/apps/bambooHrV2/actions/add-time-off-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BambooHR `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BambooHR `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bambooHrV2/latest/actions/add-time-off-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bambooHrV2/actions/add-time-off-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "employeeId": "4"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "employeeId": "4"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bambooHrV2/latest/actions/add-time-off-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bambooHrV2/actions/add-time-off-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bambooHr
   },
   body: JSON.stringify({
     connectionId,
-    "employeeId": "4"
+    arguments: {
+      "employeeId": "4"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

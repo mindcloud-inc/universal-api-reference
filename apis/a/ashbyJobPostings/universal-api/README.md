@@ -11,22 +11,29 @@ Ashby job postings and custom careers-page wrapper covering public job board rea
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Published Job Postings](actions/list-published-job-postings.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ashbyJobPostings/latest/actions/list-published-job-postings?connectionId=$CONNECTION_ID&job_board_name=Ashby" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ashbyJobPostings/actions/list-published-job-postings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "job_board_name": "Ashby"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Job Posting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Published Job Postings](actions/list-published-job-postings.md) | GET | Retrieves published job postings from a specific Ashby job board. |
+| [List Published Job Postings](actions/list-published-job-postings.md) | read | Retrieves published job postings from a specific Ashby job board. |
 

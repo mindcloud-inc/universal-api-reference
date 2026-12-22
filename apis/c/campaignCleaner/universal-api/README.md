@@ -11,28 +11,33 @@ Campaign Cleaner helps teams sanitize, optimize, analyze, and retrieve HTML emai
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/campaignCleaner/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/campaignCleaner/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Campaign](actions/delete-campaign.md) | DELETE | Deletes a campaign from Campaign Cleaner. |
-| [Get Campaign](actions/get-campaign.md) | GET | Retrieves a campaign from Campaign Cleaner. |
-| [Get Campaign PDF Analysis](actions/get-campaign-pdf-analysis.md) | GET | Retrieves a campaign PDF analysis from Campaign Cleaner. |
-| [Get Campaign Status](actions/get-campaign-status.md) | GET | Retrieves a campaign's status from Campaign Cleaner. |
-| [Get Credits](actions/get-credits.md) | GET | Retrieves remaining credits from Campaign Cleaner. |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaigns from Campaign Cleaner. |
-| [Send Campaign](actions/send-campaign.md) | POST | Submits a campaign for processing in Campaign Cleaner. |
+| [Delete Campaign](actions/delete-campaign.md) | delete | Deletes a campaign from Campaign Cleaner. |
+| [Get Campaign](actions/get-campaign.md) | read | Retrieves a campaign from Campaign Cleaner. |
+| [Get Campaign PDF Analysis](actions/get-campaign-pdf-analysis.md) | read | Retrieves a campaign PDF analysis from Campaign Cleaner. |
+| [Get Campaign Status](actions/get-campaign-status.md) | read | Retrieves a campaign's status from Campaign Cleaner. |
+| [Get Credits](actions/get-credits.md) | read | Retrieves remaining credits from Campaign Cleaner. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaigns from Campaign Cleaner. |
+| [Send Campaign](actions/send-campaign.md) | create | Submits a campaign for processing in Campaign Cleaner. |
 

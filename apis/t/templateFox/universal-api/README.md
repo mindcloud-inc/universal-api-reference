@@ -11,54 +11,59 @@ Generate PDFs from templates, inspect account credits, and manage TemplateFox te
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/templateFox/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/templateFox/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves account details from TemplateFox. |
+| [Get Account](actions/get-account.md) | read | Retrieves account details from TemplateFox. |
 
 ### Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create PDF](actions/create-pdf.md) | POST | Creates a PDF from a template in TemplateFox. |
+| [Create PDF](actions/create-pdf.md) | create | Creates a PDF from a template in TemplateFox. |
 
 ### Pdf Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create PDF Async](actions/create-pdf-async.md) | POST | Creates a PDF generation job in TemplateFox. |
-| [Get PDF Job](actions/get-pdf-job.md) | GET | Retrieves a PDF job from TemplateFox. |
-| [List PDF Jobs](actions/list-pdf-jobs.md) | GET | Retrieves PDF jobs from TemplateFox. |
+| [Create PDF Async](actions/create-pdf-async.md) | create | Creates a PDF generation job in TemplateFox. |
+| [Get PDF Job](actions/get-pdf-job.md) | read | Retrieves a PDF job from TemplateFox. |
+| [List PDF Jobs](actions/list-pdf-jobs.md) | read | Retrieves PDF jobs from TemplateFox. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from TemplateFox. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from TemplateFox. |
 
 ### Template Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template Fields](actions/get-template-fields.md) | GET | Retrieves template fields from TemplateFox. |
+| [Get Template Fields](actions/get-template-fields.md) | read | Retrieves template fields from TemplateFox. |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves account transactions from TemplateFox. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves account transactions from TemplateFox. |
 

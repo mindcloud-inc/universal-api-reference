@@ -11,24 +11,29 @@ i2i Fulfillment is a Canadian omnichannel fulfillment and supply-chain partner w
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List ship orders](actions/list-ship-orders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/i2i/latest/actions/list-ship-orders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/i2i/actions/list-ship-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Ship Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create order](actions/create-order.md) | POST | Creates a new ship order in i2i. |
-| [Get ship order](actions/get-ship-order.md) | GET | Retrieves a ship order from i2i by order ID. |
-| [List ship orders](actions/list-ship-orders.md) | GET | Retrieves ship orders from i2i by status and date range. |
+| [Create order](actions/create-order.md) | create | Creates a new ship order in i2i. |
+| [Get ship order](actions/get-ship-order.md) | read | Retrieves a ship order from i2i by order ID. |
+| [List ship orders](actions/list-ship-orders.md) | read | Retrieves ship orders from i2i by status and date range. |
 

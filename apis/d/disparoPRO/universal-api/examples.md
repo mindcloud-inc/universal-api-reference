@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Disparo PRO connection described in
 Retrieves templates from Disparo PRO.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/disparoPRO/latest/actions/list-templates?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/disparoPRO/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/disparoPRO/latest/actions/list-templates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/disparoPRO/actions/list-templates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,25 +65,29 @@ See the full [List Templates action reference](actions/list-templates.md), or [t
 Updates a template to active in Disparo PRO.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/disparoPRO/latest/actions/activate-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/disparoPRO/actions/activate-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/disparoPRO/latest/actions/activate-template', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/disparoPRO/actions/activate-template/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

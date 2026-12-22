@@ -3,25 +3,27 @@
 Creates a QR code with goQR.me.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/goQRme/latest/actions/create-qr-code
+POST https://connect.mindcloud.co/v2/universal/apps/goQRme/actions/create-qr-code/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a goQR.me `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a goQR.me `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goQRme/latest/actions/create-qr-code" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goQRme/actions/create-qr-code/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": "Hello World"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": "Hello World"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goQRme/latest/actions/create-qr-code', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goQRme/actions/create-qr-code/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goQRme/l
   },
   body: JSON.stringify({
     connectionId,
-    "data": "Hello World"
+    arguments: {
+      "data": "Hello World"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

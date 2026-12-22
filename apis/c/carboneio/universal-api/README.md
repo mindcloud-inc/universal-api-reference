@@ -11,52 +11,59 @@ Generate and convert documents from templates, manage template assets, and retri
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Templates](actions/list-templates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/carboneio/latest/actions/list-templates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/carboneio/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (11)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Document](actions/convert-document.md) | POST | Creates a converted document from uploaded templates in Carbone.io. |
-| [Generate Document](actions/generate-document.md) | POST | Creates a document from a stored Carbone.io template. |
-| [Retrieve Generated Document](actions/retrieve-generated-document.md) | GET | Downloads a generated document from Carbone.io. |
+| [Convert Document](actions/convert-document.md) | create | Creates a converted document from uploaded templates in Carbone.io. |
+| [Generate Document](actions/generate-document.md) | create | Creates a document from a stored Carbone.io template. |
+| [Retrieve Generated Document](actions/retrieve-generated-document.md) | read | Downloads a generated document from Carbone.io. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Status](actions/get-status.md) | GET | Retrieves service status from Carbone.io. |
+| [Get Status](actions/get-status.md) | read | Retrieves service status from Carbone.io. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Template](actions/delete-template.md) | DELETE | Deletes a template from Carbone.io. |
-| [Download Template](actions/download-template.md) | GET | Downloads a template from Carbone.io. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from Carbone.io. |
-| [Update Template](actions/update-template.md) | PUT | Updates a template in Carbone.io. |
-| [Upload Template](actions/upload-template.md) | POST | Creates a template in Carbone.io. |
+| [Delete Template](actions/delete-template.md) | delete | Deletes a template from Carbone.io. |
+| [Download Template](actions/download-template.md) | read | Downloads a template from Carbone.io. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from Carbone.io. |
+| [Update Template](actions/update-template.md) | update | Updates a template in Carbone.io. |
+| [Upload Template](actions/upload-template.md) | create | Creates a template in Carbone.io. |
 
 ### Template Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Template Categories](actions/list-template-categories.md) | GET | Retrieves template categories from Carbone.io. |
+| [List Template Categories](actions/list-template-categories.md) | read | Retrieves template categories from Carbone.io. |
 
 ### Template Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Template Tags](actions/list-template-tags.md) | GET | Retrieves template tags from Carbone.io. |
+| [List Template Tags](actions/list-template-tags.md) | read | Retrieves template tags from Carbone.io. |
 

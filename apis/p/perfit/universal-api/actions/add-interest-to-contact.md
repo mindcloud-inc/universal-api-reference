@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/perfit/latest/actions/add-interest-to-contact
+POST https://connect.mindcloud.co/v2/universal/apps/perfit/actions/add-interest-to-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Perfit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Perfit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/perfit/latest/actions/add-interest-to-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/perfit/actions/add-interest-to-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "account": "string",
-  "contactId": "string",
-  "interest": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account": "string",
+    "contactId": "string",
+    "interest": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/perfit/latest/actions/add-interest-to-contact', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/perfit/actions/add-interest-to-contact/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "account": "string",
-    "contactId": "string",
-    "interest": "string"
+    arguments: {
+      "account": "string",
+      "contactId": "string",
+      "interest": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

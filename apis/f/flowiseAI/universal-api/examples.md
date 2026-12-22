@@ -7,19 +7,26 @@ These examples use the MindCloud API key and FlowiseAI connection described in [
 Retrieves a list of chatflows from FlowiseAI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/list-chatflows?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/list-chatflows/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/list-chatflows?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/list-chatflows/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,21 +66,23 @@ See the full [List Chatflows action reference](actions/list-chatflows.md), or [t
 Creates an attachment array for a FlowiseAI chat.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/create-attachment-array" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/create-attachment-array/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatflowId": "string",
-  "chatId": "string",
-  "files[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatflowId": "string",
+    "chatId": "string",
+    "files[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/create-attachment-array', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/create-attachment-array/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,9 +90,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/flowiseA
   },
   body: JSON.stringify({
     connectionId,
-    "chatflowId": "string",
-    "chatId": "string",
-    "files[]": ["string"]
+    arguments: {
+      "chatflowId": "string",
+      "chatId": "string",
+      "files[]": ["string"]
+    }
   })
 });
 

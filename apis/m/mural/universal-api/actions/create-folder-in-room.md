@@ -3,26 +3,28 @@
 Creates a new folder in a Mural room.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mural/latest/actions/create-folder-in-room
+POST https://connect.mindcloud.co/v2/universal/apps/mural/actions/create-folder-in-room/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mural `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mural `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mural/latest/actions/create-folder-in-room" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mural/actions/create-folder-in-room/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "roomId": 1,
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "roomId": 1,
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mural/latest/actions/create-folder-in-room', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mural/actions/create-folder-in-room/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mural/la
   },
   body: JSON.stringify({
     connectionId,
-    "roomId": 1,
-    "name": "Ava Chen"
+    arguments: {
+      "roomId": 1,
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

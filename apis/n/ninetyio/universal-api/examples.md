@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Ninety.io connection described in [
 Retrieves teams from Ninety.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/get-teams?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/get-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/get-teams?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/get-teams/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,18 +57,20 @@ See the full [Get Teams action reference](actions/get-teams.md), or [try it inte
 Creates a new issue in Ninety.io.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/create-issue" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/create-issue/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "teamId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "teamId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/create-issue', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/create-issue/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ninetyio
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "teamId": "string"
+    arguments: {
+      "title": "string",
+      "teamId": "string"
+    }
   })
 });
 

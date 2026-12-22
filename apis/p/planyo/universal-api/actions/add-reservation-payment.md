@@ -3,30 +3,32 @@
 Adds a reservation payment in Planyo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/planyo/latest/actions/add-reservation-payment
+POST https://connect.mindcloud.co/v2/universal/apps/planyo/actions/add-reservation-payment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Planyo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Planyo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/planyo/latest/actions/add-reservation-payment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/planyo/actions/add-reservation-payment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reservationId": 1,
-  "paymentMode": 1,
-  "paymentStatus": 1,
-  "transactionId": "string",
-  "amount": 1,
-  "currency": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reservationId": 1,
+    "paymentMode": 1,
+    "paymentStatus": 1,
+    "transactionId": "string",
+    "amount": 1,
+    "currency": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/planyo/latest/actions/add-reservation-payment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/planyo/actions/add-reservation-payment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/planyo/l
   },
   body: JSON.stringify({
     connectionId,
-    "reservationId": 1,
-    "paymentMode": 1,
-    "paymentStatus": 1,
-    "transactionId": "string",
-    "amount": 1,
-    "currency": "string"
+    arguments: {
+      "reservationId": 1,
+      "paymentMode": 1,
+      "paymentStatus": 1,
+      "transactionId": "string",
+      "amount": 1,
+      "currency": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

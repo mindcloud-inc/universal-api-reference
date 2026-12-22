@@ -11,43 +11,50 @@ FindyMail provides B2B data enrichment APIs for finding verified work emails, ve
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Email](actions/verify-email.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/findyMail/latest/actions/verify-email?connectionId=$CONNECTION_ID&email=john%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/findyMail/actions/verify-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "john@example.com"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enrich Company](actions/enrich-company.md) | GET | Retrieves company enrichment data from FindyMail. |
+| [Enrich Company](actions/enrich-company.md) | read | Retrieves company enrichment data from FindyMail. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Email](actions/find-email.md) | GET | Finds a verified email in FindyMail. |
-| [Find People](actions/find-people.md) | GET | Finds people in FindyMail. |
-| [Find Phone Number](actions/find-phone-number.md) | GET | Finds a phone number in FindyMail. |
-| [Reverse Email Lookup](actions/reverse-email-lookup.md) | GET | Finds contact details in FindyMail by email address. |
+| [Find Email](actions/find-email.md) | read | Finds a verified email in FindyMail. |
+| [Find People](actions/find-people.md) | read | Finds people in FindyMail. |
+| [Find Phone Number](actions/find-phone-number.md) | read | Finds a phone number in FindyMail. |
+| [Reverse Email Lookup](actions/reverse-email-lookup.md) | read | Finds contact details in FindyMail by email address. |
 
 ### Email Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email](actions/verify-email.md) | GET | Verifies an email address with FindyMail. |
+| [Verify Email](actions/verify-email.md) | read | Verifies an email address with FindyMail. |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Start Lead Search](actions/start-lead-search.md) | GET | Starts a lead search in FindyMail. |
+| [Start Lead Search](actions/start-lead-search.md) | read | Starts a lead search in FindyMail. |
 

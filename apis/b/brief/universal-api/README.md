@@ -11,24 +11,33 @@ Brief is an AI product-context platform that connects product, engineering, and 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Call MCP Tool](actions/call-mcp-tool.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/brief/latest/actions/call-mcp-tool?connectionId=$CONNECTION_ID&id=tool-call&mcpSessionId=string&params.name=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/brief/actions/call-mcp-tool/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "tool-call",
+    "mcpSessionId": "string",
+    "params.name": "Ava Chen"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Mcp
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Call MCP Tool](actions/call-mcp-tool.md) | GET | Calls an MCP tool in Brief by name. |
-| [Initialize MCP Session](actions/initialize-mcp-session.md) | POST | Creates an MCP session in Brief. |
-| [List MCP Tools](actions/list-mcp-tools.md) | GET | Retrieves available MCP tools from Brief. |
+| [Call MCP Tool](actions/call-mcp-tool.md) | read | Calls an MCP tool in Brief by name. |
+| [Initialize MCP Session](actions/initialize-mcp-session.md) | create | Creates an MCP session in Brief. |
+| [List MCP Tools](actions/list-mcp-tools.md) | read | Retrieves available MCP tools from Brief. |
 

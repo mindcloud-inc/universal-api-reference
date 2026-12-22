@@ -3,32 +3,46 @@
 Builds a criteria offer in OpenSea.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openSea/latest/actions/build-offer-v2
+POST https://connect.mindcloud.co/v2/universal/apps/openSea/actions/build-offer-v2/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpenSea `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpenSea `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openSea/latest/actions/build-offer-v2?connectionId=$CONNECTION_ID&offerer=string&quantity=1&criteria=%5Bobject%20Object%5D&protocolAddress=string&offerProtectionEnabled=true" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openSea/actions/build-offer-v2/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "offerer": "string",
+    "quantity": 1,
+    "criteria": {},
+    "protocolAddress": "string",
+    "offerProtectionEnabled": true
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "offerer": "string",
-  "quantity": "1",
-  "criteria": "[object Object]",
-  "protocolAddress": "string",
-  "offerProtectionEnabled": "true"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openSea/latest/actions/build-offer-v2?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openSea/actions/build-offer-v2/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "offerer": "string",
+      "quantity": 1,
+      "criteria": {},
+      "protocolAddress": "string",
+      "offerProtectionEnabled": true
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

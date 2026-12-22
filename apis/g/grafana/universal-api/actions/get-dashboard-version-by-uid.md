@@ -3,29 +3,40 @@
 Retrieves a dashboard version from Grafana by UID.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/grafana/latest/actions/get-dashboard-version-by-uid
+POST https://connect.mindcloud.co/v2/universal/apps/grafana/actions/get-dashboard-version-by-uid/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Grafana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Grafana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/grafana/latest/actions/get-dashboard-version-by-uid?connectionId=$CONNECTION_ID&uid=string&dashboardVersionId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/grafana/actions/get-dashboard-version-by-uid/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "string",
+    "dashboardVersionId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "uid": "string",
-  "dashboardVersionId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/grafana/latest/actions/get-dashboard-version-by-uid?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/grafana/actions/get-dashboard-version-by-uid/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "uid": "string",
+      "dashboardVersionId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,40 @@
 Retrieves historical team matchup details from College Football Data.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/collegeFootballData/latest/actions/get-matchup
+POST https://connect.mindcloud.co/v2/universal/apps/collegeFootballData/actions/get-matchup/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a College Football Data `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a College Football Data `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/collegeFootballData/latest/actions/get-matchup?connectionId=$CONNECTION_ID&team1=Alabama&team2=Auburn" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/collegeFootballData/actions/get-matchup/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "team1": "Alabama",
+    "team2": "Auburn"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "team1": "Alabama",
-  "team2": "Auburn"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/collegeFootballData/latest/actions/get-matchup?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/collegeFootballData/actions/get-matchup/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "team1": "Alabama",
+      "team2": "Auburn"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

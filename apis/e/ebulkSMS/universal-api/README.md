@@ -11,46 +11,51 @@ Send SMS and WhatsApp messages, check balance, and track delivery
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Balance](actions/get-account-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ebulkSMS/latest/actions/get-account-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ebulkSMS/actions/get-account-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Account Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Balance](actions/get-account-balance.md) | GET | Retrieves your EbulkSMS account balance. |
+| [Get Account Balance](actions/get-account-balance.md) | read | Retrieves your EbulkSMS account balance. |
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Key](actions/get-api-key.md) | GET | Retrieves your EbulkSMS API key. |
+| [Get API Key](actions/get-api-key.md) | read | Retrieves your EbulkSMS API key. |
 
 ### Sms Delivery Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SMS Delivery Reports](actions/get-sms-delivery-reports.md) | GET | Retrieves SMS delivery reports from EbulkSMS. |
+| [Get SMS Delivery Reports](actions/get-sms-delivery-reports.md) | read | Retrieves SMS delivery reports from EbulkSMS. |
 
 ### Sms Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send SMS](actions/send-sms.md) | POST | Sends an SMS with EbulkSMS. |
+| [Send SMS](actions/send-sms.md) | create | Sends an SMS with EbulkSMS. |
 
 ### Whatsapp Delivery Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get WhatsApp Delivery Reports](actions/get-whatsapp-delivery-reports.md) | GET | Retrieves WhatsApp delivery reports from EbulkSMS. |
+| [Get WhatsApp Delivery Reports](actions/get-whatsapp-delivery-reports.md) | read | Retrieves WhatsApp delivery reports from EbulkSMS. |
 

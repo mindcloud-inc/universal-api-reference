@@ -3,25 +3,27 @@
 Creates a new asset from a remote URL in Hygraph.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hygraph/latest/actions/create-asset-from-remote-url
+POST https://connect.mindcloud.co/v2/universal/apps/hygraph/actions/create-asset-from-remote-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hygraph `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hygraph `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hygraph/latest/actions/create-asset-from-remote-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hygraph/actions/create-asset-from-remote-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "variables": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hygraph/latest/actions/create-asset-from-remote-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hygraph/actions/create-asset-from-remote-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hygraph/
   },
   body: JSON.stringify({
     connectionId,
-    "variables": "[object Object]"
+    arguments: {
+      "variables": "[object Object]"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

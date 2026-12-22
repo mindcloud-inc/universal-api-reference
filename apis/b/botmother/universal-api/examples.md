@@ -7,20 +7,22 @@ These examples use the MindCloud API key and Botmother connection described in [
 Triggers an external event in Botmother for users by bm_id.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botmother/latest/actions/trigger-external-event-for-botmother-users" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botmother/actions/trigger-external-event-for-botmother-users/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "usersBm[]": [
-    "string"
-  ],
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "usersBm[]": [
+      "string"
+    ],
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botmother/latest/actions/trigger-external-event-for-botmother-users', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botmother/actions/trigger-external-event-for-botmother-users/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -28,8 +30,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/botmothe
   },
   body: JSON.stringify({
     connectionId,
-    "usersBm[]": ["string"],
-    "data": {}
+    arguments: {
+      "usersBm[]": ["string"],
+      "data": {}
+    }
   })
 });
 

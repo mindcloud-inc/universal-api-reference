@@ -7,22 +7,34 @@ These examples use the MindCloud API key and MILKEE connection described in [aut
 Retrieves customers from MILKEE.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mILKEE/latest/actions/list-customers?connectionId=$CONNECTION_ID&limit=25&offset=0&companyId=4640" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mILKEE/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "4640"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "companyId": "4640"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mILKEE/latest/actions/list-customers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mILKEE/actions/list-customers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyId": "4640"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,18 +65,20 @@ See the full [List Customers action reference](actions/list-customers.md), or [t
 Creates a new customer in MILKEE.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mILKEE/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mILKEE/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": "4640",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "4640",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mILKEE/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mILKEE/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mILKEE/l
   },
   body: JSON.stringify({
     connectionId,
-    "companyId": "4640",
-    "name": "Ava Chen"
+    arguments: {
+      "companyId": "4640",
+      "name": "Ava Chen"
+    }
   })
 });
 

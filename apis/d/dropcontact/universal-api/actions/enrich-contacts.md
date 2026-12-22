@@ -3,25 +3,27 @@
 Creates a contact enrichment request in Dropcontact.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dropcontact/latest/actions/enrich-contacts
+POST https://connect.mindcloud.co/v2/universal/apps/dropcontact/actions/enrich-contacts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dropcontact `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dropcontact `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dropcontact/latest/actions/enrich-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dropcontact/actions/enrich-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dropcontact/latest/actions/enrich-contacts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dropcontact/actions/enrich-contacts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dropcont
   },
   body: JSON.stringify({
     connectionId,
-    "data": {}
+    arguments: {
+      "data": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

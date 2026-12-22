@@ -7,20 +7,30 @@ These examples use the MindCloud API key and UserVitals connection described in 
 Retrieves a roadmap by ID from the roadmap API.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/userVitals/latest/actions/get-roadmap?connectionId=$CONNECTION_ID&roadmapId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userVitals/actions/get-roadmap/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "roadmapId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "roadmapId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/userVitals/latest/actions/get-roadmap?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/userVitals/actions/get-roadmap/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "roadmapId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,31 +53,35 @@ See the full [Get Roadmap action reference](actions/get-roadmap.md), or [try it 
 Attaches feedback to an existing idea or story.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/userVitals/latest/actions/attach-feedback-to-existing-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userVitals/actions/attach-feedback-to-existing-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "parentId": "string",
-  "parentToken": "string",
-  "sourceId": "string",
-  "sourceToken": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parentId": "string",
+    "parentToken": "string",
+    "sourceId": "string",
+    "sourceToken": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/userVitals/latest/actions/attach-feedback-to-existing-item', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/userVitals/actions/attach-feedback-to-existing-item/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "parentId": "string",
-    "parentToken": "string",
-    "sourceId": "string",
-    "sourceToken": "string"
+    arguments: {
+      "parentId": "string",
+      "parentToken": "string",
+      "sourceId": "string",
+      "sourceToken": "string"
+    }
   })
 });
 

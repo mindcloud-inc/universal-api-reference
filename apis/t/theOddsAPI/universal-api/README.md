@@ -10,76 +10,81 @@ Official sports odds, scores, events, participants, and historical odds data fro
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sports](actions/list-sports.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/theOddsAPI/latest/actions/list-sports?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/theOddsAPI/actions/list-sports/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET | Retrieves sports events from The Odds API. |
+| [List Events](actions/list-events.md) | read | Retrieves sports events from The Odds API. |
 
 ### Event Market
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Markets](actions/get-event-markets.md) | GET | Retrieves markets for a specific event from The Odds API. |
+| [Get Event Markets](actions/get-event-markets.md) | read | Retrieves markets for a specific event from The Odds API. |
 
 ### Event Odds
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Odds](actions/get-event-odds.md) | GET | Retrieves odds for a specific event from The Odds API. |
+| [Get Event Odds](actions/get-event-odds.md) | read | Retrieves odds for a specific event from The Odds API. |
 
 ### Historical Event Odds Snapshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Historical Event Odds](actions/get-historical-event-odds.md) | GET | Retrieves historical odds for a specific event from The Odds API. |
+| [Get Historical Event Odds](actions/get-historical-event-odds.md) | read | Retrieves historical odds for a specific event from The Odds API. |
 
 ### Historical Event Snapshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Historical Events](actions/list-historical-events.md) | GET | Retrieves historical events from The Odds API. |
+| [List Historical Events](actions/list-historical-events.md) | read | Retrieves historical events from The Odds API. |
 
 ### Historical Odds Snapshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Historical Odds](actions/list-historical-odds.md) | GET | Retrieves historical odds from The Odds API. |
+| [List Historical Odds](actions/list-historical-odds.md) | read | Retrieves historical odds from The Odds API. |
 
 ### Odds Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Odds](actions/list-odds.md) | GET | Retrieves odds for sports events from The Odds API. |
+| [List Odds](actions/list-odds.md) | read | Retrieves odds for sports events from The Odds API. |
 
 ### Participant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Participants](actions/list-participants.md) | GET | Retrieves participants for a sport from The Odds API. |
+| [List Participants](actions/list-participants.md) | read | Retrieves participants for a sport from The Odds API. |
 
 ### Score Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Scores](actions/list-scores.md) | GET | Retrieves scores for sports events from The Odds API. |
+| [List Scores](actions/list-scores.md) | read | Retrieves scores for sports events from The Odds API. |
 
 ### Sport
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sports](actions/list-sports.md) | GET | Retrieves supported sports from The Odds API. |
+| [List Sports](actions/list-sports.md) | read | Retrieves supported sports from The Odds API. |
 

@@ -3,26 +3,28 @@
 Creates a video instance from a store product in BHuman.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bHuman/latest/actions/use-store-product
+POST https://connect.mindcloud.co/v2/universal/apps/bHuman/actions/use-store-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BHuman `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BHuman `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bHuman/latest/actions/use-store-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bHuman/actions/use-store-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "workspaceId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "workspaceId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bHuman/latest/actions/use-store-product', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bHuman/actions/use-store-product/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bHuman/l
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "workspaceId": "string"
+    arguments: {
+      "id": "string",
+      "workspaceId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

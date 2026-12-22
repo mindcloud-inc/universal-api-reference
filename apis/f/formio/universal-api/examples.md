@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Form.io connection described in [au
 Retrieves details for your Form.io project.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/formio/latest/actions/get-project?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formio/actions/get-project/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/formio/latest/actions/get-project?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formio/actions/get-project/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,18 +68,20 @@ See the full [Get Project action reference](actions/get-project.md), or [try it 
 Creates a new admin submission in your Form.io project.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/formio/latest/actions/create-admin-submission" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formio/actions/create-admin-submission/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "password": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "password": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/formio/latest/actions/create-admin-submission', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formio/actions/create-admin-submission/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,8 +89,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/formio/l
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "password": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "password": "string"
+    }
   })
 });
 

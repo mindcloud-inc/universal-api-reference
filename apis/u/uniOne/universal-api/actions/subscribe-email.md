@@ -3,27 +3,29 @@
 Subscribes an email address through UniOne.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/uniOne/latest/actions/subscribe-email
+POST https://connect.mindcloud.co/v2/universal/apps/uniOne/actions/subscribe-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UniOne `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UniOne `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uniOne/latest/actions/subscribe-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uniOne/actions/subscribe-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fromEmail": "no-reply@mindcloud.co",
-  "fromName": "MindCloud",
-  "toEmail": "apps@mindcloud.co"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fromEmail": "no-reply@mindcloud.co",
+    "fromName": "MindCloud",
+    "toEmail": "apps@mindcloud.co"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uniOne/latest/actions/subscribe-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uniOne/actions/subscribe-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uniOne/l
   },
   body: JSON.stringify({
     connectionId,
-    "fromEmail": "no-reply@mindcloud.co",
-    "fromName": "MindCloud",
-    "toEmail": "apps@mindcloud.co"
+    arguments: {
+      "fromEmail": "no-reply@mindcloud.co",
+      "fromName": "MindCloud",
+      "toEmail": "apps@mindcloud.co"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

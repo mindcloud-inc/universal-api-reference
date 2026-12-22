@@ -3,30 +3,32 @@
 Creates a new attendee for an event in Trak Qr Automation.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/trakQrAutomation/latest/actions/create-attendee
+POST https://connect.mindcloud.co/v2/universal/apps/trakQrAutomation/actions/create-attendee/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Trak Qr Automation `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Trak Qr Automation `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/trakQrAutomation/latest/actions/create-attendee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trakQrAutomation/actions/create-attendee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventKey": "string",
-  "attachments[]": [
-    {}
-  ],
-  "attachments[].kind": "string",
-  "attachments[].val": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventKey": "string",
+    "attachments[]": [
+      {}
+    ],
+    "attachments[].kind": "string",
+    "attachments[].val": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trakQrAutomation/latest/actions/create-attendee', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trakQrAutomation/actions/create-attendee/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/trakQrAu
   },
   body: JSON.stringify({
     connectionId,
-    "eventKey": "string",
-    "attachments[]": [{}],
-    "attachments[].kind": "string",
-    "attachments[].val": "string"
+    arguments: {
+      "eventKey": "string",
+      "attachments[]": [{}],
+      "attachments[].kind": "string",
+      "attachments[].val": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

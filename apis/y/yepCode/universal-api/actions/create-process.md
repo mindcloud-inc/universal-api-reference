@@ -3,29 +3,31 @@
 Creates a new process in YepCode.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/yepCode/latest/actions/create-process
+POST https://connect.mindcloud.co/v2/universal/apps/yepCode/actions/create-process/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a YepCode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a YepCode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/yepCode/latest/actions/create-process" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yepCode/actions/create-process/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "slug": "string",
-  "programmingLanguage": "string",
-  "sourceCode": "string",
-  "parametersSchema": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "slug": "string",
+    "programmingLanguage": "string",
+    "sourceCode": "string",
+    "parametersSchema": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/yepCode/latest/actions/create-process', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yepCode/actions/create-process/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/yepCode/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "slug": "string",
-    "programmingLanguage": "string",
-    "sourceCode": "string",
-    "parametersSchema": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "slug": "string",
+      "programmingLanguage": "string",
+      "sourceCode": "string",
+      "parametersSchema": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

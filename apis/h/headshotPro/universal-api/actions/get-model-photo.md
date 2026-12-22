@@ -3,29 +3,40 @@
 Retrieves a model photo from HeadshotPro.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/headshotPro/latest/actions/get-model-photo
+POST https://connect.mindcloud.co/v2/universal/apps/headshotPro/actions/get-model-photo/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HeadshotPro `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HeadshotPro `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/headshotPro/latest/actions/get-model-photo?connectionId=$CONNECTION_ID&modelId=string&photoId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/headshotPro/actions/get-model-photo/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "modelId": "string",
+    "photoId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "modelId": "string",
-  "photoId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/headshotPro/latest/actions/get-model-photo?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/headshotPro/actions/get-model-photo/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "modelId": "string",
+      "photoId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

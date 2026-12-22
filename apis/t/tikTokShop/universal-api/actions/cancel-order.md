@@ -3,39 +3,43 @@
 Use this API to cancel an order on behalf of a seller. In the US and UK markets, when an item is out of stock, partial cancellation on the single item level is supported by this API.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/cancel-order
+POST https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/cancel-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TikTok Shop `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TikTok Shop `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/cancel-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/cancel-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "skus.skuId": "string",
-  "orderId": "string",
-  "skus.quantity": 1,
-  "cancelReason": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "skus.skuId": "string",
+    "orderId": "string",
+    "skus.quantity": 1,
+    "cancelReason": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tikTokShop/latest/actions/cancel-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tikTokShop/actions/cancel-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "skus.skuId": "string",
-    "orderId": "string",
-    "skus.quantity": 1,
-    "cancelReason": "string"
+    arguments: {
+      "skus.skuId": "string",
+      "orderId": "string",
+      "skus.quantity": 1,
+      "cancelReason": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

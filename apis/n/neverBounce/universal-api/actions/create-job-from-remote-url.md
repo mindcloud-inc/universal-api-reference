@@ -3,25 +3,27 @@
 Creates a verification job in NeverBounce from a remote CSV URL.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/neverBounce/latest/actions/create-job-from-remote-url
+POST https://connect.mindcloud.co/v2/universal/apps/neverBounce/actions/create-job-from-remote-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NeverBounce `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NeverBounce `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/neverBounce/latest/actions/create-job-from-remote-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neverBounce/actions/create-job-from-remote-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "remoteUrl": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "remoteUrl": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/neverBounce/latest/actions/create-job-from-remote-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neverBounce/actions/create-job-from-remote-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/neverBou
   },
   body: JSON.stringify({
     connectionId,
-    "remoteUrl": "https://example.com"
+    arguments: {
+      "remoteUrl": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

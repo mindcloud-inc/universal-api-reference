@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Dashcam connection described in [au
 Retrieves billing usage from Dashcam.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dashcam/latest/actions/get-billing-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dashcam/actions/get-billing-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dashcam/latest/actions/get-billing-usage?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dashcam/actions/get-billing-usage/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,23 +66,25 @@ See the full [Get Billing Usage action reference](actions/get-billing-usage.md),
 Clones a replay in Dashcam.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dashcam/latest/actions/clone-replay" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dashcam/actions/clone-replay/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dashcam/latest/actions/clone-replay', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dashcam/actions/clone-replay/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

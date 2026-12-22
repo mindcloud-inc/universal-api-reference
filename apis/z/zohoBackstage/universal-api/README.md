@@ -11,85 +11,90 @@ Manage Zoho Backstage portals, events, members, speakers, agendas, sessions, att
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Portals](actions/list-portals.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoBackstage/latest/actions/list-portals?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoBackstage/actions/list-portals/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (19)
 
 ### Attendees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Attendees](actions/list-attendees.md) | GET |  |
+| [List Attendees](actions/list-attendees.md) | read |  |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Exhibitors](actions/list-exhibitors.md) | GET |  |
-| [List Sponsors](actions/list-sponsors.md) | GET |  |
+| [List Exhibitors](actions/list-exhibitors.md) | read |  |
+| [List Sponsors](actions/list-sponsors.md) | read |  |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST |  |
-| [Delete Event](actions/delete-event.md) | DELETE |  |
-| [List Events](actions/list-events.md) | GET |  |
+| [Create Event](actions/create-event.md) | create |  |
+| [Delete Event](actions/delete-event.md) | delete |  |
+| [List Events](actions/list-events.md) | read |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Orders](actions/list-orders.md) | GET |  |
+| [List Orders](actions/list-orders.md) | read |  |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agenda](actions/create-agenda.md) | POST |  |
-| [List Agendas](actions/list-agendas.md) | GET |  |
+| [Create Agenda](actions/create-agenda.md) | create |  |
+| [List Agendas](actions/list-agendas.md) | read |  |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Session](actions/create-session.md) | POST |  |
-| [List Sessions](actions/list-sessions.md) | GET |  |
+| [Create Session](actions/create-session.md) | create |  |
+| [List Sessions](actions/list-sessions.md) | read |  |
 
 ### Tickets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Classes](actions/list-ticket-classes.md) | GET |  |
+| [List Ticket Classes](actions/list-ticket-classes.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Speaker](actions/create-speaker.md) | POST |  |
-| [List Event Members](actions/list-event-members.md) | GET |  |
-| [List Portal Members](actions/list-portal-members.md) | GET |  |
-| [List Speakers](actions/list-speakers.md) | GET |  |
+| [Create Speaker](actions/create-speaker.md) | create |  |
+| [List Event Members](actions/list-event-members.md) | read |  |
+| [List Portal Members](actions/list-portal-members.md) | read |  |
+| [List Speakers](actions/list-speakers.md) | read |  |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event Webhook](actions/create-event-webhook.md) | POST |  |
-| [Create Portal Webhook](actions/create-portal-webhook.md) | POST |  |
+| [Create Event Webhook](actions/create-event-webhook.md) | create |  |
+| [Create Portal Webhook](actions/create-portal-webhook.md) | create |  |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Portals](actions/list-portals.md) | GET |  |
+| [List Portals](actions/list-portals.md) | read |  |
 

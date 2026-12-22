@@ -3,31 +3,33 @@
 Submits payment provider return parameters in TrueLayer.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/trueLayer/latest/actions/submit-payments-provider-return-parameters
+POST https://connect.mindcloud.co/v2/universal/apps/trueLayer/actions/submit-payments-provider-return-parameters/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TrueLayer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TrueLayer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/trueLayer/latest/actions/submit-payments-provider-return-parameters" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trueLayer/actions/submit-payments-provider-return-parameters/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trueLayer/latest/actions/submit-payments-provider-return-parameters', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trueLayer/actions/submit-payments-provider-return-parameters/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

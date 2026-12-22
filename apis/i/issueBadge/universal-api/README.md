@@ -11,29 +11,34 @@ Create, issue, and verify digital badges and certificates
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Badges](actions/list-badges.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/issueBadge/latest/actions/list-badges?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/issueBadge/actions/list-badges/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Badge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Badge](actions/create-badge.md) | POST |  |
-| [List Badges](actions/list-badges.md) | GET |  |
+| [Create Badge](actions/create-badge.md) | create |  |
+| [List Badges](actions/list-badges.md) | read |  |
 
 ### Badge Issuance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Issue Badge to Recipient](actions/issue-badge-to-recipient.md) | POST |  |
+| [Issue Badge to Recipient](actions/issue-badge-to-recipient.md) | create |  |
 

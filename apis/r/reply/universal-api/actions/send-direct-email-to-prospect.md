@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/reply/latest/actions/send-direct-email-to-prospect
+POST https://connect.mindcloud.co/v2/universal/apps/reply/actions/send-direct-email-to-prospect/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Reply `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Reply `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/reply/latest/actions/send-direct-email-to-prospect" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reply/actions/send-direct-email-to-prospect/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": "string",
-  "prospectId": 1,
-  "subject": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": "string",
+    "prospectId": 1,
+    "subject": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/reply/latest/actions/send-direct-email-to-prospect', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reply/actions/send-direct-email-to-prospect/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/reply/la
   },
   body: JSON.stringify({
     connectionId,
-    "body": "string",
-    "prospectId": 1,
-    "subject": "string"
+    arguments: {
+      "body": "string",
+      "prospectId": 1,
+      "subject": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

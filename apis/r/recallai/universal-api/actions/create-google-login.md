@@ -3,29 +3,31 @@
 Creates a new Google login in Recallai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/recallai/latest/actions/create-google-login
+POST https://connect.mindcloud.co/v2/universal/apps/recallai/actions/create-google-login/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Recallai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Recallai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/recallai/latest/actions/create-google-login" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recallai/actions/create-google-login/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "groupId": "string",
-  "ssoV2Cert": "string",
-  "ssoV2PrivateKey": "string",
-  "ssoV2WorkspaceDomain": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "groupId": "string",
+    "ssoV2Cert": "string",
+    "ssoV2PrivateKey": "string",
+    "ssoV2WorkspaceDomain": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recallai/latest/actions/create-google-login', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recallai/actions/create-google-login/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/recallai
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "groupId": "string",
-    "ssoV2Cert": "string",
-    "ssoV2PrivateKey": "string",
-    "ssoV2WorkspaceDomain": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "groupId": "string",
+      "ssoV2Cert": "string",
+      "ssoV2PrivateKey": "string",
+      "ssoV2WorkspaceDomain": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

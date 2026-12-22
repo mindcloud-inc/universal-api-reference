@@ -3,28 +3,30 @@
 Creates a webpage PDF with custom viewport in DocMaker.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/create-webpage-pdf-with-custom-viewport
+POST https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/create-webpage-pdf-with-custom-viewport/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DocMaker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DocMaker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/create-webpage-pdf-with-custom-viewport" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/create-webpage-pdf-with-custom-viewport/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "url": "https://example.com",
-  "vWidth": 1,
-  "vHeight": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "url": "https://example.com",
+    "vWidth": 1,
+    "vHeight": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/create-webpage-pdf-with-custom-viewport', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/create-webpage-pdf-with-custom-viewport/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docMaker
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "url": "https://example.com",
-    "vWidth": 1,
-    "vHeight": 1
+    arguments: {
+      "name": "Ava Chen",
+      "url": "https://example.com",
+      "vWidth": 1,
+      "vHeight": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

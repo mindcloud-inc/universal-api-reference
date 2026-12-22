@@ -3,25 +3,27 @@
 Requests an async metrics report from Quantcast.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/request-async-metrics-report
+POST https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/request-async-metrics-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Quantcast `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Quantcast `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/request-async-metrics-report" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/request-async-metrics-report/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "metricsReportRequest": "{entity:{type:ACCOUNT,id:9974296},dateRange:{absoluteDateRange:{startDate:\"2026-04-01\",endDate:\"2026-04-07\"},timezone:\"UTC\"},breakdowns:[\"Day\"],metrics:[\"Impressions\"]}"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "metricsReportRequest": "{entity:{type:ACCOUNT,id:9974296},dateRange:{absoluteDateRange:{startDate:\"2026-04-01\",endDate:\"2026-04-07\"},timezone:\"UTC\"},breakdowns:[\"Day\"],metrics:[\"Impressions\"]}"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quantcast/latest/actions/request-async-metrics-report', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quantcast/actions/request-async-metrics-report/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quantcas
   },
   body: JSON.stringify({
     connectionId,
-    "metricsReportRequest": "{entity:{type:ACCOUNT,id:9974296},dateRange:{absoluteDateRange:{startDate:\"2026-04-01\",endDate:\"2026-04-07\"},timezone:\"UTC\"},breakdowns:[\"Day\"],metrics:[\"Impressions\"]}"
+    arguments: {
+      "metricsReportRequest": "{entity:{type:ACCOUNT,id:9974296},dateRange:{absoluteDateRange:{startDate:\"2026-04-01\",endDate:\"2026-04-07\"},timezone:\"UTC\"},breakdowns:[\"Day\"],metrics:[\"Impressions\"]}"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

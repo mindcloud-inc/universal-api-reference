@@ -3,31 +3,48 @@
 Retrieves aggregate social account post metrics from Postpone.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/postpone/latest/actions/get-aggregate-social-account-post-metrics
+POST https://connect.mindcloud.co/v2/universal/apps/postpone/actions/get-aggregate-social-account-post-metrics/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Postpone `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Postpone `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/postpone/latest/actions/get-aggregate-social-account-post-metrics?connectionId=$CONNECTION_ID&variables.startDate=string&variables.endDate=string&variables.socialAccountIds%5B%5D=string&variables.metrics%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postpone/actions/get-aggregate-social-account-post-metrics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "variables.startDate": "string",
+    "variables.endDate": "string",
+    "variables.socialAccountIds[]": [
+      "string"
+    ],
+    "variables.metrics[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "variables.startDate": "string",
-  "variables.endDate": "string",
-  "variables.socialAccountIds[]": "string",
-  "variables.metrics[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/postpone/latest/actions/get-aggregate-social-account-post-metrics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postpone/actions/get-aggregate-social-account-post-metrics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "variables.startDate": "string",
+      "variables.endDate": "string",
+      "variables.socialAccountIds[]": ["string"],
+      "variables.metrics[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

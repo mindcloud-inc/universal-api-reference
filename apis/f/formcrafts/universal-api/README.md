@@ -11,42 +11,47 @@ Manage forms, responses, files, and workspaces in Formcrafts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Workspaces](actions/list-workspaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/formcrafts/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formcrafts/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get File Content](actions/get-file-content.md) | GET | Retrieves the content of an uploaded file from Formcrafts. |
-| [List Files](actions/list-files.md) | GET | Retrieves a list of uploaded files from Formcrafts. |
+| [Get File Content](actions/get-file-content.md) | read | Retrieves the content of an uploaded file from Formcrafts. |
+| [List Files](actions/list-files.md) | read | Retrieves a list of uploaded files from Formcrafts. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form](actions/get-form.md) | GET | Retrieves a specific form from Formcrafts. |
-| [List Forms](actions/list-forms.md) | GET | Retrieves a list of forms from Formcrafts. |
+| [Get Form](actions/get-form.md) | read | Retrieves a specific form from Formcrafts. |
+| [List Forms](actions/list-forms.md) | read | Retrieves a list of forms from Formcrafts. |
 
 ### Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Responses](actions/list-form-responses.md) | GET | Retrieves responses for a form from Formcrafts. |
+| [List Form Responses](actions/list-form-responses.md) | read | Retrieves responses for a form from Formcrafts. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves a list of workspaces from Formcrafts. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves a list of workspaces from Formcrafts. |
 

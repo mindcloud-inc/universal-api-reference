@@ -11,51 +11,56 @@ Public reference API for country, region, language, currency, and geographic met
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Country Names and Flags](actions/list-country-names-and-flags.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rESTCountries/latest/actions/list-country-names-and-flags?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rESTCountries/actions/list-country-names-and-flags/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Country by Code](actions/get-country-by-code.md) | GET |  |
-| [Get Country by Full Name](actions/get-country-by-full-name.md) | GET |  |
-| [Get Country Currencies by Code](actions/get-country-currencies-by-code.md) | GET |  |
-| [Get Country Languages by Code](actions/get-country-languages-by-code.md) | GET |  |
-| [Get Country Population by Code](actions/get-country-population-by-code.md) | GET |  |
-| [List All Countries](actions/list-all-countries.md) | GET |  |
-| [List Countries by Region](actions/list-countries-by-region.md) | GET |  |
-| [List Countries by Subregion](actions/list-countries-by-subregion.md) | GET |  |
-| [List Country Areas](actions/list-country-areas.md) | GET |  |
-| [List Country Borders](actions/list-country-borders.md) | GET |  |
-| [List Country Calling Codes](actions/list-country-calling-codes.md) | GET |  |
-| [List Country Car Side Rules](actions/list-country-car-side-rules.md) | GET |  |
-| [List Country Continents](actions/list-country-continents.md) | GET |  |
-| [List Country Currencies](actions/list-country-currencies.md) | GET |  |
-| [List Country Languages](actions/list-country-languages.md) | GET |  |
-| [List Country Maps](actions/list-country-maps.md) | GET |  |
-| [List Country Names and Capitals](actions/list-country-names-and-capitals.md) | GET |  |
-| [List Country Names and Codes](actions/list-country-names-and-codes.md) | GET |  |
-| [List Country Names and Flags](actions/list-country-names-and-flags.md) | GET |  |
-| [List Country Populations](actions/list-country-populations.md) | GET |  |
-| [List Country Start of Week](actions/list-country-start-of-week.md) | GET |  |
-| [List Country Timezones](actions/list-country-timezones.md) | GET |  |
-| [List Country Top Level Domains](actions/list-country-top-level-domains.md) | GET |  |
-| [List Independent Countries](actions/list-independent-countries.md) | GET |  |
-| [Search Countries by Capital](actions/search-countries-by-capital.md) | GET |  |
-| [Search Countries by Currency](actions/search-countries-by-currency.md) | GET |  |
-| [Search Countries by Demonym](actions/search-countries-by-demonym.md) | GET |  |
-| [Search Countries by Language](actions/search-countries-by-language.md) | GET |  |
-| [Search Countries by Name](actions/search-countries-by-name.md) | GET |  |
-| [Search Countries by Translation](actions/search-countries-by-translation.md) | GET |  |
+| [Get Country by Code](actions/get-country-by-code.md) | read |  |
+| [Get Country by Full Name](actions/get-country-by-full-name.md) | read |  |
+| [Get Country Currencies by Code](actions/get-country-currencies-by-code.md) | read |  |
+| [Get Country Languages by Code](actions/get-country-languages-by-code.md) | read |  |
+| [Get Country Population by Code](actions/get-country-population-by-code.md) | read |  |
+| [List All Countries](actions/list-all-countries.md) | read |  |
+| [List Countries by Region](actions/list-countries-by-region.md) | read |  |
+| [List Countries by Subregion](actions/list-countries-by-subregion.md) | read |  |
+| [List Country Areas](actions/list-country-areas.md) | read |  |
+| [List Country Borders](actions/list-country-borders.md) | read |  |
+| [List Country Calling Codes](actions/list-country-calling-codes.md) | read |  |
+| [List Country Car Side Rules](actions/list-country-car-side-rules.md) | read |  |
+| [List Country Continents](actions/list-country-continents.md) | read |  |
+| [List Country Currencies](actions/list-country-currencies.md) | read |  |
+| [List Country Languages](actions/list-country-languages.md) | read |  |
+| [List Country Maps](actions/list-country-maps.md) | read |  |
+| [List Country Names and Capitals](actions/list-country-names-and-capitals.md) | read |  |
+| [List Country Names and Codes](actions/list-country-names-and-codes.md) | read |  |
+| [List Country Names and Flags](actions/list-country-names-and-flags.md) | read |  |
+| [List Country Populations](actions/list-country-populations.md) | read |  |
+| [List Country Start of Week](actions/list-country-start-of-week.md) | read |  |
+| [List Country Timezones](actions/list-country-timezones.md) | read |  |
+| [List Country Top Level Domains](actions/list-country-top-level-domains.md) | read |  |
+| [List Independent Countries](actions/list-independent-countries.md) | read |  |
+| [Search Countries by Capital](actions/search-countries-by-capital.md) | read |  |
+| [Search Countries by Currency](actions/search-countries-by-currency.md) | read |  |
+| [Search Countries by Demonym](actions/search-countries-by-demonym.md) | read |  |
+| [Search Countries by Language](actions/search-countries-by-language.md) | read |  |
+| [Search Countries by Name](actions/search-countries-by-name.md) | read |  |
+| [Search Countries by Translation](actions/search-countries-by-translation.md) | read |  |
 

@@ -3,27 +3,29 @@
 Creates a new table in SmartSuite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/create-table
+POST https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/create-table/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SmartSuite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SmartSuite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/create-table" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/create-table/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "solutionId": "69b45da87cb40fc74dbb4b83",
-  "name": "MC Test Records 20260316",
-  "structure[]": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "solutionId": "69b45da87cb40fc74dbb4b83",
+    "name": "MC Test Records 20260316",
+    "structure[]": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/create-table', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/create-table/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSui
   },
   body: JSON.stringify({
     connectionId,
-    "solutionId": "69b45da87cb40fc74dbb4b83",
-    "name": "MC Test Records 20260316",
-    "structure[]": "[object Object]"
+    arguments: {
+      "solutionId": "69b45da87cb40fc74dbb4b83",
+      "name": "MC Test Records 20260316",
+      "structure[]": "[object Object]"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

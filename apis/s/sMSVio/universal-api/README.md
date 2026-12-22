@@ -11,26 +11,31 @@ SMSVio API wrapper for SMS messaging and account balance checks.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Credits](actions/get-account-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sMSVio/latest/actions/get-account-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSVio/actions/get-account-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete SMS](actions/delete-sms.md) | DELETE |  |
-| [Get Account Credits](actions/get-account-credits.md) | GET |  |
-| [Get SMS Details](actions/get-sms-details.md) | GET |  |
-| [Send SMS](actions/send-sms.md) | POST |  |
-| [Send SMS to Multiple Numbers](actions/send-sms-to-multiple-numbers.md) | POST |  |
+| [Delete SMS](actions/delete-sms.md) | delete |  |
+| [Get Account Credits](actions/get-account-credits.md) | read |  |
+| [Get SMS Details](actions/get-sms-details.md) | read |  |
+| [Send SMS](actions/send-sms.md) | create |  |
+| [Send SMS to Multiple Numbers](actions/send-sms-to-multiple-numbers.md) | create |  |
 

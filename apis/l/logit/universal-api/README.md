@@ -11,121 +11,126 @@ Manage Logit accounts, stacks, alerting, and pipeline configuration
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Profile](actions/get-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/logit/latest/actions/get-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logit/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves accounts from Logit. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves accounts from Logit. |
 
 ### Account Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Settings](actions/get-account-settings.md) | GET | Retrieves account settings from Logit. |
+| [Get Account Settings](actions/get-account-settings.md) | read | Retrieves account settings from Logit. |
 
 ### Alerts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Stack Alert Rule](actions/create-stack-alert-rule.md) | POST | Creates a new stack alert rule in Logit. |
-| [Delete Stack Alert Rule](actions/delete-stack-alert-rule.md) | DELETE | Deletes an existing stack alert rule from Logit. |
-| [Get Stack Alert Rule](actions/get-stack-alert-rule.md) | GET | Retrieves a stack alert rule from Logit. |
-| [Get Stack Alert Rule Status](actions/get-stack-alert-rule-status.md) | GET | Retrieves stack alert rule status from Logit. |
-| [List Alert Rule Templates](actions/list-alert-rule-templates.md) | GET | Retrieves alert rule templates from Logit. |
-| [List Stack Alerting Rules](actions/list-stack-alerting-rules.md) | GET | Retrieves stack alerting rules from Logit. |
-| [Test Stack Alert Rule](actions/test-stack-alert-rule.md) | GET | Tests a stack alert rule in Logit. |
+| [Create Stack Alert Rule](actions/create-stack-alert-rule.md) | create | Creates a new stack alert rule in Logit. |
+| [Delete Stack Alert Rule](actions/delete-stack-alert-rule.md) | delete | Deletes an existing stack alert rule from Logit. |
+| [Get Stack Alert Rule](actions/get-stack-alert-rule.md) | read | Retrieves a stack alert rule from Logit. |
+| [Get Stack Alert Rule Status](actions/get-stack-alert-rule-status.md) | read | Retrieves stack alert rule status from Logit. |
+| [List Alert Rule Templates](actions/list-alert-rule-templates.md) | read | Retrieves alert rule templates from Logit. |
+| [List Stack Alerting Rules](actions/list-stack-alerting-rules.md) | read | Retrieves stack alerting rules from Logit. |
+| [Test Stack Alert Rule](actions/test-stack-alert-rule.md) | read | Tests a stack alert rule in Logit. |
 
 ### Audit Logs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stack Audit Log](actions/get-stack-audit-log.md) | GET | Retrieves a stack audit log from Logit. |
+| [Get Stack Audit Log](actions/get-stack-audit-log.md) | read | Retrieves a stack audit log from Logit. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stack Ingestion Events](actions/get-stack-ingestion-events.md) | GET | Retrieves stack ingestion events from Logit. |
+| [Get Stack Ingestion Events](actions/get-stack-ingestion-events.md) | read | Retrieves stack ingestion events from Logit. |
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stack Ingestion Latency](actions/get-stack-ingestion-latency.md) | GET | Retrieves stack ingestion latency from Logit. |
-| [Get Stack Ingestion Metrics](actions/get-stack-ingestion-metrics.md) | GET | Retrieves stack ingestion metrics from Logit. |
-| [Get Stack Ingestion Spans](actions/get-stack-ingestion-spans.md) | GET | Retrieves stack ingestion spans from Logit. |
+| [Get Stack Ingestion Latency](actions/get-stack-ingestion-latency.md) | read | Retrieves stack ingestion latency from Logit. |
+| [Get Stack Ingestion Metrics](actions/get-stack-ingestion-metrics.md) | read | Retrieves stack ingestion metrics from Logit. |
+| [Get Stack Ingestion Spans](actions/get-stack-ingestion-spans.md) | read | Retrieves stack ingestion spans from Logit. |
 
 ### Pipelines
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Apply Stack Pipeline Config](actions/apply-stack-pipeline-config.md) | PUT | Updates stack pipeline config in Logit. |
-| [Get Stack Pipeline Config](actions/get-stack-pipeline-config.md) | GET | Retrieves stack pipeline config from Logit. |
-| [Get Stack Pipeline Config Validation](actions/get-stack-pipeline-config-validation.md) | GET | Retrieves stack pipeline validation status from Logit. |
-| [Restart Stack Pipeline](actions/restart-stack-pipeline.md) | PUT | Restarts a stack pipeline in Logit. |
-| [Validate Stack Pipeline Config](actions/validate-stack-pipeline-config.md) | GET | Validates stack pipeline config in Logit. |
+| [Apply Stack Pipeline Config](actions/apply-stack-pipeline-config.md) | update | Updates stack pipeline config in Logit. |
+| [Get Stack Pipeline Config](actions/get-stack-pipeline-config.md) | read | Retrieves stack pipeline config from Logit. |
+| [Get Stack Pipeline Config Validation](actions/get-stack-pipeline-config-validation.md) | read | Retrieves stack pipeline validation status from Logit. |
+| [Restart Stack Pipeline](actions/restart-stack-pipeline.md) | update | Restarts a stack pipeline in Logit. |
+| [Validate Stack Pipeline Config](actions/validate-stack-pipeline-config.md) | read | Validates stack pipeline config in Logit. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stack Diagnostics](actions/get-stack-diagnostics.md) | GET | Retrieves stack diagnostics from Logit. |
-| [Get Stack Ingestion History](actions/get-stack-ingestion-history.md) | GET | Retrieves stack ingestion history from Logit. |
+| [Get Stack Diagnostics](actions/get-stack-diagnostics.md) | read | Retrieves stack diagnostics from Logit. |
+| [Get Stack Ingestion History](actions/get-stack-ingestion-history.md) | read | Retrieves stack ingestion history from Logit. |
 
 ### Stack
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stack Overview](actions/get-stack-overview.md) | GET | Retrieves a stack overview from Logit. |
-| [List Account Stacks](actions/list-account-stacks.md) | GET | Retrieves stacks for an account from Logit. |
+| [Get Stack Overview](actions/get-stack-overview.md) | read | Retrieves a stack overview from Logit. |
+| [List Account Stacks](actions/list-account-stacks.md) | read | Retrieves stacks for an account from Logit. |
 
 ### Stack Connection Detail
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stack Connection Details](actions/get-stack-connection-details.md) | GET | Retrieves stack connection details from Logit. |
+| [Get Stack Connection Details](actions/get-stack-connection-details.md) | read | Retrieves stack connection details from Logit. |
 
 ### Stack Security
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stack Security](actions/get-stack-security.md) | GET | Retrieves stack security details from Logit. |
+| [Get Stack Security](actions/get-stack-security.md) | read | Retrieves stack security details from Logit. |
 
 ### Stack Statistic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stack Statistics](actions/get-stack-statistics.md) | GET | Retrieves stack statistics from Logit. |
+| [Get Stack Statistics](actions/get-stack-statistics.md) | read | Retrieves stack statistics from Logit. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Stack Alerting Status](actions/get-stack-alerting-status.md) | GET | Retrieves stack alerting status from Logit. |
+| [Get Stack Alerting Status](actions/get-stack-alerting-status.md) | read | Retrieves stack alerting status from Logit. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Teams](actions/list-account-teams.md) | GET | Retrieves teams for an account from Logit. |
+| [List Account Teams](actions/list-account-teams.md) | read | Retrieves teams for an account from Logit. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile](actions/get-profile.md) | GET | Retrieves your profile from Logit. |
-| [List Account Users](actions/list-account-users.md) | GET | Retrieves users for an account from Logit. |
+| [Get Profile](actions/get-profile.md) | read | Retrieves your profile from Logit. |
+| [List Account Users](actions/list-account-users.md) | read | Retrieves users for an account from Logit. |
 

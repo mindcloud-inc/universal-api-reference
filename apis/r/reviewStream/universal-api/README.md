@@ -11,28 +11,33 @@ Collect customer reviews, manage surveys, and run feedback campaigns
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Reviews](actions/list-reviews.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reviewStream/latest/actions/list-reviews?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reviewStream/actions/list-reviews/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reviews](actions/list-reviews.md) | GET | Retrieves reviews from ReviewStream. |
+| [List Reviews](actions/list-reviews.md) | read | Retrieves reviews from ReviewStream. |
 
 ### Survey
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Surveys](actions/list-surveys.md) | GET | Retrieves surveys from ReviewStream. |
+| [List Surveys](actions/list-surveys.md) | read | Retrieves surveys from ReviewStream. |
 

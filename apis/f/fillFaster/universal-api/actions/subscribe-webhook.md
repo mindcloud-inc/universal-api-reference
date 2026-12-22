@@ -3,26 +3,28 @@
 Subscribes a webhook URL to a FillFaster form.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fillFaster/latest/actions/subscribe-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/fillFaster/actions/subscribe-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FillFaster `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FillFaster `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fillFaster/latest/actions/subscribe-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fillFaster/actions/subscribe-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "formId": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fillFaster/latest/actions/subscribe-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fillFaster/actions/subscribe-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fillFast
   },
   body: JSON.stringify({
     connectionId,
-    "formId": "string",
-    "url": "https://example.com"
+    arguments: {
+      "formId": "string",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

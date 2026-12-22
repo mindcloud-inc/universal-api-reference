@@ -3,35 +3,39 @@
 Updates an existing calendar in ECAL.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/eCAL/latest/actions/update-calendar
+POST https://connect.mindcloud.co/v2/universal/apps/eCAL/actions/update-calendar/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ECAL `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ECAL `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/eCAL/latest/actions/update-calendar" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eCAL/actions/update-calendar/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "calendarId": "string",
-  "requestBody": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "calendarId": "string",
+    "requestBody": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eCAL/latest/actions/update-calendar', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eCAL/actions/update-calendar/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "calendarId": "string",
-    "requestBody": {}
+    arguments: {
+      "calendarId": "string",
+      "requestBody": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

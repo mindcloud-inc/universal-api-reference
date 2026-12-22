@@ -10,63 +10,68 @@ Refrens is an invoicing and business finance platform. Its API supports creating
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate Token](actions/validate-token.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/refrens/latest/actions/validate-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/refrens/actions/validate-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Token](actions/create-token.md) | POST |  |
-| [Validate Token](actions/validate-token.md) | GET |  |
+| [Create Token](actions/create-token.md) | create |  |
+| [Validate Token](actions/validate-token.md) | read |  |
 
 ### Business
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Business](actions/create-business.md) | POST |  |
+| [Create Business](actions/create-business.md) | create |  |
 
 ### Expenditure
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Expenditure](actions/create-expenditure.md) | POST |  |
+| [Create Expenditure](actions/create-expenditure.md) | create |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Invoice](actions/cancel-invoice.md) | PUT |  |
-| [Create Invoice](actions/create-invoice.md) | POST |  |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [Cancel Invoice](actions/cancel-invoice.md) | update |  |
+| [Create Invoice](actions/create-invoice.md) | create |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Invoice Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Invoice Email](actions/send-invoice-email.md) | POST |  |
+| [Send Invoice Email](actions/send-invoice-email.md) | create |  |
 
 ### Invoice Irn
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Invoice IRN](actions/generate-invoice-irn.md) | POST |  |
+| [Generate Invoice IRN](actions/generate-invoice-irn.md) | create |  |
 
 ### Invoice Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Invoice Payment](actions/add-invoice-payment.md) | POST |  |
-| [List Invoice Payments](actions/list-invoice-payments.md) | GET |  |
+| [Add Invoice Payment](actions/add-invoice-payment.md) | create |  |
+| [List Invoice Payments](actions/list-invoice-payments.md) | read |  |
 

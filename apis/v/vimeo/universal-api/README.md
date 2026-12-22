@@ -11,75 +11,82 @@ Manage Vimeo videos, uploads, folders, and playback
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Channel](actions/get-channel.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vimeo/latest/actions/get-channel?connectionId=$CONNECTION_ID&channelId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vimeo/actions/get-channel/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channelId": 1
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel](actions/get-channel.md) | GET | Retrieves a channel record from Vimeo. |
-| [List Channels](actions/list-channels.md) | GET | Retrieves channel records from the Vimeo API. |
+| [Get Channel](actions/get-channel.md) | read | Retrieves a channel record from Vimeo. |
+| [List Channels](actions/list-channels.md) | read | Retrieves channel records from the Vimeo API. |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Comment Replies](actions/list-comment-replies.md) | GET | Retrieves replies to a Vimeo video comment. |
-| [List Video Comments](actions/list-video-comments.md) | GET | Retrieves comments on a Vimeo video. |
+| [List Comment Replies](actions/list-comment-replies.md) | read | Retrieves replies to a Vimeo video comment. |
+| [List Video Comments](actions/list-video-comments.md) | read | Retrieves comments on a Vimeo video. |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project record from Vimeo. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves a user's projects from Vimeo. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project record from Vimeo. |
+| [List Projects](actions/list-projects.md) | read | Retrieves a user's projects from Vimeo. |
 
 ### Showcase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Video to Showcase](actions/add-video-to-showcase.md) | POST | Adds a video to a showcase in Vimeo. |
-| [Get Showcase](actions/get-showcase.md) | GET | Retrieves a showcase record from Vimeo. |
-| [List Available Video Showcases](actions/list-available-video-showcases.md) | GET | Retrieves showcases available for a Vimeo video. |
-| [List Showcases](actions/list-showcases.md) | GET | Retrieves a user's showcases from Vimeo. |
-| [Remove Video from Showcase](actions/remove-video-from-showcase.md) | DELETE | Deletes a video from a showcase in Vimeo. |
+| [Add Video to Showcase](actions/add-video-to-showcase.md) | create | Adds a video to a showcase in Vimeo. |
+| [Get Showcase](actions/get-showcase.md) | read | Retrieves a showcase record from Vimeo. |
+| [List Available Video Showcases](actions/list-available-video-showcases.md) | read | Retrieves showcases available for a Vimeo video. |
+| [List Showcases](actions/list-showcases.md) | read | Retrieves a user's showcases from Vimeo. |
+| [Remove Video from Showcase](actions/remove-video-from-showcase.md) | delete | Deletes a video from a showcase in Vimeo. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Video Tags](actions/list-video-tags.md) | GET | Retrieves tags for a Vimeo video. |
+| [List Video Tags](actions/list-video-tags.md) | read | Retrieves tags for a Vimeo video. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user record from Vimeo. |
+| [Get User](actions/get-user.md) | read | Retrieves a user record from Vimeo. |
 
 ### Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Video to Project](actions/add-video-to-project.md) | POST | Adds a video to a project in Vimeo. |
-| [Delete Video](actions/delete-video.md) | DELETE | Deletes an existing video from Vimeo. |
-| [Get Video](actions/get-video.md) | GET | Retrieves a video record from Vimeo. |
-| [List Channel Videos](actions/list-channel-videos.md) | GET | Retrieves videos in a Vimeo channel. |
-| [List Project Videos](actions/list-project-videos.md) | GET | Retrieves videos in a Vimeo project. |
-| [List Showcase Videos](actions/list-showcase-videos.md) | GET | Retrieves videos in a Vimeo showcase. |
-| [List User Videos](actions/list-user-videos.md) | GET | Retrieves a user's uploaded videos from Vimeo. |
-| [List Videos with Tag](actions/list-videos-with-tag.md) | GET | Retrieves videos with a specific tag from Vimeo. |
-| [Remove Video from Project](actions/remove-video-from-project.md) | DELETE | Deletes a video from a project in Vimeo. |
-| [Search Videos](actions/search-videos.md) | GET | Finds videos in Vimeo by search query. |
-| [Update Video](actions/update-video.md) | PUT | Updates an existing video in Vimeo. |
+| [Add Video to Project](actions/add-video-to-project.md) | create | Adds a video to a project in Vimeo. |
+| [Delete Video](actions/delete-video.md) | delete | Deletes an existing video from Vimeo. |
+| [Get Video](actions/get-video.md) | read | Retrieves a video record from Vimeo. |
+| [List Channel Videos](actions/list-channel-videos.md) | read | Retrieves videos in a Vimeo channel. |
+| [List Project Videos](actions/list-project-videos.md) | read | Retrieves videos in a Vimeo project. |
+| [List Showcase Videos](actions/list-showcase-videos.md) | read | Retrieves videos in a Vimeo showcase. |
+| [List User Videos](actions/list-user-videos.md) | read | Retrieves a user's uploaded videos from Vimeo. |
+| [List Videos with Tag](actions/list-videos-with-tag.md) | read | Retrieves videos with a specific tag from Vimeo. |
+| [Remove Video from Project](actions/remove-video-from-project.md) | delete | Deletes a video from a project in Vimeo. |
+| [Search Videos](actions/search-videos.md) | read | Finds videos in Vimeo by search query. |
+| [Update Video](actions/update-video.md) | update | Updates an existing video in Vimeo. |
 

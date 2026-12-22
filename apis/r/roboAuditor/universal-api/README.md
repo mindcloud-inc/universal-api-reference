@@ -10,55 +10,62 @@ Embeddable white-label SEO audit and lead generation platform that helps teams c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check URL Exists](actions/check-url-exists.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/roboAuditor/latest/actions/check-url-exists?connectionId=$CONNECTION_ID&websiteUrl=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/roboAuditor/actions/check-url-exists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "websiteUrl": "https://example.com"
+  }
+}'
 ```
 
 ## Actions (19)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate](actions/authenticate.md) | POST |  |
+| [Authenticate](actions/authenticate.md) | create |  |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Integrations](actions/list-integrations.md) | GET |  |
-| [Update Conversion Tracking](actions/update-conversion-tracking.md) | PUT |  |
+| [List Integrations](actions/list-integrations.md) | read |  |
+| [Update Conversion Tracking](actions/update-conversion-tracking.md) | update |  |
 
 ### Leads
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Domain Settings](actions/delete-domain-settings.md) | DELETE |  |
-| [Export Leads](actions/export-leads.md) | GET |  |
-| [Get Domain Settings](actions/get-domain-settings.md) | GET |  |
-| [Get Lead Settings](actions/get-lead-settings.md) | GET |  |
-| [Get Lead Token](actions/get-lead-token.md) | GET |  |
-| [Import Leads](actions/import-leads.md) | POST |  |
-| [List Blocked Leads](actions/list-blocked-leads.md) | GET |  |
-| [List Leads](actions/list-leads.md) | GET |  |
-| [Update Domain Settings](actions/update-domain-settings.md) | PUT |  |
-| [Update Lead Settings](actions/update-lead-settings.md) | PUT |  |
-| [Validate Domain Settings](actions/validate-domain-settings.md) | GET |  |
+| [Delete Domain Settings](actions/delete-domain-settings.md) | delete |  |
+| [Export Leads](actions/export-leads.md) | read |  |
+| [Get Domain Settings](actions/get-domain-settings.md) | read |  |
+| [Get Lead Settings](actions/get-lead-settings.md) | read |  |
+| [Get Lead Token](actions/get-lead-token.md) | read |  |
+| [Import Leads](actions/import-leads.md) | create |  |
+| [List Blocked Leads](actions/list-blocked-leads.md) | read |  |
+| [List Leads](actions/list-leads.md) | read |  |
+| [Update Domain Settings](actions/update-domain-settings.md) | update |  |
+| [Update Lead Settings](actions/update-lead-settings.md) | update |  |
+| [Validate Domain Settings](actions/validate-domain-settings.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check URL Exists](actions/check-url-exists.md) | GET |  |
-| [Generate Report](actions/generate-report.md) | POST |  |
-| [Get Report Settings](actions/get-report-settings.md) | GET |  |
-| [Reset Report Settings](actions/reset-report-settings.md) | PUT |  |
-| [Update Report Settings](actions/update-report-settings.md) | PUT |  |
+| [Check URL Exists](actions/check-url-exists.md) | read |  |
+| [Generate Report](actions/generate-report.md) | create |  |
+| [Get Report Settings](actions/get-report-settings.md) | read |  |
+| [Reset Report Settings](actions/reset-report-settings.md) | update |  |
+| [Update Report Settings](actions/update-report-settings.md) | update |  |
 

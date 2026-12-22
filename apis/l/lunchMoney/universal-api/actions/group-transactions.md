@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lunchMoney/latest/actions/group-transactions
+POST https://connect.mindcloud.co/v2/universal/apps/lunchMoney/actions/group-transactions/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lunch Money `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lunch Money `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lunchMoney/latest/actions/group-transactions" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lunchMoney/actions/group-transactions/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ids[]": [
-    1
-  ],
-  "date": "string",
-  "payee": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ids[]": [
+      1
+    ],
+    "date": "string",
+    "payee": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lunchMoney/latest/actions/group-transactions', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lunchMoney/actions/group-transactions/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lunchMon
   },
   body: JSON.stringify({
     connectionId,
-    "ids[]": [1],
-    "date": "string",
-    "payee": "string"
+    arguments: {
+      "ids[]": [1],
+      "date": "string",
+      "payee": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

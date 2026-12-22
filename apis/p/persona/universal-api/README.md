@@ -11,136 +11,143 @@ Manage identity inquiries, accounts, cases, reports, and transactions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Inquiries](actions/list-inquiries.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/persona/latest/actions/list-inquiries?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/persona/actions/list-inquiries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (30)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Account Tag](actions/add-account-tag.md) | PUT |  |
-| [Create Account](actions/create-account.md) | POST |  |
-| [List Accounts](actions/list-accounts.md) | GET |  |
-| [Redact Account](actions/redact-account.md) | DELETE |  |
-| [Remove Account Tag](actions/remove-account-tag.md) | PUT |  |
-| [Retrieve Account](actions/retrieve-account.md) | GET |  |
-| [Search Accounts](actions/search-accounts.md) | GET |  |
-| [Update Account](actions/update-account.md) | PUT |  |
+| [Add Account Tag](actions/add-account-tag.md) | update |  |
+| [Create Account](actions/create-account.md) | create |  |
+| [List Accounts](actions/list-accounts.md) | read |  |
+| [Redact Account](actions/redact-account.md) | delete |  |
+| [Remove Account Tag](actions/remove-account-tag.md) | update |  |
+| [Retrieve Account](actions/retrieve-account.md) | read |  |
+| [Search Accounts](actions/search-accounts.md) | read |  |
+| [Update Account](actions/update-account.md) | update |  |
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List API keys](actions/list-api-keys.md) | GET |  |
+| [List API keys](actions/list-api-keys.md) | read |  |
 
 ### Api Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List API Logs](actions/list-api-logs.md) | GET |  |
-| [Retrieve API Log](actions/retrieve-api-log.md) | GET |  |
+| [List API Logs](actions/list-api-logs.md) | read |  |
+| [Retrieve API Log](actions/retrieve-api-log.md) | read |  |
 
 ### Case
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cases](actions/list-cases.md) | GET |  |
-| [Search Cases](actions/search-cases.md) | GET |  |
+| [List Cases](actions/list-cases.md) | read |  |
+| [Search Cases](actions/search-cases.md) | read |  |
 
 ### Connect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Connections](actions/list-connections.md) | GET |  |
-| [List Share Tokens](actions/list-share-tokens.md) | GET |  |
+| [List Connections](actions/list-connections.md) | read |  |
+| [List Share Tokens](actions/list-share-tokens.md) | read |  |
 
 ### Device
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Devices](actions/list-devices.md) | GET |  |
+| [List Devices](actions/list-devices.md) | read |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET |  |
-| [Retrieve Event](actions/retrieve-event.md) | GET |  |
+| [List Events](actions/list-events.md) | read |  |
+| [Retrieve Event](actions/retrieve-event.md) | read |  |
 
 ### Importer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Importers](actions/list-importers.md) | GET |  |
+| [List Importers](actions/list-importers.md) | read |  |
 
 ### Inquiry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inquiries](actions/list-inquiries.md) | GET |  |
+| [List Inquiries](actions/list-inquiries.md) | read |  |
 
 ### Inquiry Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inquiry Sessions](actions/list-inquiry-sessions.md) | GET |  |
+| [List Inquiry Sessions](actions/list-inquiry-sessions.md) | read |  |
 
 ### Inquiry Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inquiry Templates](actions/list-inquiry-templates.md) | GET |  |
-| [Retrieve Inquiry Template](actions/retrieve-inquiry-template.md) | GET |  |
+| [List Inquiry Templates](actions/list-inquiry-templates.md) | read |  |
+| [Retrieve Inquiry Template](actions/retrieve-inquiry-template.md) | read |  |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lists](actions/list-lists.md) | GET |  |
+| [List Lists](actions/list-lists.md) | read |  |
 
 ### Rate Limit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Rate Limits](actions/list-rate-limits.md) | GET |  |
+| [List Rate Limits](actions/list-rate-limits.md) | read |  |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reports](actions/list-reports.md) | GET |  |
+| [List Reports](actions/list-reports.md) | read |  |
 
 ### Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transactions](actions/list-transactions.md) | GET |  |
+| [List Transactions](actions/list-transactions.md) | read |  |
 
 ### User Audit Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Audit Logs](actions/list-user-audit-logs.md) | GET |  |
+| [List User Audit Logs](actions/list-user-audit-logs.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 
 ### Workflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workflow Runs](actions/list-workflow-runs.md) | GET |  |
+| [List Workflow Runs](actions/list-workflow-runs.md) | read |  |
 

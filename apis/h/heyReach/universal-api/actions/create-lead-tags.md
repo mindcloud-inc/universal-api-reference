@@ -3,27 +3,29 @@
 Creates lead tags in Hey Reach.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/heyReach/latest/actions/create-lead-tags
+POST https://connect.mindcloud.co/v2/universal/apps/heyReach/actions/create-lead-tags/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hey Reach `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hey Reach `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/heyReach/latest/actions/create-lead-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/heyReach/actions/create-lead-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tags[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tags[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/heyReach/latest/actions/create-lead-tags', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/heyReach/actions/create-lead-tags/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/heyReach
   },
   body: JSON.stringify({
     connectionId,
-    "tags[]": [{}]
+    arguments: {
+      "tags[]": [{}]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

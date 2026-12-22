@@ -3,32 +3,46 @@
 Retrieves paid ad spend and click metrics for a Pinterest ad account.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pinterest/latest/actions/list-ad-account-analytics
+POST https://connect.mindcloud.co/v2/universal/apps/pinterest/actions/list-ad-account-analytics/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinterest `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinterest `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pinterest/latest/actions/list-ad-account-analytics?connectionId=$CONNECTION_ID&adAccountId=string&columns=SPEND_IN_MICRO_DOLLAR%2CCLICKTHROUGH_1&granularity=DAY%2C%20WEEK%2C%20MONTH%2C%20HOUR%20or%20TOTAL&endDate=YYYY-MM-DD&startDate=YYYY-MM-DD" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinterest/actions/list-ad-account-analytics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "adAccountId": "string",
+    "columns": "SPEND_IN_MICRO_DOLLAR,CLICKTHROUGH_1",
+    "granularity": "DAY, WEEK, MONTH, HOUR or TOTAL",
+    "endDate": "YYYY-MM-DD",
+    "startDate": "YYYY-MM-DD"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "adAccountId": "string",
-  "columns": "SPEND_IN_MICRO_DOLLAR,CLICKTHROUGH_1",
-  "granularity": "DAY, WEEK, MONTH, HOUR or TOTAL",
-  "endDate": "YYYY-MM-DD",
-  "startDate": "YYYY-MM-DD"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pinterest/latest/actions/list-ad-account-analytics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinterest/actions/list-ad-account-analytics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "adAccountId": "string",
+      "columns": "SPEND_IN_MICRO_DOLLAR,CLICKTHROUGH_1",
+      "granularity": "DAY, WEEK, MONTH, HOUR or TOTAL",
+      "endDate": "YYYY-MM-DD",
+      "startDate": "YYYY-MM-DD"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

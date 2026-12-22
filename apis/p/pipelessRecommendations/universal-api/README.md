@@ -11,65 +11,72 @@ Read and write Pipeless recommendation data, activity feeds, events, objects, an
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Recent Events](actions/get-recent-events.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/get-recent-events?connectionId=$CONNECTION_ID&appId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/get-recent-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string"
+  }
+}'
 ```
 
 ## Actions (19)
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity Actions Feed](actions/get-activity-actions-feed.md) | GET | Retrieves grouped activity actions for an object in Pipeless Recommendations. |
-| [Get Activity Feed](actions/get-activity-feed.md) | GET | Retrieves an activity feed for an object in Pipeless Recommendations. |
-| [Get Activity On Object](actions/get-activity-on-object.md) | GET | Retrieves activity on a target object in Pipeless Recommendations. |
+| [Get Activity Actions Feed](actions/get-activity-actions-feed.md) | read | Retrieves grouped activity actions for an object in Pipeless Recommendations. |
+| [Get Activity Feed](actions/get-activity-feed.md) | read | Retrieves an activity feed for an object in Pipeless Recommendations. |
+| [Get Activity On Object](actions/get-activity-on-object.md) | read | Retrieves activity on a target object in Pipeless Recommendations. |
 
 ### Custom Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete All Objects By Type](actions/delete-all-objects-by-type.md) | DELETE | Deletes all objects of one type from Pipeless Recommendations. |
-| [Delete Object](actions/delete-object.md) | DELETE | Deletes an object and its related data from Pipeless Recommendations. |
-| [Edit Object](actions/edit-object.md) | PUT | Updates an existing object in Pipeless Recommendations. |
-| [Get Object](actions/get-object.md) | GET | Retrieves a single object from Pipeless Recommendations. |
-| [Get Recommended Content](actions/get-recommended-content.md) | GET | Retrieves recommended content in Pipeless Recommendations. |
-| [Get Related Content](actions/get-related-content.md) | GET | Retrieves related content in Pipeless Recommendations. |
-| [Get Sorted Content](actions/get-sorted-content.md) | GET | Ranks supplied content in Pipeless Recommendations for a target object. |
+| [Delete All Objects By Type](actions/delete-all-objects-by-type.md) | delete | Deletes all objects of one type from Pipeless Recommendations. |
+| [Delete Object](actions/delete-object.md) | delete | Deletes an object and its related data from Pipeless Recommendations. |
+| [Edit Object](actions/edit-object.md) | update | Updates an existing object in Pipeless Recommendations. |
+| [Get Object](actions/get-object.md) | read | Retrieves a single object from Pipeless Recommendations. |
+| [Get Recommended Content](actions/get-recommended-content.md) | read | Retrieves recommended content in Pipeless Recommendations. |
+| [Get Related Content](actions/get-related-content.md) | read | Retrieves related content in Pipeless Recommendations. |
+| [Get Sorted Content](actions/get-sorted-content.md) | read | Ranks supplied content in Pipeless Recommendations for a target object. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST | Creates a new event in Pipeless Recommendations. |
-| [Create Events Batch](actions/create-events-batch.md) | POST | Creates up to 10 events in Pipeless Recommendations. |
-| [Delete Event](actions/delete-event.md) | DELETE | Deletes one or more events from Pipeless Recommendations. |
-| [Get Recent Events](actions/get-recent-events.md) | GET | Retrieves recent events from Pipeless Recommendations. |
+| [Create Event](actions/create-event.md) | create | Creates a new event in Pipeless Recommendations. |
+| [Create Events Batch](actions/create-events-batch.md) | create | Creates up to 10 events in Pipeless Recommendations. |
+| [Delete Event](actions/delete-event.md) | delete | Deletes one or more events from Pipeless Recommendations. |
+| [Get Recent Events](actions/get-recent-events.md) | read | Retrieves recent events from Pipeless Recommendations. |
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Relationship Counts](actions/get-relationship-counts.md) | GET | Retrieves relationship counts for an object in Pipeless Recommendations. |
-| [Get Relationship Exists](actions/get-relationship-exists.md) | GET | Checks whether a relationship exists in Pipeless Recommendations. |
+| [Get Relationship Counts](actions/get-relationship-counts.md) | read | Retrieves relationship counts for an object in Pipeless Recommendations. |
+| [Get Relationship Exists](actions/get-relationship-exists.md) | read | Checks whether a relationship exists in Pipeless Recommendations. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Related Tags](actions/get-related-tags.md) | GET | Retrieves related tags in Pipeless Recommendations. |
+| [Get Related Tags](actions/get-related-tags.md) | read | Retrieves related tags in Pipeless Recommendations. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Recommended Users To Follow](actions/get-recommended-users-to-follow.md) | GET | Retrieves recommended users to follow in Pipeless Recommendations. |
-| [Get Related Users](actions/get-related-users.md) | GET | Retrieves related users in Pipeless Recommendations. |
+| [Get Recommended Users To Follow](actions/get-recommended-users-to-follow.md) | read | Retrieves recommended users to follow in Pipeless Recommendations. |
+| [Get Related Users](actions/get-related-users.md) | read | Retrieves related users in Pipeless Recommendations. |
 

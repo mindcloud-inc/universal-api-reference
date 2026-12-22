@@ -11,44 +11,51 @@ Datumbox is a machine learning text-analysis API for language detection, sentime
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Language Detection](actions/language-detection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datumbox/latest/actions/language-detection?connectionId=$CONNECTION_ID&text=Enter%20the%20text%20to%20analyze%20for%20language%20detection." \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datumbox/actions/language-detection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "Enter the text to analyze for language detection."
+  }
+}'
 ```
 
 ## Actions (13)
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Topic Classification](actions/topic-classification.md) | GET | Classifies a document's topic in Datumbox. |
+| [Topic Classification](actions/topic-classification.md) | read | Classifies a document's topic in Datumbox. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Adult Content Detection](actions/adult-content-detection.md) | GET | Detects adult content in a document with Datumbox. |
-| [Commercial Detection](actions/commercial-detection.md) | GET | Detects commercial intent in a document with Datumbox. |
-| [Document Similarity](actions/document-similarity.md) | GET | Compares two documents for similarity in Datumbox. |
-| [Educational Detection](actions/educational-detection.md) | GET | Detects educational intent in a document with Datumbox. |
-| [Language Detection](actions/language-detection.md) | GET | Detects a document's language in Datumbox. |
-| [Readability Assessment](actions/readability-assessment.md) | GET | Assesses a document's readability in Datumbox. |
-| [Sentiment Analysis](actions/sentiment-analysis.md) | GET | Analyzes sentiment for a document in Datumbox. |
-| [Spam Detection](actions/spam-detection.md) | GET | Detects spam in a document with Datumbox. |
-| [Subjectivity Analysis](actions/subjectivity-analysis.md) | GET | Analyzes a document's subjectivity in Datumbox. |
-| [Text Extraction](actions/text-extraction.md) | GET | Extracts clear text from HTML in Datumbox. |
-| [Twitter Sentiment Analysis](actions/twitter-sentiment-analysis.md) | GET | Analyzes sentiment for a tweet in Datumbox. |
+| [Adult Content Detection](actions/adult-content-detection.md) | read | Detects adult content in a document with Datumbox. |
+| [Commercial Detection](actions/commercial-detection.md) | read | Detects commercial intent in a document with Datumbox. |
+| [Document Similarity](actions/document-similarity.md) | read | Compares two documents for similarity in Datumbox. |
+| [Educational Detection](actions/educational-detection.md) | read | Detects educational intent in a document with Datumbox. |
+| [Language Detection](actions/language-detection.md) | read | Detects a document's language in Datumbox. |
+| [Readability Assessment](actions/readability-assessment.md) | read | Assesses a document's readability in Datumbox. |
+| [Sentiment Analysis](actions/sentiment-analysis.md) | read | Analyzes sentiment for a document in Datumbox. |
+| [Spam Detection](actions/spam-detection.md) | read | Detects spam in a document with Datumbox. |
+| [Subjectivity Analysis](actions/subjectivity-analysis.md) | read | Analyzes a document's subjectivity in Datumbox. |
+| [Text Extraction](actions/text-extraction.md) | read | Extracts clear text from HTML in Datumbox. |
+| [Twitter Sentiment Analysis](actions/twitter-sentiment-analysis.md) | read | Analyzes sentiment for a tweet in Datumbox. |
 
 ### Keywords
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Keyword Extraction](actions/keyword-extraction.md) | GET | Extracts keywords from a document in Datumbox. |
+| [Keyword Extraction](actions/keyword-extraction.md) | read | Extracts keywords from a document in Datumbox. |
 

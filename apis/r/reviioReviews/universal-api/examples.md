@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Revi.io Reviews connection describe
 Tests the Revi.io Reviews API connection.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reviioReviews/latest/actions/hello-world?connectionId=$CONNECTION_ID&test=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reviioReviews/actions/hello-world/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "test": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "test": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/reviioReviews/latest/actions/hello-world?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reviioReviews/actions/hello-world/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "test": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +58,21 @@ See the full [Hello World action reference](actions/hello-world.md), or [try it 
 Creates orders in Revi.io Reviews.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/reviioReviews/latest/actions/create-orders" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reviioReviews/actions/create-orders/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orders[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orders[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/reviioReviews/latest/actions/create-orders', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reviioReviews/actions/create-orders/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/reviioRe
   },
   body: JSON.stringify({
     connectionId,
-    "orders[]": [{}]
+    arguments: {
+      "orders[]": [{}]
+    }
   })
 });
 

@@ -11,263 +11,270 @@ Manage employee records, directory, ATS applicants, time off, benefits, document
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Directory](actions/get-directory.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/talentHR/latest/actions/get-directory?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/talentHR/actions/get-directory/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (52)
 
 ### Applicant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Applicant](actions/get-applicant.md) | GET | Retrieves an applicant from TalentHR. |
+| [Get Applicant](actions/get-applicant.md) | read | Retrieves an applicant from TalentHR. |
 
 ### Benefit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Benefits](actions/list-benefits.md) | GET | Retrieves benefits from TalentHR. |
+| [List Benefits](actions/list-benefits.md) | read | Retrieves benefits from TalentHR. |
 
 ### Benefit Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Benefit Category](actions/create-benefit-category.md) | POST | Creates a new benefit category in TalentHR. |
-| [List Benefit Categories](actions/list-benefit-categories.md) | GET | Retrieves benefit categories from TalentHR. |
-| [Update Benefit Category](actions/update-benefit-category.md) | PUT | Updates an existing benefit category in TalentHR. |
+| [Create Benefit Category](actions/create-benefit-category.md) | create | Creates a new benefit category in TalentHR. |
+| [List Benefit Categories](actions/list-benefit-categories.md) | read | Retrieves benefit categories from TalentHR. |
+| [Update Benefit Category](actions/update-benefit-category.md) | update | Updates an existing benefit category in TalentHR. |
 
 ### Benefit Filters
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Benefit Filters](actions/get-benefit-filters.md) | GET | Retrieves benefit filters from TalentHR. |
+| [Get Benefit Filters](actions/get-benefit-filters.md) | read | Retrieves benefit filters from TalentHR. |
 
 ### Blocked Time Off
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Time Off Blocked Periods](actions/list-time-off-blocked-periods.md) | GET | Retrieves blocked time off periods from TalentHR. |
+| [List Time Off Blocked Periods](actions/list-time-off-blocked-periods.md) | read | Retrieves blocked time off periods from TalentHR. |
 
 ### Candidate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Candidates](actions/list-candidates.md) | GET | Retrieves candidates from TalentHR. |
+| [List Candidates](actions/list-candidates.md) | read | Retrieves candidates from TalentHR. |
 
 ### Company Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Company Documents](actions/list-company-documents.md) | GET | Retrieves company documents from TalentHR. |
+| [List Company Documents](actions/list-company-documents.md) | read | Retrieves company documents from TalentHR. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves supported countries from TalentHR. |
+| [List Countries](actions/list-countries.md) | read | Retrieves supported countries from TalentHR. |
 
 ### Department
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Departments](actions/list-departments.md) | GET | Retrieves departments from TalentHR. |
+| [List Departments](actions/list-departments.md) | read | Retrieves departments from TalentHR. |
 
 ### Directory Filter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Directory Filters](actions/get-directory-filters.md) | GET | Retrieves employee directory filters from TalentHR. |
+| [Get Directory Filters](actions/get-directory-filters.md) | read | Retrieves employee directory filters from TalentHR. |
 
 ### Division
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Division](actions/create-division.md) | POST | Creates a new division in TalentHR. |
-| [List Divisions](actions/list-divisions.md) | GET | Retrieves divisions from TalentHR. |
-| [Update Division](actions/update-division.md) | PUT | Updates an existing division in TalentHR. |
+| [Create Division](actions/create-division.md) | create | Creates a new division in TalentHR. |
+| [List Divisions](actions/list-divisions.md) | read | Retrieves divisions from TalentHR. |
+| [Update Division](actions/update-division.md) | update | Updates an existing division in TalentHR. |
 
 ### Education Level
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Education Levels](actions/list-education-levels.md) | GET | Retrieves education levels from TalentHR. |
+| [List Education Levels](actions/list-education-levels.md) | read | Retrieves education levels from TalentHR. |
 
 ### Employee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Directory](actions/get-directory.md) | GET | Retrieves the employee directory from TalentHR. |
-| [Get Employee](actions/get-employee.md) | GET | Retrieves an employee from TalentHR. |
-| [Get Employee Job Info](actions/get-employee-job-info.md) | GET | Retrieves employee job details from TalentHR. |
-| [List Employee Managers](actions/list-employee-managers.md) | GET | Retrieves an employee's managers from TalentHR. |
+| [Get Directory](actions/get-directory.md) | read | Retrieves the employee directory from TalentHR. |
+| [Get Employee](actions/get-employee.md) | read | Retrieves an employee from TalentHR. |
+| [Get Employee Job Info](actions/get-employee-job-info.md) | read | Retrieves employee job details from TalentHR. |
+| [List Employee Managers](actions/list-employee-managers.md) | read | Retrieves an employee's managers from TalentHR. |
 
 ### Employee Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Assets](actions/list-employee-assets.md) | GET | Retrieves an employee's assets from TalentHR. |
+| [List Employee Assets](actions/list-employee-assets.md) | read | Retrieves an employee's assets from TalentHR. |
 
 ### Employee Available Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Available Assets](actions/list-employee-available-assets.md) | GET | Retrieves an employee's available assets from TalentHR. |
+| [List Employee Available Assets](actions/list-employee-available-assets.md) | read | Retrieves an employee's available assets from TalentHR. |
 
 ### Employee Benefit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Benefits](actions/list-employee-benefits.md) | GET | Retrieves an employee's benefits from TalentHR. |
+| [List Employee Benefits](actions/list-employee-benefits.md) | read | Retrieves an employee's benefits from TalentHR. |
 
 ### Employee Completed Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Completed Tasks](actions/list-employee-completed-tasks.md) | GET | Retrieves an employee's completed tasks from TalentHR. |
+| [List Employee Completed Tasks](actions/list-employee-completed-tasks.md) | read | Retrieves an employee's completed tasks from TalentHR. |
 
 ### Employee Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Custom Fields](actions/list-employee-custom-fields.md) | GET | Retrieves an employee's custom fields from TalentHR. |
+| [List Employee Custom Fields](actions/list-employee-custom-fields.md) | read | Retrieves an employee's custom fields from TalentHR. |
 
 ### Employee Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Documents](actions/list-employee-documents.md) | GET | Retrieves an employee's documents from TalentHR. |
+| [List Employee Documents](actions/list-employee-documents.md) | read | Retrieves an employee's documents from TalentHR. |
 
 ### Employee Pending Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Pending Tasks](actions/list-employee-pending-tasks.md) | GET | Retrieves an employee's pending tasks from TalentHR. |
+| [List Employee Pending Tasks](actions/list-employee-pending-tasks.md) | read | Retrieves an employee's pending tasks from TalentHR. |
 
 ### Employee Time Off Budget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Time Off Budgets](actions/list-employee-time-off-budgets.md) | GET | Retrieves an employee's time off budgets from TalentHR. |
+| [List Employee Time Off Budgets](actions/list-employee-time-off-budgets.md) | read | Retrieves an employee's time off budgets from TalentHR. |
 
 ### Employee Time Off Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Time Off Requests](actions/list-employee-time-off-requests.md) | GET | Retrieves an employee's time off requests from TalentHR. |
+| [List Employee Time Off Requests](actions/list-employee-time-off-requests.md) | read | Retrieves an employee's time off requests from TalentHR. |
 
 ### Employment Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employment Statuses](actions/list-employment-statuses.md) | GET | Retrieves employment statuses from TalentHR. |
+| [List Employment Statuses](actions/list-employment-statuses.md) | read | Retrieves employment statuses from TalentHR. |
 
 ### Holiday
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Holiday](actions/create-holiday.md) | POST | Creates a new holiday in TalentHR. |
-| [List Holidays](actions/list-holidays.md) | GET | Retrieves holidays from TalentHR. |
-| [Update Holiday](actions/update-holiday.md) | PUT | Updates an existing holiday in TalentHR. |
+| [Create Holiday](actions/create-holiday.md) | create | Creates a new holiday in TalentHR. |
+| [List Holidays](actions/list-holidays.md) | read | Retrieves holidays from TalentHR. |
+| [Update Holiday](actions/update-holiday.md) | update | Updates an existing holiday in TalentHR. |
 
 ### Holiday Year
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Holiday Years](actions/list-holiday-years.md) | GET | Retrieves holiday years from TalentHR. |
+| [List Holiday Years](actions/list-holiday-years.md) | read | Retrieves holiday years from TalentHR. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job Title](actions/create-job-title.md) | POST | Creates a new job title in TalentHR. |
-| [Update Job Title](actions/update-job-title.md) | PUT | Updates an existing job title in TalentHR. |
+| [Create Job Title](actions/create-job-title.md) | create | Creates a new job title in TalentHR. |
+| [Update Job Title](actions/update-job-title.md) | update | Updates an existing job title in TalentHR. |
 
 ### Job Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Job Positions](actions/list-job-positions.md) | GET | Retrieves job positions from TalentHR. |
+| [List Job Positions](actions/list-job-positions.md) | read | Retrieves job positions from TalentHR. |
 
 ### Job Position Applicant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Job Position Applicants](actions/list-job-position-applicants.md) | GET | Retrieves applicants for a TalentHR job position. |
+| [List Job Position Applicants](actions/list-job-position-applicants.md) | read | Retrieves applicants for a TalentHR job position. |
 
 ### Job Title
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Job Titles](actions/list-job-titles.md) | GET | Retrieves job titles from TalentHR. |
+| [List Job Titles](actions/list-job-titles.md) | read | Retrieves job titles from TalentHR. |
 
 ### Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Languages](actions/list-languages.md) | GET | Retrieves supported languages from TalentHR. |
+| [List Languages](actions/list-languages.md) | read | Retrieves supported languages from TalentHR. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Locations](actions/list-locations.md) | GET | Retrieves locations from TalentHR. |
+| [List Locations](actions/list-locations.md) | read | Retrieves locations from TalentHR. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Location](actions/create-location.md) | POST | Creates a new location in TalentHR. |
-| [Update Location](actions/update-location.md) | PUT | Updates an existing location in TalentHR. |
+| [Create Location](actions/create-location.md) | create | Creates a new location in TalentHR. |
+| [Update Location](actions/update-location.md) | update | Updates an existing location in TalentHR. |
 
 ### Nationality
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Nationalities](actions/list-nationalities.md) | GET | Retrieves supported nationalities from TalentHR. |
+| [List Nationalities](actions/list-nationalities.md) | read | Retrieves supported nationalities from TalentHR. |
 
 ### Organization Chart Node
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Chart](actions/get-organization-chart.md) | GET | Retrieves the organization chart from TalentHR. |
+| [Get Organization Chart](actions/get-organization-chart.md) | read | Retrieves the organization chart from TalentHR. |
 
 ### Published Job Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Published Job Positions](actions/list-published-job-positions.md) | GET | Retrieves published job positions from TalentHR. |
+| [List Published Job Positions](actions/list-published-job-positions.md) | read | Retrieves published job positions from TalentHR. |
 
 ### Relationship Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Relationship Types](actions/list-relationship-types.md) | GET | Retrieves relationship types from TalentHR. |
+| [List Relationship Types](actions/list-relationship-types.md) | read | Retrieves relationship types from TalentHR. |
 
 ### Time Off
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Time Off Blocked Period](actions/create-time-off-blocked-period.md) | POST | Creates a new blocked time off period in TalentHR. |
-| [Create Time Off Type](actions/create-time-off-type.md) | POST | Creates a new time off type in TalentHR. |
-| [Update Time Off Blocked Period](actions/update-time-off-blocked-period.md) | PUT | Updates an existing blocked time off period in TalentHR. |
+| [Create Time Off Blocked Period](actions/create-time-off-blocked-period.md) | create | Creates a new blocked time off period in TalentHR. |
+| [Create Time Off Type](actions/create-time-off-type.md) | create | Creates a new time off type in TalentHR. |
+| [Update Time Off Blocked Period](actions/update-time-off-blocked-period.md) | update | Updates an existing blocked time off period in TalentHR. |
 
 ### Time Off Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Time Off Types](actions/list-time-off-types.md) | GET | Retrieves time off types from TalentHR. |
+| [List Time Off Types](actions/list-time-off-types.md) | read | Retrieves time off types from TalentHR. |
 
 ### Timezone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Timezones](actions/list-timezones.md) | GET | Retrieves supported timezones from TalentHR. |
+| [List Timezones](actions/list-timezones.md) | read | Retrieves supported timezones from TalentHR. |
 

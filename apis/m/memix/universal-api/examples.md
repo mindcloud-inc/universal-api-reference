@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Memix connection described in [auth
 Retrieves a generated GIF from Memix.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/memix/latest/actions/generate-gif-memix?connectionId=$CONNECTION_ID&template_slug=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/memix/actions/generate-gif-memix/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "template_slug": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "template_slug": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/memix/latest/actions/generate-gif-memix?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/memix/actions/generate-gif-memix/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "template_slug": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

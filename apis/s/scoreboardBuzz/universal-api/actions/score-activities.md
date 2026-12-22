@@ -3,29 +3,31 @@
 Creates scored activities in Scoreboard Buzz in one request.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/scoreboardBuzz/latest/actions/score-activities
+POST https://connect.mindcloud.co/v2/universal/apps/scoreboardBuzz/actions/score-activities/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Scoreboard Buzz `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Scoreboard Buzz `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scoreboardBuzz/latest/actions/score-activities" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scoreboardBuzz/actions/score-activities/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input[]": [
-    {}
-  ],
-  "input[].userId": 1,
-  "input[].trackableId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input[]": [
+      {}
+    ],
+    "input[].userId": 1,
+    "input[].trackableId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scoreboardBuzz/latest/actions/score-activities', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scoreboardBuzz/actions/score-activities/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scoreboa
   },
   body: JSON.stringify({
     connectionId,
-    "input[]": [{}],
-    "input[].userId": 1,
-    "input[].trackableId": 1
+    arguments: {
+      "input[]": [{}],
+      "input[].userId": 1,
+      "input[].trackableId": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

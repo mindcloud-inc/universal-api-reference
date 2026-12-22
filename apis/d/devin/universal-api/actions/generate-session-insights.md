@@ -3,26 +3,28 @@
 Generates session insights for a Devin session.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/devin/latest/actions/generate-session-insights
+POST https://connect.mindcloud.co/v2/universal/apps/devin/actions/generate-session-insights/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Devin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Devin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/devin/latest/actions/generate-session-insights" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/devin/actions/generate-session-insights/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "devinId": "string",
-  "orgId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "devinId": "string",
+    "orgId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/devin/latest/actions/generate-session-insights', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/devin/actions/generate-session-insights/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/devin/la
   },
   body: JSON.stringify({
     connectionId,
-    "devinId": "string",
-    "orgId": "string"
+    arguments: {
+      "devinId": "string",
+      "orgId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

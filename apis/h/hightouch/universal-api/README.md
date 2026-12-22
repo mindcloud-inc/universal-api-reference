@@ -11,112 +11,119 @@ Manage Hightouch sources, models, syncs, and event contracts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Destinations](actions/list-destinations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hightouch/latest/actions/list-destinations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hightouch/actions/list-destinations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (36)
 
 ### Decision Engine Flow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Decision Engine Flow](actions/get-decision-engine-flow.md) | GET | Retrieves a decision engine flow from Hightouch. |
-| [List Decision Engine Flows](actions/list-decision-engine-flows.md) | GET | Retrieves decision engine flows from Hightouch. |
+| [Get Decision Engine Flow](actions/get-decision-engine-flow.md) | read | Retrieves a decision engine flow from Hightouch. |
+| [List Decision Engine Flows](actions/list-decision-engine-flows.md) | read | Retrieves decision engine flows from Hightouch. |
 
 ### Decision Engine Flow Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trigger Decision Engine Flow Run](actions/trigger-decision-engine-flow-run.md) | POST | Triggers a decision engine flow run in Hightouch. |
+| [Trigger Decision Engine Flow Run](actions/trigger-decision-engine-flow-run.md) | create | Triggers a decision engine flow run in Hightouch. |
 
 ### Decision Engine Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Decision Engine Message](actions/create-decision-engine-message.md) | POST | Creates a decision engine message in Hightouch. |
-| [Get Decision Engine Message](actions/get-decision-engine-message.md) | GET | Retrieves a decision engine message from Hightouch. |
-| [List Decision Engine Messages](actions/list-decision-engine-messages.md) | GET | Retrieves decision engine messages from Hightouch. |
-| [Update Decision Engine Message](actions/update-decision-engine-message.md) | PUT | Updates a decision engine message in Hightouch. |
+| [Create Decision Engine Message](actions/create-decision-engine-message.md) | create | Creates a decision engine message in Hightouch. |
+| [Get Decision Engine Message](actions/get-decision-engine-message.md) | read | Retrieves a decision engine message from Hightouch. |
+| [List Decision Engine Messages](actions/list-decision-engine-messages.md) | read | Retrieves decision engine messages from Hightouch. |
+| [Update Decision Engine Message](actions/update-decision-engine-message.md) | update | Updates a decision engine message in Hightouch. |
 
 ### Destination
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Destination](actions/create-destination.md) | POST | Creates a new destination in Hightouch. |
-| [Get Destination](actions/get-destination.md) | GET | Retrieves a destination from Hightouch. |
-| [List Destinations](actions/list-destinations.md) | GET | Retrieves destinations from Hightouch. |
-| [Update Destination](actions/update-destination.md) | PUT | Updates an existing destination in Hightouch. |
+| [Create Destination](actions/create-destination.md) | create | Creates a new destination in Hightouch. |
+| [Get Destination](actions/get-destination.md) | read | Retrieves a destination from Hightouch. |
+| [List Destinations](actions/list-destinations.md) | read | Retrieves destinations from Hightouch. |
+| [Update Destination](actions/update-destination.md) | update | Updates an existing destination in Hightouch. |
 
 ### Event Contract
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event Contract](actions/create-event-contract.md) | POST | Creates a new event contract in Hightouch. |
-| [Get Event Contract](actions/get-event-contract.md) | GET | Retrieves an event contract from Hightouch. |
-| [List Event Contracts](actions/list-event-contracts.md) | GET | Retrieves event contracts from Hightouch. |
-| [Update Event Contract](actions/update-event-contract.md) | PUT | Updates an event contract in Hightouch. |
+| [Create Event Contract](actions/create-event-contract.md) | create | Creates a new event contract in Hightouch. |
+| [Get Event Contract](actions/get-event-contract.md) | read | Retrieves an event contract from Hightouch. |
+| [List Event Contracts](actions/list-event-contracts.md) | read | Retrieves event contracts from Hightouch. |
+| [Update Event Contract](actions/update-event-contract.md) | update | Updates an event contract in Hightouch. |
 
 ### Idr Reprocessing Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IDR Reprocess Status](actions/get-idr-reprocess-status.md) | GET | Retrieves IDR reprocessing status from Hightouch. |
-| [Queue IDR Identifiers For Reprocessing](actions/queue-idr-identifiers-for-reprocessing.md) | POST | Queues IDR identifiers for reprocessing in Hightouch. |
+| [Get IDR Reprocess Status](actions/get-idr-reprocess-status.md) | read | Retrieves IDR reprocessing status from Hightouch. |
+| [Queue IDR Identifiers For Reprocessing](actions/queue-idr-identifiers-for-reprocessing.md) | create | Queues IDR identifiers for reprocessing in Hightouch. |
 
 ### Idr Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List IDR Runs](actions/list-idr-runs.md) | GET | Retrieves IDR runs from Hightouch. |
-| [Trigger IDR Run](actions/trigger-idr-run.md) | POST | Triggers an IDR run in Hightouch. |
+| [List IDR Runs](actions/list-idr-runs.md) | read | Retrieves IDR runs from Hightouch. |
+| [Trigger IDR Run](actions/trigger-idr-run.md) | create | Triggers an IDR run in Hightouch. |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Model](actions/create-model.md) | POST | Creates a new model in Hightouch. |
-| [Get Model](actions/get-model.md) | GET | Retrieves a model from Hightouch. |
-| [List Models](actions/list-models.md) | GET | Retrieves models from Hightouch. |
-| [Update Model](actions/update-model.md) | PUT | Updates an existing model in Hightouch. |
+| [Create Model](actions/create-model.md) | create | Creates a new model in Hightouch. |
+| [Get Model](actions/get-model.md) | read | Retrieves a model from Hightouch. |
+| [List Models](actions/list-models.md) | read | Retrieves models from Hightouch. |
+| [Update Model](actions/update-model.md) | update | Updates an existing model in Hightouch. |
 
 ### Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Source](actions/create-source.md) | POST | Creates a new source in Hightouch. |
-| [Get Source](actions/get-source.md) | GET | Retrieves a source from Hightouch. |
-| [List Sources](actions/list-sources.md) | GET | Retrieves sources from Hightouch. |
-| [Update Source](actions/update-source.md) | PUT | Updates an existing source in Hightouch. |
+| [Create Source](actions/create-source.md) | create | Creates a new source in Hightouch. |
+| [Get Source](actions/get-source.md) | read | Retrieves a source from Hightouch. |
+| [List Sources](actions/list-sources.md) | read | Retrieves sources from Hightouch. |
+| [Update Source](actions/update-source.md) | update | Updates an existing source in Hightouch. |
 
 ### Sync
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sync](actions/create-sync.md) | POST | Creates a new sync in Hightouch. |
-| [Get Sync](actions/get-sync.md) | GET | Retrieves a sync from Hightouch. |
-| [List Syncs](actions/list-syncs.md) | GET | Retrieves syncs from Hightouch. |
-| [Update Sync](actions/update-sync.md) | PUT | Updates an existing sync in Hightouch. |
+| [Create Sync](actions/create-sync.md) | create | Creates a new sync in Hightouch. |
+| [Get Sync](actions/get-sync.md) | read | Retrieves a sync from Hightouch. |
+| [List Syncs](actions/list-syncs.md) | read | Retrieves syncs from Hightouch. |
+| [Update Sync](actions/update-sync.md) | update | Updates an existing sync in Hightouch. |
 
 ### Sync Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sync Runs](actions/list-sync-runs.md) | GET | Retrieves sync runs from Hightouch. |
-| [Trigger Sync](actions/trigger-sync.md) | POST | Triggers a sync run in Hightouch. |
-| [Trigger Sync From ID or Slug](actions/trigger-sync-from-id-or-slug.md) | POST | Triggers a sync run in Hightouch by ID or slug. |
+| [List Sync Runs](actions/list-sync-runs.md) | read | Retrieves sync runs from Hightouch. |
+| [Trigger Sync](actions/trigger-sync.md) | create | Triggers a sync run in Hightouch. |
+| [Trigger Sync From ID or Slug](actions/trigger-sync-from-id-or-slug.md) | create | Triggers a sync run in Hightouch by ID or slug. |
 
 ### Sync Sequence Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sync Sequence Run](actions/get-sync-sequence-run.md) | GET | Retrieves a sync sequence run from Hightouch. |
-| [Trigger Sync Sequence](actions/trigger-sync-sequence.md) | POST | Triggers a sync sequence in Hightouch. |
+| [Get Sync Sequence Run](actions/get-sync-sequence-run.md) | read | Retrieves a sync sequence run from Hightouch. |
+| [Trigger Sync Sequence](actions/trigger-sync-sequence.md) | create | Triggers a sync sequence in Hightouch. |
 

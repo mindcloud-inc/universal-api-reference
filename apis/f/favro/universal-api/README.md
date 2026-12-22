@@ -11,66 +11,71 @@ Plan work, manage boards, roadmaps, cards, and collaboration workflows in Favro.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Organizations](actions/get-organizations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/favro/latest/actions/get-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/favro/actions/get-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Backlog Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Card](actions/create-card.md) | POST | Creates a new card in Favro. |
-| [Delete Card](actions/delete-card.md) | DELETE | Deletes an existing card from Favro. |
-| [Get All Cards](actions/get-all-cards.md) | GET | Retrieves cards from Favro. |
-| [Get Card](actions/get-card.md) | GET | Retrieves a card from Favro by card ID. |
-| [Update Card](actions/update-card.md) | PUT | Updates an existing card in Favro. |
+| [Create Card](actions/create-card.md) | create | Creates a new card in Favro. |
+| [Delete Card](actions/delete-card.md) | delete | Deletes an existing card from Favro. |
+| [Get All Cards](actions/get-all-cards.md) | read | Retrieves cards from Favro. |
+| [Get Card](actions/get-card.md) | read | Retrieves a card from Favro by card ID. |
+| [Update Card](actions/update-card.md) | update | Updates an existing card in Favro. |
 
 ### Boards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Widget](actions/create-widget.md) | POST | Creates a new widget in Favro. |
-| [Delete Widget](actions/delete-widget.md) | DELETE | Deletes an existing widget from Favro. |
-| [Get All Widgets](actions/get-all-widgets.md) | GET | Retrieves widgets from Favro. |
-| [Get Widget](actions/get-widget.md) | GET | Retrieves a widget from Favro by widget ID. |
-| [Update Widget](actions/update-widget.md) | PUT | Updates an existing widget in Favro. |
+| [Create Widget](actions/create-widget.md) | create | Creates a new widget in Favro. |
+| [Delete Widget](actions/delete-widget.md) | delete | Deletes an existing widget from Favro. |
+| [Get All Widgets](actions/get-all-widgets.md) | read | Retrieves widgets from Favro. |
+| [Get Widget](actions/get-widget.md) | read | Retrieves a widget from Favro by widget ID. |
+| [Update Widget](actions/update-widget.md) | update | Updates an existing widget in Favro. |
 
 ### Collections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Collection](actions/create-collection.md) | POST | Creates a new collection in Favro. |
-| [Delete Collection](actions/delete-collection.md) | DELETE | Deletes an existing collection from Favro. |
-| [Get All Collections](actions/get-all-collections.md) | GET | Retrieves collections from Favro. |
-| [Get Collection](actions/get-collection.md) | GET | Retrieves a collection from Favro by collection ID. |
-| [Update Collection](actions/update-collection.md) | PUT | Updates an existing collection in Favro. |
+| [Create Collection](actions/create-collection.md) | create | Creates a new collection in Favro. |
+| [Delete Collection](actions/delete-collection.md) | delete | Deletes an existing collection from Favro. |
+| [Get All Collections](actions/get-all-collections.md) | read | Retrieves collections from Favro. |
+| [Get Collection](actions/get-collection.md) | read | Retrieves a collection from Favro by collection ID. |
+| [Update Collection](actions/update-collection.md) | update | Updates an existing collection in Favro. |
 
 ### Columns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Columns](actions/get-all-columns.md) | GET | Retrieves columns from Favro. |
-| [Get Column](actions/get-column.md) | GET | Retrieves a column from Favro by column ID. |
+| [Get All Columns](actions/get-all-columns.md) | read | Retrieves columns from Favro. |
+| [Get Column](actions/get-column.md) | read | Retrieves a column from Favro by column ID. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organizations](actions/get-organizations.md) | GET | Retrieves organizations from Favro. |
+| [Get Organizations](actions/get-organizations.md) | read | Retrieves organizations from Favro. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Users](actions/get-all-users.md) | GET | Retrieves users from Favro. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Favro by user ID. |
+| [Get All Users](actions/get-all-users.md) | read | Retrieves users from Favro. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Favro by user ID. |
 

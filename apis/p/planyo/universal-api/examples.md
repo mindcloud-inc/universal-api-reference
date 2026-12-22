@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Planyo connection described in [aut
 Retrieves site information from Planyo.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/planyo/latest/actions/get-site-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/planyo/actions/get-site-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/planyo/latest/actions/get-site-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/planyo/actions/get-site-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,22 +72,24 @@ See the full [Get Site Info action reference](actions/get-site-info.md), or [try
 Adds a reservation payment in Planyo.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/planyo/latest/actions/add-reservation-payment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/planyo/actions/add-reservation-payment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reservationId": 1,
-  "paymentMode": 1,
-  "paymentStatus": 1,
-  "transactionId": "string",
-  "amount": 1,
-  "currency": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reservationId": 1,
+    "paymentMode": 1,
+    "paymentStatus": 1,
+    "transactionId": "string",
+    "amount": 1,
+    "currency": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/planyo/latest/actions/add-reservation-payment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/planyo/actions/add-reservation-payment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -88,12 +97,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/planyo/l
   },
   body: JSON.stringify({
     connectionId,
-    "reservationId": 1,
-    "paymentMode": 1,
-    "paymentStatus": 1,
-    "transactionId": "string",
-    "amount": 1,
-    "currency": "string"
+    arguments: {
+      "reservationId": 1,
+      "paymentMode": 1,
+      "paymentStatus": 1,
+      "transactionId": "string",
+      "amount": 1,
+      "currency": "string"
+    }
   })
 });
 

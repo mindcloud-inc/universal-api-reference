@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Documenso connection described in [
 Retrieves documents from Documenso.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/documenso/latest/actions/list-documents?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documenso/actions/list-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/documenso/latest/actions/list-documents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documenso/actions/list-documents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,18 +63,20 @@ See the full [List Documents action reference](actions/list-documents.md), or [t
 Creates a new document in Documenso.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/documenso/latest/actions/create-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documenso/actions/create-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "payload": {},
-  "files": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "payload": {},
+    "files": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/documenso/latest/actions/create-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documenso/actions/create-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,8 +84,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/documens
   },
   body: JSON.stringify({
     connectionId,
-    "payload": {},
-    "files": "string"
+    arguments: {
+      "payload": {},
+      "files": "string"
+    }
   })
 });
 

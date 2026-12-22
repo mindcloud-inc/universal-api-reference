@@ -11,30 +11,35 @@ Speech is Cheap provides low-cost speech-to-text transcription jobs for publicly
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get API Health](actions/get-api-health.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/speechIsCheap/latest/actions/get-api-health?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/speechIsCheap/actions/get-api-health/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Api Health
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Health](actions/get-api-health.md) | GET | Retrieves Speech is Cheap API health status. |
+| [Get API Health](actions/get-api-health.md) | read | Retrieves Speech is Cheap API health status. |
 
 ### Transcription Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Transcription Job](actions/cancel-transcription-job.md) | DELETE | Deletes a pending transcription job from Speech is Cheap. |
-| [Create Transcription Job](actions/create-transcription-job.md) | POST | Creates a new transcription job in Speech is Cheap. |
-| [Get Transcription Job](actions/get-transcription-job.md) | GET | Retrieves a transcription job from Speech is Cheap. |
+| [Cancel Transcription Job](actions/cancel-transcription-job.md) | delete | Deletes a pending transcription job from Speech is Cheap. |
+| [Create Transcription Job](actions/create-transcription-job.md) | create | Creates a new transcription job in Speech is Cheap. |
+| [Get Transcription Job](actions/get-transcription-job.md) | read | Retrieves a transcription job from Speech is Cheap. |
 

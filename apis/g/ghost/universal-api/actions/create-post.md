@@ -3,25 +3,27 @@
 Creates a new post in Ghost.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ghost/latest/actions/create-post
+POST https://connect.mindcloud.co/v2/universal/apps/ghost/actions/create-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ghost `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ghost `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ghost/latest/actions/create-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ghost/actions/create-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "posts[].title": "Stage 3 Draft Post"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "posts[].title": "Stage 3 Draft Post"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ghost/latest/actions/create-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ghost/actions/create-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ghost/la
   },
   body: JSON.stringify({
     connectionId,
-    "posts[].title": "Stage 3 Draft Post"
+    arguments: {
+      "posts[].title": "Stage 3 Draft Post"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,75 +11,80 @@ Send messages, manage channels, and schedule posts in Pumble
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pumble/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pumble/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Channel](actions/create-channel.md) | POST | Creates a new channel in Pumble. |
-| [Get Channel](actions/get-channel.md) | GET | Retrieves a channel from Pumble by ID or name. |
-| [List Channels](actions/list-channels.md) | GET | Retrieves channels from Pumble. |
+| [Create Channel](actions/create-channel.md) | create | Creates a new channel in Pumble. |
+| [Get Channel](actions/get-channel.md) | read | Retrieves a channel from Pumble by ID or name. |
+| [List Channels](actions/list-channels.md) | read | Retrieves channels from Pumble. |
 
 ### Channel Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Users to Channel](actions/add-users-to-channel.md) | POST | Adds users to a Pumble channel. |
-| [Remove User from Channel](actions/remove-user-from-channel.md) | DELETE | Removes a user from a Pumble channel. |
+| [Add Users to Channel](actions/add-users-to-channel.md) | create | Adds users to a Pumble channel. |
+| [Remove User from Channel](actions/remove-user-from-channel.md) | delete | Removes a user from a Pumble channel. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Groups](actions/list-user-groups.md) | GET | Retrieves user groups from a Pumble workspace. |
+| [List User Groups](actions/list-user-groups.md) | read | Retrieves user groups from a Pumble workspace. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Message](actions/delete-message.md) | DELETE | Deletes a message from Pumble. |
-| [Get Message](actions/get-message.md) | GET | Retrieves a message from Pumble by ID. |
-| [List Channel Messages](actions/list-channel-messages.md) | GET | Retrieves messages from a Pumble channel. |
-| [List Thread Replies](actions/list-thread-replies.md) | GET | Retrieves replies for a Pumble thread message. |
-| [Reply to Message](actions/reply-to-message.md) | POST | Creates a reply to a Pumble channel message. |
-| [Search Messages](actions/search-messages.md) | GET | Finds messages in Pumble by search criteria. |
-| [Send Direct Message to Group](actions/send-direct-message-to-group.md) | POST | Creates a direct message to a Pumble user group. |
-| [Send Direct Message to User](actions/send-direct-message-to-user.md) | POST | Creates a direct message to a Pumble user. |
-| [Send Message to Channel](actions/send-message-to-channel.md) | POST | Creates a new message in a Pumble channel. |
-| [Update Message](actions/update-message.md) | PUT | Updates the text of a Pumble message. |
+| [Delete Message](actions/delete-message.md) | delete | Deletes a message from Pumble. |
+| [Get Message](actions/get-message.md) | read | Retrieves a message from Pumble by ID. |
+| [List Channel Messages](actions/list-channel-messages.md) | read | Retrieves messages from a Pumble channel. |
+| [List Thread Replies](actions/list-thread-replies.md) | read | Retrieves replies for a Pumble thread message. |
+| [Reply to Message](actions/reply-to-message.md) | create | Creates a reply to a Pumble channel message. |
+| [Search Messages](actions/search-messages.md) | read | Finds messages in Pumble by search criteria. |
+| [Send Direct Message to Group](actions/send-direct-message-to-group.md) | create | Creates a direct message to a Pumble user group. |
+| [Send Direct Message to User](actions/send-direct-message-to-user.md) | create | Creates a direct message to a Pumble user. |
+| [Send Message to Channel](actions/send-message-to-channel.md) | create | Creates a new message in a Pumble channel. |
+| [Update Message](actions/update-message.md) | update | Updates the text of a Pumble message. |
 
 ### Reaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Reaction to Message](actions/add-reaction-to-message.md) | POST | Adds a reaction to a Pumble message. |
+| [Add Reaction to Message](actions/add-reaction-to-message.md) | create | Adds a reaction to a Pumble message. |
 
 ### Scheduled Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scheduled Message](actions/create-scheduled-message.md) | POST | Creates a scheduled message in Pumble. |
-| [Delete Scheduled Message](actions/delete-scheduled-message.md) | DELETE | Deletes a scheduled message from Pumble. |
-| [Get Scheduled Message](actions/get-scheduled-message.md) | GET | Retrieves a scheduled message from Pumble by ID. |
-| [List Scheduled Messages](actions/list-scheduled-messages.md) | GET | Retrieves scheduled messages from Pumble. |
-| [Update Scheduled Message](actions/update-scheduled-message.md) | PUT | Updates an existing scheduled message in Pumble. |
+| [Create Scheduled Message](actions/create-scheduled-message.md) | create | Creates a scheduled message in Pumble. |
+| [Delete Scheduled Message](actions/delete-scheduled-message.md) | delete | Deletes a scheduled message from Pumble. |
+| [Get Scheduled Message](actions/get-scheduled-message.md) | read | Retrieves a scheduled message from Pumble by ID. |
+| [List Scheduled Messages](actions/list-scheduled-messages.md) | read | Retrieves scheduled messages from Pumble. |
+| [Update Scheduled Message](actions/update-scheduled-message.md) | update | Updates an existing scheduled message in Pumble. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves current user details from Pumble. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from a Pumble workspace. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves current user details from Pumble. |
+| [List Users](actions/list-users.md) | read | Retrieves users from a Pumble workspace. |
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Cursion connection described in [au
 Retrieves a list of sites from Cursion.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cursion/latest/actions/list-sites?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cursion/actions/list-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cursion/latest/actions/list-sites?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cursion/actions/list-sites/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,20 +62,22 @@ See the full [List Sites action reference](actions/list-sites.md), or [try it in
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cursion/latest/actions/create-alert" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cursion/actions/create-alert/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "actions": {},
-  "expressions": {},
-  "name": "Ava Chen",
-  "siteId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "actions": {},
+    "expressions": {},
+    "name": "Ava Chen",
+    "siteId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cursion/latest/actions/create-alert', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cursion/actions/create-alert/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,10 +85,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cursion/
   },
   body: JSON.stringify({
     connectionId,
-    "actions": {},
-    "expressions": {},
-    "name": "Ava Chen",
-    "siteId": "string"
+    arguments: {
+      "actions": {},
+      "expressions": {},
+      "name": "Ava Chen",
+      "siteId": "string"
+    }
   })
 });
 

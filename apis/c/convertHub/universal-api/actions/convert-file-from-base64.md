@@ -3,27 +3,29 @@
 Creates a file conversion job from base64 content in ConvertHub.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/convert-file-from-base64
+POST https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/convert-file-from-base64/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ConvertHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ConvertHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/convert-file-from-base64" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/convert-file-from-base64/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileBase64": "JVBERi0xLjQKJcTl8uXr...",
-  "filename": "sample.pdf",
-  "targetFormat": "pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileBase64": "JVBERi0xLjQKJcTl8uXr...",
+    "filename": "sample.pdf",
+    "targetFormat": "pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/convert-file-from-base64', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/convert-file-from-base64/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/convertH
   },
   body: JSON.stringify({
     connectionId,
-    "fileBase64": "JVBERi0xLjQKJcTl8uXr...",
-    "filename": "sample.pdf",
-    "targetFormat": "pdf"
+    arguments: {
+      "fileBase64": "JVBERi0xLjQKJcTl8uXr...",
+      "filename": "sample.pdf",
+      "targetFormat": "pdf"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

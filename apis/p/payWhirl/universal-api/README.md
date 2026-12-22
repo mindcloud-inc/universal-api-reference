@@ -11,112 +11,117 @@ Manage PayWhirl customers, plans, subscriptions, invoices, charges, and saved ca
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test Connection](actions/test-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/payWhirl/latest/actions/test-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payWhirl/actions/test-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (41)
 
 ### Addresses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer Address](actions/create-customer-address.md) | POST | Creates a new customer address in PayWhirl. |
-| [Delete Customer Address](actions/delete-customer-address.md) | DELETE | Deletes an existing customer address from PayWhirl. |
-| [Get Customer Address](actions/get-customer-address.md) | GET | Retrieves a customer address from PayWhirl by ID. |
-| [List Customer Addresses](actions/list-customer-addresses.md) | GET | Retrieves a customer's addresses from PayWhirl. |
-| [Update Customer Address](actions/update-customer-address.md) | PUT | Updates an existing customer address in PayWhirl. |
+| [Create Customer Address](actions/create-customer-address.md) | create | Creates a new customer address in PayWhirl. |
+| [Delete Customer Address](actions/delete-customer-address.md) | delete | Deletes an existing customer address from PayWhirl. |
+| [Get Customer Address](actions/get-customer-address.md) | read | Retrieves a customer address from PayWhirl by ID. |
+| [List Customer Addresses](actions/list-customer-addresses.md) | read | Retrieves a customer's addresses from PayWhirl. |
+| [Update Customer Address](actions/update-customer-address.md) | update | Updates an existing customer address in PayWhirl. |
 
 ### Charges
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Charge](actions/create-charge.md) | POST | Creates a new charge in PayWhirl. |
-| [Get Charge](actions/get-charge.md) | GET | Retrieves a charge from PayWhirl by ID. |
+| [Create Charge](actions/create-charge.md) | create | Creates a new charge in PayWhirl. |
+| [Get Charge](actions/get-charge.md) | read | Retrieves a charge from PayWhirl by ID. |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Connection](actions/test-connection.md) | GET | Retrieves connection details from PayWhirl. |
+| [Test Connection](actions/test-connection.md) | read | Retrieves connection details from PayWhirl. |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in PayWhirl. |
-| [Delete Customer](actions/delete-customer.md) | DELETE | Deletes an existing customer from PayWhirl. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from PayWhirl by ID. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from PayWhirl. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in PayWhirl. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in PayWhirl. |
+| [Delete Customer](actions/delete-customer.md) | delete | Deletes an existing customer from PayWhirl. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from PayWhirl by ID. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from PayWhirl. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in PayWhirl. |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Promo To Invoice](actions/add-promo-to-invoice.md) | PUT | Adds a promo code to a PayWhirl invoice. |
-| [Change Invoice Payment Method](actions/change-invoice-payment-method.md) | PUT | Changes an invoice's payment method in PayWhirl. |
-| [Create Invoice](actions/create-invoice.md) | POST | Creates a new invoice in PayWhirl. |
-| [Delete Invoice](actions/delete-invoice.md) | DELETE | Deletes an existing invoice from PayWhirl. |
-| [Get Invoice](actions/get-invoice.md) | GET | Retrieves an invoice from PayWhirl by ID. |
-| [List Customer Invoices](actions/list-customer-invoices.md) | GET | Retrieves a customer's invoices from PayWhirl. |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from PayWhirl. |
-| [Mark Invoice As Paid](actions/mark-invoice-as-paid.md) | PUT | Marks an invoice as paid in PayWhirl. |
-| [Process Invoice](actions/process-invoice.md) | PUT | Processes an invoice in PayWhirl. |
-| [Remove Promo From Invoice](actions/remove-promo-from-invoice.md) | PUT | Removes a promo code from a PayWhirl invoice. |
-| [Update Invoice Items](actions/update-invoice-items.md) | PUT | Updates invoice line items in PayWhirl. |
-| [Update Invoice Next Payment Date](actions/update-invoice-next-payment-date.md) | PUT | Updates an invoice's next payment date in PayWhirl. |
+| [Add Promo To Invoice](actions/add-promo-to-invoice.md) | update | Adds a promo code to a PayWhirl invoice. |
+| [Change Invoice Payment Method](actions/change-invoice-payment-method.md) | update | Changes an invoice's payment method in PayWhirl. |
+| [Create Invoice](actions/create-invoice.md) | create | Creates a new invoice in PayWhirl. |
+| [Delete Invoice](actions/delete-invoice.md) | delete | Deletes an existing invoice from PayWhirl. |
+| [Get Invoice](actions/get-invoice.md) | read | Retrieves an invoice from PayWhirl by ID. |
+| [List Customer Invoices](actions/list-customer-invoices.md) | read | Retrieves a customer's invoices from PayWhirl. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from PayWhirl. |
+| [Mark Invoice As Paid](actions/mark-invoice-as-paid.md) | update | Marks an invoice as paid in PayWhirl. |
+| [Process Invoice](actions/process-invoice.md) | update | Processes an invoice in PayWhirl. |
+| [Remove Promo From Invoice](actions/remove-promo-from-invoice.md) | update | Removes a promo code from a PayWhirl invoice. |
+| [Update Invoice Items](actions/update-invoice-items.md) | update | Updates invoice line items in PayWhirl. |
+| [Update Invoice Next Payment Date](actions/update-invoice-next-payment-date.md) | update | Updates an invoice's next payment date in PayWhirl. |
 
 ### Payment Methods
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Card](actions/create-card.md) | POST | Creates a new card in PayWhirl. |
-| [Delete Card](actions/delete-card.md) | DELETE | Deletes an existing card from PayWhirl. |
-| [Get Card](actions/get-card.md) | GET | Retrieves a card from PayWhirl by ID. |
-| [List Customer Cards](actions/list-customer-cards.md) | GET | Retrieves a customer's cards from PayWhirl. |
+| [Create Card](actions/create-card.md) | create | Creates a new card in PayWhirl. |
+| [Delete Card](actions/delete-card.md) | delete | Deletes an existing card from PayWhirl. |
+| [Get Card](actions/get-card.md) | read | Retrieves a card from PayWhirl by ID. |
+| [List Customer Cards](actions/list-customer-cards.md) | read | Retrieves a customer's cards from PayWhirl. |
 
 ### Refunds
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Refund](actions/create-refund.md) | POST | Creates a refund for a PayWhirl charge. |
+| [Create Refund](actions/create-refund.md) | create | Creates a refund for a PayWhirl charge. |
 
 ### Subscribers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscribers](actions/list-subscribers.md) | GET | Retrieves subscribers from PayWhirl. |
+| [List Subscribers](actions/list-subscribers.md) | read | Retrieves subscribers from PayWhirl. |
 
 ### Subscription Plans
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Plan](actions/create-plan.md) | POST | Creates a new subscription plan in PayWhirl. |
-| [Get Plan](actions/get-plan.md) | GET | Retrieves a subscription plan from PayWhirl by ID. |
-| [List Plans](actions/list-plans.md) | GET | Retrieves subscription plans from PayWhirl. |
-| [Update Plan](actions/update-plan.md) | PUT | Updates an existing subscription plan in PayWhirl. |
+| [Create Plan](actions/create-plan.md) | create | Creates a new subscription plan in PayWhirl. |
+| [Get Plan](actions/get-plan.md) | read | Retrieves a subscription plan from PayWhirl by ID. |
+| [List Plans](actions/list-plans.md) | read | Retrieves subscription plans from PayWhirl. |
+| [Update Plan](actions/update-plan.md) | update | Updates an existing subscription plan in PayWhirl. |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Subscription](actions/cancel-subscription.md) | DELETE | Cancels a subscription in PayWhirl. |
-| [Create Subscription](actions/create-subscription.md) | POST | Creates a new subscription in PayWhirl. |
-| [Get Subscription](actions/get-subscription.md) | GET | Retrieves a subscription from PayWhirl by ID. |
-| [List Customer Subscriptions](actions/list-customer-subscriptions.md) | GET | Retrieves a customer's subscriptions from PayWhirl. |
-| [Update Subscription](actions/update-subscription.md) | PUT | Updates an existing subscription in PayWhirl. |
+| [Cancel Subscription](actions/cancel-subscription.md) | delete | Cancels a subscription in PayWhirl. |
+| [Create Subscription](actions/create-subscription.md) | create | Creates a new subscription in PayWhirl. |
+| [Get Subscription](actions/get-subscription.md) | read | Retrieves a subscription from PayWhirl by ID. |
+| [List Customer Subscriptions](actions/list-customer-subscriptions.md) | read | Retrieves a customer's subscriptions from PayWhirl. |
+| [Update Subscription](actions/update-subscription.md) | update | Updates an existing subscription in PayWhirl. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer Profile](actions/get-customer-profile.md) | GET | Retrieves a customer's profile from PayWhirl. |
+| [Get Customer Profile](actions/get-customer-profile.md) | read | Retrieves a customer's profile from PayWhirl. |
 

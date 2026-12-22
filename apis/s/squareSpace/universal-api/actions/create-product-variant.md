@@ -3,26 +3,28 @@
 Creates a product variant in Squarespace.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/create-product-variant
+POST https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/create-product-variant/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SquareSpace `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SquareSpace `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/create-product-variant" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/create-product-variant/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "sku": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "sku": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/squareSpace/latest/actions/create-product-variant', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/squareSpace/actions/create-product-variant/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/squareSp
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "sku": "string"
+    arguments: {
+      "id": "string",
+      "sku": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

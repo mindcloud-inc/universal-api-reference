@@ -7,18 +7,20 @@ These examples use the MindCloud API key and VoiceRSS (Independent Publisher) co
 Creates speech audio from text in VoiceRSS.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voiceRSSIndependentPublisher/latest/actions/convert-text-to-speech" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voiceRSSIndependentPublisher/actions/convert-text-to-speech/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "language": "en-us",
-  "source_text": "Hello, world!"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "language": "en-us",
+    "source_text": "Hello, world!"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceRSSIndependentPublisher/latest/actions/convert-text-to-speech', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voiceRSSIndependentPublisher/actions/convert-text-to-speech/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -26,8 +28,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceRSS
   },
   body: JSON.stringify({
     connectionId,
-    "language": "en-us",
-    "source_text": "Hello, world!"
+    arguments: {
+      "language": "en-us",
+      "source_text": "Hello, world!"
+    }
   })
 });
 

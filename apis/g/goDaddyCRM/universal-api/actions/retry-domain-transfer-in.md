@@ -3,27 +3,29 @@
 Retries a domain transfer into GoDaddy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/retry-domain-transfer-in
+POST https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/retry-domain-transfer-in/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GoDaddy CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GoDaddy CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/retry-domain-transfer-in" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/retry-domain-transfer-in/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": "string",
-  "domain": "string",
-  "authCode": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "string",
+    "domain": "string",
+    "authCode": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goDaddyCRM/latest/actions/retry-domain-transfer-in', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goDaddyCRM/actions/retry-domain-transfer-in/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goDaddyC
   },
   body: JSON.stringify({
     connectionId,
-    "customerId": "string",
-    "domain": "string",
-    "authCode": "string"
+    arguments: {
+      "customerId": "string",
+      "domain": "string",
+      "authCode": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

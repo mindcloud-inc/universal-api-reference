@@ -3,32 +3,44 @@
 Retrieves Storyblok stories for specific UUIDs.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/storyblok/latest/actions/list-stories-by-uui-ds
+POST https://connect.mindcloud.co/v2/universal/apps/storyblok/actions/list-stories-by-uui-ds/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Storyblok `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Storyblok `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/storyblok/latest/actions/list-stories-by-uui-ds?connectionId=$CONNECTION_ID&limit=25&offset=0&byUuids=5bc3a004-367a-4a89-a4bf-5330441590ff" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/storyblok/actions/list-stories-by-uui-ds/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "byUuids": "5bc3a004-367a-4a89-a4bf-5330441590ff"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "byUuids": "5bc3a004-367a-4a89-a4bf-5330441590ff"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/storyblok/latest/actions/list-stories-by-uui-ds?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/storyblok/actions/list-stories-by-uui-ds/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "byUuids": "5bc3a004-367a-4a89-a4bf-5330441590ff"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

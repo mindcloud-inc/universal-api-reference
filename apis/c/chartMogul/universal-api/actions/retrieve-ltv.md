@@ -3,29 +3,40 @@
 Retrieves LTV from ChartMogul.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/chartMogul/latest/actions/retrieve-ltv
+POST https://connect.mindcloud.co/v2/universal/apps/chartMogul/actions/retrieve-ltv/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChartMogul `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChartMogul `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chartMogul/latest/actions/retrieve-ltv?connectionId=$CONNECTION_ID&endDate=2026-03-01&startDate=2026-01-01" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chartMogul/actions/retrieve-ltv/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "endDate": "2026-03-01",
+    "startDate": "2026-01-01"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "endDate": "2026-03-01",
-  "startDate": "2026-01-01"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chartMogul/latest/actions/retrieve-ltv?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chartMogul/actions/retrieve-ltv/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "endDate": "2026-03-01",
+      "startDate": "2026-01-01"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,206 +11,211 @@ Invite candidates, review interviews, and manage hiring workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Positions](actions/list-positions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hireflix/latest/actions/list-positions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hireflix/actions/list-positions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List API Keys](actions/list-api-keys.md) | GET | Retrieves API keys from Hireflix. |
+| [List API Keys](actions/list-api-keys.md) | read | Retrieves API keys from Hireflix. |
 
 ### Interview
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Interview](actions/get-interview.md) | GET | Retrieves an interview from Hireflix. |
+| [Get Interview](actions/get-interview.md) | read | Retrieves an interview from Hireflix. |
 
 ### Interview Archive
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Interview](actions/archive-interview.md) | PUT | Archives or restores an interview in Hireflix. |
+| [Archive Interview](actions/archive-interview.md) | update | Archives or restores an interview in Hireflix. |
 
 ### Interview Candidate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Interview Candidate](actions/get-interview-candidate.md) | GET | Retrieves candidate details for an interview in Hireflix. |
+| [Get Interview Candidate](actions/get-interview-candidate.md) | read | Retrieves candidate details for an interview in Hireflix. |
 
 ### Interview Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Interview Comment](actions/add-interview-comment.md) | POST | Creates an interview comment in Hireflix. |
-| [List Interview Comments](actions/list-interview-comments.md) | GET | Retrieves comments for an interview in Hireflix. |
+| [Add Interview Comment](actions/add-interview-comment.md) | create | Creates an interview comment in Hireflix. |
+| [List Interview Comments](actions/list-interview-comments.md) | read | Retrieves comments for an interview in Hireflix. |
 
 ### Interview External Id
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Set Interview External ID](actions/set-interview-external-id.md) | PUT | Updates an interview external ID in Hireflix. |
+| [Set Interview External ID](actions/set-interview-external-id.md) | update | Updates an interview external ID in Hireflix. |
 
 ### Interview Finalist
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Mark Interview Finalist](actions/mark-interview-finalist.md) | PUT | Updates finalist status for an interview in Hireflix. |
+| [Mark Interview Finalist](actions/mark-interview-finalist.md) | update | Updates finalist status for an interview in Hireflix. |
 
 ### Interview Invitation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Invite Candidate To Interview](actions/invite-candidate-to-interview.md) | POST | Invites a candidate to an interview in Hireflix. |
+| [Invite Candidate To Interview](actions/invite-candidate-to-interview.md) | create | Invites a candidate to an interview in Hireflix. |
 
 ### Interview Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Interview Scores](actions/get-interview-scores.md) | GET | Retrieves scoring details for an interview in Hireflix. |
-| [Score Interview](actions/score-interview.md) | PUT | Updates an interview score in Hireflix. |
+| [Get Interview Scores](actions/get-interview-scores.md) | read | Retrieves scoring details for an interview in Hireflix. |
+| [Score Interview](actions/score-interview.md) | update | Updates an interview score in Hireflix. |
 
 ### Interview Share Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Interview Share Link](actions/create-interview-share-link.md) | POST | Creates a shareable interview link in Hireflix. |
-| [Remove Interview Share Link](actions/remove-interview-share-link.md) | DELETE | Deletes a shareable interview link from Hireflix. |
+| [Create Interview Share Link](actions/create-interview-share-link.md) | create | Creates a shareable interview link in Hireflix. |
+| [Remove Interview Share Link](actions/remove-interview-share-link.md) | delete | Deletes a shareable interview link from Hireflix. |
 
 ### Interview Step
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Interview Steps](actions/list-interview-steps.md) | GET | Retrieves steps for an interview in Hireflix. |
+| [List Interview Steps](actions/list-interview-steps.md) | read | Retrieves steps for an interview in Hireflix. |
 
 ### Interview Thumbnail
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Interview Thumbnails](actions/get-interview-thumbnails.md) | GET | Retrieves thumbnail images for an interview in Hireflix. |
+| [Get Interview Thumbnails](actions/get-interview-thumbnails.md) | read | Retrieves thumbnail images for an interview in Hireflix. |
 
 ### Interview Tracking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Interview Tracking](actions/get-interview-tracking.md) | GET | Retrieves tracking events for an interview in Hireflix. |
+| [Get Interview Tracking](actions/get-interview-tracking.md) | read | Retrieves tracking events for an interview in Hireflix. |
 
 ### Interview User Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Interview User Metadata](actions/get-interview-user-metadata.md) | GET | Retrieves user metadata for an interview in Hireflix. |
+| [Get Interview User Metadata](actions/get-interview-user-metadata.md) | read | Retrieves user metadata for an interview in Hireflix. |
 
 ### Permission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Permissions](actions/get-permissions.md) | GET | Retrieves account permissions from Hireflix. |
+| [Get Permissions](actions/get-permissions.md) | read | Retrieves account permissions from Hireflix. |
 
 ### Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Position](actions/get-position.md) | GET | Retrieves a position from Hireflix. |
-| [List Positions](actions/list-positions.md) | GET | Retrieves positions from Hireflix. |
+| [Get Position](actions/get-position.md) | read | Retrieves a position from Hireflix. |
+| [List Positions](actions/list-positions.md) | read | Retrieves positions from Hireflix. |
 
 ### Position Interview List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Position Interviews](actions/list-position-interviews.md) | GET | Retrieves interviews for a position in Hireflix. |
+| [List Position Interviews](actions/list-position-interviews.md) | read | Retrieves interviews for a position in Hireflix. |
 
 ### Position Interview Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Position Interview Stats](actions/get-position-interview-stats.md) | GET | Retrieves interview stats for a position in Hireflix. |
+| [Get Position Interview Stats](actions/get-position-interview-stats.md) | read | Retrieves interview stats for a position in Hireflix. |
 
 ### Position Public Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Position Public Submission Settings](actions/get-position-public-submission-settings.md) | GET | Retrieves public submission settings for a position in Hireflix. |
+| [Get Position Public Submission Settings](actions/get-position-public-submission-settings.md) | read | Retrieves public submission settings for a position in Hireflix. |
 
 ### Position Question
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Position Questions](actions/list-position-questions.md) | GET | Retrieves interview questions for a position in Hireflix. |
+| [List Position Questions](actions/list-position-questions.md) | read | Retrieves interview questions for a position in Hireflix. |
 
 ### Position Shareable Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Position Shareable Links](actions/list-position-shareable-links.md) | GET | Retrieves shareable links for a position in Hireflix. |
+| [List Position Shareable Links](actions/list-position-shareable-links.md) | read | Retrieves shareable links for a position in Hireflix. |
 
 ### Position Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Position Tags](actions/list-position-tags.md) | GET | Retrieves available position tags from Hireflix. |
-| [List Tags for Position](actions/list-tags-for-position.md) | GET | Retrieves tags assigned to a position in Hireflix. |
+| [List Position Tags](actions/list-position-tags.md) | read | Retrieves available position tags from Hireflix. |
+| [List Tags for Position](actions/list-tags-for-position.md) | read | Retrieves tags assigned to a position in Hireflix. |
 
 ### Position User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Position Users](actions/list-position-users.md) | GET | Retrieves users assigned to a position in Hireflix. |
+| [List Position Users](actions/list-position-users.md) | read | Retrieves users assigned to a position in Hireflix. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET | Retrieves a template by type from Hireflix. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates by type from Hireflix. |
+| [Get Template](actions/get-template.md) | read | Retrieves a template by type from Hireflix. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates by type from Hireflix. |
 
 ### Theme
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Theme](actions/get-theme.md) | GET | Retrieves a theme from Hireflix. |
-| [List Themes](actions/list-themes.md) | GET | Retrieves themes from Hireflix. |
+| [Get Theme](actions/get-theme.md) | read | Retrieves a theme from Hireflix. |
+| [List Themes](actions/list-themes.md) | read | Retrieves themes from Hireflix. |
 
 ### Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage](actions/get-usage.md) | GET | Retrieves account usage metrics from Hireflix. |
+| [Get Usage](actions/get-usage.md) | read | Retrieves account usage metrics from Hireflix. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User Info](actions/get-current-user-info.md) | GET | Retrieves current user info from Hireflix. |
+| [Get Current User Info](actions/get-current-user-info.md) | read | Retrieves current user info from Hireflix. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Hireflix. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from Hireflix. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Hireflix. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Hireflix. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Hireflix. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from Hireflix. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Hireflix. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Hireflix. |
 
 ### Webhook Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhook Logs](actions/list-webhook-logs.md) | GET | Retrieves webhook logs from Hireflix. |
+| [List Webhook Logs](actions/list-webhook-logs.md) | read | Retrieves webhook logs from Hireflix. |
 
 ### Webhook Secret
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Webhook Secret Key](actions/get-webhook-secret-key.md) | GET | Retrieves the webhook secret key from Hireflix. |
+| [Get Webhook Secret Key](actions/get-webhook-secret-key.md) | read | Retrieves the webhook secret key from Hireflix. |
 

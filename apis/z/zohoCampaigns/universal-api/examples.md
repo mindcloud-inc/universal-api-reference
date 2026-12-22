@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Zoho Campaigns connection described
 Retrieves mailing lists from Zoho Campaigns.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoCampaigns/latest/actions/list-mailing-lists?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCampaigns/actions/list-mailing-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoCampaigns/latest/actions/list-mailing-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCampaigns/actions/list-mailing-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -77,18 +86,20 @@ See the full [List Mailing Lists action reference](actions/list-mailing-lists.md
 Adds contacts to a Zoho Campaigns list in bulk.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoCampaigns/latest/actions/add-list-contacts-in-bulk" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCampaigns/actions/add-list-contacts-in-bulk/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listKey": "string",
-  "emailIds": "alice@example.com,bob@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listKey": "string",
+    "emailIds": "alice@example.com,bob@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCampaigns/latest/actions/add-list-contacts-in-bulk', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCampaigns/actions/add-list-contacts-in-bulk/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -96,8 +107,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCamp
   },
   body: JSON.stringify({
     connectionId,
-    "listKey": "string",
-    "emailIds": "alice@example.com,bob@example.com"
+    arguments: {
+      "listKey": "string",
+      "emailIds": "alice@example.com,bob@example.com"
+    }
   })
 });
 

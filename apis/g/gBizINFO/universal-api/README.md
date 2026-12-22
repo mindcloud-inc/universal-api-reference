@@ -11,22 +11,29 @@ Search and monitor Japanese corporate records and filings
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company (v2)](actions/get-company-v2.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gBizINFO/latest/actions/get-company-v2?connectionId=$CONNECTION_ID&corporateNumber=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gBizINFO/actions/get-company-v2/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "corporateNumber": "string"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company (v2)](actions/get-company-v2.md) | GET | Retrieves company details from gBizINFO by corporate number. |
+| [Get Company (v2)](actions/get-company-v2.md) | read | Retrieves company details from gBizINFO by corporate number. |
 

@@ -11,121 +11,126 @@ Manage social publishing, media, campaigns, and reports
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendible/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendible/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Attachments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Abort Upload](actions/abort-upload.md) | DELETE |  |
-| [Complete Upload](actions/complete-upload.md) | PUT |  |
-| [Create Media](actions/create-media.md) | POST |  |
-| [Create Upload Intent](actions/create-upload-intent.md) | POST |  |
-| [Delete Media](actions/delete-media.md) | DELETE |  |
-| [Get Media](actions/get-media.md) | GET |  |
-| [List Media](actions/list-media.md) | GET |  |
-| [List Recent Media](actions/list-recent-media.md) | GET |  |
-| [Rename Media](actions/rename-media.md) | PUT |  |
-| [Search Images](actions/search-images.md) | GET |  |
+| [Abort Upload](actions/abort-upload.md) | delete |  |
+| [Complete Upload](actions/complete-upload.md) | update |  |
+| [Create Media](actions/create-media.md) | create |  |
+| [Create Upload Intent](actions/create-upload-intent.md) | create |  |
+| [Delete Media](actions/delete-media.md) | delete |  |
+| [Get Media](actions/get-media.md) | read |  |
+| [List Media](actions/list-media.md) | read |  |
+| [List Recent Media](actions/list-recent-media.md) | read |  |
+| [Rename Media](actions/rename-media.md) | update |  |
+| [Search Images](actions/search-images.md) | read |  |
 
 ### Calendar Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Holidays](actions/list-holidays.md) | GET |  |
+| [List Holidays](actions/list-holidays.md) | read |  |
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign](actions/get-campaign.md) | GET |  |
-| [Get Campaign Overview](actions/get-campaign-overview.md) | GET |  |
-| [List Campaigns](actions/list-campaigns.md) | GET |  |
+| [Get Campaign](actions/get-campaign.md) | read |  |
+| [Get Campaign Overview](actions/get-campaign-overview.md) | read |  |
+| [List Campaigns](actions/list-campaigns.md) | read |  |
 
 ### Channels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET |  |
-| [List Accounts](actions/list-accounts.md) | GET |  |
+| [Get Account](actions/get-account.md) | read |  |
+| [List Accounts](actions/list-accounts.md) | read |  |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Media Library](actions/create-media-library.md) | POST |  |
-| [Delete Media Library](actions/delete-media-library.md) | DELETE |  |
-| [List Media Libraries](actions/list-media-libraries.md) | GET |  |
-| [Rename Media Library](actions/rename-media-library.md) | PUT |  |
+| [Create Media Library](actions/create-media-library.md) | create |  |
+| [Delete Media Library](actions/delete-media-library.md) | delete |  |
+| [List Media Libraries](actions/list-media-libraries.md) | read |  |
+| [Rename Media Library](actions/rename-media-library.md) | update |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate AI Content Variation](actions/generate-ai-content-variation.md) | GET |  |
-| [Generate AI Text](actions/generate-ai-text.md) | GET |  |
-| [Get Calendar Message](actions/get-calendar-message.md) | GET |  |
-| [List Calendar Messages](actions/list-calendar-messages.md) | GET |  |
-| [List Calendar Summary](actions/list-calendar-summary.md) | GET |  |
-| [Reschedule Message](actions/reschedule-message.md) | PUT |  |
-| [Resolve Message Recipients](actions/resolve-message-recipients.md) | PUT |  |
+| [Generate AI Content Variation](actions/generate-ai-content-variation.md) | read |  |
+| [Generate AI Text](actions/generate-ai-text.md) | read |  |
+| [Get Calendar Message](actions/get-calendar-message.md) | read |  |
+| [List Calendar Messages](actions/list-calendar-messages.md) | read |  |
+| [List Calendar Summary](actions/list-calendar-summary.md) | read |  |
+| [Reschedule Message](actions/reschedule-message.md) | update |  |
+| [Resolve Message Recipients](actions/resolve-message-recipients.md) | update |  |
 
 ### Notifications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reminders](actions/list-reminders.md) | GET |  |
+| [List Reminders](actions/list-reminders.md) | read |  |
 
 ### Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Link Preview](actions/get-link-preview.md) | GET |  |
+| [Get Link Preview](actions/get-link-preview.md) | read |  |
 
 ### Queues
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Queues](actions/list-queues.md) | GET |  |
+| [List Queues](actions/list-queues.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Audience Report](actions/get-campaign-audience-report.md) | GET |  |
-| [Get Campaign Overview Report](actions/get-campaign-overview-report.md) | GET |  |
-| [Get Campaign Posts Report](actions/get-campaign-posts-report.md) | GET |  |
-| [Get TikTok Report](actions/get-tik-tok-report.md) | GET |  |
-| [List Quick Reports](actions/list-quick-reports.md) | GET |  |
+| [Get Campaign Audience Report](actions/get-campaign-audience-report.md) | read |  |
+| [Get Campaign Overview Report](actions/get-campaign-overview-report.md) | read |  |
+| [Get Campaign Posts Report](actions/get-campaign-posts-report.md) | read |  |
+| [Get TikTok Report](actions/get-tik-tok-report.md) | read |  |
+| [List Quick Reports](actions/list-quick-reports.md) | read |  |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Disable Feature Tag](actions/disable-feature-tag.md) | DELETE |  |
-| [Enable Feature Tag](actions/enable-feature-tag.md) | POST |  |
-| [List Togglable Features](actions/list-togglable-features.md) | GET |  |
+| [Disable Feature Tag](actions/disable-feature-tag.md) | delete |  |
+| [Enable Feature Tag](actions/enable-feature-tag.md) | create |  |
+| [List Togglable Features](actions/list-togglable-features.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET |  |
+| [List Users](actions/list-users.md) | read |  |
 
 ### Views
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Filters](actions/list-filters.md) | GET |  |
+| [List Filters](actions/list-filters.md) | read |  |
 

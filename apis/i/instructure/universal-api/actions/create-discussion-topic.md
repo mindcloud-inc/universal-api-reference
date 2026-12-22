@@ -3,26 +3,28 @@
 Creates a new discussion topic in Instructure Canvas.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/instructure/latest/actions/create-discussion-topic
+POST https://connect.mindcloud.co/v2/universal/apps/instructure/actions/create-discussion-topic/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Instructure `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Instructure `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/instructure/latest/actions/create-discussion-topic" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/instructure/actions/create-discussion-topic/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "courseId": "1",
-  "title": "MindCloud Validation Discussion"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "courseId": "1",
+    "title": "MindCloud Validation Discussion"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/instructure/latest/actions/create-discussion-topic', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/instructure/actions/create-discussion-topic/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/instruct
   },
   body: JSON.stringify({
     connectionId,
-    "courseId": "1",
-    "title": "MindCloud Validation Discussion"
+    arguments: {
+      "courseId": "1",
+      "title": "MindCloud Validation Discussion"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

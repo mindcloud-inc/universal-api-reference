@@ -3,25 +3,27 @@
 Creates a new search in Olostep.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/olostep/latest/actions/create-search
+POST https://connect.mindcloud.co/v2/universal/apps/olostep/actions/create-search/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Olostep `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Olostep `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/olostep/latest/actions/create-search" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/olostep/actions/create-search/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": "best AI web scraping tools"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "best AI web scraping tools"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/olostep/latest/actions/create-search', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/olostep/actions/create-search/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/olostep/
   },
   body: JSON.stringify({
     connectionId,
-    "query": "best AI web scraping tools"
+    arguments: {
+      "query": "best AI web scraping tools"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

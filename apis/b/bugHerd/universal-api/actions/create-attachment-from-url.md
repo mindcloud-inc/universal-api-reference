@@ -3,28 +3,30 @@
 Creates a task attachment from a URL in BugHerd.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bugHerd/latest/actions/create-attachment-from-url
+POST https://connect.mindcloud.co/v2/universal/apps/bugHerd/actions/create-attachment-from-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BugHerd `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BugHerd `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bugHerd/latest/actions/create-attachment-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bugHerd/actions/create-attachment-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "project_id": "511891",
-  "task_id": "29003679",
-  "attachment.file_name": "sample.png",
-  "attachment.url": "https://httpbin.org/image/png"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project_id": "511891",
+    "task_id": "29003679",
+    "attachment.file_name": "sample.png",
+    "attachment.url": "https://httpbin.org/image/png"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bugHerd/latest/actions/create-attachment-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bugHerd/actions/create-attachment-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bugHerd/
   },
   body: JSON.stringify({
     connectionId,
-    "project_id": "511891",
-    "task_id": "29003679",
-    "attachment.file_name": "sample.png",
-    "attachment.url": "https://httpbin.org/image/png"
+    arguments: {
+      "project_id": "511891",
+      "task_id": "29003679",
+      "attachment.file_name": "sample.png",
+      "attachment.url": "https://httpbin.org/image/png"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

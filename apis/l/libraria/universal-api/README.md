@@ -11,31 +11,39 @@ Query libraries, manage documents, and embed AI assistants
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Document](actions/get-document.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/libraria/latest/actions/get-document?connectionId=$CONNECTION_ID&libraryId=string&documentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/libraria/actions/get-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "libraryId": "string",
+    "documentId": "string"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Document](actions/add-document.md) | POST | Add a new document to your library via scraping or raw text. |
-| [Delete Document](actions/delete-document.md) | DELETE | Delete a document from a library. |
-| [Get Document](actions/get-document.md) | GET | Get a document from a library. |
+| [Add Document](actions/add-document.md) | create | Add a new document to your library via scraping or raw text. |
+| [Delete Document](actions/delete-document.md) | delete | Delete a document from a library. |
+| [Get Document](actions/get-document.md) | read | Get a document from a library. |
 
 ### Queries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Query](actions/create-query.md) | POST | Make queries to a specific chatbot or library. |
-| [Create Query (Legacy)](actions/create-query-legacy.md) | POST | Given a query and an optional conversation ID, get a response from your library. |
+| [Create Query](actions/create-query.md) | create | Make queries to a specific chatbot or library. |
+| [Create Query (Legacy)](actions/create-query-legacy.md) | create | Given a query and an optional conversation ID, get a response from your library. |
 

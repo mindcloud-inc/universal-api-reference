@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zeo Route Planner connection descri
 Retrieves drivers from Zeo Route Planner.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zeoRoutePlanner/latest/actions/list-drivers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zeoRoutePlanner/actions/list-drivers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zeoRoutePlanner/latest/actions/list-drivers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zeoRoutePlanner/actions/list-drivers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,23 +62,25 @@ See the full [List Drivers action reference](actions/list-drivers.md), or [try i
 Creates a new driver in Zeo Route Planner.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zeoRoutePlanner/latest/actions/create-driver" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zeoRoutePlanner/actions/create-driver/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zeoRoutePlanner/latest/actions/create-driver', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zeoRoutePlanner/actions/create-driver/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

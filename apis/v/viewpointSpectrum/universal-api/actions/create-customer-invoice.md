@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/viewpointSpectrum/latest/actions/create-customer-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/viewpointSpectrum/actions/create-customer-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Viewpoint Spectrum `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Viewpoint Spectrum `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/viewpointSpectrum/latest/actions/create-customer-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointSpectrum/actions/create-customer-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "gLDate": "string",
-  "batchCode": "string",
-  "customerCode": "string",
-  "transactionType": "string",
-  "invoiceDate": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "gLDate": "string",
+    "batchCode": "string",
+    "customerCode": "string",
+    "transactionType": "string",
+    "invoiceDate": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpointSpectrum/latest/actions/create-customer-invoice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointSpectrum/actions/create-customer-invoice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpoin
   },
   body: JSON.stringify({
     connectionId,
-    "gLDate": "string",
-    "batchCode": "string",
-    "customerCode": "string",
-    "transactionType": "string",
-    "invoiceDate": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "gLDate": "string",
+      "batchCode": "string",
+      "customerCode": "string",
+      "transactionType": "string",
+      "invoiceDate": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

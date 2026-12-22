@@ -11,22 +11,27 @@ Popup Maker integration built from the provider's verified connect flow and offi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Connect Account and List Popups](actions/connect-account-and-list-popups.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/popupMaker/latest/actions/connect-account-and-list-popups?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/popupMaker/actions/connect-account-and-list-popups/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (1)
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Connect Account and List Popups](actions/connect-account-and-list-popups.md) | GET | Retrieves connected account details and popups from Popup Maker. |
+| [Connect Account and List Popups](actions/connect-account-and-list-popups.md) | read | Retrieves connected account details and popups from Popup Maker. |
 

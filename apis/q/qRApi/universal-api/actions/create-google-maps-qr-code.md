@@ -3,26 +3,28 @@
 Creates a QR code for a Google Maps location in QR Api.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/qRApi/latest/actions/create-google-maps-qr-code
+POST https://connect.mindcloud.co/v2/universal/apps/qRApi/actions/create-google-maps-qr-code/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QR Api `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QR Api `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qRApi/latest/actions/create-google-maps-qr-code" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qRApi/actions/create-google-maps-qr-code/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "latitude": "37.7749",
-  "longitude": "-122.4194"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "latitude": "37.7749",
+    "longitude": "-122.4194"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qRApi/latest/actions/create-google-maps-qr-code', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qRApi/actions/create-google-maps-qr-code/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qRApi/la
   },
   body: JSON.stringify({
     connectionId,
-    "latitude": "37.7749",
-    "longitude": "-122.4194"
+    arguments: {
+      "latitude": "37.7749",
+      "longitude": "-122.4194"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,88 +11,93 @@ App-scoped Rownd Data Privacy and account-management API wrapper for profiles, g
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Sample User Profile Data](actions/get-sample-user-profile-data.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rowndDataPrivacy/latest/actions/get-sample-user-profile-data?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rowndDataPrivacy/actions/get-sample-user-profile-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (32)
 
 ### Authentication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve JWK Set](actions/retrieve-jwk-set.md) | GET |  |
-| [Retrieve OIDC Configuration](actions/retrieve-oidc-configuration.md) | GET |  |
+| [Retrieve JWK Set](actions/retrieve-jwk-set.md) | read |  |
+| [Retrieve OIDC Configuration](actions/retrieve-oidc-configuration.md) | read |  |
 
 ### Group Invites
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group Invite](actions/create-group-invite.md) | POST |  |
-| [Delete Group Invite](actions/delete-group-invite.md) | DELETE |  |
-| [List Group Invites](actions/list-group-invites.md) | GET |  |
-| [Retrieve Group Invite](actions/retrieve-group-invite.md) | GET |  |
-| [Update Group Invite](actions/update-group-invite.md) | PUT |  |
+| [Create Group Invite](actions/create-group-invite.md) | create |  |
+| [Delete Group Invite](actions/delete-group-invite.md) | delete |  |
+| [List Group Invites](actions/list-group-invites.md) | read |  |
+| [Retrieve Group Invite](actions/retrieve-group-invite.md) | read |  |
+| [Update Group Invite](actions/update-group-invite.md) | update |  |
 
 ### Group Members
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group Member](actions/create-group-member.md) | POST |  |
-| [Delete Group Member](actions/delete-group-member.md) | DELETE |  |
-| [List Group Members](actions/list-group-members.md) | GET |  |
-| [Retrieve Group Member](actions/retrieve-group-member.md) | GET |  |
-| [Update Group Member](actions/update-group-member.md) | PUT |  |
+| [Create Group Member](actions/create-group-member.md) | create |  |
+| [Delete Group Member](actions/delete-group-member.md) | delete |  |
+| [List Group Members](actions/list-group-members.md) | read |  |
+| [Retrieve Group Member](actions/retrieve-group-member.md) | read |  |
+| [Update Group Member](actions/update-group-member.md) | update |  |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST |  |
-| [Delete Group](actions/delete-group.md) | DELETE |  |
-| [List Groups](actions/list-groups.md) | GET |  |
-| [Retrieve Group](actions/retrieve-group.md) | GET |  |
-| [Update Group](actions/update-group.md) | PUT |  |
+| [Create Group](actions/create-group.md) | create |  |
+| [Delete Group](actions/delete-group.md) | delete |  |
+| [List Groups](actions/list-groups.md) | read |  |
+| [Retrieve Group](actions/retrieve-group.md) | read |  |
+| [Update Group](actions/update-group.md) | update |  |
 
 ### Magic Links
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Magic Link](actions/create-magic-link.md) | POST |  |
+| [Create Magic Link](actions/create-magic-link.md) | create |  |
 
 ### Oidc Clients
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create OIDC Client](actions/create-oidc-client.md) | POST |  |
-| [Delete OIDC Client](actions/delete-oidc-client.md) | DELETE |  |
-| [List OIDC Clients](actions/list-oidc-clients.md) | GET |  |
-| [Retrieve OIDC Client](actions/retrieve-oidc-client.md) | GET |  |
-| [Update OIDC Client](actions/update-oidc-client.md) | PUT |  |
+| [Create OIDC Client](actions/create-oidc-client.md) | create |  |
+| [Delete OIDC Client](actions/delete-oidc-client.md) | delete |  |
+| [List OIDC Clients](actions/list-oidc-clients.md) | read |  |
+| [Retrieve OIDC Client](actions/retrieve-oidc-client.md) | read |  |
+| [Update OIDC Client](actions/update-oidc-client.md) | update |  |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete User Profile](actions/delete-user-profile.md) | DELETE |  |
-| [Get Sample User Profile Data](actions/get-sample-user-profile-data.md) | GET |  |
-| [Insert or Update User Profile Data](actions/insert-or-update-user-profile-data.md) | POST |  |
-| [List User Profiles](actions/list-user-profiles.md) | GET |  |
-| [Retrieve User Profile](actions/retrieve-user-profile.md) | GET |  |
-| [Retrieve User Profile Field](actions/retrieve-user-profile-field.md) | GET |  |
-| [Update User Profile Data](actions/update-user-profile-data.md) | PUT |  |
-| [Update User Profile Field](actions/update-user-profile-field.md) | PUT |  |
+| [Delete User Profile](actions/delete-user-profile.md) | delete |  |
+| [Get Sample User Profile Data](actions/get-sample-user-profile-data.md) | read |  |
+| [Insert or Update User Profile Data](actions/insert-or-update-user-profile-data.md) | create |  |
+| [List User Profiles](actions/list-user-profiles.md) | read |  |
+| [Retrieve User Profile](actions/retrieve-user-profile.md) | read |  |
+| [Retrieve User Profile Field](actions/retrieve-user-profile-field.md) | read |  |
+| [Update User Profile Data](actions/update-user-profile-data.md) | update |  |
+| [Update User Profile Field](actions/update-user-profile-field.md) | update |  |
 
 ### User Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Revoke User Sessions](actions/revoke-user-sessions.md) | PUT |  |
+| [Revoke User Sessions](actions/revoke-user-sessions.md) | update |  |
 

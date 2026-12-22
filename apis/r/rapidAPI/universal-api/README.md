@@ -11,61 +11,66 @@ RapidAPI Enterprise Hub REST Platform API draft wrapper for the publicly documen
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Apps](actions/list-apps.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rapidAPI/latest/actions/list-apps?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rapidAPI/actions/list-apps/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Api
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List APIs](actions/list-apis.md) | GET | Retrieves APIs from RapidAPI. |
+| [List APIs](actions/list-apis.md) | read | Retrieves APIs from RapidAPI. |
 
 ### API Keys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List App Keys](actions/list-app-keys.md) | GET | Retrieves app keys from RapidAPI. |
+| [List App Keys](actions/list-app-keys.md) | read | Retrieves app keys from RapidAPI. |
 
 ### Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get App](actions/get-app.md) | GET | Retrieves app details from RapidAPI. |
-| [List Apps](actions/list-apps.md) | GET | Retrieves apps from RapidAPI. |
+| [Get App](actions/get-app.md) | read | Retrieves app details from RapidAPI. |
+| [List Apps](actions/list-apps.md) | read | Retrieves apps from RapidAPI. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves organizations from RapidAPI. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves organizations from RapidAPI. |
 
 ### Roles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Entity Roles](actions/list-entity-roles.md) | GET | Retrieves roles for an entity in RapidAPI. |
+| [List Entity Roles](actions/list-entity-roles.md) | read | Retrieves roles for an entity in RapidAPI. |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organization Teams](actions/list-organization-teams.md) | GET | Retrieves teams for a RapidAPI organization. |
-| [List User Teams](actions/list-user-teams.md) | GET | Retrieves teams for a RapidAPI user. |
+| [List Organization Teams](actions/list-organization-teams.md) | read | Retrieves teams for a RapidAPI organization. |
+| [List User Teams](actions/list-user-teams.md) | read | Retrieves teams for a RapidAPI user. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from RapidAPI. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in RapidAPI. |
+| [List Users](actions/list-users.md) | read | Retrieves users from RapidAPI. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in RapidAPI. |
 

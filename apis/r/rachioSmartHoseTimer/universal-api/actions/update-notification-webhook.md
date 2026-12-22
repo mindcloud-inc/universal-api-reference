@@ -3,41 +3,45 @@
 Updates an existing notification webhook in Rachio.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/rachioSmartHoseTimer/latest/actions/update-notification-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/rachioSmartHoseTimer/actions/update-notification-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rachio Smart Hose Timer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rachio Smart Hose Timer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rachioSmartHoseTimer/latest/actions/update-notification-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rachioSmartHoseTimer/actions/update-notification-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "device.id": "string",
-  "eventTypes[]": [
-    {}
-  ],
-  "id": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "device.id": "string",
+    "eventTypes[]": [
+      {}
+    ],
+    "id": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rachioSmartHoseTimer/latest/actions/update-notification-webhook', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rachioSmartHoseTimer/actions/update-notification-webhook/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "device.id": "string",
-    "eventTypes[]": [{}],
-    "id": "string",
-    "url": "https://example.com"
+    arguments: {
+      "device.id": "string",
+      "eventTypes[]": [{}],
+      "id": "string",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

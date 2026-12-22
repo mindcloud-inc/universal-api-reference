@@ -11,34 +11,41 @@ Beatoven AI lets you generate AI music tracks from text prompts and check compos
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Task Status](actions/get-task-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/beatovenAI/latest/actions/get-task-status?connectionId=$CONNECTION_ID&taskId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beatovenAI/actions/get-task-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Task Status](actions/get-task-status.md) | GET | Retrieves composition task status from Beatoven AI. |
+| [Get Task Status](actions/get-task-status.md) | read | Retrieves composition task status from Beatoven AI. |
 
 ### Track
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Track](actions/create-track.md) | POST | Creates a new track in Beatoven AI from a text prompt. |
+| [Create Track](actions/create-track.md) | create | Creates a new track in Beatoven AI from a text prompt. |
 
 ### Track Composition
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Compose Track](actions/compose-track.md) | POST | Starts track composition in Beatoven AI from a text prompt. |
+| [Compose Track](actions/compose-track.md) | create | Starts track composition in Beatoven AI from a text prompt. |
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and TalentHR connection described in [a
 Retrieves the employee directory from TalentHR.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/talentHR/latest/actions/get-directory?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/talentHR/actions/get-directory/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/talentHR/latest/actions/get-directory?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/talentHR/actions/get-directory/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -76,17 +85,19 @@ See the full [Get Directory action reference](actions/get-directory.md), or [try
 Creates a new benefit category in TalentHR.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/talentHR/latest/actions/create-benefit-category" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/talentHR/actions/create-benefit-category/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/talentHR/latest/actions/create-benefit-category', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/talentHR/actions/create-benefit-category/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -94,7 +105,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/talentHR
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

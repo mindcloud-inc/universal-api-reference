@@ -7,21 +7,30 @@ These examples use the MindCloud API key and LiveChat connection described in [a
 Retrieves accessible chat summaries from LiveChat.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/liveChat/latest/actions/list-chats?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/liveChat/actions/list-chats/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/liveChat/latest/actions/list-chats?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/liveChat/actions/list-chats/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -152,31 +161,35 @@ See the full [List Chats action reference](actions/list-chats.md), or [try it in
 Updates a chat by adding a user in LiveChat.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/liveChat/latest/actions/add-user-to-chat" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/liveChat/actions/add-user-to-chat/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatId": "string",
-  "userId": "string",
-  "userType": "string",
-  "visibility": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatId": "string",
+    "userId": "string",
+    "userType": "string",
+    "visibility": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/liveChat/latest/actions/add-user-to-chat', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/liveChat/actions/add-user-to-chat/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "chatId": "string",
-    "userId": "string",
-    "userType": "string",
-    "visibility": "string"
+    arguments: {
+      "chatId": "string",
+      "userId": "string",
+      "userType": "string",
+      "visibility": "string"
+    }
   })
 });
 

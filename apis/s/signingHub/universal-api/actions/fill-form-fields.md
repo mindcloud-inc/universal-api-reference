@@ -3,35 +3,39 @@
 Fills form fields in SigningHub.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/fill-form-fields
+POST https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/fill-form-fields/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SigningHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SigningHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/fill-form-fields" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/fill-form-fields/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "packageId": 1,
-  "documentId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "packageId": 1,
+    "documentId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signingHub/latest/actions/fill-form-fields', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signingHub/actions/fill-form-fields/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "packageId": 1,
-    "documentId": 1
+    arguments: {
+      "packageId": 1,
+      "documentId": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

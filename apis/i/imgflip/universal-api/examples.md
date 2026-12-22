@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Imgflip connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/imgflip/latest/actions/list-popular-memes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imgflip/actions/list-popular-memes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/imgflip/latest/actions/list-popular-memes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/imgflip/actions/list-popular-memes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +59,21 @@ See the full [List Popular Memes action reference](actions/list-popular-memes.md
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/imgflip/latest/actions/caption-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/imgflip/actions/caption-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "string",
-  "text0": "string",
-  "text1": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "string",
+    "text0": "string",
+    "text1": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/imgflip/latest/actions/caption-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/imgflip/actions/caption-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/imgflip/
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "string",
-    "text0": "string",
-    "text1": "string"
+    arguments: {
+      "templateId": "string",
+      "text0": "string",
+      "text1": "string"
+    }
   })
 });
 

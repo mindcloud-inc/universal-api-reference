@@ -3,29 +3,40 @@
 Retrieves a page property item from Notion.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/notion/latest/actions/retrieve-page-property-item
+POST https://connect.mindcloud.co/v2/universal/apps/notion/actions/retrieve-page-property-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Notion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Notion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/notion/latest/actions/retrieve-page-property-item?connectionId=$CONNECTION_ID&page_id=string&property_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/notion/actions/retrieve-page-property-item/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "page_id": "string",
+    "property_id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "page_id": "string",
-  "property_id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/notion/latest/actions/retrieve-page-property-item?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/notion/actions/retrieve-page-property-item/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "page_id": "string",
+      "property_id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

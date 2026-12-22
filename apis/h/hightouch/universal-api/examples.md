@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Hightouch connection described in [
 Retrieves destinations from Hightouch.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hightouch/latest/actions/list-destinations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hightouch/actions/list-destinations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hightouch/latest/actions/list-destinations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hightouch/actions/list-destinations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,20 +60,22 @@ See the full [List Destinations action reference](actions/list-destinations.md),
 Creates a decision engine message in Hightouch.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hightouch/latest/actions/create-decision-engine-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hightouch/actions/create-decision-engine-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "flowId": "string",
-  "name": "Ava Chen",
-  "channelId": "string",
-  "config": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "flowId": "string",
+    "name": "Ava Chen",
+    "channelId": "string",
+    "config": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hightouch/latest/actions/create-decision-engine-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hightouch/actions/create-decision-engine-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,10 +83,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hightouc
   },
   body: JSON.stringify({
     connectionId,
-    "flowId": "string",
-    "name": "Ava Chen",
-    "channelId": "string",
-    "config": {}
+    arguments: {
+      "flowId": "string",
+      "name": "Ava Chen",
+      "channelId": "string",
+      "config": {}
+    }
   })
 });
 

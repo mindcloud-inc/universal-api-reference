@@ -11,36 +11,41 @@ Search, enrich, and monitor contacts and companies with the official Lusha API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Usage](actions/get-account-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lushaConnect/latest/actions/get-account-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lushaConnect/actions/get-account-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Companies](actions/search-companies.md) | GET | Finds companies in Lusha Connect by enrichment inputs. |
-| [Search Prospecting Companies](actions/search-prospecting-companies.md) | GET | Finds prospecting companies in Lusha Connect by filters. |
+| [Search Companies](actions/search-companies.md) | read | Finds companies in Lusha Connect by enrichment inputs. |
+| [Search Prospecting Companies](actions/search-prospecting-companies.md) | read | Finds prospecting companies in Lusha Connect by filters. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Contacts](actions/search-contacts.md) | GET | Finds contacts in Lusha Connect by enrichment inputs. |
-| [Search Prospecting Contacts](actions/search-prospecting-contacts.md) | GET | Finds prospecting contacts in Lusha Connect by filters. |
+| [Search Contacts](actions/search-contacts.md) | read | Finds contacts in Lusha Connect by enrichment inputs. |
+| [Search Prospecting Contacts](actions/search-prospecting-contacts.md) | read | Finds prospecting contacts in Lusha Connect by filters. |
 
 ### Service Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Usage](actions/get-account-usage.md) | GET | Retrieves account usage statistics from Lusha Connect. |
+| [Get Account Usage](actions/get-account-usage.md) | read | Retrieves account usage statistics from Lusha Connect. |
 

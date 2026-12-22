@@ -3,37 +3,41 @@
 Validates a Go4Clients two-factor authentication code.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/validate2-fa-challenge
+POST https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/validate2-fa-challenge/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Go4Clients `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Go4Clients `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/validate2-fa-challenge" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/validate2-fa-challenge/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "application": "MindCloud",
-  "key": "57311224477",
-  "code": "1700"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "application": "MindCloud",
+    "key": "57311224477",
+    "code": "1700"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/validate2-fa-challenge', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/validate2-fa-challenge/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "application": "MindCloud",
-    "key": "57311224477",
-    "code": "1700"
+    arguments: {
+      "application": "MindCloud",
+      "key": "57311224477",
+      "code": "1700"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

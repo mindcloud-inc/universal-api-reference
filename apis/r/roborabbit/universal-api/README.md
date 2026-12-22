@@ -11,49 +11,54 @@ Run browser automation tasks and retrieve task outputs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/roborabbit/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/roborabbit/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves account status and quota usage from Roborabbit. |
+| [Get Account](actions/get-account.md) | read | Retrieves account status and quota usage from Roborabbit. |
 
 ### Feed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Feeds](actions/list-feeds.md) | GET | Retrieves custom task feeds from Roborabbit. |
+| [List Feeds](actions/list-feeds.md) | read | Retrieves custom task feeds from Roborabbit. |
 
 ### Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Run](actions/create-run.md) | POST | Creates a new run for a Roborabbit task. |
-| [List Runs](actions/list-runs.md) | GET | Retrieves runs for a specific Roborabbit task. |
-| [Retrieve Run](actions/retrieve-run.md) | GET | Retrieves a run for a specific Roborabbit task. |
+| [Create Run](actions/create-run.md) | create | Creates a new run for a Roborabbit task. |
+| [List Runs](actions/list-runs.md) | read | Retrieves runs for a specific Roborabbit task. |
+| [Retrieve Run](actions/retrieve-run.md) | read | Retrieves a run for a specific Roborabbit task. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves browser automation tasks from Roborabbit. |
-| [Retrieve Task](actions/retrieve-task.md) | GET | Retrieves a browser automation task from Roborabbit. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves browser automation tasks from Roborabbit. |
+| [Retrieve Task](actions/retrieve-task.md) | read | Retrieves a browser automation task from Roborabbit. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authorize](actions/authorize.md) | GET |  |
+| [Authorize](actions/authorize.md) | read |  |
 

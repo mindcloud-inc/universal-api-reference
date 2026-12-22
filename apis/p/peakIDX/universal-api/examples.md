@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PeakIDX connection described in [au
 Retrieves configured search criteria from PeakIDX.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/peakIDX/latest/actions/get-search-criteria?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peakIDX/actions/get-search-criteria/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/peakIDX/latest/actions/get-search-criteria?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peakIDX/actions/get-search-criteria/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -95,23 +102,25 @@ See the full [Get Search Criteria action reference](actions/get-search-criteria.
 Creates or updates a lead in PeakIDX.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/peakIDX/latest/actions/create-or-update-lead" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peakIDX/actions/create-or-update-lead/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/peakIDX/latest/actions/create-or-update-lead', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peakIDX/actions/create-or-update-lead/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

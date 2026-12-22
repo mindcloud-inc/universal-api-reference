@@ -3,33 +3,48 @@
 Retrieves a chart image from Microsoft 365 Excel.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/microsoft365Excel/latest/actions/get-chart-image
+POST https://connect.mindcloud.co/v2/universal/apps/microsoft365Excel/actions/get-chart-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft 365 Excel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft 365 Excel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/microsoft365Excel/latest/actions/get-chart-image?connectionId=$CONNECTION_ID&driveItemId=string&worksheetName=RuntimeVerify&chartName=Chart%201&width=640&height=480&fittingMode=Fit" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Excel/actions/get-chart-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "driveItemId": "string",
+    "worksheetName": "RuntimeVerify",
+    "chartName": "Chart 1",
+    "width": "640",
+    "height": "480",
+    "fittingMode": "Fit"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "driveItemId": "string",
-  "worksheetName": "RuntimeVerify",
-  "chartName": "Chart 1",
-  "width": "640",
-  "height": "480",
-  "fittingMode": "Fit"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/microsoft365Excel/latest/actions/get-chart-image?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365Excel/actions/get-chart-image/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "driveItemId": "string",
+      "worksheetName": "RuntimeVerify",
+      "chartName": "Chart 1",
+      "width": "640",
+      "height": "480",
+      "fittingMode": "Fit"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -37,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

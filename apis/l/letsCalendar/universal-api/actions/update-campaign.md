@@ -3,43 +3,20 @@
 Updates an existing campaign in Let's Calendar.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/letsCalendar/latest/actions/update-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/letsCalendar/actions/update-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Let's Calendar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Let's Calendar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/letsCalendar/latest/actions/update-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/letsCalendar/actions/update-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "string",
-  "title": "string",
-  "subject": "string",
-  "eventType": "string",
-  "senderEmailId": 1,
-  "startDate": "string",
-  "startTime": "string",
-  "endDate": "string",
-  "endTime": "string",
-  "timezone": "string",
-  "description": "string",
-  "emailContent": "ava@example.com"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/letsCalendar/latest/actions/update-campaign', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "campaignId": "string",
     "title": "string",
     "subject": "string",
@@ -52,6 +29,33 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/letsCale
     "timezone": "string",
     "description": "string",
     "emailContent": "ava@example.com"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/letsCalendar/actions/update-campaign/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "campaignId": "string",
+      "title": "string",
+      "subject": "string",
+      "eventType": "string",
+      "senderEmailId": 1,
+      "startDate": "string",
+      "startTime": "string",
+      "endDate": "string",
+      "endTime": "string",
+      "timezone": "string",
+      "description": "string",
+      "emailContent": "ava@example.com"
+    }
   })
 });
 
@@ -60,7 +64,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

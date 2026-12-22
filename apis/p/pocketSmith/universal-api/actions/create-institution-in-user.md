@@ -3,27 +3,29 @@
 Creates an institution for a PocketSmith user.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/create-institution-in-user
+POST https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/create-institution-in-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PocketSmith `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PocketSmith `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/create-institution-in-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/create-institution-in-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "currencyCode": "string",
-  "title": "string",
-  "userId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "currencyCode": "string",
+    "title": "string",
+    "userId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/create-institution-in-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/create-institution-in-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pocketSm
   },
   body: JSON.stringify({
     connectionId,
-    "currencyCode": "string",
-    "title": "string",
-    "userId": 1
+    arguments: {
+      "currencyCode": "string",
+      "title": "string",
+      "userId": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,60 +11,65 @@ Boost customer engagement with Boomerang SMS, voice, and email messaging workflo
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Message Responses](actions/retrieve-message-responses.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/retrieve-message-responses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/retrieve-message-responses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Delivery Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Delivery Status Updates](actions/retrieve-delivery-status-updates.md) | GET | Retrieves outbound delivery status updates from boomApp Connect. |
+| [Retrieve Delivery Status Updates](actions/retrieve-delivery-status-updates.md) | read | Retrieves outbound delivery status updates from boomApp Connect. |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Email](actions/send-email.md) | POST | Creates an email message in boomApp Connect. |
+| [Send Email](actions/send-email.md) | create | Creates an email message in boomApp Connect. |
 
 ### Inbound Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Inbound Campaign Messages](actions/retrieve-inbound-campaign-messages.md) | GET | Retrieves inbound campaign messages from boomApp Connect. |
+| [Retrieve Inbound Campaign Messages](actions/retrieve-inbound-campaign-messages.md) | read | Retrieves inbound campaign messages from boomApp Connect. |
 
 ### Masked Two-way Sms Thread
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Masked Two-Way SMS Thread](actions/create-masked-two-way-sms-thread.md) | POST | Creates a masked two-way SMS thread in boomApp Connect. |
+| [Create Masked Two-Way SMS Thread](actions/create-masked-two-way-sms-thread.md) | create | Creates a masked two-way SMS thread in boomApp Connect. |
 
 ### Message Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Message Responses](actions/retrieve-message-responses.md) | GET | Retrieves responses to outbound messages from boomApp Connect. |
+| [Retrieve Message Responses](actions/retrieve-message-responses.md) | read | Retrieves responses to outbound messages from boomApp Connect. |
 
 ### Sms Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send SMS From Custom Number](actions/send-sms-from-custom-number.md) | POST | Creates an SMS message from a custom number in boomApp Connect. |
-| [Send SMS One-Way](actions/send-sms-one-way.md) | POST | Creates a one-way SMS message in boomApp Connect. |
-| [Send SMS Two-Way](actions/send-sms-two-way.md) | POST | Creates a two-way SMS message in boomApp Connect. |
+| [Send SMS From Custom Number](actions/send-sms-from-custom-number.md) | create | Creates an SMS message from a custom number in boomApp Connect. |
+| [Send SMS One-Way](actions/send-sms-one-way.md) | create | Creates a one-way SMS message in boomApp Connect. |
+| [Send SMS Two-Way](actions/send-sms-two-way.md) | create | Creates a two-way SMS message in boomApp Connect. |
 
 ### Voice Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Make Voice Call](actions/make-voice-call.md) | POST | Creates a text-to-speech voice call in boomApp Connect. |
+| [Make Voice Call](actions/make-voice-call.md) | create | Creates a text-to-speech voice call in boomApp Connect. |
 

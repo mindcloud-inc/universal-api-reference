@@ -3,38 +3,20 @@
 Creates a new ruleset in Pinghome.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-ruleset
+POST https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-ruleset/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pinghome `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pinghome `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-ruleset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-ruleset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ruleType": "state-change",
-  "conditions": "string",
-  "level": "team",
-  "teamId": "2a85fda9-2f9b-4daf-b040-f30a835cafa5",
-  "name": "CPU Spike Rule",
-  "description": "Create an incident when CPU count equals threshold",
-  "urgency": "medium"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome/latest/actions/create-ruleset', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "ruleType": "state-change",
     "conditions": "string",
     "level": "team",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pinghome
     "name": "CPU Spike Rule",
     "description": "Create an incident when CPU count equals threshold",
     "urgency": "medium"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinghome/actions/create-ruleset/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "ruleType": "state-change",
+      "conditions": "string",
+      "level": "team",
+      "teamId": "2a85fda9-2f9b-4daf-b040-f30a835cafa5",
+      "name": "CPU Spike Rule",
+      "description": "Create an incident when CPU count equals threshold",
+      "urgency": "medium"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

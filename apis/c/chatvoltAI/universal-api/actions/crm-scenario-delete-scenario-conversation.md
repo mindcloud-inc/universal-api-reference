@@ -3,29 +3,40 @@
 Removes a conversation from a CRM scenario in Chatvolt AI.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/crm-scenario-delete-scenario-conversation
+POST https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/crm-scenario-delete-scenario-conversation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chatvolt AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chatvolt AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/crm-scenario-delete-scenario-conversation?connectionId=$CONNECTION_ID&scenarioId=string&conversationId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/crm-scenario-delete-scenario-conversation/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "scenarioId": "string",
+    "conversationId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "scenarioId": "string",
-  "conversationId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chatvoltAI/latest/actions/crm-scenario-delete-scenario-conversation?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatvoltAI/actions/crm-scenario-delete-scenario-conversation/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "scenarioId": "string",
+      "conversationId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

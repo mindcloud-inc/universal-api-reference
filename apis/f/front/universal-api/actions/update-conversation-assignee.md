@@ -3,35 +3,39 @@
 Updates a conversation assignee in Front.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/front/latest/actions/update-conversation-assignee
+POST https://connect.mindcloud.co/v2/universal/apps/front/actions/update-conversation-assignee/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Front `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Front `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/front/latest/actions/update-conversation-assignee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/front/actions/update-conversation-assignee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "conversationId": "cnv_123",
-  "assigneeId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "conversationId": "cnv_123",
+    "assigneeId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/front/latest/actions/update-conversation-assignee', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/front/actions/update-conversation-assignee/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "conversationId": "cnv_123",
-    "assigneeId": "string"
+    arguments: {
+      "conversationId": "cnv_123",
+      "assigneeId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

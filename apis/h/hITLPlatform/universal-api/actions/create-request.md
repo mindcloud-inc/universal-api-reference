@@ -3,38 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hITLPlatform/latest/actions/create-request
+POST https://connect.mindcloud.co/v2/universal/apps/hITLPlatform/actions/create-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HITL Platform `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HITL Platform `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hITLPlatform/latest/actions/create-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hITLPlatform/actions/create-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "loopId": "string",
-  "platform": "api",
-  "priority": "string",
-  "processingType": "string",
-  "requestText": "string",
-  "responseType": "string",
-  "type": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hITLPlatform/latest/actions/create-request', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "loopId": "string",
     "platform": "api",
     "priority": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hITLPlat
     "requestText": "string",
     "responseType": "string",
     "type": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hITLPlatform/actions/create-request/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "loopId": "string",
+      "platform": "api",
+      "priority": "string",
+      "processingType": "string",
+      "requestText": "string",
+      "responseType": "string",
+      "type": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,40 @@
 Retrieves a document comment from fynk.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/fynk/latest/actions/get-document-comment
+POST https://connect.mindcloud.co/v2/universal/apps/fynk/actions/get-document-comment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a fynk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a fynk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fynk/latest/actions/get-document-comment?connectionId=$CONNECTION_ID&comment=11111111-1111-1111-1111-111111111111&document=25c718b2-be8b-44e7-858f-3152e7380022" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fynk/actions/get-document-comment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "comment": "11111111-1111-1111-1111-111111111111",
+    "document": "25c718b2-be8b-44e7-858f-3152e7380022"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "comment": "11111111-1111-1111-1111-111111111111",
-  "document": "25c718b2-be8b-44e7-858f-3152e7380022"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fynk/latest/actions/get-document-comment?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fynk/actions/get-document-comment/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "comment": "11111111-1111-1111-1111-111111111111",
+      "document": "25c718b2-be8b-44e7-858f-3152e7380022"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

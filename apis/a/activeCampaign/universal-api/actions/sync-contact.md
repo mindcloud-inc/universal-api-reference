@@ -3,25 +3,27 @@
 Finds a contact in ActiveCampaign, or creates one if no match is found.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/activeCampaign/latest/actions/sync-contact
+POST https://connect.mindcloud.co/v2/universal/apps/activeCampaign/actions/sync-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ActiveCampaign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ActiveCampaign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/activeCampaign/latest/actions/sync-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/activeCampaign/actions/sync-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contact.email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contact.email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/activeCampaign/latest/actions/sync-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/activeCampaign/actions/sync-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/activeCa
   },
   body: JSON.stringify({
     connectionId,
-    "contact.email": "ava@example.com"
+    arguments: {
+      "contact.email": "ava@example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

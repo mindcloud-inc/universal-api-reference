@@ -3,25 +3,27 @@
 Executes an ingest operation in SingleStore.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/singleStore/latest/actions/execute-an-operation-in-ingest
+POST https://connect.mindcloud.co/v2/universal/apps/singleStore/actions/execute-an-operation-in-ingest/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SingleStore `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SingleStore `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/singleStore/latest/actions/execute-an-operation-in-ingest" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/singleStore/actions/execute-an-operation-in-ingest/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "operation": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "operation": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/singleStore/latest/actions/execute-an-operation-in-ingest', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/singleStore/actions/execute-an-operation-in-ingest/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/singleSt
   },
   body: JSON.stringify({
     connectionId,
-    "operation": "string"
+    arguments: {
+      "operation": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

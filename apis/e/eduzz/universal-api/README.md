@@ -11,129 +11,134 @@ Manage Eduzz accounts, products, sales, customers, and subscriptions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Profile](actions/get-account-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eduzz/latest/actions/get-account-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eduzz/actions/get-account-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Profile](actions/get-account-profile.md) | GET | Retrieves the logged-in user profile from Eduzz. |
+| [Get Account Profile](actions/get-account-profile.md) | read | Retrieves the logged-in user profile from Eduzz. |
 
 ### Affiliate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Affiliates](actions/list-affiliates.md) | GET | Retrieves affiliates from Eduzz using the provided filters. |
+| [List Affiliates](actions/list-affiliates.md) | read | Retrieves affiliates from Eduzz using the provided filters. |
 
 ### Chargeback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Chargebacks](actions/list-chargebacks.md) | GET | Retrieves chargebacks from Eduzz using the provided filters. |
+| [List Chargebacks](actions/list-chargebacks.md) | read | Retrieves chargebacks from Eduzz using the provided filters. |
 
 ### Checkout Cart
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Checkout Cart](actions/create-checkout-cart.md) | POST | Creates a checkout cart in Eduzz. |
+| [Create Checkout Cart](actions/create-checkout-cart.md) | create | Creates a checkout cart in Eduzz. |
 
 ### Course
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Courses](actions/list-courses.md) | GET | Retrieves courses from Eduzz using the provided filters. |
+| [List Courses](actions/list-courses.md) | read | Retrieves courses from Eduzz using the provided filters. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Eduzz using the provided filters. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Eduzz using the provided filters. |
 
 ### Financial Statement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Financial Statement](actions/get-financial-statement.md) | GET | Retrieves a financial statement from Eduzz using provided filters. |
+| [Get Financial Statement](actions/get-financial-statement.md) | read | Retrieves a financial statement from Eduzz using provided filters. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET | Retrieves the producer's products from Eduzz. |
+| [List Products](actions/list-products.md) | read | Retrieves the producer's products from Eduzz. |
 
 ### Sale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sales](actions/list-sales.md) | GET | Retrieves sales from Eduzz using the provided filters. |
+| [List Sales](actions/list-sales.md) | read | Retrieves sales from Eduzz using the provided filters. |
 
 ### Sales Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sales Summary](actions/get-sales-summary.md) | GET | Retrieves a sales summary from Eduzz using provided filters. |
+| [Get Sales Summary](actions/get-sales-summary.md) | read | Retrieves a sales summary from Eduzz using provided filters. |
 
 ### Student
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Students](actions/list-students.md) | GET | Retrieves students from Eduzz using the provided filters. |
+| [List Students](actions/list-students.md) | read | Retrieves students from Eduzz using the provided filters. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer Details by Email](actions/get-customer-details-by-email.md) | GET | Retrieves customer details from Eduzz by email address. |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves subscription details from Eduzz for a date range. |
+| [Get Customer Details by Email](actions/get-customer-details-by-email.md) | read | Retrieves customer details from Eduzz by email address. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves subscription details from Eduzz for a date range. |
 
 ### Transfer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Transfers](actions/list-transfers.md) | GET | Retrieves transfer details from Eduzz using the provided filters. |
+| [List Transfers](actions/list-transfers.md) | read | Retrieves transfer details from Eduzz using the provided filters. |
 
 ### Webhook Origin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhook Origins](actions/list-webhook-origins.md) | GET | Retrieves available webhook origins from Eduzz. |
+| [List Webhook Origins](actions/list-webhook-origins.md) | read | Retrieves available webhook origins from Eduzz. |
 
 ### Webhook Sample Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Webhook Event Sample](actions/get-webhook-event-sample.md) | GET | Retrieves a sample payload for an Eduzz webhook event. |
+| [Get Webhook Event Sample](actions/get-webhook-event-sample.md) | read | Retrieves a sample payload for an Eduzz webhook event. |
 
 ### Webhook Secret
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Webhook Secret](actions/get-webhook-secret.md) | GET | Retrieves the webhook signing secret from Eduzz. |
+| [Get Webhook Secret](actions/get-webhook-secret.md) | read | Retrieves the webhook signing secret from Eduzz. |
 
 ### Webhook Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Subscription](actions/create-webhook-subscription.md) | POST | Creates a webhook subscription in Eduzz. |
-| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | DELETE | Deletes an existing webhook subscription from Eduzz. |
-| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | GET | Retrieves all webhook subscriptions from Eduzz. |
-| [Set Webhook Subscription Status](actions/set-webhook-subscription-status.md) | PUT | Updates the status of a webhook subscription in Eduzz. |
-| [Update Webhook Subscription](actions/update-webhook-subscription.md) | PUT | Updates an existing webhook subscription in Eduzz. |
+| [Create Webhook Subscription](actions/create-webhook-subscription.md) | create | Creates a webhook subscription in Eduzz. |
+| [Delete Webhook Subscription](actions/delete-webhook-subscription.md) | delete | Deletes an existing webhook subscription from Eduzz. |
+| [List Webhook Subscriptions](actions/list-webhook-subscriptions.md) | read | Retrieves all webhook subscriptions from Eduzz. |
+| [Set Webhook Subscription Status](actions/set-webhook-subscription-status.md) | update | Updates the status of a webhook subscription in Eduzz. |
+| [Update Webhook Subscription](actions/update-webhook-subscription.md) | update | Updates an existing webhook subscription in Eduzz. |
 
 ### Webhook Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Webhook Test](actions/request-webhook-test.md) | POST | Requests a test delivery for an Eduzz webhook subscription. |
+| [Request Webhook Test](actions/request-webhook-test.md) | create | Requests a test delivery for an Eduzz webhook subscription. |
 

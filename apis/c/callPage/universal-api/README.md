@@ -11,65 +11,72 @@ Manage CallPage widgets, users, calls, voice, and SMS
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/callPage/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callPage/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (29)
 
 ### Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Call Or Schedule](actions/call-or-schedule.md) | POST | Starts or schedules a widget call in CallPage. |
-| [Get Call](actions/get-call.md) | GET | Retrieves a single call from CallPage. |
-| [List Calls](actions/list-calls.md) | GET | Retrieves call history records from CallPage. |
-| [Start Widget Call](actions/start-widget-call.md) | POST | Starts a widget call in CallPage. |
-| [Update Call Field](actions/update-call-field.md) | PUT | Updates a field on an existing call in CallPage. |
+| [Call Or Schedule](actions/call-or-schedule.md) | create | Starts or schedules a widget call in CallPage. |
+| [Get Call](actions/get-call.md) | read | Retrieves a single call from CallPage. |
+| [List Calls](actions/list-calls.md) | read | Retrieves call history records from CallPage. |
+| [Start Widget Call](actions/start-widget-call.md) | create | Starts a widget call in CallPage. |
+| [Update Call Field](actions/update-call-field.md) | update | Updates a field on an existing call in CallPage. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Users To Widget](actions/add-users-to-widget.md) | PUT | Adds users to an existing widget in CallPage. |
-| [Create Manager](actions/create-manager.md) | POST | Creates a new manager in CallPage. |
-| [Create SMS Message](actions/create-sms-message.md) | POST | Creates a new SMS message in CallPage. |
-| [Create Voice Message](actions/create-voice-message.md) | POST | Creates a new voice message in CallPage. |
-| [Create Widget](actions/create-widget.md) | POST | Creates a new widget in CallPage. |
-| [Delete Manager](actions/delete-manager.md) | DELETE | Deletes an existing manager from CallPage. |
-| [Delete Widget](actions/delete-widget.md) | DELETE | Deletes an existing widget from CallPage. |
-| [Get Manager](actions/get-manager.md) | GET | Retrieves a single manager from CallPage. |
-| [Get Widget](actions/get-widget.md) | GET | Retrieves a single widget from CallPage. |
-| [List Managers](actions/list-managers.md) | GET | Retrieves all available managers from CallPage. |
-| [List SMS Messages](actions/list-sms-messages.md) | GET | Retrieves all SMS messages from CallPage. |
-| [List Voice Messages](actions/list-voice-messages.md) | GET | Retrieves all voice messages from CallPage. |
-| [List Widgets](actions/list-widgets.md) | GET | Retrieves all available widgets from CallPage. |
-| [Reset SMS Messages](actions/reset-sms-messages.md) | DELETE | Deletes all SMS messages from CallPage. |
-| [Reset Voice Messages](actions/reset-voice-messages.md) | DELETE | Deletes all voice messages from CallPage. |
-| [Update Manager](actions/update-manager.md) | PUT | Updates an existing manager in CallPage. |
-| [Update SMS Message](actions/update-sms-message.md) | PUT | Updates an existing SMS message in CallPage. |
-| [Update Voice Message](actions/update-voice-message.md) | PUT | Updates an existing voice message in CallPage. |
-| [Update Widget](actions/update-widget.md) | PUT | Updates an existing widget in CallPage. |
+| [Add Users To Widget](actions/add-users-to-widget.md) | update | Adds users to an existing widget in CallPage. |
+| [Create Manager](actions/create-manager.md) | create | Creates a new manager in CallPage. |
+| [Create SMS Message](actions/create-sms-message.md) | create | Creates a new SMS message in CallPage. |
+| [Create Voice Message](actions/create-voice-message.md) | create | Creates a new voice message in CallPage. |
+| [Create Widget](actions/create-widget.md) | create | Creates a new widget in CallPage. |
+| [Delete Manager](actions/delete-manager.md) | delete | Deletes an existing manager from CallPage. |
+| [Delete Widget](actions/delete-widget.md) | delete | Deletes an existing widget from CallPage. |
+| [Get Manager](actions/get-manager.md) | read | Retrieves a single manager from CallPage. |
+| [Get Widget](actions/get-widget.md) | read | Retrieves a single widget from CallPage. |
+| [List Managers](actions/list-managers.md) | read | Retrieves all available managers from CallPage. |
+| [List SMS Messages](actions/list-sms-messages.md) | read | Retrieves all SMS messages from CallPage. |
+| [List Voice Messages](actions/list-voice-messages.md) | read | Retrieves all voice messages from CallPage. |
+| [List Widgets](actions/list-widgets.md) | read | Retrieves all available widgets from CallPage. |
+| [Reset SMS Messages](actions/reset-sms-messages.md) | delete | Deletes all SMS messages from CallPage. |
+| [Reset Voice Messages](actions/reset-voice-messages.md) | delete | Deletes all voice messages from CallPage. |
+| [Update Manager](actions/update-manager.md) | update | Updates an existing manager in CallPage. |
+| [Update SMS Message](actions/update-sms-message.md) | update | Updates an existing SMS message in CallPage. |
+| [Update Voice Message](actions/update-voice-message.md) | update | Updates an existing voice message in CallPage. |
+| [Update Widget](actions/update-widget.md) | update | Updates an existing widget in CallPage. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves all available users from CallPage. |
+| [List Users](actions/list-users.md) | read | Retrieves all available users from CallPage. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in CallPage. |
-| [Delete User](actions/delete-user.md) | DELETE | Deletes an existing user from CallPage. |
-| [Get User](actions/get-user.md) | GET | Retrieves a single user from CallPage. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in CallPage. |
+| [Create User](actions/create-user.md) | create | Creates a new user in CallPage. |
+| [Delete User](actions/delete-user.md) | delete | Deletes an existing user from CallPage. |
+| [Get User](actions/get-user.md) | read | Retrieves a single user from CallPage. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in CallPage. |
 

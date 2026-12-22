@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Headless Testing connection describ
 Retrieves user information from Headless Testing.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/headlessTesting/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/headlessTesting/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/headlessTesting/latest/actions/get-user-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/headlessTesting/actions/get-user-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [Get User Info action reference](actions/get-user-info.md), or [try
 Adds tests to a codeless suite in Headless Testing.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/headlessTesting/latest/actions/add-tests-to-suite" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/headlessTesting/actions/add-tests-to-suite/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "suiteId": "string",
-  "test_ids": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "suiteId": "string",
+    "test_ids": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/headlessTesting/latest/actions/add-tests-to-suite', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/headlessTesting/actions/add-tests-to-suite/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/headless
   },
   body: JSON.stringify({
     connectionId,
-    "suiteId": "string",
-    "test_ids": "string"
+    arguments: {
+      "suiteId": "string",
+      "test_ids": "string"
+    }
   })
 });
 

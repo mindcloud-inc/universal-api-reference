@@ -3,30 +3,32 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/smsmode/latest/actions/create-credential
+POST https://connect.mindcloud.co/v2/universal/apps/smsmode/actions/create-credential/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a smsmode `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a smsmode `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smsmode/latest/actions/create-credential" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smsmode/actions/create-credential/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channelId": "string",
-  "name": "Ava Chen",
-  "type": "string",
-  "roles[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channelId": "string",
+    "name": "Ava Chen",
+    "type": "string",
+    "roles[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smsmode/latest/actions/create-credential', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smsmode/actions/create-credential/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smsmode/
   },
   body: JSON.stringify({
     connectionId,
-    "channelId": "string",
-    "name": "Ava Chen",
-    "type": "string",
-    "roles[]": ["string"]
+    arguments: {
+      "channelId": "string",
+      "name": "Ava Chen",
+      "type": "string",
+      "roles[]": ["string"]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

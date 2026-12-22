@@ -11,108 +11,115 @@ Schedule teams, manage projects, and track time
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List People](actions/list-people.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/float/latest/actions/list-people?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/float/actions/list-people/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (27)
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST | Creates a new client in Float. |
-| [List Clients](actions/list-clients.md) | GET | Retrieves clients from Float. |
+| [Create Client](actions/create-client.md) | create | Creates a new client in Float. |
+| [List Clients](actions/list-clients.md) | read | Retrieves clients from Float. |
 
 ### Milestone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Milestone](actions/create-milestone.md) | POST | Creates a new milestone in Float. |
-| [List Milestones](actions/list-milestones.md) | GET | Retrieves milestones from Float. |
+| [Create Milestone](actions/create-milestone.md) | create | Creates a new milestone in Float. |
+| [List Milestones](actions/list-milestones.md) | read | Retrieves milestones from Float. |
 
 ### People Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get People Report](actions/get-people-report.md) | GET | Retrieves a people report from Float. |
+| [Get People Report](actions/get-people-report.md) | read | Retrieves a people report from Float. |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Person](actions/create-person.md) | POST | Creates a new person in Float. |
-| [Get Person](actions/get-person.md) | GET | Retrieves person details from Float. |
-| [List People](actions/list-people.md) | GET | Retrieves people from Float. |
+| [Create Person](actions/create-person.md) | create | Creates a new person in Float. |
+| [Get Person](actions/get-person.md) | read | Retrieves person details from Float. |
+| [List People](actions/list-people.md) | read | Retrieves people from Float. |
 
 ### Phase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Phase](actions/create-phase.md) | POST | Creates a new phase in Float. |
-| [List Phases](actions/list-phases.md) | GET | Retrieves phases from Float. |
+| [Create Phase](actions/create-phase.md) | create | Creates a new phase in Float. |
+| [List Phases](actions/list-phases.md) | read | Retrieves phases from Float. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Float. |
-| [Get Project](actions/get-project.md) | GET | Retrieves project details from Float. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Float. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Float. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Float. |
+| [Get Project](actions/get-project.md) | read | Retrieves project details from Float. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Float. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Float. |
 
 ### Project Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project Task](actions/create-project-task.md) | POST | Creates a new project task in Float. |
-| [List Project Tasks](actions/list-project-tasks.md) | GET | Retrieves project tasks from Float. |
+| [Create Project Task](actions/create-project-task.md) | create | Creates a new project task in Float. |
+| [List Project Tasks](actions/list-project-tasks.md) | read | Retrieves project tasks from Float. |
 
 ### Projects Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Projects Report](actions/get-projects-report.md) | GET | Retrieves a projects report from Float. |
+| [Get Projects Report](actions/get-projects-report.md) | read | Retrieves a projects report from Float. |
 
 ### Resource Allocations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Allocation](actions/create-allocation.md) | POST | Creates a new allocation in Float. |
-| [Get Allocation](actions/get-allocation.md) | GET | Retrieves allocation details from Float. |
-| [List Allocations](actions/list-allocations.md) | GET | Retrieves allocations from Float. |
+| [Create Allocation](actions/create-allocation.md) | create | Creates a new allocation in Float. |
+| [Get Allocation](actions/get-allocation.md) | read | Retrieves allocation details from Float. |
+| [List Allocations](actions/list-allocations.md) | read | Retrieves allocations from Float. |
 
 ### Role
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Roles](actions/list-roles.md) | GET | Retrieves roles from Float. |
+| [List Roles](actions/list-roles.md) | read | Retrieves roles from Float. |
 
 ### Time Off Requests
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Time Off](actions/create-time-off.md) | POST | Creates a new time off entry in Float. |
-| [List Time Off](actions/list-time-off.md) | GET | Retrieves time off entries from Float. |
+| [Create Time Off](actions/create-time-off.md) | create | Creates a new time off entry in Float. |
+| [List Time Off](actions/list-time-off.md) | read | Retrieves time off entries from Float. |
 
 ### Time Off Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Time Off Types](actions/list-time-off-types.md) | GET | Retrieves time off types from Float. |
+| [List Time Off Types](actions/list-time-off-types.md) | read | Retrieves time off types from Float. |
 
 ### Timesheet Entries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Logged Time](actions/create-logged-time.md) | POST | Creates a new logged time entry in Float. |
-| [List Logged Time](actions/list-logged-time.md) | GET | Retrieves logged time entries from Float. |
-| [Update Logged Time](actions/update-logged-time.md) | PUT | Updates an existing logged time entry in Float. |
+| [Create Logged Time](actions/create-logged-time.md) | create | Creates a new logged time entry in Float. |
+| [List Logged Time](actions/list-logged-time.md) | read | Retrieves logged time entries from Float. |
+| [Update Logged Time](actions/update-logged-time.md) | update | Updates an existing logged time entry in Float. |
 

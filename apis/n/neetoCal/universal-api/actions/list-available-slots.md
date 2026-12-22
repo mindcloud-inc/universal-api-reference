@@ -3,31 +3,44 @@
 Finds available slots in NeetoCal for a scheduling link.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/list-available-slots
+POST https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/list-available-slots/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NeetoCal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NeetoCal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/list-available-slots?connectionId=$CONNECTION_ID&meeting_sid=string&time_zone=string&year=string&month=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/list-available-slots/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "meeting_sid": "string",
+    "time_zone": "string",
+    "year": "string",
+    "month": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "meeting_sid": "string",
-  "time_zone": "string",
-  "year": "string",
-  "month": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/list-available-slots?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/list-available-slots/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "meeting_sid": "string",
+      "time_zone": "string",
+      "year": "string",
+      "month": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

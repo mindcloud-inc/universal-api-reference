@@ -3,27 +3,29 @@
 Creates a sender in UseINBOX.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/useINBOX/latest/actions/create-sender
+POST https://connect.mindcloud.co/v2/universal/apps/useINBOX/actions/create-sender/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UseINBOX `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UseINBOX `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/useINBOX/latest/actions/create-sender" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/useINBOX/actions/create-sender/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "DisplayName": "Ava Chen",
-  "Email": "ava@example.com",
-  "ReplyEmail": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "DisplayName": "Ava Chen",
+    "Email": "ava@example.com",
+    "ReplyEmail": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/useINBOX/latest/actions/create-sender', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/useINBOX/actions/create-sender/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/useINBOX
   },
   body: JSON.stringify({
     connectionId,
-    "DisplayName": "Ava Chen",
-    "Email": "ava@example.com",
-    "ReplyEmail": "ava@example.com"
+    arguments: {
+      "DisplayName": "Ava Chen",
+      "Email": "ava@example.com",
+      "ReplyEmail": "ava@example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

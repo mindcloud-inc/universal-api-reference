@@ -3,28 +3,38 @@
 Retrieves user availability schedules from Calendly.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/calendly/latest/actions/list-user-availability-schedules
+POST https://connect.mindcloud.co/v2/universal/apps/calendly/actions/list-user-availability-schedules/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Calendly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Calendly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/calendly/latest/actions/list-user-availability-schedules?connectionId=$CONNECTION_ID&user=https%3A%2F%2Fapi.calendly.com%2Fusers%2F264e5a40-147f-45f9-a96c-a6f2f0a91dff" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendly/actions/list-user-availability-schedules/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "user": "https://api.calendly.com/users/264e5a40-147f-45f9-a96c-a6f2f0a91dff"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "user": "https://api.calendly.com/users/264e5a40-147f-45f9-a96c-a6f2f0a91dff"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/calendly/latest/actions/list-user-availability-schedules?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/calendly/actions/list-user-availability-schedules/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "user": "https://api.calendly.com/users/264e5a40-147f-45f9-a96c-a6f2f0a91dff"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

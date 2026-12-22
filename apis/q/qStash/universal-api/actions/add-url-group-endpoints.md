@@ -3,28 +3,30 @@
 Adds endpoints to a QStash URL Group, creating it if needed.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/qStash/latest/actions/add-url-group-endpoints
+POST https://connect.mindcloud.co/v2/universal/apps/qStash/actions/add-url-group-endpoints/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QStash `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QStash `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qStash/latest/actions/add-url-group-endpoints" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qStash/actions/add-url-group-endpoints/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "urlGroupName": "https://example.com",
-  "endpoints[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "urlGroupName": "https://example.com",
+    "endpoints[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qStash/latest/actions/add-url-group-endpoints', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qStash/actions/add-url-group-endpoints/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qStash/l
   },
   body: JSON.stringify({
     connectionId,
-    "urlGroupName": "https://example.com",
-    "endpoints[]": [{}]
+    arguments: {
+      "urlGroupName": "https://example.com",
+      "endpoints[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

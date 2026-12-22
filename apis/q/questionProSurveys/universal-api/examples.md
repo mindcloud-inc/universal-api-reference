@@ -7,20 +7,30 @@ These examples use the MindCloud API key and QuestionPro Surveys connection desc
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/questionProSurveys/latest/actions/get-organization?connectionId=$CONNECTION_ID&organizationId=1234567" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/questionProSurveys/actions/get-organization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "1234567"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "organizationId": "1234567"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/questionProSurveys/latest/actions/get-organization?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/questionProSurveys/actions/get-organization/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "organizationId": "1234567"
+    }
+  })
 });
 
 const { success, data } = await response.json();

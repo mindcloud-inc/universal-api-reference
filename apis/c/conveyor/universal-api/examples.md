@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Conveyor connection described in [a
 Retrieves connections from Conveyor with optional filters.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/conveyor/latest/actions/list-connections?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/conveyor/actions/list-connections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/conveyor/latest/actions/list-connections?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/conveyor/actions/list-connections/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,17 +74,19 @@ See the full [List Connections action reference](actions/list-connections.md), o
 Answers a one-off question in Conveyor.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/conveyor/latest/actions/answer-single-question" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/conveyor/actions/answer-single-question/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "question": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "question": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/conveyor/latest/actions/answer-single-question', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/conveyor/actions/answer-single-question/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,7 +94,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/conveyor
   },
   body: JSON.stringify({
     connectionId,
-    "question": "string"
+    arguments: {
+      "question": "string"
+    }
   })
 });
 

@@ -11,146 +11,151 @@ Cloud-based balanced scorecard and KPI management software for strategy executio
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Request Count Limit Info](actions/get-request-count-limit-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bSCDesigner/latest/actions/get-request-count-limit-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bSCDesigner/actions/get-request-count-limit-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Empty Document](actions/create-empty-document.md) | POST |  |
-| [Get Document Info](actions/get-document-info.md) | GET |  |
-| [List Documents](actions/list-documents.md) | GET |  |
+| [Create Empty Document](actions/create-empty-document.md) | create |  |
+| [Get Document Info](actions/get-document-info.md) | read |  |
+| [List Documents](actions/list-documents.md) | read |  |
 
 ### Document Check Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Document Alerts And WEB SQL Indicators](actions/check-document-alerts-and-websql-indicators.md) | GET |  |
+| [Check Document Alerts And WEB SQL Indicators](actions/check-document-alerts-and-websql-indicators.md) | read |  |
 
 ### Document Download
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Raw Document Content](actions/download-raw-document-content.md) | GET |  |
+| [Download Raw Document Content](actions/download-raw-document-content.md) | read |  |
 
 ### Document Map
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Document Maps](actions/list-document-maps.md) | GET |  |
+| [List Document Maps](actions/list-document-maps.md) | read |  |
 
 ### Document Tree
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document Tree](actions/get-document-tree.md) | GET |  |
+| [Get Document Tree](actions/get-document-tree.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Document](actions/delete-document.md) | DELETE |  |
-| [Update Document](actions/update-document.md) | PUT |  |
+| [Delete Document](actions/delete-document.md) | delete |  |
+| [Update Document](actions/update-document.md) | update |  |
 
 ### Excel Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Excel Report](actions/get-excel-report.md) | GET |  |
+| [Get Excel Report](actions/get-excel-report.md) | read |  |
 
 ### Indicator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Indicator Info](actions/get-indicator-info.md) | GET |  |
+| [Get Indicator Info](actions/get-indicator-info.md) | read |  |
 
 ### Indicator Grouped Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Indicators Grouped Values](actions/get-all-indicators-grouped-values.md) | GET |  |
-| [Get All Indicators Grouped Values By Date Range](actions/get-all-indicators-grouped-values-by-date-range.md) | GET |  |
-| [Get Indicator Grouped Values](actions/get-indicator-grouped-values.md) | GET |  |
-| [Get Indicator Grouped Values By Date Range](actions/get-indicator-grouped-values-by-date-range.md) | GET |  |
+| [Get All Indicators Grouped Values](actions/get-all-indicators-grouped-values.md) | read |  |
+| [Get All Indicators Grouped Values By Date Range](actions/get-all-indicators-grouped-values-by-date-range.md) | read |  |
+| [Get Indicator Grouped Values](actions/get-indicator-grouped-values.md) | read |  |
+| [Get Indicator Grouped Values By Date Range](actions/get-indicator-grouped-values-by-date-range.md) | read |  |
 
 ### Indicator Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Indicator Types](actions/get-indicator-types.md) | GET |  |
+| [Get Indicator Types](actions/get-indicator-types.md) | read |  |
 
 ### Indicator Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Indicator Values For Document](actions/get-all-indicator-values-for-document.md) | GET |  |
-| [Get Indicator Value](actions/get-indicator-value.md) | GET |  |
-| [Get Selected Indicator Values](actions/get-selected-indicator-values.md) | GET |  |
+| [Get All Indicator Values For Document](actions/get-all-indicator-values-for-document.md) | read |  |
+| [Get Indicator Value](actions/get-indicator-value.md) | read |  |
+| [Get Selected Indicator Values](actions/get-selected-indicator-values.md) | read |  |
 
 ### Indicator Values
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Indicator Values At Date](actions/get-indicator-values-at-date.md) | GET |  |
+| [Get Indicator Values At Date](actions/get-indicator-values-at-date.md) | read |  |
 
 ### Initiative Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Initiative Statuses](actions/list-initiative-statuses.md) | GET |  |
+| [List Initiative Statuses](actions/list-initiative-statuses.md) | read |  |
 
 ### Kpi
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List KPIs](actions/list-kpis.md) | GET |  |
+| [List KPIs](actions/list-kpis.md) | read |  |
 
 ### Kpi Tree
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List KPI Tree](actions/list-kpi-tree.md) | GET |  |
+| [List KPI Tree](actions/list-kpi-tree.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Info](actions/get-organization-info.md) | GET |  |
+| [Get Organization Info](actions/get-organization-info.md) | read |  |
 
 ### Scorecards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Balance Scorecard](actions/balance-scorecard.md) | PUT |  |
+| [Balance Scorecard](actions/balance-scorecard.md) | update |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Indicator Initiative](actions/create-indicator-initiative.md) | POST |  |
-| [Delete Indicator Baseline At Date](actions/delete-indicator-baseline-at-date.md) | DELETE |  |
-| [Delete Indicator Initiative](actions/delete-indicator-initiative.md) | DELETE |  |
-| [Delete Indicator Max At Date](actions/delete-indicator-max-at-date.md) | DELETE |  |
-| [Delete Indicator Min At Date](actions/delete-indicator-min-at-date.md) | DELETE |  |
-| [Delete Indicator Score At Date](actions/delete-indicator-score-at-date.md) | DELETE |  |
-| [Delete Indicator Target At Date](actions/delete-indicator-target-at-date.md) | DELETE |  |
-| [Delete Indicator Values At Date](actions/delete-indicator-values-at-date.md) | DELETE |  |
-| [Get Indicator Initiative](actions/get-indicator-initiative.md) | GET |  |
-| [Get Request Count Limit Info](actions/get-request-count-limit-info.md) | GET |  |
-| [List Indicator Initiatives](actions/list-indicator-initiatives.md) | GET |  |
-| [Set Indicator Info](actions/set-indicator-info.md) | PUT |  |
-| [Set Indicator Values](actions/set-indicator-values.md) | PUT |  |
-| [Set Selected Indicator Values](actions/set-selected-indicator-values.md) | PUT |  |
-| [Update Indicator Initiative](actions/update-indicator-initiative.md) | PUT |  |
+| [Create Indicator Initiative](actions/create-indicator-initiative.md) | create |  |
+| [Delete Indicator Baseline At Date](actions/delete-indicator-baseline-at-date.md) | delete |  |
+| [Delete Indicator Initiative](actions/delete-indicator-initiative.md) | delete |  |
+| [Delete Indicator Max At Date](actions/delete-indicator-max-at-date.md) | delete |  |
+| [Delete Indicator Min At Date](actions/delete-indicator-min-at-date.md) | delete |  |
+| [Delete Indicator Score At Date](actions/delete-indicator-score-at-date.md) | delete |  |
+| [Delete Indicator Target At Date](actions/delete-indicator-target-at-date.md) | delete |  |
+| [Delete Indicator Values At Date](actions/delete-indicator-values-at-date.md) | delete |  |
+| [Get Indicator Initiative](actions/get-indicator-initiative.md) | read |  |
+| [Get Request Count Limit Info](actions/get-request-count-limit-info.md) | read |  |
+| [List Indicator Initiatives](actions/list-indicator-initiatives.md) | read |  |
+| [Set Indicator Info](actions/set-indicator-info.md) | update |  |
+| [Set Indicator Values](actions/set-indicator-values.md) | update |  |
+| [Set Selected Indicator Values](actions/set-selected-indicator-values.md) | update |  |
+| [Update Indicator Initiative](actions/update-indicator-initiative.md) | update |  |
 

@@ -11,85 +11,90 @@ Manage jobs, work orders, schedules, and customers in ECI Bolt
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Stages](actions/list-stages.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eCIBolt/latest/actions/list-stages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eCIBolt/actions/list-stages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Community
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Community](actions/get-community.md) | GET |  |
-| [List Communities](actions/list-communities.md) | GET |  |
+| [Get Community](actions/get-community.md) | read |  |
+| [List Communities](actions/list-communities.md) | read |  |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Job Events](actions/list-job-events.md) | GET |  |
-| [List Work Order Events](actions/list-work-order-events.md) | GET |  |
+| [List Job Events](actions/list-job-events.md) | read |  |
+| [List Work Order Events](actions/list-work-order-events.md) | read |  |
 
 ### Event Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job Event Token](actions/get-job-event-token.md) | GET |  |
-| [Get Work Order Event Token](actions/get-work-order-event-token.md) | GET |  |
+| [Get Job Event Token](actions/get-job-event-token.md) | read |  |
+| [Get Work Order Event Token](actions/get-work-order-event-token.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST |  |
-| [Get Job](actions/get-job.md) | GET |  |
-| [List Jobs](actions/list-jobs.md) | GET |  |
-| [Update Job](actions/update-job.md) | PUT |  |
+| [Create Job](actions/create-job.md) | create |  |
+| [Get Job](actions/get-job.md) | read |  |
+| [List Jobs](actions/list-jobs.md) | read |  |
+| [Update Job](actions/update-job.md) | update |  |
 
 ### Stage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Stages](actions/list-stages.md) | GET |  |
+| [List Stages](actions/list-stages.md) | read |  |
 
 ### Work Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Work Order](actions/create-work-order.md) | POST |  |
-| [Get Work Order](actions/get-work-order.md) | GET |  |
-| [List Job Work Orders](actions/list-job-work-orders.md) | GET |  |
-| [List Work Orders](actions/list-work-orders.md) | GET |  |
-| [Update Work Order](actions/update-work-order.md) | PUT |  |
+| [Create Work Order](actions/create-work-order.md) | create |  |
+| [Get Work Order](actions/get-work-order.md) | read |  |
+| [List Job Work Orders](actions/list-job-work-orders.md) | read |  |
+| [List Work Orders](actions/list-work-orders.md) | read |  |
+| [Update Work Order](actions/update-work-order.md) | update |  |
 
 ### Work Order Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Statuses](actions/list-statuses.md) | GET |  |
-| [List Work Order Statuses](actions/list-work-order-statuses.md) | GET |  |
-| [Update Work Order Status](actions/update-work-order-status.md) | PUT |  |
+| [List Statuses](actions/list-statuses.md) | read |  |
+| [List Work Order Statuses](actions/list-work-order-statuses.md) | read |  |
+| [Update Work Order Status](actions/update-work-order-status.md) | update |  |
 
 ### Work Order Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Work Order Types](actions/list-work-order-types.md) | GET |  |
+| [List Work Order Types](actions/list-work-order-types.md) | read |  |
 

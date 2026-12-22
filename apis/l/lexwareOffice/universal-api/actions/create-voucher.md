@@ -3,26 +3,28 @@
 Creates a new voucher in Lexware Office.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/create-voucher
+POST https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/create-voucher/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lexware Office `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lexware Office `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/create-voucher" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/create-voucher/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "expenseinvoice",
-  "taxType": "gross"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "expenseinvoice",
+    "taxType": "gross"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/create-voucher', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/create-voucher/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lexwareO
   },
   body: JSON.stringify({
     connectionId,
-    "type": "expenseinvoice",
-    "taxType": "gross"
+    arguments: {
+      "type": "expenseinvoice",
+      "taxType": "gross"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

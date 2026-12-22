@@ -3,27 +3,29 @@
 Creates a new to-do in a Basecamp to-do list.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/basecamp/latest/actions/create-todo
+POST https://connect.mindcloud.co/v2/universal/apps/basecamp/actions/create-todo/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Basecamp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Basecamp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/basecamp/latest/actions/create-todo" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/basecamp/actions/create-todo/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "6172410",
-  "todolistId": "9661708392",
-  "content": "MindCloud Stage 3 Test Todo"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "6172410",
+    "todolistId": "9661708392",
+    "content": "MindCloud Stage 3 Test Todo"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/basecamp/latest/actions/create-todo', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/basecamp/actions/create-todo/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/basecamp
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "6172410",
-    "todolistId": "9661708392",
-    "content": "MindCloud Stage 3 Test Todo"
+    arguments: {
+      "accountId": "6172410",
+      "todolistId": "9661708392",
+      "content": "MindCloud Stage 3 Test Todo"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

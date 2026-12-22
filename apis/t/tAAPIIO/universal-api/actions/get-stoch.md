@@ -3,30 +3,42 @@
 Retrieves Stochastic indicator data from TAAPI.IO.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/tAAPIIO/latest/actions/get-stoch
+POST https://connect.mindcloud.co/v2/universal/apps/tAAPIIO/actions/get-stoch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TAAPI.IO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TAAPI.IO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tAAPIIO/latest/actions/get-stoch?connectionId=$CONNECTION_ID&exchange=binance&symbol=BTC%2FUSDT&interval=1h" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tAAPIIO/actions/get-stoch/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "exchange": "binance",
+    "symbol": "BTC/USDT",
+    "interval": "1h"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "exchange": "binance",
-  "symbol": "BTC/USDT",
-  "interval": "1h"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tAAPIIO/latest/actions/get-stoch?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tAAPIIO/actions/get-stoch/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "exchange": "binance",
+      "symbol": "BTC/USDT",
+      "interval": "1h"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

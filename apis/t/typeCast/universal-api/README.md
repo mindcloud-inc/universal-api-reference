@@ -11,36 +11,41 @@ Generate speech, stream audio, and inspect TypeCast voices
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Subscription](actions/get-subscription.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/typeCast/latest/actions/get-subscription?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/typeCast/actions/get-subscription/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Audio File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Streaming Text To Speech](actions/streaming-text-to-speech.md) | POST | Creates streaming speech audio in TypeCast. |
-| [Text To Speech](actions/text-to-speech.md) | POST | Creates a speech audio file in TypeCast. |
+| [Streaming Text To Speech](actions/streaming-text-to-speech.md) | create | Creates streaming speech audio in TypeCast. |
+| [Text To Speech](actions/text-to-speech.md) | create | Creates a speech audio file in TypeCast. |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subscription](actions/get-subscription.md) | GET | Retrieves current subscription details from TypeCast. |
+| [Get Subscription](actions/get-subscription.md) | read | Retrieves current subscription details from TypeCast. |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Voice Details](actions/get-voice-details.md) | GET | Retrieves details for a specific voice from TypeCast. |
-| [List Voices](actions/list-voices.md) | GET | Retrieves available voices from TypeCast. |
+| [Get Voice Details](actions/get-voice-details.md) | read | Retrieves details for a specific voice from TypeCast. |
+| [List Voices](actions/list-voices.md) | read | Retrieves available voices from TypeCast. |
 

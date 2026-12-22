@@ -3,29 +3,40 @@
 Retrieves a bot answer from Wikibot with query parameters.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/wikibot/latest/actions/ask-question-with-query-parameters
+POST https://connect.mindcloud.co/v2/universal/apps/wikibot/actions/ask-question-with-query-parameters/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wikibot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wikibot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wikibot/latest/actions/ask-question-with-query-parameters?connectionId=$CONNECTION_ID&chatId=customer-123&query=How%20do%20I%20update%20my%20billing%20details%3F" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wikibot/actions/ask-question-with-query-parameters/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatId": "customer-123",
+    "query": "How do I update my billing details?"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "chatId": "customer-123",
-  "query": "How do I update my billing details?"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wikibot/latest/actions/ask-question-with-query-parameters?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wikibot/actions/ask-question-with-query-parameters/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "chatId": "customer-123",
+      "query": "How do I update my billing details?"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

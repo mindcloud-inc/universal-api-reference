@@ -3,31 +3,33 @@
 Creates a custom package in Prembly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/prembly/latest/actions/create-custom-package
+POST https://connect.mindcloud.co/v2/universal/apps/prembly/actions/create-custom-package/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Prembly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Prembly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/prembly/latest/actions/create-custom-package" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prembly/actions/create-custom-package/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/prembly/latest/actions/create-custom-package', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prembly/actions/create-custom-package/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

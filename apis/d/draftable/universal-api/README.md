@@ -11,32 +11,39 @@ Compare documents and export review-ready PDFs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Comparisons](actions/list-comparisons.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/draftable/latest/actions/list-comparisons?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/draftable/actions/list-comparisons/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (6)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comparison](actions/create-comparison.md) | POST | Creates a document comparison in Draftable. |
-| [Delete Comparison](actions/delete-comparison.md) | DELETE | Deletes a document comparison from Draftable. |
-| [Get Comparison](actions/get-comparison.md) | GET | Retrieves a document comparison from Draftable. |
-| [List Comparisons](actions/list-comparisons.md) | GET | Retrieves your document comparisons from Draftable. |
+| [Create Comparison](actions/create-comparison.md) | create | Creates a document comparison in Draftable. |
+| [Delete Comparison](actions/delete-comparison.md) | delete | Deletes a document comparison from Draftable. |
+| [Get Comparison](actions/get-comparison.md) | read | Retrieves a document comparison from Draftable. |
+| [List Comparisons](actions/list-comparisons.md) | read | Retrieves your document comparisons from Draftable. |
 
 ### Export Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Comparison as PDF](actions/export-comparison-as-pdf.md) | POST | Creates a PDF export job in Draftable. |
-| [Get Export](actions/get-export.md) | GET | Retrieves a comparison export job from Draftable. |
+| [Export Comparison as PDF](actions/export-comparison-as-pdf.md) | create | Creates a PDF export job in Draftable. |
+| [Get Export](actions/get-export.md) | read | Retrieves a comparison export job from Draftable. |
 

@@ -3,33 +3,37 @@
 Updates an enum option in Asana.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/update-an-enum-option
+POST https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/update-an-enum-option/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/update-an-enum-option" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/update-an-enum-option/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "enumOptionGid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "enumOptionGid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/update-an-enum-option', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/update-an-enum-option/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "enumOptionGid": "string"
+    arguments: {
+      "enumOptionGid": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

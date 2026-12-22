@@ -3,29 +3,40 @@
 Retrieves a Morningmate SSO project for a participant.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/morningmate/latest/actions/search-sso-participating-project
+POST https://connect.mindcloud.co/v2/universal/apps/morningmate/actions/search-sso-participating-project/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Morningmate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Morningmate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/morningmate/latest/actions/search-sso-participating-project?connectionId=$CONNECTION_ID&projectId=1&participantId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/morningmate/actions/search-sso-participating-project/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "participantId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "1",
-  "participantId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/morningmate/latest/actions/search-sso-participating-project?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/morningmate/actions/search-sso-participating-project/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": 1,
+      "participantId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

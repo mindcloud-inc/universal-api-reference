@@ -3,28 +3,38 @@
 Retrieves transfers for a token from Blockscout.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/blockscout/latest/actions/get-token-transfers-by-token
+POST https://connect.mindcloud.co/v2/universal/apps/blockscout/actions/get-token-transfers-by-token/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Blockscout `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Blockscout `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/blockscout/latest/actions/get-token-transfers-by-token?connectionId=$CONNECTION_ID&address_hash_param=0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blockscout/actions/get-token-transfers-by-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address_hash_param": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "address_hash_param": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/blockscout/latest/actions/get-token-transfers-by-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blockscout/actions/get-token-transfers-by-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "address_hash_param": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

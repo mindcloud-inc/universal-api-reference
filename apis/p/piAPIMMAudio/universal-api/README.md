@@ -11,23 +11,30 @@ Generate audio from video and track PiAPI MMAudio tasks.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Task](actions/get-task.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPIMMAudio/latest/actions/get-task?connectionId=$CONNECTION_ID&taskId=task%20identifier%20returned%20by%20Generate%20Audio" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIMMAudio/actions/get-task/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "task identifier returned by Generate Audio"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Audio](actions/generate-audio.md) | POST | Creates an MMAudio audio generation task in PiAPI/MMAudio. |
-| [Get Task](actions/get-task.md) | GET | Retrieves an MMAudio task from PiAPI/MMAudio. |
+| [Generate Audio](actions/generate-audio.md) | create | Creates an MMAudio audio generation task in PiAPI/MMAudio. |
+| [Get Task](actions/get-task.md) | read | Retrieves an MMAudio task from PiAPI/MMAudio. |
 

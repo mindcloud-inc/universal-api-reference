@@ -3,31 +3,44 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/matomo/latest/actions/crash-analytics-get-crash-visit-context
+POST https://connect.mindcloud.co/v2/universal/apps/matomo/actions/crash-analytics-get-crash-visit-context/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Matomo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Matomo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/matomo/latest/actions/crash-analytics-get-crash-visit-context?connectionId=$CONNECTION_ID&idLogCrash=string&idSite=1&period=day&date=yesterday" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/matomo/actions/crash-analytics-get-crash-visit-context/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idLogCrash": "string",
+    "idSite": "1",
+    "period": "day",
+    "date": "yesterday"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "idLogCrash": "string",
-  "idSite": "1",
-  "period": "day",
-  "date": "yesterday"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/matomo/latest/actions/crash-analytics-get-crash-visit-context?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/matomo/actions/crash-analytics-get-crash-visit-context/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "idLogCrash": "string",
+      "idSite": "1",
+      "period": "day",
+      "date": "yesterday"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

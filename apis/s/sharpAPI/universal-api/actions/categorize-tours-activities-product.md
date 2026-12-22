@@ -3,25 +3,27 @@
 Creates a tours activities categorization job in SharpAPI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/categorize-tours-activities-product
+POST https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/categorize-tours-activities-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SharpAPI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SharpAPI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/categorize-tours-activities-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/categorize-tours-activities-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "Oasis of the Bay"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "Oasis of the Bay"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/categorize-tours-activities-product', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/categorize-tours-activities-product/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sharpAPI
   },
   body: JSON.stringify({
     connectionId,
-    "content": "Oasis of the Bay"
+    arguments: {
+      "content": "Oasis of the Bay"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,33 +3,37 @@
 Stops a build in LambdaTest.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/lambdaTest/latest/actions/stop-build
+POST https://connect.mindcloud.co/v2/universal/apps/lambdaTest/actions/stop-build/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LambdaTest `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LambdaTest `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/lambdaTest/latest/actions/stop-build" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lambdaTest/actions/stop-build/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "buildId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "buildId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lambdaTest/latest/actions/stop-build', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lambdaTest/actions/stop-build/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "buildId": "string"
+    arguments: {
+      "buildId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

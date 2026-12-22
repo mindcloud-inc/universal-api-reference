@@ -3,30 +3,32 @@
 Creates a new bundle in Blueink.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/blueink/latest/actions/create-bundle
+POST https://connect.mindcloud.co/v2/universal/apps/blueink/actions/create-bundle/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Blueink `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Blueink `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/blueink/latest/actions/create-bundle" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blueink/actions/create-bundle/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "packets[].key": "string",
-  "packets[].name": "Ava Chen",
-  "packets[].email": "ava@example.com",
-  "documents[].template_id": "string",
-  "documents[].assignments[].role": "string",
-  "documents[].assignments[].signer": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "packets[].key": "string",
+    "packets[].name": "Ava Chen",
+    "packets[].email": "ava@example.com",
+    "documents[].template_id": "string",
+    "documents[].assignments[].role": "string",
+    "documents[].assignments[].signer": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blueink/latest/actions/create-bundle', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blueink/actions/create-bundle/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/blueink/
   },
   body: JSON.stringify({
     connectionId,
-    "packets[].key": "string",
-    "packets[].name": "Ava Chen",
-    "packets[].email": "ava@example.com",
-    "documents[].template_id": "string",
-    "documents[].assignments[].role": "string",
-    "documents[].assignments[].signer": "string"
+    arguments: {
+      "packets[].key": "string",
+      "packets[].name": "Ava Chen",
+      "packets[].email": "ava@example.com",
+      "documents[].template_id": "string",
+      "documents[].assignments[].role": "string",
+      "documents[].assignments[].signer": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,38 @@
 Retrieves a tag and its datasets from e-Gov.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/eGov/latest/actions/get-tag-details
+POST https://connect.mindcloud.co/v2/universal/apps/eGov/actions/get-tag-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a e-Gov `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a e-Gov `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eGov/latest/actions/get-tag-details?connectionId=$CONNECTION_ID&id=%E4%BA%A4%E9%80%9A%E4%BA%8B%E6%95%85%E7%B5%B1%E8%A8%88" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eGov/actions/get-tag-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "交通事故統計"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "交通事故統計"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/eGov/latest/actions/get-tag-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eGov/actions/get-tag-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "交通事故統計"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

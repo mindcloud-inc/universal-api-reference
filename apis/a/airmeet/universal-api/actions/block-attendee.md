@@ -3,35 +3,39 @@
 Blocks attendee access in a specific Airmeet.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/airmeet/latest/actions/block-attendee
+POST https://connect.mindcloud.co/v2/universal/apps/airmeet/actions/block-attendee/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Airmeet `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Airmeet `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/airmeet/latest/actions/block-attendee" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airmeet/actions/block-attendee/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "airmeetId": "string",
-  "attendeeEmail": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "airmeetId": "string",
+    "attendeeEmail": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/airmeet/latest/actions/block-attendee', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airmeet/actions/block-attendee/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "airmeetId": "string",
-    "attendeeEmail": "ava@example.com"
+    arguments: {
+      "airmeetId": "string",
+      "attendeeEmail": "ava@example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

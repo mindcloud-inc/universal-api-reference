@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Data8 connection described in [auth
 Validates a bank account with Data8.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/data8/latest/actions/validate-bank-account?connectionId=$CONNECTION_ID&sortCode=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/data8/actions/validate-bank-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sortCode": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sortCode": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/data8/latest/actions/validate-bank-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/data8/actions/validate-bank-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sortCode": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

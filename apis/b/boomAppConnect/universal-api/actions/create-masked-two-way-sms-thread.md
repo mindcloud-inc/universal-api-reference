@@ -3,28 +3,30 @@
 Creates a masked two-way SMS thread in boomApp Connect.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/create-masked-two-way-sms-thread
+POST https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/create-masked-two-way-sms-thread/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a boomApp Connect `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a boomApp Connect `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/create-masked-two-way-sms-thread" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/create-masked-two-way-sms-thread/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "447890123456",
-  "to": "447890123456",
-  "reference": "reference-id",
-  "message": "Initial message text"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "447890123456",
+    "to": "447890123456",
+    "reference": "reference-id",
+    "message": "Initial message text"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/boomAppConnect/latest/actions/create-masked-two-way-sms-thread', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/boomAppConnect/actions/create-masked-two-way-sms-thread/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/boomAppC
   },
   body: JSON.stringify({
     connectionId,
-    "from": "447890123456",
-    "to": "447890123456",
-    "reference": "reference-id",
-    "message": "Initial message text"
+    arguments: {
+      "from": "447890123456",
+      "to": "447890123456",
+      "reference": "reference-id",
+      "message": "Initial message text"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

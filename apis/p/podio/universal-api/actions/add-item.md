@@ -3,25 +3,27 @@
 Creates a new item in Podio.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/podio/latest/actions/add-item
+POST https://connect.mindcloud.co/v2/universal/apps/podio/actions/add-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Podio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Podio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/podio/latest/actions/add-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/podio/actions/add-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "123456789"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "123456789"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/podio/latest/actions/add-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/podio/actions/add-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/podio/la
   },
   body: JSON.stringify({
     connectionId,
-    "appId": "123456789"
+    arguments: {
+      "appId": "123456789"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

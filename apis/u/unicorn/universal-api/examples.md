@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Unicorn connection described in [au
 Retrieves published blog posts from Unicorn.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/unicorn/latest/actions/list-blog-posts?connectionId=$CONNECTION_ID&subdomain=your-blog-subdomain" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unicorn/actions/list-blog-posts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subdomain": "your-blog-subdomain"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "subdomain": "your-blog-subdomain"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/unicorn/latest/actions/list-blog-posts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unicorn/actions/list-blog-posts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "subdomain": "your-blog-subdomain"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -86,32 +96,12 @@ See the full [List Blog Posts action reference](actions/list-blog-posts.md), or 
 Creates a blog post in Unicorn.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/unicorn/latest/actions/create-blog-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unicorn/actions/create-blog-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "seobotPostId": "post-001",
-  "slug": "launch-day",
-  "html": "<p>Hello world</p>",
-  "headline": "Launch Day",
-  "metaDescription": "Announcing our new release.",
-  "metaKeywords": "launch,release",
-  "thumbnailUrl": "https://example.com/cover.png",
-  "createdAt": "2026-04-06T10:00:00",
-  "published": "true"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unicorn/latest/actions/create-blog-post', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "seobotPostId": "post-001",
     "slug": "launch-day",
     "html": "<p>Hello world</p>",
@@ -121,6 +111,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/unicorn/
     "thumbnailUrl": "https://example.com/cover.png",
     "createdAt": "2026-04-06T10:00:00",
     "published": "true"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unicorn/actions/create-blog-post/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "seobotPostId": "post-001",
+      "slug": "launch-day",
+      "html": "<p>Hello world</p>",
+      "headline": "Launch Day",
+      "metaDescription": "Announcing our new release.",
+      "metaKeywords": "launch,release",
+      "thumbnailUrl": "https://example.com/cover.png",
+      "createdAt": "2026-04-06T10:00:00",
+      "published": "true"
+    }
   })
 });
 

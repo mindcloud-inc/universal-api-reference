@@ -11,45 +11,50 @@ Connect to Data Blaze and work with rows in the Mindcloud table. Stage 1 is scaf
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Table Rows](actions/list-table-rows.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataBlaze/latest/actions/list-table-rows?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataBlaze/actions/list-table-rows/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Table Fields](actions/list-table-fields.md) | GET | Retrieves table fields from Data Blaze. |
+| [List Table Fields](actions/list-table-fields.md) | read | Retrieves table fields from Data Blaze. |
 
 ### Query Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run SQL Query](actions/run-sql-query.md) | GET | Runs a SQL query in Data Blaze. |
+| [Run SQL Query](actions/run-sql-query.md) | read | Runs a SQL query in Data Blaze. |
 
 ### Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Table Row](actions/create-table-row.md) | POST | Creates a new table row in Data Blaze. |
-| [Delete Table Row](actions/delete-table-row.md) | DELETE | Deletes an existing table row from Data Blaze. |
-| [Get Table Row](actions/get-table-row.md) | GET | Retrieves a table row from Data Blaze. |
-| [List Table Rows](actions/list-table-rows.md) | GET | Retrieves table rows from Data Blaze. |
-| [Move Table Row](actions/move-table-row.md) | PUT | Moves a table row in Data Blaze. |
-| [Update Table Row](actions/update-table-row.md) | PUT | Updates an existing table row in Data Blaze. |
+| [Create Table Row](actions/create-table-row.md) | create | Creates a new table row in Data Blaze. |
+| [Delete Table Row](actions/delete-table-row.md) | delete | Deletes an existing table row from Data Blaze. |
+| [Get Table Row](actions/get-table-row.md) | read | Retrieves a table row from Data Blaze. |
+| [List Table Rows](actions/list-table-rows.md) | read | Retrieves table rows from Data Blaze. |
+| [Move Table Row](actions/move-table-row.md) | update | Moves a table row in Data Blaze. |
+| [Update Table Row](actions/update-table-row.md) | update | Updates an existing table row in Data Blaze. |
 
 ### Table
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Accessible Tables](actions/list-accessible-tables.md) | GET | Retrieves accessible tables from Data Blaze. |
+| [List Accessible Tables](actions/list-accessible-tables.md) | read | Retrieves accessible tables from Data Blaze. |
 

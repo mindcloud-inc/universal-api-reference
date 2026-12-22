@@ -11,35 +11,40 @@ Check TPS/CTPS status, validate phone numbers, and track credits
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tPSCheck/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tPSCheck/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get credits](actions/get-credits.md) | GET |  |
+| [Get credits](actions/get-credits.md) | read |  |
 
 ### Phonecheckresult
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch check phone numbers](actions/batch-check-phone-numbers.md) | GET |  |
-| [Check phone number](actions/check-phone-number.md) | GET |  |
+| [Batch check phone numbers](actions/batch-check-phone-numbers.md) | read |  |
+| [Check phone number](actions/check-phone-number.md) | read |  |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check status](actions/check-status.md) | GET |  |
+| [Check status](actions/check-status.md) | read |  |
 

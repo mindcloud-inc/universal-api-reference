@@ -11,85 +11,92 @@ Hy.page is a creator commerce and bio-link platform for selling digital products
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List People](actions/list-people.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hypage/latest/actions/list-people?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hypage/actions/list-people/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Appointments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Book Meeting](actions/book-meeting.md) | POST |  |
-| [List Meeting Slots](actions/list-meeting-slots.md) | GET |  |
+| [Book Meeting](actions/book-meeting.md) | create |  |
+| [List Meeting Slots](actions/list-meeting-slots.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Person](actions/create-or-update-person.md) | PUT |  |
-| [Delete Person](actions/delete-person.md) | DELETE |  |
-| [Get Person by Email](actions/get-person-by-email.md) | GET |  |
-| [Get Person by ID](actions/get-person-by-id.md) | GET |  |
-| [List People](actions/list-people.md) | GET |  |
-| [Unsubscribe Person](actions/unsubscribe-person.md) | PUT |  |
+| [Create or Update Person](actions/create-or-update-person.md) | update |  |
+| [Delete Person](actions/delete-person.md) | delete |  |
+| [Get Person by Email](actions/get-person-by-email.md) | read |  |
+| [Get Person by ID](actions/get-person-by-id.md) | read |  |
+| [List People](actions/list-people.md) | read |  |
+| [Unsubscribe Person](actions/unsubscribe-person.md) | update |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Post](actions/archive-post.md) | DELETE |  |
-| [Create Post](actions/create-post.md) | POST |  |
-| [Get Post](actions/get-post.md) | GET |  |
-| [List Posts](actions/list-posts.md) | GET |  |
-| [Update Post](actions/update-post.md) | PUT |  |
+| [Archive Post](actions/archive-post.md) | delete |  |
+| [Create Post](actions/create-post.md) | create |  |
+| [Get Post](actions/get-post.md) | read |  |
+| [List Posts](actions/list-posts.md) | read |  |
+| [Update Post](actions/update-post.md) | update |  |
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Enroll in Sequence](actions/enroll-in-sequence.md) | POST |  |
-| [Send Transactional Email](actions/send-transactional-email.md) | POST |  |
+| [Enroll in Sequence](actions/enroll-in-sequence.md) | create |  |
+| [Send Transactional Email](actions/send-transactional-email.md) | create |  |
 
 ### Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Post Creation Job Status](actions/get-post-creation-job-status.md) | GET |  |
+| [Get Post Creation Job Status](actions/get-post-creation-job-status.md) | read |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST |  |
-| [Get Order](actions/get-order.md) | GET |  |
-| [List Orders](actions/list-orders.md) | GET |  |
+| [Create Order](actions/create-order.md) | create |  |
+| [Get Order](actions/get-order.md) | read |  |
+| [List Orders](actions/list-orders.md) | read |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Tags](actions/add-tags.md) | PUT |  |
-| [Remove Tags](actions/remove-tags.md) | PUT |  |
+| [Add Tags](actions/add-tags.md) | update |  |
+| [Remove Tags](actions/remove-tags.md) | update |  |
 
 ### Touchpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Touchpoints](actions/list-touchpoints.md) | GET |  |
+| [List Touchpoints](actions/list-touchpoints.md) | read |  |
 

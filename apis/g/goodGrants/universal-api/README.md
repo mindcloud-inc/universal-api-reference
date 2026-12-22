@@ -11,90 +11,95 @@ Good Grants is grants management software for running grant, award, and scholars
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goodGrants/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goodGrants/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get account](actions/get-account.md) | GET | Retrieves account details from Good Grants. |
+| [Get account](actions/get-account.md) | read | Retrieves account details from Good Grants. |
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create application](actions/create-application.md) | POST | Creates a new application in Good Grants. |
-| [Delete application](actions/delete-application.md) | DELETE | Deletes an existing application from Good Grants. |
-| [Get application](actions/get-application.md) | GET | Retrieves an application from Good Grants. |
-| [List applications](actions/list-applications.md) | GET | Retrieves applications from Good Grants. |
-| [Update application](actions/update-application.md) | PUT | Updates an existing application in Good Grants. |
+| [Create application](actions/create-application.md) | create | Creates a new application in Good Grants. |
+| [Delete application](actions/delete-application.md) | delete | Deletes an existing application from Good Grants. |
+| [Get application](actions/get-application.md) | read | Retrieves an application from Good Grants. |
+| [List applications](actions/list-applications.md) | read | Retrieves applications from Good Grants. |
+| [Update application](actions/update-application.md) | update | Updates an existing application in Good Grants. |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List categories](actions/list-categories.md) | GET | Retrieves categories from Good Grants. |
+| [List categories](actions/list-categories.md) | read | Retrieves categories from Good Grants. |
 
 ### Chapter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List chapters](actions/list-chapters.md) | GET | Retrieves chapters from Good Grants. |
+| [List chapters](actions/list-chapters.md) | read | Retrieves chapters from Good Grants. |
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create field](actions/create-field.md) | POST | Creates a new field in Good Grants. |
-| [List fields](actions/list-fields.md) | GET | Retrieves fields from Good Grants. |
+| [Create field](actions/create-field.md) | create | Creates a new field in Good Grants. |
+| [List fields](actions/list-fields.md) | read | Retrieves fields from Good Grants. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get form](actions/get-form.md) | GET | Retrieves a form from Good Grants. |
-| [List forms](actions/list-forms.md) | GET | Retrieves forms from Good Grants. |
+| [Get form](actions/get-form.md) | read | Retrieves a form from Good Grants. |
+| [List forms](actions/list-forms.md) | read | Retrieves forms from Good Grants. |
 
 ### Grant Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List grant statuses](actions/list-grant-statuses.md) | GET | Retrieves grant statuses from Good Grants. |
+| [List grant statuses](actions/list-grant-statuses.md) | read | Retrieves grant statuses from Good Grants. |
 
 ### Season
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List seasons](actions/list-seasons.md) | GET | Retrieves seasons from Good Grants. |
+| [List seasons](actions/list-seasons.md) | read | Retrieves seasons from Good Grants. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create user](actions/create-user.md) | POST | Creates a new user in Good Grants. |
-| [Delete user](actions/delete-user.md) | DELETE | Deletes an existing user from Good Grants. |
-| [Get user](actions/get-user.md) | GET | Retrieves a user from Good Grants by slug or email. |
-| [List users](actions/list-users.md) | GET | Retrieves users from Good Grants. |
-| [Update user](actions/update-user.md) | PUT | Updates an existing user in Good Grants. |
+| [Create user](actions/create-user.md) | create | Creates a new user in Good Grants. |
+| [Delete user](actions/delete-user.md) | delete | Deletes an existing user from Good Grants. |
+| [Get user](actions/get-user.md) | read | Retrieves a user from Good Grants by slug or email. |
+| [List users](actions/list-users.md) | read | Retrieves users from Good Grants. |
+| [Update user](actions/update-user.md) | update | Updates an existing user in Good Grants. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create webhook](actions/create-webhook.md) | POST | Creates a new webhook in Good Grants. |
-| [Delete webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Good Grants. |
-| [Get webhook](actions/get-webhook.md) | GET | Retrieves a webhook from Good Grants. |
-| [List webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Good Grants. |
-| [Update webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Good Grants. |
+| [Create webhook](actions/create-webhook.md) | create | Creates a new webhook in Good Grants. |
+| [Delete webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Good Grants. |
+| [Get webhook](actions/get-webhook.md) | read | Retrieves a webhook from Good Grants. |
+| [List webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Good Grants. |
+| [Update webhook](actions/update-webhook.md) | update | Updates an existing webhook in Good Grants. |
 

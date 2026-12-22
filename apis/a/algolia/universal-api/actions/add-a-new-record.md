@@ -3,26 +3,28 @@
 Creates a new record in an Algolia index.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/algolia/latest/actions/add-a-new-record
+POST https://connect.mindcloud.co/v2/universal/apps/algolia/actions/add-a-new-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Algolia `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Algolia `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/algolia/latest/actions/add-a-new-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/algolia/actions/add-a-new-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "indexName": "Ava Chen",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "indexName": "Ava Chen",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/algolia/latest/actions/add-a-new-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/algolia/actions/add-a-new-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/algolia/
   },
   body: JSON.stringify({
     connectionId,
-    "indexName": "Ava Chen",
-    "name": "Ava Chen"
+    arguments: {
+      "indexName": "Ava Chen",
+      "name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

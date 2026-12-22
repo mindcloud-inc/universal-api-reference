@@ -11,30 +11,37 @@ Upload, host, and manage files with instant public CDN URLs via Upload to URL's 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get File Information](actions/get-file-information.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uploadToURL/latest/actions/get-file-information?connectionId=$CONNECTION_ID&fileId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uploadToURL/actions/get-file-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileId": "string"
+  }
+}'
 ```
 
 ## Actions (4)
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete File](actions/delete-file.md) | DELETE |  |
-| [Get File Information](actions/get-file-information.md) | GET |  |
-| [Upload File](actions/upload-file.md) | POST |  |
+| [Delete File](actions/delete-file.md) | delete |  |
+| [Get File Information](actions/get-file-information.md) | read |  |
+| [Upload File](actions/upload-file.md) | create |  |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Publish HTML](actions/publish-html.md) | POST |  |
+| [Publish HTML](actions/publish-html.md) | create |  |
 

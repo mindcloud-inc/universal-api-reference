@@ -3,29 +3,40 @@
 
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/delete-an-attachment-from-a-email
+POST https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/delete-an-attachment-from-a-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Maildrip `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Maildrip `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/delete-an-attachment-from-a-email?connectionId=$CONNECTION_ID&emailId=ava%40example.com&attachmentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/delete-an-attachment-from-a-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emailId": "ava@example.com",
+    "attachmentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "emailId": "ava@example.com",
-  "attachmentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/maildrip/latest/actions/delete-an-attachment-from-a-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/maildrip/actions/delete-an-attachment-from-a-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "emailId": "ava@example.com",
+      "attachmentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

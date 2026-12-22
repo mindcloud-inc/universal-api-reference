@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/relevanceAI/latest/actions/schedule-agent-action
+POST https://connect.mindcloud.co/v2/universal/apps/relevanceAI/actions/schedule-agent-action/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Relevance AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Relevance AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/relevanceAI/latest/actions/schedule-agent-action" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/relevanceAI/actions/schedule-agent-action/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "conversationId": "string",
-  "message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "conversationId": "string",
+    "message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/relevanceAI/latest/actions/schedule-agent-action', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/relevanceAI/actions/schedule-agent-action/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/relevanc
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "conversationId": "string",
-    "message": "string"
+    arguments: {
+      "agentId": "string",
+      "conversationId": "string",
+      "message": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

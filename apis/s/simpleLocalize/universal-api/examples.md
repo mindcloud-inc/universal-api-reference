@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SimpleLocalize connection described
 Retrieves project details from SimpleLocalize.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/simpleLocalize/latest/actions/get-project-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simpleLocalize/actions/get-project-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/simpleLocalize/latest/actions/get-project-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/simpleLocalize/actions/get-project-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -69,19 +76,21 @@ See the full [Get Project Details action reference](actions/get-project-details.
 Creates an auto-translation job for text in SimpleLocalize.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/simpleLocalize/latest/actions/auto-translate-text" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/simpleLocalize/actions/auto-translate-text/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetLanguage": "string",
-  "translationProvider": "DEEPL",
-  "sourceText": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetLanguage": "string",
+    "translationProvider": "DEEPL",
+    "sourceText": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/simpleLocalize/latest/actions/auto-translate-text', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/simpleLocalize/actions/auto-translate-text/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -89,9 +98,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/simpleLo
   },
   body: JSON.stringify({
     connectionId,
-    "targetLanguage": "string",
-    "translationProvider": "DEEPL",
-    "sourceText": "string"
+    arguments: {
+      "targetLanguage": "string",
+      "translationProvider": "DEEPL",
+      "sourceText": "string"
+    }
   })
 });
 

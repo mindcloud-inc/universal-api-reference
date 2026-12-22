@@ -11,21 +11,23 @@ Import XML content into Ametys CMS sites
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Import Content At Root](actions/import-content-at-root.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/anywareServices/latest/actions/import-content-at-root" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/anywareServices/actions/import-content-at-root/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "site": "string",
-  "lang": "string",
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "site": "string",
+    "lang": "string",
+    "content": "string"
+  }
 }'
 ```
 
@@ -33,8 +35,8 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/anywareServices/latest/a
 
 ### Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Content At Root](actions/import-content-at-root.md) | POST | Creates a page and imported content at the site root in Anyware Services. |
-| [Import Content Under Parent Path](actions/import-content-under-parent-path.md) | POST | Creates a page and imported content under a parent path in Anyware Services. |
+| [Import Content At Root](actions/import-content-at-root.md) | create | Creates a page and imported content at the site root in Anyware Services. |
+| [Import Content Under Parent Path](actions/import-content-under-parent-path.md) | create | Creates a page and imported content under a parent path in Anyware Services. |
 

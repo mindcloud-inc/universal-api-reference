@@ -3,39 +3,43 @@
 Sends an invoice from Bexio by email.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/bexio/latest/actions/send-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/bexio/actions/send-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bexio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bexio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/bexio/latest/actions/send-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bexio/actions/send-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "invoiceId": 1,
-  "recipientEmail": "ava@example.com",
-  "subject": "string",
-  "message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "invoiceId": 1,
+    "recipientEmail": "ava@example.com",
+    "subject": "string",
+    "message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bexio/latest/actions/send-invoice', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bexio/actions/send-invoice/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "invoiceId": 1,
-    "recipientEmail": "ava@example.com",
-    "subject": "string",
-    "message": "string"
+    arguments: {
+      "invoiceId": 1,
+      "recipientEmail": "ava@example.com",
+      "subject": "string",
+      "message": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

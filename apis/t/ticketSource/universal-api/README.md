@@ -11,72 +11,79 @@ Manage events, bookings, customers, venues, and ticketing data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Events](actions/list-events.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ticketSource/latest/actions/list-events?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ticketSource/actions/list-events/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (21)
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Booking](actions/get-booking.md) | GET | Retrieves a booking from the TicketSource account. |
-| [List Customer Bookings](actions/list-customer-bookings.md) | GET | Retrieves bookings for a customer from TicketSource. |
-| [List Date Bookings](actions/list-date-bookings.md) | GET | Retrieves bookings for a date from TicketSource. |
+| [Get Booking](actions/get-booking.md) | read | Retrieves a booking from the TicketSource account. |
+| [List Customer Bookings](actions/list-customer-bookings.md) | read | Retrieves bookings for a customer from TicketSource. |
+| [List Date Bookings](actions/list-date-bookings.md) | read | Retrieves bookings for a date from TicketSource. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in TicketSource. |
-| [Delete Customer](actions/delete-customer.md) | DELETE | Deletes an existing customer from TicketSource. |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from the TicketSource account. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from the TicketSource account. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in TicketSource. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in TicketSource. |
+| [Delete Customer](actions/delete-customer.md) | delete | Deletes an existing customer from TicketSource. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from the TicketSource account. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from the TicketSource account. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in TicketSource. |
 
 ### Customer Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer Note](actions/create-customer-note.md) | POST | Creates a new customer note in TicketSource. |
-| [Delete Customer Note](actions/delete-customer-note.md) | DELETE | Deletes an existing customer note from TicketSource. |
-| [Get Customer Note](actions/get-customer-note.md) | GET | Retrieves a customer note from TicketSource. |
-| [List Customer Notes](actions/list-customer-notes.md) | GET | Retrieves notes for a customer from TicketSource. |
+| [Create Customer Note](actions/create-customer-note.md) | create | Creates a new customer note in TicketSource. |
+| [Delete Customer Note](actions/delete-customer-note.md) | delete | Deletes an existing customer note from TicketSource. |
+| [Get Customer Note](actions/get-customer-note.md) | read | Retrieves a customer note from TicketSource. |
+| [List Customer Notes](actions/list-customer-notes.md) | read | Retrieves notes for a customer from TicketSource. |
 
 ### Date
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Date](actions/get-date.md) | GET | Retrieves an event date from TicketSource. |
-| [List Event Dates](actions/list-event-dates.md) | GET | Retrieves dates for an event from TicketSource. |
-| [List Venue Dates](actions/list-venue-dates.md) | GET | Retrieves dates for a venue from TicketSource. |
+| [Get Date](actions/get-date.md) | read | Retrieves an event date from TicketSource. |
+| [List Event Dates](actions/list-event-dates.md) | read | Retrieves dates for an event from TicketSource. |
+| [List Venue Dates](actions/list-venue-dates.md) | read | Retrieves dates for a venue from TicketSource. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from the TicketSource account. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from the TicketSource account. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from the TicketSource account. |
+| [List Events](actions/list-events.md) | read | Retrieves events from the TicketSource account. |
 
 ### Seat
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Seat](actions/get-seat.md) | GET | Retrieves a seat from the TicketSource account. |
-| [List Booking Seats](actions/list-booking-seats.md) | GET | Retrieves seats for a booking from TicketSource. |
+| [Get Seat](actions/get-seat.md) | read | Retrieves a seat from the TicketSource account. |
+| [List Booking Seats](actions/list-booking-seats.md) | read | Retrieves seats for a booking from TicketSource. |
 
 ### Venue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Venue](actions/get-venue.md) | GET | Retrieves a venue from the TicketSource account. |
-| [List Event Venues](actions/list-event-venues.md) | GET | Retrieves venues for an event from TicketSource. |
+| [Get Venue](actions/get-venue.md) | read | Retrieves a venue from the TicketSource account. |
+| [List Event Venues](actions/list-event-venues.md) | read | Retrieves venues for an event from TicketSource. |
 

@@ -3,27 +3,29 @@
 Creates a new row in a Stackby table.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/stackby/latest/actions/create-row
+POST https://connect.mindcloud.co/v2/universal/apps/stackby/actions/create-row/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stackby `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stackby `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stackby/latest/actions/create-row" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stackby/actions/create-row/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "stackId": "string",
-  "tableName": "Ava Chen",
-  "records": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "stackId": "string",
+    "tableName": "Ava Chen",
+    "records": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stackby/latest/actions/create-row', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stackby/actions/create-row/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stackby/
   },
   body: JSON.stringify({
     connectionId,
-    "stackId": "string",
-    "tableName": "Ava Chen",
-    "records": {}
+    arguments: {
+      "stackId": "string",
+      "tableName": "Ava Chen",
+      "records": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

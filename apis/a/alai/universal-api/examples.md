@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Alai connection described in [authe
 Retrieves theme IDs and names from Alai.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/alai/latest/actions/list-themes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/alai/actions/list-themes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/alai/latest/actions/list-themes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/alai/actions/list-themes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +58,20 @@ See the full [List Themes action reference](actions/list-themes.md), or [try it 
 Creates an async slide generation in an Alai presentation.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/alai/latest/actions/create-slide" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/alai/actions/create-slide/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "presentationId": "string",
-  "slideContext": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "presentationId": "string",
+    "slideContext": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/alai/latest/actions/create-slide', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/alai/actions/create-slide/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +79,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/alai/lat
   },
   body: JSON.stringify({
     connectionId,
-    "presentationId": "string",
-    "slideContext": "string"
+    arguments: {
+      "presentationId": "string",
+      "slideContext": "string"
+    }
   })
 });
 

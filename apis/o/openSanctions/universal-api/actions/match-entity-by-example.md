@@ -3,29 +3,52 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openSanctions/latest/actions/match-entity-by-example
+POST https://connect.mindcloud.co/v2/universal/apps/openSanctions/actions/match-entity-by-example/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpenSanctions `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpenSanctions `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openSanctions/latest/actions/match-entity-by-example?connectionId=$CONNECTION_ID&dataset=default&queries=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openSanctions/actions/match-entity-by-example/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataset": "default",
+    "queries": {
+      "putin": {
+        "schema": "Person",
+        "properties": {
+          "name": [
+            "Vladimir Putin"
+          ],
+          "birthDate": [
+            "1952-10-07"
+          ]
+        }
+      }
+    }
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "dataset": "default",
-  "queries": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openSanctions/latest/actions/match-entity-by-example?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openSanctions/actions/match-entity-by-example/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "dataset": "default",
+      "queries": {"putin":{"schema":"Person","properties":{"name":["Vladimir Putin"],"birthDate":["1952-10-07"]}}}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

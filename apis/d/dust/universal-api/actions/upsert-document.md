@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dust/latest/actions/upsert-document
+POST https://connect.mindcloud.co/v2/universal/apps/dust/actions/upsert-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dust `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dust `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dust/latest/actions/upsert-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dust/actions/upsert-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dataSourceId": "string",
-  "document_id": "string",
-  "spaceId": "string",
-  "text": "string",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataSourceId": "string",
+    "document_id": "string",
+    "spaceId": "string",
+    "text": "string",
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dust/latest/actions/upsert-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dust/actions/upsert-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dust/lat
   },
   body: JSON.stringify({
     connectionId,
-    "dataSourceId": "string",
-    "document_id": "string",
-    "spaceId": "string",
-    "text": "string",
-    "title": "string"
+    arguments: {
+      "dataSourceId": "string",
+      "document_id": "string",
+      "spaceId": "string",
+      "text": "string",
+      "title": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

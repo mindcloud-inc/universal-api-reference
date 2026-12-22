@@ -11,75 +11,80 @@ Manage Elastic Cloud deployments, templates, extensions, and traffic filters
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Deployments](actions/list-deployments.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/elasticCloud/latest/actions/list-deployments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elasticCloud/actions/list-deployments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Certificate Authority
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deployment Certificate Authority](actions/get-deployment-certificate-authority.md) | GET | Retrieves a deployment certificate authority from Elastic Cloud. |
+| [Get Deployment Certificate Authority](actions/get-deployment-certificate-authority.md) | read | Retrieves a deployment certificate authority from Elastic Cloud. |
 
 ### Deployment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Deployment](actions/create-deployment.md) | POST | Creates a new deployment in Elastic Cloud. |
-| [Get Deployment](actions/get-deployment.md) | GET | Retrieves a deployment from Elastic Cloud. |
-| [List Deployments](actions/list-deployments.md) | GET | Retrieves deployments from Elastic Cloud. |
-| [Restore Deployment](actions/restore-deployment.md) | PUT | Restores a shutdown deployment in Elastic Cloud. |
-| [Search Deployments](actions/search-deployments.md) | GET | Finds deployments in Elastic Cloud by query. |
-| [Shut Down Deployment](actions/shutdown-deployment.md) | PUT | Shuts down a deployment in Elastic Cloud. |
-| [Update Deployment](actions/update-deployment.md) | PUT | Updates an existing deployment in Elastic Cloud. |
+| [Create Deployment](actions/create-deployment.md) | create | Creates a new deployment in Elastic Cloud. |
+| [Get Deployment](actions/get-deployment.md) | read | Retrieves a deployment from Elastic Cloud. |
+| [List Deployments](actions/list-deployments.md) | read | Retrieves deployments from Elastic Cloud. |
+| [Restore Deployment](actions/restore-deployment.md) | update | Restores a shutdown deployment in Elastic Cloud. |
+| [Search Deployments](actions/search-deployments.md) | read | Finds deployments in Elastic Cloud by query. |
+| [Shut Down Deployment](actions/shutdown-deployment.md) | update | Shuts down a deployment in Elastic Cloud. |
+| [Update Deployment](actions/update-deployment.md) | update | Updates an existing deployment in Elastic Cloud. |
 
 ### Deployment Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deployment Tags](actions/get-deployment-tags.md) | GET | Retrieves deployment tags from Elastic Cloud. |
-| [Set Deployment Tags](actions/set-deployment-tags.md) | PUT | Updates deployment tags in Elastic Cloud. |
+| [Get Deployment Tags](actions/get-deployment-tags.md) | read | Retrieves deployment tags from Elastic Cloud. |
+| [Set Deployment Tags](actions/set-deployment-tags.md) | update | Updates deployment tags in Elastic Cloud. |
 
 ### Deployment Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deployment Template](actions/get-deployment-template.md) | GET | Retrieves a deployment template from Elastic Cloud. |
-| [List Deployment Templates](actions/list-deployment-templates.md) | GET | Retrieves deployment templates from Elastic Cloud. |
+| [Get Deployment Template](actions/get-deployment-template.md) | read | Retrieves a deployment template from Elastic Cloud. |
+| [List Deployment Templates](actions/list-deployment-templates.md) | read | Retrieves deployment templates from Elastic Cloud. |
 
 ### Extension
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Extension](actions/create-extension.md) | POST | Creates a new extension in Elastic Cloud. |
-| [Delete Extension](actions/delete-extension.md) | DELETE | Deletes an existing extension from Elastic Cloud. |
-| [Get Extension](actions/get-extension.md) | GET | Retrieves an extension from Elastic Cloud. |
-| [List Extensions](actions/list-extensions.md) | GET | Retrieves extensions from Elastic Cloud. |
-| [Update Extension](actions/update-extension.md) | PUT | Updates an existing extension in Elastic Cloud. |
-| [Upload Extension](actions/upload-extension.md) | PUT | Uploads an extension archive to Elastic Cloud. |
+| [Create Extension](actions/create-extension.md) | create | Creates a new extension in Elastic Cloud. |
+| [Delete Extension](actions/delete-extension.md) | delete | Deletes an existing extension from Elastic Cloud. |
+| [Get Extension](actions/get-extension.md) | read | Retrieves an extension from Elastic Cloud. |
+| [List Extensions](actions/list-extensions.md) | read | Retrieves extensions from Elastic Cloud. |
+| [Update Extension](actions/update-extension.md) | update | Updates an existing extension in Elastic Cloud. |
+| [Upload Extension](actions/upload-extension.md) | update | Uploads an extension archive to Elastic Cloud. |
 
 ### Traffic Filter Ruleset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Traffic Filter Ruleset](actions/create-traffic-filter-ruleset.md) | POST | Creates a new traffic filter ruleset in Elastic Cloud. |
-| [Delete Traffic Filter Ruleset](actions/delete-traffic-filter-ruleset.md) | DELETE | Deletes an existing traffic filter ruleset from Elastic Cloud. |
-| [Get Traffic Filter Ruleset](actions/get-traffic-filter-ruleset.md) | GET | Retrieves a traffic filter ruleset from Elastic Cloud. |
-| [List Traffic Filter Rulesets](actions/list-traffic-filter-rulesets.md) | GET | Retrieves traffic filter rulesets from Elastic Cloud. |
-| [Update Traffic Filter Ruleset](actions/update-traffic-filter-ruleset.md) | PUT | Updates an existing traffic filter ruleset in Elastic Cloud. |
+| [Create Traffic Filter Ruleset](actions/create-traffic-filter-ruleset.md) | create | Creates a new traffic filter ruleset in Elastic Cloud. |
+| [Delete Traffic Filter Ruleset](actions/delete-traffic-filter-ruleset.md) | delete | Deletes an existing traffic filter ruleset from Elastic Cloud. |
+| [Get Traffic Filter Ruleset](actions/get-traffic-filter-ruleset.md) | read | Retrieves a traffic filter ruleset from Elastic Cloud. |
+| [List Traffic Filter Rulesets](actions/list-traffic-filter-rulesets.md) | read | Retrieves traffic filter rulesets from Elastic Cloud. |
+| [Update Traffic Filter Ruleset](actions/update-traffic-filter-ruleset.md) | update | Updates an existing traffic filter ruleset in Elastic Cloud. |
 
 ### Upgrade Assistant Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Deployment Upgrade Assistant Status](actions/get-deployment-upgrade-assistant-status.md) | GET | Retrieves deployment upgrade assistant status from Elastic Cloud. |
+| [Get Deployment Upgrade Assistant Status](actions/get-deployment-upgrade-assistant-status.md) | read | Retrieves deployment upgrade assistant status from Elastic Cloud. |
 

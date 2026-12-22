@@ -11,66 +11,71 @@ Manage product cards, feedback, and metrics in Vistaly
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Auth Info](actions/get-auth-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vistaly/latest/actions/get-auth-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vistaly/actions/get-auth-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Auth Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Auth Info](actions/get-auth-info.md) | GET | Retrieves auth info from Vistaly. |
+| [Get Auth Info](actions/get-auth-info.md) | read | Retrieves auth info from Vistaly. |
 
 ### Card
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Card](actions/create-card.md) | POST | Creates a new card in Vistaly. |
-| [Get Card Context](actions/get-card-context.md) | GET | Retrieves card context from Vistaly. |
-| [Get Card Details](actions/get-card-details.md) | GET | Retrieves card details from Vistaly. |
-| [Search Cards](actions/search-cards.md) | GET | Finds cards in Vistaly by semantic search. |
-| [Update Card](actions/update-card.md) | PUT | Updates an existing card in Vistaly. |
-| [Update Card Parents](actions/update-card-parents.md) | PUT | Updates a card's parents in Vistaly. |
+| [Create Card](actions/create-card.md) | create | Creates a new card in Vistaly. |
+| [Get Card Context](actions/get-card-context.md) | read | Retrieves card context from Vistaly. |
+| [Get Card Details](actions/get-card-details.md) | read | Retrieves card details from Vistaly. |
+| [Search Cards](actions/search-cards.md) | read | Finds cards in Vistaly by semantic search. |
+| [Update Card](actions/update-card.md) | update | Updates an existing card in Vistaly. |
+| [Update Card Parents](actions/update-card-parents.md) | update | Updates a card's parents in Vistaly. |
 
 ### Card Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Submit Bulk Metrics for Card](actions/submit-bulk-metrics-for-card.md) | POST | Creates bulk metrics for a card in Vistaly. |
-| [Submit Metrics for Card](actions/submit-metrics-for-card.md) | POST | Creates metrics for a card in Vistaly. |
+| [Submit Bulk Metrics for Card](actions/submit-bulk-metrics-for-card.md) | create | Creates bulk metrics for a card in Vistaly. |
+| [Submit Metrics for Card](actions/submit-metrics-for-card.md) | create | Creates metrics for a card in Vistaly. |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Card Comments](actions/list-card-comments.md) | GET | Retrieves comments for a card from Vistaly. |
+| [List Card Comments](actions/list-card-comments.md) | read | Retrieves comments for a card from Vistaly. |
 
 ### Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Feedback](actions/delete-feedback.md) | DELETE | Deletes existing feedback from Vistaly. |
-| [Submit User Feedback](actions/submit-user-feedback.md) | POST | Creates user feedback in Vistaly. |
+| [Delete Feedback](actions/delete-feedback.md) | delete | Deletes existing feedback from Vistaly. |
+| [Submit User Feedback](actions/submit-user-feedback.md) | create | Creates user feedback in Vistaly. |
 
 ### Health
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health Check](actions/health-check.md) | GET | Retrieves health status from Vistaly. |
+| [Health Check](actions/health-check.md) | read | Retrieves health status from Vistaly. |
 
 ### Interview
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Interview Transcript](actions/get-interview-transcript.md) | GET | Retrieves an interview transcript from Vistaly. |
-| [Submit Interview Data](actions/submit-interview-data.md) | POST | Creates interview data in Vistaly. |
+| [Get Interview Transcript](actions/get-interview-transcript.md) | read | Retrieves an interview transcript from Vistaly. |
+| [Submit Interview Data](actions/submit-interview-data.md) | create | Creates interview data in Vistaly. |
 

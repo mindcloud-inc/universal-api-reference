@@ -3,28 +3,30 @@
 Creates synthesized speech with VoxFX in Voicemaker.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/voicemaker/latest/actions/generate-tts-with-vox-fx
+POST https://connect.mindcloud.co/v2/universal/apps/voicemaker/actions/generate-tts-with-vox-fx/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Voicemaker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Voicemaker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voicemaker/latest/actions/generate-tts-with-vox-fx" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voicemaker/actions/generate-tts-with-vox-fx/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "voiceId": "string",
-  "languageCode": "string",
-  "text": "string",
-  "voxFx": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "voiceId": "string",
+    "languageCode": "string",
+    "text": "string",
+    "voxFx": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voicemaker/latest/actions/generate-tts-with-vox-fx', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voicemaker/actions/generate-tts-with-vox-fx/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voicemak
   },
   body: JSON.stringify({
     connectionId,
-    "voiceId": "string",
-    "languageCode": "string",
-    "text": "string",
-    "voxFx": {}
+    arguments: {
+      "voiceId": "string",
+      "languageCode": "string",
+      "text": "string",
+      "voxFx": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

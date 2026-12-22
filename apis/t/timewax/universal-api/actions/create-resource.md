@@ -3,30 +3,32 @@
 Creates a new resource in Timewax.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/timewax/latest/actions/create-resource
+POST https://connect.mindcloud.co/v2/universal/apps/timewax/actions/create-resource/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timewax `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timewax `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/timewax/latest/actions/create-resource" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timewax/actions/create-resource/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "request.code": "string",
-  "request.lastName": "Chen",
-  "request.firstNames": "Ava",
-  "request.organisationalUnit": "string",
-  "request.position": "string",
-  "request.startDate": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "request.code": "string",
+    "request.lastName": "Chen",
+    "request.firstNames": "Ava",
+    "request.organisationalUnit": "string",
+    "request.position": "string",
+    "request.startDate": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/timewax/latest/actions/create-resource', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timewax/actions/create-resource/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/timewax/
   },
   body: JSON.stringify({
     connectionId,
-    "request.code": "string",
-    "request.lastName": "Chen",
-    "request.firstNames": "Ava",
-    "request.organisationalUnit": "string",
-    "request.position": "string",
-    "request.startDate": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "request.code": "string",
+      "request.lastName": "Chen",
+      "request.firstNames": "Ava",
+      "request.organisationalUnit": "string",
+      "request.position": "string",
+      "request.startDate": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Casting42 connection described in [
 Retrieves all talent records from Casting42.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/casting42/latest/actions/list-talents?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/casting42/actions/list-talents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/casting42/latest/actions/list-talents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/casting42/actions/list-talents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,23 +71,25 @@ See the full [List Talents action reference](actions/list-talents.md), or [try i
 Creates a Casting42 authentication token from your API key.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/casting42/latest/actions/authenticate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/casting42/actions/authenticate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/casting42/latest/actions/authenticate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/casting42/actions/authenticate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,30 +3,32 @@
 Creates a new segment in Emailchef.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/emailchef/latest/actions/create-segment
+POST https://connect.mindcloud.co/v2/universal/apps/emailchef/actions/create-segment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Emailchef `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Emailchef `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/emailchef/latest/actions/create-segment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailchef/actions/create-segment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "instanceIn.listId": "string",
-  "instanceIn.logic": "string",
-  "instanceIn.conditionGroups[]": [
-    {}
-  ],
-  "instanceIn.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "instanceIn.listId": "string",
+    "instanceIn.logic": "string",
+    "instanceIn.conditionGroups[]": [
+      {}
+    ],
+    "instanceIn.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/emailchef/latest/actions/create-segment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emailchef/actions/create-segment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/emailche
   },
   body: JSON.stringify({
     connectionId,
-    "instanceIn.listId": "string",
-    "instanceIn.logic": "string",
-    "instanceIn.conditionGroups[]": [{}],
-    "instanceIn.name": "Ava Chen"
+    arguments: {
+      "instanceIn.listId": "string",
+      "instanceIn.logic": "string",
+      "instanceIn.conditionGroups[]": [{}],
+      "instanceIn.name": "Ava Chen"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

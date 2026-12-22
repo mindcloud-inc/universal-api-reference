@@ -11,153 +11,158 @@ Create AI avatar videos, templates, assets, and webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Info](actions/get-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/joggAI/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/joggAI/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (32)
 
 ### Ai Script Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get AI Script Results](actions/get-ai-script-results.md) | GET |  |
+| [Get AI Script Results](actions/get-ai-script-results.md) | read |  |
 
 ### Ai Script Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate AI Scripts](actions/generate-ai-scripts.md) | POST |  |
+| [Generate AI Scripts](actions/generate-ai-scripts.md) | create |  |
 
 ### Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Asset](actions/upload-asset.md) | POST |  |
+| [Upload Asset](actions/upload-asset.md) | create |  |
 
 ### Avatar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Avatars](actions/list-custom-avatars.md) | GET |  |
-| [List Public Avatars](actions/list-public-avatars.md) | GET |  |
+| [List Custom Avatars](actions/list-custom-avatars.md) | read |  |
+| [List Public Avatars](actions/list-public-avatars.md) | read |  |
 
 ### Avatar Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Video From Avatar](actions/create-video-from-avatar.md) | POST |  |
-| [Get Avatar Video Status](actions/get-avatar-video-status.md) | GET |  |
+| [Create Video From Avatar](actions/create-video-from-avatar.md) | create |  |
+| [Get Avatar Video Status](actions/get-avatar-video-status.md) | read |  |
 
 ### Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Translation Target Languages](actions/list-translation-target-languages.md) | GET |  |
+| [List Translation Target Languages](actions/list-translation-target-languages.md) | read |  |
 
 ### Lip Sync Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lip Sync Video Task](actions/create-lip-sync-video-task.md) | POST |  |
+| [Create Lip Sync Video Task](actions/create-lip-sync-video-task.md) | create |  |
 
 ### Motion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Motion Status](actions/get-motion-status.md) | GET |  |
+| [Get Motion Status](actions/get-motion-status.md) | read |  |
 
 ### Music
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Background Music](actions/list-background-music.md) | GET |  |
+| [List Background Music](actions/list-background-music.md) | read |  |
 
 ### Photo
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Photo Avatar](actions/create-photo-avatar.md) | POST |  |
-| [Get Photo Avatar Status](actions/get-photo-avatar-status.md) | GET |  |
-| [List Photo Avatars](actions/list-photo-avatars.md) | GET |  |
+| [Create Photo Avatar](actions/create-photo-avatar.md) | create |  |
+| [Get Photo Avatar Status](actions/get-photo-avatar-status.md) | read |  |
+| [List Photo Avatars](actions/list-photo-avatars.md) | read |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Product Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Video From Product](actions/create-video-from-product.md) | POST |  |
+| [Create Video From Product](actions/create-video-from-product.md) | create |  |
 
 ### Quota
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Remaining Quota](actions/get-remaining-quota.md) | GET |  |
+| [Get Remaining Quota](actions/get-remaining-quota.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET |  |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [Get Template](actions/get-template.md) | read |  |
+| [List Templates](actions/list-templates.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET |  |
+| [Get User Info](actions/get-user-info.md) | read |  |
 
 ### Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Video with Template](actions/create-video-with-template.md) | POST |  |
-| [Get Template Video](actions/get-template-video.md) | GET |  |
+| [Create Video with Template](actions/create-video-with-template.md) | create |  |
+| [Get Template Video](actions/get-template-video.md) | read |  |
 
 ### Video Translation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Translation Status](actions/get-translation-status.md) | GET |  |
-| [Translate Video](actions/translate-video.md) | POST |  |
+| [Get Translation Status](actions/get-translation-status.md) | read |  |
+| [Translate Video](actions/translate-video.md) | create |  |
 
 ### Visual Style
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Visual Styles](actions/list-visual-styles.md) | GET |  |
+| [List Visual Styles](actions/list-visual-styles.md) | read |  |
 
 ### Voice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Voices](actions/list-custom-voices.md) | GET |  |
-| [List Voices](actions/list-voices.md) | GET |  |
+| [List Custom Voices](actions/list-custom-voices.md) | read |  |
+| [List Voices](actions/list-voices.md) | read |  |
 
 ### Webhook Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Endpoint](actions/create-webhook-endpoint.md) | POST |  |
-| [Delete Webhook Endpoint](actions/delete-webhook-endpoint.md) | DELETE |  |
-| [List Webhook Endpoints](actions/list-webhook-endpoints.md) | GET |  |
+| [Create Webhook Endpoint](actions/create-webhook-endpoint.md) | create |  |
+| [Delete Webhook Endpoint](actions/delete-webhook-endpoint.md) | delete |  |
+| [List Webhook Endpoints](actions/list-webhook-endpoints.md) | read |  |
 
 ### Webhook Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhook Events](actions/list-webhook-events.md) | GET |  |
+| [List Webhook Events](actions/list-webhook-events.md) | read |  |
 

@@ -11,51 +11,56 @@ Flokzu API integration for process instances, database records, user management,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Echo](actions/echo.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flokzu/latest/actions/echo?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flokzu/actions/echo/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Databases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Record](actions/add-record.md) | POST |  |
-| [Get Record](actions/get-record.md) | GET |  |
-| [List Records](actions/list-records.md) | GET |  |
-| [Update Record](actions/update-record.md) | PUT |  |
+| [Add Record](actions/add-record.md) | create |  |
+| [Get Record](actions/get-record.md) | read |  |
+| [List Records](actions/list-records.md) | read |  |
+| [Update Record](actions/update-record.md) | update |  |
 
 ### Invitations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send New User Invitation](actions/send-new-user-invitation.md) | POST |  |
+| [Send New User Invitation](actions/send-new-user-invitation.md) | create |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Process Instance](actions/create-process-instance.md) | POST |  |
-| [Echo](actions/echo.md) | GET |  |
-| [Get Process Instance](actions/get-process-instance.md) | GET |  |
-| [List Assignees](actions/list-assignees.md) | GET |  |
-| [Operations](actions/operations.md) | GET |  |
-| [Update Process Instance](actions/update-process-instance.md) | PUT |  |
+| [Create Process Instance](actions/create-process-instance.md) | create |  |
+| [Echo](actions/echo.md) | read |  |
+| [Get Process Instance](actions/get-process-instance.md) | read |  |
+| [List Assignees](actions/list-assignees.md) | read |  |
+| [Operations](actions/operations.md) | read |  |
+| [Update Process Instance](actions/update-process-instance.md) | update |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User Role](actions/add-user-role.md) | PUT |  |
-| [Delete User Account](actions/delete-user-account.md) | DELETE |  |
-| [List User Roles](actions/list-user-roles.md) | GET |  |
-| [Remove User Role](actions/remove-user-role.md) | PUT |  |
+| [Add User Role](actions/add-user-role.md) | update |  |
+| [Delete User Account](actions/delete-user-account.md) | delete |  |
+| [List User Roles](actions/list-user-roles.md) | read |  |
+| [Remove User Role](actions/remove-user-role.md) | update |  |
 

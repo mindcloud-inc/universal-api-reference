@@ -3,27 +3,29 @@
 Creates a new SDK connection in GrowthBook.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/post-sdk-connection
+POST https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/post-sdk-connection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GrowthBook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GrowthBook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/post-sdk-connection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/post-sdk-connection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "sample",
-  "language": "sample",
-  "environment": "production"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "sample",
+    "language": "sample",
+    "environment": "production"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/post-sdk-connection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/post-sdk-connection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/growthBo
   },
   body: JSON.stringify({
     connectionId,
-    "name": "sample",
-    "language": "sample",
-    "environment": "production"
+    arguments: {
+      "name": "sample",
+      "language": "sample",
+      "environment": "production"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

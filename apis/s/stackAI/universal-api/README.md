@@ -11,121 +11,126 @@ Build, manage, and inspect Stack AI folders, connections, tools, and related run
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Personal Folder](actions/get-user-personal-folder.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stackAI/latest/actions/get-user-personal-folder?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stackAI/actions/get-user-personal-folder/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Custom Tool
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Tool](actions/create-custom-tool.md) | POST |  |
-| [Delete Custom Tool](actions/delete-custom-tool.md) | DELETE |  |
-| [List Custom Tools](actions/list-custom-tools.md) | GET |  |
-| [Update Custom Tool](actions/update-custom-tool.md) | PUT |  |
+| [Create Custom Tool](actions/create-custom-tool.md) | create |  |
+| [Delete Custom Tool](actions/delete-custom-tool.md) | delete |  |
+| [List Custom Tools](actions/list-custom-tools.md) | read |  |
+| [Update Custom Tool](actions/update-custom-tool.md) | update |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST |  |
-| [Delete Folder](actions/delete-folder.md) | DELETE |  |
-| [Get Folder](actions/get-folder.md) | GET |  |
-| [Get User Personal Folder](actions/get-user-personal-folder.md) | GET |  |
-| [Query Folders](actions/query-folders.md) | GET |  |
-| [Update Folder](actions/update-folder.md) | PUT |  |
+| [Create Folder](actions/create-folder.md) | create |  |
+| [Delete Folder](actions/delete-folder.md) | delete |  |
+| [Get Folder](actions/get-folder.md) | read |  |
+| [Get User Personal Folder](actions/get-user-personal-folder.md) | read |  |
+| [Query Folders](actions/query-folders.md) | read |  |
+| [Update Folder](actions/update-folder.md) | update |  |
 
 ### Knowledge Base
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Knowledge Base](actions/create-knowledge-base.md) | POST |  |
-| [Get Knowledge Base by ID](actions/get-knowledge-base-by-id.md) | GET |  |
-| [List Knowledge Bases](actions/list-knowledge-bases.md) | GET |  |
-| [Synchronize Knowledge Base](actions/synchronize-knowledge-base.md) | PUT |  |
-| [Update Knowledge Base](actions/update-knowledge-base.md) | PUT |  |
+| [Create Knowledge Base](actions/create-knowledge-base.md) | create |  |
+| [Get Knowledge Base by ID](actions/get-knowledge-base-by-id.md) | read |  |
+| [List Knowledge Bases](actions/list-knowledge-bases.md) | read |  |
+| [Synchronize Knowledge Base](actions/synchronize-knowledge-base.md) | update |  |
+| [Update Knowledge Base](actions/update-knowledge-base.md) | update |  |
 
 ### Knowledge Base Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Resource](actions/create-resource.md) | POST |  |
-| [Get Resource by ID](actions/get-resource-by-id.md) | GET |  |
-| [List Resources](actions/list-resources.md) | GET |  |
+| [Create Resource](actions/create-resource.md) | create |  |
+| [Get Resource by ID](actions/get-resource-by-id.md) | read |  |
+| [List Resources](actions/list-resources.md) | read |  |
 
 ### Provider
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get StackAI Provider](actions/get-stackai-provider.md) | GET |  |
-| [List StackAI Providers](actions/list-stackai-providers.md) | GET |  |
+| [Get StackAI Provider](actions/get-stackai-provider.md) | read |  |
+| [List StackAI Providers](actions/list-stackai-providers.md) | read |  |
 
 ### Provider Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Action by Provider and ID](actions/get-action-by-provider-and-id.md) | GET |  |
+| [Get Action by Provider and ID](actions/get-action-by-provider-and-id.md) | read |  |
 
 ### Provider Action Input
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Action Inputs](actions/get-action-inputs.md) | GET |  |
+| [Get Action Inputs](actions/get-action-inputs.md) | read |  |
 
 ### Provider Action Option
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Action Options](actions/get-action-options.md) | GET |  |
+| [Get Action Options](actions/get-action-options.md) | read |  |
 
 ### Provider Action Output
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Action Outputs](actions/get-action-outputs.md) | GET |  |
+| [Get Action Outputs](actions/get-action-outputs.md) | read |  |
 
 ### Provider Action Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run Action](actions/run-action.md) | POST |  |
+| [Run Action](actions/run-action.md) | create |  |
 
 ### Provider Trigger
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trigger by Provider and ID](actions/get-trigger-by-provider-and-id.md) | GET |  |
+| [Get Trigger by Provider and ID](actions/get-trigger-by-provider-and-id.md) | read |  |
 
 ### Stackai Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List StackAI Actions](actions/list-stackai-actions.md) | GET |  |
+| [List StackAI Actions](actions/list-stackai-actions.md) | read |  |
 
 ### Stackai Tool
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List StackAI Tools](actions/list-stackai-tools.md) | GET |  |
+| [List StackAI Tools](actions/list-stackai-tools.md) | read |  |
 
 ### Stackai Trigger
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List StackAI Triggers](actions/list-stackai-triggers.md) | GET |  |
+| [List StackAI Triggers](actions/list-stackai-triggers.md) | read |  |
 
 ### Storage Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Storage Usage](actions/get-storage-usage.md) | GET |  |
+| [Get Storage Usage](actions/get-storage-usage.md) | read |  |
 

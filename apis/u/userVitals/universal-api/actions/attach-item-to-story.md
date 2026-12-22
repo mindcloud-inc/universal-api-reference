@@ -3,39 +3,43 @@
 Attaches an idea or feedback item to a story.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/userVitals/latest/actions/attach-item-to-story
+POST https://connect.mindcloud.co/v2/universal/apps/userVitals/actions/attach-item-to-story/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UserVitals `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UserVitals `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/userVitals/latest/actions/attach-item-to-story" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/userVitals/actions/attach-item-to-story/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "itemId": "string",
-  "itemToken": "string",
-  "parentId": "string",
-  "roadmapId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "itemId": "string",
+    "itemToken": "string",
+    "parentId": "string",
+    "roadmapId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/userVitals/latest/actions/attach-item-to-story', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/userVitals/actions/attach-item-to-story/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "itemId": "string",
-    "itemToken": "string",
-    "parentId": "string",
-    "roadmapId": "string"
+    arguments: {
+      "itemId": "string",
+      "itemToken": "string",
+      "parentId": "string",
+      "roadmapId": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

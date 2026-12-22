@@ -11,46 +11,51 @@ LiveKit is an open source platform for realtime audio, video, telephony, and AI 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Rooms](actions/list-rooms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/liveKit/latest/actions/list-rooms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/liveKit/actions/list-rooms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Attendees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Participants](actions/list-participants.md) | GET | Retrieves participants in a LiveKit room. |
+| [List Participants](actions/list-participants.md) | read | Retrieves participants in a LiveKit room. |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ingress](actions/create-ingress.md) | POST | Creates a new ingress in LiveKit. |
-| [Delete Ingress](actions/delete-ingress.md) | DELETE | Deletes an existing ingress from LiveKit. |
-| [List Ingresses](actions/list-ingresses.md) | GET | Retrieves ingresses from LiveKit. |
-| [Update Ingress](actions/update-ingress.md) | PUT | Updates an existing ingress in LiveKit. |
+| [Create Ingress](actions/create-ingress.md) | create | Creates a new ingress in LiveKit. |
+| [Delete Ingress](actions/delete-ingress.md) | delete | Deletes an existing ingress from LiveKit. |
+| [List Ingresses](actions/list-ingresses.md) | read | Retrieves ingresses from LiveKit. |
+| [Update Ingress](actions/update-ingress.md) | update | Updates an existing ingress in LiveKit. |
 
 ### Meetings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Room](actions/create-room.md) | POST | Creates a new room in LiveKit. |
-| [Delete Room](actions/delete-room.md) | DELETE | Deletes an existing room from LiveKit. |
-| [List Rooms](actions/list-rooms.md) | GET | Retrieves rooms from LiveKit. |
-| [Update Room Metadata](actions/update-room-metadata.md) | PUT | Updates metadata for an existing LiveKit room. |
+| [Create Room](actions/create-room.md) | create | Creates a new room in LiveKit. |
+| [Delete Room](actions/delete-room.md) | delete | Deletes an existing room from LiveKit. |
+| [List Rooms](actions/list-rooms.md) | read | Retrieves rooms from LiveKit. |
+| [Update Room Metadata](actions/update-room-metadata.md) | update | Updates metadata for an existing LiveKit room. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Data](actions/send-data.md) | POST | Sends data to participants in a LiveKit room. |
+| [Send Data](actions/send-data.md) | create | Sends data to participants in a LiveKit room. |
 

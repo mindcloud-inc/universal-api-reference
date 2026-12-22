@@ -11,111 +11,118 @@ Manage tickets, answer customers, build help centers, and track service.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zendesk/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zendesk/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (30)
 
 ### Auditlog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Audits](actions/list-ticket-audits.md) | GET | Retrieves audits for a Zendesk ticket. |
+| [List Ticket Audits](actions/list-ticket-audits.md) | read | Retrieves audits for a Zendesk ticket. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Forms](actions/list-ticket-forms.md) | GET | Retrieves a list of Zendesk ticket forms. |
+| [List Ticket Forms](actions/list-ticket-forms.md) | read | Retrieves a list of Zendesk ticket forms. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group](actions/get-group.md) | GET | Retrieves a group from Zendesk. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves a list of groups from Zendesk. |
+| [Get Group](actions/get-group.md) | read | Retrieves a group from Zendesk. |
+| [List Groups](actions/list-groups.md) | read | Retrieves a list of groups from Zendesk. |
 
 ### Groupmembership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group Membership](actions/create-group-membership.md) | POST | Creates a new group membership in Zendesk. |
-| [List Group Memberships](actions/list-group-memberships.md) | GET | Retrieves a list of group memberships from Zendesk. |
+| [Create Group Membership](actions/create-group-membership.md) | create | Creates a new group membership in Zendesk. |
+| [List Group Memberships](actions/list-group-memberships.md) | read | Retrieves a list of group memberships from Zendesk. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Organization](actions/create-organization.md) | POST | Creates a new organization in Zendesk. |
-| [Delete Organization](actions/delete-organization.md) | DELETE | Deletes an existing organization from Zendesk. |
-| [Get Organization](actions/get-organization.md) | GET | Retrieves an organization from Zendesk. |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves a list of organizations from Zendesk. |
-| [Update Organization](actions/update-organization.md) | PUT | Updates an existing organization in Zendesk. |
+| [Create Organization](actions/create-organization.md) | create | Creates a new organization in Zendesk. |
+| [Delete Organization](actions/delete-organization.md) | delete | Deletes an existing organization from Zendesk. |
+| [Get Organization](actions/get-organization.md) | read | Retrieves an organization from Zendesk. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves a list of organizations from Zendesk. |
+| [Update Organization](actions/update-organization.md) | update | Updates an existing organization in Zendesk. |
 
 ### Organizationmembership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Organization Membership](actions/create-organization-membership.md) | POST | Creates a new organization membership in Zendesk. |
-| [List Organization Memberships](actions/list-organization-memberships.md) | GET | Retrieves a list of organization memberships from Zendesk. |
+| [Create Organization Membership](actions/create-organization-membership.md) | create | Creates a new organization membership in Zendesk. |
+| [List Organization Memberships](actions/list-organization-memberships.md) | read | Retrieves a list of organization memberships from Zendesk. |
 
 ### Searchresult
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search](actions/search.md) | GET | Finds records in Zendesk by search query. |
+| [Search](actions/search.md) | read | Finds records in Zendesk by search query. |
 
 ### Ticket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Ticket](actions/create-ticket.md) | POST | Creates a new ticket in Zendesk. |
-| [Delete Ticket](actions/delete-ticket.md) | DELETE | Deletes an existing ticket from Zendesk. |
-| [Get Ticket](actions/get-ticket.md) | GET | Retrieves a ticket from Zendesk. |
-| [List Tickets](actions/list-tickets.md) | GET | Retrieves a list of tickets from Zendesk. |
-| [Update Ticket](actions/update-ticket.md) | PUT | Updates an existing ticket in Zendesk. |
+| [Create Ticket](actions/create-ticket.md) | create | Creates a new ticket in Zendesk. |
+| [Delete Ticket](actions/delete-ticket.md) | delete | Deletes an existing ticket from Zendesk. |
+| [Get Ticket](actions/get-ticket.md) | read | Retrieves a ticket from Zendesk. |
+| [List Tickets](actions/list-tickets.md) | read | Retrieves a list of tickets from Zendesk. |
+| [Update Ticket](actions/update-ticket.md) | update | Updates an existing ticket in Zendesk. |
 
 ### Ticketcomment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Comments](actions/list-ticket-comments.md) | GET | Retrieves comments for a Zendesk ticket. |
+| [List Ticket Comments](actions/list-ticket-comments.md) | read | Retrieves comments for a Zendesk ticket. |
 
 ### Ticketfield
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ticket Fields](actions/list-ticket-fields.md) | GET | Retrieves a list of Zendesk ticket fields. |
+| [List Ticket Fields](actions/list-ticket-fields.md) | read | Retrieves a list of Zendesk ticket fields. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in Zendesk. |
-| [Delete User](actions/delete-user.md) | DELETE | Deletes an existing user from Zendesk. |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Zendesk. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Zendesk. |
-| [List Users](actions/list-users.md) | GET | Retrieves a list of users from Zendesk. |
-| [Search Users](actions/search-users.md) | GET | Finds users in Zendesk by search query. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in Zendesk. |
+| [Create User](actions/create-user.md) | create | Creates a new user in Zendesk. |
+| [Delete User](actions/delete-user.md) | delete | Deletes an existing user from Zendesk. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Zendesk. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Zendesk. |
+| [List Users](actions/list-users.md) | read | Retrieves a list of users from Zendesk. |
+| [Search Users](actions/search-users.md) | read | Finds users in Zendesk by search query. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in Zendesk. |
 
 ### View
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Views](actions/list-views.md) | GET | Retrieves a list of views from Zendesk. |
+| [List Views](actions/list-views.md) | read | Retrieves a list of views from Zendesk. |
 
 ### Viewexecution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Execute View](actions/execute-view.md) | GET | Retrieves results for a Zendesk view. |
+| [Execute View](actions/execute-view.md) | read | Retrieves results for a Zendesk view. |
 

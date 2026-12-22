@@ -3,33 +3,37 @@
 Updates an existing admin submission in your Form.io project.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/formio/latest/actions/update-admin-submission
+POST https://connect.mindcloud.co/v2/universal/apps/formio/actions/update-admin-submission/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Form.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Form.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/formio/latest/actions/update-admin-submission" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formio/actions/update-admin-submission/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "submissionId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "submissionId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/formio/latest/actions/update-admin-submission', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formio/actions/update-admin-submission/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "submissionId": "string"
+    arguments: {
+      "submissionId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

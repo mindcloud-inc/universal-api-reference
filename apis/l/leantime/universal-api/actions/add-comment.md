@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/leantime/latest/actions/add-comment
+POST https://connect.mindcloud.co/v2/universal/apps/leantime/actions/add-comment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leantime `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leantime `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leantime/latest/actions/add-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leantime/actions/add-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "params.module": "project",
-  "entityId": 1,
-  "params.values.text": "string",
-  "params.values.father": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "params.module": "project",
+    "entityId": 1,
+    "params.values.text": "string",
+    "params.values.father": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leantime/latest/actions/add-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leantime/actions/add-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leantime
   },
   body: JSON.stringify({
     connectionId,
-    "params.module": "project",
-    "entityId": 1,
-    "params.values.text": "string",
-    "params.values.father": "0"
+    arguments: {
+      "params.module": "project",
+      "entityId": 1,
+      "params.values.text": "string",
+      "params.values.father": "0"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

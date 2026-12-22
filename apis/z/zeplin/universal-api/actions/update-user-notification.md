@@ -3,35 +3,39 @@
 Updates an existing user notification in Zeplin.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/update-user-notification
+POST https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/update-user-notification/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zeplin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zeplin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/update-user-notification" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/update-user-notification/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "notificationId": "string",
-  "isRead": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "notificationId": "string",
+    "isRead": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/update-user-notification', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/update-user-notification/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "notificationId": "string",
-    "isRead": true
+    arguments: {
+      "notificationId": "string",
+      "isRead": true
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

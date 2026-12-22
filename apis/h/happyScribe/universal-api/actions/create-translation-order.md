@@ -3,28 +3,30 @@
 Creates a translation order in HappyScribe.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/create-translation-order
+POST https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/create-translation-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HappyScribe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HappyScribe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/create-translation-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/create-translation-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceTranscriptionId": "string",
-  "targetLanguages[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceTranscriptionId": "string",
+    "targetLanguages[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/happyScribe/latest/actions/create-translation-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happyScribe/actions/create-translation-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/happyScr
   },
   body: JSON.stringify({
     connectionId,
-    "sourceTranscriptionId": "string",
-    "targetLanguages[]": ["string"]
+    arguments: {
+      "sourceTranscriptionId": "string",
+      "targetLanguages[]": ["string"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

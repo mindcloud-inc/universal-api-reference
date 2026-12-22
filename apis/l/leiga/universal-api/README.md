@@ -11,96 +11,101 @@ Leiga is an AI-powered project management platform for projects, issues, sprints
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leiga/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leiga/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Comment](actions/create-comment.md) | POST | Creates a new comment in Leiga. |
-| [List Comments](actions/list-comments.md) | GET | Retrieves comments from Leiga for an issue. |
+| [Create Comment](actions/create-comment.md) | create | Creates a new comment in Leiga. |
+| [List Comments](actions/list-comments.md) | read | Retrieves comments from Leiga for an issue. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Leiga. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Leiga by project ID. |
-| [Get Project by Project Key](actions/get-project-by-project-key.md) | GET | Retrieves a project from Leiga by project key. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves a list of projects from Leiga. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Leiga. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Leiga. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Leiga by project ID. |
+| [Get Project by Project Key](actions/get-project-by-project-key.md) | read | Retrieves a project from Leiga by project key. |
+| [List Projects](actions/list-projects.md) | read | Retrieves a list of projects from Leiga. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Leiga. |
 
 ### Sprints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sprint](actions/create-sprint.md) | POST | Creates a new sprint in Leiga. |
-| [Get Sprint](actions/get-sprint.md) | GET | Retrieves detailed sprint information from Leiga. |
-| [List Project Sprints](actions/list-project-sprints.md) | GET | Retrieves sprints for a project in Leiga. |
-| [Update Sprint](actions/update-sprint.md) | PUT | Updates an existing sprint in Leiga. |
+| [Create Sprint](actions/create-sprint.md) | create | Creates a new sprint in Leiga. |
+| [Get Sprint](actions/get-sprint.md) | read | Retrieves detailed sprint information from Leiga. |
+| [List Project Sprints](actions/list-project-sprints.md) | read | Retrieves sprints for a project in Leiga. |
+| [Update Sprint](actions/update-sprint.md) | update | Updates an existing sprint in Leiga. |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List State Transitions](actions/list-state-transitions.md) | GET | Retrieves available state transitions from Leiga. |
+| [List State Transitions](actions/list-state-transitions.md) | read | Retrieves available state transitions from Leiga. |
 
 ### Subtasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Add Subtasks](actions/batch-add-subtasks.md) | POST | Creates multiple new subtasks in Leiga. |
-| [List Subtasks](actions/list-subtasks.md) | GET | Retrieves subtasks from Leiga for an issue. |
-| [Remove Subtask](actions/remove-subtask.md) | DELETE | Deletes an existing subtask from Leiga. |
-| [Update Subtask](actions/update-subtask.md) | PUT | Updates an existing subtask in Leiga. |
-| [Update Subtask Status](actions/update-subtask-status.md) | PUT | Updates a subtask status in Leiga. |
+| [Batch Add Subtasks](actions/batch-add-subtasks.md) | create | Creates multiple new subtasks in Leiga. |
+| [List Subtasks](actions/list-subtasks.md) | read | Retrieves subtasks from Leiga for an issue. |
+| [Remove Subtask](actions/remove-subtask.md) | delete | Deletes an existing subtask from Leiga. |
+| [Update Subtask](actions/update-subtask.md) | update | Updates an existing subtask in Leiga. |
+| [Update Subtask Status](actions/update-subtask-status.md) | update | Updates a subtask status in Leiga. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Issue Relation](actions/add-issue-relation.md) | POST | Creates an issue relation in Leiga. |
-| [Batch Add Issue](actions/batch-add-issue.md) | POST | Creates multiple new issues in Leiga. |
-| [Batch Update Issue](actions/batch-update-issue.md) | PUT | Updates multiple existing issues in Leiga. |
-| [Create Issue](actions/create-issue.md) | POST | Creates a new issue in Leiga. |
-| [Get Issue by Issue Number](actions/get-issue-by-issue-number.md) | GET | Retrieves an issue from Leiga by issue number. |
-| [Get Issue Detail V2](actions/get-issue-detail-v2.md) | GET | Retrieves detailed issue information from Leiga. |
-| [Get Issue Field Detail](actions/get-issue-field-detail.md) | GET | Retrieves issue field details from Leiga. |
-| [Get Issue Scheme](actions/get-issue-scheme.md) | GET | Retrieves an issue scheme from Leiga. |
-| [List Issue Fields](actions/list-issue-fields.md) | GET | Retrieves a list of issue fields from Leiga. |
-| [List Issue Relations](actions/list-issue-relations.md) | GET | Retrieves issue relations for an issue in Leiga. |
-| [List Issue Select Options](actions/list-issue-select-options.md) | GET | Retrieves selectable issue field options from Leiga. |
-| [List Issue Types](actions/list-issue-types.md) | GET | Retrieves a list of issue types from Leiga. |
-| [List Project Issue Filter Fields](actions/list-project-issue-filter-fields.md) | GET | Retrieves issue filter fields for a project in Leiga. |
-| [Remove Issue](actions/remove-issue.md) | DELETE | Deletes an existing issue from Leiga. |
-| [Remove Issue Relation](actions/remove-issue-relation.md) | DELETE | Deletes an existing issue relation from Leiga. |
-| [Search Issues](actions/search-issues.md) | GET | Finds issues in Leiga using paginated project filters. |
-| [Search Issues V2](actions/search-issues-v2.md) | GET | Finds issues in Leiga using structured project filters. |
-| [Update Issue](actions/update-issue.md) | PUT | Updates an existing issue in Leiga. |
+| [Add Issue Relation](actions/add-issue-relation.md) | create | Creates an issue relation in Leiga. |
+| [Batch Add Issue](actions/batch-add-issue.md) | create | Creates multiple new issues in Leiga. |
+| [Batch Update Issue](actions/batch-update-issue.md) | update | Updates multiple existing issues in Leiga. |
+| [Create Issue](actions/create-issue.md) | create | Creates a new issue in Leiga. |
+| [Get Issue by Issue Number](actions/get-issue-by-issue-number.md) | read | Retrieves an issue from Leiga by issue number. |
+| [Get Issue Detail V2](actions/get-issue-detail-v2.md) | read | Retrieves detailed issue information from Leiga. |
+| [Get Issue Field Detail](actions/get-issue-field-detail.md) | read | Retrieves issue field details from Leiga. |
+| [Get Issue Scheme](actions/get-issue-scheme.md) | read | Retrieves an issue scheme from Leiga. |
+| [List Issue Fields](actions/list-issue-fields.md) | read | Retrieves a list of issue fields from Leiga. |
+| [List Issue Relations](actions/list-issue-relations.md) | read | Retrieves issue relations for an issue in Leiga. |
+| [List Issue Select Options](actions/list-issue-select-options.md) | read | Retrieves selectable issue field options from Leiga. |
+| [List Issue Types](actions/list-issue-types.md) | read | Retrieves a list of issue types from Leiga. |
+| [List Project Issue Filter Fields](actions/list-project-issue-filter-fields.md) | read | Retrieves issue filter fields for a project in Leiga. |
+| [Remove Issue](actions/remove-issue.md) | delete | Deletes an existing issue from Leiga. |
+| [Remove Issue Relation](actions/remove-issue-relation.md) | delete | Deletes an existing issue relation from Leiga. |
+| [Search Issues](actions/search-issues.md) | read | Finds issues in Leiga using paginated project filters. |
+| [Search Issues V2](actions/search-issues-v2.md) | read | Finds issues in Leiga using structured project filters. |
+| [Update Issue](actions/update-issue.md) | update | Updates an existing issue in Leiga. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Project Members](actions/add-project-members.md) | POST | Adds members to a project in Leiga. |
-| [List Project Members](actions/list-project-members.md) | GET | Retrieves project members from Leiga with pagination. |
-| [Remove Project Members](actions/remove-project-members.md) | DELETE | Removes members from a project in Leiga. |
-| [Update Project Member Roles](actions/update-project-member-roles.md) | PUT | Updates project member roles in Leiga. |
+| [Add Project Members](actions/add-project-members.md) | create | Adds members to a project in Leiga. |
+| [List Project Members](actions/list-project-members.md) | read | Retrieves project members from Leiga with pagination. |
+| [Remove Project Members](actions/remove-project-members.md) | delete | Removes members from a project in Leiga. |
+| [Update Project Member Roles](actions/update-project-member-roles.md) | update | Updates project member roles in Leiga. |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Project Workflows](actions/list-project-workflows.md) | GET | Retrieves workflows for a project in Leiga. |
+| [List Project Workflows](actions/list-project-workflows.md) | read | Retrieves workflows for a project in Leiga. |
 

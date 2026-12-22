@@ -3,35 +3,39 @@
 Updates an existing connection in Apideck Vault.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/apideck/latest/actions/connectionsupdate
+POST https://connect.mindcloud.co/v2/universal/apps/apideck/actions/connectionsupdate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Apideck `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Apideck `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/apideck/latest/actions/connectionsupdate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apideck/actions/connectionsupdate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "service_id": "string",
-  "unified_api": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "service_id": "string",
+    "unified_api": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apideck/latest/actions/connectionsupdate', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apideck/actions/connectionsupdate/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "service_id": "string",
-    "unified_api": "string"
+    arguments: {
+      "service_id": "string",
+      "unified_api": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

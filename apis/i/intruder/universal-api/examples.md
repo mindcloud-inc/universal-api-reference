@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Intruder connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/intruder/latest/actions/check-health?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intruder/actions/check-health/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/intruder/latest/actions/check-health?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intruder/actions/check-health/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [Check Health action reference](actions/check-health.md), or [try i
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/intruder/latest/actions/add-target" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intruder/actions/add-target/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "address": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/intruder/latest/actions/add-target', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intruder/actions/add-target/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/intruder
   },
   body: JSON.stringify({
     connectionId,
-    "address": "string"
+    arguments: {
+      "address": "string"
+    }
   })
 });
 

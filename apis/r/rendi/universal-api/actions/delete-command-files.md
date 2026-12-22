@@ -3,28 +3,38 @@
 Deletes stored output files for a command in Rendi.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/rendi/latest/actions/delete-command-files
+POST https://connect.mindcloud.co/v2/universal/apps/rendi/actions/delete-command-files/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rendi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rendi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/rendi/latest/actions/delete-command-files?connectionId=$CONNECTION_ID&commandId=5f3f7a72-f14e-4f02-8feb-8debbf29eeac" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rendi/actions/delete-command-files/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "commandId": "5f3f7a72-f14e-4f02-8feb-8debbf29eeac"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "commandId": "5f3f7a72-f14e-4f02-8feb-8debbf29eeac"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rendi/latest/actions/delete-command-files?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rendi/actions/delete-command-files/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "commandId": "5f3f7a72-f14e-4f02-8feb-8debbf29eeac"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

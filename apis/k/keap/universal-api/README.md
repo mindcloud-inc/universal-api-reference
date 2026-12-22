@@ -11,91 +11,98 @@ Manage contacts, automate follow-ups, send campaigns, and close sales.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company](actions/get-company.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/keap/latest/actions/get-company?connectionId=$CONNECTION_ID&company_id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/keap/actions/get-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "company_id": "string"
+  }
+}'
 ```
 
 ## Actions (30)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST |  |
-| [Get Company](actions/get-company.md) | GET |  |
-| [List Companies](actions/list-companies.md) | GET |  |
-| [Update Company](actions/update-company.md) | PUT |  |
+| [Create Company](actions/create-company.md) | create |  |
+| [Get Company](actions/get-company.md) | read |  |
+| [List Companies](actions/list-companies.md) | read |  |
+| [Update Company](actions/update-company.md) | update |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contacts](actions/list-contacts.md) | GET |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Emails
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Emails](actions/list-emails.md) | GET |  |
-| [Send Email](actions/send-email.md) | POST |  |
+| [List Emails](actions/list-emails.md) | read |  |
+| [Send Email](actions/send-email.md) | create |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get File](actions/get-file.md) | GET |  |
-| [List Files](actions/list-files.md) | GET |  |
+| [Get File](actions/get-file.md) | read |  |
+| [List Files](actions/list-files.md) | read |  |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST |  |
-| [Get Note](actions/get-note.md) | GET |  |
-| [List Notes](actions/list-notes.md) | GET |  |
-| [Update Note](actions/update-note.md) | PUT |  |
+| [Create Note](actions/create-note.md) | create |  |
+| [Get Note](actions/get-note.md) | read |  |
+| [List Notes](actions/list-notes.md) | read |  |
+| [Update Note](actions/update-note.md) | update |  |
 
 ### Opportunities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Opportunity](actions/create-opportunity.md) | POST |  |
-| [Get Opportunity](actions/get-opportunity.md) | GET |  |
-| [List Opportunities](actions/list-opportunities.md) | GET |  |
-| [Update Opportunity](actions/update-opportunity.md) | PUT |  |
+| [Create Opportunity](actions/create-opportunity.md) | create |  |
+| [Get Opportunity](actions/get-opportunity.md) | read |  |
+| [List Opportunities](actions/list-opportunities.md) | read |  |
+| [Update Opportunity](actions/update-opportunity.md) | update |  |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Apply Tag To Contacts](actions/apply-tag-to-contacts.md) | PUT |  |
-| [Create Tag](actions/create-tag.md) | POST |  |
-| [Get Tag](actions/get-tag.md) | GET |  |
-| [List Tags](actions/list-tags.md) | GET |  |
-| [Remove Tags From Contacts](actions/remove-tags-from-contacts.md) | PUT |  |
+| [Apply Tag To Contacts](actions/apply-tag-to-contacts.md) | update |  |
+| [Create Tag](actions/create-tag.md) | create |  |
+| [Get Tag](actions/get-tag.md) | read |  |
+| [List Tags](actions/list-tags.md) | read |  |
+| [Remove Tags From Contacts](actions/remove-tags-from-contacts.md) | update |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
-| [Update Task](actions/update-task.md) | PUT |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
+| [Update Task](actions/update-task.md) | update |  |
 

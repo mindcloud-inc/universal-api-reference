@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Tidio connection described in [auth
 Retrieves messages for a contact from Tidio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tidio/latest/actions/get-contact-messages-plus-plan?connectionId=$CONNECTION_ID&contactId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tidio/actions/get-contact-messages-plus-plan/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "contactId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tidio/latest/actions/get-contact-messages-plus-plan?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tidio/actions/get-contact-messages-plus-plan/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "contactId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,17 +70,19 @@ See the full [Get Contact Messages [Plus plan] action reference](actions/get-con
 Adds a website as a Lyro data source in Tidio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tidio/latest/actions/add-website-as-lyro-data-source-plus-plan" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tidio/actions/add-website-as-lyro-data-source-plus-plan/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tidio/latest/actions/add-website-as-lyro-data-source-plus-plan', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tidio/actions/add-website-as-lyro-data-source-plus-plan/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,7 +90,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tidio/la
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com"
+    arguments: {
+      "url": "https://example.com"
+    }
   })
 });
 

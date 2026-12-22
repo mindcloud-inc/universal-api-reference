@@ -3,26 +3,28 @@
 Creates a screenshot from a URL in PeekShot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/peekShot/latest/actions/create-screenshot-from-url
+POST https://connect.mindcloud.co/v2/universal/apps/peekShot/actions/create-screenshot-from-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PeekShot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PeekShot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/peekShot/latest/actions/create-screenshot-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peekShot/actions/create-screenshot-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/peekShot/latest/actions/create-screenshot-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peekShot/actions/create-screenshot-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/peekShot
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "url": "https://example.com"
+    arguments: {
+      "projectId": "string",
+      "url": "https://example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

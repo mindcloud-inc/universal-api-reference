@@ -11,28 +11,33 @@ Integration-ready data extraction pipelines for n8n workflows and API-based docu
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Pipeline Connection](actions/verify-pipeline-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/easybitsExtractor/latest/actions/verify-pipeline-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easybitsExtractor/actions/verify-pipeline-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Extracted Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Data](actions/extract-data.md) | GET | Extracts structured data from documents in easybits Extractor. |
+| [Extract Data](actions/extract-data.md) | read | Extracts structured data from documents in easybits Extractor. |
 
 ### Pipeline Connection Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Pipeline Connection](actions/verify-pipeline-connection.md) | GET | Verifies a pipeline connection in easybits Extractor. |
+| [Verify Pipeline Connection](actions/verify-pipeline-connection.md) | read | Verifies a pipeline connection in easybits Extractor. |
 

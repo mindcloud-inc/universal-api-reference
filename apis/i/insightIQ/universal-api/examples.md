@@ -7,21 +7,30 @@ These examples use the MindCloud API key and InsightIQ connection described in [
 Retrieves available work platforms from InsightIQ.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/list-work-platforms?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/list-work-platforms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/list-work-platforms?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/list-work-platforms/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +60,20 @@ See the full [List Work Platforms action reference](actions/list-work-platforms.
 Creates an async content comments fetch request in InsightIQ.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/create-async-content-comments-fetch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/create-async-content-comments-fetch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contentUrl": "https://example.com",
-  "workPlatformId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contentUrl": "https://example.com",
+    "workPlatformId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/create-async-content-comments-fetch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/create-async-content-comments-fetch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +81,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/insightI
   },
   body: JSON.stringify({
     connectionId,
-    "contentUrl": "https://example.com",
-    "workPlatformId": "string"
+    arguments: {
+      "contentUrl": "https://example.com",
+      "workPlatformId": "string"
+    }
   })
 });
 

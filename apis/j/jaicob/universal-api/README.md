@@ -11,90 +11,97 @@ Manage candidates, applications, vacancies, clients, and locations.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Candidates](actions/list-candidates.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/list-candidates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/list-candidates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Application](actions/create-application.md) | POST |  |
-| [List Applications](actions/list-applications.md) | GET |  |
-| [Retrieve Application](actions/retrieve-application.md) | GET |  |
+| [Create Application](actions/create-application.md) | create |  |
+| [List Applications](actions/list-applications.md) | read |  |
+| [Retrieve Application](actions/retrieve-application.md) | read |  |
 
 ### Candidate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Candidate](actions/create-candidate.md) | POST |  |
-| [List Candidates](actions/list-candidates.md) | GET |  |
-| [Retrieve Candidate](actions/retrieve-candidate.md) | GET |  |
-| [Update Candidate](actions/update-candidate.md) | PUT |  |
+| [Create Candidate](actions/create-candidate.md) | create |  |
+| [List Candidates](actions/list-candidates.md) | read |  |
+| [Retrieve Candidate](actions/retrieve-candidate.md) | read |  |
+| [Update Candidate](actions/update-candidate.md) | update |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Client](actions/create-client.md) | POST |  |
-| [List Clients](actions/list-clients.md) | GET |  |
-| [Retrieve Client](actions/retrieve-client.md) | GET |  |
-| [Update Client](actions/update-client.md) | PUT |  |
+| [Create Client](actions/create-client.md) | create |  |
+| [List Clients](actions/list-clients.md) | read |  |
+| [Retrieve Client](actions/retrieve-client.md) | read |  |
+| [Update Client](actions/update-client.md) | update |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Parse Resume](actions/parse-resume.md) | GET |  |
+| [Parse Resume](actions/parse-resume.md) | read |  |
 
 ### Education
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Educations](actions/list-educations.md) | GET |  |
+| [List Educations](actions/list-educations.md) | read |  |
 
 ### Industry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Industries](actions/list-industries.md) | GET |  |
+| [List Industries](actions/list-industries.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Vacancy](actions/create-vacancy.md) | POST |  |
-| [List Vacancies](actions/list-vacancies.md) | GET |  |
-| [Retrieve Vacancy](actions/retrieve-vacancy.md) | GET |  |
-| [Update Vacancy](actions/update-vacancy.md) | PUT |  |
+| [Create Vacancy](actions/create-vacancy.md) | create |  |
+| [List Vacancies](actions/list-vacancies.md) | read |  |
+| [Retrieve Vacancy](actions/retrieve-vacancy.md) | read |  |
+| [Update Vacancy](actions/update-vacancy.md) | update |  |
 
 ### Job Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Job Categories](actions/list-job-categories.md) | GET |  |
+| [List Job Categories](actions/list-job-categories.md) | read |  |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Location](actions/create-location.md) | POST |  |
-| [List Locations](actions/list-locations.md) | GET |  |
-| [Retrieve Location](actions/retrieve-location.md) | GET |  |
-| [Update Location](actions/update-location.md) | PUT |  |
+| [Create Location](actions/create-location.md) | create |  |
+| [List Locations](actions/list-locations.md) | read |  |
+| [Retrieve Location](actions/retrieve-location.md) | read |  |
+| [Update Location](actions/update-location.md) | update |  |
 
 ### Seniority
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Seniorities](actions/list-seniorities.md) | GET |  |
+| [List Seniorities](actions/list-seniorities.md) | read |  |
 

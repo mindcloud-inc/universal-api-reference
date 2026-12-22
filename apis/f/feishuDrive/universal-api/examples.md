@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Feishu Drive connection described i
 Retrieves a file task status from Feishu Drive.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/feishuDrive/latest/actions/check-file-task?connectionId=$CONNECTION_ID&taskId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feishuDrive/actions/check-file-task/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "taskId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/feishuDrive/latest/actions/check-file-task?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feishuDrive/actions/check-file-task/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "taskId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,20 +61,22 @@ See the full [Check File Task action reference](actions/check-file-task.md), or 
 Creates a file copy in Feishu Drive.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/feishuDrive/latest/actions/copy-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/feishuDrive/actions/copy-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileToken": "string",
-  "folderToken": "string",
-  "name": "Ava Chen",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileToken": "string",
+    "folderToken": "string",
+    "name": "Ava Chen",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/feishuDrive/latest/actions/copy-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/feishuDrive/actions/copy-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,10 +84,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/feishuDr
   },
   body: JSON.stringify({
     connectionId,
-    "fileToken": "string",
-    "folderToken": "string",
-    "name": "Ava Chen",
-    "type": "string"
+    arguments: {
+      "fileToken": "string",
+      "folderToken": "string",
+      "name": "Ava Chen",
+      "type": "string"
+    }
   })
 });
 

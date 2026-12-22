@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/trakQrAutomation/latest/actions/create-attendee": {
+    "/v2/universal/apps/trakQrAutomation/actions/create-attendee/run": {
       "post": {
         "operationId": "trakQrAutomation.create-attendee",
         "summary": "Create Attendee",
@@ -40,45 +40,53 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "eventKey",
-                  "attachments[]",
-                  "attachments[].kind",
-                  "attachments[].val"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "eventKey": {
-                    "type": "string",
-                    "description": "Generated event key returned by Create Event."
-                  },
-                  "notes": {
-                    "type": "string",
-                    "description": "Optional comments on the attendee."
-                  },
-                  "attachments[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "eventKey",
+                      "attachments[]",
+                      "attachments[].kind",
+                      "attachments[].val"
+                    ],
+                    "properties": {
+                      "eventKey": {
+                        "type": "string",
+                        "description": "Generated event key returned by Create Event."
+                      },
+                      "notes": {
+                        "type": "string",
+                        "description": "Optional comments on the attendee."
+                      },
+                      "attachments[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Attendee form data fields."
+                      },
+                      "attachments[].kind": {
+                        "type": "string",
+                        "description": "Attachment field name matching an event form field."
+                      },
+                      "attachments[].val": {
+                        "type": "string",
+                        "description": "Attachment field value. Trak accepts a number, string, or string array."
+                      },
+                      "attachments[].internal": {
+                        "type": "boolean",
+                        "description": "Set true for technical fields that should not be shown in the Trak UI.",
+                        "x-mindcloud-advanced": true
+                      }
                     },
-                    "description": "Attendee form data fields."
-                  },
-                  "attachments[].kind": {
-                    "type": "string",
-                    "description": "Attachment field name matching an event form field."
-                  },
-                  "attachments[].val": {
-                    "type": "string",
-                    "description": "Attachment field value. Trak accepts a number, string, or string array."
-                  },
-                  "attachments[].internal": {
-                    "type": "boolean",
-                    "description": "Set true for technical fields that should not be shown in the Trak UI.",
-                    "x-mindcloud-advanced": true
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -95,8 +103,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -127,121 +134,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/trakQrAutomation/latest/actions/create-event": {
+    "/v2/universal/apps/trakQrAutomation/actions/create-event/run": {
       "post": {
         "operationId": "trakQrAutomation.create-event",
         "summary": "Create Event",
@@ -261,92 +180,100 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "title",
-                  "eventId",
-                  "formFields[]",
-                  "formFields[].name",
-                  "formFields[].editor"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "title": {
-                    "type": "string",
-                    "description": "Event user-facing name, used as app title in Trak."
-                  },
-                  "eventId": {
-                    "type": "string",
-                    "description": "Your internal event ID, used as correlation ID."
-                  },
-                  "formFields[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "description": "Schema of attendee attachment fields for this event."
-                  },
-                  "formFields[].name": {
-                    "type": "string",
-                    "description": "Field name used as label and report column header."
-                  },
-                  "formFields[].editor": {
-                    "type": "string",
-                    "description": "Field type: number, line, text, select, radios, or checkboxes.",
-                    "enum": [
-                      "0",
-                      "1",
-                      "2",
-                      "3",
-                      "4",
-                      "5"
-                    ]
-                  },
-                  "formFields[].values[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Allowed values for select, radios, and checkboxes fields."
-                  },
-                  "titleFormat": {
-                    "type": "string",
-                    "description": "Mini-template for ticket titles, such as {First name} {Last name}.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "logoUrl": {
-                    "type": "string",
-                    "description": "Optional PNG or JPG logo URL for tickets, ideally 300x300px with a white background.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "bgUrl": {
-                    "type": "string",
-                    "description": "Optional PNG or JPG ticket background URL, ideally 596x842px.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "creatorInfo": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Optional information about the form creator.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "creatorInfo.ip": {
-                    "type": "string",
-                    "description": "Creator IP address.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "creatorInfo.loc": {
-                    "type": "string",
-                    "description": "Creator country or town.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "creatorInfo.email": {
-                    "type": "string",
-                    "description": "Creator email used for support.",
-                    "x-mindcloud-advanced": true
+                    "required": [
+                      "title",
+                      "eventId",
+                      "formFields[]",
+                      "formFields[].name",
+                      "formFields[].editor"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "Event user-facing name, used as app title in Trak."
+                      },
+                      "eventId": {
+                        "type": "string",
+                        "description": "Your internal event ID, used as correlation ID."
+                      },
+                      "formFields[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Schema of attendee attachment fields for this event."
+                      },
+                      "formFields[].name": {
+                        "type": "string",
+                        "description": "Field name used as label and report column header."
+                      },
+                      "formFields[].editor": {
+                        "type": "string",
+                        "description": "Field type: number, line, text, select, radios, or checkboxes.",
+                        "enum": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5"
+                        ]
+                      },
+                      "formFields[].values[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Allowed values for select, radios, and checkboxes fields."
+                      },
+                      "titleFormat": {
+                        "type": "string",
+                        "description": "Mini-template for ticket titles, such as {First name} {Last name}.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "logoUrl": {
+                        "type": "string",
+                        "description": "Optional PNG or JPG logo URL for tickets, ideally 300x300px with a white background.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "bgUrl": {
+                        "type": "string",
+                        "description": "Optional PNG or JPG ticket background URL, ideally 596x842px.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "creatorInfo": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Optional information about the form creator.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "creatorInfo.ip": {
+                        "type": "string",
+                        "description": "Creator IP address.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "creatorInfo.loc": {
+                        "type": "string",
+                        "description": "Creator country or town.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "creatorInfo.email": {
+                        "type": "string",
+                        "description": "Creator email used for support.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -363,8 +290,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -447,121 +373,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/trakQrAutomation/latest/actions/create-partner": {
+    "/v2/universal/apps/trakQrAutomation/actions/create-partner/run": {
       "post": {
         "operationId": "trakQrAutomation.create-partner",
         "summary": "Create Partner",
@@ -581,27 +419,35 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "email",
-                  "brand",
-                  "description"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "email": {
-                    "type": "string",
-                    "description": "Contact email where the Trak API key will be sent."
-                  },
-                  "brand": {
-                    "type": "string",
-                    "description": "User-facing brand name of your product."
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "Description of your integration use case. This is not shown to users."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "email",
+                      "brand",
+                      "description"
+                    ],
+                    "properties": {
+                      "email": {
+                        "type": "string",
+                        "description": "Contact email where the Trak API key will be sent."
+                      },
+                      "brand": {
+                        "type": "string",
+                        "description": "User-facing brand name of your product."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Description of your integration use case. This is not shown to users."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -618,8 +464,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -650,122 +495,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/trakQrAutomation/latest/actions/get-partner-balance": {
-      "get": {
+    "/v2/universal/apps/trakQrAutomation/actions/get-partner-balance/run": {
+      "post": {
         "operationId": "trakQrAutomation.get-partner-balance",
         "summary": "Get Partner Balance",
         "description": "Retrieves partner balance from Trak Qr Automation.",
@@ -777,48 +534,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "startDate",
-            "in": "query",
-            "required": false,
-            "description": "Optional attendee creation start date, inclusive, in ISO 8601 format.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Optional attendee creation start date, inclusive, in ISO 8601 format."
-            }
-          },
-          {
-            "name": "endDate",
-            "in": "query",
-            "required": false,
-            "description": "Optional attendee creation end date, exclusive, in ISO 8601 format.",
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Optional attendee creation end date, exclusive, in ISO 8601 format."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "startDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Optional attendee creation start date, inclusive, in ISO 8601 format."
+                      },
+                      "endDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Optional attendee creation end date, exclusive, in ISO 8601 format."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -828,8 +580,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -868,122 +619,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

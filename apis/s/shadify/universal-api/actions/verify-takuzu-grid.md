@@ -3,28 +3,63 @@
 Retrieves a Takuzu validation result from Shadify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/shadify/latest/actions/verify-takuzu-grid
+POST https://connect.mindcloud.co/v2/universal/apps/shadify/actions/verify-takuzu-grid/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shadify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shadify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shadify/latest/actions/verify-takuzu-grid?connectionId=$CONNECTION_ID&task%5B%5D=1%2C0%2C1%2C0%2C1%2C1%2C0%2C0%2C0%2C0%2C1%2C1%2C0%2C1%2C0%2C1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shadify/actions/verify-takuzu-grid/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "task[]": [
+      [
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "1"
+      ]
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "task[]": "1,0,1,0,1,1,0,0,0,0,1,1,0,1,0,1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/shadify/latest/actions/verify-takuzu-grid?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shadify/actions/verify-takuzu-grid/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "task[]": [["1","0","1","0"],["1","1","0","0"],["0","0","1","1"],["0","1","0","1"]]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +67,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

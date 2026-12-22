@@ -3,28 +3,38 @@
 Checks text for spelling errors in WebSpellChecker.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/webSpellChecker/latest/actions/check-spelling
+POST https://connect.mindcloud.co/v2/universal/apps/webSpellChecker/actions/check-spelling/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WebSpellChecker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WebSpellChecker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webSpellChecker/latest/actions/check-spelling?connectionId=$CONNECTION_ID&text=Paste%20the%20text%20to%20spell-check." \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webSpellChecker/actions/check-spelling/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "Paste the text to spell-check."
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "text": "Paste the text to spell-check."
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/webSpellChecker/latest/actions/check-spelling?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webSpellChecker/actions/check-spelling/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "text": "Paste the text to spell-check."
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

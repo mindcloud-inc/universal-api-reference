@@ -3,33 +3,37 @@
 Captures a transaction in Payrexx.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/capture-transaction
+POST https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/capture-transaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Payrexx `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Payrexx `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/capture-transaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/capture-transaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "123456"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "123456"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/payrexx/latest/actions/capture-transaction', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/payrexx/actions/capture-transaction/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "123456"
+    arguments: {
+      "id": "123456"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

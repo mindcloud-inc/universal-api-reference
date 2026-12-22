@@ -11,49 +11,56 @@ Manage contacts, audiences, and email activity in Perfit
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Account Activity](actions/list-account-activity.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/perfit/latest/actions/list-account-activity?connectionId=$CONNECTION_ID&account=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/perfit/actions/list-account-activity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account": "string"
+  }
+}'
 ```
 
 ## Actions (8)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Account Activity](actions/list-account-activity.md) | GET |  |
+| [List Account Activity](actions/list-account-activity.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Interest To Contact](actions/add-interest-to-contact.md) | PUT |  |
-| [Create Or Update Contact In List](actions/create-or-update-contact-in-list.md) | POST |  |
-| [Unsubscribe Contact](actions/unsubscribe-contact.md) | PUT |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Add Interest To Contact](actions/add-interest-to-contact.md) | update |  |
+| [Create Or Update Contact In List](actions/create-or-update-contact-in-list.md) | create |  |
+| [Unsubscribe Contact](actions/unsubscribe-contact.md) | update |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Custom Trigger Event](actions/send-custom-trigger-event.md) | POST |  |
+| [Send Custom Trigger Event](actions/send-custom-trigger-event.md) | create |  |
 
 ### Interest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Interest](actions/create-interest.md) | POST |  |
+| [Create Interest](actions/create-interest.md) | create |  |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create List](actions/create-list.md) | POST |  |
+| [Create List](actions/create-list.md) | create |  |
 

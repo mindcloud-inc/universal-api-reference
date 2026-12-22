@@ -7,21 +7,30 @@ These examples use the MindCloud API key and TravelPerk connection described in 
 Retrieves invoice lines from TravelPerk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/travelPerk/latest/actions/list-invoice-lines?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/travelPerk/actions/list-invoice-lines/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/travelPerk/latest/actions/list-invoice-lines?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/travelPerk/actions/list-invoice-lines/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,29 +62,33 @@ See the full [List Invoice Lines action reference](actions/list-invoice-lines.md
 Assigns users to a cost center in TravelPerk.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/travelPerk/latest/actions/assign-users-to-cost-center" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/travelPerk/actions/assign-users-to-cost-center/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "costCenterId": "string",
-  "user_ids[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "costCenterId": "string",
+    "user_ids[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/travelPerk/latest/actions/assign-users-to-cost-center', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/travelPerk/actions/assign-users-to-cost-center/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "costCenterId": "string",
-    "user_ids[]": ["string"]
+    arguments: {
+      "costCenterId": "string",
+      "user_ids[]": ["string"]
+    }
   })
 });
 

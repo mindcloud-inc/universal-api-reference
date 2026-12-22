@@ -3,29 +3,40 @@
 Retrieves a project activity from Timewax.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/timewax/latest/actions/get-project-activity
+POST https://connect.mindcloud.co/v2/universal/apps/timewax/actions/get-project-activity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timewax `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timewax `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timewax/latest/actions/get-project-activity?connectionId=$CONNECTION_ID&request.project=string&request.breakdown=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timewax/actions/get-project-activity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "request.project": "string",
+    "request.breakdown": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "request.project": "string",
-  "request.breakdown": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/timewax/latest/actions/get-project-activity?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timewax/actions/get-project-activity/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "request.project": "string",
+      "request.breakdown": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

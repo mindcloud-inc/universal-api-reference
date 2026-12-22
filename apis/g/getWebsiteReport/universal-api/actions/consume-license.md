@@ -3,31 +3,33 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/getWebsiteReport/latest/actions/consume-license
+POST https://connect.mindcloud.co/v2/universal/apps/getWebsiteReport/actions/consume-license/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Get Website Report `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Get Website Report `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/getWebsiteReport/latest/actions/consume-license" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/getWebsiteReport/actions/consume-license/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/getWebsiteReport/latest/actions/consume-license', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/getWebsiteReport/actions/consume-license/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

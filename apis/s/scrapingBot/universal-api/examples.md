@@ -7,20 +7,30 @@ These examples use the MindCloud API key and ScrapingBot connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapingBot/latest/actions/google-search?connectionId=$CONNECTION_ID&q=best%20web%20scraping%20tools%202025" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapingBot/actions/google-search/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "best web scraping tools 2025"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "q": "best web scraping tools 2025"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scrapingBot/latest/actions/google-search?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapingBot/actions/google-search/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "q": "best web scraping tools 2025"
+    }
+  })
 });
 
 const { success, data } = await response.json();

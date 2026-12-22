@@ -10,30 +10,35 @@ SelectPdf provides cloud REST APIs to convert HTML to PDF, extract or search PDF
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get API Usage](actions/get-api-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/selectPdf/latest/actions/get-api-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/selectPdf/actions/get-api-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert HTML to PDF](actions/convert-html-to-pdf.md) | POST |  |
-| [Convert URL to PDF](actions/convert-url-to-pdf.md) | POST |  |
-| [Extract Text from PDF File](actions/extract-text-from-pdf-file.md) | GET |  |
-| [Extract Text from PDF URL](actions/extract-text-from-pdfurl.md) | GET |  |
-| [Get API Usage](actions/get-api-usage.md) | GET |  |
-| [Merge PDFs from URLs](actions/merge-pd-fs-from-ur-ls.md) | POST |  |
-| [Merge PDF Files](actions/merge-pdf-files.md) | POST |  |
-| [Search PDF File](actions/search-pdf-file.md) | GET |  |
-| [Search PDF URL](actions/search-pdfurl.md) | GET |  |
+| [Convert HTML to PDF](actions/convert-html-to-pdf.md) | create |  |
+| [Convert URL to PDF](actions/convert-url-to-pdf.md) | create |  |
+| [Extract Text from PDF File](actions/extract-text-from-pdf-file.md) | read |  |
+| [Extract Text from PDF URL](actions/extract-text-from-pdfurl.md) | read |  |
+| [Get API Usage](actions/get-api-usage.md) | read |  |
+| [Merge PDFs from URLs](actions/merge-pd-fs-from-ur-ls.md) | create |  |
+| [Merge PDF Files](actions/merge-pdf-files.md) | create |  |
+| [Search PDF File](actions/search-pdf-file.md) | read |  |
+| [Search PDF URL](actions/search-pdfurl.md) | read |  |
 

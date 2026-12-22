@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zulip connection described in [auth
 Retrieves the requesting user's Zulip account details.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zulip/latest/actions/get-own-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zulip/actions/get-own-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zulip/latest/actions/get-own-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zulip/actions/get-own-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,27 +72,31 @@ See the full [Get Own User action reference](actions/get-own-user.md), or [try i
 Adds an emoji reaction to a Zulip message.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zulip/latest/actions/add-emoji-reaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zulip/actions/add-emoji-reaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emojiName": "Ava Chen",
-  "messageId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emojiName": "Ava Chen",
+    "messageId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zulip/latest/actions/add-emoji-reaction', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zulip/actions/add-emoji-reaction/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "emojiName": "Ava Chen",
-    "messageId": 1
+    arguments: {
+      "emojiName": "Ava Chen",
+      "messageId": 1
+    }
   })
 });
 

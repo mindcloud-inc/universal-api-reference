@@ -3,29 +3,40 @@
 Retrieves a property summary from Lasso X.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/lassoX/latest/actions/get-property-summary
+POST https://connect.mindcloud.co/v2/universal/apps/lassoX/actions/get-property-summary/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lasso X `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lasso X `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lassoX/latest/actions/get-property-summary?connectionId=$CONNECTION_ID&property_number=1&municipality=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lassoX/actions/get-property-summary/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "property_number": 1,
+    "municipality": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "property_number": "1",
-  "municipality": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lassoX/latest/actions/get-property-summary?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lassoX/actions/get-property-summary/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "property_number": 1,
+      "municipality": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

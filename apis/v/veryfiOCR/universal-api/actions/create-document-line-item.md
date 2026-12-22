@@ -3,25 +3,27 @@
 Creates a document line item in Veryfi OCR.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/veryfiOCR/latest/actions/create-document-line-item
+POST https://connect.mindcloud.co/v2/universal/apps/veryfiOCR/actions/create-document-line-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Veryfi OCR `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Veryfi OCR `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/veryfiOCR/latest/actions/create-document-line-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/veryfiOCR/actions/create-document-line-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/veryfiOCR/latest/actions/create-document-line-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/veryfiOCR/actions/create-document-line-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/veryfiOC
   },
   body: JSON.stringify({
     connectionId,
-    "documentId": "string"
+    arguments: {
+      "documentId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

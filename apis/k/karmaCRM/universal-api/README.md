@@ -11,101 +11,106 @@ Manage customers, tasks, and sales workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Social Account Types](actions/list-social-account-types.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/karmaCRM/latest/actions/list-social-account-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/karmaCRM/actions/list-social-account-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Activity](actions/create-activity.md) | POST | Creates a new activity in Karma CRM. |
-| [Delete Activity](actions/delete-activity.md) | DELETE | Deletes an existing activity from Karma CRM. |
-| [Get Activity](actions/get-activity.md) | GET | Retrieves a specific activity from Karma CRM. |
-| [List Activities](actions/list-activities.md) | GET | Retrieves a list of activities from Karma CRM. |
-| [List Related Activities](actions/list-related-activities.md) | GET | Retrieves activities related to a contact in Karma CRM. |
-| [Update Activity](actions/update-activity.md) | PUT | Updates an existing activity in Karma CRM. |
+| [Create Activity](actions/create-activity.md) | create | Creates a new activity in Karma CRM. |
+| [Delete Activity](actions/delete-activity.md) | delete | Deletes an existing activity from Karma CRM. |
+| [Get Activity](actions/get-activity.md) | read | Retrieves a specific activity from Karma CRM. |
+| [List Activities](actions/list-activities.md) | read | Retrieves a list of activities from Karma CRM. |
+| [List Related Activities](actions/list-related-activities.md) | read | Retrieves activities related to a contact in Karma CRM. |
+| [Update Activity](actions/update-activity.md) | update | Updates an existing activity in Karma CRM. |
 
 ### Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Attachment](actions/create-attachment.md) | POST | Creates an attachment in Karma CRM. |
+| [Create Attachment](actions/create-attachment.md) | create | Creates an attachment in Karma CRM. |
 
 ### Authorization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Authorizations](actions/list-authorizations.md) | GET | Retrieves integration authorizations from Karma CRM. |
+| [List Authorizations](actions/list-authorizations.md) | read | Retrieves integration authorizations from Karma CRM. |
 
 ### Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Calendar](actions/create-calendar.md) | POST | Creates a new calendar in Karma CRM. |
-| [List Calendars](actions/list-calendars.md) | GET | Retrieves a list of calendars from Karma CRM. |
-| [Update Calendar](actions/update-calendar.md) | PUT | Updates an existing calendar in Karma CRM. |
+| [Create Calendar](actions/create-calendar.md) | create | Creates a new calendar in Karma CRM. |
+| [List Calendars](actions/list-calendars.md) | read | Retrieves a list of calendars from Karma CRM. |
+| [Update Calendar](actions/update-calendar.md) | update | Updates an existing calendar in Karma CRM. |
 
 ### Campaign Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Apply Campaign](actions/apply-campaign.md) | POST | Applies a campaign to a record in Karma CRM. |
+| [Apply Campaign](actions/apply-campaign.md) | create | Applies a campaign to a record in Karma CRM. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST | Creates a new company in Karma CRM. |
-| [Delete Company](actions/delete-company.md) | DELETE | Deletes an existing company from Karma CRM. |
-| [Get Company](actions/get-company.md) | GET | Retrieves a specific company from Karma CRM. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves a list of companies from Karma CRM. |
-| [Update Company](actions/update-company.md) | PUT | Updates an existing company in Karma CRM. |
+| [Create Company](actions/create-company.md) | create | Creates a new company in Karma CRM. |
+| [Delete Company](actions/delete-company.md) | delete | Deletes an existing company from Karma CRM. |
+| [Get Company](actions/get-company.md) | read | Retrieves a specific company from Karma CRM. |
+| [List Companies](actions/list-companies.md) | read | Retrieves a list of companies from Karma CRM. |
+| [Update Company](actions/update-company.md) | update | Updates an existing company in Karma CRM. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Karma CRM. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from Karma CRM. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a specific contact from Karma CRM. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves a list of contacts from Karma CRM. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Karma CRM. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Karma CRM. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from Karma CRM. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a specific contact from Karma CRM. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves a list of contacts from Karma CRM. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Karma CRM. |
 
 ### Deal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Deal](actions/create-deal.md) | POST | Creates a new deal in Karma CRM. |
-| [Delete Deal](actions/delete-deal.md) | DELETE | Deletes an existing deal from Karma CRM. |
-| [Get Deal](actions/get-deal.md) | GET | Retrieves a specific deal from Karma CRM. |
-| [List Deals](actions/list-deals.md) | GET | Retrieves a list of deals from Karma CRM. |
-| [Update Deal](actions/update-deal.md) | PUT | Updates an existing deal in Karma CRM. |
+| [Create Deal](actions/create-deal.md) | create | Creates a new deal in Karma CRM. |
+| [Delete Deal](actions/delete-deal.md) | delete | Deletes an existing deal from Karma CRM. |
+| [Get Deal](actions/get-deal.md) | read | Retrieves a specific deal from Karma CRM. |
+| [List Deals](actions/list-deals.md) | read | Retrieves a list of deals from Karma CRM. |
+| [Update Deal](actions/update-deal.md) | update | Updates an existing deal in Karma CRM. |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Email Draft](actions/delete-email-draft.md) | DELETE | Deletes an email draft from Karma CRM. |
+| [Delete Email Draft](actions/delete-email-draft.md) | delete | Deletes an email draft from Karma CRM. |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notes](actions/list-notes.md) | GET | Retrieves note histories from Karma CRM. |
+| [List Notes](actions/list-notes.md) | read | Retrieves note histories from Karma CRM. |
 
 ### Social Account Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Social Account Types](actions/list-social-account-types.md) | GET | Retrieves social account types from Karma CRM. |
+| [List Social Account Types](actions/list-social-account-types.md) | read | Retrieves social account types from Karma CRM. |
 

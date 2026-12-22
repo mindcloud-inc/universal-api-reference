@@ -3,27 +3,29 @@
 Creates a new contact in EventGeek.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eventGeek/latest/actions/create-contact
+POST https://connect.mindcloud.co/v2/universal/apps/eventGeek/actions/create-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EventGeek `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EventGeek `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eventGeek/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventGeek/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "eventgeek-delete-contact-disposable-20260421-1620@mindcloud.co",
-  "first_name": "MindCloud",
-  "last_name": "Delete Contact Disposable"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "eventgeek-delete-contact-disposable-20260421-1620@mindcloud.co",
+    "first_name": "MindCloud",
+    "last_name": "Delete Contact Disposable"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eventGeek/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventGeek/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eventGee
   },
   body: JSON.stringify({
     connectionId,
-    "email": "eventgeek-delete-contact-disposable-20260421-1620@mindcloud.co",
-    "first_name": "MindCloud",
-    "last_name": "Delete Contact Disposable"
+    arguments: {
+      "email": "eventgeek-delete-contact-disposable-20260421-1620@mindcloud.co",
+      "first_name": "MindCloud",
+      "last_name": "Delete Contact Disposable"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

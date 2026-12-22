@@ -7,21 +7,30 @@ These examples use the MindCloud API key and NobelSMS connection described in [a
 Retrieves balances from NobelSMS.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nobelSMS/latest/actions/list-balances?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nobelSMS/actions/list-balances/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nobelSMS/latest/actions/list-balances?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nobelSMS/actions/list-balances/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +62,19 @@ See the full [List Balances action reference](actions/list-balances.md), or [try
 Creates a new blacklist entry in NobelSMS.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nobelSMS/latest/actions/create-blacklist-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nobelSMS/actions/create-blacklist-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bnumber": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bnumber": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nobelSMS/latest/actions/create-blacklist-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nobelSMS/actions/create-blacklist-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +82,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nobelSMS
   },
   body: JSON.stringify({
     connectionId,
-    "bnumber": 1
+    arguments: {
+      "bnumber": 1
+    }
   })
 });
 

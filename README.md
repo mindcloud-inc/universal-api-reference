@@ -2,7 +2,7 @@
 
 ![Last sync](https://img.shields.io/github/last-commit/mindcloud-inc/universal-api-reference?label=last%20sync)
 
-The API surface of **3,245 apps** — **77,509 endpoints** — documented in one uniform, greppable format. Every app gets the same treatment: authentication, pagination, filtering, sorting, argument conventions, response formats, and a mapping back to the vendor's native API. One file per endpoint.
+The API surface of **3,245 apps** — **77,512 endpoints** — documented in one uniform, greppable format. Every app gets the same treatment: authentication, pagination, filtering, sorting, argument conventions, response formats, and a mapping back to the vendor's native API. One file per endpoint.
 
 ```bash
 git clone https://github.com/mindcloud-inc/universal-api-reference.git
@@ -43,7 +43,7 @@ Averaged out, that's ~23.9 documented endpoints per app — most integration pla
 Cancels an existing payment intent in Stripe.
 
 ```http
-PUT https://connect.mindcloud.co/v1/universal/stripe/latest/actions/cancel-payment-intent
+POST https://connect.mindcloud.co/v2/universal/apps/stripe/actions/cancel-payment-intent/run
 ```
 
 Native API mapping: `POST payment_intents/:intent/cancel` — [vendor documentation](https://docs.stripe.com/api/payment_intents/cancel).

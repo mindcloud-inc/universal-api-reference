@@ -11,56 +11,61 @@ Generate responses and inspect Ollama cloud models
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Models](actions/list-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ollama/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ollama/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Chat Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Chat Completion](actions/create-chat-completion.md) | POST | Creates an OpenAI-compatible chat completion in Ollama. |
+| [Create Chat Completion](actions/create-chat-completion.md) | create | Creates an OpenAI-compatible chat completion in Ollama. |
 
 ### Chat Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Chat Message](actions/generate-chat-message.md) | POST | Generates the next chat message in Ollama. |
+| [Generate Chat Message](actions/generate-chat-message.md) | create | Generates the next chat message in Ollama. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Anthropic Message](actions/create-anthropic-message.md) | POST | Creates an Anthropic-compatible message in Ollama. |
+| [Create Anthropic Message](actions/create-anthropic-message.md) | create | Creates an Anthropic-compatible message in Ollama. |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Model (OpenAI Compatible)](actions/get-model-open-ai.md) | GET | Retrieves an OpenAI-compatible model from Ollama. |
-| [List Models](actions/list-models.md) | GET | Retrieves available models from Ollama. |
-| [List Models (OpenAI Compatible)](actions/list-models-open-ai.md) | GET | Retrieves OpenAI-compatible models from Ollama. |
-| [Show Model Details](actions/show-model-details.md) | GET | Retrieves model details from Ollama. |
+| [Get Model (OpenAI Compatible)](actions/get-model-open-ai.md) | read | Retrieves an OpenAI-compatible model from Ollama. |
+| [List Models](actions/list-models.md) | read | Retrieves available models from Ollama. |
+| [List Models (OpenAI Compatible)](actions/list-models-open-ai.md) | read | Retrieves OpenAI-compatible models from Ollama. |
+| [Show Model Details](actions/show-model-details.md) | read | Retrieves model details from Ollama. |
 
 ### Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Response](actions/create-response.md) | POST | Creates an OpenAI-compatible response in Ollama. |
-| [Generate Response](actions/generate-response.md) | POST | Generates a response from an Ollama model. |
+| [Create Response](actions/create-response.md) | create | Creates an OpenAI-compatible response in Ollama. |
+| [Generate Response](actions/generate-response.md) | create | Generates a response from an Ollama model. |
 
 ### Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Version](actions/get-version.md) | GET | Retrieves version information from Ollama. |
+| [Get Version](actions/get-version.md) | read | Retrieves version information from Ollama. |
 

@@ -3,35 +3,39 @@
 Updates a sample annotation in Nyckel.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/nyckel/latest/actions/set-sample-annotation
+POST https://connect.mindcloud.co/v2/universal/apps/nyckel/actions/set-sample-annotation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Nyckel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Nyckel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/nyckel/latest/actions/set-sample-annotation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nyckel/actions/set-sample-annotation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "functionId": "string",
-  "sampleId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "functionId": "string",
+    "sampleId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nyckel/latest/actions/set-sample-annotation', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nyckel/actions/set-sample-annotation/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "functionId": "string",
-    "sampleId": "string"
+    arguments: {
+      "functionId": "string",
+      "sampleId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

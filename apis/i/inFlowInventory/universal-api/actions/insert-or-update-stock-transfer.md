@@ -3,31 +3,33 @@
 Inserts or updates a stock transfer in inFlow Inventory.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/inFlowInventory/latest/actions/insert-or-update-stock-transfer
+POST https://connect.mindcloud.co/v2/universal/apps/inFlowInventory/actions/insert-or-update-stock-transfer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a inFlow Inventory `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a inFlow Inventory `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/inFlowInventory/latest/actions/insert-or-update-stock-transfer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inFlowInventory/actions/insert-or-update-stock-transfer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/inFlowInventory/latest/actions/insert-or-update-stock-transfer', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inFlowInventory/actions/insert-or-update-stock-transfer/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

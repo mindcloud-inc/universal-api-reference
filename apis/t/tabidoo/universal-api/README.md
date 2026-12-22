@@ -11,37 +11,42 @@ Tabidoo is a low-code platform for building custom business apps around tables, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Apps](actions/list-apps.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tabidoo/latest/actions/list-apps?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tabidoo/actions/list-apps/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Development App From Production App](actions/create-development-app-from-production-app.md) | POST | Creates a development app from a production app in Tabidoo. |
-| [Get App](actions/get-app.md) | GET | Retrieves an application from a Tabidoo workspace. |
-| [List Apps](actions/list-apps.md) | GET | Retrieves applications from a Tabidoo workspace. |
+| [Create Development App From Production App](actions/create-development-app-from-production-app.md) | create | Creates a development app from a production app in Tabidoo. |
+| [Get App](actions/get-app.md) | read | Retrieves an application from a Tabidoo workspace. |
+| [List Apps](actions/list-apps.md) | read | Retrieves applications from a Tabidoo workspace. |
 
 ### Table
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List App Tables](actions/list-app-tables.md) | GET | Retrieves tables for an application in Tabidoo. |
+| [List App Tables](actions/list-app-tables.md) | read | Retrieves tables for an application in Tabidoo. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET | Retrieves a template from the Tabidoo marketplace. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from the Tabidoo marketplace. |
+| [Get Template](actions/get-template.md) | read | Retrieves a template from the Tabidoo marketplace. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from the Tabidoo marketplace. |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Filestack connection described in [
 Retrieves file metadata from Filestack.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/filestack/latest/actions/get-file-metadata?connectionId=$CONNECTION_ID&handle=DCL5K46FS3OIxb5iuKby" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filestack/actions/get-file-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "handle": "DCL5K46FS3OIxb5iuKby"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "handle": "DCL5K46FS3OIxb5iuKby"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/filestack/latest/actions/get-file-metadata?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filestack/actions/get-file-metadata/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "handle": "DCL5K46FS3OIxb5iuKby"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,20 +61,22 @@ See the full [Get File Metadata action reference](actions/get-file-metadata.md),
 Runs a workflow on a file in Filestack.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/filestack/latest/actions/run-workflow-on-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filestack/actions/run-workflow-on-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workflowId": "67d273c3-249c-4192-b228-9c3e1d003963",
-  "handle": "pR4oeS63QLmYIFNs2ZvZ",
-  "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
-  "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "67d273c3-249c-4192-b228-9c3e1d003963",
+    "handle": "pR4oeS63QLmYIFNs2ZvZ",
+    "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
+    "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/filestack/latest/actions/run-workflow-on-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filestack/actions/run-workflow-on-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,10 +84,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/filestac
   },
   body: JSON.stringify({
     connectionId,
-    "workflowId": "67d273c3-249c-4192-b228-9c3e1d003963",
-    "handle": "pR4oeS63QLmYIFNs2ZvZ",
-    "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
-    "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
+    arguments: {
+      "workflowId": "67d273c3-249c-4192-b228-9c3e1d003963",
+      "handle": "pR4oeS63QLmYIFNs2ZvZ",
+      "policy": "eyJleHBpcnkiOjE3MDAwMDAwMDB9",
+      "signature": "428c3b32063f2081ec1ee3a703d05ce19883849adb4c90224367fe9707b3d808"
+    }
   })
 });
 

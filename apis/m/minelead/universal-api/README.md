@@ -11,61 +11,66 @@ Find emails, verify addresses, and manage leads and recipient lists
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/minelead/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/minelead/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List History](actions/list-history.md) | GET | Retrieves search history from your Minelead account. |
+| [List History](actions/list-history.md) | read | Retrieves search history from your Minelead account. |
 
 ### Audience
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Recipient List](actions/create-recipient-list.md) | POST | Creates a recipient list in Minelead. |
-| [List Recipient Lists](actions/list-recipient-lists.md) | GET | Retrieves recipient lists from your Minelead account. |
-| [Update Recipient List](actions/update-recipient-list.md) | PUT | Updates a recipient list in Minelead by adding or removing emails. |
+| [Create Recipient List](actions/create-recipient-list.md) | create | Creates a recipient list in Minelead. |
+| [List Recipient Lists](actions/list-recipient-lists.md) | read | Retrieves recipient lists from your Minelead account. |
+| [Update Recipient List](actions/update-recipient-list.md) | update | Updates a recipient list in Minelead by adding or removing emails. |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaigns](actions/list-campaigns.md) | GET | Retrieves campaigns from your Minelead account. |
+| [List Campaigns](actions/list-campaigns.md) | read | Retrieves campaigns from your Minelead account. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves details for your Minelead account. |
-| [Search Company Emails](actions/search-company-emails.md) | GET | Finds company emails in Minelead by domain. |
+| [Get Account](actions/get-account.md) | read | Retrieves details for your Minelead account. |
+| [Search Company Emails](actions/search-company-emails.md) | read | Finds company emails in Minelead by domain. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Lead](actions/add-lead.md) | POST | Creates a new lead in Minelead. |
-| [Delete Lead](actions/delete-lead.md) | DELETE | Deletes an existing lead from Minelead. |
-| [Detect Disposable Email](actions/detect-disposable-email.md) | GET | Checks whether an email address is disposable in Minelead. |
-| [Find Professional Email](actions/find-professional-email.md) | GET | Finds a professional email in Minelead by name and domain. |
-| [List Leads](actions/list-leads.md) | GET | Retrieves leads from your Minelead account. |
-| [Update Lead](actions/update-lead.md) | PUT | Updates an existing lead in Minelead. |
-| [Validate Email](actions/validate-email.md) | GET | Validates an email address with Minelead. |
+| [Add Lead](actions/add-lead.md) | create | Creates a new lead in Minelead. |
+| [Delete Lead](actions/delete-lead.md) | delete | Deletes an existing lead from Minelead. |
+| [Detect Disposable Email](actions/detect-disposable-email.md) | read | Checks whether an email address is disposable in Minelead. |
+| [Find Professional Email](actions/find-professional-email.md) | read | Finds a professional email in Minelead by name and domain. |
+| [List Leads](actions/list-leads.md) | read | Retrieves leads from your Minelead account. |
+| [Update Lead](actions/update-lead.md) | update | Updates an existing lead in Minelead. |
+| [Validate Email](actions/validate-email.md) | read | Validates an email address with Minelead. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Tags](actions/generate-tags.md) | POST |  |
+| [Generate Tags](actions/generate-tags.md) | create |  |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Satori Cyber connection described i
 Retrieves datastore records from Satori Cyber.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/satoriCyber/latest/actions/list-datastores?connectionId=$CONNECTION_ID&accountId=acc_123456" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/satoriCyber/actions/list-datastores/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "acc_123456"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accountId": "acc_123456"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/satoriCyber/latest/actions/list-datastores?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/satoriCyber/actions/list-datastores/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountId": "acc_123456"
+    }
+  })
 });
 
 const { success, data } = await response.json();

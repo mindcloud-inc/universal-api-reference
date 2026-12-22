@@ -11,75 +11,80 @@ Parse emails, documents, and PDFs into structured data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Mailboxes](actions/list-mailboxes.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/parsio/latest/actions/list-mailboxes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/parsio/actions/list-mailboxes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Collected Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collected Emails](actions/list-collected-emails.md) | GET |  |
+| [List Collected Emails](actions/list-collected-emails.md) | read |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create HTML or Text Document](actions/create-html-or-text-document.md) | POST |  |
-| [Get Document](actions/get-document.md) | GET |  |
-| [List Documents](actions/list-documents.md) | GET |  |
-| [Parse Document](actions/parse-document.md) | PUT |  |
-| [Skip Documents](actions/skip-documents.md) | PUT |  |
-| [Upload Document File](actions/upload-document-file.md) | POST |  |
+| [Create HTML or Text Document](actions/create-html-or-text-document.md) | create |  |
+| [Get Document](actions/get-document.md) | read |  |
+| [List Documents](actions/list-documents.md) | read |  |
+| [Parse Document](actions/parse-document.md) | update |  |
+| [Skip Documents](actions/skip-documents.md) | update |  |
+| [Upload Document File](actions/upload-document-file.md) | create |  |
 
 ### Mailbox
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Mailbox](actions/create-mailbox.md) | POST |  |
-| [Delete Mailbox](actions/delete-mailbox.md) | DELETE |  |
-| [Get Mailbox](actions/get-mailbox.md) | GET |  |
-| [List Mailboxes](actions/list-mailboxes.md) | GET |  |
-| [Update Mailbox](actions/update-mailbox.md) | PUT |  |
+| [Create Mailbox](actions/create-mailbox.md) | create |  |
+| [Delete Mailbox](actions/delete-mailbox.md) | delete |  |
+| [Get Mailbox](actions/get-mailbox.md) | read |  |
+| [List Mailboxes](actions/list-mailboxes.md) | read |  |
+| [Update Mailbox](actions/update-mailbox.md) | update |  |
 
 ### Parsed Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Parsed Data](actions/get-parsed-data.md) | GET |  |
+| [Get Parsed Data](actions/get-parsed-data.md) | read |  |
 
 ### Table Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Table Fields](actions/list-table-fields.md) | GET |  |
+| [List Table Fields](actions/list-table-fields.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Templates](actions/delete-templates.md) | DELETE |  |
-| [Disable Templates](actions/disable-templates.md) | PUT |  |
-| [Enable Templates](actions/enable-templates.md) | PUT |  |
-| [Get Template](actions/get-template.md) | GET |  |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [Delete Templates](actions/delete-templates.md) | delete |  |
+| [Disable Templates](actions/disable-templates.md) | update |  |
+| [Enable Templates](actions/enable-templates.md) | update |  |
+| [Get Template](actions/get-template.md) | read |  |
+| [List Templates](actions/list-templates.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhooks](actions/delete-webhooks.md) | DELETE |  |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
-| [Update Webhook](actions/update-webhook.md) | PUT |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhooks](actions/delete-webhooks.md) | delete |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
+| [Update Webhook](actions/update-webhook.md) | update |  |
 

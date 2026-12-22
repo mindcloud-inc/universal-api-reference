@@ -10,76 +10,81 @@ Manage fleets, assets, users, groups, zones, and operational data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Authenticate](actions/authenticate.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/geotab/latest/actions/authenticate?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geotab/actions/authenticate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Asset Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Asset Groups](actions/list-asset-groups.md) | GET |  |
+| [List Asset Groups](actions/list-asset-groups.md) | read |  |
 
 ### Diagnostic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Diagnostics](actions/list-diagnostics.md) | GET | Lists diagnostic definitions by name so you can find diagnostic IDs for measurements such as odometer, engine hours, and total idle hours. |
+| [List Diagnostics](actions/list-diagnostics.md) | read | Lists diagnostic definitions by name so you can find diagnostic IDs for measurements such as odometer, engine hours, and total idle hours. |
 
 ### Exception Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Exception Events](actions/list-exception-events.md) | GET | Lists exception events by device, rule, and date range. Use the fleet’s idling rule to retrieve recorded idle intervals and durations. |
+| [List Exception Events](actions/list-exception-events.md) | read | Lists exception events by device, rule, and date range. Use the fleet’s idling rule to retrieve recorded idle intervals and durations. |
 
 ### Fill-up
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fill-Ups](actions/list-fill-ups.md) | GET | Lists Geotab-detected refueling events for a device and date range, including fuel volume when available. |
+| [List Fill-Ups](actions/list-fill-ups.md) | read | Lists Geotab-detected refueling events for a device and date range, including fuel volume when available. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate](actions/authenticate.md) | GET |  |
-| [Count Asset Groups](actions/count-asset-groups.md) | GET |  |
-| [Count Assets](actions/count-assets.md) | GET |  |
-| [Create Asset](actions/create-asset.md) | POST |  |
-| [Create Asset Group](actions/create-asset-group.md) | POST |  |
-| [Delete Asset](actions/delete-asset.md) | DELETE |  |
-| [Delete Asset Group](actions/delete-asset-group.md) | DELETE |  |
-| [Get Asset](actions/get-asset.md) | GET |  |
-| [Get Asset Feed](actions/get-asset-feed.md) | GET |  |
-| [Get Asset Group](actions/get-asset-group.md) | GET |  |
-| [List Assets](actions/list-assets.md) | GET |  |
-| [Update Asset](actions/update-asset.md) | PUT |  |
-| [Update Asset Group](actions/update-asset-group.md) | PUT |  |
+| [Authenticate](actions/authenticate.md) | read |  |
+| [Count Asset Groups](actions/count-asset-groups.md) | read |  |
+| [Count Assets](actions/count-assets.md) | read |  |
+| [Create Asset](actions/create-asset.md) | create |  |
+| [Create Asset Group](actions/create-asset-group.md) | create |  |
+| [Delete Asset](actions/delete-asset.md) | delete |  |
+| [Delete Asset Group](actions/delete-asset-group.md) | delete |  |
+| [Get Asset](actions/get-asset.md) | read |  |
+| [Get Asset Feed](actions/get-asset-feed.md) | read |  |
+| [Get Asset Group](actions/get-asset-group.md) | read |  |
+| [List Assets](actions/list-assets.md) | read |  |
+| [Update Asset](actions/update-asset.md) | update |  |
+| [Update Asset Group](actions/update-asset-group.md) | update |  |
 
 ### Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Rules](actions/list-rules.md) | GET | Lists MyGeotab rules. Search by name to find the ID of a rule, such as the fleet’s idling rule. |
+| [List Rules](actions/list-rules.md) | read | Lists MyGeotab rules. Search by name to find the ID of a rule, such as the fleet’s idling rule. |
 
 ### Status Reading
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Status Data](actions/list-status-data.md) | GET | Lists readings for a device and diagnostic over a date range. Geotab may interpolate readings at the date boundaries. |
+| [List Status Data](actions/list-status-data.md) | read | Lists readings for a device and diagnostic over a date range. Geotab may interpolate readings at the date boundaries. |
 
 ### Trip
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Trips](actions/list-trips.md) | GET | Lists trips by device and date range, including distance in kilometers and Geotab trip idling duration. |
+| [List Trips](actions/list-trips.md) | read | Lists trips by device and date range, including distance in kilometers and Geotab trip idling duration. |
 

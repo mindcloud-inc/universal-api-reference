@@ -3,26 +3,28 @@
 Creates a category rule for a PocketSmith category.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/create-category-rule-in-category
+POST https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/create-category-rule-in-category/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PocketSmith `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PocketSmith `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/create-category-rule-in-category" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/create-category-rule-in-category/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "categoryId": 1,
-  "payeeMatches": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "categoryId": 1,
+    "payeeMatches": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/create-category-rule-in-category', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/create-category-rule-in-category/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pocketSm
   },
   body: JSON.stringify({
     connectionId,
-    "categoryId": 1,
-    "payeeMatches": "string"
+    arguments: {
+      "categoryId": 1,
+      "payeeMatches": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

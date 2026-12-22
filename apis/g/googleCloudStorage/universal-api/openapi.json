@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/googleCloudStorage/latest/actions/compose-object": {
+    "/v2/universal/apps/googleCloudStorage/actions/compose-object/run": {
       "post": {
         "operationId": "googleCloudStorage.compose-object",
         "summary": "Compose Object",
@@ -40,54 +40,62 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "destinationBucket",
-                  "destinationObject",
-                  "sourceObjects[]",
-                  "sourceObjects[].name"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "destinationBucket": {
-                    "type": "string",
-                    "description": "Bucket to create the composed object in."
-                  },
-                  "destinationObject": {
-                    "type": "string",
-                    "description": "Destination object name."
-                  },
-                  "sourceObjects[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "description": "Source object entries to compose."
-                  },
-                  "sourceObjects[].name": {
-                    "type": "string",
-                    "description": "Name of a source object to compose. All source objects must be in the selected destination bucket."
-                  },
-                  "sourceObjects[].generation": {
-                    "type": "string",
-                    "description": "Generation of the source object to use."
-                  },
-                  "sourceObjects[].objectPreconditions": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Conditions that must be met for the source object to be used in composition."
-                  },
-                  "sourceObjects[].objectPreconditions.ifGenerationMatch": {
-                    "type": "string",
-                    "description": "Only compose if the source object generation matches this value."
-                  },
-                  "deleteSourceObjects": {
-                    "type": "boolean",
-                    "description": "Whether to delete source objects after composition.",
-                    "x-mindcloud-advanced": true
+                    "required": [
+                      "destinationBucket",
+                      "destinationObject",
+                      "sourceObjects[]",
+                      "sourceObjects[].name"
+                    ],
+                    "properties": {
+                      "destinationBucket": {
+                        "type": "string",
+                        "description": "Bucket to create the composed object in."
+                      },
+                      "destinationObject": {
+                        "type": "string",
+                        "description": "Destination object name."
+                      },
+                      "sourceObjects[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Source object entries to compose."
+                      },
+                      "sourceObjects[].name": {
+                        "type": "string",
+                        "description": "Name of a source object to compose. All source objects must be in the selected destination bucket."
+                      },
+                      "sourceObjects[].generation": {
+                        "type": "string",
+                        "description": "Generation of the source object to use."
+                      },
+                      "sourceObjects[].objectPreconditions": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Conditions that must be met for the source object to be used in composition."
+                      },
+                      "sourceObjects[].objectPreconditions.ifGenerationMatch": {
+                        "type": "string",
+                        "description": "Only compose if the source object generation matches this value."
+                      },
+                      "deleteSourceObjects": {
+                        "type": "boolean",
+                        "description": "Whether to delete source objects after composition.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -104,8 +112,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -153,121 +160,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/copy-object": {
+    "/v2/universal/apps/googleCloudStorage/actions/copy-object/run": {
       "post": {
         "operationId": "googleCloudStorage.copy-object",
         "summary": "Copy Object",
@@ -287,38 +206,46 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "sourceBucket",
-                  "sourceObject",
-                  "destinationBucket",
-                  "destinationObject"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "sourceBucket": {
-                    "type": "string",
-                    "description": "Bucket containing the source object."
-                  },
-                  "sourceObject": {
-                    "type": "string",
-                    "description": "Source object name."
-                  },
-                  "destinationBucket": {
-                    "type": "string",
-                    "description": "Bucket to copy the object into."
-                  },
-                  "destinationObject": {
-                    "type": "string",
-                    "description": "Destination object name."
-                  },
-                  "metadata": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Optional replacement custom metadata.",
-                    "x-mindcloud-advanced": true
+                    "required": [
+                      "sourceBucket",
+                      "sourceObject",
+                      "destinationBucket",
+                      "destinationObject"
+                    ],
+                    "properties": {
+                      "sourceBucket": {
+                        "type": "string",
+                        "description": "Bucket containing the source object."
+                      },
+                      "sourceObject": {
+                        "type": "string",
+                        "description": "Source object name."
+                      },
+                      "destinationBucket": {
+                        "type": "string",
+                        "description": "Bucket to copy the object into."
+                      },
+                      "destinationObject": {
+                        "type": "string",
+                        "description": "Destination object name."
+                      },
+                      "metadata": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Optional replacement custom metadata.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -335,8 +262,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -392,121 +318,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/create-bucket": {
+    "/v2/universal/apps/googleCloudStorage/actions/create-bucket/run": {
       "post": {
         "operationId": "googleCloudStorage.create-bucket",
         "summary": "Create Bucket",
@@ -526,106 +364,114 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "name"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "name": {
-                    "type": "string",
-                    "description": "Globally unique bucket name."
-                  },
-                  "location": {
-                    "type": "string",
-                    "description": "Bucket location, such as US, EU, or a region.",
-                    "enum": [
-                      "AFRICA-SOUTH1",
-                      "ASIA",
-                      "ASIA-EAST1",
-                      "ASIA-EAST2",
-                      "ASIA-NORTHEAST1",
-                      "ASIA-NORTHEAST2",
-                      "ASIA-NORTHEAST3",
-                      "ASIA-SOUTH1",
-                      "ASIA-SOUTH2",
-                      "ASIA-SOUTHEAST1",
-                      "ASIA-SOUTHEAST1-A",
-                      "ASIA-SOUTHEAST1-B",
-                      "ASIA-SOUTHEAST1-C",
-                      "ASIA-SOUTHEAST2",
-                      "ASIA-SOUTHEAST3",
-                      "ASIA1",
-                      "AUSTRALIA-SOUTHEAST1",
-                      "AUSTRALIA-SOUTHEAST2",
-                      "EU",
-                      "EUR4",
-                      "EUR5",
-                      "EUR7",
-                      "EUR8",
-                      "EUROPE-CENTRAL2",
-                      "EUROPE-NORTH1",
-                      "EUROPE-NORTH2",
-                      "EUROPE-SOUTHWEST1",
-                      "EUROPE-WEST1",
-                      "EUROPE-WEST1-B",
-                      "EUROPE-WEST1-C",
-                      "EUROPE-WEST1-D",
-                      "EUROPE-WEST10",
-                      "EUROPE-WEST12",
-                      "EUROPE-WEST2",
-                      "EUROPE-WEST3",
-                      "EUROPE-WEST4",
-                      "EUROPE-WEST6",
-                      "EUROPE-WEST8",
-                      "EUROPE-WEST9",
-                      "ME-CENTRAL1",
-                      "ME-CENTRAL2",
-                      "ME-WEST1",
-                      "NAM4",
-                      "NORTHAMERICA-NORTHEAST1",
-                      "NORTHAMERICA-NORTHEAST2",
-                      "NORTHAMERICA-SOUTH1",
-                      "SOUTHAMERICA-EAST1",
-                      "SOUTHAMERICA-WEST1",
-                      "US",
-                      "US-CENTRAL1",
-                      "US-CENTRAL1-A",
-                      "US-CENTRAL1-B",
-                      "US-CENTRAL1-C",
-                      "US-CENTRAL1-F",
-                      "US-EAST1",
-                      "US-EAST4",
-                      "US-EAST4-A",
-                      "US-EAST4-B",
-                      "US-EAST4-C",
-                      "US-EAST5",
-                      "US-EAST5-A",
-                      "US-EAST5-B",
-                      "US-EAST5-C",
-                      "US-SOUTH1",
-                      "US-WEST1",
-                      "US-WEST2",
-                      "US-WEST3",
-                      "US-WEST4",
-                      "US-WEST4-A",
-                      "US-WEST4-B",
-                      "US-WEST4-C"
-                    ]
-                  },
-                  "storageClass": {
-                    "type": "string",
-                    "description": "Default storage class for new objects.",
-                    "enum": [
-                      "ARCHIVE",
-                      "COLDLINE",
-                      "NEARLINE",
-                      "RAPID",
-                      "STANDARD"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "name"
                     ],
-                    "x-mindcloud-advanced": true
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Globally unique bucket name."
+                      },
+                      "location": {
+                        "type": "string",
+                        "description": "Bucket location, such as US, EU, or a region.",
+                        "enum": [
+                          "AFRICA-SOUTH1",
+                          "ASIA",
+                          "ASIA-EAST1",
+                          "ASIA-EAST2",
+                          "ASIA-NORTHEAST1",
+                          "ASIA-NORTHEAST2",
+                          "ASIA-NORTHEAST3",
+                          "ASIA-SOUTH1",
+                          "ASIA-SOUTH2",
+                          "ASIA-SOUTHEAST1",
+                          "ASIA-SOUTHEAST1-A",
+                          "ASIA-SOUTHEAST1-B",
+                          "ASIA-SOUTHEAST1-C",
+                          "ASIA-SOUTHEAST2",
+                          "ASIA-SOUTHEAST3",
+                          "ASIA1",
+                          "AUSTRALIA-SOUTHEAST1",
+                          "AUSTRALIA-SOUTHEAST2",
+                          "EU",
+                          "EUR4",
+                          "EUR5",
+                          "EUR7",
+                          "EUR8",
+                          "EUROPE-CENTRAL2",
+                          "EUROPE-NORTH1",
+                          "EUROPE-NORTH2",
+                          "EUROPE-SOUTHWEST1",
+                          "EUROPE-WEST1",
+                          "EUROPE-WEST1-B",
+                          "EUROPE-WEST1-C",
+                          "EUROPE-WEST1-D",
+                          "EUROPE-WEST10",
+                          "EUROPE-WEST12",
+                          "EUROPE-WEST2",
+                          "EUROPE-WEST3",
+                          "EUROPE-WEST4",
+                          "EUROPE-WEST6",
+                          "EUROPE-WEST8",
+                          "EUROPE-WEST9",
+                          "ME-CENTRAL1",
+                          "ME-CENTRAL2",
+                          "ME-WEST1",
+                          "NAM4",
+                          "NORTHAMERICA-NORTHEAST1",
+                          "NORTHAMERICA-NORTHEAST2",
+                          "NORTHAMERICA-SOUTH1",
+                          "SOUTHAMERICA-EAST1",
+                          "SOUTHAMERICA-WEST1",
+                          "US",
+                          "US-CENTRAL1",
+                          "US-CENTRAL1-A",
+                          "US-CENTRAL1-B",
+                          "US-CENTRAL1-C",
+                          "US-CENTRAL1-F",
+                          "US-EAST1",
+                          "US-EAST4",
+                          "US-EAST4-A",
+                          "US-EAST4-B",
+                          "US-EAST4-C",
+                          "US-EAST5",
+                          "US-EAST5-A",
+                          "US-EAST5-B",
+                          "US-EAST5-C",
+                          "US-SOUTH1",
+                          "US-WEST1",
+                          "US-WEST2",
+                          "US-WEST3",
+                          "US-WEST4",
+                          "US-WEST4-A",
+                          "US-WEST4-B",
+                          "US-WEST4-C"
+                        ]
+                      },
+                      "storageClass": {
+                        "type": "string",
+                        "description": "Default storage class for new objects.",
+                        "enum": [
+                          "ARCHIVE",
+                          "COLDLINE",
+                          "NEARLINE",
+                          "RAPID",
+                          "STANDARD"
+                        ],
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -642,8 +488,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -696,122 +541,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/get-bucket": {
-      "get": {
+    "/v2/universal/apps/googleCloudStorage/actions/get-bucket/run": {
+      "post": {
         "operationId": "googleCloudStorage.get-bucket",
         "summary": "Get Bucket",
         "description": "Retrieves bucket metadata from Google Cloud Storage.",
@@ -823,36 +580,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "bucket",
-            "in": "query",
-            "required": true,
-            "description": "Bucket name.",
-            "schema": {
-              "type": "string",
-              "description": "Bucket name."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "bucket"
+                    ],
+                    "properties": {
+                      "bucket": {
+                        "type": "string",
+                        "description": "Bucket name."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -862,8 +626,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -916,122 +679,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/get-bucket-storage-layout": {
-      "get": {
+    "/v2/universal/apps/googleCloudStorage/actions/get-bucket-storage-layout/run": {
+      "post": {
         "operationId": "googleCloudStorage.get-bucket-storage-layout",
         "summary": "Get Bucket Storage Layout",
         "description": "Retrieves a bucket's storage layout from Google Cloud Storage.",
@@ -1043,46 +718,47 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "bucket",
-            "in": "query",
-            "required": true,
-            "description": "Bucket name.",
-            "schema": {
-              "type": "string",
-              "description": "Bucket name."
-            }
-          },
-          {
-            "name": "prefix",
-            "in": "query",
-            "required": false,
-            "description": "Object-name prefix for storage layout evaluation.",
-            "schema": {
-              "type": "string",
-              "description": "Object-name prefix for storage layout evaluation."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "bucket"
+                    ],
+                    "properties": {
+                      "bucket": {
+                        "type": "string",
+                        "description": "Bucket name."
+                      },
+                      "prefix": {
+                        "type": "string",
+                        "description": "Object-name prefix for storage layout evaluation."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1092,8 +768,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1137,122 +812,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/get-object-metadata": {
-      "get": {
+    "/v2/universal/apps/googleCloudStorage/actions/get-object-metadata/run": {
+      "post": {
         "operationId": "googleCloudStorage.get-object-metadata",
         "summary": "Get Object Metadata",
         "description": "Retrieves object metadata from Google Cloud Storage.",
@@ -1264,46 +851,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "bucket",
-            "in": "query",
-            "required": true,
-            "description": "Bucket name.",
-            "schema": {
-              "type": "string",
-              "description": "Bucket name."
-            }
-          },
-          {
-            "name": "object",
-            "in": "query",
-            "required": true,
-            "description": "Object name.",
-            "schema": {
-              "type": "string",
-              "description": "Object name."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "bucket",
+                      "object"
+                    ],
+                    "properties": {
+                      "bucket": {
+                        "type": "string",
+                        "description": "Bucket name."
+                      },
+                      "object": {
+                        "type": "string",
+                        "description": "Object name."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1313,8 +902,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1373,122 +961,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/list-buckets": {
-      "get": {
+    "/v2/universal/apps/googleCloudStorage/actions/list-buckets/run": {
+      "post": {
         "operationId": "googleCloudStorage.list-buckets",
         "summary": "List Buckets",
         "description": "Retrieves a list of buckets from Google Cloud Storage.",
@@ -1500,56 +1000,47 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "prefix",
-            "in": "query",
-            "required": false,
-            "description": "Optional bucket name prefix to restrict results.",
-            "schema": {
-              "type": "string",
-              "description": "Optional bucket name prefix to restrict results."
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of records to return.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Number of records to skip before returning results.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "prefix": {
+                        "type": "string",
+                        "description": "Optional bucket name prefix to restrict results."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum number of records to return."
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of records to skip before returning results."
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1559,8 +1050,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1621,122 +1111,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/list-objects": {
-      "get": {
+    "/v2/universal/apps/googleCloudStorage/actions/list-objects/run": {
+      "post": {
         "operationId": "googleCloudStorage.list-objects",
         "summary": "List Objects",
         "description": "Retrieves a list of objects from Google Cloud Storage.",
@@ -1748,88 +1150,67 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "bucket",
-            "in": "query",
-            "required": true,
-            "description": "Bucket to list objects from.",
-            "schema": {
-              "type": "string",
-              "description": "Bucket to list objects from."
-            }
-          },
-          {
-            "name": "prefix",
-            "in": "query",
-            "required": false,
-            "description": "Return objects whose names begin with this prefix.",
-            "schema": {
-              "type": "string",
-              "description": "Return objects whose names begin with this prefix."
-            }
-          },
-          {
-            "name": "delimiter",
-            "in": "query",
-            "required": false,
-            "description": "Delimiter used to emulate directory-style listings.",
-            "schema": {
-              "type": "string",
-              "description": "Delimiter used to emulate directory-style listings.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "matchGlob",
-            "in": "query",
-            "required": false,
-            "description": "Glob pattern for object names.",
-            "schema": {
-              "type": "string",
-              "description": "Glob pattern for object names.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Maximum number of records to return.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Number of records to skip before returning results.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "bucket"
+                    ],
+                    "properties": {
+                      "bucket": {
+                        "type": "string",
+                        "description": "Bucket to list objects from."
+                      },
+                      "prefix": {
+                        "type": "string",
+                        "description": "Return objects whose names begin with this prefix."
+                      },
+                      "delimiter": {
+                        "type": "string",
+                        "description": "Delimiter used to emulate directory-style listings.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "matchGlob": {
+                        "type": "string",
+                        "description": "Glob pattern for object names.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Maximum number of records to return."
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of records to skip before returning results."
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1839,8 +1220,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1899,122 +1279,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/move-object": {
-      "put": {
+    "/v2/universal/apps/googleCloudStorage/actions/move-object/run": {
+      "post": {
         "operationId": "googleCloudStorage.move-object",
         "summary": "Move Object",
         "description": "Moves an object within a bucket in Google Cloud Storage.",
@@ -2033,27 +1325,35 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "bucket",
-                  "sourceObject",
-                  "destinationObject"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "bucket": {
-                    "type": "string",
-                    "description": "Bucket containing the object."
-                  },
-                  "sourceObject": {
-                    "type": "string",
-                    "description": "Current object name."
-                  },
-                  "destinationObject": {
-                    "type": "string",
-                    "description": "New object name."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "bucket",
+                      "sourceObject",
+                      "destinationObject"
+                    ],
+                    "properties": {
+                      "bucket": {
+                        "type": "string",
+                        "description": "Bucket containing the object."
+                      },
+                      "sourceObject": {
+                        "type": "string",
+                        "description": "Current object name."
+                      },
+                      "destinationObject": {
+                        "type": "string",
+                        "description": "New object name."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2070,8 +1370,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2120,121 +1419,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/restore-object": {
+    "/v2/universal/apps/googleCloudStorage/actions/restore-object/run": {
       "post": {
         "operationId": "googleCloudStorage.restore-object",
         "summary": "Restore Object",
@@ -2254,27 +1465,35 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "bucket",
-                  "object",
-                  "generation"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "bucket": {
-                    "type": "string",
-                    "description": "Bucket containing the soft-deleted object."
-                  },
-                  "object": {
-                    "type": "string",
-                    "description": "Soft-deleted object name."
-                  },
-                  "generation": {
-                    "type": "string",
-                    "description": "Generation of the soft-deleted object to restore."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "bucket",
+                      "object",
+                      "generation"
+                    ],
+                    "properties": {
+                      "bucket": {
+                        "type": "string",
+                        "description": "Bucket containing the soft-deleted object."
+                      },
+                      "object": {
+                        "type": "string",
+                        "description": "Soft-deleted object name."
+                      },
+                      "generation": {
+                        "type": "string",
+                        "description": "Generation of the soft-deleted object to restore."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2291,8 +1510,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2338,122 +1556,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/rewrite-object": {
-      "put": {
+    "/v2/universal/apps/googleCloudStorage/actions/rewrite-object/run": {
+      "post": {
         "operationId": "googleCloudStorage.rewrite-object",
         "summary": "Rewrite Object",
         "description": "Rewrites an object to a destination in Google Cloud Storage.",
@@ -2472,37 +1602,45 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "sourceBucket",
-                  "sourceObject",
-                  "destinationBucket",
-                  "destinationObject"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "sourceBucket": {
-                    "type": "string",
-                    "description": "Bucket containing the source object."
-                  },
-                  "sourceObject": {
-                    "type": "string",
-                    "description": "Source object name."
-                  },
-                  "destinationBucket": {
-                    "type": "string",
-                    "description": "Bucket to rewrite the object into."
-                  },
-                  "destinationObject": {
-                    "type": "string",
-                    "description": "Destination object name."
-                  },
-                  "rewriteToken": {
-                    "type": "string",
-                    "description": "Token returned by a prior rewrite call when the rewrite is incomplete.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "sourceBucket",
+                      "sourceObject",
+                      "destinationBucket",
+                      "destinationObject"
+                    ],
+                    "properties": {
+                      "sourceBucket": {
+                        "type": "string",
+                        "description": "Bucket containing the source object."
+                      },
+                      "sourceObject": {
+                        "type": "string",
+                        "description": "Source object name."
+                      },
+                      "destinationBucket": {
+                        "type": "string",
+                        "description": "Bucket to rewrite the object into."
+                      },
+                      "destinationObject": {
+                        "type": "string",
+                        "description": "Destination object name."
+                      },
+                      "rewriteToken": {
+                        "type": "string",
+                        "description": "Token returned by a prior rewrite call when the rewrite is incomplete.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2519,8 +1657,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2566,122 +1703,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/update-bucket": {
-      "put": {
+    "/v2/universal/apps/googleCloudStorage/actions/update-bucket/run": {
+      "post": {
         "operationId": "googleCloudStorage.update-bucket",
         "summary": "Update Bucket",
         "description": "Updates an existing bucket in Google Cloud Storage.",
@@ -2700,33 +1749,41 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "bucket"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "bucket": {
-                    "type": "string",
-                    "description": "Bucket name."
-                  },
-                  "labels": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Bucket labels object to patch."
-                  },
-                  "storageClass": {
-                    "type": "string",
-                    "description": "Default storage class to patch.",
-                    "enum": [
-                      "ARCHIVE",
-                      "COLDLINE",
-                      "NEARLINE",
-                      "RAPID",
-                      "STANDARD"
-                    ]
+                    "required": [
+                      "bucket"
+                    ],
+                    "properties": {
+                      "bucket": {
+                        "type": "string",
+                        "description": "Bucket name."
+                      },
+                      "labels": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Bucket labels object to patch."
+                      },
+                      "storageClass": {
+                        "type": "string",
+                        "description": "Default storage class to patch.",
+                        "enum": [
+                          "ARCHIVE",
+                          "COLDLINE",
+                          "NEARLINE",
+                          "RAPID",
+                          "STANDARD"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2743,8 +1800,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2797,122 +1853,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/update-object-metadata": {
-      "put": {
+    "/v2/universal/apps/googleCloudStorage/actions/update-object-metadata/run": {
+      "post": {
         "operationId": "googleCloudStorage.update-object-metadata",
         "summary": "Update Object Metadata",
         "description": "Updates object metadata in Google Cloud Storage.",
@@ -2931,81 +1899,89 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "bucket",
-                  "object"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "bucket": {
-                    "type": "string",
-                    "description": "Bucket name."
-                  },
-                  "object": {
-                    "type": "string",
-                    "description": "Object name."
-                  },
-                  "metadata": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Custom object metadata object."
-                  },
-                  "contentType": {
-                    "type": "string",
-                    "description": "Object content type metadata."
-                  },
-                  "cacheControl": {
-                    "type": "string",
-                    "description": "Cache-Control directive for the object data."
-                  },
-                  "contentDisposition": {
-                    "type": "string",
-                    "description": "Content-Disposition value for the object data."
-                  },
-                  "contentEncoding": {
-                    "type": "string",
-                    "description": "Content-Encoding value for the object data."
-                  },
-                  "contentLanguage": {
-                    "type": "string",
-                    "description": "Content-Language value for the object data."
-                  },
-                  "customTime": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "User-specified object timestamp in RFC 3339 format."
-                  },
-                  "eventBasedHold": {
-                    "type": "boolean",
-                    "description": "Whether the object is subject to an event-based hold."
-                  },
-                  "temporaryHold": {
-                    "type": "boolean",
-                    "description": "Whether the object is subject to a temporary hold."
-                  },
-                  "retention": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Object retention configuration.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "retention.mode": {
-                    "type": "string",
-                    "description": "Object retention mode.",
-                    "enum": [
-                      "Locked",
-                      "Unlocked"
+                    "required": [
+                      "bucket",
+                      "object"
                     ],
-                    "x-mindcloud-advanced": true
-                  },
-                  "retention.retainUntilTime": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "Earliest time the object can be deleted or replaced, in RFC 3339 format.",
-                    "x-mindcloud-advanced": true
+                    "properties": {
+                      "bucket": {
+                        "type": "string",
+                        "description": "Bucket name."
+                      },
+                      "object": {
+                        "type": "string",
+                        "description": "Object name."
+                      },
+                      "metadata": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Custom object metadata object."
+                      },
+                      "contentType": {
+                        "type": "string",
+                        "description": "Object content type metadata."
+                      },
+                      "cacheControl": {
+                        "type": "string",
+                        "description": "Cache-Control directive for the object data."
+                      },
+                      "contentDisposition": {
+                        "type": "string",
+                        "description": "Content-Disposition value for the object data."
+                      },
+                      "contentEncoding": {
+                        "type": "string",
+                        "description": "Content-Encoding value for the object data."
+                      },
+                      "contentLanguage": {
+                        "type": "string",
+                        "description": "Content-Language value for the object data."
+                      },
+                      "customTime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "User-specified object timestamp in RFC 3339 format."
+                      },
+                      "eventBasedHold": {
+                        "type": "boolean",
+                        "description": "Whether the object is subject to an event-based hold."
+                      },
+                      "temporaryHold": {
+                        "type": "boolean",
+                        "description": "Whether the object is subject to a temporary hold."
+                      },
+                      "retention": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Object retention configuration.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "retention.mode": {
+                        "type": "string",
+                        "description": "Object retention mode.",
+                        "enum": [
+                          "Locked",
+                          "Unlocked"
+                        ],
+                        "x-mindcloud-advanced": true
+                      },
+                      "retention.retainUntilTime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Earliest time the object can be deleted or replaced, in RFC 3339 format.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3022,8 +1998,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3076,121 +2051,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/googleCloudStorage/latest/actions/upload-object": {
+    "/v2/universal/apps/googleCloudStorage/actions/upload-object/run": {
       "post": {
         "operationId": "googleCloudStorage.upload-object",
         "summary": "Upload Object",
@@ -3210,27 +2097,35 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "bucket",
-                  "name",
-                  "file"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "bucket": {
-                    "type": "string",
-                    "description": "Bucket to upload into."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "Name to give the uploaded object."
-                  },
-                  "file": {
-                    "type": "string",
-                    "description": "File content to upload."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "bucket",
+                      "name",
+                      "file"
+                    ],
+                    "properties": {
+                      "bucket": {
+                        "type": "string",
+                        "description": "Bucket to upload into."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Name to give the uploaded object."
+                      },
+                      "file": {
+                        "type": "string",
+                        "description": "File content to upload."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -3247,8 +2142,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3304,122 +2198,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

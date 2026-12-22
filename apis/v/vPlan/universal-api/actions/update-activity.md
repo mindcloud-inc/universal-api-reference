@@ -3,35 +3,39 @@
 Updates an existing activity in vPlan.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-activity
+POST https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/update-activity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a vPlan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a vPlan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/update-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "description": "Updated through MindCloud validation",
-  "id": "23f65533-c326-481e-a15d-9b18f2a08ce6"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "description": "Updated through MindCloud validation",
+    "id": "23f65533-c326-481e-a15d-9b18f2a08ce6"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/update-activity', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/update-activity/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "description": "Updated through MindCloud validation",
-    "id": "23f65533-c326-481e-a15d-9b18f2a08ce6"
+    arguments: {
+      "description": "Updated through MindCloud validation",
+      "id": "23f65533-c326-481e-a15d-9b18f2a08ce6"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -10,56 +10,61 @@ ParseHub lets you manage scraping projects, run them, inspect run status, and fe
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/parseHub/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/parseHub/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Last Ready Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Last Ready Data (JSON)](actions/get-last-ready-data-json.md) | GET |  |
+| [Get Last Ready Data (JSON)](actions/get-last-ready-data-json.md) | read |  |
 
 ### Last Ready Data Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Last Ready Data (CSV)](actions/get-last-ready-data-csv.md) | GET |  |
+| [Get Last Ready Data (CSV)](actions/get-last-ready-data-csv.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Run](actions/cancel-run.md) | PUT |  |
-| [Delete Run](actions/delete-run.md) | DELETE |  |
-| [Get Run](actions/get-run.md) | GET |  |
-| [Run Project](actions/run-project.md) | POST |  |
+| [Cancel Run](actions/cancel-run.md) | update |  |
+| [Delete Run](actions/delete-run.md) | delete |  |
+| [Get Run](actions/get-run.md) | read |  |
+| [Run Project](actions/run-project.md) | create |  |
 
 ### Run Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Run Data (JSON)](actions/get-run-data-json.md) | GET |  |
+| [Get Run Data (JSON)](actions/get-run-data-json.md) | read |  |
 
 ### Run Data Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Run Data (CSV)](actions/get-run-data-csv.md) | GET |  |
+| [Get Run Data (CSV)](actions/get-run-data-csv.md) | read |  |
 

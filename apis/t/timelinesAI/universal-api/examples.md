@@ -7,19 +7,26 @@ These examples use the MindCloud API key and TimelinesAI connection described in
 Retrieves WhatsApp accounts connected in TimelinesAI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timelinesAI/latest/actions/list-whatsapp-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timelinesAI/actions/list-whatsapp-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/timelinesAI/latest/actions/list-whatsapp-accounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timelinesAI/actions/list-whatsapp-accounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,29 +66,33 @@ See the full [List WhatsApp Accounts action reference](actions/list-whatsapp-acc
 Adds labels to a specific TimelinesAI chat.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/timelinesAI/latest/actions/add-chat-labels" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timelinesAI/actions/add-chat-labels/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatId": 1,
-  "labels[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatId": 1,
+    "labels[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/timelinesAI/latest/actions/add-chat-labels', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timelinesAI/actions/add-chat-labels/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "chatId": 1,
-    "labels[]": ["string"]
+    arguments: {
+      "chatId": 1,
+      "labels[]": ["string"]
+    }
   })
 });
 

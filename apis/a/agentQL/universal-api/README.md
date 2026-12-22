@@ -11,46 +11,51 @@ Extract web and document data, and run remote browser sessions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Usage](actions/get-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agentQL/latest/actions/get-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agentQL/actions/get-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Browser Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Remote Browser Session](actions/create-remote-browser-session.md) | POST | Creates a remote browser session with CDP access in AgentQL. |
+| [Create Remote Browser Session](actions/create-remote-browser-session.md) | create | Creates a remote browser session with CDP access in AgentQL. |
 
 ### Document Query Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Document](actions/query-document.md) | GET | Queries structured data from documents and images with AgentQL. |
+| [Query Document](actions/query-document.md) | read | Queries structured data from documents and images with AgentQL. |
 
 ### Query Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Data](actions/query-data.md) | GET | Queries structured data from web pages with AgentQL. |
+| [Query Data](actions/query-data.md) | read | Queries structured data from web pages with AgentQL. |
 
 ### Session Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Session Usage](actions/list-session-usage.md) | GET | Retrieves Tetra browser session usage from AgentQL. |
+| [List Session Usage](actions/list-session-usage.md) | read | Retrieves Tetra browser session usage from AgentQL. |
 
 ### Usage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage](actions/get-usage.md) | GET | Retrieves API key usage and subscription details from AgentQL. |
+| [Get Usage](actions/get-usage.md) | read | Retrieves API key usage and subscription details from AgentQL. |
 

@@ -3,30 +3,42 @@
 Executes a read-only database query in Ninox.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/ninox/latest/actions/execute-read-only-query-via-post
+POST https://connect.mindcloud.co/v2/universal/apps/ninox/actions/execute-read-only-query-via-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ninox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ninox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ninox/latest/actions/execute-read-only-query-via-post?connectionId=$CONNECTION_ID&teamId=team_id&dbId=database_id&query=(select%20Contact).'First%20Name'" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ninox/actions/execute-read-only-query-via-post/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "teamId": "team_id",
+    "dbId": "database_id",
+    "query": "(select Contact).'\''First Name'\''"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "teamId": "team_id",
-  "dbId": "database_id",
-  "query": "(select Contact).'First Name'"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ninox/latest/actions/execute-read-only-query-via-post?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ninox/actions/execute-read-only-query-via-post/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "teamId": "team_id",
+      "dbId": "database_id",
+      "query": "(select Contact).'First Name'"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

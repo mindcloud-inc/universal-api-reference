@@ -10,22 +10,29 @@ Look up community-submitted slang definitions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Look Up Definitions](actions/look-up-definitions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/urbanDictionary/latest/actions/look-up-definitions?connectionId=$CONNECTION_ID&term=e.g.%2C%20yeet" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/urbanDictionary/actions/look-up-definitions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "term": "e.g., yeet"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Definition Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Look Up Definitions](actions/look-up-definitions.md) | GET |  |
+| [Look Up Definitions](actions/look-up-definitions.md) | read |  |
 

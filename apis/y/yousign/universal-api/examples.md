@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Yousign connection described in [au
 Retrieves the default workspace from Yousign.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/yousign/latest/actions/get-default-workspace?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yousign/actions/get-default-workspace/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/yousign/latest/actions/get-default-workspace?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yousign/actions/get-default-workspace/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,25 +64,29 @@ See the full [Get Default Workspace action reference](actions/get-default-worksp
 Activates a signature request in Yousign.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/yousign/latest/actions/activate-signature-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yousign/actions/activate-signature-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "signatureRequestId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "signatureRequestId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/yousign/latest/actions/activate-signature-request', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yousign/actions/activate-signature-request/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "signatureRequestId": "string"
+    arguments: {
+      "signatureRequestId": "string"
+    }
   })
 });
 

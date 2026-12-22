@@ -11,34 +11,41 @@ Generate Human Design and astrology chart data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Locations](actions/search-locations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bodyGraph/latest/actions/search-locations?connectionId=$CONNECTION_ID&query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bodyGraph/actions/search-locations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "string"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Astrology Chart
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Astrology Data](actions/generate-astrology-data.md) | GET | Retrieves astrology chart data from BodyGraph. |
+| [Generate Astrology Data](actions/generate-astrology-data.md) | read | Retrieves astrology chart data from BodyGraph. |
 
 ### Human Design Chart
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate HD Data](actions/generate-hd-data.md) | GET | Retrieves Human Design chart data from BodyGraph. |
+| [Generate HD Data](actions/generate-hd-data.md) | read | Retrieves Human Design chart data from BodyGraph. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Locations](actions/search-locations.md) | GET | Finds locations in BodyGraph by search term. |
+| [Search Locations](actions/search-locations.md) | read | Finds locations in BodyGraph by search term. |
 

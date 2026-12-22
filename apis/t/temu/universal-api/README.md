@@ -9,32 +9,37 @@ Temu through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Combined Shipping Groups](actions/get-combined-shipping-groups.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/temu/latest/actions/get-combined-shipping-groups?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/temu/actions/get-combined-shipping-groups/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Combined Shipping Groups](actions/get-combined-shipping-groups.md) | GET | Retrieve combined shipping groups including lists of parent orders that can be combined for shipping. |
-| [Get Order](actions/get-order.md) | GET | Retrieve detailed information about a specific order. |
-| [Get Order Address](actions/get-order-address.md) | GET | Retrieve shipping address information for a specific order. |
-| [Get Order Customization](actions/get-order-customization.md) | GET | Retrieve customized product content information in bulk |
-| [List Orders](actions/list-orders.md) | GET | List orders with optional filters |
+| [Get Combined Shipping Groups](actions/get-combined-shipping-groups.md) | read | Retrieve combined shipping groups including lists of parent orders that can be combined for shipping. |
+| [Get Order](actions/get-order.md) | read | Retrieve detailed information about a specific order. |
+| [Get Order Address](actions/get-order-address.md) | read | Retrieve shipping address information for a specific order. |
+| [Get Order Customization](actions/get-order-customization.md) | read | Retrieve customized product content information in bulk |
+| [List Orders](actions/list-orders.md) | read | List orders with optional filters |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Local SKUs](actions/list-local-sk-us.md) | GET | Search the local SKU list |
+| [List Local SKUs](actions/list-local-sk-us.md) | read | Search the local SKU list |
 

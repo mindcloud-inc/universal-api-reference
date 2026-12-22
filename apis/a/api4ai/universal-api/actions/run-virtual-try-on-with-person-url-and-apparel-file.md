@@ -3,29 +3,40 @@
 Runs virtual try-on from a person URL and apparel file in api4ai.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/api4ai/latest/actions/run-virtual-try-on-with-person-url-and-apparel-file
+POST https://connect.mindcloud.co/v2/universal/apps/api4ai/actions/run-virtual-try-on-with-person-url-and-apparel-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a api4ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a api4ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/api4ai/latest/actions/run-virtual-try-on-with-person-url-and-apparel-file?connectionId=$CONNECTION_ID&imageApparel=string&url=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/api4ai/actions/run-virtual-try-on-with-person-url-and-apparel-file/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageApparel": "string",
+    "url": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "imageApparel": "string",
-  "url": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/api4ai/latest/actions/run-virtual-try-on-with-person-url-and-apparel-file?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/api4ai/actions/run-virtual-try-on-with-person-url-and-apparel-file/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "imageApparel": "string",
+      "url": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

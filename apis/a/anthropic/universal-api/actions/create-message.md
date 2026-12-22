@@ -3,29 +3,31 @@
 Creates the next message in an Anthropic conversation.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/anthropic/latest/actions/create-message
+POST https://connect.mindcloud.co/v2/universal/apps/anthropic/actions/create-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Anthropic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Anthropic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/anthropic/latest/actions/create-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/anthropic/actions/create-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "claude-sonnet-4-5-20250929",
-  "maxTokens": "1024",
-  "messages[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "claude-sonnet-4-5-20250929",
+    "maxTokens": "1024",
+    "messages[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/anthropic/latest/actions/create-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/anthropic/actions/create-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/anthropi
   },
   body: JSON.stringify({
     connectionId,
-    "model": "claude-sonnet-4-5-20250929",
-    "maxTokens": "1024",
-    "messages[]": [{}]
+    arguments: {
+      "model": "claude-sonnet-4-5-20250929",
+      "maxTokens": "1024",
+      "messages[]": [{}]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

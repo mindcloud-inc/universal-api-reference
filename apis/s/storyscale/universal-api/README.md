@@ -11,112 +11,119 @@ Interactive product demo software for SaaS teams to create product tours, manage
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Experiences, Sequences, and Assets](actions/search-experiences-sequences-and-assets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/storyscale/latest/actions/search-experiences-sequences-and-assets?connectionId=$CONNECTION_ID&query=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/storyscale/actions/search-experiences-sequences-and-assets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "string"
+  }
+}'
 ```
 
 ## Actions (41)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Access Token](actions/get-access-token.md) | GET |  |
+| [Get Access Token](actions/get-access-token.md) | read |  |
 
 ### Asset Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Asset Types](actions/list-asset-types.md) | GET |  |
+| [List Asset Types](actions/list-asset-types.md) | read |  |
 
 ### Experience
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Sequence To Experience](actions/add-sequence-to-experience.md) | PUT |  |
-| [Create Experience](actions/create-experience.md) | POST |  |
-| [Delete Experience](actions/delete-experience.md) | DELETE |  |
-| [Get Experience](actions/get-experience.md) | GET |  |
-| [List All Experiences](actions/list-all-experiences.md) | GET |  |
-| [List Experiences](actions/list-experiences.md) | GET |  |
-| [List Experiences with Filters](actions/list-experiences-with-filters.md) | GET |  |
-| [List Sequence Experiences](actions/list-sequence-experiences.md) | GET |  |
-| [Update Experience](actions/update-experience.md) | PUT |  |
+| [Add Sequence To Experience](actions/add-sequence-to-experience.md) | update |  |
+| [Create Experience](actions/create-experience.md) | create |  |
+| [Delete Experience](actions/delete-experience.md) | delete |  |
+| [Get Experience](actions/get-experience.md) | read |  |
+| [List All Experiences](actions/list-all-experiences.md) | read |  |
+| [List Experiences](actions/list-experiences.md) | read |  |
+| [List Experiences with Filters](actions/list-experiences-with-filters.md) | read |  |
+| [List Sequence Experiences](actions/list-sequence-experiences.md) | read |  |
+| [Update Experience](actions/update-experience.md) | update |  |
 
 ### Experience Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Experience Types](actions/list-experience-types.md) | GET |  |
+| [List Experience Types](actions/list-experience-types.md) | read |  |
 
 ### Library Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Library Asset](actions/create-library-asset.md) | POST |  |
-| [Delete Library Asset](actions/delete-library-asset.md) | DELETE |  |
-| [Get Library Asset](actions/get-library-asset.md) | GET |  |
-| [List Library Assets](actions/list-library-assets.md) | GET |  |
-| [Search Library Assets](actions/search-library-assets.md) | GET |  |
-| [Update Library Asset](actions/update-library-asset.md) | PUT |  |
-| [Update Library Asset Tags](actions/update-library-asset-tags.md) | PUT |  |
+| [Create Library Asset](actions/create-library-asset.md) | create |  |
+| [Delete Library Asset](actions/delete-library-asset.md) | delete |  |
+| [Get Library Asset](actions/get-library-asset.md) | read |  |
+| [List Library Assets](actions/list-library-assets.md) | read |  |
+| [Search Library Assets](actions/search-library-assets.md) | read |  |
+| [Update Library Asset](actions/update-library-asset.md) | update |  |
+| [Update Library Asset Tags](actions/update-library-asset-tags.md) | update |  |
 
 ### Platform Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Platform Tags](actions/list-platform-tags.md) | GET |  |
+| [List Platform Tags](actions/list-platform-tags.md) | read |  |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Experiences, Sequences, and Assets](actions/search-experiences-sequences-and-assets.md) | GET |  |
+| [Search Experiences, Sequences, and Assets](actions/search-experiences-sequences-and-assets.md) | read |  |
 
 ### Sequence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Assets To Sequences](actions/add-assets-to-sequences.md) | PUT |  |
-| [Create Sequence](actions/create-sequence.md) | POST |  |
-| [Delete Sequence](actions/delete-sequence.md) | DELETE |  |
-| [Get Sequence](actions/get-sequence.md) | GET |  |
-| [List All Sequences](actions/list-all-sequences.md) | GET |  |
-| [List Sequences](actions/list-sequences.md) | GET |  |
-| [Update Sequence](actions/update-sequence.md) | PUT |  |
+| [Add Assets To Sequences](actions/add-assets-to-sequences.md) | update |  |
+| [Create Sequence](actions/create-sequence.md) | create |  |
+| [Delete Sequence](actions/delete-sequence.md) | delete |  |
+| [Get Sequence](actions/get-sequence.md) | read |  |
+| [List All Sequences](actions/list-all-sequences.md) | read |  |
+| [List Sequences](actions/list-sequences.md) | read |  |
+| [Update Sequence](actions/update-sequence.md) | update |  |
 
 ### Style Guide
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Style Guide](actions/create-style-guide.md) | POST |  |
-| [Delete Style Guide](actions/delete-style-guide.md) | DELETE |  |
-| [Get Style Guide](actions/get-style-guide.md) | GET |  |
-| [List Style Guides](actions/list-style-guides.md) | GET |  |
-| [Update Style Guide](actions/update-style-guide.md) | PUT |  |
+| [Create Style Guide](actions/create-style-guide.md) | create |  |
+| [Delete Style Guide](actions/delete-style-guide.md) | delete |  |
+| [Get Style Guide](actions/get-style-guide.md) | read |  |
+| [List Style Guides](actions/list-style-guides.md) | read |  |
+| [Update Style Guide](actions/update-style-guide.md) | update |  |
 
 ### Target Audience Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Target Audience Segments](actions/list-target-audience-segments.md) | GET |  |
+| [List Target Audience Segments](actions/list-target-audience-segments.md) | read |  |
 
 ### Tour
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clone Tour](actions/clone-tour.md) | POST |  |
-| [Create Tour](actions/create-tour.md) | POST |  |
-| [Delete Tour](actions/delete-tour.md) | DELETE |  |
-| [Get Tour](actions/get-tour.md) | GET |  |
-| [List Tours](actions/list-tours.md) | GET |  |
-| [Publish Tour](actions/publish-tour.md) | PUT |  |
-| [Update Tour](actions/update-tour.md) | PUT |  |
+| [Clone Tour](actions/clone-tour.md) | create |  |
+| [Create Tour](actions/create-tour.md) | create |  |
+| [Delete Tour](actions/delete-tour.md) | delete |  |
+| [Get Tour](actions/get-tour.md) | read |  |
+| [List Tours](actions/list-tours.md) | read |  |
+| [Publish Tour](actions/publish-tour.md) | update |  |
+| [Update Tour](actions/update-tour.md) | update |  |
 

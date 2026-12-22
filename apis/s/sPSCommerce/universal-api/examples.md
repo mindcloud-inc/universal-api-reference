@@ -7,20 +7,30 @@ These examples use the MindCloud API key and SPS Commerce connection described i
 Retrieve a specific file.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sPSCommerce/latest/actions/get-transaction?connectionId=$CONNECTION_ID&filePath=testout%2FfileName.dat" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sPSCommerce/actions/get-transaction/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filePath": "testout/fileName.dat"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filePath": "testout/fileName.dat"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sPSCommerce/latest/actions/get-transaction?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sPSCommerce/actions/get-transaction/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filePath": "testout/fileName.dat"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,17 +53,19 @@ See the full [Get Transaction action reference](actions/get-transaction.md), or 
 This API accepts a payload that initiates a new transaction.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sPSCommerce/latest/actions/create-transaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sPSCommerce/actions/create-transaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "filePath": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filePath": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sPSCommerce/latest/actions/create-transaction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sPSCommerce/actions/create-transaction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sPSComme
   },
   body: JSON.stringify({
     connectionId,
-    "filePath": "string"
+    arguments: {
+      "filePath": "string"
+    }
   })
 });
 

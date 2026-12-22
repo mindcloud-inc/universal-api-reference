@@ -3,36 +3,38 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bridgitBench/latest/actions/create-project-role
+POST https://connect.mindcloud.co/v2/universal/apps/bridgitBench/actions/create-project-role/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bridgit Bench `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bridgit Bench `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bridgitBench/latest/actions/create-project-role" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bridgitBench/actions/create-project-role/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": 1,
-  "projectId": 1,
-  "name": "Ava Chen",
-  "startDate": "2026-05-07T12:00:00.000Z",
-  "endDate": "2026-05-07T12:00:00.000Z",
-  "skillSet[]": [
-    1
-  ],
-  "billable": true,
-  "allocations[].startDate": "2026-05-07T12:00:00.000Z",
-  "allocations[].endDate": "2026-05-07T12:00:00.000Z",
-  "allocations[].allocatedPercent": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": 1,
+    "projectId": 1,
+    "name": "Ava Chen",
+    "startDate": "2026-05-07T12:00:00.000Z",
+    "endDate": "2026-05-07T12:00:00.000Z",
+    "skillSet[]": [
+      1
+    ],
+    "billable": true,
+    "allocations[].startDate": "2026-05-07T12:00:00.000Z",
+    "allocations[].endDate": "2026-05-07T12:00:00.000Z",
+    "allocations[].allocatedPercent": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bridgitBench/latest/actions/create-project-role', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bridgitBench/actions/create-project-role/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -40,16 +42,18 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bridgitB
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": 1,
-    "projectId": 1,
-    "name": "Ava Chen",
-    "startDate": "2026-05-07T12:00:00.000Z",
-    "endDate": "2026-05-07T12:00:00.000Z",
-    "skillSet[]": [1],
-    "billable": true,
-    "allocations[].startDate": "2026-05-07T12:00:00.000Z",
-    "allocations[].endDate": "2026-05-07T12:00:00.000Z",
-    "allocations[].allocatedPercent": 1
+    arguments: {
+      "accountId": 1,
+      "projectId": 1,
+      "name": "Ava Chen",
+      "startDate": "2026-05-07T12:00:00.000Z",
+      "endDate": "2026-05-07T12:00:00.000Z",
+      "skillSet[]": [1],
+      "billable": true,
+      "allocations[].startDate": "2026-05-07T12:00:00.000Z",
+      "allocations[].endDate": "2026-05-07T12:00:00.000Z",
+      "allocations[].allocatedPercent": 1
+    }
   })
 });
 
@@ -58,7 +62,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

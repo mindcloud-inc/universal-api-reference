@@ -11,68 +11,73 @@ Create surveys, collect responses, and analyze customer feedback
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Info](actions/get-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/refiner/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/refiner/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Info](actions/get-account-info.md) | GET | Retrieves information about your Refiner account. |
+| [Get Account Info](actions/get-account-info.md) | read | Retrieves information about your Refiner account. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes a contact from Refiner by ID or email. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Refiner by ID or email. |
-| [Identify User](actions/identify-user.md) | POST | Creates or updates a user in Refiner. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from your Refiner account. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes a contact from Refiner by ID or email. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Refiner by ID or email. |
+| [Identify User](actions/identify-user.md) | create | Creates or updates a user in Refiner. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from your Refiner account. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Event](actions/track-event.md) | POST | Tracks a user event in Refiner. |
+| [Track Event](actions/track-event.md) | create | Tracks a user event in Refiner. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Form](actions/delete-form.md) | DELETE | Archives an existing form in Refiner. |
-| [Duplicate Form](actions/duplicate-form.md) | POST | Creates a duplicate of a form in Refiner. |
-| [List Forms](actions/list-forms.md) | GET | Retrieves forms from your Refiner account. |
-| [Publish Form](actions/publish-form.md) | PUT | Publishes or unpublishes a form in Refiner. |
+| [Delete Form](actions/delete-form.md) | delete | Archives an existing form in Refiner. |
+| [Duplicate Form](actions/duplicate-form.md) | create | Creates a duplicate of a form in Refiner. |
+| [List Forms](actions/list-forms.md) | read | Retrieves forms from your Refiner account. |
+| [Publish Form](actions/publish-form.md) | update | Publishes or unpublishes a form in Refiner. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Reporting](actions/get-reporting.md) | GET | Retrieves survey reporting data from Refiner. |
+| [Get Reporting](actions/get-reporting.md) | read | Retrieves survey reporting data from Refiner. |
 
 ### Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Responses](actions/list-responses.md) | GET | Retrieves survey views and responses from Refiner. |
-| [Store Responses](actions/store-responses.md) | POST | Stores survey response data in Refiner. |
-| [Tag Responses](actions/tag-responses.md) | PUT | Updates tags on survey responses in Refiner. |
+| [List Responses](actions/list-responses.md) | read | Retrieves survey views and responses from Refiner. |
+| [Store Responses](actions/store-responses.md) | create | Stores survey response data in Refiner. |
+| [Tag Responses](actions/tag-responses.md) | update | Updates tags on survey responses in Refiner. |
 
 ### Segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User to Segment](actions/add-user-to-segment.md) | POST | Adds a user to a manual segment in Refiner. |
-| [List Segments](actions/list-segments.md) | GET | Retrieves segments from your Refiner account. |
-| [Remove User from Segment](actions/remove-user-from-segment.md) | DELETE | Removes a user from a manual segment in Refiner. |
+| [Add User to Segment](actions/add-user-to-segment.md) | create | Adds a user to a manual segment in Refiner. |
+| [List Segments](actions/list-segments.md) | read | Retrieves segments from your Refiner account. |
+| [Remove User from Segment](actions/remove-user-from-segment.md) | delete | Removes a user from a manual segment in Refiner. |
 

@@ -3,26 +3,28 @@
 Creates image variations from a previous Apiframe task.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/apiframe/latest/actions/create-image-variations
+POST https://connect.mindcloud.co/v2/universal/apps/apiframe/actions/create-image-variations/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Apiframe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Apiframe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/apiframe/latest/actions/create-image-variations" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apiframe/actions/create-image-variations/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "parentTaskId": "string",
-  "index": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parentTaskId": "string",
+    "index": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apiframe/latest/actions/create-image-variations', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apiframe/actions/create-image-variations/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/apiframe
   },
   body: JSON.stringify({
     connectionId,
-    "parentTaskId": "string",
-    "index": "string"
+    arguments: {
+      "parentTaskId": "string",
+      "index": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

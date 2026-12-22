@@ -3,26 +3,28 @@
 Extracts text from an image with APImage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/aPImage/latest/actions/analyze-image
+POST https://connect.mindcloud.co/v2/universal/apps/aPImage/actions/analyze-image/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a APImage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a APImage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aPImage/latest/actions/analyze-image" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPImage/actions/analyze-image/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "image_url": "https://example.com/image.png",
-  "prompt": "List the objects and text visible in the image."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "image_url": "https://example.com/image.png",
+    "prompt": "List the objects and text visible in the image."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aPImage/latest/actions/analyze-image', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aPImage/actions/analyze-image/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aPImage/
   },
   body: JSON.stringify({
     connectionId,
-    "image_url": "https://example.com/image.png",
-    "prompt": "List the objects and text visible in the image."
+    arguments: {
+      "image_url": "https://example.com/image.png",
+      "prompt": "List the objects and text visible in the image."
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

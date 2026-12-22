@@ -3,30 +3,42 @@
 Validates a software license in KEYZY.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/kEYZY/latest/actions/validate-license
+POST https://connect.mindcloud.co/v2/universal/apps/kEYZY/actions/validate-license/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KEYZY `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KEYZY `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kEYZY/latest/actions/validate-license?connectionId=$CONNECTION_ID&code=string&serial=string&version=2.0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kEYZY/actions/validate-license/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "code": "string",
+    "serial": "string",
+    "version": "2.0"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "code": "string",
-  "serial": "string",
-  "version": "2.0"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kEYZY/latest/actions/validate-license?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kEYZY/actions/validate-license/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "code": "string",
+      "serial": "string",
+      "version": "2.0"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

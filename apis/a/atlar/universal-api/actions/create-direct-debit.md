@@ -3,30 +3,32 @@
 Creates a direct debit in Atlar.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/atlar/latest/actions/create-direct-debit
+POST https://connect.mindcloud.co/v2/universal/apps/atlar/actions/create-direct-debit/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Atlar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Atlar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/atlar/latest/actions/create-direct-debit" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atlar/actions/create-direct-debit/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "amount": "string",
-  "scheme": "string",
-  "date": "2026-05-07T12:00:00.000Z",
-  "source": "string",
-  "destination": {},
-  "reference": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "amount": "string",
+    "scheme": "string",
+    "date": "2026-05-07T12:00:00.000Z",
+    "source": "string",
+    "destination": {},
+    "reference": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/atlar/latest/actions/create-direct-debit', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/atlar/actions/create-direct-debit/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/atlar/la
   },
   body: JSON.stringify({
     connectionId,
-    "amount": "string",
-    "scheme": "string",
-    "date": "2026-05-07T12:00:00.000Z",
-    "source": "string",
-    "destination": {},
-    "reference": "string"
+    arguments: {
+      "amount": "string",
+      "scheme": "string",
+      "date": "2026-05-07T12:00:00.000Z",
+      "source": "string",
+      "destination": {},
+      "reference": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

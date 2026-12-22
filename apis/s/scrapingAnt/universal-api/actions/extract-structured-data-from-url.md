@@ -3,29 +3,40 @@
 Retrieves AI-extracted structured data from a URL in ScrapingAnt.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/scrapingAnt/latest/actions/extract-structured-data-from-url
+POST https://connect.mindcloud.co/v2/universal/apps/scrapingAnt/actions/extract-structured-data-from-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ScrapingAnt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ScrapingAnt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapingAnt/latest/actions/extract-structured-data-from-url?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fexample.com%2Fproduct&extractProperties=product%20title%2C%20price(number)%2C%20full%20description" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapingAnt/actions/extract-structured-data-from-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/product",
+    "extractProperties": "product title, price(number), full description"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "url": "https://example.com/product",
-  "extractProperties": "product title, price(number), full description"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scrapingAnt/latest/actions/extract-structured-data-from-url?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapingAnt/actions/extract-structured-data-from-url/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "url": "https://example.com/product",
+      "extractProperties": "product title, price(number), full description"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

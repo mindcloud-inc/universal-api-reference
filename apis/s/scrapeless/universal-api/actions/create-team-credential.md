@@ -3,26 +3,28 @@
 Creates a new team credential in Scrapeless.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/scrapeless/latest/actions/create-team-credential
+POST https://connect.mindcloud.co/v2/universal/apps/scrapeless/actions/create-team-credential/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Scrapeless `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Scrapeless `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scrapeless/latest/actions/create-team-credential" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeless/actions/create-team-credential/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "origin": "string",
-  "metadata": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "origin": "string",
+    "metadata": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeless/latest/actions/create-team-credential', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeless/actions/create-team-credential/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapele
   },
   body: JSON.stringify({
     connectionId,
-    "origin": "string",
-    "metadata": {}
+    arguments: {
+      "origin": "string",
+      "metadata": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

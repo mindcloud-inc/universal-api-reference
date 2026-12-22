@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Murf Dub connection described in [a
 Retrieves destination languages from Murf Dub.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/murfDub/latest/actions/list-destination-languages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/murfDub/actions/list-destination-languages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/murfDub/latest/actions/list-destination-languages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/murfDub/actions/list-destination-languages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +57,19 @@ See the full [List Destination Languages action reference](actions/list-destinat
 Creates a dubbing job in Murf Dub.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/murfDub/latest/actions/create-dubbing-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/murfDub/actions/create-dubbing-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "targetLocales": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "targetLocales": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/murfDub/latest/actions/create-dubbing-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/murfDub/actions/create-dubbing-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +77,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/murfDub/
   },
   body: JSON.stringify({
     connectionId,
-    "targetLocales": "string"
+    arguments: {
+      "targetLocales": "string"
+    }
   })
 });
 

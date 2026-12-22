@@ -3,28 +3,30 @@
 Creates a WhatsApp template message in Messaggio.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/messaggio/latest/actions/send-whatsapp-template
+POST https://connect.mindcloud.co/v2/universal/apps/messaggio/actions/send-whatsapp-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Messaggio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Messaggio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/messaggio/latest/actions/send-whatsapp-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/messaggio/actions/send-whatsapp-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recipientPhone": "string",
-  "senderCode": "string",
-  "templateId": "string",
-  "language": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recipientPhone": "string",
+    "senderCode": "string",
+    "templateId": "string",
+    "language": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/messaggio/latest/actions/send-whatsapp-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/messaggio/actions/send-whatsapp-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/messaggi
   },
   body: JSON.stringify({
     connectionId,
-    "recipientPhone": "string",
-    "senderCode": "string",
-    "templateId": "string",
-    "language": "string"
+    arguments: {
+      "recipientPhone": "string",
+      "senderCode": "string",
+      "templateId": "string",
+      "language": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 Creates webinar registrations in Zoho Webinar in bulk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoWebinar/latest/actions/bulk-register-webinar
+POST https://connect.mindcloud.co/v2/universal/apps/zohoWebinar/actions/bulk-register-webinar/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Webinar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Webinar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoWebinar/latest/actions/bulk-register-webinar" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoWebinar/actions/bulk-register-webinar/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "{{credentials.organizationId}}",
-  "webinarKey": "string",
-  "registrant": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "{{credentials.organizationId}}",
+    "webinarKey": "string",
+    "registrant": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoWebinar/latest/actions/bulk-register-webinar', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoWebinar/actions/bulk-register-webinar/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoWebi
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "{{credentials.organizationId}}",
-    "webinarKey": "string",
-    "registrant": {}
+    arguments: {
+      "organizationId": "{{credentials.organizationId}}",
+      "webinarKey": "string",
+      "registrant": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

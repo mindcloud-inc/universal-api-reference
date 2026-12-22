@@ -7,21 +7,30 @@ These examples use the MindCloud API key and WhautoChat connection described in 
 Retrieves workspaces from WhautoChat.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whautoChat/latest/actions/list-workspaces?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whautoChat/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/whautoChat/latest/actions/list-workspaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whautoChat/actions/list-workspaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,25 +58,29 @@ See the full [List Workspaces action reference](actions/list-workspaces.md), or 
 Adds tags to a contact in WhautoChat.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/whautoChat/latest/actions/add-tags-to-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whautoChat/actions/add-tags-to-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/whautoChat/latest/actions/add-tags-to-contact', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whautoChat/actions/add-tags-to-contact/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "contactId": "string"
+    arguments: {
+      "contactId": "string"
+    }
   })
 });
 

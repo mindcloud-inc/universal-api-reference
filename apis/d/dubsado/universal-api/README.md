@@ -11,72 +11,77 @@ Manage clients, projects, forms, and invoices
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate Zapier API Key](actions/validate-zapier-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dubsado/latest/actions/validate-zapier-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dubsado/actions/validate-zapier-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Appointments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Calendar Appointments (Session Required)](actions/list-calendar-appointments-session-required.md) | GET |  |
+| [List Calendar Appointments (Session Required)](actions/list-calendar-appointments-session-required.md) | read |  |
 
 ### Calendars
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Calendars (Session Required)](actions/list-calendars-session-required.md) | GET |  |
+| [List Calendars (Session Required)](actions/list-calendars-session-required.md) | read |  |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forms (Session Required)](actions/list-forms-session-required.md) | GET |  |
+| [List Forms (Session Required)](actions/list-forms-session-required.md) | read |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Calendar Projects (Session Required)](actions/list-calendar-projects-session-required.md) | GET |  |
-| [List Projects (Session Required)](actions/list-projects-session-required.md) | GET |  |
+| [List Calendar Projects (Session Required)](actions/list-calendar-projects-session-required.md) | read |  |
+| [List Projects (Session Required)](actions/list-projects-session-required.md) | read |  |
 
 ### Scheduler
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Scheduler Dropdown Options (Session Required)](actions/list-scheduler-dropdown-options-session-required.md) | GET |  |
-| [List Schedulers (Session Required)](actions/list-schedulers-session-required.md) | GET |  |
+| [List Scheduler Dropdown Options (Session Required)](actions/list-scheduler-dropdown-options-session-required.md) | read |  |
+| [List Schedulers (Session Required)](actions/list-schedulers-session-required.md) | read |  |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lead Status Funnel Leads (Session Required)](actions/list-lead-status-funnel-leads-session-required.md) | GET |  |
+| [List Lead Status Funnel Leads (Session Required)](actions/list-lead-status-funnel-leads-session-required.md) | read |  |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Templates (Session Required)](actions/list-form-templates-session-required.md) | GET |  |
+| [List Form Templates (Session Required)](actions/list-form-templates-session-required.md) | read |  |
 
 ### Workflows
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workflow Templates (Session Required)](actions/list-workflow-templates-session-required.md) | GET |  |
+| [List Workflow Templates (Session Required)](actions/list-workflow-templates-session-required.md) | read |  |
 
 ### Zapier Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Zapier API Key](actions/validate-zapier-api-key.md) | GET | Validates a Zapier API key in Dubsado. |
+| [Validate Zapier API Key](actions/validate-zapier-api-key.md) | read | Validates a Zapier API key in Dubsado. |
 

@@ -10,20 +10,22 @@ Send patient events and automate healthcare workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Send Track Event](actions/send-track-event.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/morf/latest/actions/send-track-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/morf/actions/send-track-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event_name": "Ava Chen",
-  "user_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "event_name": "Ava Chen",
+    "user_id": "string"
+  }
 }'
 ```
 
@@ -31,7 +33,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/morf/latest/actions/send
 
 ### Track Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Track Event](actions/send-track-event.md) | POST | Sends a track event to Morf. |
+| [Send Track Event](actions/send-track-event.md) | create | Sends a track event to Morf. |
 

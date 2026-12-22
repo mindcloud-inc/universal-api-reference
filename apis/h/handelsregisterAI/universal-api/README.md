@@ -11,40 +11,47 @@ Search German commercial-register organizations, fetch company details, and retr
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Organizations](actions/search-organizations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/handelsregisterAI/latest/actions/search-organizations?connectionId=$CONNECTION_ID&q=BMW%20AG" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/handelsregisterAI/actions/search-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "BMW AG"
+  }
+}'
 ```
 
 ## Actions (9)
 
 ### Api Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create API Token](actions/create-api-token.md) | POST | Creates a new API token in Handelsregister AI. |
-| [List API Tokens](actions/list-api-tokens.md) | GET | Retrieves a list of API tokens from Handelsregister AI. |
-| [Revoke API Token](actions/revoke-api-token.md) | DELETE | Revokes an existing API token from Handelsregister AI. |
+| [Create API Token](actions/create-api-token.md) | create | Creates a new API token in Handelsregister AI. |
+| [List API Tokens](actions/list-api-tokens.md) | read | Retrieves a list of API tokens from Handelsregister AI. |
+| [Revoke API Token](actions/revoke-api-token.md) | delete | Revokes an existing API token from Handelsregister AI. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Balance Sheet Accounts](actions/get-company-balance-sheet-accounts.md) | GET | Retrieves company balance sheet accounts from Handelsregister AI. |
-| [Get Company Financial KPIs](actions/get-company-financial-kpis.md) | GET | Retrieves company financial KPIs from Handelsregister AI. |
-| [Get Company Profile](actions/get-company-profile.md) | GET | Retrieves a company profile from Handelsregister AI. |
-| [Get Company With AI Search](actions/get-company-with-ai-search.md) | GET | Retrieves a company using AI search in Handelsregister AI. |
-| [Search Organizations](actions/search-organizations.md) | GET | Finds organizations in Handelsregister AI by search query. |
+| [Get Company Balance Sheet Accounts](actions/get-company-balance-sheet-accounts.md) | read | Retrieves company balance sheet accounts from Handelsregister AI. |
+| [Get Company Financial KPIs](actions/get-company-financial-kpis.md) | read | Retrieves company financial KPIs from Handelsregister AI. |
+| [Get Company Profile](actions/get-company-profile.md) | read | Retrieves a company profile from Handelsregister AI. |
+| [Get Company With AI Search](actions/get-company-with-ai-search.md) | read | Retrieves a company using AI search in Handelsregister AI. |
+| [Search Organizations](actions/search-organizations.md) | read | Finds organizations in Handelsregister AI by search query. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Shareholders List Document](actions/download-shareholders-list-document.md) | GET | Retrieves a shareholders list document from Handelsregister AI. |
+| [Download Shareholders List Document](actions/download-shareholders-list-document.md) | read | Retrieves a shareholders list document from Handelsregister AI. |
 

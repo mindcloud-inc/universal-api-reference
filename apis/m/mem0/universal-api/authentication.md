@@ -1,6 +1,6 @@
 # Mem0 Universal API Authentication
 
-Every Mem0 API request through MindCloud uses a MindCloud API key and the `connectionId` of a Mem0 connection.
+Every Mem0 API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Mem0 connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every Mem0 API request through MindCloud uses a MindCloud API key and the `conne
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [Mem0 action](README.md#actions-33) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Mem0 has a default connection or only one valid connection.

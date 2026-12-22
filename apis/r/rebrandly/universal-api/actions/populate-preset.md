@@ -3,39 +3,43 @@
 Populates a preset for a template in Rebrandly.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/populate-preset
+POST https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/populate-preset/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rebrandly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rebrandly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/populate-preset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/populate-preset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
-  "presetId": "89f1e8ebd4124fe9ad1653a012b6b434",
-  "name": "MindCloud Stage 3 Preset",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
+    "presetId": "89f1e8ebd4124fe9ad1653a012b6b434",
+    "name": "MindCloud Stage 3 Preset",
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rebrandly/latest/actions/populate-preset', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rebrandly/actions/populate-preset/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
-    "presetId": "89f1e8ebd4124fe9ad1653a012b6b434",
-    "name": "MindCloud Stage 3 Preset",
-    "data": {}
+    arguments: {
+      "templateId": "93a7720c6c684c2d91e3522d5672d7b5",
+      "presetId": "89f1e8ebd4124fe9ad1653a012b6b434",
+      "name": "MindCloud Stage 3 Preset",
+      "data": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

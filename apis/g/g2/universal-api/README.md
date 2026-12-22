@@ -11,51 +11,58 @@ Access buyer intent, reviews, products, and categories from G2
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Categories](actions/list-categories.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/g2/latest/actions/list-categories?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/g2/actions/list-categories/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (10)
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Category](actions/get-category.md) | GET | Retrieves a category from G2. |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from G2. |
+| [Get Category](actions/get-category.md) | read | Retrieves a category from G2. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from G2. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from G2. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from G2. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from G2. |
+| [List Products](actions/list-products.md) | read | Retrieves products from G2. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Browse Product Buyer Intent](actions/browse-product-buyer-intent.md) | GET | Retrieves buyer intent interactions for a product in G2. |
-| [Retrieve Market Signals](actions/retrieve-market-signals.md) | GET | Retrieves category buyer intent signals from G2 for a date range. |
+| [Browse Product Buyer Intent](actions/browse-product-buyer-intent.md) | read | Retrieves buyer intent interactions for a product in G2. |
+| [Retrieve Market Signals](actions/retrieve-market-signals.md) | read | Retrieves category buyer intent signals from G2 for a date range. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Question](actions/get-question.md) | GET | Retrieves a question from G2. |
-| [List Questions](actions/list-questions.md) | GET | Retrieves questions from G2. |
+| [Get Question](actions/get-question.md) | read | Retrieves a question from G2. |
+| [List Questions](actions/list-questions.md) | read | Retrieves questions from G2. |
 
 ### Vendors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Vendor](actions/get-vendor.md) | GET | Retrieves a vendor from G2. |
-| [List Vendors](actions/list-vendors.md) | GET | Retrieves vendors from G2. |
+| [Get Vendor](actions/get-vendor.md) | read | Retrieves a vendor from G2. |
+| [List Vendors](actions/list-vendors.md) | read | Retrieves vendors from G2. |
 

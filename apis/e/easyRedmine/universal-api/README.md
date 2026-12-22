@@ -11,101 +11,108 @@ Manage Easy Redmine projects, tasks, users, groups, time entries, memberships, a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/easyRedmine/latest/actions/list-projects?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyRedmine/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Custom Field](actions/get-custom-field.md) | GET | Retrieves a custom field from Easy Redmine. |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves custom fields from Easy Redmine. |
+| [Get Custom Field](actions/get-custom-field.md) | read | Retrieves a custom field from Easy Redmine. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves custom fields from Easy Redmine. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST | Creates a new group in Easy Redmine. |
-| [Delete Group](actions/delete-group.md) | DELETE | Deletes an existing group from Easy Redmine. |
-| [Get Group](actions/get-group.md) | GET | Retrieves a group from Easy Redmine. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves groups from Easy Redmine. |
-| [Update Group](actions/update-group.md) | PUT | Updates an existing group in Easy Redmine. |
+| [Create Group](actions/create-group.md) | create | Creates a new group in Easy Redmine. |
+| [Delete Group](actions/delete-group.md) | delete | Deletes an existing group from Easy Redmine. |
+| [Get Group](actions/get-group.md) | read | Retrieves a group from Easy Redmine. |
+| [List Groups](actions/list-groups.md) | read | Retrieves groups from Easy Redmine. |
+| [Update Group](actions/update-group.md) | update | Updates an existing group in Easy Redmine. |
 
 ### Group Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User To Group](actions/add-user-to-group.md) | PUT | Adds a user to a group in Easy Redmine. |
-| [Remove User From Group](actions/remove-user-from-group.md) | DELETE | Removes a user from a group in Easy Redmine. |
+| [Add User To Group](actions/add-user-to-group.md) | update | Adds a user to a group in Easy Redmine. |
+| [Remove User From Group](actions/remove-user-from-group.md) | delete | Removes a user from a group in Easy Redmine. |
 
 ### Issue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Issue To Favorites](actions/add-issue-to-favorites.md) | PUT | Adds an issue to favorites in Easy Redmine. |
-| [Add Issue Watcher](actions/add-issue-watcher.md) | PUT | Adds a watcher to an issue in Easy Redmine. |
-| [Create Issue](actions/create-issue.md) | POST | Creates a new issue in Easy Redmine. |
-| [Delete Issue](actions/delete-issue.md) | DELETE | Deletes an existing issue from Easy Redmine. |
-| [Get Issue](actions/get-issue.md) | GET | Retrieves an issue from Easy Redmine. |
-| [List Issues](actions/list-issues.md) | GET | Retrieves issues from Easy Redmine. |
-| [Remove Issue From Favorites](actions/remove-issue-from-favorites.md) | PUT | Removes an issue from favorites in Easy Redmine. |
-| [Update Issue](actions/update-issue.md) | PUT | Updates an existing issue in Easy Redmine. |
+| [Add Issue To Favorites](actions/add-issue-to-favorites.md) | update | Adds an issue to favorites in Easy Redmine. |
+| [Add Issue Watcher](actions/add-issue-watcher.md) | update | Adds a watcher to an issue in Easy Redmine. |
+| [Create Issue](actions/create-issue.md) | create | Creates a new issue in Easy Redmine. |
+| [Delete Issue](actions/delete-issue.md) | delete | Deletes an existing issue from Easy Redmine. |
+| [Get Issue](actions/get-issue.md) | read | Retrieves an issue from Easy Redmine. |
+| [List Issues](actions/list-issues.md) | read | Retrieves issues from Easy Redmine. |
+| [Remove Issue From Favorites](actions/remove-issue-from-favorites.md) | update | Removes an issue from favorites in Easy Redmine. |
+| [Update Issue](actions/update-issue.md) | update | Updates an existing issue in Easy Redmine. |
 
 ### Issue Watcher
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove Issue Watcher](actions/remove-issue-watcher.md) | DELETE | Removes a watcher from an issue in Easy Redmine. |
+| [Remove Issue Watcher](actions/remove-issue-watcher.md) | delete | Removes a watcher from an issue in Easy Redmine. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Project To Favorites](actions/add-project-to-favorites.md) | PUT | Adds a project to favorites in Easy Redmine. |
-| [Archive Project](actions/archive-project.md) | PUT | Archives an existing project in Easy Redmine. |
-| [Close Project](actions/close-project.md) | PUT | Closes an existing project in Easy Redmine. |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Easy Redmine. |
-| [Delete Project](actions/delete-project.md) | DELETE | Deletes an existing project from Easy Redmine. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Easy Redmine. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Easy Redmine. |
-| [Remove Project From Favorites](actions/remove-project-from-favorites.md) | PUT | Removes a project from favorites in Easy Redmine. |
-| [Reopen Project](actions/reopen-project.md) | PUT | Reopens an existing project in Easy Redmine. |
-| [Unarchive Project](actions/unarchive-project.md) | PUT | Unarchives an existing project in Easy Redmine. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Easy Redmine. |
+| [Add Project To Favorites](actions/add-project-to-favorites.md) | update | Adds a project to favorites in Easy Redmine. |
+| [Archive Project](actions/archive-project.md) | update | Archives an existing project in Easy Redmine. |
+| [Close Project](actions/close-project.md) | update | Closes an existing project in Easy Redmine. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Easy Redmine. |
+| [Delete Project](actions/delete-project.md) | delete | Deletes an existing project from Easy Redmine. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Easy Redmine. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Easy Redmine. |
+| [Remove Project From Favorites](actions/remove-project-from-favorites.md) | update | Removes a project from favorites in Easy Redmine. |
+| [Reopen Project](actions/reopen-project.md) | update | Reopens an existing project in Easy Redmine. |
+| [Unarchive Project](actions/unarchive-project.md) | update | Unarchives an existing project in Easy Redmine. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Easy Redmine. |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search](actions/search.md) | GET | Searches for records across Easy Redmine. |
+| [Search](actions/search.md) | read | Searches for records across Easy Redmine. |
 
 ### Time Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Time Entry](actions/create-time-entry.md) | POST | Creates a new time entry in Easy Redmine. |
-| [Delete Time Entry](actions/delete-time-entry.md) | DELETE | Deletes an existing time entry from Easy Redmine. |
-| [Get Time Entry](actions/get-time-entry.md) | GET | Retrieves a time entry from Easy Redmine. |
-| [List Time Entries](actions/list-time-entries.md) | GET | Retrieves time entries from Easy Redmine. |
-| [Update Time Entry](actions/update-time-entry.md) | PUT | Updates an existing time entry in Easy Redmine. |
+| [Create Time Entry](actions/create-time-entry.md) | create | Creates a new time entry in Easy Redmine. |
+| [Delete Time Entry](actions/delete-time-entry.md) | delete | Deletes an existing time entry from Easy Redmine. |
+| [Get Time Entry](actions/get-time-entry.md) | read | Retrieves a time entry from Easy Redmine. |
+| [List Time Entries](actions/list-time-entries.md) | read | Retrieves time entries from Easy Redmine. |
+| [Update Time Entry](actions/update-time-entry.md) | update | Updates an existing time entry in Easy Redmine. |
 
 ### Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Version](actions/create-version.md) | POST | Creates a new version in an Easy Redmine project. |
-| [Delete Version](actions/delete-version.md) | DELETE | Deletes an existing version from Easy Redmine. |
-| [Get Version](actions/get-version.md) | GET | Retrieves a version from Easy Redmine. |
-| [List Versions](actions/list-versions.md) | GET | Retrieves versions from Easy Redmine. |
-| [Update Version](actions/update-version.md) | PUT | Updates an existing version in Easy Redmine. |
+| [Create Version](actions/create-version.md) | create | Creates a new version in an Easy Redmine project. |
+| [Delete Version](actions/delete-version.md) | delete | Deletes an existing version from Easy Redmine. |
+| [Get Version](actions/get-version.md) | read | Retrieves a version from Easy Redmine. |
+| [List Versions](actions/list-versions.md) | read | Retrieves versions from Easy Redmine. |
+| [Update Version](actions/update-version.md) | update | Updates an existing version in Easy Redmine. |
 

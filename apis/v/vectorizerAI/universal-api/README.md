@@ -11,30 +11,35 @@ Bitmap vectorization API for tracing images into SVG and other vector formats.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Account Status](actions/account-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vectorizerAI/latest/actions/account-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vectorizerAI/actions/account-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Account Status](actions/account-status.md) | GET |  |
+| [Account Status](actions/account-status.md) | read |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete](actions/delete.md) | DELETE |  |
-| [Download](actions/download.md) | GET |  |
-| [Vectorize](actions/vectorize.md) | POST |  |
+| [Delete](actions/delete.md) | delete |  |
+| [Download](actions/download.md) | read |  |
+| [Vectorize](actions/vectorize.md) | create |  |
 

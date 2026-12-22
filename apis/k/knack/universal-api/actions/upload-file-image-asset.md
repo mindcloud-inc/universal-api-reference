@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/knack/latest/actions/upload-file-image-asset
+POST https://connect.mindcloud.co/v2/universal/apps/knack/actions/upload-file-image-asset/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Knack `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Knack `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/knack/latest/actions/upload-file-image-asset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/knack/actions/upload-file-image-asset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "assetType": "file",
-  "files": "https://www.w3.org/TR/PNG/iso_8859-1.txt"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "assetType": "file",
+    "files": "https://www.w3.org/TR/PNG/iso_8859-1.txt"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/knack/latest/actions/upload-file-image-asset', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/knack/actions/upload-file-image-asset/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/knack/la
   },
   body: JSON.stringify({
     connectionId,
-    "assetType": "file",
-    "files": "https://www.w3.org/TR/PNG/iso_8859-1.txt"
+    arguments: {
+      "assetType": "file",
+      "files": "https://www.w3.org/TR/PNG/iso_8859-1.txt"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

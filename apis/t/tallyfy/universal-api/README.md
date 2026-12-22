@@ -11,81 +11,86 @@ Tallyfy is an API-first workflow automation platform for managing templates, pro
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Member](actions/get-current-member.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tallyfy/latest/actions/get-current-member?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tallyfy/actions/get-current-member/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Checklist
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Checklists](actions/list-checklists.md) | GET | Retrieves checklist blueprints from your Tallyfy organization. |
+| [List Checklists](actions/list-checklists.md) | read | Retrieves checklist blueprints from your Tallyfy organization. |
 
 ### Checklists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST | Creates a new template in Tallyfy. |
-| [Create Template With Steps](actions/create-template-with-steps.md) | POST | Creates a new template with steps in Tallyfy. |
-| [Get Template](actions/get-template.md) | GET | Retrieves a template from Tallyfy. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves process templates from your Tallyfy organization. |
-| [Update Template](actions/update-template.md) | PUT | Updates an existing template in Tallyfy. |
+| [Create Template](actions/create-template.md) | create | Creates a new template in Tallyfy. |
+| [Create Template With Steps](actions/create-template-with-steps.md) | create | Creates a new template with steps in Tallyfy. |
+| [Get Template](actions/get-template.md) | read | Retrieves a template from Tallyfy. |
+| [List Templates](actions/list-templates.md) | read | Retrieves process templates from your Tallyfy organization. |
+| [Update Template](actions/update-template.md) | update | Updates an existing template in Tallyfy. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from your Tallyfy organization. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from your Tallyfy organization. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves tasks across your Tallyfy organization. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves tasks across your Tallyfy organization. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Complete Process Task](actions/complete-process-task.md) | PUT | Completes a process task in Tallyfy. |
-| [Create Task](actions/create-task.md) | POST | Creates a new one-off task in Tallyfy. |
-| [Get Process Task](actions/get-process-task.md) | GET | Retrieves a process task from Tallyfy. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from Tallyfy. |
-| [List Process Tasks](actions/list-process-tasks.md) | GET | Retrieves tasks for a process in Tallyfy. |
-| [Reopen Process Task](actions/reopen-process-task.md) | PUT | Reopens a completed process task in Tallyfy. |
-| [Search Tasks](actions/search-tasks.md) | GET | Finds tasks in Tallyfy by search criteria. |
-| [Update Process Task](actions/update-process-task.md) | PUT | Updates an existing process task in Tallyfy. |
-| [Update Task](actions/update-task.md) | PUT | Updates an existing task in Tallyfy. |
+| [Complete Process Task](actions/complete-process-task.md) | update | Completes a process task in Tallyfy. |
+| [Create Task](actions/create-task.md) | create | Creates a new one-off task in Tallyfy. |
+| [Get Process Task](actions/get-process-task.md) | read | Retrieves a process task from Tallyfy. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from Tallyfy. |
+| [List Process Tasks](actions/list-process-tasks.md) | read | Retrieves tasks for a process in Tallyfy. |
+| [Reopen Process Task](actions/reopen-process-task.md) | update | Reopens a completed process task in Tallyfy. |
+| [Search Tasks](actions/search-tasks.md) | read | Finds tasks in Tallyfy by search criteria. |
+| [Update Process Task](actions/update-process-task.md) | update | Updates an existing process task in Tallyfy. |
+| [Update Task](actions/update-task.md) | update | Updates an existing task in Tallyfy. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Member](actions/get-current-member.md) | GET | Retrieves the current member from Tallyfy. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from your Tallyfy organization. |
+| [Get Current Member](actions/get-current-member.md) | read | Retrieves the current member from Tallyfy. |
+| [List Users](actions/list-users.md) | read | Retrieves users from your Tallyfy organization. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Guest](actions/create-guest.md) | POST | Creates a new guest in Tallyfy. |
-| [List Guests](actions/list-guests.md) | GET | Retrieves guests from your Tallyfy organization. |
+| [Create Guest](actions/create-guest.md) | create | Creates a new guest in Tallyfy. |
+| [List Guests](actions/list-guests.md) | read | Retrieves guests from your Tallyfy organization. |
 
 ### Workflow Runs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Process](actions/create-process.md) | POST | Creates a new process from a template in Tallyfy. |
-| [Get Process](actions/get-process.md) | GET | Retrieves a process from Tallyfy. |
-| [List Processes](actions/list-processes.md) | GET | Retrieves processes from your Tallyfy organization. |
-| [Update Process](actions/update-process.md) | PUT | Updates an existing process in Tallyfy. |
+| [Create Process](actions/create-process.md) | create | Creates a new process from a template in Tallyfy. |
+| [Get Process](actions/get-process.md) | read | Retrieves a process from Tallyfy. |
+| [List Processes](actions/list-processes.md) | read | Retrieves processes from your Tallyfy organization. |
+| [Update Process](actions/update-process.md) | update | Updates an existing process in Tallyfy. |
 

@@ -3,28 +3,38 @@
 Retrieves file or folder metadata from Dropbox.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dropbox/latest/actions/get-file-or-folder-metadata
+POST https://connect.mindcloud.co/v2/universal/apps/dropbox/actions/get-file-or-folder-metadata/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dropbox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dropbox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dropbox/latest/actions/get-file-or-folder-metadata?connectionId=$CONNECTION_ID&path=id%3Aa4ayc_80_OEAAAAAAAAAYa" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dropbox/actions/get-file-or-folder-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "path": "id:a4ayc_80_OEAAAAAAAAAYa"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "path": "id:a4ayc_80_OEAAAAAAAAAYa"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dropbox/latest/actions/get-file-or-folder-metadata?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dropbox/actions/get-file-or-folder-metadata/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "path": "id:a4ayc_80_OEAAAAAAAAAYa"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates a household membership in Planning Center.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/planningCenter/latest/actions/create-household-membership
+POST https://connect.mindcloud.co/v2/universal/apps/planningCenter/actions/create-household-membership/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Planning Center `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Planning Center `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/planningCenter/latest/actions/create-household-membership" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/planningCenter/actions/create-household-membership/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "householdId": "string",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "householdId": "string",
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/planningCenter/latest/actions/create-household-membership', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/planningCenter/actions/create-household-membership/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/planning
   },
   body: JSON.stringify({
     connectionId,
-    "householdId": "string",
-    "data": {}
+    arguments: {
+      "householdId": "string",
+      "data": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

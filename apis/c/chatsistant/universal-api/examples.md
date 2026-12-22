@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Chatsistant connection described in
 Retrieves chatbot records from Chatsistant.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatsistant/latest/actions/list-chatbots?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatsistant/actions/list-chatbots/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chatsistant/latest/actions/list-chatbots?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatsistant/actions/list-chatbots/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,23 +57,25 @@ See the full [List Chatbots action reference](actions/list-chatbots.md), or [try
 Creates a new chatbot agent in Chatsistant.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatsistant/latest/actions/create-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatsistant/actions/create-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatsistant/latest/actions/create-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatsistant/actions/create-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

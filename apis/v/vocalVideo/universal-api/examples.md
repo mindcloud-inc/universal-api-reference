@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Vocal Video connection described in
 Retrieves account details from Vocal Video.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/vocalVideo/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vocalVideo/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vocalVideo/latest/actions/get-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vocalVideo/actions/get-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [Get Account action reference](actions/get-account.md), or [try it 
 Creates a reply webhook subscription in Vocal Video.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vocalVideo/latest/actions/subscribe-to-replies" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vocalVideo/actions/subscribe-to-replies/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "zapUrl": "https://example.com/webhooks/vocal-video/replies"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "zapUrl": "https://example.com/webhooks/vocal-video/replies"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vocalVideo/latest/actions/subscribe-to-replies', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vocalVideo/actions/subscribe-to-replies/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vocalVid
   },
   body: JSON.stringify({
     connectionId,
-    "zapUrl": "https://example.com/webhooks/vocal-video/replies"
+    arguments: {
+      "zapUrl": "https://example.com/webhooks/vocal-video/replies"
+    }
   })
 });
 

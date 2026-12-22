@@ -11,94 +11,101 @@ Search, scrape, crawl, and structure web data with Olostep's Web Data API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Answer](actions/get-answer.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/olostep/latest/actions/get-answer?connectionId=$CONNECTION_ID&answerId=answer_123" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/olostep/actions/get-answer/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "answerId": "answer_123"
+  }
+}'
 ```
 
 ## Actions (23)
 
 ### Answer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Answer](actions/create-answer.md) | POST | Creates a new answer in Olostep. |
-| [Get Answer](actions/get-answer.md) | GET | Retrieves details for an answer in Olostep. |
+| [Create Answer](actions/create-answer.md) | create | Creates a new answer in Olostep. |
+| [Get Answer](actions/get-answer.md) | read | Retrieves details for an answer in Olostep. |
 
 ### Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Batch](actions/create-batch.md) | POST | Creates a new batch in Olostep. |
-| [Get Batch](actions/get-batch.md) | GET | Retrieves details for a batch in Olostep. |
+| [Create Batch](actions/create-batch.md) | create | Creates a new batch in Olostep. |
+| [Get Batch](actions/get-batch.md) | read | Retrieves details for a batch in Olostep. |
 
 ### Batch Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Batch Items](actions/list-batch-items.md) | GET | Retrieves items from an Olostep batch. |
+| [List Batch Items](actions/list-batch-items.md) | read | Retrieves items from an Olostep batch. |
 
 ### Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Content](actions/retrieve-content.md) | GET | Retrieves content by retrieve ID from Olostep. |
+| [Retrieve Content](actions/retrieve-content.md) | read | Retrieves content by retrieve ID from Olostep. |
 
 ### Crawl
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Crawl](actions/create-crawl.md) | POST | Creates a new crawl in Olostep. |
-| [Get Crawl](actions/get-crawl.md) | GET | Retrieves details for a crawl in Olostep. |
+| [Create Crawl](actions/create-crawl.md) | create | Creates a new crawl in Olostep. |
+| [Get Crawl](actions/get-crawl.md) | read | Retrieves details for a crawl in Olostep. |
 
 ### Crawl Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Crawl Pages](actions/list-crawl-pages.md) | GET | Retrieves pages from an Olostep crawl. |
+| [List Crawl Pages](actions/list-crawl-pages.md) | read | Retrieves pages from an Olostep crawl. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Complete File Upload](actions/complete-file-upload.md) | PUT | Completes a file upload in Olostep. |
-| [Create File Upload](actions/create-file-upload.md) | POST | Creates a new file upload in Olostep. |
-| [Delete File](actions/delete-file.md) | DELETE | Deletes an existing file from Olostep. |
-| [Get File](actions/get-file.md) | GET | Retrieves details for a file in Olostep. |
+| [Complete File Upload](actions/complete-file-upload.md) | update | Completes a file upload in Olostep. |
+| [Create File Upload](actions/create-file-upload.md) | create | Creates a new file upload in Olostep. |
+| [Delete File](actions/delete-file.md) | delete | Deletes an existing file from Olostep. |
+| [Get File](actions/get-file.md) | read | Retrieves details for a file in Olostep. |
 
 ### Map
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Map](actions/create-map.md) | POST | Creates a new map in Olostep. |
-| [Get Map](actions/get-map.md) | GET | Retrieves details for a map in Olostep. |
+| [Create Map](actions/create-map.md) | create | Creates a new map in Olostep. |
+| [Get Map](actions/get-map.md) | read | Retrieves details for a map in Olostep. |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Schedule](actions/create-schedule.md) | POST | Creates a new schedule in Olostep. |
-| [Delete Schedule](actions/delete-schedule.md) | DELETE | Deletes an existing schedule from Olostep. |
-| [Get Schedule](actions/get-schedule.md) | GET | Retrieves details for a schedule in Olostep. |
-| [List Schedules](actions/list-schedules.md) | GET | Retrieves schedules from Olostep. |
+| [Create Schedule](actions/create-schedule.md) | create | Creates a new schedule in Olostep. |
+| [Delete Schedule](actions/delete-schedule.md) | delete | Deletes an existing schedule from Olostep. |
+| [Get Schedule](actions/get-schedule.md) | read | Retrieves details for a schedule in Olostep. |
+| [List Schedules](actions/list-schedules.md) | read | Retrieves schedules from Olostep. |
 
 ### Scrape
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Scrape](actions/create-scrape.md) | POST | Creates a new scrape in Olostep. |
-| [Get Scrape](actions/get-scrape.md) | GET | Retrieves details for a scrape in Olostep. |
+| [Create Scrape](actions/create-scrape.md) | create | Creates a new scrape in Olostep. |
+| [Get Scrape](actions/get-scrape.md) | read | Retrieves details for a scrape in Olostep. |
 
 ### Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Search](actions/create-search.md) | POST | Creates a new search in Olostep. |
-| [Get Search](actions/get-search.md) | GET | Retrieves details for a search in Olostep. |
+| [Create Search](actions/create-search.md) | create | Creates a new search in Olostep. |
+| [Get Search](actions/get-search.md) | read | Retrieves details for a search in Olostep. |
 

@@ -3,33 +3,37 @@
 Updates an existing push in Pushbullet.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/pushBullet/latest/actions/update-push
+POST https://connect.mindcloud.co/v2/universal/apps/pushBullet/actions/update-push/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pushbullet `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pushbullet `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pushBullet/latest/actions/update-push" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushBullet/actions/update-push/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "push_iden": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "push_iden": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pushBullet/latest/actions/update-push', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pushBullet/actions/update-push/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "push_iden": "string"
+    arguments: {
+      "push_iden": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

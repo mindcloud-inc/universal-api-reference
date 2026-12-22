@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/chatwork/latest/actions/update-chat-members
+POST https://connect.mindcloud.co/v2/universal/apps/chatwork/actions/update-chat-members/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chatwork `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chatwork `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/chatwork/latest/actions/update-chat-members" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatwork/actions/update-chat-members/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "roomId": "123456789",
-  "membersAdminIds": "123,542,1001"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "roomId": "123456789",
+    "membersAdminIds": "123,542,1001"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatwork/latest/actions/update-chat-members', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatwork/actions/update-chat-members/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "roomId": "123456789",
-    "membersAdminIds": "123,542,1001"
+    arguments: {
+      "roomId": "123456789",
+      "membersAdminIds": "123,542,1001"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

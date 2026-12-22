@@ -11,48 +11,53 @@ Ask Dust agents and manage workspace knowledge
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Agents](actions/list-agents.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dust/latest/actions/list-agents?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dust/actions/list-agents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Agents](actions/list-agents.md) | GET | Retrieves agent configurations from the Dust workspace. |
+| [List Agents](actions/list-agents.md) | read | Retrieves agent configurations from the Dust workspace. |
 
 ### Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Conversation](actions/create-conversation.md) | POST | Creates a new conversation in Dust. |
-| [Get Conversation](actions/get-conversation.md) | GET | Retrieves a conversation from Dust by ID. |
+| [Create Conversation](actions/create-conversation.md) | create | Creates a new conversation in Dust. |
+| [Get Conversation](actions/get-conversation.md) | read | Retrieves a conversation from Dust by ID. |
 
 ### Data Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Data Sources](actions/get-data-sources.md) | GET | Retrieves data sources from a Dust space. |
+| [Get Data Sources](actions/get-data-sources.md) | read | Retrieves data sources from a Dust space. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Data Source](actions/search-data-source.md) | GET |  |
-| [Upsert Document](actions/upsert-document.md) | POST |  |
+| [Search Data Source](actions/search-data-source.md) | read |  |
+| [Upsert Document](actions/upsert-document.md) | create |  |
 
 ### Space
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spaces](actions/list-spaces.md) | GET | Retrieves available spaces from the Dust workspace. |
+| [List Spaces](actions/list-spaces.md) | read | Retrieves available spaces from the Dust workspace. |
 

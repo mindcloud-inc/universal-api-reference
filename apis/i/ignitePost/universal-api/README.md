@@ -11,59 +11,64 @@ Create, preview, and track handwritten card orders
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Authenticate](actions/authenticate.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ignitePost/latest/actions/authenticate?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ignitePost/actions/authenticate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Default Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Default Images](actions/list-default-images.md) | GET | Retrieves available default images from IgnitePost. |
+| [List Default Images](actions/list-default-images.md) | read | Retrieves available default images from IgnitePost. |
 
 ### Font
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fonts](actions/list-fonts.md) | GET | Retrieves available handwriting fonts from IgnitePost. |
+| [List Fonts](actions/list-fonts.md) | read | Retrieves available handwriting fonts from IgnitePost. |
 
 ### Insert
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Inserts](actions/list-inserts.md) | GET | Retrieves available gift card inserts from IgnitePost. |
+| [List Inserts](actions/list-inserts.md) | read | Retrieves available gift card inserts from IgnitePost. |
 
 ### Letter Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Letter Templates](actions/list-letter-templates.md) | GET | Retrieves available letter templates from IgnitePost. |
+| [List Letter Templates](actions/list-letter-templates.md) | read | Retrieves available letter templates from IgnitePost. |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Preview Note](actions/preview-note.md) | GET | Retrieves preview image URLs for a note in IgnitePost. |
+| [Preview Note](actions/preview-note.md) | read | Retrieves preview image URLs for a note in IgnitePost. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in IgnitePost. |
-| [Retrieve Order](actions/retrieve-order.md) | GET | Retrieves an existing order from IgnitePost. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in IgnitePost. |
+| [Retrieve Order](actions/retrieve-order.md) | read | Retrieves an existing order from IgnitePost. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate](actions/authenticate.md) | GET | Tests your IgnitePost authentication and returns your account email. |
+| [Authenticate](actions/authenticate.md) | read | Tests your IgnitePost authentication and returns your account email. |
 

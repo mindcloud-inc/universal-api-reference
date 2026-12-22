@@ -3,28 +3,30 @@
 Creates a new donation in Raisely.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/raisely/latest/actions/create-donation
+POST https://connect.mindcloud.co/v2/universal/apps/raisely/actions/create-donation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Raisely `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Raisely `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/raisely/latest/actions/create-donation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/raisely/actions/create-donation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data.currency": "string",
-  "data.email": "ava@example.com",
-  "data.method": "string",
-  "data.type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data.currency": "string",
+    "data.email": "ava@example.com",
+    "data.method": "string",
+    "data.type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/raisely/latest/actions/create-donation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/raisely/actions/create-donation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/raisely/
   },
   body: JSON.stringify({
     connectionId,
-    "data.currency": "string",
-    "data.email": "ava@example.com",
-    "data.method": "string",
-    "data.type": "string"
+    arguments: {
+      "data.currency": "string",
+      "data.email": "ava@example.com",
+      "data.method": "string",
+      "data.type": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

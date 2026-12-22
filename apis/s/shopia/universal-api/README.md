@@ -11,20 +11,22 @@ Build and run AI content automations for blog and marketing workflows with Shopi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Generate Article Ideas](actions/generate-article-ideas.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shopia/latest/actions/generate-article-ideas" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shopia/actions/generate-article-ideas/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "topic": "Productivity workflows",
-  "audience": "SaaS founders"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "topic": "Productivity workflows",
+    "audience": "SaaS founders"
+  }
 }'
 ```
 
@@ -32,7 +34,7 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/shopia/latest/actions/ge
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Article Ideas](actions/generate-article-ideas.md) | POST |  |
+| [Generate Article Ideas](actions/generate-article-ideas.md) | create |  |
 

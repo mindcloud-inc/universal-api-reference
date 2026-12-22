@@ -11,36 +11,43 @@ Search and enrich company records with public web data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Company](actions/search-company.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/powrbot/latest/actions/search-company?connectionId=$CONNECTION_ID&company=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/powrbot/actions/search-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "company": "string"
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Company](actions/search-company.md) | GET | Finds a company in Powrbot by company name. |
+| [Search Company](actions/search-company.md) | read | Finds a company in Powrbot by company name. |
 
 ### Search Csv
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Search CSV](actions/download-search-csv.md) | GET | Retrieves CSV output for a Powrbot bulk search. |
+| [Download Search CSV](actions/download-search-csv.md) | read | Retrieves CSV output for a Powrbot bulk search. |
 
 ### Search Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Search](actions/get-search.md) | GET | Retrieves a bulk search job from Powrbot. |
-| [List Searches](actions/list-searches.md) | GET | Retrieves bulk search jobs from Powrbot. |
-| [Start Bulk Search](actions/start-bulk-search.md) | POST | Creates a bulk search job in Powrbot. |
+| [Get Search](actions/get-search.md) | read | Retrieves a bulk search job from Powrbot. |
+| [List Searches](actions/list-searches.md) | read | Retrieves bulk search jobs from Powrbot. |
+| [Start Bulk Search](actions/start-bulk-search.md) | create | Creates a bulk search job in Powrbot. |
 

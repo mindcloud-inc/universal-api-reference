@@ -11,73 +11,80 @@ Access summit, presentation, sponsor, landing page, session, and attendee data f
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Summit Attendees](actions/list-summit-attendees.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/virtualSummitsSoftware/latest/actions/list-summit-attendees?connectionId=$CONNECTION_ID&summitId=4463" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/virtualSummitsSoftware/actions/list-summit-attendees/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "summitId": "4463"
+  }
+}'
 ```
 
 ## Actions (12)
 
 ### Attendees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Summit Attendees](actions/list-summit-attendees.md) | GET |  |
+| [List Summit Attendees](actions/list-summit-attendees.md) | read |  |
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Summit Categories](actions/list-summit-categories.md) | GET |  |
+| [List Summit Categories](actions/list-summit-categories.md) | read |  |
 
 ### Landing Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Summit Landing Pages](actions/list-summit-landing-pages.md) | GET |  |
+| [List Summit Landing Pages](actions/list-summit-landing-pages.md) | read |  |
 
 ### Presentations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Summit Presentations](actions/list-summit-presentations.md) | GET |  |
+| [List Summit Presentations](actions/list-summit-presentations.md) | read |  |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Summit Sessions](actions/list-summit-sessions.md) | GET |  |
+| [List Summit Sessions](actions/list-summit-sessions.md) | read |  |
 
 ### Speaker Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Speaker Application Questions](actions/list-speaker-application-questions.md) | GET |  |
+| [List Speaker Application Questions](actions/list-speaker-application-questions.md) | read |  |
 
 ### Sponsors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sponsorship Tiers](actions/list-sponsorship-tiers.md) | GET |  |
-| [List Summit Sponsors](actions/list-summit-sponsors.md) | GET |  |
+| [List Sponsorship Tiers](actions/list-sponsorship-tiers.md) | read |  |
+| [List Summit Sponsors](actions/list-summit-sponsors.md) | read |  |
 
 ### Summits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Summit](actions/get-summit.md) | GET |  |
-| [List Summits](actions/list-summits.md) | GET |  |
+| [Get Summit](actions/get-summit.md) | read |  |
+| [List Summits](actions/list-summits.md) | read |  |
 
 ### Tiers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tier Items](actions/list-tier-items.md) | GET |  |
-| [List Tier Levels](actions/list-tier-levels.md) | GET |  |
+| [List Tier Items](actions/list-tier-items.md) | read |  |
+| [List Tier Levels](actions/list-tier-levels.md) | read |  |
 

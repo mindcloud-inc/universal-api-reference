@@ -11,89 +11,96 @@ Access public Rijksmuseum Data Services for collection search, linked object met
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Dublin Core Object Metadata](actions/get-dublin-core-object-metadata.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rijksmuseum/latest/actions/get-dublin-core-object-metadata?connectionId=$CONNECTION_ID&metadataObjectId=200107928" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rijksmuseum/actions/get-dublin-core-object-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "metadataObjectId": "200107928"
+  }
+}'
 ```
 
 ## Actions (13)
 
 ### Collection Object Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Linked Art Object Metadata](actions/get-linked-art-object-metadata.md) | GET |  |
+| [Get Linked Art Object Metadata](actions/get-linked-art-object-metadata.md) | read |  |
 
 ### Collection Object Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Collection Objects](actions/search-collection-objects.md) | GET |  |
+| [Search Collection Objects](actions/search-collection-objects.md) | read |  |
 
 ### Dublin Core Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dublin Core Object Metadata](actions/get-dublin-core-object-metadata.md) | GET |  |
+| [Get Dublin Core Object Metadata](actions/get-dublin-core-object-metadata.md) | read |  |
 
 ### Iiif Change Discovery Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IIIF Change Discovery Collection](actions/get-iiif-change-discovery-collection.md) | GET |  |
+| [Get IIIF Change Discovery Collection](actions/get-iiif-change-discovery-collection.md) | read |  |
 
 ### Iiif Change Discovery Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Latest IIIF Change Discovery Page](actions/get-latest-iiif-change-discovery-page.md) | GET |  |
+| [Get Latest IIIF Change Discovery Page](actions/get-latest-iiif-change-discovery-page.md) | read |  |
 
 ### Ldes Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get LDES Collection](actions/get-ldes-collection.md) | GET |  |
+| [Get LDES Collection](actions/get-ldes-collection.md) | read |  |
 
 ### Metadata Representation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Metadata Representations](actions/list-metadata-representations.md) | GET |  |
+| [List Metadata Representations](actions/list-metadata-representations.md) | read |  |
 
 ### Oai Identifier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List OAI Identifiers](actions/list-oai-identifiers.md) | GET |  |
+| [List OAI Identifiers](actions/list-oai-identifiers.md) | read |  |
 
 ### Oai Metadata Format
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List OAI Metadata Formats](actions/list-oai-metadata-formats.md) | GET |  |
+| [List OAI Metadata Formats](actions/list-oai-metadata-formats.md) | read |  |
 
 ### Oai Pmh Repository
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Identify OAI PMH Repository](actions/identify-oai-pmh-repository.md) | GET |  |
+| [Identify OAI PMH Repository](actions/identify-oai-pmh-repository.md) | read |  |
 
 ### Oai Record
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get OAI Record](actions/get-oai-record.md) | GET |  |
-| [List OAI Records](actions/list-oai-records.md) | GET |  |
+| [Get OAI Record](actions/get-oai-record.md) | read |  |
+| [List OAI Records](actions/list-oai-records.md) | read |  |
 
 ### Oai Set
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List OAI Sets](actions/list-oai-sets.md) | GET |  |
+| [List OAI Sets](actions/list-oai-sets.md) | read |  |
 

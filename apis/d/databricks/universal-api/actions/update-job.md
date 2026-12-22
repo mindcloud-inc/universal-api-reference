@@ -3,35 +3,39 @@
 Updates an existing job in the Databricks workspace.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/databricks/latest/actions/update-job
+POST https://connect.mindcloud.co/v2/universal/apps/databricks/actions/update-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Databricks `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Databricks `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/databricks/latest/actions/update-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/databricks/actions/update-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fieldsToRemove": "string",
-  "jobId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fieldsToRemove": "string",
+    "jobId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/databricks/latest/actions/update-job', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/databricks/actions/update-job/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "fieldsToRemove": "string",
-    "jobId": 1
+    arguments: {
+      "fieldsToRemove": "string",
+      "jobId": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

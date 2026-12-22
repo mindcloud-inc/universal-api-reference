@@ -11,37 +11,44 @@ List forms, review submissions, and manage workspace team members
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Forms](actions/list-forms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/neetoForm/latest/actions/list-forms?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neetoForm/actions/list-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (6)
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forms](actions/list-forms.md) | GET | Retrieves forms from a NeetoForm workspace. |
+| [List Forms](actions/list-forms.md) | read | Retrieves forms from a NeetoForm workspace. |
 
 ### Form Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Submissions](actions/list-submissions.md) | GET | Retrieves submissions for a NeetoForm form. |
+| [List Submissions](actions/list-submissions.md) | read | Retrieves submissions for a NeetoForm form. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Team Members](actions/add-team-members.md) | POST | Adds team members to a NeetoForm workspace. |
-| [List Team Members](actions/list-team-members.md) | GET | Retrieves team members from a NeetoForm workspace. |
-| [Remove Team Members](actions/remove-team-members.md) | DELETE |  |
-| [Update Team Member](actions/update-team-member.md) | PUT | Updates an existing team member in NeetoForm. |
+| [Add Team Members](actions/add-team-members.md) | create | Adds team members to a NeetoForm workspace. |
+| [List Team Members](actions/list-team-members.md) | read | Retrieves team members from a NeetoForm workspace. |
+| [Remove Team Members](actions/remove-team-members.md) | delete |  |
+| [Update Team Member](actions/update-team-member.md) | update | Updates an existing team member in NeetoForm. |
 

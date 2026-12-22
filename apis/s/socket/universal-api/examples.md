@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Socket connection described in [aut
 Retrieves current API quota details from Socket.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/socket/latest/actions/get-quota?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/socket/actions/get-quota/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/socket/latest/actions/get-quota?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/socket/actions/get-quota/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,25 +55,29 @@ See the full [Get Quota action reference](actions/get-quota.md), or [try it inte
 Associates a repository label with a Socket repository.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/socket/latest/actions/associate-repository-label" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/socket/actions/associate-repository-label/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "labelId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "labelId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/socket/latest/actions/associate-repository-label', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/socket/actions/associate-repository-label/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "labelId": "string"
+    arguments: {
+      "labelId": "string"
+    }
   })
 });
 

@@ -3,25 +3,27 @@
 Creates a secure push in Password Pusher.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/create-push
+POST https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/create-push/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Password Pusher `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Password Pusher `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/create-push" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/create-push/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "push.payload": "temporary onboarding password"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "push.payload": "temporary onboarding password"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/passwordPusher/latest/actions/create-push', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/passwordPusher/actions/create-push/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/password
   },
   body: JSON.stringify({
     connectionId,
-    "push.payload": "temporary onboarding password"
+    arguments: {
+      "push.payload": "temporary onboarding password"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Stops Retain interventions for a customer in ProfitWell.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/profitWell/latest/actions/stop-retain-for-customer
+POST https://connect.mindcloud.co/v2/universal/apps/profitWell/actions/stop-retain-for-customer/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ProfitWell `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ProfitWell `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/profitWell/latest/actions/stop-retain-for-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/profitWell/actions/stop-retain-for-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": "string",
-  "interventionTypes[]": "reactivation"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "string",
+    "interventionTypes[]": "reactivation"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/profitWell/latest/actions/stop-retain-for-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/profitWell/actions/stop-retain-for-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/profitWe
   },
   body: JSON.stringify({
     connectionId,
-    "customerId": "string",
-    "interventionTypes[]": "reactivation"
+    arguments: {
+      "customerId": "string",
+      "interventionTypes[]": "reactivation"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

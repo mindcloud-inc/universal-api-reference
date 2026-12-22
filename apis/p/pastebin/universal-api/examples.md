@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Pastebin connection described in [a
 Retrieves the current Pastebin user's account details.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pastebin/latest/actions/get-current-user-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pastebin/actions/get-current-user-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pastebin/latest/actions/get-current-user-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pastebin/actions/get-current-user-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,17 +49,19 @@ See the full [Get Current User Details action reference](actions/get-current-use
 Creates a guest paste in Pastebin.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pastebin/latest/actions/create-guest-paste" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pastebin/actions/create-guest-paste/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "pasteContent": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pasteContent": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pastebin/latest/actions/create-guest-paste', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pastebin/actions/create-guest-paste/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -60,7 +69,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pastebin
   },
   body: JSON.stringify({
     connectionId,
-    "pasteContent": "string"
+    arguments: {
+      "pasteContent": "string"
+    }
   })
 });
 

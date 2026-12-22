@@ -7,19 +7,26 @@ These examples use the MindCloud API key and WebinarGeek connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webinarGeek/latest/actions/retrieve-account-metadata?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webinarGeek/actions/retrieve-account-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/webinarGeek/latest/actions/retrieve-account-metadata?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webinarGeek/actions/retrieve-account-metadata/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,19 +54,21 @@ See the full [Retrieve Account Metadata action reference](actions/retrieve-accou
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/webinarGeek/latest/actions/subscribe-to-broadcast" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webinarGeek/actions/subscribe-to-broadcast/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "broadcastId": 1,
-  "firstname": "Ava",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "broadcastId": 1,
+    "firstname": "Ava",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webinarGeek/latest/actions/subscribe-to-broadcast', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webinarGeek/actions/subscribe-to-broadcast/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,9 +76,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/webinarG
   },
   body: JSON.stringify({
     connectionId,
-    "broadcastId": 1,
-    "firstname": "Ava",
-    "email": "ava@example.com"
+    arguments: {
+      "broadcastId": 1,
+      "firstname": "Ava",
+      "email": "ava@example.com"
+    }
   })
 });
 

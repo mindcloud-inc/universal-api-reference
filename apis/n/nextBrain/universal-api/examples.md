@@ -7,19 +7,26 @@ These examples use the MindCloud API key and NextBrain connection described in [
 Retrieves available model IDs from NextBrain.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nextBrain/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextBrain/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nextBrain/latest/actions/list-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextBrain/actions/list-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,21 +49,23 @@ See the full [List Models action reference](actions/list-models.md), or [try it 
 Imports matrix data into a NextBrain dataset.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nextBrain/latest/actions/import-matrix-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextBrain/actions/import-matrix-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "matrix[]": [
-    [
-      "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "matrix[]": [
+      [
+        "string"
+      ]
     ]
-  ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nextBrain/latest/actions/import-matrix-data', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextBrain/actions/import-matrix-data/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -64,7 +73,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nextBrai
   },
   body: JSON.stringify({
     connectionId,
-    "matrix[]": [["string"]]
+    arguments: {
+      "matrix[]": [["string"]]
+    }
   })
 });
 

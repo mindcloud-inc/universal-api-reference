@@ -3,31 +3,33 @@
 Creates a Udio song generation task in Apiframe.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/apiframe/latest/actions/generate-udio-song
+POST https://connect.mindcloud.co/v2/universal/apps/apiframe/actions/generate-udio-song/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Apiframe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Apiframe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/apiframe/latest/actions/generate-udio-song" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apiframe/actions/generate-udio-song/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apiframe/latest/actions/generate-udio-song', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apiframe/actions/generate-udio-song/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 
@@ -36,7 +38,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

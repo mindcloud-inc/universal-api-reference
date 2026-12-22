@@ -11,220 +11,225 @@ Access Nautical marketplace data through the authenticated Traide GraphQL API us
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Orders](actions/list-orders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nautical/latest/actions/list-orders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nautical/actions/list-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (34)
 
 ### App
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Apps](actions/list-apps.md) | GET | Retrieves a list of apps from Nautical. |
+| [List Apps](actions/list-apps.md) | read | Retrieves a list of apps from Nautical. |
 
 ### Attribute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Attributes](actions/list-attributes.md) | GET | Retrieves a list of attributes from Nautical. |
+| [List Attributes](actions/list-attributes.md) | read | Retrieves a list of attributes from Nautical. |
 
 ### Attribute Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Attribute Values](actions/list-attribute-values.md) | GET | Retrieves a list of attribute values from Nautical. |
+| [List Attribute Values](actions/list-attribute-values.md) | read | Retrieves a list of attribute values from Nautical. |
 
 ### Avalara Request Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Avalara Request Logs](actions/list-avalara-request-logs.md) | GET | Retrieves a list of Avalara request logs from Nautical. |
+| [List Avalara Request Logs](actions/list-avalara-request-logs.md) | read | Retrieves a list of Avalara request logs from Nautical. |
 
 ### Checkout Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Checkout Events](actions/list-checkout-events.md) | GET | Retrieves a list of checkout events from Nautical. |
+| [List Checkout Events](actions/list-checkout-events.md) | read | Retrieves a list of checkout events from Nautical. |
 
 ### Checkout Line
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Checkout Lines](actions/list-checkout-lines.md) | GET | Retrieves a list of checkout lines from Nautical. |
+| [List Checkout Lines](actions/list-checkout-lines.md) | read | Retrieves a list of checkout lines from Nautical. |
 
 ### Checkouts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Checkouts](actions/list-checkouts.md) | GET | Retrieves a list of checkouts from Nautical. |
+| [List Checkouts](actions/list-checkouts.md) | read | Retrieves a list of checkouts from Nautical. |
 
 ### Collections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collections](actions/list-collections.md) | GET | Retrieves a list of collections from Nautical. |
+| [List Collections](actions/list-collections.md) | read | Retrieves a list of collections from Nautical. |
 
 ### Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Content](actions/list-content.md) | GET | Retrieves a list of content from Nautical. |
+| [List Content](actions/list-content.md) | read | Retrieves a list of content from Nautical. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves a list of countries from Nautical. |
+| [List Countries](actions/list-countries.md) | read | Retrieves a list of countries from Nautical. |
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves a list of currencies from Nautical. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves a list of currencies from Nautical. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customers](actions/list-customers.md) | GET | Retrieves a list of customers from Nautical. |
+| [List Customers](actions/list-customers.md) | read | Retrieves a list of customers from Nautical. |
 
 ### Digital Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Digital Contents](actions/list-digital-contents.md) | GET | Retrieves a list of digital contents from Nautical. |
+| [List Digital Contents](actions/list-digital-contents.md) | read | Retrieves a list of digital contents from Nautical. |
 
 ### Draft Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Draft Orders](actions/list-draft-orders.md) | GET | Retrieves a list of draft orders from Nautical. |
+| [List Draft Orders](actions/list-draft-orders.md) | read | Retrieves a list of draft orders from Nautical. |
 
 ### Email Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Email Logs](actions/list-email-logs.md) | GET | Retrieves a list of email logs from Nautical. |
+| [List Email Logs](actions/list-email-logs.md) | read | Retrieves a list of email logs from Nautical. |
 
 ### Email Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Email Templates](actions/list-email-templates.md) | GET | Retrieves a list of email templates from Nautical. |
+| [List Email Templates](actions/list-email-templates.md) | read | Retrieves a list of email templates from Nautical. |
 
 ### Export File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Export Files](actions/list-export-files.md) | GET | Retrieves a list of export files from Nautical. |
+| [List Export Files](actions/list-export-files.md) | read | Retrieves a list of export files from Nautical. |
 
 ### Import File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Import Files](actions/list-import-files.md) | GET | Retrieves a list of import files from Nautical. |
+| [List Import Files](actions/list-import-files.md) | read | Retrieves a list of import files from Nautical. |
 
 ### Marketplace Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Marketplace Subscriptions](actions/list-marketplace-subscriptions.md) | GET | Retrieves a list of marketplace subscriptions from Nautical. |
+| [List Marketplace Subscriptions](actions/list-marketplace-subscriptions.md) | read | Retrieves a list of marketplace subscriptions from Nautical. |
 
 ### Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Media](actions/list-media.md) | GET | Retrieves a list of media from Nautical. |
+| [List Media](actions/list-media.md) | read | Retrieves a list of media from Nautical. |
 
 ### Menu
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Menus](actions/list-menus.md) | GET | Retrieves a list of menus from Nautical. |
+| [List Menus](actions/list-menus.md) | read | Retrieves a list of menus from Nautical. |
 
 ### Menu Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Menu Items](actions/list-menu-items.md) | GET | Retrieves a list of menu items from Nautical. |
+| [List Menu Items](actions/list-menu-items.md) | read | Retrieves a list of menu items from Nautical. |
 
 ### Nautical Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Nautical Orders](actions/list-nautical-orders.md) | GET | Retrieves a list of Nautical orders. |
+| [List Nautical Orders](actions/list-nautical-orders.md) | read | Retrieves a list of Nautical orders. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Orders](actions/list-orders.md) | GET | Retrieves a list of orders from Nautical. |
+| [List Orders](actions/list-orders.md) | read | Retrieves a list of orders from Nautical. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payments](actions/list-payments.md) | GET | Retrieves a list of payments from Nautical. |
+| [List Payments](actions/list-payments.md) | read | Retrieves a list of payments from Nautical. |
 
 ### Payout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payouts](actions/list-payouts.md) | GET | Retrieves a list of payouts from Nautical. |
+| [List Payouts](actions/list-payouts.md) | read | Retrieves a list of payouts from Nautical. |
 
 ### Permission Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Permission Groups](actions/list-permission-groups.md) | GET | Retrieves a list of permission groups from Nautical. |
+| [List Permission Groups](actions/list-permission-groups.md) | read | Retrieves a list of permission groups from Nautical. |
 
 ### Plugin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Plugins](actions/list-plugins.md) | GET | Retrieves a list of plugins from Nautical. |
+| [List Plugins](actions/list-plugins.md) | read | Retrieves a list of plugins from Nautical. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET | Retrieves a list of products from Nautical. |
+| [List Products](actions/list-products.md) | read | Retrieves a list of products from Nautical. |
 
 ### Product Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Product Types](actions/list-product-types.md) | GET | Retrieves a list of product types from Nautical. |
+| [List Product Types](actions/list-product-types.md) | read | Retrieves a list of product types from Nautical. |
 
 ### Product Variant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Product Variants](actions/list-product-variants.md) | GET | Retrieves a list of product variants from Nautical. |
+| [List Product Variants](actions/list-product-variants.md) | read | Retrieves a list of product variants from Nautical. |
 
 ### Refund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Refunds](actions/list-refunds.md) | GET | Retrieves a list of refunds from Nautical. |
+| [List Refunds](actions/list-refunds.md) | read | Retrieves a list of refunds from Nautical. |
 
 ### Return
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Returns](actions/list-returns.md) | GET | Retrieves a list of returns from Nautical. |
+| [List Returns](actions/list-returns.md) | read | Retrieves a list of returns from Nautical. |
 
 ### Sale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sales](actions/list-sales.md) | GET | Retrieves a list of sales from Nautical. |
+| [List Sales](actions/list-sales.md) | read | Retrieves a list of sales from Nautical. |
 

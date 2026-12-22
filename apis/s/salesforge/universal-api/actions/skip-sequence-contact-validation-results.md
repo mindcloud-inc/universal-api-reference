@@ -3,35 +3,39 @@
 Skips sequence contact validation results in Salesforge.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/skip-sequence-contact-validation-results
+POST https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/skip-sequence-contact-validation-results/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Salesforge `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Salesforge `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/skip-sequence-contact-validation-results" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/skip-sequence-contact-validation-results/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceID": "wks_989gtkhm1ir6z8hdv3gjn",
-  "sequenceID": "seq_123456"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceID": "wks_989gtkhm1ir6z8hdv3gjn",
+    "sequenceID": "seq_123456"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/skip-sequence-contact-validation-results', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/skip-sequence-contact-validation-results/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceID": "wks_989gtkhm1ir6z8hdv3gjn",
-    "sequenceID": "seq_123456"
+    arguments: {
+      "workspaceID": "wks_989gtkhm1ir6z8hdv3gjn",
+      "sequenceID": "seq_123456"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

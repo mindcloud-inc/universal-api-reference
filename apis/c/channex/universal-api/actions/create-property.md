@@ -3,25 +3,27 @@
 Creates a new property in Channex.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/channex/latest/actions/create-property
+POST https://connect.mindcloud.co/v2/universal/apps/channex/actions/create-property/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Channex `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Channex `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/channex/latest/actions/create-property" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/channex/actions/create-property/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "property": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "property": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/channex/latest/actions/create-property', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/channex/actions/create-property/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/channex/
   },
   body: JSON.stringify({
     connectionId,
-    "property": {}
+    arguments: {
+      "property": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

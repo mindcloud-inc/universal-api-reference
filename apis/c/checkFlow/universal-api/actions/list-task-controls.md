@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/list-task-controls
+POST https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/list-task-controls/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CheckFlow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CheckFlow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/list-task-controls?connectionId=$CONNECTION_ID&taskKey=07072bc4-f1eb-4536-819a-1ddb7dc109a1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/list-task-controls/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskKey": "07072bc4-f1eb-4536-819a-1ddb7dc109a1"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "taskKey": "07072bc4-f1eb-4536-819a-1ddb7dc109a1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/checkFlow/latest/actions/list-task-controls?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkFlow/actions/list-task-controls/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "taskKey": "07072bc4-f1eb-4536-819a-1ddb7dc109a1"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

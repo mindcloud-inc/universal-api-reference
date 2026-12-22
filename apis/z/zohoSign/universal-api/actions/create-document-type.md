@@ -3,27 +3,29 @@
 Creates a document type in Zoho Sign.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoSign/latest/actions/create-document-type
+POST https://connect.mindcloud.co/v2/universal/apps/zohoSign/actions/create-document-type/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Sign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Sign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoSign/latest/actions/create-document-type" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoSign/actions/create-document-type/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": {},
-  "data.requestTypes": {},
-  "data.requestTypes.requestTypeName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": {},
+    "data.requestTypes": {},
+    "data.requestTypes.requestTypeName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoSign/latest/actions/create-document-type', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoSign/actions/create-document-type/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoSign
   },
   body: JSON.stringify({
     connectionId,
-    "data": {},
-    "data.requestTypes": {},
-    "data.requestTypes.requestTypeName": "Ava Chen"
+    arguments: {
+      "data": {},
+      "data.requestTypes": {},
+      "data.requestTypes.requestTypeName": "Ava Chen"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

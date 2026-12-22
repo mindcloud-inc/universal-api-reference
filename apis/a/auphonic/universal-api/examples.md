@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Auphonic connection described in [a
 Retrieves current user account info from Auphonic.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/auphonic/latest/actions/get-current-user-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/auphonic/actions/get-current-user-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/auphonic/latest/actions/get-current-user-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/auphonic/actions/get-current-user-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,17 +66,19 @@ See the full [Get Current User Account Info action reference](actions/get-curren
 Creates a new preset in Auphonic.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/auphonic/latest/actions/create-preset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/auphonic/actions/create-preset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "presetName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "presetName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/auphonic/latest/actions/create-preset', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/auphonic/actions/create-preset/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,7 +86,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/auphonic
   },
   body: JSON.stringify({
     connectionId,
-    "presetName": "Ava Chen"
+    arguments: {
+      "presetName": "Ava Chen"
+    }
   })
 });
 

@@ -3,40 +3,20 @@
 Creates an embeddable document from a RightSignature reusable template.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rightSignature/latest/actions/embed-document-from-reusable-template
+POST https://connect.mindcloud.co/v2/universal/apps/rightSignature/actions/embed-document-from-reusable-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RightSignature `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RightSignature `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rightSignature/latest/actions/embed-document-from-reusable-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rightSignature/actions/embed-document-from-reusable-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "roles": {},
-  "roles.name": "Ava Chen",
-  "roles.signerName": "Ava Chen",
-  "apiEmbedWidth": "string",
-  "apiEmbedHeight": "string",
-  "mergeFieldValues.value": "string",
-  "expiresIn": "string",
-  "id": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rightSignature/latest/actions/embed-document-from-reusable-template', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "name": "Ava Chen",
     "roles": {},
     "roles.name": "Ava Chen",
@@ -46,6 +26,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rightSig
     "mergeFieldValues.value": "string",
     "expiresIn": "string",
     "id": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rightSignature/actions/embed-document-from-reusable-template/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "Ava Chen",
+      "roles": {},
+      "roles.name": "Ava Chen",
+      "roles.signerName": "Ava Chen",
+      "apiEmbedWidth": "string",
+      "apiEmbedHeight": "string",
+      "mergeFieldValues.value": "string",
+      "expiresIn": "string",
+      "id": "string"
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

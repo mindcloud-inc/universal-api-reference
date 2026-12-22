@@ -7,20 +7,30 @@ These examples use the MindCloud API key and ChangeCrab connection described in 
 Retrieves a changelog from ChangeCrab.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/get-changelog?connectionId=$CONNECTION_ID&id=e.g.%20product-updates" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/get-changelog/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "e.g. product-updates"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "e.g. product-updates"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/get-changelog?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/get-changelog/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "e.g. product-updates"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,18 +74,20 @@ See the full [Get Changelog action reference](actions/get-changelog.md), or [try
 Creates a new changelog in ChangeCrab.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/create-changelog" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/create-changelog/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "e.g. Product Updates",
-  "team": "e.g. 101038"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "e.g. Product Updates",
+    "team": "e.g. 101038"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/create-changelog', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/create-changelog/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,8 +95,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/changeCr
   },
   body: JSON.stringify({
     connectionId,
-    "name": "e.g. Product Updates",
-    "team": "e.g. 101038"
+    arguments: {
+      "name": "e.g. Product Updates",
+      "team": "e.g. 101038"
+    }
   })
 });
 

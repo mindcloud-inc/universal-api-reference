@@ -3,30 +3,32 @@
 Creates a new event listener in mintBlue.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mintBlue/latest/actions/create-event-listener
+POST https://connect.mindcloud.co/v2/universal/apps/mintBlue/actions/create-event-listener/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a mintBlue `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a mintBlue `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mintBlue/latest/actions/create-event-listener" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mintBlue/actions/create-event-listener/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "params.name": "Ava Chen",
-  "params.trigger.type": "string",
-  "params.trigger.options": {},
-  "params.actions[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "params.name": "Ava Chen",
+    "params.trigger.type": "string",
+    "params.trigger.options": {},
+    "params.actions[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mintBlue/latest/actions/create-event-listener', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mintBlue/actions/create-event-listener/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mintBlue
   },
   body: JSON.stringify({
     connectionId,
-    "params.name": "Ava Chen",
-    "params.trigger.type": "string",
-    "params.trigger.options": {},
-    "params.actions[]": [{}]
+    arguments: {
+      "params.name": "Ava Chen",
+      "params.trigger.type": "string",
+      "params.trigger.options": {},
+      "params.actions[]": [{}]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

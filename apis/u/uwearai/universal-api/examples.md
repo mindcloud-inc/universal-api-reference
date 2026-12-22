@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Uwear.ai connection described in [a
 Retrieves clothing items from Uwear.ai.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/get-all-clothing-items?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/get-all-clothing-items/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/get-all-clothing-items?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/get-all-clothing-items/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,18 +62,20 @@ See the full [Get All Clothing Items action reference](actions/get-all-clothing-
 Creates an avatar generation in Uwear.ai.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/create-avatar" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/create-avatar/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "num_images": "1",
-  "prompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "num_images": "1",
+    "prompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/create-avatar', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/create-avatar/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,8 +83,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uwearai/
   },
   body: JSON.stringify({
     connectionId,
-    "num_images": "1",
-    "prompt": "string"
+    arguments: {
+      "num_images": "1",
+      "prompt": "string"
+    }
   })
 });
 

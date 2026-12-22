@@ -3,29 +3,31 @@
 Creates a new client in Envoice.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/envoice/latest/actions/create-client
+POST https://connect.mindcloud.co/v2/universal/apps/envoice/actions/create-client/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Envoice `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Envoice `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/envoice/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/envoice/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "clientCurrencyId": 1,
-  "clientCountryId": 1,
-  "uiLanguageId": 1,
-  "name": "Ava Chen",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "clientCurrencyId": 1,
+    "clientCountryId": 1,
+    "uiLanguageId": 1,
+    "name": "Ava Chen",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/envoice/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/envoice/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/envoice/
   },
   body: JSON.stringify({
     connectionId,
-    "clientCurrencyId": 1,
-    "clientCountryId": 1,
-    "uiLanguageId": 1,
-    "name": "Ava Chen",
-    "email": "ava@example.com"
+    arguments: {
+      "clientCurrencyId": 1,
+      "clientCountryId": 1,
+      "uiLanguageId": 1,
+      "name": "Ava Chen",
+      "email": "ava@example.com"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

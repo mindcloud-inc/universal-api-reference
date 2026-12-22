@@ -3,35 +3,39 @@
 Updates an existing subscription in Signaturit.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/signaturit/latest/actions/update-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/signaturit/actions/update-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Signaturit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Signaturit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/signaturit/latest/actions/update-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signaturit/actions/update-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "d4c2a480-22f1-11f1-b406-066f594717e9",
-  "url": "https://httpbin.org/post.json?updated=1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "d4c2a480-22f1-11f1-b406-066f594717e9",
+    "url": "https://httpbin.org/post.json?updated=1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signaturit/latest/actions/update-subscription', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signaturit/actions/update-subscription/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "d4c2a480-22f1-11f1-b406-066f594717e9",
-    "url": "https://httpbin.org/post.json?updated=1"
+    arguments: {
+      "id": "d4c2a480-22f1-11f1-b406-066f594717e9",
+      "url": "https://httpbin.org/post.json?updated=1"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

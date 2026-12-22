@@ -3,29 +3,40 @@
 Removes a user from a Reach360 learning path.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/reach360/latest/actions/unenroll-user-from-learning-path
+POST https://connect.mindcloud.co/v2/universal/apps/reach360/actions/unenroll-user-from-learning-path/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Reach360 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Reach360 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/reach360/latest/actions/unenroll-user-from-learning-path?connectionId=$CONNECTION_ID&learningPathId=string&userId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reach360/actions/unenroll-user-from-learning-path/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "learningPathId": "string",
+    "userId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "learningPathId": "string",
-  "userId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/reach360/latest/actions/unenroll-user-from-learning-path?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reach360/actions/unenroll-user-from-learning-path/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "learningPathId": "string",
+      "userId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

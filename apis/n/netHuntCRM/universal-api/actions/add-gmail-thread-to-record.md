@@ -3,35 +3,39 @@
 Adds a Gmail thread to a NetHunt CRM record.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/netHuntCRM/latest/actions/add-gmail-thread-to-record
+POST https://connect.mindcloud.co/v2/universal/apps/netHuntCRM/actions/add-gmail-thread-to-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NetHunt CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NetHunt CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/netHuntCRM/latest/actions/add-gmail-thread-to-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/netHuntCRM/actions/add-gmail-thread-to-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "gmailThreadId": "string",
-  "recordId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "gmailThreadId": "string",
+    "recordId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/netHuntCRM/latest/actions/add-gmail-thread-to-record', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/netHuntCRM/actions/add-gmail-thread-to-record/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "gmailThreadId": "string",
-    "recordId": "string"
+    arguments: {
+      "gmailThreadId": "string",
+      "recordId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

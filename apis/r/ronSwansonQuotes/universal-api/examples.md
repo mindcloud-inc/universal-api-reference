@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Ron Swanson Quotes connection descr
 Retrieves multiple Ron Swanson quotes.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ronSwansonQuotes/latest/actions/get-quotes?connectionId=$CONNECTION_ID&count=2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ronSwansonQuotes/actions/get-quotes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "count": "2"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "count": "2"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ronSwansonQuotes/latest/actions/get-quotes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ronSwansonQuotes/actions/get-quotes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "count": "2"
+    }
+  })
 });
 
 const { success, data } = await response.json();

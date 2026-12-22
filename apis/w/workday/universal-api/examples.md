@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Workday connection described in [au
 List workers from Workday Time Tracking with optional name or worker ID search, visibility filtering, and pagination.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/workday/latest/actions/get-workers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/workday/actions/get-workers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/workday/latest/actions/get-workers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/workday/actions/get-workers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,17 +65,19 @@ See the full [Get Workers action reference](actions/get-workers.md), or [try it 
 Create a worker time block in Workday Time Tracking for a specific worker using either quantity-based or clock-in and clock-out entry fields.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/workday/latest/actions/create-timesheet-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/workday/actions/create-timesheet-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workerId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workerId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/workday/latest/actions/create-timesheet-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/workday/actions/create-timesheet-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,7 +85,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/workday/
   },
   body: JSON.stringify({
     connectionId,
-    "workerId": "string"
+    arguments: {
+      "workerId": "string"
+    }
   })
 });
 

@@ -11,90 +11,95 @@ Manage orders, inventory, shipments, and ecommerce operations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Order Sources](actions/get-order-sources.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/baseLinker/latest/actions/get-order-sources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/baseLinker/actions/get-order-sources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Inventories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inventories](actions/get-inventories.md) | GET | Retrieves inventories from BaseLinker. |
+| [Get Inventories](actions/get-inventories.md) | read | Retrieves inventories from BaseLinker. |
 
 ### Order Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Order Product](actions/add-order-product.md) | POST | Adds a product to an order in BaseLinker. |
-| [Delete Order Product](actions/delete-order-product.md) | DELETE | Deletes a product from an order in BaseLinker. |
-| [Set Order Product Fields](actions/set-order-product-fields.md) | PUT | Updates order product fields in BaseLinker. |
+| [Add Order Product](actions/add-order-product.md) | create | Adds a product to an order in BaseLinker. |
+| [Delete Order Product](actions/delete-order-product.md) | delete | Deletes a product from an order in BaseLinker. |
+| [Set Order Product Fields](actions/set-order-product-fields.md) | update | Updates order product fields in BaseLinker. |
 
 ### Order Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Sources](actions/get-order-sources.md) | GET | Retrieves order sources from BaseLinker. |
+| [Get Order Sources](actions/get-order-sources.md) | read | Retrieves order sources from BaseLinker. |
 
 ### Order Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Statuses](actions/get-order-statuses.md) | GET | Retrieves order statuses from BaseLinker. |
+| [Get Order Statuses](actions/get-order-statuses.md) | read | Retrieves order statuses from BaseLinker. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Orders](actions/get-orders.md) | GET | Retrieves orders from BaseLinker. |
-| [Get Orders by Email](actions/get-orders-by-email.md) | GET | Finds orders in BaseLinker by email address. |
-| [Set Order Fields](actions/set-order-fields.md) | PUT | Updates order fields in BaseLinker. |
-| [Set Order Status](actions/set-order-status.md) | PUT | Updates an order status in BaseLinker. |
-| [Set Order Statuses](actions/set-order-statuses.md) | PUT | Updates multiple order statuses in BaseLinker. |
+| [Get Orders](actions/get-orders.md) | read | Retrieves orders from BaseLinker. |
+| [Get Orders by Email](actions/get-orders-by-email.md) | read | Finds orders in BaseLinker by email address. |
+| [Set Order Fields](actions/set-order-fields.md) | update | Updates order fields in BaseLinker. |
+| [Set Order Status](actions/set-order-status.md) | update | Updates an order status in BaseLinker. |
+| [Set Order Statuses](actions/set-order-statuses.md) | update | Updates multiple order statuses in BaseLinker. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Payments History](actions/get-order-payments-history.md) | GET | Retrieves payment history for an order in BaseLinker. |
-| [Set Order Payment](actions/set-order-payment.md) | PUT | Updates order payment details in BaseLinker. |
+| [Get Order Payments History](actions/get-order-payments-history.md) | read | Retrieves payment history for an order in BaseLinker. |
+| [Set Order Payment](actions/set-order-payment.md) | update | Updates order payment details in BaseLinker. |
 
 ### Product Stock
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inventory Products Stock](actions/get-inventory-products-stock.md) | GET | Retrieves inventory product stock from BaseLinker. |
-| [Update Inventory Products Stock](actions/update-inventory-products-stock.md) | PUT | Updates inventory product stock in BaseLinker. |
+| [Get Inventory Products Stock](actions/get-inventory-products-stock.md) | read | Retrieves inventory product stock from BaseLinker. |
+| [Update Inventory Products Stock](actions/update-inventory-products-stock.md) | update | Updates inventory product stock in BaseLinker. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inventory Products Data](actions/get-inventory-products-data.md) | GET | Retrieves inventory product details from BaseLinker. |
-| [Get Inventory Products List](actions/get-inventory-products-list.md) | GET | Retrieves basic inventory product data from BaseLinker. |
-| [Get Inventory Products Prices](actions/get-inventory-products-prices.md) | GET | Retrieves inventory product prices from BaseLinker. |
-| [Update Inventory Products Prices](actions/update-inventory-products-prices.md) | PUT | Updates inventory product prices in BaseLinker. |
+| [Get Inventory Products Data](actions/get-inventory-products-data.md) | read | Retrieves inventory product details from BaseLinker. |
+| [Get Inventory Products List](actions/get-inventory-products-list.md) | read | Retrieves basic inventory product data from BaseLinker. |
+| [Get Inventory Products Prices](actions/get-inventory-products-prices.md) | read | Retrieves inventory product prices from BaseLinker. |
+| [Update Inventory Products Prices](actions/update-inventory-products-prices.md) | update | Updates inventory product prices in BaseLinker. |
 
 ### Shipments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Package](actions/create-package.md) | POST | Creates a shipping package in BaseLinker. |
-| [Get Courier Accounts](actions/get-courier-accounts.md) | GET | Retrieves courier accounts from BaseLinker. |
-| [Get Couriers List](actions/get-couriers-list.md) | GET | Retrieves couriers from BaseLinker. |
-| [Get Order Packages](actions/get-order-packages.md) | GET | Retrieves packages for an order from BaseLinker. |
+| [Create Package](actions/create-package.md) | create | Creates a shipping package in BaseLinker. |
+| [Get Courier Accounts](actions/get-courier-accounts.md) | read | Retrieves courier accounts from BaseLinker. |
+| [Get Couriers List](actions/get-couriers-list.md) | read | Retrieves couriers from BaseLinker. |
+| [Get Order Packages](actions/get-order-packages.md) | read | Retrieves packages for an order from BaseLinker. |
 
 ### Warehouses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inventory Warehouses](actions/get-inventory-warehouses.md) | GET | Retrieves inventory warehouses from BaseLinker. |
+| [Get Inventory Warehouses](actions/get-inventory-warehouses.md) | read | Retrieves inventory warehouses from BaseLinker. |
 

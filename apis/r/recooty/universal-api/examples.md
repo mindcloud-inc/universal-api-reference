@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Recooty connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/recooty/latest/actions/list-jobs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recooty/actions/list-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/recooty/latest/actions/list-jobs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recooty/actions/list-jobs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,22 +57,24 @@ See the full [List Jobs action reference](actions/list-jobs.md), or [try it inte
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/recooty/latest/actions/create-application" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recooty/actions/create-application/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jobId": "string",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "email": "ava@example.com",
-  "mobileNumber": "string",
-  "resume": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "string",
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "email": "ava@example.com",
+    "mobileNumber": "string",
+    "resume": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recooty/latest/actions/create-application', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recooty/actions/create-application/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -73,12 +82,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/recooty/
   },
   body: JSON.stringify({
     connectionId,
-    "jobId": "string",
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "email": "ava@example.com",
-    "mobileNumber": "string",
-    "resume": "string"
+    arguments: {
+      "jobId": "string",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "email": "ava@example.com",
+      "mobileNumber": "string",
+      "resume": "string"
+    }
   })
 });
 

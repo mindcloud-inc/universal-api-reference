@@ -3,37 +3,41 @@
 Updates subscriber custom fields by Facebook Messenger user ID in BotHelp.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/botHelp/latest/actions/update-messenger-subscriber-custom-fields
+POST https://connect.mindcloud.co/v2/universal/apps/botHelp/actions/update-messenger-subscriber-custom-fields/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BotHelp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BotHelp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/botHelp/latest/actions/update-messenger-subscriber-custom-fields" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botHelp/actions/update-messenger-subscriber-custom-fields/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "messenger_user_id": "string",
-  "operations[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "messenger_user_id": "string",
+    "operations[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botHelp/latest/actions/update-messenger-subscriber-custom-fields', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botHelp/actions/update-messenger-subscriber-custom-fields/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "messenger_user_id": "string",
-    "operations[]": [{}]
+    arguments: {
+      "messenger_user_id": "string",
+      "operations[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

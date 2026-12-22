@@ -3,26 +3,28 @@
 Creates a keyframed image-to-video task in PiAPI/Wanx.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIWanx/latest/actions/create-image-to-video-keyframe
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIWanx/actions/create-image-to-video-keyframe/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/Wanx `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/Wanx `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIWanx/latest/actions/create-image-to-video-keyframe" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIWanx/actions/create-image-to-video-keyframe/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.start_image": "https://i.ibb.co/wbw9GLY/girl.webp",
-  "input.end_image": "https://i.ibb.co/wbw9GLY/girl.webp"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.start_image": "https://i.ibb.co/wbw9GLY/girl.webp",
+    "input.end_image": "https://i.ibb.co/wbw9GLY/girl.webp"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIWanx/latest/actions/create-image-to-video-keyframe', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIWanx/actions/create-image-to-video-keyframe/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIWan
   },
   body: JSON.stringify({
     connectionId,
-    "input.start_image": "https://i.ibb.co/wbw9GLY/girl.webp",
-    "input.end_image": "https://i.ibb.co/wbw9GLY/girl.webp"
+    arguments: {
+      "input.start_image": "https://i.ibb.co/wbw9GLY/girl.webp",
+      "input.end_image": "https://i.ibb.co/wbw9GLY/girl.webp"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

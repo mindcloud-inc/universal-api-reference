@@ -3,33 +3,37 @@
 Updates an existing call setting in CallTrackingMetrics.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/callTrackingMetrics/latest/actions/update-call-setting
+POST https://connect.mindcloud.co/v2/universal/apps/callTrackingMetrics/actions/update-call-setting/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CallTrackingMetrics `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CallTrackingMetrics `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/callTrackingMetrics/latest/actions/update-call-setting" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callTrackingMetrics/actions/update-call-setting/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "callSettingId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "callSettingId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/callTrackingMetrics/latest/actions/update-call-setting', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callTrackingMetrics/actions/update-call-setting/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "callSettingId": "string"
+    arguments: {
+      "callSettingId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

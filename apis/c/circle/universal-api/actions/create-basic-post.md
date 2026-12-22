@@ -3,27 +3,29 @@
 Creates a new basic post in Circle.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/circle/latest/actions/create-basic-post
+POST https://connect.mindcloud.co/v2/universal/apps/circle/actions/create-basic-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Circle `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Circle `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/circle/latest/actions/create-basic-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circle/actions/create-basic-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "spaceId": 1,
-  "name": "Ava Chen",
-  "body": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spaceId": 1,
+    "name": "Ava Chen",
+    "body": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/circle/latest/actions/create-basic-post', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circle/actions/create-basic-post/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/circle/l
   },
   body: JSON.stringify({
     connectionId,
-    "spaceId": 1,
-    "name": "Ava Chen",
-    "body": "string"
+    arguments: {
+      "spaceId": 1,
+      "name": "Ava Chen",
+      "body": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates an async content comments fetch request in InsightIQ.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/create-async-content-comments-fetch
+POST https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/create-async-content-comments-fetch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InsightIQ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InsightIQ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/create-async-content-comments-fetch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/create-async-content-comments-fetch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contentUrl": "https://example.com",
-  "workPlatformId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contentUrl": "https://example.com",
+    "workPlatformId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/insightIQ/latest/actions/create-async-content-comments-fetch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/insightIQ/actions/create-async-content-comments-fetch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/insightI
   },
   body: JSON.stringify({
     connectionId,
-    "contentUrl": "https://example.com",
-    "workPlatformId": "string"
+    arguments: {
+      "contentUrl": "https://example.com",
+      "workPlatformId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

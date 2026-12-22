@@ -3,43 +3,47 @@
 Updates an existing post in ChangeCrab.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/update-post
+POST https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/update-post/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChangeCrab `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChangeCrab `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/update-post" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/update-post/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "e.g. product-updates",
-  "postId": "e.g. 12345",
-  "summary": "e.g. Released SSO support",
-  "markdown": "Write the release notes in Markdown.",
-  "public": "1",
-  "team": "e.g. 101038"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/changeCrab/latest/actions/update-post', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "id": "e.g. product-updates",
     "postId": "e.g. 12345",
     "summary": "e.g. Released SSO support",
     "markdown": "Write the release notes in Markdown.",
     "public": "1",
     "team": "e.g. 101038"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/changeCrab/actions/update-post/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "e.g. product-updates",
+      "postId": "e.g. 12345",
+      "summary": "e.g. Released SSO support",
+      "markdown": "Write the release notes in Markdown.",
+      "public": "1",
+      "team": "e.g. 101038"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

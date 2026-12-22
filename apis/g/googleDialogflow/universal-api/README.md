@@ -11,101 +11,110 @@ Build and manage Google Dialogflow CX conversational agents, flows, intents, ent
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Locations](actions/list-locations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/list-locations?connectionId=$CONNECTION_ID&limit=25&offset=0&name=projects%2Fmy-project" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/list-locations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "projects/my-project"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agent](actions/create-agent.md) | POST | Creates a new agent in Google Dialogflow. |
-| [Delete Agent](actions/delete-agent.md) | DELETE | Deletes an existing agent from Google Dialogflow. |
-| [Export Agent](actions/export-agent.md) | GET | Exports an agent from Google Dialogflow. |
-| [Get Agent](actions/get-agent.md) | GET | Retrieves an agent from Google Dialogflow. |
-| [List Agents](actions/list-agents.md) | GET | Retrieves agents from Google Dialogflow. |
-| [Update Agent](actions/update-agent.md) | PUT | Updates an existing agent in Google Dialogflow. |
-| [Validate Agent](actions/validate-agent.md) | GET | Validates an agent in Google Dialogflow. |
+| [Create Agent](actions/create-agent.md) | create | Creates a new agent in Google Dialogflow. |
+| [Delete Agent](actions/delete-agent.md) | delete | Deletes an existing agent from Google Dialogflow. |
+| [Export Agent](actions/export-agent.md) | read | Exports an agent from Google Dialogflow. |
+| [Get Agent](actions/get-agent.md) | read | Retrieves an agent from Google Dialogflow. |
+| [List Agents](actions/list-agents.md) | read | Retrieves agents from Google Dialogflow. |
+| [Update Agent](actions/update-agent.md) | update | Updates an existing agent in Google Dialogflow. |
+| [Validate Agent](actions/validate-agent.md) | read | Validates an agent in Google Dialogflow. |
 
 ### Agent Validation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agent Validation Result](actions/get-agent-validation-result.md) | GET | Retrieves an agent validation result from Google Dialogflow. |
+| [Get Agent Validation Result](actions/get-agent-validation-result.md) | read | Retrieves an agent validation result from Google Dialogflow. |
 
 ### Entity Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Entity Type](actions/create-entity-type.md) | POST | Creates a new entity type in Google Dialogflow. |
-| [Delete Entity Type](actions/delete-entity-type.md) | DELETE | Deletes an existing entity type from Google Dialogflow. |
-| [Get Entity Type](actions/get-entity-type.md) | GET | Retrieves an entity type from Google Dialogflow. |
-| [List Entity Types](actions/list-entity-types.md) | GET | Retrieves entity types from Google Dialogflow. |
-| [Update Entity Type](actions/update-entity-type.md) | PUT | Updates an existing entity type in Google Dialogflow. |
+| [Create Entity Type](actions/create-entity-type.md) | create | Creates a new entity type in Google Dialogflow. |
+| [Delete Entity Type](actions/delete-entity-type.md) | delete | Deletes an existing entity type from Google Dialogflow. |
+| [Get Entity Type](actions/get-entity-type.md) | read | Retrieves an entity type from Google Dialogflow. |
+| [List Entity Types](actions/list-entity-types.md) | read | Retrieves entity types from Google Dialogflow. |
+| [Update Entity Type](actions/update-entity-type.md) | update | Updates an existing entity type in Google Dialogflow. |
 
 ### Flow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Flow](actions/create-flow.md) | POST | Creates a new flow in Google Dialogflow. |
-| [Delete Flow](actions/delete-flow.md) | DELETE | Deletes an existing flow from Google Dialogflow. |
-| [Export Flow](actions/export-flow.md) | GET | Exports a flow from Google Dialogflow. |
-| [Get Flow](actions/get-flow.md) | GET | Retrieves a flow from Google Dialogflow. |
-| [Import Flow](actions/import-flow.md) | POST | Imports a flow into Google Dialogflow. |
-| [List Flows](actions/list-flows.md) | GET | Retrieves flows from Google Dialogflow. |
-| [Train Flow](actions/train-flow.md) | PUT | Trains a flow in Google Dialogflow. |
-| [Update Flow](actions/update-flow.md) | PUT | Updates an existing flow in Google Dialogflow. |
-| [Validate Flow](actions/validate-flow.md) | GET | Validates a flow in Google Dialogflow. |
+| [Create Flow](actions/create-flow.md) | create | Creates a new flow in Google Dialogflow. |
+| [Delete Flow](actions/delete-flow.md) | delete | Deletes an existing flow from Google Dialogflow. |
+| [Export Flow](actions/export-flow.md) | read | Exports a flow from Google Dialogflow. |
+| [Get Flow](actions/get-flow.md) | read | Retrieves a flow from Google Dialogflow. |
+| [Import Flow](actions/import-flow.md) | create | Imports a flow into Google Dialogflow. |
+| [List Flows](actions/list-flows.md) | read | Retrieves flows from Google Dialogflow. |
+| [Train Flow](actions/train-flow.md) | update | Trains a flow in Google Dialogflow. |
+| [Update Flow](actions/update-flow.md) | update | Updates an existing flow in Google Dialogflow. |
+| [Validate Flow](actions/validate-flow.md) | read | Validates a flow in Google Dialogflow. |
 
 ### Flow Validation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Flow Validation Result](actions/get-flow-validation-result.md) | GET | Retrieves a flow validation result from Google Dialogflow. |
+| [Get Flow Validation Result](actions/get-flow-validation-result.md) | read | Retrieves a flow validation result from Google Dialogflow. |
 
 ### Intent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Intent](actions/create-intent.md) | POST | Creates a new intent in Google Dialogflow. |
-| [Delete Intent](actions/delete-intent.md) | DELETE | Deletes an existing intent from Google Dialogflow. |
-| [Get Intent](actions/get-intent.md) | GET | Retrieves an intent from Google Dialogflow. |
-| [List Intents](actions/list-intents.md) | GET | Retrieves intents from Google Dialogflow. |
-| [Update Intent](actions/update-intent.md) | PUT | Updates an existing intent in Google Dialogflow. |
+| [Create Intent](actions/create-intent.md) | create | Creates a new intent in Google Dialogflow. |
+| [Delete Intent](actions/delete-intent.md) | delete | Deletes an existing intent from Google Dialogflow. |
+| [Get Intent](actions/get-intent.md) | read | Retrieves an intent from Google Dialogflow. |
+| [List Intents](actions/list-intents.md) | read | Retrieves intents from Google Dialogflow. |
+| [Update Intent](actions/update-intent.md) | update | Updates an existing intent in Google Dialogflow. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Location](actions/get-location.md) | GET | Retrieves a location from Google Dialogflow. |
-| [List Locations](actions/list-locations.md) | GET | Retrieves locations from Google Dialogflow. |
+| [Get Location](actions/get-location.md) | read | Retrieves a location from Google Dialogflow. |
+| [List Locations](actions/list-locations.md) | read | Retrieves locations from Google Dialogflow. |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page](actions/create-page.md) | POST | Creates a new page in Google Dialogflow. |
-| [Delete Page](actions/delete-page.md) | DELETE | Deletes an existing page from Google Dialogflow. |
-| [Get Page](actions/get-page.md) | GET | Retrieves a page from Google Dialogflow. |
-| [List Pages](actions/list-pages.md) | GET | Retrieves pages from Google Dialogflow. |
-| [Update Page](actions/update-page.md) | PUT | Updates an existing page in Google Dialogflow. |
+| [Create Page](actions/create-page.md) | create | Creates a new page in Google Dialogflow. |
+| [Delete Page](actions/delete-page.md) | delete | Deletes an existing page from Google Dialogflow. |
+| [Get Page](actions/get-page.md) | read | Retrieves a page from Google Dialogflow. |
+| [List Pages](actions/list-pages.md) | read | Retrieves pages from Google Dialogflow. |
+| [Update Page](actions/update-page.md) | update | Updates an existing page in Google Dialogflow. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Google Dialogflow. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Google Dialogflow. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from Google Dialogflow. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from Google Dialogflow. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Google Dialogflow. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Google Dialogflow. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Google Dialogflow. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from Google Dialogflow. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from Google Dialogflow. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Google Dialogflow. |
 

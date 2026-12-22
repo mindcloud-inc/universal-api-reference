@@ -3,31 +3,33 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/payTabs/latest/actions/create-hosted-payment-page-with-card-discounts-percent-and-flat-amount
+POST https://connect.mindcloud.co/v2/universal/apps/payTabs/actions/create-hosted-payment-page-with-card-discounts-percent-and-flat-amount/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PayTabs `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PayTabs `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/payTabs/latest/actions/create-hosted-payment-page-with-card-discounts-percent-and-flat-amount" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payTabs/actions/create-hosted-payment-page-with-card-discounts-percent-and-flat-amount/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/payTabs/latest/actions/create-hosted-payment-page-with-card-discounts-percent-and-flat-amount', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/payTabs/actions/create-hosted-payment-page-with-card-discounts-percent-and-flat-amount/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

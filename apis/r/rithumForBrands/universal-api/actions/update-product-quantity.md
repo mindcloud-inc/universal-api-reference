@@ -3,35 +3,39 @@
 Update Product Quantity at one or more Distribution Centers.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/rithumForBrands/latest/actions/update-product-quantity
+POST https://connect.mindcloud.co/v2/universal/apps/rithumForBrands/actions/update-product-quantity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rithum for Brands `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rithum for Brands `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rithumForBrands/latest/actions/update-product-quantity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rithumForBrands/actions/update-product-quantity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "productID": "string",
-  "updateType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "productID": "string",
+    "updateType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rithumForBrands/latest/actions/update-product-quantity', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rithumForBrands/actions/update-product-quantity/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "productID": "string",
-    "updateType": "string"
+    arguments: {
+      "productID": "string",
+      "updateType": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

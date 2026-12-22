@@ -7,20 +7,30 @@ These examples use the MindCloud API key and gBizINFO connection described in [a
 Retrieves company details from gBizINFO by corporate number.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gBizINFO/latest/actions/get-company-v2?connectionId=$CONNECTION_ID&corporateNumber=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gBizINFO/actions/get-company-v2/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "corporateNumber": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "corporateNumber": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gBizINFO/latest/actions/get-company-v2?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gBizINFO/actions/get-company-v2/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "corporateNumber": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

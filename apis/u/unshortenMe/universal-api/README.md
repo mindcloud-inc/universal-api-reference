@@ -11,22 +11,29 @@ Unshorten.Me resolves shortened links to their final destination URL.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Unshorten URL](actions/unshorten-url.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/unshortenMe/latest/actions/unshorten-url?connectionId=$CONNECTION_ID&url=https%3A%2F%2Fbit.ly%2F3DKWm5t" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unshortenMe/actions/unshorten-url/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://bit.ly/3DKWm5t"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Url Resolution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Unshorten URL](actions/unshorten-url.md) | GET | Retrieves an unshortened destination URL from Unshorten.Me. |
+| [Unshorten URL](actions/unshorten-url.md) | read | Retrieves an unshortened destination URL from Unshorten.Me. |
 

@@ -11,79 +11,84 @@ Manage Zoho Sprints workspaces, projects, sprints, items, comments, attachments,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Workspaces](actions/list-workspaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoSprints/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoSprints/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Attachments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Item Attachments](actions/add-item-attachments.md) | POST | Adds attachments to an item in Zoho Sprints. |
+| [Add Item Attachments](actions/add-item-attachments.md) | create | Adds attachments to an item in Zoho Sprints. |
 
 ### Item Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Item Types](actions/list-item-types.md) | GET | Retrieves item types from Zoho Sprints. |
+| [List Item Types](actions/list-item-types.md) | read | Retrieves item types from Zoho Sprints. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Item](actions/create-item.md) | POST | Creates a new item in Zoho Sprints. |
-| [Get Item Details](actions/get-item-details.md) | GET | Retrieves item details from Zoho Sprints. |
-| [List Items](actions/list-items.md) | GET | Retrieves items from Zoho Sprints. |
-| [Move Item](actions/move-item.md) | PUT | Moves items to another sprint in Zoho Sprints. |
-| [Update Item](actions/update-item.md) | PUT | Updates an existing item in Zoho Sprints. |
+| [Create Item](actions/create-item.md) | create | Creates a new item in Zoho Sprints. |
+| [Get Item Details](actions/get-item-details.md) | read | Retrieves item details from Zoho Sprints. |
+| [List Items](actions/list-items.md) | read | Retrieves items from Zoho Sprints. |
+| [Move Item](actions/move-item.md) | update | Moves items to another sprint in Zoho Sprints. |
+| [Update Item](actions/update-item.md) | update | Updates an existing item in Zoho Sprints. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Zoho Sprints. |
-| [Get Project Backlog](actions/get-project-backlog.md) | GET | Retrieves a project backlog from Zoho Sprints. |
-| [Get Project Details](actions/get-project-details.md) | GET | Retrieves project details from Zoho Sprints. |
-| [Get Project Status](actions/get-project-status.md) | GET | Retrieves project item statuses from Zoho Sprints. |
-| [List Project Priorities](actions/list-project-priorities.md) | GET | Retrieves project priorities from Zoho Sprints. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Zoho Sprints. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in Zoho Sprints. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Zoho Sprints. |
+| [Get Project Backlog](actions/get-project-backlog.md) | read | Retrieves a project backlog from Zoho Sprints. |
+| [Get Project Details](actions/get-project-details.md) | read | Retrieves project details from Zoho Sprints. |
+| [Get Project Status](actions/get-project-status.md) | read | Retrieves project item statuses from Zoho Sprints. |
+| [List Project Priorities](actions/list-project-priorities.md) | read | Retrieves project priorities from Zoho Sprints. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Zoho Sprints. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in Zoho Sprints. |
 
 ### Sprint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Complete Sprint](actions/complete-sprint.md) | PUT | Completes an existing sprint in Zoho Sprints. |
-| [Create Sprint](actions/create-sprint.md) | POST | Creates a new sprint in Zoho Sprints. |
-| [Get Sprint Details](actions/get-sprint-details.md) | GET | Retrieves sprint details from Zoho Sprints. |
-| [List Sprints](actions/list-sprints.md) | GET | Retrieves sprints from Zoho Sprints. |
-| [Start Sprint](actions/start-sprint.md) | PUT | Starts an existing sprint in Zoho Sprints. |
+| [Complete Sprint](actions/complete-sprint.md) | update | Completes an existing sprint in Zoho Sprints. |
+| [Create Sprint](actions/create-sprint.md) | create | Creates a new sprint in Zoho Sprints. |
+| [Get Sprint Details](actions/get-sprint-details.md) | read | Retrieves sprint details from Zoho Sprints. |
+| [List Sprints](actions/list-sprints.md) | read | Retrieves sprints from Zoho Sprints. |
+| [Start Sprint](actions/start-sprint.md) | update | Starts an existing sprint in Zoho Sprints. |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from Zoho Sprints. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from Zoho Sprints. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workspace Users](actions/list-workspace-users.md) | GET | Retrieves workspace users from Zoho Sprints. |
+| [List Workspace Users](actions/list-workspace-users.md) | read | Retrieves workspace users from Zoho Sprints. |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workspace Settings](actions/get-workspace-settings.md) | GET | Retrieves workspace settings from Zoho Sprints. |
-| [List Workspaces](actions/list-workspaces.md) | GET | Retrieves workspaces from Zoho Sprints. |
+| [Get Workspace Settings](actions/get-workspace-settings.md) | read | Retrieves workspace settings from Zoho Sprints. |
+| [List Workspaces](actions/list-workspaces.md) | read | Retrieves workspaces from Zoho Sprints. |
 

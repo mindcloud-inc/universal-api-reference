@@ -3,31 +3,33 @@
 Resends talk invitations in Next Cloud OCS.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/resend-talk-invitations
+POST https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/resend-talk-invitations/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Next Cloud OCS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Next Cloud OCS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/resend-talk-invitations" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/resend-talk-invitations/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nextCloudOCS/latest/actions/resend-talk-invitations', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextCloudOCS/actions/resend-talk-invitations/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

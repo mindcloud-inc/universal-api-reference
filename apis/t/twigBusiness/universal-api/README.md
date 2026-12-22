@@ -11,26 +11,31 @@ Create Twig agents, connect data sources, and query knowledge bases
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Lambda Logs](actions/get-lambda-logs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/twigBusiness/latest/actions/get-lambda-logs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/twigBusiness/actions/get-lambda-logs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Lambda Logs](actions/get-lambda-logs.md) | GET |  |
-| [Get Process Logs](actions/get-process-logs.md) | GET |  |
-| [List Data Sources](actions/list-data-sources.md) | GET |  |
-| [List Subscriptions](actions/list-subscriptions.md) | GET |  |
-| [Search Data Sources](actions/search-data-sources.md) | GET |  |
+| [Get Lambda Logs](actions/get-lambda-logs.md) | read |  |
+| [Get Process Logs](actions/get-process-logs.md) | read |  |
+| [List Data Sources](actions/list-data-sources.md) | read |  |
+| [List Subscriptions](actions/list-subscriptions.md) | read |  |
+| [Search Data Sources](actions/search-data-sources.md) | read |  |
 

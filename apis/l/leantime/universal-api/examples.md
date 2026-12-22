@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Leantime connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leantime/latest/actions/list-project-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leantime/actions/list-project-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leantime/latest/actions/list-project-types?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leantime/actions/list-project-types/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,20 +53,22 @@ See the full [List Project Types action reference](actions/list-project-types.md
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leantime/latest/actions/add-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leantime/actions/add-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "params.module": "project",
-  "entityId": 1,
-  "params.values.text": "string",
-  "params.values.father": "0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "params.module": "project",
+    "entityId": 1,
+    "params.values.text": "string",
+    "params.values.father": "0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leantime/latest/actions/add-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leantime/actions/add-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,10 +76,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leantime
   },
   body: JSON.stringify({
     connectionId,
-    "params.module": "project",
-    "entityId": 1,
-    "params.values.text": "string",
-    "params.values.father": "0"
+    arguments: {
+      "params.module": "project",
+      "entityId": 1,
+      "params.values.text": "string",
+      "params.values.father": "0"
+    }
   })
 });
 

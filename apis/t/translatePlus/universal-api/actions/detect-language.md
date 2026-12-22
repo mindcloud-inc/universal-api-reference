@@ -3,25 +3,27 @@
 Detects the language of provided text in TranslatePlus.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/translatePlus/latest/actions/detect-language
+POST https://connect.mindcloud.co/v2/universal/apps/translatePlus/actions/detect-language/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TranslatePlus `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TranslatePlus `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/translatePlus/latest/actions/detect-language" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/translatePlus/actions/detect-language/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/translatePlus/latest/actions/detect-language', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/translatePlus/actions/detect-language/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/translat
   },
   body: JSON.stringify({
     connectionId,
-    "text": "string"
+    arguments: {
+      "text": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,107 +11,114 @@ Manage Sisense dashboards, users, and analytics data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sisense/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sisense/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (41)
 
 ### Build Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Build Extract Datamodel](actions/build-extract-datamodel.md) | POST | Starts an extract datamodel build in Sisense. |
-| [Cancel Build Task](actions/cancel-build-task.md) | DELETE | Cancels an existing Sisense build task. |
-| [Cancel Build Tasks For Datamodel](actions/cancel-build-tasks-for-datamodel.md) | DELETE | Cancels build tasks for a Sisense datamodel. |
-| [Get Build Task Status](actions/get-build-task-status.md) | GET | Retrieves build task status from Sisense. |
-| [List Build Tasks](actions/list-build-tasks.md) | GET | Retrieves build tasks from a Sisense instance. |
-| [Publish Live Datamodel](actions/publish-live-datamodel.md) | POST | Publishes a live datamodel in Sisense. |
+| [Build Extract Datamodel](actions/build-extract-datamodel.md) | create | Starts an extract datamodel build in Sisense. |
+| [Cancel Build Task](actions/cancel-build-task.md) | delete | Cancels an existing Sisense build task. |
+| [Cancel Build Tasks For Datamodel](actions/cancel-build-tasks-for-datamodel.md) | delete | Cancels build tasks for a Sisense datamodel. |
+| [Get Build Task Status](actions/get-build-task-status.md) | read | Retrieves build task status from Sisense. |
+| [List Build Tasks](actions/list-build-tasks.md) | read | Retrieves build tasks from a Sisense instance. |
+| [Publish Live Datamodel](actions/publish-live-datamodel.md) | create | Publishes a live datamodel in Sisense. |
 
 ### Datamodel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Blank Datamodel](actions/create-blank-datamodel.md) | POST | Creates a blank datamodel in Sisense. |
-| [Delete Datamodel](actions/delete-datamodel.md) | DELETE | Deletes an existing datamodel from Sisense. |
-| [Get Datamodel](actions/get-datamodel.md) | GET | Retrieves a datamodel from a Sisense instance. |
-| [List Datamodels](actions/list-datamodels.md) | GET | Retrieves datamodels from a Sisense instance. |
+| [Create Blank Datamodel](actions/create-blank-datamodel.md) | create | Creates a blank datamodel in Sisense. |
+| [Delete Datamodel](actions/delete-datamodel.md) | delete | Deletes an existing datamodel from Sisense. |
+| [Get Datamodel](actions/get-datamodel.md) | read | Retrieves a datamodel from a Sisense instance. |
+| [List Datamodels](actions/list-datamodels.md) | read | Retrieves datamodels from a Sisense instance. |
 
 ### Dataset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dataset](actions/create-dataset.md) | POST | Creates a dataset in a Sisense datamodel. |
-| [Delete Dataset](actions/delete-dataset.md) | DELETE | Deletes an existing dataset from Sisense. |
-| [Get Dataset](actions/get-dataset.md) | GET | Retrieves a dataset from a Sisense datamodel. |
-| [List Datasets](actions/list-datasets.md) | GET | Retrieves datasets from a Sisense datamodel. |
-| [Update Dataset Connection](actions/update-dataset-connection.md) | PUT | Updates a dataset connection in Sisense. |
+| [Create Dataset](actions/create-dataset.md) | create | Creates a dataset in a Sisense datamodel. |
+| [Delete Dataset](actions/delete-dataset.md) | delete | Deletes an existing dataset from Sisense. |
+| [Get Dataset](actions/get-dataset.md) | read | Retrieves a dataset from a Sisense datamodel. |
+| [List Datasets](actions/list-datasets.md) | read | Retrieves datasets from a Sisense datamodel. |
+| [Update Dataset Connection](actions/update-dataset-connection.md) | update | Updates a dataset connection in Sisense. |
 
 ### Live Security Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Live Security Rule By Id](actions/delete-live-security-rule-by-id.md) | DELETE | Deletes a live security rule from Sisense. |
-| [Delete Live Security Rules For A Column](actions/delete-live-security-rules-for-a-column.md) | DELETE | Deletes live security rules for a Sisense column. |
+| [Delete Live Security Rule By Id](actions/delete-live-security-rule-by-id.md) | delete | Deletes a live security rule from Sisense. |
+| [Delete Live Security Rules For A Column](actions/delete-live-security-rules-for-a-column.md) | delete | Deletes live security rules for a Sisense column. |
 
 ### Relation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Relation](actions/create-relation.md) | POST | Creates a relation in a Sisense datamodel. |
-| [Delete Relation](actions/delete-relation.md) | DELETE | Deletes an existing relation from Sisense. |
-| [Get Relation](actions/get-relation.md) | GET | Retrieves a relation from a Sisense datamodel. |
-| [List Relations](actions/list-relations.md) | GET | Retrieves relations from a Sisense datamodel. |
-| [Update Relation](actions/update-relation.md) | PUT | Updates an existing relation in Sisense. |
+| [Create Relation](actions/create-relation.md) | create | Creates a relation in a Sisense datamodel. |
+| [Delete Relation](actions/delete-relation.md) | delete | Deletes an existing relation from Sisense. |
+| [Get Relation](actions/get-relation.md) | read | Retrieves a relation from a Sisense datamodel. |
+| [List Relations](actions/list-relations.md) | read | Retrieves relations from a Sisense datamodel. |
+| [Update Relation](actions/update-relation.md) | update | Updates an existing relation in Sisense. |
 
 ### Security Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Extract Security Rules In Bulk](actions/create-extract-security-rules-in-bulk.md) | POST | Creates extract security rules in Sisense. |
-| [Create Live Datamodel Security Rules](actions/create-live-datamodel-security-rules.md) | POST | Creates live datamodel security rules in Sisense. |
-| [Get Extract Datamodel Security Rules](actions/get-extract-datamodel-security-rules.md) | GET | Retrieves extract datamodel security rules from Sisense. |
-| [Get Extract Security Rules For Dimension](actions/get-extract-security-rules-for-dimension.md) | GET | Retrieves extract security rules for a Sisense dimension. |
-| [List Live Datamodel Security Rules](actions/list-live-datamodel-security-rules.md) | GET | Retrieves live datamodel security rules from Sisense. |
+| [Create Extract Security Rules In Bulk](actions/create-extract-security-rules-in-bulk.md) | create | Creates extract security rules in Sisense. |
+| [Create Live Datamodel Security Rules](actions/create-live-datamodel-security-rules.md) | create | Creates live datamodel security rules in Sisense. |
+| [Get Extract Datamodel Security Rules](actions/get-extract-datamodel-security-rules.md) | read | Retrieves extract datamodel security rules from Sisense. |
+| [Get Extract Security Rules For Dimension](actions/get-extract-security-rules-for-dimension.md) | read | Retrieves extract security rules for a Sisense dimension. |
+| [List Live Datamodel Security Rules](actions/list-live-datamodel-security-rules.md) | read | Retrieves live datamodel security rules from Sisense. |
 
 ### Table
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Table](actions/create-table.md) | POST | Creates a table in a Sisense dataset. |
-| [Delete Table](actions/delete-table.md) | DELETE | Deletes an existing table from Sisense. |
-| [Get Table](actions/get-table.md) | GET | Retrieves a table from a Sisense dataset. |
-| [List Tables](actions/list-tables.md) | GET | Retrieves tables from a Sisense dataset. |
-| [Update Table](actions/update-table.md) | PUT | Updates an existing table in Sisense. |
+| [Create Table](actions/create-table.md) | create | Creates a table in a Sisense dataset. |
+| [Delete Table](actions/delete-table.md) | delete | Deletes an existing table from Sisense. |
+| [Get Table](actions/get-table.md) | read | Retrieves a table from a Sisense dataset. |
+| [List Tables](actions/list-tables.md) | read | Retrieves tables from a Sisense dataset. |
+| [Update Table](actions/update-table.md) | update | Updates an existing table in Sisense. |
 
 ### Table Column
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Custom Column To Table](actions/add-custom-column-to-table.md) | PUT | Adds a custom column to a Sisense table. |
-| [Delete Table Column](actions/delete-table-column.md) | DELETE | Deletes a column from a Sisense table. |
-| [Hide Or Show Table Column](actions/hide-or-show-table-column.md) | PUT | Updates a Sisense table column visibility. |
+| [Add Custom Column To Table](actions/add-custom-column-to-table.md) | update | Adds a custom column to a Sisense table. |
+| [Delete Table Column](actions/delete-table-column.md) | delete | Deletes a column from a Sisense table. |
+| [Hide Or Show Table Column](actions/hide-or-show-table-column.md) | update | Updates a Sisense table column visibility. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from a Sisense instance. |
+| [List Users](actions/list-users.md) | read | Retrieves users from a Sisense instance. |
 
 ### Viewpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Viewpoint](actions/create-viewpoint.md) | POST | Creates a new viewpoint in Sisense. |
-| [Delete Viewpoint](actions/delete-viewpoint.md) | DELETE | Deletes an existing viewpoint from Sisense. |
-| [Get Viewpoint](actions/get-viewpoint.md) | GET | Retrieves a viewpoint from a Sisense instance. |
-| [List Viewpoints](actions/list-viewpoints.md) | GET | Retrieves viewpoints from a Sisense instance. |
-| [Update Viewpoint](actions/update-viewpoint.md) | PUT | Updates an existing viewpoint in Sisense. |
+| [Create Viewpoint](actions/create-viewpoint.md) | create | Creates a new viewpoint in Sisense. |
+| [Delete Viewpoint](actions/delete-viewpoint.md) | delete | Deletes an existing viewpoint from Sisense. |
+| [Get Viewpoint](actions/get-viewpoint.md) | read | Retrieves a viewpoint from a Sisense instance. |
+| [List Viewpoints](actions/list-viewpoints.md) | read | Retrieves viewpoints from a Sisense instance. |
+| [Update Viewpoint](actions/update-viewpoint.md) | update | Updates an existing viewpoint in Sisense. |
 

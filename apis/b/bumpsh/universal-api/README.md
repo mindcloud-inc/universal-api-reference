@@ -11,71 +11,76 @@ Create, preview, validate, and manage API documentation
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Hubs](actions/list-hubs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bumpsh/latest/actions/list-hubs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bumpsh/actions/list-hubs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Branch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Branch](actions/create-branch.md) | POST | Creates a new branch in Bump.sh. |
-| [Delete Branch](actions/delete-branch.md) | DELETE | Deletes an existing branch from Bump.sh. |
-| [List Branches](actions/list-branches.md) | GET | Retrieves branches from a Bump.sh documentation. |
-| [Set Default Branch](actions/set-default-branch.md) | PUT | Sets the default branch for a Bump.sh documentation. |
+| [Create Branch](actions/create-branch.md) | create | Creates a new branch in Bump.sh. |
+| [Delete Branch](actions/delete-branch.md) | delete | Deletes an existing branch from Bump.sh. |
+| [List Branches](actions/list-branches.md) | read | Retrieves branches from a Bump.sh documentation. |
+| [Set Default Branch](actions/set-default-branch.md) | update | Sets the default branch for a Bump.sh documentation. |
 
 ### Diff
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Diff](actions/create-diff.md) | POST | Creates a diff in Bump.sh. |
-| [Get Diff](actions/get-diff.md) | GET | Retrieves a diff from Bump.sh. |
+| [Create Diff](actions/create-diff.md) | create | Creates a diff in Bump.sh. |
+| [Get Diff](actions/get-diff.md) | read | Retrieves a diff from Bump.sh. |
 
 ### Hub
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Hub](actions/get-hub.md) | GET | Retrieves a hub from Bump.sh. |
-| [List Hubs](actions/list-hubs.md) | GET | Retrieves hubs from Bump.sh. |
+| [Get Hub](actions/get-hub.md) | read | Retrieves a hub from Bump.sh. |
+| [List Hubs](actions/list-hubs.md) | read | Retrieves hubs from Bump.sh. |
 
 ### Mcpserverdocument
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Deploy MCP Server Document](actions/deploy-mcp-server-document.md) | POST |  |
+| [Deploy MCP Server Document](actions/deploy-mcp-server-document.md) | create |  |
 
 ### Preview
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Preview](actions/create-preview.md) | POST | Creates a preview in Bump.sh. |
-| [Update Preview](actions/update-preview.md) | PUT | Updates an existing preview in Bump.sh. |
+| [Create Preview](actions/create-preview.md) | create | Creates a preview in Bump.sh. |
+| [Update Preview](actions/update-preview.md) | update | Updates an existing preview in Bump.sh. |
 
 ### Statuscheck
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping](actions/ping.md) | GET | Checks the Bump.sh API status. |
+| [Ping](actions/ping.md) | read | Checks the Bump.sh API status. |
 
 ### Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Definition](actions/validate-definition.md) | POST | Validates a documentation definition in Bump.sh. |
+| [Validate Definition](actions/validate-definition.md) | create | Validates a documentation definition in Bump.sh. |
 
 ### Version
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Version](actions/create-version.md) | POST | Creates a new documentation version in Bump.sh. |
-| [Get Version](actions/get-version.md) | GET | Retrieves a documentation version from Bump.sh. |
+| [Create Version](actions/create-version.md) | create | Creates a new documentation version in Bump.sh. |
+| [Get Version](actions/get-version.md) | read | Retrieves a documentation version from Bump.sh. |
 

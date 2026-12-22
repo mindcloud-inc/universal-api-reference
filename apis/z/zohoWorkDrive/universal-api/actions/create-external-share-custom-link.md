@@ -3,28 +3,30 @@
 Creates an external share link in Zoho WorkDrive.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoWorkDrive/latest/actions/create-external-share-custom-link
+POST https://connect.mindcloud.co/v2/universal/apps/zohoWorkDrive/actions/create-external-share-custom-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho WorkDrive `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho WorkDrive `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoWorkDrive/latest/actions/create-external-share-custom-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoWorkDrive/actions/create-external-share-custom-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data.attributes.resourceId": "string",
-  "data.attributes.linkName": "https://example.com",
-  "data.attributes.requestUserData": true,
-  "data.attributes.allowDownload": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data.attributes.resourceId": "string",
+    "data.attributes.linkName": "https://example.com",
+    "data.attributes.requestUserData": true,
+    "data.attributes.allowDownload": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoWorkDrive/latest/actions/create-external-share-custom-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoWorkDrive/actions/create-external-share-custom-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoWork
   },
   body: JSON.stringify({
     connectionId,
-    "data.attributes.resourceId": "string",
-    "data.attributes.linkName": "https://example.com",
-    "data.attributes.requestUserData": true,
-    "data.attributes.allowDownload": true
+    arguments: {
+      "data.attributes.resourceId": "string",
+      "data.attributes.linkName": "https://example.com",
+      "data.attributes.requestUserData": true,
+      "data.attributes.allowDownload": true
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

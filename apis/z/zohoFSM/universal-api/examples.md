@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zoho FSM connection described in [a
 Retrieves requests from Zoho FSM.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/list-requests?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/list-requests/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/list-requests?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/list-requests/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -105,17 +112,19 @@ See the full [List Requests action reference](actions/list-requests.md), or [try
 Creates a new company in Zoho FSM.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/create-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/create-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data[0].Company_Name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data[0].Company_Name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/create-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/create-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -123,7 +132,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoFSM/
   },
   body: JSON.stringify({
     connectionId,
-    "data[0].Company_Name": "Ava Chen"
+    arguments: {
+      "data[0].Company_Name": "Ava Chen"
+    }
   })
 });
 

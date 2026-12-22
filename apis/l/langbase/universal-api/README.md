@@ -11,122 +11,127 @@ Build, run, and trace AI pipes, memory, threads, and tools
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Models](actions/list-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/langbase/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/langbase/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (31)
 
 ### Agent Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Run Agent](actions/run-agent.md) | POST |  |
+| [Run Agent](actions/run-agent.md) | create |  |
 
 ### Chunking Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chunk Content](actions/chunk-content.md) | POST |  |
+| [Chunk Content](actions/chunk-content.md) | create |  |
 
 ### Crawl Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Crawl Web Pages](actions/crawl-web-pages.md) | GET |  |
+| [Crawl Web Pages](actions/crawl-web-pages.md) | read |  |
 
 ### Embedding Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Embeddings](actions/generate-embeddings.md) | POST |  |
+| [Generate Embeddings](actions/generate-embeddings.md) | create |  |
 
 ### Image Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Images](actions/generate-images.md) | POST |  |
+| [Generate Images](actions/generate-images.md) | create |  |
 
 ### Memory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Memory](actions/create-memory.md) | POST |  |
-| [Delete Memory](actions/delete-memory.md) | DELETE |  |
-| [List Memories](actions/list-memories.md) | GET |  |
+| [Create Memory](actions/create-memory.md) | create |  |
+| [Delete Memory](actions/delete-memory.md) | delete |  |
+| [List Memories](actions/list-memories.md) | read |  |
 
 ### Memory Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Memory Document Upload URL](actions/create-memory-document-upload-url.md) | POST |  |
-| [Delete Memory Document](actions/delete-memory-document.md) | DELETE |  |
-| [List Memory Documents](actions/list-memory-documents.md) | GET |  |
-| [Retry Memory Document Embeddings](actions/retry-memory-document-embeddings.md) | PUT |  |
+| [Create Memory Document Upload URL](actions/create-memory-document-upload-url.md) | create |  |
+| [Delete Memory Document](actions/delete-memory-document.md) | delete |  |
+| [List Memory Documents](actions/list-memory-documents.md) | read |  |
+| [Retry Memory Document Embeddings](actions/retry-memory-document-embeddings.md) | update |  |
 
 ### Memory Retrieval
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Memory Chunks](actions/retrieve-memory-chunks.md) | GET |  |
+| [Retrieve Memory Chunks](actions/retrieve-memory-chunks.md) | read |  |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Models](actions/list-models.md) | GET |  |
+| [List Models](actions/list-models.md) | read |  |
 
 ### Parsed Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Parse Document](actions/parse-document.md) | POST |  |
+| [Parse Document](actions/parse-document.md) | create |  |
 
 ### Pipe
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Pipe](actions/create-pipe.md) | POST |  |
-| [Get Pipe](actions/get-pipe.md) | GET |  |
-| [List Pipes](actions/list-pipes.md) | GET |  |
-| [Run Pipe](actions/run-pipe.md) | POST |  |
-| [Update Pipe](actions/update-pipe.md) | PUT |  |
+| [Create Pipe](actions/create-pipe.md) | create |  |
+| [Get Pipe](actions/get-pipe.md) | read |  |
+| [List Pipes](actions/list-pipes.md) | read |  |
+| [Run Pipe](actions/run-pipe.md) | create |  |
+| [Update Pipe](actions/update-pipe.md) | update |  |
 
 ### Thread
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Thread](actions/create-thread.md) | POST |  |
-| [Delete Thread](actions/delete-thread.md) | DELETE |  |
-| [Get Thread](actions/get-thread.md) | GET |  |
-| [Update Thread](actions/update-thread.md) | PUT |  |
+| [Create Thread](actions/create-thread.md) | create |  |
+| [Delete Thread](actions/delete-thread.md) | delete |  |
+| [Get Thread](actions/get-thread.md) | read |  |
+| [Update Thread](actions/update-thread.md) | update |  |
 
 ### Thread Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Thread Messages](actions/create-thread-messages.md) | POST |  |
-| [Delete Thread Message](actions/delete-thread-message.md) | DELETE |  |
-| [List Thread Messages](actions/list-thread-messages.md) | GET |  |
-| [Update Thread Message](actions/update-thread-message.md) | PUT |  |
+| [Create Thread Messages](actions/create-thread-messages.md) | create |  |
+| [Delete Thread Message](actions/delete-thread-message.md) | delete |  |
+| [List Thread Messages](actions/list-thread-messages.md) | read |  |
+| [Update Thread Message](actions/update-thread-message.md) | update |  |
 
 ### Trace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trace](actions/get-trace.md) | GET |  |
-| [List Traces](actions/list-traces.md) | GET |  |
+| [Get Trace](actions/get-trace.md) | read |  |
+| [List Traces](actions/list-traces.md) | read |  |
 
 ### Web Search
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Web](actions/search-web.md) | GET |  |
+| [Search Web](actions/search-web.md) | read |  |
 

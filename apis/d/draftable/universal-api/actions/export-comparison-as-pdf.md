@@ -3,26 +3,28 @@
 Creates a PDF export job in Draftable.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/draftable/latest/actions/export-comparison-as-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/draftable/actions/export-comparison-as-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Draftable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Draftable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/draftable/latest/actions/export-comparison-as-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/draftable/actions/export-comparison-as-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "comparison": "string",
-  "kind": "combined"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "comparison": "string",
+    "kind": "combined"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/draftable/latest/actions/export-comparison-as-pdf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/draftable/actions/export-comparison-as-pdf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/draftabl
   },
   body: JSON.stringify({
     connectionId,
-    "comparison": "string",
-    "kind": "combined"
+    arguments: {
+      "comparison": "string",
+      "kind": "combined"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

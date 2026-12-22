@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Trello connection described in [aut
 Retrieves a member from Trello.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trello/latest/actions/get-member?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trello/actions/get-member/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/trello/latest/actions/get-member?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trello/actions/get-member/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -122,27 +129,31 @@ See the full [Get Member action reference](actions/get-member.md), or [try it in
 Adds an attachment to a Trello card.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/trello/latest/actions/add-attachment-to-card" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trello/actions/add-attachment-to-card/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trello/latest/actions/add-attachment-to-card', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trello/actions/add-attachment-to-card/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "url": "https://example.com"
+    arguments: {
+      "id": "string",
+      "url": "https://example.com"
+    }
   })
 });
 

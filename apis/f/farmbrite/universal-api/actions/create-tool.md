@@ -3,26 +3,28 @@
 Creates a new tool in Farmbrite.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/farmbrite/latest/actions/create-tool
+POST https://connect.mindcloud.co/v2/universal/apps/farmbrite/actions/create-tool/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Farmbrite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Farmbrite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/farmbrite/latest/actions/create-tool" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/farmbrite/actions/create-tool/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/farmbrite/latest/actions/create-tool', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/farmbrite/actions/create-tool/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/farmbrit
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "type": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "type": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

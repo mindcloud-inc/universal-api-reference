@@ -11,135 +11,142 @@ Send, receive, and manage SMS, MMS, fax, and address book workflows with Notifyr
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Download MMS Reply](actions/download-mms-reply.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/notifyreSMS/latest/actions/download-mms-reply?connectionId=$CONNECTION_ID&replyId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/notifyreSMS/actions/download-mms-reply/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "replyId": "string"
+  }
+}'
 ```
 
 ## Actions (29)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in Notifyre. |
-| [Delete Contacts](actions/delete-contacts.md) | DELETE | Deletes selected contacts from Notifyre address book. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Notifyre address book. |
-| [List Contacts](actions/list-contacts.md) | GET | Finds contacts in Notifyre by search filters. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Notifyre. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in Notifyre. |
+| [Delete Contacts](actions/delete-contacts.md) | delete | Deletes selected contacts from Notifyre address book. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Notifyre address book. |
+| [List Contacts](actions/list-contacts.md) | read | Finds contacts in Notifyre by search filters. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Notifyre. |
 
 ### Contact Group Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contacts To Groups](actions/add-contacts-to-groups.md) | PUT | Adds contacts to groups in Notifyre. |
-| [Remove Contacts From Group](actions/remove-contacts-from-group.md) | PUT | Removes contacts from a Notifyre group. |
+| [Add Contacts To Groups](actions/add-contacts-to-groups.md) | update | Adds contacts to groups in Notifyre. |
+| [Remove Contacts From Group](actions/remove-contacts-from-group.md) | update | Removes contacts from a Notifyre group. |
 
 ### Fax
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Fax](actions/send-fax.md) | POST | Creates a fax message in Notifyre. |
+| [Send Fax](actions/send-fax.md) | create | Creates a fax message in Notifyre. |
 
 ### Fax Cover Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cover Pages](actions/list-cover-pages.md) | GET | Retrieves fax cover pages from Notifyre. |
+| [List Cover Pages](actions/list-cover-pages.md) | read | Retrieves fax cover pages from Notifyre. |
 
 ### Fax Document Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Fax Document Status](actions/get-fax-document-status.md) | GET | Retrieves fax document status from Notifyre. |
+| [Get Fax Document Status](actions/get-fax-document-status.md) | read | Retrieves fax document status from Notifyre. |
 
 ### Fax Document Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Fax Document](actions/upload-fax-document.md) | POST | Uploads a fax document to Notifyre. |
+| [Upload Fax Document](actions/upload-fax-document.md) | create | Uploads a fax document to Notifyre. |
 
 ### Fax Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fax Numbers](actions/list-fax-numbers.md) | GET | Retrieves available fax numbers from Notifyre. |
+| [List Fax Numbers](actions/list-fax-numbers.md) | read | Retrieves available fax numbers from Notifyre. |
 
 ### Fax Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fax Prices](actions/list-fax-prices.md) | GET | Retrieves current fax prices from Notifyre. |
+| [List Fax Prices](actions/list-fax-prices.md) | read | Retrieves current fax prices from Notifyre. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST | Creates a new group in Notifyre. |
-| [Delete Groups](actions/delete-groups.md) | DELETE | Deletes selected groups from Notifyre address book. |
-| [List Groups](actions/list-groups.md) | GET | Retrieves contact groups from the Notifyre address book. |
-| [Update Group](actions/update-group.md) | PUT | Updates an existing group in Notifyre. |
+| [Create Group](actions/create-group.md) | create | Creates a new group in Notifyre. |
+| [Delete Groups](actions/delete-groups.md) | delete | Deletes selected groups from Notifyre address book. |
+| [List Groups](actions/list-groups.md) | read | Retrieves contact groups from the Notifyre address book. |
+| [Update Group](actions/update-group.md) | update | Updates an existing group in Notifyre. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sent SMS](actions/get-sent-sms.md) | GET | Retrieves a sent SMS message from Notifyre. |
-| [Send SMS](actions/send-sms.md) | POST | Creates an SMS message in Notifyre. |
+| [Get Sent SMS](actions/get-sent-sms.md) | read | Retrieves a sent SMS message from Notifyre. |
+| [Send SMS](actions/send-sms.md) | create | Creates an SMS message in Notifyre. |
 
 ### Mms Reply Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download MMS Reply](actions/download-mms-reply.md) | GET | Downloads an MMS reply attachment from Notifyre. |
+| [Download MMS Reply](actions/download-mms-reply.md) | read | Downloads an MMS reply attachment from Notifyre. |
 
 ### Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List SMS Prices](actions/list-sms-prices.md) | GET | Retrieves current SMS prices from Notifyre. |
+| [List SMS Prices](actions/list-sms-prices.md) | read | Retrieves current SMS prices from Notifyre. |
 
 ### Received Fax
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Received Faxes](actions/list-received-faxes.md) | GET | Retrieves received fax messages from Notifyre. |
+| [List Received Faxes](actions/list-received-faxes.md) | read | Retrieves received fax messages from Notifyre. |
 
 ### Received Fax Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Received Fax](actions/download-received-fax.md) | GET | Downloads a received fax from Notifyre. |
+| [Download Received Fax](actions/download-received-fax.md) | read | Downloads a received fax from Notifyre. |
 
 ### Sent Fax
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sent Faxes](actions/list-sent-faxes.md) | GET | Retrieves sent fax messages from Notifyre. |
+| [List Sent Faxes](actions/list-sent-faxes.md) | read | Retrieves sent fax messages from Notifyre. |
 
 ### Sent Fax Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Sent Fax](actions/download-sent-fax.md) | GET | Downloads a sent fax from Notifyre. |
+| [Download Sent Fax](actions/download-sent-fax.md) | read | Downloads a sent fax from Notifyre. |
 
 ### Sent Sms Recipient
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sent SMS Recipient](actions/get-sent-sms-recipient.md) | GET | Retrieves sent SMS recipient details from Notifyre. |
+| [Get Sent SMS Recipient](actions/get-sent-sms-recipient.md) | read | Retrieves sent SMS recipient details from Notifyre. |
 
 ### Sms Reply
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SMS Reply](actions/get-sms-reply.md) | GET | Retrieves an SMS reply from Notifyre. |
-| [Get SMS Reply V2](actions/get-sms-reply-v2.md) | GET | Retrieves an SMS reply from Notifyre with V2 fields. |
-| [List SMS Replies](actions/list-sms-replies.md) | GET | Retrieves received SMS replies from Notifyre. |
+| [Get SMS Reply](actions/get-sms-reply.md) | read | Retrieves an SMS reply from Notifyre. |
+| [Get SMS Reply V2](actions/get-sms-reply-v2.md) | read | Retrieves an SMS reply from Notifyre with V2 fields. |
+| [List SMS Replies](actions/list-sms-replies.md) | read | Retrieves received SMS replies from Notifyre. |
 

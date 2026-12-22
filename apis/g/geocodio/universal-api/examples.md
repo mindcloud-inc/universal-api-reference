@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Geocodio connection described in [a
 Retrieves geocoding results from Geocodio for one address.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/geocodio/latest/actions/geocode-address?connectionId=$CONNECTION_ID&q=1109%20N%20Highland%20St%2C%20Arlington%20VA" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geocodio/actions/geocode-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "1109 N Highland St, Arlington VA"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "q": "1109 N Highland St, Arlington VA"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/geocodio/latest/actions/geocode-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/geocodio/actions/geocode-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "q": "1109 N Highland St, Arlington VA"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -64,19 +74,21 @@ See the full [Geocode Address action reference](actions/geocode-address.md), or 
 Creates an asynchronous distance job in Geocodio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/geocodio/latest/actions/create-distance-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/geocodio/actions/create-distance-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Store to customer distances",
-  "origins[]": "38.8977,-77.0365,WhiteHouse",
-  "destinations[]": "38.8895,-77.0353,WashingtonMonument"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Store to customer distances",
+    "origins[]": "38.8977,-77.0365,WhiteHouse",
+    "destinations[]": "38.8895,-77.0353,WashingtonMonument"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/geocodio/latest/actions/create-distance-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/geocodio/actions/create-distance-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -84,9 +96,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/geocodio
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Store to customer distances",
-    "origins[]": "38.8977,-77.0365,WhiteHouse",
-    "destinations[]": "38.8895,-77.0353,WashingtonMonument"
+    arguments: {
+      "name": "Store to customer distances",
+      "origins[]": "38.8977,-77.0365,WhiteHouse",
+      "destinations[]": "38.8895,-77.0353,WashingtonMonument"
+    }
   })
 });
 

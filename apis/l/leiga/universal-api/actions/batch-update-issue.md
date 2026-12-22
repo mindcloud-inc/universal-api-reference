@@ -3,41 +3,45 @@
 Updates multiple existing issues in Leiga.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/leiga/latest/actions/batch-update-issue
+POST https://connect.mindcloud.co/v2/universal/apps/leiga/actions/batch-update-issue/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Leiga `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Leiga `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/leiga/latest/actions/batch-update-issue" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leiga/actions/batch-update-issue/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "issueTypeId": 1,
-  "data": {},
-  "issueIds[]": [
-    1
-  ],
-  "projectId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "issueTypeId": 1,
+    "data": {},
+    "issueIds[]": [
+      1
+    ],
+    "projectId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leiga/latest/actions/batch-update-issue', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leiga/actions/batch-update-issue/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "issueTypeId": 1,
-    "data": {},
-    "issueIds[]": [1],
-    "projectId": 1
+    arguments: {
+      "issueTypeId": 1,
+      "data": {},
+      "issueIds[]": [1],
+      "projectId": 1
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

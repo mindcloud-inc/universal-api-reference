@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Amark connection described in [auth
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/amarkAWL/latest/actions/get-order-info?connectionId=$CONNECTION_ID&orderNumber=string&orderId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amarkAWL/actions/get-order-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "orderNumber": "string",
+    "orderId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "orderNumber": "string",
-  "orderId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/amarkAWL/latest/actions/get-order-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amarkAWL/actions/get-order-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "orderNumber": "string",
+      "orderId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,23 +55,25 @@ See the full [Get Order Info action reference](actions/get-order-info.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/amarkAWL/latest/actions/bulk-create-products" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amarkAWL/actions/bulk-create-products/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/amarkAWL/latest/actions/bulk-create-products', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amarkAWL/actions/bulk-create-products/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

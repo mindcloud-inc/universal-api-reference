@@ -3,25 +3,27 @@
 Runs a browser automation task in Skyvern.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/skyvern/latest/actions/run-task
+POST https://connect.mindcloud.co/v2/universal/apps/skyvern/actions/run-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Skyvern `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Skyvern `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/skyvern/latest/actions/run-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/skyvern/actions/run-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/skyvern/latest/actions/run-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/skyvern/actions/run-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/skyvern/
   },
   body: JSON.stringify({
     connectionId,
-    "prompt": "string"
+    arguments: {
+      "prompt": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

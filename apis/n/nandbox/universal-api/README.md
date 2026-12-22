@@ -11,22 +11,29 @@ Draft mixed-transport nandbox wrapper with token auth scaffolding, required serv
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Download Media File](actions/download-media-file.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nandbox/latest/actions/download-media-file?connectionId=$CONNECTION_ID&mediaId=123456789.jpg" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nandbox/actions/download-media-file/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mediaId": "123456789.jpg"
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Media File](actions/download-media-file.md) | GET | Retrieves a media file from nandbox by media ID. |
+| [Download Media File](actions/download-media-file.md) | read | Retrieves a media file from nandbox by media ID. |
 

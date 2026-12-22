@@ -3,29 +3,40 @@
 Retrieves unsubscribed subscribers from Doppler Marketing Automation.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/dopplerMarketingAutomation/latest/actions/list-unsubscribed-subscribers
+POST https://connect.mindcloud.co/v2/universal/apps/dopplerMarketingAutomation/actions/list-unsubscribed-subscribers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Doppler Marketing Automation `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Doppler Marketing Automation `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dopplerMarketingAutomation/latest/actions/list-unsubscribed-subscribers?connectionId=$CONNECTION_ID&from=2015-05-21T09%3A00%3A36-03%3A00&to=2015-01-29T09%3A00%3A36Z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dopplerMarketingAutomation/actions/list-unsubscribed-subscribers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "2015-05-21T09:00:36-03:00",
+    "to": "2015-01-29T09:00:36Z"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "from": "2015-05-21T09:00:36-03:00",
-  "to": "2015-01-29T09:00:36Z"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dopplerMarketingAutomation/latest/actions/list-unsubscribed-subscribers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dopplerMarketingAutomation/actions/list-unsubscribed-subscribers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "from": "2015-05-21T09:00:36-03:00",
+      "to": "2015-01-29T09:00:36Z"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,31 +3,44 @@
 Deletes a rule from a GrowthBook feature revision.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/delete-feature-revision-rule
+POST https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/delete-feature-revision-rule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GrowthBook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GrowthBook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/delete-feature-revision-rule?connectionId=$CONNECTION_ID&id=prj_19g6smo332up7&version=1&ruleId=rule_1&environment=production" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/delete-feature-revision-rule/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "prj_19g6smo332up7",
+    "version": "1",
+    "ruleId": "rule_1",
+    "environment": "production"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "prj_19g6smo332up7",
-  "version": "1",
-  "ruleId": "rule_1",
-  "environment": "production"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/growthBook/latest/actions/delete-feature-revision-rule?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growthBook/actions/delete-feature-revision-rule/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "prj_19g6smo332up7",
+      "version": "1",
+      "ruleId": "rule_1",
+      "environment": "production"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

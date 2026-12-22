@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Viewpoint Vista connection describe
 Represents data found in Viewpoint® Vista™ AR programs
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/list-ar-objects?connectionId=$CONNECTION_ID&object=batch_entries" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/list-ar-objects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "object": "batch_entries"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "object": "batch_entries"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/list-ar-objects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/list-ar-objects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "object": "batch_entries"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,18 +53,20 @@ See the full [List AR Objects action reference](actions/list-ar-objects.md), or 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-ap-invoice-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-ap-invoice-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "co": 1,
-  "mth": "2026-09-01"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "co": 1,
+    "mth": "2026-09-01"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-ap-invoice-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-ap-invoice-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -62,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpoin
   },
   body: JSON.stringify({
     connectionId,
-    "co": 1,
-    "mth": "2026-09-01"
+    arguments: {
+      "co": 1,
+      "mth": "2026-09-01"
+    }
   })
 });
 

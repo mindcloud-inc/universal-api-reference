@@ -11,161 +11,168 @@ Alto is a cloud-based estate agency and property-management platform for UK sale
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Branches](actions/get-branches.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/alto/latest/actions/get-branches?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/alto/actions/get-branches/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (40)
 
 ### Appointment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Appointment](actions/get-appointment.md) | GET | Retrieves an appointment from Alto by ID and instance. |
-| [Get Negotiator Appointments](actions/get-negotiator-appointments.md) | GET | Retrieves negotiator appointments from Alto within a selected time range. |
+| [Get Appointment](actions/get-appointment.md) | read | Retrieves an appointment from Alto by ID and instance. |
+| [Get Negotiator Appointments](actions/get-negotiator-appointments.md) | read | Retrieves negotiator appointments from Alto within a selected time range. |
 
 ### Branch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Branch](actions/get-branch.md) | GET | Retrieves a branch from Alto by ID. |
-| [Get Branches](actions/get-branches.md) | GET | Retrieves branch records from your Alto account. |
+| [Get Branch](actions/get-branch.md) | read | Retrieves a branch from Alto by ID. |
+| [Get Branches](actions/get-branches.md) | read | Retrieves branch records from your Alto account. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Contacts](actions/get-all-contacts.md) | GET | Retrieves all contact records from your Alto account. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Alto by ID. |
-| [Get Contacts](actions/get-contacts.md) | GET | Retrieves contacts from Alto by IDs. |
-| [Search Contacts](actions/search-contacts.md) | GET | Finds contacts in Alto by search criteria. |
+| [Get All Contacts](actions/get-all-contacts.md) | read | Retrieves all contact records from your Alto account. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Alto by ID. |
+| [Get Contacts](actions/get-contacts.md) | read | Retrieves contacts from Alto by IDs. |
+| [Search Contacts](actions/search-contacts.md) | read | Finds contacts in Alto by search criteria. |
 
 ### Contact Relationship
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact Relationships](actions/get-contact-relationships.md) | GET | Retrieves contact relationships from Alto by contact ID. |
+| [Get Contact Relationships](actions/get-contact-relationships.md) | read | Retrieves contact relationships from Alto by contact ID. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Documents](actions/get-documents.md) | GET | Finds documents in Alto by linked record or media type. |
-| [Get Inventory Documents](actions/get-inventory-documents.md) | GET | Retrieves documents for an inventory item in Alto. |
+| [Get Documents](actions/get-documents.md) | read | Finds documents in Alto by linked record or media type. |
+| [Get Inventory Documents](actions/get-inventory-documents.md) | read | Retrieves documents for an inventory item in Alto. |
 
 ### Document Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document Content](actions/get-document-content.md) | GET | Retrieves document content from Alto by document ID. |
+| [Get Document Content](actions/get-document-content.md) | read | Retrieves document content from Alto by document ID. |
 
 ### Inventory Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Filter Inventory](actions/filter-inventory.md) | GET | Finds inventory items in Alto by filter criteria. |
-| [Get Inventory](actions/get-inventory.md) | GET | Retrieves inventory records from your Alto account. |
-| [Get Inventory Item](actions/get-inventory-item.md) | GET | Retrieves an inventory item from Alto by ID. |
-| [Get Inventory Items](actions/get-inventory-items.md) | GET | Retrieves inventory items from Alto by IDs. |
-| [Search Inventory](actions/search-inventory.md) | GET | Finds inventory items in Alto by search criteria. |
+| [Filter Inventory](actions/filter-inventory.md) | read | Finds inventory items in Alto by filter criteria. |
+| [Get Inventory](actions/get-inventory.md) | read | Retrieves inventory records from your Alto account. |
+| [Get Inventory Item](actions/get-inventory-item.md) | read | Retrieves an inventory item from Alto by ID. |
+| [Get Inventory Items](actions/get-inventory-items.md) | read | Retrieves inventory items from Alto by IDs. |
+| [Search Inventory](actions/search-inventory.md) | read | Finds inventory items in Alto by search criteria. |
 
 ### Landlord
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inventory Landlords](actions/get-inventory-landlords.md) | GET | Retrieves landlords for an inventory item in Alto. |
-| [Get Landlords](actions/get-landlords.md) | GET | Retrieves landlord records from your Alto account. |
+| [Get Inventory Landlords](actions/get-inventory-landlords.md) | read | Retrieves landlords for an inventory item in Alto. |
+| [Get Landlords](actions/get-landlords.md) | read | Retrieves landlord records from your Alto account. |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Lead](actions/get-lead.md) | GET | Retrieves a lead from Alto by ID. |
-| [Get Leads](actions/get-leads.md) | GET | Retrieves lead records from your Alto account. |
+| [Get Lead](actions/get-lead.md) | read | Retrieves a lead from Alto by ID. |
+| [Get Leads](actions/get-leads.md) | read | Retrieves lead records from your Alto account. |
 
 ### Marketing Preference
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact Marketing Preferences](actions/get-contact-marketing-preferences.md) | GET | Retrieves contact marketing preferences from Alto by contact ID. |
+| [Get Contact Marketing Preferences](actions/get-contact-marketing-preferences.md) | read | Retrieves contact marketing preferences from Alto by contact ID. |
 
 ### Meter Reading
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tenancy Meter Readings](actions/get-tenancy-meter-readings.md) | GET | Retrieves tenancy meter readings from Alto. |
+| [Get Tenancy Meter Readings](actions/get-tenancy-meter-readings.md) | read | Retrieves tenancy meter readings from Alto. |
 
 ### Negotiator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Negotiator](actions/get-negotiator.md) | GET | Retrieves a negotiator from Alto by ID. |
-| [Get Negotiators](actions/get-negotiators.md) | GET | Retrieves negotiator records from your Alto account. |
+| [Get Negotiator](actions/get-negotiator.md) | read | Retrieves a negotiator from Alto by ID. |
+| [Get Negotiators](actions/get-negotiators.md) | read | Retrieves negotiator records from your Alto account. |
 
 ### Owner
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Owners](actions/get-owners.md) | GET | Retrieves owner records from your Alto account. |
+| [Get Owners](actions/get-owners.md) | read | Retrieves owner records from your Alto account. |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact Person](actions/get-contact-person.md) | GET | Retrieves a contact person from Alto by contact and person ID. |
-| [Get Contact Persons](actions/get-contact-persons.md) | GET | Retrieves contact persons from Alto by contact ID. |
+| [Get Contact Person](actions/get-contact-person.md) | read | Retrieves a contact person from Alto by contact and person ID. |
+| [Get Contact Persons](actions/get-contact-persons.md) | read | Retrieves contact persons from Alto by contact ID. |
 
 ### Property Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Property Listing Images](actions/get-property-listing-images.md) | GET | Retrieves property image metadata from Alto. |
+| [Get Property Listing Images](actions/get-property-listing-images.md) | read | Retrieves property image metadata from Alto. |
 
 ### Property Listing
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Filter Listings](actions/filter-listings.md) | GET | Finds property listings in Alto by filter criteria. |
-| [Get Property Listing](actions/get-property-listing.md) | GET | Retrieves a property listing from Alto by property ID. |
-| [Get Property Listings](actions/get-property-listings.md) | GET | Retrieves property listings from Alto by property IDs. |
+| [Filter Listings](actions/filter-listings.md) | read | Finds property listings in Alto by filter criteria. |
+| [Get Property Listing](actions/get-property-listing.md) | read | Retrieves a property listing from Alto by property ID. |
+| [Get Property Listings](actions/get-property-listings.md) | read | Retrieves property listings from Alto by property IDs. |
 
 ### Supplier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Supplier](actions/get-supplier.md) | GET | Retrieves a supplier from Alto by ID. |
-| [Get Suppliers](actions/get-suppliers.md) | GET | Retrieves supplier records from your Alto account. |
+| [Get Supplier](actions/get-supplier.md) | read | Retrieves a supplier from Alto by ID. |
+| [Get Suppliers](actions/get-suppliers.md) | read | Retrieves supplier records from your Alto account. |
 
 ### Tenancy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Inventory Tenancies](actions/get-inventory-tenancies.md) | GET | Retrieves tenancies for an inventory item in Alto. |
-| [Get Tenancies](actions/get-tenancies.md) | GET | Retrieves tenancy records from your Alto account. |
-| [Get Tenancy](actions/get-tenancy.md) | GET | Retrieves a tenancy from Alto by ID. |
+| [Get Inventory Tenancies](actions/get-inventory-tenancies.md) | read | Retrieves tenancies for an inventory item in Alto. |
+| [Get Tenancies](actions/get-tenancies.md) | read | Retrieves tenancy records from your Alto account. |
+| [Get Tenancy](actions/get-tenancy.md) | read | Retrieves a tenancy from Alto by ID. |
 
 ### Tenant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tenancy Tenant IDs](actions/get-tenancy-tenant-ids.md) | GET | Retrieves tenant IDs for a tenancy in Alto. |
+| [Get Tenancy Tenant IDs](actions/get-tenancy-tenant-ids.md) | read | Retrieves tenant IDs for a tenancy in Alto. |
 
 ### Valuation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Valuations](actions/get-valuations.md) | GET | Retrieves valuations from Alto by created date range. |
+| [Get Valuations](actions/get-valuations.md) | read | Retrieves valuations from Alto by created date range. |
 
 ### Work Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Work Order](actions/get-work-order.md) | GET | Retrieves a work order from Alto by ID. |
+| [Get Work Order](actions/get-work-order.md) | read | Retrieves a work order from Alto by ID. |
 

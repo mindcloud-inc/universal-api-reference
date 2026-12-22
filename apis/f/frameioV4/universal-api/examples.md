@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Frame.io v4 connection described in
 Retrieves the current user from Frame.io v4.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/frameioV4/latest/actions/get-user-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/frameioV4/actions/get-user-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/frameioV4/latest/actions/get-user-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/frameioV4/actions/get-user-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +56,20 @@ See the full [Get User Details action reference](actions/get-user-details.md), o
 Copies a file in Frame.io v4.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/frameioV4/latest/actions/copy-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/frameioV4/actions/copy-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "fileId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "fileId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/frameioV4/latest/actions/copy-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/frameioV4/actions/copy-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +77,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/frameioV
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "string",
-    "fileId": "string"
+    arguments: {
+      "accountId": "string",
+      "fileId": "string"
+    }
   })
 });
 

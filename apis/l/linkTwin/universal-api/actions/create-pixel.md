@@ -3,27 +3,29 @@
 Creates a new tracking pixel in LinkTwin.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/linkTwin/latest/actions/create-pixel
+POST https://connect.mindcloud.co/v2/universal/apps/linkTwin/actions/create-pixel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LinkTwin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LinkTwin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linkTwin/latest/actions/create-pixel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkTwin/actions/create-pixel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "type": "gtmpixel",
-  "name": "Temp LinkTwin Pixel",
-  "tag": "GTM-TEMP123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "type": "gtmpixel",
+    "name": "Temp LinkTwin Pixel",
+    "tag": "GTM-TEMP123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkTwin/latest/actions/create-pixel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkTwin/actions/create-pixel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/linkTwin
   },
   body: JSON.stringify({
     connectionId,
-    "type": "gtmpixel",
-    "name": "Temp LinkTwin Pixel",
-    "tag": "GTM-TEMP123"
+    arguments: {
+      "type": "gtmpixel",
+      "name": "Temp LinkTwin Pixel",
+      "tag": "GTM-TEMP123"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

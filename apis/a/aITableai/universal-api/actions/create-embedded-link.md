@@ -3,27 +3,29 @@
 Creates a new embedded link in AITable.ai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/aITableai/latest/actions/create-embedded-link
+POST https://connect.mindcloud.co/v2/universal/apps/aITableai/actions/create-embedded-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AITable.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AITable.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/aITableai/latest/actions/create-embedded-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aITableai/actions/create-embedded-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "spaceId": "string",
-  "nodeId": "string",
-  "payload": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spaceId": "string",
+    "nodeId": "string",
+    "payload": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aITableai/latest/actions/create-embedded-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aITableai/actions/create-embedded-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/aITablea
   },
   body: JSON.stringify({
     connectionId,
-    "spaceId": "string",
-    "nodeId": "string",
-    "payload": {}
+    arguments: {
+      "spaceId": "string",
+      "nodeId": "string",
+      "payload": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

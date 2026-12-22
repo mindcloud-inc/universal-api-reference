@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Skyvern connection described in [au
 Retrieves workflow folders for your organization from Skyvern.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/skyvern/latest/actions/list-folders?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/skyvern/actions/list-folders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/skyvern/latest/actions/list-folders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/skyvern/actions/list-folders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,25 +63,29 @@ See the full [List Folders action reference](actions/list-folders.md), or [try i
 Cancels a task or workflow run in Skyvern.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/skyvern/latest/actions/cancel-run" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/skyvern/actions/cancel-run/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "runId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "runId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/skyvern/latest/actions/cancel-run', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/skyvern/actions/cancel-run/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "runId": "string"
+    arguments: {
+      "runId": "string"
+    }
   })
 });
 

@@ -3,27 +3,29 @@
 Creates a new offering type in GoTeamup.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/goTeamup/latest/actions/create-offering-type-helper
+POST https://connect.mindcloud.co/v2/universal/apps/goTeamup/actions/create-offering-type-helper/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GoTeamup `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GoTeamup `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goTeamup/latest/actions/create-offering-type-helper" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goTeamup/actions/create-offering-type-helper/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "description": "string",
-  "scheduleType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "description": "string",
+    "scheduleType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goTeamup/latest/actions/create-offering-type-helper', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goTeamup/actions/create-offering-type-helper/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goTeamup
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "description": "string",
-    "scheduleType": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "description": "string",
+      "scheduleType": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

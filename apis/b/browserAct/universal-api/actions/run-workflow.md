@@ -3,25 +3,27 @@
 Creates a new task in BrowserAct from a workflow.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/browserAct/latest/actions/run-workflow
+POST https://connect.mindcloud.co/v2/universal/apps/browserAct/actions/run-workflow/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BrowserAct `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BrowserAct `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/browserAct/latest/actions/run-workflow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/browserAct/actions/run-workflow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workflowId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/browserAct/latest/actions/run-workflow', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/browserAct/actions/run-workflow/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/browserA
   },
   body: JSON.stringify({
     connectionId,
-    "workflowId": "string"
+    arguments: {
+      "workflowId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

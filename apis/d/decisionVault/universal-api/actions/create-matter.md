@@ -3,26 +3,28 @@
 Creates a matter in DecisionVault and returns an invite link.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/decisionVault/latest/actions/create-matter
+POST https://connect.mindcloud.co/v2/universal/apps/decisionVault/actions/create-matter/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DecisionVault `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DecisionVault `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/decisionVault/latest/actions/create-matter" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/decisionVault/actions/create-matter/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "matterName": "Ava Chen",
-  "questionnaireId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "matterName": "Ava Chen",
+    "questionnaireId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/decisionVault/latest/actions/create-matter', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/decisionVault/actions/create-matter/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/decision
   },
   body: JSON.stringify({
     connectionId,
-    "matterName": "Ava Chen",
-    "questionnaireId": "string"
+    arguments: {
+      "matterName": "Ava Chen",
+      "questionnaireId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

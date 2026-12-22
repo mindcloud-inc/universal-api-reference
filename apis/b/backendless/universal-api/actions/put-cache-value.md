@@ -3,31 +3,33 @@
 Stores a cache value in Backendless.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/backendless/latest/actions/put-cache-value
+POST https://connect.mindcloud.co/v2/universal/apps/backendless/actions/put-cache-value/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Backendless `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Backendless `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/backendless/latest/actions/put-cache-value" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/backendless/actions/put-cache-value/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/backendless/latest/actions/put-cache-value', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/backendless/actions/put-cache-value/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

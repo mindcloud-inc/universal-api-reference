@@ -3,25 +3,27 @@
 Creates bulk renders from a Dynamic Mockups collection.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/create-bulk-renders
+POST https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/create-bulk-renders/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dynamic Mockups `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dynamic Mockups `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/create-bulk-renders" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/create-bulk-renders/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "collection_uuid": "e.g. 0663101b-f01c-4e85-89af-f90b4e9f983b"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collection_uuid": "e.g. 0663101b-f01c-4e85-89af-f90b4e9f983b"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/create-bulk-renders', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/create-bulk-renders/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dynamicM
   },
   body: JSON.stringify({
     connectionId,
-    "collection_uuid": "e.g. 0663101b-f01c-4e85-89af-f90b4e9f983b"
+    arguments: {
+      "collection_uuid": "e.g. 0663101b-f01c-4e85-89af-f90b4e9f983b"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

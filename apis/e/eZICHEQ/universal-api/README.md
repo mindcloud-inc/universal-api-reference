@@ -11,101 +11,106 @@ EZICHEQ safety net testing and asset tagging API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Test Connection](actions/test-connection.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eZICHEQ/latest/actions/test-connection?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eZICHEQ/actions/test-connection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves your EZICHEQ account details. |
+| [Get Account](actions/get-account.md) | read | Retrieves your EZICHEQ account details. |
 
 ### Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Check](actions/get-check.md) | GET | Retrieves a certified check from EZICHEQ. |
-| [List Checks](actions/list-checks.md) | GET | Retrieves certified checks from EZICHEQ. |
+| [Get Check](actions/get-check.md) | read | Retrieves a certified check from EZICHEQ. |
+| [List Checks](actions/list-checks.md) | read | Retrieves certified checks from EZICHEQ. |
 
 ### Checklists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Checklist](actions/get-checklist.md) | GET | Retrieves a checklist from EZICHEQ. |
-| [List Checklists](actions/list-checklists.md) | GET | Retrieves checklists from EZICHEQ. |
+| [Get Checklist](actions/get-checklist.md) | read | Retrieves a checklist from EZICHEQ. |
+| [List Checklists](actions/list-checklists.md) | read | Retrieves checklists from EZICHEQ. |
 
 ### Item Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Item Type](actions/get-item-type.md) | GET | Retrieves an item type from EZICHEQ. |
-| [List Item Types](actions/list-item-types.md) | GET | Retrieves item types from EZICHEQ. |
+| [Get Item Type](actions/get-item-type.md) | read | Retrieves an item type from EZICHEQ. |
+| [List Item Types](actions/list-item-types.md) | read | Retrieves item types from EZICHEQ. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Item](actions/create-item.md) | POST | Creates an item in EZICHEQ. |
-| [Delete Item](actions/delete-item.md) | DELETE | Deletes an item from EZICHEQ. |
-| [Get Item](actions/get-item.md) | GET | Retrieves an item from EZICHEQ. |
-| [List Items](actions/list-items.md) | GET | Retrieves items from EZICHEQ. |
-| [Update Item](actions/update-item.md) | PUT | Updates an item in EZICHEQ. |
+| [Create Item](actions/create-item.md) | create | Creates an item in EZICHEQ. |
+| [Delete Item](actions/delete-item.md) | delete | Deletes an item from EZICHEQ. |
+| [Get Item](actions/get-item.md) | read | Retrieves an item from EZICHEQ. |
+| [List Items](actions/list-items.md) | read | Retrieves items from EZICHEQ. |
+| [Update Item](actions/update-item.md) | update | Updates an item in EZICHEQ. |
 
 ### Labels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Label](actions/create-label.md) | POST |  |
-| [Delete Label](actions/delete-label.md) | DELETE |  |
-| [Get Label](actions/get-label.md) | GET | Retrieves a label from EZICHEQ. |
-| [List Labels](actions/list-labels.md) | GET |  |
-| [Update Label](actions/update-label.md) | PUT | Updates a label in EZICHEQ. |
+| [Create Label](actions/create-label.md) | create |  |
+| [Delete Label](actions/delete-label.md) | delete |  |
+| [Get Label](actions/get-label.md) | read | Retrieves a label from EZICHEQ. |
+| [List Labels](actions/list-labels.md) | read |  |
+| [Update Label](actions/update-label.md) | update | Updates a label in EZICHEQ. |
 
 ### Self Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Self Check](actions/get-self-check.md) | GET | Retrieves a self check from EZICHEQ. |
-| [List Self Checks](actions/list-self-checks.md) | GET | Retrieves self checks from EZICHEQ. |
+| [Get Self Check](actions/get-self-check.md) | read | Retrieves a self check from EZICHEQ. |
+| [List Self Checks](actions/list-self-checks.md) | read | Retrieves self checks from EZICHEQ. |
 
 ### Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Test](actions/create-test.md) | POST |  |
-| [Delete Test](actions/delete-test.md) | DELETE |  |
-| [Update Test](actions/update-test.md) | PUT |  |
+| [Create Test](actions/create-test.md) | create |  |
+| [Delete Test](actions/delete-test.md) | delete |  |
+| [Update Test](actions/update-test.md) | update |  |
 
 ### Test Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Connection](actions/test-connection.md) | GET | Tests your EZICHEQ connection. |
+| [Test Connection](actions/test-connection.md) | read | Tests your EZICHEQ connection. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from EZICHEQ. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from EZICHEQ. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from EZICHEQ. |
+| [List Users](actions/list-users.md) | read | Retrieves users from EZICHEQ. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a webhook in EZICHEQ. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes a webhook from EZICHEQ. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from EZICHEQ. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves webhooks from EZICHEQ. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates a webhook in EZICHEQ. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a webhook in EZICHEQ. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes a webhook from EZICHEQ. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from EZICHEQ. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves webhooks from EZICHEQ. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates a webhook in EZICHEQ. |
 

@@ -11,24 +11,31 @@ Bigjpg is an AI image upscaling service for enlarging images while reducing nois
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Task Result](actions/get-task-result.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bigjpg/latest/actions/get-task-result?connectionId=$CONNECTION_ID&taskIds=tid1%2Ctid2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigjpg/actions/get-task-result/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskIds": "tid1,tid2"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Enlarge Task](actions/create-enlarge-task.md) | POST | Creates an image enlargement task in Bigjpg. |
-| [Get Task Result](actions/get-task-result.md) | GET | Retrieves task results from Bigjpg by task ID. |
-| [Retry Task](actions/retry-task.md) | PUT | Retries image enlargement tasks in Bigjpg by task ID. |
+| [Create Enlarge Task](actions/create-enlarge-task.md) | create | Creates an image enlargement task in Bigjpg. |
+| [Get Task Result](actions/get-task-result.md) | read | Retrieves task results from Bigjpg by task ID. |
+| [Retry Task](actions/retry-task.md) | update | Retries image enlargement tasks in Bigjpg by task ID. |
 

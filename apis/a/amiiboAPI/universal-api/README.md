@@ -11,58 +11,65 @@ Browse archived AmiiboAPI catalog and metadata. Provider host is currently unava
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Amiibo by ID](actions/get-amiibo-by-id.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/amiiboAPI/latest/actions/get-amiibo-by-id?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amiiboAPI/actions/get-amiibo-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ## Actions (12)
 
 ### Amiibo
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Amiibo by ID](actions/get-amiibo-by-id.md) | GET |  |
-| [Get Detailed Amiibo by Head and Tail](actions/get-detailed-amiibo-by-head-and-tail.md) | GET |  |
-| [Search Amiibo](actions/search-amiibo.md) | GET |  |
+| [Get Amiibo by ID](actions/get-amiibo-by-id.md) | read |  |
+| [Get Detailed Amiibo by Head and Tail](actions/get-detailed-amiibo-by-head-and-tail.md) | read |  |
+| [Search Amiibo](actions/search-amiibo.md) | read |  |
 
 ### Amiibo Series
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Amiibo Series by Key](actions/get-amiibo-series-by-key.md) | GET |  |
-| [List Amiibo Series](actions/list-amiibo-series.md) | GET |  |
+| [Get Amiibo Series by Key](actions/get-amiibo-series-by-key.md) | read |  |
+| [List Amiibo Series](actions/list-amiibo-series.md) | read |  |
 
 ### Amiibo Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Amiibo Type by Key](actions/get-amiibo-type-by-key.md) | GET |  |
-| [List Amiibo Type](actions/list-amiibo-type.md) | GET |  |
+| [Get Amiibo Type by Key](actions/get-amiibo-type-by-key.md) | read |  |
+| [List Amiibo Type](actions/list-amiibo-type.md) | read |  |
 
 ### Amiibo Update
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Amiibo Last Updated](actions/get-amiibo-last-updated.md) | GET |  |
+| [Get Amiibo Last Updated](actions/get-amiibo-last-updated.md) | read |  |
 
 ### Character
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Character by Key](actions/get-character-by-key.md) | GET |  |
-| [List Character](actions/list-character.md) | GET |  |
+| [Get Character by Key](actions/get-character-by-key.md) | read |  |
+| [List Character](actions/list-character.md) | read |  |
 
 ### Game Series
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Game Series by Key](actions/get-game-series-by-key.md) | GET |  |
-| [List Game Series](actions/list-game-series.md) | GET |  |
+| [Get Game Series by Key](actions/get-game-series-by-key.md) | read |  |
+| [List Game Series](actions/list-game-series.md) | read |  |
 

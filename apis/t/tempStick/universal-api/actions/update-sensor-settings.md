@@ -3,40 +3,20 @@
 Updates settings for an existing Temp Stick sensor.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/update-sensor-settings
+POST https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/update-sensor-settings/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Temp Stick `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Temp Stick `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/update-sensor-settings" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/update-sensor-settings/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sensorId": "string",
-  "sensorName": "Ava Chen",
-  "sendInterval": "300",
-  "useAlertInterval": "0",
-  "alertInterval": "0",
-  "connectionSensitivity": "1",
-  "useOffset": "0",
-  "tempOffset": "0",
-  "humidityOffset": "0"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tempStick/latest/actions/update-sensor-settings', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "sensorId": "string",
     "sensorName": "Ava Chen",
     "sendInterval": "300",
@@ -46,6 +26,30 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tempStic
     "useOffset": "0",
     "tempOffset": "0",
     "humidityOffset": "0"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tempStick/actions/update-sensor-settings/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sensorId": "string",
+      "sensorName": "Ava Chen",
+      "sendInterval": "300",
+      "useAlertInterval": "0",
+      "alertInterval": "0",
+      "connectionSensitivity": "1",
+      "useOffset": "0",
+      "tempOffset": "0",
+      "humidityOffset": "0"
+    }
   })
 });
 
@@ -54,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

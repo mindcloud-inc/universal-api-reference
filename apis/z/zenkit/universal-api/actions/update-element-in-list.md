@@ -3,37 +3,41 @@
 Updates a custom field in a Zenkit list.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/update-element-in-list
+POST https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/update-element-in-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zenkit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zenkit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/update-element-in-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/update-element-in-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "elementId": "string",
-  "listId": "string",
-  "item": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "elementId": "string",
+    "listId": "string",
+    "item": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/update-element-in-list', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/update-element-in-list/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "elementId": "string",
-    "listId": "string",
-    "item": {}
+    arguments: {
+      "elementId": "string",
+      "listId": "string",
+      "item": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

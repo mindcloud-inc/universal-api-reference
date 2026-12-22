@@ -3,41 +3,45 @@
 Updates comments for a table value in Timetonic.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/edit-table-value-comments
+POST https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/edit-table-value-comments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timetonic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timetonic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/edit-table-value-comments" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/edit-table-value-comments/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bookOwner": "mindcloud",
-  "rowId": "147159056",
-  "fieldId": "8729209",
-  "commentId": "Existing comment id required",
-  "comment": "Updated comment text"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bookOwner": "mindcloud",
+    "rowId": "147159056",
+    "fieldId": "8729209",
+    "commentId": "Existing comment id required",
+    "comment": "Updated comment text"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/edit-table-value-comments', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/edit-table-value-comments/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "bookOwner": "mindcloud",
-    "rowId": "147159056",
-    "fieldId": "8729209",
-    "commentId": "Existing comment id required",
-    "comment": "Updated comment text"
+    arguments: {
+      "bookOwner": "mindcloud",
+      "rowId": "147159056",
+      "fieldId": "8729209",
+      "commentId": "Existing comment id required",
+      "comment": "Updated comment text"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

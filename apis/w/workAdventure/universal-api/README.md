@@ -11,91 +11,96 @@ WorkAdventure is a collaborative virtual world platform. This app wraps the Work
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Ping map storage](actions/ping-map-storage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/workAdventure/latest/actions/ping-map-storage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/workAdventure/actions/ping-map-storage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Archive
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download map archive](actions/download-map-archive.md) | GET | Downloads a directory archive from WorkAdventure map storage. |
+| [Download map archive](actions/download-map-archive.md) | read | Downloads a directory archive from WorkAdventure map storage. |
 
 ### Map
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List maps](actions/list-maps.md) | GET | Retrieves the cached map inventory for a WorkAdventure world. |
-| [Validate map](actions/validate-map.md) | GET | Validates a map URL in WorkAdventure. |
+| [List maps](actions/list-maps.md) | read | Retrieves the cached map inventory for a WorkAdventure world. |
+| [Validate map](actions/validate-map.md) | read | Validates a map URL in WorkAdventure. |
 
 ### Map Archive
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload map archive](actions/upload-map-archive.md) | POST | Uploads a ZIP archive to WorkAdventure map storage. |
+| [Upload map archive](actions/upload-map-archive.md) | create | Uploads a ZIP archive to WorkAdventure map storage. |
 
 ### Map File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Copy map file](actions/copy-map-file.md) | POST | Copies a file in WorkAdventure map storage. |
-| [Delete map file](actions/delete-map-file.md) | DELETE | Deletes a file from WorkAdventure map storage. |
-| [Move map file](actions/move-map-file.md) | PUT | Moves a file in WorkAdventure map storage. |
+| [Copy map file](actions/copy-map-file.md) | create | Copies a file in WorkAdventure map storage. |
+| [Delete map file](actions/delete-map-file.md) | delete | Deletes a file from WorkAdventure map storage. |
+| [Move map file](actions/move-map-file.md) | update | Moves a file in WorkAdventure map storage. |
 
 ### Map Storage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping map storage](actions/ping-map-storage.md) | GET | Checks whether WorkAdventure map storage is reachable. |
+| [Ping map storage](actions/ping-map-storage.md) | read | Checks whether WorkAdventure map storage is reachable. |
 
 ### Map Storage Index
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get map storage index](actions/get-map-storage-index.md) | GET | Retrieves the WorkAdventure map storage index endpoint. |
+| [Get map storage index](actions/get-map-storage-index.md) | read | Retrieves the WorkAdventure map storage index endpoint. |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create member](actions/create-member.md) | POST | Creates a member in a WorkAdventure world. |
-| [Delete member](actions/delete-member.md) | DELETE | Deletes a member from a WorkAdventure world. |
-| [Get member](actions/get-member.md) | GET | Retrieves a member from a WorkAdventure world. |
-| [List members](actions/list-members.md) | GET | Retrieves members from a WorkAdventure world. |
-| [Update member](actions/update-member.md) | PUT | Updates a member in a WorkAdventure world. |
+| [Create member](actions/create-member.md) | create | Creates a member in a WorkAdventure world. |
+| [Delete member](actions/delete-member.md) | delete | Deletes a member from a WorkAdventure world. |
+| [Get member](actions/get-member.md) | read | Retrieves a member from a WorkAdventure world. |
+| [List members](actions/list-members.md) | read | Retrieves members from a WorkAdventure world. |
+| [Update member](actions/update-member.md) | update | Updates a member in a WorkAdventure world. |
 
 ### Private File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get private file](actions/get-private-file.md) | GET | Retrieves a private file from WorkAdventure map storage. |
+| [Get private file](actions/get-private-file.md) | read | Retrieves a private file from WorkAdventure map storage. |
 
 ### Stored File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get file](actions/get-file.md) | GET | Retrieves a file from WorkAdventure map storage. |
-| [Upload file](actions/upload-file.md) | PUT | Uploads or replaces a file in WorkAdventure map storage. |
+| [Get file](actions/get-file.md) | read | Retrieves a file from WorkAdventure map storage. |
+| [Upload file](actions/upload-file.md) | update | Uploads or replaces a file in WorkAdventure map storage. |
 
 ### Wam File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get WAM file](actions/get-wam-file.md) | GET | Retrieves a WAM file from WorkAdventure map storage. |
-| [Upload WAM file](actions/upload-wam-file.md) | PUT | Uploads or replaces a WAM file in WorkAdventure map storage. |
+| [Get WAM file](actions/get-wam-file.md) | read | Retrieves a WAM file from WorkAdventure map storage. |
+| [Upload WAM file](actions/upload-wam-file.md) | update | Uploads or replaces a WAM file in WorkAdventure map storage. |
 
 ### World
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get world details](actions/get-world-details.md) | GET | Retrieves details for a WorkAdventure world by slug. |
+| [Get world details](actions/get-world-details.md) | read | Retrieves details for a WorkAdventure world by slug. |
 

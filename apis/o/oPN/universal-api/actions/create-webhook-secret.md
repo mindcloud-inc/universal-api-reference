@@ -3,31 +3,33 @@
 Creates a new webhook Secret in OPN.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/oPN/latest/actions/create-webhook-secret
+POST https://connect.mindcloud.co/v2/universal/apps/oPN/actions/create-webhook-secret/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OPN `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OPN `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oPN/latest/actions/create-webhook-secret" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oPN/actions/create-webhook-secret/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oPN/latest/actions/create-webhook-secret', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oPN/actions/create-webhook-secret/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

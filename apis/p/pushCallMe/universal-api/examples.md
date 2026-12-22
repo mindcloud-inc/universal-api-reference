@@ -7,20 +7,30 @@ These examples use the MindCloud API key and PushCallMe connection described in 
 Retrieves call status details from PushCallMe.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pushCallMe/latest/actions/get-call-status?connectionId=$CONNECTION_ID&requestId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushCallMe/actions/get-call-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "requestId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pushCallMe/latest/actions/get-call-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pushCallMe/actions/get-call-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "requestId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,18 +66,20 @@ See the full [Get Call Status action reference](actions/get-call-status.md), or 
 Creates a new phone call in PushCallMe.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pushCallMe/latest/actions/make-phone-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushCallMe/actions/make-phone-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "string",
-  "to": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "string",
+    "to": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pushCallMe/latest/actions/make-phone-call', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pushCallMe/actions/make-phone-call/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,8 +87,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pushCall
   },
   body: JSON.stringify({
     connectionId,
-    "from": "string",
-    "to": "string"
+    arguments: {
+      "from": "string",
+      "to": "string"
+    }
   })
 });
 

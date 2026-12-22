@@ -3,41 +3,45 @@
 Executes a BPM record in Agilite.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/agilite/latest/actions/execute-bpm-step
+POST https://connect.mindcloud.co/v2/universal/apps/agilite/actions/execute-bpm-step/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agilite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agilite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/agilite/latest/actions/execute-bpm-step" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agilite/actions/execute-bpm-step/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "processKey": "string",
-  "bpmRecordId": "string",
-  "optionSelected": "string",
-  "currentUser": "string",
-  "currentStep": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "processKey": "string",
+    "bpmRecordId": "string",
+    "optionSelected": "string",
+    "currentUser": "string",
+    "currentStep": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/agilite/latest/actions/execute-bpm-step', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agilite/actions/execute-bpm-step/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "processKey": "string",
-    "bpmRecordId": "string",
-    "optionSelected": "string",
-    "currentUser": "string",
-    "currentStep": "string"
+    arguments: {
+      "processKey": "string",
+      "bpmRecordId": "string",
+      "optionSelected": "string",
+      "currentUser": "string",
+      "currentStep": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

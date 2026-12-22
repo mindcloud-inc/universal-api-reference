@@ -11,181 +11,186 @@ Manage DNS profiles, endpoints, filters, and analytics
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Profiles](actions/list-profiles.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/controlD/latest/actions/list-profiles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/controlD/actions/list-profiles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Custom Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Rule](actions/create-custom-rule.md) | POST | Creates a custom rule in Control D. |
-| [List Custom Rules](actions/list-custom-rules.md) | GET | Retrieves custom rules for a profile from Control D. |
-| [Modify Custom Rule](actions/modify-custom-rule.md) | PUT | Updates a custom rule in Control D. |
+| [Create Custom Rule](actions/create-custom-rule.md) | create | Creates a custom rule in Control D. |
+| [List Custom Rules](actions/list-custom-rules.md) | read | Retrieves custom rules for a profile from Control D. |
+| [Modify Custom Rule](actions/modify-custom-rule.md) | update | Updates a custom rule in Control D. |
 
 ### Default Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default Rule](actions/get-default-rule.md) | GET | Retrieves the default rule from Control D. |
-| [Modify Default Rule](actions/modify-default-rule.md) | PUT | Updates the default rule in Control D. |
+| [Get Default Rule](actions/get-default-rule.md) | read | Retrieves the default rule from Control D. |
+| [Modify Default Rule](actions/modify-default-rule.md) | update | Updates the default rule in Control D. |
 
 ### Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Endpoint](actions/create-endpoint.md) | POST | Creates an endpoint in Control D. |
-| [List Endpoints](actions/list-endpoints.md) | GET | Retrieves endpoints from Control D. |
-| [Modify Endpoint](actions/modify-endpoint.md) | PUT | Updates an endpoint in Control D. |
+| [Create Endpoint](actions/create-endpoint.md) | create | Creates an endpoint in Control D. |
+| [List Endpoints](actions/list-endpoints.md) | read | Retrieves endpoints from Control D. |
+| [Modify Endpoint](actions/modify-endpoint.md) | update | Updates an endpoint in Control D. |
 
 ### Endpoint Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Endpoint Types](actions/list-endpoint-types.md) | GET | Retrieves endpoint types from Control D. |
+| [List Endpoint Types](actions/list-endpoint-types.md) | read | Retrieves endpoint types from Control D. |
 
 ### External Filter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List External Filters](actions/list-external-filters.md) | GET | Retrieves external filters for a profile from Control D. |
+| [List External Filters](actions/list-external-filters.md) | read | Retrieves external filters for a profile from Control D. |
 
 ### Filter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Batch Modify Filters](actions/batch-modify-filters.md) | PUT | Updates multiple filters for a profile in Control D. |
-| [List Native Filters](actions/list-native-filters.md) | GET | Retrieves native filters for a profile from Control D. |
-| [Modify Filter](actions/modify-filter.md) | PUT | Updates a filter for a profile in Control D. |
+| [Batch Modify Filters](actions/batch-modify-filters.md) | update | Updates multiple filters for a profile in Control D. |
+| [List Native Filters](actions/list-native-filters.md) | read | Retrieves native filters for a profile from Control D. |
+| [Modify Filter](actions/modify-filter.md) | update | Updates a filter for a profile in Control D. |
 
 ### Ip Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current IP](actions/get-current-ip.md) | GET | Retrieves the current IP from Control D. |
+| [Get Current IP](actions/get-current-ip.md) | read | Retrieves the current IP from Control D. |
 
 ### Known Ip
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Learn New IP](actions/learn-new-ip.md) | POST | Creates a known IP in Control D. |
-| [List Known IPs](actions/list-known-ips.md) | GET | Retrieves known IPs from Control D. |
+| [Learn New IP](actions/learn-new-ip.md) | create | Creates a known IP in Control D. |
+| [List Known IPs](actions/list-known-ips.md) | read | Retrieves known IPs from Control D. |
 
 ### Log Level
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Log Levels](actions/list-log-levels.md) | GET | Retrieves log levels from Control D. |
+| [List Log Levels](actions/list-log-levels.md) | read | Retrieves log levels from Control D. |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organization Members](actions/list-organization-members.md) | GET | Retrieves organization members from Control D. |
+| [List Organization Members](actions/list-organization-members.md) | read | Retrieves organization members from Control D. |
 
 ### Network Stats
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Network Stats](actions/get-network-stats.md) | GET | Retrieves network statistics from Control D. |
+| [Get Network Stats](actions/get-network-stats.md) | read | Retrieves network statistics from Control D. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Info](actions/get-organization-info.md) | GET | Retrieves organization details from Control D. |
+| [Get Organization Info](actions/get-organization-info.md) | read | Retrieves organization details from Control D. |
 
 ### Payment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Payments](actions/list-payments.md) | GET | Retrieves payments from Control D. |
+| [List Payments](actions/list-payments.md) | read | Retrieves payments from Control D. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Active Products](actions/list-active-products.md) | GET | Retrieves active products from Control D. |
+| [List Active Products](actions/list-active-products.md) | read | Retrieves active products from Control D. |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Profile](actions/create-profile.md) | POST | Creates a profile in Control D. |
-| [List Profiles](actions/list-profiles.md) | GET | Retrieves profiles from Control D. |
-| [Modify Profile](actions/modify-profile.md) | PUT | Updates a profile in Control D. |
+| [Create Profile](actions/create-profile.md) | create | Creates a profile in Control D. |
+| [List Profiles](actions/list-profiles.md) | read | Retrieves profiles from Control D. |
+| [Modify Profile](actions/modify-profile.md) | update | Updates a profile in Control D. |
 
 ### Profile Option
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Profile Options](actions/list-profile-options.md) | GET | Retrieves profile options from Control D. |
-| [Modify Profile Option](actions/modify-profile-option.md) | PUT | Updates a profile option in Control D. |
+| [List Profile Options](actions/list-profile-options.md) | read | Retrieves profile options from Control D. |
+| [Modify Profile Option](actions/modify-profile-option.md) | update | Updates a profile option in Control D. |
 
 ### Proxy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Proxies](actions/list-proxies.md) | GET | Retrieves proxies from Control D. |
+| [List Proxies](actions/list-proxies.md) | read | Retrieves proxies from Control D. |
 
 ### Rule Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Rule Folder](actions/create-rule-folder.md) | POST | Creates a rule folder in Control D. |
-| [List Rule Folders](actions/list-rule-folders.md) | GET | Retrieves rule folders for a profile from Control D. |
-| [Modify Rule Folder](actions/modify-rule-folder.md) | PUT | Updates a rule folder in Control D. |
+| [Create Rule Folder](actions/create-rule-folder.md) | create | Creates a rule folder in Control D. |
+| [List Rule Folders](actions/list-rule-folders.md) | read | Retrieves rule folders for a profile from Control D. |
+| [Modify Rule Folder](actions/modify-rule-folder.md) | update | Updates a rule folder in Control D. |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Services In Category](actions/list-services-in-category.md) | GET | Retrieves services in a category from Control D. |
+| [List Services In Category](actions/list-services-in-category.md) | read | Retrieves services in a category from Control D. |
 
 ### Service Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Service Categories](actions/list-service-categories.md) | GET | Retrieves service categories from Control D. |
+| [List Service Categories](actions/list-service-categories.md) | read | Retrieves service categories from Control D. |
 
 ### Service Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Profile Services](actions/list-profile-services.md) | GET | Retrieves services for a profile from Control D. |
-| [Modify Profile Service](actions/modify-profile-service.md) | PUT | Updates a profile service in Control D. |
+| [List Profile Services](actions/list-profile-services.md) | read | Retrieves services for a profile from Control D. |
+| [Modify Profile Service](actions/modify-profile-service.md) | update | Updates a profile service in Control D. |
 
 ### Storage Region
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Storage Regions](actions/list-storage-regions.md) | GET | Retrieves storage regions from Control D. |
+| [List Storage Regions](actions/list-storage-regions.md) | read | Retrieves storage regions from Control D. |
 
 ### Sub-organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sub-Organization](actions/create-sub-organization.md) | POST | Creates a sub-organization in Control D. |
-| [List Sub-Organizations](actions/list-sub-organizations.md) | GET |  |
+| [Create Sub-Organization](actions/create-sub-organization.md) | create | Creates a sub-organization in Control D. |
+| [List Sub-Organizations](actions/list-sub-organizations.md) | read |  |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscriptions](actions/list-subscriptions.md) | GET | Retrieves subscriptions from Control D. |
+| [List Subscriptions](actions/list-subscriptions.md) | read | Retrieves subscriptions from Control D. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Data](actions/get-user-data.md) | GET | Retrieves user data from Control D. |
+| [Get User Data](actions/get-user-data.md) | read | Retrieves user data from Control D. |
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Fliz connection described in [authe
 Retrieves a video from your Fliz account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fliz/latest/actions/get-video?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fliz/actions/get-video/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/fliz/latest/actions/get-video?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fliz/actions/get-video/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,20 +69,22 @@ See the full [Get video action reference](actions/get-video.md), or [try it inte
 Creates a new video in Fliz.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fliz/latest/actions/create-video" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fliz/actions/create-video/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "description": "string",
-  "format": "0",
-  "lang": "en"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "description": "string",
+    "format": "0",
+    "lang": "en"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fliz/latest/actions/create-video', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fliz/actions/create-video/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,10 +92,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fliz/lat
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "description": "string",
-    "format": "0",
-    "lang": "en"
+    arguments: {
+      "name": "Ava Chen",
+      "description": "string",
+      "format": "0",
+      "lang": "en"
+    }
   })
 });
 

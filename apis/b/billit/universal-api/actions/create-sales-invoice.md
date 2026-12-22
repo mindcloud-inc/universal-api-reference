@@ -3,31 +3,33 @@
 Creates a sales invoice in Billit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/billit/latest/actions/create-sales-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/billit/actions/create-sales-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Billit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Billit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/billit/latest/actions/create-sales-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billit/actions/create-sales-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "OrderNumber": "string",
-  "OrderDate": "2026-05-07T12:00:00.000Z",
-  "ExpiryDate": "2026-05-07T12:00:00.000Z",
-  "Customer": {},
-  "OrderLines[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "OrderNumber": "string",
+    "OrderDate": "2026-05-07T12:00:00.000Z",
+    "ExpiryDate": "2026-05-07T12:00:00.000Z",
+    "Customer": {},
+    "OrderLines[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/billit/latest/actions/create-sales-invoice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billit/actions/create-sales-invoice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/billit/l
   },
   body: JSON.stringify({
     connectionId,
-    "OrderNumber": "string",
-    "OrderDate": "2026-05-07T12:00:00.000Z",
-    "ExpiryDate": "2026-05-07T12:00:00.000Z",
-    "Customer": {},
-    "OrderLines[]": [{}]
+    arguments: {
+      "OrderNumber": "string",
+      "OrderDate": "2026-05-07T12:00:00.000Z",
+      "ExpiryDate": "2026-05-07T12:00:00.000Z",
+      "Customer": {},
+      "OrderLines[]": [{}]
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

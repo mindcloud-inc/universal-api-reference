@@ -7,21 +7,30 @@ These examples use the MindCloud API key and YouGile connection described in [au
 Retrieves a list of tasks from YouGile.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/youGile/latest/actions/list-tasks?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/youGile/actions/list-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/youGile/latest/actions/list-tasks?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/youGile/actions/list-tasks/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +60,20 @@ See the full [List tasks action reference](actions/list-tasks.md), or [try it in
 Creates a new board in YouGile.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/youGile/latest/actions/create-board" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/youGile/actions/create-board/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "projectId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "projectId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/youGile/latest/actions/create-board', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/youGile/actions/create-board/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +81,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/youGile/
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "projectId": "string"
+    arguments: {
+      "title": "string",
+      "projectId": "string"
+    }
   })
 });
 

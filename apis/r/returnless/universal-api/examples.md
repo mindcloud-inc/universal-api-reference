@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Returnless connection described in 
 Retrieves the current account from Returnless.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/returnless/latest/actions/get-current-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/returnless/actions/get-current-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/returnless/latest/actions/get-current-account?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/returnless/actions/get-current-account/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,25 +54,29 @@ See the full [Get Current Account action reference](actions/get-current-account.
 Adds an item to a return order in Returnless.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/returnless/latest/actions/add-return-order-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/returnless/actions/add-return-order-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "returnOrder": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "returnOrder": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/returnless/latest/actions/add-return-order-item', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/returnless/actions/add-return-order-item/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "returnOrder": "string"
+    arguments: {
+      "returnOrder": "string"
+    }
   })
 });
 

@@ -3,29 +3,31 @@
 Creates a new user in TeamBook.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/teamBook/latest/actions/create-user
+POST https://connect.mindcloud.co/v2/universal/apps/teamBook/actions/create-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TeamBook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TeamBook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/teamBook/latest/actions/create-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teamBook/actions/create-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "email": "ava@example.com",
-  "role": "string",
-  "billable": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "email": "ava@example.com",
+    "role": "string",
+    "billable": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/teamBook/latest/actions/create-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teamBook/actions/create-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/teamBook
   },
   body: JSON.stringify({
     connectionId,
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "email": "ava@example.com",
-    "role": "string",
-    "billable": true
+    arguments: {
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "email": "ava@example.com",
+      "role": "string",
+      "billable": true
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

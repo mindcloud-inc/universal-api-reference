@@ -11,77 +11,82 @@ Manage last-mile delivery operations and commerce order integrations with Wodely
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Drivers](actions/list-drivers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wodely/latest/actions/list-drivers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wodely/actions/list-drivers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Ping API](actions/ping-api.md) | GET |  |
+| [Ping API](actions/ping-api.md) | read |  |
 
 ### Driver
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Drivers](actions/list-drivers.md) | GET |  |
+| [List Drivers](actions/list-drivers.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create GloriaFood Job](actions/create-gloriafood-job.md) | POST |  |
+| [Create GloriaFood Job](actions/create-gloriafood-job.md) | create |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create CloudWaitress Order](actions/create-cloudwaitress-order.md) | POST |  |
-| [Create Yelo Order](actions/create-yelo-order.md) | POST |  |
+| [Create CloudWaitress Order](actions/create-cloudwaitress-order.md) | create |  |
+| [Create Yelo Order](actions/create-yelo-order.md) | create |  |
 
 ### Route
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Routes](actions/search-routes.md) | GET |  |
+| [Search Routes](actions/search-routes.md) | read |  |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Tasks to Driver in Batch](actions/assign-tasks-to-driver-in-batch.md) | PUT |  |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Create Tasks in Batch](actions/create-tasks-in-batch.md) | POST |  |
-| [Delete Task](actions/delete-task.md) | DELETE |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [Search Tasks](actions/search-tasks.md) | GET |  |
-| [Update Task](actions/update-task.md) | PUT |  |
-| [Update Task Status in Batch](actions/update-task-status-in-batch.md) | PUT |  |
-| [Update Tasks in Batch](actions/update-tasks-in-batch.md) | PUT |  |
+| [Assign Tasks to Driver in Batch](actions/assign-tasks-to-driver-in-batch.md) | update |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Create Tasks in Batch](actions/create-tasks-in-batch.md) | create |  |
+| [Delete Task](actions/delete-task.md) | delete |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [Search Tasks](actions/search-tasks.md) | read |  |
+| [Update Task](actions/update-task.md) | update |  |
+| [Update Task Status in Batch](actions/update-task-status-in-batch.md) | update |  |
+| [Update Tasks in Batch](actions/update-tasks-in-batch.md) | update |  |
 
 ### Taskfile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Task POD/POC Files](actions/list-task-podpoc-files.md) | GET |  |
+| [List Task POD/POC Files](actions/list-task-podpoc-files.md) | read |  |
 
 ### Taskpackage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task Packages in Batch](actions/create-task-packages-in-batch.md) | POST |  |
-| [Delete Task Package](actions/delete-task-package.md) | DELETE |  |
-| [Get Task Package](actions/get-task-package.md) | GET |  |
-| [Search Task Packages](actions/search-task-packages.md) | GET |  |
-| [Update Task Package](actions/update-task-package.md) | PUT |  |
+| [Create Task Packages in Batch](actions/create-task-packages-in-batch.md) | create |  |
+| [Delete Task Package](actions/delete-task-package.md) | delete |  |
+| [Get Task Package](actions/get-task-package.md) | read |  |
+| [Search Task Packages](actions/search-task-packages.md) | read |  |
+| [Update Task Package](actions/update-task-package.md) | update |  |
 

@@ -3,26 +3,28 @@
 Sends an email message to a MailUp list.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mailUp/latest/actions/send-email
+POST https://connect.mindcloud.co/v2/universal/apps/mailUp/actions/send-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MailUp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MailUp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mailUp/latest/actions/send-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailUp/actions/send-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "idList": 1,
-  "idMessage": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "idList": 1,
+    "idMessage": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mailUp/latest/actions/send-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mailUp/actions/send-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mailUp/l
   },
   body: JSON.stringify({
     connectionId,
-    "idList": 1,
-    "idMessage": 1
+    arguments: {
+      "idList": 1,
+      "idMessage": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

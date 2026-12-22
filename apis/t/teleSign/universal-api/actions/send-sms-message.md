@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/teleSign/latest/actions/send-sms-message
+POST https://connect.mindcloud.co/v2/universal/apps/teleSign/actions/send-sms-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TeleSign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TeleSign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/teleSign/latest/actions/send-sms-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/teleSign/actions/send-sms-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "phoneNumber": "string",
-  "message": "string",
-  "messageType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phoneNumber": "string",
+    "message": "string",
+    "messageType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/teleSign/latest/actions/send-sms-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/teleSign/actions/send-sms-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/teleSign
   },
   body: JSON.stringify({
     connectionId,
-    "phoneNumber": "string",
-    "message": "string",
-    "messageType": "string"
+    arguments: {
+      "phoneNumber": "string",
+      "message": "string",
+      "messageType": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

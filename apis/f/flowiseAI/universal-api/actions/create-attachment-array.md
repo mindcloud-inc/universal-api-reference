@@ -3,29 +3,31 @@
 Creates an attachment array for a FlowiseAI chat.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/create-attachment-array
+POST https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/create-attachment-array/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FlowiseAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FlowiseAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/create-attachment-array" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/create-attachment-array/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatflowId": "string",
-  "chatId": "string",
-  "files[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatflowId": "string",
+    "chatId": "string",
+    "files[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flowiseAI/latest/actions/create-attachment-array', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flowiseAI/actions/create-attachment-array/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/flowiseA
   },
   body: JSON.stringify({
     connectionId,
-    "chatflowId": "string",
-    "chatId": "string",
-    "files[]": ["string"]
+    arguments: {
+      "chatflowId": "string",
+      "chatId": "string",
+      "files[]": ["string"]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Dremio connection described in [aut
 Retrieves catalog entries from a Dremio project.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dremio/latest/actions/list-catalog?connectionId=$CONNECTION_ID&projectId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dremio/actions/list-catalog/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "projectId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dremio/latest/actions/list-catalog?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dremio/actions/list-catalog/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "projectId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,27 +59,31 @@ See the full [List Catalog action reference](actions/list-catalog.md), or [try i
 Cancels a job in a Dremio project.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dremio/latest/actions/cancel-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dremio/actions/cancel-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "projectId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "projectId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dremio/latest/actions/cancel-job', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dremio/actions/cancel-job/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "projectId": "string"
+    arguments: {
+      "id": "string",
+      "projectId": "string"
+    }
   })
 });
 

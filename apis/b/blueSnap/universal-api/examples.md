@@ -7,19 +7,26 @@ These examples use the MindCloud API key and BlueSnap connection described in [a
 Retrieves plans from BlueSnap.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/blueSnap/latest/actions/list-plans?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blueSnap/actions/list-plans/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/blueSnap/latest/actions/list-plans?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blueSnap/actions/list-plans/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,31 +64,35 @@ See the full [List Plans action reference](actions/list-plans.md), or [try it in
 Captures an authorized BlueSnap transaction.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/blueSnap/latest/actions/capture-authorized-transaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blueSnap/actions/capture-authorized-transaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transactionId": "string",
-  "amount": "string",
-  "currency": "string",
-  "cardTransactionType": "CAPTURE"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transactionId": "string",
+    "amount": "string",
+    "currency": "string",
+    "cardTransactionType": "CAPTURE"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blueSnap/latest/actions/capture-authorized-transaction', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blueSnap/actions/capture-authorized-transaction/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "transactionId": "string",
-    "amount": "string",
-    "currency": "string",
-    "cardTransactionType": "CAPTURE"
+    arguments: {
+      "transactionId": "string",
+      "amount": "string",
+      "currency": "string",
+      "cardTransactionType": "CAPTURE"
+    }
   })
 });
 

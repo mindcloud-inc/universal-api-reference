@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Upnify connection described in [aut
 Retrieves users from Upnify.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/upnify/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upnify/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/upnify/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upnify/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -84,19 +93,21 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Creates a new client in Upnify.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "nombre": "string",
-  "empresa": "string",
-  "telefono": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "nombre": "string",
+    "empresa": "string",
+    "telefono": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upnify/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -104,9 +115,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/upnify/l
   },
   body: JSON.stringify({
     connectionId,
-    "nombre": "string",
-    "empresa": "string",
-    "telefono": "string"
+    arguments: {
+      "nombre": "string",
+      "empresa": "string",
+      "telefono": "string"
+    }
   })
 });
 

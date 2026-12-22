@@ -3,26 +3,28 @@
 Creates a chunked file upload session in Grok.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/grok/latest/actions/initialize-file-upload
+POST https://connect.mindcloud.co/v2/universal/apps/grok/actions/initialize-file-upload/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Grok `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Grok `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/grok/latest/actions/initialize-file-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/grok/actions/initialize-file-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "contentType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "contentType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/grok/latest/actions/initialize-file-upload', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/grok/actions/initialize-file-upload/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/grok/lat
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "contentType": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "contentType": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

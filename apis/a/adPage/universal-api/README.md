@@ -11,29 +11,34 @@ Create landing pages, popups, and route leads with AdPage
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Agency](actions/get-agency.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/adPage/latest/actions/get-agency?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/adPage/actions/get-agency/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Agency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Agency](actions/get-agency.md) | GET | Retrieves the current agency from AdPage. |
-| [Search Agencies](actions/search-agencies.md) | GET | Finds agencies in AdPage by name. |
+| [Get Agency](actions/get-agency.md) | read | Retrieves the current agency from AdPage. |
+| [Search Agencies](actions/search-agencies.md) | read | Finds agencies in AdPage by name. |
 
 ### Section Category Catalog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Section Categories](actions/list-section-categories.md) | GET | Retrieves section categories from AdPage. |
+| [List Section Categories](actions/list-section-categories.md) | read | Retrieves section categories from AdPage. |
 

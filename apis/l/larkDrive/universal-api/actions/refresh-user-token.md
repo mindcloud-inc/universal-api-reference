@@ -3,33 +3,37 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/larkDrive/latest/actions/refresh-user-token
+POST https://connect.mindcloud.co/v2/universal/apps/larkDrive/actions/refresh-user-token/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lark Drive `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lark Drive `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/larkDrive/latest/actions/refresh-user-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/larkDrive/actions/refresh-user-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "refreshToken": "{{credentials.refreshToken}}"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "refreshToken": "{{credentials.refreshToken}}"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/larkDrive/latest/actions/refresh-user-token', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/larkDrive/actions/refresh-user-token/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "refreshToken": "{{credentials.refreshToken}}"
+    arguments: {
+      "refreshToken": "{{credentials.refreshToken}}"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

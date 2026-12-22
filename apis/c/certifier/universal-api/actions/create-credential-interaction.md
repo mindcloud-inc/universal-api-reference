@@ -3,28 +3,30 @@
 Creates a credential interaction in Certifier.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/certifier/latest/actions/create-credential-interaction
+POST https://connect.mindcloud.co/v2/universal/apps/certifier/actions/create-credential-interaction/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Certifier `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Certifier `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/certifier/latest/actions/create-credential-interaction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/certifier/actions/create-credential-interaction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "credentialId": "string",
-  "eventType": "string",
-  "triggeredBy": "string",
-  "triggeredAt": "2026-05-07T12:00:00.000Z"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "credentialId": "string",
+    "eventType": "string",
+    "triggeredBy": "string",
+    "triggeredAt": "2026-05-07T12:00:00.000Z"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/certifier/latest/actions/create-credential-interaction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/certifier/actions/create-credential-interaction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/certifie
   },
   body: JSON.stringify({
     connectionId,
-    "credentialId": "string",
-    "eventType": "string",
-    "triggeredBy": "string",
-    "triggeredAt": "2026-05-07T12:00:00.000Z"
+    arguments: {
+      "credentialId": "string",
+      "eventType": "string",
+      "triggeredBy": "string",
+      "triggeredAt": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

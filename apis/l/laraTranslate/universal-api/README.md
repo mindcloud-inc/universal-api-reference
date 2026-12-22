@@ -11,57 +11,62 @@ Use Lara Translate's hosted MCP tool surface to translate text, detect language,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List supported languages](actions/list-supported-languages.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/laraTranslate/latest/actions/list-supported-languages?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/laraTranslate/actions/list-supported-languages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Language Detection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect language](actions/detect-language.md) | GET | Detects the source language of text in Lara Translate. |
+| [Detect language](actions/detect-language.md) | read | Detects the source language of text in Lara Translate. |
 
 ### Memory Import Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check memory import status](actions/check-memory-import-status.md) | GET | Retrieves the status of a Lara Translate memory import. |
-| [Import TMX into memory](actions/import-tmx-into-memory.md) | POST | Imports a TMX file into a Lara Translate memory. |
+| [Check memory import status](actions/check-memory-import-status.md) | read | Retrieves the status of a Lara Translate memory import. |
+| [Import TMX into memory](actions/import-tmx-into-memory.md) | create | Imports a TMX file into a Lara Translate memory. |
 
 ### Supported Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List supported languages](actions/list-supported-languages.md) | GET | Retrieves supported languages from Lara Translate. |
+| [List supported languages](actions/list-supported-languages.md) | read | Retrieves supported languages from Lara Translate. |
 
 ### Translation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Translate text](actions/translate-text.md) | GET | Translates text from one language to another in Lara Translate. |
+| [Translate text](actions/translate-text.md) | read | Translates text from one language to another in Lara Translate. |
 
 ### Translation Memory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create translation memory](actions/create-translation-memory.md) | POST | Creates a new translation memory in Lara Translate. |
-| [Delete translation memory](actions/delete-translation-memory.md) | DELETE | Deletes an existing translation memory from Lara Translate. |
-| [List translation memories](actions/list-translation-memories.md) | GET | Retrieves translation memories from Lara Translate. |
-| [Rename translation memory](actions/rename-translation-memory.md) | PUT | Updates an existing translation memory in Lara Translate. |
+| [Create translation memory](actions/create-translation-memory.md) | create | Creates a new translation memory in Lara Translate. |
+| [Delete translation memory](actions/delete-translation-memory.md) | delete | Deletes an existing translation memory from Lara Translate. |
+| [List translation memories](actions/list-translation-memories.md) | read | Retrieves translation memories from Lara Translate. |
+| [Rename translation memory](actions/rename-translation-memory.md) | update | Updates an existing translation memory in Lara Translate. |
 
 ### Translation Unit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add translation unit to memory](actions/add-translation-unit-to-memory.md) | POST | Adds a translation unit to a Lara Translate memory. |
-| [Delete translation unit from memory](actions/delete-translation-unit-from-memory.md) | DELETE | Deletes translation units from a Lara Translate memory. |
+| [Add translation unit to memory](actions/add-translation-unit-to-memory.md) | create | Adds a translation unit to a Lara Translate memory. |
+| [Delete translation unit from memory](actions/delete-translation-unit-from-memory.md) | delete | Deletes translation units from a Lara Translate memory. |
 

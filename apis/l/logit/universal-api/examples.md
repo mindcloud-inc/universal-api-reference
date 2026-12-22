@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Logit connection described in [auth
 Retrieves your profile from Logit.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/logit/latest/actions/get-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logit/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/logit/latest/actions/get-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/logit/actions/get-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,25 +58,29 @@ See the full [Get Profile action reference](actions/get-profile.md), or [try it 
 Updates stack pipeline config in Logit.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/logit/latest/actions/apply-stack-pipeline-config" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logit/actions/apply-stack-pipeline-config/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "stackId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "stackId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/logit/latest/actions/apply-stack-pipeline-config', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/logit/actions/apply-stack-pipeline-config/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "stackId": "string"
+    arguments: {
+      "stackId": "string"
+    }
   })
 });
 

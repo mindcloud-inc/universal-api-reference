@@ -7,21 +7,30 @@ These examples use the MindCloud API key and openpm connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openpm/latest/actions/list-packages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openpm/actions/list-packages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openpm/latest/actions/list-packages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openpm/actions/list-packages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,18 +72,20 @@ See the full [List Packages action reference](actions/list-packages.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openpm/latest/actions/create-package" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openpm/actions/create-package/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "openapi": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "openapi": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openpm/latest/actions/create-package', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openpm/actions/create-package/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -82,8 +93,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openpm/l
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "openapi": "string"
+    arguments: {
+      "id": "string",
+      "openapi": "string"
+    }
   })
 });
 

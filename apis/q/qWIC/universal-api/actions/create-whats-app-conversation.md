@@ -3,27 +3,29 @@
 Creates a WhatsApp conversation in QWIC.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/qWIC/latest/actions/create-whats-app-conversation
+POST https://connect.mindcloud.co/v2/universal/apps/qWIC/actions/create-whats-app-conversation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QWIC `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QWIC `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/qWIC/latest/actions/create-whats-app-conversation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qWIC/actions/create-whats-app-conversation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "from": "string",
-  "to": {},
-  "message": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "from": "string",
+    "to": {},
+    "message": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/qWIC/latest/actions/create-whats-app-conversation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qWIC/actions/create-whats-app-conversation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/qWIC/lat
   },
   body: JSON.stringify({
     connectionId,
-    "from": "string",
-    "to": {},
-    "message": {}
+    arguments: {
+      "from": "string",
+      "to": {},
+      "message": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

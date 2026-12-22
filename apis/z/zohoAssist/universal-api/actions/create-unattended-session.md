@@ -3,26 +3,28 @@
 Creates an unattended remote session for a Zoho Assist device.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoAssist/latest/actions/create-unattended-session
+POST https://connect.mindcloud.co/v2/universal/apps/zohoAssist/actions/create-unattended-session/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Assist `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Assist `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoAssist/latest/actions/create-unattended-session" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoAssist/actions/create-unattended-session/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "resourceId": "string",
-  "departmentId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "resourceId": "string",
+    "departmentId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoAssist/latest/actions/create-unattended-session', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoAssist/actions/create-unattended-session/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoAssi
   },
   body: JSON.stringify({
     connectionId,
-    "resourceId": "string",
-    "departmentId": "string"
+    arguments: {
+      "resourceId": "string",
+      "departmentId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

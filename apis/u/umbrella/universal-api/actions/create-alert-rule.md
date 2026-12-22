@@ -3,42 +3,20 @@
 Creates a new alert rule in Umbrella.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/umbrella/latest/actions/create-alert-rule
+POST https://connect.mindcloud.co/v2/universal/apps/umbrella/actions/create-alert-rule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Umbrella `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Umbrella `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/umbrella/latest/actions/create-alert-rule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/umbrella/actions/create-alert-rule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "severity": 1,
-  "status": 1,
-  "rule_type_id": 1,
-  "notification_info.0.type": "string",
-  "notification_info.0.recipients.0": "string",
-  "conditions.match_type": "string",
-  "conditions.rows.0.field": "string",
-  "conditions.rows.0.value": "string",
-  "conditions.rows.1.field": "string",
-  "conditions.rows.1.value": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/umbrella/latest/actions/create-alert-rule', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "name": "Ava Chen",
     "severity": 1,
     "status": 1,
@@ -50,6 +28,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/umbrella
     "conditions.rows.0.value": "string",
     "conditions.rows.1.field": "string",
     "conditions.rows.1.value": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/umbrella/actions/create-alert-rule/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "Ava Chen",
+      "severity": 1,
+      "status": 1,
+      "rule_type_id": 1,
+      "notification_info.0.type": "string",
+      "notification_info.0.recipients.0": "string",
+      "conditions.match_type": "string",
+      "conditions.rows.0.field": "string",
+      "conditions.rows.0.value": "string",
+      "conditions.rows.1.field": "string",
+      "conditions.rows.1.value": "string"
+    }
   })
 });
 
@@ -58,7 +62,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

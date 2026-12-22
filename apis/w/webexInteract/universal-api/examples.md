@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Webex Interact connection described
 Retrieves account metadata from Webex Interact.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/webexInteract/latest/actions/retrieve-account-metadata?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webexInteract/actions/retrieve-account-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/webexInteract/latest/actions/retrieve-account-metadata?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webexInteract/actions/retrieve-account-metadata/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,17 +59,19 @@ See the full [Retrieve account metadata action reference](actions/retrieve-accou
 Creates a new contact list in Webex Interact.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/webexInteract/latest/actions/create-contact-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webexInteract/actions/create-contact-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webexInteract/latest/actions/create-contact-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webexInteract/actions/create-contact-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,7 +79,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/webexInt
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

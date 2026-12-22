@@ -11,37 +11,42 @@ Read your Buy Me a Coffee memberships, supporters, and extras purchases using a 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Onetime Supporters](actions/list-onetime-supporters.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/buyMeACoffee/latest/actions/list-onetime-supporters?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buyMeACoffee/actions/list-onetime-supporters/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Extras Purchases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Extra Purchase](actions/get-extra-purchase.md) | GET | Retrieves an extra purchase from Buy Me a Coffee by purchase ID. |
-| [List Extra Purchases](actions/list-extra-purchases.md) | GET | Retrieves extra purchases from Buy Me a Coffee. |
+| [Get Extra Purchase](actions/get-extra-purchase.md) | read | Retrieves an extra purchase from Buy Me a Coffee by purchase ID. |
+| [List Extra Purchases](actions/list-extra-purchases.md) | read | Retrieves extra purchases from Buy Me a Coffee. |
 
 ### Memberships
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Member](actions/get-member.md) | GET | Retrieves a member from Buy Me a Coffee by membership ID. |
-| [List Members](actions/list-members.md) | GET | Retrieves members from Buy Me a Coffee. |
+| [Get Member](actions/get-member.md) | read | Retrieves a member from Buy Me a Coffee by membership ID. |
+| [List Members](actions/list-members.md) | read | Retrieves members from Buy Me a Coffee. |
 
 ### Supporters
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Onetime Supporter](actions/get-onetime-supporter.md) | GET | Retrieves one-time supporter details from Buy Me a Coffee by supporter ID. |
-| [List Onetime Supporters](actions/list-onetime-supporters.md) | GET | Retrieves onetime supporters from Buy Me a Coffee. |
+| [Get Onetime Supporter](actions/get-onetime-supporter.md) | read | Retrieves one-time supporter details from Buy Me a Coffee by supporter ID. |
+| [List Onetime Supporters](actions/list-onetime-supporters.md) | read | Retrieves onetime supporters from Buy Me a Coffee. |
 

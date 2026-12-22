@@ -11,20 +11,22 @@ Send handwritten mailers with Scribeless by creating recipients for Scribeless c
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Create Recipient](actions/create-recipient.md):
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scribeless/latest/actions/create-recipient" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scribeless/actions/create-recipient/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "string",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "string",
+    "data": {}
+  }
 }'
 ```
 
@@ -32,8 +34,8 @@ curl -X POST "https://connect.mindcloud.co/v1/universal/scribeless/latest/action
 
 ### Recipient
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Recipient](actions/create-recipient.md) | POST |  |
-| [Create Recipients](actions/create-recipients.md) | POST |  |
+| [Create Recipient](actions/create-recipient.md) | create |  |
+| [Create Recipients](actions/create-recipients.md) | create |  |
 

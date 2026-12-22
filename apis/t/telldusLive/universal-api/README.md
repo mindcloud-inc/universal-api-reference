@@ -10,32 +10,37 @@ Control devices and monitor sensors with Telldus Live!
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Clients](actions/list-clients.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/telldusLive/latest/actions/list-clients?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/telldusLive/actions/list-clients/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Client
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Clients](actions/list-clients.md) | GET | Retrieves your clients from Telldus Live!. |
+| [List Clients](actions/list-clients.md) | read | Retrieves your clients from Telldus Live!. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Devices](actions/list-devices.md) | GET | Retrieves your devices from Telldus Live!. |
-| [List Events](actions/list-events.md) | GET | Retrieves your events from Telldus Live!. |
-| [List Modes](actions/list-modes.md) | GET | Retrieves your modes from Telldus Live!. |
-| [List Rooms](actions/list-rooms.md) | GET | Retrieves your rooms from Telldus Live!. |
-| [List Sensors](actions/list-sensors.md) | GET | Retrieves your sensors from Telldus Live!. |
+| [List Devices](actions/list-devices.md) | read | Retrieves your devices from Telldus Live!. |
+| [List Events](actions/list-events.md) | read | Retrieves your events from Telldus Live!. |
+| [List Modes](actions/list-modes.md) | read | Retrieves your modes from Telldus Live!. |
+| [List Rooms](actions/list-rooms.md) | read | Retrieves your rooms from Telldus Live!. |
+| [List Sensors](actions/list-sensors.md) | read | Retrieves your sensors from Telldus Live!. |
 

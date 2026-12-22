@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ME-QR connection described in [auth
 Retrieves all QR codes from ME-QR.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mEQR/latest/actions/list-q-rs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mEQR/actions/list-q-rs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mEQR/latest/actions/list-q-rs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mEQR/actions/list-q-rs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,17 +59,19 @@ See the full [List QRs action reference](actions/list-q-rs.md), or [try it inter
 Creates an email QR code in ME-QR.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mEQR/latest/actions/create-email-qr" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mEQR/actions/create-email-qr/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "qrFieldsData": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "qrFieldsData": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mEQR/latest/actions/create-email-qr', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mEQR/actions/create-email-qr/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,7 +79,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mEQR/lat
   },
   body: JSON.stringify({
     connectionId,
-    "qrFieldsData": {}
+    arguments: {
+      "qrFieldsData": {}
+    }
   })
 });
 

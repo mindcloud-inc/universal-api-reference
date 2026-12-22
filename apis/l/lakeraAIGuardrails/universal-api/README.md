@@ -11,34 +11,41 @@ Screen AI interactions for prompt injection, data leakage, and policy violations
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Policy Health](actions/check-policy-health.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lakeraAIGuardrails/latest/actions/check-policy-health?connectionId=$CONNECTION_ID&projectId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lakeraAIGuardrails/actions/check-policy-health/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Guard Detector Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Detailed Detector Results](actions/get-detailed-detector-results.md) | GET |  |
+| [Get Detailed Detector Results](actions/get-detailed-detector-results.md) | read |  |
 
 ### Guard Screening Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Screen Content for Threats](actions/screen-content-for-threats.md) | GET |  |
+| [Screen Content for Threats](actions/screen-content-for-threats.md) | read |  |
 
 ### Policy Health Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Policy Health](actions/check-policy-health.md) | GET |  |
+| [Check Policy Health](actions/check-policy-health.md) | read |  |
 

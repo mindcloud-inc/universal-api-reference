@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Encodian - General connection descr
 Retrieves Flowr and Vertr subscription status from Encodian.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/subscription-flowr-and-vertr-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/subscription-flowr-and-vertr-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/subscription-flowr-and-vertr-status?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/subscription-flowr-and-vertr-status/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,18 +66,20 @@ See the full [Subscription Flowr And Vertr Status action reference](actions/subs
 Runs a custom AI text prompt in Encodian.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/ai-run-prompt-text" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/ai-run-prompt-text/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "GPT_4_1_mini",
-  "prompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "GPT_4_1_mini",
+    "prompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/ai-run-prompt-text', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/ai-run-prompt-text/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,8 +87,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "model": "GPT_4_1_mini",
-    "prompt": "string"
+    arguments: {
+      "model": "GPT_4_1_mini",
+      "prompt": "string"
+    }
   })
 });
 

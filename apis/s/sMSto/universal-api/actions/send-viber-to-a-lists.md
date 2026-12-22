@@ -3,26 +3,28 @@
 Sends a Viber message to one or more lists.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sMSto/latest/actions/send-viber-to-a-lists
+POST https://connect.mindcloud.co/v2/universal/apps/sMSto/actions/send-viber-to-a-lists/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SMS.to `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SMS.to `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sMSto/latest/actions/send-viber-to-a-lists" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sMSto/actions/send-viber-to-a-lists/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "message": "string",
-  "listId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "message": "string",
+    "listId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sMSto/latest/actions/send-viber-to-a-lists', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sMSto/actions/send-viber-to-a-lists/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sMSto/la
   },
   body: JSON.stringify({
     connectionId,
-    "message": "string",
-    "listId": "string"
+    arguments: {
+      "message": "string",
+      "listId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

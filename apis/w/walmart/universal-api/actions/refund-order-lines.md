@@ -3,35 +3,39 @@
 Issue refunds for return orders.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/walmart/latest/actions/refund-order-lines
+POST https://connect.mindcloud.co/v2/universal/apps/walmart/actions/refund-order-lines/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Walmart `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Walmart `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/walmart/latest/actions/refund-order-lines" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/walmart/actions/refund-order-lines/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "returnOrderId": "string",
-  "customerOrderId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "returnOrderId": "string",
+    "customerOrderId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/walmart/latest/actions/refund-order-lines', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/walmart/actions/refund-order-lines/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "returnOrderId": "string",
-    "customerOrderId": "string"
+    arguments: {
+      "returnOrderId": "string",
+      "customerOrderId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

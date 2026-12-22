@@ -3,26 +3,28 @@
 Creates a policy from a template in OnceOnly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/onceOnly/latest/actions/create-policy-from-template
+POST https://connect.mindcloud.co/v2/universal/apps/onceOnly/actions/create-policy-from-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OnceOnly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OnceOnly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/onceOnly/latest/actions/create-policy-from-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onceOnly/actions/create-policy-from-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agentId": "string",
-  "template": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agentId": "string",
+    "template": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/onceOnly/latest/actions/create-policy-from-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onceOnly/actions/create-policy-from-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/onceOnly
   },
   body: JSON.stringify({
     connectionId,
-    "agentId": "string",
-    "template": "string"
+    arguments: {
+      "agentId": "string",
+      "template": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

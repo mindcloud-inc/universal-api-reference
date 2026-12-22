@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Dify connection described in [authe
 Retrieves application info from Dify.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dify/latest/actions/get-app-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dify/actions/get-app-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dify/latest/actions/get-app-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dify/actions/get-app-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,31 +59,35 @@ See the full [Get App Info action reference](actions/get-app-info.md), or [try i
 Updates annotation reply settings in Dify.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dify/latest/actions/configure-annotation-reply" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dify/actions/configure-annotation-reply/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "action": "string",
-  "embeddingProviderName": "Ava Chen",
-  "embeddingModelName": "Ava Chen",
-  "scoreThreshold": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "action": "string",
+    "embeddingProviderName": "Ava Chen",
+    "embeddingModelName": "Ava Chen",
+    "scoreThreshold": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dify/latest/actions/configure-annotation-reply', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dify/actions/configure-annotation-reply/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "action": "string",
-    "embeddingProviderName": "Ava Chen",
-    "embeddingModelName": "Ava Chen",
-    "scoreThreshold": 1
+    arguments: {
+      "action": "string",
+      "embeddingProviderName": "Ava Chen",
+      "embeddingModelName": "Ava Chen",
+      "scoreThreshold": 1
+    }
   })
 });
 

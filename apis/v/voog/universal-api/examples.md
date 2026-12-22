@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Voog connection described in [authe
 Retrieves all available sites from your Voog account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/voog/latest/actions/list-my-sites?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voog/actions/list-my-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/voog/latest/actions/list-my-sites?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voog/actions/list-my-sites/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,25 +53,29 @@ See the full [List My Sites action reference](actions/list-my-sites.md), or [try
 Confirms an asset upload in the current Voog site.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/voog/latest/actions/confirm-asset-upload" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voog/actions/confirm-asset-upload/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "assetId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "assetId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voog/latest/actions/confirm-asset-upload', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voog/actions/confirm-asset-upload/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "assetId": 1
+    arguments: {
+      "assetId": 1
+    }
   })
 });
 

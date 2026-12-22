@@ -10,90 +10,97 @@ Sunshine Conversations is Zendesk's messaging platform API for managing conversa
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Integrations](actions/list-integrations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sunshineConversations/latest/actions/list-integrations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sunshineConversations/actions/list-integrations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Post Activity](actions/post-activity.md) | POST | Posts conversation activity events to Sunshine Conversations. |
+| [Post Activity](actions/post-activity.md) | create | Posts conversation activity events to Sunshine Conversations. |
 
 ### API Keys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get App Key](actions/get-app-key.md) | GET | Retrieves an app API key from Sunshine Conversations. |
-| [List App Keys](actions/list-app-keys.md) | GET | Retrieves app API keys from Sunshine Conversations. |
-| [List Integration Keys](actions/list-integration-keys.md) | GET | Retrieves integration API keys from Sunshine Conversations. |
+| [Get App Key](actions/get-app-key.md) | read | Retrieves an app API key from Sunshine Conversations. |
+| [List App Keys](actions/list-app-keys.md) | read | Retrieves app API keys from Sunshine Conversations. |
+| [List Integration Keys](actions/list-integration-keys.md) | read | Retrieves integration API keys from Sunshine Conversations. |
 
 ### Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get App](actions/get-app.md) | GET | Retrieves app details from Sunshine Conversations. |
+| [Get App](actions/get-app.md) | read | Retrieves app details from Sunshine Conversations. |
 
 ### Conversations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Conversation](actions/create-conversation.md) | POST | Creates a new conversation in Sunshine Conversations. |
-| [Delete Conversation](actions/delete-conversation.md) | DELETE | Deletes a conversation, its messages, and attachments from Sunshine Conversations. |
-| [Get Conversation](actions/get-conversation.md) | GET | Retrieves a conversation from Sunshine Conversations. |
-| [List Conversations](actions/list-conversations.md) | GET | Retrieves app conversations from Sunshine Conversations. |
-| [Update Conversation](actions/update-conversation.md) | PUT | Updates an existing conversation in Sunshine Conversations. |
+| [Create Conversation](actions/create-conversation.md) | create | Creates a new conversation in Sunshine Conversations. |
+| [Delete Conversation](actions/delete-conversation.md) | delete | Deletes a conversation, its messages, and attachments from Sunshine Conversations. |
+| [Get Conversation](actions/get-conversation.md) | read | Retrieves a conversation from Sunshine Conversations. |
+| [List Conversations](actions/list-conversations.md) | read | Retrieves app conversations from Sunshine Conversations. |
+| [Update Conversation](actions/update-conversation.md) | update | Updates an existing conversation in Sunshine Conversations. |
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Devices](actions/list-devices.md) | GET | Retrieves a user's devices from Sunshine Conversations. |
+| [List Devices](actions/list-devices.md) | read | Retrieves a user's devices from Sunshine Conversations. |
 
 ### Integrations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Integration](actions/get-integration.md) | GET | Retrieves an integration from Sunshine Conversations. |
-| [List Integrations](actions/list-integrations.md) | GET | Retrieves configured integrations from Sunshine Conversations. |
+| [Get Integration](actions/get-integration.md) | read | Retrieves an integration from Sunshine Conversations. |
+| [List Integrations](actions/list-integrations.md) | read | Retrieves configured integrations from Sunshine Conversations. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Message](actions/delete-message.md) | DELETE | Deletes a message from a Sunshine Conversations conversation. |
-| [List Messages](actions/list-messages.md) | GET | Retrieves messages from a Sunshine Conversations conversation. |
-| [Post Message](actions/post-message.md) | POST | Creates a new message in a Sunshine Conversations conversation. |
+| [Delete Message](actions/delete-message.md) | delete | Deletes a message from a Sunshine Conversations conversation. |
+| [List Messages](actions/list-messages.md) | read | Retrieves messages from a Sunshine Conversations conversation. |
+| [Post Message](actions/post-message.md) | create | Creates a new message in a Sunshine Conversations conversation. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Clients](actions/list-clients.md) | GET | Retrieves a user's clients from Sunshine Conversations. |
-| [List Switchboards](actions/list-switchboards.md) | GET | Retrieves app switchboards from Sunshine Conversations. |
+| [List Clients](actions/list-clients.md) | read | Retrieves a user's clients from Sunshine Conversations. |
+| [List Switchboards](actions/list-switchboards.md) | read | Retrieves app switchboards from Sunshine Conversations. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in Sunshine Conversations. |
-| [Delete User](actions/delete-user.md) | DELETE | Deletes a user, clients, and conversation history from Sunshine Conversations. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Sunshine Conversations. |
-| [List Participants](actions/list-participants.md) | GET | Retrieves conversation participants from Sunshine Conversations. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing user in Sunshine Conversations. |
+| [Create User](actions/create-user.md) | create | Creates a new user in Sunshine Conversations. |
+| [Delete User](actions/delete-user.md) | delete | Deletes a user, clients, and conversation history from Sunshine Conversations. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Sunshine Conversations. |
+| [List Participants](actions/list-participants.md) | read | Retrieves conversation participants from Sunshine Conversations. |
+| [Update User](actions/update-user.md) | update | Updates an existing user in Sunshine Conversations. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves integration webhooks from Sunshine Conversations. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves integration webhooks from Sunshine Conversations. |
 

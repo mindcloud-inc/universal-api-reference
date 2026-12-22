@@ -11,28 +11,33 @@ Fetch questions and response data from your Fairing account through the Fairing 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Questions](actions/list-questions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fairing/latest/actions/list-questions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fairing/actions/list-questions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Question
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Questions](actions/list-questions.md) | GET | Retrieves questions from Fairing. |
+| [List Questions](actions/list-questions.md) | read | Retrieves questions from Fairing. |
 
 ### Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Responses](actions/list-responses.md) | GET | Retrieves responses from Fairing. |
+| [List Responses](actions/list-responses.md) | read | Retrieves responses from Fairing. |
 

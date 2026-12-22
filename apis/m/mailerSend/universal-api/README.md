@@ -11,89 +11,96 @@ Transactional email and SMS platform for sending, tracking, and managing domains
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Messages](actions/list-messages.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mailerSend/latest/actions/list-messages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mailerSend/actions/list-messages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (28)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity](actions/get-activity.md) | GET |  |
-| [List Activity](actions/list-activity.md) | GET |  |
+| [Get Activity](actions/get-activity.md) | read |  |
+| [List Activity](actions/list-activity.md) | read |  |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Domain](actions/add-domain.md) | POST |  |
-| [Delete Domain](actions/delete-domain.md) | DELETE |  |
-| [Get Domain](actions/get-domain.md) | GET |  |
-| [Get Domain DNS Records](actions/get-domain-dns-records.md) | GET |  |
-| [Get Domain Verification Status](actions/get-domain-verification-status.md) | GET |  |
-| [List Domains](actions/list-domains.md) | GET |  |
+| [Add Domain](actions/add-domain.md) | create |  |
+| [Delete Domain](actions/delete-domain.md) | delete |  |
+| [Get Domain](actions/get-domain.md) | read |  |
+| [Get Domain DNS Records](actions/get-domain-dns-records.md) | read |  |
+| [Get Domain Verification Status](actions/get-domain-verification-status.md) | read |  |
+| [List Domains](actions/list-domains.md) | read |  |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bulk Email Status](actions/get-bulk-email-status.md) | GET |  |
-| [Send Email](actions/send-email.md) | POST |  |
+| [Get Bulk Email Status](actions/get-bulk-email-status.md) | read |  |
+| [Send Email](actions/send-email.md) | create |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Message](actions/get-message.md) | GET |  |
-| [List Messages](actions/list-messages.md) | GET |  |
+| [Get Message](actions/get-message.md) | read |  |
+| [List Messages](actions/list-messages.md) | read |  |
 
 ### Metric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Analytics By Country](actions/get-analytics-by-country.md) | GET |  |
-| [Get Analytics By Date](actions/get-analytics-by-date.md) | GET |  |
+| [Get Analytics By Country](actions/get-analytics-by-country.md) | read |  |
+| [Get Analytics By Date](actions/get-analytics-by-date.md) | read |  |
 
 ### Recipient
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Recipient](actions/get-recipient.md) | GET |  |
-| [List Domain Recipients](actions/list-domain-recipients.md) | GET |  |
-| [List Recipients](actions/list-recipients.md) | GET |  |
+| [Get Recipient](actions/get-recipient.md) | read |  |
+| [List Domain Recipients](actions/list-domain-recipients.md) | read |  |
+| [List Recipients](actions/list-recipients.md) | read |  |
 
 ### Sender Identity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Sender Identity](actions/delete-sender-identity.md) | DELETE |  |
-| [Get Sender Identity](actions/get-sender-identity.md) | GET |  |
-| [List Sender Identities](actions/list-sender-identities.md) | GET |  |
-| [Update Sender Identity](actions/update-sender-identity.md) | PUT |  |
+| [Delete Sender Identity](actions/delete-sender-identity.md) | delete |  |
+| [Get Sender Identity](actions/get-sender-identity.md) | read |  |
+| [List Sender Identities](actions/list-sender-identities.md) | read |  |
+| [Update Sender Identity](actions/update-sender-identity.md) | update |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET |  |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [Get Template](actions/get-template.md) | read |  |
+| [List Templates](actions/list-templates.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
-| [Update Webhook](actions/update-webhook.md) | PUT |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
+| [Update Webhook](actions/update-webhook.md) | update |  |
 

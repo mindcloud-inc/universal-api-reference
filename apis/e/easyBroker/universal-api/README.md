@@ -11,126 +11,131 @@ Manage properties, contacts, and listings in EasyBroker
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Property Types](actions/list-property-types.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/easyBroker/latest/actions/list-property-types?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyBroker/actions/list-property-types/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Agency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Agencies](actions/list-agencies.md) | GET | Retrieves active partner agencies from EasyBroker. |
-| [Retrieve Agency](actions/retrieve-agency.md) | GET | Retrieves a connected agency from EasyBroker. |
+| [List Agencies](actions/list-agencies.md) | read | Retrieves active partner agencies from EasyBroker. |
+| [Retrieve Agency](actions/retrieve-agency.md) | read | Retrieves a connected agency from EasyBroker. |
 
 ### Agency Integration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Agency Integration](actions/update-agency-integration.md) | PUT | Updates an agency integration status in EasyBroker. |
+| [Update Agency Integration](actions/update-agency-integration.md) | update | Updates an agency integration status in EasyBroker. |
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Agent](actions/retrieve-agent.md) | GET | Retrieves an agent from EasyBroker. |
+| [Retrieve Agent](actions/retrieve-agent.md) | read | Retrieves an agent from EasyBroker. |
 
 ### Collaboration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Collaborations](actions/list-collaborations.md) | GET | Retrieves collaborations from EasyBroker. |
+| [List Collaborations](actions/list-collaborations.md) | read | Retrieves collaborations from EasyBroker. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from EasyBroker. |
-| [Retrieve Contact](actions/retrieve-contact.md) | GET | Retrieves a contact from EasyBroker. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from EasyBroker. |
+| [Retrieve Contact](actions/retrieve-contact.md) | read | Retrieves a contact from EasyBroker. |
 
 ### Contact Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact Request](actions/create-contact-request.md) | POST | Creates or updates a property contact request in EasyBroker. |
-| [List Contact Requests](actions/list-contact-requests.md) | GET | Retrieves contact requests from EasyBroker. |
+| [Create Contact Request](actions/create-contact-request.md) | create | Creates or updates a property contact request in EasyBroker. |
+| [List Contact Requests](actions/list-contact-requests.md) | read | Retrieves contact requests from EasyBroker. |
 
 ### Listing Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Property Listing Statuses](actions/list-property-listing-statuses.md) | GET | Retrieves property listing statuses from EasyBroker. |
+| [List Property Listing Statuses](actions/list-property-listing-statuses.md) | read | Retrieves property listing statuses from EasyBroker. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Location](actions/retrieve-location.md) | GET | Retrieves location details from EasyBroker. |
+| [Retrieve Location](actions/retrieve-location.md) | read | Retrieves location details from EasyBroker. |
 
 ### Mls Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List MLS Properties](actions/list-mls-properties.md) | GET | Retrieves MLS properties from EasyBroker. |
-| [Retrieve MLS Property](actions/retrieve-mls-property.md) | GET | Retrieves an MLS property from EasyBroker. |
+| [List MLS Properties](actions/list-mls-properties.md) | read | Retrieves MLS properties from EasyBroker. |
+| [Retrieve MLS Property](actions/retrieve-mls-property.md) | read | Retrieves an MLS property from EasyBroker. |
 
 ### Partner Contact Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Partner Contact Request](actions/create-partner-contact-request.md) | POST | Creates a partner contact request in EasyBroker. |
-| [List Partner Contact Requests](actions/list-partner-contact-requests.md) | GET | Retrieves partner contact requests from EasyBroker. |
+| [Create Partner Contact Request](actions/create-partner-contact-request.md) | create | Creates a partner contact request in EasyBroker. |
+| [List Partner Contact Requests](actions/list-partner-contact-requests.md) | read | Retrieves partner contact requests from EasyBroker. |
 
 ### Partner Listing Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Partner Property Listing Statuses](actions/list-partner-property-listing-statuses.md) | GET | Retrieves partner property listing statuses from EasyBroker. |
+| [List Partner Property Listing Statuses](actions/list-partner-property-listing-statuses.md) | read | Retrieves partner property listing statuses from EasyBroker. |
 
 ### Partner Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Partner Property](actions/retrieve-partner-property.md) | GET | Retrieves a property linked to your integration in EasyBroker. |
+| [Retrieve Partner Property](actions/retrieve-partner-property.md) | read | Retrieves a property linked to your integration in EasyBroker. |
 
 ### Property
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Property](actions/create-property.md) | POST | Creates a new property in EasyBroker. |
-| [List Properties](actions/list-properties.md) | GET | Retrieves properties from EasyBroker. |
-| [Retrieve Property](actions/retrieve-property.md) | GET | Retrieves a property from EasyBroker. |
-| [Update Property](actions/update-property.md) | PUT | Updates an existing property in EasyBroker. |
+| [Create Property](actions/create-property.md) | create | Creates a new property in EasyBroker. |
+| [List Properties](actions/list-properties.md) | read | Retrieves properties from EasyBroker. |
+| [Retrieve Property](actions/retrieve-property.md) | read | Retrieves a property from EasyBroker. |
+| [Update Property](actions/update-property.md) | update | Updates an existing property in EasyBroker. |
 
 ### Property Feature
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Property Features](actions/list-property-features.md) | GET | Retrieves property features from EasyBroker. |
+| [List Property Features](actions/list-property-features.md) | read | Retrieves property features from EasyBroker. |
 
 ### Property Integration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Property Integration](actions/update-property-integration.md) | PUT | Updates a property integration status in EasyBroker. |
+| [Update Property Integration](actions/update-property-integration.md) | update | Updates a property integration status in EasyBroker. |
 
 ### Property Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Property Types](actions/list-property-types.md) | GET | Retrieves property types from EasyBroker. |
+| [List Property Types](actions/list-property-types.md) | read | Retrieves property types from EasyBroker. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves active users from EasyBroker. |
+| [List Users](actions/list-users.md) | read | Retrieves active users from EasyBroker. |
 

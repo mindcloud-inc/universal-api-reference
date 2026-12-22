@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Zoho PageSense connection described
 Retrieves project goals from Zoho PageSense.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/get-project-goals?connectionId=$CONNECTION_ID&portalName=Ava%20Chen&projectLinkname=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/get-project-goals/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "portalName": "Ava Chen",
+    "projectLinkname": "https://example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "portalName": "Ava Chen",
-  "projectLinkname": "https://example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/get-project-goals?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/get-project-goals/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "portalName": "Ava Chen",
+      "projectLinkname": "https://example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,19 +71,21 @@ See the full [Get Project Goals action reference](actions/get-project-goals.md),
 Creates a custom event in Zoho PageSense.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/create-custom-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/create-custom-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "portalName": "Ava Chen",
-  "customevent.eventName": "Ava Chen",
-  "customevent.projectLinkname": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "portalName": "Ava Chen",
+    "customevent.eventName": "Ava Chen",
+    "customevent.projectLinkname": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoPageSense/latest/actions/create-custom-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoPageSense/actions/create-custom-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,9 +93,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoPage
   },
   body: JSON.stringify({
     connectionId,
-    "portalName": "Ava Chen",
-    "customevent.eventName": "Ava Chen",
-    "customevent.projectLinkname": "https://example.com"
+    arguments: {
+      "portalName": "Ava Chen",
+      "customevent.eventName": "Ava Chen",
+      "customevent.projectLinkname": "https://example.com"
+    }
   })
 });
 

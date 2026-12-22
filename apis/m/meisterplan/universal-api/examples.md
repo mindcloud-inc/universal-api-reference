@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Meisterplan connection described in
 Retrieves a list of scenarios from Meisterplan.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/meisterplan/latest/actions/list-scenarios?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/meisterplan/actions/list-scenarios/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/meisterplan/latest/actions/list-scenarios?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/meisterplan/actions/list-scenarios/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,20 +54,22 @@ See the full [List Scenarios action reference](actions/list-scenarios.md), or [t
 Creates a new milestone in Meisterplan.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/meisterplan/latest/actions/create-milestone" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/meisterplan/actions/create-milestone/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "scenarioId": "string",
-  "projectId": "string",
-  "name": "Ava Chen",
-  "date": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "scenarioId": "string",
+    "projectId": "string",
+    "name": "Ava Chen",
+    "date": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/meisterplan/latest/actions/create-milestone', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/meisterplan/actions/create-milestone/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,10 +77,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/meisterp
   },
   body: JSON.stringify({
     connectionId,
-    "scenarioId": "string",
-    "projectId": "string",
-    "name": "Ava Chen",
-    "date": "string"
+    arguments: {
+      "scenarioId": "string",
+      "projectId": "string",
+      "name": "Ava Chen",
+      "date": "string"
+    }
   })
 });
 

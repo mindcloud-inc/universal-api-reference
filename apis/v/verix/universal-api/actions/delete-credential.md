@@ -3,28 +3,38 @@
 Deletes an unissued credential from Verix.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/verix/latest/actions/delete-credential
+POST https://connect.mindcloud.co/v2/universal/apps/verix/actions/delete-credential/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Verix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Verix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/verix/latest/actions/delete-credential?connectionId=$CONNECTION_ID&credential_id=3145dfc827ed4c95aa6c5f2b80ac4008" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/verix/actions/delete-credential/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "credential_id": "3145dfc827ed4c95aa6c5f2b80ac4008"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "credential_id": "3145dfc827ed4c95aa6c5f2b80ac4008"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/verix/latest/actions/delete-credential?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/verix/actions/delete-credential/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "credential_id": "3145dfc827ed4c95aa6c5f2b80ac4008"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

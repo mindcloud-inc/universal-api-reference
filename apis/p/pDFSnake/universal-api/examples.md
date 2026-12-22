@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PDF Snake connection described in [
 Retrieves your current byte balance from PDF Snake.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFSnake/latest/actions/get-byte-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFSnake/actions/get-byte-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pDFSnake/latest/actions/get-byte-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFSnake/actions/get-byte-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,18 +53,20 @@ See the full [Get Byte Balance action reference](actions/get-byte-balance.md), o
 Creates an imposed document from uploaded files in PDF Snake.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pDFSnake/latest/actions/impose-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFSnake/actions/impose-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "doc": "https://pdfsnake.com/pdf/in.pdf",
-  "steps": "W10="
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "doc": "https://pdfsnake.com/pdf/in.pdf",
+    "steps": "W10="
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFSnake/latest/actions/impose-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFSnake/actions/impose-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFSnake
   },
   body: JSON.stringify({
     connectionId,
-    "doc": "https://pdfsnake.com/pdf/in.pdf",
-    "steps": "W10="
+    arguments: {
+      "doc": "https://pdfsnake.com/pdf/in.pdf",
+      "steps": "W10="
+    }
   })
 });
 

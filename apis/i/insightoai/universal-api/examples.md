@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Insighto.ai connection described in
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/insightoai/latest/actions/list-assistants?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insightoai/actions/list-assistants/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/insightoai/latest/actions/list-assistants?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/insightoai/actions/list-assistants/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -66,29 +75,33 @@ See the full [List Assistants action reference](actions/list-assistants.md), or 
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/insightoai/latest/actions/add-datasource-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insightoai/actions/add-datasource-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "datasourceId": "3c90c3cc-0d44-4b50-8888-8dd25736052a",
-  "dsType": "pdf",
-  "datasourcefileFile": "https://example.com/file.pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datasourceId": "3c90c3cc-0d44-4b50-8888-8dd25736052a",
+    "dsType": "pdf",
+    "datasourcefileFile": "https://example.com/file.pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/insightoai/latest/actions/add-datasource-file', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/insightoai/actions/add-datasource-file/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "datasourceId": "3c90c3cc-0d44-4b50-8888-8dd25736052a",
-    "dsType": "pdf",
-    "datasourcefileFile": "https://example.com/file.pdf"
+    arguments: {
+      "datasourceId": "3c90c3cc-0d44-4b50-8888-8dd25736052a",
+      "dsType": "pdf",
+      "datasourcefileFile": "https://example.com/file.pdf"
+    }
   })
 });
 

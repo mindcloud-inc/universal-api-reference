@@ -7,21 +7,32 @@ These examples use the MindCloud API key and ChatPDF connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatPDF/latest/actions/send-chat-message?connectionId=$CONNECTION_ID&sourceId=src_xxxxxx&messages%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatPDF/actions/send-chat-message/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceId": "src_xxxxxx",
+    "messages[]": "[object Object]"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "sourceId": "src_xxxxxx",
-  "messages[]": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chatPDF/latest/actions/send-chat-message?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatPDF/actions/send-chat-message/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "sourceId": "src_xxxxxx",
+      "messages[]": "[object Object]"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +59,19 @@ See the full [Send Chat Message action reference](actions/send-chat-message.md),
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatPDF/latest/actions/add-pdf-from-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatPDF/actions/add-pdf-from-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com/file.pdf"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com/file.pdf"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatPDF/latest/actions/add-pdf-from-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatPDF/actions/add-pdf-from-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +79,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chatPDF/
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com/file.pdf"
+    arguments: {
+      "url": "https://example.com/file.pdf"
+    }
   })
 });
 

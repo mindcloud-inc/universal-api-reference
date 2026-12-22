@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/classMarker/latest/actions/create-question
+POST https://connect.mindcloud.co/v2/universal/apps/classMarker/actions/create-question/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ClassMarker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ClassMarker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/classMarker/latest/actions/create-question" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/classMarker/actions/create-question/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "question": "string",
-  "questionType": "string",
-  "categoryId": 1,
-  "points": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "question": "string",
+    "questionType": "string",
+    "categoryId": 1,
+    "points": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/classMarker/latest/actions/create-question', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/classMarker/actions/create-question/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/classMar
   },
   body: JSON.stringify({
     connectionId,
-    "question": "string",
-    "questionType": "string",
-    "categoryId": 1,
-    "points": 1
+    arguments: {
+      "question": "string",
+      "questionType": "string",
+      "categoryId": 1,
+      "points": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,29 +11,34 @@ Search breaking news headlines, source metadata, and historical articles from Ne
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sources](actions/list-sources.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/newsAPI/latest/actions/list-sources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/newsAPI/actions/list-sources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Data Sources
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Sources](actions/list-sources.md) | GET | Retrieves top-headline news sources from News API. |
+| [List Sources](actions/list-sources.md) | read | Retrieves top-headline news sources from News API. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Top Headlines](actions/list-top-headlines.md) | GET | Finds top headlines in News API by country, category, or source. |
-| [Search Everything](actions/search-everything.md) | GET | Finds articles in News API by keyword or phrase. |
+| [List Top Headlines](actions/list-top-headlines.md) | read | Finds top headlines in News API by country, category, or source. |
+| [Search Everything](actions/search-everything.md) | read | Finds articles in News API by keyword or phrase. |
 

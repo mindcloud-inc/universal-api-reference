@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/hTMLToPDF/latest/actions/generate-pdf-from-html
+POST https://connect.mindcloud.co/v2/universal/apps/hTMLToPDF/actions/generate-pdf-from-html/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HTML to PDF `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HTML to PDF `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hTMLToPDF/latest/actions/generate-pdf-from-html" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hTMLToPDF/actions/generate-pdf-from-html/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "html": "<html><body><h1>Hello</h1></body></html>"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "html": "<html><body><h1>Hello</h1></body></html>"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hTMLToPDF/latest/actions/generate-pdf-from-html', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hTMLToPDF/actions/generate-pdf-from-html/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hTMLToPD
   },
   body: JSON.stringify({
     connectionId,
-    "html": "<html><body><h1>Hello</h1></body></html>"
+    arguments: {
+      "html": "<html><body><h1>Hello</h1></body></html>"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,58 +11,63 @@ Track time, manage projects, tasks, and customers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Account](actions/get-my-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timeBuzzer/latest/actions/get-my-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timeBuzzer/actions/get-my-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Account](actions/get-my-account.md) | GET |  |
+| [Get My Account](actions/get-my-account.md) | read |  |
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Activity](actions/create-activity.md) | POST |  |
-| [Delete Activity](actions/delete-activity.md) | DELETE |  |
-| [List Activities](actions/list-activities.md) | GET |  |
-| [Search Activities](actions/search-activities.md) | GET |  |
-| [Update Activity](actions/update-activity.md) | PUT |  |
+| [Create Activity](actions/create-activity.md) | create |  |
+| [Delete Activity](actions/delete-activity.md) | delete |  |
+| [List Activities](actions/list-activities.md) | read |  |
+| [Search Activities](actions/search-activities.md) | read |  |
+| [Update Activity](actions/update-activity.md) | update |  |
 
 ### Layer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Layers](actions/list-layers.md) | GET |  |
+| [List Layers](actions/list-layers.md) | read |  |
 
 ### Tile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tile](actions/create-tile.md) | POST |  |
-| [Get Tile](actions/get-tile.md) | GET |  |
-| [List Tiles](actions/list-tiles.md) | GET |  |
-| [Search Tiles](actions/search-tiles.md) | GET |  |
-| [Update Tile](actions/update-tile.md) | PUT |  |
+| [Create Tile](actions/create-tile.md) | create |  |
+| [Get Tile](actions/get-tile.md) | read |  |
+| [List Tiles](actions/list-tiles.md) | read |  |
+| [Search Tiles](actions/search-tiles.md) | read |  |
+| [Update Tile](actions/update-tile.md) | update |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Configuration](actions/create-webhook-configuration.md) | POST |  |
-| [Delete Webhook Configuration](actions/delete-webhook-configuration.md) | DELETE |  |
-| [Delete Webhook Configuration By URL](actions/delete-webhook-configuration-by-url.md) | DELETE |  |
-| [List Webhook Configurations](actions/list-webhook-configurations.md) | GET |  |
-| [Update Webhook Configuration](actions/update-webhook-configuration.md) | PUT |  |
+| [Create Webhook Configuration](actions/create-webhook-configuration.md) | create |  |
+| [Delete Webhook Configuration](actions/delete-webhook-configuration.md) | delete |  |
+| [Delete Webhook Configuration By URL](actions/delete-webhook-configuration-by-url.md) | delete |  |
+| [List Webhook Configurations](actions/list-webhook-configurations.md) | read |  |
+| [Update Webhook Configuration](actions/update-webhook-configuration.md) | update |  |
 

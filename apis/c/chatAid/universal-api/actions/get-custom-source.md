@@ -3,28 +3,38 @@
 Retrieves an existing custom source from Chat Aid.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/chatAid/latest/actions/get-custom-source
+POST https://connect.mindcloud.co/v2/universal/apps/chatAid/actions/get-custom-source/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chat Aid `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chat Aid `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatAid/latest/actions/get-custom-source?connectionId=$CONNECTION_ID&id=65e1c08202791119fbe1d476" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatAid/actions/get-custom-source/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "65e1c08202791119fbe1d476"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "65e1c08202791119fbe1d476"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chatAid/latest/actions/get-custom-source?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatAid/actions/get-custom-source/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "65e1c08202791119fbe1d476"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

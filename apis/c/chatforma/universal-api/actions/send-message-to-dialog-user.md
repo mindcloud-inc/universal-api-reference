@@ -3,28 +3,30 @@
 Creates a dialog message for a Chatforma user.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chatforma/latest/actions/send-message-to-dialog-user
+POST https://connect.mindcloud.co/v2/universal/apps/chatforma/actions/send-message-to-dialog-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chatforma `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chatforma `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatforma/latest/actions/send-message-to-dialog-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatforma/actions/send-message-to-dialog-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "botId": 1,
-  "userId": 1,
-  "message": "string",
-  "uid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "botId": 1,
+    "userId": 1,
+    "message": "string",
+    "uid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatforma/latest/actions/send-message-to-dialog-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatforma/actions/send-message-to-dialog-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chatform
   },
   body: JSON.stringify({
     connectionId,
-    "botId": 1,
-    "userId": 1,
-    "message": "string",
-    "uid": "string"
+    arguments: {
+      "botId": 1,
+      "userId": 1,
+      "message": "string",
+      "uid": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

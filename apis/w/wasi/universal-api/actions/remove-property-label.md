@@ -3,33 +3,37 @@
 Removes a property label from Wasi.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/wasi/latest/actions/remove-property-label
+POST https://connect.mindcloud.co/v2/universal/apps/wasi/actions/remove-property-label/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wasi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wasi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/wasi/latest/actions/remove-property-label" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wasi/actions/remove-property-label/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "property_id": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "property_id": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wasi/latest/actions/remove-property-label', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wasi/actions/remove-property-label/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "property_id": "1"
+    arguments: {
+      "property_id": "1"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

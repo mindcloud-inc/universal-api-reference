@@ -3,33 +3,37 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/doctly/latest/actions/update-extractor
+POST https://connect.mindcloud.co/v2/universal/apps/doctly/actions/update-extractor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Doctly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Doctly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/doctly/latest/actions/update-extractor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/doctly/actions/update-extractor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "extractorId": "987fcdeb-a654-3210-9876-543210987654"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "extractorId": "987fcdeb-a654-3210-9876-543210987654"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/doctly/latest/actions/update-extractor', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/doctly/actions/update-extractor/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "extractorId": "987fcdeb-a654-3210-9876-543210987654"
+    arguments: {
+      "extractorId": "987fcdeb-a654-3210-9876-543210987654"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,53 +3,20 @@
 Updates an existing purchase order in Zahara.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zahara/latest/actions/update-purchase-order
+POST https://connect.mindcloud.co/v2/universal/apps/zahara/actions/update-purchase-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zahara `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zahara `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zahara/latest/actions/update-purchase-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zahara/actions/update-purchase-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "14085496",
-  "lineItem": {},
-  "requisitorId": 1,
-  "totalNetValue": 1,
-  "totalGrossValue": 1,
-  "requiredDate": "2026-05-07T12:00:00.000Z",
-  "documentBodyId": 1,
-  "businessDivisionId": 1,
-  "supplierId": 1,
-  "currencyId": 1,
-  "lineItemProjectId": 1,
-  "lineItemCostCodeId": 1,
-  "lineItemQuantity": 1,
-  "lineItemPrice": 1,
-  "lineItemDescription": "string",
-  "lineItemNominalCodeId": 1,
-  "lineItemTaxCodeId": 1,
-  "lineItemTaxPercentage": 1,
-  "lineItemTaxValue": 1,
-  "lineItemNetValue": 1,
-  "lineItemDivisionId": 1,
-  "lineItemRequiredDate": "2026-05-07T12:00:00.000Z"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zahara/latest/actions/update-purchase-order', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "documentId": "14085496",
     "lineItem": {},
     "requisitorId": 1,
@@ -72,6 +39,43 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zahara/l
     "lineItemNetValue": 1,
     "lineItemDivisionId": 1,
     "lineItemRequiredDate": "2026-05-07T12:00:00.000Z"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zahara/actions/update-purchase-order/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentId": "14085496",
+      "lineItem": {},
+      "requisitorId": 1,
+      "totalNetValue": 1,
+      "totalGrossValue": 1,
+      "requiredDate": "2026-05-07T12:00:00.000Z",
+      "documentBodyId": 1,
+      "businessDivisionId": 1,
+      "supplierId": 1,
+      "currencyId": 1,
+      "lineItemProjectId": 1,
+      "lineItemCostCodeId": 1,
+      "lineItemQuantity": 1,
+      "lineItemPrice": 1,
+      "lineItemDescription": "string",
+      "lineItemNominalCodeId": 1,
+      "lineItemTaxCodeId": 1,
+      "lineItemTaxPercentage": 1,
+      "lineItemTaxValue": 1,
+      "lineItemNetValue": 1,
+      "lineItemDivisionId": 1,
+      "lineItemRequiredDate": "2026-05-07T12:00:00.000Z"
+    }
   })
 });
 
@@ -80,7 +84,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

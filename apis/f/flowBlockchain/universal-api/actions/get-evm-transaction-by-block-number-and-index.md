@@ -3,28 +3,40 @@
 Retrieves an EVM transaction from Flow Blockchain by block number and index.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/flowBlockchain/latest/actions/get-evm-transaction-by-block-number-and-index
+POST https://connect.mindcloud.co/v2/universal/apps/flowBlockchain/actions/get-evm-transaction-by-block-number-and-index/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Flow Blockchain `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Flow Blockchain `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flowBlockchain/latest/actions/get-evm-transaction-by-block-number-and-index?connectionId=$CONNECTION_ID&params%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flowBlockchain/actions/get-evm-transaction-by-block-number-and-index/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "params[]": [
+      {}
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "params[]": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flowBlockchain/latest/actions/get-evm-transaction-by-block-number-and-index?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flowBlockchain/actions/get-evm-transaction-by-block-number-and-index/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "params[]": [{}]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

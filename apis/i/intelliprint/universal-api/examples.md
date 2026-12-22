@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Intelliprint connection described i
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/intelliprint/latest/actions/list-backgrounds?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intelliprint/actions/list-backgrounds/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/intelliprint/latest/actions/list-backgrounds?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intelliprint/actions/list-backgrounds/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +62,19 @@ See the full [List Backgrounds action reference](actions/list-backgrounds.md), o
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/intelliprint/latest/actions/create-background" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intelliprint/actions/create-background/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/intelliprint/latest/actions/create-background', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intelliprint/actions/create-background/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +82,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/intellip
   },
   body: JSON.stringify({
     connectionId,
-    "file": "string"
+    arguments: {
+      "file": "string"
+    }
   })
 });
 

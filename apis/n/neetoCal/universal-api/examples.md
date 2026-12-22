@@ -7,21 +7,30 @@ These examples use the MindCloud API key and NeetoCal connection described in [a
 Finds bookings in NeetoCal by filter criteria.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/list-bookings?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/list-bookings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/list-bookings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/list-bookings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,18 +53,20 @@ See the full [List Bookings action reference](actions/list-bookings.md), or [try
 Creates a new meeting duration in NeetoCal.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/create-meeting-duration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/create-meeting-duration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "meeting_sid": "string",
-  "duration": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "meeting_sid": "string",
+    "duration": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/neetoCal/latest/actions/create-meeting-duration', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/neetoCal/actions/create-meeting-duration/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/neetoCal
   },
   body: JSON.stringify({
     connectionId,
-    "meeting_sid": "string",
-    "duration": 1
+    arguments: {
+      "meeting_sid": "string",
+      "duration": 1
+    }
   })
 });
 

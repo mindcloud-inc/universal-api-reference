@@ -11,70 +11,75 @@ Manage contacts, companies, deals, activities, and notes in Salesmate
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Active Users](actions/get-active-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesmate/latest/actions/get-active-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesmate/actions/get-active-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Activity](actions/add-activity.md) | POST |  |
-| [Delete Activity](actions/delete-activity.md) | DELETE |  |
-| [Get Activity](actions/get-activity.md) | GET |  |
-| [Search Activities](actions/search-activities.md) | GET |  |
-| [Update Activity](actions/update-activity.md) | PUT |  |
+| [Add Activity](actions/add-activity.md) | create |  |
+| [Delete Activity](actions/delete-activity.md) | delete |  |
+| [Get Activity](actions/get-activity.md) | read |  |
+| [Search Activities](actions/search-activities.md) | read |  |
+| [Update Activity](actions/update-activity.md) | update |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Company](actions/add-company.md) | POST |  |
-| [Delete Company](actions/delete-company.md) | DELETE |  |
-| [Get Company](actions/get-company.md) | GET |  |
-| [Search Companies](actions/search-companies.md) | GET |  |
-| [Update Company](actions/update-company.md) | PUT |  |
+| [Add Company](actions/add-company.md) | create |  |
+| [Delete Company](actions/delete-company.md) | delete |  |
+| [Get Company](actions/get-company.md) | read |  |
+| [Search Companies](actions/search-companies.md) | read |  |
+| [Update Company](actions/update-company.md) | update |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact](actions/add-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [Search Contacts](actions/search-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Add Contact](actions/add-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [Search Contacts](actions/search-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Deal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Deal](actions/add-deal.md) | POST |  |
-| [Delete Deal](actions/delete-deal.md) | DELETE |  |
-| [Get Deal](actions/get-deal.md) | GET |  |
-| [Search Deals](actions/search-deals.md) | GET |  |
-| [Update Deal](actions/update-deal.md) | PUT |  |
+| [Add Deal](actions/add-deal.md) | create |  |
+| [Delete Deal](actions/delete-deal.md) | delete |  |
+| [Get Deal](actions/get-deal.md) | read |  |
+| [Search Deals](actions/search-deals.md) | read |  |
+| [Update Deal](actions/update-deal.md) | update |  |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Company Note](actions/add-company-note.md) | POST |  |
-| [Add Contact Note](actions/add-contact-note.md) | POST |  |
-| [Add Deal Note](actions/add-deal-note.md) | POST |  |
+| [Add Company Note](actions/add-company-note.md) | create |  |
+| [Add Contact Note](actions/add-contact-note.md) | create |  |
+| [Add Deal Note](actions/add-deal-note.md) | create |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Active Users](actions/get-active-users.md) | GET |  |
+| [Get Active Users](actions/get-active-users.md) | read |  |
 

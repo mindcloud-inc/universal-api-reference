@@ -1,6 +1,6 @@
 # CDC Content Services Universal API Authentication
 
-Every CDC Content Services API request through MindCloud uses a MindCloud API key and the `connectionId` of a CDC Content Services connection.
+Every CDC Content Services API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which CDC Content Services connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every CDC Content Services API request through MindCloud uses a MindCloud API ke
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [CDC Content Services action](README.md#actions-17) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when CDC Content Services has a default connection or only one valid connection.

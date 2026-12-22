@@ -3,25 +3,27 @@
 Publishes a live datamodel in Sisense.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sisense/latest/actions/publish-live-datamodel
+POST https://connect.mindcloud.co/v2/universal/apps/sisense/actions/publish-live-datamodel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sisense `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sisense `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sisense/latest/actions/publish-live-datamodel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sisense/actions/publish-live-datamodel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "datamodelId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datamodelId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sisense/latest/actions/publish-live-datamodel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sisense/actions/publish-live-datamodel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sisense/
   },
   body: JSON.stringify({
     connectionId,
-    "datamodelId": "string"
+    arguments: {
+      "datamodelId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

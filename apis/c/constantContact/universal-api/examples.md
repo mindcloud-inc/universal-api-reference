@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Constant Contact connection describ
 Retrieves contact consent counts from Constant Contact.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/constantContact/latest/actions/get-contact-consent-counts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/constantContact/actions/get-contact-consent-counts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/constantContact/latest/actions/get-contact-consent-counts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/constantContact/actions/get-contact-consent-counts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,19 +57,21 @@ See the full [Get Contact Consent Counts action reference](actions/get-contact-c
 Creates a contact in Constant Contact.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/constantContact/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/constantContact/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "person@example.com",
-  "permissionToSend": "Select permission level",
-  "createSource": "Account"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "person@example.com",
+    "permissionToSend": "Select permission level",
+    "createSource": "Account"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/constantContact/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/constantContact/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,9 +79,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/constant
   },
   body: JSON.stringify({
     connectionId,
-    "email": "person@example.com",
-    "permissionToSend": "Select permission level",
-    "createSource": "Account"
+    arguments: {
+      "email": "person@example.com",
+      "permissionToSend": "Select permission level",
+      "createSource": "Account"
+    }
   })
 });
 

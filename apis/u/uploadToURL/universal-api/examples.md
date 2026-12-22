@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Upload to URL connection described 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/uploadToURL/latest/actions/get-file-information?connectionId=$CONNECTION_ID&fileId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uploadToURL/actions/get-file-information/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "fileId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/uploadToURL/latest/actions/get-file-information?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uploadToURL/actions/get-file-information/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "fileId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,18 +65,20 @@ See the full [Get File Information action reference](actions/get-file-informatio
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uploadToURL/latest/actions/publish-html" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uploadToURL/actions/publish-html/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "htmlCode": "string",
-  "pagePath": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "htmlCode": "string",
+    "pagePath": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uploadToURL/latest/actions/publish-html', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uploadToURL/actions/publish-html/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uploadTo
   },
   body: JSON.stringify({
     connectionId,
-    "htmlCode": "string",
-    "pagePath": "string"
+    arguments: {
+      "htmlCode": "string",
+      "pagePath": "string"
+    }
   })
 });
 

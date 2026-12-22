@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Tinybird connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tinybird/latest/actions/list-data-sources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tinybird/actions/list-data-sources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tinybird/latest/actions/list-data-sources?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tinybird/actions/list-data-sources/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,18 +55,20 @@ See the full [List Data Sources action reference](actions/list-data-sources.md),
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tinybird/latest/actions/add-pipe-node" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tinybird/actions/add-pipe-node/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "sql": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "sql": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tinybird/latest/actions/add-pipe-node', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tinybird/actions/add-pipe-node/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tinybird
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "sql": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "sql": "string"
+    }
   })
 });
 

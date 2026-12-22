@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PromptHub connection described in [
 Retrieves the authenticated user from PromptHub.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/promptHub/latest/actions/get-authenticated-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/promptHub/actions/get-authenticated-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/promptHub/latest/actions/get-authenticated-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/promptHub/actions/get-authenticated-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,17 +49,19 @@ See the full [Get Authenticated User action reference](actions/get-authenticated
 Runs a PromptHub project by project ID.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/promptHub/latest/actions/run-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/promptHub/actions/run-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/promptHub/latest/actions/run-project', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/promptHub/actions/run-project/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -60,7 +69,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/promptHu
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string"
+    arguments: {
+      "projectId": "string"
+    }
   })
 });
 

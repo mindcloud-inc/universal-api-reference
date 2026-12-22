@@ -3,43 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/fleetworthy/latest/actions/create-person-regulated-document
+POST https://connect.mindcloud.co/v2/universal/apps/fleetworthy/actions/create-person-regulated-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fleetworthy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fleetworthy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/fleetworthy/latest/actions/create-person-regulated-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fleetworthy/actions/create-person-regulated-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "regulatedDocumentTypeId": "string",
-  "documentDate": "2026-05-07T12:00:00.000Z",
-  "regulatedDocumentStatusId": "string",
-  "personId": "string",
-  "isActive": "true",
-  "locationId": "string",
-  "objectId": "string",
-  "parentObjectId": "string",
-  "objectDisplayName": "Ava Chen",
-  "setAsPrimary": "true",
-  "metaData": "string",
-  "file": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetworthy/latest/actions/create-person-regulated-document', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "regulatedDocumentTypeId": "string",
     "documentDate": "2026-05-07T12:00:00.000Z",
     "regulatedDocumentStatusId": "string",
@@ -52,6 +29,33 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/fleetwor
     "setAsPrimary": "true",
     "metaData": "string",
     "file": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fleetworthy/actions/create-person-regulated-document/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "regulatedDocumentTypeId": "string",
+      "documentDate": "2026-05-07T12:00:00.000Z",
+      "regulatedDocumentStatusId": "string",
+      "personId": "string",
+      "isActive": "true",
+      "locationId": "string",
+      "objectId": "string",
+      "parentObjectId": "string",
+      "objectDisplayName": "Ava Chen",
+      "setAsPrimary": "true",
+      "metaData": "string",
+      "file": "string"
+    }
   })
 });
 
@@ -60,7 +64,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Meetstream AI connection described 
 Retrieves bots from Meetstream AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/meetstreamAI/latest/actions/list-bots?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/meetstreamAI/actions/list-bots/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/meetstreamAI/latest/actions/list-bots?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/meetstreamAI/actions/list-bots/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [List Bots action reference](actions/list-bots.md), or [try it inte
 Creates a new bot in Meetstream AI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/meetstreamAI/latest/actions/create-bot" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/meetstreamAI/actions/create-bot/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "meetingLink": "https://example.com",
-  "botName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "meetingLink": "https://example.com",
+    "botName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/meetstreamAI/latest/actions/create-bot', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/meetstreamAI/actions/create-bot/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/meetstre
   },
   body: JSON.stringify({
     connectionId,
-    "meetingLink": "https://example.com",
-    "botName": "Ava Chen"
+    arguments: {
+      "meetingLink": "https://example.com",
+      "botName": "Ava Chen"
+    }
   })
 });
 

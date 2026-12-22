@@ -3,25 +3,27 @@
 Creates a new contact in Go4Clients.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-contact
+POST https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Go4Clients `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Go4Clients `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mobileNumber": "573001234500"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mobileNumber": "573001234500"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clients/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/go4Clients/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/go4Clien
   },
   body: JSON.stringify({
     connectionId,
-    "mobileNumber": "573001234500"
+    arguments: {
+      "mobileNumber": "573001234500"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

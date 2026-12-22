@@ -3,35 +3,39 @@
 Updates an existing incident task in FireHydrant.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/fireHydrant/latest/actions/update-incident-task
+POST https://connect.mindcloud.co/v2/universal/apps/fireHydrant/actions/update-incident-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FireHydrant `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FireHydrant `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/fireHydrant/latest/actions/update-incident-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fireHydrant/actions/update-incident-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "incidentId": "string",
-  "taskId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "incidentId": "string",
+    "taskId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/fireHydrant/latest/actions/update-incident-task', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/fireHydrant/actions/update-incident-task/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "incidentId": "string",
-    "taskId": "string"
+    arguments: {
+      "incidentId": "string",
+      "taskId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

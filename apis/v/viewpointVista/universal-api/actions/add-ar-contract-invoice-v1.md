@@ -3,39 +3,20 @@
 Adds a Contract based invoice.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-ar-contract-invoice-v1
+POST https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-ar-contract-invoice-v1/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Viewpoint Vista `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Viewpoint Vista `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-ar-contract-invoice-v1" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-ar-contract-invoice-v1/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "co": 1,
-  "mth": "2026-05-01",
-  "BatchId": 1,
-  "CustGroup": 1,
-  "Customer": 1,
-  "Contract": "string",
-  "JCCo": 1,
-  "TransDate": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/add-ar-contract-invoice-v1', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "co": 1,
     "mth": "2026-05-01",
     "BatchId": 1,
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpoin
     "Contract": "string",
     "JCCo": 1,
     "TransDate": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/add-ar-contract-invoice-v1/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "co": 1,
+      "mth": "2026-05-01",
+      "BatchId": 1,
+      "CustGroup": 1,
+      "Customer": 1,
+      "Contract": "string",
+      "JCCo": 1,
+      "TransDate": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

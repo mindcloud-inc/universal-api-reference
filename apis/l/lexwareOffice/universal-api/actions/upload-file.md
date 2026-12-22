@@ -3,25 +3,27 @@
 Uploads a bookkeeping voucher file to Lexware Office.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/upload-file
+POST https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/upload-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lexware Office `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lexware Office `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/upload-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/upload-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": "<base64-or-buffer>"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "<base64-or-buffer>"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lexwareOffice/latest/actions/upload-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lexwareOffice/actions/upload-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lexwareO
   },
   body: JSON.stringify({
     connectionId,
-    "file": "<base64-or-buffer>"
+    arguments: {
+      "file": "<base64-or-buffer>"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

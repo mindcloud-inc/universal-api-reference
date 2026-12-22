@@ -3,27 +3,29 @@
 Creates a copy-to-S3 operation in Firebolt.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/copy-to-s3
+POST https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/copy-to-s3/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Firebolt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Firebolt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/copy-to-s3" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/copy-to-s3/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
-  "selectQuery": "SELECT * FROM mc_fb_act_20260422_table ORDER BY id",
-  "destination": "my_export_location"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+    "selectQuery": "SELECT * FROM mc_fb_act_20260422_table ORDER BY id",
+    "destination": "my_export_location"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt/latest/actions/copy-to-s3', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/firebolt/actions/copy-to-s3/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/firebolt
   },
   body: JSON.stringify({
     connectionId,
-    "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
-    "selectQuery": "SELECT * FROM mc_fb_act_20260422_table ORDER BY id",
-    "destination": "my_export_location"
+    arguments: {
+      "engineHost": "account-1-mindcloud.api.us-east-1.app.firebolt.io",
+      "selectQuery": "SELECT * FROM mc_fb_act_20260422_table ORDER BY id",
+      "destination": "my_export_location"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

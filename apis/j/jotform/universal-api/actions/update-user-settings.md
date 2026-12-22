@@ -3,25 +3,27 @@
 Updates existing user settings in Jotform.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/jotform/latest/actions/update-user-settings
+POST https://connect.mindcloud.co/v2/universal/apps/jotform/actions/update-user-settings/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jotform `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jotform `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jotform/latest/actions/update-user-settings" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jotform/actions/update-user-settings/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "settings": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "settings": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jotform/latest/actions/update-user-settings', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jotform/actions/update-user-settings/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jotform/
   },
   body: JSON.stringify({
     connectionId,
-    "settings": {}
+    arguments: {
+      "settings": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Finds keyword ideas and metrics in 1minAI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/minAI/latest/actions/keyword-research
+POST https://connect.mindcloud.co/v2/universal/apps/minAI/actions/keyword-research/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 1minAI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 1minAI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/minAI/latest/actions/keyword-research" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/minAI/actions/keyword-research/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "researchType": "KEYWORD_STATISTICS"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "researchType": "KEYWORD_STATISTICS"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/minAI/latest/actions/keyword-research', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/minAI/actions/keyword-research/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/minAI/la
   },
   body: JSON.stringify({
     connectionId,
-    "researchType": "KEYWORD_STATISTICS"
+    arguments: {
+      "researchType": "KEYWORD_STATISTICS"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

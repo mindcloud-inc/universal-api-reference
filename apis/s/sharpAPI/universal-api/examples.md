@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SharpAPI connection described in [a
 Retrieves skills from SharpAPI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/retrieve-skills-list?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/retrieve-skills-list/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/retrieve-skills-list?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/retrieve-skills-list/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [Retrieve Skills List action reference](actions/retrieve-skills-lis
 Creates a product review sentiment job in SharpAPI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/analyze-product-review-sentiment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/analyze-product-review-sentiment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "The performance is amazing and temps are great, but the display quality is disappointing and I will be returning it."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "The performance is amazing and temps are great, but the display quality is disappointing and I will be returning it."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sharpAPI/latest/actions/analyze-product-review-sentiment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sharpAPI/actions/analyze-product-review-sentiment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sharpAPI
   },
   body: JSON.stringify({
     connectionId,
-    "content": "The performance is amazing and temps are great, but the display quality is disappointing and I will be returning it."
+    arguments: {
+      "content": "The performance is amazing and temps are great, but the display quality is disappointing and I will be returning it."
+    }
   })
 });
 

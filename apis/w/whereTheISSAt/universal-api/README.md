@@ -10,41 +10,49 @@ Track the International Space Station, retrieve historical orbital positions and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Coordinate Timezone](actions/get-coordinate-timezone.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whereTheISSAt/latest/actions/get-coordinate-timezone?connectionId=$CONNECTION_ID&latitude=1&longitude=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whereTheISSAt/actions/get-coordinate-timezone/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "latitude": 1,
+    "longitude": 1
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Coordinate Timezone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Coordinate Timezone](actions/get-coordinate-timezone.md) | GET |  |
+| [Get Coordinate Timezone](actions/get-coordinate-timezone.md) | read |  |
 
 ### Satellite
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Satellites](actions/list-satellites.md) | GET |  |
+| [List Satellites](actions/list-satellites.md) | read |  |
 
 ### Satellite Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Satellite Position](actions/get-satellite-position.md) | GET |  |
-| [Get Satellite Positions](actions/get-satellite-positions.md) | GET |  |
+| [Get Satellite Position](actions/get-satellite-position.md) | read |  |
+| [Get Satellite Positions](actions/get-satellite-positions.md) | read |  |
 
 ### Satellite Tle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Satellite TLE](actions/get-satellite-tle.md) | GET |  |
+| [Get Satellite TLE](actions/get-satellite-tle.md) | read |  |
 

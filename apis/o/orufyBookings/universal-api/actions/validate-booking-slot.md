@@ -3,31 +3,46 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/orufyBookings/latest/actions/validate-booking-slot
+POST https://connect.mindcloud.co/v2/universal/apps/orufyBookings/actions/validate-booking-slot/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Orufy Bookings `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Orufy Bookings `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/orufyBookings/latest/actions/validate-booking-slot?connectionId=$CONNECTION_ID&accessLink=https%3A%2F%2Fexample.com&slug=string&timezone=string&time%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/orufyBookings/actions/validate-booking-slot/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accessLink": "https://example.com",
+    "slug": "string",
+    "timezone": "string",
+    "time[]": [
+      {}
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "accessLink": "https://example.com",
-  "slug": "string",
-  "timezone": "string",
-  "time[]": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/orufyBookings/latest/actions/validate-booking-slot?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/orufyBookings/actions/validate-booking-slot/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accessLink": "https://example.com",
+      "slug": "string",
+      "timezone": "string",
+      "time[]": [{}]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

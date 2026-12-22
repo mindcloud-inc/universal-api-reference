@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Graphor connection described in [au
 Retrieves sources from your Graphor project.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/graphor/latest/actions/list-sources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/graphor/actions/list-sources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/graphor/latest/actions/list-sources?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/graphor/actions/list-sources/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,17 +55,19 @@ See the full [List Sources action reference](actions/list-sources.md), or [try i
 Creates a new source in Graphor by crawling a URL.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/graphor/latest/actions/crawl-url-sources" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/graphor/actions/crawl-url-sources/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/graphor/latest/actions/crawl-url-sources', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/graphor/actions/crawl-url-sources/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,7 +75,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/graphor/
   },
   body: JSON.stringify({
     connectionId,
-    "url": "https://example.com"
+    arguments: {
+      "url": "https://example.com"
+    }
   })
 });
 

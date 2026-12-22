@@ -11,75 +11,83 @@ Manage AI voice agents, calls, phone numbers, and knowledge bases
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Agent](actions/get-agent.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/phonely/latest/actions/get-agent?connectionId=$CONNECTION_ID&uid=string&agentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/phonely/actions/get-agent/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "string",
+    "agentId": "string"
+  }
+}'
 ```
 
 ## Actions (19)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Duplicate Agent](actions/duplicate-agent.md) | POST | Creates a duplicate agent in Phonely. |
-| [Get Agent](actions/get-agent.md) | GET | Retrieves an agent from Phonely. |
-| [List Agents](actions/list-agents.md) | GET | Retrieves agents from Phonely. |
-| [Update Agent](actions/update-agent.md) | PUT | Updates an agent in Phonely. |
+| [Duplicate Agent](actions/duplicate-agent.md) | create | Creates a duplicate agent in Phonely. |
+| [Get Agent](actions/get-agent.md) | read | Retrieves an agent from Phonely. |
+| [List Agents](actions/list-agents.md) | read | Retrieves agents from Phonely. |
+| [Update Agent](actions/update-agent.md) | update | Updates an agent in Phonely. |
 
 ### Calls
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Call](actions/get-call.md) | GET | Retrieves a call from Phonely. |
-| [List Calls](actions/list-calls.md) | GET | Retrieves calls for a Phonely agent. |
-| [Set Post-Call Outcome](actions/set-post-call-outcome.md) | PUT | Updates a post-call outcome in Phonely. |
+| [Get Call](actions/get-call.md) | read | Retrieves a call from Phonely. |
+| [List Calls](actions/list-calls.md) | read | Retrieves calls for a Phonely agent. |
+| [Set Post-Call Outcome](actions/set-post-call-outcome.md) | update | Updates a post-call outcome in Phonely. |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Agent Documents](actions/add-agent-documents.md) | POST | Adds documents to a Phonely agent. |
-| [Delete Agent Documents](actions/delete-agent-documents.md) | DELETE | Deletes agent documents from Phonely. |
-| [List Agent Documents](actions/list-agent-documents.md) | GET | Retrieves agent documents from Phonely. |
+| [Add Agent Documents](actions/add-agent-documents.md) | create | Adds documents to a Phonely agent. |
+| [Delete Agent Documents](actions/delete-agent-documents.md) | delete | Deletes agent documents from Phonely. |
+| [List Agent Documents](actions/list-agent-documents.md) | read | Retrieves agent documents from Phonely. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves organizations from Phonely. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves organizations from Phonely. |
 
 ### Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Agent Websites](actions/add-agent-websites.md) | POST | Adds websites to a Phonely agent. |
-| [Delete Agent Websites](actions/delete-agent-websites.md) | DELETE | Deletes agent websites from Phonely. |
-| [List Agent Websites](actions/list-agent-websites.md) | GET | Retrieves agent websites from Phonely. |
+| [Add Agent Websites](actions/add-agent-websites.md) | create | Adds websites to a Phonely agent. |
+| [Delete Agent Websites](actions/delete-agent-websites.md) | delete | Deletes agent websites from Phonely. |
+| [List Agent Websites](actions/list-agent-websites.md) | read | Retrieves agent websites from Phonely. |
 
 ### Phone Numbers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Block List Numbers](actions/add-block-list-numbers.md) | POST | Adds phone numbers to the Phonely block list. |
-| [Delete Block List Numbers](actions/delete-block-list-numbers.md) | DELETE | Deletes phone numbers from the Phonely block list. |
-| [List Block List](actions/list-block-list.md) | GET | Retrieves blocked phone numbers from Phonely. |
+| [Add Block List Numbers](actions/add-block-list-numbers.md) | create | Adds phone numbers to the Phonely block list. |
+| [Delete Block List Numbers](actions/delete-block-list-numbers.md) | delete | Deletes phone numbers from the Phonely block list. |
+| [List Block List](actions/list-block-list.md) | read | Retrieves blocked phone numbers from Phonely. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage](actions/get-usage.md) | GET | Retrieves usage from Phonely. |
+| [Get Usage](actions/get-usage.md) | read | Retrieves usage from Phonely. |
 
 ### Voices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Voices](actions/list-voices.md) | GET | Retrieves voices from Phonely. |
+| [List Voices](actions/list-voices.md) | read | Retrieves voices from Phonely. |
 

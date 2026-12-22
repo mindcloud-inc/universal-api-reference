@@ -3,35 +3,39 @@
 Updates an inspection owner in SafetyCulture.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/safetyCulture/latest/actions/set-inspection-owner
+POST https://connect.mindcloud.co/v2/universal/apps/safetyCulture/actions/set-inspection-owner/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SafetyCulture `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SafetyCulture `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/safetyCulture/latest/actions/set-inspection-owner" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/safetyCulture/actions/set-inspection-owner/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inspectionId": "string",
-  "ownerId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inspectionId": "string",
+    "ownerId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/safetyCulture/latest/actions/set-inspection-owner', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/safetyCulture/actions/set-inspection-owner/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "inspectionId": "string",
-    "ownerId": "string"
+    arguments: {
+      "inspectionId": "string",
+      "ownerId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

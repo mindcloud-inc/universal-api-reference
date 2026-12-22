@@ -11,28 +11,33 @@ Access Businesslogic.online calculator metadata and execute calculator inputs th
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Describe Calculator](actions/describe-calculator.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/businesslogiconline/latest/actions/describe-calculator?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/businesslogiconline/actions/describe-calculator/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Calculator
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Describe Calculator](actions/describe-calculator.md) | GET | Retrieves calculator input and output schemas from Businesslogic.online. |
+| [Describe Calculator](actions/describe-calculator.md) | read | Retrieves calculator input and output schemas from Businesslogic.online. |
 
 ### Calculator Execution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Execute Calculator](actions/execute-calculator.md) | POST | Executes a calculator with input values in Businesslogic.online. |
+| [Execute Calculator](actions/execute-calculator.md) | create | Executes a calculator with input values in Businesslogic.online. |
 

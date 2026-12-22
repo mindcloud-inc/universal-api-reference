@@ -11,38 +11,43 @@ SendMe API wrapper for managing contacts and sending SMS or email campaigns.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendMe/latest/actions/list-contacts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendMe/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Delete Contact](actions/delete-contact.md) | DELETE |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Delete Contact](actions/delete-contact.md) | delete |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Messages](actions/list-messages.md) | GET |  |
-| [Send Email by Tags](actions/send-email-by-tags.md) | POST |  |
-| [Send Email to All](actions/send-email-to-all.md) | POST |  |
-| [Send Email to Contacts](actions/send-email-to-contacts.md) | POST |  |
-| [Send SMS by Tags](actions/send-sms-by-tags.md) | POST |  |
-| [Send SMS to All](actions/send-sms-to-all.md) | POST |  |
-| [Send SMS to Contacts](actions/send-sms-to-contacts.md) | POST |  |
+| [List Messages](actions/list-messages.md) | read |  |
+| [Send Email by Tags](actions/send-email-by-tags.md) | create |  |
+| [Send Email to All](actions/send-email-to-all.md) | create |  |
+| [Send Email to Contacts](actions/send-email-to-contacts.md) | create |  |
+| [Send SMS by Tags](actions/send-sms-by-tags.md) | create |  |
+| [Send SMS to All](actions/send-sms-to-all.md) | create |  |
+| [Send SMS to Contacts](actions/send-sms-to-contacts.md) | create |  |
 

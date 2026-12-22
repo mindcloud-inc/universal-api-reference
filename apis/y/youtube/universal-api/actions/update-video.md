@@ -3,35 +3,39 @@
 Updates an existing video in YouTube.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/youtube/latest/actions/update-video
+POST https://connect.mindcloud.co/v2/universal/apps/youtube/actions/update-video/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a YouTube `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a YouTube `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/youtube/latest/actions/update-video" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/youtube/actions/update-video/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "part": "snippet,status",
-  "id": "dQw4w9WgXcQ"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "part": "snippet,status",
+    "id": "dQw4w9WgXcQ"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/youtube/latest/actions/update-video', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/youtube/actions/update-video/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "part": "snippet,status",
-    "id": "dQw4w9WgXcQ"
+    arguments: {
+      "part": "snippet,status",
+      "id": "dQw4w9WgXcQ"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

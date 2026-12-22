@@ -11,35 +11,42 @@ KickFire enriches IP addresses and domains with company firmographic data and AP
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company by Website](actions/get-company-by-website.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kickFire/latest/actions/get-company-by-website?connectionId=$CONNECTION_ID&website=example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kickFire/actions/get-company-by-website/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "website": "example.com"
+  }
+}'
 ```
 
 ## Actions (4)
 
 ### Api Usage Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Usage](actions/get-api-usage.md) | GET | Retrieves API usage information from KickFire. |
+| [Get API Usage](actions/get-api-usage.md) | read | Retrieves API usage information from KickFire. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company by IP Address](actions/get-company-by-ip-address.md) | GET | Retrieves company firmographic data from KickFire by IP address. |
-| [Get Company by Website](actions/get-company-by-website.md) | GET | Retrieves company firmographic data from KickFire by website. |
+| [Get Company by IP Address](actions/get-company-by-ip-address.md) | read | Retrieves company firmographic data from KickFire by IP address. |
+| [Get Company by Website](actions/get-company-by-website.md) | read | Retrieves company firmographic data from KickFire by website. |
 
 ### Myapi Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My API Data](actions/get-my-api-data.md) | GET | Retrieves MyAPI custom account attributes from KickFire. |
+| [Get My API Data](actions/get-my-api-data.md) | read | Retrieves MyAPI custom account attributes from KickFire. |
 

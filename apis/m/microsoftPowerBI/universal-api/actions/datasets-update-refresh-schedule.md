@@ -3,35 +3,39 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/datasets-update-refresh-schedule
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/datasets-update-refresh-schedule/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Power BI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Power BI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/datasets-update-refresh-schedule" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/datasets-update-refresh-schedule/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "datasetId": "string",
-  "value": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "datasetId": "string",
+    "value": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/datasets-update-refresh-schedule', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/datasets-update-refresh-schedule/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "datasetId": "string",
-    "value": {}
+    arguments: {
+      "datasetId": "string",
+      "value": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

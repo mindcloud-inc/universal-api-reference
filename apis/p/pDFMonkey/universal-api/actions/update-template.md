@@ -3,35 +3,39 @@
 Updates an existing template in PDFMonkey.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/pDFMonkey/latest/actions/update-template
+POST https://connect.mindcloud.co/v2/universal/apps/pDFMonkey/actions/update-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PDFMonkey `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PDFMonkey `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pDFMonkey/latest/actions/update-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFMonkey/actions/update-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "3e642963-37eb-43ec-a6f5-71be4514b26b",
-  "pdfEngineDraftId": "c1931951-3a89-4066-9eb7-0adce6c9dcc8"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "3e642963-37eb-43ec-a6f5-71be4514b26b",
+    "pdfEngineDraftId": "c1931951-3a89-4066-9eb7-0adce6c9dcc8"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pDFMonkey/latest/actions/update-template', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFMonkey/actions/update-template/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "3e642963-37eb-43ec-a6f5-71be4514b26b",
-    "pdfEngineDraftId": "c1931951-3a89-4066-9eb7-0adce6c9dcc8"
+    arguments: {
+      "id": "3e642963-37eb-43ec-a6f5-71be4514b26b",
+      "pdfEngineDraftId": "c1931951-3a89-4066-9eb7-0adce6c9dcc8"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

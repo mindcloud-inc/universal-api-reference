@@ -3,26 +3,28 @@
 Authenticates with Infisical using Universal Auth.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/infisical/latest/actions/authenticate
+POST https://connect.mindcloud.co/v2/universal/apps/infisical/actions/authenticate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Infisical `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Infisical `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/infisical/latest/actions/authenticate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/infisical/actions/authenticate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "clientId": "{{credentials.clientId}}",
-  "clientSecret": "{{credentials.clientSecret}}"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "clientId": "{{credentials.clientId}}",
+    "clientSecret": "{{credentials.clientSecret}}"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/infisical/latest/actions/authenticate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/infisical/actions/authenticate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/infisica
   },
   body: JSON.stringify({
     connectionId,
-    "clientId": "{{credentials.clientId}}",
-    "clientSecret": "{{credentials.clientSecret}}"
+    arguments: {
+      "clientId": "{{credentials.clientId}}",
+      "clientSecret": "{{credentials.clientSecret}}"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

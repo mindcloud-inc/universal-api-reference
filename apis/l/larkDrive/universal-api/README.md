@@ -11,47 +11,54 @@ Browse Lark Drive files and folders
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check File Task](actions/check-file-task.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/larkDrive/latest/actions/check-file-task?connectionId=$CONNECTION_ID&taskId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/larkDrive/actions/check-file-task/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string"
+  }
+}'
 ```
 
 ## Actions (11)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tenant Access Token](actions/get-tenant-access-token.md) | POST |  |
-| [Refresh User Token](actions/refresh-user-token.md) | PUT |  |
+| [Get Tenant Access Token](actions/get-tenant-access-token.md) | create |  |
+| [Refresh User Token](actions/refresh-user-token.md) | update |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Copy File](actions/copy-file.md) | POST |  |
-| [Delete File or Folder](actions/delete-file-or-folder.md) | DELETE |  |
-| [Download File](actions/download-file.md) | GET |  |
-| [Get File Statistics](actions/get-file-statistics.md) | GET |  |
-| [List Files](actions/list-files.md) | GET |  |
-| [Move File or Folder](actions/move-file-or-folder.md) | PUT |  |
+| [Copy File](actions/copy-file.md) | create |  |
+| [Delete File or Folder](actions/delete-file-or-folder.md) | delete |  |
+| [Download File](actions/download-file.md) | read |  |
+| [Get File Statistics](actions/get-file-statistics.md) | read |  |
+| [List Files](actions/list-files.md) | read |  |
+| [Move File or Folder](actions/move-file-or-folder.md) | update |  |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST |  |
-| [Get Root Folder Meta](actions/get-root-folder-meta.md) | GET |  |
+| [Create Folder](actions/create-folder.md) | create |  |
+| [Get Root Folder Meta](actions/get-root-folder-meta.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check File Task](actions/check-file-task.md) | GET |  |
+| [Check File Task](actions/check-file-task.md) | read |  |
 

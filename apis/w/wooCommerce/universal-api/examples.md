@@ -7,21 +7,30 @@ These examples use the MindCloud API key and WooCommerce connection described in
 Retrieves products from WooCommerce.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wooCommerce/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wooCommerce/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/wooCommerce/latest/actions/list-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wooCommerce/actions/list-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -89,17 +98,19 @@ See the full [List Products action reference](actions/list-products.md), or [try
 Creates a new coupon in WooCommerce.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wooCommerce/latest/actions/create-coupon" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wooCommerce/actions/create-coupon/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "code": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "code": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wooCommerce/latest/actions/create-coupon', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wooCommerce/actions/create-coupon/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -107,7 +118,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wooComme
   },
   body: JSON.stringify({
     connectionId,
-    "code": "string"
+    arguments: {
+      "code": "string"
+    }
   })
 });
 

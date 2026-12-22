@@ -9,39 +9,46 @@ Read fan-maintained Game of Thrones quotes and related character and house refer
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Character](actions/get-character.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goTQuotes/latest/actions/get-character?connectionId=$CONNECTION_ID&slug=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goTQuotes/actions/get-character/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "slug": "string"
+  }
+}'
 ```
 
 ## Actions (8)
 
 ### Character
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Character](actions/get-character.md) | GET |  |
-| [List Characters](actions/list-characters.md) | GET |  |
+| [Get Character](actions/get-character.md) | read |  |
+| [List Characters](actions/list-characters.md) | read |  |
 
 ### House
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get House](actions/get-house.md) | GET |  |
-| [List Houses](actions/list-houses.md) | GET |  |
+| [Get House](actions/get-house.md) | read |  |
+| [List Houses](actions/list-houses.md) | read |  |
 
 ### Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Random Quote](actions/get-random-quote.md) | GET |  |
-| [Get Random Quote by Character](actions/get-random-quote-by-character.md) | GET |  |
-| [Get Random Quotes](actions/get-random-quotes.md) | GET |  |
-| [Get Random Quotes by Character](actions/get-random-quotes-by-character.md) | GET |  |
+| [Get Random Quote](actions/get-random-quote.md) | read |  |
+| [Get Random Quote by Character](actions/get-random-quote-by-character.md) | read |  |
+| [Get Random Quotes](actions/get-random-quotes.md) | read |  |
+| [Get Random Quotes by Character](actions/get-random-quotes-by-character.md) | read |  |
 

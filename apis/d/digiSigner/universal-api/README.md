@@ -11,43 +11,50 @@ Send, sign, and manage eSignature documents
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Document Fields](actions/get-document-fields.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/digiSigner/latest/actions/get-document-fields?connectionId=$CONNECTION_ID&documentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digiSigner/actions/get-document-fields/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string"
+  }
+}'
 ```
 
 ## Actions (7)
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Document](actions/delete-document.md) | DELETE | Deletes a document from DigiSigner by ID. |
-| [Download Document](actions/download-document.md) | GET | Downloads a document from DigiSigner by ID. |
-| [Upload Document](actions/upload-document.md) | POST | Uploads a new document to DigiSigner. |
+| [Delete Document](actions/delete-document.md) | delete | Deletes a document from DigiSigner by ID. |
+| [Download Document](actions/download-document.md) | read | Downloads a document from DigiSigner by ID. |
+| [Upload Document](actions/upload-document.md) | create | Uploads a new document to DigiSigner. |
 
 ### Document Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Document Attachment](actions/download-document-attachment.md) | GET | Downloads a document attachment from DigiSigner by field ID. |
+| [Download Document Attachment](actions/download-document-attachment.md) | read | Downloads a document attachment from DigiSigner by field ID. |
 
 ### Document Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document Fields](actions/get-document-fields.md) | GET | Retrieves document fields from DigiSigner by document ID. |
+| [Get Document Fields](actions/get-document-fields.md) | read | Retrieves document fields from DigiSigner by document ID. |
 
 ### Signature Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Signature Request Status](actions/get-signature-request-status.md) | GET | Retrieves a DigiSigner signature request by ID. |
-| [Send Signature Request](actions/send-signature-request.md) | POST | Creates a signature request in DigiSigner. |
+| [Get Signature Request Status](actions/get-signature-request-status.md) | read | Retrieves a DigiSigner signature request by ID. |
+| [Send Signature Request](actions/send-signature-request.md) | create | Creates a signature request in DigiSigner. |
 

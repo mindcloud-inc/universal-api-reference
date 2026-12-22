@@ -3,29 +3,40 @@
 
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/delete-url-orb-allow-list-entry
+POST https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/delete-url-orb-allow-list-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CircleCI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CircleCI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/delete-url-orb-allow-list-entry?connectionId=$CONNECTION_ID&allowListEntryId=string&orgSlugOrId=circleci%2FNheMuBArzQftQimV3Bqqky" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/delete-url-orb-allow-list-entry/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "allowListEntryId": "string",
+    "orgSlugOrId": "circleci/NheMuBArzQftQimV3Bqqky"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "allowListEntryId": "string",
-  "orgSlugOrId": "circleci/NheMuBArzQftQimV3Bqqky"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/delete-url-orb-allow-list-entry?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/delete-url-orb-allow-list-entry/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "allowListEntryId": "string",
+      "orgSlugOrId": "circleci/NheMuBArzQftQimV3Bqqky"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

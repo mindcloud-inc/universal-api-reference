@@ -3,28 +3,30 @@
 Creates a new form in Optform.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/optform/latest/actions/create-form
+POST https://connect.mindcloud.co/v2/universal/apps/optform/actions/create-form/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Optform `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Optform `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/optform/latest/actions/create-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/optform/actions/create-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Customer Feedback Form",
-  "workspaceId": "4ff18535-b33d-4729-999a-85b7eb080530",
-  "tenantId": "f8c2f5a9-f3e4-491d-9ea8-f0535a0a38fa",
-  "userId": "0e79ab5c-6229-4948-904e-dd2bcabc3dc2"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Customer Feedback Form",
+    "workspaceId": "4ff18535-b33d-4729-999a-85b7eb080530",
+    "tenantId": "f8c2f5a9-f3e4-491d-9ea8-f0535a0a38fa",
+    "userId": "0e79ab5c-6229-4948-904e-dd2bcabc3dc2"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/optform/latest/actions/create-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/optform/actions/create-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/optform/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Customer Feedback Form",
-    "workspaceId": "4ff18535-b33d-4729-999a-85b7eb080530",
-    "tenantId": "f8c2f5a9-f3e4-491d-9ea8-f0535a0a38fa",
-    "userId": "0e79ab5c-6229-4948-904e-dd2bcabc3dc2"
+    arguments: {
+      "name": "Customer Feedback Form",
+      "workspaceId": "4ff18535-b33d-4729-999a-85b7eb080530",
+      "tenantId": "f8c2f5a9-f3e4-491d-9ea8-f0535a0a38fa",
+      "userId": "0e79ab5c-6229-4948-904e-dd2bcabc3dc2"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

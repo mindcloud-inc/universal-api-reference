@@ -7,20 +7,30 @@ These examples use the MindCloud API key and GSA Site Scanning connection descri
 Retrieves a scan device by device ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gSASiteScanning/latest/actions/get-scan-device?connectionId=$CONNECTION_ID&deviceId=scanner-123" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gSASiteScanning/actions/get-scan-device/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "deviceId": "scanner-123"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "deviceId": "scanner-123"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gSASiteScanning/latest/actions/get-scan-device?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gSASiteScanning/actions/get-scan-device/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "deviceId": "scanner-123"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,24 +59,29 @@ See the full [Get Scan Device action reference](actions/get-scan-device.md), or 
 Requests a scan device to start sending scan data.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/gSASiteScanning/latest/actions/start-scanning" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gSASiteScanning/actions/start-scanning/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "00000000-0000-0000-0000-000000000000"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "connectionId": "00000000-0000-0000-0000-000000000000"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gSASiteScanning/latest/actions/start-scanning', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gSASiteScanning/actions/start-scanning/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "connectionId": "00000000-0000-0000-0000-000000000000"
+    arguments: {
+      "connectionId": "00000000-0000-0000-0000-000000000000"
+    }
   })
 });
 

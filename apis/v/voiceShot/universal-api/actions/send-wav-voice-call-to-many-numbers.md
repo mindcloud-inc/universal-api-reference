@@ -3,32 +3,34 @@
 Creates WAV voice calls in VoiceShot for many recipients.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/voiceShot/latest/actions/send-wav-voice-call-to-many-numbers
+POST https://connect.mindcloud.co/v2/universal/apps/voiceShot/actions/send-wav-voice-call-to-many-numbers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a VoiceShot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a VoiceShot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voiceShot/latest/actions/send-wav-voice-call-to-many-numbers" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voiceShot/actions/send-wav-voice-call-to-many-numbers/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "menuId": "string",
-  "callerId": "string",
-  "promptId": "string",
-  "filename": "Ava Chen",
-  "recipients[]": [
-    {}
-  ],
-  "recipients[].number": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "menuId": "string",
+    "callerId": "string",
+    "promptId": "string",
+    "filename": "Ava Chen",
+    "recipients[]": [
+      {}
+    ],
+    "recipients[].number": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceShot/latest/actions/send-wav-voice-call-to-many-numbers', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voiceShot/actions/send-wav-voice-call-to-many-numbers/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -36,12 +38,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceSho
   },
   body: JSON.stringify({
     connectionId,
-    "menuId": "string",
-    "callerId": "string",
-    "promptId": "string",
-    "filename": "Ava Chen",
-    "recipients[]": [{}],
-    "recipients[].number": "string"
+    arguments: {
+      "menuId": "string",
+      "callerId": "string",
+      "promptId": "string",
+      "filename": "Ava Chen",
+      "recipients[]": [{}],
+      "recipients[].number": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

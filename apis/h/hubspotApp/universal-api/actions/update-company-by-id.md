@@ -3,35 +3,39 @@
 Updates an existing company in HubSpot.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions/update-company-by-id
+POST https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/update-company-by-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HubSpot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HubSpot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions/update-company-by-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/update-company-by-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "companyId": "string",
-  "properties": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyId": "string",
+    "properties": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hubspotApp/latest/actions/update-company-by-id', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hubspotApp/actions/update-company-by-id/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "companyId": "string",
-    "properties": {}
+    arguments: {
+      "companyId": "string",
+      "properties": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 Sends a transactional SMS from Customer.io.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/customerio/latest/actions/send-transactional-sms
+POST https://connect.mindcloud.co/v2/universal/apps/customerio/actions/send-transactional-sms/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Customer.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Customer.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/customerio/latest/actions/send-transactional-sms" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/customerio/actions/send-transactional-sms/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transactionalMessageId": "verification-code",
-  "to": "+15551234567",
-  "identifiers": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transactionalMessageId": "verification-code",
+    "to": "+15551234567",
+    "identifiers": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/customerio/latest/actions/send-transactional-sms', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/customerio/actions/send-transactional-sms/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/customer
   },
   body: JSON.stringify({
     connectionId,
-    "transactionalMessageId": "verification-code",
-    "to": "+15551234567",
-    "identifiers": {}
+    arguments: {
+      "transactionalMessageId": "verification-code",
+      "to": "+15551234567",
+      "identifiers": {}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

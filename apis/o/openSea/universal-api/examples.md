@@ -7,19 +7,26 @@ These examples use the MindCloud API key and OpenSea connection described in [au
 Retrieves supported chains from OpenSea.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openSea/latest/actions/get-chains?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openSea/actions/get-chains/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openSea/latest/actions/get-chains?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openSea/actions/get-chains/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,19 +53,21 @@ See the full [Get Supported Chains Catalog action reference](actions/get-chains.
 Creates a criteria offer in OpenSea.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/openSea/latest/actions/post-criteria-offer-v2" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openSea/actions/post-criteria-offer-v2/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "protocolData": {},
-  "criteria": {},
-  "protocolAddress": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "protocolData": {},
+    "criteria": {},
+    "protocolAddress": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/openSea/latest/actions/post-criteria-offer-v2', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openSea/actions/post-criteria-offer-v2/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,9 +75,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/openSea/
   },
   body: JSON.stringify({
     connectionId,
-    "protocolData": {},
-    "criteria": {},
-    "protocolAddress": "string"
+    arguments: {
+      "protocolData": {},
+      "criteria": {},
+      "protocolAddress": "string"
+    }
   })
 });
 

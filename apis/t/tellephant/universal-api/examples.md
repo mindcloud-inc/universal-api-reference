@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Tellephant connection described in 
 Retrieves incoming message logs from Tellephant.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tellephant/latest/actions/list-incoming-logs?connectionId=$CONNECTION_ID&startDate=24-04-2026&endDate=24-04-2026" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tellephant/actions/list-incoming-logs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "startDate": "24-04-2026",
+    "endDate": "24-04-2026"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "startDate": "24-04-2026",
-  "endDate": "24-04-2026"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tellephant/latest/actions/list-incoming-logs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tellephant/actions/list-incoming-logs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "startDate": "24-04-2026",
+      "endDate": "24-04-2026"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,19 +68,21 @@ See the full [List incoming logs action reference](actions/list-incoming-logs.md
 Creates tags for contacts in Tellephant.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tellephant/latest/actions/create-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tellephant/actions/create-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tellephant/latest/actions/create-tags', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tellephant/actions/create-tags/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,7 +90,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tellepha
   },
   body: JSON.stringify({
     connectionId,
-    "data[]": [{}]
+    arguments: {
+      "data[]": [{}]
+    }
   })
 });
 

@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/happySMS/latest/actions/create-message
+POST https://connect.mindcloud.co/v2/universal/apps/happySMS/actions/create-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Happy SMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Happy SMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/happySMS/latest/actions/create-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happySMS/actions/create-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "to": "+687999999",
-  "priority": "LOW",
-  "message": "MindCloud validator test"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "to": "+687999999",
+    "priority": "LOW",
+    "message": "MindCloud validator test"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/happySMS/latest/actions/create-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happySMS/actions/create-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/happySMS
   },
   body: JSON.stringify({
     connectionId,
-    "to": "+687999999",
-    "priority": "LOW",
-    "message": "MindCloud validator test"
+    arguments: {
+      "to": "+687999999",
+      "priority": "LOW",
+      "message": "MindCloud validator test"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

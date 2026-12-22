@@ -11,34 +11,39 @@ Use ABBYY Cloud OCR SDK to submit OCR jobs, inspect processing tasks, and retrie
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Tasks](actions/list-tasks.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abbyy/latest/actions/list-tasks?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abbyy/actions/list-tasks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Ocr Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Task](actions/delete-task.md) | DELETE | Deletes an existing OCR task from ABBYY Cloud OCR SDK. |
-| [Get Task Status](actions/get-task-status.md) | GET | Retrieves the current status of an ABBYY OCR task. |
-| [List Finished Tasks](actions/list-finished-tasks.md) | GET | Retrieves finished OCR tasks from ABBYY Cloud OCR SDK. |
-| [List Tasks](actions/list-tasks.md) | GET | Retrieves OCR tasks from ABBYY Cloud OCR SDK. |
-| [Process Barcode Field](actions/process-barcode-field.md) | POST | Creates an OCR task for a barcode field in ABBYY. |
-| [Process Business Card](actions/process-business-card.md) | POST | Creates a business card OCR task in ABBYY Cloud OCR SDK. |
-| [Process Checkmark Field](actions/process-checkmark-field.md) | POST | Creates an OCR task for a checkmark field in ABBYY. |
-| [Process Document](actions/process-document.md) | PUT | Processes submitted images as one document in ABBYY Cloud OCR SDK. |
-| [Process Fields](actions/process-fields.md) | PUT | Processes multiple fields in ABBYY Cloud OCR SDK. |
-| [Process Image](actions/process-image.md) | POST | Creates an OCR task from an uploaded image in ABBYY. |
-| [Process MRZ](actions/process-mrz.md) | POST | Creates an OCR task for MRZ data in ABBYY. |
-| [Process Text Field](actions/process-text-field.md) | POST | Creates an OCR task for a text field in ABBYY. |
-| [Submit Image](actions/submit-image.md) | POST | Uploads an image to an ABBYY OCR task, creating one if needed. |
+| [Delete Task](actions/delete-task.md) | delete | Deletes an existing OCR task from ABBYY Cloud OCR SDK. |
+| [Get Task Status](actions/get-task-status.md) | read | Retrieves the current status of an ABBYY OCR task. |
+| [List Finished Tasks](actions/list-finished-tasks.md) | read | Retrieves finished OCR tasks from ABBYY Cloud OCR SDK. |
+| [List Tasks](actions/list-tasks.md) | read | Retrieves OCR tasks from ABBYY Cloud OCR SDK. |
+| [Process Barcode Field](actions/process-barcode-field.md) | create | Creates an OCR task for a barcode field in ABBYY. |
+| [Process Business Card](actions/process-business-card.md) | create | Creates a business card OCR task in ABBYY Cloud OCR SDK. |
+| [Process Checkmark Field](actions/process-checkmark-field.md) | create | Creates an OCR task for a checkmark field in ABBYY. |
+| [Process Document](actions/process-document.md) | update | Processes submitted images as one document in ABBYY Cloud OCR SDK. |
+| [Process Fields](actions/process-fields.md) | update | Processes multiple fields in ABBYY Cloud OCR SDK. |
+| [Process Image](actions/process-image.md) | create | Creates an OCR task from an uploaded image in ABBYY. |
+| [Process MRZ](actions/process-mrz.md) | create | Creates an OCR task for MRZ data in ABBYY. |
+| [Process Text Field](actions/process-text-field.md) | create | Creates an OCR task for a text field in ABBYY. |
+| [Submit Image](actions/submit-image.md) | create | Uploads an image to an ABBYY OCR task, creating one if needed. |
 

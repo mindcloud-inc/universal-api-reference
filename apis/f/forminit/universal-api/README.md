@@ -11,23 +11,32 @@ Submit forms and manage form submissions
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Submissions](actions/list-submissions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/forminit/latest/actions/list-submissions?connectionId=$CONNECTION_ID&limit=25&offset=0&formId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/forminit/actions/list-submissions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formId": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (2)
 
 ### Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Submissions](actions/list-submissions.md) | GET | Retrieves submissions for a specific Forminit form. |
-| [Submit Form](actions/submit-form.md) | POST | Creates a new submission for a Forminit form. |
+| [List Submissions](actions/list-submissions.md) | read | Retrieves submissions for a specific Forminit form. |
+| [Submit Form](actions/submit-form.md) | create | Creates a new submission for a Forminit form. |
 

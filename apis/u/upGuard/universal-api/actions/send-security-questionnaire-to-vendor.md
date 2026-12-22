@@ -3,31 +3,33 @@
 Sends a security questionnaire to a vendor in UpGuard.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/upGuard/latest/actions/send-security-questionnaire-to-vendor
+POST https://connect.mindcloud.co/v2/universal/apps/upGuard/actions/send-security-questionnaire-to-vendor/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UpGuard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UpGuard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/upGuard/latest/actions/send-security-questionnaire-to-vendor" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upGuard/actions/send-security-questionnaire-to-vendor/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "questionnaireTypeId": 1,
-  "senderEmail": "ava@example.com",
-  "dueDate": "string",
-  "recipients[]": [
-    {}
-  ],
-  "riskInformationVisibility": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "questionnaireTypeId": 1,
+    "senderEmail": "ava@example.com",
+    "dueDate": "string",
+    "recipients[]": [
+      {}
+    ],
+    "riskInformationVisibility": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upGuard/latest/actions/send-security-questionnaire-to-vendor', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upGuard/actions/send-security-questionnaire-to-vendor/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/upGuard/
   },
   body: JSON.stringify({
     connectionId,
-    "questionnaireTypeId": 1,
-    "senderEmail": "ava@example.com",
-    "dueDate": "string",
-    "recipients[]": [{}],
-    "riskInformationVisibility": "string"
+    arguments: {
+      "questionnaireTypeId": 1,
+      "senderEmail": "ava@example.com",
+      "dueDate": "string",
+      "recipients[]": [{}],
+      "riskInformationVisibility": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,31 +3,44 @@
 Retrieves a nightly rate calendar from Lodgify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/lodgify/latest/actions/get-rate-calendar
+POST https://connect.mindcloud.co/v2/universal/apps/lodgify/actions/get-rate-calendar/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lodgify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lodgify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lodgify/latest/actions/get-rate-calendar?connectionId=$CONNECTION_ID&propertyId=779887&roomTypeId=847029&startDate=2026-03-13&endDate=2026-03-20" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lodgify/actions/get-rate-calendar/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "propertyId": "779887",
+    "roomTypeId": "847029",
+    "startDate": "2026-03-13",
+    "endDate": "2026-03-20"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "propertyId": "779887",
-  "roomTypeId": "847029",
-  "startDate": "2026-03-13",
-  "endDate": "2026-03-20"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/lodgify/latest/actions/get-rate-calendar?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lodgify/actions/get-rate-calendar/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "propertyId": "779887",
+      "roomTypeId": "847029",
+      "startDate": "2026-03-13",
+      "endDate": "2026-03-20"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Creates a new lead in Pipedrive.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pipedrive/latest/actions/add-lead
+POST https://connect.mindcloud.co/v2/universal/apps/pipedrive/actions/add-lead/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pipedrive `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pipedrive `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pipedrive/latest/actions/add-lead" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipedrive/actions/add-lead/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "leadTitle": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "leadTitle": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pipedrive/latest/actions/add-lead', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipedrive/actions/add-lead/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pipedriv
   },
   body: JSON.stringify({
     connectionId,
-    "leadTitle": "string"
+    arguments: {
+      "leadTitle": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

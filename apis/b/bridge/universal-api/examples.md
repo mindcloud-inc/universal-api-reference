@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Bridge connection described in [aut
 Retrieves supported providers from Bridge.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bridge/latest/actions/list-providers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bridge/actions/list-providers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bridge/latest/actions/list-providers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bridge/actions/list-providers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [List Providers action reference](actions/list-providers.md), or [t
 Collects user consent for guidance services in Bridge.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bridge/latest/actions/collect-user-consent-for-guidance-services" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bridge/actions/collect-user-consent-for-guidance-services/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userUuid": "string",
-  "companyIdentificationNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userUuid": "string",
+    "companyIdentificationNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bridge/latest/actions/collect-user-consent-for-guidance-services', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bridge/actions/collect-user-consent-for-guidance-services/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bridge/l
   },
   body: JSON.stringify({
     connectionId,
-    "userUuid": "string",
-    "companyIdentificationNumber": "string"
+    arguments: {
+      "userUuid": "string",
+      "companyIdentificationNumber": "string"
+    }
   })
 });
 

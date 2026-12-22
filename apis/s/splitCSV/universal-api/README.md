@@ -11,29 +11,34 @@ Split and transform delimited text files
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Profile](actions/retrieve-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/splitCSV/latest/actions/retrieve-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/splitCSV/actions/retrieve-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new file-processing order in Split CSV. |
-| [Get Order Status](actions/get-order-status.md) | GET | Retrieves the status of an order in Split CSV. |
+| [Create Order](actions/create-order.md) | create | Creates a new file-processing order in Split CSV. |
+| [Get Order Status](actions/get-order-status.md) | read | Retrieves the status of an order in Split CSV. |
 
 ### User Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Profile](actions/retrieve-profile.md) | GET | Retrieves the current user profile from Split CSV. |
+| [Retrieve Profile](actions/retrieve-profile.md) | read | Retrieves the current user profile from Split CSV. |
 

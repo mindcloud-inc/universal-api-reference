@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Pipedream connection described in [
 Retrieves a list of apps from Pipedream.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pipedream/latest/actions/list-apps?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipedream/actions/list-apps/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pipedream/latest/actions/list-apps?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipedream/actions/list-apps/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,23 +64,25 @@ See the full [List apps action reference](actions/list-apps.md), or [try it inte
 Creates an auto-subscription for new workflow or source events in Pipedream.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pipedream/latest/actions/auto-subscribe-listener-to-events" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipedream/actions/auto-subscribe-listener-to-events/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pipedream/latest/actions/auto-subscribe-listener-to-events', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipedream/actions/auto-subscribe-listener-to-events/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

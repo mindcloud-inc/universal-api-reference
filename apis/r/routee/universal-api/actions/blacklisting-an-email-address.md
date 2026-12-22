@@ -3,25 +3,27 @@
 Adds an email address to the Routee blacklist.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/routee/latest/actions/blacklisting-an-email-address
+POST https://connect.mindcloud.co/v2/universal/apps/routee/actions/blacklisting-an-email-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Routee `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Routee `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/routee/latest/actions/blacklisting-an-email-address" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/routee/actions/blacklisting-an-email-address/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emails": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/routee/latest/actions/blacklisting-an-email-address', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/routee/actions/blacklisting-an-email-address/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/routee/l
   },
   body: JSON.stringify({
     connectionId,
-    "emails": "ava@example.com"
+    arguments: {
+      "emails": "ava@example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

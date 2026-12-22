@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ManyReach connection described in [
 Retrieves mailing lists from ManyReach.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/manyReach/latest/actions/list-mailing-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/manyReach/actions/list-mailing-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/manyReach/latest/actions/list-mailing-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/manyReach/actions/list-mailing-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,17 +56,19 @@ See the full [List Mailing Lists action reference](actions/list-mailing-lists.md
 Adds a tag to a prospect in ManyReach.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/manyReach/latest/actions/add-prospect-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/manyReach/actions/add-prospect-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tagId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tagId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/manyReach/latest/actions/add-prospect-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/manyReach/actions/add-prospect-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,7 +76,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/manyReac
   },
   body: JSON.stringify({
     connectionId,
-    "tagId": "string"
+    arguments: {
+      "tagId": "string"
+    }
   })
 });
 

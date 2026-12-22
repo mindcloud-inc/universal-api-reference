@@ -3,25 +3,27 @@
 Uploads new custom sources to Chat Aid.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chatAid/latest/actions/upload-custom-sources
+POST https://connect.mindcloud.co/v2/universal/apps/chatAid/actions/upload-custom-sources/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chat Aid `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chat Aid `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chatAid/latest/actions/upload-custom-sources" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatAid/actions/upload-custom-sources/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "files": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "files": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatAid/latest/actions/upload-custom-sources', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatAid/actions/upload-custom-sources/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chatAid/
   },
   body: JSON.stringify({
     connectionId,
-    "files": "string"
+    arguments: {
+      "files": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

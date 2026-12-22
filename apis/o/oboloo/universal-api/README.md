@@ -11,91 +11,98 @@ Cloud procurement platform for supplier management, sourcing, contract managemen
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Categories](actions/list-categories.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oboloo/latest/actions/list-categories?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oboloo/actions/list-categories/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (20)
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from Oboloo. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from Oboloo. |
 
 ### Contract Document Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contract Document Type](actions/create-contract-document-type.md) | POST | Creates a new contract document type in Oboloo. |
-| [List Contract Document Types](actions/list-contract-document-types.md) | GET | Retrieves contract document types from Oboloo. |
+| [Create Contract Document Type](actions/create-contract-document-type.md) | create | Creates a new contract document type in Oboloo. |
+| [List Contract Document Types](actions/list-contract-document-types.md) | read | Retrieves contract document types from Oboloo. |
 
 ### Contract Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contract Type](actions/create-contract-type.md) | POST | Creates a new contract type in Oboloo. |
-| [List Contract Types](actions/list-contract-types.md) | GET | Retrieves contract types from Oboloo. |
+| [Create Contract Type](actions/create-contract-type.md) | create | Creates a new contract type in Oboloo. |
+| [List Contract Types](actions/list-contract-types.md) | read | Retrieves contract types from Oboloo. |
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Active Currencies](actions/list-active-currencies.md) | GET | Retrieves active currencies from Oboloo. |
+| [List Active Currencies](actions/list-active-currencies.md) | read | Retrieves active currencies from Oboloo. |
 
 ### Industry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Industry](actions/create-industry.md) | POST | Creates a new industry in Oboloo. |
-| [List Industries](actions/list-industries.md) | GET | Retrieves industries from Oboloo. |
+| [Create Industry](actions/create-industry.md) | create | Creates a new industry in Oboloo. |
+| [List Industries](actions/list-industries.md) | read | Retrieves industries from Oboloo. |
 
 ### Payment Term
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment Term](actions/create-payment-term.md) | POST | Creates a new payment term in Oboloo. |
-| [List Payment Terms](actions/list-payment-terms.md) | GET | Retrieves payment terms from Oboloo. |
+| [Create Payment Term](actions/create-payment-term.md) | create | Creates a new payment term in Oboloo. |
+| [List Payment Terms](actions/list-payment-terms.md) | read | Retrieves payment terms from Oboloo. |
 
 ### Saving Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Saving Type](actions/create-saving-type.md) | POST | Creates a new saving type in Oboloo. |
-| [List Saving Types](actions/list-saving-types.md) | GET | Retrieves saving types from Oboloo. |
+| [Create Saving Type](actions/create-saving-type.md) | create | Creates a new saving type in Oboloo. |
+| [List Saving Types](actions/list-saving-types.md) | read | Retrieves saving types from Oboloo. |
 
 ### Subcategory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subcategory](actions/create-subcategory.md) | POST | Creates a new subcategory in Oboloo. |
-| [List Subcategories](actions/list-subcategories.md) | GET | Retrieves subcategories from Oboloo. |
+| [Create Subcategory](actions/create-subcategory.md) | create | Creates a new subcategory in Oboloo. |
+| [List Subcategories](actions/list-subcategories.md) | read | Retrieves subcategories from Oboloo. |
 
 ### Subindustry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Subindustry](actions/create-subindustry.md) | POST | Creates a new subindustry in Oboloo. |
-| [List Subindustries](actions/list-subindustries.md) | GET | Retrieves subindustries from Oboloo. |
+| [Create Subindustry](actions/create-subindustry.md) | create | Creates a new subindustry in Oboloo. |
+| [List Subindustries](actions/list-subindustries.md) | read | Retrieves subindustries from Oboloo. |
 
 ### Supplier Document Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Supplier Document Type](actions/create-supplier-document-type.md) | POST | Creates a new supplier document type in Oboloo. |
-| [List Supplier Document Types](actions/list-supplier-document-types.md) | GET | Retrieves supplier document types from Oboloo. |
+| [Create Supplier Document Type](actions/create-supplier-document-type.md) | create | Creates a new supplier document type in Oboloo. |
+| [List Supplier Document Types](actions/list-supplier-document-types.md) | read | Retrieves supplier document types from Oboloo. |
 
 ### Supplier Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Supplier Type](actions/create-supplier-type.md) | POST | Creates a new supplier type in Oboloo. |
-| [List Supplier Types](actions/list-supplier-types.md) | GET | Retrieves supplier types from Oboloo. |
+| [Create Supplier Type](actions/create-supplier-type.md) | create | Creates a new supplier type in Oboloo. |
+| [List Supplier Types](actions/list-supplier-types.md) | read | Retrieves supplier types from Oboloo. |
 

@@ -11,111 +11,116 @@ Manage bookings, calendars, availability, routing forms, and webhooks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My User](actions/get-my-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/whattime/latest/actions/get-my-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whattime/actions/get-my-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Availability
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Availability](actions/create-availability.md) | POST |  |
-| [Delete Availability](actions/delete-availability.md) | DELETE |  |
-| [Get Availability](actions/get-availability.md) | GET |  |
-| [Get Basic Availability](actions/get-basic-availability.md) | GET |  |
-| [List Availabilities](actions/list-availabilities.md) | GET |  |
-| [Update Availability](actions/update-availability.md) | PUT |  |
-| [Update Basic Availability](actions/update-basic-availability.md) | PUT |  |
+| [Create Availability](actions/create-availability.md) | create |  |
+| [Delete Availability](actions/delete-availability.md) | delete |  |
+| [Get Availability](actions/get-availability.md) | read |  |
+| [Get Basic Availability](actions/get-basic-availability.md) | read |  |
+| [List Availabilities](actions/list-availabilities.md) | read |  |
+| [Update Availability](actions/update-availability.md) | update |  |
+| [Update Basic Availability](actions/update-basic-availability.md) | update |  |
 
 ### Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calendar](actions/get-calendar.md) | GET |  |
-| [List Calendars](actions/list-calendars.md) | GET |  |
-| [Upsert Calendar](actions/upsert-calendar.md) | PUT |  |
+| [Get Calendar](actions/get-calendar.md) | read |  |
+| [List Calendars](actions/list-calendars.md) | read |  |
+| [Upsert Calendar](actions/upsert-calendar.md) | update |  |
 
 ### Calendar Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Calendar Connection](actions/create-calendar-connection.md) | POST |  |
-| [Delete Calendar Connection](actions/delete-calendar-connection.md) | DELETE |  |
-| [Get Calendar Connection](actions/get-calendar-connection.md) | GET |  |
-| [List Calendar Connections](actions/list-calendar-connections.md) | GET |  |
+| [Create Calendar Connection](actions/create-calendar-connection.md) | create |  |
+| [Delete Calendar Connection](actions/delete-calendar-connection.md) | delete |  |
+| [Get Calendar Connection](actions/get-calendar-connection.md) | read |  |
+| [List Calendar Connections](actions/list-calendar-connections.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Organization](actions/get-current-organization.md) | GET |  |
+| [Get Current Organization](actions/get-current-organization.md) | read |  |
 
 ### Organization Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Organization Member](actions/delete-organization-member.md) | DELETE |  |
-| [Get Organization Member](actions/get-organization-member.md) | GET |  |
-| [Invite Organization Member](actions/invite-organization-member.md) | POST |  |
-| [List Organization Members](actions/list-organization-members.md) | GET |  |
-| [Update Organization Member](actions/update-organization-member.md) | PUT |  |
+| [Delete Organization Member](actions/delete-organization-member.md) | delete |  |
+| [Get Organization Member](actions/get-organization-member.md) | read |  |
+| [Invite Organization Member](actions/invite-organization-member.md) | create |  |
+| [List Organization Members](actions/list-organization-members.md) | read |  |
+| [Update Organization Member](actions/update-organization-member.md) | update |  |
 
 ### Reservation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Reservation](actions/get-reservation.md) | GET |  |
-| [List Reservations](actions/list-reservations.md) | GET |  |
+| [Get Reservation](actions/get-reservation.md) | read |  |
+| [List Reservations](actions/list-reservations.md) | read |  |
 
 ### Routing Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Routing Form](actions/create-routing-form.md) | POST |  |
-| [Get Routing Form](actions/get-routing-form.md) | GET |  |
-| [List Routing Forms](actions/list-routing-forms.md) | GET |  |
-| [Update Routing Form](actions/update-routing-form.md) | PUT |  |
+| [Create Routing Form](actions/create-routing-form.md) | create |  |
+| [Get Routing Form](actions/get-routing-form.md) | read |  |
+| [List Routing Forms](actions/list-routing-forms.md) | read |  |
+| [Update Routing Form](actions/update-routing-form.md) | update |  |
 
 ### Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Schedule](actions/cancel-schedule.md) | PUT |  |
-| [Create Schedule](actions/create-schedule.md) | POST |  |
-| [Get Schedule](actions/get-schedule.md) | GET |  |
-| [List Recent Schedules](actions/list-recent-schedules.md) | GET |  |
-| [Reschedule Schedule](actions/reschedule-schedule.md) | PUT |  |
+| [Cancel Schedule](actions/cancel-schedule.md) | update |  |
+| [Create Schedule](actions/create-schedule.md) | create |  |
+| [Get Schedule](actions/get-schedule.md) | read |  |
+| [List Recent Schedules](actions/list-recent-schedules.md) | read |  |
+| [Reschedule Schedule](actions/reschedule-schedule.md) | update |  |
 
 ### Slot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Calendar Slots](actions/list-calendar-slots.md) | GET |  |
+| [List Calendar Slots](actions/list-calendar-slots.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST |  |
-| [Get Current Auth User](actions/get-current-auth-user.md) | GET |  |
-| [Get My User](actions/get-my-user.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Get Current Auth User](actions/get-current-auth-user.md) | read |  |
+| [Get My User](actions/get-my-user.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
+| [Update User](actions/update-user.md) | update |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 

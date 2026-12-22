@@ -3,26 +3,28 @@
 Creates a project brief in Asana.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/create-a-project-brief
+POST https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/create-a-project-brief/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/create-a-project-brief" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/create-a-project-brief/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": "string",
-  "projectGid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": "string",
+    "projectGid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/create-a-project-brief', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/create-a-project-brief/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew
   },
   body: JSON.stringify({
     connectionId,
-    "data": "string",
-    "projectGid": "string"
+    arguments: {
+      "data": "string",
+      "projectGid": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

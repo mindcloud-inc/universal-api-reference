@@ -3,35 +3,39 @@
 Updates an objective comment in Weekdone.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/weekdone/latest/actions/update-objective-comment
+POST https://connect.mindcloud.co/v2/universal/apps/weekdone/actions/update-objective-comment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Weekdone `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Weekdone `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/weekdone/latest/actions/update-objective-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weekdone/actions/update-objective-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "commentId": 1,
-  "objectiveId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "commentId": 1,
+    "objectiveId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/weekdone/latest/actions/update-objective-comment', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/weekdone/actions/update-objective-comment/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "commentId": 1,
-    "objectiveId": 1
+    arguments: {
+      "commentId": 1,
+      "objectiveId": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

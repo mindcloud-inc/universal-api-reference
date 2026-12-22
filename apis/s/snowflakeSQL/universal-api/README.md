@@ -11,23 +11,28 @@ Snowflake through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Execute SQL Statement](actions/execute-sql-statement.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/snowflakeSQL/latest/actions/execute-sql-statement?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/snowflakeSQL/actions/execute-sql-statement/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Query
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Execute SQL Statement](actions/execute-sql-statement.md) | GET | Submit an SQL statement for execution. |
-| [Execute SQL Statement With Pagination](actions/execute-sql-statement-with-pagination.md) | GET | Submit an SQL statement for execution. |
+| [Execute SQL Statement](actions/execute-sql-statement.md) | read | Submit an SQL statement for execution. |
+| [Execute SQL Statement With Pagination](actions/execute-sql-statement-with-pagination.md) | read | Submit an SQL statement for execution. |
 

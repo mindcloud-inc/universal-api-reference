@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ElevenLabs connection described in 
 Retrieves a list of models from ElevenLabs.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/list-models?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/list-models/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [List Models action reference](actions/list-models.md), or [try it 
 Transforms audio from one voice to another in ElevenLabs.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/convert-speech-to-speech" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/convert-speech-to-speech/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "voiceId": "string",
-  "audio": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "voiceId": "string",
+    "audio": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/elevenLabs/latest/actions/convert-speech-to-speech', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/elevenLabs/actions/convert-speech-to-speech/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/elevenLa
   },
   body: JSON.stringify({
     connectionId,
-    "voiceId": "string",
-    "audio": "string"
+    arguments: {
+      "voiceId": "string",
+      "audio": "string"
+    }
   })
 });
 

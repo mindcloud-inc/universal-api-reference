@@ -3,37 +3,41 @@
 Updates a contact's points in UpViral.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/upViral/latest/actions/add-contact-points
+POST https://connect.mindcloud.co/v2/universal/apps/upViral/actions/add-contact-points/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a UpViral `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a UpViral `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/upViral/latest/actions/add-contact-points" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/upViral/actions/add-contact-points/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaign_id": "string",
-  "lead_id": "string",
-  "points": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaign_id": "string",
+    "lead_id": "string",
+    "points": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/upViral/latest/actions/add-contact-points', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/upViral/actions/add-contact-points/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "campaign_id": "string",
-    "lead_id": "string",
-    "points": 1
+    arguments: {
+      "campaign_id": "string",
+      "lead_id": "string",
+      "points": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

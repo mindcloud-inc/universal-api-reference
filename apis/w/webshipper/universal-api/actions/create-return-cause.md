@@ -3,26 +3,28 @@
 Creates a return cause in Webshipper.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/webshipper/latest/actions/create-return-cause
+POST https://connect.mindcloud.co/v2/universal/apps/webshipper/actions/create-return-cause/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Webshipper `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Webshipper `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/webshipper/latest/actions/create-return-cause" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webshipper/actions/create-return-cause/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data.type": "return_causes",
-  "data.relationships.portal.data.type": "return_portals"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data.type": "return_causes",
+    "data.relationships.portal.data.type": "return_portals"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webshipper/latest/actions/create-return-cause', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webshipper/actions/create-return-cause/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/webshipp
   },
   body: JSON.stringify({
     connectionId,
-    "data.type": "return_causes",
-    "data.relationships.portal.data.type": "return_portals"
+    arguments: {
+      "data.type": "return_causes",
+      "data.relationships.portal.data.type": "return_portals"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

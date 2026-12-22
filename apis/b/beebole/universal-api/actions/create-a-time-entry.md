@@ -3,26 +3,28 @@
 Creates a new time entry in Beebole.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/beebole/latest/actions/create-a-time-entry
+POST https://connect.mindcloud.co/v2/universal/apps/beebole/actions/create-a-time-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Beebole `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Beebole `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/beebole/latest/actions/create-a-time-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beebole/actions/create-a-time-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "date": "2026-03-23",
-  "hours": "1.5"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "date": "2026-03-23",
+    "hours": "1.5"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/beebole/latest/actions/create-a-time-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beebole/actions/create-a-time-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/beebole/
   },
   body: JSON.stringify({
     connectionId,
-    "date": "2026-03-23",
-    "hours": "1.5"
+    arguments: {
+      "date": "2026-03-23",
+      "hours": "1.5"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

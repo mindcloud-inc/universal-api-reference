@@ -3,26 +3,28 @@
 Given a query and an optional conversation ID, get a response from your library.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/libraria/latest/actions/create-query-legacy
+POST https://connect.mindcloud.co/v2/universal/apps/libraria/actions/create-query-legacy/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Libraria `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Libraria `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/libraria/latest/actions/create-query-legacy" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/libraria/actions/create-query-legacy/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "libraryId": "string",
-  "query": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "libraryId": "string",
+    "query": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/libraria/latest/actions/create-query-legacy', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/libraria/actions/create-query-legacy/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/libraria
   },
   body: JSON.stringify({
     connectionId,
-    "libraryId": "string",
-    "query": "string"
+    arguments: {
+      "libraryId": "string",
+      "query": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

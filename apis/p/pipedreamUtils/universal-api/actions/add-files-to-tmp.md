@@ -3,27 +3,29 @@
 Adds files to /tmp in Pipedream Utils.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pipedreamUtils/latest/actions/add-files-to-tmp
+POST https://connect.mindcloud.co/v2/universal/apps/pipedreamUtils/actions/add-files-to-tmp/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pipedream Utils `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pipedream Utils `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pipedreamUtils/latest/actions/add-files-to-tmp" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipedreamUtils/actions/add-files-to-tmp/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "files[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "files[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pipedreamUtils/latest/actions/add-files-to-tmp', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipedreamUtils/actions/add-files-to-tmp/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,7 +33,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pipedrea
   },
   body: JSON.stringify({
     connectionId,
-    "files[]": ["string"]
+    arguments: {
+      "files[]": ["string"]
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

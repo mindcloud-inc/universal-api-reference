@@ -3,30 +3,42 @@
 Deletes a video from a project in Vimeo.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/vimeo/latest/actions/remove-video-from-project
+POST https://connect.mindcloud.co/v2/universal/apps/vimeo/actions/remove-video-from-project/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vimeo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vimeo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/vimeo/latest/actions/remove-video-from-project?connectionId=$CONNECTION_ID&userId=152184&projectId=12345&videoId=33031367" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vimeo/actions/remove-video-from-project/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "152184",
+    "projectId": "12345",
+    "videoId": "33031367"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userId": "152184",
-  "projectId": "12345",
-  "videoId": "33031367"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/vimeo/latest/actions/remove-video-from-project?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vimeo/actions/remove-video-from-project/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "152184",
+      "projectId": "12345",
+      "videoId": "33031367"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

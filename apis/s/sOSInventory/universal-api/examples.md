@@ -7,21 +7,30 @@ These examples use the MindCloud API key and SOS Inventory connection described 
 Retrieves locations from SOS Inventory.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sOSInventory/latest/actions/list-locations?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sOSInventory/actions/list-locations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sOSInventory/latest/actions/list-locations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sOSInventory/actions/list-locations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -72,17 +81,19 @@ See the full [List Locations action reference](actions/list-locations.md), or [t
 Creates a customer in SOS Inventory.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sOSInventory/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sOSInventory/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sOSInventory/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sOSInventory/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -90,7 +101,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sOSInven
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

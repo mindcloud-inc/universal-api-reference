@@ -11,154 +11,159 @@ OAuth2 GraphQL API for Lightfunnels funnels, products, orders, customers, discou
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Retrieve Account Pixels](actions/retrieve-account-pixels.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lightfunnels/latest/actions/retrieve-account-pixels?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lightfunnels/actions/retrieve-account-pixels/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (63)
 
 ### Account.integration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Facebook Conversion API Integration](actions/create-facebook-conversion-api-integration.md) | POST |  |
-| [Remove Integration](actions/remove-integration.md) | DELETE |  |
-| [Retrieve Integrations](actions/retrieve-integrations.md) | GET |  |
+| [Create Facebook Conversion API Integration](actions/create-facebook-conversion-api-integration.md) | create |  |
+| [Remove Integration](actions/remove-integration.md) | delete |  |
+| [Retrieve Integrations](actions/retrieve-integrations.md) | read |  |
 
 ### Account.settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Account Pixels](actions/retrieve-account-pixels.md) | GET |  |
-| [Update Account Pixels](actions/update-account-pixels.md) | PUT |  |
+| [Retrieve Account Pixels](actions/retrieve-account-pixels.md) | read |  |
+| [Update Account Pixels](actions/update-account-pixels.md) | update |  |
 
 ### Account.webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
 
 ### Commerce.appcharge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create App Charge](actions/create-app-charge.md) | POST |  |
-| [Get App Charge](actions/get-app-charge.md) | GET |  |
-| [List App Charges](actions/list-app-charges.md) | GET |  |
+| [Create App Charge](actions/create-app-charge.md) | create |  |
+| [Get App Charge](actions/get-app-charge.md) | read |  |
+| [List App Charges](actions/list-app-charges.md) | read |  |
 
 ### Commerce.bundle
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bundle](actions/create-bundle.md) | POST |  |
-| [Delete Bundle](actions/delete-bundle.md) | DELETE |  |
-| [Get Bundle](actions/get-bundle.md) | GET |  |
-| [List Bundles](actions/list-bundles.md) | GET |  |
-| [Update Bundle](actions/update-bundle.md) | PUT |  |
+| [Create Bundle](actions/create-bundle.md) | create |  |
+| [Delete Bundle](actions/delete-bundle.md) | delete |  |
+| [Get Bundle](actions/get-bundle.md) | read |  |
+| [List Bundles](actions/list-bundles.md) | read |  |
+| [Update Bundle](actions/update-bundle.md) | update |  |
 
 ### Commerce.discount
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Discount](actions/create-discount.md) | POST |  |
-| [Delete Discount](actions/delete-discount.md) | DELETE |  |
-| [Get Discount](actions/get-discount.md) | GET |  |
-| [List Discounts](actions/list-discounts.md) | GET |  |
-| [Update Discount](actions/update-discount.md) | PUT |  |
+| [Create Discount](actions/create-discount.md) | create |  |
+| [Delete Discount](actions/delete-discount.md) | delete |  |
+| [Get Discount](actions/get-discount.md) | read |  |
+| [List Discounts](actions/list-discounts.md) | read |  |
+| [Update Discount](actions/update-discount.md) | update |  |
 
 ### Commerce.funnel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Funnel](actions/create-funnel.md) | POST |  |
-| [Delete Funnel](actions/delete-funnel.md) | DELETE |  |
-| [Get Funnel](actions/get-funnel.md) | GET |  |
-| [List Funnels](actions/list-funnels.md) | GET |  |
-| [Update Funnel](actions/update-funnel.md) | PUT |  |
+| [Create Funnel](actions/create-funnel.md) | create |  |
+| [Delete Funnel](actions/delete-funnel.md) | delete |  |
+| [Get Funnel](actions/get-funnel.md) | read |  |
+| [List Funnels](actions/list-funnels.md) | read |  |
+| [Update Funnel](actions/update-funnel.md) | update |  |
 
 ### Commerce.order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Order](actions/cancel-order.md) | DELETE |  |
-| [Get Order](actions/get-order.md) | GET |  |
-| [List Orders](actions/list-orders.md) | GET |  |
-| [Update Order](actions/update-order.md) | PUT |  |
+| [Cancel Order](actions/cancel-order.md) | delete |  |
+| [Get Order](actions/get-order.md) | read |  |
+| [List Orders](actions/list-orders.md) | read |  |
+| [Update Order](actions/update-order.md) | update |  |
 
 ### Commerce.product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST |  |
-| [Delete Products](actions/delete-products.md) | DELETE |  |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [Update Product](actions/update-product.md) | PUT |  |
+| [Create Product](actions/create-product.md) | create |  |
+| [Delete Products](actions/delete-products.md) | delete |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
+| [Update Product](actions/update-product.md) | update |  |
 
 ### Commerce.review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Review](actions/create-review.md) | POST |  |
-| [Delete Review](actions/delete-review.md) | DELETE |  |
-| [Get Review](actions/get-review.md) | GET |  |
-| [List Reviews](actions/list-reviews.md) | GET |  |
-| [Update Review](actions/update-review.md) | PUT |  |
+| [Create Review](actions/create-review.md) | create |  |
+| [Delete Review](actions/delete-review.md) | delete |  |
+| [Get Review](actions/get-review.md) | read |  |
+| [List Reviews](actions/list-reviews.md) | read |  |
+| [Update Review](actions/update-review.md) | update |  |
 
 ### Commerce.shippingrategroup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Shipping Rate Group](actions/create-shipping-rate-group.md) | POST |  |
-| [Delete Shipping Rate Group](actions/delete-shipping-rate-group.md) | DELETE |  |
-| [List Shipping Rate Groups](actions/list-shipping-rate-groups.md) | GET |  |
-| [Update Shipping Rate Group](actions/update-shipping-rate-group.md) | PUT |  |
+| [Create Shipping Rate Group](actions/create-shipping-rate-group.md) | create |  |
+| [Delete Shipping Rate Group](actions/delete-shipping-rate-group.md) | delete |  |
+| [List Shipping Rate Groups](actions/list-shipping-rate-groups.md) | read |  |
+| [Update Shipping Rate Group](actions/update-shipping-rate-group.md) | update |  |
 
 ### Commerce.store
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Products to Store](actions/add-products-to-store.md) | PUT |  |
-| [Create Store](actions/create-store.md) | POST |  |
-| [Delete Store](actions/delete-store.md) | DELETE |  |
-| [Get Store](actions/get-store.md) | GET |  |
-| [List Stores](actions/list-stores.md) | GET |  |
-| [Update Store](actions/update-store.md) | PUT |  |
+| [Add Products to Store](actions/add-products-to-store.md) | update |  |
+| [Create Store](actions/create-store.md) | create |  |
+| [Delete Store](actions/delete-store.md) | delete |  |
+| [Get Store](actions/get-store.md) | read |  |
+| [List Stores](actions/list-stores.md) | read |  |
+| [Update Store](actions/update-store.md) | update |  |
 
 ### Content.collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Collection](actions/create-collection.md) | POST |  |
-| [Delete Collection](actions/delete-collection.md) | DELETE |  |
-| [Get Collection](actions/get-collection.md) | GET |  |
-| [List Collections](actions/list-collections.md) | GET |  |
-| [Update Collection](actions/update-collection.md) | PUT |  |
+| [Create Collection](actions/create-collection.md) | create |  |
+| [Delete Collection](actions/delete-collection.md) | delete |  |
+| [Get Collection](actions/get-collection.md) | read |  |
+| [List Collections](actions/list-collections.md) | read |  |
+| [Update Collection](actions/update-collection.md) | update |  |
 
 ### Crm.customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST |  |
-| [Get Customer](actions/get-customer.md) | GET |  |
-| [List Customers](actions/list-customers.md) | GET |  |
-| [Update Customer](actions/update-customer.md) | PUT |  |
+| [Create Customer](actions/create-customer.md) | create |  |
+| [Get Customer](actions/get-customer.md) | read |  |
+| [List Customers](actions/list-customers.md) | read |  |
+| [Update Customer](actions/update-customer.md) | update |  |
 
 ### Crm.segment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Segment](actions/create-segment.md) | POST |  |
-| [Delete Segment](actions/delete-segment.md) | DELETE |  |
-| [Get Segment](actions/get-segment.md) | GET |  |
-| [List Segments](actions/list-segments.md) | GET |  |
-| [Update Segment](actions/update-segment.md) | PUT |  |
+| [Create Segment](actions/create-segment.md) | create |  |
+| [Delete Segment](actions/delete-segment.md) | delete |  |
+| [Get Segment](actions/get-segment.md) | read |  |
+| [List Segments](actions/list-segments.md) | read |  |
+| [Update Segment](actions/update-segment.md) | update |  |
 

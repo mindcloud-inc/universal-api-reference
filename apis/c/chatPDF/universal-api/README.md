@@ -11,32 +11,40 @@ ChatPDF lets you upload PDFs or add them by URL, then ask questions against each
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Send Chat Message](actions/send-chat-message.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatPDF/latest/actions/send-chat-message?connectionId=$CONNECTION_ID&sourceId=src_xxxxxx&messages%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatPDF/actions/send-chat-message/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceId": "src_xxxxxx",
+    "messages[]": "[object Object]"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Chat Reply
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Chat Message](actions/send-chat-message.md) | GET |  |
-| [Send Chat Message With References](actions/send-chat-message-with-references.md) | GET |  |
-| [Stream Chat Message](actions/stream-chat-message.md) | GET |  |
+| [Send Chat Message](actions/send-chat-message.md) | read |  |
+| [Send Chat Message With References](actions/send-chat-message-with-references.md) | read |  |
+| [Stream Chat Message](actions/stream-chat-message.md) | read |  |
 
 ### Pdf Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add PDF From URL](actions/add-pdf-from-url.md) | POST |  |
-| [Delete PDF Sources](actions/delete-pdf-sources.md) | DELETE |  |
-| [Upload PDF File](actions/upload-pdf-file.md) | POST |  |
+| [Add PDF From URL](actions/add-pdf-from-url.md) | create |  |
+| [Delete PDF Sources](actions/delete-pdf-sources.md) | delete |  |
+| [Upload PDF File](actions/upload-pdf-file.md) | create |  |
 

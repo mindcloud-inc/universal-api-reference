@@ -3,28 +3,38 @@
 Retrieves embed links from a Bika.ai space.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/bikaai/latest/actions/list-embed-links
+POST https://connect.mindcloud.co/v2/universal/apps/bikaai/actions/list-embed-links/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bika.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bika.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bikaai/latest/actions/list-embed-links?connectionId=$CONNECTION_ID&spaceId=spcfaZbYtV5hkHSLrDOqY4ve" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bikaai/actions/list-embed-links/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "spaceId": "spcfaZbYtV5hkHSLrDOqY4ve"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "spaceId": "spcfaZbYtV5hkHSLrDOqY4ve"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bikaai/latest/actions/list-embed-links?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bikaai/actions/list-embed-links/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "spaceId": "spcfaZbYtV5hkHSLrDOqY4ve"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Smartcar connection described in [a
 Retrieves connections from Smartcar.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartcar/latest/actions/list-connections?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartcar/actions/list-connections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartcar/latest/actions/list-connections?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartcar/actions/list-connections/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,19 +59,21 @@ See the full [List Connections action reference](actions/list-connections.md), o
 Creates a new subscription in Smartcar.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartcar/latest/actions/create-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartcar/actions/create-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": "string",
-  "vehicleId": "string",
-  "webhookId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "string",
+    "vehicleId": "string",
+    "webhookId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartcar/latest/actions/create-subscription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartcar/actions/create-subscription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartcar
   },
   body: JSON.stringify({
     connectionId,
-    "userId": "string",
-    "vehicleId": "string",
-    "webhookId": "string"
+    arguments: {
+      "userId": "string",
+      "vehicleId": "string",
+      "webhookId": "string"
+    }
   })
 });
 

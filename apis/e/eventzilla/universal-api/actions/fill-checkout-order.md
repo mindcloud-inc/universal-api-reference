@@ -3,47 +3,51 @@
 Updates checkout order details in Eventzilla.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/eventzilla/latest/actions/fill-checkout-order
+POST https://connect.mindcloud.co/v2/universal/apps/eventzilla/actions/fill-checkout-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Eventzilla `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Eventzilla `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/eventzilla/latest/actions/fill-checkout-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventzilla/actions/fill-checkout-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "eventId": 1,
-  "eventDateId": 1,
-  "checkoutId": 1,
-  "buyerDetails[]": [
-    {}
-  ],
-  "tickets[]": [
-    {}
-  ],
-  "paymentId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "eventId": 1,
+    "eventDateId": 1,
+    "checkoutId": 1,
+    "buyerDetails[]": [
+      {}
+    ],
+    "tickets[]": [
+      {}
+    ],
+    "paymentId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eventzilla/latest/actions/fill-checkout-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventzilla/actions/fill-checkout-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "eventId": 1,
-    "eventDateId": 1,
-    "checkoutId": 1,
-    "buyerDetails[]": [{}],
-    "tickets[]": [{}],
-    "paymentId": 1
+    arguments: {
+      "eventId": 1,
+      "eventDateId": 1,
+      "checkoutId": 1,
+      "buyerDetails[]": [{}],
+      "tickets[]": [{}],
+      "paymentId": 1
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

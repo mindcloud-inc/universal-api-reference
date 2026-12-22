@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Muna connection described in [authe
 Retrieves a predictor from Muna by tag.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/muna/latest/actions/retrieve-predictor?connectionId=$CONNECTION_ID&tag=my-predictor" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/muna/actions/retrieve-predictor/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tag": "my-predictor"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "tag": "my-predictor"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/muna/latest/actions/retrieve-predictor?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/muna/actions/retrieve-predictor/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "tag": "my-predictor"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -68,18 +78,20 @@ See the full [Retrieve Predictor action reference](actions/retrieve-predictor.md
 Creates a prediction in Muna for a predictor tag.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/muna/latest/actions/create-prediction" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/muna/actions/create-prediction/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tag": "my-predictor",
-  "clientId": "client_123"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tag": "my-predictor",
+    "clientId": "client_123"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/muna/latest/actions/create-prediction', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/muna/actions/create-prediction/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -87,8 +99,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/muna/lat
   },
   body: JSON.stringify({
     connectionId,
-    "tag": "my-predictor",
-    "clientId": "client_123"
+    arguments: {
+      "tag": "my-predictor",
+      "clientId": "client_123"
+    }
   })
 });
 

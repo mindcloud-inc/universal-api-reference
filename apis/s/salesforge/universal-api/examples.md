@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Salesforge connection described in 
 Retrieves a contact from Salesforge.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/get-contact?connectionId=$CONNECTION_ID&workspaceId=wks_lxxtq91neaixc8yaiqp7w&contactId=lead_n539nxku3oq5k3w1cc5py" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/get-contact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
+    "contactId": "lead_n539nxku3oq5k3w1cc5py"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
-  "contactId": "lead_n539nxku3oq5k3w1cc5py"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/get-contact?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/get-contact/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceId": "wks_lxxtq91neaixc8yaiqp7w",
+      "contactId": "lead_n539nxku3oq5k3w1cc5py"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,29 +68,33 @@ See the full [Get Contact action reference](actions/get-contact.md), or [try it 
 Assigns contacts to a sequence in Salesforge.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/assign-contacts-to-sequence" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/assign-contacts-to-sequence/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceID": "wks_989gtkhm1ir6z8hdv3gjn",
-  "sequenceID": "seq_q266pc1d33ozbe3et0mes",
-  "contactIds[]": "cnt_123456"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceID": "wks_989gtkhm1ir6z8hdv3gjn",
+    "sequenceID": "seq_q266pc1d33ozbe3et0mes",
+    "contactIds[]": "cnt_123456"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/salesforge/latest/actions/assign-contacts-to-sequence', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/salesforge/actions/assign-contacts-to-sequence/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceID": "wks_989gtkhm1ir6z8hdv3gjn",
-    "sequenceID": "seq_q266pc1d33ozbe3et0mes",
-    "contactIds[]": "cnt_123456"
+    arguments: {
+      "workspaceID": "wks_989gtkhm1ir6z8hdv3gjn",
+      "sequenceID": "seq_q266pc1d33ozbe3et0mes",
+      "contactIds[]": "cnt_123456"
+    }
   })
 });
 

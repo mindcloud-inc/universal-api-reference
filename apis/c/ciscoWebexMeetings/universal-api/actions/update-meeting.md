@@ -3,33 +3,37 @@
 Updates an existing meeting in Cisco Webex Meetings.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/update-meeting
+POST https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/update-meeting/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cisco Webex Meetings `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cisco Webex Meetings `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/update-meeting" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/update-meeting/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "meetingId": "25bbf831-5be9-4c25-b4b0-9b592c8a086b"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "meetingId": "25bbf831-5be9-4c25-b4b0-9b592c8a086b"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ciscoWebexMeetings/latest/actions/update-meeting', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ciscoWebexMeetings/actions/update-meeting/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "meetingId": "25bbf831-5be9-4c25-b4b0-9b592c8a086b"
+    arguments: {
+      "meetingId": "25bbf831-5be9-4c25-b4b0-9b592c8a086b"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates optimized image results from uploaded files in ShortPixel.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/shortPixel/latest/actions/optimize-uploaded-images
+POST https://connect.mindcloud.co/v2/universal/apps/shortPixel/actions/optimize-uploaded-images/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ShortPixel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ShortPixel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/shortPixel/latest/actions/optimize-uploaded-images" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortPixel/actions/optimize-uploaded-images/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file1": "string",
-  "filePaths": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file1": "string",
+    "filePaths": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shortPixel/latest/actions/optimize-uploaded-images', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shortPixel/actions/optimize-uploaded-images/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/shortPix
   },
   body: JSON.stringify({
     connectionId,
-    "file1": "string",
-    "filePaths": {}
+    arguments: {
+      "file1": "string",
+      "filePaths": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Bouncify connection described in [a
 Retrieves credit balance information from Bouncify.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bouncify/latest/actions/get-credit-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bouncify/actions/get-credit-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bouncify/latest/actions/get-credit-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bouncify/actions/get-credit-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,25 +58,29 @@ See the full [Get Credit Balance action reference](actions/get-credit-balance.md
 Starts verifying a bulk email list in Bouncify.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/bouncify/latest/actions/start-verifying-bulk-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bouncify/actions/start-verifying-bulk-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jobId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bouncify/latest/actions/start-verifying-bulk-list', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bouncify/actions/start-verifying-bulk-list/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "jobId": "string"
+    arguments: {
+      "jobId": "string"
+    }
   })
 });
 

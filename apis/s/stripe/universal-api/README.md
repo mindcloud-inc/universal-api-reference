@@ -11,182 +11,189 @@ Accept payments, manage subscriptions, invoice customers, and reconcile revenue.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Customers](actions/list-customers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/stripe/latest/actions/list-customers?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stripe/actions/list-customers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (56)
 
 ### Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Balance](actions/retrieve-balance.md) | GET |  |
+| [Retrieve Balance](actions/retrieve-balance.md) | read |  |
 
 ### Billing Portal Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Billing Portal Session](actions/create-billing-portal-session.md) | POST |  |
+| [Create Billing Portal Session](actions/create-billing-portal-session.md) | create |  |
 
 ### Charge
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Charges](actions/list-charges.md) | GET |  |
-| [Retrieve Charge](actions/retrieve-charge.md) | GET |  |
+| [List Charges](actions/list-charges.md) | read |  |
+| [Retrieve Charge](actions/retrieve-charge.md) | read |  |
 
 ### Checkout Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Checkout Sessions](actions/list-checkout-sessions.md) | GET |  |
+| [List Checkout Sessions](actions/list-checkout-sessions.md) | read |  |
 
 ### Checkout Session Line Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Checkout Session Line Items](actions/list-checkout-session-line-items.md) | GET | Retrieves line items for a Stripe checkout session. |
+| [List Checkout Session Line Items](actions/list-checkout-session-line-items.md) | read | Retrieves line items for a Stripe checkout session. |
 
 ### Checkout.session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Checkout Session](actions/create-checkout-session.md) | POST | Creates a new checkout session in Stripe. |
-| [Create Variable-Amount Checkout Session](actions/create-checkout-session-copy.md) | POST | Creates a new checkout session in Stripe. |
-| [Create Setup Checkout Session – Stripe to Aspire Sync](actions/create-setup-checkout-session-stripe-to-aspire-sync.md) | POST |  |
-| [Expire Checkout Session](actions/expire-checkout-session.md) | PUT | Expires an existing checkout session in Stripe. |
-| [Retrieve Checkout Session](actions/retrieve-checkout-session.md) | GET | Retrieves a checkout session from Stripe. |
+| [Create Checkout Session](actions/create-checkout-session.md) | create | Creates a new checkout session in Stripe. |
+| [Create Variable-Amount Checkout Session](actions/create-checkout-session-copy.md) | create | Creates a new checkout session in Stripe. |
+| [Create Setup Checkout Session – Stripe to Aspire Sync](actions/create-setup-checkout-session-stripe-to-aspire-sync.md) | create |  |
+| [Expire Checkout Session](actions/expire-checkout-session.md) | update | Expires an existing checkout session in Stripe. |
+| [Retrieve Checkout Session](actions/retrieve-checkout-session.md) | read | Retrieves a checkout session from Stripe. |
 
 ### Credit Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Credit Notes](actions/list-credit-notes.md) | GET |  |
-| [Retrieve Credit Note](actions/retrieve-credit-note.md) | GET |  |
+| [List Credit Notes](actions/list-credit-notes.md) | read |  |
+| [Retrieve Credit Note](actions/retrieve-credit-note.md) | read |  |
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Stripe. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from your Stripe account. |
-| [Retrieve Customer](actions/retrieve-customer.md) | GET | Retrieves a customer from your Stripe account. |
-| [Search Customers](actions/search-customers.md) | GET | Finds customers in Stripe by search query. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Stripe. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Stripe. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from your Stripe account. |
+| [Retrieve Customer](actions/retrieve-customer.md) | read | Retrieves a customer from your Stripe account. |
+| [Search Customers](actions/search-customers.md) | read | Finds customers in Stripe by search query. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Stripe. |
 
 ### Dispute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Disputes](actions/list-disputes.md) | GET |  |
-| [Retrieve Dispute](actions/retrieve-dispute.md) | GET |  |
+| [List Disputes](actions/list-disputes.md) | read |  |
+| [Retrieve Dispute](actions/retrieve-dispute.md) | read |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET |  |
-| [Retrieve Event](actions/retrieve-event.md) | GET |  |
+| [List Events](actions/list-events.md) | read |  |
+| [Retrieve Event](actions/retrieve-event.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Preview Invoice](actions/create-preview-invoice.md) | POST |  |
-| [Retrieve Invoice](actions/retrieve-invoice.md) | GET |  |
-| [Search Invoices](actions/search-invoices.md) | GET |  |
+| [Create Preview Invoice](actions/create-preview-invoice.md) | create |  |
+| [Retrieve Invoice](actions/retrieve-invoice.md) | read |  |
+| [Search Invoices](actions/search-invoices.md) | read |  |
 
 ### Invoice Line Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoice Line Items](actions/list-invoice-line-items.md) | GET |  |
+| [List Invoice Line Items](actions/list-invoice-line-items.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET | Retrieves invoices from your Stripe account. |
+| [List Invoices](actions/list-invoices.md) | read | Retrieves invoices from your Stripe account. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance Transactions](actions/get-balance-transactions.md) | GET |  |
-| [List Payouts](actions/list-payouts.md) | GET |  |
-| [Retrieve SetupIntent](actions/retrieve-setup-intent.md) | GET |  |
+| [Get Balance Transactions](actions/get-balance-transactions.md) | read |  |
+| [List Payouts](actions/list-payouts.md) | read |  |
+| [Retrieve SetupIntent](actions/retrieve-setup-intent.md) | read |  |
 
 ### Payment Method
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Customer Payment Methods](actions/list-customer-payment-methods.md) | GET |  |
+| [List Customer Payment Methods](actions/list-customer-payment-methods.md) | read |  |
 
 ### Payment Methods
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Payment Method](actions/new-action1.md) | GET |  |
-| [Retrieve Payment Method sync](actions/retrieve-payment-method-sync.md) | GET |  |
+| [Retrieve Payment Method](actions/new-action1.md) | read |  |
+| [Retrieve Payment Method sync](actions/retrieve-payment-method-sync.md) | read |  |
 
 ### Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Prices](actions/list-prices.md) | GET |  |
-| [Retrieve Price](actions/retrieve-price.md) | GET |  |
-| [Search Prices](actions/search-prices.md) | GET |  |
+| [List Prices](actions/list-prices.md) | read |  |
+| [Retrieve Price](actions/retrieve-price.md) | read |  |
+| [Search Prices](actions/search-prices.md) | read |  |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product](actions/get-product.md) | GET |  |
-| [List Products](actions/list-products.md) | GET |  |
-| [Search Products](actions/search-products.md) | GET |  |
+| [Get Product](actions/get-product.md) | read |  |
+| [List Products](actions/list-products.md) | read |  |
+| [Search Products](actions/search-products.md) | read |  |
 
 ### Refund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Refunds](actions/list-refunds.md) | GET |  |
-| [Retrieve Refund](actions/retrieve-refund.md) | GET |  |
+| [List Refunds](actions/list-refunds.md) | read |  |
+| [Retrieve Refund](actions/retrieve-refund.md) | read |  |
 
 ### Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Subscription](actions/cancel-subscription.md) | DELETE | Cancels an existing subscription in Stripe. |
-| [Create Subscription](actions/create-subscription.md) | POST | Creates a new subscription in Stripe. |
-| [List Subscriptions](actions/list-subscriptions.md) | GET |  |
-| [Retrieve Subscription](actions/retrieve-subscription.md) | GET | Retrieves a subscription from your Stripe account. |
-| [Update Subscription](actions/update-subscription.md) | PUT | Updates an existing subscription in Stripe. |
+| [Cancel Subscription](actions/cancel-subscription.md) | delete | Cancels an existing subscription in Stripe. |
+| [Create Subscription](actions/create-subscription.md) | create | Creates a new subscription in Stripe. |
+| [List Subscriptions](actions/list-subscriptions.md) | read |  |
+| [Retrieve Subscription](actions/retrieve-subscription.md) | read | Retrieves a subscription from your Stripe account. |
+| [Update Subscription](actions/update-subscription.md) | update | Updates an existing subscription in Stripe. |
 
 ### Subscription Schedule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Subscription Schedules](actions/list-subscription-schedules.md) | GET |  |
-| [Retrieve Subscription Schedule](actions/retrieve-subscription-schedule.md) | GET |  |
+| [List Subscription Schedules](actions/list-subscription-schedules.md) | read |  |
+| [Retrieve Subscription Schedule](actions/retrieve-subscription-schedule.md) | read |  |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Payment Intent](actions/cancel-payment-intent.md) | PUT | Cancels an existing payment intent in Stripe. |
-| [Capture Payment Intent](actions/capture-payment-intent.md) | PUT | Captures an existing payment intent in Stripe. |
-| [Confirm Payment Intent](actions/confirm-payment-intent.md) | PUT | Confirms an existing payment intent in Stripe. |
-| [Create Payment Intent](actions/create-payment-intent.md) | POST | Creates a new payment intent in Stripe. |
-| [Get Payment Intent](actions/get-payment-intent.md) | GET | Retrieves a payment intent from your Stripe account. |
-| [Get Payment Intent sync](actions/get-payment-intent-sync.md) | GET |  |
-| [List Payment Intents](actions/list-payment-intents.md) | GET | Retrieves payment intents from your Stripe account. |
-| [Search Payment Intents](actions/search-payment-intents.md) | GET | Finds payment intents in Stripe by search query. |
+| [Cancel Payment Intent](actions/cancel-payment-intent.md) | update | Cancels an existing payment intent in Stripe. |
+| [Capture Payment Intent](actions/capture-payment-intent.md) | update | Captures an existing payment intent in Stripe. |
+| [Confirm Payment Intent](actions/confirm-payment-intent.md) | update | Confirms an existing payment intent in Stripe. |
+| [Create Payment Intent](actions/create-payment-intent.md) | create | Creates a new payment intent in Stripe. |
+| [Get Payment Intent](actions/get-payment-intent.md) | read | Retrieves a payment intent from your Stripe account. |
+| [Get Payment Intent sync](actions/get-payment-intent-sync.md) | read |  |
+| [List Payment Intents](actions/list-payment-intents.md) | read | Retrieves payment intents from your Stripe account. |
+| [Search Payment Intents](actions/search-payment-intents.md) | read | Finds payment intents in Stripe by search query. |
 

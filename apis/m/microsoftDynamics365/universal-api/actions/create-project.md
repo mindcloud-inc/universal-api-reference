@@ -3,38 +3,20 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/microsoftDynamics365/latest/actions/create-project
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365/actions/create-project/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Dynamics 365 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Dynamics 365 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/microsoftDynamics365/latest/actions/create-project" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365/actions/create-project/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dataAreaId": "string",
-  "projectID": "string",
-  "actualStartDate": "2026-05-07T12:00:00.000Z",
-  "durationInDays": 1,
-  "zakatContractAmendment": "0",
-  "alertTimeFrameWeeks": "0",
-  "projectStage": "Created"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoftDynamics365/latest/actions/create-project', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "dataAreaId": "string",
     "projectID": "string",
     "actualStartDate": "2026-05-07T12:00:00.000Z",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
     "zakatContractAmendment": "0",
     "alertTimeFrameWeeks": "0",
     "projectStage": "Created"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftDynamics365/actions/create-project/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "dataAreaId": "string",
+      "projectID": "string",
+      "actualStartDate": "2026-05-07T12:00:00.000Z",
+      "durationInDays": 1,
+      "zakatContractAmendment": "0",
+      "alertTimeFrameWeeks": "0",
+      "projectStage": "Created"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

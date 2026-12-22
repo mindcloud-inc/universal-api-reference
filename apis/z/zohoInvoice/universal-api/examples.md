@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zoho Invoice connection described i
 Retrieves organizations from Zoho Invoice.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/list-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/list-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/list-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,17 +66,19 @@ See the full [List Organizations action reference](actions/list-organizations.md
 Creates a contact in Zoho Invoice.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactName": "Acme Corp"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactName": "Acme Corp"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInvoice/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInvoice/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,7 +86,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInvo
   },
   body: JSON.stringify({
     connectionId,
-    "contactName": "Acme Corp"
+    arguments: {
+      "contactName": "Acme Corp"
+    }
   })
 });
 

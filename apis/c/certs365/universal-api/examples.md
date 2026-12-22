@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Certs 365 connection described in [
 Retrieves issuer details from Certs 365.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/certs365/latest/actions/list-issuers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/certs365/actions/list-issuers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/certs365/latest/actions/list-issuers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/certs365/actions/list-issuers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,25 +62,29 @@ See the full [List Issuers action reference](actions/list-issuers.md), or [try i
 Adds a trusted owner role in Certs 365.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/certs365/latest/actions/add-trusted-owner" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/certs365/actions/add-trusted-owner/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "address": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/certs365/latest/actions/add-trusted-owner', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/certs365/actions/add-trusted-owner/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "address": "string"
+    arguments: {
+      "address": "string"
+    }
   })
 });
 

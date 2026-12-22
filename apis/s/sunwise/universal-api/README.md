@@ -11,70 +11,75 @@ Sunwise API wrapper for solar project, proposal, and reporting workflows.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Contacts](actions/list-contacts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sunwise/latest/actions/list-contacts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sunwise/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates or updates a contact in Sunwise. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Sunwise. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from Sunwise. |
-| [Search Contacts](actions/search-contacts.md) | GET | Finds contacts in Sunwise by search term. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in Sunwise. |
+| [Create Contact](actions/create-contact.md) | create | Creates or updates a contact in Sunwise. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Sunwise. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from Sunwise. |
+| [Search Contacts](actions/search-contacts.md) | read | Finds contacts in Sunwise by search term. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in Sunwise. |
 
 ### Offers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Favorite Commercial Offer](actions/get-favorite-commercial-offer.md) | GET | Retrieves a project's favorite commercial offer in Sunwise. |
+| [Get Favorite Commercial Offer](actions/get-favorite-commercial-offer.md) | read | Retrieves a project's favorite commercial offer in Sunwise. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Create Projects No Files](actions/bulk-create-projects-no-files.md) | POST | Creates multiple projects without files in Sunwise. |
-| [Bulk Create Projects With Files](actions/bulk-create-projects-with-files.md) | POST | Creates multiple projects from uploaded files in Sunwise. |
-| [Contact Projects](actions/contact-projects.md) | GET | Retrieves projects for a contact in Sunwise. |
-| [Create Project Without Consumption](actions/create-project-without-consumption.md) | POST | Creates a new project without consumption data in Sunwise. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Sunwise. |
-| [Group Files](actions/group-files.md) | PUT | Groups project files for bulk creation in Sunwise. |
-| [Project Search](actions/project-search.md) | GET | Finds projects in Sunwise by search term. |
-| [Recent Projects](actions/recent-projects.md) | GET | Retrieves recent projects from Sunwise. |
+| [Bulk Create Projects No Files](actions/bulk-create-projects-no-files.md) | create | Creates multiple projects without files in Sunwise. |
+| [Bulk Create Projects With Files](actions/bulk-create-projects-with-files.md) | create | Creates multiple projects from uploaded files in Sunwise. |
+| [Contact Projects](actions/contact-projects.md) | read | Retrieves projects for a contact in Sunwise. |
+| [Create Project Without Consumption](actions/create-project-without-consumption.md) | create | Creates a new project without consumption data in Sunwise. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Sunwise. |
+| [Group Files](actions/group-files.md) | update | Groups project files for bulk creation in Sunwise. |
+| [Project Search](actions/project-search.md) | read | Finds projects in Sunwise by search term. |
+| [Recent Projects](actions/recent-projects.md) | read | Retrieves recent projects from Sunwise. |
 
 ### Proposals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Proposal In Project](actions/create-proposal-in-project.md) | POST | Creates a new proposal in a Sunwise project. |
-| [Download Proposals Csv](actions/download-proposals-csv.md) | GET | Retrieves a proposal CSV export from Sunwise. |
-| [Get Proposal](actions/get-proposal.md) | GET | Retrieves a proposal from Sunwise. |
-| [Proposal Search](actions/proposal-search.md) | GET | Finds proposals in Sunwise by search term. |
+| [Create Proposal In Project](actions/create-proposal-in-project.md) | create | Creates a new proposal in a Sunwise project. |
+| [Download Proposals Csv](actions/download-proposals-csv.md) | read | Retrieves a proposal CSV export from Sunwise. |
+| [Get Proposal](actions/get-proposal.md) | read | Retrieves a proposal from Sunwise. |
+| [Proposal Search](actions/proposal-search.md) | read | Finds proposals in Sunwise by search term. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Report](actions/create-report.md) | POST | Creates a new report in Sunwise. |
-| [Download Report Csv](actions/download-report-csv.md) | GET | Retrieves a report CSV export from Sunwise. |
-| [Get Active Report](actions/get-active-report.md) | GET | Retrieves an active report from Sunwise. |
-| [Get Active Reports](actions/get-active-reports.md) | GET | Retrieves active reports from Sunwise. |
-| [Search Reports](actions/search-reports.md) | GET | Finds reports in Sunwise by search term. |
+| [Create Report](actions/create-report.md) | create | Creates a new report in Sunwise. |
+| [Download Report Csv](actions/download-report-csv.md) | read | Retrieves a report CSV export from Sunwise. |
+| [Get Active Report](actions/get-active-report.md) | read | Retrieves an active report from Sunwise. |
+| [Get Active Reports](actions/get-active-reports.md) | read | Retrieves active reports from Sunwise. |
+| [Search Reports](actions/search-reports.md) | read | Finds reports in Sunwise by search term. |
 
 ### Services
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health](actions/health.md) | GET | Retrieves service health from Sunwise. |
+| [Health](actions/health.md) | read | Retrieves service health from Sunwise. |
 

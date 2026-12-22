@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Peggy Pay connection described in [
 Retrieves an access token from Peggy Pay.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/peggyPay/latest/actions/authorize-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peggyPay/actions/authorize-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/peggyPay/latest/actions/authorize-api-key?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peggyPay/actions/authorize-api-key/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,31 +53,35 @@ See the full [Authorize API Key action reference](actions/authorize-api-key.md),
 Updates a Peggy Pay submission by adding an item.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/peggyPay/latest/actions/add-submission-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peggyPay/actions/add-submission-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hash": "abc123submissionhash",
-  "itemKey": "externalReference",
-  "itemLabel": "External reference",
-  "itemValue": "ORD-1001"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hash": "abc123submissionhash",
+    "itemKey": "externalReference",
+    "itemLabel": "External reference",
+    "itemValue": "ORD-1001"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/peggyPay/latest/actions/add-submission-item', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/peggyPay/actions/add-submission-item/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "hash": "abc123submissionhash",
-    "itemKey": "externalReference",
-    "itemLabel": "External reference",
-    "itemValue": "ORD-1001"
+    arguments: {
+      "hash": "abc123submissionhash",
+      "itemKey": "externalReference",
+      "itemLabel": "External reference",
+      "itemValue": "ORD-1001"
+    }
   })
 });
 

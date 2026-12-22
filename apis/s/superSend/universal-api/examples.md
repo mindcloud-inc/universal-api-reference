@@ -7,21 +7,30 @@ These examples use the MindCloud API key and SuperSend connection described in [
 Retrieves teams from SuperSend.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/superSend/latest/actions/list-teams?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superSend/actions/list-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/superSend/latest/actions/list-teams?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/superSend/actions/list-teams/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -96,18 +105,20 @@ See the full [List Teams action reference](actions/list-teams.md), or [try it in
 Assigns a profile label to a SuperSend contact.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/superSend/latest/actions/assign-label-to-contact-profile" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superSend/actions/assign-label-to-contact-profile/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "labelId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "labelId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/superSend/latest/actions/assign-label-to-contact-profile', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/superSend/actions/assign-label-to-contact-profile/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -115,8 +126,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/superSen
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "labelId": "string"
+    arguments: {
+      "id": "string",
+      "labelId": "string"
+    }
   })
 });
 

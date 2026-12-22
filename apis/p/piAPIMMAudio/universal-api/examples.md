@@ -7,20 +7,30 @@ These examples use the MindCloud API key and PiAPI/MMAudio connection described 
 Retrieves an MMAudio task from PiAPI/MMAudio.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPIMMAudio/latest/actions/get-task?connectionId=$CONNECTION_ID&taskId=task%20identifier%20returned%20by%20Generate%20Audio" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIMMAudio/actions/get-task/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "task identifier returned by Generate Audio"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "taskId": "task identifier returned by Generate Audio"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/piAPIMMAudio/latest/actions/get-task?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIMMAudio/actions/get-task/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "taskId": "task identifier returned by Generate Audio"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -83,17 +93,19 @@ See the full [Get Task action reference](actions/get-task.md), or [try it intera
 Creates an MMAudio audio generation task in PiAPI/MMAudio.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIMMAudio/latest/actions/generate-audio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIMMAudio/actions/generate-audio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.video": "https://example.com/video.mp4"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.video": "https://example.com/video.mp4"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIMMAudio/latest/actions/generate-audio', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIMMAudio/actions/generate-audio/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -101,7 +113,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIMMA
   },
   body: JSON.stringify({
     connectionId,
-    "input.video": "https://example.com/video.mp4"
+    arguments: {
+      "input.video": "https://example.com/video.mp4"
+    }
   })
 });
 

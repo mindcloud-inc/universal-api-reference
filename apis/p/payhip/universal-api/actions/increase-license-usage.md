@@ -3,33 +3,37 @@
 Increases a Payhip license key usage count.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/payhip/latest/actions/increase-license-usage
+POST https://connect.mindcloud.co/v2/universal/apps/payhip/actions/increase-license-usage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Payhip `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Payhip `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/payhip/latest/actions/increase-license-usage" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/payhip/actions/increase-license-usage/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "licenseKey": "PH-ABCD-1234-EFGH"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "licenseKey": "PH-ABCD-1234-EFGH"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/payhip/latest/actions/increase-license-usage', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/payhip/actions/increase-license-usage/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "licenseKey": "PH-ABCD-1234-EFGH"
+    arguments: {
+      "licenseKey": "PH-ABCD-1234-EFGH"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

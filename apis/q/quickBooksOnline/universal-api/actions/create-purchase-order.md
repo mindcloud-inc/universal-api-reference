@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/quickBooksOnline/latest/actions/create-purchase-order
+POST https://connect.mindcloud.co/v2/universal/apps/quickBooksOnline/actions/create-purchase-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QuickBooks Online `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QuickBooks Online `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quickBooksOnline/latest/actions/create-purchase-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quickBooksOnline/actions/create-purchase-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "vendorRef.value": "1",
-  "Line[0].Amount": 1,
-  "Line[0].AccountBasedExpenseLineDetail.AccountRef.value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vendorRef.value": "1",
+    "Line[0].Amount": 1,
+    "Line[0].AccountBasedExpenseLineDetail.AccountRef.value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quickBooksOnline/latest/actions/create-purchase-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quickBooksOnline/actions/create-purchase-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quickBoo
   },
   body: JSON.stringify({
     connectionId,
-    "vendorRef.value": "1",
-    "Line[0].Amount": 1,
-    "Line[0].AccountBasedExpenseLineDetail.AccountRef.value": "string"
+    arguments: {
+      "vendorRef.value": "1",
+      "Line[0].Amount": 1,
+      "Line[0].AccountBasedExpenseLineDetail.AccountRef.value": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

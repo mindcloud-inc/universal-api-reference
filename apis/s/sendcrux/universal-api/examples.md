@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Sendcrux connection described in [a
 Retrieves a list of email lists from Sendcrux.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendcrux/latest/actions/list-email-lists?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendcrux/actions/list-email-lists/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sendcrux/latest/actions/list-email-lists?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendcrux/actions/list-email-lists/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,20 +57,22 @@ See the full [List Email Lists action reference](actions/list-email-lists.md), o
 Creates a custom field for an email list in Sendcrux.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendcrux/latest/actions/add-email-list-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendcrux/actions/add-email-list-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "label": "string",
-  "tag": "string",
-  "type": "string",
-  "uid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "label": "string",
+    "tag": "string",
+    "type": "string",
+    "uid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendcrux/latest/actions/add-email-list-field', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendcrux/actions/add-email-list-field/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,10 +80,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendcrux
   },
   body: JSON.stringify({
     connectionId,
-    "label": "string",
-    "tag": "string",
-    "type": "string",
-    "uid": "string"
+    arguments: {
+      "label": "string",
+      "tag": "string",
+      "type": "string",
+      "uid": "string"
+    }
   })
 });
 

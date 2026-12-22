@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Quizell connection described in [au
 Finds products in Quizell by title or SKU.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/quizell/latest/actions/search-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quizell/actions/search-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/quizell/latest/actions/search-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quizell/actions/search-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -69,17 +78,19 @@ See the full [Search Products action reference](actions/search-products.md), or 
 Creates multiple products in Quizell.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/quizell/latest/actions/batch-products" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/quizell/actions/batch-products/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "products": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "products": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/quizell/latest/actions/batch-products', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/quizell/actions/batch-products/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -87,7 +98,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/quizell/
   },
   body: JSON.stringify({
     connectionId,
-    "products": {}
+    arguments: {
+      "products": {}
+    }
   })
 });
 

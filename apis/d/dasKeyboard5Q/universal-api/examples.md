@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Das Keyboard 5Q connection describe
 Retrieves signals from Das Keyboard 5Q.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dasKeyboard5Q/latest/actions/list-signals?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dasKeyboard5Q/actions/list-signals/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dasKeyboard5Q/latest/actions/list-signals?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dasKeyboard5Q/actions/list-signals/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,20 +70,22 @@ See the full [List Signals action reference](actions/list-signals.md), or [try i
 Creates a signal in Das Keyboard 5Q.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dasKeyboard5Q/latest/actions/create-signal" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dasKeyboard5Q/actions/create-signal/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Apple Stock Increase",
-  "zoneId": "KEY_Q",
-  "color": "#FF0000",
-  "pid": "DK5QPID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Apple Stock Increase",
+    "zoneId": "KEY_Q",
+    "color": "#FF0000",
+    "pid": "DK5QPID"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dasKeyboard5Q/latest/actions/create-signal', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dasKeyboard5Q/actions/create-signal/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -82,10 +93,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dasKeybo
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Apple Stock Increase",
-    "zoneId": "KEY_Q",
-    "color": "#FF0000",
-    "pid": "DK5QPID"
+    arguments: {
+      "name": "Apple Stock Increase",
+      "zoneId": "KEY_Q",
+      "color": "#FF0000",
+      "pid": "DK5QPID"
+    }
   })
 });
 

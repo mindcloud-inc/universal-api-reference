@@ -3,55 +3,20 @@
 Creates a fulfillment order in Amazon Seller.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/amazonSeller/latest/actions/create-fulfillment-order
+POST https://connect.mindcloud.co/v2/universal/apps/amazonSeller/actions/create-fulfillment-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Amazon Seller `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Amazon Seller `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/amazonSeller/latest/actions/create-fulfillment-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amazonSeller/actions/create-fulfillment-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "deliveryPreferences[].dropOffLocation[].type": "string",
-  "destinationAddress.name": "Ava Chen",
-  "items[].perUnitDeclaredValue[].currencyCode": "string",
-  "items[].perUnitPrice[].currencyCode": "string",
-  "items[].perUnitTax[].currencyCode": "string",
-  "items[].sellerSku": "string",
-  "paymentInformation[].paymentTransactionId": "string",
-  "destinationAddress": {},
-  "destinationAddress.addressLine1": "string",
-  "items[].perUnitDeclaredValue[].value": "string",
-  "items[].perUnitPrice[].value": "string",
-  "items[].perUnitTax[].value": "string",
-  "items[].quantity": 1,
-  "paymentInformation[].paymentMode": "string",
-  "paymentInformation[].paymentDate": "2026-05-07T12:00:00.000Z",
-  "items[].sellerFulfillmentOrderItemId": "string",
-  "sellerFulfillmentOrderId": "string",
-  "destinationAddress.postalCode": "string",
-  "displayableOrderId": "string",
-  "destinationAddress.countryCode": "string",
-  "displayableOrderDate": "string",
-  "destinationAddress.city": "string",
-  "displayableOrderComment": "string",
-  "shippingSpeedCategory": "Standard"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/amazonSeller/latest/actions/create-fulfillment-order', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "deliveryPreferences[].dropOffLocation[].type": "string",
     "destinationAddress.name": "Ava Chen",
     "items[].perUnitDeclaredValue[].currencyCode": "string",
@@ -76,6 +41,45 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/amazonSe
     "destinationAddress.city": "string",
     "displayableOrderComment": "string",
     "shippingSpeedCategory": "Standard"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amazonSeller/actions/create-fulfillment-order/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "deliveryPreferences[].dropOffLocation[].type": "string",
+      "destinationAddress.name": "Ava Chen",
+      "items[].perUnitDeclaredValue[].currencyCode": "string",
+      "items[].perUnitPrice[].currencyCode": "string",
+      "items[].perUnitTax[].currencyCode": "string",
+      "items[].sellerSku": "string",
+      "paymentInformation[].paymentTransactionId": "string",
+      "destinationAddress": {},
+      "destinationAddress.addressLine1": "string",
+      "items[].perUnitDeclaredValue[].value": "string",
+      "items[].perUnitPrice[].value": "string",
+      "items[].perUnitTax[].value": "string",
+      "items[].quantity": 1,
+      "paymentInformation[].paymentMode": "string",
+      "paymentInformation[].paymentDate": "2026-05-07T12:00:00.000Z",
+      "items[].sellerFulfillmentOrderItemId": "string",
+      "sellerFulfillmentOrderId": "string",
+      "destinationAddress.postalCode": "string",
+      "displayableOrderId": "string",
+      "destinationAddress.countryCode": "string",
+      "displayableOrderDate": "string",
+      "destinationAddress.city": "string",
+      "displayableOrderComment": "string",
+      "shippingSpeedCategory": "Standard"
+    }
   })
 });
 
@@ -84,7 +88,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

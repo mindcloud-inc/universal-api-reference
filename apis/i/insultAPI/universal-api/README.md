@@ -9,32 +9,37 @@ Insult API through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Adjective](actions/get-adjective.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/insultAPI/latest/actions/get-adjective?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/insultAPI/actions/get-adjective/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Adjective
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Adjective](actions/get-adjective.md) | GET |  |
-| [Get Adjective HTML](actions/get-adjective-html.md) | GET |  |
-| [Get Adjective JSON](actions/get-adjective-json.md) | GET |  |
+| [Get Adjective](actions/get-adjective.md) | read |  |
+| [Get Adjective HTML](actions/get-adjective-html.md) | read |  |
+| [Get Adjective JSON](actions/get-adjective-json.md) | read |  |
 
 ### Insult
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Insult](actions/get-insult.md) | GET |  |
-| [Get Insult HTML](actions/get-insult-html.md) | GET |  |
-| [Get Insult JSON](actions/get-insult-json.md) | GET |  |
+| [Get Insult](actions/get-insult.md) | read |  |
+| [Get Insult HTML](actions/get-insult-html.md) | read |  |
+| [Get Insult JSON](actions/get-insult-json.md) | read |  |
 

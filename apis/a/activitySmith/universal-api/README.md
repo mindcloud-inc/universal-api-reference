@@ -11,19 +11,21 @@ Send push notifications and manage iOS Live Activities
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [End Live Activity](actions/end-live-activity.md):
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/activitySmith/latest/actions/end-live-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/activitySmith/actions/end-live-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "activityId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activityId": "string"
+  }
 }'
 ```
 
@@ -31,15 +33,15 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/activitySmith/latest/acti
 
 ### Live Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [End Live Activity](actions/end-live-activity.md) | PUT | Ends an existing Live Activity in ActivitySmith. |
-| [Start Live Activity](actions/start-live-activity.md) | POST | Creates a Live Activity in ActivitySmith. |
-| [Update Live Activity](actions/update-live-activity.md) | PUT | Updates an existing Live Activity in ActivitySmith. |
+| [End Live Activity](actions/end-live-activity.md) | update | Ends an existing Live Activity in ActivitySmith. |
+| [Start Live Activity](actions/start-live-activity.md) | create | Creates a Live Activity in ActivitySmith. |
+| [Update Live Activity](actions/update-live-activity.md) | update | Updates an existing Live Activity in ActivitySmith. |
 
 ### Push Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Push Notification](actions/send-push-notification.md) | POST | Sends a push notification in ActivitySmith. |
+| [Send Push Notification](actions/send-push-notification.md) | create | Sends a push notification in ActivitySmith. |
 

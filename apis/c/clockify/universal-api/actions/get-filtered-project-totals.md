@@ -3,30 +3,42 @@
 Retrieves filtered project totals from Clockify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/clockify/latest/actions/get-filtered-project-totals
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/get-filtered-project-totals/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/get-filtered-project-totals?connectionId=$CONNECTION_ID&end=2026-05-07T12%3A00%3A00.000Z&start=2026-05-07T12%3A00%3A00.000Z&workspaceId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/get-filtered-project-totals/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "end": "2026-05-07T12:00:00.000Z",
+    "start": "2026-05-07T12:00:00.000Z",
+    "workspaceId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "end": "2026-05-07T12:00:00.000Z",
-  "start": "2026-05-07T12:00:00.000Z",
-  "workspaceId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clockify/latest/actions/get-filtered-project-totals?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/get-filtered-project-totals/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "end": "2026-05-07T12:00:00.000Z",
+      "start": "2026-05-07T12:00:00.000Z",
+      "workspaceId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

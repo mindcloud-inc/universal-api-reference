@@ -3,32 +3,34 @@
 Creates a new sales order in Zoho Inventory.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/create-sales-order
+POST https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/create-sales-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Inventory `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Inventory `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/create-sales-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/create-sales-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "{{credentials.organizationId}}",
-  "customerId": "string",
-  "salesOrderNumber": "string",
-  "lineItems[]": [
-    {}
-  ],
-  "lineItems[].itemId": "string",
-  "lineItems[].quantity": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "{{credentials.organizationId}}",
+    "customerId": "string",
+    "salesOrderNumber": "string",
+    "lineItems[]": [
+      {}
+    ],
+    "lineItems[].itemId": "string",
+    "lineItems[].quantity": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/create-sales-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/create-sales-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -36,12 +38,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInve
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "{{credentials.organizationId}}",
-    "customerId": "string",
-    "salesOrderNumber": "string",
-    "lineItems[]": [{}],
-    "lineItems[].itemId": "string",
-    "lineItems[].quantity": 1
+    arguments: {
+      "organizationId": "{{credentials.organizationId}}",
+      "customerId": "string",
+      "salesOrderNumber": "string",
+      "lineItems[]": [{}],
+      "lineItems[].itemId": "string",
+      "lineItems[].quantity": 1
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

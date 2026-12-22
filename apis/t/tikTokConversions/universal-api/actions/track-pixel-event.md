@@ -3,25 +3,27 @@
 Tracks a Pixel event in TikTok Conversions.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/track-pixel-event
+POST https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/track-pixel-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TikTok Conversions `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TikTok Conversions `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/track-pixel-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/track-pixel-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "event": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/track-pixel-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/track-pixel-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tikTokCo
   },
   body: JSON.stringify({
     connectionId,
-    "event": "string"
+    arguments: {
+      "event": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Enrich.so connection described in [
 Retrieves credit balance from Enrich.so.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/enrich/latest/actions/get-credit-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/enrich/actions/get-credit-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/enrich/latest/actions/get-credit-balance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/enrich/actions/get-credit-balance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,23 +57,25 @@ See the full [Get Credit Balance action reference](actions/get-credit-balance.md
 Creates a batch email finder job in Enrich.so.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/enrich/latest/actions/find-emails-in-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/enrich/actions/find-emails-in-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "leads[]": [
-    {
-      "domain": "stripe.com",
-      "lastName": "Chen",
-      "firstName": "Sarah"
-    }
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "leads[]": [
+      {
+        "domain": "stripe.com",
+        "lastName": "Chen",
+        "firstName": "Sarah"
+      }
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/enrich/latest/actions/find-emails-in-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/enrich/actions/find-emails-in-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,7 +83,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/enrich/l
   },
   body: JSON.stringify({
     connectionId,
-    "leads[]": [{"domain":"stripe.com","lastName":"Chen","firstName":"Sarah"}]
+    arguments: {
+      "leads[]": [{"domain":"stripe.com","lastName":"Chen","firstName":"Sarah"}]
+    }
   })
 });
 

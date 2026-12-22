@@ -3,33 +3,37 @@
 Updates an existing shop in GetResponse.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/getResponse/latest/actions/update-shop
+POST https://connect.mindcloud.co/v2/universal/apps/getResponse/actions/update-shop/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GetResponse `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GetResponse `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/getResponse/latest/actions/update-shop" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/getResponse/actions/update-shop/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "shopId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "shopId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/getResponse/latest/actions/update-shop', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/getResponse/actions/update-shop/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "shopId": "string"
+    arguments: {
+      "shopId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

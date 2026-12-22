@@ -11,136 +11,141 @@ Collaborative note-taking app built around digital notecards for ideas, records,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Auth](actions/check-auth.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/supernotes/latest/actions/check-auth?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/supernotes/actions/check-auth/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check If Fresh Access Token](actions/check-if-fresh-access-token.md) | GET | Checks whether your Supernotes access token is fresh. |
+| [Check If Fresh Access Token](actions/check-if-fresh-access-token.md) | read | Checks whether your Supernotes access token is fresh. |
 
 ### Announcement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Announcements](actions/get-announcements.md) | GET |  |
+| [Get Announcements](actions/get-announcements.md) | read |  |
 
 ### Api
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Version Meta](actions/get-api-version-meta.md) | GET | Retrieves version metadata from the Supernotes API. |
+| [Get API Version Meta](actions/get-api-version-meta.md) | read | Retrieves version metadata from the Supernotes API. |
 
 ### Api Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User API Keys](actions/get-user-api-keys.md) | GET | Retrieves your API keys from Supernotes. |
+| [Get User API Keys](actions/get-user-api-keys.md) | read | Retrieves your API keys from Supernotes. |
 
 ### Card
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Card By Share Code](actions/find-card-by-share-code.md) | GET | Retrieves a Supernotes card by share code. |
-| [Get Card](actions/get-card.md) | GET | Retrieves a specific card from Supernotes. |
-| [Get Deleted Cards](actions/get-deleted-cards.md) | GET | Retrieves your deleted card IDs from Supernotes. |
-| [Get Selected Cards](actions/get-selected-cards.md) | GET | Retrieves selected Supernotes cards using filters and ordering criteria. |
+| [Find Card By Share Code](actions/find-card-by-share-code.md) | read | Retrieves a Supernotes card by share code. |
+| [Get Card](actions/get-card.md) | read | Retrieves a specific card from Supernotes. |
+| [Get Deleted Cards](actions/get-deleted-cards.md) | read | Retrieves your deleted card IDs from Supernotes. |
+| [Get Selected Cards](actions/get-selected-cards.md) | read | Retrieves selected Supernotes cards using filters and ordering criteria. |
 
 ### Collection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Collection](actions/get-collection.md) | GET | Retrieves a specific collection from Supernotes. |
-| [Get Collections](actions/get-collections.md) | GET | Retrieves your saved collections from Supernotes. |
-| [Get Deleted Collections](actions/get-deleted-collections.md) | GET | Retrieves your deleted collection IDs from Supernotes. |
+| [Get Collection](actions/get-collection.md) | read | Retrieves a specific collection from Supernotes. |
+| [Get Collections](actions/get-collections.md) | read | Retrieves your saved collections from Supernotes. |
+| [Get Deleted Collections](actions/get-deleted-collections.md) | read | Retrieves your deleted collection IDs from Supernotes. |
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Comments](actions/get-comments.md) | GET | Retrieves comments for a Supernotes card. |
+| [Get Comments](actions/get-comments.md) | read | Retrieves comments for a Supernotes card. |
 
 ### Credit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Synth Credits](actions/get-synth-credits.md) | GET | Retrieves your synthetic credits from Supernotes. |
+| [Get Synth Credits](actions/get-synth-credits.md) | read | Retrieves your synthetic credits from Supernotes. |
 
 ### Email
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Email](actions/get-email.md) | GET | Retrieves an email address from Supernotes. |
-| [Get User Email Addresses](actions/get-user-email-addresses.md) | GET | Retrieves your email addresses from Supernotes. |
-| [Get User Sending Email](actions/get-user-sending-email.md) | GET | Retrieves your sending email key from Supernotes. |
+| [Get Email](actions/get-email.md) | read | Retrieves an email address from Supernotes. |
+| [Get User Email Addresses](actions/get-user-email-addresses.md) | read | Retrieves your email addresses from Supernotes. |
+| [Get User Sending Email](actions/get-user-sending-email.md) | read | Retrieves your sending email key from Supernotes. |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Members](actions/get-members.md) | GET | Retrieves members for a Supernotes card. |
+| [Get Members](actions/get-members.md) | read | Retrieves members for a Supernotes card. |
 
 ### Pin
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Pins](actions/get-pins.md) | GET | Retrieves your pinned cards from Supernotes. |
+| [Get Pins](actions/get-pins.md) | read | Retrieves your pinned cards from Supernotes. |
 
 ### Share Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Share Codes For Card](actions/get-share-codes-for-card.md) | GET | Retrieves share codes for a Supernotes card. |
+| [Get Share Codes For Card](actions/get-share-codes-for-card.md) | read | Retrieves share codes for a Supernotes card. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Users Tags](actions/get-users-tags.md) | GET | Retrieves your saved tags from Supernotes. |
+| [Get Users Tags](actions/get-users-tags.md) | read | Retrieves your saved tags from Supernotes. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get All Templates](actions/get-all-templates.md) | GET | Retrieves all of your Supernotes templates. |
+| [Get All Templates](actions/get-all-templates.md) | read | Retrieves all of your Supernotes templates. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the authenticated user from Supernotes. |
-| [Get Friends](actions/get-friends.md) | GET | Retrieves your current friends list from Supernotes. |
-| [Get Incoming Requests](actions/get-incoming-requests.md) | GET | Retrieves incoming friend requests from Supernotes. |
-| [Get Outgoing Requests](actions/get-outgoing-requests.md) | GET | Retrieves outgoing friend requests from Supernotes. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the authenticated user from Supernotes. |
+| [Get Friends](actions/get-friends.md) | read | Retrieves your current friends list from Supernotes. |
+| [Get Incoming Requests](actions/get-incoming-requests.md) | read | Retrieves incoming friend requests from Supernotes. |
+| [Get Outgoing Requests](actions/get-outgoing-requests.md) | read | Retrieves outgoing friend requests from Supernotes. |
 
 ### User Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User Profile](actions/get-current-user-profile.md) | GET | Retrieves the authenticated user profile from Supernotes. |
-| [Get Known Owner Profiles](actions/get-known-owner-profiles.md) | GET | Retrieves known card owner profiles from Supernotes. |
-| [Get Other User Profile](actions/get-other-user-profile.md) | GET | Retrieves another user profile from Supernotes. |
+| [Get Current User Profile](actions/get-current-user-profile.md) | read | Retrieves the authenticated user profile from Supernotes. |
+| [Get Known Owner Profiles](actions/get-known-owner-profiles.md) | read | Retrieves known card owner profiles from Supernotes. |
+| [Get Other User Profile](actions/get-other-user-profile.md) | read | Retrieves another user profile from Supernotes. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Auth](actions/check-auth.md) | GET | Checks your Supernotes API token and returns the user ID. |
+| [Check Auth](actions/check-auth.md) | read | Checks your Supernotes API token and returns the user ID. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Webhooks](actions/get-user-webhooks.md) | GET | Retrieves your configured webhooks from Supernotes. |
+| [Get User Webhooks](actions/get-user-webhooks.md) | read | Retrieves your configured webhooks from Supernotes. |
 

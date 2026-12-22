@@ -1,6 +1,6 @@
 # Base64.ai Universal API Authentication
 
-Every Base64.ai API request through MindCloud uses a MindCloud API key and the `connectionId` of a Base64.ai connection.
+Every Base64.ai API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Base64.ai connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every Base64.ai API request through MindCloud uses a MindCloud API key and the `
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [Base64.ai action](README.md#actions-18) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Base64.ai has a default connection or only one valid connection.

@@ -3,26 +3,28 @@
 Creates a new page in BlogIn.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/blogIn/latest/actions/create-page
+POST https://connect.mindcloud.co/v2/universal/apps/blogIn/actions/create-page/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a BlogIn `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a BlogIn `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/blogIn/latest/actions/create-page" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blogIn/actions/create-page/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "author.id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "author.id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/blogIn/latest/actions/create-page', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blogIn/actions/create-page/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/blogIn/l
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "author.id": 1
+    arguments: {
+      "title": "string",
+      "author.id": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

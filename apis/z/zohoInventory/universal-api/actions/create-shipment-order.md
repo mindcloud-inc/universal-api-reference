@@ -3,30 +3,32 @@
 Creates a new shipment order in Zoho Inventory.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/create-shipment-order
+POST https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/create-shipment-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Inventory `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Inventory `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/create-shipment-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/create-shipment-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "{{credentials.organizationId}}",
-  "salesOrderId": "string",
-  "shipmentNumber": "string",
-  "date": "string",
-  "deliveryMethod": "string",
-  "trackingNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "{{credentials.organizationId}}",
+    "salesOrderId": "string",
+    "shipmentNumber": "string",
+    "date": "string",
+    "deliveryMethod": "string",
+    "trackingNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInventory/latest/actions/create-shipment-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoInventory/actions/create-shipment-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoInve
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "{{credentials.organizationId}}",
-    "salesOrderId": "string",
-    "shipmentNumber": "string",
-    "date": "string",
-    "deliveryMethod": "string",
-    "trackingNumber": "string"
+    arguments: {
+      "organizationId": "{{credentials.organizationId}}",
+      "salesOrderId": "string",
+      "shipmentNumber": "string",
+      "date": "string",
+      "deliveryMethod": "string",
+      "trackingNumber": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

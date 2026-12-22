@@ -3,26 +3,28 @@
 Creates a new draft record in DatoCMS.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-draft-record
+POST https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-draft-record/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DatoCMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DatoCMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-draft-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-draft-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "itemTypeId": "Ey1hk04gQ9ib4oyfQuFK5A",
-  "attributes": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "itemTypeId": "Ey1hk04gQ9ib4oyfQuFK5A",
+    "attributes": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-draft-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-draft-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/datoCMS/
   },
   body: JSON.stringify({
     connectionId,
-    "itemTypeId": "Ey1hk04gQ9ib4oyfQuFK5A",
-    "attributes": "[object Object]"
+    arguments: {
+      "itemTypeId": "Ey1hk04gQ9ib4oyfQuFK5A",
+      "attributes": "[object Object]"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

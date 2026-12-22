@@ -3,42 +3,20 @@
 Completes a paid appointment booking in Samedi.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/samedi/latest/actions/complete-paid-appointment
+POST https://connect.mindcloud.co/v2/universal/apps/samedi/actions/complete-paid-appointment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Samedi `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Samedi `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/samedi/latest/actions/complete-paid-appointment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/samedi/actions/complete-paid-appointment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "orderUrl": "https://example.com",
-  "billingInformation.firstName": "Ava",
-  "billingInformation.lastName": "Chen",
-  "billingInformation.street": "string",
-  "billingInformation.city": "string",
-  "billingInformation.country": "string",
-  "billingInformation.zip": "string",
-  "billingInformation.email": "ava@example.com",
-  "eventCategoryId": "string",
-  "eventTypeId": "string",
-  "startsAt": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/samedi/latest/actions/complete-paid-appointment', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "orderUrl": "https://example.com",
     "billingInformation.firstName": "Ava",
     "billingInformation.lastName": "Chen",
@@ -50,6 +28,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/samedi/l
     "eventCategoryId": "string",
     "eventTypeId": "string",
     "startsAt": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/samedi/actions/complete-paid-appointment/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "orderUrl": "https://example.com",
+      "billingInformation.firstName": "Ava",
+      "billingInformation.lastName": "Chen",
+      "billingInformation.street": "string",
+      "billingInformation.city": "string",
+      "billingInformation.country": "string",
+      "billingInformation.zip": "string",
+      "billingInformation.email": "ava@example.com",
+      "eventCategoryId": "string",
+      "eventTypeId": "string",
+      "startsAt": "string"
+    }
   })
 });
 
@@ -58,7 +62,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

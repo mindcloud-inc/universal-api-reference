@@ -11,70 +11,77 @@ Accept, capture, refund, and reconcile payments with Razorpay APIs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Dispute](actions/get-dispute.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/razorpay/latest/actions/get-dispute?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/razorpay/actions/get-dispute/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Customers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Customer](actions/create-customer.md) | POST | Creates a new customer in Razorpay. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves all customer records from Razorpay. |
-| [Update Customer](actions/update-customer.md) | PUT | Updates an existing customer in Razorpay. |
+| [Create Customer](actions/create-customer.md) | create | Creates a new customer in Razorpay. |
+| [List Customers](actions/list-customers.md) | read | Retrieves all customer records from Razorpay. |
+| [Update Customer](actions/update-customer.md) | update | Updates an existing customer in Razorpay. |
 
 ### Disputes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Accept Dispute](actions/accept-dispute.md) | PUT | Accepts a dispute in Razorpay as lost. |
-| [Get Dispute](actions/get-dispute.md) | GET | Retrieves a dispute from Razorpay by ID. |
-| [List Disputes](actions/list-disputes.md) | GET | Retrieves all dispute records from Razorpay. |
+| [Accept Dispute](actions/accept-dispute.md) | update | Accepts a dispute in Razorpay as lost. |
+| [Get Dispute](actions/get-dispute.md) | read | Retrieves a dispute from Razorpay by ID. |
+| [List Disputes](actions/list-disputes.md) | read | Retrieves all dispute records from Razorpay. |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in Razorpay. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Razorpay by ID. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves all order records from Razorpay. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in Razorpay. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Razorpay by ID. |
+| [List Orders](actions/list-orders.md) | read | Retrieves all order records from Razorpay. |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Capture Payment](actions/capture-payment.md) | PUT | Captures an authorized payment in Razorpay. |
-| [Create Payment Link](actions/create-payment-link.md) | POST | Creates a new payment link in Razorpay. |
-| [Get Payment](actions/get-payment.md) | GET | Retrieves a payment from Razorpay by ID. |
-| [Get Payment Card Details](actions/get-payment-card-details.md) | GET | Retrieves card details for a payment from Razorpay. |
-| [Get Payment Link](actions/get-payment-link.md) | GET | Retrieves a payment link from Razorpay by ID. |
-| [List Order Payments](actions/list-order-payments.md) | GET | Retrieves payments for a specific order from Razorpay. |
-| [List Payment Links](actions/list-payment-links.md) | GET | Retrieves payment link records from Razorpay. |
-| [List Payments](actions/list-payments.md) | GET | Retrieves all payment records from Razorpay. |
-| [Update Payment Link](actions/update-payment-link.md) | PUT | Updates an existing payment link in Razorpay. |
+| [Capture Payment](actions/capture-payment.md) | update | Captures an authorized payment in Razorpay. |
+| [Create Payment Link](actions/create-payment-link.md) | create | Creates a new payment link in Razorpay. |
+| [Get Payment](actions/get-payment.md) | read | Retrieves a payment from Razorpay by ID. |
+| [Get Payment Card Details](actions/get-payment-card-details.md) | read | Retrieves card details for a payment from Razorpay. |
+| [Get Payment Link](actions/get-payment-link.md) | read | Retrieves a payment link from Razorpay by ID. |
+| [List Order Payments](actions/list-order-payments.md) | read | Retrieves payments for a specific order from Razorpay. |
+| [List Payment Links](actions/list-payment-links.md) | read | Retrieves payment link records from Razorpay. |
+| [List Payments](actions/list-payments.md) | read | Retrieves all payment records from Razorpay. |
+| [Update Payment Link](actions/update-payment-link.md) | update | Updates an existing payment link in Razorpay. |
 
 ### Refunds
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Payment Refund](actions/create-payment-refund.md) | POST | Creates a refund for a payment in Razorpay. |
-| [Get Refund](actions/get-refund.md) | GET | Retrieves a refund from Razorpay by ID. |
-| [List Payment Refunds](actions/list-payment-refunds.md) | GET | Retrieves refunds for a specific payment from Razorpay. |
-| [List Refunds](actions/list-refunds.md) | GET | Retrieves all refund records from Razorpay. |
+| [Create Payment Refund](actions/create-payment-refund.md) | create | Creates a refund for a payment in Razorpay. |
+| [Get Refund](actions/get-refund.md) | read | Retrieves a refund from Razorpay by ID. |
+| [List Payment Refunds](actions/list-payment-refunds.md) | read | Retrieves refunds for a specific payment from Razorpay. |
+| [List Refunds](actions/list-refunds.md) | read | Retrieves all refund records from Razorpay. |
 
 ### Settlements
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Settlement](actions/get-settlement.md) | GET | Retrieves a settlement from Razorpay by ID. |
-| [List Settlements](actions/list-settlements.md) | GET | Retrieves all settlement records from Razorpay. |
+| [Get Settlement](actions/get-settlement.md) | read | Retrieves a settlement from Razorpay by ID. |
+| [List Settlements](actions/list-settlements.md) | read | Retrieves all settlement records from Razorpay. |
 

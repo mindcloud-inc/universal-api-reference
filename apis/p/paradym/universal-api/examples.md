@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Paradym connection described in [au
 Retrieves a list of projects from Paradym.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/paradym/latest/actions/list-projects?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paradym/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/paradym/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paradym/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -68,25 +77,29 @@ See the full [List Projects action reference](actions/list-projects.md), or [try
 Revokes issued credentials in bulk in Paradym.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/paradym/latest/actions/batch-revoke-credentials" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paradym/actions/batch-revoke-credentials/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "issuedCredentialIds[0]": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "issuedCredentialIds[0]": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/paradym/latest/actions/batch-revoke-credentials', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paradym/actions/batch-revoke-credentials/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "issuedCredentialIds[0]": "string"
+    arguments: {
+      "issuedCredentialIds[0]": "string"
+    }
   })
 });
 

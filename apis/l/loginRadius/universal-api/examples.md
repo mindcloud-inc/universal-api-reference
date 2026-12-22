@@ -7,19 +7,26 @@ These examples use the MindCloud API key and LoginRadius connection described in
 Retrieves current server time from LoginRadius.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/get-server-time?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/get-server-time/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/get-server-time?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/get-server-time/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,18 +62,20 @@ See the full [Get Server Time action reference](actions/get-server-time.md), or 
 Adds an email address to a LoginRadius account.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/add-email" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/add-email/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accessToken": "Access token",
-  "email": "alias@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accessToken": "Access token",
+    "email": "alias@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRadius/latest/actions/add-email', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/loginRadius/actions/add-email/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,8 +83,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/loginRad
   },
   body: JSON.stringify({
     connectionId,
-    "accessToken": "Access token",
-    "email": "alias@example.com"
+    arguments: {
+      "accessToken": "Access token",
+      "email": "alias@example.com"
+    }
   })
 });
 

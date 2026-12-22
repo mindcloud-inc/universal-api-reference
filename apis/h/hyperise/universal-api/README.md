@@ -11,63 +11,68 @@ Create personalized images, short links, prospect data, and view tracking
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hyperise/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hyperise/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Business
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Business](actions/create-business.md) | POST | Creates a new business in Hyperise. |
-| [Delete Business](actions/delete-business.md) | DELETE | Deletes an existing business from Hyperise. |
-| [Get Business](actions/get-business.md) | GET | Retrieves a business from Hyperise. |
-| [List Businesses](actions/list-businesses.md) | GET | Retrieves businesses from Hyperise. |
-| [Update Business](actions/update-business.md) | PUT | Updates an existing business in Hyperise. |
+| [Create Business](actions/create-business.md) | create | Creates a new business in Hyperise. |
+| [Delete Business](actions/delete-business.md) | delete | Deletes an existing business from Hyperise. |
+| [Get Business](actions/get-business.md) | read | Retrieves a business from Hyperise. |
+| [List Businesses](actions/list-businesses.md) | read | Retrieves businesses from Hyperise. |
+| [Update Business](actions/update-business.md) | update | Updates an existing business in Hyperise. |
 
 ### Enriched Prospect
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Enriched Prospect Data](actions/get-enriched-prospect-data.md) | GET | Retrieves enriched prospect data from Hyperise by email address. |
+| [Get Enriched Prospect Data](actions/get-enriched-prospect-data.md) | read | Retrieves enriched prospect data from Hyperise by email address. |
 
 ### Image Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Image Templates](actions/list-image-templates.md) | GET | Retrieves image templates from Hyperise. |
+| [List Image Templates](actions/list-image-templates.md) | read | Retrieves image templates from Hyperise. |
 
 ### Image View
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Image Views](actions/list-image-views.md) | GET | Retrieves image views for an image template in Hyperise. |
+| [List Image Views](actions/list-image-views.md) | read | Retrieves image views for an image template in Hyperise. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Organization](actions/create-organization.md) | POST | Creates a client organization in Hyperise. |
+| [Create Organization](actions/create-organization.md) | create | Creates a client organization in Hyperise. |
 
 ### Short Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Short Link](actions/create-short-link.md) | POST | Creates a personalized short link in Hyperise. |
-| [List Short Links](actions/list-short-links.md) | GET | Retrieves short links from Hyperise. |
+| [Create Short Link](actions/create-short-link.md) | create | Creates a personalized short link in Hyperise. |
+| [List Short Links](actions/list-short-links.md) | read | Retrieves short links from Hyperise. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Hyperise. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Hyperise. |
 

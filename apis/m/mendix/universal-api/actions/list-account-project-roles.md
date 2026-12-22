@@ -3,32 +3,44 @@
 Retrieves project roles for an account in Mendix.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/mendix/latest/actions/list-account-project-roles
+POST https://connect.mindcloud.co/v2/universal/apps/mendix/actions/list-account-project-roles/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mendix `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mendix `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mendix/latest/actions/list-account-project-roles?connectionId=$CONNECTION_ID&limit=25&offset=0&accountId=b8f3f8f9-245e-4c9e-b0a1-69d2e1f2aa10" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mendix/actions/list-account-project-roles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "b8f3f8f9-245e-4c9e-b0a1-69d2e1f2aa10"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "accountId": "b8f3f8f9-245e-4c9e-b0a1-69d2e1f2aa10"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mendix/latest/actions/list-account-project-roles?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mendix/actions/list-account-project-roles/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountId": "b8f3f8f9-245e-4c9e-b0a1-69d2e1f2aa10"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

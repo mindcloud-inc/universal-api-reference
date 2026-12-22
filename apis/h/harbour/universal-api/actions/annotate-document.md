@@ -3,35 +3,39 @@
 Adds annotations to an existing document in Harbour.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/harbour/latest/actions/annotate-document
+POST https://connect.mindcloud.co/v2/universal/apps/harbour/actions/annotate-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Harbour `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Harbour `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/harbour/latest/actions/annotate-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harbour/actions/annotate-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "document_id": "string",
-  "field_values": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "document_id": "string",
+    "field_values": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/harbour/latest/actions/annotate-document', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/harbour/actions/annotate-document/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "document_id": "string",
-    "field_values": {}
+    arguments: {
+      "document_id": "string",
+      "field_values": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

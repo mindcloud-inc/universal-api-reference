@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/jobber/latest/actions/create-property-on-client
+POST https://connect.mindcloud.co/v2/universal/apps/jobber/actions/create-property-on-client/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jobber `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jobber `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jobber/latest/actions/create-property-on-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jobber/actions/create-property-on-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "clientId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "clientId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jobber/latest/actions/create-property-on-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jobber/actions/create-property-on-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jobber/l
   },
   body: JSON.stringify({
     connectionId,
-    "clientId": "string"
+    arguments: {
+      "clientId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

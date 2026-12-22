@@ -11,67 +11,72 @@ Mode is an analytics and business intelligence platform for creating reports, ma
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Collections](actions/list-collections.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mode/latest/actions/list-collections?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mode/actions/list-collections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Audit Logs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Audit Logs](actions/retrieve-audit-logs.md) | GET | Retrieve audit log events for a Mode workspace. |
+| [Retrieve Audit Logs](actions/retrieve-audit-logs.md) | read | Retrieve audit log events for a Mode workspace. |
 
 ### Collections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Collection](actions/create-collection.md) | POST | Create a collection in a Mode workspace. |
-| [Delete Collection](actions/delete-collection.md) | DELETE | Delete a collection from a Mode workspace. |
-| [Get Collection](actions/get-collection.md) | GET | Get details for a specific collection in a Mode workspace. |
-| [List Collections](actions/list-collections.md) | GET | List collections that are visible in a Mode workspace. |
-| [Update Collection](actions/update-collection.md) | PUT | Update a collection in a Mode workspace. |
+| [Create Collection](actions/create-collection.md) | create | Create a collection in a Mode workspace. |
+| [Delete Collection](actions/delete-collection.md) | delete | Delete a collection from a Mode workspace. |
+| [Get Collection](actions/get-collection.md) | read | Get details for a specific collection in a Mode workspace. |
+| [List Collections](actions/list-collections.md) | read | List collections that are visible in a Mode workspace. |
+| [Update Collection](actions/update-collection.md) | update | Update a collection in a Mode workspace. |
 
 ### Data Sources
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Data Sources](actions/list-data-sources.md) | GET | List data sources connected to a Mode workspace. |
+| [List Data Sources](actions/list-data-sources.md) | read | List data sources connected to a Mode workspace. |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST | Create a group in a Mode workspace. |
-| [Delete Group](actions/delete-group.md) | DELETE | Delete a group from a Mode workspace. |
-| [Get Group](actions/get-group.md) | GET | Get details for a specific group in a Mode workspace. |
-| [List Groups](actions/list-groups.md) | GET | List groups in a Mode workspace. |
-| [Update Group](actions/update-group.md) | PUT | Update a group in a Mode workspace. |
+| [Create Group](actions/create-group.md) | create | Create a group in a Mode workspace. |
+| [Delete Group](actions/delete-group.md) | delete | Delete a group from a Mode workspace. |
+| [Get Group](actions/get-group.md) | read | Get details for a specific group in a Mode workspace. |
+| [List Groups](actions/list-groups.md) | read | List groups in a Mode workspace. |
+| [Update Group](actions/update-group.md) | update | Update a group in a Mode workspace. |
 
 ### Memberships
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Collection Membership](actions/create-collection-membership.md) | POST | Add a member to a collection in a Mode workspace. |
-| [Create Group Membership](actions/create-group-membership.md) | POST | Add a member to a group in a Mode workspace. |
-| [Delete Group Membership](actions/delete-group-membership.md) | DELETE | Remove a member from a group in a Mode workspace. |
-| [Get Collection Membership](actions/get-collection-membership.md) | GET | Get details for a specific membership in a Mode collection. |
-| [Get Group Membership](actions/get-group-membership.md) | GET | Get details for a specific membership in a Mode group. |
-| [List Collection Memberships](actions/list-collection-memberships.md) | GET | List memberships for a specific collection in a Mode workspace. |
-| [List Group Memberships](actions/list-group-memberships.md) | GET | List memberships for a specific group in a Mode workspace. |
-| [List Workspace Memberships](actions/list-workspace-memberships.md) | GET | List members in a Mode workspace. |
+| [Create Collection Membership](actions/create-collection-membership.md) | create | Add a member to a collection in a Mode workspace. |
+| [Create Group Membership](actions/create-group-membership.md) | create | Add a member to a group in a Mode workspace. |
+| [Delete Group Membership](actions/delete-group-membership.md) | delete | Remove a member from a group in a Mode workspace. |
+| [Get Collection Membership](actions/get-collection-membership.md) | read | Get details for a specific membership in a Mode collection. |
+| [Get Group Membership](actions/get-group-membership.md) | read | Get details for a specific membership in a Mode group. |
+| [List Collection Memberships](actions/list-collection-memberships.md) | read | List memberships for a specific collection in a Mode workspace. |
+| [List Group Memberships](actions/list-group-memberships.md) | read | List memberships for a specific group in a Mode workspace. |
+| [List Workspace Memberships](actions/list-workspace-memberships.md) | read | List members in a Mode workspace. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reports For Collection](actions/list-reports-for-collection.md) | GET | List reports in a specific Mode collection. |
+| [List Reports For Collection](actions/list-reports-for-collection.md) | read | List reports in a specific Mode collection. |
 

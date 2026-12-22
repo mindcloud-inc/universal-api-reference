@@ -7,19 +7,26 @@ These examples use the MindCloud API key and mintBlue connection described in [a
 Retrieves projects from mintBlue.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mintBlue/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mintBlue/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mintBlue/latest/actions/list-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mintBlue/actions/list-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,17 +64,19 @@ See the full [List Projects action reference](actions/list-projects.md), or [try
 Creates a new access token in mintBlue.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mintBlue/latest/actions/create-access-token" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mintBlue/actions/create-access-token/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "params.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "params.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mintBlue/latest/actions/create-access-token', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mintBlue/actions/create-access-token/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,7 +84,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mintBlue
   },
   body: JSON.stringify({
     connectionId,
-    "params.name": "Ava Chen"
+    arguments: {
+      "params.name": "Ava Chen"
+    }
   })
 });
 

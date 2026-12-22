@@ -3,39 +3,43 @@
 Moves a subscriber in AWeber.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/aWeber/latest/actions/move-subscriber
+POST https://connect.mindcloud.co/v2/universal/apps/aWeber/actions/move-subscriber/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AWeber `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AWeber `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/aWeber/latest/actions/move-subscriber" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aWeber/actions/move-subscriber/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "listId": "string",
-  "listLink": "https://example.com",
-  "subscriberId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "string",
+    "listId": "string",
+    "listLink": "https://example.com",
+    "subscriberId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/aWeber/latest/actions/move-subscriber', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aWeber/actions/move-subscriber/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "string",
-    "listId": "string",
-    "listLink": "https://example.com",
-    "subscriberId": "string"
+    arguments: {
+      "accountId": "string",
+      "listId": "string",
+      "listLink": "https://example.com",
+      "subscriberId": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

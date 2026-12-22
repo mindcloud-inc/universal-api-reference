@@ -3,29 +3,31 @@
 Creates a new lead in Vtiger CRM.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vtigerCRM/latest/actions/create-lead
+POST https://connect.mindcloud.co/v2/universal/apps/vtigerCRM/actions/create-lead/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vtiger CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vtiger CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vtigerCRM/latest/actions/create-lead" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vtigerCRM/actions/create-lead/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "element": {
-    "company": "MindCloud",
-    "lastname": "Default Lead",
-    "firstname": "Stage3"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "element": {
+      "company": "MindCloud",
+      "lastname": "Default Lead",
+      "firstname": "Stage3"
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vtigerCRM/latest/actions/create-lead', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vtigerCRM/actions/create-lead/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,7 +35,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vtigerCR
   },
   body: JSON.stringify({
     connectionId,
-    "element": {"company":"MindCloud","lastname":"Default Lead","firstname":"Stage3"}
+    arguments: {
+      "element": {"company":"MindCloud","lastname":"Default Lead","firstname":"Stage3"}
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

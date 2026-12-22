@@ -3,25 +3,27 @@
 This actions is used in conjunction with the Verify Webhook Endpoint action to register a webhook event in Ramp
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ramp/latest/actions/subscribe-to-events
+POST https://connect.mindcloud.co/v2/universal/apps/ramp/actions/subscribe-to-events/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ramp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ramp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ramp/latest/actions/subscribe-to-events" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ramp/actions/subscribe-to-events/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "endpointURL": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "endpointURL": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ramp/latest/actions/subscribe-to-events', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ramp/actions/subscribe-to-events/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ramp/lat
   },
   body: JSON.stringify({
     connectionId,
-    "endpointURL": "https://example.com"
+    arguments: {
+      "endpointURL": "https://example.com"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

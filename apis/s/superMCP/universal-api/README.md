@@ -10,95 +10,100 @@ Query live marketing, advertising, analytics, ecommerce, and CRM data from Super
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Info](actions/get-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/superMCP/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superMCP/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Discover Accounts](actions/discover-accounts.md) | GET |  |
+| [Discover Accounts](actions/discover-accounts.md) | read |  |
 
 ### Campaign
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Campaign](actions/create-campaign.md) | POST |  |
-| [Update Campaign](actions/update-campaign.md) | PUT |  |
+| [Create Campaign](actions/create-campaign.md) | create |  |
+| [Update Campaign](actions/update-campaign.md) | update |  |
 
 ### Campaign Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign Resources](actions/get-campaign-resources.md) | GET |  |
+| [Get Campaign Resources](actions/get-campaign-resources.md) | read |  |
 
 ### Data Source
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Discover Data Sources](actions/discover-data-sources.md) | GET |  |
+| [Discover Data Sources](actions/discover-data-sources.md) | read |  |
 
 ### Date Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Today](actions/get-today.md) | GET |  |
+| [Get Today](actions/get-today.md) | read |  |
 
 ### Documentation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get MCP Server Documentation](actions/get-mcp-server-documentation.md) | GET |  |
+| [Get MCP Server Documentation](actions/get-mcp-server-documentation.md) | read |  |
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Discover Fields](actions/discover-fields.md) | GET |  |
+| [Discover Fields](actions/discover-fields.md) | read |  |
 
 ### Health
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health Check](actions/health-check.md) | GET |  |
+| [Health Check](actions/health-check.md) | read |  |
 
 ### Hub Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Supermetrics Hub Resource](actions/get-supermetrics-hub-resource.md) | GET |  |
+| [Get Supermetrics Hub Resource](actions/get-supermetrics-hub-resource.md) | read |  |
 
 ### Marketing Data Query
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Marketing Data](actions/query-marketing-data.md) | GET |  |
+| [Query Marketing Data](actions/query-marketing-data.md) | read |  |
 
 ### Query Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Async Query Results](actions/get-async-query-results.md) | GET |  |
+| [Get Async Query Results](actions/get-async-query-results.md) | read |  |
 
 ### Support Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Contact Supermetrics](actions/contact-supermetrics.md) | POST |  |
+| [Contact Supermetrics](actions/contact-supermetrics.md) | create |  |
 
 ### User Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Info](actions/get-user-info.md) | GET |  |
+| [Get User Info](actions/get-user-info.md) | read |  |
 

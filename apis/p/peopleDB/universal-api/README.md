@@ -11,32 +11,39 @@ PeopleDB is a contact intelligence API for retrieving professional contact infor
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Contact Info by GitHub Username](actions/get-contact-info-by-git-hub-username.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/peopleDB/latest/actions/get-contact-info-by-git-hub-username?connectionId=$CONNECTION_ID&githubLogin=e.g.%20dhh" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/peopleDB/actions/get-contact-info-by-git-hub-username/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "githubLogin": "e.g. dhh"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact Info by GitHub ID](actions/get-contact-info-by-git-hub-id.md) | GET | Retrieves contact info from PeopleDB by GitHub ID. |
-| [Get Contact Info by GitHub Username](actions/get-contact-info-by-git-hub-username.md) | GET | Retrieves contact info from PeopleDB by GitHub username. |
-| [Get Contact Info by LinkedIn ID](actions/get-contact-info-by-linked-in-id.md) | GET | Retrieves contact info from PeopleDB by LinkedIn ID. |
-| [Get Contact Info by LinkedIn Username](actions/get-contact-info-by-linked-in-username.md) | GET | Retrieves contact info from PeopleDB by LinkedIn username. |
+| [Get Contact Info by GitHub ID](actions/get-contact-info-by-git-hub-id.md) | read | Retrieves contact info from PeopleDB by GitHub ID. |
+| [Get Contact Info by GitHub Username](actions/get-contact-info-by-git-hub-username.md) | read | Retrieves contact info from PeopleDB by GitHub username. |
+| [Get Contact Info by LinkedIn ID](actions/get-contact-info-by-linked-in-id.md) | read | Retrieves contact info from PeopleDB by LinkedIn ID. |
+| [Get Contact Info by LinkedIn Username](actions/get-contact-info-by-linked-in-username.md) | read | Retrieves contact info from PeopleDB by LinkedIn username. |
 
 ### Email Verification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Email Address](actions/validate-email-address.md) | GET | Validates an email address in PeopleDB. |
-| [Validate Email Address via POST](actions/validate-email-address-post.md) | POST | Validates an email address in PeopleDB via POST. |
+| [Validate Email Address](actions/validate-email-address.md) | read | Validates an email address in PeopleDB. |
+| [Validate Email Address via POST](actions/validate-email-address-post.md) | create | Validates an email address in PeopleDB via POST. |
 

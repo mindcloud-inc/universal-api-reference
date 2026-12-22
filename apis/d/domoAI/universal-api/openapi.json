@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/domoAI/latest/actions/create-image-to-video-task": {
+    "/v2/universal/apps/domoAI/actions/create-image-to-video-task/run": {
       "post": {
         "operationId": "domoAI.create-image-to-video-task",
         "summary": "Create Image to Video Task",
@@ -40,57 +40,65 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "model",
-                  "image.domoaiUri",
-                  "seconds"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "model": {
-                    "type": "string",
-                    "description": "The DomoAI image-to-video model version.",
-                    "enum": [
-                      "animate-2.4-advanced",
-                      "animate-2.4-faster"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "image.domoaiUri",
+                      "seconds"
                     ],
-                    "default": "animate-2.4-faster"
-                  },
-                  "image.domoaiUri": {
-                    "type": "string",
-                    "description": "A domoai_uri from the Upload File action."
-                  },
-                  "image.bytesBase64Encoded": {
-                    "type": "string",
-                    "description": "Base64-encoded image bytes.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "seconds": {
-                    "type": "number",
-                    "description": "Output video duration in seconds."
-                  },
-                  "prompt": {
-                    "type": "string",
-                    "description": "Optional text prompt describing the video style or motion."
-                  },
-                  "aspectRatio": {
-                    "type": "string",
-                    "description": "Output video aspect ratio.",
-                    "enum": [
-                      "16:9",
-                      "1:1",
-                      "3:4",
-                      "4:3",
-                      "9:16"
-                    ]
-                  },
-                  "callbackUrl": {
-                    "type": "string",
-                    "description": "Optional URL that DomoAI should notify when task status changes.",
-                    "x-mindcloud-advanced": true
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "description": "The DomoAI image-to-video model version.",
+                        "enum": [
+                          "animate-2.4-advanced",
+                          "animate-2.4-faster"
+                        ],
+                        "default": "animate-2.4-faster"
+                      },
+                      "image.domoaiUri": {
+                        "type": "string",
+                        "description": "A domoai_uri from the Upload File action."
+                      },
+                      "image.bytesBase64Encoded": {
+                        "type": "string",
+                        "description": "Base64-encoded image bytes.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "seconds": {
+                        "type": "number",
+                        "description": "Output video duration in seconds."
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "description": "Optional text prompt describing the video style or motion."
+                      },
+                      "aspectRatio": {
+                        "type": "string",
+                        "description": "Output video aspect ratio.",
+                        "enum": [
+                          "16:9",
+                          "1:1",
+                          "3:4",
+                          "4:3",
+                          "9:16"
+                        ]
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL that DomoAI should notify when task status changes.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -107,8 +115,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -133,121 +140,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/domoAI/latest/actions/create-talking-avatar-task": {
+    "/v2/universal/apps/domoAI/actions/create-talking-avatar-task/run": {
       "post": {
         "operationId": "domoAI.create-talking-avatar-task",
         "summary": "Create Talking Avatar Task",
@@ -267,73 +186,81 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "audio.domoaiUri",
-                  "seconds"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "audio.domoaiUri": {
-                    "type": "string",
-                    "description": "A domoai_uri for the driving audio file."
-                  },
-                  "audio.bytesBase64Encoded": {
-                    "type": "string",
-                    "description": "Base64-encoded audio bytes.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "image.domoaiUri": {
-                    "type": "string",
-                    "description": "Optional domoai_uri for the avatar source image."
-                  },
-                  "image.bytesBase64Encoded": {
-                    "type": "string",
-                    "description": "Optional base64-encoded avatar source image bytes.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "video.domoaiUri": {
-                    "type": "string",
-                    "description": "Optional domoai_uri for the avatar source video."
-                  },
-                  "video.bytesBase64Encoded": {
-                    "type": "string",
-                    "description": "Optional base64-encoded avatar source video bytes.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "seconds": {
-                    "type": "number",
-                    "description": "Output video duration in seconds."
-                  },
-                  "prompt": {
-                    "type": "string",
-                    "description": "Optional prompt for generation guidance."
-                  },
-                  "model": {
-                    "type": "string",
-                    "description": "The DomoAI talking-avatar model version.",
-                    "enum": [
-                      "talking-avatar-v1"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "audio.domoaiUri",
+                      "seconds"
                     ],
-                    "default": "talking-avatar-v1"
-                  },
-                  "aspectRatio": {
-                    "type": "string",
-                    "description": "Output video aspect ratio.",
-                    "enum": [
-                      "16:9",
-                      "1:1",
-                      "3:4",
-                      "4:3",
-                      "9:16"
-                    ]
-                  },
-                  "callbackUrl": {
-                    "type": "string",
-                    "description": "Optional URL that DomoAI should notify when task status changes.",
-                    "x-mindcloud-advanced": true
+                    "properties": {
+                      "audio.domoaiUri": {
+                        "type": "string",
+                        "description": "A domoai_uri for the driving audio file."
+                      },
+                      "audio.bytesBase64Encoded": {
+                        "type": "string",
+                        "description": "Base64-encoded audio bytes.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "image.domoaiUri": {
+                        "type": "string",
+                        "description": "Optional domoai_uri for the avatar source image."
+                      },
+                      "image.bytesBase64Encoded": {
+                        "type": "string",
+                        "description": "Optional base64-encoded avatar source image bytes.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "video.domoaiUri": {
+                        "type": "string",
+                        "description": "Optional domoai_uri for the avatar source video."
+                      },
+                      "video.bytesBase64Encoded": {
+                        "type": "string",
+                        "description": "Optional base64-encoded avatar source video bytes.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "seconds": {
+                        "type": "number",
+                        "description": "Output video duration in seconds."
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "description": "Optional prompt for generation guidance."
+                      },
+                      "model": {
+                        "type": "string",
+                        "description": "The DomoAI talking-avatar model version.",
+                        "enum": [
+                          "talking-avatar-v1"
+                        ],
+                        "default": "talking-avatar-v1"
+                      },
+                      "aspectRatio": {
+                        "type": "string",
+                        "description": "Output video aspect ratio.",
+                        "enum": [
+                          "16:9",
+                          "1:1",
+                          "3:4",
+                          "4:3",
+                          "9:16"
+                        ]
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL that DomoAI should notify when task status changes.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -350,8 +277,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -376,121 +302,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/domoAI/latest/actions/create-template-to-video-task": {
+    "/v2/universal/apps/domoAI/actions/create-template-to-video-task/run": {
       "post": {
         "operationId": "domoAI.create-template-to-video-task",
         "summary": "Create Template to Video Task",
@@ -510,64 +348,72 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "template",
-                  "images[].domoaiUri",
-                  "seconds"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "template": {
-                    "type": "string",
-                    "description": "The DomoAI template preset to use.",
-                    "enum": [
-                      "360_view",
-                      "crane_up",
-                      "french_kiss",
-                      "groove_dance",
-                      "hug",
-                      "kiss",
-                      "kissing_screen",
-                      "looping_animation",
-                      "zoom_in",
-                      "zoom_out"
-                    ]
-                  },
-                  "images[].domoaiUri": {
-                    "type": "string",
-                    "description": "A domoai_uri from the Upload File action."
-                  },
-                  "images[].bytesBase64Encoded": {
-                    "type": "string",
-                    "description": "Base64-encoded image bytes for the template input image.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "seconds": {
-                    "type": "number",
-                    "description": "Output video duration in seconds."
-                  },
-                  "prompt": {
-                    "type": "string",
-                    "description": "Optional prompt to guide the template animation."
-                  },
-                  "aspectRatio": {
-                    "type": "string",
-                    "description": "Output video aspect ratio.",
-                    "enum": [
-                      "16:9",
-                      "1:1",
-                      "3:4",
-                      "4:3",
-                      "9:16"
-                    ]
-                  },
-                  "callbackUrl": {
-                    "type": "string",
-                    "description": "Optional URL that DomoAI should notify when task status changes.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "template",
+                      "images[].domoaiUri",
+                      "seconds"
+                    ],
+                    "properties": {
+                      "template": {
+                        "type": "string",
+                        "description": "The DomoAI template preset to use.",
+                        "enum": [
+                          "360_view",
+                          "crane_up",
+                          "french_kiss",
+                          "groove_dance",
+                          "hug",
+                          "kiss",
+                          "kissing_screen",
+                          "looping_animation",
+                          "zoom_in",
+                          "zoom_out"
+                        ]
+                      },
+                      "images[].domoaiUri": {
+                        "type": "string",
+                        "description": "A domoai_uri from the Upload File action."
+                      },
+                      "images[].bytesBase64Encoded": {
+                        "type": "string",
+                        "description": "Base64-encoded image bytes for the template input image.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "seconds": {
+                        "type": "number",
+                        "description": "Output video duration in seconds."
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "description": "Optional prompt to guide the template animation."
+                      },
+                      "aspectRatio": {
+                        "type": "string",
+                        "description": "Output video aspect ratio.",
+                        "enum": [
+                          "16:9",
+                          "1:1",
+                          "3:4",
+                          "4:3",
+                          "9:16"
+                        ]
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL that DomoAI should notify when task status changes.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -584,8 +430,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -610,121 +455,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/domoAI/latest/actions/create-text-to-video-task": {
+    "/v2/universal/apps/domoAI/actions/create-text-to-video-task/run": {
       "post": {
         "operationId": "domoAI.create-text-to-video-task",
         "summary": "Create Text to Video Task",
@@ -744,60 +501,68 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "prompt",
-                  "seconds"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "prompt": {
-                    "type": "string",
-                    "description": "The text prompt that describes the video to generate."
-                  },
-                  "seconds": {
-                    "type": "number",
-                    "description": "Output video duration in seconds."
-                  },
-                  "model": {
-                    "type": "string",
-                    "description": "The DomoAI text-to-video model version.",
-                    "enum": [
-                      "t2v-2.4-advanced",
-                      "t2v-2.4-faster"
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "prompt",
+                      "seconds"
                     ],
-                    "default": "t2v-2.4-faster"
-                  },
-                  "style": {
-                    "type": "string",
-                    "description": "Optional visual style preset.",
-                    "enum": [
-                      "90s_style",
-                      "cartoon_game",
-                      "flat_color_anime",
-                      "japanese_anime",
-                      "pixel",
-                      "realistic"
-                    ]
-                  },
-                  "aspectRatio": {
-                    "type": "string",
-                    "description": "Output video aspect ratio.",
-                    "enum": [
-                      "16:9",
-                      "1:1",
-                      "3:4",
-                      "4:3",
-                      "9:16"
-                    ],
-                    "default": "1:1"
-                  },
-                  "callbackUrl": {
-                    "type": "string",
-                    "description": "Optional URL that DomoAI should notify when task status changes.",
-                    "x-mindcloud-advanced": true
+                    "properties": {
+                      "prompt": {
+                        "type": "string",
+                        "description": "The text prompt that describes the video to generate."
+                      },
+                      "seconds": {
+                        "type": "number",
+                        "description": "Output video duration in seconds."
+                      },
+                      "model": {
+                        "type": "string",
+                        "description": "The DomoAI text-to-video model version.",
+                        "enum": [
+                          "t2v-2.4-advanced",
+                          "t2v-2.4-faster"
+                        ],
+                        "default": "t2v-2.4-faster"
+                      },
+                      "style": {
+                        "type": "string",
+                        "description": "Optional visual style preset.",
+                        "enum": [
+                          "90s_style",
+                          "cartoon_game",
+                          "flat_color_anime",
+                          "japanese_anime",
+                          "pixel",
+                          "realistic"
+                        ]
+                      },
+                      "aspectRatio": {
+                        "type": "string",
+                        "description": "Output video aspect ratio.",
+                        "enum": [
+                          "16:9",
+                          "1:1",
+                          "3:4",
+                          "4:3",
+                          "9:16"
+                        ],
+                        "default": "1:1"
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL that DomoAI should notify when task status changes.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -814,8 +579,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -840,121 +604,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/domoAI/latest/actions/create-video-to-video-task": {
+    "/v2/universal/apps/domoAI/actions/create-video-to-video-task/run": {
       "post": {
         "operationId": "domoAI.create-video-to-video-task",
         "summary": "Create Video to Video Task",
@@ -974,62 +650,70 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "model",
-                  "video.domoaiUri",
-                  "seconds"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "model": {
-                    "type": "string",
-                    "description": "The DomoAI video-to-video model version.",
-                    "enum": [
-                      "anime-v1.2",
-                      "anime-v10",
-                      "anime-v5.5",
-                      "anime-v9.1",
-                      "illustration-v19",
-                      "illustration-v20",
-                      "illustration-v8.1",
-                      "illustration-v9.1"
-                    ]
-                  },
-                  "video.domoaiUri": {
-                    "type": "string",
-                    "description": "A domoai_uri from the Upload File action."
-                  },
-                  "video.bytesBase64Encoded": {
-                    "type": "string",
-                    "description": "Base64-encoded video bytes.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "seconds": {
-                    "type": "number",
-                    "description": "Output video duration in seconds."
-                  },
-                  "prompt": {
-                    "type": "string",
-                    "description": "Optional prompt describing the desired style transformation."
-                  },
-                  "aspectRatio": {
-                    "type": "string",
-                    "description": "Output video aspect ratio.",
-                    "enum": [
-                      "16:9",
-                      "1:1",
-                      "3:4",
-                      "4:3",
-                      "9:16"
-                    ]
-                  },
-                  "callbackUrl": {
-                    "type": "string",
-                    "description": "Optional URL that DomoAI should notify when task status changes.",
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "video.domoaiUri",
+                      "seconds"
+                    ],
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "description": "The DomoAI video-to-video model version.",
+                        "enum": [
+                          "anime-v1.2",
+                          "anime-v10",
+                          "anime-v5.5",
+                          "anime-v9.1",
+                          "illustration-v19",
+                          "illustration-v20",
+                          "illustration-v8.1",
+                          "illustration-v9.1"
+                        ]
+                      },
+                      "video.domoaiUri": {
+                        "type": "string",
+                        "description": "A domoai_uri from the Upload File action."
+                      },
+                      "video.bytesBase64Encoded": {
+                        "type": "string",
+                        "description": "Base64-encoded video bytes.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "seconds": {
+                        "type": "number",
+                        "description": "Output video duration in seconds."
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "description": "Optional prompt describing the desired style transformation."
+                      },
+                      "aspectRatio": {
+                        "type": "string",
+                        "description": "Output video aspect ratio.",
+                        "enum": [
+                          "16:9",
+                          "1:1",
+                          "3:4",
+                          "4:3",
+                          "9:16"
+                        ]
+                      },
+                      "callbackUrl": {
+                        "type": "string",
+                        "description": "Optional URL that DomoAI should notify when task status changes.",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1046,8 +730,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1072,122 +755,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/domoAI/latest/actions/get-task": {
-      "get": {
+    "/v2/universal/apps/domoAI/actions/get-task/run": {
+      "post": {
         "operationId": "domoAI.get-task",
         "summary": "Get Task",
         "description": "Retrieves task status and outputs from DomoAI.",
@@ -1199,36 +794,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "taskId",
-            "in": "query",
-            "required": true,
-            "description": "The DomoAI task ID to retrieve.",
-            "schema": {
-              "type": "string",
-              "description": "The DomoAI task ID to retrieve."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "taskId"
+                    ],
+                    "properties": {
+                      "taskId": {
+                        "type": "string",
+                        "description": "The DomoAI task ID to retrieve."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1238,8 +840,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1264,121 +865,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/domoAI/latest/actions/upload-file": {
+    "/v2/universal/apps/domoAI/actions/upload-file/run": {
       "post": {
         "operationId": "domoAI.upload-file",
         "summary": "Upload File",
@@ -1398,17 +911,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "filename"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "filename": {
-                    "type": "string",
-                    "description": "The filename DomoAI should use for the upload slot."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "filename"
+                    ],
+                    "properties": {
+                      "filename": {
+                        "type": "string",
+                        "description": "The filename DomoAI should use for the upload slot."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1425,8 +946,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1468,122 +988,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

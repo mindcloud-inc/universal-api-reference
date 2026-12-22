@@ -3,28 +3,38 @@
 Retrieves a template by inspection in SafetyCulture.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/safetyCulture/latest/actions/get-template-by-inspection
+POST https://connect.mindcloud.co/v2/universal/apps/safetyCulture/actions/get-template-by-inspection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SafetyCulture `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SafetyCulture `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/safetyCulture/latest/actions/get-template-by-inspection?connectionId=$CONNECTION_ID&inspectionId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/safetyCulture/actions/get-template-by-inspection/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inspectionId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "inspectionId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/safetyCulture/latest/actions/get-template-by-inspection?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/safetyCulture/actions/get-template-by-inspection/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "inspectionId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

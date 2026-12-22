@@ -3,35 +3,39 @@
 Adds a collaborator to a goal in Asana.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/add-a-collaborator-to-a-goal
+POST https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/add-a-collaborator-to-a-goal/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/add-a-collaborator-to-a-goal" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/add-a-collaborator-to-a-goal/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dataFollowers": "string",
-  "goalGid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dataFollowers": "string",
+    "goalGid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/add-a-collaborator-to-a-goal', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/add-a-collaborator-to-a-goal/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "dataFollowers": "string",
-    "goalGid": "string"
+    arguments: {
+      "dataFollowers": "string",
+      "goalGid": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

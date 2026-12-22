@@ -11,64 +11,71 @@ Catalog Machine helps teams manage product catalogs and automate product, order,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/catalogMachine/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/catalogMachine/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (13)
 
 ### Catalog
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Catalogs](actions/list-catalogs.md) | GET | Retrieves all catalogs from Catalog Machine. |
-| [Rebuild Catalog PDF](actions/rebuild-catalog-pdf.md) | POST | Starts a catalog PDF rebuild job in Catalog Machine. |
+| [List Catalogs](actions/list-catalogs.md) | read | Retrieves all catalogs from Catalog Machine. |
+| [Rebuild Catalog PDF](actions/rebuild-catalog-pdf.md) | create | Starts a catalog PDF rebuild job in Catalog Machine. |
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Categories](actions/list-categories.md) | GET | Retrieves all categories from Catalog Machine. |
+| [List Categories](actions/list-categories.md) | read | Retrieves all categories from Catalog Machine. |
 
 ### Csv
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import CSV Content](actions/import-csv-content.md) | POST | Starts a CSV import job in Catalog Machine. |
+| [Import CSV Content](actions/import-csv-content.md) | create | Starts a CSV import job in Catalog Machine. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Import Job Status](actions/get-import-job-status.md) | GET | Retrieves import job status from Catalog Machine. |
+| [Get Import Job Status](actions/get-import-job-status.md) | read | Retrieves import job status from Catalog Machine. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Orders](actions/list-orders.md) | GET | Retrieves all orders from Catalog Machine. |
+| [List Orders](actions/list-orders.md) | read | Retrieves all orders from Catalog Machine. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Product](actions/delete-product.md) | DELETE | Deletes a product from Catalog Machine. |
-| [Delete Products (Bulk)](actions/delete-products-bulk.md) | DELETE | Deletes multiple products from Catalog Machine. |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product by code from Catalog Machine. |
-| [List Products](actions/list-products.md) | GET | Retrieves all products from Catalog Machine. |
-| [Upsert Product](actions/upsert-product.md) | PUT | Creates or updates a product in Catalog Machine. |
-| [Upsert Products (Bulk)](actions/upsert-products-bulk.md) | PUT | Creates or updates multiple products in Catalog Machine. |
+| [Delete Product](actions/delete-product.md) | delete | Deletes a product from Catalog Machine. |
+| [Delete Products (Bulk)](actions/delete-products-bulk.md) | delete | Deletes multiple products from Catalog Machine. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product by code from Catalog Machine. |
+| [List Products](actions/list-products.md) | read | Retrieves all products from Catalog Machine. |
+| [Upsert Product](actions/upsert-product.md) | update | Creates or updates a product in Catalog Machine. |
+| [Upsert Products (Bulk)](actions/upsert-products-bulk.md) | update | Creates or updates multiple products in Catalog Machine. |
 
 ### Shopify
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Start Shopify Import](actions/start-shopify-import.md) | POST | Starts a Shopify import job in Catalog Machine. |
+| [Start Shopify Import](actions/start-shopify-import.md) | create | Starts a Shopify import job in Catalog Machine. |
 

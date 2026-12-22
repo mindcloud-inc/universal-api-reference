@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ContactOut connection described in 
 Retrieves API usage stats for a month in ContactOut.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/contactOut/latest/actions/get-api-usage-stats?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/contactOut/actions/get-api-usage-stats/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/contactOut/latest/actions/get-api-usage-stats?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/contactOut/actions/get-api-usage-stats/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -65,17 +72,19 @@ See the full [Get API Usage Stats action reference](actions/get-api-usage-stats.
 Creates a batch email verification job in ContactOut.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/contactOut/latest/actions/queue-batch-email-verification" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/contactOut/actions/queue-batch-email-verification/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "emails": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/contactOut/latest/actions/queue-batch-email-verification', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/contactOut/actions/queue-batch-email-verification/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -83,7 +92,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/contactO
   },
   body: JSON.stringify({
     connectionId,
-    "emails": "ava@example.com"
+    arguments: {
+      "emails": "ava@example.com"
+    }
   })
 });
 

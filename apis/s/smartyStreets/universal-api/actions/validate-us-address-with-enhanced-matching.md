@@ -3,28 +3,38 @@
 Retrieves US address validation details from Smarty-streets using enhanced matching.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/validate-us-address-with-enhanced-matching
+POST https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/validate-us-address-with-enhanced-matching/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Smarty-streets `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Smarty-streets `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/validate-us-address-with-enhanced-matching?connectionId=$CONNECTION_ID&street=1%20Santa%20Claus%20Ln%2C%20North%20Pole%2C%20AK" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/validate-us-address-with-enhanced-matching/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "street": "1 Santa Claus Ln, North Pole, AK"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "street": "1 Santa Claus Ln, North Pole, AK"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/validate-us-address-with-enhanced-matching?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/validate-us-address-with-enhanced-matching/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "street": "1 Santa Claus Ln, North Pole, AK"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

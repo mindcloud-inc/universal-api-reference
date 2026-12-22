@@ -11,70 +11,75 @@ Upload audio, video, or text to Speak Ai, retrieve transcripts and insights, man
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Request Access Token](actions/request-access-token.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/speakAi/latest/actions/request-access-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/speakAi/actions/request-access-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Export Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Content](actions/export-content.md) | POST | Creates a content export in Speak Ai. |
+| [Export Content](actions/export-content.md) | create | Creates a content export in Speak Ai. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Media](actions/delete-media.md) | DELETE | Deletes an existing media item from Speak Ai. |
-| [Get Media Insight](actions/get-media-insight.md) | GET | Retrieves media insights from Speak Ai. |
-| [Get Media Status](actions/get-media-status.md) | GET | Retrieves media status details from Speak Ai. |
-| [Get Media Transcript](actions/get-media-transcript.md) | GET | Retrieves a media transcript from Speak Ai. |
-| [Get Upload Signed URL](actions/get-upload-signed-url.md) | GET | Retrieves an upload signed URL from Speak Ai. |
-| [List Media](actions/list-media.md) | GET | Retrieves media from Speak Ai. |
-| [Update Media](actions/update-media.md) | PUT | Updates an existing media item in Speak Ai. |
-| [Update Media Speakers](actions/update-media-speakers.md) | PUT | Updates transcript speaker names in Speak Ai. |
-| [Upload Media](actions/upload-media.md) | POST | Creates a media file in Speak Ai. |
+| [Delete Media](actions/delete-media.md) | delete | Deletes an existing media item from Speak Ai. |
+| [Get Media Insight](actions/get-media-insight.md) | read | Retrieves media insights from Speak Ai. |
+| [Get Media Status](actions/get-media-status.md) | read | Retrieves media status details from Speak Ai. |
+| [Get Media Transcript](actions/get-media-transcript.md) | read | Retrieves a media transcript from Speak Ai. |
+| [Get Upload Signed URL](actions/get-upload-signed-url.md) | read | Retrieves an upload signed URL from Speak Ai. |
+| [List Media](actions/list-media.md) | read | Retrieves media from Speak Ai. |
+| [Update Media](actions/update-media.md) | update | Updates an existing media item in Speak Ai. |
+| [Update Media Speakers](actions/update-media-speakers.md) | update | Updates transcript speaker names in Speak Ai. |
+| [Upload Media](actions/upload-media.md) | create | Creates a media file in Speak Ai. |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST | Creates a folder in Speak Ai. |
-| [Delete Folder](actions/delete-folder.md) | DELETE | Deletes an existing folder from Speak Ai. |
-| [Get Folder](actions/get-folder.md) | GET | Retrieves folder details from Speak Ai. |
-| [List Folders](actions/list-folders.md) | GET | Retrieves folders from Speak Ai. |
-| [Update Folder](actions/update-folder.md) | PUT | Updates an existing folder in Speak Ai. |
+| [Create Folder](actions/create-folder.md) | create | Creates a folder in Speak Ai. |
+| [Delete Folder](actions/delete-folder.md) | delete | Deletes an existing folder from Speak Ai. |
+| [Get Folder](actions/get-folder.md) | read | Retrieves folder details from Speak Ai. |
+| [List Folders](actions/list-folders.md) | read | Retrieves folders from Speak Ai. |
+| [Update Folder](actions/update-folder.md) | update | Updates an existing folder in Speak Ai. |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Text Note](actions/create-text-note.md) | POST | Creates a text note in Speak Ai. |
-| [Delete Text Note](actions/delete-text-note.md) | DELETE | Deletes an existing text note from Speak Ai. |
-| [Get Text Insight](actions/get-text-insight.md) | GET | Retrieves text insights from Speak Ai. |
-| [Reanalyze Text](actions/reanalyze-text.md) | PUT |  |
-| [Update Text Note](actions/update-text-note.md) | PUT | Updates an existing text note in Speak Ai. |
+| [Create Text Note](actions/create-text-note.md) | create | Creates a text note in Speak Ai. |
+| [Delete Text Note](actions/delete-text-note.md) | delete | Deletes an existing text note from Speak Ai. |
+| [Get Text Insight](actions/get-text-insight.md) | read | Retrieves text insights from Speak Ai. |
+| [Reanalyze Text](actions/reanalyze-text.md) | update |  |
+| [Update Text Note](actions/update-text-note.md) | update | Updates an existing text note in Speak Ai. |
 
 ### Recordings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Recorder](actions/create-recorder.md) | POST | Creates a recorder in Speak Ai. |
-| [Get Recorder](actions/get-recorder.md) | GET | Retrieves recorder details from Speak Ai. |
-| [List Recorders](actions/list-recorders.md) | GET | Retrieves recorders from Speak Ai. |
+| [Create Recorder](actions/create-recorder.md) | create | Creates a recorder in Speak Ai. |
+| [Get Recorder](actions/get-recorder.md) | read | Retrieves recorder details from Speak Ai. |
+| [List Recorders](actions/list-recorders.md) | read | Retrieves recorders from Speak Ai. |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request Access Token](actions/request-access-token.md) | GET | Requests an access token from Speak Ai. |
+| [Request Access Token](actions/request-access-token.md) | read | Requests an access token from Speak Ai. |
 

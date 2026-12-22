@@ -11,160 +11,167 @@ Access authoritative National Park Service data and content about parks, alerts,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Parks](actions/list-parks.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nationalParkService/latest/actions/list-parks?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nationalParkService/actions/list-parks/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Activities](actions/list-activities.md) | GET | Retrieves activities from National Park Service. |
+| [List Activities](actions/list-activities.md) | read | Retrieves activities from National Park Service. |
 
 ### Alert
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Alerts](actions/list-alerts.md) | GET | Retrieves alerts from National Park Service. |
+| [List Alerts](actions/list-alerts.md) | read | Retrieves alerts from National Park Service. |
 
 ### Amenity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Amenities](actions/list-amenities.md) | GET | Retrieves amenities from National Park Service. |
+| [List Amenities](actions/list-amenities.md) | read | Retrieves amenities from National Park Service. |
 
 ### Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Articles](actions/list-articles.md) | GET | Retrieves articles from National Park Service. |
+| [List Articles](actions/list-articles.md) | read | Retrieves articles from National Park Service. |
 
 ### Audio
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Audio](actions/list-audio.md) | GET | Retrieves audio resources from National Park Service. |
+| [List Audio](actions/list-audio.md) | read | Retrieves audio resources from National Park Service. |
 
 ### Campground
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campgrounds](actions/list-campgrounds.md) | GET | Retrieves campgrounds from National Park Service. |
+| [List Campgrounds](actions/list-campgrounds.md) | read | Retrieves campgrounds from National Park Service. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Events](actions/list-events.md) | GET | Retrieves events from National Park Service. |
+| [List Events](actions/list-events.md) | read | Retrieves events from National Park Service. |
 
 ### Fee Or Pass
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Fees And Passes](actions/list-fees-and-passes.md) | GET | Retrieves fees and passes from National Park Service. |
+| [List Fees And Passes](actions/list-fees-and-passes.md) | read | Retrieves fees and passes from National Park Service. |
 
 ### Gallery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Galleries](actions/list-galleries.md) | GET | Retrieves galleries from National Park Service. |
+| [List Galleries](actions/list-galleries.md) | read | Retrieves galleries from National Park Service. |
 
 ### Gallery Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Gallery Assets](actions/list-gallery-assets.md) | GET | Retrieves gallery assets from National Park Service. |
+| [List Gallery Assets](actions/list-gallery-assets.md) | read | Retrieves gallery assets from National Park Service. |
 
 ### Lesson Plan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lesson Plans](actions/list-lesson-plans.md) | GET | Retrieves lesson plans from National Park Service. |
+| [List Lesson Plans](actions/list-lesson-plans.md) | read | Retrieves lesson plans from National Park Service. |
 
 ### News Release
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List News Releases](actions/list-news-releases.md) | GET | Retrieves news releases from National Park Service. |
+| [List News Releases](actions/list-news-releases.md) | read | Retrieves news releases from National Park Service. |
 
 ### Park
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Parks](actions/list-parks.md) | GET | Retrieves parks from National Park Service. |
+| [List Parks](actions/list-parks.md) | read | Retrieves parks from National Park Service. |
 
 ### Parking Lot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Parking Lots](actions/list-parking-lots.md) | GET | Retrieves parking lots from National Park Service. |
+| [List Parking Lots](actions/list-parking-lots.md) | read | Retrieves parking lots from National Park Service. |
 
 ### Passport Stamp Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Passport Stamp Locations](actions/list-passport-stamp-locations.md) | GET | Retrieves passport stamp locations from National Park Service. |
+| [List Passport Stamp Locations](actions/list-passport-stamp-locations.md) | read | Retrieves passport stamp locations from National Park Service. |
 
 ### Person Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List People](actions/list-people.md) | GET | Retrieves people from National Park Service. |
+| [List People](actions/list-people.md) | read | Retrieves people from National Park Service. |
 
 ### Place Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Places](actions/list-places.md) | GET | Retrieves places from National Park Service. |
+| [List Places](actions/list-places.md) | read | Retrieves places from National Park Service. |
 
 ### Road Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Road Events](actions/list-road-events.md) | GET | Retrieves road events from National Park Service. |
+| [List Road Events](actions/list-road-events.md) | read | Retrieves road events from National Park Service. |
 
 ### Thing To Do
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Things To Do](actions/list-things-to-do.md) | GET | Retrieves things to do from National Park Service. |
+| [List Things To Do](actions/list-things-to-do.md) | read | Retrieves things to do from National Park Service. |
 
 ### Topic
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Topics](actions/list-topics.md) | GET | Retrieves topics from National Park Service. |
+| [List Topics](actions/list-topics.md) | read | Retrieves topics from National Park Service. |
 
 ### Tour
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tours](actions/list-tours.md) | GET | Retrieves tours from National Park Service. |
+| [List Tours](actions/list-tours.md) | read | Retrieves tours from National Park Service. |
 
 ### Video
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Videos](actions/list-videos.md) | GET | Retrieves videos from National Park Service. |
+| [List Videos](actions/list-videos.md) | read | Retrieves videos from National Park Service. |
 
 ### Visitor Center
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Visitor Centers](actions/list-visitor-centers.md) | GET | Retrieves visitor centers from National Park Service. |
+| [List Visitor Centers](actions/list-visitor-centers.md) | read | Retrieves visitor centers from National Park Service. |
 
 ### Webcam
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webcams](actions/list-webcams.md) | GET | Retrieves webcams from National Park Service. |
+| [List Webcams](actions/list-webcams.md) | read | Retrieves webcams from National Park Service. |
 

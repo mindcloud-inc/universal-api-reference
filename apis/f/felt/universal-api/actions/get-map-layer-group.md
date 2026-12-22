@@ -3,29 +3,40 @@
 Retrieves a map layer group from Felt.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/felt/latest/actions/get-map-layer-group
+POST https://connect.mindcloud.co/v2/universal/apps/felt/actions/get-map-layer-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Felt `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Felt `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/felt/latest/actions/get-map-layer-group?connectionId=$CONNECTION_ID&mapId=string&layerGroupId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/felt/actions/get-map-layer-group/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mapId": "string",
+    "layerGroupId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "mapId": "string",
-  "layerGroupId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/felt/latest/actions/get-map-layer-group?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/felt/actions/get-map-layer-group/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "mapId": "string",
+      "layerGroupId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

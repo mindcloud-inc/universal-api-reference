@@ -3,26 +3,28 @@
 Creates a new Writeathon card with attachments.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/writeathon/latest/actions/create-card-with-attachments
+POST https://connect.mindcloud.co/v2/universal/apps/writeathon/actions/create-card-with-attachments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Writeathon `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Writeathon `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/writeathon/latest/actions/create-card-with-attachments" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/writeathon/actions/create-card-with-attachments/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "string",
-  "attachments": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "string",
+    "attachments": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/writeathon/latest/actions/create-card-with-attachments', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/writeathon/actions/create-card-with-attachments/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/writeath
   },
   body: JSON.stringify({
     connectionId,
-    "content": "string",
-    "attachments": "string"
+    arguments: {
+      "content": "string",
+      "attachments": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

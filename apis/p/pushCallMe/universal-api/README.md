@@ -11,23 +11,30 @@ Trigger short notification phone calls and retrieve call outcomes through the Pu
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Call Status](actions/get-call-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pushCallMe/latest/actions/get-call-status?connectionId=$CONNECTION_ID&requestId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pushCallMe/actions/get-call-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestId": "string"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Call Status](actions/get-call-status.md) | GET | Retrieves call status details from PushCallMe. |
-| [Make Phone Call](actions/make-phone-call.md) | POST | Creates a new phone call in PushCallMe. |
+| [Get Call Status](actions/get-call-status.md) | read | Retrieves call status details from PushCallMe. |
+| [Make Phone Call](actions/make-phone-call.md) | create | Creates a new phone call in PushCallMe. |
 

@@ -3,25 +3,27 @@
 Enriches a multi-source company in Coresignal.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/enrich-multi-source-company
+POST https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/enrich-multi-source-company/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Coresignal `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Coresignal `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/enrich-multi-source-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/enrich-multi-source-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "website": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "website": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/coresignal/latest/actions/enrich-multi-source-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coresignal/actions/enrich-multi-source-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/coresign
   },
   body: JSON.stringify({
     connectionId,
-    "website": "string"
+    arguments: {
+      "website": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

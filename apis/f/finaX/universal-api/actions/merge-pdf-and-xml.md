@@ -3,26 +3,28 @@
 Creates a ZUGFeRD PDF by merging PDF and XML in finaX.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/finaX/latest/actions/merge-pdf-and-xml
+POST https://connect.mindcloud.co/v2/universal/apps/finaX/actions/merge-pdf-and-xml/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a finaX `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a finaX `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/finaX/latest/actions/merge-pdf-and-xml" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finaX/actions/merge-pdf-and-xml/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "pdfFile": "string",
-  "xmlFile": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pdfFile": "string",
+    "xmlFile": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/finaX/latest/actions/merge-pdf-and-xml', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/finaX/actions/merge-pdf-and-xml/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/finaX/la
   },
   body: JSON.stringify({
     connectionId,
-    "pdfFile": "string",
-    "xmlFile": "string"
+    arguments: {
+      "pdfFile": "string",
+      "xmlFile": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

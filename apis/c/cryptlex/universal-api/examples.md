@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Cryptlex connection described in [a
 Retrieves products from Cryptlex.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cryptlex/latest/actions/list-products?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cryptlex/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cryptlex/latest/actions/list-products?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cryptlex/actions/list-products/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,17 +65,19 @@ See the full [List Products action reference](actions/list-products.md), or [try
 Creates a license in Cryptlex.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cryptlex/latest/actions/create-license" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cryptlex/actions/create-license/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "productId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "productId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cryptlex/latest/actions/create-license', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cryptlex/actions/create-license/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -74,7 +85,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cryptlex
   },
   body: JSON.stringify({
     connectionId,
-    "productId": "string"
+    arguments: {
+      "productId": "string"
+    }
   })
 });
 

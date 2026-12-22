@@ -3,41 +3,45 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/box/latest/actions/upload-part
+POST https://connect.mindcloud.co/v2/universal/apps/box/actions/upload-part/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Box `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Box `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/box/latest/actions/upload-part" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/box/actions/upload-part/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sessionId": "578EAA0B34295198B0E32B085769932C",
-  "partStart": "0",
-  "partEnd": "8388607",
-  "totalFileSize": "32000000",
-  "file": "SGVsbG8="
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sessionId": "578EAA0B34295198B0E32B085769932C",
+    "partStart": "0",
+    "partEnd": "8388607",
+    "totalFileSize": "32000000",
+    "file": "SGVsbG8="
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/box/latest/actions/upload-part', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/box/actions/upload-part/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "sessionId": "578EAA0B34295198B0E32B085769932C",
-    "partStart": "0",
-    "partEnd": "8388607",
-    "totalFileSize": "32000000",
-    "file": "SGVsbG8="
+    arguments: {
+      "sessionId": "578EAA0B34295198B0E32B085769932C",
+      "partStart": "0",
+      "partEnd": "8388607",
+      "totalFileSize": "32000000",
+      "file": "SGVsbG8="
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

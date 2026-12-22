@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PrintNode connection described in [
 Validates credentials with PrintNode without performing other actions.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/printNode/latest/actions/validate-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printNode/actions/validate-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/printNode/latest/actions/validate-credentials?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printNode/actions/validate-credentials/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,19 +53,21 @@ See the full [Validate Credentials action reference](actions/validate-credential
 Creates a new print job in PrintNode.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/printNode/latest/actions/create-print-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printNode/actions/create-print-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "printerId": 1,
-  "contentType": "string",
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "printerId": 1,
+    "contentType": "string",
+    "content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/printNode/latest/actions/create-print-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printNode/actions/create-print-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,9 +75,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/printNod
   },
   body: JSON.stringify({
     connectionId,
-    "printerId": 1,
-    "contentType": "string",
-    "content": "string"
+    arguments: {
+      "printerId": 1,
+      "contentType": "string",
+      "content": "string"
+    }
   })
 });
 

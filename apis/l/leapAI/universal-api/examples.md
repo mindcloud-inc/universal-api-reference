@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Leap AI connection described in [au
 Retrieves a workflow run from Leap AI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/leapAI/latest/actions/get-workflow-run?connectionId=$CONNECTION_ID&workflowRunId=runv2_8R8jNYkpBVLI4FqCJiJ5" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leapAI/actions/get-workflow-run/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowRunId": "runv2_8R8jNYkpBVLI4FqCJiJ5"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workflowRunId": "runv2_8R8jNYkpBVLI4FqCJiJ5"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/leapAI/latest/actions/get-workflow-run?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leapAI/actions/get-workflow-run/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workflowRunId": "runv2_8R8jNYkpBVLI4FqCJiJ5"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +63,19 @@ See the full [Get Workflow Run action reference](actions/get-workflow-run.md), o
 Runs a published workflow in Leap AI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/leapAI/latest/actions/run-workflow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/leapAI/actions/run-workflow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workflowId": "wkfv2_bZNg4zPR44mA"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workflowId": "wkfv2_bZNg4zPR44mA"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/leapAI/latest/actions/run-workflow', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/leapAI/actions/run-workflow/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +83,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/leapAI/l
   },
   body: JSON.stringify({
     connectionId,
-    "workflowId": "wkfv2_bZNg4zPR44mA"
+    arguments: {
+      "workflowId": "wkfv2_bZNg4zPR44mA"
+    }
   })
 });
 

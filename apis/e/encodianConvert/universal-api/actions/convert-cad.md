@@ -3,29 +3,31 @@
 Creates a converted file from a CAD file in Encodian - Convert.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-cad
+POST https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-cad/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian - Convert `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian - Convert `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-cad" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-cad/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "outputFormatParameter": "string",
-  "outputFilename": "Ava Chen",
-  "fileName": "Ava Chen",
-  "fileContent": "string",
-  "outputFormat": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "outputFormatParameter": "string",
+    "outputFilename": "Ava Chen",
+    "fileName": "Ava Chen",
+    "fileContent": "string",
+    "outputFormat": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-cad', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-cad/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "outputFormatParameter": "string",
-    "outputFilename": "Ava Chen",
-    "fileName": "Ava Chen",
-    "fileContent": "string",
-    "outputFormat": "string"
+    arguments: {
+      "outputFormatParameter": "string",
+      "outputFilename": "Ava Chen",
+      "fileName": "Ava Chen",
+      "fileContent": "string",
+      "outputFormat": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

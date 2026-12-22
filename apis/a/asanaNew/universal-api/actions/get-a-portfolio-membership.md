@@ -3,28 +3,38 @@
 Retrieves a portfolio membership from Asana.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/get-a-portfolio-membership
+POST https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/get-a-portfolio-membership/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/get-a-portfolio-membership?connectionId=$CONNECTION_ID&portfolioMembershipGid=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/get-a-portfolio-membership/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "portfolioMembershipGid": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "portfolioMembershipGid": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/get-a-portfolio-membership?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/get-a-portfolio-membership/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "portfolioMembershipGid": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

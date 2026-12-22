@@ -3,28 +3,38 @@
 Retrieves credential verification details from CommercioNetwork.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/commercioNetwork/latest/actions/verify-credentials
+POST https://connect.mindcloud.co/v2/universal/apps/commercioNetwork/actions/verify-credentials/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CommercioNetwork `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CommercioNetwork `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/commercioNetwork/latest/actions/verify-credentials?connectionId=$CONNECTION_ID&address=did%3Acom%3A..." \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/commercioNetwork/actions/verify-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "address": "did:com:..."
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "address": "did:com:..."
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/commercioNetwork/latest/actions/verify-credentials?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/commercioNetwork/actions/verify-credentials/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "address": "did:com:..."
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

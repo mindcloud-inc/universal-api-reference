@@ -11,63 +11,68 @@ Scrape websites and extract structured data with AI
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Credits](actions/get-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Crawltask
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SmartCrawler Status](actions/get-smartcrawler-status.md) | GET | Retrieves SmartCrawler task status from ScrapeGraphAI. |
-| [Start SmartCrawler](actions/start-smartcrawler.md) | POST | Starts a SmartCrawler crawl job in ScrapeGraphAI. |
+| [Get SmartCrawler Status](actions/get-smartcrawler-status.md) | read | Retrieves SmartCrawler task status from ScrapeGraphAI. |
+| [Start SmartCrawler](actions/start-smartcrawler.md) | create | Starts a SmartCrawler crawl job in ScrapeGraphAI. |
 
 ### Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Credits](actions/get-credits.md) | GET | Retrieves current credit balance from ScrapeGraphAI. |
+| [Get Credits](actions/get-credits.md) | read | Retrieves current credit balance from ScrapeGraphAI. |
 
 ### Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Submit Feedback](actions/submit-feedback.md) | POST | Submits rating feedback for a ScrapeGraphAI request. |
+| [Submit Feedback](actions/submit-feedback.md) | create | Submits rating feedback for a ScrapeGraphAI request. |
 
 ### Markdownifyrequest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Markdownify Status](actions/get-markdownify-status.md) | GET | Retrieves Markdownify request status from ScrapeGraphAI. |
-| [Start Markdownify](actions/start-markdownify.md) | POST | Starts a Markdownify conversion job in ScrapeGraphAI. |
+| [Get Markdownify Status](actions/get-markdownify-status.md) | read | Retrieves Markdownify request status from ScrapeGraphAI. |
+| [Start Markdownify](actions/start-markdownify.md) | create | Starts a Markdownify conversion job in ScrapeGraphAI. |
 
 ### Searchscraperrequest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SearchScraper Status](actions/get-searchscraper-status.md) | GET | Retrieves SearchScraper request status from ScrapeGraphAI. |
-| [Start SearchScraper](actions/start-searchscraper.md) | POST | Starts a SearchScraper search job in ScrapeGraphAI. |
+| [Get SearchScraper Status](actions/get-searchscraper-status.md) | read | Retrieves SearchScraper request status from ScrapeGraphAI. |
+| [Start SearchScraper](actions/start-searchscraper.md) | create | Starts a SearchScraper search job in ScrapeGraphAI. |
 
 ### Sitemaprequest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sitemap Status](actions/get-sitemap-status.md) | GET | Retrieves sitemap request status from ScrapeGraphAI. |
-| [Start Sitemap](actions/start-sitemap.md) | POST | Starts a sitemap extraction job in ScrapeGraphAI. |
+| [Get Sitemap Status](actions/get-sitemap-status.md) | read | Retrieves sitemap request status from ScrapeGraphAI. |
+| [Start Sitemap](actions/start-sitemap.md) | create | Starts a sitemap extraction job in ScrapeGraphAI. |
 
 ### Smartscraperrequest
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SmartScraper Status](actions/get-smartscraper-status.md) | GET | Retrieves SmartScraper request status from ScrapeGraphAI. |
-| [Start SmartScraper](actions/start-smartscraper.md) | POST | Starts a SmartScraper extraction job in ScrapeGraphAI. |
+| [Get SmartScraper Status](actions/get-smartscraper-status.md) | read | Retrieves SmartScraper request status from ScrapeGraphAI. |
+| [Start SmartScraper](actions/start-smartscraper.md) | create | Starts a SmartScraper extraction job in ScrapeGraphAI. |
 

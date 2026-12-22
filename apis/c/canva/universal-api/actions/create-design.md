@@ -3,25 +3,27 @@
 Creates a new design in Canva.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/canva/latest/actions/create-design
+POST https://connect.mindcloud.co/v2/universal/apps/canva/actions/create-design/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Canva `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Canva `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/canva/latest/actions/create-design" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/canva/actions/create-design/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "designType.type": "custom"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "designType.type": "custom"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/canva/latest/actions/create-design', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/canva/actions/create-design/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/canva/la
   },
   body: JSON.stringify({
     connectionId,
-    "designType.type": "custom"
+    arguments: {
+      "designType.type": "custom"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

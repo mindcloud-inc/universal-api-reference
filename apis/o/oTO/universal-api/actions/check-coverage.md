@@ -3,30 +3,42 @@
 Checks delivery coverage in the OTO API.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/oTO/latest/actions/check-coverage
+POST https://connect.mindcloud.co/v2/universal/apps/oTO/actions/check-coverage/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OTO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OTO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oTO/latest/actions/check-coverage?connectionId=$CONNECTION_ID&lat=string&lon=string&city=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oTO/actions/check-coverage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lat": "string",
+    "lon": "string",
+    "city": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "lat": "string",
-  "lon": "string",
-  "city": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/oTO/latest/actions/check-coverage?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oTO/actions/check-coverage/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "lat": "string",
+      "lon": "string",
+      "city": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

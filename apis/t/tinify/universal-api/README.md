@@ -11,30 +11,37 @@ Compress, convert, resize, preserve metadata, and store optimized AVIF, WebP, JP
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Download Optimized Image](actions/download-optimized-image.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tinify/latest/actions/download-optimized-image?connectionId=$CONNECTION_ID&outputId=zr1jp6xybr82ge0s683x67rgwsawjw4z" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tinify/actions/download-optimized-image/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "outputId": "zr1jp6xybr82ge0s683x67rgwsawjw4z"
+  }
+}'
 ```
 
 ## Actions (9)
 
 ### Image
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Compress Image From File](actions/compress-image-from-file.md) | POST | Compresses an uploaded image file in Tinify. |
-| [Compress Image From URL](actions/compress-image-from-url.md) | POST | Compresses an image from a URL in Tinify. |
-| [Convert Image](actions/convert-image.md) | PUT | Converts an optimized image in Tinify. |
-| [Convert Image With Background](actions/convert-image-with-background.md) | PUT | Converts an optimized image and fills its background in Tinify. |
-| [Download Optimized Image](actions/download-optimized-image.md) | GET | Downloads an optimized image from Tinify. |
-| [Preserve Metadata](actions/preserve-metadata.md) | PUT | Preserves metadata in an optimized image in Tinify. |
-| [Resize Image](actions/resize-image.md) | PUT | Resizes an optimized image in Tinify. |
-| [Store Image To Amazon S3](actions/store-image-to-amazon-s3.md) | POST | Stores an optimized image from Tinify in Amazon S3. |
-| [Store Image To Google Cloud Storage](actions/store-image-to-google-cloud-storage.md) | POST | Stores an optimized image from Tinify in Google Cloud Storage. |
+| [Compress Image From File](actions/compress-image-from-file.md) | create | Compresses an uploaded image file in Tinify. |
+| [Compress Image From URL](actions/compress-image-from-url.md) | create | Compresses an image from a URL in Tinify. |
+| [Convert Image](actions/convert-image.md) | update | Converts an optimized image in Tinify. |
+| [Convert Image With Background](actions/convert-image-with-background.md) | update | Converts an optimized image and fills its background in Tinify. |
+| [Download Optimized Image](actions/download-optimized-image.md) | read | Downloads an optimized image from Tinify. |
+| [Preserve Metadata](actions/preserve-metadata.md) | update | Preserves metadata in an optimized image in Tinify. |
+| [Resize Image](actions/resize-image.md) | update | Resizes an optimized image in Tinify. |
+| [Store Image To Amazon S3](actions/store-image-to-amazon-s3.md) | create | Stores an optimized image from Tinify in Amazon S3. |
+| [Store Image To Google Cloud Storage](actions/store-image-to-google-cloud-storage.md) | create | Stores an optimized image from Tinify in Google Cloud Storage. |
 

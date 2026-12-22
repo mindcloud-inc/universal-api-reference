@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/placker/latest/actions/mirror-card-to-card
+POST https://connect.mindcloud.co/v2/universal/apps/placker/actions/mirror-card-to-card/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Placker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Placker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/placker/latest/actions/mirror-card-to-card" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placker/actions/mirror-card-to-card/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "card": "123",
-  "list": "4"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "card": "123",
+    "list": "4"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/placker/latest/actions/mirror-card-to-card', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/placker/actions/mirror-card-to-card/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/placker/
   },
   body: JSON.stringify({
     connectionId,
-    "card": "123",
-    "list": "4"
+    arguments: {
+      "card": "123",
+      "list": "4"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

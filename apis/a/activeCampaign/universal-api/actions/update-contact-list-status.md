@@ -3,37 +3,41 @@
 Updates a contact's list status in ActiveCampaign.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/activeCampaign/latest/actions/update-contact-list-status
+POST https://connect.mindcloud.co/v2/universal/apps/activeCampaign/actions/update-contact-list-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ActiveCampaign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ActiveCampaign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/activeCampaign/latest/actions/update-contact-list-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/activeCampaign/actions/update-contact-list-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactList.list": "string",
-  "contactList.contact": "string",
-  "contactList.status": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactList.list": "string",
+    "contactList.contact": "string",
+    "contactList.status": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/activeCampaign/latest/actions/update-contact-list-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/activeCampaign/actions/update-contact-list-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "contactList.list": "string",
-    "contactList.contact": "string",
-    "contactList.status": "string"
+    arguments: {
+      "contactList.list": "string",
+      "contactList.contact": "string",
+      "contactList.status": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

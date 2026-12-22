@@ -3,27 +3,29 @@
 Creates a new course in TrainerCentral.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/trainerCentral/latest/actions/create-course
+POST https://connect.mindcloud.co/v2/universal/apps/trainerCentral/actions/create-course/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TrainerCentral `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TrainerCentral `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/trainerCentral/latest/actions/create-course" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trainerCentral/actions/create-course/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "course.courseName": "Ava Chen",
-  "course.subTitle": "string",
-  "course.description": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "course.courseName": "Ava Chen",
+    "course.subTitle": "string",
+    "course.description": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trainerCentral/latest/actions/create-course', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trainerCentral/actions/create-course/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/trainerC
   },
   body: JSON.stringify({
     connectionId,
-    "course.courseName": "Ava Chen",
-    "course.subTitle": "string",
-    "course.description": "string"
+    arguments: {
+      "course.courseName": "Ava Chen",
+      "course.subTitle": "string",
+      "course.description": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

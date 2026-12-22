@@ -11,83 +11,88 @@ OneHash Chat is a customer support workspace built on the Chatwoot API contract.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Details](actions/get-account-details.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/oneHash/latest/actions/get-account-details?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneHash/actions/get-account-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (37)
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Details](actions/get-account-details.md) | GET | Retrieves account details from OneHash. |
+| [Get Account Details](actions/get-account-details.md) | read | Retrieves account details from OneHash. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a new contact in OneHash. |
-| [Create Contact Inbox](actions/create-contact-inbox.md) | POST | Creates a contact inbox in OneHash. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes an existing contact from OneHash. |
-| [Filter Contacts](actions/filter-contacts.md) | GET | Finds contacts in OneHash using filters. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from OneHash. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contacts from OneHash. |
-| [Search Contacts](actions/search-contacts.md) | GET | Finds contacts in OneHash by email address. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates an existing contact in OneHash. |
+| [Create Contact](actions/create-contact.md) | create | Creates a new contact in OneHash. |
+| [Create Contact Inbox](actions/create-contact-inbox.md) | create | Creates a contact inbox in OneHash. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes an existing contact from OneHash. |
+| [Filter Contacts](actions/filter-contacts.md) | read | Finds contacts in OneHash using filters. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from OneHash. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contacts from OneHash. |
+| [Search Contacts](actions/search-contacts.md) | read | Finds contacts in OneHash by email address. |
+| [Update Contact](actions/update-contact.md) | update | Updates an existing contact in OneHash. |
 
 ### Conversations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Conversation](actions/assign-conversation.md) | PUT | Updates a conversation assignment in OneHash. |
-| [Create Conversation](actions/create-conversation.md) | POST | Creates a new conversation in OneHash. |
-| [Filter Conversations](actions/filter-conversations.md) | GET | Finds conversations in OneHash using filters. |
-| [Get Conversation](actions/get-conversation.md) | GET | Retrieves a conversation from OneHash. |
-| [Get Conversation Counts](actions/get-conversation-counts.md) | GET | Retrieves conversation counts from OneHash. |
-| [List Contact Conversations](actions/list-contact-conversations.md) | GET | Retrieves a contact's conversations from OneHash. |
-| [List Conversations](actions/list-conversations.md) | GET | Retrieves conversations from OneHash. |
-| [Toggle Conversation Priority](actions/toggle-conversation-priority.md) | PUT | Updates conversation priority in OneHash. |
-| [Toggle Conversation Status](actions/toggle-conversation-status.md) | PUT | Updates conversation status in OneHash. |
-| [Toggle Conversation Typing Status](actions/toggle-conversation-typing-status.md) | PUT | Updates conversation typing status in OneHash. |
-| [Update Conversation](actions/update-conversation.md) | PUT | Updates an existing conversation in OneHash. |
-| [Update Conversation Custom Attributes](actions/update-conversation-custom-attributes.md) | PUT | Updates conversation custom attributes in OneHash. |
+| [Assign Conversation](actions/assign-conversation.md) | update | Updates a conversation assignment in OneHash. |
+| [Create Conversation](actions/create-conversation.md) | create | Creates a new conversation in OneHash. |
+| [Filter Conversations](actions/filter-conversations.md) | read | Finds conversations in OneHash using filters. |
+| [Get Conversation](actions/get-conversation.md) | read | Retrieves a conversation from OneHash. |
+| [Get Conversation Counts](actions/get-conversation-counts.md) | read | Retrieves conversation counts from OneHash. |
+| [List Contact Conversations](actions/list-contact-conversations.md) | read | Retrieves a contact's conversations from OneHash. |
+| [List Conversations](actions/list-conversations.md) | read | Retrieves conversations from OneHash. |
+| [Toggle Conversation Priority](actions/toggle-conversation-priority.md) | update | Updates conversation priority in OneHash. |
+| [Toggle Conversation Status](actions/toggle-conversation-status.md) | update | Updates conversation status in OneHash. |
+| [Toggle Conversation Typing Status](actions/toggle-conversation-typing-status.md) | update | Updates conversation typing status in OneHash. |
+| [Update Conversation](actions/update-conversation.md) | update | Updates an existing conversation in OneHash. |
+| [Update Conversation Custom Attributes](actions/update-conversation-custom-attributes.md) | update | Updates conversation custom attributes in OneHash. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Conversation Reporting Events](actions/get-conversation-reporting-events.md) | GET | Retrieves conversation reporting events from OneHash. |
+| [Get Conversation Reporting Events](actions/get-conversation-reporting-events.md) | read | Retrieves conversation reporting events from OneHash. |
 
 ### Labels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Contact Labels](actions/add-contact-labels.md) | PUT | Updates a contact's labels in OneHash. |
-| [Add Conversation Labels](actions/add-conversation-labels.md) | PUT | Updates a conversation's labels in OneHash. |
-| [Create Label](actions/create-label.md) | POST | Creates a new label in OneHash. |
-| [Delete Label](actions/delete-label.md) | DELETE | Deletes an existing label from OneHash. |
-| [Get Label](actions/get-label.md) | GET | Retrieves a label from OneHash. |
-| [List Contact Labels](actions/list-contact-labels.md) | GET | Retrieves a contact's labels from OneHash. |
-| [List Conversation Labels](actions/list-conversation-labels.md) | GET | Retrieves a conversation's labels from OneHash. |
-| [List Labels](actions/list-labels.md) | GET | Retrieves account labels from OneHash. |
-| [Update Label](actions/update-label.md) | PUT | Updates an existing label in OneHash. |
+| [Add Contact Labels](actions/add-contact-labels.md) | update | Updates a contact's labels in OneHash. |
+| [Add Conversation Labels](actions/add-conversation-labels.md) | update | Updates a conversation's labels in OneHash. |
+| [Create Label](actions/create-label.md) | create | Creates a new label in OneHash. |
+| [Delete Label](actions/delete-label.md) | delete | Deletes an existing label from OneHash. |
+| [Get Label](actions/get-label.md) | read | Retrieves a label from OneHash. |
+| [List Contact Labels](actions/list-contact-labels.md) | read | Retrieves a contact's labels from OneHash. |
+| [List Conversation Labels](actions/list-conversation-labels.md) | read | Retrieves a conversation's labels from OneHash. |
+| [List Labels](actions/list-labels.md) | read | Retrieves account labels from OneHash. |
+| [Update Label](actions/update-label.md) | update | Updates an existing label in OneHash. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Canned Response](actions/create-canned-response.md) | POST | Creates a new canned response in OneHash. |
-| [Create Conversation Message](actions/create-conversation-message.md) | POST | Creates a new conversation message in OneHash. |
-| [Delete Canned Response](actions/delete-canned-response.md) | DELETE | Deletes an existing canned response from OneHash. |
-| [List Canned Responses](actions/list-canned-responses.md) | GET | Retrieves canned responses from OneHash. |
-| [List Conversation Messages](actions/list-conversation-messages.md) | GET | Retrieves conversation messages from OneHash. |
-| [Update Canned Response](actions/update-canned-response.md) | PUT | Updates an existing canned response in OneHash. |
+| [Create Canned Response](actions/create-canned-response.md) | create | Creates a new canned response in OneHash. |
+| [Create Conversation Message](actions/create-conversation-message.md) | create | Creates a new conversation message in OneHash. |
+| [Delete Canned Response](actions/delete-canned-response.md) | delete | Deletes an existing canned response from OneHash. |
+| [List Canned Responses](actions/list-canned-responses.md) | read | Retrieves canned responses from OneHash. |
+| [List Conversation Messages](actions/list-conversation-messages.md) | read | Retrieves conversation messages from OneHash. |
+| [Update Canned Response](actions/update-canned-response.md) | update | Updates an existing canned response in OneHash. |
 

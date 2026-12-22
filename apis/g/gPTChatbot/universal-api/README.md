@@ -11,65 +11,70 @@ Build, manage, and interact with GPT Chatbot bots, agents, sessions, messages, a
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Chatbots](actions/list-chatbots.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gPTChatbot/latest/actions/list-chatbots?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gPTChatbot/actions/list-chatbots/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Agent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Agent](actions/create-agent.md) | POST | Creates an agent for a chatbot in GPT Chatbot. |
-| [Delete Agent](actions/delete-agent.md) | DELETE | Deletes an existing agent from GPT Chatbot. |
-| [List Agents](actions/list-agents.md) | GET | Retrieves agents for a chatbot in GPT Chatbot. |
-| [Update Agent](actions/update-agent.md) | PUT | Updates an existing agent in GPT Chatbot. |
+| [Create Agent](actions/create-agent.md) | create | Creates an agent for a chatbot in GPT Chatbot. |
+| [Delete Agent](actions/delete-agent.md) | delete | Deletes an existing agent from GPT Chatbot. |
+| [List Agents](actions/list-agents.md) | read | Retrieves agents for a chatbot in GPT Chatbot. |
+| [Update Agent](actions/update-agent.md) | update | Updates an existing agent in GPT Chatbot. |
 
 ### Chatbot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Chatbot](actions/create-chatbot.md) | POST | Creates a chatbot in GPT Chatbot. |
-| [Delete Chatbot](actions/delete-chatbot.md) | DELETE | Deletes an existing chatbot from GPT Chatbot. |
-| [Get Chatbot](actions/get-chatbot.md) | GET | Retrieves a chatbot from GPT Chatbot. |
-| [List Chatbots](actions/list-chatbots.md) | GET | Retrieves the current user's chatbots from GPT Chatbot. |
-| [Update Chatbot](actions/update-chatbot.md) | PUT | Updates an existing chatbot in GPT Chatbot. |
+| [Create Chatbot](actions/create-chatbot.md) | create | Creates a chatbot in GPT Chatbot. |
+| [Delete Chatbot](actions/delete-chatbot.md) | delete | Deletes an existing chatbot from GPT Chatbot. |
+| [Get Chatbot](actions/get-chatbot.md) | read | Retrieves a chatbot from GPT Chatbot. |
+| [List Chatbots](actions/list-chatbots.md) | read | Retrieves the current user's chatbots from GPT Chatbot. |
+| [Update Chatbot](actions/update-chatbot.md) | update | Updates an existing chatbot in GPT Chatbot. |
 
 ### Data Sources
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create QA Source](actions/create-qa-source.md) | POST | Creates a QA source for a chatbot in GPT Chatbot. |
-| [Create URL Source](actions/create-url-source.md) | POST | Creates a URL source for a chatbot in GPT Chatbot. |
-| [Delete Source](actions/delete-source.md) | DELETE | Deletes an existing source from GPT Chatbot. |
-| [List Sources](actions/list-sources.md) | GET | Retrieves sources for a chatbot in GPT Chatbot. |
-| [Retrain Sources](actions/retrain-sources.md) | PUT | Retrains multiple URL sources in GPT Chatbot. |
-| [Update Source](actions/update-source.md) | PUT | Updates an existing source in GPT Chatbot. |
-| [Upload File](actions/upload-file.md) | POST | Uploads a file as a source for a chatbot in GPT Chatbot. |
+| [Create QA Source](actions/create-qa-source.md) | create | Creates a QA source for a chatbot in GPT Chatbot. |
+| [Create URL Source](actions/create-url-source.md) | create | Creates a URL source for a chatbot in GPT Chatbot. |
+| [Delete Source](actions/delete-source.md) | delete | Deletes an existing source from GPT Chatbot. |
+| [List Sources](actions/list-sources.md) | read | Retrieves sources for a chatbot in GPT Chatbot. |
+| [Retrain Sources](actions/retrain-sources.md) | update | Retrains multiple URL sources in GPT Chatbot. |
+| [Update Source](actions/update-source.md) | update | Updates an existing source in GPT Chatbot. |
+| [Upload File](actions/upload-file.md) | create | Uploads a file as a source for a chatbot in GPT Chatbot. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Message](actions/create-message.md) | POST | Creates a streaming message for a session in GPT Chatbot. |
-| [Delete Message](actions/delete-message.md) | DELETE | Deletes an existing message from GPT Chatbot. |
-| [Get Session History](actions/get-session-history.md) | GET | Retrieves a session's plain-text chat history from GPT Chatbot. |
-| [List Messages](actions/list-messages.md) | GET | Retrieves messages for a session in GPT Chatbot. |
+| [Create Message](actions/create-message.md) | create | Creates a streaming message for a session in GPT Chatbot. |
+| [Delete Message](actions/delete-message.md) | delete | Deletes an existing message from GPT Chatbot. |
+| [Get Session History](actions/get-session-history.md) | read | Retrieves a session's plain-text chat history from GPT Chatbot. |
+| [List Messages](actions/list-messages.md) | read | Retrieves messages for a session in GPT Chatbot. |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Session](actions/create-session.md) | POST | Creates a session for a chatbot in GPT Chatbot. |
-| [Delete Session](actions/delete-session.md) | DELETE | Deletes an existing session from GPT Chatbot. |
-| [Get Session](actions/get-session.md) | GET | Retrieves a session from GPT Chatbot. |
-| [List Sessions](actions/list-sessions.md) | GET | Retrieves sessions for a chatbot in GPT Chatbot. |
+| [Create Session](actions/create-session.md) | create | Creates a session for a chatbot in GPT Chatbot. |
+| [Delete Session](actions/delete-session.md) | delete | Deletes an existing session from GPT Chatbot. |
+| [Get Session](actions/get-session.md) | read | Retrieves a session from GPT Chatbot. |
+| [List Sessions](actions/list-sessions.md) | read | Retrieves sessions for a chatbot in GPT Chatbot. |
 

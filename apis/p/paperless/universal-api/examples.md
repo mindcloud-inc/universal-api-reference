@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Paperless connection described in [
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/paperless/latest/actions/list-templates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paperless/actions/list-templates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/paperless/latest/actions/list-templates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paperless/actions/list-templates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,18 +60,20 @@ See the full [List Templates action reference](actions/list-templates.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/paperless/latest/actions/create-advanced-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paperless/actions/create-advanced-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": 1,
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": 1,
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/paperless/latest/actions/create-advanced-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paperless/actions/create-advanced-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,8 +81,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/paperles
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": 1,
-    "name": "Ava Chen"
+    arguments: {
+      "workspaceId": 1,
+      "name": "Ava Chen"
+    }
   })
 });
 

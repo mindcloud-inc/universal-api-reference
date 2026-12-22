@@ -3,25 +3,27 @@
 Creates a new brand in OTO.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/oTO/latest/actions/create-brand
+POST https://connect.mindcloud.co/v2/universal/apps/oTO/actions/create-brand/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OTO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OTO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oTO/latest/actions/create-brand" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oTO/actions/create-brand/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "storeName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "storeName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oTO/latest/actions/create-brand', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oTO/actions/create-brand/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oTO/late
   },
   body: JSON.stringify({
     connectionId,
-    "storeName": "Ava Chen"
+    arguments: {
+      "storeName": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,92 +11,97 @@ Manage bookings, scheduling resources, and webhooks in OnceHub
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate API Key](actions/validate-api-key.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/onceHub/latest/actions/validate-api-key?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onceHub/actions/validate-api-key/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Booking](actions/cancel-booking.md) | PUT |  |
-| [Get Booking](actions/get-booking.md) | GET |  |
-| [List Bookings](actions/list-bookings.md) | GET |  |
-| [Request Booking Reschedule](actions/request-booking-reschedule.md) | PUT |  |
-| [Set Booking No-Show](actions/set-booking-no-show.md) | PUT |  |
+| [Cancel Booking](actions/cancel-booking.md) | update |  |
+| [Get Booking](actions/get-booking.md) | read |  |
+| [List Bookings](actions/list-bookings.md) | read |  |
+| [Request Booking Reschedule](actions/request-booking-reschedule.md) | update |  |
+| [Set Booking No-Show](actions/set-booking-no-show.md) | update |  |
 
 ### Booking Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Booking Calendar](actions/get-booking-calendar.md) | GET |  |
-| [List Booking Calendars](actions/list-booking-calendars.md) | GET |  |
+| [Get Booking Calendar](actions/get-booking-calendar.md) | read |  |
+| [List Booking Calendars](actions/list-booking-calendars.md) | read |  |
 
 ### Booking Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Booking Pages](actions/list-booking-pages.md) | GET |  |
+| [List Booking Pages](actions/list-booking-pages.md) | read |  |
 
 ### Connection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate API Key](actions/validate-api-key.md) | GET |  |
+| [Validate API Key](actions/validate-api-key.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
 
 ### Event Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Event Types](actions/list-event-types.md) | GET |  |
+| [List Event Types](actions/list-event-types.md) | read |  |
 
 ### Master Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Master Pages](actions/list-master-pages.md) | GET |  |
+| [List Master Pages](actions/list-master-pages.md) | read |  |
 
 ### One-time Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Booking Calendar One-Time Link](actions/create-booking-calendar-one-time-link.md) | POST |  |
+| [Create Booking Calendar One-Time Link](actions/create-booking-calendar-one-time-link.md) | create |  |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Team](actions/get-team.md) | GET |  |
-| [List Teams](actions/list-teams.md) | GET |  |
+| [Get Team](actions/get-team.md) | read |  |
+| [List Teams](actions/list-teams.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 

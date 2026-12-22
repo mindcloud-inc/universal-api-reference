@@ -11,40 +11,45 @@ Fish Audio is an AI voice generation platform for text-to-speech, speech-to-text
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get API Credit](actions/get-api-credit.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fishAudio/latest/actions/get-api-credit?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fishAudio/actions/get-api-credit/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Model](actions/create-model.md) | POST | Creates a new voice model in Fish Audio. |
-| [Delete Model](actions/delete-model.md) | DELETE | Deletes an existing voice model from Fish Audio. |
-| [Get Model](actions/get-model.md) | GET | Finds a voice model in Fish Audio by ID. |
-| [List Models](actions/list-models.md) | GET | Retrieves voice models from Fish Audio. |
-| [Update Model](actions/update-model.md) | PUT | Updates an existing voice model in Fish Audio. |
+| [Create Model](actions/create-model.md) | create | Creates a new voice model in Fish Audio. |
+| [Delete Model](actions/delete-model.md) | delete | Deletes an existing voice model from Fish Audio. |
+| [Get Model](actions/get-model.md) | read | Finds a voice model in Fish Audio by ID. |
+| [List Models](actions/list-models.md) | read | Retrieves voice models from Fish Audio. |
+| [Update Model](actions/update-model.md) | update | Updates an existing voice model in Fish Audio. |
 
 ### Recordings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Speech to Text](actions/speech-to-text.md) | POST | Transcribes audio to text with Fish Audio. |
-| [Text to Speech](actions/text-to-speech.md) | POST | Converts text to speech with Fish Audio. |
+| [Speech to Text](actions/speech-to-text.md) | create | Transcribes audio to text with Fish Audio. |
+| [Text to Speech](actions/text-to-speech.md) | create | Converts text to speech with Fish Audio. |
 
 ### Subscriptions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Credit](actions/get-api-credit.md) | GET | Retrieves current API credit balance from Fish Audio. |
-| [Get User Package](actions/get-user-package.md) | GET | Retrieves current user package details from Fish Audio. |
+| [Get API Credit](actions/get-api-credit.md) | read | Retrieves current API credit balance from Fish Audio. |
+| [Get User Package](actions/get-user-package.md) | read | Retrieves current user package details from Fish Audio. |
 

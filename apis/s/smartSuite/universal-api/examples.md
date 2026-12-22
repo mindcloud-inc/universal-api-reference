@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SmartSuite connection described in 
 Retrieves solutions from SmartSuite.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/list-solutions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/list-solutions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/list-solutions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/list-solutions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -104,19 +111,21 @@ See the full [List Solutions action reference](actions/list-solutions.md), or [t
 Creates a new comment in SmartSuite.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/add-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/add-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "recordId": "69b45da87cb40fc74dbb4b8c",
-  "tableId": "69b45da87cb40fc74dbb4b84",
-  "messageHtml": "<p>MC Test Comment 2</p>"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "recordId": "69b45da87cb40fc74dbb4b8c",
+    "tableId": "69b45da87cb40fc74dbb4b84",
+    "messageHtml": "<p>MC Test Comment 2</p>"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSuite/latest/actions/add-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSuite/actions/add-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -124,9 +133,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSui
   },
   body: JSON.stringify({
     connectionId,
-    "recordId": "69b45da87cb40fc74dbb4b8c",
-    "tableId": "69b45da87cb40fc74dbb4b84",
-    "messageHtml": "<p>MC Test Comment 2</p>"
+    arguments: {
+      "recordId": "69b45da87cb40fc74dbb4b8c",
+      "tableId": "69b45da87cb40fc74dbb4b84",
+      "messageHtml": "<p>MC Test Comment 2</p>"
+    }
   })
 });
 

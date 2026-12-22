@@ -11,30 +11,35 @@ Create forms, collect responses, and run surveys
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Forms](actions/list-forms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/formester/latest/actions/list-forms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formester/actions/list-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forms](actions/list-forms.md) | GET | Retrieves forms from Formester. |
+| [List Forms](actions/list-forms.md) | read | Retrieves forms from Formester. |
 
 ### Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Submission](actions/delete-submission.md) | DELETE | Deletes an existing submission from Formester. |
-| [Get Submission](actions/get-submission.md) | GET | Retrieves submission details from Formester. |
-| [List Submissions](actions/list-submissions.md) | GET | Retrieves submissions from Formester. |
+| [Delete Submission](actions/delete-submission.md) | delete | Deletes an existing submission from Formester. |
+| [Get Submission](actions/get-submission.md) | read | Retrieves submission details from Formester. |
+| [List Submissions](actions/list-submissions.md) | read | Retrieves submissions from Formester. |
 

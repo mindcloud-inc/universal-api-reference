@@ -3,29 +3,31 @@
 Creates a contact in Omnisend, or updates an existing one.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/omnisend/latest/actions/create-contact
+POST https://connect.mindcloud.co/v2/universal/apps/omnisend/actions/create-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Omnisend `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Omnisend `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/omnisend/latest/actions/create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/omnisend/actions/create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "identifiers[]": [
-    {}
-  ],
-  "identifiers[].id": "string",
-  "identifiers[].type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifiers[]": [
+      {}
+    ],
+    "identifiers[].id": "string",
+    "identifiers[].type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/omnisend/latest/actions/create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/omnisend/actions/create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/omnisend
   },
   body: JSON.stringify({
     connectionId,
-    "identifiers[]": [{}],
-    "identifiers[].id": "string",
-    "identifiers[].type": "string"
+    arguments: {
+      "identifiers[]": [{}],
+      "identifiers[].id": "string",
+      "identifiers[].type": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

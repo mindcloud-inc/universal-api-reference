@@ -2,25 +2,39 @@
 
 These examples use the MindCloud API key and BlackBaud connection described in [authentication.md](authentication.md). Replace `$CONNECTION_ID` with the connection ID you copied from the Connections page.
 
-## Get Action
+## Execute Ad-hoc Query Inline
 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/blackBaud/latest/actions/get-action?connectionId=$CONNECTION_ID&actionId=Action%20ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/blackBaud/actions/execute-ad-hoc-query-inline/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query_view_id": "string",
+    "select_fields[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "actionId": "Action ID"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/blackBaud/latest/actions/get-action?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/blackBaud/actions/execute-ad-hoc-query-inline/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query_view_id": "string",
+      "select_fields[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,4 +50,4 @@ Example response:
 }
 ```
 
-See the full [Get Action action reference](actions/get-action.md), or [try it interactively](https://mindcloud.co/docs/universal/rest/blackBaud/latest/actions/get-action).
+See the full [Execute Ad-hoc Query Inline action reference](actions/execute-ad-hoc-query-inline.md), or [try it interactively](https://mindcloud.co/docs/universal/rest/blackBaud/latest/actions/execute-ad-hoc-query-inline).

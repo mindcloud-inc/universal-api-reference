@@ -3,27 +3,29 @@
 Creates a bank account in PostGrid Print & Mail.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/postGridPrintMail/latest/actions/create-bank-account
+POST https://connect.mindcloud.co/v2/universal/apps/postGridPrintMail/actions/create-bank-account/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PostGrid Print & Mail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PostGrid Print & Mail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postGridPrintMail/latest/actions/create-bank-account" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postGridPrintMail/actions/create-bank-account/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bankName": "Ava Chen",
-  "bankCountryCode": "string",
-  "accountNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bankName": "Ava Chen",
+    "bankCountryCode": "string",
+    "accountNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postGridPrintMail/latest/actions/create-bank-account', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postGridPrintMail/actions/create-bank-account/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/postGrid
   },
   body: JSON.stringify({
     connectionId,
-    "bankName": "Ava Chen",
-    "bankCountryCode": "string",
-    "accountNumber": "string"
+    arguments: {
+      "bankName": "Ava Chen",
+      "bankCountryCode": "string",
+      "accountNumber": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

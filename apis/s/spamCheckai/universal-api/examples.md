@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SpamCheck.ai connection described i
 Retrieves saved spam reports from SpamCheck.ai.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/spamCheckai/latest/actions/list-spam-reports?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/spamCheckai/actions/list-spam-reports/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/spamCheckai/latest/actions/list-spam-reports?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/spamCheckai/actions/list-spam-reports/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,19 +66,21 @@ See the full [List Spam Reports action reference](actions/list-spam-reports.md),
 Creates a new spam report in SpamCheck.ai.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/spamCheckai/latest/actions/create-spam-report" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/spamCheckai/actions/create-spam-report/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "result": true,
-  "desiredOutcome": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {},
+    "result": true,
+    "desiredOutcome": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/spamCheckai/latest/actions/create-spam-report', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/spamCheckai/actions/create-spam-report/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,9 +88,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/spamChec
   },
   body: JSON.stringify({
     connectionId,
-    "body": {},
-    "result": true,
-    "desiredOutcome": true
+    arguments: {
+      "body": {},
+      "result": true,
+      "desiredOutcome": true
+    }
   })
 });
 

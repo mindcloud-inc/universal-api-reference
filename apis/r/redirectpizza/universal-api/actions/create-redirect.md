@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/redirectpizza/latest/actions/create-redirect
+POST https://connect.mindcloud.co/v2/universal/apps/redirectpizza/actions/create-redirect/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a redirect.pizza `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a redirect.pizza `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/redirectpizza/latest/actions/create-redirect" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/redirectpizza/actions/create-redirect/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sources[]": [
-    "string"
-  ],
-  "destination": "string",
-  "redirectType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sources[]": [
+      "string"
+    ],
+    "destination": "string",
+    "redirectType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/redirectpizza/latest/actions/create-redirect', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/redirectpizza/actions/create-redirect/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/redirect
   },
   body: JSON.stringify({
     connectionId,
-    "sources[]": ["string"],
-    "destination": "string",
-    "redirectType": "string"
+    arguments: {
+      "sources[]": ["string"],
+      "destination": "string",
+      "redirectType": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

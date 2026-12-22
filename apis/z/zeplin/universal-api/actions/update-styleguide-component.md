@@ -3,37 +3,41 @@
 Updates an existing styleguide component in Zeplin.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/update-styleguide-component
+POST https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/update-styleguide-component/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zeplin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zeplin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/update-styleguide-component" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/update-styleguide-component/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "styleguideId": "string",
-  "componentId": "string",
-  "description": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "styleguideId": "string",
+    "componentId": "string",
+    "description": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zeplin/latest/actions/update-styleguide-component', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zeplin/actions/update-styleguide-component/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "styleguideId": "string",
-    "componentId": "string",
-    "description": "string"
+    arguments: {
+      "styleguideId": "string",
+      "componentId": "string",
+      "description": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

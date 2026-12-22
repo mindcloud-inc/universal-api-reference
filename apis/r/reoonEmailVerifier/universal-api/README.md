@@ -10,31 +10,36 @@ Verify single emails or bulk email lists with Reoon Email Verifier. Supports qui
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Account Balance](actions/check-account-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/reoonEmailVerifier/latest/actions/check-account-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reoonEmailVerifier/actions/check-account-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Account Balance](actions/check-account-balance.md) | GET |  |
-| [Verify Email Power](actions/verify-email-power.md) | GET |  |
-| [Verify Email Quick](actions/verify-email-quick.md) | GET |  |
+| [Check Account Balance](actions/check-account-balance.md) | read |  |
+| [Verify Email Power](actions/verify-email-power.md) | read |  |
+| [Verify Email Quick](actions/verify-email-quick.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bulk Verification Task](actions/create-bulk-verification-task.md) | POST |  |
-| [Get Bulk Verification Task Result](actions/get-bulk-verification-task-result.md) | GET |  |
+| [Create Bulk Verification Task](actions/create-bulk-verification-task.md) | create |  |
+| [Get Bulk Verification Task Result](actions/get-bulk-verification-task-result.md) | read |  |
 

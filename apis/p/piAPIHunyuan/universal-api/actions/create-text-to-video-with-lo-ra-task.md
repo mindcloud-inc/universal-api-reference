@@ -3,28 +3,30 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIHunyuan/latest/actions/create-text-to-video-with-lo-ra-task
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIHunyuan/actions/create-text-to-video-with-lo-ra-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/Hunyuan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/Hunyuan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIHunyuan/latest/actions/create-text-to-video-with-lo-ra-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIHunyuan/actions/create-text-to-video-with-lo-ra-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.prompt": "string",
-  "input.lora_settings[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.prompt": "string",
+    "input.lora_settings[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIHunyuan/latest/actions/create-text-to-video-with-lo-ra-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIHunyuan/actions/create-text-to-video-with-lo-ra-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIHun
   },
   body: JSON.stringify({
     connectionId,
-    "input.prompt": "string",
-    "input.lora_settings[]": [{}]
+    arguments: {
+      "input.prompt": "string",
+      "input.lora_settings[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

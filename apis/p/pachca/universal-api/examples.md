@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Pachca connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pachca/latest/actions/get-token-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pachca/actions/get-token-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pachca/latest/actions/get-token-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pachca/actions/get-token-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -56,18 +63,20 @@ See the full [Get token info action reference](actions/get-token-info.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pachca/latest/actions/create-chat" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pachca/actions/create-chat/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chat": {},
-  "chat.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chat": {},
+    "chat.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pachca/latest/actions/create-chat', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pachca/actions/create-chat/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,8 +84,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pachca/l
   },
   body: JSON.stringify({
     connectionId,
-    "chat": {},
-    "chat.name": "Ava Chen"
+    arguments: {
+      "chat": {},
+      "chat.name": "Ava Chen"
+    }
   })
 });
 

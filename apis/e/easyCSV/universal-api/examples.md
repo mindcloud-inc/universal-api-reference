@@ -7,18 +7,20 @@ These examples use the MindCloud API key and EasyCSV connection described in [au
 Creates a CSV file in EasyCSV from JSON data.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/easyCSV/latest/actions/generate-csv-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyCSV/actions/generate-csv-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "generatorId": "string",
-  "data": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "generatorId": "string",
+    "data": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/easyCSV/latest/actions/generate-csv-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/easyCSV/actions/generate-csv-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -26,8 +28,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/easyCSV/
   },
   body: JSON.stringify({
     connectionId,
-    "generatorId": "string",
-    "data": "string"
+    arguments: {
+      "generatorId": "string",
+      "data": "string"
+    }
   })
 });
 

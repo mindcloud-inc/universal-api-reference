@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Ashby Job Postings connection descr
 Retrieves published job postings from a specific Ashby job board.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ashbyJobPostings/latest/actions/list-published-job-postings?connectionId=$CONNECTION_ID&job_board_name=Ashby" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ashbyJobPostings/actions/list-published-job-postings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "job_board_name": "Ashby"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "job_board_name": "Ashby"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/ashbyJobPostings/latest/actions/list-published-job-postings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ashbyJobPostings/actions/list-published-job-postings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "job_board_name": "Ashby"
+    }
+  })
 });
 
 const { success, data } = await response.json();

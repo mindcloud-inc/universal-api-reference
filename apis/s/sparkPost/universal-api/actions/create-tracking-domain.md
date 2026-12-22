@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/create-tracking-domain
+POST https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/create-tracking-domain/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SparkPost `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SparkPost `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/create-tracking-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/create-tracking-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "track-codex-stage3-20260324-b.net"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "track-codex-stage3-20260324-b.net"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sparkPost/latest/actions/create-tracking-domain', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sparkPost/actions/create-tracking-domain/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sparkPos
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "track-codex-stage3-20260324-b.net"
+    arguments: {
+      "domain": "track-codex-stage3-20260324-b.net"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

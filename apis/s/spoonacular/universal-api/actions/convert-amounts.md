@@ -3,31 +3,44 @@
 Converts ingredient amounts in Spoonacular.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/spoonacular/latest/actions/convert-amounts
+POST https://connect.mindcloud.co/v2/universal/apps/spoonacular/actions/convert-amounts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Spoonacular `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Spoonacular `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/spoonacular/latest/actions/convert-amounts?connectionId=$CONNECTION_ID&ingredientName=Ava%20Chen&sourceAmount=string&sourceUnit=string&targetUnit=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/spoonacular/actions/convert-amounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ingredientName": "Ava Chen",
+    "sourceAmount": "string",
+    "sourceUnit": "string",
+    "targetUnit": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "ingredientName": "Ava Chen",
-  "sourceAmount": "string",
-  "sourceUnit": "string",
-  "targetUnit": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/spoonacular/latest/actions/convert-amounts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/spoonacular/actions/convert-amounts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "ingredientName": "Ava Chen",
+      "sourceAmount": "string",
+      "sourceUnit": "string",
+      "targetUnit": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

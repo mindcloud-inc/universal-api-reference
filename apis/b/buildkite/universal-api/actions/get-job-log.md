@@ -3,31 +3,44 @@
 Retrieves a job log from Buildkite.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/get-job-log
+POST https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/get-job-log/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Buildkite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Buildkite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/get-job-log?connectionId=$CONNECTION_ID&build=string&job=string&organization=string&pipeline=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/get-job-log/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "build": "string",
+    "job": "string",
+    "organization": "string",
+    "pipeline": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "build": "string",
-  "job": "string",
-  "organization": "string",
-  "pipeline": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/get-job-log?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/get-job-log/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "build": "string",
+      "job": "string",
+      "organization": "string",
+      "pipeline": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Moxie connection described in [auth
 Retrieves workspace users from Moxie.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/moxie/latest/actions/list-workspace-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moxie/actions/list-workspace-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/moxie/latest/actions/list-workspace-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moxie/actions/list-workspace-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -82,19 +89,21 @@ See the full [List Workspace Users action reference](actions/list-workspace-user
 Applies a payment to an invoice in Moxie.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/moxie/latest/actions/apply-payment-to-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moxie/actions/apply-payment-to-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "date": "2026-03-15",
-  "amount": 1,
-  "invoiceNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "date": "2026-03-15",
+    "amount": 1,
+    "invoiceNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moxie/latest/actions/apply-payment-to-invoice', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moxie/actions/apply-payment-to-invoice/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -102,9 +111,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/moxie/la
   },
   body: JSON.stringify({
     connectionId,
-    "date": "2026-03-15",
-    "amount": 1,
-    "invoiceNumber": "string"
+    arguments: {
+      "date": "2026-03-15",
+      "amount": 1,
+      "invoiceNumber": "string"
+    }
   })
 });
 

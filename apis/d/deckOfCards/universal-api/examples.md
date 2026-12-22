@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Deck of Cards connection described 
 Retrieves cards in a pile from Deck of Cards.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/deckOfCards/latest/actions/list-pile-cards?connectionId=$CONNECTION_ID&deck_id=string&pile_name=discard" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deckOfCards/actions/list-pile-cards/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "deck_id": "string",
+    "pile_name": "discard"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "deck_id": "string",
-  "pile_name": "discard"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/deckOfCards/latest/actions/list-pile-cards?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deckOfCards/actions/list-pile-cards/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "deck_id": "string",
+      "pile_name": "discard"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,29 +62,33 @@ See the full [List Pile Cards action reference](actions/list-pile-cards.md), or 
 Adds cards to a pile in Deck of Cards.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/deckOfCards/latest/actions/add-cards-to-pile" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/deckOfCards/actions/add-cards-to-pile/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "deck_id": "string",
-  "pile_name": "discard",
-  "cards": "AS,2S"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "deck_id": "string",
+    "pile_name": "discard",
+    "cards": "AS,2S"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/deckOfCards/latest/actions/add-cards-to-pile', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/deckOfCards/actions/add-cards-to-pile/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "deck_id": "string",
-    "pile_name": "discard",
-    "cards": "AS,2S"
+    arguments: {
+      "deck_id": "string",
+      "pile_name": "discard",
+      "cards": "AS,2S"
+    }
   })
 });
 

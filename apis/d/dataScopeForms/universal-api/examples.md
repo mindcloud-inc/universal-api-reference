@@ -7,19 +7,26 @@ These examples use the MindCloud API key and DataScope Forms connection describe
 Retrieves submitted answers from DataScope Forms.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataScopeForms/latest/actions/list-answers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataScopeForms/actions/list-answers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/dataScopeForms/latest/actions/list-answers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataScopeForms/actions/list-answers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,31 +62,35 @@ See the full [List Answers action reference](actions/list-answers.md), or [try i
 Updates list elements in DataScope Forms by replacing the full list.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dataScopeForms/latest/actions/bulk-update-list-elements" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataScopeForms/actions/bulk-update-list-elements/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "list_objects[]": [
-    {}
-  ],
-  "metadata_type": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "list_objects[]": [
+      {}
+    ],
+    "metadata_type": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dataScopeForms/latest/actions/bulk-update-list-elements', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dataScopeForms/actions/bulk-update-list-elements/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "list_objects[]": [{}],
-    "metadata_type": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "list_objects[]": [{}],
+      "metadata_type": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

@@ -11,136 +11,143 @@ Check DNS, MX, and email delivery health with MxToolbox
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Blocklist](actions/check-blocklist.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mxToolbox/latest/actions/check-blocklist?connectionId=$CONNECTION_ID&target=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mxToolbox/actions/check-blocklist/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "target": "string"
+  }
+}'
 ```
 
 ## Actions (20)
 
 ### A Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup A Record](actions/lookup-a-record.md) | GET |  |
+| [Lookup A Record](actions/lookup-a-record.md) | read |  |
 
 ### Aaaa Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup AAAA Record](actions/lookup-aaaa-record.md) | GET |  |
+| [Lookup AAAA Record](actions/lookup-aaaa-record.md) | read |  |
 
 ### Asn Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup ASN Information](actions/lookup-asn-information.md) | GET |  |
+| [Lookup ASN Information](actions/lookup-asn-information.md) | read |  |
 
 ### Bimi Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup BIMI Record](actions/lookup-bimi-record.md) | GET |  |
+| [Lookup BIMI Record](actions/lookup-bimi-record.md) | read |  |
 
 ### Blocklist Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Blocklist](actions/check-blocklist.md) | GET |  |
+| [Check Blocklist](actions/check-blocklist.md) | read |  |
 
 ### Cname Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup CNAME Record](actions/lookup-cname-record.md) | GET |  |
+| [Lookup CNAME Record](actions/lookup-cname-record.md) | read |  |
 
 ### Dkim Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup DKIM Record](actions/lookup-dkim-record.md) | GET |  |
+| [Lookup DKIM Record](actions/lookup-dkim-record.md) | read |  |
 
 ### Dmarc Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup DMARC Record](actions/lookup-dmarc-record.md) | GET |  |
+| [Lookup DMARC Record](actions/lookup-dmarc-record.md) | read |  |
 
 ### Dns Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check DNS Servers](actions/check-dns-servers.md) | GET |  |
+| [Check DNS Servers](actions/check-dns-servers.md) | read |  |
 
 ### Http Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup HTTP](actions/lookup-http.md) | GET |  |
+| [Lookup HTTP](actions/lookup-http.md) | read |  |
 
 ### Https Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup HTTPS](actions/lookup-https.md) | GET |  |
+| [Lookup HTTPS](actions/lookup-https.md) | read |  |
 
 ### Mta-sts Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup MTA-STS Record](actions/lookup-mta-sts-record.md) | GET |  |
+| [Lookup MTA-STS Record](actions/lookup-mta-sts-record.md) | read |  |
 
 ### Mx Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup MX Records](actions/lookup-mx-records.md) | GET |  |
+| [Lookup MX Records](actions/lookup-mx-records.md) | read |  |
 
 ### Ptr Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup PTR Record](actions/lookup-ptr-record.md) | GET |  |
+| [Lookup PTR Record](actions/lookup-ptr-record.md) | read |  |
 
 ### Smtp Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test SMTP](actions/test-smtp.md) | GET |  |
+| [Test SMTP](actions/test-smtp.md) | read |  |
 
 ### Soa Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup SOA Record](actions/lookup-soa-record.md) | GET |  |
+| [Lookup SOA Record](actions/lookup-soa-record.md) | read |  |
 
 ### Spf Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup SPF Record](actions/lookup-spf-record.md) | GET |  |
+| [Lookup SPF Record](actions/lookup-spf-record.md) | read |  |
 
 ### Tcp Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup TCP Port](actions/lookup-tcp-port.md) | GET |  |
+| [Lookup TCP Port](actions/lookup-tcp-port.md) | read |  |
 
 ### Txt Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup TXT Record](actions/lookup-txt-record.md) | GET |  |
+| [Lookup TXT Record](actions/lookup-txt-record.md) | read |  |
 
 ### Whois Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup WHOIS](actions/lookup-whois.md) | GET |  |
+| [Lookup WHOIS](actions/lookup-whois.md) | read |  |
 

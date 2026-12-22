@@ -11,22 +11,31 @@ Search millions of professional profiles with Kalent's live talent search API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Talents](actions/search-talents.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kalent/latest/actions/search-talents?connectionId=$CONNECTION_ID&filters%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kalent/actions/search-talents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filters[]": [
+      {}
+    ]
+  }
+}'
 ```
 
 ## Actions (1)
 
 ### Candidate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Talents](actions/search-talents.md) | GET |  |
+| [Search Talents](actions/search-talents.md) | read |  |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Tallyfy connection described in [au
 Retrieves the current member from Tallyfy.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tallyfy/latest/actions/get-current-member?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tallyfy/actions/get-current-member/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tallyfy/latest/actions/get-current-member?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tallyfy/actions/get-current-member/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -80,25 +87,29 @@ See the full [Get Current Member action reference](actions/get-current-member.md
 Completes a process task in Tallyfy.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/tallyfy/latest/actions/complete-process-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tallyfy/actions/complete-process-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "run_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "run_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tallyfy/latest/actions/complete-process-task', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tallyfy/actions/complete-process-task/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "run_id": "string"
+    arguments: {
+      "run_id": "string"
+    }
   })
 });
 

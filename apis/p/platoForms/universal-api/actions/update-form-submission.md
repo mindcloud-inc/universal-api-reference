@@ -3,39 +3,43 @@
 Updates an existing form submission in PlatoForms.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/platoForms/latest/actions/update-form-submission
+POST https://connect.mindcloud.co/v2/universal/apps/platoForms/actions/update-form-submission/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PlatoForms `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PlatoForms `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/platoForms/latest/actions/update-form-submission" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/platoForms/actions/update-form-submission/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "form_identifier": "string",
-  "submission_identifier": "string",
-  "submit_data[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "form_identifier": "string",
+    "submission_identifier": "string",
+    "submit_data[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/platoForms/latest/actions/update-form-submission', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/platoForms/actions/update-form-submission/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "form_identifier": "string",
-    "submission_identifier": "string",
-    "submit_data[]": [{}]
+    arguments: {
+      "form_identifier": "string",
+      "submission_identifier": "string",
+      "submit_data[]": [{}]
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

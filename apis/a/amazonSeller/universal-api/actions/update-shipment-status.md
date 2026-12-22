@@ -3,37 +3,41 @@
 Updates shipment status for an Amazon Seller order.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/amazonSeller/latest/actions/update-shipment-status
+POST https://connect.mindcloud.co/v2/universal/apps/amazonSeller/actions/update-shipment-status/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Amazon Seller `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Amazon Seller `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/amazonSeller/latest/actions/update-shipment-status" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amazonSeller/actions/update-shipment-status/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "marketplaceID": "string",
-  "orderId": "string",
-  "shipmentStatus": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "marketplaceID": "string",
+    "orderId": "string",
+    "shipmentStatus": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/amazonSeller/latest/actions/update-shipment-status', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amazonSeller/actions/update-shipment-status/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "marketplaceID": "string",
-    "orderId": "string",
-    "shipmentStatus": "string"
+    arguments: {
+      "marketplaceID": "string",
+      "orderId": "string",
+      "shipmentStatus": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

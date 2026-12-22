@@ -11,38 +11,43 @@ Clipcat generates video renders from reusable templates through its public REST 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Authorization Status](actions/get-authorization-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clipcat/latest/actions/get-authorization-status?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clipcat/actions/get-authorization-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Render
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Render](actions/create-render.md) | POST | Creates a new video render request in Clipcat. |
-| [Get Render](actions/get-render.md) | GET | Retrieves a video render from Clipcat. |
-| [List Renders](actions/list-renders.md) | GET | Retrieves video renders for the current Clipcat workspace. |
+| [Create Render](actions/create-render.md) | create | Creates a new video render request in Clipcat. |
+| [Get Render](actions/get-render.md) | read | Retrieves a video render from Clipcat. |
+| [List Renders](actions/list-renders.md) | read | Retrieves video renders for the current Clipcat workspace. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Template](actions/get-template.md) | GET | Retrieves a video template from Clipcat. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves available video templates from Clipcat. |
+| [Get Template](actions/get-template.md) | read | Retrieves a video template from Clipcat. |
+| [List Templates](actions/list-templates.md) | read | Retrieves available video templates from Clipcat. |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves account quota and usage details from Clipcat. |
-| [Get Authorization Status](actions/get-authorization-status.md) | GET | Retrieves authorization status for the current Clipcat workspace. |
+| [Get Account](actions/get-account.md) | read | Retrieves account quota and usage details from Clipcat. |
+| [Get Authorization Status](actions/get-authorization-status.md) | read | Retrieves authorization status for the current Clipcat workspace. |
 

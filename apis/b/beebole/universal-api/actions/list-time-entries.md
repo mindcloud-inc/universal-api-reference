@@ -3,30 +3,42 @@
 Retrieves time entries from your Beebole account.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/beebole/latest/actions/list-time-entries
+POST https://connect.mindcloud.co/v2/universal/apps/beebole/actions/list-time-entries/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Beebole `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Beebole `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/beebole/latest/actions/list-time-entries?connectionId=$CONNECTION_ID&person.id=2&from=2026-03-01&to=2026-03-31" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/beebole/actions/list-time-entries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "person.id": "2",
+    "from": "2026-03-01",
+    "to": "2026-03-31"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "person.id": "2",
-  "from": "2026-03-01",
-  "to": "2026-03-31"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/beebole/latest/actions/list-time-entries?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/beebole/actions/list-time-entries/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "person.id": "2",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

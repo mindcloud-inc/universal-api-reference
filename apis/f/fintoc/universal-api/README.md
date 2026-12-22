@@ -11,48 +11,53 @@ Fintoc API integration for payments, transfers, direct debit, and bank movement 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Accounts](actions/list-accounts.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fintoc/latest/actions/list-accounts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fintoc/actions/list-accounts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Bank Accounts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves an account from Fintoc. |
-| [List Accounts](actions/list-accounts.md) | GET | Retrieves accounts from Fintoc. |
+| [Get Account](actions/get-account.md) | read | Retrieves an account from Fintoc. |
+| [List Accounts](actions/list-accounts.md) | read | Retrieves accounts from Fintoc. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Link Intent](actions/create-link-intent.md) | POST | Creates a link intent in Fintoc. |
-| [Create Payment Link](actions/create-payment-link.md) | POST | Creates a payment link in Fintoc. |
-| [Create Transfer](actions/create-transfer.md) | POST | Creates a transfer in Fintoc. |
-| [Get Link](actions/get-link.md) | GET | Retrieves a link from Fintoc. |
-| [Get Payment Intent](actions/get-payment-intent.md) | GET | Retrieves a payment intent from Fintoc. |
-| [Get Transfer](actions/get-transfer.md) | GET | Retrieves a transfer from Fintoc. |
-| [List Institutions](actions/list-institutions.md) | GET | Retrieves institutions from Fintoc. |
-| [List Links](actions/list-links.md) | GET | Retrieves links from Fintoc. |
-| [List Payment Intents](actions/list-payment-intents.md) | GET | Retrieves payment intents from Fintoc. |
-| [List Payment Links](actions/list-payment-links.md) | GET | Retrieves payment links from Fintoc. |
-| [List Transfers](actions/list-transfers.md) | GET | Retrieves transfers from Fintoc. |
+| [Create Link Intent](actions/create-link-intent.md) | create | Creates a link intent in Fintoc. |
+| [Create Payment Link](actions/create-payment-link.md) | create | Creates a payment link in Fintoc. |
+| [Create Transfer](actions/create-transfer.md) | create | Creates a transfer in Fintoc. |
+| [Get Link](actions/get-link.md) | read | Retrieves a link from Fintoc. |
+| [Get Payment Intent](actions/get-payment-intent.md) | read | Retrieves a payment intent from Fintoc. |
+| [Get Transfer](actions/get-transfer.md) | read | Retrieves a transfer from Fintoc. |
+| [List Institutions](actions/list-institutions.md) | read | Retrieves institutions from Fintoc. |
+| [List Links](actions/list-links.md) | read | Retrieves links from Fintoc. |
+| [List Payment Intents](actions/list-payment-intents.md) | read | Retrieves payment intents from Fintoc. |
+| [List Payment Links](actions/list-payment-links.md) | read | Retrieves payment links from Fintoc. |
+| [List Transfers](actions/list-transfers.md) | read | Retrieves transfers from Fintoc. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook Endpoint](actions/create-webhook-endpoint.md) | POST | Creates a webhook endpoint in Fintoc. |
-| [Get Webhook Endpoint](actions/get-webhook-endpoint.md) | GET | Retrieves a webhook endpoint from Fintoc. |
-| [List Webhook Endpoints](actions/list-webhook-endpoints.md) | GET | Retrieves webhook endpoints from Fintoc. |
-| [Update Webhook Endpoint](actions/update-webhook-endpoint.md) | PUT | Updates a webhook endpoint in Fintoc. |
+| [Create Webhook Endpoint](actions/create-webhook-endpoint.md) | create | Creates a webhook endpoint in Fintoc. |
+| [Get Webhook Endpoint](actions/get-webhook-endpoint.md) | read | Retrieves a webhook endpoint from Fintoc. |
+| [List Webhook Endpoints](actions/list-webhook-endpoints.md) | read | Retrieves webhook endpoints from Fintoc. |
+| [Update Webhook Endpoint](actions/update-webhook-endpoint.md) | update | Updates a webhook endpoint in Fintoc. |
 

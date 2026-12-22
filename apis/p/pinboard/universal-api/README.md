@@ -11,70 +11,75 @@ Save, organize, and search bookmarks and notes
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Latest Bookmark Update](actions/get-latest-bookmark-update.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pinboard/latest/actions/get-latest-bookmark-update?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinboard/actions/get-latest-bookmark-update/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Api Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User API Token](actions/get-user-api-token.md) | GET |  |
+| [Get User API Token](actions/get-user-api-token.md) | read |  |
 
 ### Bookmark
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Bookmark](actions/add-bookmark.md) | POST |  |
-| [Delete Bookmark](actions/delete-bookmark.md) | DELETE |  |
-| [List All Posts](actions/list-all-posts.md) | GET |  |
-| [List Posts](actions/list-posts.md) | GET |  |
-| [List Recent Posts](actions/list-recent-posts.md) | GET |  |
+| [Add Bookmark](actions/add-bookmark.md) | create |  |
+| [Delete Bookmark](actions/delete-bookmark.md) | delete |  |
+| [List All Posts](actions/list-all-posts.md) | read |  |
+| [List Posts](actions/list-posts.md) | read |  |
+| [List Recent Posts](actions/list-recent-posts.md) | read |  |
 
 ### Bookmark Date
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Post Dates](actions/list-post-dates.md) | GET |  |
+| [List Post Dates](actions/list-post-dates.md) | read |  |
 
 ### Bookmark Update
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Latest Bookmark Update](actions/get-latest-bookmark-update.md) | GET |  |
+| [Get Latest Bookmark Update](actions/get-latest-bookmark-update.md) | read |  |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Note](actions/get-note.md) | GET |  |
-| [List Notes](actions/list-notes.md) | GET |  |
+| [Get Note](actions/get-note.md) | read |  |
+| [List Notes](actions/list-notes.md) | read |  |
 
 ### Secret
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Secret](actions/get-user-secret.md) | GET |  |
+| [Get User Secret](actions/get-user-secret.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Tag](actions/delete-tag.md) | DELETE |  |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [Delete Tag](actions/delete-tag.md) | delete |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### Tag Suggestion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Suggest Tags For URL](actions/suggest-tags-for-url.md) | GET |  |
+| [Suggest Tags For URL](actions/suggest-tags-for-url.md) | read |  |
 

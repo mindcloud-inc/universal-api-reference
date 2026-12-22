@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Timewax connection described in [au
 Retrieves an authentication token from Timewax.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timewax/latest/actions/get-authentication-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timewax/actions/get-authentication-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/timewax/latest/actions/get-authentication-token?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timewax/actions/get-authentication-token/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,18 +55,20 @@ See the full [Get Authentication Token action reference](actions/get-authenticat
 Creates a new client in Timewax.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/timewax/latest/actions/create-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timewax/actions/create-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "request.company.code": "string",
-  "request.company.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "request.company.code": "string",
+    "request.company.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/timewax/latest/actions/create-client', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timewax/actions/create-client/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -67,8 +76,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/timewax/
   },
   body: JSON.stringify({
     connectionId,
-    "request.company.code": "string",
-    "request.company.name": "Ava Chen"
+    arguments: {
+      "request.company.code": "string",
+      "request.company.name": "Ava Chen"
+    }
   })
 });
 

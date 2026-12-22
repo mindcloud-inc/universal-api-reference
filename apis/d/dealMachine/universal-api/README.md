@@ -11,77 +11,82 @@ Manage real estate leads, lists, tags, notes, and mail sequences
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Lead Statuses](actions/list-lead-statuses.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dealMachine/latest/actions/list-lead-statuses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dealMachine/actions/list-lead-statuses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (21)
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET |  |
+| [List Custom Fields](actions/list-custom-fields.md) | read |  |
 
 ### Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Lead](actions/add-lead.md) | POST |  |
-| [Add Lead To Lists](actions/add-lead-to-lists.md) | PUT |  |
-| [Add Tags To Lead](actions/add-tags-to-lead.md) | PUT |  |
-| [Assign Team Member To Lead](actions/assign-team-member-to-lead.md) | PUT |  |
-| [Delete Lead](actions/delete-lead.md) | DELETE |  |
-| [End Lead Mail Sequence](actions/end-lead-mail-sequence.md) | PUT |  |
-| [Get Lead](actions/get-lead.md) | GET |  |
-| [List Leads](actions/list-leads.md) | GET |  |
-| [Pause Lead Mail Sequence](actions/pause-lead-mail-sequence.md) | PUT |  |
-| [Remove Lead From Lists](actions/remove-lead-from-lists.md) | PUT |  |
-| [Remove Tags From Lead](actions/remove-tags-from-lead.md) | PUT |  |
-| [Start Lead Mail Sequence](actions/start-lead-mail-sequence.md) | PUT |  |
-| [Update Lead Custom Field](actions/update-lead-custom-field.md) | PUT |  |
-| [Update Lead Status](actions/update-lead-status.md) | PUT |  |
+| [Add Lead](actions/add-lead.md) | create |  |
+| [Add Lead To Lists](actions/add-lead-to-lists.md) | update |  |
+| [Add Tags To Lead](actions/add-tags-to-lead.md) | update |  |
+| [Assign Team Member To Lead](actions/assign-team-member-to-lead.md) | update |  |
+| [Delete Lead](actions/delete-lead.md) | delete |  |
+| [End Lead Mail Sequence](actions/end-lead-mail-sequence.md) | update |  |
+| [Get Lead](actions/get-lead.md) | read |  |
+| [List Leads](actions/list-leads.md) | read |  |
+| [Pause Lead Mail Sequence](actions/pause-lead-mail-sequence.md) | update |  |
+| [Remove Lead From Lists](actions/remove-lead-from-lists.md) | update |  |
+| [Remove Tags From Lead](actions/remove-tags-from-lead.md) | update |  |
+| [Start Lead Mail Sequence](actions/start-lead-mail-sequence.md) | update |  |
+| [Update Lead Custom Field](actions/update-lead-custom-field.md) | update |  |
+| [Update Lead Status](actions/update-lead-status.md) | update |  |
 
 ### Lead Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lead Note](actions/create-lead-note.md) | POST |  |
+| [Create Lead Note](actions/create-lead-note.md) | create |  |
 
 ### Lead Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lead Statuses](actions/list-lead-statuses.md) | GET |  |
+| [List Lead Statuses](actions/list-lead-statuses.md) | read |  |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lists](actions/list-lists.md) | GET |  |
+| [List Lists](actions/list-lists.md) | read |  |
 
 ### Mail Sequence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Mail Sequences](actions/list-mail-sequences.md) | GET |  |
+| [List Mail Sequences](actions/list-mail-sequences.md) | read |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### Team Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Team Members](actions/list-team-members.md) | GET |  |
+| [List Team Members](actions/list-team-members.md) | read |  |
 

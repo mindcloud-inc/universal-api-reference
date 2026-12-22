@@ -11,156 +11,161 @@ ERP platform with a REST/OData API for business objects, forms, and operational 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Priority Version](actions/get-priority-version.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/priority/latest/actions/get-priority-version?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/priority/actions/get-priority-version/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Ap Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get AP Invoice](actions/get-ap-invoice.md) | GET | Retrieves an AP invoice from Priority. |
-| [List AP Invoices](actions/list-ap-invoices.md) | GET | Retrieves AP invoices from Priority. |
+| [Get AP Invoice](actions/get-ap-invoice.md) | read | Retrieves an AP invoice from Priority. |
+| [List AP Invoices](actions/list-ap-invoices.md) | read | Retrieves AP invoices from Priority. |
 
 ### Ar Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get AR Invoice](actions/get-ar-invoice.md) | GET | Retrieves an AR invoice from Priority. |
-| [List AR Invoices](actions/list-ar-invoices.md) | GET | Retrieves AR invoices from Priority. |
+| [Get AR Invoice](actions/get-ar-invoice.md) | read | Retrieves an AR invoice from Priority. |
+| [List AR Invoices](actions/list-ar-invoices.md) | read | Retrieves AR invoices from Priority. |
 
 ### Bank
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bank](actions/get-bank.md) | GET | Retrieves a bank from Priority. |
-| [List Banks](actions/list-banks.md) | GET | Retrieves banks from Priority. |
+| [Get Bank](actions/get-bank.md) | read | Retrieves a bank from Priority. |
+| [List Banks](actions/list-banks.md) | read | Retrieves banks from Priority. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET | Retrieves a company from Priority. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves companies from Priority. |
+| [Get Company](actions/get-company.md) | read | Retrieves a company from Priority. |
+| [List Companies](actions/list-companies.md) | read | Retrieves companies from Priority. |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Country](actions/get-country.md) | GET | Retrieves a country from Priority. |
-| [List Countries](actions/list-countries.md) | GET | Retrieves countries from Priority. |
+| [Get Country](actions/get-country.md) | read | Retrieves a country from Priority. |
+| [List Countries](actions/list-countries.md) | read | Retrieves countries from Priority. |
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Currency](actions/get-currency.md) | GET | Retrieves a currency from Priority. |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves currencies from Priority. |
+| [Get Currency](actions/get-currency.md) | read | Retrieves a currency from Priority. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves currencies from Priority. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer from Priority. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves customers from Priority. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer from Priority. |
+| [List Customers](actions/list-customers.md) | read | Retrieves customers from Priority. |
 
 ### Customer Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer Document](actions/get-customer-document.md) | GET | Retrieves a customer document from Priority. |
-| [List Customer Documents](actions/list-customer-documents.md) | GET | Retrieves customer documents from Priority. |
+| [Get Customer Document](actions/get-customer-document.md) | read | Retrieves a customer document from Priority. |
+| [List Customer Documents](actions/list-customer-documents.md) | read | Retrieves customer documents from Priority. |
 
 ### Document Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Document Type](actions/get-document-type.md) | GET | Retrieves a document type from Priority. |
-| [List Document Types](actions/list-document-types.md) | GET | Retrieves document types from Priority. |
+| [Get Document Type](actions/get-document-type.md) | read | Retrieves a document type from Priority. |
+| [List Document Types](actions/list-document-types.md) | read | Retrieves document types from Priority. |
 
 ### Part
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Part](actions/get-part.md) | GET | Retrieves a part from Priority. |
-| [List Parts](actions/list-parts.md) | GET | Retrieves parts from Priority. |
+| [Get Part](actions/get-part.md) | read | Retrieves a part from Priority. |
+| [List Parts](actions/list-parts.md) | read | Retrieves parts from Priority. |
 
 ### Part Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Part Balance](actions/get-part-balance.md) | GET | Retrieves a part balance from Priority. |
-| [List Part Balances](actions/list-part-balances.md) | GET | Retrieves part balances from Priority. |
+| [Get Part Balance](actions/get-part-balance.md) | read | Retrieves a part balance from Priority. |
+| [List Part Balances](actions/list-part-balances.md) | read | Retrieves part balances from Priority. |
 
 ### Purchase Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Purchase Order](actions/get-purchase-order.md) | GET | Retrieves a purchase order from Priority. |
-| [List Purchase Orders](actions/list-purchase-orders.md) | GET | Retrieves purchase orders from Priority. |
+| [Get Purchase Order](actions/get-purchase-order.md) | read | Retrieves a purchase order from Priority. |
+| [List Purchase Orders](actions/list-purchase-orders.md) | read | Retrieves purchase orders from Priority. |
 
 ### Quotation Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Quotation Document](actions/get-quotation-document.md) | GET | Retrieves a quotation document from Priority. |
-| [List Quotation Documents](actions/list-quotation-documents.md) | GET | Retrieves quotation documents from Priority. |
+| [Get Quotation Document](actions/get-quotation-document.md) | read | Retrieves a quotation document from Priority. |
+| [List Quotation Documents](actions/list-quotation-documents.md) | read | Retrieves quotation documents from Priority. |
 
 ### Sales Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sales Order](actions/get-sales-order.md) | GET | Retrieves a sales order from Priority. |
-| [List Sales Orders](actions/list-sales-orders.md) | GET | Retrieves sales orders from Priority. |
+| [Get Sales Order](actions/get-sales-order.md) | read | Retrieves a sales order from Priority. |
+| [List Sales Orders](actions/list-sales-orders.md) | read | Retrieves sales orders from Priority. |
 
 ### Shipper
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Shipper](actions/get-shipper.md) | GET | Retrieves a shipper from Priority. |
-| [List Shippers](actions/list-shippers.md) | GET | Retrieves shippers from Priority. |
+| [Get Shipper](actions/get-shipper.md) | read | Retrieves a shipper from Priority. |
+| [List Shippers](actions/list-shippers.md) | read | Retrieves shippers from Priority. |
 
 ### Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get OData Version](actions/get-o-data-version.md) | GET | Retrieves the OData version from Priority. |
-| [Get Priority Version](actions/get-priority-version.md) | GET | Retrieves the Priority version. |
+| [Get OData Version](actions/get-o-data-version.md) | read | Retrieves the OData version from Priority. |
+| [Get Priority Version](actions/get-priority-version.md) | read | Retrieves the Priority version. |
 
 ### Supplier
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Supplier](actions/get-supplier.md) | GET | Retrieves a supplier from Priority. |
-| [List Suppliers](actions/list-suppliers.md) | GET | Retrieves suppliers from Priority. |
+| [Get Supplier](actions/get-supplier.md) | read | Retrieves a supplier from Priority. |
+| [List Suppliers](actions/list-suppliers.md) | read | Retrieves suppliers from Priority. |
 
 ### Tenant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tenant Details](actions/get-tenant-details.md) | GET | Retrieves tenant details from Priority. |
+| [Get Tenant Details](actions/get-tenant-details.md) | read | Retrieves tenant details from Priority. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Login Name](actions/get-login-name.md) | GET | Retrieves the current login name from Priority. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Priority. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Priority. |
+| [Get Login Name](actions/get-login-name.md) | read | Retrieves the current login name from Priority. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Priority. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Priority. |
 
 ### Warehouse
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Warehouse](actions/get-warehouse.md) | GET | Retrieves a warehouse from Priority. |
-| [List Warehouses](actions/list-warehouses.md) | GET | Retrieves warehouses from Priority. |
+| [Get Warehouse](actions/get-warehouse.md) | read | Retrieves a warehouse from Priority. |
+| [List Warehouses](actions/list-warehouses.md) | read | Retrieves warehouses from Priority. |
 

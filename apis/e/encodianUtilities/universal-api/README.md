@@ -10,160 +10,169 @@ Use Encodian Flowr Utilities to format dates, transform text, validate values, e
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Utilities - Array Add Items](actions/utilities-array-add-items.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/encodianUtilities/latest/actions/utilities-array-add-items?connectionId=$CONNECTION_ID&data=string&items=string&itemPosition=Last" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianUtilities/actions/utilities-array-add-items/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": "string",
+    "items": "string",
+    "itemPosition": "Last"
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Array Add Items Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Array Add Items](actions/utilities-array-add-items.md) | GET |  |
+| [Utilities - Array Add Items](actions/utilities-array-add-items.md) | read |  |
 
 ### Array Contains Value Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Array Contains Value](actions/utilities-array-contains-value.md) | GET |  |
+| [Utilities - Array Contains Value](actions/utilities-array-contains-value.md) | read |  |
 
 ### Array Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Array Count Items](actions/utilities-array-count-items.md) | GET |  |
+| [Utilities - Array Count Items](actions/utilities-array-count-items.md) | read |  |
 
 ### Calculated Date
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Calculate Date](actions/utilities-calculate-date.md) | GET |  |
+| [Utilities - Calculate Date](actions/utilities-calculate-date.md) | read |  |
 
 ### Clean Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Clean Text](actions/utilities-clean-text.md) | GET |  |
+| [Utilities - Clean Text](actions/utilities-clean-text.md) | read |  |
 
 ### Concatenated Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Concatenate Text](actions/utilities-concatenate-text.md) | GET |  |
+| [Utilities - Concatenate Text](actions/utilities-concatenate-text.md) | read |  |
 
 ### Date Time Difference
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Get Date and Time Difference](actions/utilities-get-date-and-time-difference.md) | GET |  |
+| [Utilities - Get Date and Time Difference](actions/utilities-get-date-and-time-difference.md) | read |  |
 
 ### Deduplicated Array
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Array Remove Duplicates](actions/utilities-array-remove-duplicates.md) | GET |  |
+| [Utilities - Array Remove Duplicates](actions/utilities-array-remove-duplicates.md) | read |  |
 
 ### Email Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Validate Email Address](actions/utilities-validate-email-address.md) | GET |  |
+| [Utilities - Validate Email Address](actions/utilities-validate-email-address.md) | read |  |
 
 ### Extracted Email Addresses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Extract Email Addresses from Text](actions/utilities-extract-email-addresses-from-text.md) | GET |  |
+| [Utilities - Extract Email Addresses from Text](actions/utilities-extract-email-addresses-from-text.md) | read |  |
 
 ### Extracted Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Extract Text between Values](actions/utilities-extract-text-between-values.md) | GET |  |
+| [Utilities - Extract Text between Values](actions/utilities-extract-text-between-values.md) | read |  |
 
 ### Extracted Urls
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Extract URLs from Text](actions/utilities-extract-urls-from-text.md) | GET |  |
+| [Utilities - Extract URLs from Text](actions/utilities-extract-urls-from-text.md) | read |  |
 
 ### Formatted Date
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Format Date](actions/utilities-format-date.md) | GET |  |
+| [Utilities - Format Date](actions/utilities-format-date.md) | read |  |
 
 ### Formatted Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Format Text Case](actions/utilities-format-text-case.md) | GET |  |
+| [Utilities - Format Text Case](actions/utilities-format-text-case.md) | read |  |
 
 ### Guid
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Create GUID](actions/utilities-create-guid.md) | POST |  |
+| [Utilities - Create GUID](actions/utilities-create-guid.md) | create |  |
 
 ### Guid Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Validate GUID](actions/utilities-validate-guid.md) | GET |  |
+| [Utilities - Validate GUID](actions/utilities-validate-guid.md) | read |  |
 
 ### Json Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Validate JSON](actions/utilities-validate-json.md) | GET |  |
+| [Utilities - Validate JSON](actions/utilities-validate-json.md) | read |  |
 
 ### Split Text Values
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Split Text](actions/utilities-split-text.md) | GET |  |
+| [Utilities - Split Text](actions/utilities-split-text.md) | read |  |
 
 ### Text Comparison
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Compare Text](actions/utilities-compare-text.md) | GET |  |
+| [Utilities - Compare Text](actions/utilities-compare-text.md) | read |  |
 
 ### Text Contains Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Text Contains Value](actions/utilities-text-contains-value.md) | GET |  |
+| [Utilities - Text Contains Value](actions/utilities-text-contains-value.md) | read |  |
 
 ### Text Replacement
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Replace Value with Text](actions/utilities-replace-value-with-text.md) | GET |  |
+| [Utilities - Replace Value with Text](actions/utilities-replace-value-with-text.md) | read |  |
 
 ### Text Without Whitespace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Remove Whitespace from Text](actions/utilities-remove-whitespace-from-text.md) | GET |  |
+| [Utilities - Remove Whitespace from Text](actions/utilities-remove-whitespace-from-text.md) | read |  |
 
 ### Trimmed Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Trim Text](actions/utilities-trim-text.md) | GET |  |
+| [Utilities - Trim Text](actions/utilities-trim-text.md) | read |  |
 
 ### Url Syntax Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Utilities - Validate URL Syntax](actions/utilities-validate-url-syntax.md) | GET |  |
+| [Utilities - Validate URL Syntax](actions/utilities-validate-url-syntax.md) | read |  |
 

@@ -11,100 +11,105 @@ Buildkite is a CI/CD platform for running pipelines, builds, jobs, artifacts, te
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current Access Token](actions/get-current-access-token.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/get-current-access-token?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/get-current-access-token/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (34)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current Access Token](actions/get-current-access-token.md) | GET | Retrieves the current access token from Buildkite. |
-| [Revoke Current Access Token](actions/revoke-current-access-token.md) | DELETE | Revokes the current access token in Buildkite. |
+| [Get Current Access Token](actions/get-current-access-token.md) | read | Retrieves the current access token from Buildkite. |
+| [Revoke Current Access Token](actions/revoke-current-access-token.md) | delete | Revokes the current access token in Buildkite. |
 
 ### Annotation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Annotation](actions/create-annotation.md) | POST | Creates a build annotation in Buildkite. |
-| [Delete Annotation](actions/delete-annotation.md) | DELETE | Deletes a build annotation from Buildkite. |
-| [List Build Annotations](actions/list-build-annotations.md) | GET | Retrieves build annotations from Buildkite. |
+| [Create Annotation](actions/create-annotation.md) | create | Creates a build annotation in Buildkite. |
+| [Delete Annotation](actions/delete-annotation.md) | delete | Deletes a build annotation from Buildkite. |
+| [List Build Annotations](actions/list-build-annotations.md) | read | Retrieves build annotations from Buildkite. |
 
 ### Artifact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Artifact](actions/download-artifact.md) | GET | Downloads an artifact from Buildkite. |
-| [List Build Artifacts](actions/list-build-artifacts.md) | GET | Retrieves build artifacts from Buildkite. |
-| [List Job Artifacts](actions/list-job-artifacts.md) | GET | Retrieves job artifacts from Buildkite. |
+| [Download Artifact](actions/download-artifact.md) | read | Downloads an artifact from Buildkite. |
+| [List Build Artifacts](actions/list-build-artifacts.md) | read | Retrieves build artifacts from Buildkite. |
+| [List Job Artifacts](actions/list-job-artifacts.md) | read | Retrieves job artifacts from Buildkite. |
 
 ### Build
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Build](actions/cancel-build.md) | PUT | Cancels an existing build in Buildkite. |
-| [Create Build](actions/create-build.md) | POST | Creates a new build in Buildkite. |
-| [Get Build](actions/get-build.md) | GET | Retrieves a build from Buildkite. |
-| [List All Builds](actions/list-all-builds.md) | GET | Retrieves all builds from Buildkite. |
-| [List Organization Builds](actions/list-organization-builds.md) | GET | Retrieves organization builds from Buildkite. |
-| [List Pipeline Builds](actions/list-pipeline-builds.md) | GET | Retrieves pipeline builds from Buildkite. |
-| [Rebuild Build](actions/rebuild-build.md) | PUT | Rebuilds an existing build in Buildkite. |
+| [Cancel Build](actions/cancel-build.md) | update | Cancels an existing build in Buildkite. |
+| [Create Build](actions/create-build.md) | create | Creates a new build in Buildkite. |
+| [Get Build](actions/get-build.md) | read | Retrieves a build from Buildkite. |
+| [List All Builds](actions/list-all-builds.md) | read | Retrieves all builds from Buildkite. |
+| [List Organization Builds](actions/list-organization-builds.md) | read | Retrieves organization builds from Buildkite. |
+| [List Pipeline Builds](actions/list-pipeline-builds.md) | read | Retrieves pipeline builds from Buildkite. |
+| [Rebuild Build](actions/rebuild-build.md) | update | Rebuilds an existing build in Buildkite. |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Job Log](actions/delete-job-log.md) | DELETE | Deletes a job log from Buildkite. |
-| [Get Job](actions/get-job.md) | GET | Retrieves a job from Buildkite. |
-| [Get Job Log](actions/get-job-log.md) | GET | Retrieves a job log from Buildkite. |
-| [Reprioritize Job](actions/reprioritize-job.md) | PUT | Reprioritizes an existing job in Buildkite. |
-| [Retry Job](actions/retry-job.md) | PUT | Retries an existing job in Buildkite. |
-| [Unblock Job](actions/unblock-job.md) | PUT | Unblocks an existing job in Buildkite. |
+| [Delete Job Log](actions/delete-job-log.md) | delete | Deletes a job log from Buildkite. |
+| [Get Job](actions/get-job.md) | read | Retrieves a job from Buildkite. |
+| [Get Job Log](actions/get-job-log.md) | read | Retrieves a job log from Buildkite. |
+| [Reprioritize Job](actions/reprioritize-job.md) | update | Reprioritizes an existing job in Buildkite. |
+| [Retry Job](actions/retry-job.md) | update | Retries an existing job in Buildkite. |
+| [Unblock Job](actions/unblock-job.md) | update | Unblocks an existing job in Buildkite. |
 
 ### Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Member](actions/get-organization-member.md) | GET | Retrieves an organization member from Buildkite. |
-| [Get Team Member](actions/get-team-member.md) | GET | Retrieves a team member from Buildkite. |
-| [List Organization Members](actions/list-organization-members.md) | GET | Retrieves organization members from Buildkite. |
-| [List Team Members](actions/list-team-members.md) | GET | Retrieves team members from Buildkite. |
+| [Get Organization Member](actions/get-organization-member.md) | read | Retrieves an organization member from Buildkite. |
+| [Get Team Member](actions/get-team-member.md) | read | Retrieves a team member from Buildkite. |
+| [List Organization Members](actions/list-organization-members.md) | read | Retrieves organization members from Buildkite. |
+| [List Team Members](actions/list-team-members.md) | read | Retrieves team members from Buildkite. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET | Retrieves an organization from Buildkite. |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves organizations from Buildkite. |
+| [Get Organization](actions/get-organization.md) | read | Retrieves an organization from Buildkite. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves organizations from Buildkite. |
 
 ### Pipeline
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Pipeline](actions/get-pipeline.md) | GET | Retrieves a pipeline from Buildkite. |
-| [Get Team Pipeline](actions/get-team-pipeline.md) | GET | Retrieves a team pipeline from Buildkite. |
-| [List Pipelines](actions/list-pipelines.md) | GET | Retrieves pipelines from Buildkite. |
-| [List Team Pipelines](actions/list-team-pipelines.md) | GET | Retrieves team pipelines from Buildkite. |
+| [Get Pipeline](actions/get-pipeline.md) | read | Retrieves a pipeline from Buildkite. |
+| [Get Team Pipeline](actions/get-team-pipeline.md) | read | Retrieves a team pipeline from Buildkite. |
+| [List Pipelines](actions/list-pipelines.md) | read | Retrieves pipelines from Buildkite. |
+| [List Team Pipelines](actions/list-team-pipelines.md) | read | Retrieves team pipelines from Buildkite. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Team](actions/get-team.md) | GET | Retrieves a team from Buildkite. |
-| [List Teams](actions/list-teams.md) | GET | Retrieves teams from Buildkite. |
+| [Get Team](actions/get-team.md) | read | Retrieves a team from Buildkite. |
+| [List Teams](actions/list-teams.md) | read | Retrieves teams from Buildkite. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Buildkite. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Buildkite. |
 

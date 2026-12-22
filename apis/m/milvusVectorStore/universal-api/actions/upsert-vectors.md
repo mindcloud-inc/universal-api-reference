@@ -3,31 +3,33 @@
 Upserts vectors in Milvus Vector Store.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/milvusVectorStore/latest/actions/upsert-vectors
+POST https://connect.mindcloud.co/v2/universal/apps/milvusVectorStore/actions/upsert-vectors/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Milvus Vector Store `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Milvus Vector Store `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/milvusVectorStore/latest/actions/upsert-vectors" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/milvusVectorStore/actions/upsert-vectors/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/milvusVectorStore/latest/actions/upsert-vectors', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/milvusVectorStore/actions/upsert-vectors/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

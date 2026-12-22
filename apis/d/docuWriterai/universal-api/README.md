@@ -11,91 +11,96 @@ AI documentation platform for generating code docs, tests, UML diagrams, API ref
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Spaces](actions/list-spaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docuWriterai/latest/actions/list-spaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docuWriterai/actions/list-spaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Code Comments](actions/generate-code-comments.md) | POST |  |
+| [Generate Code Comments](actions/generate-code-comments.md) | create |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Space Document](actions/create-space-document.md) | POST |  |
-| [Delete Space Document](actions/delete-space-document.md) | DELETE |  |
-| [Get Space Document](actions/get-space-document.md) | GET |  |
-| [List Space Documents](actions/list-space-documents.md) | GET |  |
-| [Update Space Document](actions/update-space-document.md) | PUT |  |
+| [Create Space Document](actions/create-space-document.md) | create |  |
+| [Delete Space Document](actions/delete-space-document.md) | delete |  |
+| [Get Space Document](actions/get-space-document.md) | read |  |
+| [List Space Documents](actions/list-space-documents.md) | read |  |
+| [Update Space Document](actions/update-space-document.md) | update |  |
 
 ### Documentation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Code Documentation](actions/generate-code-documentation.md) | POST |  |
-| [Generate Multi-File Documentation](actions/generate-multi-file-documentation.md) | POST |  |
+| [Generate Code Documentation](actions/generate-code-documentation.md) | create |  |
+| [Generate Multi-File Documentation](actions/generate-multi-file-documentation.md) | create |  |
 
 ### Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Generation](actions/get-generation.md) | GET |  |
-| [List Generations](actions/list-generations.md) | GET |  |
-| [List My Generations](actions/list-my-generations.md) | GET |  |
+| [Get Generation](actions/get-generation.md) | read |  |
+| [List Generations](actions/list-generations.md) | read |  |
+| [List My Generations](actions/list-my-generations.md) | read |  |
 
 ### Optimization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Code Optimization](actions/generate-code-optimization.md) | POST |  |
+| [Generate Code Optimization](actions/generate-code-optimization.md) | create |  |
 
 ### Repository
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Repositories](actions/list-repositories.md) | GET |  |
+| [List Repositories](actions/list-repositories.md) | read |  |
 
 ### Space
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Space](actions/create-space.md) | POST |  |
-| [Search Space](actions/search-space.md) | GET |  |
+| [Create Space](actions/create-space.md) | create |  |
+| [Search Space](actions/search-space.md) | read |  |
 
 ### Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Code Tests](actions/generate-code-tests.md) | POST |  |
+| [Generate Code Tests](actions/generate-code-tests.md) | create |  |
 
 ### Uml
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate UML Diagram](actions/generate-uml-diagram.md) | POST |  |
+| [Generate UML Diagram](actions/generate-uml-diagram.md) | create |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [Get User Info](actions/get-user-info.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [Get User Info](actions/get-user-info.md) | read |  |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Spaces](actions/list-spaces.md) | GET |  |
+| [List Spaces](actions/list-spaces.md) | read |  |
 

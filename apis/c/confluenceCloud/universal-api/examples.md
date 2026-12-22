@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Confluence connection described in 
 Retrieves accessible Confluence sites for an OAuth app.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/confluenceCloud/latest/actions/list-accessible-resources?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/confluenceCloud/actions/list-accessible-resources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/confluenceCloud/latest/actions/list-accessible-resources?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/confluenceCloud/actions/list-accessible-resources/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,19 +59,21 @@ See the full [List Accessible Resources action reference](actions/list-accessibl
 Creates a new attachment for a Confluence page.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/confluenceCloud/latest/actions/create-attachment-for-page" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/confluenceCloud/actions/create-attachment-for-page/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "cloudId": "string",
-  "id": "string",
-  "file": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "cloudId": "string",
+    "id": "string",
+    "file": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/confluenceCloud/latest/actions/create-attachment-for-page', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/confluenceCloud/actions/create-attachment-for-page/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/confluen
   },
   body: JSON.stringify({
     connectionId,
-    "cloudId": "string",
-    "id": "string",
-    "file": "string"
+    arguments: {
+      "cloudId": "string",
+      "id": "string",
+      "file": "string"
+    }
   })
 });
 

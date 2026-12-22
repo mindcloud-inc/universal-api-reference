@@ -11,46 +11,51 @@ Tender Support is a support forum and knowledge-base platform. This app connects
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Site](actions/get-site.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tenderSupport/latest/actions/get-site?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tenderSupport/actions/get-site/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Categories
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Category](actions/get-category.md) | GET | Retrieves a category from Tender Support. |
-| [List Categories](actions/list-categories.md) | GET | Retrieves support categories from Tender Support. |
+| [Get Category](actions/get-category.md) | read | Retrieves a category from Tender Support. |
+| [List Categories](actions/list-categories.md) | read | Retrieves support categories from Tender Support. |
 
 ### Tickets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Discussion](actions/get-discussion.md) | GET | Retrieves a discussion from Tender Support. |
-| [List Discussions](actions/list-discussions.md) | GET | Retrieves support discussions from Tender Support. |
-| [List Queue Discussions](actions/list-queue-discussions.md) | GET | Retrieves discussions from a Tender Support queue. |
+| [Get Discussion](actions/get-discussion.md) | read | Retrieves a discussion from Tender Support. |
+| [List Discussions](actions/list-discussions.md) | read | Retrieves support discussions from Tender Support. |
+| [List Queue Discussions](actions/list-queue-discussions.md) | read | Retrieves discussions from a Tender Support queue. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Article](actions/get-article.md) | GET | Retrieves a knowledge base article from Tender Support. |
-| [Get Site](actions/get-site.md) | GET | Retrieves site details from Tender Support. |
-| [List Articles](actions/list-articles.md) | GET | Retrieves knowledge base articles from Tender Support. |
-| [List Sections](actions/list-sections.md) | GET | Retrieves support sections from Tender Support. |
+| [Get Article](actions/get-article.md) | read | Retrieves a knowledge base article from Tender Support. |
+| [Get Site](actions/get-site.md) | read | Retrieves site details from Tender Support. |
+| [List Articles](actions/list-articles.md) | read | Retrieves knowledge base articles from Tender Support. |
+| [List Sections](actions/list-sections.md) | read | Retrieves support sections from Tender Support. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new user in Tender Support. |
+| [Create User](actions/create-user.md) | create | Creates a new user in Tender Support. |
 

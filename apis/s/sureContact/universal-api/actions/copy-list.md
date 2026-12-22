@@ -3,25 +3,27 @@
 Creates a copy of an existing SureContact list.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sureContact/latest/actions/copy-list
+POST https://connect.mindcloud.co/v2/universal/apps/sureContact/actions/copy-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SureContact `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SureContact `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sureContact/latest/actions/copy-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sureContact/actions/copy-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listUuid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listUuid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sureContact/latest/actions/copy-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sureContact/actions/copy-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sureCont
   },
   body: JSON.stringify({
     connectionId,
-    "listUuid": "string"
+    arguments: {
+      "listUuid": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

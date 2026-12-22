@@ -3,27 +3,29 @@
 Creates a new message in Watbot by external contact ID.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/watbot/latest/actions/send-message-by-external-id
+POST https://connect.mindcloud.co/v2/universal/apps/watbot/actions/send-message-by-external-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Watbot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Watbot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/watbot/latest/actions/send-message-by-external-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/watbot/actions/send-message-by-external-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "botId": 1,
-  "contactExternalId": "string",
-  "messenger": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "botId": 1,
+    "contactExternalId": "string",
+    "messenger": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/watbot/latest/actions/send-message-by-external-id', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/watbot/actions/send-message-by-external-id/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/watbot/l
   },
   body: JSON.stringify({
     connectionId,
-    "botId": 1,
-    "contactExternalId": "string",
-    "messenger": "string"
+    arguments: {
+      "botId": 1,
+      "contactExternalId": "string",
+      "messenger": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

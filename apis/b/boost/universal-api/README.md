@@ -11,136 +11,143 @@ Boost.space centralizes company data, CRM, business operations, documents, tasks
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Activity](actions/get-activity.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/boost/latest/actions/get-activity?connectionId=$CONNECTION_ID&activityId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/boost/actions/get-activity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activityId": 1
+  }
+}'
 ```
 
 ## Actions (30)
 
 ### Activity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity](actions/get-activity.md) | GET | Retrieves an activity type from Boost by ID. |
-| [List Activities](actions/list-activities.md) | GET | Retrieves activity types available in Boost. |
+| [Get Activity](actions/get-activity.md) | read | Retrieves an activity type from Boost by ID. |
+| [List Activities](actions/list-activities.md) | read | Retrieves activity types available in Boost. |
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Address](actions/get-address.md) | GET | Retrieves an address from Boost by ID. |
-| [List Addresses](actions/list-addresses.md) | GET | Retrieves address records available in Boost. |
+| [Get Address](actions/get-address.md) | read | Retrieves an address from Boost by ID. |
+| [List Addresses](actions/list-addresses.md) | read | Retrieves address records available in Boost. |
 
 ### Appflow
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get AppFlow](actions/get-appflow.md) | GET | Retrieves an appflow from Boost by ID. |
-| [List AppFlows](actions/list-appflows.md) | GET | Retrieves appflow records available in Boost. |
+| [Get AppFlow](actions/get-appflow.md) | read | Retrieves an appflow from Boost by ID. |
+| [List AppFlows](actions/list-appflows.md) | read | Retrieves appflow records available in Boost. |
 
 ### Automation Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Automation Action](actions/get-automation-action.md) | GET | Retrieves an automation action from Boost by ID. |
-| [List Automation Actions](actions/list-automation-actions.md) | GET | Retrieves automation action records from Boost. |
+| [Get Automation Action](actions/get-automation-action.md) | read | Retrieves an automation action from Boost by ID. |
+| [List Automation Actions](actions/list-automation-actions.md) | read | Retrieves automation action records from Boost. |
 
 ### Automation Trigger
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Automation Trigger](actions/get-automation-trigger.md) | GET | Retrieves an automation trigger from Boost by ID. |
-| [List Automation Triggers](actions/list-automation-triggers.md) | GET | Retrieves automation trigger records from Boost. |
+| [Get Automation Trigger](actions/get-automation-trigger.md) | read | Retrieves an automation trigger from Boost by ID. |
+| [List Automation Triggers](actions/list-automation-triggers.md) | read | Retrieves automation trigger records from Boost. |
 
 ### Business Case
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Business Case](actions/get-business-case.md) | GET | Retrieves a business case from Boost by ID. |
-| [List Business Cases](actions/list-business-cases.md) | GET | Retrieves business case records from Boost. |
+| [Get Business Case](actions/get-business-case.md) | read | Retrieves a business case from Boost by ID. |
+| [List Business Cases](actions/list-business-cases.md) | read | Retrieves business case records from Boost. |
 
 ### Business Contract
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Business Contracts](actions/list-business-contracts.md) | GET | Retrieves business contract records from Boost. |
+| [List Business Contracts](actions/list-business-contracts.md) | read | Retrieves business contract records from Boost. |
 
 ### Business Offer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Business Offers](actions/list-business-offers.md) | GET | Retrieves business offer records from Boost. |
+| [List Business Offers](actions/list-business-offers.md) | read | Retrieves business offer records from Boost. |
 
 ### Business Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Business Orders](actions/list-business-orders.md) | GET | Retrieves business order records from Boost. |
+| [List Business Orders](actions/list-business-orders.md) | read | Retrieves business order records from Boost. |
 
 ### Chart
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Charts](actions/list-charts.md) | GET | Retrieves chart records available in Boost. |
+| [List Charts](actions/list-charts.md) | read | Retrieves chart records available in Boost. |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from Boost by ID. |
-| [List Contacts](actions/list-contacts.md) | GET | Retrieves contact records available in Boost. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from Boost by ID. |
+| [List Contacts](actions/list-contacts.md) | read | Retrieves contact records available in Boost. |
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves custom field records from Boost. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves custom field records from Boost. |
 
 ### Custom Module
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Custom Module](actions/get-custom-module.md) | GET | Retrieves a custom module from Boost by ID. |
-| [List Custom Modules](actions/list-custom-modules.md) | GET | Retrieves custom module records from Boost. |
+| [Get Custom Module](actions/get-custom-module.md) | read | Retrieves a custom module from Boost by ID. |
+| [List Custom Modules](actions/list-custom-modules.md) | read | Retrieves custom module records from Boost. |
 
 ### Dashboard
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Dashboards](actions/list-dashboards.md) | GET | Retrieves dashboard records available in Boost. |
+| [List Dashboards](actions/list-dashboards.md) | read | Retrieves dashboard records available in Boost. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get File](actions/get-file.md) | GET | Retrieves a file record from Boost by ID. |
-| [List Files](actions/list-files.md) | GET | Retrieves file records available in Boost. |
+| [Get File](actions/get-file.md) | read | Retrieves a file record from Boost by ID. |
+| [List Files](actions/list-files.md) | read | Retrieves file records available in Boost. |
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form](actions/get-form.md) | GET | Retrieves a form from Boost by ID. |
-| [List Forms](actions/list-forms.md) | GET | Retrieves form records available in Boost. |
+| [Get Form](actions/get-form.md) | read | Retrieves a form from Boost by ID. |
+| [List Forms](actions/list-forms.md) | read | Retrieves form records available in Boost. |
 
 ### Space
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Space](actions/get-space.md) | GET | Retrieves a space from Boost by ID. |
-| [List Spaces](actions/list-spaces.md) | GET | Retrieves workspace records available in Boost. |
+| [Get Space](actions/get-space.md) | read | Retrieves a space from Boost by ID. |
+| [List Spaces](actions/list-spaces.md) | read | Retrieves workspace records available in Boost. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Boost by ID. |
-| [List Users](actions/list-users.md) | GET | Finds users in Boost by search criteria. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Boost by ID. |
+| [List Users](actions/list-users.md) | read | Finds users in Boost by search criteria. |
 

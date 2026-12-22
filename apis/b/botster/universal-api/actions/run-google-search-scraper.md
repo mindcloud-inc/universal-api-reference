@@ -3,30 +3,32 @@
 Creates a Botster Google search results extraction job.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/botster/latest/actions/run-google-search-scraper
+POST https://connect.mindcloud.co/v2/universal/apps/botster/actions/run-google-search-scraper/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Botster `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Botster `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/botster/latest/actions/run-google-search-scraper" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/botster/actions/run-google-search-scraper/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input": "string",
-  "device": "Desktop",
-  "language": "string",
-  "coordinates": {},
-  "os": "Android",
-  "depth": "First Organic Result"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input": "string",
+    "device": "Desktop",
+    "language": "string",
+    "coordinates": {},
+    "os": "Android",
+    "depth": "First Organic Result"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/botster/latest/actions/run-google-search-scraper', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/botster/actions/run-google-search-scraper/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/botster/
   },
   body: JSON.stringify({
     connectionId,
-    "input": "string",
-    "device": "Desktop",
-    "language": "string",
-    "coordinates": {},
-    "os": "Android",
-    "depth": "First Organic Result"
+    arguments: {
+      "input": "string",
+      "device": "Desktop",
+      "language": "string",
+      "coordinates": {},
+      "os": "Android",
+      "depth": "First Organic Result"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

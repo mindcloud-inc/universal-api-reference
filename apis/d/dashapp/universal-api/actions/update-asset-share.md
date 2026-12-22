@@ -3,33 +3,37 @@
 Updates an existing asset share in Dash.app.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/update-asset-share
+POST https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/update-asset-share/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dash.app `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dash.app `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/update-asset-share" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/update-asset-share/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "df615fba-14b9-4d29-b4a9-43fff17b1ad0"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "df615fba-14b9-4d29-b4a9-43fff17b1ad0"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dashapp/latest/actions/update-asset-share', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dashapp/actions/update-asset-share/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "df615fba-14b9-4d29-b4a9-43fff17b1ad0"
+    arguments: {
+      "id": "df615fba-14b9-4d29-b4a9-43fff17b1ad0"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

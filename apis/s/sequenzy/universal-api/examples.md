@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Sequenzy connection described in [a
 Retrieves account engagement metrics from Sequenzy.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sequenzy/latest/actions/get-account-metrics?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sequenzy/actions/get-account-metrics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sequenzy/latest/actions/get-account-metrics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sequenzy/actions/get-account-metrics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,18 +65,20 @@ See the full [Get Account Metrics action reference](actions/get-account-metrics.
 Adds a tag to a subscriber in Sequenzy.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sequenzy/latest/actions/add-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sequenzy/actions/add-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "tag": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "tag": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sequenzy/latest/actions/add-tag', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sequenzy/actions/add-tag/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sequenzy
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "tag": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "tag": "string"
+    }
   })
 });
 

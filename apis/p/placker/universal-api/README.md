@@ -11,119 +11,126 @@ Manage boards, cards, timelines, and reports across projects
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List User Notifications](actions/list-user-notifications.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/placker/latest/actions/list-user-notifications?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placker/actions/list-user-notifications/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (33)
 
 ### Board
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Board Details](actions/get-board-details.md) | GET |  |
-| [List Boards](actions/list-boards.md) | GET |  |
+| [Get Board Details](actions/get-board-details.md) | read |  |
+| [List Boards](actions/list-boards.md) | read |  |
 
 ### Board Attribute
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Board Attributes](actions/list-board-attributes.md) | GET |  |
+| [List Board Attributes](actions/list-board-attributes.md) | read |  |
 
 ### Board Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Board Labels](actions/list-board-labels.md) | GET |  |
+| [List Board Labels](actions/list-board-labels.md) | read |  |
 
 ### Board Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Board Members](actions/list-board-members.md) | GET |  |
+| [List Board Members](actions/list-board-members.md) | read |  |
 
 ### Card
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Card On List](actions/create-card-on-list.md) | POST |  |
-| [Get Card Details](actions/get-card-details.md) | GET |  |
-| [List Cards On Board](actions/list-cards-on-board.md) | GET |  |
-| [List Cards On List](actions/list-cards-on-list.md) | GET |  |
-| [Mirror Card To Card](actions/mirror-card-to-card.md) | POST |  |
-| [Mirror Checklist Item To Card](actions/mirror-checklist-item-to-card.md) | POST |  |
-| [Search Cards](actions/search-cards.md) | GET |  |
-| [Update Card](actions/update-card.md) | PUT |  |
+| [Create Card On List](actions/create-card-on-list.md) | create |  |
+| [Get Card Details](actions/get-card-details.md) | read |  |
+| [List Cards On Board](actions/list-cards-on-board.md) | read |  |
+| [List Cards On List](actions/list-cards-on-list.md) | read |  |
+| [Mirror Card To Card](actions/mirror-card-to-card.md) | create |  |
+| [Mirror Checklist Item To Card](actions/mirror-checklist-item-to-card.md) | create |  |
+| [Search Cards](actions/search-cards.md) | read |  |
+| [Update Card](actions/update-card.md) | update |  |
 
 ### Card Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Card Comment](actions/add-card-comment.md) | POST |  |
-| [List Card Comments](actions/list-card-comments.md) | GET |  |
+| [Add Card Comment](actions/add-card-comment.md) | create |  |
+| [List Card Comments](actions/list-card-comments.md) | read |  |
 
 ### Card Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Card Label](actions/add-card-label.md) | POST |  |
-| [Remove Card Label](actions/remove-card-label.md) | DELETE |  |
+| [Add Card Label](actions/add-card-label.md) | create |  |
+| [Remove Card Label](actions/remove-card-label.md) | delete |  |
 
 ### Card Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Card Member](actions/add-card-member.md) | POST |  |
-| [Remove Card Member](actions/remove-card-member.md) | DELETE |  |
+| [Add Card Member](actions/add-card-member.md) | create |  |
+| [Remove Card Member](actions/remove-card-member.md) | delete |  |
 
 ### Checklist
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Checklist On Card](actions/create-checklist-on-card.md) | POST |  |
-| [Delete Checklist](actions/delete-checklist.md) | DELETE |  |
-| [Get Checklist Details](actions/get-checklist-details.md) | GET |  |
-| [List Card Checklists](actions/list-card-checklists.md) | GET |  |
-| [Update Checklist](actions/update-checklist.md) | PUT |  |
+| [Create Checklist On Card](actions/create-checklist-on-card.md) | create |  |
+| [Delete Checklist](actions/delete-checklist.md) | delete |  |
+| [Get Checklist Details](actions/get-checklist-details.md) | read |  |
+| [List Card Checklists](actions/list-card-checklists.md) | read |  |
+| [Update Checklist](actions/update-checklist.md) | update |  |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Checklist Item](actions/create-checklist-item.md) | POST |  |
-| [Delete Checklist Item](actions/delete-checklist-item.md) | DELETE |  |
-| [Mirror Card To Checklist Item](actions/mirror-card-to-checklist-item.md) | POST |  |
-| [Update Checklist Item](actions/update-checklist-item.md) | PUT |  |
+| [Create Checklist Item](actions/create-checklist-item.md) | create |  |
+| [Delete Checklist Item](actions/delete-checklist-item.md) | delete |  |
+| [Mirror Card To Checklist Item](actions/mirror-card-to-checklist-item.md) | create |  |
+| [Update Checklist Item](actions/update-checklist-item.md) | update |  |
 
 ### List
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Lists On Board](actions/list-lists-on-board.md) | GET |  |
+| [List Lists On Board](actions/list-lists-on-board.md) | read |  |
 
 ### User Notification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List User Notifications](actions/list-user-notifications.md) | GET |  |
+| [List User Notifications](actions/list-user-notifications.md) | read |  |
 
 ### Webhook Endpoint
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
 
 ### Webhook Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Webhook Example Data](actions/get-webhook-example-data.md) | GET |  |
+| [Get Webhook Example Data](actions/get-webhook-example-data.md) | read |  |
 

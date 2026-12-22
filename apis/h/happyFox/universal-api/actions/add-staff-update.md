@@ -3,27 +3,29 @@
 Adds a staff update to a ticket in HappyFox.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/happyFox/latest/actions/add-staff-update
+POST https://connect.mindcloud.co/v2/universal/apps/happyFox/actions/add-staff-update/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HappyFox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HappyFox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/happyFox/latest/actions/add-staff-update" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/happyFox/actions/add-staff-update/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ticketNumber": "string",
-  "staff": 1,
-  "plainText": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ticketNumber": "string",
+    "staff": 1,
+    "plainText": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/happyFox/latest/actions/add-staff-update', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/happyFox/actions/add-staff-update/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/happyFox
   },
   body: JSON.stringify({
     connectionId,
-    "ticketNumber": "string",
-    "staff": 1,
-    "plainText": "string"
+    arguments: {
+      "ticketNumber": "string",
+      "staff": 1,
+      "plainText": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,21 @@ These examples use the MindCloud API key and TikTok Conversions connection descr
 Reports offline events in bulk to TikTok Conversions.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/batch-offline-events" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/batch-offline-events/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "event_set_id": "string",
-  "batch[].event": "string",
-  "batch[].timestamp": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "event_set_id": "string",
+    "batch[].event": "string",
+    "batch[].timestamp": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tikTokConversions/latest/actions/batch-offline-events', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tikTokConversions/actions/batch-offline-events/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -27,9 +29,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tikTokCo
   },
   body: JSON.stringify({
     connectionId,
-    "event_set_id": "string",
-    "batch[].event": "string",
-    "batch[].timestamp": 1
+    arguments: {
+      "event_set_id": "string",
+      "batch[].event": "string",
+      "batch[].timestamp": 1
+    }
   })
 });
 

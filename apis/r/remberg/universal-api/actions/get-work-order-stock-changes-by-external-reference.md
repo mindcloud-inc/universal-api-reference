@@ -3,27 +3,34 @@
 Retrieves stock changes for a remberg work order by external reference.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/remberg/latest/actions/get-work-order-stock-changes-by-external-reference
+POST https://connect.mindcloud.co/v2/universal/apps/remberg/actions/get-work-order-stock-changes-by-external-reference/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a remberg `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a remberg `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/remberg/latest/actions/get-work-order-stock-changes-by-external-reference?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/remberg/actions/get-work-order-stock-changes-by-external-reference/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/remberg/latest/actions/get-work-order-stock-changes-by-external-reference?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/remberg/actions/get-work-order-stock-changes-by-external-reference/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();

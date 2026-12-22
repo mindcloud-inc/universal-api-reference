@@ -3,28 +3,30 @@
 Creates multiple projects without files in Sunwise.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sunwise/latest/actions/bulk-create-projects-no-files
+POST https://connect.mindcloud.co/v2/universal/apps/sunwise/actions/bulk-create-projects-no-files/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sunwise `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sunwise `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sunwise/latest/actions/bulk-create-projects-no-files" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sunwise/actions/bulk-create-projects-no-files/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contact_id": "string",
-  "project_names[]": [
-    "Ava Chen"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contact_id": "string",
+    "project_names[]": [
+      "Ava Chen"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sunwise/latest/actions/bulk-create-projects-no-files', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sunwise/actions/bulk-create-projects-no-files/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sunwise/
   },
   body: JSON.stringify({
     connectionId,
-    "contact_id": "string",
-    "project_names[]": ["Ava Chen"]
+    arguments: {
+      "contact_id": "string",
+      "project_names[]": ["Ava Chen"]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

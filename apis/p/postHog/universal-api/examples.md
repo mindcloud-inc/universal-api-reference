@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PostHog connection described in [au
 Retrieves organizations from PostHog.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/postHog/latest/actions/list-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postHog/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/postHog/latest/actions/list-organizations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postHog/actions/list-organizations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -52,18 +59,20 @@ See the full [List Organizations action reference](actions/list-organizations.md
 Creates an organization invite in PostHog.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/postHog/latest/actions/add-or-invite-members" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/postHog/actions/add-or-invite-members/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "0196354e-4380-0000-cc07-8aa6be2ca63f",
-  "targetEmail": "teammate@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "0196354e-4380-0000-cc07-8aa6be2ca63f",
+    "targetEmail": "teammate@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/postHog/latest/actions/add-or-invite-members', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/postHog/actions/add-or-invite-members/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,8 +80,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/postHog/
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "0196354e-4380-0000-cc07-8aa6be2ca63f",
-    "targetEmail": "teammate@example.com"
+    arguments: {
+      "organizationId": "0196354e-4380-0000-cc07-8aa6be2ca63f",
+      "targetEmail": "teammate@example.com"
+    }
   })
 });
 

@@ -7,21 +7,32 @@ These examples use the MindCloud API key and PDF Tools by Tachytelic connection 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFToolsByTachytelic/latest/actions/extract-pdf-pages?connectionId=$CONNECTION_ID&pdfFileContent=Base64%20PDF%20content&pageRange=1-3%2C7" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFToolsByTachytelic/actions/extract-pdf-pages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pdfFileContent": "Base64 PDF content",
+    "pageRange": "1-3,7"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "pdfFileContent": "Base64 PDF content",
-  "pageRange": "1-3,7"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pDFToolsByTachytelic/latest/actions/extract-pdf-pages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFToolsByTachytelic/actions/extract-pdf-pages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "pdfFileContent": "Base64 PDF content",
+      "pageRange": "1-3,7"
+    }
+  })
 });
 
 const { success, data } = await response.json();

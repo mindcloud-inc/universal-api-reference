@@ -3,26 +3,28 @@
 Creates an ad in Reddit Ads.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/redditAds/latest/actions/create-ad
+POST https://connect.mindcloud.co/v2/universal/apps/redditAds/actions/create-ad/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Reddit Ads `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Reddit Ads `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/redditAds/latest/actions/create-ad" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/redditAds/actions/create-ad/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "adAccountId": "string",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "adAccountId": "string",
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/redditAds/latest/actions/create-ad', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/redditAds/actions/create-ad/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/redditAd
   },
   body: JSON.stringify({
     connectionId,
-    "adAccountId": "string",
-    "data": {}
+    arguments: {
+      "adAccountId": "string",
+      "data": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

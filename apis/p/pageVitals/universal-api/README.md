@@ -11,111 +11,116 @@ PageVitals: Monitor websites, tests, budgets, and performance opportunities
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Websites](actions/list-websites.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pageVitals/latest/actions/list-websites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pageVitals/actions/list-websites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Budget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Budget](actions/create-budget.md) | POST |  |
-| [List Budgets](actions/list-budgets.md) | GET |  |
-| [Update Budget](actions/update-budget.md) | PUT |  |
+| [Create Budget](actions/create-budget.md) | create |  |
+| [List Budgets](actions/list-budgets.md) | read |  |
+| [Update Budget](actions/update-budget.md) | update |  |
 
 ### Crux Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page CrUX Timeline](actions/get-page-crux-timeline.md) | GET |  |
+| [Get Page CrUX Timeline](actions/get-page-crux-timeline.md) | read |  |
 
 ### Field Testing Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Field Testing Resources](actions/list-field-testing-resources.md) | GET |  |
+| [List Field Testing Resources](actions/list-field-testing-resources.md) | read |  |
 
 ### Multistep Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Multistep Test Runs](actions/list-multistep-test-runs.md) | GET |  |
-| [Run All Multistep Tests](actions/run-all-multistep-tests.md) | POST |  |
-| [Run Multistep Test](actions/run-multistep-test.md) | POST |  |
+| [List Multistep Test Runs](actions/list-multistep-test-runs.md) | read |  |
+| [Run All Multistep Tests](actions/run-all-multistep-tests.md) | create |  |
+| [Run Multistep Test](actions/run-multistep-test.md) | create |  |
 
 ### Multistep Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Multistep Test](actions/create-multistep-test.md) | POST |  |
-| [Get Multistep Test](actions/get-multistep-test.md) | GET |  |
-| [List Multistep Tests](actions/list-multistep-tests.md) | GET |  |
-| [Update Multistep Test](actions/update-multistep-test.md) | PUT |  |
+| [Create Multistep Test](actions/create-multistep-test.md) | create |  |
+| [Get Multistep Test](actions/get-multistep-test.md) | read |  |
+| [List Multistep Tests](actions/list-multistep-tests.md) | read |  |
+| [Update Multistep Test](actions/update-multistep-test.md) | update |  |
 
 ### Network Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page Network Chart](actions/get-page-network-chart.md) | GET |  |
+| [Get Page Network Chart](actions/get-page-network-chart.md) | read |  |
 
 ### Opportunity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page Opportunity](actions/get-page-opportunity.md) | GET |  |
-| [List Page Opportunities](actions/list-page-opportunities.md) | GET |  |
-| [List Test Opportunities](actions/list-test-opportunities.md) | GET |  |
-| [List Website Opportunities](actions/list-website-opportunities.md) | GET |  |
+| [Get Page Opportunity](actions/get-page-opportunity.md) | read |  |
+| [List Page Opportunities](actions/list-page-opportunities.md) | read |  |
+| [List Test Opportunities](actions/list-test-opportunities.md) | read |  |
+| [List Website Opportunities](actions/list-website-opportunities.md) | read |  |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Settings Pages](actions/add-settings-pages.md) | POST |  |
-| [Get Page](actions/get-page.md) | GET |  |
-| [List Pages](actions/list-pages.md) | GET |  |
-| [List Settings Pages](actions/list-settings-pages.md) | GET |  |
-| [Update Settings Page](actions/update-settings-page.md) | PUT |  |
+| [Add Settings Pages](actions/add-settings-pages.md) | create |  |
+| [Get Page](actions/get-page.md) | read |  |
+| [List Pages](actions/list-pages.md) | read |  |
+| [List Settings Pages](actions/list-settings-pages.md) | read |  |
+| [Update Settings Page](actions/update-settings-page.md) | update |  |
 
 ### Page Timeline
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page Timeline](actions/get-page-timeline.md) | GET |  |
+| [Get Page Timeline](actions/get-page-timeline.md) | read |  |
 
 ### Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Test](actions/get-test.md) | GET |  |
+| [Get Test](actions/get-test.md) | read |  |
 
 ### Test Series
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Test Series](actions/list-test-series.md) | GET |  |
-| [List Tests in Test Series](actions/list-tests-in-test-series.md) | GET |  |
-| [Run Tests](actions/run-tests.md) | POST |  |
+| [List Test Series](actions/list-test-series.md) | read |  |
+| [List Tests in Test Series](actions/list-tests-in-test-series.md) | read |  |
+| [Run Tests](actions/run-tests.md) | create |  |
 
 ### Waterfall
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Test Waterfall](actions/get-test-waterfall.md) | GET |  |
+| [Get Test Waterfall](actions/get-test-waterfall.md) | read |  |
 
 ### Website
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Website](actions/add-website.md) | POST |  |
-| [List Websites](actions/list-websites.md) | GET |  |
+| [Add Website](actions/add-website.md) | create |  |
+| [List Websites](actions/list-websites.md) | read |  |
 

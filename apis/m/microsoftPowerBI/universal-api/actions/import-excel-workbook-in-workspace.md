@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/import-excel-workbook-in-workspace
+POST https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/import-excel-workbook-in-workspace/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft Power BI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft Power BI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/import-excel-workbook-in-workspace" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/import-excel-workbook-in-workspace/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupId": "d5a55202-2ad7-487c-8c05-85a7092b4924",
-  "filePath": "/Documents/MindCloud MC-21089.xlsx"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": "d5a55202-2ad7-487c-8c05-85a7092b4924",
+    "filePath": "/Documents/MindCloud MC-21089.xlsx"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoftPowerBI/latest/actions/import-excel-workbook-in-workspace', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoftPowerBI/actions/import-excel-workbook-in-workspace/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/microsof
   },
   body: JSON.stringify({
     connectionId,
-    "groupId": "d5a55202-2ad7-487c-8c05-85a7092b4924",
-    "filePath": "/Documents/MindCloud MC-21089.xlsx"
+    arguments: {
+      "groupId": "d5a55202-2ad7-487c-8c05-85a7092b4924",
+      "filePath": "/Documents/MindCloud MC-21089.xlsx"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

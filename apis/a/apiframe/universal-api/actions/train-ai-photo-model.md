@@ -3,25 +3,27 @@
 Creates an AI photo training task in Apiframe.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/apiframe/latest/actions/train-ai-photo-model
+POST https://connect.mindcloud.co/v2/universal/apps/apiframe/actions/train-ai-photo-model/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Apiframe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Apiframe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/apiframe/latest/actions/train-ai-photo-model" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apiframe/actions/train-ai-photo-model/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "trainingImagesId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "trainingImagesId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apiframe/latest/actions/train-ai-photo-model', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apiframe/actions/train-ai-photo-model/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/apiframe
   },
   body: JSON.stringify({
     connectionId,
-    "trainingImagesId": "string"
+    arguments: {
+      "trainingImagesId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

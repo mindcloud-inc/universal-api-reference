@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Apilio connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/apilio/latest/actions/list-boolean-variables?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apilio/actions/list-boolean-variables/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/apilio/latest/actions/list-boolean-variables?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apilio/actions/list-boolean-variables/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,25 +56,29 @@ See the full [List Boolean Variables action reference](actions/list-boolean-vari
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/apilio/latest/actions/evaluate-logicblock" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apilio/actions/evaluate-logicblock/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apilio/latest/actions/evaluate-logicblock', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apilio/actions/evaluate-logicblock/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184"
+    arguments: {
+      "uuid": "a40f21df-7707-4898-9688-69bf1f8dd184"
+    }
   })
 });
 

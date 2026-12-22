@@ -3,26 +3,28 @@
 Creates a WhatsApp file message in Wbiztool.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wbiztool/latest/actions/send-file-message
+POST https://connect.mindcloud.co/v2/universal/apps/wbiztool/actions/send-file-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wbiztool `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wbiztool `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wbiztool/latest/actions/send-file-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wbiztool/actions/send-file-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileUrl": "https://example.com",
-  "message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileUrl": "https://example.com",
+    "message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wbiztool/latest/actions/send-file-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wbiztool/actions/send-file-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wbiztool
   },
   body: JSON.stringify({
     connectionId,
-    "fileUrl": "https://example.com",
-    "message": "string"
+    arguments: {
+      "fileUrl": "https://example.com",
+      "message": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

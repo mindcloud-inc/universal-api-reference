@@ -3,26 +3,28 @@
 Copies comments between Filestage versions or reviews.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/filestage/latest/actions/copy-comments-between-versions-or-reviews
+POST https://connect.mindcloud.co/v2/universal/apps/filestage/actions/copy-comments-between-versions-or-reviews/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Filestage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Filestage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/filestage/latest/actions/copy-comments-between-versions-or-reviews" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filestage/actions/copy-comments-between-versions-or-reviews/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reviewId": "string",
-  "sourceReviewId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reviewId": "string",
+    "sourceReviewId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/filestage/latest/actions/copy-comments-between-versions-or-reviews', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filestage/actions/copy-comments-between-versions-or-reviews/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/filestag
   },
   body: JSON.stringify({
     connectionId,
-    "reviewId": "string",
-    "sourceReviewId": "string"
+    arguments: {
+      "reviewId": "string",
+      "sourceReviewId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

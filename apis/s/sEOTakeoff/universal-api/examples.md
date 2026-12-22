@@ -7,20 +7,30 @@ These examples use the MindCloud API key and SEOTakeoff connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sEOTakeoff/latest/actions/list-jobs?connectionId=$CONNECTION_ID&tenantId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sEOTakeoff/actions/list-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tenantId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "tenantId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sEOTakeoff/latest/actions/list-jobs?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sEOTakeoff/actions/list-jobs/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "tenantId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,20 +61,22 @@ See the full [List Jobs action reference](actions/list-jobs.md), or [try it inte
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sEOTakeoff/latest/actions/create-generation-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sEOTakeoff/actions/create-generation-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tenantId": "string",
-  "headline": "string",
-  "keyword": "string",
-  "cluster": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tenantId": "string",
+    "headline": "string",
+    "keyword": "string",
+    "cluster": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sEOTakeoff/latest/actions/create-generation-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sEOTakeoff/actions/create-generation-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -72,10 +84,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sEOTakeo
   },
   body: JSON.stringify({
     connectionId,
-    "tenantId": "string",
-    "headline": "string",
-    "keyword": "string",
-    "cluster": "string"
+    arguments: {
+      "tenantId": "string",
+      "headline": "string",
+      "keyword": "string",
+      "cluster": "string"
+    }
   })
 });
 

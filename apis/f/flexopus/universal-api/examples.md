@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Flexopus connection described in [a
 Retrieves a list of buildings from Flexopus.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flexopus/latest/actions/list-buildings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flexopus/actions/list-buildings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flexopus/latest/actions/list-buildings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flexopus/actions/list-buildings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,20 +66,22 @@ See the full [List Buildings action reference](actions/list-buildings.md), or [t
 Creates a new booking in Flexopus.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/flexopus/latest/actions/create-booking" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flexopus/actions/create-booking/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "bookableId": 1,
-  "toTime": "2026-05-07T12:00:00.000Z",
-  "userId": 1,
-  "locationId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bookableId": 1,
+    "toTime": "2026-05-07T12:00:00.000Z",
+    "userId": 1,
+    "locationId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flexopus/latest/actions/create-booking', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flexopus/actions/create-booking/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,10 +89,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/flexopus
   },
   body: JSON.stringify({
     connectionId,
-    "bookableId": 1,
-    "toTime": "2026-05-07T12:00:00.000Z",
-    "userId": 1,
-    "locationId": 1
+    arguments: {
+      "bookableId": 1,
+      "toTime": "2026-05-07T12:00:00.000Z",
+      "userId": 1,
+      "locationId": 1
+    }
   })
 });
 

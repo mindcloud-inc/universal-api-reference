@@ -11,80 +11,85 @@ Access Ninety issues, to-dos, teams, scorecard measurables, rocks, and milestone
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Teams](actions/get-teams.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ninetyio/latest/actions/get-teams?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ninetyio/actions/get-teams/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Issue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Issue](actions/create-issue.md) | POST | Creates a new issue in Ninety.io. |
-| [Delete Issue](actions/delete-issue.md) | DELETE | Deletes an existing issue from Ninety.io. |
-| [Get Issue by Id](actions/get-issue-by-id.md) | GET | Retrieves an issue from Ninety.io by ID. |
-| [Query Issues](actions/query-issues.md) | GET | Retrieves issues from Ninety.io with optional team and interval filters. |
-| [Update Issue](actions/update-issue.md) | PUT | Updates an existing issue in Ninety.io. |
+| [Create Issue](actions/create-issue.md) | create | Creates a new issue in Ninety.io. |
+| [Delete Issue](actions/delete-issue.md) | delete | Deletes an existing issue from Ninety.io. |
+| [Get Issue by Id](actions/get-issue-by-id.md) | read | Retrieves an issue from Ninety.io by ID. |
+| [Query Issues](actions/query-issues.md) | read | Retrieves issues from Ninety.io with optional team and interval filters. |
+| [Update Issue](actions/update-issue.md) | update | Updates an existing issue in Ninety.io. |
 
 ### Measurable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Measurables](actions/query-measurables.md) | GET | Retrieves measurables from Ninety.io with optional filters. |
+| [Query Measurables](actions/query-measurables.md) | read | Retrieves measurables from Ninety.io with optional filters. |
 
 ### Measurable Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Measurable Note](actions/delete-measurable-note.md) | DELETE | Deletes a measurable note from Ninety.io for a period. |
-| [Create or Update Measurable Note](actions/upsert-measurable-note.md) | PUT | Creates or updates a measurable note in Ninety.io for a period. |
+| [Delete Measurable Note](actions/delete-measurable-note.md) | delete | Deletes a measurable note from Ninety.io for a period. |
+| [Create or Update Measurable Note](actions/upsert-measurable-note.md) | update | Creates or updates a measurable note in Ninety.io for a period. |
 
 ### Measurable Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Measurable Score](actions/delete-measurable-score.md) | DELETE | Deletes a measurable score from Ninety.io for a period. |
-| [Create or Update Measurable Score](actions/upsert-measurable-score.md) | PUT | Creates or updates a measurable score in Ninety.io for a period. |
+| [Delete Measurable Score](actions/delete-measurable-score.md) | delete | Deletes a measurable score from Ninety.io for a period. |
+| [Create or Update Measurable Score](actions/upsert-measurable-score.md) | update | Creates or updates a measurable score in Ninety.io for a period. |
 
 ### Milestone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Milestone](actions/create-milestone.md) | POST | Creates a new milestone in Ninety.io. |
-| [Get Milestone by Id](actions/get-milestone-by-id.md) | GET | Retrieves a milestone from Ninety.io by ID. |
-| [Update Milestone](actions/update-milestone.md) | PUT | Updates an existing milestone in Ninety.io. |
+| [Create Milestone](actions/create-milestone.md) | create | Creates a new milestone in Ninety.io. |
+| [Get Milestone by Id](actions/get-milestone-by-id.md) | read | Retrieves a milestone from Ninety.io by ID. |
+| [Update Milestone](actions/update-milestone.md) | update | Updates an existing milestone in Ninety.io. |
 
 ### Rock
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Rock](actions/create-rock.md) | POST | Creates a new rock in Ninety.io. |
-| [Delete Rock](actions/delete-rock.md) | DELETE | Soft-deletes an existing rock in Ninety.io. |
-| [Get Rock by Id](actions/get-rock-by-id.md) | GET | Retrieves a rock from Ninety.io by ID. |
-| [Query Rocks](actions/query-rocks.md) | GET | Retrieves rocks from Ninety.io with optional filters. |
-| [Update Rock](actions/update-rock.md) | PUT | Updates an existing rock in Ninety.io. |
+| [Create Rock](actions/create-rock.md) | create | Creates a new rock in Ninety.io. |
+| [Delete Rock](actions/delete-rock.md) | delete | Soft-deletes an existing rock in Ninety.io. |
+| [Get Rock by Id](actions/get-rock-by-id.md) | read | Retrieves a rock from Ninety.io by ID. |
+| [Query Rocks](actions/query-rocks.md) | read | Retrieves rocks from Ninety.io with optional filters. |
+| [Update Rock](actions/update-rock.md) | update | Updates an existing rock in Ninety.io. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Teams](actions/get-teams.md) | GET | Retrieves teams from Ninety.io. |
+| [Get Teams](actions/get-teams.md) | read | Retrieves teams from Ninety.io. |
 
 ### To-do
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create To-Do](actions/create-todo.md) | POST | Creates a new to-do in Ninety.io. |
-| [Delete To-Do](actions/delete-todo.md) | DELETE | Deletes an existing to-do from Ninety.io. |
-| [Get To-Do by Id](actions/get-todo-by-id.md) | GET | Retrieves a to-do from Ninety.io by ID. |
-| [Query To-Dos](actions/query-todos.md) | GET | Retrieves to-dos from Ninety.io with optional filters. |
-| [Update To-Do](actions/update-todo.md) | PUT | Updates an existing to-do in Ninety.io. |
+| [Create To-Do](actions/create-todo.md) | create | Creates a new to-do in Ninety.io. |
+| [Delete To-Do](actions/delete-todo.md) | delete | Deletes an existing to-do from Ninety.io. |
+| [Get To-Do by Id](actions/get-todo-by-id.md) | read | Retrieves a to-do from Ninety.io by ID. |
+| [Query To-Dos](actions/query-todos.md) | read | Retrieves to-dos from Ninety.io with optional filters. |
+| [Update To-Do](actions/update-todo.md) | update | Updates an existing to-do in Ninety.io. |
 

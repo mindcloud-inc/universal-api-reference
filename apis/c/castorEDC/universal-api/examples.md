@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Castor EDC connection described in 
 Retrieves users the current Castor EDC user can access.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/castorEDC/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/castorEDC/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/castorEDC/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/castorEDC/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,18 +49,20 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Adds a user to a study in Castor EDC.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/castorEDC/latest/actions/add-study-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/castorEDC/actions/add-study-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "study_id": "string",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "study_id": "string",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/castorEDC/latest/actions/add-study-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/castorEDC/actions/add-study-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -61,8 +70,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/castorED
   },
   body: JSON.stringify({
     connectionId,
-    "study_id": "string",
-    "email": "ava@example.com"
+    arguments: {
+      "study_id": "string",
+      "email": "ava@example.com"
+    }
   })
 });
 

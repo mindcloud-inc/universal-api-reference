@@ -3,38 +3,20 @@
 Creates a new invoice in FreshBooks for an account.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/freshBooks/latest/actions/create-invoice
+POST https://connect.mindcloud.co/v2/universal/apps/freshBooks/actions/create-invoice/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a FreshBooks `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a FreshBooks `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/freshBooks/latest/actions/create-invoice" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/freshBooks/actions/create-invoice/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "string",
-  "invoice.customerid": 1,
-  "invoice.create_date": "string",
-  "invoice.lines[].name": "Ava Chen",
-  "invoice.lines[].qty": 1,
-  "invoice.lines[].unit_cost.amount": "string",
-  "invoice.lines[].unit_cost.code": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/freshBooks/latest/actions/create-invoice', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "accountId": "string",
     "invoice.customerid": 1,
     "invoice.create_date": "string",
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/freshBoo
     "invoice.lines[].qty": 1,
     "invoice.lines[].unit_cost.amount": "string",
     "invoice.lines[].unit_cost.code": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/freshBooks/actions/create-invoice/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accountId": "string",
+      "invoice.customerid": 1,
+      "invoice.create_date": "string",
+      "invoice.lines[].name": "Ava Chen",
+      "invoice.lines[].qty": 1,
+      "invoice.lines[].unit_cost.amount": "string",
+      "invoice.lines[].unit_cost.code": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

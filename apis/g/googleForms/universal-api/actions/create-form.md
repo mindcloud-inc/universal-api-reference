@@ -3,25 +3,27 @@
 Creates a new empty form in Google Forms.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleForms/latest/actions/create-form
+POST https://connect.mindcloud.co/v2/universal/apps/googleForms/actions/create-form/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Forms `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Forms `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleForms/latest/actions/create-form" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleForms/actions/create-form/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "Wizard test form - 2026-03-02"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "Wizard test form - 2026-03-02"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleForms/latest/actions/create-form', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleForms/actions/create-form/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleFo
   },
   body: JSON.stringify({
     connectionId,
-    "title": "Wizard test form - 2026-03-02"
+    arguments: {
+      "title": "Wizard test form - 2026-03-02"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and iubenda connection described in [au
 Retrieves subjects from iubenda.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iubenda/latest/actions/list-subjects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iubenda/actions/list-subjects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/iubenda/latest/actions/list-subjects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iubenda/actions/list-subjects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,23 +61,25 @@ See the full [List Subjects action reference](actions/list-subjects.md), or [try
 Creates a consent in iubenda.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/iubenda/latest/actions/create-consent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iubenda/actions/create-consent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/iubenda/latest/actions/create-consent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iubenda/actions/create-consent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

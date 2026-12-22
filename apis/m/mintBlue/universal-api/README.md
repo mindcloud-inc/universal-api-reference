@@ -11,48 +11,53 @@ mintBlue provides blockchain-backed data storage and automation APIs for transac
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mintBlue/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mintBlue/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (12)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Access Token](actions/create-access-token.md) | POST | Creates a new access token in mintBlue. |
+| [Create Access Token](actions/create-access-token.md) | create | Creates a new access token in mintBlue. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event Listener](actions/create-event-listener.md) | POST | Creates a new event listener in mintBlue. |
-| [Get Event Listener](actions/get-event-listener.md) | GET | Retrieves an event listener from mintBlue. |
-| [List Event Listeners](actions/list-event-listeners.md) | GET | Retrieves event listeners from mintBlue. |
+| [Create Event Listener](actions/create-event-listener.md) | create | Creates a new event listener in mintBlue. |
+| [Get Event Listener](actions/get-event-listener.md) | read | Retrieves an event listener from mintBlue. |
+| [List Event Listeners](actions/list-event-listeners.md) | read | Retrieves event listeners from mintBlue. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in mintBlue. |
-| [Delete Project](actions/delete-project.md) | DELETE | Deletes a project from mintBlue. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from mintBlue. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from mintBlue. |
-| [Update Project](actions/update-project.md) | PUT | Updates an existing project in mintBlue. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in mintBlue. |
+| [Delete Project](actions/delete-project.md) | delete | Deletes a project from mintBlue. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from mintBlue. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from mintBlue. |
+| [Update Project](actions/update-project.md) | update | Updates an existing project in mintBlue. |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Transaction](actions/create-transaction.md) | POST | Creates a new transaction in mintBlue. |
-| [Get Transaction](actions/get-transaction.md) | GET | Retrieves a transaction from mintBlue. |
-| [List Transactions](actions/list-transactions.md) | GET | Retrieves transactions from mintBlue. |
+| [Create Transaction](actions/create-transaction.md) | create | Creates a new transaction in mintBlue. |
+| [Get Transaction](actions/get-transaction.md) | read | Retrieves a transaction from mintBlue. |
+| [List Transactions](actions/list-transactions.md) | read | Retrieves transactions from mintBlue. |
 

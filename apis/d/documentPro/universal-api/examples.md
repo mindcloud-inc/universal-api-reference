@@ -7,19 +7,26 @@ These examples use the MindCloud API key and DocumentPro connection described in
 Retrieves workflows from DocumentPro.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/documentPro/latest/actions/list-workflows?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documentPro/actions/list-workflows/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/documentPro/latest/actions/list-workflows?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documentPro/actions/list-workflows/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,19 +57,21 @@ See the full [List Workflows action reference](actions/list-workflows.md), or [t
 Confirms a large uploaded document in DocumentPro.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/documentPro/latest/actions/confirm-uploaded-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documentPro/actions/confirm-uploaded-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file_extension": "string",
-  "file_name": "Ava Chen",
-  "upload_url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file_extension": "string",
+    "file_name": "Ava Chen",
+    "upload_url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/documentPro/latest/actions/confirm-uploaded-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documentPro/actions/confirm-uploaded-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -70,9 +79,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/document
   },
   body: JSON.stringify({
     connectionId,
-    "file_extension": "string",
-    "file_name": "Ava Chen",
-    "upload_url": "https://example.com"
+    arguments: {
+      "file_extension": "string",
+      "file_name": "Ava Chen",
+      "upload_url": "https://example.com"
+    }
   })
 });
 

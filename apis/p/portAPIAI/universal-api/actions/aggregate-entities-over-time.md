@@ -3,35 +3,54 @@
 Retrieves entity aggregates over time from Port.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/portAPIAI/latest/actions/aggregate-entities-over-time
+POST https://connect.mindcloud.co/v2/universal/apps/portAPIAI/actions/aggregate-entities-over-time/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Port API AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Port API AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/portAPIAI/latest/actions/aggregate-entities-over-time?connectionId=$CONNECTION_ID&aggregationType=string&blueprint=string&func=string&properties%5B%5D=string&measureTimeBy=string&query=%5Bobject%20Object%5D&timeInterval=string&timeRange=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/portAPIAI/actions/aggregate-entities-over-time/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "aggregationType": "string",
+    "blueprint": "string",
+    "func": "string",
+    "properties[]": [
+      "string"
+    ],
+    "measureTimeBy": "string",
+    "query": {},
+    "timeInterval": "string",
+    "timeRange": {}
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "aggregationType": "string",
-  "blueprint": "string",
-  "func": "string",
-  "properties[]": "string",
-  "measureTimeBy": "string",
-  "query": "[object Object]",
-  "timeInterval": "string",
-  "timeRange": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/portAPIAI/latest/actions/aggregate-entities-over-time?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/portAPIAI/actions/aggregate-entities-over-time/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "aggregationType": "string",
+      "blueprint": "string",
+      "func": "string",
+      "properties[]": ["string"],
+      "measureTimeBy": "string",
+      "query": {},
+      "timeInterval": "string",
+      "timeRange": {}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -39,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,40 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/tPSCheck/latest/actions/batch-check-phone-numbers
+POST https://connect.mindcloud.co/v2/universal/apps/tPSCheck/actions/batch-check-phone-numbers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a TPSCheck `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a TPSCheck `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tPSCheck/latest/actions/batch-check-phone-numbers?connectionId=$CONNECTION_ID&phones%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tPSCheck/actions/batch-check-phone-numbers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phones[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "phones[]": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tPSCheck/latest/actions/batch-check-phone-numbers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tPSCheck/actions/batch-check-phone-numbers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "phones[]": ["string"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Nutrient - PDF OCR connection descr
 Retrieves a searchable PDF from Nutrient using OCR.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nutrientPDFOCR/latest/actions/ocr-document?connectionId=$CONNECTION_ID&file=Upload%20a%20scanned%20PDF%20or%20image%20file&data.language=english" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nutrientPDFOCR/actions/ocr-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "file": "Upload a scanned PDF or image file",
+    "data.language": "english"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "file": "Upload a scanned PDF or image file",
-  "data.language": "english"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nutrientPDFOCR/latest/actions/ocr-document?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nutrientPDFOCR/actions/ocr-document/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "file": "Upload a scanned PDF or image file",
+      "data.language": "english"
+    }
+  })
 });
 
 const { success, data } = await response.json();

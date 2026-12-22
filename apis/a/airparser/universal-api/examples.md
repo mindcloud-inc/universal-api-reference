@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Airparser connection described in [
 Retrieves all inbox records from Airparser.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airparser/latest/actions/list-inboxes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airparser/actions/list-inboxes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/airparser/latest/actions/list-inboxes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airparser/actions/list-inboxes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -117,18 +124,20 @@ See the full [List Inboxes action reference](actions/list-inboxes.md), or [try i
 Clones an extraction schema between Airparser inboxes.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/airparser/latest/actions/clone-extraction-schema" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airparser/actions/clone-extraction-schema/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "inboxId": "string",
-  "destinationInboxId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "inboxId": "string",
+    "destinationInboxId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/airparser/latest/actions/clone-extraction-schema', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airparser/actions/clone-extraction-schema/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -136,8 +145,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/airparse
   },
   body: JSON.stringify({
     connectionId,
-    "inboxId": "string",
-    "destinationInboxId": "string"
+    arguments: {
+      "inboxId": "string",
+      "destinationInboxId": "string"
+    }
   })
 });
 

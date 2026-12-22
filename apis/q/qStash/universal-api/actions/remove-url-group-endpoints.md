@@ -3,29 +3,42 @@
 Removes endpoints from a QStash URL Group.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/qStash/latest/actions/remove-url-group-endpoints
+POST https://connect.mindcloud.co/v2/universal/apps/qStash/actions/remove-url-group-endpoints/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a QStash `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a QStash `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/qStash/latest/actions/remove-url-group-endpoints?connectionId=$CONNECTION_ID&urlGroupName=https%3A%2F%2Fexample.com&endpoints%5B%5D=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/qStash/actions/remove-url-group-endpoints/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "urlGroupName": "https://example.com",
+    "endpoints[]": [
+      {}
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "urlGroupName": "https://example.com",
-  "endpoints[]": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/qStash/latest/actions/remove-url-group-endpoints?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/qStash/actions/remove-url-group-endpoints/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "urlGroupName": "https://example.com",
+      "endpoints[]": [{}]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

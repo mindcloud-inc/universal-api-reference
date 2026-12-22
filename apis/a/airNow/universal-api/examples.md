@@ -7,20 +7,30 @@ These examples use the MindCloud API key and AirNow connection described in [aut
 Retrieves current air quality observations from AirNow by zip code.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airNow/latest/actions/list-current-observations-by-zip-code?connectionId=$CONNECTION_ID&zipCode=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airNow/actions/list-current-observations-by-zip-code/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "zipCode": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "zipCode": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/airNow/latest/actions/list-current-observations-by-zip-code?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airNow/actions/list-current-observations-by-zip-code/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "zipCode": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();

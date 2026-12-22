@@ -3,30 +3,42 @@
 Retrieves a record by ID from Fillout.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/get-record-by-id
+POST https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/get-record-by-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Fillout Forms `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Fillout Forms `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/get-record-by-id?connectionId=$CONNECTION_ID&databaseId=base_abc123&tableId=tbl_abc123&recordId=d4b3c2a3-c46b-46a1-a8ec-81b664bb41cb" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/get-record-by-id/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "databaseId": "base_abc123",
+    "tableId": "tbl_abc123",
+    "recordId": "d4b3c2a3-c46b-46a1-a8ec-81b664bb41cb"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "databaseId": "base_abc123",
-  "tableId": "tbl_abc123",
-  "recordId": "d4b3c2a3-c46b-46a1-a8ec-81b664bb41cb"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/filloutForms/latest/actions/get-record-by-id?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filloutForms/actions/get-record-by-id/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "databaseId": "base_abc123",
+      "tableId": "tbl_abc123",
+      "recordId": "d4b3c2a3-c46b-46a1-a8ec-81b664bb41cb"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

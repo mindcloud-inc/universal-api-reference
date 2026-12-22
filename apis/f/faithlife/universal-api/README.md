@@ -10,54 +10,59 @@ Build communities, groups, and church engagement experiences on the Faithlife pl
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/faithlife/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/faithlife/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Group Newsfeed](actions/get-group-newsfeed.md) | GET | Retrieves a group's newsfeed from Faithlife. |
+| [Get Group Newsfeed](actions/get-group-newsfeed.md) | read | Retrieves a group's newsfeed from Faithlife. |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Group](actions/create-group.md) | POST | Creates a new group in Faithlife. |
-| [Get Group](actions/get-group.md) | GET | Retrieves a group from Faithlife. |
-| [List Groups For User](actions/list-groups-for-user.md) | GET | Retrieves a user's groups from Faithlife. |
-| [Search Groups](actions/search-groups.md) | GET | Finds groups in Faithlife. |
+| [Create Group](actions/create-group.md) | create | Creates a new group in Faithlife. |
+| [Get Group](actions/get-group.md) | read | Retrieves a group from Faithlife. |
+| [List Groups For User](actions/list-groups-for-user.md) | read | Retrieves a user's groups from Faithlife. |
+| [Search Groups](actions/search-groups.md) | read | Finds groups in Faithlife. |
 
 ### Invite
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Invite Users To Group](actions/invite-users-to-group.md) | POST | Creates invites for a group in Faithlife. |
-| [List Group Invites](actions/list-group-invites.md) | GET | Retrieves a group's invites from Faithlife. |
-| [List My Invites](actions/list-my-invites.md) | GET | Retrieves the current user's invites from Faithlife. |
+| [Invite Users To Group](actions/invite-users-to-group.md) | create | Creates invites for a group in Faithlife. |
+| [List Group Invites](actions/list-group-invites.md) | read | Retrieves a group's invites from Faithlife. |
+| [List My Invites](actions/list-my-invites.md) | read | Retrieves the current user's invites from Faithlife. |
 
 ### Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Accept Invite To Group](actions/accept-invite-to-group.md) | POST | Accepts a group invite in Faithlife. |
-| [Delete Membership](actions/delete-membership.md) | DELETE | Deletes a group membership from Faithlife. |
+| [Accept Invite To Group](actions/accept-invite-to-group.md) | create | Accepts a group invite in Faithlife. |
+| [Delete Membership](actions/delete-membership.md) | delete | Deletes a group membership from Faithlife. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Faithlife. |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from Faithlife. |
-| [Search Users](actions/search-users.md) | GET | Finds users in Faithlife. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Faithlife. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from Faithlife. |
+| [Search Users](actions/search-users.md) | read | Finds users in Faithlife. |
 

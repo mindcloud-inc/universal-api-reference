@@ -3,31 +3,33 @@
 Creates AI translations for source strings in Localazy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/localazy/latest/actions/translate-with-ai
+POST https://connect.mindcloud.co/v2/universal/apps/localazy/actions/translate-with-ai/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Localazy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Localazy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/localazy/latest/actions/translate-with-ai" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/localazy/actions/translate-with-ai/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": "string",
-  "from": "string",
-  "to": "string",
-  "items[]": [
-    {}
-  ],
-  "items[].source": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": "string",
+    "from": "string",
+    "to": "string",
+    "items[]": [
+      {}
+    ],
+    "items[].source": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/localazy/latest/actions/translate-with-ai', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/localazy/actions/translate-with-ai/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/localazy
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": "string",
-    "from": "string",
-    "to": "string",
-    "items[]": [{}],
-    "items[].source": "string"
+    arguments: {
+      "projectId": "string",
+      "from": "string",
+      "to": "string",
+      "items[]": [{}],
+      "items[].source": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

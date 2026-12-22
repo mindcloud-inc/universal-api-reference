@@ -3,28 +3,38 @@
 Retrieves a template from PDFMonkey.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pDFMonkey/latest/actions/get-template
+POST https://connect.mindcloud.co/v2/universal/apps/pDFMonkey/actions/get-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PDFMonkey `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PDFMonkey `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pDFMonkey/latest/actions/get-template?connectionId=$CONNECTION_ID&id=BD22B61C-FDF2-42F1-B56A-1FE18C3C2E40" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pDFMonkey/actions/get-template/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "BD22B61C-FDF2-42F1-B56A-1FE18C3C2E40"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "BD22B61C-FDF2-42F1-B56A-1FE18C3C2E40"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pDFMonkey/latest/actions/get-template?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pDFMonkey/actions/get-template/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "BD22B61C-FDF2-42F1-B56A-1FE18C3C2E40"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

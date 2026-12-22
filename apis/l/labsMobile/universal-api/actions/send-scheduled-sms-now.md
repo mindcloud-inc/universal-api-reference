@@ -3,33 +3,37 @@
 Sends a scheduled SMS message immediately in LabsMobile.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/labsMobile/latest/actions/send-scheduled-sms-now
+POST https://connect.mindcloud.co/v2/universal/apps/labsMobile/actions/send-scheduled-sms-now/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LabsMobile `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LabsMobile `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/labsMobile/latest/actions/send-scheduled-sms-now" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/labsMobile/actions/send-scheduled-sms-now/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "subid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "subid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/labsMobile/latest/actions/send-scheduled-sms-now', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/labsMobile/actions/send-scheduled-sms-now/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "subid": "string"
+    arguments: {
+      "subid": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

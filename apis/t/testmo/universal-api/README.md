@@ -11,81 +11,86 @@ Manage Testmo projects, users, milestones, test runs, sessions, automation runs,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/testmo/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/testmo/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Attachments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Case Attachments](actions/list-case-attachments.md) | GET | Retrieves attachments for a test case in Testmo. |
+| [List Case Attachments](actions/list-case-attachments.md) | read | Retrieves attachments for a test case in Testmo. |
 
 ### Cases
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Cases](actions/list-cases.md) | GET | Retrieves cases for a project in Testmo. |
+| [List Cases](actions/list-cases.md) | read | Retrieves cases for a project in Testmo. |
 
 ### Data Sources
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Automation Sources](actions/list-automation-sources.md) | GET | Retrieves automation sources for a project in Testmo. |
+| [List Automation Sources](actions/list-automation-sources.md) | read | Retrieves automation sources for a project in Testmo. |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Folders](actions/list-folders.md) | GET | Retrieves folders for a project in Testmo. |
+| [List Folders](actions/list-folders.md) | read | Retrieves folders for a project in Testmo. |
 
 ### Milestones
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Milestone](actions/get-milestone.md) | GET | Retrieves milestone details from Testmo by ID. |
-| [List Milestones](actions/list-milestones.md) | GET | Retrieves milestones for a project in Testmo. |
+| [Get Milestone](actions/get-milestone.md) | read | Retrieves milestone details from Testmo by ID. |
+| [List Milestones](actions/list-milestones.md) | read | Retrieves milestones for a project in Testmo. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET | Retrieves project details from Testmo by ID. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves all accessible projects from Testmo. |
+| [Get Project](actions/get-project.md) | read | Retrieves project details from Testmo by ID. |
+| [List Projects](actions/list-projects.md) | read | Retrieves all accessible projects from Testmo. |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Session](actions/get-session.md) | GET | Retrieves session details from Testmo by ID. |
-| [List Sessions](actions/list-sessions.md) | GET | Retrieves sessions for a project in Testmo. |
+| [Get Session](actions/get-session.md) | read | Retrieves session details from Testmo by ID. |
+| [List Sessions](actions/list-sessions.md) | read | Retrieves sessions for a project in Testmo. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Complete Automation Run](actions/complete-automation-run.md) | PUT | Marks an automation run as completed in Testmo. |
-| [Create Automation Run](actions/create-automation-run.md) | POST | Creates a new automation run in Testmo. |
-| [Get Automation Run](actions/get-automation-run.md) | GET | Retrieves automation run details from Testmo by ID. |
-| [Get Run](actions/get-run.md) | GET | Retrieves run details from Testmo by ID. |
-| [List Automation Runs](actions/list-automation-runs.md) | GET | Retrieves automation runs for a project in Testmo. |
-| [List Runs](actions/list-runs.md) | GET | Retrieves runs for a project in Testmo. |
+| [Complete Automation Run](actions/complete-automation-run.md) | update | Marks an automation run as completed in Testmo. |
+| [Create Automation Run](actions/create-automation-run.md) | create | Creates a new automation run in Testmo. |
+| [Get Automation Run](actions/get-automation-run.md) | read | Retrieves automation run details from Testmo by ID. |
+| [Get Run](actions/get-run.md) | read | Retrieves run details from Testmo by ID. |
+| [List Automation Runs](actions/list-automation-runs.md) | read | Retrieves automation runs for a project in Testmo. |
+| [List Runs](actions/list-runs.md) | read | Retrieves runs for a project in Testmo. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the authenticated user from Testmo. |
-| [Get User](actions/get-user.md) | GET | Retrieves user details from Testmo by ID. |
-| [List Project Users](actions/list-project-users.md) | GET | Retrieves users for a project in Testmo. |
-| [List Users](actions/list-users.md) | GET | Retrieves all available users from Testmo. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the authenticated user from Testmo. |
+| [Get User](actions/get-user.md) | read | Retrieves user details from Testmo by ID. |
+| [List Project Users](actions/list-project-users.md) | read | Retrieves users for a project in Testmo. |
+| [List Users](actions/list-users.md) | read | Retrieves all available users from Testmo. |
 

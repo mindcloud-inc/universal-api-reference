@@ -20,7 +20,7 @@
     }
   ],
   "paths": {
-    "/v1/universal/zenlogin/latest/actions/create-login-check": {
+    "/v2/universal/apps/zenlogin/actions/create-login-check/run": {
       "post": {
         "operationId": "zenlogin.create-login-check",
         "summary": "Create Login Check",
@@ -39,57 +39,65 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "identityKey",
-                  "identityEmailAddress",
-                  "userAgent",
-                  "ipAddress"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "identityKey": {
-                    "type": "string",
-                    "description": "Stable unique identifier for the user being checked. Zenlogin recommends this should not be the user's email address. Maximum length is 128 characters.",
-                    "example": "usr12345"
-                  },
-                  "identityEmailAddress": {
-                    "type": "string",
-                    "description": "Email address Zenlogin can notify if a suspicious login is detected. Maximum length is 256 characters.",
-                    "example": "name@example.com"
-                  },
-                  "userAgent": {
-                    "type": "string",
-                    "description": "User agent observed during the login attempt. Maximum length is 512 characters.",
-                    "example": "Mozilla/5.0"
-                  },
-                  "ipAddress": {
-                    "type": "string",
-                    "description": "IP address observed during the login attempt. Official examples use the `ip_address` payload field. Maximum length is 256 characters.",
-                    "example": "20.169.78.172"
-                  },
-                  "identityFirstName": {
-                    "type": "string",
-                    "description": "Optional first name for notification template variables. Maximum length is 256 characters.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "identityLastName": {
-                    "type": "string",
-                    "description": "Optional last name for notification template variables. Maximum length is 256 characters.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "identityFullName": {
-                    "type": "string",
-                    "description": "Optional full name for notification template variables. Maximum length is 256 characters.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "reqProcess": {
-                    "type": "number",
-                    "description": "Optional 0 or 1 flag controlling whether Zenlogin should process this login check.",
-                    "example": 1,
-                    "x-mindcloud-advanced": true
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "identityKey",
+                      "identityEmailAddress",
+                      "userAgent",
+                      "ipAddress"
+                    ],
+                    "properties": {
+                      "identityKey": {
+                        "type": "string",
+                        "description": "Stable unique identifier for the user being checked. Zenlogin recommends this should not be the user's email address. Maximum length is 128 characters.",
+                        "example": "usr12345"
+                      },
+                      "identityEmailAddress": {
+                        "type": "string",
+                        "description": "Email address Zenlogin can notify if a suspicious login is detected. Maximum length is 256 characters.",
+                        "example": "name@example.com"
+                      },
+                      "userAgent": {
+                        "type": "string",
+                        "description": "User agent observed during the login attempt. Maximum length is 512 characters.",
+                        "example": "Mozilla/5.0"
+                      },
+                      "ipAddress": {
+                        "type": "string",
+                        "description": "IP address observed during the login attempt. Official examples use the `ip_address` payload field. Maximum length is 256 characters.",
+                        "example": "20.169.78.172"
+                      },
+                      "identityFirstName": {
+                        "type": "string",
+                        "description": "Optional first name for notification template variables. Maximum length is 256 characters.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "identityLastName": {
+                        "type": "string",
+                        "description": "Optional last name for notification template variables. Maximum length is 256 characters.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "identityFullName": {
+                        "type": "string",
+                        "description": "Optional full name for notification template variables. Maximum length is 256 characters.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "reqProcess": {
+                        "type": "number",
+                        "description": "Optional 0 or 1 flag controlling whether Zenlogin should process this login check.",
+                        "example": 1,
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -106,8 +114,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -157,122 +164,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

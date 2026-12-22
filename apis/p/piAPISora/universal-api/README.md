@@ -11,31 +11,36 @@ Use PiAPI Sora endpoints to create and track Sora video-generation tasks from te
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get PiAPI Account Info](actions/get-piapi-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPISora/latest/actions/get-piapi-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPISora/actions/get-piapi-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Sora2 Pro Text to Video Task](actions/create-sora2-pro-text-to-video-task.md) | POST |  |
-| [Create Sora2 Text to Video Task](actions/create-sora2-text-to-video-task.md) | POST |  |
-| [Get Sora2 Task](actions/get-sora2-task.md) | GET |  |
-| [Remove Watermark from Sora2 Video](actions/remove-watermark-from-sora2-video.md) | POST |  |
+| [Create Sora2 Pro Text to Video Task](actions/create-sora2-pro-text-to-video-task.md) | create |  |
+| [Create Sora2 Text to Video Task](actions/create-sora2-text-to-video-task.md) | create |  |
+| [Get Sora2 Task](actions/get-sora2-task.md) | read |  |
+| [Remove Watermark from Sora2 Video](actions/remove-watermark-from-sora2-video.md) | create |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get PiAPI Account Info](actions/get-piapi-account-info.md) | GET |  |
+| [Get PiAPI Account Info](actions/get-piapi-account-info.md) | read |  |
 

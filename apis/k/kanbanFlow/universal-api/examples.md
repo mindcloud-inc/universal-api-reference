@@ -7,19 +7,26 @@ These examples use the MindCloud API key and KanbanFlow connection described in 
 Retrieves the structure of a KanbanFlow board.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kanbanFlow/latest/actions/get-board?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kanbanFlow/actions/get-board/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kanbanFlow/latest/actions/get-board?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kanbanFlow/actions/get-board/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,18 +65,20 @@ See the full [Get board action reference](actions/get-board.md), or [try it inte
 Creates a new comment on a KanbanFlow task.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kanbanFlow/latest/actions/add-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kanbanFlow/actions/add-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": "string",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "string",
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kanbanFlow/latest/actions/add-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kanbanFlow/actions/add-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kanbanFl
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": "string",
-    "text": "string"
+    arguments: {
+      "taskId": "string",
+      "text": "string"
+    }
   })
 });
 

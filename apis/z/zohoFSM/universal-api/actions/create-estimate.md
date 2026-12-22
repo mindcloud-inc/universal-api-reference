@@ -3,28 +3,30 @@
 Creates a new estimate in Zoho FSM.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/create-estimate
+POST https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/create-estimate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho FSM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho FSM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/create-estimate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/create-estimate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data[0].Company": "string",
-  "data[0].Contact": "string",
-  "data[0].serviceLineItems[].service": "string",
-  "data[0].Summary": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data[0].Company": "string",
+    "data[0].Contact": "string",
+    "data[0].serviceLineItems[].service": "string",
+    "data[0].Summary": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/create-estimate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/create-estimate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoFSM/
   },
   body: JSON.stringify({
     connectionId,
-    "data[0].Company": "string",
-    "data[0].Contact": "string",
-    "data[0].serviceLineItems[].service": "string",
-    "data[0].Summary": "string"
+    arguments: {
+      "data[0].Company": "string",
+      "data[0].Contact": "string",
+      "data[0].serviceLineItems[].service": "string",
+      "data[0].Summary": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

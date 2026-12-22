@@ -7,20 +7,30 @@ These examples use the MindCloud API key and DigiSigner connection described in 
 Retrieves document fields from DigiSigner by document ID.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/digiSigner/latest/actions/get-document-fields?connectionId=$CONNECTION_ID&documentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digiSigner/actions/get-document-fields/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "documentId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/digiSigner/latest/actions/get-document-fields?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/digiSigner/actions/get-document-fields/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "documentId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,19 +59,21 @@ See the full [Get Document Fields action reference](actions/get-document-fields.
 Creates a signature request in DigiSigner.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/digiSigner/latest/actions/send-signature-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digiSigner/actions/send-signature-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documents[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documents[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/digiSigner/latest/actions/send-signature-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/digiSigner/actions/send-signature-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +81,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/digiSign
   },
   body: JSON.stringify({
     connectionId,
-    "documents[]": [{}]
+    arguments: {
+      "documents[]": [{}]
+    }
   })
 });
 

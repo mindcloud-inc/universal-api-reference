@@ -3,30 +3,42 @@
 Retrieves a One Call daily summary from OpenWeather.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openWeather/latest/actions/get-one-call-daily-summary
+POST https://connect.mindcloud.co/v2/universal/apps/openWeather/actions/get-one-call-daily-summary/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OpenWeather `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OpenWeather `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openWeather/latest/actions/get-one-call-daily-summary?connectionId=$CONNECTION_ID&lat=1&lon=1&date=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openWeather/actions/get-one-call-daily-summary/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lat": 1,
+    "lon": 1,
+    "date": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "lat": "1",
-  "lon": "1",
-  "date": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openWeather/latest/actions/get-one-call-daily-summary?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openWeather/actions/get-one-call-daily-summary/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "lat": 1,
+      "lon": 1,
+      "date": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

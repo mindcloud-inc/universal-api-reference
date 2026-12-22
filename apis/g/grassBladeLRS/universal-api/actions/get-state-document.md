@@ -3,30 +3,42 @@
 Retrieves a state document from GrassBlade LRS.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/grassBladeLRS/latest/actions/get-state-document
+POST https://connect.mindcloud.co/v2/universal/apps/grassBladeLRS/actions/get-state-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GrassBlade LRS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GrassBlade LRS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/grassBladeLRS/latest/actions/get-state-document?connectionId=$CONNECTION_ID&activityId=https%3A%2F%2Fmindcloud.dev%2Fgrassblade%2Factivity%2Fstage3-20260406&agent=%5Bobject%20Object%5D&stateId=mindcloud-state-stage3" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/grassBladeLRS/actions/get-state-document/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activityId": "https://mindcloud.dev/grassblade/activity/stage3-20260406",
+    "agent": "[object Object]",
+    "stateId": "mindcloud-state-stage3"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "activityId": "https://mindcloud.dev/grassblade/activity/stage3-20260406",
-  "agent": "[object Object]",
-  "stateId": "mindcloud-state-stage3"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/grassBladeLRS/latest/actions/get-state-document?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/grassBladeLRS/actions/get-state-document/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "activityId": "https://mindcloud.dev/grassblade/activity/stage3-20260406",
+      "agent": "[object Object]",
+      "stateId": "mindcloud-state-stage3"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

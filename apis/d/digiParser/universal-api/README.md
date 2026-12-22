@@ -11,31 +11,36 @@ Extract structured data from invoices, receipts, forms, and other documents with
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Parsers](actions/list-parsers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/digiParser/latest/actions/list-parsers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/digiParser/actions/list-parsers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Documents](actions/delete-documents.md) | DELETE |  |
-| [Get Document Data](actions/get-document-data.md) | GET |  |
-| [Reprocess Document](actions/reprocess-document.md) | PUT |  |
-| [Upload via URL](actions/upload-via-url.md) | POST |  |
+| [Delete Documents](actions/delete-documents.md) | delete |  |
+| [Get Document Data](actions/get-document-data.md) | read |  |
+| [Reprocess Document](actions/reprocess-document.md) | update |  |
+| [Upload via URL](actions/upload-via-url.md) | create |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Parsers](actions/list-parsers.md) | GET |  |
+| [List Parsers](actions/list-parsers.md) | read |  |
 

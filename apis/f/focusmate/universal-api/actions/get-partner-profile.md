@@ -3,28 +3,38 @@
 Retrieves a user's public Focusmate profile.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/focusmate/latest/actions/get-partner-profile
+POST https://connect.mindcloud.co/v2/universal/apps/focusmate/actions/get-partner-profile/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Focusmate `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Focusmate `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/focusmate/latest/actions/get-partner-profile?connectionId=$CONNECTION_ID&userId=5edcf2e5-539c-4250-966a-468a7ddfa38d" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/focusmate/actions/get-partner-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "5edcf2e5-539c-4250-966a-468a7ddfa38d"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "userId": "5edcf2e5-539c-4250-966a-468a7ddfa38d"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/focusmate/latest/actions/get-partner-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/focusmate/actions/get-partner-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": "5edcf2e5-539c-4250-966a-468a7ddfa38d"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

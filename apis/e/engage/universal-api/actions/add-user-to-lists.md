@@ -3,37 +3,41 @@
 Adds a user to one or more lists in Engage.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/engage/latest/actions/add-user-to-lists
+POST https://connect.mindcloud.co/v2/universal/apps/engage/actions/add-user-to-lists/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Engage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Engage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/engage/latest/actions/add-user-to-lists" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/engage/actions/add-user-to-lists/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "lists[]": [
-    "string"
-  ],
-  "uid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "lists[]": [
+      "string"
+    ],
+    "uid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/engage/latest/actions/add-user-to-lists', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/engage/actions/add-user-to-lists/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "lists[]": ["string"],
-    "uid": "string"
+    arguments: {
+      "lists[]": ["string"],
+      "uid": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

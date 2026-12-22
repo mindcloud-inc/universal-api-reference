@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ScrapeGraphAI connection described 
 Retrieves current credit balance from ScrapeGraphAI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/get-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/get-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/get-credits?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/get-credits/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,17 +54,19 @@ See the full [Get Credits action reference](actions/get-credits.md), or [try it 
 Starts a Markdownify conversion job in ScrapeGraphAI.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/start-markdownify" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/start-markdownify/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "websiteUrl": "https://scrapegraphai.com/"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "websiteUrl": "https://scrapegraphai.com/"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeGraphAI/latest/actions/start-markdownify', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeGraphAI/actions/start-markdownify/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,7 +74,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeGr
   },
   body: JSON.stringify({
     connectionId,
-    "websiteUrl": "https://scrapegraphai.com/"
+    arguments: {
+      "websiteUrl": "https://scrapegraphai.com/"
+    }
   })
 });
 

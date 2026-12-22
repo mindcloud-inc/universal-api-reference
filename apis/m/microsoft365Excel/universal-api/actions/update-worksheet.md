@@ -3,35 +3,39 @@
 Updates a worksheet in a Microsoft 365 Excel workbook.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/microsoft365Excel/latest/actions/update-worksheet
+POST https://connect.mindcloud.co/v2/universal/apps/microsoft365Excel/actions/update-worksheet/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft 365 Excel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft 365 Excel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/microsoft365Excel/latest/actions/update-worksheet" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Excel/actions/update-worksheet/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "driveItemId": "string",
-  "worksheetName": "RuntimeVerify"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "driveItemId": "string",
+    "worksheetName": "RuntimeVerify"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoft365Excel/latest/actions/update-worksheet', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365Excel/actions/update-worksheet/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "driveItemId": "string",
-    "worksheetName": "RuntimeVerify"
+    arguments: {
+      "driveItemId": "string",
+      "worksheetName": "RuntimeVerify"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

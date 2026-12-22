@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mux/latest/actions/update-transcription-vocabulary
+POST https://connect.mindcloud.co/v2/universal/apps/mux/actions/update-transcription-vocabulary/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mux `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mux `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mux/latest/actions/update-transcription-vocabulary" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mux/actions/update-transcription-vocabulary/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "phrases[]": [
-    "string"
-  ],
-  "transcriptionVocabularyId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "phrases[]": [
+      "string"
+    ],
+    "transcriptionVocabularyId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mux/latest/actions/update-transcription-vocabulary', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mux/actions/update-transcription-vocabulary/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "phrases[]": ["string"],
-    "transcriptionVocabularyId": "string"
+    arguments: {
+      "phrases[]": ["string"],
+      "transcriptionVocabularyId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

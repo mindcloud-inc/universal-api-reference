@@ -3,31 +3,33 @@
 Creates a LoudVoice comment in OneAll.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/oneAll/latest/actions/create-comment
+POST https://connect.mindcloud.co/v2/universal/apps/oneAll/actions/create-comment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OneAll `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OneAll `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oneAll/latest/actions/create-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oneAll/actions/create-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oneAll/latest/actions/create-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oneAll/actions/create-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

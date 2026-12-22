@@ -11,62 +11,67 @@ Manage Nvoip calls, messages, and verification workflows
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Balance](actions/get-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nvoip/latest/actions/get-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nvoip/actions/get-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Access Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Access Token](actions/generate-access-token.md) | POST |  |
+| [Generate Access Token](actions/generate-access-token.md) | create |  |
 
 ### Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Balance](actions/get-balance.md) | GET |  |
+| [Get Balance](actions/get-balance.md) | read |  |
 
 ### Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Call](actions/create-call.md) | POST |  |
-| [End Call](actions/end-call.md) | DELETE |  |
+| [Create Call](actions/create-call.md) | create |  |
+| [End Call](actions/end-call.md) | delete |  |
 
 ### One-time Password
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check OTP](actions/check-otp.md) | GET |  |
-| [Send OTP](actions/send-otp.md) | POST |  |
+| [Check OTP](actions/check-otp.md) | read |  |
+| [Send OTP](actions/send-otp.md) | create |  |
 
 ### Scheduled Sms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Scheduled SMS](actions/delete-scheduled-sms.md) | DELETE |  |
-| [List Scheduled SMS](actions/list-scheduled-sms.md) | GET |  |
-| [Schedule SMS](actions/schedule-sms.md) | POST |  |
+| [Delete Scheduled SMS](actions/delete-scheduled-sms.md) | delete |  |
+| [List Scheduled SMS](actions/list-scheduled-sms.md) | read |  |
+| [Schedule SMS](actions/schedule-sms.md) | create |  |
 
 ### Two-factor Authentication
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check 2FA Code](actions/check2fa-code.md) | GET |  |
+| [Check 2FA Code](actions/check2fa-code.md) | read |  |
 
 ### Voice Blast
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Voice Blast](actions/send-voice-blast.md) | POST |  |
+| [Send Voice Blast](actions/send-voice-blast.md) | create |  |
 

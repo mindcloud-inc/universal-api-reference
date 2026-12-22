@@ -11,75 +11,80 @@ Sell products and manage Gumroad sales
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User](actions/get-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gumroad/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gumroad/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Custom Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Field](actions/create-custom-field.md) | POST | Creates a new custom field in Gumroad. |
-| [Delete Custom Field](actions/delete-custom-field.md) | DELETE | Deletes an existing custom field from Gumroad. |
-| [List Custom Fields](actions/list-custom-fields.md) | GET | Retrieves custom fields for a Gumroad product. |
-| [Update Custom Field](actions/update-custom-field.md) | PUT | Updates an existing custom field in Gumroad. |
+| [Create Custom Field](actions/create-custom-field.md) | create | Creates a new custom field in Gumroad. |
+| [Delete Custom Field](actions/delete-custom-field.md) | delete | Deletes an existing custom field from Gumroad. |
+| [List Custom Fields](actions/list-custom-fields.md) | read | Retrieves custom fields for a Gumroad product. |
+| [Update Custom Field](actions/update-custom-field.md) | update | Updates an existing custom field in Gumroad. |
 
 ### Offer Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Offer Code](actions/create-offer-code.md) | POST | Creates a new offer code in Gumroad. |
-| [Delete Offer Code](actions/delete-offer-code.md) | DELETE | Deletes an existing offer code from Gumroad. |
-| [Get Offer Code](actions/get-offer-code.md) | GET | Retrieves an offer code from Gumroad. |
-| [List Offer Codes](actions/list-offer-codes.md) | GET | Retrieves offer codes for a Gumroad product. |
-| [Update Offer Code](actions/update-offer-code.md) | PUT | Updates an existing offer code in Gumroad. |
+| [Create Offer Code](actions/create-offer-code.md) | create | Creates a new offer code in Gumroad. |
+| [Delete Offer Code](actions/delete-offer-code.md) | delete | Deletes an existing offer code from Gumroad. |
+| [Get Offer Code](actions/get-offer-code.md) | read | Retrieves an offer code from Gumroad. |
+| [List Offer Codes](actions/list-offer-codes.md) | read | Retrieves offer codes for a Gumroad product. |
+| [Update Offer Code](actions/update-offer-code.md) | update | Updates an existing offer code in Gumroad. |
 
 ### Payout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Payout](actions/get-payout.md) | GET | Retrieves a payout from Gumroad. |
-| [List Payouts](actions/list-payouts.md) | GET | Retrieves payouts from Gumroad. |
-| [List Upcoming Payouts](actions/list-upcoming-payouts.md) | GET | Retrieves upcoming payouts from Gumroad. |
+| [Get Payout](actions/get-payout.md) | read | Retrieves a payout from Gumroad. |
+| [List Payouts](actions/list-payouts.md) | read | Retrieves payouts from Gumroad. |
+| [List Upcoming Payouts](actions/list-upcoming-payouts.md) | read | Retrieves upcoming payouts from Gumroad. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Disable Product](actions/disable-product.md) | PUT | Disables a product in Gumroad. |
-| [Enable Product](actions/enable-product.md) | PUT | Enables a product in Gumroad. |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Gumroad. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Gumroad. |
+| [Disable Product](actions/disable-product.md) | update | Disables a product in Gumroad. |
+| [Enable Product](actions/enable-product.md) | update | Enables a product in Gumroad. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Gumroad. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Gumroad. |
 
 ### Sale
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sale](actions/get-sale.md) | GET | Retrieves a sale from Gumroad. |
-| [List Sales](actions/list-sales.md) | GET | Retrieves sales from Gumroad. |
-| [Mark Sale as Shipped](actions/mark-sale-as-shipped.md) | PUT | Marks a sale as shipped in Gumroad. |
-| [Refund Sale](actions/refund-sale.md) | PUT | Refunds a sale in Gumroad. |
-| [Resend Sale Receipt](actions/resend-sale-receipt.md) | POST | Resends a sale receipt from Gumroad. |
+| [Get Sale](actions/get-sale.md) | read | Retrieves a sale from Gumroad. |
+| [List Sales](actions/list-sales.md) | read | Retrieves sales from Gumroad. |
+| [Mark Sale as Shipped](actions/mark-sale-as-shipped.md) | update | Marks a sale as shipped in Gumroad. |
+| [Refund Sale](actions/refund-sale.md) | update | Refunds a sale in Gumroad. |
+| [Resend Sale Receipt](actions/resend-sale-receipt.md) | create | Resends a sale receipt from Gumroad. |
 
 ### Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Subscriber](actions/get-subscriber.md) | GET | Retrieves a subscriber from Gumroad. |
-| [List Subscribers](actions/list-subscribers.md) | GET | Retrieves subscribers for a Gumroad product. |
+| [Get Subscriber](actions/get-subscriber.md) | read | Retrieves a subscriber from Gumroad. |
+| [List Subscribers](actions/list-subscribers.md) | read | Retrieves subscribers for a Gumroad product. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves the current user from Gumroad. |
+| [Get User](actions/get-user.md) | read | Retrieves the current user from Gumroad. |
 

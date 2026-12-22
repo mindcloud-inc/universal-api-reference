@@ -3,28 +3,30 @@
 Registers a GIF or sticker interaction in Giphy analytics.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/giphy/latest/actions/register-content-action
+POST https://connect.mindcloud.co/v2/universal/apps/giphy/actions/register-content-action/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Giphy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Giphy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/giphy/latest/actions/register-content-action" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/giphy/actions/register-content-action/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "analyticsResponsePayload": "string",
-  "actionType": "string",
-  "randomId": "string",
-  "ts": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "analyticsResponsePayload": "string",
+    "actionType": "string",
+    "randomId": "string",
+    "ts": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/giphy/latest/actions/register-content-action', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/giphy/actions/register-content-action/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/giphy/la
   },
   body: JSON.stringify({
     connectionId,
-    "analyticsResponsePayload": "string",
-    "actionType": "string",
-    "randomId": "string",
-    "ts": 1
+    arguments: {
+      "analyticsResponsePayload": "string",
+      "actionType": "string",
+      "randomId": "string",
+      "ts": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

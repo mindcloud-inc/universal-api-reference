@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Monica CRM connection described in 
 Retrieves your user profile from Monica CRM.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/monicaCRM/latest/actions/get-me?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monicaCRM/actions/get-me/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/monicaCRM/latest/actions/get-me?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monicaCRM/actions/get-me/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,18 +68,20 @@ See the full [Get Me action reference](actions/get-me.md), or [try it interactiv
 Creates a new activity type in Monica CRM.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/monicaCRM/latest/actions/create-activity-type" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/monicaCRM/actions/create-activity-type/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "activityTypeCategoryId": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "activityTypeCategoryId": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/monicaCRM/latest/actions/create-activity-type', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/monicaCRM/actions/create-activity-type/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -80,8 +89,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/monicaCR
   },
   body: JSON.stringify({
     connectionId,
-    "activityTypeCategoryId": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "activityTypeCategoryId": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

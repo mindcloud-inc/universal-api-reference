@@ -7,18 +7,20 @@ These examples use the MindCloud API key and Scribeless connection described in 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scribeless/latest/actions/create-recipient" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scribeless/actions/create-recipient/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "campaignId": "string",
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "string",
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scribeless/latest/actions/create-recipient', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scribeless/actions/create-recipient/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -26,8 +28,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scribele
   },
   body: JSON.stringify({
     connectionId,
-    "campaignId": "string",
-    "data": {}
+    arguments: {
+      "campaignId": "string",
+      "data": {}
+    }
   })
 });
 

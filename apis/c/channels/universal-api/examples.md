@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Channels connection described in [a
 Retrieves users from Channels.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/channels/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/channels/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/channels/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/channels/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,18 +70,20 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Creates an alternative contact phone number in Channels.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/channels/latest/actions/add-contact-alternative-msisdn" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/channels/actions/add-contact-alternative-msisdn/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactId": 1,
-  "msisdn": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactId": 1,
+    "msisdn": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/channels/latest/actions/add-contact-alternative-msisdn', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/channels/actions/add-contact-alternative-msisdn/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -82,8 +91,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/channels
   },
   body: JSON.stringify({
     connectionId,
-    "contactId": 1,
-    "msisdn": "string"
+    arguments: {
+      "contactId": 1,
+      "msisdn": "string"
+    }
   })
 });
 

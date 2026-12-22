@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Apideck connection described in [au
 Retrieves all consumers from Apideck Vault.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/apideck/latest/actions/consumersall?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apideck/actions/consumersall/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/apideck/latest/actions/consumersall?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apideck/actions/consumersall/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,31 +67,35 @@ See the full [Get all consumers action reference](actions/consumersall.md), or [
 Updates a connection consent state in Apideck Vault.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/apideck/latest/actions/connectionconsentupdate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apideck/actions/connectionconsentupdate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "service_id": "string",
-  "unified_api": "string",
-  "resources": {},
-  "granted": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "service_id": "string",
+    "unified_api": "string",
+    "resources": {},
+    "granted": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apideck/latest/actions/connectionconsentupdate', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apideck/actions/connectionconsentupdate/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "service_id": "string",
-    "unified_api": "string",
-    "resources": {},
-    "granted": true
+    arguments: {
+      "service_id": "string",
+      "unified_api": "string",
+      "resources": {},
+      "granted": true
+    }
   })
 });
 

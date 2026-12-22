@@ -11,34 +11,39 @@ Public Finnish Business Information System open-data API from the Finnish Patent
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search Companies](actions/search-companies.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/finnishBIS/latest/actions/search-companies?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/finnishBIS/actions/search-companies/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (3)
 
 ### Code List Description
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Code List Description](actions/get-code-list-description.md) | GET | Retrieves code list details from Finnish BIS. |
+| [Get Code List Description](actions/get-code-list-description.md) | read | Retrieves code list details from Finnish BIS. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Companies](actions/search-companies.md) | GET | Finds companies in Finnish BIS. |
+| [Search Companies](actions/search-companies.md) | read | Finds companies in Finnish BIS. |
 
 ### Post Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Post Codes](actions/list-post-codes.md) | GET | Retrieves postal code details from Finnish BIS. |
+| [List Post Codes](actions/list-post-codes.md) | read | Retrieves postal code details from Finnish BIS. |
 

@@ -3,28 +3,38 @@
 Retrieves applications for a candidate in CATS.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/cATS/latest/actions/list-applications-by-candidate
+POST https://connect.mindcloud.co/v2/universal/apps/cATS/actions/list-applications-by-candidate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CATS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CATS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cATS/latest/actions/list-applications-by-candidate?connectionId=$CONNECTION_ID&candidateId=411876208" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cATS/actions/list-applications-by-candidate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "candidateId": "411876208"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "candidateId": "411876208"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cATS/latest/actions/list-applications-by-candidate?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cATS/actions/list-applications-by-candidate/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "candidateId": "411876208"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

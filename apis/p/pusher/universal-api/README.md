@@ -11,37 +11,42 @@ Pusher Channels is a realtime messaging platform for publishing events to channe
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Channels](actions/list-channels.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pusher/latest/actions/list-channels?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pusher/actions/list-channels/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (6)
 
 ### Channel
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Channel](actions/get-channel.md) | GET | Retrieves channel details from Pusher. |
-| [List Channels](actions/list-channels.md) | GET | Retrieves channels from Pusher. |
+| [Get Channel](actions/get-channel.md) | read | Retrieves channel details from Pusher. |
+| [List Channels](actions/list-channels.md) | read | Retrieves channels from Pusher. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trigger Batch Events](actions/trigger-batch-events.md) | POST | Triggers multiple events in Pusher. |
-| [Trigger Event](actions/trigger-event.md) | POST | Triggers an event in Pusher. |
+| [Trigger Batch Events](actions/trigger-batch-events.md) | create | Triggers multiple events in Pusher. |
+| [Trigger Event](actions/trigger-event.md) | create | Triggers an event in Pusher. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Channel Users](actions/list-channel-users.md) | GET | Retrieves users from a Pusher presence channel. |
-| [Terminate User Connections](actions/terminate-user-connections.md) | DELETE | Terminates a user's connections in Pusher. |
+| [List Channel Users](actions/list-channel-users.md) | read | Retrieves users from a Pusher presence channel. |
+| [Terminate User Connections](actions/terminate-user-connections.md) | delete | Terminates a user's connections in Pusher. |
 

@@ -3,25 +3,27 @@
 Reports a false positive or false negative to OOPSpam.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/oOPSpam/latest/actions/report-misdetection
+POST https://connect.mindcloud.co/v2/universal/apps/oOPSpam/actions/report-misdetection/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a OOPSpam `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a OOPSpam `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/oOPSpam/latest/actions/report-misdetection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/oOPSpam/actions/report-misdetection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "shouldBeSpam": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "shouldBeSpam": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/oOPSpam/latest/actions/report-misdetection', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/oOPSpam/actions/report-misdetection/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/oOPSpam/
   },
   body: JSON.stringify({
     connectionId,
-    "shouldBeSpam": true
+    arguments: {
+      "shouldBeSpam": true
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

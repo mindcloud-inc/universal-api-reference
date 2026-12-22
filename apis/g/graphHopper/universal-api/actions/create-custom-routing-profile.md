@@ -3,25 +3,27 @@
 Creates a custom routing profile in GraphHopper.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/graphHopper/latest/actions/create-custom-routing-profile
+POST https://connect.mindcloud.co/v2/universal/apps/graphHopper/actions/create-custom-routing-profile/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GraphHopper `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GraphHopper `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/graphHopper/latest/actions/create-custom-routing-profile" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/graphHopper/actions/create-custom-routing-profile/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "requestBody": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "requestBody": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/graphHopper/latest/actions/create-custom-routing-profile', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/graphHopper/actions/create-custom-routing-profile/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/graphHop
   },
   body: JSON.stringify({
     connectionId,
-    "requestBody": {}
+    arguments: {
+      "requestBody": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Kintone connection described in [au
 Retrieves apps from Kintone.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kintone/latest/actions/list-apps?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kintone/actions/list-apps/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/kintone/latest/actions/list-apps?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kintone/actions/list-apps/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +55,21 @@ See the full [List Apps action reference](actions/list-apps.md), or [try it inte
 Creates a comment on a Kintone record.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/kintone/latest/actions/add-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kintone/actions/add-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": 1,
-  "recordId": 1,
-  "commentText": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": 1,
+    "recordId": 1,
+    "commentText": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/kintone/latest/actions/add-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/kintone/actions/add-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +77,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/kintone/
   },
   body: JSON.stringify({
     connectionId,
-    "appId": 1,
-    "recordId": 1,
-    "commentText": "string"
+    arguments: {
+      "appId": 1,
+      "recordId": 1,
+      "commentText": "string"
+    }
   })
 });
 

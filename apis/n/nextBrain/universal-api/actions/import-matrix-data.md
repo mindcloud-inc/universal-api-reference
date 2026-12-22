@@ -3,29 +3,31 @@
 Imports matrix data into a NextBrain dataset.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nextBrain/latest/actions/import-matrix-data
+POST https://connect.mindcloud.co/v2/universal/apps/nextBrain/actions/import-matrix-data/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NextBrain `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NextBrain `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nextBrain/latest/actions/import-matrix-data" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nextBrain/actions/import-matrix-data/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "matrix[]": [
-    [
-      "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "matrix[]": [
+      [
+        "string"
+      ]
     ]
-  ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nextBrain/latest/actions/import-matrix-data', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nextBrain/actions/import-matrix-data/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,7 +35,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nextBrai
   },
   body: JSON.stringify({
     connectionId,
-    "matrix[]": [["string"]]
+    arguments: {
+      "matrix[]": [["string"]]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

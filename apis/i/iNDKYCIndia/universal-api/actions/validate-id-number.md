@@ -3,29 +3,40 @@
 Retrieves ID number validation results from IN-D KYC India.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/iNDKYCIndia/latest/actions/validate-id-number
+POST https://connect.mindcloud.co/v2/universal/apps/iNDKYCIndia/actions/validate-id-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a IN-D KYC India `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a IN-D KYC India `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iNDKYCIndia/latest/actions/validate-id-number?connectionId=$CONNECTION_ID&docType=Aadhar%20Card%20Front&aadhar=123456789123" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iNDKYCIndia/actions/validate-id-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "docType": "Aadhar Card Front",
+    "aadhar": "123456789123"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "docType": "Aadhar Card Front",
-  "aadhar": "123456789123"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/iNDKYCIndia/latest/actions/validate-id-number?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iNDKYCIndia/actions/validate-id-number/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "docType": "Aadhar Card Front",
+      "aadhar": "123456789123"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

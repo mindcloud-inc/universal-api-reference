@@ -3,35 +3,39 @@
 Updates an existing service group in eTermin.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/eTermin/latest/actions/update-service-group
+POST https://connect.mindcloud.co/v2/universal/apps/eTermin/actions/update-service-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a eTermin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a eTermin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/eTermin/latest/actions/update-service-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eTermin/actions/update-service-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "servicegroupid": 1,
-  "displayindex": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "servicegroupid": 1,
+    "displayindex": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eTermin/latest/actions/update-service-group', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eTermin/actions/update-service-group/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "servicegroupid": 1,
-    "displayindex": 1
+    arguments: {
+      "servicegroupid": 1,
+      "displayindex": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

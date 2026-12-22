@@ -3,35 +3,39 @@
 Adds words to a user dictionary in WebSpellChecker.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/webSpellChecker/latest/actions/add-user-dictionary-words
+POST https://connect.mindcloud.co/v2/universal/apps/webSpellChecker/actions/add-user-dictionary-words/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WebSpellChecker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WebSpellChecker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/webSpellChecker/latest/actions/add-user-dictionary-words" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/webSpellChecker/actions/add-user-dictionary-words/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "dictionary_to_update",
-  "wordlist": "word_one,word_two"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "dictionary_to_update",
+    "wordlist": "word_one,word_two"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/webSpellChecker/latest/actions/add-user-dictionary-words', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/webSpellChecker/actions/add-user-dictionary-words/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "name": "dictionary_to_update",
-    "wordlist": "word_one,word_two"
+    arguments: {
+      "name": "dictionary_to_update",
+      "wordlist": "word_one,word_two"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

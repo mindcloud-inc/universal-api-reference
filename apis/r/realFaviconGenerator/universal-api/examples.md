@@ -7,19 +7,26 @@ These examples use the MindCloud API key and RealFaviconGenerator connection des
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/realFaviconGenerator/latest/actions/list-change-log?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/realFaviconGenerator/actions/list-change-log/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/realFaviconGenerator/latest/actions/list-change-log?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/realFaviconGenerator/actions/list-change-log/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,23 +58,25 @@ See the full [List change log action reference](actions/list-change-log.md), or 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/realFaviconGenerator/latest/actions/start-favicon-generation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/realFaviconGenerator/actions/start-favicon-generation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/realFaviconGenerator/latest/actions/start-favicon-generation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/realFaviconGenerator/actions/start-favicon-generation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -10,39 +10,44 @@ Create templates and generate PDF documents from your data
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account](actions/get-account.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docuPotion/latest/actions/get-account?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docuPotion/actions/get-account/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET |  |
+| [Get Account](actions/get-account.md) | read |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST |  |
-| [Create Document to Connected S3](actions/create-document-to-connected-s3.md) | POST |  |
-| [Create PDF Base64](actions/create-pdf-base64.md) | POST |  |
-| [Create PDF URL](actions/create-pdf-url.md) | POST |  |
-| [Create PNG Base64](actions/create-png-base64.md) | POST |  |
-| [Create PNG URL](actions/create-png-url.md) | POST |  |
+| [Create Document](actions/create-document.md) | create |  |
+| [Create Document to Connected S3](actions/create-document-to-connected-s3.md) | create |  |
+| [Create PDF Base64](actions/create-pdf-base64.md) | create |  |
+| [Create PDF URL](actions/create-pdf-url.md) | create |  |
+| [Create PNG Base64](actions/create-png-base64.md) | create |  |
+| [Create PNG URL](actions/create-png-url.md) | create |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [List Templates](actions/list-templates.md) | read |  |
 

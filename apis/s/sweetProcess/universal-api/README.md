@@ -11,52 +11,59 @@ Manage procedures, tasks, teammates, and process documentation
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Procedures](actions/list-procedures.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sweetProcess/latest/actions/list-procedures?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sweetProcess/actions/list-procedures/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (11)
 
 ### Invitation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invitation](actions/create-invitation.md) | POST | Creates a new invitation in SweetProcess. |
+| [Create Invitation](actions/create-invitation.md) | create | Creates a new invitation in SweetProcess. |
 
 ### Procedure
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Procedure](actions/get-procedure.md) | GET | Retrieves a procedure from SweetProcess. |
-| [List Procedures](actions/list-procedures.md) | GET | Retrieves procedures from SweetProcess. |
+| [Get Procedure](actions/get-procedure.md) | read | Retrieves a procedure from SweetProcess. |
+| [List Procedures](actions/list-procedures.md) | read | Retrieves procedures from SweetProcess. |
 
 ### Taskinstance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Taskinstances](actions/list-taskinstances.md) | GET | Retrieves task instances from SweetProcess. |
+| [List Taskinstances](actions/list-taskinstances.md) | read | Retrieves task instances from SweetProcess. |
 
 ### Team
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Team](actions/create-team.md) | POST |  |
-| [Delete Team](actions/delete-team.md) | DELETE |  |
-| [List Teams](actions/list-teams.md) | GET |  |
+| [Create Team](actions/create-team.md) | create |  |
+| [Delete Team](actions/delete-team.md) | delete |  |
+| [List Teams](actions/list-teams.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST | Creates a new teammate in SweetProcess. |
-| [Delete User](actions/delete-user.md) | DELETE | Deletes an existing teammate from SweetProcess. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from SweetProcess. |
-| [Update User](actions/update-user.md) | PUT | Updates an existing teammate in SweetProcess. |
+| [Create User](actions/create-user.md) | create | Creates a new teammate in SweetProcess. |
+| [Delete User](actions/delete-user.md) | delete | Deletes an existing teammate from SweetProcess. |
+| [List Users](actions/list-users.md) | read | Retrieves users from SweetProcess. |
+| [Update User](actions/update-user.md) | update | Updates an existing teammate in SweetProcess. |
 

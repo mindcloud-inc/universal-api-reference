@@ -7,19 +7,26 @@ These examples use the MindCloud API key and TrackMage connection described in [
 Retrieves workspaces from your TrackMage account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/trackMage/latest/actions/list-workspaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trackMage/actions/list-workspaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/trackMage/latest/actions/list-workspaces?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trackMage/actions/list-workspaces/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -73,19 +80,21 @@ See the full [List Workspaces action reference](actions/list-workspaces.md), or 
 Creates a new order in TrackMage.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/trackMage/latest/actions/create-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trackMage/actions/create-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspace": "string",
-  "orderNumber": "string",
-  "orderType": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspace": "string",
+    "orderNumber": "string",
+    "orderType": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trackMage/latest/actions/create-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trackMage/actions/create-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -93,9 +102,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/trackMag
   },
   body: JSON.stringify({
     connectionId,
-    "workspace": "string",
-    "orderNumber": "string",
-    "orderType": "string"
+    arguments: {
+      "workspace": "string",
+      "orderNumber": "string",
+      "orderType": "string"
+    }
   })
 });
 

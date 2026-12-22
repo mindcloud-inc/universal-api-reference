@@ -3,25 +3,27 @@
 Uploads a file to SendMails from a URL.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sendMails/latest/actions/upload-file-by-url
+POST https://connect.mindcloud.co/v2/universal/apps/sendMails/actions/upload-file-by-url/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SendMails `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SendMails `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendMails/latest/actions/upload-file-by-url" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendMails/actions/upload-file-by-url/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "files": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "files": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendMails/latest/actions/upload-file-by-url', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendMails/actions/upload-file-by-url/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendMail
   },
   body: JSON.stringify({
     connectionId,
-    "files": "string"
+    arguments: {
+      "files": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

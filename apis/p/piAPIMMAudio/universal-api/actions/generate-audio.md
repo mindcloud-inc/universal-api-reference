@@ -3,25 +3,27 @@
 Creates an MMAudio audio generation task in PiAPI/MMAudio.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIMMAudio/latest/actions/generate-audio
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIMMAudio/actions/generate-audio/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/MMAudio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/MMAudio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIMMAudio/latest/actions/generate-audio" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIMMAudio/actions/generate-audio/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.video": "https://example.com/video.mp4"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.video": "https://example.com/video.mp4"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIMMAudio/latest/actions/generate-audio', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIMMAudio/actions/generate-audio/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIMMA
   },
   body: JSON.stringify({
     connectionId,
-    "input.video": "https://example.com/video.mp4"
+    arguments: {
+      "input.video": "https://example.com/video.mp4"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

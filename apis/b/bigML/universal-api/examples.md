@@ -7,21 +7,30 @@ These examples use the MindCloud API key and BigML connection described in [auth
 Retrieves sources from BigML.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bigML/latest/actions/list-sources?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigML/actions/list-sources/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/bigML/latest/actions/list-sources?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigML/actions/list-sources/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -51,17 +60,19 @@ See the full [List Sources action reference](actions/list-sources.md), or [try i
 Creates a dataset in BigML.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-dataset" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-dataset/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sourceId": "source/69cd1234abcd1234abcd1234"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sourceId": "source/69cd1234abcd1234abcd1234"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bigML/latest/actions/create-dataset', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bigML/actions/create-dataset/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -69,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bigML/la
   },
   body: JSON.stringify({
     connectionId,
-    "sourceId": "source/69cd1234abcd1234abcd1234"
+    arguments: {
+      "sourceId": "source/69cd1234abcd1234abcd1234"
+    }
   })
 });
 

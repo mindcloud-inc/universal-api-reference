@@ -3,27 +3,29 @@
 Creates a new script in a Dremio project.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dremio/latest/actions/create-script
+POST https://connect.mindcloud.co/v2/universal/apps/dremio/actions/create-script/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Dremio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Dremio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dremio/latest/actions/create-script" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dremio/actions/create-script/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "content": "string",
-  "name": "Ava Chen",
-  "projectId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "string",
+    "name": "Ava Chen",
+    "projectId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dremio/latest/actions/create-script', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dremio/actions/create-script/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dremio/l
   },
   body: JSON.stringify({
     connectionId,
-    "content": "string",
-    "name": "Ava Chen",
-    "projectId": "string"
+    arguments: {
+      "content": "string",
+      "name": "Ava Chen",
+      "projectId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

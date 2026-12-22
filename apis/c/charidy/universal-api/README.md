@@ -11,34 +11,41 @@ View Charidy campaigns, donations, and teams in the public API
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Campaign](actions/get-campaign.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/charidy/latest/actions/get-campaign?connectionId=$CONNECTION_ID&campaignId=96" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/charidy/actions/get-campaign/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "campaignId": "96"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Campaigns
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Campaign](actions/get-campaign.md) | GET | Retrieves a campaign from Charidy. |
+| [Get Campaign](actions/get-campaign.md) | read | Retrieves a campaign from Charidy. |
 
 ### Donation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Donations](actions/list-campaign-donations.md) | GET | Retrieves donations for a campaign from Charidy. |
+| [List Campaign Donations](actions/list-campaign-donations.md) | read | Retrieves donations for a campaign from Charidy. |
 
 ### Teams
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Campaign Teams](actions/list-campaign-teams.md) | GET | Retrieves teams for a campaign from Charidy. |
+| [List Campaign Teams](actions/list-campaign-teams.md) | read | Retrieves teams for a campaign from Charidy. |
 

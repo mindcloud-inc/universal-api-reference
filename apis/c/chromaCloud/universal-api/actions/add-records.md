@@ -3,33 +3,35 @@
 Adds records to a collection in Chroma Cloud.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/chromaCloud/latest/actions/add-records
+POST https://connect.mindcloud.co/v2/universal/apps/chromaCloud/actions/add-records/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Chroma Cloud `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Chroma Cloud `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/chromaCloud/latest/actions/add-records" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chromaCloud/actions/add-records/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "collectionId": "string",
-  "ids[]": [
-    "string"
-  ],
-  "embeddings[]": [
-    [
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collectionId": "string",
+    "ids[]": [
       "string"
+    ],
+    "embeddings[]": [
+      [
+        "string"
+      ]
     ]
-  ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chromaCloud/latest/actions/add-records', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chromaCloud/actions/add-records/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -37,9 +39,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/chromaCl
   },
   body: JSON.stringify({
     connectionId,
-    "collectionId": "string",
-    "ids[]": ["string"],
-    "embeddings[]": [["string"]]
+    arguments: {
+      "collectionId": "string",
+      "ids[]": ["string"],
+      "embeddings[]": [["string"]]
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Pingueen connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pingueen/latest/actions/list-clients?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pingueen/actions/list-clients/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pingueen/latest/actions/list-clients?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pingueen/actions/list-clients/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -67,31 +76,35 @@ See the full [List Clients action reference](actions/list-clients.md), or [try i
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/pingueen/latest/actions/assign-client-agents" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pingueen/actions/assign-client-agents/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "agents[]": [
-    {}
-  ],
-  "agents[].agent": "string",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agents[]": [
+      {}
+    ],
+    "agents[].agent": "string",
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pingueen/latest/actions/assign-client-agents', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pingueen/actions/assign-client-agents/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "agents[]": [{}],
-    "agents[].agent": "string",
-    "id": "string"
+    arguments: {
+      "agents[]": [{}],
+      "agents[].agent": "string",
+      "id": "string"
+    }
   })
 });
 

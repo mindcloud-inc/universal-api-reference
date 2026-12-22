@@ -3,31 +3,33 @@
 Creates an external conference bridge in your xMatters instance.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/xMatters/latest/actions/create-an-external-conference-bridge
+POST https://connect.mindcloud.co/v2/universal/apps/xMatters/actions/create-an-external-conference-bridge/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a xMatters `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a xMatters `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/xMatters/latest/actions/create-an-external-conference-bridge" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xMatters/actions/create-an-external-conference-bridge/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xMatters/latest/actions/create-an-external-conference-bridge', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xMatters/actions/create-an-external-conference-bridge/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

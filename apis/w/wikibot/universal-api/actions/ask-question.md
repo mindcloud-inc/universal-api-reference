@@ -3,26 +3,28 @@
 Creates a bot answer in Wikibot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wikibot/latest/actions/ask-question
+POST https://connect.mindcloud.co/v2/universal/apps/wikibot/actions/ask-question/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Wikibot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Wikibot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wikibot/latest/actions/ask-question" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wikibot/actions/ask-question/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "chatId": "customer-123",
-  "query": "How do I update my billing details?"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "chatId": "customer-123",
+    "query": "How do I update my billing details?"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wikibot/latest/actions/ask-question', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wikibot/actions/ask-question/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/wikibot/
   },
   body: JSON.stringify({
     connectionId,
-    "chatId": "customer-123",
-    "query": "How do I update my billing details?"
+    arguments: {
+      "chatId": "customer-123",
+      "query": "How do I update my billing details?"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

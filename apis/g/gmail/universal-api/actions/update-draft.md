@@ -3,33 +3,37 @@
 Updates a Gmail draft.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/gmail/latest/actions/update-draft
+POST https://connect.mindcloud.co/v2/universal/apps/gmail/actions/update-draft/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Mail `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Mail `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/gmail/latest/actions/update-draft" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gmail/actions/update-draft/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "r-5063176664068713268"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "r-5063176664068713268"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gmail/latest/actions/update-draft', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gmail/actions/update-draft/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "r-5063176664068713268"
+    arguments: {
+      "id": "r-5063176664068713268"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

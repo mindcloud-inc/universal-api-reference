@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zoho Projects connection described 
 Retrieves portals from Zoho Projects.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoProjects/latest/actions/list-portals?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoProjects/actions/list-portals/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoProjects/latest/actions/list-portals?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoProjects/actions/list-portals/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -73,19 +80,21 @@ See the full [List Portals action reference](actions/list-portals.md), or [try i
 Creates a new issue in Zoho Projects.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoProjects/latest/actions/create-issue" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoProjects/actions/create-issue/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "portalId": "string",
-  "projectId": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "portalId": "string",
+    "projectId": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoProjects/latest/actions/create-issue', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoProjects/actions/create-issue/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -93,9 +102,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoProj
   },
   body: JSON.stringify({
     connectionId,
-    "portalId": "string",
-    "projectId": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "portalId": "string",
+      "projectId": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

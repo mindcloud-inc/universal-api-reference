@@ -7,21 +7,30 @@ These examples use the MindCloud API key and TalentLMS connection described in [
 Retrieves users from a TalentLMS domain.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/talentLMS/latest/actions/list-users?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/talentLMS/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/talentLMS/latest/actions/list-users?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/talentLMS/actions/list-users/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,18 +67,20 @@ See the full [List Users action reference](actions/list-users.md), or [try it in
 Adds a course to a branch in TalentLMS.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/talentLMS/latest/actions/add-course-to-branch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/talentLMS/actions/add-course-to-branch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "branchId": 1,
-  "courseId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "branchId": 1,
+    "courseId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/talentLMS/latest/actions/add-course-to-branch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/talentLMS/actions/add-course-to-branch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,8 +88,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/talentLM
   },
   body: JSON.stringify({
     connectionId,
-    "branchId": 1,
-    "courseId": 1
+    arguments: {
+      "branchId": 1,
+      "courseId": 1
+    }
   })
 });
 

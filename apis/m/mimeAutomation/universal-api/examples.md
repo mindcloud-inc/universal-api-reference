@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Mime Automation connection describe
 Retrieves attachments from a TNEF-encoded file in Mime Automation.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mimeAutomation/latest/actions/extract-files-from-tnef?connectionId=$CONNECTION_ID&content=Paste%20base64-encoded%20TNEF%20content" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mimeAutomation/actions/extract-files-from-tnef/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "content": "Paste base64-encoded TNEF content"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "content": "Paste base64-encoded TNEF content"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/mimeAutomation/latest/actions/extract-files-from-tnef?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mimeAutomation/actions/extract-files-from-tnef/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "content": "Paste base64-encoded TNEF content"
+    }
+  })
 });
 
 const { success, data } = await response.json();

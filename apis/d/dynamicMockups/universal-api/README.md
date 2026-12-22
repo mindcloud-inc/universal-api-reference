@@ -11,42 +11,47 @@ Dynamic Mockups generates product mockups and print assets from templates and PS
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Collections](actions/list-collections.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dynamicMockups/latest/actions/list-collections?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicMockups/actions/list-collections/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bulk Renders](actions/create-bulk-renders.md) | POST | Creates bulk renders from a Dynamic Mockups collection. |
-| [Create Mockup Render](actions/create-mockup-render.md) | POST | Creates a mockup render in Dynamic Mockups. |
-| [Delete PSD File](actions/delete-psd-file.md) | DELETE | Deletes a PSD file from Dynamic Mockups. |
-| [Export Print Files](actions/export-print-files.md) | POST | Exports print files from a Dynamic Mockups mockup. |
-| [Get Mockup](actions/get-mockup.md) | GET | Retrieves a mockup from Dynamic Mockups by UUID. |
-| [List Mockups](actions/list-mockups.md) | GET | Retrieves your mockups from Dynamic Mockups. |
-| [Render Multiple Mockups](actions/render-multiple-mockups.md) | POST | Creates multiple mockup renders in Dynamic Mockups. |
-| [Upload PSD File](actions/upload-psd-file.md) | POST | Uploads a PSD file to Dynamic Mockups. |
+| [Create Bulk Renders](actions/create-bulk-renders.md) | create | Creates bulk renders from a Dynamic Mockups collection. |
+| [Create Mockup Render](actions/create-mockup-render.md) | create | Creates a mockup render in Dynamic Mockups. |
+| [Delete PSD File](actions/delete-psd-file.md) | delete | Deletes a PSD file from Dynamic Mockups. |
+| [Export Print Files](actions/export-print-files.md) | create | Exports print files from a Dynamic Mockups mockup. |
+| [Get Mockup](actions/get-mockup.md) | read | Retrieves a mockup from Dynamic Mockups by UUID. |
+| [List Mockups](actions/list-mockups.md) | read | Retrieves your mockups from Dynamic Mockups. |
+| [Render Multiple Mockups](actions/render-multiple-mockups.md) | create | Creates multiple mockup renders in Dynamic Mockups. |
+| [Upload PSD File](actions/upload-psd-file.md) | create | Uploads a PSD file to Dynamic Mockups. |
 
 ### Catalogs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Catalogs](actions/list-catalogs.md) | GET | Retrieves your catalogs from Dynamic Mockups. |
+| [List Catalogs](actions/list-catalogs.md) | read | Retrieves your catalogs from Dynamic Mockups. |
 
 ### Collections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Collection](actions/create-collection.md) | POST | Creates a new collection in Dynamic Mockups. |
-| [List Collections](actions/list-collections.md) | GET | Retrieves your collections from Dynamic Mockups. |
+| [Create Collection](actions/create-collection.md) | create | Creates a new collection in Dynamic Mockups. |
+| [List Collections](actions/list-collections.md) | read | Retrieves your collections from Dynamic Mockups. |
 

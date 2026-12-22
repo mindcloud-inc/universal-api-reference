@@ -3,25 +3,27 @@
 Creates a guest paste in Pastebin.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pastebin/latest/actions/create-guest-paste
+POST https://connect.mindcloud.co/v2/universal/apps/pastebin/actions/create-guest-paste/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pastebin `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pastebin `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pastebin/latest/actions/create-guest-paste" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pastebin/actions/create-guest-paste/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "pasteContent": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pasteContent": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pastebin/latest/actions/create-guest-paste', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pastebin/actions/create-guest-paste/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pastebin
   },
   body: JSON.stringify({
     connectionId,
-    "pasteContent": "string"
+    arguments: {
+      "pasteContent": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

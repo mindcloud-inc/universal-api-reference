@@ -11,34 +11,39 @@ Developer-first scraping API for Google, Brave, Bing, and related search engines
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Usage](actions/get-usage.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/autom/latest/actions/get-usage?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/autom/actions/get-usage/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (8)
 
 ### Queries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Bing](actions/search-bing.md) | GET | Finds Bing search results in Autom. |
-| [Search Brave](actions/search-brave.md) | GET | Finds Brave search results in Autom. |
-| [Search Google](actions/search-google.md) | GET | Finds Google search results in Autom. |
-| [Search Google Autocomplete Suggestions](actions/search-google-autocomplete-suggestions.md) | GET | Finds Google autocomplete suggestions in Autom. |
-| [Search Google Images](actions/search-google-images.md) | GET | Finds Google image results in Autom. |
-| [Search Google News](actions/search-google-news.md) | GET | Finds Google news results in Autom. |
-| [Search Google Videos](actions/search-google-videos.md) | GET | Finds Google video results in Autom. |
+| [Search Bing](actions/search-bing.md) | read | Finds Bing search results in Autom. |
+| [Search Brave](actions/search-brave.md) | read | Finds Brave search results in Autom. |
+| [Search Google](actions/search-google.md) | read | Finds Google search results in Autom. |
+| [Search Google Autocomplete Suggestions](actions/search-google-autocomplete-suggestions.md) | read | Finds Google autocomplete suggestions in Autom. |
+| [Search Google Images](actions/search-google-images.md) | read | Finds Google image results in Autom. |
+| [Search Google News](actions/search-google-news.md) | read | Finds Google news results in Autom. |
+| [Search Google Videos](actions/search-google-videos.md) | read | Finds Google video results in Autom. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage](actions/get-usage.md) | GET | Retrieves usage details from Autom. |
+| [Get Usage](actions/get-usage.md) | read | Retrieves usage details from Autom. |
 

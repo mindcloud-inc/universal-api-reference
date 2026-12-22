@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Sumsub connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sumsub/latest/actions/list-verification-levels?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sumsub/actions/list-verification-levels/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sumsub/latest/actions/list-verification-levels?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sumsub/actions/list-verification-levels/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -75,18 +82,20 @@ See the full [List Verification Levels action reference](actions/list-verificati
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sumsub/latest/actions/add-applicant-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sumsub/actions/add-applicant-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "applicantId": "69e9345fee2635bd19c36a69",
-  "note": "Disposable sandbox note from MindCloud Codex."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "applicantId": "69e9345fee2635bd19c36a69",
+    "note": "Disposable sandbox note from MindCloud Codex."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sumsub/latest/actions/add-applicant-note', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sumsub/actions/add-applicant-note/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -94,8 +103,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sumsub/l
   },
   body: JSON.stringify({
     connectionId,
-    "applicantId": "69e9345fee2635bd19c36a69",
-    "note": "Disposable sandbox note from MindCloud Codex."
+    arguments: {
+      "applicantId": "69e9345fee2635bd19c36a69",
+      "note": "Disposable sandbox note from MindCloud Codex."
+    }
   })
 });
 

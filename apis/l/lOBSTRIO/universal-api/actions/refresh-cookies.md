@@ -3,37 +3,41 @@
 Refreshes account cookies in LOBSTR.IO.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/lOBSTRIO/latest/actions/refresh-cookies
+POST https://connect.mindcloud.co/v2/universal/apps/lOBSTRIO/actions/refresh-cookies/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LOBSTR.IO `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LOBSTR.IO `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/lOBSTRIO/latest/actions/refresh-cookies" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lOBSTRIO/actions/refresh-cookies/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "account": "string",
-  "cookies": {},
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account": "string",
+    "cookies": {},
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lOBSTRIO/latest/actions/refresh-cookies', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lOBSTRIO/actions/refresh-cookies/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "account": "string",
-    "cookies": {},
-    "type": "string"
+    arguments: {
+      "account": "string",
+      "cookies": {},
+      "type": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

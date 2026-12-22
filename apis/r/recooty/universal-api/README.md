@@ -11,31 +11,36 @@ Access Recooty public job listings with an API key and candidate endpoints with 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Jobs](actions/list-jobs.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/recooty/latest/actions/list-jobs?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recooty/actions/list-jobs/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Application](actions/create-application.md) | POST |  |
-| [Get Application](actions/get-application.md) | GET |  |
-| [List Applications](actions/list-applications.md) | GET |  |
+| [Create Application](actions/create-application.md) | create |  |
+| [Get Application](actions/get-application.md) | read |  |
+| [List Applications](actions/list-applications.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job](actions/get-job.md) | GET |  |
-| [List Jobs](actions/list-jobs.md) | GET |  |
+| [Get Job](actions/get-job.md) | read |  |
+| [List Jobs](actions/list-jobs.md) | read |  |
 

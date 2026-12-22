@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zixflow connection described in [au
 Retrieves workspace members from Zixflow.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zixflow/latest/actions/get-list-of-workspace-members?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zixflow/actions/get-list-of-workspace-members/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zixflow/latest/actions/get-list-of-workspace-members?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zixflow/actions/get-list-of-workspace-members/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,20 +57,22 @@ See the full [Get List of Workspace Members action reference](actions/get-list-o
 Creates a new activity in Zixflow.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zixflow/latest/actions/create-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zixflow/actions/create-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "iconType": "string",
-  "iconValue": "string",
-  "name": "Ava Chen",
-  "scheduleAt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "iconType": "string",
+    "iconValue": "string",
+    "name": "Ava Chen",
+    "scheduleAt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zixflow/latest/actions/create-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zixflow/actions/create-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,10 +80,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zixflow/
   },
   body: JSON.stringify({
     connectionId,
-    "iconType": "string",
-    "iconValue": "string",
-    "name": "Ava Chen",
-    "scheduleAt": "string"
+    arguments: {
+      "iconType": "string",
+      "iconValue": "string",
+      "name": "Ava Chen",
+      "scheduleAt": "string"
+    }
   })
 });
 

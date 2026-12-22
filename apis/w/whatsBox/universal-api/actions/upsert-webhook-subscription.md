@@ -3,28 +3,30 @@
 Creates or updates a webhook subscription in WhatsBox.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/whatsBox/latest/actions/upsert-webhook-subscription
+POST https://connect.mindcloud.co/v2/universal/apps/whatsBox/actions/upsert-webhook-subscription/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WhatsBox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WhatsBox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/whatsBox/latest/actions/upsert-webhook-subscription" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/whatsBox/actions/upsert-webhook-subscription/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channelId": "string",
-  "subscriberReferenceId": "string",
-  "webhookUrl": "https://example.com",
-  "platform": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channelId": "string",
+    "subscriberReferenceId": "string",
+    "webhookUrl": "https://example.com",
+    "platform": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/whatsBox/latest/actions/upsert-webhook-subscription', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/whatsBox/actions/upsert-webhook-subscription/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/whatsBox
   },
   body: JSON.stringify({
     connectionId,
-    "channelId": "string",
-    "subscriberReferenceId": "string",
-    "webhookUrl": "https://example.com",
-    "platform": "string"
+    arguments: {
+      "channelId": "string",
+      "subscriberReferenceId": "string",
+      "webhookUrl": "https://example.com",
+      "platform": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates a group alias in Google Groups.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleGroups/latest/actions/create-group-alias
+POST https://connect.mindcloud.co/v2/universal/apps/googleGroups/actions/create-group-alias/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Groups `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Groups `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleGroups/latest/actions/create-group-alias" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleGroups/actions/create-group-alias/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupKey": "string",
-  "alias": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupKey": "string",
+    "alias": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleGroups/latest/actions/create-group-alias', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleGroups/actions/create-group-alias/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleGr
   },
   body: JSON.stringify({
     connectionId,
-    "groupKey": "string",
-    "alias": "string"
+    arguments: {
+      "groupKey": "string",
+      "alias": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

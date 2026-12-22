@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Abstract VAT Validator connection d
 Validates a VAT number and returns company details from Abstract VAT Validator.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abstractVATValidator/latest/actions/validate-vat-number?connectionId=$CONNECTION_ID&vat_number=SE556656688001" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abstractVATValidator/actions/validate-vat-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vat_number": "SE556656688001"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "vat_number": "SE556656688001"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/abstractVATValidator/latest/actions/validate-vat-number?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abstractVATValidator/actions/validate-vat-number/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "vat_number": "SE556656688001"
+    }
+  })
 });
 
 const { success, data } = await response.json();

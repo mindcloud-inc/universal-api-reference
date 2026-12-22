@@ -3,28 +3,30 @@
 Sends a WhatsApp message through Gupshup.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gupshup/latest/actions/send-message
+POST https://connect.mindcloud.co/v2/universal/apps/gupshup/actions/send-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Gupshup `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Gupshup `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gupshup/latest/actions/send-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gupshup/actions/send-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "source": "string",
-  "destination": "string",
-  "message": {},
-  "srcName": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "source": "string",
+    "destination": "string",
+    "message": {},
+    "srcName": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gupshup/latest/actions/send-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gupshup/actions/send-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gupshup/
   },
   body: JSON.stringify({
     connectionId,
-    "source": "string",
-    "destination": "string",
-    "message": {},
-    "srcName": "Ava Chen"
+    arguments: {
+      "source": "string",
+      "destination": "string",
+      "message": {},
+      "srcName": "Ava Chen"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

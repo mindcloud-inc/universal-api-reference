@@ -3,32 +3,44 @@
 Retrieves rentals for a quote page brand from InflatableOffice.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/inflatableOffice/latest/actions/list-rentals-for-quote-page-brand
+POST https://connect.mindcloud.co/v2/universal/apps/inflatableOffice/actions/list-rentals-for-quote-page-brand/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a InflatableOffice `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a InflatableOffice `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/inflatableOffice/latest/actions/list-rentals-for-quote-page-brand?connectionId=$CONNECTION_ID&limit=25&offset=0&pageName=Demo%20Rentals%20LLC" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/inflatableOffice/actions/list-rentals-for-quote-page-brand/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "pageName": "Demo Rentals LLC"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "pageName": "Demo Rentals LLC"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/inflatableOffice/latest/actions/list-rentals-for-quote-page-brand?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/inflatableOffice/actions/list-rentals-for-quote-page-brand/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "pageName": "Demo Rentals LLC"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,31 +3,33 @@
 Creates a new user account in Asset Panda.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/assetPanda/latest/actions/create-account-user
+POST https://connect.mindcloud.co/v2/universal/apps/assetPanda/actions/create-account-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asset Panda `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asset Panda `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/assetPanda/latest/actions/create-account-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/assetPanda/actions/create-account-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/assetPanda/latest/actions/create-account-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/assetPanda/actions/create-account-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

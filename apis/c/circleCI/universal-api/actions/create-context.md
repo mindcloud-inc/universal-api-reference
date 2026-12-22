@@ -3,29 +3,31 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-context
+POST https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-context/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CircleCI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CircleCI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-context" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-context/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "MindCloud Context",
-  "owner": {
-    "id": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16",
-    "type": "organization"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "MindCloud Context",
+    "owner": {
+      "id": "afbcafd1-31ea-4324-bc26-bf5d7e8e3e16",
+      "type": "organization"
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/circleCI/latest/actions/create-context', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/circleCI/actions/create-context/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,8 +35,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/circleCI
   },
   body: JSON.stringify({
     connectionId,
-    "name": "MindCloud Context",
-    "owner": {"id":"afbcafd1-31ea-4324-bc26-bf5d7e8e3e16","type":"organization"}
+    arguments: {
+      "name": "MindCloud Context",
+      "owner": {"id":"afbcafd1-31ea-4324-bc26-bf5d7e8e3e16","type":"organization"}
+    }
   })
 });
 
@@ -43,7 +47,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

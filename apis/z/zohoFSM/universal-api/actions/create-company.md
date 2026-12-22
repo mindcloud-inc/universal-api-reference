@@ -3,25 +3,27 @@
 Creates a new company in Zoho FSM.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/create-company
+POST https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/create-company/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho FSM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho FSM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/create-company" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/create-company/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data[0].Company_Name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data[0].Company_Name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoFSM/latest/actions/create-company', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoFSM/actions/create-company/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoFSM/
   },
   body: JSON.stringify({
     connectionId,
-    "data[0].Company_Name": "Ava Chen"
+    arguments: {
+      "data[0].Company_Name": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

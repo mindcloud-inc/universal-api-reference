@@ -11,136 +11,141 @@ Schedule meetings, manage contacts, coordinate meeting requests, and administer 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User](actions/get-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/calendarHero/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calendarHero/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Addresses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Address](actions/update-address.md) | PUT | Updates an address in CalendarHero. |
+| [Update Address](actions/update-address.md) | update | Updates an address in CalendarHero. |
 
 ### Applications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Restricted Apps](actions/update-restricted-apps.md) | PUT | Updates restricted apps in CalendarHero. |
+| [Update Restricted Apps](actions/update-restricted-apps.md) | update | Updates restricted apps in CalendarHero. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST | Creates a contact in CalendarHero. |
-| [Delete Contact](actions/delete-contact.md) | DELETE | Deletes a contact from CalendarHero. |
-| [Get Contact](actions/get-contact.md) | GET | Retrieves a contact from CalendarHero. |
-| [Get Contact Count](actions/get-contact-count.md) | GET | Retrieves the contact count from CalendarHero. |
-| [Search Contacts](actions/search-contacts.md) | GET | Finds contacts in CalendarHero by search criteria. |
-| [Update Contact](actions/update-contact.md) | PUT | Updates a contact in CalendarHero. |
+| [Create Contact](actions/create-contact.md) | create | Creates a contact in CalendarHero. |
+| [Delete Contact](actions/delete-contact.md) | delete | Deletes a contact from CalendarHero. |
+| [Get Contact](actions/get-contact.md) | read | Retrieves a contact from CalendarHero. |
+| [Get Contact Count](actions/get-contact-count.md) | read | Retrieves the contact count from CalendarHero. |
+| [Search Contacts](actions/search-contacts.md) | read | Finds contacts in CalendarHero by search criteria. |
+| [Update Contact](actions/update-contact.md) | update | Updates a contact in CalendarHero. |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Directory](actions/create-directory.md) | POST | Creates a directory in CalendarHero. |
-| [Delete Directory](actions/delete-directory.md) | DELETE | Deletes a directory from CalendarHero. |
-| [Get Directory](actions/get-directory.md) | GET | Retrieves a directory from CalendarHero. |
-| [List Directories](actions/list-directories.md) | GET | Retrieves directories from CalendarHero. |
-| [Update Directory](actions/update-directory.md) | PUT | Updates a directory in CalendarHero. |
+| [Create Directory](actions/create-directory.md) | create | Creates a directory in CalendarHero. |
+| [Delete Directory](actions/delete-directory.md) | delete | Deletes a directory from CalendarHero. |
+| [Get Directory](actions/get-directory.md) | read | Retrieves a directory from CalendarHero. |
+| [List Directories](actions/list-directories.md) | read | Retrieves directories from CalendarHero. |
+| [Update Directory](actions/update-directory.md) | update | Updates a directory in CalendarHero. |
 
 ### Integrations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Providers](actions/get-providers.md) | GET | Retrieves providers from CalendarHero. |
+| [Get Providers](actions/get-providers.md) | read | Retrieves providers from CalendarHero. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Work Location](actions/update-work-location.md) | PUT | Updates a work location in CalendarHero. |
+| [Update Work Location](actions/update-work-location.md) | update | Updates a work location in CalendarHero. |
 
 ### Meetings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Meeting Type](actions/create-meeting-type.md) | POST | Creates a meeting type in CalendarHero. |
-| [Delete Meeting Type](actions/delete-meeting-type.md) | DELETE | Deletes a meeting type from CalendarHero. |
-| [Get Meeting Categories](actions/get-meeting-categories.md) | GET | Retrieves meeting category stats from CalendarHero. |
-| [Import Calendly Event Types](actions/import-calendly-event-types.md) | GET | Imports Calendly event types into CalendarHero. |
-| [List Meeting Types](actions/list-meeting-types.md) | GET | Retrieves meeting types from CalendarHero. |
-| [List Meetings](actions/list-meetings.md) | GET | Retrieves meetings from CalendarHero within a timeframe. |
-| [Share Meeting Type](actions/share-meeting-type.md) | POST | Shares a meeting type in CalendarHero. |
-| [Update Meeting Type](actions/update-meeting-type.md) | PUT | Updates a meeting type in CalendarHero. |
+| [Create Meeting Type](actions/create-meeting-type.md) | create | Creates a meeting type in CalendarHero. |
+| [Delete Meeting Type](actions/delete-meeting-type.md) | delete | Deletes a meeting type from CalendarHero. |
+| [Get Meeting Categories](actions/get-meeting-categories.md) | read | Retrieves meeting category stats from CalendarHero. |
+| [Import Calendly Event Types](actions/import-calendly-event-types.md) | read | Imports Calendly event types into CalendarHero. |
+| [List Meeting Types](actions/list-meeting-types.md) | read | Retrieves meeting types from CalendarHero. |
+| [List Meetings](actions/list-meetings.md) | read | Retrieves meetings from CalendarHero within a timeframe. |
+| [Share Meeting Type](actions/share-meeting-type.md) | create | Shares a meeting type in CalendarHero. |
+| [Update Meeting Type](actions/update-meeting-type.md) | update | Updates a meeting type in CalendarHero. |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Web Message](actions/create-web-message.md) | POST | Sends a web message to the CalendarHero assistant. |
-| [Get Web Message](actions/get-web-message.md) | GET | Retrieves a web message reply from CalendarHero. |
+| [Create Web Message](actions/create-web-message.md) | create | Sends a web message to the CalendarHero assistant. |
+| [Get Web Message](actions/get-web-message.md) | read | Retrieves a web message reply from CalendarHero. |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET | Retrieves an organization from CalendarHero. |
+| [Get Organization](actions/get-organization.md) | read | Retrieves an organization from CalendarHero. |
 
 ### Queries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Search Result](actions/get-search-result.md) | GET | Retrieves a search result from CalendarHero. |
-| [Search Integrations](actions/search-integrations.md) | GET | Finds integrations in CalendarHero by query term. |
+| [Get Search Result](actions/get-search-result.md) | read | Retrieves a search result from CalendarHero. |
+| [Search Integrations](actions/search-integrations.md) | read | Finds integrations in CalendarHero by query term. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Savings](actions/get-savings.md) | GET | Retrieves savings information from CalendarHero. |
+| [Get Savings](actions/get-savings.md) | read | Retrieves savings information from CalendarHero. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Meeting Task](actions/create-meeting-task.md) | POST | Creates a meeting task in CalendarHero. |
-| [Delete Meeting Task](actions/delete-meeting-task.md) | DELETE | Deletes a meeting task from CalendarHero. |
-| [List Meeting Tasks](actions/list-meeting-tasks.md) | GET | Retrieves meeting tasks from CalendarHero. |
-| [Remind Meeting Task](actions/remind-meeting-task.md) | PUT | Sends a meeting task reminder in CalendarHero. |
+| [Create Meeting Task](actions/create-meeting-task.md) | create | Creates a meeting task in CalendarHero. |
+| [Delete Meeting Task](actions/delete-meeting-task.md) | delete | Deletes a meeting task from CalendarHero. |
+| [List Meeting Tasks](actions/list-meeting-tasks.md) | read | Retrieves meeting tasks from CalendarHero. |
+| [Remind Meeting Task](actions/remind-meeting-task.md) | update | Sends a meeting task reminder in CalendarHero. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update User Info](actions/update-user-info.md) | PUT | Updates user info in CalendarHero. |
+| [Update User Info](actions/update-user-info.md) | update | Updates user info in CalendarHero. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from CalendarHero. |
-| [Update User](actions/update-user.md) | PUT | Updates a user in CalendarHero. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from CalendarHero. |
+| [Update User](actions/update-user.md) | update | Updates a user in CalendarHero. |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a webhook in CalendarHero. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes a webhook from CalendarHero. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a webhook from CalendarHero. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a webhook in CalendarHero. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes a webhook from CalendarHero. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a webhook from CalendarHero. |
 
 ### Webhook Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Webhook Sample](actions/get-webhook-sample.md) | GET | Retrieves a webhook sample from CalendarHero. |
+| [Get Webhook Sample](actions/get-webhook-sample.md) | read | Retrieves a webhook sample from CalendarHero. |
 

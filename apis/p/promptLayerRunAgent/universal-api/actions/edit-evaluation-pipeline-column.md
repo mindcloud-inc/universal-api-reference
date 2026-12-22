@@ -3,41 +3,45 @@
 Updates a column in a PromptLayer evaluation pipeline.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/edit-evaluation-pipeline-column
+POST https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/edit-evaluation-pipeline-column/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PromptLayer Run Agent `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PromptLayer Run Agent `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/edit-evaluation-pipeline-column" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/edit-evaluation-pipeline-column/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reportColumnId": "673853",
-  "reportId": "45405",
-  "columnType": "HUMAN",
-  "name": "Human Rating 2 Updated",
-  "configuration": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reportColumnId": "673853",
+    "reportId": "45405",
+    "columnType": "HUMAN",
+    "name": "Human Rating 2 Updated",
+    "configuration": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/promptLayerRunAgent/latest/actions/edit-evaluation-pipeline-column', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/promptLayerRunAgent/actions/edit-evaluation-pipeline-column/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "reportColumnId": "673853",
-    "reportId": "45405",
-    "columnType": "HUMAN",
-    "name": "Human Rating 2 Updated",
-    "configuration": "[object Object]"
+    arguments: {
+      "reportColumnId": "673853",
+      "reportId": "45405",
+      "columnType": "HUMAN",
+      "name": "Human Rating 2 Updated",
+      "configuration": "[object Object]"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

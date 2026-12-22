@@ -3,27 +3,29 @@
 Creates a new activity in vPlan.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-activity
+POST https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/create-activity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a vPlan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a vPlan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/create-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "boardId": "85b9270e-b0f4-4f8c-b492-1fb8a19c984f",
-  "description": "Created through MindCloud action validation",
-  "name": "Codex Action Activity"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "boardId": "85b9270e-b0f4-4f8c-b492-1fb8a19c984f",
+    "description": "Created through MindCloud action validation",
+    "name": "Codex Action Activity"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vPlan/latest/actions/create-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vPlan/actions/create-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/vPlan/la
   },
   body: JSON.stringify({
     connectionId,
-    "boardId": "85b9270e-b0f4-4f8c-b492-1fb8a19c984f",
-    "description": "Created through MindCloud action validation",
-    "name": "Codex Action Activity"
+    arguments: {
+      "boardId": "85b9270e-b0f4-4f8c-b492-1fb8a19c984f",
+      "description": "Created through MindCloud action validation",
+      "name": "Codex Action Activity"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

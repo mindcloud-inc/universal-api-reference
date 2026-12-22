@@ -10,48 +10,53 @@ Browse open source holiday contributions and participants
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Projects](actions/list-projects.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pullRequests/latest/actions/list-projects?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pullRequests/actions/list-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Contribution
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contributions](actions/list-contributions.md) | GET | Retrieves contributions from 24 Pull Requests. |
+| [List Contributions](actions/list-contributions.md) | read | Retrieves contributions from 24 Pull Requests. |
 
 ### Contributions Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contributions Metadata](actions/get-contributions-metadata.md) | GET | Retrieves contribution counts and total pages from 24 Pull Requests. |
+| [Get Contributions Metadata](actions/get-contributions-metadata.md) | read | Retrieves contribution counts and total pages from 24 Pull Requests. |
 
 ### Organisation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organisation](actions/get-organisation.md) | GET | Retrieves an organisation from 24 Pull Requests. |
-| [List Organisations](actions/list-organisations.md) | GET | Retrieves organisations from 24 Pull Requests. |
+| [Get Organisation](actions/get-organisation.md) | read | Retrieves an organisation from 24 Pull Requests. |
+| [List Organisations](actions/list-organisations.md) | read | Retrieves organisations from 24 Pull Requests. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Projects](actions/list-projects.md) | GET | Retrieves suggested projects from 24 Pull Requests. |
+| [List Projects](actions/list-projects.md) | read | Retrieves suggested projects from 24 Pull Requests. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET | Retrieves a user from 24 Pull Requests. |
-| [List Users](actions/list-users.md) | GET | Retrieves users from 24 Pull Requests. |
+| [Get User](actions/get-user.md) | read | Retrieves a user from 24 Pull Requests. |
+| [List Users](actions/list-users.md) | read | Retrieves users from 24 Pull Requests. |
 

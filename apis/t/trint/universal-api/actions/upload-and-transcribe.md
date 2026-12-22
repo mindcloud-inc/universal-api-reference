@@ -3,31 +3,33 @@
 Uploads and transcribes a file in Trint.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/trint/latest/actions/upload-and-transcribe
+POST https://connect.mindcloud.co/v2/universal/apps/trint/actions/upload-and-transcribe/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Trint `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Trint `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/trint/latest/actions/upload-and-transcribe" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trint/actions/upload-and-transcribe/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/trint/latest/actions/upload-and-transcribe', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trint/actions/upload-and-transcribe/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -10,145 +10,150 @@ Manage bookings, invoices, forms, and products
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Health Check](actions/get-health-check.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/fingertip/latest/actions/get-health-check?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/fingertip/actions/get-health-check/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (39)
 
 ### Block
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Block](actions/create-block.md) | POST |  |
-| [List Blocks](actions/list-blocks.md) | GET |  |
+| [Create Block](actions/create-block.md) | create |  |
+| [List Blocks](actions/list-blocks.md) | read |  |
 
 ### Blog Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Blog Post](actions/get-blog-post.md) | GET |  |
-| [List Blog Posts](actions/list-blog-posts.md) | GET |  |
+| [Get Blog Post](actions/get-blog-post.md) | read |  |
+| [List Blog Posts](actions/list-blog-posts.md) | read |  |
 
 ### Booking
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bookings](actions/list-bookings.md) | GET |  |
+| [List Bookings](actions/list-bookings.md) | read |  |
 
 ### Event Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Type](actions/get-event-type.md) | GET |  |
-| [List Event Types](actions/list-event-types.md) | GET |  |
+| [Get Event Type](actions/get-event-type.md) | read |  |
+| [List Event Types](actions/list-event-types.md) | read |  |
 
 ### Form Response
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Responses](actions/list-form-responses.md) | GET |  |
+| [List Form Responses](actions/list-form-responses.md) | read |  |
 
 ### Form Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form Template](actions/get-form-template.md) | GET |  |
-| [List Form Templates](actions/list-form-templates.md) | GET |  |
+| [Get Form Template](actions/get-form-template.md) | read |  |
+| [List Form Templates](actions/list-form-templates.md) | read |  |
 
 ### Health Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Health Check](actions/get-health-check.md) | GET |  |
+| [Get Health Check](actions/get-health-check.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoices](actions/list-invoices.md) | GET |  |
+| [List Invoices](actions/list-invoices.md) | read |  |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Orders](actions/list-orders.md) | GET |  |
+| [List Orders](actions/list-orders.md) | read |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Page](actions/delete-page.md) | DELETE |  |
-| [Delete Site](actions/delete-site.md) | DELETE |  |
-| [List Sites](actions/list-sites.md) | GET |  |
+| [Delete Page](actions/delete-page.md) | delete |  |
+| [Delete Site](actions/delete-site.md) | delete |  |
+| [List Sites](actions/list-sites.md) | read |  |
 
 ### Page
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Page](actions/create-page.md) | POST |  |
-| [Get Page](actions/get-page.md) | GET |  |
-| [List Pages](actions/list-pages.md) | GET |  |
-| [Update Page](actions/update-page.md) | PUT |  |
+| [Create Page](actions/create-page.md) | create |  |
+| [Get Page](actions/get-page.md) | read |  |
+| [List Pages](actions/list-pages.md) | read |  |
+| [Update Page](actions/update-page.md) | update |  |
 
 ### Page Theme
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Page Theme](actions/get-page-theme.md) | GET |  |
-| [Update Page Theme](actions/update-page-theme.md) | PUT |  |
+| [Get Page Theme](actions/get-page-theme.md) | read |  |
+| [Update Page Theme](actions/update-page-theme.md) | update |  |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Site](actions/create-site.md) | POST |  |
-| [Get Site](actions/get-site.md) | GET |  |
-| [Update Site](actions/update-site.md) | PUT |  |
+| [Create Site](actions/create-site.md) | create |  |
+| [Get Site](actions/get-site.md) | read |  |
+| [Update Site](actions/update-site.md) | update |  |
 
 ### Site Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site Analytics](actions/get-site-analytics.md) | GET |  |
+| [Get Site Analytics](actions/get-site-analytics.md) | read |  |
 
 ### Site Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Site Contact](actions/create-site-contact.md) | POST |  |
-| [List Site Contacts](actions/list-site-contacts.md) | GET |  |
+| [Create Site Contact](actions/create-site-contact.md) | create |  |
+| [List Site Contacts](actions/list-site-contacts.md) | read |  |
 
 ### Site Membership
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Site Membership](actions/create-site-membership.md) | POST |  |
-| [List Site Memberships](actions/list-site-memberships.md) | GET |  |
-| [Update Site Membership](actions/update-site-membership.md) | PUT |  |
+| [Create Site Membership](actions/create-site-membership.md) | create |  |
+| [List Site Memberships](actions/list-site-memberships.md) | read |  |
+| [Update Site Membership](actions/update-site-membership.md) | update |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [Get Webhook](actions/get-webhook.md) | GET |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
-| [Update Webhook](actions/update-webhook.md) | PUT |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [Get Webhook](actions/get-webhook.md) | read |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
+| [Update Webhook](actions/update-webhook.md) | update |  |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workspace](actions/get-workspace.md) | GET |  |
-| [List Workspaces](actions/list-workspaces.md) | GET |  |
-| [Update Workspace](actions/update-workspace.md) | PUT |  |
+| [Get Workspace](actions/get-workspace.md) | read |  |
+| [List Workspaces](actions/list-workspaces.md) | read |  |
+| [Update Workspace](actions/update-workspace.md) | update |  |
 

@@ -11,82 +11,87 @@ Interzoid provides AI-powered cloud APIs for data quality, matching, normalizati
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Remaining Credits](actions/get-remaining-credits.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/interzoid/latest/actions/get-remaining-credits?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/interzoid/actions/get-remaining-credits/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Business Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Business Info](actions/get-business-info.md) | GET |  |
+| [Get Business Info](actions/get-business-info.md) | read |  |
 
 ### Company And Address Match Similarity Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company And Address Match Similarity Key](actions/get-company-and-address-match-similarity-key.md) | GET |  |
+| [Get Company And Address Match Similarity Key](actions/get-company-and-address-match-similarity-key.md) | read |  |
 
 ### Company And Full Name Match Similarity Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company And Full Name Match Similarity Key](actions/get-company-and-full-name-match-similarity-key.md) | GET |  |
+| [Get Company And Full Name Match Similarity Key](actions/get-company-and-full-name-match-similarity-key.md) | read |  |
 
 ### Company Match Similarity Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company Match Similarity Key](actions/get-company-match-similarity-key.md) | GET |  |
+| [Get Company Match Similarity Key](actions/get-company-match-similarity-key.md) | read |  |
 
 ### Full Name And Address Match Similarity Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Full Name And Address Match Similarity Key](actions/get-full-name-and-address-match-similarity-key.md) | GET |  |
+| [Get Full Name And Address Match Similarity Key](actions/get-full-name-and-address-match-similarity-key.md) | read |  |
 
 ### Full Name Match Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Compare Full Names](actions/compare-full-names.md) | GET |  |
+| [Compare Full Names](actions/compare-full-names.md) | read |  |
 
 ### Full Name Match Similarity Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Full Name Match Similarity Key](actions/get-full-name-match-similarity-key.md) | GET |  |
+| [Get Full Name Match Similarity Key](actions/get-full-name-match-similarity-key.md) | read |  |
 
 ### Global Address Match Similarity Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Global Address Match Similarity Key](actions/get-global-address-match-similarity-key.md) | GET |  |
+| [Get Global Address Match Similarity Key](actions/get-global-address-match-similarity-key.md) | read |  |
 
 ### Organization Match Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Compare Organization Names](actions/compare-organization-names.md) | GET |  |
+| [Compare Organization Names](actions/compare-organization-names.md) | read |  |
 
 ### Remaining Credits
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Remaining Credits](actions/get-remaining-credits.md) | GET |  |
+| [Get Remaining Credits](actions/get-remaining-credits.md) | read |  |
 
 ### Street Address Match Similarity Key
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Street Address Match Similarity Key](actions/get-street-address-match-similarity-key.md) | GET |  |
+| [Get Street Address Match Similarity Key](actions/get-street-address-match-similarity-key.md) | read |  |
 

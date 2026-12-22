@@ -3,27 +3,29 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/linkedCamp/latest/actions/add-blacklist-entry
+POST https://connect.mindcloud.co/v2/universal/apps/linkedCamp/actions/add-blacklist-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LinkedCamp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LinkedCamp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/linkedCamp/latest/actions/add-blacklist-entry" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/linkedCamp/actions/add-blacklist-entry/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "keyword": "string",
-  "type": "string",
-  "linkedInAccountEmail": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "keyword": "string",
+    "type": "string",
+    "linkedInAccountEmail": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/linkedCamp/latest/actions/add-blacklist-entry', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/linkedCamp/actions/add-blacklist-entry/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/linkedCa
   },
   body: JSON.stringify({
     connectionId,
-    "keyword": "string",
-    "type": "string",
-    "linkedInAccountEmail": "ava@example.com"
+    arguments: {
+      "keyword": "string",
+      "type": "string",
+      "linkedInAccountEmail": "ava@example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,26 +3,28 @@
 Creates a blended image in Picsart.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/picsart/latest/actions/blend-images
+POST https://connect.mindcloud.co/v2/universal/apps/picsart/actions/blend-images/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Picsart `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Picsart `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/picsart/latest/actions/blend-images" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/picsart/actions/blend-images/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png",
-  "overlayImageUrl": "https://cdn.picsart.io/8dee3d34-e90a-4787-a1b4-ed73c4741ee7.jpg"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png",
+    "overlayImageUrl": "https://cdn.picsart.io/8dee3d34-e90a-4787-a1b4-ed73c4741ee7.jpg"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/picsart/latest/actions/blend-images', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/picsart/actions/blend-images/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/picsart/
   },
   body: JSON.stringify({
     connectionId,
-    "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png",
-    "overlayImageUrl": "https://cdn.picsart.io/8dee3d34-e90a-4787-a1b4-ed73c4741ee7.jpg"
+    arguments: {
+      "imageUrl": "https://pastatic.picsart.com/31399405932227146498.png",
+      "overlayImageUrl": "https://cdn.picsart.io/8dee3d34-e90a-4787-a1b4-ed73c4741ee7.jpg"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

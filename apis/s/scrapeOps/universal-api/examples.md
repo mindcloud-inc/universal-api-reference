@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ScrapeOps connection described in [
 Retrieves fake browser headers from ScrapeOps.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapeOps/latest/actions/list-browser-headers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeOps/actions/list-browser-headers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scrapeOps/latest/actions/list-browser-headers?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeOps/actions/list-browser-headers/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,19 +64,21 @@ See the full [List Browser Headers action reference](actions/list-browser-header
 Creates a scheduled job in ScrapeOps.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/scrapeOps/latest/actions/create-scheduled-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapeOps/actions/create-scheduled-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "serverId": 1,
-  "serverSpiderId": 1,
-  "cronToken": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "serverId": 1,
+    "serverSpiderId": 1,
+    "cronToken": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeOps/latest/actions/create-scheduled-job', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapeOps/actions/create-scheduled-job/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,9 +86,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/scrapeOp
   },
   body: JSON.stringify({
     connectionId,
-    "serverId": 1,
-    "serverSpiderId": 1,
-    "cronToken": "string"
+    arguments: {
+      "serverId": 1,
+      "serverSpiderId": 1,
+      "cronToken": "string"
+    }
   })
 });
 

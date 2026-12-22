@@ -11,72 +11,79 @@ Cody is an AI-powered knowledge base for employees that lets you manage bots, co
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Conversation](actions/get-conversation.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cody/latest/actions/get-conversation?connectionId=$CONNECTION_ID&id=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cody/actions/get-conversation/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
+}'
 ```
 
 ## Actions (21)
 
 ### Bot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bots](actions/list-bots.md) | GET |  |
+| [List Bots](actions/list-bots.md) | read |  |
 
 ### Conversation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Conversation](actions/create-conversation.md) | POST |  |
-| [Delete Conversation](actions/delete-conversation.md) | DELETE |  |
-| [Get Conversation](actions/get-conversation.md) | GET |  |
-| [List Conversations](actions/list-conversations.md) | GET |  |
-| [Update Conversation](actions/update-conversation.md) | PUT |  |
+| [Create Conversation](actions/create-conversation.md) | create |  |
+| [Delete Conversation](actions/delete-conversation.md) | delete |  |
+| [Get Conversation](actions/get-conversation.md) | read |  |
+| [List Conversations](actions/list-conversations.md) | read |  |
+| [Update Conversation](actions/update-conversation.md) | update |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST |  |
-| [Create Document from File](actions/create-document-from-file.md) | POST |  |
-| [Create Document from Webpage](actions/create-document-from-webpage.md) | POST |  |
-| [Delete Document](actions/delete-document.md) | DELETE |  |
-| [Get Document](actions/get-document.md) | GET |  |
-| [List Documents](actions/list-documents.md) | GET |  |
+| [Create Document](actions/create-document.md) | create |  |
+| [Create Document from File](actions/create-document-from-file.md) | create |  |
+| [Create Document from Webpage](actions/create-document-from-webpage.md) | create |  |
+| [Delete Document](actions/delete-document.md) | delete |  |
+| [Get Document](actions/get-document.md) | read |  |
+| [List Documents](actions/list-documents.md) | read |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Folder](actions/create-folder.md) | POST |  |
-| [Get Folder](actions/get-folder.md) | GET |  |
-| [List Folders](actions/list-folders.md) | GET |  |
-| [Update Folder](actions/update-folder.md) | PUT |  |
+| [Create Folder](actions/create-folder.md) | create |  |
+| [Get Folder](actions/get-folder.md) | read |  |
+| [List Folders](actions/list-folders.md) | read |  |
+| [Update Folder](actions/update-folder.md) | update |  |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Message](actions/get-message.md) | GET |  |
-| [List Messages](actions/list-messages.md) | GET |  |
-| [Send Message](actions/send-message.md) | POST |  |
+| [Get Message](actions/get-message.md) | read |  |
+| [List Messages](actions/list-messages.md) | read |  |
+| [Send Message](actions/send-message.md) | create |  |
 
 ### Message Stream
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Message for Stream](actions/send-message-for-stream.md) | POST |  |
+| [Send Message for Stream](actions/send-message-for-stream.md) | create |  |
 
 ### Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Upload URL](actions/get-upload-url.md) | POST |  |
+| [Get Upload URL](actions/get-upload-url.md) | create |  |
 

@@ -11,136 +11,141 @@ Kazm, now operating on the current Lightning Rod platform contract, lets teams g
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Organization Balance](actions/get-organization-balance.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kazm/latest/actions/get-organization-balance?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kazm/actions/get-organization-balance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Chat Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chat Completions](actions/chat-completions.md) | POST | Creates a chat completion in Kazm. |
+| [Chat Completions](actions/chat-completions.md) | create | Creates a chat completion in Kazm. |
 
 ### Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Completion](actions/create-completion.md) | POST | Creates a completion in Kazm. |
+| [Create Completion](actions/create-completion.md) | create | Creates a completion in Kazm. |
 
 ### Dataset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dataset](actions/create-dataset.md) | POST | Creates a dataset in Kazm. |
-| [Get Dataset](actions/get-dataset.md) | GET | Retrieves a dataset from Kazm. |
-| [List Datasets](actions/list-datasets.md) | GET | Retrieves datasets from Kazm. |
+| [Create Dataset](actions/create-dataset.md) | create | Creates a dataset in Kazm. |
+| [Get Dataset](actions/get-dataset.md) | read | Retrieves a dataset from Kazm. |
+| [List Datasets](actions/list-datasets.md) | read | Retrieves datasets from Kazm. |
 
 ### Dataset Sample
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dataset Samples](actions/get-dataset-samples.md) | GET | Retrieves dataset samples from Kazm. |
+| [Get Dataset Samples](actions/get-dataset-samples.md) | read | Retrieves dataset samples from Kazm. |
 
 ### Dataset Sample Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Samples](actions/upload-samples.md) | POST | Uploads samples to a Kazm dataset. |
+| [Upload Samples](actions/upload-samples.md) | create | Uploads samples to a Kazm dataset. |
 
 ### Evaluation Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Evaluation Job](actions/create-evaluation-job.md) | POST | Creates an evaluation job in Kazm. |
-| [Get Evaluation Job](actions/get-evaluation-job.md) | GET | Retrieves an evaluation job from Kazm. |
-| [List Evaluation Jobs](actions/list-evaluation-jobs.md) | GET | Retrieves evaluation jobs from Kazm. |
+| [Create Evaluation Job](actions/create-evaluation-job.md) | create | Creates an evaluation job in Kazm. |
+| [Get Evaluation Job](actions/get-evaluation-job.md) | read | Retrieves an evaluation job from Kazm. |
+| [List Evaluation Jobs](actions/list-evaluation-jobs.md) | read | Retrieves evaluation jobs from Kazm. |
 
 ### File Retry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retry Failed Files](actions/retry-failed-files.md) | POST | Retries failed files in a Kazm file set. |
+| [Retry Failed Files](actions/retry-failed-files.md) | create | Retries failed files in a Kazm file set. |
 
 ### File Set
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create File Set](actions/create-file-set.md) | POST | Creates a file set in Kazm. |
-| [Get File Set](actions/get-file-set.md) | GET | Retrieves a file set from Kazm. |
-| [List File Sets](actions/list-file-sets.md) | GET | Retrieves file sets from Kazm. |
+| [Create File Set](actions/create-file-set.md) | create | Creates a file set in Kazm. |
+| [Get File Set](actions/get-file-set.md) | read | Retrieves a file set from Kazm. |
+| [List File Sets](actions/list-file-sets.md) | read | Retrieves file sets from Kazm. |
 
 ### File Set File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add File To Set](actions/add-file-to-set.md) | POST | Adds a file to a Kazm file set. |
-| [List Files In Set](actions/list-files-in-set.md) | GET | Retrieves files from a Kazm file set. |
+| [Add File To Set](actions/add-file-to-set.md) | create | Adds a file to a Kazm file set. |
+| [List Files In Set](actions/list-files-in-set.md) | read | Retrieves files from a Kazm file set. |
 
 ### File Set Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get File Set Status](actions/get-file-set-status.md) | GET | Retrieves file set status from Kazm. |
+| [Get File Set Status](actions/get-file-set-status.md) | read | Retrieves file set status from Kazm. |
 
 ### File Upload
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create File Upload](actions/create-file-upload.md) | POST | Creates a file upload in Kazm. |
+| [Create File Upload](actions/create-file-upload.md) | create | Creates a file upload in Kazm. |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Models](actions/list-models.md) | GET | Retrieves models from Kazm. |
+| [List Models](actions/list-models.md) | read | Retrieves models from Kazm. |
 
 ### Organization Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Balance](actions/get-organization-balance.md) | GET | Retrieves the organization balance from Kazm. |
+| [Get Organization Balance](actions/get-organization-balance.md) | read | Retrieves the organization balance from Kazm. |
 
 ### Training Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Training Job](actions/create-training-job.md) | POST | Creates a training job in Kazm. |
-| [Get Training Job](actions/get-training-job.md) | GET | Retrieves a training job from Kazm. |
-| [List Training Jobs](actions/list-training-jobs.md) | GET | Retrieves training jobs from Kazm. |
+| [Create Training Job](actions/create-training-job.md) | create | Creates a training job in Kazm. |
+| [Get Training Job](actions/get-training-job.md) | read | Retrieves a training job from Kazm. |
+| [List Training Jobs](actions/list-training-jobs.md) | read | Retrieves training jobs from Kazm. |
 
 ### Training Job Cost Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Estimate Training Cost](actions/estimate-training-cost.md) | GET | Retrieves a training cost estimate from Kazm. |
+| [Estimate Training Cost](actions/estimate-training-cost.md) | read | Retrieves a training cost estimate from Kazm. |
 
 ### Transform Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Transform Job](actions/cancel-transform-job.md) | DELETE | Cancels a transform job in Kazm. |
-| [Create Transform Job](actions/create-transform-job.md) | POST | Creates a transform job in Kazm. |
-| [Get Transform Job](actions/get-transform-job.md) | GET | Retrieves a transform job from Kazm. |
-| [List Transform Jobs](actions/list-transform-jobs.md) | GET | Retrieves transform jobs from Kazm. |
+| [Cancel Transform Job](actions/cancel-transform-job.md) | delete | Cancels a transform job in Kazm. |
+| [Create Transform Job](actions/create-transform-job.md) | create | Creates a transform job in Kazm. |
+| [Get Transform Job](actions/get-transform-job.md) | read | Retrieves a transform job from Kazm. |
+| [List Transform Jobs](actions/list-transform-jobs.md) | read | Retrieves transform jobs from Kazm. |
 
 ### Transform Job Cost Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Estimate Transform Job Cost](actions/estimate-transform-job-cost.md) | GET | Retrieves a transform job cost estimate from Kazm. |
+| [Estimate Transform Job Cost](actions/estimate-transform-job-cost.md) | read | Retrieves a transform job cost estimate from Kazm. |
 
 ### Transform Job Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Transform Job Metrics](actions/get-transform-job-metrics.md) | GET | Retrieves transform job metrics from Kazm. |
+| [Get Transform Job Metrics](actions/get-transform-job-metrics.md) | read | Retrieves transform job metrics from Kazm. |
 

@@ -3,30 +3,42 @@
 Retrieves extracted data from ScrapFly using a template.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/scrapFly/latest/actions/extract-with-template
+POST https://connect.mindcloud.co/v2/universal/apps/scrapFly/actions/extract-with-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ScrapFly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ScrapFly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scrapFly/latest/actions/extract-with-template?connectionId=$CONNECTION_ID&body=%3Chtml%3E%3Cbody%3E%3Ch1%3EExample%3C%2Fh1%3E%3C%2Fbody%3E%3C%2Fhtml%3E&contentType=text%2Fhtml&extractionTemplate=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scrapFly/actions/extract-with-template/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": "<html><body><h1>Example</h1></body></html>",
+    "contentType": "text/html",
+    "extractionTemplate": "[object Object]"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "body": "<html><body><h1>Example</h1></body></html>",
-  "contentType": "text/html",
-  "extractionTemplate": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/scrapFly/latest/actions/extract-with-template?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/scrapFly/actions/extract-with-template/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "body": "<html><body><h1>Example</h1></body></html>",
+      "contentType": "text/html",
+      "extractionTemplate": "[object Object]"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

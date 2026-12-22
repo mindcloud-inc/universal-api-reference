@@ -3,26 +3,28 @@
 Creates a new deal in Zoho CRM.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoCRM/latest/actions/create-deal
+POST https://connect.mindcloud.co/v2/universal/apps/zohoCRM/actions/create-deal/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho CRM `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho CRM `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoCRM/latest/actions/create-deal" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCRM/actions/create-deal/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "dealName": "MindCloud Wizard Deal 20260311 1",
-  "stage": "Qualification"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "dealName": "MindCloud Wizard Deal 20260311 1",
+    "stage": "Qualification"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCRM/latest/actions/create-deal', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCRM/actions/create-deal/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCRM/
   },
   body: JSON.stringify({
     connectionId,
-    "dealName": "MindCloud Wizard Deal 20260311 1",
-    "stage": "Qualification"
+    arguments: {
+      "dealName": "MindCloud Wizard Deal 20260311 1",
+      "stage": "Qualification"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

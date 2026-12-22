@@ -10,23 +10,30 @@ Search and inspect nonprofit tax-return records
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Organization](actions/get-organization.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/proPublicaNonprofitExplorer/latest/actions/get-organization?connectionId=$CONNECTION_ID&ein=142007220" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/proPublicaNonprofitExplorer/actions/get-organization/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ein": "142007220"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET | Retrieves an organization from ProPublica Nonprofit Explorer by EIN. |
-| [Search Organizations](actions/search-organizations.md) | GET | Finds organizations in ProPublica Nonprofit Explorer. |
+| [Get Organization](actions/get-organization.md) | read | Retrieves an organization from ProPublica Nonprofit Explorer by EIN. |
+| [Search Organizations](actions/search-organizations.md) | read | Finds organizations in ProPublica Nonprofit Explorer. |
 

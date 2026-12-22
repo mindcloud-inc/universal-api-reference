@@ -11,91 +11,96 @@ Build forms, collect entries, accept payments, and review reports.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Forms](actions/list-forms.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/wufoo/latest/actions/list-forms?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wufoo/actions/list-forms/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Form](actions/get-form.md) | GET | Retrieves a form from Wufoo by identifier. |
-| [List Forms](actions/list-forms.md) | GET | Retrieves forms from Wufoo. |
+| [Get Form](actions/get-form.md) | read | Retrieves a form from Wufoo by identifier. |
+| [List Forms](actions/list-forms.md) | read | Retrieves forms from Wufoo. |
 
 ### Form Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Comments](actions/list-form-comments.md) | GET | Retrieves comments from a specific Wufoo form. |
+| [List Form Comments](actions/list-form-comments.md) | read | Retrieves comments from a specific Wufoo form. |
 
 ### Form Comment Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Form Comments](actions/count-form-comments.md) | GET | Retrieves the comment count for a Wufoo form. |
+| [Count Form Comments](actions/count-form-comments.md) | read | Retrieves the comment count for a Wufoo form. |
 
 ### Form Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Entries](actions/list-form-entries.md) | GET | Retrieves entries from a specific Wufoo form. |
-| [Submit Form Entry](actions/submit-form-entry.md) | POST | Creates a new entry in a specific Wufoo form. |
+| [List Form Entries](actions/list-form-entries.md) | read | Retrieves entries from a specific Wufoo form. |
+| [Submit Form Entry](actions/submit-form-entry.md) | create | Creates a new entry in a specific Wufoo form. |
 
 ### Form Entry Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Form Entries](actions/count-form-entries.md) | GET | Retrieves the entry count for a Wufoo form. |
+| [Count Form Entries](actions/count-form-entries.md) | read | Retrieves the entry count for a Wufoo form. |
 
 ### Form Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Fields](actions/list-form-fields.md) | GET | Retrieves fields from a specific Wufoo form. |
+| [List Form Fields](actions/list-form-fields.md) | read | Retrieves fields from a specific Wufoo form. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Report](actions/get-report.md) | GET | Retrieves a report from Wufoo by identifier. |
-| [List Reports](actions/list-reports.md) | GET | Retrieves reports from Wufoo. |
+| [Get Report](actions/get-report.md) | read | Retrieves a report from Wufoo by identifier. |
+| [List Reports](actions/list-reports.md) | read | Retrieves reports from Wufoo. |
 
 ### Report Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Report Entries](actions/list-report-entries.md) | GET | Retrieves entries from a specific Wufoo report. |
+| [List Report Entries](actions/list-report-entries.md) | read | Retrieves entries from a specific Wufoo report. |
 
 ### Report Entry Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Report Entries](actions/count-report-entries.md) | GET | Retrieves the entry count for a Wufoo report. |
+| [Count Report Entries](actions/count-report-entries.md) | read | Retrieves the entry count for a Wufoo report. |
 
 ### Report Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Report Fields](actions/list-report-fields.md) | GET | Retrieves fields from a specific Wufoo report. |
+| [List Report Fields](actions/list-report-fields.md) | read | Retrieves fields from a specific Wufoo report. |
 
 ### Report Widget
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Report Widgets](actions/list-report-widgets.md) | GET | Retrieves widgets from a specific Wufoo report. |
+| [List Report Widgets](actions/list-report-widgets.md) | read | Retrieves widgets from a specific Wufoo report. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Users](actions/list-users.md) | GET | Retrieves users from Wufoo. |
+| [List Users](actions/list-users.md) | read | Retrieves users from Wufoo. |
 

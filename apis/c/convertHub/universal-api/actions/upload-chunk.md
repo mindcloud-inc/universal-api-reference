@@ -3,37 +3,41 @@
 Uploads one file chunk to ConvertHub.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/upload-chunk
+POST https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/upload-chunk/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ConvertHub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ConvertHub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/upload-chunk" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/upload-chunk/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "sessionId": "upload_987f6543-a21b-98c7-d654-321098765432",
-  "chunkIndex": "0",
-  "chunk": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "sessionId": "upload_987f6543-a21b-98c7-d654-321098765432",
+    "chunkIndex": "0",
+    "chunk": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/convertHub/latest/actions/upload-chunk', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/convertHub/actions/upload-chunk/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "sessionId": "upload_987f6543-a21b-98c7-d654-321098765432",
-    "chunkIndex": "0",
-    "chunk": "string"
+    arguments: {
+      "sessionId": "upload_987f6543-a21b-98c7-d654-321098765432",
+      "chunkIndex": "0",
+      "chunk": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

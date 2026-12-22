@@ -3,32 +3,46 @@
 Retrieves sample data for a county from EPA AQS.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/environmentalProtectionAgency/latest/actions/get-sample-data-by-county
+POST https://connect.mindcloud.co/v2/universal/apps/environmentalProtectionAgency/actions/get-sample-data-by-county/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Environmental Protection Agency `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Environmental Protection Agency `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/environmentalProtectionAgency/latest/actions/get-sample-data-by-county?connectionId=$CONNECTION_ID&param=44201&bdate=20170101&edate=20171231&state=37&county=183" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/environmentalProtectionAgency/actions/get-sample-data-by-county/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "param": "44201",
+    "bdate": "20170101",
+    "edate": "20171231",
+    "state": "37",
+    "county": "183"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "param": "44201",
-  "bdate": "20170101",
-  "edate": "20171231",
-  "state": "37",
-  "county": "183"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/environmentalProtectionAgency/latest/actions/get-sample-data-by-county?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/environmentalProtectionAgency/actions/get-sample-data-by-county/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "param": "44201",
+      "bdate": "20170101",
+      "edate": "20171231",
+      "state": "37",
+      "county": "183"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

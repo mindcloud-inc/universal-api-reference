@@ -3,26 +3,28 @@
 Creates a prompt-based segmentation task in PiAPI/Toolkit.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPIToolkit/latest/actions/segment-with-prompt
+POST https://connect.mindcloud.co/v2/universal/apps/piAPIToolkit/actions/segment-with-prompt/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/Toolkit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/Toolkit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPIToolkit/latest/actions/segment-with-prompt" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPIToolkit/actions/segment-with-prompt/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "imageUrl": "https://example.com",
-  "prompt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "imageUrl": "https://example.com",
+    "prompt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIToolkit/latest/actions/segment-with-prompt', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPIToolkit/actions/segment-with-prompt/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPIToo
   },
   body: JSON.stringify({
     connectionId,
-    "imageUrl": "https://example.com",
-    "prompt": "string"
+    arguments: {
+      "imageUrl": "https://example.com",
+      "prompt": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

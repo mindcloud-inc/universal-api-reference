@@ -11,89 +11,94 @@ Xodo Sign is an e-signature platform for sending documents for legally binding s
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Businesses](actions/list-businesses.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xodoSign/latest/actions/list-businesses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xodoSign/actions/list-businesses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (23)
 
 ### Bulk Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bulk Job](actions/create-bulk-job.md) | POST | Creates a new bulk job in Xodo Sign. |
-| [Get Bulk Job](actions/get-bulk-job.md) | GET | Retrieves a bulk job from Xodo Sign. |
-| [Get Bulk Job Status](actions/get-bulk-job-status.md) | GET | Retrieves bulk job status from Xodo Sign. |
-| [List Bulk Job Documents](actions/list-bulk-job-documents.md) | GET | Retrieves documents from a bulk job in Xodo Sign. |
+| [Create Bulk Job](actions/create-bulk-job.md) | create | Creates a new bulk job in Xodo Sign. |
+| [Get Bulk Job](actions/get-bulk-job.md) | read | Retrieves a bulk job from Xodo Sign. |
+| [Get Bulk Job Status](actions/get-bulk-job-status.md) | read | Retrieves bulk job status from Xodo Sign. |
+| [List Bulk Job Documents](actions/list-bulk-job-documents.md) | read | Retrieves documents from a bulk job in Xodo Sign. |
 
 ### Bulk Jobs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Bulk Jobs](actions/list-bulk-jobs.md) | GET | Retrieves bulk jobs from Xodo Sign. |
+| [List Bulk Jobs](actions/list-bulk-jobs.md) | read | Retrieves bulk jobs from Xodo Sign. |
 
 ### Bulk Sending
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Bulk Sending CSV](actions/validate-bulk-sending-csv.md) | GET | Validates a bulk sending CSV for a template in Xodo Sign. |
+| [Validate Bulk Sending CSV](actions/validate-bulk-sending-csv.md) | read | Validates a bulk sending CSV for a template in Xodo Sign. |
 
 ### Business
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Businesses](actions/list-businesses.md) | GET | Retrieves businesses from Xodo Sign. |
+| [List Businesses](actions/list-businesses.md) | read | Retrieves businesses from Xodo Sign. |
 
 ### Csv
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Blank Bulk CSV](actions/generate-blank-bulk-csv.md) | GET | Retrieves a blank bulk sending CSV for a template in Xodo Sign. |
+| [Generate Blank Bulk CSV](actions/generate-blank-bulk-csv.md) | read | Retrieves a blank bulk sending CSV for a template in Xodo Sign. |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Document](actions/cancel-document.md) | DELETE | Cancels an existing document in Xodo Sign. |
-| [Create Document](actions/create-document.md) | POST | Creates a new document in Xodo Sign. |
-| [Delete Document or Template](actions/delete-document-or-template.md) | DELETE | Deletes an existing document or template from Xodo Sign. |
-| [Get Document or Template](actions/get-document-or-template.md) | GET | Retrieves a document or template from Xodo Sign. |
-| [List Documents](actions/list-documents.md) | GET | Retrieves documents from Xodo Sign. |
-| [Reassign Signer](actions/reassign-signer.md) | PUT | Reassigns a document signer to another person in Xodo Sign. |
-| [Send Reminder](actions/send-reminder.md) | PUT | Sends a reminder to a document signer in Xodo Sign. |
-| [Trash Document or Template](actions/trash-document-or-template.md) | DELETE | Moves a document or template to trash in Xodo Sign. |
+| [Cancel Document](actions/cancel-document.md) | delete | Cancels an existing document in Xodo Sign. |
+| [Create Document](actions/create-document.md) | create | Creates a new document in Xodo Sign. |
+| [Delete Document or Template](actions/delete-document-or-template.md) | delete | Deletes an existing document or template from Xodo Sign. |
+| [Get Document or Template](actions/get-document-or-template.md) | read | Retrieves a document or template from Xodo Sign. |
+| [List Documents](actions/list-documents.md) | read | Retrieves documents from Xodo Sign. |
+| [Reassign Signer](actions/reassign-signer.md) | update | Reassigns a document signer to another person in Xodo Sign. |
+| [Send Reminder](actions/send-reminder.md) | update | Sends a reminder to a document signer in Xodo Sign. |
+| [Trash Document or Template](actions/trash-document-or-template.md) | delete | Moves a document or template to trash in Xodo Sign. |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload File](actions/upload-file.md) | POST | Uploads a file to Xodo Sign. |
+| [Upload File](actions/upload-file.md) | create | Uploads a file to Xodo Sign. |
 
 ### Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Audit Log](actions/audit-log.md) | GET | Retrieves a document audit log from Xodo Sign. |
+| [Audit Log](actions/audit-log.md) | read | Retrieves a document audit log from Xodo Sign. |
 
 ### Pdf
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Download Final PDF](actions/download-final-pdf.md) | GET | Retrieves the final PDF from Xodo Sign. |
-| [Download Original PDF](actions/download-original-pdf.md) | GET | Retrieves the original PDF from Xodo Sign. |
+| [Download Final PDF](actions/download-final-pdf.md) | read | Retrieves the final PDF from Xodo Sign. |
+| [Download Original PDF](actions/download-original-pdf.md) | read | Retrieves the original PDF from Xodo Sign. |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Template](actions/create-template.md) | POST | Creates a new template in Xodo Sign. |
-| [List Templates](actions/list-templates.md) | GET | Retrieves templates from Xodo Sign. |
-| [Use Template](actions/use-template.md) | POST | Creates a new document from a template in Xodo Sign. |
+| [Create Template](actions/create-template.md) | create | Creates a new template in Xodo Sign. |
+| [List Templates](actions/list-templates.md) | read | Retrieves templates from Xodo Sign. |
+| [Use Template](actions/use-template.md) | create | Creates a new document from a template in Xodo Sign. |
 

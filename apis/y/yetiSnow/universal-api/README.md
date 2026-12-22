@@ -11,101 +11,106 @@ Field service software for snow removal and lawn care operations, including disp
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sites](actions/list-sites.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/yetiSnow/latest/actions/list-sites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yetiSnow/actions/list-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Audit Logs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site History](actions/get-site-history.md) | GET |  |
-| [List Site History](actions/list-site-history.md) | GET |  |
+| [Get Site History](actions/get-site-history.md) | read |  |
+| [List Site History](actions/list-site-history.md) | read |  |
 
 ### Employees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contractor Users](actions/list-contractor-users.md) | GET |  |
-| [List Sub-contractor Users](actions/list-sub-contractor-users.md) | GET |  |
+| [List Contractor Users](actions/list-contractor-users.md) | read |  |
+| [List Sub-contractor Users](actions/list-sub-contractor-users.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site Image](actions/get-site-image.md) | GET |  |
+| [Get Site Image](actions/get-site-image.md) | read |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Billing Record](actions/get-billing-record.md) | GET |  |
-| [Get Sub-contractor Billing](actions/get-sub-contractor-billing.md) | GET |  |
-| [List Billings](actions/list-billings.md) | GET |  |
-| [List Sub-contractor Billings](actions/list-sub-contractor-billings.md) | GET |  |
+| [Get Billing Record](actions/get-billing-record.md) | read |  |
+| [Get Sub-contractor Billing](actions/get-sub-contractor-billing.md) | read |  |
+| [List Billings](actions/list-billings.md) | read |  |
+| [List Sub-contractor Billings](actions/list-sub-contractor-billings.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contractor Sites](actions/list-contractor-sites.md) | GET |  |
-| [List Sub-contractor Sites](actions/list-sub-contractor-sites.md) | GET |  |
+| [List Contractor Sites](actions/list-contractor-sites.md) | read |  |
+| [List Sub-contractor Sites](actions/list-sub-contractor-sites.md) | read |  |
 
 ### Schedules
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Route](actions/get-route.md) | GET |  |
-| [List Routes](actions/list-routes.md) | GET |  |
+| [Get Route](actions/get-route.md) | read |  |
+| [List Routes](actions/list-routes.md) | read |  |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Service](actions/get-service.md) | GET |  |
-| [List Services](actions/list-services.md) | GET |  |
+| [Get Service](actions/get-service.md) | read |  |
+| [List Services](actions/list-services.md) | read |  |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Site](actions/get-site.md) | GET |  |
-| [Get Site Dataprovider](actions/get-site-dataprovider.md) | GET |  |
-| [List Sites](actions/list-sites.md) | GET |  |
+| [Get Site](actions/get-site.md) | read |  |
+| [Get Site Dataprovider](actions/get-site-dataprovider.md) | read |  |
+| [List Sites](actions/list-sites.md) | read |  |
 
 ### Timesheets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Employee Timesheet](actions/get-employee-timesheet.md) | GET |  |
-| [List Employee Timesheets](actions/list-employee-timesheets.md) | GET |  |
+| [Get Employee Timesheet](actions/get-employee-timesheet.md) | read |  |
+| [List Employee Timesheets](actions/list-employee-timesheets.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
-| [Get User Filter Dataprovider](actions/get-user-filter-dataprovider.md) | GET |  |
-| [Get User Store Dataprovider](actions/get-user-store-dataprovider.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
+| [Get User Filter Dataprovider](actions/get-user-filter-dataprovider.md) | read |  |
+| [Get User Store Dataprovider](actions/get-user-store-dataprovider.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 
 ### Vendors
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contractor](actions/get-contractor.md) | GET |  |
-| [Get Sub-contractor](actions/get-sub-contractor.md) | GET |  |
-| [List Contractors](actions/list-contractors.md) | GET |  |
-| [List Sub-contractors](actions/list-sub-contractors.md) | GET |  |
-| [Search Contractor Companies](actions/search-contractor-companies.md) | GET |  |
-| [Search Sub-contractor Companies](actions/search-sub-contractor-companies.md) | GET |  |
+| [Get Contractor](actions/get-contractor.md) | read |  |
+| [Get Sub-contractor](actions/get-sub-contractor.md) | read |  |
+| [List Contractors](actions/list-contractors.md) | read |  |
+| [List Sub-contractors](actions/list-sub-contractors.md) | read |  |
+| [Search Contractor Companies](actions/search-contractor-companies.md) | read |  |
+| [Search Sub-contractor Companies](actions/search-sub-contractor-companies.md) | read |  |
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Turis connection described in [auth
 Retrieves orders from Turis.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/turis/latest/actions/list-orders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/turis/actions/list-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/turis/latest/actions/list-orders?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/turis/actions/list-orders/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,23 +62,25 @@ See the full [List Orders action reference](actions/list-orders.md), or [try it 
 Adds products to a Turis order.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/turis/latest/actions/add-products-to-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/turis/actions/add-products-to-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/turis/latest/actions/add-products-to-order', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/turis/actions/add-products-to-order/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

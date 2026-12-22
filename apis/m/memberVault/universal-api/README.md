@@ -11,35 +11,40 @@ MemberVault integration for courses and enrollments.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/memberVault/latest/actions/list-products?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/memberVault/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Course
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Products](actions/list-products.md) | GET | Retrieves products from your MemberVault account. |
+| [List Products](actions/list-products.md) | read | Retrieves products from your MemberVault account. |
 
 ### Enrollment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add User to Product](actions/add-user-to-product.md) | POST | Adds a user to a MemberVault product, creating them if needed. |
-| [Remove User from Product](actions/remove-user-from-product.md) | DELETE | Removes a user's access to a product in MemberVault. |
+| [Add User to Product](actions/add-user-to-product.md) | create | Adds a user to a MemberVault product, creating them if needed. |
+| [Remove User from Product](actions/remove-user-from-product.md) | delete | Removes a user's access to a product in MemberVault. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete User](actions/delete-user.md) | DELETE | Deletes a user and their data from MemberVault. |
+| [Delete User](actions/delete-user.md) | delete | Deletes a user and their data from MemberVault. |
 

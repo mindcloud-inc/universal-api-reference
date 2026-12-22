@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/zohoSign/latest/actions/correct-document": {
-      "put": {
+    "/v2/universal/apps/zohoSign/actions/correct-document/run": {
+      "post": {
         "operationId": "zohoSign.correct-document",
         "summary": "Correct Document",
         "description": "Marks a document for correction in Zoho Sign.",
@@ -40,17 +40,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "requestId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "requestId": {
-                    "type": "string",
-                    "description": "Zoho Sign request identifier."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "requestId"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -67,8 +75,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -107,121 +114,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/create-document": {
+    "/v2/universal/apps/zohoSign/actions/create-document/run": {
       "post": {
         "operationId": "zohoSign.create-document",
         "summary": "Create Document",
@@ -241,88 +160,96 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "file",
-                  "data.requests.request_name"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "file": {
-                    "type": "string",
-                    "description": "PDF file to upload for the signature request."
-                  },
-                  "data": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Zoho Sign request payload wrapper."
-                  },
-                  "data.requests": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Signature request details."
-                  },
-                  "data.requests.request_name": {
-                    "type": "string",
-                    "description": "Display name for the signature request."
-                  },
-                  "data.requests.expiration_days": {
-                    "type": "number",
-                    "description": "Number of days before the request expires."
-                  },
-                  "data.requests.is_sequential": {
-                    "type": "boolean",
-                    "description": "Whether recipients must sign in order."
-                  },
-                  "data.requests.email_reminders": {
-                    "type": "boolean",
-                    "description": "Whether reminder emails are enabled."
-                  },
-                  "data.requests.reminder_period": {
-                    "type": "number",
-                    "description": "Reminder frequency in days."
-                  },
-                  "data.requests.actions[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                    "required": [
+                      "file",
+                      "data.requests.request_name"
+                    ],
+                    "properties": {
+                      "file": {
+                        "type": "string",
+                        "description": "PDF file to upload for the signature request."
+                      },
+                      "data": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Zoho Sign request payload wrapper."
+                      },
+                      "data.requests": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Signature request details."
+                      },
+                      "data.requests.request_name": {
+                        "type": "string",
+                        "description": "Display name for the signature request."
+                      },
+                      "data.requests.expiration_days": {
+                        "type": "number",
+                        "description": "Number of days before the request expires."
+                      },
+                      "data.requests.is_sequential": {
+                        "type": "boolean",
+                        "description": "Whether recipients must sign in order."
+                      },
+                      "data.requests.email_reminders": {
+                        "type": "boolean",
+                        "description": "Whether reminder emails are enabled."
+                      },
+                      "data.requests.reminder_period": {
+                        "type": "number",
+                        "description": "Reminder frequency in days."
+                      },
+                      "data.requests.actions[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Recipients that will act on the document."
+                      },
+                      "data.requests.actions[].recipient_name": {
+                        "type": "string",
+                        "description": "Recipient display name."
+                      },
+                      "data.requests.actions[].recipient_email": {
+                        "type": "string",
+                        "description": "Recipient email address."
+                      },
+                      "data.requests.actions[].action_type": {
+                        "type": "string",
+                        "description": "Recipient action type such as SIGN."
+                      },
+                      "data.requests.actions[].signing_order": {
+                        "type": "number",
+                        "description": "Sequential order number for the recipient."
+                      },
+                      "data.requests.actions[].verify_recipient": {
+                        "type": "boolean",
+                        "description": "Whether Zoho Sign should verify the recipient before signing."
+                      },
+                      "data.requests.actions[].verification_type": {
+                        "type": "string",
+                        "description": "Recipient verification method such as EMAIL."
+                      },
+                      "data.requests.actions[].verification_code": {
+                        "type": "string",
+                        "description": "Verification code sent to the recipient when required."
+                      },
+                      "data.requests.actions[].private_notes": {
+                        "type": "string",
+                        "description": "Private instructions shown to the recipient."
+                      }
                     },
-                    "description": "Recipients that will act on the document."
-                  },
-                  "data.requests.actions[].recipient_name": {
-                    "type": "string",
-                    "description": "Recipient display name."
-                  },
-                  "data.requests.actions[].recipient_email": {
-                    "type": "string",
-                    "description": "Recipient email address."
-                  },
-                  "data.requests.actions[].action_type": {
-                    "type": "string",
-                    "description": "Recipient action type such as SIGN."
-                  },
-                  "data.requests.actions[].signing_order": {
-                    "type": "number",
-                    "description": "Sequential order number for the recipient."
-                  },
-                  "data.requests.actions[].verify_recipient": {
-                    "type": "boolean",
-                    "description": "Whether Zoho Sign should verify the recipient before signing."
-                  },
-                  "data.requests.actions[].verification_type": {
-                    "type": "string",
-                    "description": "Recipient verification method such as EMAIL."
-                  },
-                  "data.requests.actions[].verification_code": {
-                    "type": "string",
-                    "description": "Verification code sent to the recipient when required."
-                  },
-                  "data.requests.actions[].private_notes": {
-                    "type": "string",
-                    "description": "Private instructions shown to the recipient."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -339,8 +266,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -435,121 +361,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/create-document-type": {
+    "/v2/universal/apps/zohoSign/actions/create-document-type/run": {
       "post": {
         "operationId": "zohoSign.create-document-type",
         "summary": "Create Document Type",
@@ -569,33 +407,41 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "data",
-                  "data.requestTypes",
-                  "data.requestTypes.requestTypeName"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "data": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Zoho Sign document type payload wrapper."
-                  },
-                  "data.requestTypes": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Document type details."
-                  },
-                  "data.requestTypes.requestTypeName": {
-                    "type": "string",
-                    "description": "Name of the document type to create."
-                  },
-                  "data.requestTypes.requestTypeDescription": {
-                    "type": "string",
-                    "description": "Description of the document type."
+                    "required": [
+                      "data",
+                      "data.requestTypes",
+                      "data.requestTypes.requestTypeName"
+                    ],
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Zoho Sign document type payload wrapper."
+                      },
+                      "data.requestTypes": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Document type details."
+                      },
+                      "data.requestTypes.requestTypeName": {
+                        "type": "string",
+                        "description": "Name of the document type to create."
+                      },
+                      "data.requestTypes.requestTypeDescription": {
+                        "type": "string",
+                        "description": "Description of the document type."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -612,8 +458,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -667,121 +512,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/create-folder": {
+    "/v2/universal/apps/zohoSign/actions/create-folder/run": {
       "post": {
         "operationId": "zohoSign.create-folder",
         "summary": "Create Folder",
@@ -801,29 +558,37 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "data",
-                  "data.folders",
-                  "data.folders.folderName"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "data": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Zoho Sign folder payload wrapper."
-                  },
-                  "data.folders": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Folder details."
-                  },
-                  "data.folders.folderName": {
-                    "type": "string",
-                    "description": "Name of the folder to create."
+                    "required": [
+                      "data",
+                      "data.folders",
+                      "data.folders.folderName"
+                    ],
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Zoho Sign folder payload wrapper."
+                      },
+                      "data.folders": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Folder details."
+                      },
+                      "data.folders.folderName": {
+                        "type": "string",
+                        "description": "Name of the folder to create."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -840,8 +605,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -889,121 +653,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/create-template": {
+    "/v2/universal/apps/zohoSign/actions/create-template/run": {
       "post": {
         "operationId": "zohoSign.create-template",
         "summary": "Create Template",
@@ -1023,116 +699,124 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "file",
-                  "data",
-                  "data.templates",
-                  "data.templates.template_name"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "file": {
-                    "type": "string",
-                    "description": "PDF file to upload as the template source document."
-                  },
-                  "data": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Zoho Sign template payload wrapper."
-                  },
-                  "data.templates": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Template details."
-                  },
-                  "data.templates.template_name": {
-                    "type": "string",
-                    "description": "Name of the template."
-                  },
-                  "data.templates.request_type_id": {
-                    "type": "string",
-                    "description": "Document category identifier for the template."
-                  },
-                  "data.templates.notes": {
-                    "type": "string",
-                    "description": "Common message sent to all recipients."
-                  },
-                  "data.templates.expiration_days": {
-                    "type": "number",
-                    "description": "Number of days before documents from this template expire."
-                  },
-                  "data.templates.is_sequential": {
-                    "type": "boolean",
-                    "description": "Whether signers must act in order."
-                  },
-                  "data.templates.email_reminders": {
-                    "type": "boolean",
-                    "description": "Whether reminder emails are enabled."
-                  },
-                  "data.templates.reminder_period": {
-                    "type": "number",
-                    "description": "Reminder frequency in days."
-                  },
-                  "data.templates.folder_id": {
-                    "type": "string",
-                    "description": "Folder identifier where the template should be stored."
-                  },
-                  "data.templates.actions[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                    "required": [
+                      "file",
+                      "data",
+                      "data.templates",
+                      "data.templates.template_name"
+                    ],
+                    "properties": {
+                      "file": {
+                        "type": "string",
+                        "description": "PDF file to upload as the template source document."
+                      },
+                      "data": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Zoho Sign template payload wrapper."
+                      },
+                      "data.templates": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Template details."
+                      },
+                      "data.templates.template_name": {
+                        "type": "string",
+                        "description": "Name of the template."
+                      },
+                      "data.templates.request_type_id": {
+                        "type": "string",
+                        "description": "Document category identifier for the template."
+                      },
+                      "data.templates.notes": {
+                        "type": "string",
+                        "description": "Common message sent to all recipients."
+                      },
+                      "data.templates.expiration_days": {
+                        "type": "number",
+                        "description": "Number of days before documents from this template expire."
+                      },
+                      "data.templates.is_sequential": {
+                        "type": "boolean",
+                        "description": "Whether signers must act in order."
+                      },
+                      "data.templates.email_reminders": {
+                        "type": "boolean",
+                        "description": "Whether reminder emails are enabled."
+                      },
+                      "data.templates.reminder_period": {
+                        "type": "number",
+                        "description": "Reminder frequency in days."
+                      },
+                      "data.templates.folder_id": {
+                        "type": "string",
+                        "description": "Folder identifier where the template should be stored."
+                      },
+                      "data.templates.actions[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Role rows for the template."
+                      },
+                      "data.templates.actions[].action_type": {
+                        "type": "string",
+                        "description": "Role action type such as SIGN."
+                      },
+                      "data.templates.actions[].role": {
+                        "type": "string",
+                        "description": "Template role name such as Signer."
+                      },
+                      "data.templates.actions[].recipient_name": {
+                        "type": "string",
+                        "description": "Recipient full name for the role."
+                      },
+                      "data.templates.actions[].recipient_email": {
+                        "type": "string",
+                        "description": "Recipient email address for the role."
+                      },
+                      "data.templates.actions[].in_person_name": {
+                        "type": "string",
+                        "description": "Host name for in-person signing roles.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "data.templates.actions[].in_person_email": {
+                        "type": "string",
+                        "description": "Host email for in-person signing roles.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "data.templates.actions[].signing_order": {
+                        "type": "number",
+                        "description": "Sequential order number for the role."
+                      },
+                      "data.templates.actions[].verify_recipient": {
+                        "type": "boolean",
+                        "description": "Whether recipients in this role must be verified."
+                      },
+                      "data.templates.actions[].verification_type": {
+                        "type": "string",
+                        "description": "Verification method such as EMAIL."
+                      },
+                      "data.templates.actions[].verification_code": {
+                        "type": "string",
+                        "description": "Verification code when required."
+                      },
+                      "data.templates.actions[].private_notes": {
+                        "type": "string",
+                        "description": "Private instructions for this role."
+                      }
                     },
-                    "description": "Role rows for the template."
-                  },
-                  "data.templates.actions[].action_type": {
-                    "type": "string",
-                    "description": "Role action type such as SIGN."
-                  },
-                  "data.templates.actions[].role": {
-                    "type": "string",
-                    "description": "Template role name such as Signer."
-                  },
-                  "data.templates.actions[].recipient_name": {
-                    "type": "string",
-                    "description": "Recipient full name for the role."
-                  },
-                  "data.templates.actions[].recipient_email": {
-                    "type": "string",
-                    "description": "Recipient email address for the role."
-                  },
-                  "data.templates.actions[].in_person_name": {
-                    "type": "string",
-                    "description": "Host name for in-person signing roles.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "data.templates.actions[].in_person_email": {
-                    "type": "string",
-                    "description": "Host email for in-person signing roles.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "data.templates.actions[].signing_order": {
-                    "type": "number",
-                    "description": "Sequential order number for the role."
-                  },
-                  "data.templates.actions[].verify_recipient": {
-                    "type": "boolean",
-                    "description": "Whether recipients in this role must be verified."
-                  },
-                  "data.templates.actions[].verification_type": {
-                    "type": "string",
-                    "description": "Verification method such as EMAIL."
-                  },
-                  "data.templates.actions[].verification_code": {
-                    "type": "string",
-                    "description": "Verification code when required."
-                  },
-                  "data.templates.actions[].private_notes": {
-                    "type": "string",
-                    "description": "Private instructions for this role."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -1149,8 +833,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1242,122 +925,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/delete-document": {
-      "delete": {
+    "/v2/universal/apps/zohoSign/actions/delete-document/run": {
+      "post": {
         "operationId": "zohoSign.delete-document",
         "summary": "Delete Document",
         "description": "Deletes a document from Zoho Sign.",
@@ -1369,27 +964,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "requestId",
-            "in": "query",
-            "required": true,
-            "description": "Zoho Sign request identifier.",
-            "schema": {
-              "type": "string",
-              "description": "Zoho Sign request identifier."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "requestId"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1399,8 +1006,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1436,122 +1042,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/delete-template": {
-      "delete": {
+    "/v2/universal/apps/zohoSign/actions/delete-template/run": {
+      "post": {
         "operationId": "zohoSign.delete-template",
         "summary": "Delete Template",
         "description": "Deletes a template from Zoho Sign.",
@@ -1563,27 +1081,39 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "templateId",
-            "in": "query",
-            "required": true,
-            "description": "Zoho Sign template identifier.",
-            "schema": {
-              "type": "string",
-              "description": "Zoho Sign template identifier."
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "templateId"
+                    ],
+                    "properties": {
+                      "templateId": {
+                        "type": "string",
+                        "description": "Zoho Sign template identifier."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1593,8 +1123,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1630,122 +1159,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/download-document-pdf": {
-      "get": {
+    "/v2/universal/apps/zohoSign/actions/download-document-pdf/run": {
+      "post": {
         "operationId": "zohoSign.download-document-pdf",
         "summary": "Download Document PDF",
         "description": "Downloads a document PDF from Zoho Sign.",
@@ -1757,36 +1198,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "requestId",
-            "in": "query",
-            "required": true,
-            "description": "Zoho Sign request identifier.",
-            "schema": {
-              "type": "string",
-              "description": "Zoho Sign request identifier."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "requestId"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -1796,8 +1244,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -1833,122 +1280,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/download-particular-pdf-file": {
-      "get": {
+    "/v2/universal/apps/zohoSign/actions/download-particular-pdf-file/run": {
+      "post": {
         "operationId": "zohoSign.download-particular-pdf-file",
         "summary": "Download Particular PDF File",
         "description": "Downloads a particular PDF file from Zoho Sign.",
@@ -1960,46 +1319,48 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "requestId",
-            "in": "query",
-            "required": true,
-            "description": "Zoho Sign request identifier.",
-            "schema": {
-              "type": "string",
-              "description": "Zoho Sign request identifier."
-            }
-          },
-          {
-            "name": "documentId",
-            "in": "query",
-            "required": true,
-            "description": "Zoho Sign document identifier inside the request.",
-            "schema": {
-              "type": "string",
-              "description": "Zoho Sign document identifier inside the request."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "requestId",
+                      "documentId"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      },
+                      "documentId": {
+                        "type": "string",
+                        "description": "Zoho Sign document identifier inside the request."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2009,8 +1370,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2046,122 +1406,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/extend-document-expiry": {
-      "put": {
+    "/v2/universal/apps/zohoSign/actions/extend-document-expiry/run": {
+      "post": {
         "operationId": "zohoSign.extend-document-expiry",
         "summary": "Extend Document Expiry",
         "description": "Extends document expiry in Zoho Sign.",
@@ -2180,22 +1452,30 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "requestId",
-                  "expireBy"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "requestId": {
-                    "type": "string",
-                    "description": "Zoho Sign request identifier."
-                  },
-                  "expireBy": {
-                    "type": "string",
-                    "description": "New expiry date for the document, for example 30 November 2024."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "requestId",
+                      "expireBy"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      },
+                      "expireBy": {
+                        "type": "string",
+                        "description": "New expiry date for the document, for example 30 November 2024."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -2212,8 +1492,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2249,122 +1528,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/get-document-details": {
-      "get": {
+    "/v2/universal/apps/zohoSign/actions/get-document-details/run": {
+      "post": {
         "operationId": "zohoSign.get-document-details",
         "summary": "Get Document Details",
         "description": "Retrieves document details from Zoho Sign.",
@@ -2376,36 +1567,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "requestId",
-            "in": "query",
-            "required": true,
-            "description": "Zoho Sign request identifier.",
-            "schema": {
-              "type": "string",
-              "description": "Zoho Sign request identifier."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "requestId"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2415,8 +1613,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2514,122 +1711,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/get-document-form-data": {
-      "get": {
+    "/v2/universal/apps/zohoSign/actions/get-document-form-data/run": {
+      "post": {
         "operationId": "zohoSign.get-document-form-data",
         "summary": "Get Document Form Data",
         "description": "Retrieves document form data from Zoho Sign.",
@@ -2641,36 +1750,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "requestId",
-            "in": "query",
-            "required": true,
-            "description": "Zoho Sign request identifier.",
-            "schema": {
-              "type": "string",
-              "description": "Zoho Sign request identifier."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "requestId"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2680,8 +1796,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2726,122 +1841,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/get-template-details": {
-      "get": {
+    "/v2/universal/apps/zohoSign/actions/get-template-details/run": {
+      "post": {
         "operationId": "zohoSign.get-template-details",
         "summary": "Get Template Details",
         "description": "Retrieves template details from Zoho Sign.",
@@ -2853,36 +1880,43 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "templateId",
-            "in": "query",
-            "required": true,
-            "description": "Zoho Sign template identifier.",
-            "schema": {
-              "type": "string",
-              "description": "Zoho Sign template identifier."
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "templateId"
+                    ],
+                    "properties": {
+                      "templateId": {
+                        "type": "string",
+                        "description": "Zoho Sign template identifier."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -2892,8 +1926,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -2985,122 +2018,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/list-document-types": {
-      "get": {
+    "/v2/universal/apps/zohoSign/actions/list-document-types/run": {
+      "post": {
         "operationId": "zohoSign.list-document-types",
         "summary": "List Document Types",
         "description": "Retrieves document types from Zoho Sign.",
@@ -3112,26 +2057,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3141,8 +2092,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3178,122 +2128,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/list-documents": {
-      "get": {
+    "/v2/universal/apps/zohoSign/actions/list-documents/run": {
+      "post": {
         "operationId": "zohoSign.list-documents",
         "summary": "List Documents",
         "description": "Retrieves documents from Zoho Sign.",
@@ -3305,26 +2167,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3334,8 +2202,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3457,122 +2324,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/list-field-types": {
-      "get": {
+    "/v2/universal/apps/zohoSign/actions/list-field-types/run": {
+      "post": {
         "operationId": "zohoSign.list-field-types",
         "summary": "List Field Types",
         "description": "Retrieves field types from Zoho Sign.",
@@ -3584,26 +2363,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3613,8 +2398,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3653,122 +2437,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/list-folders": {
-      "get": {
+    "/v2/universal/apps/zohoSign/actions/list-folders/run": {
+      "post": {
         "operationId": "zohoSign.list-folders",
         "summary": "List Folders",
         "description": "Retrieves folders from Zoho Sign.",
@@ -3780,26 +2476,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -3809,8 +2511,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -3885,122 +2586,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/list-templates": {
-      "get": {
+    "/v2/universal/apps/zohoSign/actions/list-templates/run": {
+      "post": {
         "operationId": "zohoSign.list-templates",
         "summary": "List Templates",
         "description": "Retrieves templates from Zoho Sign.",
@@ -4012,26 +2625,32 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -4041,8 +2660,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4161,122 +2779,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/recall-document": {
-      "put": {
+    "/v2/universal/apps/zohoSign/actions/recall-document/run": {
+      "post": {
         "operationId": "zohoSign.recall-document",
         "summary": "Recall Document",
         "description": "Recalls a document in Zoho Sign.",
@@ -4295,17 +2825,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "requestId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "requestId": {
-                    "type": "string",
-                    "description": "Zoho Sign request identifier."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "requestId"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4322,8 +2860,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4362,122 +2899,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/remind-recipient": {
-      "put": {
+    "/v2/universal/apps/zohoSign/actions/remind-recipient/run": {
+      "post": {
         "operationId": "zohoSign.remind-recipient",
         "summary": "Remind Recipient",
         "description": "Sends a reminder to a recipient in Zoho Sign.",
@@ -4496,17 +2945,25 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "requestId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "requestId": {
-                    "type": "string",
-                    "description": "Zoho Sign request identifier."
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "requestId"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4523,8 +2980,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4560,121 +3016,33 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/send-document-using-template": {
+    "/v2/universal/apps/zohoSign/actions/send-document-using-template/run": {
       "post": {
         "operationId": "zohoSign.send-document-using-template",
         "summary": "Send Document Using Template",
@@ -4694,103 +3062,111 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "templateId",
-                  "data",
-                  "data.templates",
-                  "data.templates.actions[]",
-                  "data.templates.actions[].actionId",
-                  "data.templates.actions[].recipientName",
-                  "data.templates.actions[].recipientEmail",
-                  "data.templates.actions[].verifyRecipient"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "templateId": {
-                    "type": "string",
-                    "description": "Zoho Sign template identifier."
-                  },
-                  "data": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Zoho Sign template-send payload wrapper."
-                  },
-                  "data.templates": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Template send details."
-                  },
-                  "data.templates.requestName": {
-                    "type": "string",
-                    "description": "Document request name. Defaults to the template name when omitted."
-                  },
-                  "data.templates.fieldData": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Prefill values for template fields as a JSON object.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "data.templates.actions[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                    "required": [
+                      "templateId",
+                      "data",
+                      "data.templates",
+                      "data.templates.actions[]",
+                      "data.templates.actions[].actionId",
+                      "data.templates.actions[].recipientName",
+                      "data.templates.actions[].recipientEmail",
+                      "data.templates.actions[].verifyRecipient"
+                    ],
+                    "properties": {
+                      "templateId": {
+                        "type": "string",
+                        "description": "Zoho Sign template identifier."
+                      },
+                      "data": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Zoho Sign template-send payload wrapper."
+                      },
+                      "data.templates": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Template send details."
+                      },
+                      "data.templates.requestName": {
+                        "type": "string",
+                        "description": "Document request name. Defaults to the template name when omitted."
+                      },
+                      "data.templates.fieldData": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Prefill values for template fields as a JSON object.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "data.templates.actions[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Recipient rows aligned to the template actions."
+                      },
+                      "data.templates.actions[].actionId": {
+                        "type": "string",
+                        "description": "Template action identifier for the recipient row."
+                      },
+                      "data.templates.actions[].actionType": {
+                        "type": "string",
+                        "description": "Recipient action type such as SIGN."
+                      },
+                      "data.templates.actions[].role": {
+                        "type": "string",
+                        "description": "Template role name for the recipient row."
+                      },
+                      "data.templates.actions[].recipientName": {
+                        "type": "string",
+                        "description": "Recipient full name."
+                      },
+                      "data.templates.actions[].recipientEmail": {
+                        "type": "string",
+                        "description": "Recipient email address."
+                      },
+                      "data.templates.actions[].inPersonName": {
+                        "type": "string",
+                        "description": "Host name for in-person signing flows.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "data.templates.actions[].inPersonEmail": {
+                        "type": "string",
+                        "description": "Host email for in-person signing flows.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "data.templates.actions[].privateNotes": {
+                        "type": "string",
+                        "description": "Private instructions for a specific recipient.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "data.templates.actions[].verifyRecipient": {
+                        "type": "boolean",
+                        "description": "Whether recipient verification is required."
+                      },
+                      "data.templates.actions[].verificationType": {
+                        "type": "string",
+                        "description": "Recipient verification mode such as EMAIL."
+                      },
+                      "data.templates.notes": {
+                        "type": "string",
+                        "description": "Common message sent to all recipients."
+                      },
+                      "isQuicksend": {
+                        "type": "boolean",
+                        "description": "When true, immediately send the created request for signature."
+                      }
                     },
-                    "description": "Recipient rows aligned to the template actions."
-                  },
-                  "data.templates.actions[].actionId": {
-                    "type": "string",
-                    "description": "Template action identifier for the recipient row."
-                  },
-                  "data.templates.actions[].actionType": {
-                    "type": "string",
-                    "description": "Recipient action type such as SIGN."
-                  },
-                  "data.templates.actions[].role": {
-                    "type": "string",
-                    "description": "Template role name for the recipient row."
-                  },
-                  "data.templates.actions[].recipientName": {
-                    "type": "string",
-                    "description": "Recipient full name."
-                  },
-                  "data.templates.actions[].recipientEmail": {
-                    "type": "string",
-                    "description": "Recipient email address."
-                  },
-                  "data.templates.actions[].inPersonName": {
-                    "type": "string",
-                    "description": "Host name for in-person signing flows.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "data.templates.actions[].inPersonEmail": {
-                    "type": "string",
-                    "description": "Host email for in-person signing flows.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "data.templates.actions[].privateNotes": {
-                    "type": "string",
-                    "description": "Private instructions for a specific recipient.",
-                    "x-mindcloud-advanced": true
-                  },
-                  "data.templates.actions[].verifyRecipient": {
-                    "type": "boolean",
-                    "description": "Whether recipient verification is required."
-                  },
-                  "data.templates.actions[].verificationType": {
-                    "type": "string",
-                    "description": "Recipient verification mode such as EMAIL."
-                  },
-                  "data.templates.notes": {
-                    "type": "string",
-                    "description": "Common message sent to all recipients."
-                  },
-                  "isQuicksend": {
-                    "type": "boolean",
-                    "description": "When true, immediately send the created request for signature."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -4807,8 +3183,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -4903,122 +3278,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/submit-document": {
-      "put": {
+    "/v2/universal/apps/zohoSign/actions/submit-document/run": {
+      "post": {
         "operationId": "zohoSign.submit-document",
         "summary": "Submit Document",
         "description": "Submits a document for signature in Zoho Sign.",
@@ -5037,143 +3324,151 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "requestId",
-                  "data",
-                  "data.requests",
-                  "data.requests.actions[]"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "requestId": {
-                    "type": "string",
-                    "description": "Zoho Sign request identifier."
-                  },
-                  "data": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Zoho Sign submit payload wrapper."
-                  },
-                  "data.requests": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Submit request details."
-                  },
-                  "data.requests.actions[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                    "required": [
+                      "requestId",
+                      "data",
+                      "data.requests",
+                      "data.requests.actions[]"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      },
+                      "data": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Zoho Sign submit payload wrapper."
+                      },
+                      "data.requests": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Submit request details."
+                      },
+                      "data.requests.actions[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Recipient rows to submit for signature."
+                      },
+                      "data.requests.actions[].actionId": {
+                        "type": "string",
+                        "description": "Existing Zoho Sign action identifier for the recipient row."
+                      },
+                      "data.requests.actions[].actionType": {
+                        "type": "string",
+                        "description": "Recipient action type such as SIGN."
+                      },
+                      "data.requests.actions[].signingOrder": {
+                        "type": "number",
+                        "description": "Sequential order number for the recipient."
+                      },
+                      "data.requests.actions[].verifyRecipient": {
+                        "type": "boolean",
+                        "description": "Whether Zoho Sign should verify the recipient before signing."
+                      },
+                      "data.requests.actions[].privateNotes": {
+                        "type": "string",
+                        "description": "Private instructions shown to the recipient."
+                      },
+                      "data.requests.actions[].fields[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Fields assigned to the recipient."
+                      },
+                      "data.requests.actions[].fields[].fieldTypeName": {
+                        "type": "string",
+                        "description": "Zoho Sign field type name."
+                      },
+                      "data.requests.actions[].fields[].fieldCategory": {
+                        "type": "string",
+                        "description": "Field category such as textfield."
+                      },
+                      "data.requests.actions[].fields[].fieldLabel": {
+                        "type": "string",
+                        "description": "User-facing field label."
+                      },
+                      "data.requests.actions[].fields[].fieldName": {
+                        "type": "string",
+                        "description": "Internal field name."
+                      },
+                      "data.requests.actions[].fields[].isMandatory": {
+                        "type": "boolean",
+                        "description": "Whether the field must be completed."
+                      },
+                      "data.requests.actions[].fields[].pageNo": {
+                        "type": "number",
+                        "description": "Zero-based or provider page index for the field placement."
+                      },
+                      "data.requests.actions[].fields[].documentId": {
+                        "type": "string",
+                        "description": "Zoho Sign document identifier for the field placement."
+                      },
+                      "data.requests.actions[].fields[].actionId": {
+                        "type": "string",
+                        "description": "Recipient action identifier associated with the field."
+                      },
+                      "data.requests.actions[].fields[].xCoord": {
+                        "type": "number",
+                        "description": "Horizontal field position."
+                      },
+                      "data.requests.actions[].fields[].yCoord": {
+                        "type": "number",
+                        "description": "Vertical field position."
+                      },
+                      "data.requests.actions[].fields[].absHeight": {
+                        "type": "number",
+                        "description": "Absolute field height."
+                      },
+                      "data.requests.actions[].fields[].absWidth": {
+                        "type": "number",
+                        "description": "Absolute field width."
+                      },
+                      "data.requests.actions[].fields[].textProperty": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Text styling properties for supported field types."
+                      },
+                      "data.requests.actions[].fields[].textProperty.font": {
+                        "type": "string",
+                        "description": "Font family for the field text."
+                      },
+                      "data.requests.actions[].fields[].textProperty.fontSize": {
+                        "type": "number",
+                        "description": "Font size for the field text."
+                      },
+                      "data.requests.actions[].fields[].textProperty.fontColor": {
+                        "type": "string",
+                        "description": "Font color for the field text."
+                      },
+                      "data.requests.actions[].fields[].textProperty.maxFieldLength": {
+                        "type": "number",
+                        "description": "Maximum allowed field length."
+                      },
+                      "data.requests.actions[].fields[].textProperty.isBold": {
+                        "type": "boolean",
+                        "description": "Whether the field text is bold."
+                      },
+                      "data.requests.actions[].fields[].textProperty.isItalic": {
+                        "type": "boolean",
+                        "description": "Whether the field text is italic."
+                      }
                     },
-                    "description": "Recipient rows to submit for signature."
-                  },
-                  "data.requests.actions[].actionId": {
-                    "type": "string",
-                    "description": "Existing Zoho Sign action identifier for the recipient row."
-                  },
-                  "data.requests.actions[].actionType": {
-                    "type": "string",
-                    "description": "Recipient action type such as SIGN."
-                  },
-                  "data.requests.actions[].signingOrder": {
-                    "type": "number",
-                    "description": "Sequential order number for the recipient."
-                  },
-                  "data.requests.actions[].verifyRecipient": {
-                    "type": "boolean",
-                    "description": "Whether Zoho Sign should verify the recipient before signing."
-                  },
-                  "data.requests.actions[].privateNotes": {
-                    "type": "string",
-                    "description": "Private instructions shown to the recipient."
-                  },
-                  "data.requests.actions[].fields[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "description": "Fields assigned to the recipient."
-                  },
-                  "data.requests.actions[].fields[].fieldTypeName": {
-                    "type": "string",
-                    "description": "Zoho Sign field type name."
-                  },
-                  "data.requests.actions[].fields[].fieldCategory": {
-                    "type": "string",
-                    "description": "Field category such as textfield."
-                  },
-                  "data.requests.actions[].fields[].fieldLabel": {
-                    "type": "string",
-                    "description": "User-facing field label."
-                  },
-                  "data.requests.actions[].fields[].fieldName": {
-                    "type": "string",
-                    "description": "Internal field name."
-                  },
-                  "data.requests.actions[].fields[].isMandatory": {
-                    "type": "boolean",
-                    "description": "Whether the field must be completed."
-                  },
-                  "data.requests.actions[].fields[].pageNo": {
-                    "type": "number",
-                    "description": "Zero-based or provider page index for the field placement."
-                  },
-                  "data.requests.actions[].fields[].documentId": {
-                    "type": "string",
-                    "description": "Zoho Sign document identifier for the field placement."
-                  },
-                  "data.requests.actions[].fields[].actionId": {
-                    "type": "string",
-                    "description": "Recipient action identifier associated with the field."
-                  },
-                  "data.requests.actions[].fields[].xCoord": {
-                    "type": "number",
-                    "description": "Horizontal field position."
-                  },
-                  "data.requests.actions[].fields[].yCoord": {
-                    "type": "number",
-                    "description": "Vertical field position."
-                  },
-                  "data.requests.actions[].fields[].absHeight": {
-                    "type": "number",
-                    "description": "Absolute field height."
-                  },
-                  "data.requests.actions[].fields[].absWidth": {
-                    "type": "number",
-                    "description": "Absolute field width."
-                  },
-                  "data.requests.actions[].fields[].textProperty": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Text styling properties for supported field types."
-                  },
-                  "data.requests.actions[].fields[].textProperty.font": {
-                    "type": "string",
-                    "description": "Font family for the field text."
-                  },
-                  "data.requests.actions[].fields[].textProperty.fontSize": {
-                    "type": "number",
-                    "description": "Font size for the field text."
-                  },
-                  "data.requests.actions[].fields[].textProperty.fontColor": {
-                    "type": "string",
-                    "description": "Font color for the field text."
-                  },
-                  "data.requests.actions[].fields[].textProperty.maxFieldLength": {
-                    "type": "number",
-                    "description": "Maximum allowed field length."
-                  },
-                  "data.requests.actions[].fields[].textProperty.isBold": {
-                    "type": "boolean",
-                    "description": "Whether the field text is bold."
-                  },
-                  "data.requests.actions[].fields[].textProperty.isItalic": {
-                    "type": "boolean",
-                    "description": "Whether the field text is italic."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -5190,8 +3485,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -5286,122 +3580,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/zohoSign/latest/actions/update-document": {
-      "put": {
+    "/v2/universal/apps/zohoSign/actions/update-document/run": {
+      "post": {
         "operationId": "zohoSign.update-document",
         "summary": "Update Document",
         "description": "Updates an existing document in Zoho Sign.",
@@ -5420,99 +3626,107 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "connectionId",
-                  "requestId"
+                  "arguments"
                 ],
                 "properties": {
                   "connectionId": {
                     "type": "string",
-                    "description": "The MindCloud connection ID for this app."
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
                   },
-                  "requestId": {
-                    "type": "string",
-                    "description": "Zoho Sign request identifier."
-                  },
-                  "data": {
+                  "arguments": {
                     "type": "object",
-                    "additionalProperties": true,
-                    "description": "Zoho Sign update payload wrapper."
-                  },
-                  "data.requests": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Updated signature request details."
-                  },
-                  "data.requests.requestName": {
-                    "type": "string",
-                    "description": "Updated display name for the signature request."
-                  },
-                  "data.requests.notes": {
-                    "type": "string",
-                    "description": "Notes included with the request."
-                  },
-                  "data.requests.description": {
-                    "type": "string",
-                    "description": "Description of the request."
-                  },
-                  "data.requests.expirationDays": {
-                    "type": "number",
-                    "description": "Number of days before the request expires."
-                  },
-                  "data.requests.isSequential": {
-                    "type": "boolean",
-                    "description": "Whether recipients must sign in order."
-                  },
-                  "data.requests.emailReminders": {
-                    "type": "boolean",
-                    "description": "Whether reminder emails are enabled."
-                  },
-                  "data.requests.reminderPeriod": {
-                    "type": "number",
-                    "description": "Reminder frequency in days."
-                  },
-                  "data.requests.validity": {
-                    "type": "number",
-                    "description": "Validity setting for the request."
-                  },
-                  "data.requests.actions[]": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
+                    "required": [
+                      "requestId"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "description": "Zoho Sign request identifier."
+                      },
+                      "data": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Zoho Sign update payload wrapper."
+                      },
+                      "data.requests": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Updated signature request details."
+                      },
+                      "data.requests.requestName": {
+                        "type": "string",
+                        "description": "Updated display name for the signature request."
+                      },
+                      "data.requests.notes": {
+                        "type": "string",
+                        "description": "Notes included with the request."
+                      },
+                      "data.requests.description": {
+                        "type": "string",
+                        "description": "Description of the request."
+                      },
+                      "data.requests.expirationDays": {
+                        "type": "number",
+                        "description": "Number of days before the request expires."
+                      },
+                      "data.requests.isSequential": {
+                        "type": "boolean",
+                        "description": "Whether recipients must sign in order."
+                      },
+                      "data.requests.emailReminders": {
+                        "type": "boolean",
+                        "description": "Whether reminder emails are enabled."
+                      },
+                      "data.requests.reminderPeriod": {
+                        "type": "number",
+                        "description": "Reminder frequency in days."
+                      },
+                      "data.requests.validity": {
+                        "type": "number",
+                        "description": "Validity setting for the request."
+                      },
+                      "data.requests.actions[]": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "description": "Recipients to update on the request."
+                      },
+                      "data.requests.actions[].actionId": {
+                        "type": "string",
+                        "description": "Existing Zoho Sign action identifier for the recipient row."
+                      },
+                      "data.requests.actions[].recipientName": {
+                        "type": "string",
+                        "description": "Recipient display name."
+                      },
+                      "data.requests.actions[].recipientEmail": {
+                        "type": "string",
+                        "description": "Recipient email address."
+                      },
+                      "data.requests.actions[].actionType": {
+                        "type": "string",
+                        "description": "Recipient action type such as SIGN."
+                      },
+                      "data.requests.actions[].privateNotes": {
+                        "type": "string",
+                        "description": "Private instructions shown to the recipient."
+                      },
+                      "data.requests.actions[].signingOrder": {
+                        "type": "number",
+                        "description": "Sequential order number for the recipient."
+                      },
+                      "data.requests.actions[].isBulk": {
+                        "type": "boolean",
+                        "description": "Whether the recipient row is part of a bulk send."
+                      },
+                      "data.requests.actions[].verifyRecipient": {
+                        "type": "boolean",
+                        "description": "Whether Zoho Sign should verify the recipient before signing."
+                      }
                     },
-                    "description": "Recipients to update on the request."
-                  },
-                  "data.requests.actions[].actionId": {
-                    "type": "string",
-                    "description": "Existing Zoho Sign action identifier for the recipient row."
-                  },
-                  "data.requests.actions[].recipientName": {
-                    "type": "string",
-                    "description": "Recipient display name."
-                  },
-                  "data.requests.actions[].recipientEmail": {
-                    "type": "string",
-                    "description": "Recipient email address."
-                  },
-                  "data.requests.actions[].actionType": {
-                    "type": "string",
-                    "description": "Recipient action type such as SIGN."
-                  },
-                  "data.requests.actions[].privateNotes": {
-                    "type": "string",
-                    "description": "Private instructions shown to the recipient."
-                  },
-                  "data.requests.actions[].signingOrder": {
-                    "type": "number",
-                    "description": "Sequential order number for the recipient."
-                  },
-                  "data.requests.actions[].isBulk": {
-                    "type": "boolean",
-                    "description": "Whether the recipient row is part of a bulk send."
-                  },
-                  "data.requests.actions[].verifyRecipient": {
-                    "type": "boolean",
-                    "description": "Whether Zoho Sign should verify the recipient before signing."
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -5529,8 +3743,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -5625,122 +3838,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

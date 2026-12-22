@@ -11,112 +11,121 @@ Connect XOi Vision to manage jobs, content, users, shares, and Live calls.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Content](actions/get-content.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/xOi/latest/actions/get-content?connectionId=$CONNECTION_ID&contentIds%5B%5D=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xOi/actions/get-content/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contentIds[]": [
+      "string"
+    ]
+  }
+}'
 ```
 
 ## Actions (31)
 
 ### Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Content](actions/get-content.md) | GET |  |
+| [Get Content](actions/get-content.md) | read |  |
 
 ### Content Media Url
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Content Media URLs](actions/get-content-media-urls.md) | GET |  |
+| [Get Content Media URLs](actions/get-content-media-urls.md) | read |  |
 
 ### Documentation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Documentation](actions/list-documentation.md) | GET |  |
-| [List Documentation by Date Range](actions/list-documentation-by-date-range.md) | GET |  |
+| [List Documentation](actions/list-documentation.md) | read |  |
+| [List Documentation by Date Range](actions/list-documentation-by-date-range.md) | read |  |
 
 ### Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Groups](actions/get-groups.md) | GET |  |
+| [Get Groups](actions/get-groups.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST |  |
-| [Delete Job](actions/delete-job.md) | DELETE |  |
-| [Get Job](actions/get-job.md) | GET |  |
-| [Get Job ID by External ID](actions/get-job-id-by-external-id.md) | GET |  |
-| [Get Job IDs](actions/get-job-ids.md) | GET |  |
-| [List Jobs](actions/list-jobs.md) | GET |  |
-| [List Jobs by Customer Name](actions/list-jobs-by-customer-name.md) | GET |  |
-| [List Jobs by Date Range](actions/list-jobs-by-date-range.md) | GET |  |
-| [List Jobs by Job Location](actions/list-jobs-by-job-location.md) | GET |  |
-| [List Jobs by Work Order](actions/list-jobs-by-work-order.md) | GET |  |
-| [Update Job](actions/update-job.md) | PUT |  |
+| [Create Job](actions/create-job.md) | create |  |
+| [Delete Job](actions/delete-job.md) | delete |  |
+| [Get Job](actions/get-job.md) | read |  |
+| [Get Job ID by External ID](actions/get-job-id-by-external-id.md) | read |  |
+| [Get Job IDs](actions/get-job-ids.md) | read |  |
+| [List Jobs](actions/list-jobs.md) | read |  |
+| [List Jobs by Customer Name](actions/list-jobs-by-customer-name.md) | read |  |
+| [List Jobs by Date Range](actions/list-jobs-by-date-range.md) | read |  |
+| [List Jobs by Job Location](actions/list-jobs-by-job-location.md) | read |  |
+| [List Jobs by Work Order](actions/list-jobs-by-work-order.md) | read |  |
+| [Update Job](actions/update-job.md) | update |  |
 
 ### Job Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job Summary](actions/get-job-summary.md) | GET |  |
-| [Get Workflow Job Summary](actions/get-workflow-job-summary.md) | GET |  |
+| [Get Job Summary](actions/get-job-summary.md) | read |  |
+| [Get Workflow Job Summary](actions/get-workflow-job-summary.md) | read |  |
 
 ### Knowledge Base Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Knowledge Base](actions/search-knowledge-base.md) | GET |  |
+| [Search Knowledge Base](actions/search-knowledge-base.md) | read |  |
 
 ### Live Call
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Live Call Data](actions/get-live-call-data.md) | GET |  |
-| [Prepare Live Call](actions/prepare-live-call.md) | POST |  |
+| [Get Live Call Data](actions/get-live-call-data.md) | read |  |
+| [Prepare Live Call](actions/prepare-live-call.md) | create |  |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Authenticate](actions/authenticate.md) | POST |  |
+| [Authenticate](actions/authenticate.md) | create |  |
 
 ### Share Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Knowledge Base Share Link](actions/create-knowledge-base-share-link.md) | POST |  |
-| [Create Multi-Job Share Link](actions/create-multi-job-share-link.md) | POST |  |
-| [Create Share Link](actions/create-share-link.md) | POST |  |
+| [Create Knowledge Base Share Link](actions/create-knowledge-base-share-link.md) | create |  |
+| [Create Multi-Job Share Link](actions/create-multi-job-share-link.md) | create |  |
+| [Create Share Link](actions/create-share-link.md) | create |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
-| [Get Users by Email](actions/get-users-by-email.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
+| [Get Users by Email](actions/get-users-by-email.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 
 ### Webhook Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Content Webhook History](actions/list-content-webhook-history.md) | GET |  |
-| [List Jobs Webhook History](actions/list-jobs-webhook-history.md) | GET |  |
+| [List Content Webhook History](actions/list-content-webhook-history.md) | read |  |
+| [List Jobs Webhook History](actions/list-jobs-webhook-history.md) | read |  |
 
 ### Workflow Reporting Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow Reporting Data](actions/get-workflow-reporting-data.md) | GET |  |
+| [Get Workflow Reporting Data](actions/get-workflow-reporting-data.md) | read |  |
 

@@ -10,28 +10,33 @@ Public RSS feeds for Slashdot stories and sections.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Main Feed](actions/get-main-feed.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/slashdot/latest/actions/get-main-feed?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/slashdot/actions/get-main-feed/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Feed Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ask Slashdot Feed](actions/get-ask-slashdot-feed.md) | GET | Retrieves the Ask Slashdot feed. |
-| [Get Developers Feed](actions/get-developers-feed.md) | GET | Retrieves the Developers feed from Slashdot. |
-| [Get Games Feed](actions/get-games-feed.md) | GET | Retrieves the Games feed from Slashdot. |
-| [Get Linux Feed](actions/get-linux-feed.md) | GET | Retrieves the Linux feed from Slashdot. |
-| [Get Main Feed](actions/get-main-feed.md) | GET | Retrieves the main feed from Slashdot. |
-| [Get Politics Feed](actions/get-politics-feed.md) | GET | Retrieves the Politics feed from Slashdot. |
-| [Get Your Rights Online Feed](actions/get-your-rights-online-feed.md) | GET | Retrieves the Your Rights Online feed from Slashdot. |
+| [Get Ask Slashdot Feed](actions/get-ask-slashdot-feed.md) | read | Retrieves the Ask Slashdot feed. |
+| [Get Developers Feed](actions/get-developers-feed.md) | read | Retrieves the Developers feed from Slashdot. |
+| [Get Games Feed](actions/get-games-feed.md) | read | Retrieves the Games feed from Slashdot. |
+| [Get Linux Feed](actions/get-linux-feed.md) | read | Retrieves the Linux feed from Slashdot. |
+| [Get Main Feed](actions/get-main-feed.md) | read | Retrieves the main feed from Slashdot. |
+| [Get Politics Feed](actions/get-politics-feed.md) | read | Retrieves the Politics feed from Slashdot. |
+| [Get Your Rights Online Feed](actions/get-your-rights-online-feed.md) | read | Retrieves the Your Rights Online feed from Slashdot. |
 

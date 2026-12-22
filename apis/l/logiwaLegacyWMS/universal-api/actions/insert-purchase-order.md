@@ -5,26 +5,28 @@ By using this endpoint, the users can create single or multiple purchase orders 
 All the products used should be defined in the system before creating any purchase orders.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/logiwaLegacyWMS/latest/actions/insert-purchase-order
+POST https://connect.mindcloud.co/v2/universal/apps/logiwaLegacyWMS/actions/insert-purchase-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Logiwa Legacy WMS `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Logiwa Legacy WMS `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/logiwaLegacyWMS/latest/actions/insert-purchase-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/logiwaLegacyWMS/actions/insert-purchase-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "depositor": "string",
-  "inventorySite": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "depositor": "string",
+    "inventorySite": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/logiwaLegacyWMS/latest/actions/insert-purchase-order', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/logiwaLegacyWMS/actions/insert-purchase-order/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/logiwaLe
   },
   body: JSON.stringify({
     connectionId,
-    "depositor": "string",
-    "inventorySite": "string"
+    arguments: {
+      "depositor": "string",
+      "inventorySite": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

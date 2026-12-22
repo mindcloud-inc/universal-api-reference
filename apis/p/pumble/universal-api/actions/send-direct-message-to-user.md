@@ -3,25 +3,27 @@
 Creates a direct message to a Pumble user.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/pumble/latest/actions/send-direct-message-to-user
+POST https://connect.mindcloud.co/v2/universal/apps/pumble/actions/send-direct-message-to-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pumble `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pumble `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pumble/latest/actions/send-direct-message-to-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pumble/actions/send-direct-message-to-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pumble/latest/actions/send-direct-message-to-user', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pumble/actions/send-direct-message-to-user/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pumble/l
   },
   body: JSON.stringify({
     connectionId,
-    "text": "string"
+    arguments: {
+      "text": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

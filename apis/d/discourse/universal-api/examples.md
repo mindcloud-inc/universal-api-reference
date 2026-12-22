@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Discourse connection described in [
 Retrieves the latest topics from Discourse.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/discourse/latest/actions/list-latest-topics?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/discourse/actions/list-latest-topics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/discourse/latest/actions/list-latest-topics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/discourse/actions/list-latest-topics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -55,25 +62,29 @@ See the full [List Latest Topics action reference](actions/list-latest-topics.md
 Activates an existing user in Discourse.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/discourse/latest/actions/activate-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/discourse/actions/activate-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/discourse/latest/actions/activate-user', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/discourse/actions/activate-user/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": 1
+    arguments: {
+      "id": 1
+    }
   })
 });
 

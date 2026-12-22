@@ -3,26 +3,28 @@
 Submits a campaign for processing in Campaign Cleaner.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/campaignCleaner/latest/actions/send-campaign
+POST https://connect.mindcloud.co/v2/universal/apps/campaignCleaner/actions/send-campaign/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Campaign Cleaner `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Campaign Cleaner `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/campaignCleaner/latest/actions/send-campaign" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/campaignCleaner/actions/send-campaign/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "send_campaign.campaign_html": "string",
-  "send_campaign.campaign_name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "send_campaign.campaign_html": "string",
+    "send_campaign.campaign_name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/campaignCleaner/latest/actions/send-campaign', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/campaignCleaner/actions/send-campaign/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/campaign
   },
   body: JSON.stringify({
     connectionId,
-    "send_campaign.campaign_html": "string",
-    "send_campaign.campaign_name": "Ava Chen"
+    arguments: {
+      "send_campaign.campaign_html": "string",
+      "send_campaign.campaign_name": "Ava Chen"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

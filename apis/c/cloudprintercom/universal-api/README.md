@@ -11,47 +11,52 @@ Quote, place, track, and cancel print orders with Cloudprinter.com, and browse p
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Products](actions/list-products.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudprintercom/latest/actions/list-products?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudprintercom/actions/list-products/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (11)
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Order](actions/add-order.md) | POST | Creates an order in Cloudprinter.com. |
-| [Cancel Order](actions/cancel-order.md) | PUT | Cancels an order in Cloudprinter.com. |
-| [Get Order Info](actions/get-order-info.md) | GET | Retrieves order details from Cloudprinter.com. |
-| [Get Order Log](actions/get-order-log.md) | GET | Retrieves an order log from Cloudprinter.com. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Cloudprinter.com. |
+| [Add Order](actions/add-order.md) | create | Creates an order in Cloudprinter.com. |
+| [Cancel Order](actions/cancel-order.md) | update | Cancels an order in Cloudprinter.com. |
+| [Get Order Info](actions/get-order-info.md) | read | Retrieves order details from Cloudprinter.com. |
+| [Get Order Log](actions/get-order-log.md) | read | Retrieves an order log from Cloudprinter.com. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Cloudprinter.com. |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Product Info](actions/get-product-info.md) | GET | Retrieves product details from Cloudprinter.com. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Cloudprinter.com. |
+| [Get Product Info](actions/get-product-info.md) | read | Retrieves product details from Cloudprinter.com. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Cloudprinter.com. |
 
 ### Request For Quotes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Quote](actions/get-order-quote.md) | GET | Retrieves an order quote from Cloudprinter.com. |
+| [Get Order Quote](actions/get-order-quote.md) | read | Retrieves an order quote from Cloudprinter.com. |
 
 ### Shipments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Shipping Countries](actions/list-shipping-countries.md) | GET | Retrieves shipping countries from Cloudprinter.com. |
-| [List Shipping Levels](actions/list-shipping-levels.md) | GET | Retrieves shipping levels from Cloudprinter.com. |
-| [List Shipping States](actions/list-shipping-states.md) | GET | Retrieves shipping states from Cloudprinter.com. |
+| [List Shipping Countries](actions/list-shipping-countries.md) | read | Retrieves shipping countries from Cloudprinter.com. |
+| [List Shipping Levels](actions/list-shipping-levels.md) | read | Retrieves shipping levels from Cloudprinter.com. |
+| [List Shipping States](actions/list-shipping-states.md) | read | Retrieves shipping states from Cloudprinter.com. |
 

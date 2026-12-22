@@ -11,49 +11,54 @@ Send, sign, and manage documents with Papersign
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Papersign Spaces](actions/list-papersign-spaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/papersign/latest/actions/list-papersign-spaces?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/papersign/actions/list-papersign-spaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (13)
 
 ### Papersign Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Cancel Papersign Document](actions/cancel-papersign-document.md) | PUT |  |
-| [Copy Papersign Document](actions/copy-papersign-document.md) | POST |  |
-| [Get Papersign Document](actions/get-papersign-document.md) | GET |  |
-| [List Papersign Documents](actions/list-papersign-documents.md) | GET |  |
-| [Move Papersign Document](actions/move-papersign-document.md) | PUT |  |
-| [Send Papersign Document](actions/send-papersign-document.md) | PUT |  |
+| [Cancel Papersign Document](actions/cancel-papersign-document.md) | update |  |
+| [Copy Papersign Document](actions/copy-papersign-document.md) | create |  |
+| [Get Papersign Document](actions/get-papersign-document.md) | read |  |
+| [List Papersign Documents](actions/list-papersign-documents.md) | read |  |
+| [Move Papersign Document](actions/move-papersign-document.md) | update |  |
+| [Send Papersign Document](actions/send-papersign-document.md) | update |  |
 
 ### Papersign Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Papersign Folder](actions/create-papersign-folder.md) | POST |  |
-| [List Papersign Folders](actions/list-papersign-folders.md) | GET |  |
+| [Create Papersign Folder](actions/create-papersign-folder.md) | create |  |
+| [List Papersign Folders](actions/list-papersign-folders.md) | read |  |
 
 ### Papersign Folder Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Papersign Folder Webhook](actions/create-papersign-folder-webhook.md) | POST |  |
-| [Delete Papersign Folder Webhook](actions/delete-papersign-folder-webhook.md) | DELETE |  |
-| [List Papersign Folder Webhooks](actions/list-papersign-folder-webhooks.md) | GET |  |
-| [Update Papersign Folder Webhook](actions/update-papersign-folder-webhook.md) | PUT |  |
+| [Create Papersign Folder Webhook](actions/create-papersign-folder-webhook.md) | create |  |
+| [Delete Papersign Folder Webhook](actions/delete-papersign-folder-webhook.md) | delete |  |
+| [List Papersign Folder Webhooks](actions/list-papersign-folder-webhooks.md) | read |  |
+| [Update Papersign Folder Webhook](actions/update-papersign-folder-webhook.md) | update |  |
 
 ### Papersign Space
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Papersign Spaces](actions/list-papersign-spaces.md) | GET |  |
+| [List Papersign Spaces](actions/list-papersign-spaces.md) | read |  |
 

@@ -3,28 +3,38 @@
 Finds the closest matching address in Ideal Postcodes.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/idealPostcodes/latest/actions/cleanse-address
+POST https://connect.mindcloud.co/v2/universal/apps/idealPostcodes/actions/cleanse-address/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Ideal Postcodes `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Ideal Postcodes `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/idealPostcodes/latest/actions/cleanse-address?connectionId=$CONNECTION_ID&query=10%20Downing%20Street%2C%20London%2C%20SW1A%202BN" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/idealPostcodes/actions/cleanse-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "10 Downing Street, London, SW1A 2BN"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "query": "10 Downing Street, London, SW1A 2BN"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/idealPostcodes/latest/actions/cleanse-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/idealPostcodes/actions/cleanse-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "query": "10 Downing Street, London, SW1A 2BN"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

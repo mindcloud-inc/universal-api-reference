@@ -3,28 +3,30 @@
 Invites participants to a Storm in Stormboard.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/stormboard/latest/actions/invite-participants
+POST https://connect.mindcloud.co/v2/universal/apps/stormboard/actions/invite-participants/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stormboard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stormboard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/stormboard/latest/actions/invite-participants" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stormboard/actions/invite-participants/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "participants[]": [
-    "string"
-  ],
-  "stormId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "participants[]": [
+      "string"
+    ],
+    "stormId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stormboard/latest/actions/invite-participants', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stormboard/actions/invite-participants/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/stormboa
   },
   body: JSON.stringify({
     connectionId,
-    "participants[]": ["string"],
-    "stormId": 1
+    arguments: {
+      "participants[]": ["string"],
+      "stormId": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

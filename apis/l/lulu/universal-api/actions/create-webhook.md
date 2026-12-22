@@ -3,28 +3,30 @@
 Creates a new webhook in Lulu.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lulu/latest/actions/create-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/lulu/actions/create-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Lulu `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Lulu `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lulu/latest/actions/create-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lulu/actions/create-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "topics[]": [
-    "PRINT_JOB_STATUS_CHANGED"
-  ],
-  "url": "https://example.com/lulu/webhook"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "topics[]": [
+      "PRINT_JOB_STATUS_CHANGED"
+    ],
+    "url": "https://example.com/lulu/webhook"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lulu/latest/actions/create-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lulu/actions/create-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lulu/lat
   },
   body: JSON.stringify({
     connectionId,
-    "topics[]": ["PRINT_JOB_STATUS_CHANGED"],
-    "url": "https://example.com/lulu/webhook"
+    arguments: {
+      "topics[]": ["PRINT_JOB_STATUS_CHANGED"],
+      "url": "https://example.com/lulu/webhook"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

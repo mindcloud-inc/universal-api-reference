@@ -3,42 +3,20 @@
 Creates a RightSignature sending request for a one-off document.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/rightSignature/latest/actions/create-sending-request
+POST https://connect.mindcloud.co/v2/universal/apps/rightSignature/actions/create-sending-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RightSignature `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RightSignature `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/rightSignature/latest/actions/create-sending-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rightSignature/actions/create-sending-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "file": {},
-  "file.name": "Ava Chen",
-  "file.source": "string",
-  "document": {},
-  "document.name": "Ava Chen",
-  "document.signerSequencing": true,
-  "document.roles": {},
-  "document.roles.name": "Ava Chen",
-  "document.roles.signerName": "Ava Chen",
-  "document.roles.signerEmail": "ava@example.com",
-  "document.expiresIn": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rightSignature/latest/actions/create-sending-request', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "file": {},
     "file.name": "Ava Chen",
     "file.source": "string",
@@ -50,6 +28,32 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/rightSig
     "document.roles.signerName": "Ava Chen",
     "document.roles.signerEmail": "ava@example.com",
     "document.expiresIn": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rightSignature/actions/create-sending-request/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "file": {},
+      "file.name": "Ava Chen",
+      "file.source": "string",
+      "document": {},
+      "document.name": "Ava Chen",
+      "document.signerSequencing": true,
+      "document.roles": {},
+      "document.roles.name": "Ava Chen",
+      "document.roles.signerName": "Ava Chen",
+      "document.roles.signerEmail": "ava@example.com",
+      "document.expiresIn": "string"
+    }
   })
 });
 
@@ -58,7 +62,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

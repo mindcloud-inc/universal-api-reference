@@ -10,46 +10,51 @@ Monitor search performance, manage properties and sitemaps, and inspect URLs
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sites](actions/list-sites.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/googleSearchConsole/latest/actions/list-sites?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleSearchConsole/actions/list-sites/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Search Analytics Row
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Search Analytics](actions/query-search-analytics.md) | GET |  |
+| [Query Search Analytics](actions/query-search-analytics.md) | read |  |
 
 ### Site
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Site](actions/add-site.md) | POST |  |
-| [Delete Site](actions/delete-site.md) | DELETE |  |
-| [Get Site](actions/get-site.md) | GET |  |
-| [List Sites](actions/list-sites.md) | GET |  |
+| [Add Site](actions/add-site.md) | create |  |
+| [Delete Site](actions/delete-site.md) | delete |  |
+| [Get Site](actions/get-site.md) | read |  |
+| [List Sites](actions/list-sites.md) | read |  |
 
 ### Sitemap
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Sitemap](actions/delete-sitemap.md) | DELETE |  |
-| [Get Sitemap](actions/get-sitemap.md) | GET |  |
-| [List Sitemaps](actions/list-sitemaps.md) | GET |  |
-| [Submit Sitemap](actions/submit-sitemap.md) | POST |  |
+| [Delete Sitemap](actions/delete-sitemap.md) | delete |  |
+| [Get Sitemap](actions/get-sitemap.md) | read |  |
+| [List Sitemaps](actions/list-sitemaps.md) | read |  |
+| [Submit Sitemap](actions/submit-sitemap.md) | create |  |
 
 ### Url Inspector
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Inspect URL](actions/inspect-url.md) | GET |  |
+| [Inspect URL](actions/inspect-url.md) | read |  |
 

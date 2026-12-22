@@ -3,25 +3,27 @@
 Creates a new contact group in Google Contacts.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleContacts/latest/actions/create-contact-group
+POST https://connect.mindcloud.co/v2/universal/apps/googleContacts/actions/create-contact-group/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Contacts `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Contacts `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleContacts/latest/actions/create-contact-group" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleContacts/actions/create-contact-group/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contactGroup.name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contactGroup.name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleContacts/latest/actions/create-contact-group', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleContacts/actions/create-contact-group/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleCo
   },
   body: JSON.stringify({
     connectionId,
-    "contactGroup.name": "Ava Chen"
+    arguments: {
+      "contactGroup.name": "Ava Chen"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

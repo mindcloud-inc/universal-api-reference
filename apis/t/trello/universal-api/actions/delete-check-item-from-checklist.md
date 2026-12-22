@@ -3,29 +3,40 @@
 Deletes a check item from a Trello checklist.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/trello/latest/actions/delete-check-item-from-checklist
+POST https://connect.mindcloud.co/v2/universal/apps/trello/actions/delete-check-item-from-checklist/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Trello `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Trello `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/trello/latest/actions/delete-check-item-from-checklist?connectionId=$CONNECTION_ID&id=string&idCheckItem=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/trello/actions/delete-check-item-from-checklist/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "idCheckItem": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "string",
-  "idCheckItem": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/trello/latest/actions/delete-check-item-from-checklist?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/trello/actions/delete-check-item-from-checklist/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "string",
+      "idCheckItem": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

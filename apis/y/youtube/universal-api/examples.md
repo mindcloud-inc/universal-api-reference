@@ -7,22 +7,34 @@ These examples use the MindCloud API key and YouTube connection described in [au
 Retrieves one or more channels from YouTube.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/youtube/latest/actions/list-channels?connectionId=$CONNECTION_ID&limit=25&offset=0&part=snippet%2CcontentDetails%2Cstatistics" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/youtube/actions/list-channels/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "part": "snippet,contentDetails,statistics"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "part": "snippet,contentDetails,statistics"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/youtube/latest/actions/list-channels?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/youtube/actions/list-channels/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "part": "snippet,contentDetails,statistics"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -66,18 +78,20 @@ See the full [List Channels action reference](actions/list-channels.md), or [try
 Creates a new playlist in YouTube.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/youtube/latest/actions/create-playlist" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/youtube/actions/create-playlist/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "part": "string",
-  "title": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "part": "string",
+    "title": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/youtube/latest/actions/create-playlist', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/youtube/actions/create-playlist/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -85,8 +99,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/youtube/
   },
   body: JSON.stringify({
     connectionId,
-    "part": "string",
-    "title": "string"
+    arguments: {
+      "part": "string",
+      "title": "string"
+    }
   })
 });
 

@@ -3,25 +3,27 @@
 Initiates a new call in CallKeeper.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/callKeeper/latest/actions/initiate-call
+POST https://connect.mindcloud.co/v2/universal/apps/callKeeper/actions/initiate-call/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CallKeeper `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CallKeeper `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/callKeeper/latest/actions/initiate-call" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/callKeeper/actions/initiate-call/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "toNumber": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "toNumber": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/callKeeper/latest/actions/initiate-call', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/callKeeper/actions/initiate-call/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/callKeep
   },
   body: JSON.stringify({
     connectionId,
-    "toNumber": "string"
+    arguments: {
+      "toNumber": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

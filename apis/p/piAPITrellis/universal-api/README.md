@@ -11,33 +11,38 @@ PiAPI Trellis exposes Trellis and Trellis2 3D generation through PiAPI's unified
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Account Info](actions/get-account-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPITrellis/latest/actions/get-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPITrellis/actions/get-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account Info](actions/get-account-info.md) | GET | Retrieves your account information from PiAPI/Trellis. |
+| [Get Account Info](actions/get-account-info.md) | read | Retrieves your account information from PiAPI/Trellis. |
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Trellis Image-to-3D Task](actions/create-trellis-image-to-3d-task.md) | POST | Creates a Trellis image-to-3D task in PiAPI/Trellis. |
-| [Create Trellis Text-to-3D Task](actions/create-trellis-text-to-3d-task.md) | POST | Creates a Trellis text-to-3D task in PiAPI/Trellis. |
-| [Create Trellis2 Image-to-3D Task](actions/create-trellis2-image-to-3d-task.md) | POST | Creates a Trellis2 image-to-3D task in PiAPI/Trellis. |
-| [Get Task](actions/get-task.md) | GET | Retrieves a task from PiAPI/Trellis. |
-| [List Active Tasks](actions/list-active-tasks.md) | GET | Retrieves active tasks from PiAPI/Trellis. |
-| [List Task History](actions/list-task-history.md) | GET | Retrieves your task history from PiAPI/Trellis. |
+| [Create Trellis Image-to-3D Task](actions/create-trellis-image-to-3d-task.md) | create | Creates a Trellis image-to-3D task in PiAPI/Trellis. |
+| [Create Trellis Text-to-3D Task](actions/create-trellis-text-to-3d-task.md) | create | Creates a Trellis text-to-3D task in PiAPI/Trellis. |
+| [Create Trellis2 Image-to-3D Task](actions/create-trellis2-image-to-3d-task.md) | create | Creates a Trellis2 image-to-3D task in PiAPI/Trellis. |
+| [Get Task](actions/get-task.md) | read | Retrieves a task from PiAPI/Trellis. |
+| [List Active Tasks](actions/list-active-tasks.md) | read | Retrieves active tasks from PiAPI/Trellis. |
+| [List Task History](actions/list-task-history.md) | read | Retrieves your task history from PiAPI/Trellis. |
 

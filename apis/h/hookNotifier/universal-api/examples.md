@@ -7,18 +7,20 @@ These examples use the MindCloud API key and Hook.Notifier connection described 
 Sends a custom notification through Hook.Notifier.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/hookNotifier/latest/actions/send-notification" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hookNotifier/actions/send-notification/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "object": "string",
-  "body": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "object": "string",
+    "body": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/hookNotifier/latest/actions/send-notification', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hookNotifier/actions/send-notification/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -26,8 +28,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/hookNoti
   },
   body: JSON.stringify({
     connectionId,
-    "object": "string",
-    "body": "string"
+    arguments: {
+      "object": "string",
+      "body": "string"
+    }
   })
 });
 

@@ -3,31 +3,33 @@
 Publishes a message with a click URL in ntfy.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ntfy/latest/actions/publish-clickable-message
+POST https://connect.mindcloud.co/v2/universal/apps/ntfy/actions/publish-clickable-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ntfy `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ntfy `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ntfy/latest/actions/publish-clickable-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ntfy/actions/publish-clickable-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ntfy/latest/actions/publish-clickable-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ntfy/actions/publish-clickable-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

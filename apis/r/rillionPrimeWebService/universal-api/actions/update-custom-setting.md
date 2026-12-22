@@ -3,33 +3,37 @@
 Update a custom setting in Rillion Prime. Administrative operation — changes Prime configuration. Undocumented details: confirm with Rillion.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/update-custom-setting
+POST https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/update-custom-setting/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Rillion Prime Web Service `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Rillion Prime Web Service `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/update-custom-setting" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/update-custom-setting/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customSettingsItem": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customSettingsItem": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rillionPrimeWebService/latest/actions/update-custom-setting', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rillionPrimeWebService/actions/update-custom-setting/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "customSettingsItem": {}
+    arguments: {
+      "customSettingsItem": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -10,85 +10,92 @@ Chat with apps, reuse skills, create triggers, and automate work.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Threads](actions/list-threads.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cirra/latest/actions/list-threads?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cirra/actions/list-threads/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (24)
 
 ### App
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Apps](actions/get-user-apps.md) | GET | Retrieves connected app records from Cirra. |
+| [Get User Apps](actions/get-user-apps.md) | read | Retrieves connected app records from Cirra. |
 
 ### Connections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Connection](actions/delete-connection.md) | DELETE | Deletes a Cirra connection by credential ID. |
-| [List Connections](actions/list-connections.md) | GET | Retrieves Cirra connections for the authenticated user. |
+| [Delete Connection](actions/delete-connection.md) | delete | Deletes a Cirra connection by credential ID. |
+| [List Connections](actions/list-connections.md) | read | Retrieves Cirra connections for the authenticated user. |
 
 ### Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Invite Members](actions/invite-members.md) | POST | Invites members to the authenticated Cirra company. |
-| [List Members](actions/list-members.md) | GET | Retrieves company member records from Cirra. |
-| [Remove Member](actions/remove-member.md) | DELETE | Deletes a Cirra member by user ID. |
-| [Set Member Role](actions/set-member-role.md) | PUT | Updates a Cirra member role by user ID. |
+| [Invite Members](actions/invite-members.md) | create | Invites members to the authenticated Cirra company. |
+| [List Members](actions/list-members.md) | read | Retrieves company member records from Cirra. |
+| [Remove Member](actions/remove-member.md) | delete | Deletes a Cirra member by user ID. |
+| [Set Member Role](actions/set-member-role.md) | update | Updates a Cirra member role by user ID. |
 
 ### Message
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send Thread Message](actions/send-thread-message.md) | POST | Adds a message to a Cirra thread and starts a run. |
+| [Send Thread Message](actions/send-thread-message.md) | create | Adds a message to a Cirra thread and starts a run. |
 
 ### Role
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Role](actions/create-role.md) | POST | Creates a new role in Cirra. |
-| [Delete Role](actions/delete-role.md) | DELETE | Deletes a role from Cirra by role ID. |
-| [List Roles](actions/list-roles.md) | GET | Retrieves company role records from Cirra. |
+| [Create Role](actions/create-role.md) | create | Creates a new role in Cirra. |
+| [Delete Role](actions/delete-role.md) | delete | Deletes a role from Cirra by role ID. |
+| [List Roles](actions/list-roles.md) | read | Retrieves company role records from Cirra. |
 
 ### Role Permission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Set Global Role Permissions](actions/set-global-role-permissions.md) | PUT |  |
-| [Set Role App Permissions](actions/set-role-app-permissions.md) | PUT |  |
-| [Set Role Model Permissions](actions/set-role-model-permissions.md) | PUT |  |
+| [Set Global Role Permissions](actions/set-global-role-permissions.md) | update |  |
+| [Set Role App Permissions](actions/set-role-app-permissions.md) | update |  |
+| [Set Role Model Permissions](actions/set-role-model-permissions.md) | update |  |
 
 ### Role Permission Coverage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Role App Permissions](actions/list-role-app-permissions.md) | GET |  |
-| [List Role Model Permissions](actions/list-role-model-permissions.md) | GET |  |
+| [List Role App Permissions](actions/list-role-app-permissions.md) | read |  |
+| [List Role Model Permissions](actions/list-role-model-permissions.md) | read |  |
 
 ### Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Settings](actions/get-settings.md) | GET | Retrieves synced user settings from Cirra. |
-| [Update Settings](actions/update-settings.md) | PUT | Updates synced user settings in Cirra. |
+| [Get Settings](actions/get-settings.md) | read | Retrieves synced user settings from Cirra. |
+| [Update Settings](actions/update-settings.md) | update | Updates synced user settings in Cirra. |
 
 ### Thread
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Thread](actions/archive-thread.md) | PUT | Archives an existing Cirra thread by thread ID. |
-| [Clear Thread Messages](actions/clear-thread-messages.md) | PUT | Clears all messages from a Cirra thread. |
-| [Create Thread](actions/create-thread.md) | POST | Creates a Cirra thread and starts its initial run. |
-| [List Threads](actions/list-threads.md) | GET | Retrieves Cirra threads for the authenticated user. |
-| [Get Thread](actions/read-thread.md) | GET | Retrieves a Cirra thread by thread ID. |
-| [Unarchive Thread](actions/unarchive-thread.md) | PUT | Restores an archived Cirra thread by thread ID. |
+| [Archive Thread](actions/archive-thread.md) | update | Archives an existing Cirra thread by thread ID. |
+| [Clear Thread Messages](actions/clear-thread-messages.md) | update | Clears all messages from a Cirra thread. |
+| [Create Thread](actions/create-thread.md) | create | Creates a Cirra thread and starts its initial run. |
+| [List Threads](actions/list-threads.md) | read | Retrieves Cirra threads for the authenticated user. |
+| [Get Thread](actions/read-thread.md) | read | Retrieves a Cirra thread by thread ID. |
+| [Unarchive Thread](actions/unarchive-thread.md) | update | Restores an archived Cirra thread by thread ID. |
 

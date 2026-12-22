@@ -11,106 +11,111 @@ Cloud infrastructure provider for managing virtual machines, storage, networking
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User Info](actions/get-user-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pilvio/latest/actions/get-user-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pilvio/actions/get-user-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### API Keys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get S3 Keys](actions/get-s3-keys.md) | GET |  |
-| [List SSH Keys](actions/list-ssh-keys.md) | GET |  |
-| [List Tokens](actions/list-tokens.md) | GET |  |
+| [Get S3 Keys](actions/get-s3-keys.md) | read |  |
+| [List SSH Keys](actions/list-ssh-keys.md) | read |  |
+| [List Tokens](actions/list-tokens.md) | read |  |
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get VM Info](actions/get-vm-info.md) | GET |  |
-| [List VMs](actions/list-vms.md) | GET |  |
+| [Get VM Info](actions/get-vm-info.md) | read |  |
+| [List VMs](actions/list-vms.md) | read |  |
 
 ### Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Floating IP](actions/get-floating-ip.md) | GET |  |
-| [Get Load Balancer](actions/get-load-balancer.md) | GET |  |
-| [List Floating IPs](actions/list-floating-ips.md) | GET |  |
-| [List Load Balancers](actions/list-load-balancers.md) | GET |  |
+| [Get Floating IP](actions/get-floating-ip.md) | read |  |
+| [Get Load Balancer](actions/get-load-balancer.md) | read |  |
+| [List Floating IPs](actions/list-floating-ips.md) | read |  |
+| [List Load Balancers](actions/list-load-balancers.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Disk](actions/get-disk.md) | GET |  |
-| [Get S3 API Info](actions/get-s3-api-info.md) | GET |  |
-| [List Disks](actions/list-disks.md) | GET |  |
+| [Get Disk](actions/get-disk.md) | read |  |
+| [Get S3 API Info](actions/get-s3-api-info.md) | read |  |
+| [List Disks](actions/list-disks.md) | read |  |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Bucket](actions/get-bucket.md) | GET |  |
-| [List Buckets](actions/list-buckets.md) | GET |  |
+| [Get Bucket](actions/get-bucket.md) | read |  |
+| [List Buckets](actions/list-buckets.md) | read |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Locations](actions/list-locations.md) | GET |  |
+| [List Locations](actions/list-locations.md) | read |  |
 
 ### Payments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Billing Account Details](actions/get-billing-account-details.md) | GET |  |
-| [List Billing Accounts](actions/list-billing-accounts.md) | GET |  |
+| [Get Billing Account Details](actions/get-billing-account-details.md) | read |  |
+| [List Billing Accounts](actions/list-billing-accounts.md) | read |  |
 
 ### Policies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Firewalls](actions/list-firewalls.md) | GET |  |
+| [List Firewalls](actions/list-firewalls.md) | read |  |
 
 ### Resource Allocations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Billing Account Resources](actions/list-billing-account-resources.md) | GET |  |
-| [List VM Resource Pools](actions/list-vm-resource-pools.md) | GET |  |
+| [List Billing Account Resources](actions/list-billing-account-resources.md) | read |  |
+| [List VM Resource Pools](actions/list-vm-resource-pools.md) | read |  |
 
 ### Sync States
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Replicas](actions/list-replicas.md) | GET |  |
+| [List Replicas](actions/list-replicas.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Network Data](actions/get-network-data.md) | GET |  |
-| [Get VM Parameters](actions/get-vm-parameters.md) | GET |  |
-| [List App Catalog Images](actions/list-app-catalog-images.md) | GET |  |
-| [List Bootable Media Images](actions/list-bootable-media-images.md) | GET |  |
-| [List Networks](actions/list-networks.md) | GET |  |
-| [List Plain OS Images](actions/list-plain-os-images.md) | GET |  |
-| [List VM Images](actions/list-vm-images.md) | GET |  |
+| [Get Network Data](actions/get-network-data.md) | read |  |
+| [Get VM Parameters](actions/get-vm-parameters.md) | read |  |
+| [List App Catalog Images](actions/list-app-catalog-images.md) | read |  |
+| [List Bootable Media Images](actions/list-bootable-media-images.md) | read |  |
+| [List Networks](actions/list-networks.md) | read |  |
+| [List Plain OS Images](actions/list-plain-os-images.md) | read |  |
+| [List VM Images](actions/list-vm-images.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get S3 User](actions/get-s3-user.md) | GET |  |
-| [Get User Info](actions/get-user-info.md) | GET |  |
+| [Get S3 User](actions/get-s3-user.md) | read |  |
+| [Get User Info](actions/get-user-info.md) | read |  |
 

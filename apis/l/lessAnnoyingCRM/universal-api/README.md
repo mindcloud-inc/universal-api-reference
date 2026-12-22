@@ -11,85 +11,90 @@ Manage contacts, notes, tasks, events, and pipelines
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User](actions/get-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/lessAnnoyingCRM/latest/actions/get-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lessAnnoyingCRM/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Calendars
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Calendars](actions/list-calendars.md) | GET |  |
+| [List Calendars](actions/list-calendars.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact](actions/create-contact.md) | POST |  |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [Search Contacts](actions/search-contacts.md) | GET |  |
-| [Update Contact](actions/update-contact.md) | PUT |  |
+| [Create Contact](actions/create-contact.md) | create |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [Search Contacts](actions/search-contacts.md) | read |  |
+| [Update Contact](actions/update-contact.md) | update |  |
 
 ### Deals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Pipeline Item](actions/create-pipeline-item.md) | POST |  |
-| [Get Pipeline Item](actions/get-pipeline-item.md) | GET |  |
-| [List Pipeline Items](actions/list-pipeline-items.md) | GET |  |
-| [Update Pipeline Item](actions/update-pipeline-item.md) | PUT |  |
+| [Create Pipeline Item](actions/create-pipeline-item.md) | create |  |
+| [Get Pipeline Item](actions/get-pipeline-item.md) | read |  |
+| [List Pipeline Items](actions/list-pipeline-items.md) | read |  |
+| [Update Pipeline Item](actions/update-pipeline-item.md) | update |  |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Event](actions/create-event.md) | POST |  |
-| [Get Event](actions/get-event.md) | GET |  |
-| [List Events](actions/list-events.md) | GET |  |
-| [Update Event](actions/update-event.md) | PUT |  |
+| [Create Event](actions/create-event.md) | create |  |
+| [Get Event](actions/get-event.md) | read |  |
+| [List Events](actions/list-events.md) | read |  |
+| [Update Event](actions/update-event.md) | update |  |
 
 ### Notes
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Note](actions/create-note.md) | POST |  |
-| [List Notes](actions/list-notes.md) | GET |  |
-| [Update Note](actions/update-note.md) | PUT |  |
+| [Create Note](actions/create-note.md) | create |  |
+| [List Notes](actions/list-notes.md) | read |  |
+| [Update Note](actions/update-note.md) | update |  |
 
 ### Pipelines
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pipelines](actions/list-pipelines.md) | GET |  |
+| [List Pipelines](actions/list-pipelines.md) | read |  |
 
 ### Statuses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Pipeline Statuses](actions/list-pipeline-statuses.md) | GET |  |
+| [List Pipeline Statuses](actions/list-pipeline-statuses.md) | read |  |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [List Tasks](actions/list-tasks.md) | GET |  |
-| [Update Task](actions/update-task.md) | PUT |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [List Tasks](actions/list-tasks.md) | read |  |
+| [Update Task](actions/update-task.md) | update |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 

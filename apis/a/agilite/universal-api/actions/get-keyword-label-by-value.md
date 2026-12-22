@@ -3,29 +3,40 @@
 Retrieves a keyword label from Agilite by profile and value key.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/agilite/latest/actions/get-keyword-label-by-value
+POST https://connect.mindcloud.co/v2/universal/apps/agilite/actions/get-keyword-label-by-value/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Agilite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Agilite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/agilite/latest/actions/get-keyword-label-by-value?connectionId=$CONNECTION_ID&profileKey=string&valueKey=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/agilite/actions/get-keyword-label-by-value/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "profileKey": "string",
+    "valueKey": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "profileKey": "string",
-  "valueKey": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/agilite/latest/actions/get-keyword-label-by-value?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/agilite/actions/get-keyword-label-by-value/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "profileKey": "string",
+      "valueKey": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

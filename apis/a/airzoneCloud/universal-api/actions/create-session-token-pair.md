@@ -3,26 +3,28 @@
 Creates a session token pair in Airzone Cloud.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/airzoneCloud/latest/actions/create-session-token-pair
+POST https://connect.mindcloud.co/v2/universal/apps/airzoneCloud/actions/create-session-token-pair/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Airzone Cloud `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Airzone Cloud `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/airzoneCloud/latest/actions/create-session-token-pair" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airzoneCloud/actions/create-session-token-pair/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com",
-  "password": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com",
+    "password": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/airzoneCloud/latest/actions/create-session-token-pair', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airzoneCloud/actions/create-session-token-pair/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/airzoneC
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com",
-    "password": "string"
+    arguments: {
+      "email": "ava@example.com",
+      "password": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

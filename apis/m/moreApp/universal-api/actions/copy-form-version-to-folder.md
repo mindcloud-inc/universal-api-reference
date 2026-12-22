@@ -3,43 +3,47 @@
 Copies a form version to a folder in MoreApp.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/moreApp/latest/actions/copy-form-version-to-folder
+POST https://connect.mindcloud.co/v2/universal/apps/moreApp/actions/copy-form-version-to-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a MoreApp `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a MoreApp `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/moreApp/latest/actions/copy-form-version-to-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/moreApp/actions/copy-form-version-to-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": 1,
-  "formId": "string",
-  "formVersionId": "string",
-  "bodyCustomerId": 1,
-  "folderId": "string",
-  "formName": "Ava Chen"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/moreApp/latest/actions/copy-form-version-to-folder', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "customerId": 1,
     "formId": "string",
     "formVersionId": "string",
     "bodyCustomerId": 1,
     "folderId": "string",
     "formName": "Ava Chen"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/moreApp/actions/copy-form-version-to-folder/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "customerId": 1,
+      "formId": "string",
+      "formVersionId": "string",
+      "bodyCustomerId": 1,
+      "folderId": "string",
+      "formName": "Ava Chen"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

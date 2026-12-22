@@ -3,39 +3,43 @@
 Updates an existing custom mapping in Apideck Vault.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/apideck/latest/actions/custommappingsupdate
+POST https://connect.mindcloud.co/v2/universal/apps/apideck/actions/custommappingsupdate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Apideck `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Apideck `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/apideck/latest/actions/custommappingsupdate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/apideck/actions/custommappingsupdate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "unified_api": "string",
-  "service_id": "string",
-  "target_field_id": "string",
-  "value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "unified_api": "string",
+    "service_id": "string",
+    "target_field_id": "string",
+    "value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/apideck/latest/actions/custommappingsupdate', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/apideck/actions/custommappingsupdate/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "unified_api": "string",
-    "service_id": "string",
-    "target_field_id": "string",
-    "value": "string"
+    arguments: {
+      "unified_api": "string",
+      "service_id": "string",
+      "target_field_id": "string",
+      "value": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

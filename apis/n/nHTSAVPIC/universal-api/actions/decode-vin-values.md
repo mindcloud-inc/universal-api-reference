@@ -3,28 +3,38 @@
 Retrieves flat decoded VIN values from NHTSA vPIC.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/nHTSAVPIC/latest/actions/decode-vin-values
+POST https://connect.mindcloud.co/v2/universal/apps/nHTSAVPIC/actions/decode-vin-values/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NHTSA vPIC `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NHTSA vPIC `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/nHTSAVPIC/latest/actions/decode-vin-values?connectionId=$CONNECTION_ID&vin=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nHTSAVPIC/actions/decode-vin-values/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vin": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "vin": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/nHTSAVPIC/latest/actions/decode-vin-values?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nHTSAVPIC/actions/decode-vin-values/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "vin": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

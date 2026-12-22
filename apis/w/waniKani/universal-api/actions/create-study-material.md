@@ -3,25 +3,27 @@
 Creates a new study material in WaniKani.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/waniKani/latest/actions/create-study-material
+POST https://connect.mindcloud.co/v2/universal/apps/waniKani/actions/create-study-material/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WaniKani `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WaniKani `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/waniKani/latest/actions/create-study-material" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waniKani/actions/create-study-material/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "study_material.subject_id": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "study_material.subject_id": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/waniKani/latest/actions/create-study-material', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waniKani/actions/create-study-material/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/waniKani
   },
   body: JSON.stringify({
     connectionId,
-    "study_material.subject_id": 1
+    arguments: {
+      "study_material.subject_id": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

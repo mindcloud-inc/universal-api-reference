@@ -7,21 +7,32 @@ These examples use the MindCloud API key and Zoho ZeptoMail connection described
 Downloads a log export from Zoho ZeptoMail.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zohoZeptoMail/latest/actions/download-export?connectionId=$CONNECTION_ID&exportType=string&exportId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoZeptoMail/actions/download-export/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "exportType": "string",
+    "exportId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "exportType": "string",
-  "exportId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zohoZeptoMail/latest/actions/download-export?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoZeptoMail/actions/download-export/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "exportType": "string",
+      "exportId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,19 +59,21 @@ See the full [Download Export action reference](actions/download-export.md), or 
 Adds a new domain in Zoho ZeptoMail.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoZeptoMail/latest/actions/add-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoZeptoMail/actions/add-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domainName": "Ava Chen",
-  "subDomainPrefix": "string",
-  "mailagent_keys[0]": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domainName": "Ava Chen",
+    "subDomainPrefix": "string",
+    "mailagent_keys[0]": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoZeptoMail/latest/actions/add-domain', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoZeptoMail/actions/add-domain/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,9 +81,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoZept
   },
   body: JSON.stringify({
     connectionId,
-    "domainName": "Ava Chen",
-    "subDomainPrefix": "string",
-    "mailagent_keys[0]": "string"
+    arguments: {
+      "domainName": "Ava Chen",
+      "subDomainPrefix": "string",
+      "mailagent_keys[0]": "string"
+    }
   })
 });
 

@@ -7,25 +7,29 @@ These examples use the MindCloud API key and Luxafor connection described in [au
 Updates a Luxafor device by blinking it.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/luxafor/latest/actions/blink-device" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/luxafor/actions/blink-device/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "actionFields.color": "red"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "actionFields.color": "red"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/luxafor/latest/actions/blink-device', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/luxafor/actions/blink-device/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "actionFields.color": "red"
+    arguments: {
+      "actionFields.color": "red"
+    }
   })
 });
 

@@ -11,57 +11,64 @@ Track AirTags and other Find My-enabled devices, view location history, manage g
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Trackables](actions/list-trackables.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airPinpoint/latest/actions/list-trackables?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airPinpoint/actions/list-trackables/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (11)
 
 ### Geofence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Geofence](actions/create-geofence.md) | POST | Creates a geofence for AirPinpoint trackables. |
-| [Delete Geofence](actions/delete-geofence.md) | DELETE | Deletes an existing geofence from AirPinpoint. |
-| [List Geofences](actions/list-geofences.md) | GET | Retrieves configured geofences for AirPinpoint trackables. |
-| [Update Geofence](actions/update-geofence.md) | PUT | Updates an existing geofence in AirPinpoint. |
+| [Create Geofence](actions/create-geofence.md) | create | Creates a geofence for AirPinpoint trackables. |
+| [Delete Geofence](actions/delete-geofence.md) | delete | Deletes an existing geofence from AirPinpoint. |
+| [List Geofences](actions/list-geofences.md) | read | Retrieves configured geofences for AirPinpoint trackables. |
+| [Update Geofence](actions/update-geofence.md) | update | Updates an existing geofence in AirPinpoint. |
 
 ### Share Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Share Link](actions/generate-share-link.md) | POST | Creates a temporary share link for a trackable in AirPinpoint. |
+| [Generate Share Link](actions/generate-share-link.md) | create | Creates a temporary share link for a trackable in AirPinpoint. |
 
 ### Trackable
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trackable](actions/get-trackable.md) | GET | Retrieves details for a trackable in AirPinpoint. |
-| [List Trackables](actions/list-trackables.md) | GET | Retrieves trackable devices linked to AirPinpoint. |
+| [Get Trackable](actions/get-trackable.md) | read | Retrieves details for a trackable in AirPinpoint. |
+| [List Trackables](actions/list-trackables.md) | read | Retrieves trackable devices linked to AirPinpoint. |
 
 ### Trackable Battery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trackable Battery](actions/get-trackable-battery.md) | GET | Retrieves battery status for a trackable in AirPinpoint. |
-| [Reset Trackable Battery](actions/reset-trackable-battery.md) | PUT | Resets the battery counter for a trackable in AirPinpoint. |
+| [Get Trackable Battery](actions/get-trackable-battery.md) | read | Retrieves battery status for a trackable in AirPinpoint. |
+| [Reset Trackable Battery](actions/reset-trackable-battery.md) | update | Resets the battery counter for a trackable in AirPinpoint. |
 
 ### Trackable Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trackable Locations](actions/get-trackable-locations.md) | GET | Retrieves location data for a trackable in AirPinpoint. |
+| [Get Trackable Locations](actions/get-trackable-locations.md) | read | Retrieves location data for a trackable in AirPinpoint. |
 
 ### Webhook Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Test Geofence Webhook](actions/test-geofence-webhook.md) | POST | Sends a test geofence webhook from AirPinpoint. |
+| [Test Geofence Webhook](actions/test-geofence-webhook.md) | create | Sends a test geofence webhook from AirPinpoint. |
 

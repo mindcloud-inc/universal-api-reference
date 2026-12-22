@@ -3,28 +3,30 @@
 Creates a chat completion in NVIDIA using meta/llama3-8b-instruct.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/nVIDIA/latest/actions/create-chat-completion-meta-llama3-8b-instruct
+POST https://connect.mindcloud.co/v2/universal/apps/nVIDIA/actions/create-chat-completion-meta-llama3-8b-instruct/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a NVIDIA `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a NVIDIA `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/nVIDIA/latest/actions/create-chat-completion-meta-llama3-8b-instruct" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/nVIDIA/actions/create-chat-completion-meta-llama3-8b-instruct/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "model": "meta/llama3-8b-instruct",
-  "messages[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "model": "meta/llama3-8b-instruct",
+    "messages[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/nVIDIA/latest/actions/create-chat-completion-meta-llama3-8b-instruct', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/nVIDIA/actions/create-chat-completion-meta-llama3-8b-instruct/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/nVIDIA/l
   },
   body: JSON.stringify({
     connectionId,
-    "model": "meta/llama3-8b-instruct",
-    "messages[]": [{}]
+    arguments: {
+      "model": "meta/llama3-8b-instruct",
+      "messages[]": [{}]
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

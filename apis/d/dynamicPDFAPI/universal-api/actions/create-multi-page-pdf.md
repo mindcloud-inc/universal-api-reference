@@ -3,51 +3,53 @@
 Creates a multi-page PDF in DynamicPDF API.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dynamicPDFAPI/latest/actions/create-multi-page-pdf
+POST https://connect.mindcloud.co/v2/universal/apps/dynamicPDFAPI/actions/create-multi-page-pdf/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DynamicPDF `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DynamicPDF `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dynamicPDFAPI/latest/actions/create-multi-page-pdf" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dynamicPDFAPI/actions/create-multi-page-pdf/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "instructions": {
-    "title": "MindCloud DynamicPDF multi-page test",
-    "author": "MindCloud",
-    "inputs": [
-      {
-        "type": "page",
-        "elements": [
-          {
-            "text": "Page 1",
-            "type": "text",
-            "placement": "topLeft"
-          }
-        ]
-      },
-      {
-        "type": "page",
-        "elements": [
-          {
-            "text": "Page 2",
-            "type": "text",
-            "placement": "topLeft"
-          }
-        ]
-      }
-    ],
-    "creator": "DynamicPDF API"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "instructions": {
+      "title": "MindCloud DynamicPDF multi-page test",
+      "author": "MindCloud",
+      "inputs": [
+        {
+          "type": "page",
+          "elements": [
+            {
+              "text": "Page 1",
+              "type": "text",
+              "placement": "topLeft"
+            }
+          ]
+        },
+        {
+          "type": "page",
+          "elements": [
+            {
+              "text": "Page 2",
+              "type": "text",
+              "placement": "topLeft"
+            }
+          ]
+        }
+      ],
+      "creator": "DynamicPDF API"
+    }
   }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dynamicPDFAPI/latest/actions/create-multi-page-pdf', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dynamicPDFAPI/actions/create-multi-page-pdf/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -55,7 +57,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dynamicP
   },
   body: JSON.stringify({
     connectionId,
-    "instructions": {"title":"MindCloud DynamicPDF multi-page test","author":"MindCloud","inputs":[{"type":"page","elements":[{"text":"Page 1","type":"text","placement":"topLeft"}]},{"type":"page","elements":[{"text":"Page 2","type":"text","placement":"topLeft"}]}],"creator":"DynamicPDF API"}
+    arguments: {
+      "instructions": {"title":"MindCloud DynamicPDF multi-page test","author":"MindCloud","inputs":[{"type":"page","elements":[{"text":"Page 1","type":"text","placement":"topLeft"}]},{"type":"page","elements":[{"text":"Page 2","type":"text","placement":"topLeft"}]}],"creator":"DynamicPDF API"}
+    }
   })
 });
 
@@ -64,7 +68,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

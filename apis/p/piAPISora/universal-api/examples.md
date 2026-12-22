@@ -7,19 +7,26 @@ These examples use the MindCloud API key and PiAPI/Sora connection described in 
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/piAPISora/latest/actions/get-piapi-account-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPISora/actions/get-piapi-account-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/piAPISora/latest/actions/get-piapi-account-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPISora/actions/get-piapi-account-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -42,17 +49,19 @@ See the full [Get PiAPI Account Info action reference](actions/get-piapi-account
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPISora/latest/actions/create-sora2-pro-text-to-video-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPISora/actions/create-sora2-pro-text-to-video-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.prompt": "A dramatic tracking shot of a red race car in heavy rain"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.prompt": "A dramatic tracking shot of a red race car in heavy rain"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPISora/latest/actions/create-sora2-pro-text-to-video-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPISora/actions/create-sora2-pro-text-to-video-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -60,7 +69,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPISor
   },
   body: JSON.stringify({
     connectionId,
-    "input.prompt": "A dramatic tracking shot of a red race car in heavy rain"
+    arguments: {
+      "input.prompt": "A dramatic tracking shot of a red race car in heavy rain"
+    }
   })
 });
 

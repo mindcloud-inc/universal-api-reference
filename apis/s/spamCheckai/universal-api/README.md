@@ -11,30 +11,35 @@ SpamCheck.ai provides API-driven spam detection, email/IP validation, profanity 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Spam Reports](actions/list-spam-reports.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/spamCheckai/latest/actions/list-spam-reports?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/spamCheckai/actions/list-spam-reports/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Form Submissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Submission for Spam](actions/check-submission-for-spam.md) | GET | Checks a submission for spam in SpamCheck.ai. |
+| [Check Submission for Spam](actions/check-submission-for-spam.md) | read | Checks a submission for spam in SpamCheck.ai. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Spam Report](actions/create-spam-report.md) | POST | Creates a new spam report in SpamCheck.ai. |
-| [Delete Spam Report](actions/delete-spam-report.md) | DELETE | Deletes a spam report from SpamCheck.ai. |
-| [List Spam Reports](actions/list-spam-reports.md) | GET | Retrieves saved spam reports from SpamCheck.ai. |
+| [Create Spam Report](actions/create-spam-report.md) | create | Creates a new spam report in SpamCheck.ai. |
+| [Delete Spam Report](actions/delete-spam-report.md) | delete | Deletes a spam report from SpamCheck.ai. |
+| [List Spam Reports](actions/list-spam-reports.md) | read | Retrieves saved spam reports from SpamCheck.ai. |
 

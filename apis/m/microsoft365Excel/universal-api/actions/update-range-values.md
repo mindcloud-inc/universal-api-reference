@@ -3,41 +3,45 @@
 Updates worksheet range values in Microsoft 365 Excel.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/microsoft365Excel/latest/actions/update-range-values
+POST https://connect.mindcloud.co/v2/universal/apps/microsoft365Excel/actions/update-range-values/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Microsoft 365 Excel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Microsoft 365 Excel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/microsoft365Excel/latest/actions/update-range-values" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/microsoft365Excel/actions/update-range-values/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "driveItemId": "string",
-  "worksheetName": "Ava Chen",
-  "startCell": "A1",
-  "endCell": "B3",
-  "values": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "driveItemId": "string",
+    "worksheetName": "Ava Chen",
+    "startCell": "A1",
+    "endCell": "B3",
+    "values": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/microsoft365Excel/latest/actions/update-range-values', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/microsoft365Excel/actions/update-range-values/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "driveItemId": "string",
-    "worksheetName": "Ava Chen",
-    "startCell": "A1",
-    "endCell": "B3",
-    "values": {}
+    arguments: {
+      "driveItemId": "string",
+      "worksheetName": "Ava Chen",
+      "startCell": "A1",
+      "endCell": "B3",
+      "values": {}
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

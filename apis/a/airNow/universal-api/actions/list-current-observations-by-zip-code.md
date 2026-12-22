@@ -3,28 +3,38 @@
 Retrieves current air quality observations from AirNow by zip code.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/airNow/latest/actions/list-current-observations-by-zip-code
+POST https://connect.mindcloud.co/v2/universal/apps/airNow/actions/list-current-observations-by-zip-code/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a AirNow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a AirNow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airNow/latest/actions/list-current-observations-by-zip-code?connectionId=$CONNECTION_ID&zipCode=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airNow/actions/list-current-observations-by-zip-code/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "zipCode": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "zipCode": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/airNow/latest/actions/list-current-observations-by-zip-code?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airNow/actions/list-current-observations-by-zip-code/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "zipCode": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

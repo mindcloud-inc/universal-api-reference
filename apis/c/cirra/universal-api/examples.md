@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Cirra connection described in [auth
 Retrieves Cirra threads for the authenticated user.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cirra/latest/actions/list-threads?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cirra/actions/list-threads/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cirra/latest/actions/list-threads?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cirra/actions/list-threads/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,25 +63,29 @@ See the full [List Threads action reference](actions/list-threads.md), or [try i
 Archives an existing Cirra thread by thread ID.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cirra/latest/actions/archive-thread" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cirra/actions/archive-thread/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "threadId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "threadId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cirra/latest/actions/archive-thread', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cirra/actions/archive-thread/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "threadId": "string"
+    arguments: {
+      "threadId": "string"
+    }
   })
 });
 

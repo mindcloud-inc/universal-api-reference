@@ -11,28 +11,33 @@ MyOwnConference is a webinar platform for scheduling webinars, managing attendee
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get profile](actions/get-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/myOwnConference/latest/actions/get-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/myOwnConference/actions/get-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (2)
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List webinars](actions/list-webinars.md) | GET | Retrieves scheduled webinars from MyOwnConference. |
+| [List webinars](actions/list-webinars.md) | read | Retrieves scheduled webinars from MyOwnConference. |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get profile](actions/get-profile.md) | GET | Retrieves the current MyOwnConference account profile. |
+| [Get profile](actions/get-profile.md) | read | Retrieves the current MyOwnConference account profile. |
 

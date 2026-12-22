@@ -3,27 +3,29 @@
 Adds a Link Plus to LightwaveRF Lighting.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/lightwaveRFLighting/latest/actions/add-link-plus
+POST https://connect.mindcloud.co/v2/universal/apps/lightwaveRFLighting/actions/add-link-plus/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a LightwaveRF Lighting `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a LightwaveRF Lighting `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/lightwaveRFLighting/latest/actions/add-link-plus" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/lightwaveRFLighting/actions/add-link-plus/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "destinationId": "string",
-  "authType": "string",
-  "rootGroupId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "destinationId": "string",
+    "authType": "string",
+    "rootGroupId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/lightwaveRFLighting/latest/actions/add-link-plus', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/lightwaveRFLighting/actions/add-link-plus/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/lightwav
   },
   body: JSON.stringify({
     connectionId,
-    "destinationId": "string",
-    "authType": "string",
-    "rootGroupId": "string"
+    arguments: {
+      "destinationId": "string",
+      "authType": "string",
+      "rootGroupId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

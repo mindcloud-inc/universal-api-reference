@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/piAPISora/latest/actions/remove-watermark-from-sora2-video
+POST https://connect.mindcloud.co/v2/universal/apps/piAPISora/actions/remove-watermark-from-sora2-video/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PiAPI/Sora `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PiAPI/Sora `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/piAPISora/latest/actions/remove-watermark-from-sora2-video" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/piAPISora/actions/remove-watermark-from-sora2-video/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "input.videoUrl": "https://example.com/sora-watermarked.mp4"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "input.videoUrl": "https://example.com/sora-watermarked.mp4"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPISora/latest/actions/remove-watermark-from-sora2-video', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/piAPISora/actions/remove-watermark-from-sora2-video/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/piAPISor
   },
   body: JSON.stringify({
     connectionId,
-    "input.videoUrl": "https://example.com/sora-watermarked.mp4"
+    arguments: {
+      "input.videoUrl": "https://example.com/sora-watermarked.mp4"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

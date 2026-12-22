@@ -11,87 +11,92 @@ Raven Tools API wrapper for campaign domains, keywords, competitors, and link-ma
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Profile Info](actions/get-profile-info.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/get-profile-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/get-profile-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (31)
 
 ### Competitor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Competitors](actions/list-competitors.md) | GET | Retrieves competitors for a domain in Raven Tools. |
+| [List Competitors](actions/list-competitors.md) | read | Retrieves competitors for a domain in Raven Tools. |
 
 ### Domain
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Domain](actions/add-domain.md) | POST | Creates a new domain in Raven Tools. |
-| [Get Domain Info](actions/get-domain-info.md) | GET | Retrieves details for a domain in Raven Tools. |
-| [List Domains](actions/list-domains.md) | GET | Retrieves domains from Raven Tools. |
-| [Remove Domain](actions/remove-domain.md) | DELETE | Deletes an existing domain from Raven Tools. |
+| [Add Domain](actions/add-domain.md) | create | Creates a new domain in Raven Tools. |
+| [Get Domain Info](actions/get-domain-info.md) | read | Retrieves details for a domain in Raven Tools. |
+| [List Domains](actions/list-domains.md) | read | Retrieves domains from Raven Tools. |
+| [Remove Domain](actions/remove-domain.md) | delete | Deletes an existing domain from Raven Tools. |
 
 ### Keyword
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Keyword](actions/add-keyword.md) | POST | Creates a new keyword for a domain in Raven Tools. |
-| [List Keywords](actions/list-keywords.md) | GET | Retrieves keywords for a domain in Raven Tools. |
-| [List Keywords With Tags](actions/list-keywords-with-tags.md) | GET | Retrieves keywords and tags for a domain in Raven Tools. |
-| [Remove Keyword](actions/remove-keyword.md) | DELETE | Deletes a keyword from a domain in Raven Tools. |
+| [Add Keyword](actions/add-keyword.md) | create | Creates a new keyword for a domain in Raven Tools. |
+| [List Keywords](actions/list-keywords.md) | read | Retrieves keywords for a domain in Raven Tools. |
+| [List Keywords With Tags](actions/list-keywords-with-tags.md) | read | Retrieves keywords and tags for a domain in Raven Tools. |
+| [Remove Keyword](actions/remove-keyword.md) | delete | Deletes a keyword from a domain in Raven Tools. |
 
 ### Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Activate Link](actions/activate-link.md) | PUT | Updates a link to active in Raven Tools. |
-| [Create Blog Comment Link](actions/create-blog-comment-link.md) | POST | Creates a new blog comment link in Raven Tools. |
-| [Create Competitor Backlink](actions/create-competitor-backlink.md) | POST | Creates a new competitor backlink in Raven Tools. |
-| [Create Link](actions/create-link.md) | POST | Creates a new link in Raven Tools. |
-| [Create Links](actions/create-links.md) | POST | Creates new links in Raven Tools. |
-| [Create Organic Link](actions/create-organic-link.md) | POST | Creates a new organic link in Raven Tools. |
-| [Create Paid Link](actions/create-paid-link.md) | POST | Creates a new paid link in Raven Tools. |
-| [Create Referral Link](actions/create-referral-link.md) | POST | Creates a new referral link in Raven Tools. |
-| [Deactivate Link](actions/deactivate-link.md) | PUT | Updates a link to inactive in Raven Tools. |
-| [Decline Link](actions/decline-link.md) | PUT | Updates a link to declined in Raven Tools. |
-| [Delete Link](actions/delete-link.md) | DELETE | Deletes an existing link from Raven Tools. |
-| [Delete Links](actions/delete-links.md) | DELETE | Deletes existing links from Raven Tools. |
-| [List Links](actions/list-links.md) | GET | Retrieves links for a domain in Raven Tools. |
-| [List Links By Tag](actions/list-links-by-tag.md) | GET | Retrieves links by tag from Raven Tools. |
-| [Queue Link](actions/queue-link.md) | POST | Creates a new queued link in Raven Tools. |
-| [Request Link](actions/request-link.md) | POST | Creates a new requested link in Raven Tools. |
-| [Update Link](actions/update-link.md) | PUT | Updates an existing link in Raven Tools. |
-| [Update Links](actions/update-links.md) | PUT | Updates existing links in Raven Tools. |
+| [Activate Link](actions/activate-link.md) | update | Updates a link to active in Raven Tools. |
+| [Create Blog Comment Link](actions/create-blog-comment-link.md) | create | Creates a new blog comment link in Raven Tools. |
+| [Create Competitor Backlink](actions/create-competitor-backlink.md) | create | Creates a new competitor backlink in Raven Tools. |
+| [Create Link](actions/create-link.md) | create | Creates a new link in Raven Tools. |
+| [Create Links](actions/create-links.md) | create | Creates new links in Raven Tools. |
+| [Create Organic Link](actions/create-organic-link.md) | create | Creates a new organic link in Raven Tools. |
+| [Create Paid Link](actions/create-paid-link.md) | create | Creates a new paid link in Raven Tools. |
+| [Create Referral Link](actions/create-referral-link.md) | create | Creates a new referral link in Raven Tools. |
+| [Deactivate Link](actions/deactivate-link.md) | update | Updates a link to inactive in Raven Tools. |
+| [Decline Link](actions/decline-link.md) | update | Updates a link to declined in Raven Tools. |
+| [Delete Link](actions/delete-link.md) | delete | Deletes an existing link from Raven Tools. |
+| [Delete Links](actions/delete-links.md) | delete | Deletes existing links from Raven Tools. |
+| [List Links](actions/list-links.md) | read | Retrieves links for a domain in Raven Tools. |
+| [List Links By Tag](actions/list-links-by-tag.md) | read | Retrieves links by tag from Raven Tools. |
+| [Queue Link](actions/queue-link.md) | create | Creates a new queued link in Raven Tools. |
+| [Request Link](actions/request-link.md) | create | Creates a new requested link in Raven Tools. |
+| [Update Link](actions/update-link.md) | update | Updates an existing link in Raven Tools. |
+| [Update Links](actions/update-links.md) | update | Updates existing links in Raven Tools. |
 
 ### Link Import
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Upload Links CSV](actions/upload-links-csv.md) | POST | Uploads links from a CSV file to Raven Tools. |
+| [Upload Links CSV](actions/upload-links-csv.md) | create | Uploads links from a CSV file to Raven Tools. |
 
 ### Link Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Link Types](actions/list-link-types.md) | GET | Retrieves link types from Raven Tools. |
+| [List Link Types](actions/list-link-types.md) | read | Retrieves link types from Raven Tools. |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Profile Info](actions/get-profile-info.md) | GET | Retrieves profile details from Raven Tools. |
+| [Get Profile Info](actions/get-profile-info.md) | read | Retrieves profile details from Raven Tools. |
 
 ### Website Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Website Types](actions/list-website-types.md) | GET | Retrieves website types from Raven Tools. |
+| [List Website Types](actions/list-website-types.md) | read | Retrieves website types from Raven Tools. |
 

@@ -3,26 +3,28 @@
 Creates a new contract in Metronome.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/metronome/latest/actions/create-contract
+POST https://connect.mindcloud.co/v2/universal/apps/metronome/actions/create-contract/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Metronome `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Metronome `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/metronome/latest/actions/create-contract" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/metronome/actions/create-contract/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "customerId": "string",
-  "startingAt": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "customerId": "string",
+    "startingAt": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/metronome/latest/actions/create-contract', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/metronome/actions/create-contract/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/metronom
   },
   body: JSON.stringify({
     connectionId,
-    "customerId": "string",
-    "startingAt": "string"
+    arguments: {
+      "customerId": "string",
+      "startingAt": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

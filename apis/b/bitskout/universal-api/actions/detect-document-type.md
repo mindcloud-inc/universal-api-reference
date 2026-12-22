@@ -3,25 +3,27 @@
 Detects a document type with Bitskout.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/bitskout/latest/actions/detect-document-type
+POST https://connect.mindcloud.co/v2/universal/apps/bitskout/actions/detect-document-type/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Bitskout `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Bitskout `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/bitskout/latest/actions/detect-document-type" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bitskout/actions/detect-document-type/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "doctype": "legal"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "doctype": "legal"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/bitskout/latest/actions/detect-document-type', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/bitskout/actions/detect-document-type/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/bitskout
   },
   body: JSON.stringify({
     connectionId,
-    "doctype": "legal"
+    arguments: {
+      "doctype": "legal"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,27 +3,29 @@
 Assigns an item to a channel in Recut URL Shortener.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/recutURLShortener/latest/actions/assign-item-to-channel
+POST https://connect.mindcloud.co/v2/universal/apps/recutURLShortener/actions/assign-item-to-channel/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Recut URL Shortener `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Recut URL Shortener `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/recutURLShortener/latest/actions/assign-item-to-channel" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/recutURLShortener/actions/assign-item-to-channel/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channelid": 1,
-  "type": "links",
-  "itemid": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channelid": 1,
+    "type": "links",
+    "itemid": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/recutURLShortener/latest/actions/assign-item-to-channel', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/recutURLShortener/actions/assign-item-to-channel/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/recutURL
   },
   body: JSON.stringify({
     connectionId,
-    "channelid": 1,
-    "type": "links",
-    "itemid": 1
+    arguments: {
+      "channelid": 1,
+      "type": "links",
+      "itemid": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

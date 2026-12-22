@@ -11,45 +11,50 @@ Launch, share, and manage cloud coding environments
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List AI Agent Models](actions/list-ai-agent-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cloudCLI/latest/actions/list-ai-agent-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloudCLI/actions/list-ai-agent-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (9)
 
 ### Environments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Environment](actions/create-environment.md) | POST | Creates a new environment in Cloud CLI. |
-| [Delete Environment](actions/delete-environment.md) | DELETE | Deletes an existing environment from Cloud CLI. |
-| [Get Environment](actions/get-environment.md) | GET | Retrieves an environment from Cloud CLI. |
-| [List Environments](actions/list-environments.md) | GET | Retrieves environments from Cloud CLI. |
-| [Start Environment](actions/start-environment.md) | PUT | Starts an existing environment in Cloud CLI. |
-| [Stop Environment](actions/stop-environment.md) | PUT | Stops an existing environment in Cloud CLI. |
+| [Create Environment](actions/create-environment.md) | create | Creates a new environment in Cloud CLI. |
+| [Delete Environment](actions/delete-environment.md) | delete | Deletes an existing environment from Cloud CLI. |
+| [Get Environment](actions/get-environment.md) | read | Retrieves an environment from Cloud CLI. |
+| [List Environments](actions/list-environments.md) | read | Retrieves environments from Cloud CLI. |
+| [Start Environment](actions/start-environment.md) | update | Starts an existing environment in Cloud CLI. |
+| [Stop Environment](actions/stop-environment.md) | update | Stops an existing environment in Cloud CLI. |
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List AI Agent Models](actions/list-ai-agent-models.md) | GET | Retrieves supported AI agent models from Cloud CLI. |
+| [List AI Agent Models](actions/list-ai-agent-models.md) | read | Retrieves supported AI agent models from Cloud CLI. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get SSH Credentials](actions/get-ssh-credentials.md) | GET | Retrieves SSH credentials for a Cloud CLI environment. |
+| [Get SSH Credentials](actions/get-ssh-credentials.md) | read | Retrieves SSH credentials for a Cloud CLI environment. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Execute AI Agent](actions/execute-ai-agent.md) | POST | Runs an AI agent in a Cloud CLI environment. |
+| [Execute AI Agent](actions/execute-ai-agent.md) | create | Runs an AI agent in a Cloud CLI environment. |
 

@@ -3,27 +3,29 @@
 Creates a new milestone in Float.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/float/latest/actions/create-milestone
+POST https://connect.mindcloud.co/v2/universal/apps/float/actions/create-milestone/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Float `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Float `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/float/latest/actions/create-milestone" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/float/actions/create-milestone/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "date": "2026-03-18 09:00",
-  "name": "Kickoff",
-  "projectId": "11207922"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "date": "2026-03-18 09:00",
+    "name": "Kickoff",
+    "projectId": "11207922"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/float/latest/actions/create-milestone', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/float/actions/create-milestone/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/float/la
   },
   body: JSON.stringify({
     connectionId,
-    "date": "2026-03-18 09:00",
-    "name": "Kickoff",
-    "projectId": "11207922"
+    arguments: {
+      "date": "2026-03-18 09:00",
+      "name": "Kickoff",
+      "projectId": "11207922"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

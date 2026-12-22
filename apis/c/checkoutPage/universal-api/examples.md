@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Checkout Page connection described 
 Retrieves checkout pages from Checkout Page.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/list-checkout-pages?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/list-checkout-pages/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/list-checkout-pages?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/list-checkout-pages/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -83,17 +92,19 @@ See the full [List Checkout Pages action reference](actions/list-checkout-pages.
 Creates a checkout page in Checkout Page.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/create-checkout-page" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/create-checkout-page/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/checkoutPage/latest/actions/create-checkout-page', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/checkoutPage/actions/create-checkout-page/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -101,7 +112,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/checkout
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen"
+    arguments: {
+      "name": "Ava Chen"
+    }
   })
 });
 

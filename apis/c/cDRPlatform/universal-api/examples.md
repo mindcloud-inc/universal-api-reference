@@ -7,23 +7,36 @@ These examples use the MindCloud API key and CDR Platform connection described i
 Calculates CO2 removal pricing in CDR Platform.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cDRPlatform/latest/actions/calculate-co2-removal-price?connectionId=$CONNECTION_ID&weightUnit=kg&currency=usd&items%5B%5D.methodType=forestation&items%5B%5D.cdrAmount=1000" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cDRPlatform/actions/calculate-co2-removal-price/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "weightUnit": "kg",
+    "currency": "usd",
+    "items[].methodType": "forestation",
+    "items[].cdrAmount": "1000"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "weightUnit": "kg",
-  "currency": "usd",
-  "items[].methodType": "forestation",
-  "items[].cdrAmount": "1000"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cDRPlatform/latest/actions/calculate-co2-removal-price?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cDRPlatform/actions/calculate-co2-removal-price/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "weightUnit": "kg",
+      "currency": "usd",
+      "items[].methodType": "forestation",
+      "items[].cdrAmount": "1000"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,20 +76,22 @@ See the full [Calculate CO2 Removal Price action reference](actions/calculate-co
 Creates a CO2 removal purchase in CDR Platform.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cDRPlatform/latest/actions/purchase-co2-removal" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cDRPlatform/actions/purchase-co2-removal/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "weightUnit": "kg",
-  "currency": "usd",
-  "items[].methodType": "forestation",
-  "items[].cdrAmount": "1000"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "weightUnit": "kg",
+    "currency": "usd",
+    "items[].methodType": "forestation",
+    "items[].cdrAmount": "1000"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cDRPlatform/latest/actions/purchase-co2-removal', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cDRPlatform/actions/purchase-co2-removal/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -84,10 +99,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cDRPlatf
   },
   body: JSON.stringify({
     connectionId,
-    "weightUnit": "kg",
-    "currency": "usd",
-    "items[].methodType": "forestation",
-    "items[].cdrAmount": "1000"
+    arguments: {
+      "weightUnit": "kg",
+      "currency": "usd",
+      "items[].methodType": "forestation",
+      "items[].cdrAmount": "1000"
+    }
   })
 });
 

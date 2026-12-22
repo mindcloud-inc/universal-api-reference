@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Paystack connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/paystack/latest/actions/list-transactions?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paystack/actions/list-transactions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/paystack/latest/actions/list-transactions?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paystack/actions/list-transactions/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -60,17 +69,19 @@ See the full [List Transactions action reference](actions/list-transactions.md),
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/paystack/latest/actions/create-customer" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/paystack/actions/create-customer/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/paystack/latest/actions/create-customer', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/paystack/actions/create-customer/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -78,7 +89,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/paystack
   },
   body: JSON.stringify({
     connectionId,
-    "email": "ava@example.com"
+    arguments: {
+      "email": "ava@example.com"
+    }
   })
 });
 

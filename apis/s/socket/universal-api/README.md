@@ -11,282 +11,287 @@ Socket: Manage dependencies, scans, alerts, policies, and repositories
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Quota](actions/get-quota.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/socket/latest/actions/get-quota?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/socket/actions/get-quota/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (91)
 
 ### Alert
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Alerts](actions/list-alerts.md) | GET | Retrieves latest organization alerts from Socket. |
+| [List Alerts](actions/list-alerts.md) | read | Retrieves latest organization alerts from Socket. |
 
 ### Alert Triage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Alert Triage](actions/delete-alert-triage.md) | DELETE | Deletes an existing alert triage rule from Socket. |
-| [List Alert Triage](actions/list-alert-triage.md) | GET | Retrieves organization alert triage rules from Socket. |
-| [Update Alert Triage](actions/update-alert-triage.md) | PUT | Creates or updates alert triage rules in Socket. |
+| [Delete Alert Triage](actions/delete-alert-triage.md) | delete | Deletes an existing alert triage rule from Socket. |
+| [List Alert Triage](actions/list-alert-triage.md) | read | Retrieves organization alert triage rules from Socket. |
+| [Update Alert Triage](actions/update-alert-triage.md) | update | Creates or updates alert triage rules in Socket. |
 
 ### Alert Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Alert Types Metadata](actions/get-alert-types-metadata.md) | POST | Retrieves alert type metadata from Socket. |
+| [Get Alert Types Metadata](actions/get-alert-types-metadata.md) | create | Retrieves alert type metadata from Socket. |
 
 ### Api Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create API Token](actions/create-api-token.md) | POST | Creates a new API token in Socket. |
-| [List API Tokens](actions/list-api-tokens.md) | GET | Retrieves organization API tokens from Socket. |
-| [Revoke API Token](actions/revoke-api-token.md) | DELETE | Revokes an existing API token in Socket. |
-| [Rotate API Token](actions/rotate-api-token.md) | PUT | Rotates an existing API token in Socket. |
-| [Update API Token](actions/update-api-token.md) | PUT | Updates an existing API token in Socket. |
+| [Create API Token](actions/create-api-token.md) | create | Creates a new API token in Socket. |
+| [List API Tokens](actions/list-api-tokens.md) | read | Retrieves organization API tokens from Socket. |
+| [Revoke API Token](actions/revoke-api-token.md) | delete | Revokes an existing API token in Socket. |
+| [Rotate API Token](actions/rotate-api-token.md) | update | Rotates an existing API token in Socket. |
+| [Update API Token](actions/update-api-token.md) | update | Updates an existing API token in Socket. |
 
 ### Audit Log Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Audit Log Events](actions/get-audit-log-events.md) | GET | Retrieves audit log events from Socket. |
+| [Get Audit Log Events](actions/get-audit-log-events.md) | read | Retrieves audit log events from Socket. |
 
 ### Dependency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Dependencies](actions/search-dependencies.md) | GET | Finds dependencies used in Socket by search criteria. |
+| [Search Dependencies](actions/search-dependencies.md) | read | Finds dependencies used in Socket by search criteria. |
 
 ### Dependency Snapshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dependencies Snapshot](actions/create-dependencies-snapshot.md) | POST | Creates a dependency snapshot in Socket. |
+| [Create Dependencies Snapshot](actions/create-dependencies-snapshot.md) | create | Creates a dependency snapshot in Socket. |
 
 ### Diff Scan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Diff Scan from IDs](actions/create-diff-scan-from-ids.md) | POST | Creates a diff scan in Socket from scan IDs. |
-| [Create Diff Scan from Repository](actions/create-diff-scan-from-repository.md) | POST | Creates a diff scan in Socket from a repository. |
-| [Delete Diff Scan](actions/delete-diff-scan.md) | DELETE | Deletes an existing diff scan from Socket. |
-| [Get Diff Scan](actions/get-diff-scan.md) | GET | Retrieves a diff scan from Socket. |
-| [Get Diff Scan GFM](actions/get-diff-scan-gfm.md) | GET | Retrieves a diff scan as GitHub Flavored Markdown from Socket. |
-| [List Diff Scans](actions/list-diff-scans.md) | GET | Retrieves organization diff scans from Socket. |
+| [Create Diff Scan from IDs](actions/create-diff-scan-from-ids.md) | create | Creates a diff scan in Socket from scan IDs. |
+| [Create Diff Scan from Repository](actions/create-diff-scan-from-repository.md) | create | Creates a diff scan in Socket from a repository. |
+| [Delete Diff Scan](actions/delete-diff-scan.md) | delete | Deletes an existing diff scan from Socket. |
+| [Get Diff Scan](actions/get-diff-scan.md) | read | Retrieves a diff scan from Socket. |
+| [Get Diff Scan GFM](actions/get-diff-scan-gfm.md) | read | Retrieves a diff scan as GitHub Flavored Markdown from Socket. |
+| [List Diff Scans](actions/list-diff-scans.md) | read | Retrieves organization diff scans from Socket. |
 
 ### Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export CycloneDX SBOM](actions/export-cyclonedx-sbom.md) | GET | Exports a Socket SBOM in CycloneDX format. |
-| [Export OpenVEX](actions/export-openvex.md) | GET | Exports OpenVEX vulnerability data from Socket. |
-| [Export SPDX SBOM](actions/export-spdx-sbom.md) | GET | Exports a Socket SBOM in SPDX format. |
+| [Export CycloneDX SBOM](actions/export-cyclonedx-sbom.md) | read | Exports a Socket SBOM in CycloneDX format. |
+| [Export OpenVEX](actions/export-openvex.md) | read | Exports OpenVEX vulnerability data from Socket. |
+| [Export SPDX SBOM](actions/export-spdx-sbom.md) | read | Exports a Socket SBOM in SPDX format. |
 
 ### Fix
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Fetch Fixes](actions/fetch-fixes.md) | GET | Retrieves available vulnerability fixes from Socket. |
+| [Fetch Fixes](actions/fetch-fixes.md) | read | Retrieves available vulnerability fixes from Socket. |
 
 ### Full Scan
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Full Scan](actions/create-full-scan.md) | POST | Creates a new full scan in Socket. |
-| [Create Full Scan from Archive](actions/create-full-scan-from-archive.md) | POST | Creates a full scan in Socket from an archive. |
-| [Delete Full Scan](actions/delete-full-scan.md) | DELETE | Deletes an existing full scan from Socket. |
-| [Download Full Scan Files Tar](actions/download-full-scan-files-tar.md) | GET | Downloads a full scan tarball from Socket. |
-| [Export Full Scan CSV](actions/export-full-scan-csv.md) | GET | Exports full scan alerts from Socket as CSV. |
-| [Export Full Scan PDF](actions/export-full-scan-pdf.md) | GET | Exports full scan alerts from Socket as PDF. |
-| [Get Full Scan Diff](actions/get-full-scan-diff.md) | GET | Retrieves a full scan diff from Socket. |
-| [Get Full Scan Diff GFM](actions/get-full-scan-diff-gfm.md) | GET | Retrieves a full scan diff as GitHub Flavored Markdown from Socket. |
-| [Get Full Scan Metadata](actions/get-full-scan-metadata.md) | GET | Retrieves full scan metadata from Socket. |
-| [List Alert Full Scans](actions/list-alert-full-scans.md) | GET | Retrieves full scans associated with alerts from Socket. |
-| [List Full Scans](actions/list-full-scans.md) | GET | Retrieves organization full scans from Socket. |
-| [Rescan Full Scan](actions/rescan-full-scan.md) | PUT | Rescans an existing full scan in Socket. |
-| [Stream Full Scan](actions/stream-full-scan.md) | GET | Streams full scan artifacts from Socket. |
+| [Create Full Scan](actions/create-full-scan.md) | create | Creates a new full scan in Socket. |
+| [Create Full Scan from Archive](actions/create-full-scan-from-archive.md) | create | Creates a full scan in Socket from an archive. |
+| [Delete Full Scan](actions/delete-full-scan.md) | delete | Deletes an existing full scan from Socket. |
+| [Download Full Scan Files Tar](actions/download-full-scan-files-tar.md) | read | Downloads a full scan tarball from Socket. |
+| [Export Full Scan CSV](actions/export-full-scan-csv.md) | read | Exports full scan alerts from Socket as CSV. |
+| [Export Full Scan PDF](actions/export-full-scan-pdf.md) | read | Exports full scan alerts from Socket as PDF. |
+| [Get Full Scan Diff](actions/get-full-scan-diff.md) | read | Retrieves a full scan diff from Socket. |
+| [Get Full Scan Diff GFM](actions/get-full-scan-diff-gfm.md) | read | Retrieves a full scan diff as GitHub Flavored Markdown from Socket. |
+| [Get Full Scan Metadata](actions/get-full-scan-metadata.md) | read | Retrieves full scan metadata from Socket. |
+| [List Alert Full Scans](actions/list-alert-full-scans.md) | read | Retrieves full scans associated with alerts from Socket. |
+| [List Full Scans](actions/list-full-scans.md) | read | Retrieves organization full scans from Socket. |
+| [Rescan Full Scan](actions/rescan-full-scan.md) | update | Rescans an existing full scan in Socket. |
+| [Stream Full Scan](actions/stream-full-scan.md) | read | Streams full scan artifacts from Socket. |
 
 ### Historical Alert
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trend of Historical Alerts](actions/get-trend-of-historical-alerts.md) | GET | Retrieves historical alert trends from Socket. |
-| [List Historical Alerts](actions/list-historical-alerts.md) | GET | Retrieves historical organization alerts from Socket. |
+| [Get Trend of Historical Alerts](actions/get-trend-of-historical-alerts.md) | read | Retrieves historical alert trends from Socket. |
+| [List Historical Alerts](actions/list-historical-alerts.md) | read | Retrieves historical organization alerts from Socket. |
 
 ### Historical Dependency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trend of Historical Dependencies](actions/get-trend-of-historical-dependencies.md) | GET | Retrieves historical dependency trends from Socket. |
+| [Get Trend of Historical Dependencies](actions/get-trend-of-historical-dependencies.md) | read | Retrieves historical dependency trends from Socket. |
 
 ### Historical Snapshot
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Historical Snapshots](actions/list-historical-snapshots.md) | GET | Retrieves historical organization snapshots from Socket. |
-| [Start Historical Data Snapshot Job](actions/start-historical-data-snapshot-job.md) | POST | Starts a historical data snapshot job in Socket. |
+| [List Historical Snapshots](actions/list-historical-snapshots.md) | read | Retrieves historical organization snapshots from Socket. |
+| [Start Historical Data Snapshot Job](actions/start-historical-data-snapshot-job.md) | create | Starts a historical data snapshot job in Socket. |
 
 ### Integration Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Integration Events](actions/get-integration-events.md) | GET | Retrieves organization integration events from Socket. |
+| [Get Integration Events](actions/get-integration-events.md) | read | Retrieves organization integration events from Socket. |
 
 ### License Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get License Metadata](actions/get-license-metadata.md) | POST | Retrieves license metadata records from Socket. |
+| [Get License Metadata](actions/get-license-metadata.md) | create | Retrieves license metadata records from Socket. |
 
 ### License Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Compare License Data with Policy](actions/compare-license-data-with-policy.md) | PUT | Compares package license data with a Socket policy. |
-| [Get License Policy](actions/get-license-policy.md) | GET | Retrieves an organization license policy from Socket. |
-| [Get Organization License Policy](actions/get-organization-license-policy.md) | GET | Retrieves a deprecated organization license policy from Socket. |
-| [Saturate License Policy](actions/saturate-license-policy.md) | PUT | Retrieves a saturated Socket license policy. |
-| [Update License Policy](actions/update-license-policy.md) | PUT | Updates an organization license policy in Socket. |
+| [Compare License Data with Policy](actions/compare-license-data-with-policy.md) | update | Compares package license data with a Socket policy. |
+| [Get License Policy](actions/get-license-policy.md) | read | Retrieves an organization license policy from Socket. |
+| [Get Organization License Policy](actions/get-organization-license-policy.md) | read | Retrieves a deprecated organization license policy from Socket. |
+| [Saturate License Policy](actions/saturate-license-policy.md) | update | Retrieves a saturated Socket license policy. |
+| [Update License Policy](actions/update-license-policy.md) | update | Updates an organization license policy in Socket. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves organizations associated with your Socket token. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves organizations associated with your Socket token. |
 
 ### Organization Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Analytics](actions/get-organization-analytics.md) | GET | Retrieves organization analytics data from Socket. |
+| [Get Organization Analytics](actions/get-organization-analytics.md) | read | Retrieves organization analytics data from Socket. |
 
 ### Package
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Packages by PURL](actions/get-packages-by-purl.md) | GET | Retrieves packages by PURL from Socket. |
-| [Get Packages by PURL for Organization](actions/get-packages-by-purl-for-organization.md) | GET | Retrieves packages by PURL for a Socket organization. |
+| [Get Packages by PURL](actions/get-packages-by-purl.md) | read | Retrieves packages by PURL from Socket. |
+| [Get Packages by PURL for Organization](actions/get-packages-by-purl-for-organization.md) | read | Retrieves packages by PURL for a Socket organization. |
 
 ### Package Issue
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Issues by Package](actions/get-issues-by-package.md) | GET | Retrieves package issue details from Socket. |
+| [Get Issues by Package](actions/get-issues-by-package.md) | read | Retrieves package issue details from Socket. |
 
 ### Package Score
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Score by Package](actions/get-score-by-package.md) | GET | Retrieves a package score from Socket. |
+| [Get Score by Package](actions/get-score-by-package.md) | read | Retrieves a package score from Socket. |
 
 ### Quota
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Quota](actions/get-quota.md) | GET | Retrieves current API quota details from Socket. |
+| [Get Quota](actions/get-quota.md) | read | Retrieves current API quota details from Socket. |
 
 ### Report
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Report](actions/delete-report.md) | DELETE | Deletes an existing report from Socket. |
-| [Get Report Supported Files](actions/get-report-supported-files.md) | GET | Retrieves supported report files from Socket. |
-| [List Reports](actions/list-reports.md) | GET | Retrieves uploaded analysis reports from Socket. |
-| [Upload Report](actions/upload-report.md) | POST | Uploads an analysis report to Socket. |
-| [View Report](actions/view-report.md) | GET | Retrieves an uploaded report from Socket. |
+| [Delete Report](actions/delete-report.md) | delete | Deletes an existing report from Socket. |
+| [Get Report Supported Files](actions/get-report-supported-files.md) | read | Retrieves supported report files from Socket. |
+| [List Reports](actions/list-reports.md) | read | Retrieves uploaded analysis reports from Socket. |
+| [Upload Report](actions/upload-report.md) | create | Uploads an analysis report to Socket. |
+| [View Report](actions/view-report.md) | read | Retrieves an uploaded report from Socket. |
 
 ### Repository
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Repository](actions/create-repository.md) | POST | Creates a new repository in Socket. |
-| [Delete Repository](actions/delete-repository.md) | DELETE | Deletes an existing repository from Socket. |
-| [Get Repository](actions/get-repository.md) | GET | Retrieves detailed repository data from Socket. |
-| [List GitHub Repositories](actions/list-git-hub-repositories.md) | GET | Retrieves GitHub repositories available in Socket. |
-| [List Repositories](actions/list-repositories.md) | GET | Retrieves organization repositories available in Socket. |
-| [Update Repository](actions/update-repository.md) | PUT | Updates an existing repository in Socket. |
+| [Create Repository](actions/create-repository.md) | create | Creates a new repository in Socket. |
+| [Delete Repository](actions/delete-repository.md) | delete | Deletes an existing repository from Socket. |
+| [Get Repository](actions/get-repository.md) | read | Retrieves detailed repository data from Socket. |
+| [List GitHub Repositories](actions/list-git-hub-repositories.md) | read | Retrieves GitHub repositories available in Socket. |
+| [List Repositories](actions/list-repositories.md) | read | Retrieves organization repositories available in Socket. |
+| [Update Repository](actions/update-repository.md) | update | Updates an existing repository in Socket. |
 
 ### Repository Analytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Repository Analytics](actions/get-repository-analytics.md) | GET | Retrieves repository analytics data from Socket. |
+| [Get Repository Analytics](actions/get-repository-analytics.md) | read | Retrieves repository analytics data from Socket. |
 
 ### Repository Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Associate Repository Label](actions/associate-repository-label.md) | PUT | Associates a repository label with a Socket repository. |
-| [Create Repository Label](actions/create-repository-label.md) | POST | Creates a new repository label in Socket. |
-| [Delete Repository Label](actions/delete-repository-label.md) | DELETE | Deletes an existing repository label from Socket. |
-| [Disassociate Repository Label](actions/disassociate-repository-label.md) | PUT | Disassociates a repository label from a Socket repository. |
-| [Get Repository Label](actions/get-repository-label.md) | GET | Retrieves a repository label from Socket. |
-| [List Repository Labels](actions/list-repository-labels.md) | GET | Retrieves repository labels configured in Socket. |
-| [Update Repository Label](actions/update-repository-label.md) | PUT | Updates an existing repository label in Socket. |
+| [Associate Repository Label](actions/associate-repository-label.md) | update | Associates a repository label with a Socket repository. |
+| [Create Repository Label](actions/create-repository-label.md) | create | Creates a new repository label in Socket. |
+| [Delete Repository Label](actions/delete-repository-label.md) | delete | Deletes an existing repository label from Socket. |
+| [Disassociate Repository Label](actions/disassociate-repository-label.md) | update | Disassociates a repository label from a Socket repository. |
+| [Get Repository Label](actions/get-repository-label.md) | read | Retrieves a repository label from Socket. |
+| [List Repository Labels](actions/list-repository-labels.md) | read | Retrieves repository labels configured in Socket. |
+| [Update Repository Label](actions/update-repository-label.md) | update | Updates an existing repository label in Socket. |
 
 ### Repository Label Setting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Repository Label Setting](actions/delete-repository-label-setting.md) | DELETE | Deletes an existing repository label setting from Socket. |
-| [Get Repository Label Setting](actions/get-repository-label-setting.md) | GET | Retrieves a repository label setting from Socket. |
-| [Update Repository Label Setting](actions/update-repository-label-setting.md) | PUT | Updates an existing repository label setting in Socket. |
+| [Delete Repository Label Setting](actions/delete-repository-label-setting.md) | delete | Deletes an existing repository label setting from Socket. |
+| [Get Repository Label Setting](actions/get-repository-label-setting.md) | read | Retrieves a repository label setting from Socket. |
+| [Update Repository Label Setting](actions/update-repository-label-setting.md) | update | Updates an existing repository label setting in Socket. |
 
 ### Security Policy
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Security Policy](actions/get-security-policy.md) | GET | Retrieves an organization security policy from Socket. |
-| [Update Security Policy](actions/update-security-policy.md) | PUT | Updates an organization security policy in Socket. |
+| [Get Security Policy](actions/get-security-policy.md) | read | Retrieves an organization security policy from Socket. |
+| [Update Security Policy](actions/update-security-policy.md) | update | Updates an organization security policy in Socket. |
 
 ### Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Settings](actions/calculate-settings.md) | POST | Retrieves current settings for requested Socket organizations. |
+| [Calculate Settings](actions/calculate-settings.md) | create | Retrieves current settings for requested Socket organizations. |
 
 ### Socket Basics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Socket Basics Config](actions/get-socket-basics-config.md) | GET | Retrieves Socket Basics configuration from Socket. |
+| [Get Socket Basics Config](actions/get-socket-basics-config.md) | read | Retrieves Socket Basics configuration from Socket. |
 
 ### Supported Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Supported Files](actions/get-supported-files.md) | GET | Retrieves supported full scan files from Socket. |
+| [Get Supported Files](actions/get-supported-files.md) | read | Retrieves supported full scan files from Socket. |
 
 ### Telemetry Config
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Telemetry Config](actions/get-telemetry-config.md) | GET | Retrieves an organization telemetry configuration from Socket. |
-| [Update Telemetry Config](actions/update-telemetry-config.md) | PUT | Updates an organization telemetry configuration in Socket. |
+| [Get Telemetry Config](actions/get-telemetry-config.md) | read | Retrieves an organization telemetry configuration from Socket. |
+| [Update Telemetry Config](actions/update-telemetry-config.md) | update | Updates an organization telemetry configuration in Socket. |
 
 ### Threat Feed
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Threat Feed Items](actions/get-threat-feed-items.md) | GET | Retrieves deprecated threat feed items from Socket. |
-| [Get Threat Feed Items for Organization](actions/get-threat-feed-items-for-organization.md) | GET | Retrieves organization threat feed items from Socket. |
+| [Get Threat Feed Items](actions/get-threat-feed-items.md) | read | Retrieves deprecated threat feed items from Socket. |
+| [Get Threat Feed Items for Organization](actions/get-threat-feed-items-for-organization.md) | read | Retrieves organization threat feed items from Socket. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Socket. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Socket. |
-| [Get Webhook](actions/get-webhook.md) | GET | Retrieves a configured webhook from Socket. |
-| [List Webhooks](actions/list-webhooks.md) | GET | Retrieves configured organization webhooks from Socket. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Socket. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Socket. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Socket. |
+| [Get Webhook](actions/get-webhook.md) | read | Retrieves a configured webhook from Socket. |
+| [List Webhooks](actions/list-webhooks.md) | read | Retrieves configured organization webhooks from Socket. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Socket. |
 

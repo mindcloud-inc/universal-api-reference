@@ -3,29 +3,31 @@
 Creates a new fiat charge in Poof.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/poof/latest/actions/create-charge
+POST https://connect.mindcloud.co/v2/universal/apps/poof/actions/create-charge/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Poof `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Poof `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/poof/latest/actions/create-charge" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/poof/actions/create-charge/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "amount": "15",
-  "payment": "paypal",
-  "currency": "usd",
-  "redirect_url": "https://www.poof.io",
-  "success_url": "https://www.poof.io/success"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "amount": "15",
+    "payment": "paypal",
+    "currency": "usd",
+    "redirect_url": "https://www.poof.io",
+    "success_url": "https://www.poof.io/success"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/poof/latest/actions/create-charge', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/poof/actions/create-charge/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/poof/lat
   },
   body: JSON.stringify({
     connectionId,
-    "amount": "15",
-    "payment": "paypal",
-    "currency": "usd",
-    "redirect_url": "https://www.poof.io",
-    "success_url": "https://www.poof.io/success"
+    arguments: {
+      "amount": "15",
+      "payment": "paypal",
+      "currency": "usd",
+      "redirect_url": "https://www.poof.io",
+      "success_url": "https://www.poof.io/success"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

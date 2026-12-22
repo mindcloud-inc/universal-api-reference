@@ -3,35 +3,39 @@
 Updates an existing agent in Google Dialogflow.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/update-agent
+POST https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/update-agent/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Dialogflow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Dialogflow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/update-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/update-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "projects/my-project/locations/global/agents/agent-id",
-  "body": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "projects/my-project/locations/global/agents/agent-id",
+    "body": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/update-agent', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/update-agent/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "name": "projects/my-project/locations/global/agents/agent-id",
-    "body": "[object Object]"
+    arguments: {
+      "name": "projects/my-project/locations/global/agents/agent-id",
+      "body": "[object Object]"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

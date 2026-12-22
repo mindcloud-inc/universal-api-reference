@@ -3,31 +3,33 @@
 Updates an app endpoint log streaming config in Couchbase Capella.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/couchbaseCapella/latest/actions/put-app-endpoint-log-streaming-config
+POST https://connect.mindcloud.co/v2/universal/apps/couchbaseCapella/actions/put-app-endpoint-log-streaming-config/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Couchbase Capella `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Couchbase Capella `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/couchbaseCapella/latest/actions/put-app-endpoint-log-streaming-config" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/couchbaseCapella/actions/put-app-endpoint-log-streaming-config/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/couchbaseCapella/latest/actions/put-app-endpoint-log-streaming-config', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/couchbaseCapella/actions/put-app-endpoint-log-streaming-config/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

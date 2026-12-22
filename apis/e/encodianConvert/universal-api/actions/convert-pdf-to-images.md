@@ -3,26 +3,28 @@
 Creates image files from a PDF in Encodian - Convert.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-pdf-to-images
+POST https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-pdf-to-images/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian - Convert `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian - Convert `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-pdf-to-images" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-pdf-to-images/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "fileContent": "string",
-  "imageFormat": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "fileContent": "string",
+    "imageFormat": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianConvert/latest/actions/convert-pdf-to-images', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianConvert/actions/convert-pdf-to-images/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "fileContent": "string",
-    "imageFormat": "string"
+    arguments: {
+      "fileContent": "string",
+      "imageFormat": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

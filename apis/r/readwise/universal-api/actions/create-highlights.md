@@ -3,28 +3,30 @@
 Creates new highlights in the Readwise library.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/readwise/latest/actions/create-highlights
+POST https://connect.mindcloud.co/v2/universal/apps/readwise/actions/create-highlights/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Readwise `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Readwise `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/readwise/latest/actions/create-highlights" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/readwise/actions/create-highlights/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "highlights[]": [
-    {}
-  ],
-  "highlights[].text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "highlights[]": [
+      {}
+    ],
+    "highlights[].text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/readwise/latest/actions/create-highlights', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/readwise/actions/create-highlights/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/readwise
   },
   body: JSON.stringify({
     connectionId,
-    "highlights[]": [{}],
-    "highlights[].text": "string"
+    arguments: {
+      "highlights[]": [{}],
+      "highlights[].text": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

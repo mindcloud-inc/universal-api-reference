@@ -10,56 +10,61 @@ Connect employees, share updates, and find workplace information
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Enterprise Users](actions/list-enterprise-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jostle/latest/actions/list-enterprise-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jostle/actions/list-enterprise-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (10)
 
 ### Task
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task](actions/create-task.md) | POST |  |
-| [Create Tasks for Many Assignees](actions/create-tasks-for-many-assignees.md) | POST |  |
-| [Get Task](actions/get-task.md) | GET |  |
-| [Update Task](actions/update-task.md) | PUT |  |
+| [Create Task](actions/create-task.md) | create |  |
+| [Create Tasks for Many Assignees](actions/create-tasks-for-many-assignees.md) | create |  |
+| [Get Task](actions/get-task.md) | read |  |
+| [Update Task](actions/update-task.md) | update |  |
 
 ### Task Comment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Comment on Task](actions/comment-on-task.md) | POST |  |
-| [List Task Comments](actions/list-task-comments.md) | GET |  |
+| [Comment on Task](actions/comment-on-task.md) | create |  |
+| [List Task Comments](actions/list-task-comments.md) | read |  |
 
 ### Task Comment Attachment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Attach File to Task Comment](actions/attach-file-to-task-comment.md) | POST |  |
+| [Attach File to Task Comment](actions/attach-file-to-task-comment.md) | create |  |
 
 ### Task Preset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Presets](actions/list-presets.md) | GET |  |
+| [List Presets](actions/list-presets.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Enterprise Users](actions/list-enterprise-users.md) | GET |  |
+| [List Enterprise Users](actions/list-enterprise-users.md) | read |  |
 
 ### User Task Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Set User Status](actions/set-user-status.md) | PUT |  |
+| [Set User Status](actions/set-user-status.md) | update |  |
 

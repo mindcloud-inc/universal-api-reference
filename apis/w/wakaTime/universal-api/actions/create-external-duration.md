@@ -3,31 +3,33 @@
 Creates or updates an external duration in WakaTime by external ID.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/wakaTime/latest/actions/create-external-duration
+POST https://connect.mindcloud.co/v2/universal/apps/wakaTime/actions/create-external-duration/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WakaTime `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WakaTime `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/wakaTime/latest/actions/create-external-duration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/wakaTime/actions/create-external-duration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/wakaTime/latest/actions/create-external-duration', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/wakaTime/actions/create-external-duration/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Workflowy connection described in [
 Retrieves available targets from the Workflowy account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/workflowy/latest/actions/list-targets?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/workflowy/actions/list-targets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/workflowy/latest/actions/list-targets?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/workflowy/actions/list-targets/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,25 +55,29 @@ See the full [List Targets action reference](actions/list-targets.md), or [try i
 Marks a Workflowy node as completed.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/workflowy/latest/actions/complete-node" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/workflowy/actions/complete-node/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/workflowy/latest/actions/complete-node', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/workflowy/actions/complete-node/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

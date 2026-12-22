@@ -3,25 +3,27 @@
 Streams synthesized speech from Hume AI as an audio file.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/humeAI/latest/actions/stream-speech-file
+POST https://connect.mindcloud.co/v2/universal/apps/humeAI/actions/stream-speech-file/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Hume AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Hume AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/humeAI/latest/actions/stream-speech-file" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/humeAI/actions/stream-speech-file/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "utterances[0].text": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "utterances[0].text": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/humeAI/latest/actions/stream-speech-file', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/humeAI/actions/stream-speech-file/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/humeAI/l
   },
   body: JSON.stringify({
     connectionId,
-    "utterances[0].text": "string"
+    arguments: {
+      "utterances[0].text": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,28 +3,38 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/retrieve-purchase
+POST https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/retrieve-purchase/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SureCart `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SureCart `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/retrieve-purchase?connectionId=$CONNECTION_ID&id=bf93f41e-bd59-4540-a9c1-f1f3b4f5bf8d" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/retrieve-purchase/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "bf93f41e-bd59-4540-a9c1-f1f3b4f5bf8d"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "bf93f41e-bd59-4540-a9c1-f1f3b4f5bf8d"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sureCart/latest/actions/retrieve-purchase?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sureCart/actions/retrieve-purchase/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "bf93f41e-bd59-4540-a9c1-f1f3b4f5bf8d"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

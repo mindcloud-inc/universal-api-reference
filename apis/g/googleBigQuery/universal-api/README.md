@@ -10,19 +10,21 @@ Google BigQuery through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Query](actions/query.md):
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/googleBigQuery/latest/actions/query" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleBigQuery/actions/query/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "string"
+  }
 }'
 ```
 
@@ -30,7 +32,7 @@ curl -X PUT "https://connect.mindcloud.co/v1/universal/googleBigQuery/latest/act
 
 ### Query
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query](actions/query.md) | PUT |  |
+| [Query](actions/query.md) | update |  |
 

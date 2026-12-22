@@ -3,39 +3,43 @@
 Updates a stakeholder for a document in Mifiel.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/mifiel/latest/actions/update-stakeholder
+POST https://connect.mindcloud.co/v2/universal/apps/mifiel/actions/update-stakeholder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mifiel `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mifiel `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/mifiel/latest/actions/update-stakeholder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mifiel/actions/update-stakeholder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string",
-  "id": "string",
-  "email": "ava@example.com",
-  "type": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string",
+    "id": "string",
+    "email": "ava@example.com",
+    "type": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mifiel/latest/actions/update-stakeholder', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mifiel/actions/update-stakeholder/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "documentId": "string",
-    "id": "string",
-    "email": "ava@example.com",
-    "type": "string"
+    arguments: {
+      "documentId": "string",
+      "id": "string",
+      "email": "ava@example.com",
+      "type": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

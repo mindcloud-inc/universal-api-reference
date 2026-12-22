@@ -3,28 +3,30 @@
 Creates a signal in Das Keyboard 5Q.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/dasKeyboard5Q/latest/actions/create-signal
+POST https://connect.mindcloud.co/v2/universal/apps/dasKeyboard5Q/actions/create-signal/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Das Keyboard 5Q `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Das Keyboard 5Q `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/dasKeyboard5Q/latest/actions/create-signal" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dasKeyboard5Q/actions/create-signal/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Apple Stock Increase",
-  "zoneId": "KEY_Q",
-  "color": "#FF0000",
-  "pid": "DK5QPID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Apple Stock Increase",
+    "zoneId": "KEY_Q",
+    "color": "#FF0000",
+    "pid": "DK5QPID"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/dasKeyboard5Q/latest/actions/create-signal', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/dasKeyboard5Q/actions/create-signal/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/dasKeybo
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Apple Stock Increase",
-    "zoneId": "KEY_Q",
-    "color": "#FF0000",
-    "pid": "DK5QPID"
+    arguments: {
+      "name": "Apple Stock Increase",
+      "zoneId": "KEY_Q",
+      "color": "#FF0000",
+      "pid": "DK5QPID"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

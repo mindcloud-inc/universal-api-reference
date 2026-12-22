@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Flotiq connection described in [aut
 Retrieves your current Flotiq authentication context.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/flotiq/latest/actions/get-auth-context?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flotiq/actions/get-auth-context/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/flotiq/latest/actions/get-auth-context?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flotiq/actions/get-auth-context/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -48,27 +55,31 @@ See the full [Get Auth Context action reference](actions/get-auth-context.md), o
 Archives a content object in Flotiq.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/flotiq/latest/actions/archive-content-object" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/flotiq/actions/archive-content-object/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/flotiq/latest/actions/archive-content-object', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/flotiq/actions/archive-content-object/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "id": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "id": "string"
+    }
   })
 });
 

@@ -7,20 +7,30 @@ These examples use the MindCloud API key and EmailVerify.io connection described
 Validates an email address with EmailVerify.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emailVerifyio/latest/actions/validate-email?connectionId=$CONNECTION_ID&email=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailVerifyio/actions/validate-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "ava@example.com"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "email": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/emailVerifyio/latest/actions/validate-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emailVerifyio/actions/validate-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "email": "ava@example.com"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,18 +59,20 @@ See the full [Validate Email action reference](actions/validate-email.md), or [t
 Creates a bulk verification task in EmailVerify.io.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/emailVerifyio/latest/actions/start-bulk-verification-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailVerifyio/actions/start-bulk-verification-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "emailBatch": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "emailBatch": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/emailVerifyio/latest/actions/start-bulk-verification-task', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/emailVerifyio/actions/start-bulk-verification-task/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,8 +80,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/emailVer
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "emailBatch": {}
+    arguments: {
+      "title": "string",
+      "emailBatch": {}
+    }
   })
 });
 

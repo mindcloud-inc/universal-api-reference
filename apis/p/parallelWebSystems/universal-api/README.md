@@ -11,129 +11,134 @@ Parallel Web Systems provides AI-powered web search, extraction, task execution,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Monitors](actions/list-monitors.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/parallelWebSystems/latest/actions/list-monitors?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/parallelWebSystems/actions/list-monitors/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (33)
 
 ### Chat Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chat Completions](actions/chat-completions.md) | POST |  |
+| [Chat Completions](actions/chat-completions.md) | create |  |
 
 ### Event Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Event Group](actions/retrieve-event-group.md) | GET |  |
+| [Retrieve Event Group](actions/retrieve-event-group.md) | read |  |
 
 ### Extraction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract](actions/extract.md) | POST |  |
+| [Extract](actions/extract.md) | create |  |
 
 ### Findall Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Stream FindAll Events](actions/stream-find-all-events.md) | GET |  |
+| [Stream FindAll Events](actions/stream-find-all-events.md) | read |  |
 
 ### Findall Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Enrichment to FindAll Run](actions/add-enrichment-to-find-all-run.md) | PUT |  |
-| [Cancel FindAll Run](actions/cancel-find-all-run.md) | PUT |  |
-| [Create FindAll Run](actions/create-find-all-run.md) | POST |  |
-| [Extend FindAll Run](actions/extend-find-all-run.md) | PUT |  |
-| [Ingest FindAll Run](actions/ingest-find-all-run.md) | POST |  |
-| [Retrieve FindAll Run Status](actions/retrieve-find-all-run-status.md) | GET |  |
+| [Add Enrichment to FindAll Run](actions/add-enrichment-to-find-all-run.md) | update |  |
+| [Cancel FindAll Run](actions/cancel-find-all-run.md) | update |  |
+| [Create FindAll Run](actions/create-find-all-run.md) | create |  |
+| [Extend FindAll Run](actions/extend-find-all-run.md) | update |  |
+| [Ingest FindAll Run](actions/ingest-find-all-run.md) | create |  |
+| [Retrieve FindAll Run Status](actions/retrieve-find-all-run-status.md) | read |  |
 
 ### Findall Run Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve FindAll Run Result](actions/retrieve-find-all-run-result.md) | GET |  |
+| [Retrieve FindAll Run Result](actions/retrieve-find-all-run-result.md) | read |  |
 
 ### Monitor
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Monitor](actions/create-monitor.md) | POST |  |
-| [Delete Monitor](actions/delete-monitor.md) | DELETE |  |
-| [List Monitors](actions/list-monitors.md) | GET |  |
-| [List Monitors By Cursor](actions/list-monitors-by-cursor.md) | GET |  |
-| [Retrieve Monitor](actions/retrieve-monitor.md) | GET |  |
-| [Update Monitor](actions/update-monitor.md) | PUT |  |
+| [Create Monitor](actions/create-monitor.md) | create |  |
+| [Delete Monitor](actions/delete-monitor.md) | delete |  |
+| [List Monitors](actions/list-monitors.md) | read |  |
+| [List Monitors By Cursor](actions/list-monitors-by-cursor.md) | read |  |
+| [Retrieve Monitor](actions/retrieve-monitor.md) | read |  |
+| [Update Monitor](actions/update-monitor.md) | update |  |
 
 ### Monitor Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Monitor Events](actions/list-monitor-events.md) | GET |  |
-| [Simulate Monitor Event](actions/simulate-monitor-event.md) | POST |  |
+| [List Monitor Events](actions/list-monitor-events.md) | read |  |
+| [Simulate Monitor Event](actions/simulate-monitor-event.md) | create |  |
 
 ### Schema
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get FindAll Run Schema](actions/get-find-all-run-schema.md) | GET |  |
+| [Get FindAll Run Schema](actions/get-find-all-run-schema.md) | read |  |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search](actions/search.md) | POST |  |
+| [Search](actions/search.md) | create |  |
 
 ### Task Group
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Runs to Task Group](actions/add-runs-to-task-group.md) | PUT |  |
-| [Create Task Group](actions/create-task-group.md) | POST |  |
-| [Retrieve Task Group](actions/retrieve-task-group.md) | GET |  |
+| [Add Runs to Task Group](actions/add-runs-to-task-group.md) | update |  |
+| [Create Task Group](actions/create-task-group.md) | create |  |
+| [Retrieve Task Group](actions/retrieve-task-group.md) | read |  |
 
 ### Task Group Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Stream Task Group Events](actions/stream-task-group-events.md) | GET |  |
+| [Stream Task Group Events](actions/stream-task-group-events.md) | read |  |
 
 ### Task Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task Run](actions/create-task-run.md) | POST |  |
-| [Fetch Task Group Runs](actions/fetch-task-group-runs.md) | GET |  |
-| [Retrieve Task Group Run](actions/retrieve-task-group-run.md) | GET |  |
-| [Retrieve Task Run](actions/retrieve-task-run.md) | GET |  |
+| [Create Task Run](actions/create-task-run.md) | create |  |
+| [Fetch Task Group Runs](actions/fetch-task-group-runs.md) | read |  |
+| [Retrieve Task Group Run](actions/retrieve-task-group-run.md) | read |  |
+| [Retrieve Task Run](actions/retrieve-task-run.md) | read |  |
 
 ### Task Run Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Stream Task Run Events](actions/stream-task-run-events.md) | GET |  |
-| [Stream Task Run Events Beta](actions/stream-task-run-events-beta.md) | GET |  |
+| [Stream Task Run Events](actions/stream-task-run-events.md) | read |  |
+| [Stream Task Run Events Beta](actions/stream-task-run-events-beta.md) | read |  |
 
 ### Task Run Input
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Task Run Input](actions/retrieve-task-run-input.md) | GET |  |
+| [Retrieve Task Run Input](actions/retrieve-task-run-input.md) | read |  |
 
 ### Task Run Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Retrieve Task Run Result](actions/retrieve-task-run-result.md) | GET |  |
+| [Retrieve Task Run Result](actions/retrieve-task-run-result.md) | read |  |
 

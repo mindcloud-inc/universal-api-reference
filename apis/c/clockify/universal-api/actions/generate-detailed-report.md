@@ -3,31 +3,44 @@
 Generates a detailed report in Clockify.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/clockify/latest/actions/generate-detailed-report
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/generate-detailed-report/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/generate-detailed-report?connectionId=$CONNECTION_ID&workspaceId=string&dateRangeStart=2026-02-01&dateRangeEnd=2026-02-23&detailedFilter=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/generate-detailed-report/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string",
+    "dateRangeStart": "2026-02-01",
+    "dateRangeEnd": "2026-02-23",
+    "detailedFilter": {}
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "workspaceId": "string",
-  "dateRangeStart": "2026-02-01",
-  "dateRangeEnd": "2026-02-23",
-  "detailedFilter": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/clockify/latest/actions/generate-detailed-report?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/generate-detailed-report/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "workspaceId": "string",
+      "dateRangeStart": "2026-02-01",
+      "dateRangeEnd": "2026-02-23",
+      "detailedFilter": {}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

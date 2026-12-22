@@ -3,33 +3,37 @@
 Disables email body parsing for a DocumentPro workflow.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/documentPro/latest/actions/disable-email-body-parsing
+POST https://connect.mindcloud.co/v2/universal/apps/documentPro/actions/disable-email-body-parsing/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DocumentPro `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DocumentPro `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/documentPro/latest/actions/disable-email-body-parsing" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/documentPro/actions/disable-email-body-parsing/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "template_id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "template_id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/documentPro/latest/actions/disable-email-body-parsing', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/documentPro/actions/disable-email-body-parsing/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "template_id": "string"
+    arguments: {
+      "template_id": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

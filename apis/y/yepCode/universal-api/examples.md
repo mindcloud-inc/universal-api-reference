@@ -7,21 +7,30 @@ These examples use the MindCloud API key and YepCode connection described in [au
 Retrieves a list of processes from YepCode.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/yepCode/latest/actions/get-processes?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yepCode/actions/get-processes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/yepCode/latest/actions/get-processes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yepCode/actions/get-processes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -78,19 +87,21 @@ See the full [Get processes action reference](actions/get-processes.md), or [try
 Creates a new module in YepCode.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/yepCode/latest/actions/create-module" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/yepCode/actions/create-module/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "programmingLanguage": "string",
-  "sourceCode": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "programmingLanguage": "string",
+    "sourceCode": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/yepCode/latest/actions/create-module', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/yepCode/actions/create-module/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -98,9 +109,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/yepCode/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "programmingLanguage": "string",
-    "sourceCode": "string"
+    arguments: {
+      "name": "Ava Chen",
+      "programmingLanguage": "string",
+      "sourceCode": "string"
+    }
   })
 });
 

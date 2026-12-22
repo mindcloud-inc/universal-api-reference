@@ -3,28 +3,30 @@
 Creates a new client response in Formbricks.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/formbricks/latest/actions/create-client-response
+POST https://connect.mindcloud.co/v2/universal/apps/formbricks/actions/create-client-response/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Formbricks `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Formbricks `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/formbricks/latest/actions/create-client-response" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formbricks/actions/create-client-response/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "environmentId": "string",
-  "surveyId": "string",
-  "finished": true,
-  "data": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "environmentId": "string",
+    "surveyId": "string",
+    "finished": true,
+    "data": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/formbricks/latest/actions/create-client-response', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/formbricks/actions/create-client-response/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/formbric
   },
   body: JSON.stringify({
     connectionId,
-    "environmentId": "string",
-    "surveyId": "string",
-    "finished": true,
-    "data": {}
+    arguments: {
+      "environmentId": "string",
+      "surveyId": "string",
+      "finished": true,
+      "data": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

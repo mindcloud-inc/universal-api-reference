@@ -3,38 +3,20 @@
 Creates a new product in Billforward.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/billforward/latest/actions/create-product
+POST https://connect.mindcloud.co/v2/universal/apps/billforward/actions/create-product/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Billforward `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Billforward `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/billforward/latest/actions/create-product" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/billforward/actions/create-product/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "description": "string",
-  "duration": 1,
-  "durationPeriod": "string",
-  "productType": "string",
-  "trial": 1,
-  "trialPeriod": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/billforward/latest/actions/create-product', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "name": "Ava Chen",
     "description": "string",
     "duration": 1,
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/billforw
     "productType": "string",
     "trial": 1,
     "trialPeriod": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/billforward/actions/create-product/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "name": "Ava Chen",
+      "description": "string",
+      "duration": 1,
+      "durationPeriod": "string",
+      "productType": "string",
+      "trial": 1,
+      "trialPeriod": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

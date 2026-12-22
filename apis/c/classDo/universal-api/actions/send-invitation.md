@@ -3,25 +3,27 @@
 Creates a new invitation in ClassDo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/classDo/latest/actions/send-invitation
+POST https://connect.mindcloud.co/v2/universal/apps/classDo/actions/send-invitation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ClassDo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ClassDo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/classDo/latest/actions/send-invitation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/classDo/actions/send-invitation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "query": "mutation SendInvitation { sendInvitation(data: { roomId: \"ROOM_ID\", locale: En, contactInfo: \"student@example.com\", contactType: Email, contactFullName: \"Student Example\", organizationMemberRoleId: \"cmnfzfn5u2p6j08104tdj7jk2\" }) { id status } }"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "mutation SendInvitation { sendInvitation(data: { roomId: \"ROOM_ID\", locale: En, contactInfo: \"student@example.com\", contactType: Email, contactFullName: \"Student Example\", organizationMemberRoleId: \"cmnfzfn5u2p6j08104tdj7jk2\" }) { id status } }"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/classDo/latest/actions/send-invitation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/classDo/actions/send-invitation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/classDo/
   },
   body: JSON.stringify({
     connectionId,
-    "query": "mutation SendInvitation { sendInvitation(data: { roomId: \"ROOM_ID\", locale: En, contactInfo: \"student@example.com\", contactType: Email, contactFullName: \"Student Example\", organizationMemberRoleId: \"cmnfzfn5u2p6j08104tdj7jk2\" }) { id status } }"
+    arguments: {
+      "query": "mutation SendInvitation { sendInvitation(data: { roomId: \"ROOM_ID\", locale: En, contactInfo: \"student@example.com\", contactType: Email, contactFullName: \"Student Example\", organizationMemberRoleId: \"cmnfzfn5u2p6j08104tdj7jk2\" }) { id status } }"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

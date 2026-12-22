@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Unleash connection described in [au
 Retrieves projects from Unleash.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/unleash/latest/actions/get-projects?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unleash/actions/get-projects/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/unleash/latest/actions/get-projects?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unleash/actions/get-projects/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -57,18 +66,20 @@ See the full [Get projects action reference](actions/get-projects.md), or [try i
 Configures project access in Unleash.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/unleash/latest/actions/addaccesstoproject" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/unleash/actions/addaccesstoproject/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "body": {},
-  "projectId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "body": {},
+    "projectId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/unleash/latest/actions/addaccesstoproject', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/unleash/actions/addaccesstoproject/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -76,8 +87,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/unleash/
   },
   body: JSON.stringify({
     connectionId,
-    "body": {},
-    "projectId": "string"
+    arguments: {
+      "body": {},
+      "projectId": "string"
+    }
   })
 });
 

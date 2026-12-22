@@ -3,28 +3,30 @@
 Protects a PDF document in Plumsail Documents.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/plumsailDocuments/latest/actions/protect-pdf-document
+POST https://connect.mindcloud.co/v2/universal/apps/plumsailDocuments/actions/protect-pdf-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Plumsail Documents `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Plumsail Documents `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/plumsailDocuments/latest/actions/protect-pdf-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/plumsailDocuments/actions/protect-pdf-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "allowPrinting": true,
-  "allowModification": true,
-  "allowExtract": true,
-  "allowAnnotate": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "allowPrinting": true,
+    "allowModification": true,
+    "allowExtract": true,
+    "allowAnnotate": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/plumsailDocuments/latest/actions/protect-pdf-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/plumsailDocuments/actions/protect-pdf-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/plumsail
   },
   body: JSON.stringify({
     connectionId,
-    "allowPrinting": true,
-    "allowModification": true,
-    "allowExtract": true,
-    "allowAnnotate": true
+    arguments: {
+      "allowPrinting": true,
+      "allowModification": true,
+      "allowExtract": true,
+      "allowAnnotate": true
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

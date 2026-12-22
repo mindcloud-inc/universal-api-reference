@@ -3,26 +3,28 @@
 Creates a sender address in SendPulse.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/add-sender
+POST https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/add-sender/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SendPulse `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SendPulse `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/add-sender" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/add-sender/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "MindCloud Updates",
-  "email": "updates@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "MindCloud Updates",
+    "email": "updates@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendPulse/latest/actions/add-sender', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendPulse/actions/add-sender/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendPuls
   },
   body: JSON.stringify({
     connectionId,
-    "name": "MindCloud Updates",
-    "email": "updates@example.com"
+    arguments: {
+      "name": "MindCloud Updates",
+      "email": "updates@example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

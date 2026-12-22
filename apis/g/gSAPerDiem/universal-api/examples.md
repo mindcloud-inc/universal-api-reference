@@ -7,20 +7,30 @@ These examples use the MindCloud API key and GSA Per Diem connection described i
 Retrieves CONUS M&IE breakdown rates from GSA Per Diem.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gSAPerDiem/latest/actions/list-conus-mie-breakdown-rates?connectionId=$CONNECTION_ID&year=2026" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gSAPerDiem/actions/list-conus-mie-breakdown-rates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "year": "2026"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "year": "2026"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/gSAPerDiem/latest/actions/list-conus-mie-breakdown-rates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gSAPerDiem/actions/list-conus-mie-breakdown-rates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "year": "2026"
+    }
+  })
 });
 
 const { success, data } = await response.json();

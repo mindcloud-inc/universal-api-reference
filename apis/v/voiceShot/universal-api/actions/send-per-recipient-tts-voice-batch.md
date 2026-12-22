@@ -3,31 +3,33 @@
 Creates per-recipient TTS voice calls in VoiceShot.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/voiceShot/latest/actions/send-per-recipient-tts-voice-batch
+POST https://connect.mindcloud.co/v2/universal/apps/voiceShot/actions/send-per-recipient-tts-voice-batch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a VoiceShot `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a VoiceShot `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/voiceShot/latest/actions/send-per-recipient-tts-voice-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/voiceShot/actions/send-per-recipient-tts-voice-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "menuId": "string",
-  "promptId": "string",
-  "recipients[]": [
-    {}
-  ],
-  "recipients[].number": "string",
-  "recipients[].message": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "menuId": "string",
+    "promptId": "string",
+    "recipients[]": [
+      {}
+    ],
+    "recipients[].number": "string",
+    "recipients[].message": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceShot/latest/actions/send-per-recipient-tts-voice-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/voiceShot/actions/send-per-recipient-tts-voice-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/voiceSho
   },
   body: JSON.stringify({
     connectionId,
-    "menuId": "string",
-    "promptId": "string",
-    "recipients[]": [{}],
-    "recipients[].number": "string",
-    "recipients[].message": "string"
+    arguments: {
+      "menuId": "string",
+      "promptId": "string",
+      "recipients[]": [{}],
+      "recipients[].number": "string",
+      "recipients[].message": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

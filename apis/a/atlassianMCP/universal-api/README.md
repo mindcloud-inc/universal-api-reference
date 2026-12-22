@@ -11,113 +11,118 @@ Search Atlassian content and manage Jira and Confluence work
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Initialize Session](actions/initialize-session.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/atlassianMCP/latest/actions/initialize-session?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/atlassianMCP/actions/initialize-session/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (27)
 
 ### Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Confluence - Create Footer Comment](actions/confluence-create-footer-comment.md) | POST | Creates a Confluence footer comment in Atlassian MCP. |
-| [Confluence - Create Inline Comment](actions/confluence-create-inline-comment.md) | POST | Creates a Confluence inline comment in Atlassian MCP. |
-| [Jira - Add Comment](actions/jira-add-comment.md) | POST | Adds a comment to a Jira issue in Atlassian MCP. |
+| [Confluence - Create Footer Comment](actions/confluence-create-footer-comment.md) | create | Creates a Confluence footer comment in Atlassian MCP. |
+| [Confluence - Create Inline Comment](actions/confluence-create-inline-comment.md) | create | Creates a Confluence inline comment in Atlassian MCP. |
+| [Jira - Add Comment](actions/jira-add-comment.md) | create | Adds a comment to a Jira issue in Atlassian MCP. |
 
 ### Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Shared Platform - Fetch](actions/shared-platform-fetch.md) | GET | Fetches Jira or Confluence content by ARI in Atlassian MCP. |
+| [Shared Platform - Fetch](actions/shared-platform-fetch.md) | read | Fetches Jira or Confluence content by ARI in Atlassian MCP. |
 
 ### Issue Types
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Jira - List Project Issue Types](actions/jira-list-project-issue-types.md) | GET | Retrieves Jira project issue types from Atlassian MCP. |
+| [Jira - List Project Issue Types](actions/jira-list-project-issue-types.md) | read | Retrieves Jira project issue types from Atlassian MCP. |
 
 ### Issues
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Jira - Create Issue](actions/jira-create-issue.md) | POST | Creates a Jira issue in Atlassian MCP. |
-| [Jira - Edit Issue](actions/jira-edit-issue.md) | PUT | Updates a Jira issue in Atlassian MCP. |
-| [Jira - Get Issue](actions/jira-get-issue.md) | GET | Retrieves a Jira issue by ID or key from Atlassian MCP. |
-| [Jira - Search Issues](actions/jira-search-issues.md) | GET | Searches Jira issues by JQL in Atlassian MCP. |
-| [Jira - Transition Issue](actions/jira-transition-issue.md) | PUT | Transitions a Jira issue in Atlassian MCP. |
+| [Jira - Create Issue](actions/jira-create-issue.md) | create | Creates a Jira issue in Atlassian MCP. |
+| [Jira - Edit Issue](actions/jira-edit-issue.md) | update | Updates a Jira issue in Atlassian MCP. |
+| [Jira - Get Issue](actions/jira-get-issue.md) | read | Retrieves a Jira issue by ID or key from Atlassian MCP. |
+| [Jira - Search Issues](actions/jira-search-issues.md) | read | Searches Jira issues by JQL in Atlassian MCP. |
+| [Jira - Transition Issue](actions/jira-transition-issue.md) | update | Transitions a Jira issue in Atlassian MCP. |
 
 ### Mcp Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Initialize Session](actions/initialize-session.md) | GET | Initializes an Atlassian MCP session. |
-| [Notify Initialized](actions/notify-initialized.md) | GET | Sends the MCP initialized notification to Atlassian MCP. |
+| [Initialize Session](actions/initialize-session.md) | read | Initializes an Atlassian MCP session. |
+| [Notify Initialized](actions/notify-initialized.md) | read | Sends the MCP initialized notification to Atlassian MCP. |
 
 ### Mcp Tool
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tools](actions/list-tools.md) | GET | Retrieves supported Atlassian MCP tools. |
+| [List Tools](actions/list-tools.md) | read | Retrieves supported Atlassian MCP tools. |
 
 ### Pages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Confluence - Create Page](actions/confluence-create-page.md) | POST | Creates a Confluence page in Atlassian MCP. |
-| [Confluence - Get Page](actions/confluence-get-page.md) | GET | Retrieves a Confluence page by ID from Atlassian MCP. |
-| [Confluence - List Page Descendants](actions/confluence-list-page-descendants.md) | GET | Retrieves descendant pages for a Confluence page. |
-| [Confluence - List Space Pages](actions/confluence-list-space-pages.md) | GET | Retrieves pages from a Confluence space in Atlassian MCP. |
-| [Confluence - Search Pages](actions/confluence-search-pages.md) | GET | Searches Confluence content by CQL in Atlassian MCP. |
-| [Confluence - Update Page](actions/confluence-update-page.md) | PUT | Updates a Confluence page in Atlassian MCP. |
+| [Confluence - Create Page](actions/confluence-create-page.md) | create | Creates a Confluence page in Atlassian MCP. |
+| [Confluence - Get Page](actions/confluence-get-page.md) | read | Retrieves a Confluence page by ID from Atlassian MCP. |
+| [Confluence - List Page Descendants](actions/confluence-list-page-descendants.md) | read | Retrieves descendant pages for a Confluence page. |
+| [Confluence - List Space Pages](actions/confluence-list-space-pages.md) | read | Retrieves pages from a Confluence space in Atlassian MCP. |
+| [Confluence - Search Pages](actions/confluence-search-pages.md) | read | Searches Confluence content by CQL in Atlassian MCP. |
+| [Confluence - Update Page](actions/confluence-update-page.md) | update | Updates a Confluence page in Atlassian MCP. |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Jira - List Visible Projects](actions/jira-list-visible-projects.md) | GET | Retrieves Jira projects the user can access in Atlassian MCP. |
+| [Jira - List Visible Projects](actions/jira-list-visible-projects.md) | read | Retrieves Jira projects the user can access in Atlassian MCP. |
 
 ### Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Shared Platform - Search](actions/shared-platform-search.md) | GET | Searches Jira and Confluence content in Atlassian MCP. |
+| [Shared Platform - Search](actions/shared-platform-search.md) | read | Searches Jira and Confluence content in Atlassian MCP. |
 
 ### Sites
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Shared Platform - List Accessible Resources](actions/shared-platform-list-accessible-resources.md) | GET | Retrieves accessible Atlassian cloud sites from Atlassian MCP. |
+| [Shared Platform - List Accessible Resources](actions/shared-platform-list-accessible-resources.md) | read | Retrieves accessible Atlassian cloud sites from Atlassian MCP. |
 
 ### Spaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Confluence - List Spaces](actions/confluence-list-spaces.md) | GET | Retrieves Confluence spaces from Atlassian MCP. |
+| [Confluence - List Spaces](actions/confluence-list-spaces.md) | read | Retrieves Confluence spaces from Atlassian MCP. |
 
 ### Transitions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Jira - List Issue Transitions](actions/jira-list-issue-transitions.md) | GET | Retrieves available Jira issue transitions from Atlassian MCP. |
+| [Jira - List Issue Transitions](actions/jira-list-issue-transitions.md) | read | Retrieves available Jira issue transitions from Atlassian MCP. |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Jira - Lookup Account ID](actions/jira-lookup-account-id.md) | GET | Finds a Jira account ID by name or email. |
-| [Shared Platform - Get Current User](actions/shared-platform-get-current-user.md) | GET | Retrieves current Atlassian user details from Atlassian MCP. |
+| [Jira - Lookup Account ID](actions/jira-lookup-account-id.md) | read | Finds a Jira account ID by name or email. |
+| [Shared Platform - Get Current User](actions/shared-platform-get-current-user.md) | read | Retrieves current Atlassian user details from Atlassian MCP. |
 
 ### Worklogs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Jira - Add Worklog](actions/jira-add-worklog.md) | POST | Adds a worklog to a Jira issue in Atlassian MCP. |
+| [Jira - Add Worklog](actions/jira-add-worklog.md) | create | Adds a worklog to a Jira issue in Atlassian MCP. |
 

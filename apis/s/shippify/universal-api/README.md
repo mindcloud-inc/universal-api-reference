@@ -11,61 +11,66 @@ Plan, route, and manage delivery operations with the Shippify API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Countries](actions/list-countries.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shippify/latest/actions/list-countries?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shippify/actions/list-countries/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET | Retrieves the list of supported countries from Shippify. |
+| [List Countries](actions/list-countries.md) | read | Retrieves the list of supported countries from Shippify. |
 
 ### Delivery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change Delivery Status](actions/change-delivery-status.md) | PUT | Updates a delivery status in Shippify. |
-| [Create Deliveries](actions/create-deliveries.md) | POST | Creates up to 100 deliveries in Shippify. |
-| [Get Delivery Information](actions/get-delivery-information.md) | GET | Retrieves delivery details from Shippify by ID or reference. |
-| [Update Delivery](actions/update-delivery.md) | PUT | Updates delivery details in Shippify by ID or reference. |
-| [Update Pickup Point](actions/update-pickup-point.md) | PUT | Updates pickup details for deliveries in Shippify. |
+| [Change Delivery Status](actions/change-delivery-status.md) | update | Updates a delivery status in Shippify. |
+| [Create Deliveries](actions/create-deliveries.md) | create | Creates up to 100 deliveries in Shippify. |
+| [Get Delivery Information](actions/get-delivery-information.md) | read | Retrieves delivery details from Shippify by ID or reference. |
+| [Update Delivery](actions/update-delivery.md) | update | Updates delivery details in Shippify by ID or reference. |
+| [Update Pickup Point](actions/update-pickup-point.md) | update | Updates pickup details for deliveries in Shippify. |
 
 ### Delivery Label
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Print Delivery Labels](actions/print-delivery-labels.md) | GET | Retrieves PDF delivery labels from Shippify. |
+| [Print Delivery Labels](actions/print-delivery-labels.md) | read | Retrieves PDF delivery labels from Shippify. |
 
 ### Delivery Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Delivery Quotes](actions/get-delivery-quotes.md) | GET | Retrieves delivery quotes from Shippify for up to 100 deliveries. |
+| [Get Delivery Quotes](actions/get-delivery-quotes.md) | read | Retrieves delivery quotes from Shippify for up to 100 deliveries. |
 
 ### Route
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Deliveries To Route](actions/add-deliveries-to-route.md) | PUT | Adds deliveries to an existing route in Shippify. |
-| [Break Route](actions/break-route.md) | DELETE | Deletes routes in Shippify and returns deliveries to processing. |
-| [Change Route Status](actions/change-route-status.md) | PUT | Updates a route status in Shippify. |
-| [Create Route](actions/create-route.md) | POST | Creates delivery routes in Shippify asynchronously. |
-| [Get Route Information](actions/get-route-information.md) | GET | Retrieves route details from Shippify by route or delivery ID. |
-| [Remove Deliveries From Route](actions/remove-deliveries-from-route.md) | PUT | Removes deliveries from an existing route in Shippify. |
+| [Add Deliveries To Route](actions/add-deliveries-to-route.md) | update | Adds deliveries to an existing route in Shippify. |
+| [Break Route](actions/break-route.md) | delete | Deletes routes in Shippify and returns deliveries to processing. |
+| [Change Route Status](actions/change-route-status.md) | update | Updates a route status in Shippify. |
+| [Create Route](actions/create-route.md) | create | Creates delivery routes in Shippify asynchronously. |
+| [Get Route Information](actions/get-route-information.md) | read | Retrieves route details from Shippify by route or delivery ID. |
+| [Remove Deliveries From Route](actions/remove-deliveries-from-route.md) | update | Removes deliveries from an existing route in Shippify. |
 
 ### Tracking Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Tracking Link](actions/get-tracking-link.md) | GET | Retrieves a secure delivery tracking link from Shippify. |
+| [Get Tracking Link](actions/get-tracking-link.md) | read | Retrieves a secure delivery tracking link from Shippify. |
 

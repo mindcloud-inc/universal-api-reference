@@ -3,30 +3,32 @@
 Creates managed domains in SuperSend.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/superSend/latest/actions/purchase-domains
+POST https://connect.mindcloud.co/v2/universal/apps/superSend/actions/purchase-domains/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SuperSend `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SuperSend `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/superSend/latest/actions/purchase-domains" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superSend/actions/purchase-domains/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domains[]": [
-    "string"
-  ],
-  "paymentMethodId": "string",
-  "forwardingAddress": "string",
-  "contactDetails": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domains[]": [
+      "string"
+    ],
+    "paymentMethodId": "string",
+    "forwardingAddress": "string",
+    "contactDetails": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/superSend/latest/actions/purchase-domains', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/superSend/actions/purchase-domains/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,10 +36,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/superSen
   },
   body: JSON.stringify({
     connectionId,
-    "domains[]": ["string"],
-    "paymentMethodId": "string",
-    "forwardingAddress": "string",
-    "contactDetails": {}
+    arguments: {
+      "domains[]": ["string"],
+      "paymentMethodId": "string",
+      "forwardingAddress": "string",
+      "contactDetails": {}
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

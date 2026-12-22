@@ -3,33 +3,37 @@
 Updates a studio QR code in Restream.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/restream/latest/actions/update-studio-qr-code
+POST https://connect.mindcloud.co/v2/universal/apps/restream/actions/update-studio-qr-code/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Restream `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Restream `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/restream/latest/actions/update-studio-qr-code" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/restream/actions/update-studio-qr-code/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "qrCodeId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "qrCodeId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/restream/latest/actions/update-studio-qr-code', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/restream/actions/update-studio-qr-code/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "qrCodeId": "string"
+    arguments: {
+      "qrCodeId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,78 +11,85 @@ Create, manage, and search events, calendars, RSVPs, and subscribers
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Search calendars](actions/search-calendars.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/addEvent/latest/actions/search-calendars?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/addEvent/actions/search-calendars/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (22)
 
 ### Calendar
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create calendar](actions/create-calendar.md) | POST |  |
-| [Delete calendar](actions/delete-calendar.md) | DELETE |  |
-| [Retrieve calendar](actions/retrieve-calendar.md) | GET |  |
-| [Search calendars](actions/search-calendars.md) | GET |  |
-| [Update calendar](actions/update-calendar.md) | PUT |  |
+| [Create calendar](actions/create-calendar.md) | create |  |
+| [Delete calendar](actions/delete-calendar.md) | delete |  |
+| [Retrieve calendar](actions/retrieve-calendar.md) | read |  |
+| [Search calendars](actions/search-calendars.md) | read |  |
+| [Update calendar](actions/update-calendar.md) | update |  |
 
 ### Calendar Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List calendar templates](actions/list-calendar-templates.md) | GET |  |
+| [List calendar templates](actions/list-calendar-templates.md) | read |  |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create event](actions/create-event.md) | POST |  |
-| [Delete event](actions/delete-event.md) | DELETE |  |
-| [Retrieve event](actions/retrieve-event.md) | GET |  |
-| [Search events](actions/search-events.md) | GET |  |
-| [Update event](actions/update-event.md) | PUT |  |
+| [Create event](actions/create-event.md) | create |  |
+| [Delete event](actions/delete-event.md) | delete |  |
+| [Retrieve event](actions/retrieve-event.md) | read |  |
+| [Search events](actions/search-events.md) | read |  |
+| [Update event](actions/update-event.md) | update |  |
 
 ### Event Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List event templates](actions/list-event-templates.md) | GET |  |
+| [List event templates](actions/list-event-templates.md) | read |  |
 
 ### Rsvp Attendee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create RSVP attendee](actions/create-rsvp-attendee.md) | POST |  |
-| [Delete RSVP attendee](actions/delete-rsvp-attendee.md) | DELETE |  |
-| [Retrieve RSVP attendee](actions/retrieve-rsvp-attendee.md) | GET |  |
-| [Search RSVP attendees](actions/search-rsvp-attendees.md) | GET |  |
-| [Update RSVP attendee](actions/update-rsvp-attendee.md) | PUT |  |
+| [Create RSVP attendee](actions/create-rsvp-attendee.md) | create |  |
+| [Delete RSVP attendee](actions/delete-rsvp-attendee.md) | delete |  |
+| [Retrieve RSVP attendee](actions/retrieve-rsvp-attendee.md) | read |  |
+| [Search RSVP attendees](actions/search-rsvp-attendees.md) | read |  |
+| [Update RSVP attendee](actions/update-rsvp-attendee.md) | update |  |
 
 ### Rsvp Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List RSVP forms](actions/list-rsvp-forms.md) | GET |  |
+| [List RSVP forms](actions/list-rsvp-forms.md) | read |  |
 
 ### Subscriber
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete calendar subscriber](actions/delete-calendar-subscriber.md) | DELETE |  |
-| [Retrieve calendar subscriber](actions/retrieve-calendar-subscriber.md) | GET |  |
-| [Search calendar subscribers](actions/search-calendar-subscribers.md) | GET |  |
+| [Delete calendar subscriber](actions/delete-calendar-subscriber.md) | delete |  |
+| [Retrieve calendar subscriber](actions/retrieve-calendar-subscriber.md) | read |  |
+| [Search calendar subscribers](actions/search-calendar-subscribers.md) | read |  |
 
 ### Timezone
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List timezones](actions/list-timezones.md) | GET |  |
+| [List timezones](actions/list-timezones.md) | read |  |
 

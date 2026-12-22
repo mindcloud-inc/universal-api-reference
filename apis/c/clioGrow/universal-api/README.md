@@ -11,66 +11,71 @@ Clio Grow is Clio's legal intake and CRM API for contacts, inbox leads, matters,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Current User](actions/get-current-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clioGrow/latest/actions/get-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clioGrow/actions/get-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (15)
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Contact](actions/get-contact.md) | GET |  |
-| [List Contacts](actions/list-contacts.md) | GET |  |
+| [Get Contact](actions/get-contact.md) | read |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
 
 ### Contact Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Contact Note](actions/create-contact-note.md) | POST |  |
-| [List Contact Notes](actions/list-contact-notes.md) | GET |  |
+| [Create Contact Note](actions/create-contact-note.md) | create |  |
+| [List Contact Notes](actions/list-contact-notes.md) | read |  |
 
 ### Custom Action
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Action](actions/create-custom-action.md) | POST |  |
-| [List Custom Actions](actions/list-custom-actions.md) | GET |  |
+| [Create Custom Action](actions/create-custom-action.md) | create |  |
+| [List Custom Actions](actions/list-custom-actions.md) | read |  |
 
 ### Inbox Lead
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Inbox Lead](actions/create-inbox-lead.md) | POST |  |
-| [Get Inbox Lead](actions/get-inbox-lead.md) | GET |  |
-| [List Inbox Leads](actions/list-inbox-leads.md) | GET |  |
+| [Create Inbox Lead](actions/create-inbox-lead.md) | create |  |
+| [Get Inbox Lead](actions/get-inbox-lead.md) | read |  |
+| [List Inbox Leads](actions/list-inbox-leads.md) | read |  |
 
 ### Matter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Matter](actions/get-matter.md) | GET |  |
-| [List Matters](actions/list-matters.md) | GET |  |
+| [Get Matter](actions/get-matter.md) | read |  |
+| [List Matters](actions/list-matters.md) | read |  |
 
 ### Matter Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Matter Note](actions/create-matter-note.md) | POST |  |
-| [List Matter Notes](actions/list-matter-notes.md) | GET |  |
+| [Create Matter Note](actions/create-matter-note.md) | create |  |
+| [List Matter Notes](actions/list-matter-notes.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get Current User](actions/get-current-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 

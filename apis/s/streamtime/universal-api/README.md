@@ -11,110 +11,115 @@ Plan jobs, track time, invoice clients, and report profitability
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Organisation](actions/get-organisation.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/streamtime/latest/actions/get-organisation?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/streamtime/actions/get-organisation/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST |  |
-| [Get Company](actions/get-company.md) | GET |  |
+| [Create Company](actions/create-company.md) | create |  |
+| [Get Company](actions/get-company.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company Contact](actions/create-company-contact.md) | POST |  |
-| [List Company Contacts](actions/list-company-contacts.md) | GET |  |
+| [Create Company Contact](actions/create-company-contact.md) | create |  |
+| [List Company Contacts](actions/list-company-contacts.md) | read |  |
 
 ### Invoice
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invoice](actions/get-invoice.md) | GET |  |
+| [Get Invoice](actions/get-invoice.md) | read |  |
 
 ### Invoice Line Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Invoice Line Items](actions/list-invoice-line-items.md) | GET |  |
+| [List Invoice Line Items](actions/list-invoice-line-items.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job](actions/create-job.md) | POST |  |
-| [Get Job](actions/get-job.md) | GET |  |
-| [Update Job](actions/update-job.md) | PUT |  |
+| [Create Job](actions/create-job.md) | create |  |
+| [Get Job](actions/get-job.md) | read |  |
+| [Update Job](actions/update-job.md) | update |  |
 
 ### Job Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job Item](actions/create-job-item.md) | POST |  |
-| [List Job Items](actions/list-job-items.md) | GET |  |
+| [Create Job Item](actions/create-job-item.md) | create |  |
+| [List Job Items](actions/list-job-items.md) | read |  |
 
 ### Job Phase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Job Phase](actions/create-job-phase.md) | POST |  |
-| [List Job Phases](actions/list-job-phases.md) | GET |  |
+| [Create Job Phase](actions/create-job-phase.md) | create |  |
+| [List Job Phases](actions/list-job-phases.md) | read |  |
 
 ### Job Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Job Status](actions/update-job-status.md) | PUT |  |
+| [Update Job Status](actions/update-job-status.md) | update |  |
 
 ### Logged Time
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Logged Time Entry](actions/create-logged-time-entry.md) | POST |  |
-| [Create Multiple Logged Time Entries](actions/create-multiple-logged-time-entries.md) | POST |  |
-| [Get Logged Time Entry](actions/get-logged-time-entry.md) | GET |  |
-| [Update Logged Time Entry](actions/update-logged-time-entry.md) | PUT |  |
+| [Create Logged Time Entry](actions/create-logged-time-entry.md) | create |  |
+| [Create Multiple Logged Time Entries](actions/create-multiple-logged-time-entries.md) | create |  |
+| [Get Logged Time Entry](actions/get-logged-time-entry.md) | read |  |
+| [Update Logged Time Entry](actions/update-logged-time-entry.md) | update |  |
 
 ### Organisation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organisation](actions/get-organisation.md) | GET |  |
+| [Get Organisation](actions/get-organisation.md) | read |  |
 
 ### Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Quote](actions/get-quote.md) | GET |  |
+| [Get Quote](actions/get-quote.md) | read |  |
 
 ### Quote Line Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Quote Line Items](actions/list-quote-line-items.md) | GET |  |
+| [List Quote Line Items](actions/list-quote-line-items.md) | read |  |
 
 ### Search Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Search Records](actions/search-records.md) | GET |  |
+| [Search Records](actions/search-records.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 

@@ -11,34 +11,41 @@ Validate VAT numbers, calculate VAT amounts, and retrieve VAT category rates usi
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Validate VAT Number](actions/validate-vat-number.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abstractVATValidator/latest/actions/validate-vat-number?connectionId=$CONNECTION_ID&vat_number=SE556656688001" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abstractVATValidator/actions/validate-vat-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vat_number": "SE556656688001"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Vat Calculation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate VAT](actions/calculate-vat.md) | GET | Calculates VAT-compliant pricing for a country in Abstract VAT Validator. |
+| [Calculate VAT](actions/calculate-vat.md) | read | Calculates VAT-compliant pricing for a country in Abstract VAT Validator. |
 
 ### Vat Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get VAT Categories](actions/get-vat-categories.md) | GET | Retrieves VAT rate categories for a country from Abstract VAT Validator. |
+| [Get VAT Categories](actions/get-vat-categories.md) | read | Retrieves VAT rate categories for a country from Abstract VAT Validator. |
 
 ### Vat Registration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate VAT Number](actions/validate-vat-number.md) | GET | Validates a VAT number and returns company details from Abstract VAT Validator. |
+| [Validate VAT Number](actions/validate-vat-number.md) | read | Validates a VAT number and returns company details from Abstract VAT Validator. |
 

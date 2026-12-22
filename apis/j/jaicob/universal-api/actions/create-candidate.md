@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/create-candidate
+POST https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/create-candidate/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Jaicob `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Jaicob `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/create-candidate" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/create-candidate/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "applicantDetails": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "applicantDetails": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/create-candidate', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/create-candidate/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jaicob/l
   },
   body: JSON.stringify({
     connectionId,
-    "applicantDetails": {}
+    arguments: {
+      "applicantDetails": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

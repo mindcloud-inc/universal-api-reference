@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Zubie connection described in [auth
 Retrieves the current user profile from Zubie.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zubie/latest/actions/get-current-user-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zubie/actions/get-current-user-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zubie/latest/actions/get-current-user-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zubie/actions/get-current-user-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,33 +60,37 @@ See the full [Get Current User Profile action reference](actions/get-current-use
 Applies group memberships in Zubie.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/zubie/latest/actions/apply-group-memberships" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zubie/actions/apply-group-memberships/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "action": "string",
-  "group_keys[]": [
-    "string"
-  ],
-  "member_keys[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "action": "string",
+    "group_keys[]": [
+      "string"
+    ],
+    "member_keys[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zubie/latest/actions/apply-group-memberships', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zubie/actions/apply-group-memberships/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "action": "string",
-    "group_keys[]": ["string"],
-    "member_keys[]": ["string"]
+    arguments: {
+      "action": "string",
+      "group_keys[]": ["string"],
+      "member_keys[]": ["string"]
+    }
   })
 });
 

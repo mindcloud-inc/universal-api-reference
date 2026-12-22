@@ -10,36 +10,41 @@ Access Sift people directory profiles, search, media, and field metadata through
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Person Fields](actions/list-person-fields.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/justSift/latest/actions/list-person-fields?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/justSift/actions/list-person-fields/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (5)
 
 ### Field
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Person Fields](actions/list-person-fields.md) | GET |  |
+| [List Person Fields](actions/list-person-fields.md) | read |  |
 
 ### Media
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Person Media](actions/get-person-media.md) | GET |  |
+| [Get Person Media](actions/get-person-media.md) | read |  |
 
 ### Person
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Advanced People Search](actions/advanced-people-search.md) | GET |  |
-| [Get Person](actions/get-person.md) | GET |  |
-| [Search People](actions/search-people.md) | GET |  |
+| [Advanced People Search](actions/advanced-people-search.md) | read |  |
+| [Get Person](actions/get-person.md) | read |  |
+| [Search People](actions/search-people.md) | read |  |
 

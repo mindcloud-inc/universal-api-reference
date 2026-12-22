@@ -3,27 +3,29 @@
 Creates a CardClan integration configuration for a card workflow.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cardClan/latest/actions/create-integration-configuration
+POST https://connect.mindcloud.co/v2/universal/apps/cardClan/actions/create-integration-configuration/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CardClan `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CardClan `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cardClan/latest/actions/create-integration-configuration" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cardClan/actions/create-integration-configuration/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": "string",
-  "workspaceId": "string",
-  "cardId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "string",
+    "workspaceId": "string",
+    "cardId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cardClan/latest/actions/create-integration-configuration', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cardClan/actions/create-integration-configuration/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cardClan
   },
   body: JSON.stringify({
     connectionId,
-    "userId": "string",
-    "workspaceId": "string",
-    "cardId": "string"
+    arguments: {
+      "userId": "string",
+      "workspaceId": "string",
+      "cardId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

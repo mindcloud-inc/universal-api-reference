@@ -11,201 +11,206 @@ Manage employee records, leave, recruitment, timesheets, and reviews
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Company](actions/get-company.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hRPartner/latest/actions/get-company?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hRPartner/actions/get-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (40)
 
 ### Absence
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Absences](actions/list-absences.md) | GET |  |
+| [List Absences](actions/list-absences.md) | read |  |
 
 ### Address
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Addresses](actions/list-employee-addresses.md) | GET |  |
+| [List Employee Addresses](actions/list-employee-addresses.md) | read |  |
 
 ### Applicant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add or Update Applicant](actions/add-or-update-applicant.md) | PUT |  |
-| [Get Applicant](actions/get-applicant.md) | GET |  |
-| [List Applicants](actions/list-applicants.md) | GET |  |
+| [Add or Update Applicant](actions/add-or-update-applicant.md) | update |  |
+| [Get Applicant](actions/get-applicant.md) | read |  |
+| [List Applicants](actions/list-applicants.md) | read |  |
 
 ### Application
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add or Update Application](actions/add-or-update-application.md) | PUT |  |
-| [Get Application](actions/get-application.md) | GET |  |
-| [List Applications](actions/list-applications.md) | GET |  |
+| [Add or Update Application](actions/add-or-update-application.md) | update |  |
+| [Get Application](actions/get-application.md) | read |  |
+| [List Applications](actions/list-applications.md) | read |  |
 
 ### Application Stage
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Application Stage Tracking](actions/get-application-stage-tracking.md) | GET |  |
+| [Get Application Stage Tracking](actions/get-application-stage-tracking.md) | read |  |
 
 ### Asset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Assets](actions/list-assets.md) | GET |  |
+| [List Assets](actions/list-assets.md) | read |  |
 
 ### Benefit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Benefits](actions/list-benefits.md) | GET |  |
+| [List Benefits](actions/list-benefits.md) | read |  |
 
 ### Checklist
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Checklists](actions/list-checklists.md) | GET |  |
+| [List Checklists](actions/list-checklists.md) | read |  |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Company](actions/get-company.md) | GET |  |
+| [Get Company](actions/get-company.md) | read |  |
 
 ### Contact
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Employee Contacts](actions/list-employee-contacts.md) | GET |  |
+| [List Employee Contacts](actions/list-employee-contacts.md) | read |  |
 
 ### Dependent
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Dependents](actions/list-dependents.md) | GET |  |
+| [List Dependents](actions/list-dependents.md) | read |  |
 
 ### Education
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Education Records](actions/list-education-records.md) | GET |  |
+| [List Education Records](actions/list-education-records.md) | read |  |
 
 ### Employee
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add or Update Employee](actions/add-or-update-employee.md) | PUT |  |
-| [Get Employee](actions/get-employee.md) | GET |  |
-| [List Employees](actions/list-employees.md) | GET |  |
+| [Add or Update Employee](actions/add-or-update-employee.md) | update |  |
+| [Get Employee](actions/get-employee.md) | read |  |
+| [List Employees](actions/list-employees.md) | read |  |
 
 ### Expense Claim
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Expense Claims](actions/list-expense-claims.md) | GET |  |
+| [List Expense Claims](actions/list-expense-claims.md) | read |  |
 
 ### Goal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Goals](actions/list-goals.md) | GET |  |
+| [List Goals](actions/list-goals.md) | read |  |
 
 ### Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Job Listing](actions/get-job-listing.md) | GET |  |
-| [List Job Listings](actions/list-job-listings.md) | GET |  |
+| [Get Job Listing](actions/get-job-listing.md) | read |  |
+| [List Job Listings](actions/list-job-listings.md) | read |  |
 
 ### Leave Balance
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Leave Balances](actions/list-leave-balances.md) | GET |  |
+| [List Leave Balances](actions/list-leave-balances.md) | read |  |
 
 ### Leave Request
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Leave Request](actions/get-leave-request.md) | GET |  |
-| [List Leave Requests](actions/list-leave-requests.md) | GET |  |
+| [Get Leave Request](actions/get-leave-request.md) | read |  |
+| [List Leave Requests](actions/list-leave-requests.md) | read |  |
 
 ### Library Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Library Categories](actions/list-library-categories.md) | GET |  |
+| [List Library Categories](actions/list-library-categories.md) | read |  |
 
 ### Library Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Library Documents](actions/list-library-documents.md) | GET |  |
+| [List Library Documents](actions/list-library-documents.md) | read |  |
 
 ### Note
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notes](actions/list-notes.md) | GET |  |
+| [List Notes](actions/list-notes.md) | read |  |
 
 ### Performance Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Performance Reviews](actions/list-performance-reviews.md) | GET |  |
+| [List Performance Reviews](actions/list-performance-reviews.md) | read |  |
 
 ### Position
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Positions](actions/list-positions.md) | GET |  |
+| [List Positions](actions/list-positions.md) | read |  |
 
 ### Reminder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Reminder](actions/get-reminder.md) | GET |  |
-| [List Reminders](actions/list-reminders.md) | GET |  |
-| [Update Reminder](actions/update-reminder.md) | PUT |  |
+| [Get Reminder](actions/get-reminder.md) | read |  |
+| [List Reminders](actions/list-reminders.md) | read |  |
+| [Update Reminder](actions/update-reminder.md) | update |  |
 
 ### Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reviews](actions/list-reviews.md) | GET |  |
+| [List Reviews](actions/list-reviews.md) | read |  |
 
 ### Skill
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Skills](actions/list-skills.md) | GET |  |
+| [List Skills](actions/list-skills.md) | read |  |
 
 ### Timeclock Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Timeclock Entry](actions/add-timeclock-entry.md) | POST |  |
+| [Add Timeclock Entry](actions/add-timeclock-entry.md) | create |  |
 
 ### Timesheet
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Timesheet](actions/get-timesheet.md) | GET |  |
-| [List Timesheets](actions/list-timesheets.md) | GET |  |
+| [Get Timesheet](actions/get-timesheet.md) | read |  |
+| [List Timesheets](actions/list-timesheets.md) | read |  |
 
 ### Training
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Training Records](actions/list-training-records.md) | GET |  |
+| [List Training Records](actions/list-training-records.md) | read |  |
 

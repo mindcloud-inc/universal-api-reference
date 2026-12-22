@@ -3,29 +3,31 @@
 Adds an item to a portfolio in Asana.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/add-a-portfolio-item
+POST https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/add-a-portfolio-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Asana `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Asana `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/add-a-portfolio-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/add-a-portfolio-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": {},
-  "dataInsertAfter": "string",
-  "dataInsertBefore": "string",
-  "dataItem": "string",
-  "portfolioGid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": {},
+    "dataInsertAfter": "string",
+    "dataInsertBefore": "string",
+    "dataItem": "string",
+    "portfolioGid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew/latest/actions/add-a-portfolio-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/asanaNew/actions/add-a-portfolio-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,11 +35,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/asanaNew
   },
   body: JSON.stringify({
     connectionId,
-    "data": {},
-    "dataInsertAfter": "string",
-    "dataInsertBefore": "string",
-    "dataItem": "string",
-    "portfolioGid": "string"
+    arguments: {
+      "data": {},
+      "dataInsertAfter": "string",
+      "dataInsertBefore": "string",
+      "dataItem": "string",
+      "portfolioGid": "string"
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

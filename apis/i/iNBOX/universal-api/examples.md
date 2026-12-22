@@ -7,19 +7,26 @@ These examples use the MindCloud API key and INBOX connection described in [auth
 Retrieves all campaign records from INBOX.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/get-all-campaigns?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/get-all-campaigns/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/get-all-campaigns?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/get-all-campaigns/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +57,19 @@ See the full [Get All Campaigns action reference](actions/get-all-campaigns.md),
 Adds a contact to an INBOX contact list.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/add-single-contact-to-list" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/add-single-contact-to-list/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/iNBOX/latest/actions/add-single-contact-to-list', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/iNBOX/actions/add-single-contact-to-list/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +77,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/iNBOX/la
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string"
+    arguments: {
+      "id": "string"
+    }
   })
 });
 

@@ -3,25 +3,27 @@
 Creates an order in Gelato v2 from a promise UID.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gelato/latest/actions/create-order-v2
+POST https://connect.mindcloud.co/v2/universal/apps/gelato/actions/create-order-v2/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Gelato `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Gelato `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gelato/latest/actions/create-order-v2" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gelato/actions/create-order-v2/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "promiseUid": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "promiseUid": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gelato/latest/actions/create-order-v2', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gelato/actions/create-order-v2/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gelato/l
   },
   body: JSON.stringify({
     connectionId,
-    "promiseUid": "string"
+    arguments: {
+      "promiseUid": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

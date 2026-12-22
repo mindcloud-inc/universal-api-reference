@@ -7,20 +7,30 @@ These examples use the MindCloud API key and OpenCage connection described in [a
 Finds location details in OpenCage by address or place name.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openCage/latest/actions/forward-geocode?connectionId=$CONNECTION_ID&q=Frauenplan%201%2C%2099423%20Weimar%2C%20Germany" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openCage/actions/forward-geocode/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "q": "Frauenplan 1, 99423 Weimar, Germany"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "q": "Frauenplan 1, 99423 Weimar, Germany"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openCage/latest/actions/forward-geocode?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openCage/actions/forward-geocode/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "q": "Frauenplan 1, 99423 Weimar, Germany"
+    }
+  })
 });
 
 const { success, data } = await response.json();

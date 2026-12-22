@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SignWell connection described in [a
 Retrieves account and user details from SignWell.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/signWell/latest/actions/get-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signWell/actions/get-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/signWell/latest/actions/get-credentials?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signWell/actions/get-credentials/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -100,20 +107,22 @@ See the full [Get Credentials action reference](actions/get-credentials.md), or 
 Creates a new bulk send in SignWell.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/signWell/latest/actions/create-bulk-send" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signWell/actions/create-bulk-send/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "templateIds[]": [
-    "string"
-  ],
-  "bulkSendCsv": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "templateIds[]": [
+      "string"
+    ],
+    "bulkSendCsv": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signWell/latest/actions/create-bulk-send', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signWell/actions/create-bulk-send/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -121,8 +130,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/signWell
   },
   body: JSON.stringify({
     connectionId,
-    "templateIds[]": ["string"],
-    "bulkSendCsv": "string"
+    arguments: {
+      "templateIds[]": ["string"],
+      "bulkSendCsv": "string"
+    }
   })
 });
 

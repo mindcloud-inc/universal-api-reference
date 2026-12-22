@@ -7,19 +7,26 @@ These examples use the MindCloud API key and DatoCMS connection described in [au
 Retrieves site settings from DatoCMS.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/get-site?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/get-site/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/get-site?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/get-site/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -140,18 +147,20 @@ See the full [Get Site action reference](actions/get-site.md), or [try it intera
 Creates a new draft record in DatoCMS.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-draft-record" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-draft-record/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "itemTypeId": "Ey1hk04gQ9ib4oyfQuFK5A",
-  "attributes": "[object Object]"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "itemTypeId": "Ey1hk04gQ9ib4oyfQuFK5A",
+    "attributes": "[object Object]"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/datoCMS/latest/actions/create-draft-record', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/datoCMS/actions/create-draft-record/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -159,8 +168,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/datoCMS/
   },
   body: JSON.stringify({
     connectionId,
-    "itemTypeId": "Ey1hk04gQ9ib4oyfQuFK5A",
-    "attributes": "[object Object]"
+    arguments: {
+      "itemTypeId": "Ey1hk04gQ9ib4oyfQuFK5A",
+      "attributes": "[object Object]"
+    }
   })
 });
 

@@ -3,25 +3,27 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/serviceM8/latest/actions/create-job-allocation
+POST https://connect.mindcloud.co/v2/universal/apps/serviceM8/actions/create-job-allocation/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ServiceM8 `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ServiceM8 `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/serviceM8/latest/actions/create-job-allocation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/serviceM8/actions/create-job-allocation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "allocationWindowUuid": "123e4567-e89b-12d3-a456-426614174000"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "allocationWindowUuid": "123e4567-e89b-12d3-a456-426614174000"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/serviceM8/latest/actions/create-job-allocation', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/serviceM8/actions/create-job-allocation/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/serviceM
   },
   body: JSON.stringify({
     connectionId,
-    "allocationWindowUuid": "123e4567-e89b-12d3-a456-426614174000"
+    arguments: {
+      "allocationWindowUuid": "123e4567-e89b-12d3-a456-426614174000"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

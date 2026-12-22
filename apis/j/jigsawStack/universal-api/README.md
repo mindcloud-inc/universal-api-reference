@@ -11,152 +11,159 @@ Generate, search, scrape, and analyze multimodal content with AI
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Search Suggestions](actions/get-search-suggestions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jigsawStack/latest/actions/get-search-suggestions?connectionId=$CONNECTION_ID&query=What%20is%20the%20capital" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jigsawStack/actions/get-search-suggestions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "query": "What is the capital"
+  }
+}'
 ```
 
 ## Actions (31)
 
 ### Classification
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Classify Dataset](actions/classify-dataset.md) | GET |  |
+| [Classify Dataset](actions/classify-dataset.md) | read |  |
 
 ### Embedding
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Embedding](actions/generate-embedding.md) | GET |  |
-| [Generate Embedding v2](actions/generate-embedding-v2.md) | GET |  |
+| [Generate Embedding](actions/generate-embedding.md) | read |  |
+| [Generate Embedding v2](actions/generate-embedding-v2.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete File](actions/delete-file.md) | DELETE |  |
-| [Retrieve File](actions/retrieve-file.md) | GET |  |
-| [Upload File](actions/upload-file.md) | POST |  |
+| [Delete File](actions/delete-file.md) | delete |  |
+| [Retrieve File](actions/retrieve-file.md) | read |  |
+| [Upload File](actions/upload-file.md) | create |  |
 
 ### Html Conversion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert HTML to Target Format](actions/convert-html-to-target-format.md) | GET |  |
+| [Convert HTML to Target Format](actions/convert-html-to-target-format.md) | read |  |
 
 ### Image Generation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Generate Image](actions/generate-image.md) | GET |  |
+| [Generate Image](actions/generate-image.md) | read |  |
 
 ### Image Translation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Translate Image Text](actions/translate-image-text.md) | GET |  |
+| [Translate Image Text](actions/translate-image-text.md) | read |  |
 
 ### Nsfw Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect NSFW Content](actions/detect-nsfw-content.md) | GET |  |
+| [Detect NSFW Content](actions/detect-nsfw-content.md) | read |  |
 
 ### Object Detection
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Objects](actions/detect-objects.md) | GET |  |
+| [Detect Objects](actions/detect-objects.md) | read |  |
 
 ### Ocr
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Extract Text with vOCR](actions/extract-text-with-vocr.md) | GET |  |
+| [Extract Text with vOCR](actions/extract-text-with-vocr.md) | read |  |
 
 ### Prediction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Predict Time Series](actions/predict-time-series.md) | GET |  |
+| [Predict Time Series](actions/predict-time-series.md) | read |  |
 
 ### Profanity Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Profanity](actions/detect-profanity.md) | GET |  |
+| [Detect Profanity](actions/detect-profanity.md) | read |  |
 
 ### Prompt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Prompt](actions/create-prompt.md) | POST |  |
-| [Delete Prompt](actions/delete-prompt.md) | DELETE |  |
-| [Get Prompt](actions/get-prompt.md) | GET |  |
-| [List Prompts](actions/list-prompts.md) | GET |  |
-| [Run Prompt Direct](actions/run-prompt-direct.md) | GET |  |
-| [Run Saved Prompt](actions/run-saved-prompt.md) | GET |  |
+| [Create Prompt](actions/create-prompt.md) | create |  |
+| [Delete Prompt](actions/delete-prompt.md) | delete |  |
+| [Get Prompt](actions/get-prompt.md) | read |  |
+| [List Prompts](actions/list-prompts.md) | read |  |
+| [Run Prompt Direct](actions/run-prompt-direct.md) | read |  |
+| [Run Saved Prompt](actions/run-saved-prompt.md) | read |  |
 
 ### Queries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Search Suggestions](actions/get-search-suggestions.md) | GET |  |
-| [Run Deep Research](actions/run-deep-research.md) | GET |  |
-| [Search the Web](actions/search-the-web.md) | GET |  |
+| [Get Search Suggestions](actions/get-search-suggestions.md) | read |  |
+| [Run Deep Research](actions/run-deep-research.md) | read |  |
+| [Search the Web](actions/search-the-web.md) | read |  |
 
 ### Sentiment Analysis
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Analyze Sentiment](actions/analyze-sentiment.md) | GET |  |
+| [Analyze Sentiment](actions/analyze-sentiment.md) | read |  |
 
 ### Spam Validation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Spam](actions/detect-spam.md) | GET |  |
+| [Detect Spam](actions/detect-spam.md) | read |  |
 
 ### Spell Check
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Detect Spelling Errors](actions/detect-spelling-errors.md) | GET |  |
+| [Detect Spelling Errors](actions/detect-spelling-errors.md) | read |  |
 
 ### Sql Query
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Convert Text to SQL](actions/convert-text-to-sql.md) | GET |  |
+| [Convert Text to SQL](actions/convert-text-to-sql.md) | read |  |
 
 ### Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Summarize Text](actions/summarize-text.md) | GET |  |
+| [Summarize Text](actions/summarize-text.md) | read |  |
 
 ### Transcription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Transcribe Audio](actions/transcribe-audio.md) | GET |  |
+| [Transcribe Audio](actions/transcribe-audio.md) | read |  |
 
 ### Translation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Translate Text](actions/translate-text.md) | GET |  |
+| [Translate Text](actions/translate-text.md) | read |  |
 
 ### Web Scrape
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Scrape Web Page with AI](actions/scrape-web-page-with-ai.md) | GET |  |
+| [Scrape Web Page with AI](actions/scrape-web-page-with-ai.md) | read |  |
 

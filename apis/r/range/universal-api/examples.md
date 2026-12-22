@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Range connection described in [auth
 Retrieve the authenticated user and active organization session details.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/range/latest/actions/get-auth-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/range/actions/get-auth-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/range/latest/actions/get-auth-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/range/actions/get-auth-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,23 +61,25 @@ See the full [Get Auth User action reference](actions/get-auth-user.md), or [try
 Create a new team with optional parent and mascot.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/range/latest/actions/create-team" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/range/actions/create-team/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/range/latest/actions/create-team', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/range/actions/create-team/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

@@ -3,32 +3,44 @@
 Retrieves bulk profile lookup results from Enrich.so.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/enrich/latest/actions/get-bulk-lookup-results
+POST https://connect.mindcloud.co/v2/universal/apps/enrich/actions/get-bulk-lookup-results/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Enrich.so `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Enrich.so `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/enrich/latest/actions/get-bulk-lookup-results?connectionId=$CONNECTION_ID&limit=25&offset=0&batchId=665a1f4e2c3b7800129dce03" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/enrich/actions/get-bulk-lookup-results/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "batchId": "665a1f4e2c3b7800129dce03"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "batchId": "665a1f4e2c3b7800129dce03"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/enrich/latest/actions/get-bulk-lookup-results?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/enrich/actions/get-bulk-lookup-results/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "batchId": "665a1f4e2c3b7800129dce03"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -36,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

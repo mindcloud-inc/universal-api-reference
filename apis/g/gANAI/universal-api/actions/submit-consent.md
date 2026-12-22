@@ -3,26 +3,28 @@
 Submits a consent video to GAN.AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/submit-consent
+POST https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/submit-consent/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GAN.AI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GAN.AI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/submit-consent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/submit-consent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "avatarId": "string",
-  "consentVideo": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "avatarId": "string",
+    "consentVideo": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gANAI/latest/actions/submit-consent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gANAI/actions/submit-consent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gANAI/la
   },
   body: JSON.stringify({
     connectionId,
-    "avatarId": "string",
-    "consentVideo": "string"
+    arguments: {
+      "avatarId": "string",
+      "consentVideo": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Creates a schema in Google Cloud Pub/Sub.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/googleCloudPubSub/latest/actions/create-schema
+POST https://connect.mindcloud.co/v2/universal/apps/googleCloudPubSub/actions/create-schema/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Cloud Pub/Sub `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Cloud Pub/Sub `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/googleCloudPubSub/latest/actions/create-schema" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleCloudPubSub/actions/create-schema/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "parent": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "parent": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleCloudPubSub/latest/actions/create-schema', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleCloudPubSub/actions/create-schema/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/googleCl
   },
   body: JSON.stringify({
     connectionId,
-    "parent": "string"
+    arguments: {
+      "parent": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

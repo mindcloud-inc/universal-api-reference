@@ -3,29 +3,40 @@
 Retrieves design format details from Abyssale.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/get-design-format-details
+POST https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/get-design-format-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Abyssale `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Abyssale `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/get-design-format-details?connectionId=$CONNECTION_ID&designId=64238d01-d402-474b-8c2d-fbc957e9d290&formatSpecifier=facebook-post" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/get-design-format-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "designId": "64238d01-d402-474b-8c2d-fbc957e9d290",
+    "formatSpecifier": "facebook-post"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "designId": "64238d01-d402-474b-8c2d-fbc957e9d290",
-  "formatSpecifier": "facebook-post"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/get-design-format-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/get-design-format-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "designId": "64238d01-d402-474b-8c2d-fbc957e9d290",
+      "formatSpecifier": "facebook-post"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

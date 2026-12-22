@@ -3,33 +3,37 @@
 Updates an existing trigger in Vero.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/vero/latest/actions/update-trigger
+POST https://connect.mindcloud.co/v2/universal/apps/vero/actions/update-trigger/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Vero `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Vero `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/vero/latest/actions/update-trigger" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/vero/actions/update-trigger/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "trigger_example"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "trigger_example"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/vero/latest/actions/update-trigger', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/vero/actions/update-trigger/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "id": "trigger_example"
+    arguments: {
+      "id": "trigger_example"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

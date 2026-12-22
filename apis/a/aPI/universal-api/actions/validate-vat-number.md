@@ -3,29 +3,40 @@
 Validates a VAT number with 44API and returns company details.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/aPI/latest/actions/validate-vat-number
+POST https://connect.mindcloud.co/v2/universal/apps/aPI/actions/validate-vat-number/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a 44API `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a 44API `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/aPI/latest/actions/validate-vat-number?connectionId=$CONNECTION_ID&vatNumber=string&countryCode=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/aPI/actions/validate-vat-number/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vatNumber": "string",
+    "countryCode": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "vatNumber": "string",
-  "countryCode": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/aPI/latest/actions/validate-vat-number?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/aPI/actions/validate-vat-number/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "vatNumber": "string",
+      "countryCode": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

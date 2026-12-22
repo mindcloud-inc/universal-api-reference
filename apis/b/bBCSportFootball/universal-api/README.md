@@ -11,41 +11,46 @@ Browse BBC Sport football headlines and article feeds
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Football Africa Articles](actions/list-football-africa-articles.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bBCSportFootball/latest/actions/list-football-africa-articles?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bBCSportFootball/actions/list-football-africa-articles/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (20)
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Football Africa Articles](actions/list-football-africa-articles.md) | GET |  |
-| [List Football Articles](actions/list-football-articles.md) | GET |  |
-| [List Football Championship Articles](actions/list-football-championship-articles.md) | GET |  |
-| [List Football Europe Articles](actions/list-football-europe-articles.md) | GET |  |
-| [List Football FA Cup Articles](actions/list-football-fa-cup-articles.md) | GET |  |
-| [List Football Final Score Articles](actions/list-football-final-score-articles.md) | GET |  |
-| [List Football Focus Articles](actions/list-football-focus-articles.md) | GET |  |
-| [List Football Gossip Articles](actions/list-football-gossip-articles.md) | GET |  |
-| [List Football Internationals Articles](actions/list-football-internationals-articles.md) | GET |  |
-| [List Football Irish Articles](actions/list-football-irish-articles.md) | GET |  |
-| [List Football League One Articles](actions/list-football-league-one-articles.md) | GET |  |
-| [List Football League Two Articles](actions/list-football-league-two-articles.md) | GET |  |
-| [List Football Match of the Day Articles](actions/list-football-match-of-the-day-articles.md) | GET |  |
-| [List Football My Club Articles](actions/list-football-my-club-articles.md) | GET |  |
-| [List Football Non League Articles](actions/list-football-non-league-articles.md) | GET |  |
-| [List Football Premier League Articles](actions/list-football-premier-league-articles.md) | GET |  |
-| [List Football Scottish Cups Articles](actions/list-football-scottish-cups-articles.md) | GET |  |
-| [List Football Scottish League Articles](actions/list-football-scottish-league-articles.md) | GET |  |
-| [List Football Scottish Premier Articles](actions/list-football-scottish-premier-articles.md) | GET |  |
-| [List Football Welsh Articles](actions/list-football-welsh-articles.md) | GET |  |
+| [List Football Africa Articles](actions/list-football-africa-articles.md) | read |  |
+| [List Football Articles](actions/list-football-articles.md) | read |  |
+| [List Football Championship Articles](actions/list-football-championship-articles.md) | read |  |
+| [List Football Europe Articles](actions/list-football-europe-articles.md) | read |  |
+| [List Football FA Cup Articles](actions/list-football-fa-cup-articles.md) | read |  |
+| [List Football Final Score Articles](actions/list-football-final-score-articles.md) | read |  |
+| [List Football Focus Articles](actions/list-football-focus-articles.md) | read |  |
+| [List Football Gossip Articles](actions/list-football-gossip-articles.md) | read |  |
+| [List Football Internationals Articles](actions/list-football-internationals-articles.md) | read |  |
+| [List Football Irish Articles](actions/list-football-irish-articles.md) | read |  |
+| [List Football League One Articles](actions/list-football-league-one-articles.md) | read |  |
+| [List Football League Two Articles](actions/list-football-league-two-articles.md) | read |  |
+| [List Football Match of the Day Articles](actions/list-football-match-of-the-day-articles.md) | read |  |
+| [List Football My Club Articles](actions/list-football-my-club-articles.md) | read |  |
+| [List Football Non League Articles](actions/list-football-non-league-articles.md) | read |  |
+| [List Football Premier League Articles](actions/list-football-premier-league-articles.md) | read |  |
+| [List Football Scottish Cups Articles](actions/list-football-scottish-cups-articles.md) | read |  |
+| [List Football Scottish League Articles](actions/list-football-scottish-league-articles.md) | read |  |
+| [List Football Scottish Premier Articles](actions/list-football-scottish-premier-articles.md) | read |  |
+| [List Football Welsh Articles](actions/list-football-welsh-articles.md) | read |  |
 

@@ -11,38 +11,43 @@ Connect to KIS with an app token and secret, then list data tables and create, r
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Tables](actions/list-tables.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/kIS/latest/actions/list-tables?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/kIS/actions/list-tables/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (7)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sign In](actions/sign-in.md) | GET | Signs in to the KIS API. |
+| [Sign In](actions/sign-in.md) | read | Signs in to the KIS API. |
 
 ### Collections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tables](actions/list-tables.md) | GET | Retrieves all data table structures from KIS. |
-| [Wipe Table](actions/wipe-table.md) | DELETE | Deletes all records from a KIS data table. |
+| [List Tables](actions/list-tables.md) | read | Retrieves all data table structures from KIS. |
+| [Wipe Table](actions/wipe-table.md) | delete | Deletes all records from a KIS data table. |
 
 ### Custom Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Records](actions/create-records.md) | POST | Creates one or more records in a KIS data table. |
-| [Delete Record](actions/delete-record.md) | DELETE | Deletes an existing record from a KIS data table. |
-| [List Records](actions/list-records.md) | GET | Retrieves all records from a KIS data table. |
-| [Update Record](actions/update-record.md) | PUT | Updates an existing record in a KIS data table. |
+| [Create Records](actions/create-records.md) | create | Creates one or more records in a KIS data table. |
+| [Delete Record](actions/delete-record.md) | delete | Deletes an existing record from a KIS data table. |
+| [List Records](actions/list-records.md) | read | Retrieves all records from a KIS data table. |
+| [Update Record](actions/update-record.md) | update | Updates an existing record in a KIS data table. |
 

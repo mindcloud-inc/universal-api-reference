@@ -3,33 +3,37 @@
 Trains a flow in Google Dialogflow.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/train-flow
+POST https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/train-flow/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Google Dialogflow `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Google Dialogflow `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/train-flow" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/train-flow/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "projects/my-project/locations/global/agents/agent-id/flows/flow-id"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "projects/my-project/locations/global/agents/agent-id/flows/flow-id"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/googleDialogflow/latest/actions/train-flow', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/googleDialogflow/actions/train-flow/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "name": "projects/my-project/locations/global/agents/agent-id/flows/flow-id"
+    arguments: {
+      "name": "projects/my-project/locations/global/agents/agent-id/flows/flow-id"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

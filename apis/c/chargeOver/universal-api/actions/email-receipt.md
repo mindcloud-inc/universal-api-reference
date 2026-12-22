@@ -3,33 +3,37 @@
 Emails a transaction receipt from ChargeOver.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/chargeOver/latest/actions/email-receipt
+POST https://connect.mindcloud.co/v2/universal/apps/chargeOver/actions/email-receipt/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ChargeOver `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ChargeOver `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/chargeOver/latest/actions/email-receipt" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chargeOver/actions/email-receipt/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "transactionId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "transactionId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chargeOver/latest/actions/email-receipt', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chargeOver/actions/email-receipt/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "transactionId": 1
+    arguments: {
+      "transactionId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,90 +11,95 @@ Manage authorization policies, roles, users, and tenant access
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get API Key Scope](actions/get-api-key-scope.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/permitio/latest/actions/get-api-key-scope?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/permitio/actions/get-api-key-scope/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Api Key Scope
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Key Scope](actions/get-api-key-scope.md) | GET |  |
+| [Get API Key Scope](actions/get-api-key-scope.md) | read |  |
 
 ### Audit Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Audit Logs](actions/list-audit-logs.md) | GET |  |
+| [List Audit Logs](actions/list-audit-logs.md) | read |  |
 
 ### Environment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Environments](actions/list-environments.md) | GET |  |
+| [List Environments](actions/list-environments.md) | read |  |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organizations](actions/list-organizations.md) | GET |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Resource](actions/create-resource.md) | POST |  |
-| [Get Resource](actions/get-resource.md) | GET |  |
-| [List Resources](actions/list-resources.md) | GET |  |
-| [Update Resource](actions/update-resource.md) | PUT |  |
+| [Create Resource](actions/create-resource.md) | create |  |
+| [Get Resource](actions/get-resource.md) | read |  |
+| [List Resources](actions/list-resources.md) | read |  |
+| [Update Resource](actions/update-resource.md) | update |  |
 
 ### Role
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Role](actions/create-role.md) | POST |  |
-| [Get Role](actions/get-role.md) | GET |  |
-| [List Roles](actions/list-roles.md) | GET |  |
-| [Update Role](actions/update-role.md) | PUT |  |
+| [Create Role](actions/create-role.md) | create |  |
+| [Get Role](actions/get-role.md) | read |  |
+| [List Roles](actions/list-roles.md) | read |  |
+| [Update Role](actions/update-role.md) | update |  |
 
 ### Role Assignment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Assign Role](actions/assign-role.md) | POST |  |
-| [List Role Assignments](actions/list-role-assignments.md) | GET |  |
+| [Assign Role](actions/assign-role.md) | create |  |
+| [List Role Assignments](actions/list-role-assignments.md) | read |  |
 
 ### Tenant
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tenant](actions/create-tenant.md) | POST |  |
-| [Get Tenant](actions/get-tenant.md) | GET |  |
-| [List Tenants](actions/list-tenants.md) | GET |  |
-| [Update Tenant](actions/update-tenant.md) | PUT |  |
+| [Create Tenant](actions/create-tenant.md) | create |  |
+| [Get Tenant](actions/get-tenant.md) | read |  |
+| [List Tenants](actions/list-tenants.md) | read |  |
+| [Update Tenant](actions/update-tenant.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create User](actions/create-user.md) | POST |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
-| [Update User](actions/update-user.md) | PUT |  |
+| [Create User](actions/create-user.md) | create |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
+| [Update User](actions/update-user.md) | update |  |
 

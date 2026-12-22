@@ -11,84 +11,91 @@ Cituro is a cloud appointment booking and scheduling platform for businesses tha
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Appointment](actions/get-appointment.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cituro/latest/actions/get-appointment?connectionId=$CONNECTION_ID&appointmentId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cituro/actions/get-appointment/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appointmentId": "string"
+  }
+}'
 ```
 
 ## Actions (18)
 
 ### Appointment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Appointment](actions/get-appointment.md) | GET | Retrieves an appointment record from Cituro. |
-| [List Appointments](actions/list-appointments.md) | GET | Retrieves a list of appointments from Cituro. |
+| [Get Appointment](actions/get-appointment.md) | read | Retrieves an appointment record from Cituro. |
+| [List Appointments](actions/list-appointments.md) | read | Retrieves a list of appointments from Cituro. |
 
 ### Coupon
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Coupon](actions/get-coupon.md) | GET | Retrieves a coupon record from Cituro. |
-| [List Coupons](actions/list-coupons.md) | GET | Retrieves a list of coupons from Cituro. |
+| [Get Coupon](actions/get-coupon.md) | read | Retrieves a coupon record from Cituro. |
+| [List Coupons](actions/list-coupons.md) | read | Retrieves a list of coupons from Cituro. |
 
 ### Customer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Customer](actions/get-customer.md) | GET | Retrieves a customer record from Cituro. |
-| [List Customers](actions/list-customers.md) | GET | Retrieves a list of customers from Cituro. |
-| [Search Customers](actions/search-customers.md) | GET | Finds matching customer records in Cituro. |
+| [Get Customer](actions/get-customer.md) | read | Retrieves a customer record from Cituro. |
+| [List Customers](actions/list-customers.md) | read | Retrieves a list of customers from Cituro. |
+| [Search Customers](actions/search-customers.md) | read | Finds matching customer records in Cituro. |
 
 ### Discount
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Discount](actions/get-discount.md) | GET | Retrieves a discount record from Cituro. |
-| [List Discounts](actions/list-discounts.md) | GET | Retrieves a list of discounts from Cituro. |
+| [Get Discount](actions/get-discount.md) | read | Retrieves a discount record from Cituro. |
+| [List Discounts](actions/list-discounts.md) | read | Retrieves a list of discounts from Cituro. |
 
 ### Location
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Location](actions/get-location.md) | GET | Retrieves a location record from Cituro. |
-| [List Locations](actions/list-locations.md) | GET | Retrieves a list of locations from Cituro. |
+| [Get Location](actions/get-location.md) | read | Retrieves a location record from Cituro. |
+| [List Locations](actions/list-locations.md) | read | Retrieves a list of locations from Cituro. |
 
 ### Rating
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Ratings](actions/list-ratings.md) | GET | Retrieves a list of ratings from Cituro. |
+| [List Ratings](actions/list-ratings.md) | read | Retrieves a list of ratings from Cituro. |
 
 ### Rating Summary
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Ratings Summary](actions/get-ratings-summary.md) | GET | Retrieves the ratings summary from Cituro. |
+| [Get Ratings Summary](actions/get-ratings-summary.md) | read | Retrieves the ratings summary from Cituro. |
 
 ### Resource
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Resource](actions/get-resource.md) | GET | Retrieves a resource record from Cituro. |
-| [List Resources](actions/list-resources.md) | GET | Retrieves a list of resources from Cituro. |
+| [Get Resource](actions/get-resource.md) | read | Retrieves a resource record from Cituro. |
+| [List Resources](actions/list-resources.md) | read | Retrieves a list of resources from Cituro. |
 
 ### Service
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Service](actions/get-service.md) | GET | Retrieves a service record from Cituro. |
-| [List Services](actions/list-services.md) | GET | Retrieves a list of services from Cituro. |
+| [Get Service](actions/get-service.md) | read | Retrieves a service record from Cituro. |
+| [List Services](actions/list-services.md) | read | Retrieves a list of services from Cituro. |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Current User](actions/get-current-user.md) | GET | Retrieves the current user from Cituro. |
+| [Get Current User](actions/get-current-user.md) | read | Retrieves the current user from Cituro. |
 

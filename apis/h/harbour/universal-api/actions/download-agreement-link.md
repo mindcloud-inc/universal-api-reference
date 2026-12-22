@@ -3,28 +3,38 @@
 Retrieves downloadable agreement link files from Harbour.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/harbour/latest/actions/download-agreement-link
+POST https://connect.mindcloud.co/v2/universal/apps/harbour/actions/download-agreement-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Harbour `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Harbour `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/harbour/latest/actions/download-agreement-link?connectionId=$CONNECTION_ID&agreement_link_id=AGREE-1234" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/harbour/actions/download-agreement-link/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "agreement_link_id": "AGREE-1234"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "agreement_link_id": "AGREE-1234"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/harbour/latest/actions/download-agreement-link?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/harbour/actions/download-agreement-link/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "agreement_link_id": "AGREE-1234"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,29 +3,31 @@
 Creates multiple contacts in SuperSend.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/superSend/latest/actions/bulk-import-contacts
+POST https://connect.mindcloud.co/v2/universal/apps/superSend/actions/bulk-import-contacts/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SuperSend `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SuperSend `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/superSend/latest/actions/bulk-import-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/superSend/actions/bulk-import-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contacts[]": [
-    {}
-  ],
-  "teamId": "string",
-  "campaignId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contacts[]": [
+      {}
+    ],
+    "teamId": "string",
+    "campaignId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/superSend/latest/actions/bulk-import-contacts', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/superSend/actions/bulk-import-contacts/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -33,9 +35,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/superSen
   },
   body: JSON.stringify({
     connectionId,
-    "contacts[]": [{}],
-    "teamId": "string",
-    "campaignId": "string"
+    arguments: {
+      "contacts[]": [{}],
+      "teamId": "string",
+      "campaignId": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

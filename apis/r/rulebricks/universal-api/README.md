@@ -11,65 +11,70 @@ Decision automation platform for visual rules, flows, and embedded API-driven wo
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Folders](actions/list-folders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rulebricks/latest/actions/list-folders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rulebricks/actions/list-folders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (19)
 
 ### Context
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Context](actions/create-context.md) | POST | Creates a new context in Rulebricks. |
-| [Delete Context](actions/delete-context.md) | DELETE | Deletes a context from Rulebricks. |
-| [Get Context](actions/get-context.md) | GET | Retrieves a context from Rulebricks. |
-| [List Contexts](actions/list-contexts.md) | GET | Retrieves contexts from Rulebricks. |
-| [Update Context](actions/update-context.md) | PUT | Updates an existing context in Rulebricks. |
+| [Create Context](actions/create-context.md) | create | Creates a new context in Rulebricks. |
+| [Delete Context](actions/delete-context.md) | delete | Deletes a context from Rulebricks. |
+| [Get Context](actions/get-context.md) | read | Retrieves a context from Rulebricks. |
+| [List Contexts](actions/list-contexts.md) | read | Retrieves contexts from Rulebricks. |
+| [Update Context](actions/update-context.md) | update | Updates an existing context in Rulebricks. |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create or Update Folder](actions/create-or-update-folder.md) | POST | Creates or updates a rule folder in Rulebricks. |
-| [Delete Folder](actions/delete-folder.md) | DELETE | Deletes a rule folder from Rulebricks. |
-| [List Folders](actions/list-folders.md) | GET | Retrieves rule folders from Rulebricks. |
+| [Create or Update Folder](actions/create-or-update-folder.md) | create | Creates or updates a rule folder in Rulebricks. |
+| [Delete Folder](actions/delete-folder.md) | delete | Deletes a rule folder from Rulebricks. |
+| [List Folders](actions/list-folders.md) | read | Retrieves rule folders from Rulebricks. |
 
 ### Rule
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Rule](actions/delete-rule.md) | DELETE | Deletes a rule from Rulebricks. |
-| [Export Rule](actions/export-rule.md) | GET | Exports a rule from Rulebricks. |
-| [Import Rule](actions/import-rule.md) | POST | Creates or updates a rule in Rulebricks. |
-| [List Rules](actions/list-rules.md) | GET | Retrieves rules from Rulebricks. |
+| [Delete Rule](actions/delete-rule.md) | delete | Deletes a rule from Rulebricks. |
+| [Export Rule](actions/export-rule.md) | read | Exports a rule from Rulebricks. |
+| [Import Rule](actions/import-rule.md) | create | Creates or updates a rule in Rulebricks. |
+| [List Rules](actions/list-rules.md) | read | Retrieves rules from Rulebricks. |
 
 ### Rule Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Solve Rule](actions/solve-rule.md) | GET | Executes a rule in Rulebricks. |
+| [Solve Rule](actions/solve-rule.md) | read | Executes a rule in Rulebricks. |
 
 ### Rule Test
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Rule Test](actions/create-rule-test.md) | POST | Creates a test for a Rulebricks rule. |
-| [Delete Rule Test](actions/delete-rule-test.md) | DELETE | Deletes a test from a Rulebricks rule. |
-| [List Rule Tests](actions/list-rule-tests.md) | GET | Retrieves tests for a Rulebricks rule. |
+| [Create Rule Test](actions/create-rule-test.md) | create | Creates a test for a Rulebricks rule. |
+| [Delete Rule Test](actions/delete-rule-test.md) | delete | Deletes a test from a Rulebricks rule. |
+| [List Rule Tests](actions/list-rule-tests.md) | read | Retrieves tests for a Rulebricks rule. |
 
 ### Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Dynamic Value](actions/delete-dynamic-value.md) | DELETE | Deletes a dynamic value from Rulebricks. |
-| [List Dynamic Values](actions/list-dynamic-values.md) | GET | Retrieves dynamic values from Rulebricks. |
-| [Update or Add Dynamic Values](actions/update-or-add-dynamic-values.md) | PUT | Updates or adds dynamic values in Rulebricks. |
+| [Delete Dynamic Value](actions/delete-dynamic-value.md) | delete | Deletes a dynamic value from Rulebricks. |
+| [List Dynamic Values](actions/list-dynamic-values.md) | read | Retrieves dynamic values from Rulebricks. |
+| [Update or Add Dynamic Values](actions/update-or-add-dynamic-values.md) | update | Updates or adds dynamic values in Rulebricks. |
 

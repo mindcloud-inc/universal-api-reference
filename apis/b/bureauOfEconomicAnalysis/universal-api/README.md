@@ -11,118 +11,123 @@ Access BEA published economic statistics and metadata, including national, regio
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Dataset List](actions/get-dataset-list.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/bureauOfEconomicAnalysis/latest/actions/get-dataset-list?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/bureauOfEconomicAnalysis/actions/get-dataset-list/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Api Dataset Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Dataset Metadata](actions/get-api-dataset-metadata.md) | GET | Retrieves API dataset metadata from the Bureau of Economic Analysis. |
+| [Get API Dataset Metadata](actions/get-api-dataset-metadata.md) | read | Retrieves API dataset metadata from the Bureau of Economic Analysis. |
 
 ### Dataset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Dataset List](actions/get-dataset-list.md) | GET | Retrieves available datasets from the Bureau of Economic Analysis. |
+| [Get Dataset List](actions/get-dataset-list.md) | read | Retrieves available datasets from the Bureau of Economic Analysis. |
 
 ### Filtered Parameter Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Filtered Parameter Values](actions/get-filtered-parameter-values.md) | GET | Retrieves filtered parameter values for a Bureau of Economic Analysis dataset. |
+| [Get Filtered Parameter Values](actions/get-filtered-parameter-values.md) | read | Retrieves filtered parameter values for a Bureau of Economic Analysis dataset. |
 
 ### Fixed Assets Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Fixed Assets Data](actions/get-fixed-assets-data.md) | GET | Retrieves fixed assets data from the Bureau of Economic Analysis. |
+| [Get Fixed Assets Data](actions/get-fixed-assets-data.md) | read | Retrieves fixed assets data from the Bureau of Economic Analysis. |
 
 ### Gdp By Industry Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get GDP by Industry Data](actions/get-gdp-by-industry-data.md) | GET | Retrieves GDP by industry data from the Bureau of Economic Analysis. |
+| [Get GDP by Industry Data](actions/get-gdp-by-industry-data.md) | read | Retrieves GDP by industry data from the Bureau of Economic Analysis. |
 
 ### Iip Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get IIP Data](actions/get-iip-data.md) | GET | Retrieves IIP data from the Bureau of Economic Analysis. |
+| [Get IIP Data](actions/get-iip-data.md) | read | Retrieves IIP data from the Bureau of Economic Analysis. |
 
 ### Input-output Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Input-Output Data](actions/get-input-output-data.md) | GET | Retrieves input-output data from the Bureau of Economic Analysis. |
+| [Get Input-Output Data](actions/get-input-output-data.md) | read | Retrieves input-output data from the Bureau of Economic Analysis. |
 
 ### International Services Sta Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get International Services STA Data](actions/get-international-services-sta-data.md) | GET | Retrieves international services STA data from the Bureau of Economic Analysis. |
+| [Get International Services STA Data](actions/get-international-services-sta-data.md) | read | Retrieves international services STA data from the Bureau of Economic Analysis. |
 
 ### International Services Trade Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get International Services Trade Data](actions/get-international-services-trade-data.md) | GET | Retrieves international services trade data from the Bureau of Economic Analysis. |
+| [Get International Services Trade Data](actions/get-international-services-trade-data.md) | read | Retrieves international services trade data from the Bureau of Economic Analysis. |
 
 ### Ita Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get ITA Data](actions/get-ita-data.md) | GET | Retrieves ITA data from the Bureau of Economic Analysis. |
+| [Get ITA Data](actions/get-ita-data.md) | read | Retrieves ITA data from the Bureau of Economic Analysis. |
 
 ### Mne Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get MNE Data](actions/get-mne-data.md) | GET | Retrieves MNE data from the Bureau of Economic Analysis. |
+| [Get MNE Data](actions/get-mne-data.md) | read | Retrieves MNE data from the Bureau of Economic Analysis. |
 
 ### Nipa Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get NIPA Data](actions/get-nipa-data.md) | GET | Retrieves NIPA data from the Bureau of Economic Analysis. |
+| [Get NIPA Data](actions/get-nipa-data.md) | read | Retrieves NIPA data from the Bureau of Economic Analysis. |
 
 ### Nipa Underlying Detail Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get NIPA Underlying Detail Data](actions/get-nipa-underlying-detail-data.md) | GET | Retrieves NIPA underlying detail data from the Bureau of Economic Analysis. |
+| [Get NIPA Underlying Detail Data](actions/get-nipa-underlying-detail-data.md) | read | Retrieves NIPA underlying detail data from the Bureau of Economic Analysis. |
 
 ### Parameter
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Parameter List](actions/get-parameter-list.md) | GET | Retrieves parameters for a Bureau of Economic Analysis dataset. |
+| [Get Parameter List](actions/get-parameter-list.md) | read | Retrieves parameters for a Bureau of Economic Analysis dataset. |
 
 ### Parameter Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Parameter Values](actions/get-parameter-values.md) | GET | Retrieves parameter values for a Bureau of Economic Analysis dataset. |
+| [Get Parameter Values](actions/get-parameter-values.md) | read | Retrieves parameter values for a Bureau of Economic Analysis dataset. |
 
 ### Regional Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Regional Data](actions/get-regional-data.md) | GET | Retrieves regional data from the Bureau of Economic Analysis. |
+| [Get Regional Data](actions/get-regional-data.md) | read | Retrieves regional data from the Bureau of Economic Analysis. |
 
 ### Underlying Gdp By Industry Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Underlying GDP by Industry Data](actions/get-underlying-gdp-by-industry-data.md) | GET | Retrieves underlying GDP by industry data from the Bureau of Economic Analysis. |
+| [Get Underlying GDP by Industry Data](actions/get-underlying-gdp-by-industry-data.md) | read | Retrieves underlying GDP by industry data from the Bureau of Economic Analysis. |
 

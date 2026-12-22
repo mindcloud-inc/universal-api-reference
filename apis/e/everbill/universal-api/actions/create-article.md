@@ -3,25 +3,27 @@
 Creates a new article in Everbill.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/everbill/latest/actions/create-article
+POST https://connect.mindcloud.co/v2/universal/apps/everbill/actions/create-article/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Everbill `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Everbill `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/everbill/latest/actions/create-article" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/everbill/actions/create-article/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "Article": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "Article": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/everbill/latest/actions/create-article', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/everbill/actions/create-article/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/everbill
   },
   body: JSON.stringify({
     connectionId,
-    "Article": {}
+    arguments: {
+      "Article": {}
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

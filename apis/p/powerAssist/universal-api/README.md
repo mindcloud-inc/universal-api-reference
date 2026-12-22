@@ -10,160 +10,167 @@ Power Assist provides utility and data-manipulation actions for arrays, strings,
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Clean Whitespace](actions/clean-whitespace.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/powerAssist/latest/actions/clean-whitespace?connectionId=$CONNECTION_ID&string=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/powerAssist/actions/clean-whitespace/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "string": "string"
+  }
+}'
 ```
 
 ## Actions (24)
 
 ### Any Match Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Any Array Item](actions/check-any-array-item.md) | GET | Checks whether any array item matches in Power Assist. |
+| [Check Any Array Item](actions/check-any-array-item.md) | read | Checks whether any array item matches in Power Assist. |
 
 ### Array After Removal
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Remove First Array Item](actions/remove-first-array-item.md) | GET | Removes the first matching array item with Power Assist. |
+| [Remove First Array Item](actions/remove-first-array-item.md) | read | Removes the first matching array item with Power Assist. |
 
 ### Average Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Average](actions/calculate-average.md) | GET | Calculates an average with Power Assist. |
+| [Calculate Average](actions/calculate-average.md) | read | Calculates an average with Power Assist. |
 
 ### Cleaned String
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clean Whitespace](actions/clean-whitespace.md) | GET | Cleans whitespace in a string with Power Assist. |
+| [Clean Whitespace](actions/clean-whitespace.md) | read | Cleans whitespace in a string with Power Assist. |
 
 ### Email Validation Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate Email](actions/validate-email.md) | GET | Validates an email address with Power Assist. |
+| [Validate Email](actions/validate-email.md) | read | Validates an email address with Power Assist. |
 
 ### Escaped Html
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Escape HTML](actions/escape-html.md) | GET | Escapes HTML characters with Power Assist. |
+| [Escape HTML](actions/escape-html.md) | read | Escapes HTML characters with Power Assist. |
 
 ### Every Match Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Every Array Item](actions/check-every-array-item.md) | GET | Checks whether every array item matches in Power Assist. |
+| [Check Every Array Item](actions/check-every-array-item.md) | read | Checks whether every array item matches in Power Assist. |
 
 ### Filtered Array
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Filter Array](actions/filter-array.md) | GET | Filters an array with Power Assist. |
+| [Filter Array](actions/filter-array.md) | read | Filters an array with Power Assist. |
 
 ### First Matching Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find First Array Item](actions/find-first-array-item.md) | GET | Finds the first matching array item with Power Assist. |
+| [Find First Array Item](actions/find-first-array-item.md) | read | Finds the first matching array item with Power Assist. |
 
 ### Grouped Array
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Group Array By Property](actions/group-array-by-property.md) | GET | Groups an array by property with Power Assist. |
+| [Group Array By Property](actions/group-array-by-property.md) | read | Groups an array by property with Power Assist. |
 
 ### Median Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate Median](actions/calculate-median.md) | GET | Calculates a median with Power Assist. |
+| [Calculate Median](actions/calculate-median.md) | read | Calculates a median with Power Assist. |
 
 ### Plain Text
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Strip HTML](actions/strip-html.md) | GET | Strips HTML from a string with Power Assist. |
+| [Strip HTML](actions/strip-html.md) | read | Strips HTML from a string with Power Assist. |
 
 ### Prepended Array
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Prepend To Array](actions/prepend-to-array.md) | GET | Prepends a value to an array with Power Assist. |
+| [Prepend To Array](actions/prepend-to-array.md) | read | Prepends a value to an array with Power Assist. |
 
 ### Regex Replacement Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Replace Text With Regex](actions/replace-text-with-regex.md) | GET | Replaces text by regex in Power Assist. |
+| [Replace Text With Regex](actions/replace-text-with-regex.md) | read | Replaces text by regex in Power Assist. |
 
 ### Replacement Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Replace All Text](actions/replace-all-text.md) | GET | Replaces all matching text with Power Assist. |
+| [Replace All Text](actions/replace-all-text.md) | read | Replaces all matching text with Power Assist. |
 
 ### Slugified String
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Slugify String](actions/slugify-string.md) | GET | Converts a string into a slug with Power Assist. |
+| [Slugify String](actions/slugify-string.md) | read | Converts a string into a slug with Power Assist. |
 
 ### Sorted Array
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sort Array](actions/sort-array.md) | GET | Sorts an array with Power Assist. |
+| [Sort Array](actions/sort-array.md) | read | Sorts an array with Power Assist. |
 
 ### Sorted Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sort Array By Property](actions/sort-array-by-property.md) | GET | Sorts an array by property with Power Assist. |
+| [Sort Array By Property](actions/sort-array-by-property.md) | read | Sorts an array by property with Power Assist. |
 
 ### String Chunks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Chop String](actions/chop-string.md) | GET | Chops a string into chunks with Power Assist. |
+| [Chop String](actions/chop-string.md) | read | Chops a string into chunks with Power Assist. |
 
 ### String Parts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Split String Into Words](actions/split-string-into-words.md) | GET | Splits a string into words with Power Assist. |
+| [Split String Into Words](actions/split-string-into-words.md) | read | Splits a string into words with Power Assist. |
 
 ### Substring Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Substring Instances](actions/count-substring-instances.md) | GET | Counts substring matches with Power Assist. |
+| [Count Substring Instances](actions/count-substring-instances.md) | read | Counts substring matches with Power Assist. |
 
 ### Trimmed String
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Trim String](actions/trim-string.md) | GET | Trims a string with Power Assist. |
+| [Trim String](actions/trim-string.md) | read | Trims a string with Power Assist. |
 
 ### Unescaped Html
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Unescape HTML](actions/unescape-html.md) | GET | Unescapes HTML entities with Power Assist. |
+| [Unescape HTML](actions/unescape-html.md) | read | Unescapes HTML entities with Power Assist. |
 
 ### Word Count
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Words](actions/count-words.md) | GET | Counts words in a string with Power Assist. |
+| [Count Words](actions/count-words.md) | read | Counts words in a string with Power Assist. |
 

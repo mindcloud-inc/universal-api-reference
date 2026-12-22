@@ -3,51 +3,20 @@
 Creates a new job in the Databricks workspace.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/databricks/latest/actions/create-job
+POST https://connect.mindcloud.co/v2/universal/apps/databricks/actions/create-job/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Databricks `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Databricks `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/databricks/latest/actions/create-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/databricks/actions/create-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accessControlList": "string",
-  "deployment.kind": "string",
-  "environments": "string",
-  "environments[].environmentKey": "string",
-  "gitSource.gitProvider": "string",
-  "gitSource.gitUrl": "https://example.com",
-  "environments[].spec.dependencies": "string",
-  "environments[].spec.javaDependencies": "string",
-  "jobClusters": "string",
-  "parameters": "string",
-  "queue.enabled": true,
-  "gitSource.sparseCheckout.patterns": "string",
-  "health.rules[].metric": "string",
-  "health.rules[].op": "string",
-  "health.rules[].value": 1,
-  "schedule.quartzCronExpression": "string",
-  "schedule.timezoneId": "string",
-  "jobClusters[].jobClusterKey": "string",
-  "jobClusters[].newCluster": {},
-  "tasks": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/databricks/latest/actions/create-job', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "accessControlList": "string",
     "deployment.kind": "string",
     "environments": "string",
@@ -68,6 +37,41 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/databric
     "jobClusters[].jobClusterKey": "string",
     "jobClusters[].newCluster": {},
     "tasks": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/databricks/actions/create-job/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "accessControlList": "string",
+      "deployment.kind": "string",
+      "environments": "string",
+      "environments[].environmentKey": "string",
+      "gitSource.gitProvider": "string",
+      "gitSource.gitUrl": "https://example.com",
+      "environments[].spec.dependencies": "string",
+      "environments[].spec.javaDependencies": "string",
+      "jobClusters": "string",
+      "parameters": "string",
+      "queue.enabled": true,
+      "gitSource.sparseCheckout.patterns": "string",
+      "health.rules[].metric": "string",
+      "health.rules[].op": "string",
+      "health.rules[].value": 1,
+      "schedule.quartzCronExpression": "string",
+      "schedule.timezoneId": "string",
+      "jobClusters[].jobClusterKey": "string",
+      "jobClusters[].newCluster": {},
+      "tasks": "string"
+    }
   })
 });
 
@@ -76,7 +80,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

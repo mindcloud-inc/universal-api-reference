@@ -7,21 +7,30 @@ These examples use the MindCloud API key and SmartSurvey connection described in
 Retrieves all surveys in your SmartSurvey account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartSurvey/latest/actions/list-surveys?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSurvey/actions/list-surveys/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartSurvey/latest/actions/list-surveys?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSurvey/actions/list-surveys/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -59,25 +68,29 @@ See the full [List Surveys action reference](actions/list-surveys.md), or [try i
 Closes a survey and its tracking links in SmartSurvey.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/smartSurvey/latest/actions/close-survey" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartSurvey/actions/close-survey/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "surveyId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "surveyId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/smartSurvey/latest/actions/close-survey', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartSurvey/actions/close-survey/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "surveyId": 1
+    arguments: {
+      "surveyId": 1
+    }
   })
 });
 

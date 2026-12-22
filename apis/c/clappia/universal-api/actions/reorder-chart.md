@@ -3,37 +3,41 @@
 Updates chart display order in Clappia.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/clappia/latest/actions/reorder-chart
+POST https://connect.mindcloud.co/v2/universal/apps/clappia/actions/reorder-chart/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clappia `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clappia `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/clappia/latest/actions/reorder-chart" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clappia/actions/reorder-chart/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "appId": "string",
-  "sourceChartIndex": 1,
-  "targetChartIndex": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string",
+    "sourceChartIndex": 1,
+    "targetChartIndex": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clappia/latest/actions/reorder-chart', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clappia/actions/reorder-chart/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "appId": "string",
-    "sourceChartIndex": 1,
-    "targetChartIndex": 1
+    arguments: {
+      "appId": "string",
+      "sourceChartIndex": 1,
+      "targetChartIndex": 1
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

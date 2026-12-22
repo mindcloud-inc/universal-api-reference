@@ -3,34 +3,48 @@
 Retrieves build annotations from Buildkite.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/list-build-annotations
+POST https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/list-build-annotations/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Buildkite `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Buildkite `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [pagination](../pagination.md) (`limit`, `offset`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/list-build-annotations?connectionId=$CONNECTION_ID&limit=25&offset=0&build=string&organization=string&pipeline=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/list-build-annotations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "build": "string",
+    "organization": "string",
+    "pipeline": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0',
-  "build": "string",
-  "organization": "string",
-  "pipeline": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/buildkite/latest/actions/list-build-annotations?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/buildkite/actions/list-build-annotations/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "build": "string",
+      "organization": "string",
+      "pipeline": "string"
+    },
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -38,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

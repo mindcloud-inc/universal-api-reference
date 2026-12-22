@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Adyntel connection described in [au
 Finds Meta ads in Adyntel by keyword.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/adyntelAPI/latest/actions/search-meta-ads-by-keyword?connectionId=$CONNECTION_ID&keyword=shopify" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/adyntelAPI/actions/search-meta-ads-by-keyword/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "keyword": "shopify"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "keyword": "shopify"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/adyntelAPI/latest/actions/search-meta-ads-by-keyword?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/adyntelAPI/actions/search-meta-ads-by-keyword/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "keyword": "shopify"
+    }
+  })
 });
 
 const { success, data } = await response.json();

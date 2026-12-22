@@ -11,28 +11,37 @@ Read form submissions with API-key auth and create new Form.taxi form endpoints 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Form Submissions](actions/list-form-submissions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/formtaxi/latest/actions/list-form-submissions?connectionId=$CONNECTION_ID&limit=25&offset=0&formCode=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/formtaxi/actions/list-form-submissions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "formCode": "string"
+  },
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (2)
 
 ### Form
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Endpoint](actions/create-endpoint.md) | POST | Creates a new endpoint in Form.taxi. |
+| [Create Endpoint](actions/create-endpoint.md) | create | Creates a new endpoint in Form.taxi. |
 
 ### Form Submission
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Form Submissions](actions/list-form-submissions.md) | GET | Retrieves form submissions from Form.taxi. |
+| [List Form Submissions](actions/list-form-submissions.md) | read | Retrieves form submissions from Form.taxi. |
 

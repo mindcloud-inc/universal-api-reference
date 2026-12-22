@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Placker connection described in [au
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/placker/latest/actions/list-user-notifications?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placker/actions/list-user-notifications/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/placker/latest/actions/list-user-notifications?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/placker/actions/list-user-notifications/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -44,18 +53,20 @@ See the full [List User Notifications action reference](actions/list-user-notifi
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/placker/latest/actions/add-card-comment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placker/actions/add-card-comment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "card": "12345",
-  "content": "Please review this card."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "card": "12345",
+    "content": "Please review this card."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/placker/latest/actions/add-card-comment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/placker/actions/add-card-comment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -63,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/placker/
   },
   body: JSON.stringify({
     connectionId,
-    "card": "12345",
-    "content": "Please review this card."
+    arguments: {
+      "card": "12345",
+      "content": "Please review this card."
+    }
   })
 });
 

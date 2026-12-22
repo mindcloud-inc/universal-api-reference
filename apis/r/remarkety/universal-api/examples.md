@@ -7,27 +7,31 @@ These examples use the MindCloud API key and Remarkety connection described in [
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/remarkety/latest/actions/batch-upsert-contacts" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/remarkety/actions/batch-upsert-contacts/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "contacts[]": [
-    {}
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "contacts[]": [
+      {}
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/remarkety/latest/actions/batch-upsert-contacts', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/remarkety/actions/batch-upsert-contacts/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "contacts[]": [{}]
+    arguments: {
+      "contacts[]": [{}]
+    }
   })
 });
 

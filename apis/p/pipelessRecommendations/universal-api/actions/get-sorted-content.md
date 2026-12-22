@@ -3,36 +3,54 @@
 Ranks supplied content in Pipeless Recommendations for a target object.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/get-sorted-content
+POST https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/get-sorted-content/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Pipeless Recommendations `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Pipeless Recommendations `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/get-sorted-content?connectionId=$CONNECTION_ID&appId=1885&object.id=3507&object.type=user&primaryPositiveRelationshipType=liked&contentTaggedRelationshipType=categorizedIn&contentTagObjectType=category&contentObjectType=company&contentIds%5B0%5D=Rosita's%20Place&contentIds%5B1%5D=Noodle%20Bar" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/get-sorted-content/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "1885",
+    "object.id": "3507",
+    "object.type": "user",
+    "primaryPositiveRelationshipType": "liked",
+    "contentTaggedRelationshipType": "categorizedIn",
+    "contentTagObjectType": "category",
+    "contentObjectType": "company",
+    "contentIds[0]": "Rosita'\''s Place",
+    "contentIds[1]": "Noodle Bar"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "appId": "1885",
-  "object.id": "3507",
-  "object.type": "user",
-  "primaryPositiveRelationshipType": "liked",
-  "contentTaggedRelationshipType": "categorizedIn",
-  "contentTagObjectType": "category",
-  "contentObjectType": "company",
-  "contentIds[0]": "Rosita's Place",
-  "contentIds[1]": "Noodle Bar"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pipelessRecommendations/latest/actions/get-sorted-content?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pipelessRecommendations/actions/get-sorted-content/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "appId": "1885",
+      "object.id": "3507",
+      "object.type": "user",
+      "primaryPositiveRelationshipType": "liked",
+      "contentTaggedRelationshipType": "categorizedIn",
+      "contentTagObjectType": "category",
+      "contentObjectType": "company",
+      "contentIds[0]": "Rosita's Place",
+      "contentIds[1]": "Noodle Bar"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -40,7 +58,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

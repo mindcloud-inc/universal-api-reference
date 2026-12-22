@@ -3,26 +3,28 @@
 Translates a text block with Encodian AI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/ai-translate-text-single
+POST https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/ai-translate-text-single/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Encodian - General `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Encodian - General `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/ai-translate-text-single" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/ai-translate-text-single/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "text": "string",
-  "targetLanguage": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "text": "string",
+    "targetLanguage": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/encodianGeneral/latest/actions/ai-translate-text-single', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/encodianGeneral/actions/ai-translate-text-single/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/encodian
   },
   body: JSON.stringify({
     connectionId,
-    "text": "string",
-    "targetLanguage": "string"
+    arguments: {
+      "text": "string",
+      "targetLanguage": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

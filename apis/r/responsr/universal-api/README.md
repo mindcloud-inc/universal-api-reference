@@ -10,127 +10,132 @@ Responsr is a customer and employee feedback platform for surveys, projects, res
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Users](actions/list-users.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/responsr/latest/actions/list-users?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/responsr/actions/list-users/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (41)
 
 ### Access Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Access Token](actions/get-access-token.md) | GET |  |
-| [Get Default Access Token](actions/get-default-access-token.md) | GET |  |
-| [List Access Tokens](actions/list-access-tokens.md) | GET |  |
+| [Get Access Token](actions/get-access-token.md) | read |  |
+| [Get Default Access Token](actions/get-default-access-token.md) | read |  |
+| [List Access Tokens](actions/list-access-tokens.md) | read |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default Person](actions/get-default-person.md) | GET |  |
-| [Get Person](actions/get-person.md) | GET |  |
-| [List Persons](actions/list-persons.md) | GET |  |
+| [Get Default Person](actions/get-default-person.md) | read |  |
+| [Get Person](actions/get-person.md) | read |  |
+| [List Persons](actions/list-persons.md) | read |  |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default Project Variable](actions/get-default-project-variable.md) | GET |  |
-| [Get Project Variable](actions/get-project-variable.md) | GET |  |
-| [List Project Variables](actions/list-project-variables.md) | GET |  |
-| [List Variables](actions/list-variables.md) | GET |  |
+| [Get Default Project Variable](actions/get-default-project-variable.md) | read |  |
+| [Get Project Variable](actions/get-project-variable.md) | read |  |
+| [List Project Variables](actions/list-project-variables.md) | read |  |
+| [List Variables](actions/list-variables.md) | read |  |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default Project Survey](actions/get-default-project-survey.md) | GET |  |
-| [Get Project Survey](actions/get-project-survey.md) | GET |  |
-| [List Project Surveys](actions/list-project-surveys.md) | GET |  |
+| [Get Default Project Survey](actions/get-default-project-survey.md) | read |  |
+| [Get Project Survey](actions/get-project-survey.md) | read |  |
+| [List Project Surveys](actions/list-project-surveys.md) | read |  |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default User Group](actions/get-default-user-group.md) | GET |  |
-| [Get User Group](actions/get-user-group.md) | GET |  |
-| [List User Groups](actions/list-user-groups.md) | GET |  |
+| [Get Default User Group](actions/get-default-user-group.md) | read |  |
+| [Get User Group](actions/get-user-group.md) | read |  |
+| [List User Groups](actions/list-user-groups.md) | read |  |
 
 ### Issues
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Case](actions/get-project-case.md) | GET |  |
-| [List Project Cases](actions/list-project-cases.md) | GET |  |
+| [Get Project Case](actions/get-project-case.md) | read |  |
+| [List Project Cases](actions/list-project-cases.md) | read |  |
 
 ### Notifications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Notification](actions/get-project-notification.md) | GET |  |
-| [List Notifications](actions/list-notifications.md) | GET |  |
-| [List Project Notifications](actions/list-project-notifications.md) | GET |  |
+| [Get Project Notification](actions/get-project-notification.md) | read |  |
+| [List Notifications](actions/list-notifications.md) | read |  |
+| [List Project Notifications](actions/list-project-notifications.md) | read |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default Project](actions/get-default-project.md) | GET |  |
-| [Get Project](actions/get-project.md) | GET |  |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [Get Default Project](actions/get-default-project.md) | read |  |
+| [Get Project](actions/get-project.md) | read |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Project Dashboard](actions/get-project-dashboard.md) | GET |  |
-| [Get Project Result](actions/get-project-result.md) | GET |  |
-| [List Project Dashboards](actions/list-project-dashboards.md) | GET |  |
-| [List Project Results](actions/list-project-results.md) | GET |  |
+| [Get Project Dashboard](actions/get-project-dashboard.md) | read |  |
+| [Get Project Result](actions/get-project-result.md) | read |  |
+| [List Project Dashboards](actions/list-project-dashboards.md) | read |  |
+| [List Project Results](actions/list-project-results.md) | read |  |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default Language](actions/get-default-language.md) | GET |  |
-| [Get Language](actions/get-language.md) | GET |  |
-| [List Languages](actions/list-languages.md) | GET |  |
+| [Get Default Language](actions/get-default-language.md) | read |  |
+| [Get Language](actions/get-language.md) | read |  |
+| [List Languages](actions/list-languages.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default User](actions/get-default-user.md) | GET |  |
-| [Get User](actions/get-user.md) | GET |  |
-| [List Project Users](actions/list-project-users.md) | GET |  |
-| [List Users](actions/list-users.md) | GET |  |
+| [Get Default User](actions/get-default-user.md) | read |  |
+| [Get User](actions/get-user.md) | read |  |
+| [List Project Users](actions/list-project-users.md) | read |  |
+| [List Users](actions/list-users.md) | read |  |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Default Project Webhook](actions/get-default-project-webhook.md) | GET |  |
-| [Get Project Webhook](actions/get-project-webhook.md) | GET |  |
-| [List Project Webhooks](actions/list-project-webhooks.md) | GET |  |
+| [Get Default Project Webhook](actions/get-default-project-webhook.md) | read |  |
+| [Get Project Webhook](actions/get-project-webhook.md) | read |  |
+| [List Project Webhooks](actions/list-project-webhooks.md) | read |  |
 
 ### Webhook Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Webhook Events](actions/list-webhook-events.md) | GET |  |
+| [List Webhook Events](actions/list-webhook-events.md) | read |  |
 
 ### Workflow Runs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Async Task](actions/get-async-task.md) | GET |  |
-| [List Async Tasks](actions/list-async-tasks.md) | GET |  |
+| [Get Async Task](actions/get-async-task.md) | read |  |
+| [List Async Tasks](actions/list-async-tasks.md) | read |  |
 

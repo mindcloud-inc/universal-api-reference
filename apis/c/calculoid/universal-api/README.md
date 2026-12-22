@@ -11,87 +11,94 @@ Calculoid is a web calculator builder for creating, publishing, analyzing, and i
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Calculator](actions/get-calculator.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/calculoid/latest/actions/get-calculator?connectionId=$CONNECTION_ID&calculatorId=109359" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/calculoid/actions/get-calculator/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "calculatorId": "109359"
+  }
+}'
 ```
 
 ## Actions (26)
 
 ### Datasets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Table](actions/create-table.md) | POST |  |
-| [Delete Table](actions/delete-table.md) | DELETE |  |
-| [Get Table](actions/get-table.md) | GET |  |
-| [List Tables](actions/list-tables.md) | GET |  |
-| [Update Table](actions/update-table.md) | PUT |  |
+| [Create Table](actions/create-table.md) | create |  |
+| [Delete Table](actions/delete-table.md) | delete |  |
+| [Get Table](actions/get-table.md) | read |  |
+| [List Tables](actions/list-tables.md) | read |  |
+| [Update Table](actions/update-table.md) | update |  |
 
 ### Form Submissions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Submission](actions/delete-submission.md) | DELETE |  |
-| [Get Result](actions/get-result.md) | GET |  |
-| [Get Submission](actions/get-submission.md) | GET |  |
-| [List Calculator Results](actions/list-calculator-results.md) | GET |  |
-| [List Submissions](actions/list-submissions.md) | GET |  |
+| [Delete Submission](actions/delete-submission.md) | delete |  |
+| [Get Result](actions/get-result.md) | read |  |
+| [Get Submission](actions/get-submission.md) | read |  |
+| [List Calculator Results](actions/list-calculator-results.md) | read |  |
+| [List Submissions](actions/list-submissions.md) | read |  |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Copy Calculator](actions/copy-calculator.md) | POST |  |
-| [Delete Calculator](actions/delete-calculator.md) | DELETE |  |
-| [Get Calculator](actions/get-calculator.md) | GET |  |
-| [Import Calculator](actions/import-calculator.md) | POST |  |
-| [List Calculators](actions/list-calculators.md) | GET |  |
-| [Rate Calculator](actions/rate-calculator.md) | PUT |  |
+| [Copy Calculator](actions/copy-calculator.md) | create |  |
+| [Delete Calculator](actions/delete-calculator.md) | delete |  |
+| [Get Calculator](actions/get-calculator.md) | read |  |
+| [Import Calculator](actions/import-calculator.md) | create |  |
+| [List Calculators](actions/list-calculators.md) | read |  |
+| [Rate Calculator](actions/rate-calculator.md) | update |  |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Geo IP](actions/get-geo-ip.md) | GET |  |
+| [Get Geo IP](actions/get-geo-ip.md) | read |  |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Calculator Report](actions/get-calculator-report.md) | GET |  |
-| [List Statistic Domains](actions/list-statistic-domains.md) | GET |  |
+| [Get Calculator Report](actions/get-calculator-report.md) | read |  |
+| [List Statistic Domains](actions/list-statistic-domains.md) | read |  |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### Templates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Calculator Templates](actions/list-calculator-templates.md) | GET |  |
+| [List Calculator Templates](actions/list-calculator-templates.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Field Option](actions/create-field-option.md) | POST |  |
-| [Delete Field](actions/delete-field.md) | DELETE |  |
-| [Delete Field Option](actions/delete-field-option.md) | DELETE |  |
-| [List Languages](actions/list-languages.md) | GET |  |
+| [Create Field Option](actions/create-field-option.md) | create |  |
+| [Delete Field](actions/delete-field.md) | delete |  |
+| [Delete Field Option](actions/delete-field-option.md) | delete |  |
+| [List Languages](actions/list-languages.md) | read |  |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Calculator Webhooks](actions/list-calculator-webhooks.md) | GET |  |
+| [List Calculator Webhooks](actions/list-calculator-webhooks.md) | read |  |
 

@@ -11,34 +11,44 @@ Price, purchase, and verify carbon removal orders
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Calculate CO2 Removal Price](actions/calculate-co2-removal-price.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cDRPlatform/latest/actions/calculate-co2-removal-price?connectionId=$CONNECTION_ID&weightUnit=kg&currency=usd&items%5B%5D.methodType=forestation&items%5B%5D.cdrAmount=1000" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cDRPlatform/actions/calculate-co2-removal-price/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "weightUnit": "kg",
+    "currency": "usd",
+    "items[].methodType": "forestation",
+    "items[].cdrAmount": "1000"
+  }
+}'
 ```
 
 ## Actions (3)
 
 ### Cdr Certificate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CDR Certificate By ID](actions/get-cdr-certificate-by-id.md) | GET | Retrieves a CDR certificate by ID from CDR Platform. |
+| [Get CDR Certificate By ID](actions/get-cdr-certificate-by-id.md) | read | Retrieves a CDR certificate by ID from CDR Platform. |
 
 ### Co2 Removal Price
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Calculate CO2 Removal Price](actions/calculate-co2-removal-price.md) | GET | Calculates CO2 removal pricing in CDR Platform. |
+| [Calculate CO2 Removal Price](actions/calculate-co2-removal-price.md) | read | Calculates CO2 removal pricing in CDR Platform. |
 
 ### Co2 Removal Purchase
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Purchase CO2 Removal](actions/purchase-co2-removal.md) | POST | Creates a CO2 removal purchase in CDR Platform. |
+| [Purchase CO2 Removal](actions/purchase-co2-removal.md) | create | Creates a CO2 removal purchase in CDR Platform. |
 

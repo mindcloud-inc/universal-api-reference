@@ -3,31 +3,44 @@
 Retrieves a subset of table values from Timetonic.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/get-table-value-subset
+POST https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/get-table-value-subset/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timetonic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timetonic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/get-table-value-subset?connectionId=$CONNECTION_ID&bookOwner=mindcloud&categoryId=651531&fieldIds=8729679%2C8729681&rowIds=147159906%2C147159938" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/get-table-value-subset/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bookOwner": "mindcloud",
+    "categoryId": "651531",
+    "fieldIds": "8729679,8729681",
+    "rowIds": "147159906,147159938"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "bookOwner": "mindcloud",
-  "categoryId": "651531",
-  "fieldIds": "8729679,8729681",
-  "rowIds": "147159906,147159938"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/get-table-value-subset?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/get-table-value-subset/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "bookOwner": "mindcloud",
+      "categoryId": "651531",
+      "fieldIds": "8729679,8729681",
+      "rowIds": "147159906,147159938"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

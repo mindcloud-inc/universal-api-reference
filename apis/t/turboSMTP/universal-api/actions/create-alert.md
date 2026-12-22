@@ -3,26 +3,28 @@
 Creates a new alert in turboSMTP.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/turboSMTP/latest/actions/create-alert
+POST https://connect.mindcloud.co/v2/universal/apps/turboSMTP/actions/create-alert/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a turboSMTP `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a turboSMTP `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/turboSMTP/latest/actions/create-alert" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/turboSMTP/actions/create-alert/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "email": "turbosmtp-alert-attempt2@example.com",
-  "percentage": "80"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "turbosmtp-alert-attempt2@example.com",
+    "percentage": "80"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/turboSMTP/latest/actions/create-alert', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/turboSMTP/actions/create-alert/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/turboSMT
   },
   body: JSON.stringify({
     connectionId,
-    "email": "turbosmtp-alert-attempt2@example.com",
-    "percentage": "80"
+    arguments: {
+      "email": "turbosmtp-alert-attempt2@example.com",
+      "percentage": "80"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

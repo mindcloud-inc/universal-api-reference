@@ -3,27 +3,29 @@
 Creates a new timeline event in Reportei.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/reportei/latest/actions/create-timeline-event
+POST https://connect.mindcloud.co/v2/universal/apps/reportei/actions/create-timeline-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Reportei `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Reportei `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/reportei/latest/actions/create-timeline-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/reportei/actions/create-timeline-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "projectId": 1,
-  "title": "string",
-  "content": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "projectId": 1,
+    "title": "string",
+    "content": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/reportei/latest/actions/create-timeline-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/reportei/actions/create-timeline-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/reportei
   },
   body: JSON.stringify({
     connectionId,
-    "projectId": 1,
-    "title": "string",
-    "content": "string"
+    arguments: {
+      "projectId": 1,
+      "title": "string",
+      "content": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

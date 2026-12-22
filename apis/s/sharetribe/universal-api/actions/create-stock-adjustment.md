@@ -3,26 +3,28 @@
 Creates a new stock adjustment in Sharetribe.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sharetribe/latest/actions/create-stock-adjustment
+POST https://connect.mindcloud.co/v2/universal/apps/sharetribe/actions/create-stock-adjustment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sharetribe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sharetribe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sharetribe/latest/actions/create-stock-adjustment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sharetribe/actions/create-stock-adjustment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listingId": "string",
-  "quantity": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listingId": "string",
+    "quantity": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sharetribe/latest/actions/create-stock-adjustment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sharetribe/actions/create-stock-adjustment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sharetri
   },
   body: JSON.stringify({
     connectionId,
-    "listingId": "string",
-    "quantity": 1
+    arguments: {
+      "listingId": "string",
+      "quantity": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

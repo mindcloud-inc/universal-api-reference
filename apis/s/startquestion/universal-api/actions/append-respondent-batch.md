@@ -3,25 +3,27 @@
 Adds respondents to a Startquestion batch.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/startquestion/latest/actions/append-respondent-batch
+POST https://connect.mindcloud.co/v2/universal/apps/startquestion/actions/append-respondent-batch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Startquestion `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Startquestion `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/startquestion/latest/actions/append-respondent-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/startquestion/actions/append-respondent-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "batchId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "batchId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/startquestion/latest/actions/append-respondent-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/startquestion/actions/append-respondent-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/startque
   },
   body: JSON.stringify({
     connectionId,
-    "batchId": "string"
+    arguments: {
+      "batchId": "string"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

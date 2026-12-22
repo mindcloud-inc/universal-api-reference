@@ -10,56 +10,63 @@ Datamuse is a public word-finding API for lexical search, autocomplete, spelling
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Find Adjectives For Noun](actions/find-adjectives-for-noun.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/datamuse/latest/actions/find-adjectives-for-noun?connectionId=$CONNECTION_ID&noun=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/datamuse/actions/find-adjectives-for-noun/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "noun": "string"
+  }
+}'
 ```
 
 ## Actions (20)
 
 ### Spanish Word Suggestions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Spanish Word Suggestions](actions/get-spanish-word-suggestions.md) | GET | Retrieves Spanish word suggestions from Datamuse for partial search text. |
+| [Get Spanish Word Suggestions](actions/get-spanish-word-suggestions.md) | read | Retrieves Spanish word suggestions from Datamuse for partial search text. |
 
 ### Word Metadata
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Word Metadata](actions/get-word-metadata.md) | GET | Retrieves Datamuse metadata for a word by exact spelling. |
+| [Get Word Metadata](actions/get-word-metadata.md) | read | Retrieves Datamuse metadata for a word by exact spelling. |
 
 ### Word Results
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Find Adjectives For Noun](actions/find-adjectives-for-noun.md) | GET | Finds adjectives that often describe a noun in Datamuse. |
-| [Find Antonyms](actions/find-antonyms.md) | GET | Finds antonyms in Datamuse for a given word. |
-| [Find Consonant Matches](actions/find-consonant-matches.md) | GET | Finds consonant matches in Datamuse for a given word. |
-| [Find Contextual Words](actions/find-contextual-words.md) | GET | Finds contextual words in Datamuse by sentence context. |
-| [Find Frequent Followers](actions/find-frequent-followers.md) | GET | Finds words that frequently follow a given word in Datamuse. |
-| [Find Frequent Predecessors](actions/find-frequent-predecessors.md) | GET | Finds words that frequently precede a given word in Datamuse. |
-| [Find Homophones](actions/find-homophones.md) | GET | Finds homophones in Datamuse for a given word. |
-| [Find Kind Of Words](actions/find-kind-of-words.md) | GET | Finds what a word is a kind of in Datamuse. |
-| [Find More Specific Words](actions/find-more-specific-words.md) | GET | Finds more specific words in Datamuse for a given word. |
-| [Find Nouns For Adjective](actions/find-nouns-for-adjective.md) | GET | Finds nouns often described by an adjective in Datamuse. |
-| [Find Part Terms](actions/find-part-terms.md) | GET | Finds wholes a part term belongs to in Datamuse. |
-| [Find Synonyms](actions/find-synonyms.md) | GET | Finds synonyms in Datamuse for a given word. |
-| [Find Triggered Words](actions/find-triggered-words.md) | GET | Finds words in Datamuse strongly associated with a given word. |
-| [Find Whole Terms](actions/find-whole-terms.md) | GET | Finds parts a whole term comprises in Datamuse. |
-| [Find Words By Meaning](actions/find-words-by-meaning.md) | GET | Finds words in Datamuse by related meaning. |
-| [Find Words By Spelling Pattern](actions/find-words-by-spelling-pattern.md) | GET | Finds words in Datamuse by spelling pattern. |
-| [Find Words That Sound Like](actions/find-words-that-sound-like.md) | GET | Finds words in Datamuse by pronunciation similarity. |
+| [Find Adjectives For Noun](actions/find-adjectives-for-noun.md) | read | Finds adjectives that often describe a noun in Datamuse. |
+| [Find Antonyms](actions/find-antonyms.md) | read | Finds antonyms in Datamuse for a given word. |
+| [Find Consonant Matches](actions/find-consonant-matches.md) | read | Finds consonant matches in Datamuse for a given word. |
+| [Find Contextual Words](actions/find-contextual-words.md) | read | Finds contextual words in Datamuse by sentence context. |
+| [Find Frequent Followers](actions/find-frequent-followers.md) | read | Finds words that frequently follow a given word in Datamuse. |
+| [Find Frequent Predecessors](actions/find-frequent-predecessors.md) | read | Finds words that frequently precede a given word in Datamuse. |
+| [Find Homophones](actions/find-homophones.md) | read | Finds homophones in Datamuse for a given word. |
+| [Find Kind Of Words](actions/find-kind-of-words.md) | read | Finds what a word is a kind of in Datamuse. |
+| [Find More Specific Words](actions/find-more-specific-words.md) | read | Finds more specific words in Datamuse for a given word. |
+| [Find Nouns For Adjective](actions/find-nouns-for-adjective.md) | read | Finds nouns often described by an adjective in Datamuse. |
+| [Find Part Terms](actions/find-part-terms.md) | read | Finds wholes a part term belongs to in Datamuse. |
+| [Find Synonyms](actions/find-synonyms.md) | read | Finds synonyms in Datamuse for a given word. |
+| [Find Triggered Words](actions/find-triggered-words.md) | read | Finds words in Datamuse strongly associated with a given word. |
+| [Find Whole Terms](actions/find-whole-terms.md) | read | Finds parts a whole term comprises in Datamuse. |
+| [Find Words By Meaning](actions/find-words-by-meaning.md) | read | Finds words in Datamuse by related meaning. |
+| [Find Words By Spelling Pattern](actions/find-words-by-spelling-pattern.md) | read | Finds words in Datamuse by spelling pattern. |
+| [Find Words That Sound Like](actions/find-words-that-sound-like.md) | read | Finds words in Datamuse by pronunciation similarity. |
 
 ### Word Suggestions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Word Suggestions](actions/get-word-suggestions.md) | GET | Retrieves Datamuse word suggestions for partial search text. |
+| [Get Word Suggestions](actions/get-word-suggestions.md) | read | Retrieves Datamuse word suggestions for partial search text. |
 

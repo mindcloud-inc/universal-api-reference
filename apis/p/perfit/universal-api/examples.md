@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Perfit connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/perfit/latest/actions/list-account-activity?connectionId=$CONNECTION_ID&account=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/perfit/actions/list-account-activity/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "account": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/perfit/latest/actions/list-account-activity?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/perfit/actions/list-account-activity/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "account": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -63,29 +73,33 @@ See the full [List Account Activity action reference](actions/list-account-activ
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/perfit/latest/actions/add-interest-to-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/perfit/actions/add-interest-to-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "account": "string",
-  "contactId": "string",
-  "interest": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "account": "string",
+    "contactId": "string",
+    "interest": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/perfit/latest/actions/add-interest-to-contact', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/perfit/actions/add-interest-to-contact/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "account": "string",
-    "contactId": "string",
-    "interest": "string"
+    arguments: {
+      "account": "string",
+      "contactId": "string",
+      "interest": "string"
+    }
   })
 });
 

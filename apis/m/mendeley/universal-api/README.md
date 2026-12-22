@@ -11,84 +11,89 @@ Reference manager and academic collaboration platform for managing research libr
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get My Profile](actions/get-my-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mendeley/latest/actions/get-my-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mendeley/actions/get-my-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Annotation
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Annotation](actions/create-annotation.md) | POST |  |
-| [Delete Annotation](actions/delete-annotation.md) | DELETE |  |
-| [List Annotations](actions/list-annotations.md) | GET |  |
-| [Update Annotation](actions/update-annotation.md) | PUT |  |
+| [Create Annotation](actions/create-annotation.md) | create |  |
+| [Delete Annotation](actions/delete-annotation.md) | delete |  |
+| [List Annotations](actions/list-annotations.md) | read |  |
+| [Update Annotation](actions/update-annotation.md) | update |  |
 
 ### Document
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Document](actions/create-document.md) | POST |  |
-| [Get BibTeX Document](actions/get-bibtex-document.md) | GET |  |
-| [Get Document](actions/get-document.md) | GET |  |
-| [List BibTeX Documents](actions/list-bibtex-documents.md) | GET |  |
-| [List Documents](actions/list-documents-stage3.md) | GET |  |
-| [List Folder Documents](actions/list-folder-documents.md) | GET |  |
-| [Update Document](actions/update-document.md) | PUT |  |
+| [Create Document](actions/create-document.md) | create |  |
+| [Get BibTeX Document](actions/get-bibtex-document.md) | read |  |
+| [Get Document](actions/get-document.md) | read |  |
+| [List BibTeX Documents](actions/list-bibtex-documents.md) | read |  |
+| [List Documents](actions/list-documents-stage3.md) | read |  |
+| [List Folder Documents](actions/list-folder-documents.md) | read |  |
+| [Update Document](actions/update-document.md) | update |  |
 
 ### Document Lookup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Metadata Lookup](actions/metadata-lookup.md) | GET |  |
+| [Metadata Lookup](actions/metadata-lookup.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Trashed Document](actions/delete-trashed-document.md) | DELETE |  |
-| [Get Catalog Document](actions/get-catalog-document.md) | GET |  |
-| [Get Trashed Document](actions/get-trashed-document.md) | GET |  |
-| [List Catalog Documents](actions/list-catalog-documents.md) | GET |  |
-| [List Trashed Documents](actions/list-trashed-documents.md) | GET |  |
-| [Restore Document](actions/restore-document.md) | PUT |  |
-| [Trash Document](actions/trash-document.md) | PUT |  |
+| [Delete Trashed Document](actions/delete-trashed-document.md) | delete |  |
+| [Get Catalog Document](actions/get-catalog-document.md) | read |  |
+| [Get Trashed Document](actions/get-trashed-document.md) | read |  |
+| [List Catalog Documents](actions/list-catalog-documents.md) | read |  |
+| [List Trashed Documents](actions/list-trashed-documents.md) | read |  |
+| [Restore Document](actions/restore-document.md) | update |  |
+| [Trash Document](actions/trash-document.md) | update |  |
 
 ### File
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Files](actions/list-files.md) | GET |  |
+| [List Files](actions/list-files.md) | read |  |
 
 ### Folder
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Document To Folder](actions/add-document-to-folder.md) | POST |  |
-| [Create Folder](actions/create-folder.md) | POST |  |
-| [Delete Folder](actions/delete-folder.md) | DELETE |  |
-| [List Folders](actions/list-folders.md) | GET |  |
-| [Remove Document From Folder](actions/remove-document-from-folder.md) | DELETE |  |
-| [Update Folder](actions/update-folder.md) | PUT |  |
+| [Add Document To Folder](actions/add-document-to-folder.md) | create |  |
+| [Create Folder](actions/create-folder.md) | create |  |
+| [Delete Folder](actions/delete-folder.md) | delete |  |
+| [List Folders](actions/list-folders.md) | read |  |
+| [Remove Document From Folder](actions/remove-document-from-folder.md) | delete |  |
+| [Update Folder](actions/update-folder.md) | update |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get My Profile](actions/get-my-profile.md) | GET |  |
+| [Get My Profile](actions/get-my-profile.md) | read |  |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update My Profile](actions/update-my-profile.md) | PUT |  |
+| [Update My Profile](actions/update-my-profile.md) | update |  |
 

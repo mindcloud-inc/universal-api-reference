@@ -3,33 +3,37 @@
 Updates branding settings in Shuffll.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/shuffll/latest/actions/set-branding-enabled
+POST https://connect.mindcloud.co/v2/universal/apps/shuffll/actions/set-branding-enabled/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Shuffll `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Shuffll `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/shuffll/latest/actions/set-branding-enabled" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shuffll/actions/set-branding-enabled/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "propertyValue": true
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "propertyValue": true
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/shuffll/latest/actions/set-branding-enabled', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/shuffll/actions/set-branding-enabled/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "propertyValue": true
+    arguments: {
+      "propertyValue": true
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

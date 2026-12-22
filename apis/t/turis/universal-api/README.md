@@ -11,92 +11,97 @@ Manage wholesale orders, products, buyers, and companies in Turis
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Orders](actions/list-orders.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/turis/latest/actions/list-orders?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/turis/actions/list-orders/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (31)
 
 ### Buyer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Buyer](actions/create-buyer.md) | POST | Creates a new buyer in Turis. |
-| [Get Buyer](actions/get-buyer.md) | GET | Retrieves a buyer from Turis. |
-| [List Buyers](actions/list-buyers.md) | GET | Retrieves buyers from Turis. |
-| [Update Buyer](actions/update-buyer.md) | PUT | Updates an existing buyer in Turis. |
+| [Create Buyer](actions/create-buyer.md) | create | Creates a new buyer in Turis. |
+| [Get Buyer](actions/get-buyer.md) | read | Retrieves a buyer from Turis. |
+| [List Buyers](actions/list-buyers.md) | read | Retrieves buyers from Turis. |
+| [Update Buyer](actions/update-buyer.md) | update | Updates an existing buyer in Turis. |
 
 ### Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Category](actions/create-category.md) | POST | Creates a new category in Turis. |
-| [List Categories](actions/list-categories.md) | GET | Retrieves categories from Turis. |
+| [Create Category](actions/create-category.md) | create | Creates a new category in Turis. |
+| [List Categories](actions/list-categories.md) | read | Retrieves categories from Turis. |
 
 ### Company
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Company](actions/create-company.md) | POST | Creates a new company in Turis. |
-| [Get Company](actions/get-company.md) | GET | Retrieves a company from Turis. |
-| [List Companies](actions/list-companies.md) | GET | Retrieves companies from Turis. |
-| [Update Company](actions/update-company.md) | PUT | Updates an existing company in Turis. |
+| [Create Company](actions/create-company.md) | create | Creates a new company in Turis. |
+| [Get Company](actions/get-company.md) | read | Retrieves a company from Turis. |
+| [List Companies](actions/list-companies.md) | read | Retrieves companies from Turis. |
+| [Update Company](actions/update-company.md) | update | Updates an existing company in Turis. |
 
 ### Currency
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Currencies](actions/list-currencies.md) | GET | Retrieves currencies from Turis. |
+| [List Currencies](actions/list-currencies.md) | read | Retrieves currencies from Turis. |
 
 ### Delivery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Delivery](actions/create-delivery.md) | POST | Creates a new delivery in Turis. |
-| [List Deliveries](actions/list-deliveries.md) | GET | Retrieves deliveries from Turis. |
-| [Update Delivery](actions/update-delivery.md) | PUT | Updates an existing delivery in Turis. |
+| [Create Delivery](actions/create-delivery.md) | create | Creates a new delivery in Turis. |
+| [List Deliveries](actions/list-deliveries.md) | read | Retrieves deliveries from Turis. |
+| [Update Delivery](actions/update-delivery.md) | update | Updates an existing delivery in Turis. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Products to Order](actions/add-products-to-order.md) | PUT | Adds products to a Turis order. |
-| [Create Order](actions/create-order.md) | POST | Creates a new order in Turis. |
-| [Get Order](actions/get-order.md) | GET | Retrieves an order from Turis. |
-| [List Orders](actions/list-orders.md) | GET | Retrieves orders from Turis. |
-| [List Orders by Status](actions/list-orders-by-status.md) | GET | Retrieves orders in Turis by status. |
-| [List Orders Updated Between Dates](actions/list-orders-updated-between-dates.md) | GET | Retrieves Turis orders updated between two dates. |
-| [Update Order](actions/update-order.md) | PUT | Updates an existing order in Turis. |
-| [Update Order Items](actions/update-order-items.md) | PUT | Updates items in a Turis order. |
-| [Update Order Tags](actions/update-order-tags.md) | PUT | Updates tags on a Turis order. |
+| [Add Products to Order](actions/add-products-to-order.md) | update | Adds products to a Turis order. |
+| [Create Order](actions/create-order.md) | create | Creates a new order in Turis. |
+| [Get Order](actions/get-order.md) | read | Retrieves an order from Turis. |
+| [List Orders](actions/list-orders.md) | read | Retrieves orders from Turis. |
+| [List Orders by Status](actions/list-orders-by-status.md) | read | Retrieves orders in Turis by status. |
+| [List Orders Updated Between Dates](actions/list-orders-updated-between-dates.md) | read | Retrieves Turis orders updated between two dates. |
+| [Update Order](actions/update-order.md) | update | Updates an existing order in Turis. |
+| [Update Order Items](actions/update-order-items.md) | update | Updates items in a Turis order. |
+| [Update Order Tags](actions/update-order-tags.md) | update | Updates tags on a Turis order. |
 
 ### Order Status
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Order Statuses](actions/list-order-statuses.md) | GET | Retrieves order statuses from Turis. |
+| [List Order Statuses](actions/list-order-statuses.md) | read | Retrieves order statuses from Turis. |
 
 ### Product
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Product](actions/create-product.md) | POST | Creates a new product in Turis. |
-| [Get Product](actions/get-product.md) | GET | Retrieves a product from Turis. |
-| [List Products](actions/list-products.md) | GET | Retrieves products from Turis. |
-| [Update Product](actions/update-product.md) | PUT | Updates an existing product in Turis. |
-| [Update Product Inventory](actions/update-product-inventory.md) | PUT | Updates product inventory in Turis. |
+| [Create Product](actions/create-product.md) | create | Creates a new product in Turis. |
+| [Get Product](actions/get-product.md) | read | Retrieves a product from Turis. |
+| [List Products](actions/list-products.md) | read | Retrieves products from Turis. |
+| [Update Product](actions/update-product.md) | update | Updates an existing product in Turis. |
+| [Update Product Inventory](actions/update-product-inventory.md) | update | Updates product inventory in Turis. |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tags](actions/create-tags.md) | POST | Creates one or more tags in Turis. |
-| [List Tags](actions/list-tags.md) | GET | Retrieves tags from Turis. |
+| [Create Tags](actions/create-tags.md) | create | Creates one or more tags in Turis. |
+| [List Tags](actions/list-tags.md) | read | Retrieves tags from Turis. |
 

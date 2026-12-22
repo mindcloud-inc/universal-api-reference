@@ -3,28 +3,30 @@
 Creates an export webhook subscription in Evalumo.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/evalumo/latest/actions/subscribe-to-export-webhook
+POST https://connect.mindcloud.co/v2/universal/apps/evalumo/actions/subscribe-to-export-webhook/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Evalumo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Evalumo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/evalumo/latest/actions/subscribe-to-export-webhook" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/evalumo/actions/subscribe-to-export-webhook/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "hookUrl": "https://example.com",
-  "hookId": "string",
-  "hookName": "Ava Chen",
-  "triggerKey": "new_exported_project"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "hookUrl": "https://example.com",
+    "hookId": "string",
+    "hookName": "Ava Chen",
+    "triggerKey": "new_exported_project"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/evalumo/latest/actions/subscribe-to-export-webhook', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/evalumo/actions/subscribe-to-export-webhook/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/evalumo/
   },
   body: JSON.stringify({
     connectionId,
-    "hookUrl": "https://example.com",
-    "hookId": "string",
-    "hookName": "Ava Chen",
-    "triggerKey": "new_exported_project"
+    arguments: {
+      "hookUrl": "https://example.com",
+      "hookId": "string",
+      "hookName": "Ava Chen",
+      "triggerKey": "new_exported_project"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,110 +11,115 @@ ClickHouse Cloud is a managed analytical database platform for creating, managin
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Organizations](actions/get-organizations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/clickHouse/latest/actions/get-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clickHouse/actions/get-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Activities
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Activity](actions/get-activity.md) | GET |  |
-| [List Activities](actions/list-activities.md) | GET |  |
+| [Get Activity](actions/get-activity.md) | read |  |
+| [List Activities](actions/list-activities.md) | read |  |
 
 ### API Keys
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get API Key](actions/get-api-key.md) | GET |  |
-| [List API Keys](actions/list-api-keys.md) | GET |  |
+| [Get API Key](actions/get-api-key.md) | read |  |
+| [List API Keys](actions/list-api-keys.md) | read |  |
 
 ### Backup
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Service Backup](actions/get-service-backup.md) | GET |  |
-| [List Service Backups](actions/list-service-backups.md) | GET |  |
+| [Get Service Backup](actions/get-service-backup.md) | read |  |
+| [List Service Backups](actions/list-service-backups.md) | read |  |
 
 ### Backup Bucket
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Backup Bucket](actions/get-backup-bucket.md) | GET |  |
+| [Get Backup Bucket](actions/get-backup-bucket.md) | read |  |
 
 ### Backup Configuration
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Backup Configuration](actions/get-backup-configuration.md) | GET |  |
+| [Get Backup Configuration](actions/get-backup-configuration.md) | read |  |
 
 ### Clickpipe
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get ClickPipe](actions/get-click-pipe.md) | GET |  |
-| [List ClickPipes](actions/list-click-pipes.md) | GET |  |
+| [Get ClickPipe](actions/get-click-pipe.md) | read |  |
+| [List ClickPipes](actions/list-click-pipes.md) | read |  |
 
 ### Clickpipe Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get ClickPipe Settings](actions/get-click-pipe-settings.md) | GET |  |
+| [Get ClickPipe Settings](actions/get-click-pipe-settings.md) | read |  |
 
 ### Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Private Endpoint Configuration](actions/get-private-endpoint-configuration.md) | GET |  |
-| [Get Service Query Endpoint](actions/get-service-query-endpoint.md) | GET |  |
+| [Get Private Endpoint Configuration](actions/get-private-endpoint-configuration.md) | read |  |
+| [Get Service Query Endpoint](actions/get-service-query-endpoint.md) | read |  |
 
 ### Invitations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Invitation](actions/get-invitation.md) | GET |  |
-| [List Invitations](actions/list-invitations.md) | GET |  |
+| [Get Invitation](actions/get-invitation.md) | read |  |
+| [List Invitations](actions/list-invitations.md) | read |  |
 
 ### Metrics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Metrics](actions/get-organization-metrics.md) | GET |  |
-| [Get Service Metrics](actions/get-service-metrics.md) | GET |  |
+| [Get Organization Metrics](actions/get-organization-metrics.md) | read |  |
+| [Get Service Metrics](actions/get-service-metrics.md) | read |  |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET |  |
-| [Get Organizations](actions/get-organizations.md) | GET |  |
+| [Get Organization](actions/get-organization.md) | read |  |
+| [Get Organizations](actions/get-organizations.md) | read |  |
 
 ### Services
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Service](actions/get-service.md) | GET |  |
-| [List Services](actions/list-services.md) | GET |  |
+| [Get Service](actions/get-service.md) | read |  |
+| [List Services](actions/list-services.md) | read |  |
 
 ### Usage Cost
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Usage Costs](actions/get-usage-costs.md) | GET |  |
+| [Get Usage Costs](actions/get-usage-costs.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization Member](actions/get-organization-member.md) | GET |  |
-| [List Organization Members](actions/list-organization-members.md) | GET |  |
+| [Get Organization Member](actions/get-organization-member.md) | read |  |
+| [List Organization Members](actions/list-organization-members.md) | read |  |
 

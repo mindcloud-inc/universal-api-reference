@@ -7,20 +7,30 @@ These examples use the MindCloud API key and respond.io connection described in 
 Retrieves a contact from respond.io.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/respondio/latest/actions/get-contact?connectionId=$CONNECTION_ID&identifier=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/respondio/actions/get-contact/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "identifier": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/respondio/latest/actions/get-contact?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/respondio/actions/get-contact/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "identifier": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -62,18 +72,20 @@ See the full [Get Contact action reference](actions/get-contact.md), or [try it 
 Adds tags to a contact in respond.io.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/respondio/latest/actions/add-tags" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/respondio/actions/add-tags/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "identifier": "string",
-  "tags": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "string",
+    "tags": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/respondio/latest/actions/add-tags', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/respondio/actions/add-tags/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -81,8 +93,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/respondi
   },
   body: JSON.stringify({
     connectionId,
-    "identifier": "string",
-    "tags": "string"
+    arguments: {
+      "identifier": "string",
+      "tags": "string"
+    }
   })
 });
 

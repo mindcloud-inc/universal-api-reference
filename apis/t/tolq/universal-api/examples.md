@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Tolq connection described in [authe
 Retrieves translation requests from Tolq.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tolq/latest/actions/list-translation-requests?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tolq/actions/list-translation-requests/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tolq/latest/actions/list-translation-requests?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tolq/actions/list-translation-requests/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -54,20 +63,22 @@ See the full [List Translation Requests action reference](actions/list-translati
 Creates a quote request in Tolq.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tolq/latest/actions/create-quote-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tolq/actions/create-quote-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "request": "[object Object]",
-  "source_language_code": "en",
-  "target_language_code": "de",
-  "quality": "translation"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "request": "[object Object]",
+    "source_language_code": "en",
+    "target_language_code": "de",
+    "quality": "translation"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tolq/latest/actions/create-quote-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tolq/actions/create-quote-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -75,10 +86,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tolq/lat
   },
   body: JSON.stringify({
     connectionId,
-    "request": "[object Object]",
-    "source_language_code": "en",
-    "target_language_code": "de",
-    "quality": "translation"
+    arguments: {
+      "request": "[object Object]",
+      "source_language_code": "en",
+      "target_language_code": "de",
+      "quality": "translation"
+    }
   })
 });
 

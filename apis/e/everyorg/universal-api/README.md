@@ -10,32 +10,39 @@ Search nonprofits and create fundraisers with Every.org
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Nonprofit](actions/get-nonprofit.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/everyorg/latest/actions/get-nonprofit?connectionId=$CONNECTION_ID&identifier=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/everyorg/actions/get-nonprofit/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "identifier": "string"
+  }
+}'
 ```
 
 ## Actions (6)
 
 ### Fundraiser
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Fundraiser](actions/create-fundraiser.md) | POST | Creates a new fundraiser in Every.org. |
-| [Get Fundraiser](actions/get-fundraiser.md) | GET | Retrieves details about a fundraiser from Every.org. |
-| [Get Fundraiser Raised](actions/get-fundraiser-raised.md) | GET | Retrieves raised totals for a fundraiser from Every.org. |
+| [Create Fundraiser](actions/create-fundraiser.md) | create | Creates a new fundraiser in Every.org. |
+| [Get Fundraiser](actions/get-fundraiser.md) | read | Retrieves details about a fundraiser from Every.org. |
+| [Get Fundraiser Raised](actions/get-fundraiser-raised.md) | read | Retrieves raised totals for a fundraiser from Every.org. |
 
 ### Nonprofit
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Browse Nonprofits](actions/browse-nonprofits.md) | GET | Finds nonprofits in Every.org by cause. |
-| [Get Nonprofit](actions/get-nonprofit.md) | GET | Retrieves details about a nonprofit from Every.org. |
-| [Search Nonprofits](actions/search-nonprofits.md) | GET | Finds nonprofits in Every.org by search term. |
+| [Browse Nonprofits](actions/browse-nonprofits.md) | read | Finds nonprofits in Every.org by cause. |
+| [Get Nonprofit](actions/get-nonprofit.md) | read | Retrieves details about a nonprofit from Every.org. |
+| [Search Nonprofits](actions/search-nonprofits.md) | read | Finds nonprofits in Every.org by search term. |
 

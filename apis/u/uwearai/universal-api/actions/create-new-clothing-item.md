@@ -3,28 +3,30 @@
 Creates a new clothing item in Uwear.ai.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/create-new-clothing-item
+POST https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/create-new-clothing-item/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Uwear.ai `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Uwear.ai `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/create-new-clothing-item" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/create-new-clothing-item/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "clothing_item_name": "Ava Chen",
-  "description": "string",
-  "description_back": "string",
-  "external_clothing_item_url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "clothing_item_name": "Ava Chen",
+    "description": "string",
+    "description_back": "string",
+    "external_clothing_item_url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/uwearai/latest/actions/create-new-clothing-item', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/uwearai/actions/create-new-clothing-item/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/uwearai/
   },
   body: JSON.stringify({
     connectionId,
-    "clothing_item_name": "Ava Chen",
-    "description": "string",
-    "description_back": "string",
-    "external_clothing_item_url": "https://example.com"
+    arguments: {
+      "clothing_item_name": "Ava Chen",
+      "description": "string",
+      "description_back": "string",
+      "external_clothing_item_url": "https://example.com"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

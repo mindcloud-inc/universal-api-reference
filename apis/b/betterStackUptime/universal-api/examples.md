@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Better Stack Uptime connection desc
 Retrieves a heartbeat from Better Stack Uptime.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/betterStackUptime/latest/actions/get-heartbeat?connectionId=$CONNECTION_ID&heartbeatId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/betterStackUptime/actions/get-heartbeat/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "heartbeatId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "heartbeatId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/betterStackUptime/latest/actions/get-heartbeat?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/betterStackUptime/actions/get-heartbeat/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "heartbeatId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -43,25 +53,29 @@ See the full [Get Heartbeat action reference](actions/get-heartbeat.md), or [try
 Acknowledges an ongoing incident in Better Stack Uptime.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/betterStackUptime/latest/actions/acknowledge-incident" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/betterStackUptime/actions/acknowledge-incident/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "incidentId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "incidentId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/betterStackUptime/latest/actions/acknowledge-incident', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/betterStackUptime/actions/acknowledge-incident/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "incidentId": "string"
+    arguments: {
+      "incidentId": "string"
+    }
   })
 });
 

@@ -3,38 +3,20 @@
 Create a new time-off request for a user under a specified policy. The time-off request can be either in pending or approved status.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/connecteam/latest/actions/create-time-off-request
+POST https://connect.mindcloud.co/v2/universal/apps/connecteam/actions/create-time-off-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Connecteam `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Connecteam `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/connecteam/latest/actions/create-time-off-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/connecteam/actions/create-time-off-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": 1,
-  "policyTypeId": "string",
-  "isAllDay": true,
-  "startDate": "string",
-  "endDate": "string",
-  "timezone": "string",
-  "status": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/connecteam/latest/actions/create-time-off-request', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "userId": 1,
     "policyTypeId": "string",
     "isAllDay": true,
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/connecte
     "endDate": "string",
     "timezone": "string",
     "status": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/connecteam/actions/create-time-off-request/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "userId": 1,
+      "policyTypeId": "string",
+      "isAllDay": true,
+      "startDate": "string",
+      "endDate": "string",
+      "timezone": "string",
+      "status": "string"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

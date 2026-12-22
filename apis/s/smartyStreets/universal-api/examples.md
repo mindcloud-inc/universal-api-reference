@@ -7,22 +7,34 @@ These examples use the MindCloud API key and Smarty-streets connection described
 Retrieves validated US street addresses from Smarty-streets.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/validate-us-street-address?connectionId=$CONNECTION_ID&street=1%20Santa%20Claus%20Ln&city=North%20Pole&state=AK" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/validate-us-street-address/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "street": "1 Santa Claus Ln",
+    "city": "North Pole",
+    "state": "AK"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "street": "1 Santa Claus Ln",
-  "city": "North Pole",
-  "state": "AK"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/smartyStreets/latest/actions/validate-us-street-address?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/smartyStreets/actions/validate-us-street-address/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "street": "1 Santa Claus Ln",
+      "city": "North Pole",
+      "state": "AK"
+    }
+  })
 });
 
 const { success, data } = await response.json();

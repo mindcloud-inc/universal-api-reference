@@ -7,22 +7,34 @@ These examples use the MindCloud API key and PyPI connection described in [authe
 Retrieves provenance for a PyPI distribution file.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pyPI/latest/actions/get-file-provenance?connectionId=$CONNECTION_ID&project=sampleproject&version=4.0.0&filename=sampleproject-4.0.0.tar.gz" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pyPI/actions/get-file-provenance/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "project": "sampleproject",
+    "version": "4.0.0",
+    "filename": "sampleproject-4.0.0.tar.gz"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "project": "sampleproject",
-  "version": "4.0.0",
-  "filename": "sampleproject-4.0.0.tar.gz"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pyPI/latest/actions/get-file-provenance?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pyPI/actions/get-file-provenance/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "project": "sampleproject",
+      "version": "4.0.0",
+      "filename": "sampleproject-4.0.0.tar.gz"
+    }
+  })
 });
 
 const { success, data } = await response.json();

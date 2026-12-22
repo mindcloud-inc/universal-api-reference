@@ -10,44 +10,51 @@ Explore Star Trek characters, episodes, places, spacecraft, and media
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Character](actions/get-character.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sTAPI/latest/actions/get-character?connectionId=$CONNECTION_ID&uid=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sTAPI/actions/get-character/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "uid": "string"
+  }
+}'
 ```
 
 ## Actions (8)
 
 ### Character
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Character](actions/get-character.md) | GET |  |
-| [Search Characters](actions/search-characters.md) | GET |  |
+| [Get Character](actions/get-character.md) | read |  |
+| [Search Characters](actions/search-characters.md) | read |  |
 
 ### Episode
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Episode](actions/get-episode.md) | GET |  |
-| [Search Episodes](actions/search-episodes.md) | GET |  |
+| [Get Episode](actions/get-episode.md) | read |  |
+| [Search Episodes](actions/search-episodes.md) | read |  |
 
 ### Performer
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Performer](actions/get-performer.md) | GET |  |
-| [Search Performers](actions/search-performers.md) | GET |  |
+| [Get Performer](actions/get-performer.md) | read |  |
+| [Search Performers](actions/search-performers.md) | read |  |
 
 ### Series
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Series](actions/get-series.md) | GET |  |
-| [Search Series](actions/search-series.md) | GET |  |
+| [Get Series](actions/get-series.md) | read |  |
+| [Search Series](actions/search-series.md) | read |  |
 

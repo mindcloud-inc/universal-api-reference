@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Toofr connection described in [auth
 Retrieves a company's domain from Toofr.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/toofr/latest/actions/get-company-domain?connectionId=$CONNECTION_ID&companyName=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/toofr/actions/get-company-domain/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "companyName": "Ava Chen"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "companyName": "Ava Chen"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/toofr/latest/actions/get-company-domain?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/toofr/actions/get-company-domain/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "companyName": "Ava Chen"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,18 +57,20 @@ See the full [Get Company Domain action reference](actions/get-company-domain.md
 Creates multiple email list records in Toofr.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/toofr/latest/actions/bulk-create-email-list-records" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/toofr/actions/bulk-create-email-list-records/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "listId": "string",
-  "records": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "listId": "string",
+    "records": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/toofr/latest/actions/bulk-create-email-list-records', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/toofr/actions/bulk-create-email-list-records/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,8 +78,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/toofr/la
   },
   body: JSON.stringify({
     connectionId,
-    "listId": "string",
-    "records": "string"
+    arguments: {
+      "listId": "string",
+      "records": "string"
+    }
   })
 });
 

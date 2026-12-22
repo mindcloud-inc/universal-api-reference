@@ -11,85 +11,90 @@ Manage Jodoo apps, forms, records, workflows, and contacts
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Apps](actions/list-apps.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jodoo/latest/actions/list-apps?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jodoo/actions/list-apps/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Approval Comments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Approval Comments](actions/get-approval-comments.md) | GET |  |
+| [Get Approval Comments](actions/get-approval-comments.md) | read |  |
 
 ### Apps
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Apps](actions/list-apps.md) | GET |  |
+| [List Apps](actions/list-apps.md) | read |  |
 
 ### Departments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Departments](actions/list-departments.md) | GET |  |
+| [List Departments](actions/list-departments.md) | read |  |
 
 ### Forms
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Forms](actions/list-forms.md) | GET |  |
+| [List Forms](actions/list-forms.md) | read |  |
 
 ### Members
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Member](actions/create-member.md) | POST |  |
-| [Get Member](actions/get-member.md) | GET |  |
-| [List Department Members](actions/list-department-members.md) | GET |  |
-| [Update Member](actions/update-member.md) | PUT |  |
+| [Create Member](actions/create-member.md) | create |  |
+| [Get Member](actions/get-member.md) | read |  |
+| [List Department Members](actions/list-department-members.md) | read |  |
+| [Update Member](actions/update-member.md) | update |  |
 
 ### Records
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Record](actions/create-record.md) | POST |  |
-| [Create Records](actions/create-records.md) | POST |  |
-| [Delete Record](actions/delete-record.md) | DELETE |  |
-| [Delete Records](actions/delete-records.md) | DELETE |  |
-| [Get Record](actions/get-record.md) | GET |  |
-| [List Records](actions/list-records.md) | GET |  |
-| [Update Record](actions/update-record.md) | PUT |  |
-| [Update Records](actions/update-records.md) | PUT |  |
+| [Create Record](actions/create-record.md) | create |  |
+| [Create Records](actions/create-records.md) | create |  |
+| [Delete Record](actions/delete-record.md) | delete |  |
+| [Delete Records](actions/delete-records.md) | delete |  |
+| [Get Record](actions/get-record.md) | read |  |
+| [List Records](actions/list-records.md) | read |  |
+| [Update Record](actions/update-record.md) | update |  |
+| [Update Records](actions/update-records.md) | update |  |
 
 ### Workflow Instances
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow Instance](actions/get-workflow-instance.md) | GET |  |
+| [Get Workflow Instance](actions/get-workflow-instance.md) | read |  |
 
 ### Workflow Logs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Workflow Instance Logs](actions/get-workflow-instance-logs.md) | GET |  |
+| [Get Workflow Instance Logs](actions/get-workflow-instance-logs.md) | read |  |
 
 ### Workflow Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Workflow Tasks](actions/list-workflow-tasks.md) | GET |  |
-| [Reject Workflow Task](actions/reject-workflow-task.md) | PUT |  |
-| [Return Workflow Task](actions/return-workflow-task.md) | PUT |  |
-| [Submit Workflow Task](actions/submit-workflow-task.md) | PUT |  |
-| [Transfer Workflow Task](actions/transfer-workflow-task.md) | PUT |  |
-| [Withdraw Workflow Task](actions/withdraw-workflow-task.md) | PUT |  |
+| [List Workflow Tasks](actions/list-workflow-tasks.md) | read |  |
+| [Reject Workflow Task](actions/reject-workflow-task.md) | update |  |
+| [Return Workflow Task](actions/return-workflow-task.md) | update |  |
+| [Submit Workflow Task](actions/submit-workflow-task.md) | update |  |
+| [Transfer Workflow Task](actions/transfer-workflow-task.md) | update |  |
+| [Withdraw Workflow Task](actions/withdraw-workflow-task.md) | update |  |
 

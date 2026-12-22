@@ -11,36 +11,43 @@ Generate, search, and manage AI-generated alt text for images in your AltText.ai
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Images](actions/list-images.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/altTextAi/latest/actions/list-images?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/altTextAi/actions/list-images/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (10)
 
 ### Account
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Account](actions/get-account.md) | GET | Retrieves your account settings from AltText.Ai. |
-| [Update Account](actions/update-account.md) | PUT | Updates your account settings in AltText.Ai. |
+| [Get Account](actions/get-account.md) | read | Retrieves your account settings from AltText.Ai. |
+| [Update Account](actions/update-account.md) | update | Updates your account settings in AltText.Ai. |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Upload Images](actions/bulk-upload-images.md) | POST | Bulk uploads image URLs for alt text generation in AltText.Ai. |
-| [Delete Image](actions/delete-image.md) | DELETE | Deletes an image from your AltText.Ai library. |
-| [Generate Alt Text for Image](actions/generate-alt-text-for-image.md) | POST | Generates alt text for a new image in AltText.Ai. |
-| [Get Image](actions/get-image.md) | GET | Retrieves an image from your AltText.Ai library. |
-| [List Images](actions/list-images.md) | GET | Retrieves images from your AltText.Ai library. |
-| [Scrape Page Images](actions/scrape-page-images.md) | POST | Scrapes page images for alt text generation in AltText.Ai. |
-| [Search Images](actions/search-images.md) | GET | Searches images in your AltText.Ai library. |
-| [Update Image](actions/update-image.md) | PUT | Updates an image in your AltText.Ai library. |
+| [Bulk Upload Images](actions/bulk-upload-images.md) | create | Bulk uploads image URLs for alt text generation in AltText.Ai. |
+| [Delete Image](actions/delete-image.md) | delete | Deletes an image from your AltText.Ai library. |
+| [Generate Alt Text for Image](actions/generate-alt-text-for-image.md) | create | Generates alt text for a new image in AltText.Ai. |
+| [Get Image](actions/get-image.md) | read | Retrieves an image from your AltText.Ai library. |
+| [List Images](actions/list-images.md) | read | Retrieves images from your AltText.Ai library. |
+| [Scrape Page Images](actions/scrape-page-images.md) | create | Scrapes page images for alt text generation in AltText.Ai. |
+| [Search Images](actions/search-images.md) | read | Searches images in your AltText.Ai library. |
+| [Update Image](actions/update-image.md) | update | Updates an image in your AltText.Ai library. |
 

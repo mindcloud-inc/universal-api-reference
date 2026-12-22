@@ -3,28 +3,30 @@
 Creates a time off request in Clockify.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/clockify/latest/actions/create-time-off-request
+POST https://connect.mindcloud.co/v2/universal/apps/clockify/actions/create-time-off-request/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Clockify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Clockify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/clockify/latest/actions/create-time-off-request" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/clockify/actions/create-time-off-request/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "workspaceId": "string",
-  "policyId": "string",
-  "timeOffPeriod": {},
-  "timeOffPeriod.period": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "workspaceId": "string",
+    "policyId": "string",
+    "timeOffPeriod": {},
+    "timeOffPeriod.period": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/clockify/latest/actions/create-time-off-request', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/clockify/actions/create-time-off-request/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/clockify
   },
   body: JSON.stringify({
     connectionId,
-    "workspaceId": "string",
-    "policyId": "string",
-    "timeOffPeriod": {},
-    "timeOffPeriod.period": {}
+    arguments: {
+      "workspaceId": "string",
+      "policyId": "string",
+      "timeOffPeriod": {},
+      "timeOffPeriod.period": {}
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

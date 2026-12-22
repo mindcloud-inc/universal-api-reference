@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/mendeley/latest/actions/create-document
+POST https://connect.mindcloud.co/v2/universal/apps/mendeley/actions/create-document/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Mendeley `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Mendeley `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/mendeley/latest/actions/create-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mendeley/actions/create-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "How To Choose a Good Scientific Problem",
-  "type": "journal"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "How To Choose a Good Scientific Problem",
+    "type": "journal"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/mendeley/latest/actions/create-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/mendeley/actions/create-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/mendeley
   },
   body: JSON.stringify({
     connectionId,
-    "title": "How To Choose a Good Scientific Problem",
-    "type": "journal"
+    arguments: {
+      "title": "How To Choose a Good Scientific Problem",
+      "type": "journal"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

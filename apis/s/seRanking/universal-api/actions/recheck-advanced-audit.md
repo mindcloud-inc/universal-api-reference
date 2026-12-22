@@ -3,33 +3,37 @@
 Rechecks an advanced audit in SE Ranking Data.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/recheck-advanced-audit
+POST https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/recheck-advanced-audit/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SE Ranking Data `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SE Ranking Data `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/recheck-advanced-audit" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/recheck-advanced-audit/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "auditId": "1"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "auditId": "1"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/seRanking/latest/actions/recheck-advanced-audit', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seRanking/actions/recheck-advanced-audit/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "auditId": "1"
+    arguments: {
+      "auditId": "1"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

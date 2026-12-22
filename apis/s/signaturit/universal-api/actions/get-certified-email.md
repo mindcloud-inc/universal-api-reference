@@ -3,28 +3,38 @@
 Retrieves a certified email from Signaturit.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/signaturit/latest/actions/get-certified-email
+POST https://connect.mindcloud.co/v2/universal/apps/signaturit/actions/get-certified-email/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Signaturit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Signaturit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/signaturit/latest/actions/get-certified-email?connectionId=$CONNECTION_ID&id=bfc95b26-22f3-11f1-b406-066f594717e9" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signaturit/actions/get-certified-email/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "bfc95b26-22f3-11f1-b406-066f594717e9"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "id": "bfc95b26-22f3-11f1-b406-066f594717e9"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/signaturit/latest/actions/get-certified-email?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signaturit/actions/get-certified-email/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "id": "bfc95b26-22f3-11f1-b406-066f594717e9"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

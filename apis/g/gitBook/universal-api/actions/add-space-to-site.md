@@ -3,27 +3,29 @@
 Adds an existing space to a GitBook site.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/gitBook/latest/actions/add-space-to-site
+POST https://connect.mindcloud.co/v2/universal/apps/gitBook/actions/add-space-to-site/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GitBook `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GitBook `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/gitBook/latest/actions/add-space-to-site" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gitBook/actions/add-space-to-site/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "organizationId": "string",
-  "siteId": "string",
-  "spaceId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "string",
+    "siteId": "string",
+    "spaceId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/gitBook/latest/actions/add-space-to-site', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/gitBook/actions/add-space-to-site/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/gitBook/
   },
   body: JSON.stringify({
     connectionId,
-    "organizationId": "string",
-    "siteId": "string",
-    "spaceId": "string"
+    arguments: {
+      "organizationId": "string",
+      "siteId": "string",
+      "spaceId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

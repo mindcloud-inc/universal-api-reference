@@ -3,26 +3,28 @@
 Creates an xAI video edit in CometAPI.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cometAPI/latest/actions/xai-video-edit
+POST https://connect.mindcloud.co/v2/universal/apps/cometAPI/actions/xai-video-edit/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a CometAPI `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a CometAPI `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cometAPI/latest/actions/xai-video-edit" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cometAPI/actions/xai-video-edit/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "prompt": "string",
-  "video": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "prompt": "string",
+    "video": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cometAPI/latest/actions/xai-video-edit', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cometAPI/actions/xai-video-edit/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cometAPI
   },
   body: JSON.stringify({
     connectionId,
-    "prompt": "string",
-    "video": "string"
+    arguments: {
+      "prompt": "string",
+      "video": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

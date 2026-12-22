@@ -11,106 +11,111 @@ Sage Intacct through the MindCloud Universal API.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check GLBATCH Duplicate](actions/check-glbatch-duplicate.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/intacct/latest/actions/check-glbatch-duplicate?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intacct/actions/check-glbatch-duplicate/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (25)
 
 ### Bills
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Bill Item](actions/createbillitem.md) | POST |  |
+| [Create Bill Item](actions/createbillitem.md) | create |  |
 
 ### Budgets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Budget](actions/create-budget.md) | POST |  |
+| [Create Budget](actions/create-budget.md) | create |  |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Contacts](actions/list-contacts.md) | GET |  |
+| [List Contacts](actions/list-contacts.md) | read |  |
 
 ### Custom Fields
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Fields for Object](actions/get-fields.md) | GET |  |
+| [Get Fields for Object](actions/get-fields.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Attachment](actions/create-attachment.md) | POST | Create a supporting document in a Sage Intacct attachment folder, with optional files encoded as base64. |
+| [Create Attachment](actions/create-attachment.md) | create | Create a supporting document in a Sage Intacct attachment folder, with optional files encoded as base64. |
 
 ### General Ledger Batch
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check GLBATCH Duplicate](actions/check-glbatch-duplicate.md) | GET |  |
-| [Create Journal](actions/createjournal.md) | POST |  |
-| [Update Journal](actions/update-journal.md) | PUT |  |
+| [Check GLBATCH Duplicate](actions/check-glbatch-duplicate.md) | read |  |
+| [Create Journal](actions/createjournal.md) | create |  |
+| [Update Journal](actions/update-journal.md) | update |  |
 
 ### Invoices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Invoice](actions/create-invoice.md) | POST |  |
-| [Create Sales Invoice](actions/create-sales-invoice.md) | POST |  |
-| [Update Invoice](actions/update-invoice.md) | PUT |  |
+| [Create Invoice](actions/create-invoice.md) | create |  |
+| [Create Sales Invoice](actions/create-sales-invoice.md) | create |  |
+| [Update Invoice](actions/update-invoice.md) | update |  |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Item](actions/create-item.md) | POST |  |
-| [Create Item New](actions/create-item-2.md) | POST |  |
-| [Get Custom Object](actions/get-custom-object.md) | GET |  |
-| [Get Full Item](actions/get-full-item.md) | GET |  |
-| [Get Full Item By Name](actions/get-full-item-by-name.md) | GET |  |
-| [Update Item](actions/update-item.md) | PUT |  |
+| [Create Item](actions/create-item.md) | create |  |
+| [Create Item New](actions/create-item-2.md) | create |  |
+| [Get Custom Object](actions/get-custom-object.md) | read |  |
+| [Get Full Item](actions/get-full-item.md) | read |  |
+| [Get Full Item By Name](actions/get-full-item-by-name.md) | read |  |
+| [Update Item](actions/update-item.md) | update |  |
 
 ### Order Entry Transaction
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create So Transaction](actions/create-so-transaction.md) | POST |  |
+| [Create So Transaction](actions/create-so-transaction.md) | create |  |
 
 ### Orders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Order Entry Document](actions/create-order-entry-document.md) | POST | Creates a new Order Entry document. |
+| [Create Order Entry Document](actions/create-order-entry-document.md) | create | Creates a new Order Entry document. |
 
 ### Other
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Post Raw to Stripe](actions/post-raw-to-stripe.md) | POST |  |
-| [Read Bank Deposits](actions/read-bank-deposits.md) | POST |  |
+| [Post Raw to Stripe](actions/post-raw-to-stripe.md) | create |  |
+| [Read Bank Deposits](actions/read-bank-deposits.md) | create |  |
 
 ### Projects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Transactions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Query Object](actions/query-object.md) | GET |  |
-| [Query Object Sum](actions/query-object-sum.md) | GET |  |
-| [Read By Query](actions/read-by-query.md) | GET |  |
+| [Query Object](actions/query-object.md) | read |  |
+| [Query Object Sum](actions/query-object-sum.md) | read |  |
+| [Read By Query](actions/read-by-query.md) | read |  |
 

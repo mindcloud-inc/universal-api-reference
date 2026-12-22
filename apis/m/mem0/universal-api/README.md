@@ -11,104 +11,109 @@ Memory layer for AI agents and applications, with APIs for storing, searching, u
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Organizations](actions/list-organizations.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/mem0/latest/actions/list-organizations?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/mem0/actions/list-organizations/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (33)
 
 ### Entity
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Entity](actions/delete-entity.md) | DELETE | Deletes an entity from Mem0. |
-| [List Entities](actions/list-entities.md) | GET | Retrieves entities from Mem0. |
+| [Delete Entity](actions/delete-entity.md) | delete | Deletes an entity from Mem0. |
+| [List Entities](actions/list-entities.md) | read | Retrieves entities from Mem0. |
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event](actions/get-event.md) | GET | Retrieves an event from Mem0. |
-| [List Events](actions/list-events.md) | GET | Retrieves events from Mem0. |
+| [Get Event](actions/get-event.md) | read | Retrieves an event from Mem0. |
+| [List Events](actions/list-events.md) | read | Retrieves events from Mem0. |
 
 ### Memory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Memories](actions/add-memories.md) | POST |  |
-| [Batch Delete Memories](actions/batch-delete-memories.md) | DELETE | Deletes multiple memories from Mem0. |
-| [Batch Update Memories](actions/batch-update-memories.md) | PUT | Updates multiple memories in Mem0. |
-| [Delete Memories](actions/delete-memories.md) | DELETE | Deletes memories from Mem0 by scope or filter. |
-| [Delete Memory](actions/delete-memory.md) | DELETE | Deletes an existing memory from Mem0. |
-| [Get Memory](actions/get-memory.md) | GET | Retrieves a memory from Mem0. |
-| [List Memories](actions/list-memories.md) | GET |  |
-| [Search Memories](actions/search-memories.md) | GET |  |
-| [Update Memory](actions/update-memory.md) | PUT | Updates an existing memory in Mem0. |
+| [Add Memories](actions/add-memories.md) | create |  |
+| [Batch Delete Memories](actions/batch-delete-memories.md) | delete | Deletes multiple memories from Mem0. |
+| [Batch Update Memories](actions/batch-update-memories.md) | update | Updates multiple memories in Mem0. |
+| [Delete Memories](actions/delete-memories.md) | delete | Deletes memories from Mem0 by scope or filter. |
+| [Delete Memory](actions/delete-memory.md) | delete | Deletes an existing memory from Mem0. |
+| [Get Memory](actions/get-memory.md) | read | Retrieves a memory from Mem0. |
+| [List Memories](actions/list-memories.md) | read |  |
+| [Search Memories](actions/search-memories.md) | read |  |
+| [Update Memory](actions/update-memory.md) | update | Updates an existing memory in Mem0. |
 
 ### Memory Export
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Memory Export](actions/create-memory-export.md) | POST | Creates a new memory export job in Mem0. |
-| [Get Memory Export](actions/get-memory-export.md) | GET | Retrieves a memory export from Mem0. |
+| [Create Memory Export](actions/create-memory-export.md) | create | Creates a new memory export job in Mem0. |
+| [Get Memory Export](actions/get-memory-export.md) | read | Retrieves a memory export from Mem0. |
 
 ### Memory Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Submit Memory Feedback](actions/submit-memory-feedback.md) | POST | Submits feedback for a memory in Mem0. |
+| [Submit Memory Feedback](actions/submit-memory-feedback.md) | create | Submits feedback for a memory in Mem0. |
 
 ### Memory History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Memory History](actions/get-memory-history.md) | GET | Retrieves a memory history from Mem0. |
+| [Get Memory History](actions/get-memory-history.md) | read | Retrieves a memory history from Mem0. |
 
 ### Organization
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Organization](actions/create-organization.md) | POST | Creates a new organization in Mem0. |
-| [Delete Organization](actions/delete-organization.md) | DELETE | Deletes an organization from Mem0. |
-| [Get Organization](actions/get-organization.md) | GET | Retrieves an organization from Mem0. |
-| [List Organizations](actions/list-organizations.md) | GET | Retrieves organizations from Mem0. |
+| [Create Organization](actions/create-organization.md) | create | Creates a new organization in Mem0. |
+| [Delete Organization](actions/delete-organization.md) | delete | Deletes an organization from Mem0. |
+| [Get Organization](actions/get-organization.md) | read | Retrieves an organization from Mem0. |
+| [List Organizations](actions/list-organizations.md) | read | Retrieves organizations from Mem0. |
 
 ### Organization Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Organization Member](actions/add-organization-member.md) | POST | Adds a member to an organization in Mem0. |
-| [List Organization Members](actions/list-organization-members.md) | GET | Retrieves organization members from Mem0. |
+| [Add Organization Member](actions/add-organization-member.md) | create | Adds a member to an organization in Mem0. |
+| [List Organization Members](actions/list-organization-members.md) | read | Retrieves organization members from Mem0. |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Project](actions/create-project.md) | POST | Creates a new project in Mem0. |
-| [Delete Project](actions/delete-project.md) | DELETE | Deletes a project from Mem0. |
-| [Get Project](actions/get-project.md) | GET | Retrieves a project from Mem0. |
-| [List Projects](actions/list-projects.md) | GET | Retrieves projects from Mem0. |
+| [Create Project](actions/create-project.md) | create | Creates a new project in Mem0. |
+| [Delete Project](actions/delete-project.md) | delete | Deletes a project from Mem0. |
+| [Get Project](actions/get-project.md) | read | Retrieves a project from Mem0. |
+| [List Projects](actions/list-projects.md) | read | Retrieves projects from Mem0. |
 
 ### Project Member
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Project Member](actions/add-project-member.md) | POST | Adds a member to a project in Mem0. |
-| [List Project Members](actions/list-project-members.md) | GET | Retrieves project members from Mem0. |
+| [Add Project Member](actions/add-project-member.md) | create | Adds a member to a project in Mem0. |
+| [List Project Members](actions/list-project-members.md) | read | Retrieves project members from Mem0. |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST | Creates a new webhook in Mem0. |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE | Deletes an existing webhook from Mem0. |
-| [List Project Webhooks](actions/list-project-webhooks.md) | GET | Retrieves project webhooks from Mem0. |
-| [Update Webhook](actions/update-webhook.md) | PUT | Updates an existing webhook in Mem0. |
+| [Create Webhook](actions/create-webhook.md) | create | Creates a new webhook in Mem0. |
+| [Delete Webhook](actions/delete-webhook.md) | delete | Deletes an existing webhook from Mem0. |
+| [List Project Webhooks](actions/list-project-webhooks.md) | read | Retrieves project webhooks from Mem0. |
+| [Update Webhook](actions/update-webhook.md) | update | Updates an existing webhook in Mem0. |
 

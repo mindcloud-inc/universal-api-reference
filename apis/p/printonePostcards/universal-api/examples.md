@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Print.one Postcards connection desc
 Retrieves your company details from Print.one Postcards.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/printonePostcards/latest/actions/get-my-company?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printonePostcards/actions/get-my-company/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/printonePostcards/latest/actions/get-my-company?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printonePostcards/actions/get-my-company/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -82,30 +89,12 @@ See the full [Get My Company action reference](actions/get-my-company.md), or [t
 Adds orders to a batch in Print.one Postcards.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/printonePostcards/latest/actions/add-orders-to-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/printonePostcards/actions/add-orders-to-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "batchId": "string",
-  "mergeVariables": {},
-  "recipient.name": "Ava Chen",
-  "recipient.address": "string",
-  "recipient.postalCode": "string",
-  "recipient.city": "string",
-  "recipient.country": "NL"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/printonePostcards/latest/actions/add-orders-to-batch', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "batchId": "string",
     "mergeVariables": {},
     "recipient.name": "Ava Chen",
@@ -113,6 +102,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/printone
     "recipient.postalCode": "string",
     "recipient.city": "string",
     "recipient.country": "NL"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/printonePostcards/actions/add-orders-to-batch/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "batchId": "string",
+      "mergeVariables": {},
+      "recipient.name": "Ava Chen",
+      "recipient.address": "string",
+      "recipient.postalCode": "string",
+      "recipient.city": "string",
+      "recipient.country": "NL"
+    }
   })
 });
 

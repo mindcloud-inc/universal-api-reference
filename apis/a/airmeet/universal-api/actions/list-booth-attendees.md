@@ -3,29 +3,40 @@
 Finds booth attendance records in Airmeet.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/airmeet/latest/actions/list-booth-attendees
+POST https://connect.mindcloud.co/v2/universal/apps/airmeet/actions/list-booth-attendees/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Airmeet `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Airmeet `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/airmeet/latest/actions/list-booth-attendees?connectionId=$CONNECTION_ID&airmeetId=string&boothId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/airmeet/actions/list-booth-attendees/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "airmeetId": "string",
+    "boothId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "airmeetId": "string",
-  "boothId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/airmeet/latest/actions/list-booth-attendees?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/airmeet/actions/list-booth-attendees/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "airmeetId": "string",
+      "boothId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

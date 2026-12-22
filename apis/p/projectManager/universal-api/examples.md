@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ProjectManager connection described
 Retrieves current user details from ProjectManager.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/retrieve-me?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/retrieve-me/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/retrieve-me?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/retrieve-me/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -81,30 +88,34 @@ See the full [Retrieve Me action reference](actions/retrieve-me.md), or [try it 
 Adds a task tag to a task in ProjectManager.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/add-task-tag-to-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/add-task-tag-to-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "taskId": "22222222-2222-2222-2222-222222222222",
-  "value[]": "sample"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "taskId": "22222222-2222-2222-2222-222222222222",
+    "value[]": "sample"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/projectManager/latest/actions/add-task-tag-to-task', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/projectManager/actions/add-task-tag-to-task/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "taskId": "22222222-2222-2222-2222-222222222222",
-    "value[]": "sample",
-    "value[]": "sample",
-    "value[]": "sample",
-    "value[]": "sample"
+    arguments: {
+      "taskId": "22222222-2222-2222-2222-222222222222",
+      "value[]": "sample",
+      "value[]": "sample",
+      "value[]": "sample",
+      "value[]": "sample"
+    }
   })
 });
 

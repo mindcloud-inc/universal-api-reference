@@ -3,26 +3,28 @@
 Creates a new config in ConfigCat.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/configCat/latest/actions/create-config
+POST https://connect.mindcloud.co/v2/universal/apps/configCat/actions/create-config/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a ConfigCat `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a ConfigCat `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/configCat/latest/actions/create-config" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/configCat/actions/create-config/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "productId": "string",
-  "config": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "productId": "string",
+    "config": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/configCat/latest/actions/create-config', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/configCat/actions/create-config/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/configCa
   },
   body: JSON.stringify({
     connectionId,
-    "productId": "string",
-    "config": {}
+    arguments: {
+      "productId": "string",
+      "config": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

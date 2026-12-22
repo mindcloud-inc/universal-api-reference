@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Pinboard connection described in [a
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pinboard/latest/actions/get-latest-bookmark-update?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinboard/actions/get-latest-bookmark-update/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pinboard/latest/actions/get-latest-bookmark-update?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinboard/actions/get-latest-bookmark-update/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,18 +53,20 @@ See the full [Get Latest Bookmark Update action reference](actions/get-latest-bo
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/pinboard/latest/actions/add-bookmark" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pinboard/actions/add-bookmark/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "description": "string",
-  "url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "description": "string",
+    "url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/pinboard/latest/actions/add-bookmark', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pinboard/actions/add-bookmark/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -65,8 +74,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/pinboard
   },
   body: JSON.stringify({
     connectionId,
-    "description": "string",
-    "url": "https://example.com"
+    arguments: {
+      "description": "string",
+      "url": "https://example.com"
+    }
   })
 });
 

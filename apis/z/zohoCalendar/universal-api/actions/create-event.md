@@ -3,26 +3,28 @@
 Creates a new event in Zoho Calendar.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/zohoCalendar/latest/actions/create-event
+POST https://connect.mindcloud.co/v2/universal/apps/zohoCalendar/actions/create-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zoho Calendar `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zoho Calendar `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/zohoCalendar/latest/actions/create-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zohoCalendar/actions/create-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "calendarUid": "string",
-  "eventData": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "calendarUid": "string",
+    "eventData": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCalendar/latest/actions/create-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zohoCalendar/actions/create-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/zohoCale
   },
   body: JSON.stringify({
     connectionId,
-    "calendarUid": "string",
-    "eventData": {}
+    arguments: {
+      "calendarUid": "string",
+      "eventData": {}
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

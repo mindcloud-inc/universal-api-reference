@@ -10,23 +10,30 @@ Real-time email verification and enrichment against Email Verifier API v2.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Verify Email (GET)](actions/verify-email-get.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/emailVerifierApi/latest/actions/verify-email-get?connectionId=$CONNECTION_ID&email=name%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/emailVerifierApi/actions/verify-email-get/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "email": "name@example.com"
+  }
+}'
 ```
 
 ## Actions (2)
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify Email (GET)](actions/verify-email-get.md) | GET |  |
-| [Verify Email (POST)](actions/verify-email-post.md) | POST |  |
+| [Verify Email (GET)](actions/verify-email-get.md) | read |  |
+| [Verify Email (POST)](actions/verify-email-post.md) | create |  |
 

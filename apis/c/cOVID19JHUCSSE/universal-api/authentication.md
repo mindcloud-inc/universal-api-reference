@@ -1,6 +1,6 @@
 # COVID-19 JHU CSSE Universal API Authentication
 
-Every COVID-19 JHU CSSE API request through MindCloud uses a MindCloud API key and the `connectionId` of a COVID-19 JHU CSSE connection.
+Every COVID-19 JHU CSSE API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which COVID-19 JHU CSSE connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every COVID-19 JHU CSSE API request through MindCloud uses a MindCloud API key a
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [COVID-19 JHU CSSE action](README.md#actions-11) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when COVID-19 JHU CSSE has a default connection or only one valid connection.

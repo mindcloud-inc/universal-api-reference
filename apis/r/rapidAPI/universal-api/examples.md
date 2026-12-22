@@ -7,19 +7,26 @@ These examples use the MindCloud API key and RapidAPI connection described in [a
 Retrieves apps from RapidAPI.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rapidAPI/latest/actions/list-apps?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rapidAPI/actions/list-apps/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rapidAPI/latest/actions/list-apps?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rapidAPI/actions/list-apps/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,25 +53,29 @@ See the full [List Apps action reference](actions/list-apps.md), or [try it inte
 Updates an existing user in RapidAPI.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rapidAPI/latest/actions/update-user" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rapidAPI/actions/update-user/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "userId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "userId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rapidAPI/latest/actions/update-user', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rapidAPI/actions/update-user/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "userId": "string"
+    arguments: {
+      "userId": "string"
+    }
   })
 });
 

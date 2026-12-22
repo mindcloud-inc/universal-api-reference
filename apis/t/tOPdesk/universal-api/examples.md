@@ -7,19 +7,26 @@ These examples use the MindCloud API key and TOPdesk connection described in [au
 Retrieves available incident statuses from TOPdesk.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/tOPdesk/latest/actions/list-incident-statuses?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tOPdesk/actions/list-incident-statuses/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/tOPdesk/latest/actions/list-incident-statuses?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tOPdesk/actions/list-incident-statuses/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -47,18 +54,20 @@ See the full [List Incident Statuses action reference](actions/list-incident-sta
 Creates a time spent entry for an incident in TOPdesk.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tOPdesk/latest/actions/add-incident-time-spent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tOPdesk/actions/add-incident-time-spent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "id": "string",
-  "timeSpent": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "id": "string",
+    "timeSpent": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tOPdesk/latest/actions/add-incident-time-spent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tOPdesk/actions/add-incident-time-spent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -66,8 +75,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tOPdesk/
   },
   body: JSON.stringify({
     connectionId,
-    "id": "string",
-    "timeSpent": 1
+    arguments: {
+      "id": "string",
+      "timeSpent": 1
+    }
   })
 });
 

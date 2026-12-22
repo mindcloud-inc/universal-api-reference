@@ -3,35 +3,39 @@
 Updates a waiver note in WaiverForever.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/update-waiver-note
+POST https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/update-waiver-note/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a WaiverForever `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a WaiverForever `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/update-waiver-note" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/update-waiver-note/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "note": "string",
-  "waiverId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "note": "string",
+    "waiverId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/waiverForever/latest/actions/update-waiver-note', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/waiverForever/actions/update-waiver-note/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "note": "string",
-    "waiverId": "string"
+    arguments: {
+      "note": "string",
+      "waiverId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

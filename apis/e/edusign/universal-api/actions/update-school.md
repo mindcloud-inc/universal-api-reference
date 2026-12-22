@@ -3,39 +3,20 @@
 Updates your school details in Edusign.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/edusign/latest/actions/update-school
+POST https://connect.mindcloud.co/v2/universal/apps/edusign/actions/update-school/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Edusign `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Edusign `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/edusign/latest/actions/update-school" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/edusign/actions/update-school/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "school": {},
-  "school.name": "Ava Chen",
-  "school.logo": "string",
-  "school.streetAddress": "string",
-  "school.city": "string",
-  "school.postalcode": "string",
-  "school.country": "string",
-  "school.phone": "string"
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/edusign/latest/actions/update-school', {
-  method: 'PUT',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "school": {},
     "school.name": "Ava Chen",
     "school.logo": "string",
@@ -44,6 +25,29 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/edusign/
     "school.postalcode": "string",
     "school.country": "string",
     "school.phone": "string"
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/edusign/actions/update-school/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "school": {},
+      "school.name": "Ava Chen",
+      "school.logo": "string",
+      "school.streetAddress": "string",
+      "school.city": "string",
+      "school.postalcode": "string",
+      "school.country": "string",
+      "school.phone": "string"
+    }
   })
 });
 
@@ -52,7 +56,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Rossum connection described in [aut
 Retrieves the current user from Rossum.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/rossum/latest/actions/retrieve-current-user?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rossum/actions/retrieve-current-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/rossum/latest/actions/retrieve-current-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rossum/actions/retrieve-current-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -83,31 +90,35 @@ See the full [Retrieve Current User action reference](actions/retrieve-current-u
 Assigns assignees to an annotation in Rossum.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/rossum/latest/actions/assign-annotation" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/rossum/actions/assign-annotation/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "annotations[]": [
-    "string"
-  ],
-  "assignees[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "annotations[]": [
+      "string"
+    ],
+    "assignees[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/rossum/latest/actions/assign-annotation', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/rossum/actions/assign-annotation/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "annotations[]": ["string"],
-    "assignees[]": ["string"]
+    arguments: {
+      "annotations[]": ["string"],
+      "assignees[]": ["string"]
+    }
   })
 });
 

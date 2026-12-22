@@ -3,28 +3,30 @@
 Creates a customer review invite in Cloutly.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/cloutly/latest/actions/send-review-invite
+POST https://connect.mindcloud.co/v2/universal/apps/cloutly/actions/send-review-invite/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Cloutly `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Cloutly `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/cloutly/latest/actions/send-review-invite" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cloutly/actions/send-review-invite/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "businessId": "string",
-  "firstName": "Ava",
-  "lastName": "Chen",
-  "email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "businessId": "string",
+    "firstName": "Ava",
+    "lastName": "Chen",
+    "email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cloutly/latest/actions/send-review-invite', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cloutly/actions/send-review-invite/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/cloutly/
   },
   body: JSON.stringify({
     connectionId,
-    "businessId": "string",
-    "firstName": "Ava",
-    "lastName": "Chen",
-    "email": "ava@example.com"
+    arguments: {
+      "businessId": "string",
+      "firstName": "Ava",
+      "lastName": "Chen",
+      "email": "ava@example.com"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

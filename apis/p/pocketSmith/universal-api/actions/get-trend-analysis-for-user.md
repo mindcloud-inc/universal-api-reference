@@ -3,34 +3,50 @@
 Retrieves trend analysis for a PocketSmith user.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/get-trend-analysis-for-user
+POST https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/get-trend-analysis-for-user/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a PocketSmith `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a PocketSmith `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/get-trend-analysis-for-user?connectionId=$CONNECTION_ID&categories=string&endDate=string&interval=1&period=string&scenarios=string&startDate=string&userId=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/get-trend-analysis-for-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "categories": "string",
+    "endDate": "string",
+    "interval": 1,
+    "period": "string",
+    "scenarios": "string",
+    "startDate": "string",
+    "userId": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "categories": "string",
-  "endDate": "string",
-  "interval": "1",
-  "period": "string",
-  "scenarios": "string",
-  "startDate": "string",
-  "userId": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/pocketSmith/latest/actions/get-trend-analysis-for-user?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/pocketSmith/actions/get-trend-analysis-for-user/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "categories": "string",
+      "endDate": "string",
+      "interval": 1,
+      "period": "string",
+      "scenarios": "string",
+      "startDate": "string",
+      "userId": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -38,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

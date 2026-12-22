@@ -3,28 +3,30 @@
 Creates a new event in GoodDay.work.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/goodDaywork/latest/actions/create-event
+POST https://connect.mindcloud.co/v2/universal/apps/goodDaywork/actions/create-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a GoodDay.work `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a GoodDay.work `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goodDaywork/latest/actions/create-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goodDaywork/actions/create-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "createdByUserId": "string",
-  "eventType": "string",
-  "name": "Ava Chen",
-  "startDate": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "createdByUserId": "string",
+    "eventType": "string",
+    "name": "Ava Chen",
+    "startDate": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goodDaywork/latest/actions/create-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goodDaywork/actions/create-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goodDayw
   },
   body: JSON.stringify({
     connectionId,
-    "createdByUserId": "string",
-    "eventType": "string",
-    "name": "Ava Chen",
-    "startDate": "string"
+    arguments: {
+      "createdByUserId": "string",
+      "eventType": "string",
+      "name": "Ava Chen",
+      "startDate": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

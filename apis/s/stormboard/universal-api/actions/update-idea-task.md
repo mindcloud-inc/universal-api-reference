@@ -3,33 +3,37 @@
 Updates an idea task in Stormboard.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/stormboard/latest/actions/update-idea-task
+POST https://connect.mindcloud.co/v2/universal/apps/stormboard/actions/update-idea-task/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Stormboard `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Stormboard `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/stormboard/latest/actions/update-idea-task" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/stormboard/actions/update-idea-task/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ideaId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ideaId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/stormboard/latest/actions/update-idea-task', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/stormboard/actions/update-idea-task/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "ideaId": 1
+    arguments: {
+      "ideaId": 1
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

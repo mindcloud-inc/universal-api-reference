@@ -7,19 +7,26 @@ These examples use the MindCloud API key and ChatDaddy connection described in [
 Retrieves contact records from your ChatDaddy account.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/list-contacts?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/list-contacts/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/list-contacts?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/list-contacts/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,25 +57,29 @@ See the full [List Contacts action reference](actions/list-contacts.md), or [try
 Closes a connection to a ChatDaddy account.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/close-account-connection" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/close-account-connection/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "accountId": "acc_9d2c3b61-174e-42c5-be_0804"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "accountId": "acc_9d2c3b61-174e-42c5-be_0804"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/chatDaddy/latest/actions/close-account-connection', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/chatDaddy/actions/close-account-connection/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "accountId": "acc_9d2c3b61-174e-42c5-be_0804"
+    arguments: {
+      "accountId": "acc_9d2c3b61-174e-42c5-be_0804"
+    }
   })
 });
 

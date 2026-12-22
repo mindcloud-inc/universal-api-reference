@@ -3,26 +3,28 @@
 Finds a contact in SureContact, or creates one if no match is found.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sureContact/latest/actions/find-or-create-contact
+POST https://connect.mindcloud.co/v2/universal/apps/sureContact/actions/find-or-create-contact/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SureContact `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SureContact `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sureContact/latest/actions/find-or-create-contact" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sureContact/actions/find-or-create-contact/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "primaryFields": {},
-  "primaryFields.email": "ava@example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "primaryFields": {},
+    "primaryFields.email": "ava@example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sureContact/latest/actions/find-or-create-contact', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sureContact/actions/find-or-create-contact/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sureCont
   },
   body: JSON.stringify({
     connectionId,
-    "primaryFields": {},
-    "primaryFields.email": "ava@example.com"
+    arguments: {
+      "primaryFields": {},
+      "primaryFields.email": "ava@example.com"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,66 +11,73 @@ Manage SmugMug photos, albums, folders, and site settings
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get User](actions/get-user.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smugMug/latest/actions/get-user?connectionId=$CONNECTION_ID&nickname=Ava%20Chen" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smugMug/actions/get-user/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "nickname": "Ava Chen"
+  }
+}'
 ```
 
 ## Actions (20)
 
 ### Collections
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Album](actions/get-album.md) | GET |  |
-| [List Folder Albums](actions/list-folder-albums.md) | GET |  |
-| [List User Albums](actions/list-user-albums.md) | GET |  |
+| [Get Album](actions/get-album.md) | read |  |
+| [List Folder Albums](actions/list-folder-albums.md) | read |  |
+| [List User Albums](actions/list-user-albums.md) | read |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Album Highlight Image](actions/get-album-highlight-image.md) | GET |  |
-| [Get Album Image](actions/get-album-image.md) | GET |  |
-| [Get Image](actions/get-image.md) | GET |  |
-| [Get Image Metadata](actions/get-image-metadata.md) | GET |  |
-| [Get Image Size Details](actions/get-image-size-details.md) | GET |  |
-| [List Album Images](actions/list-album-images.md) | GET |  |
-| [List Album Popular Media](actions/list-album-popular-media.md) | GET |  |
-| [List User Popular Media](actions/list-user-popular-media.md) | GET |  |
-| [List User Recent Images](actions/list-user-recent-images.md) | GET |  |
+| [Get Album Highlight Image](actions/get-album-highlight-image.md) | read |  |
+| [Get Album Image](actions/get-album-image.md) | read |  |
+| [Get Image](actions/get-image.md) | read |  |
+| [Get Image Metadata](actions/get-image-metadata.md) | read |  |
+| [Get Image Size Details](actions/get-image-size-details.md) | read |  |
+| [List Album Images](actions/list-album-images.md) | read |  |
+| [List Album Popular Media](actions/list-album-popular-media.md) | read |  |
+| [List User Popular Media](actions/list-user-popular-media.md) | read |  |
+| [List User Recent Images](actions/list-user-recent-images.md) | read |  |
 
 ### Folders
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Folder](actions/get-folder.md) | GET |  |
-| [Get Folder By ID](actions/get-folder-by-id.md) | GET |  |
-| [List Folder Folders](actions/list-folder-folders.md) | GET |  |
+| [Get Folder](actions/get-folder.md) | read |  |
+| [Get Folder By ID](actions/get-folder-by-id.md) | read |  |
+| [List Folder Folders](actions/list-folder-folders.md) | read |  |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Node](actions/get-node.md) | GET |  |
-| [List Child Nodes](actions/list-child-nodes.md) | GET |  |
-| [List Parent Nodes](actions/list-parent-nodes.md) | GET |  |
+| [Get Node](actions/get-node.md) | read |  |
+| [List Child Nodes](actions/list-child-nodes.md) | read |  |
+| [List Parent Nodes](actions/list-parent-nodes.md) | read |  |
 
 ### User Profiles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Profile](actions/get-user-profile.md) | GET |  |
+| [Get User Profile](actions/get-user-profile.md) | read |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User](actions/get-user.md) | GET |  |
+| [Get User](actions/get-user.md) | read |  |
 

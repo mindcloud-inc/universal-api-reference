@@ -11,112 +11,117 @@ SectorFlow.AI provides an AI platform for accessing and using large language mod
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Models](actions/list-models.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sectorFlowAI/latest/actions/list-models?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sectorFlowAI/actions/list-models/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (26)
 
 ### Audit Logs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Prompt Logs CSV](actions/get-prompt-logs-csv.md) | GET |  |
+| [Get Prompt Logs CSV](actions/get-prompt-logs-csv.md) | read |  |
 
 ### Chat Completion
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Chat Completion](actions/create-chat-completion.md) | POST |  |
+| [Create Chat Completion](actions/create-chat-completion.md) | create |  |
 
 ### Chat History
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Chat History](actions/get-chat-history.md) | GET |  |
+| [Get Chat History](actions/get-chat-history.md) | read |  |
 
 ### Chat Thread
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Chat Thread](actions/get-chat-thread.md) | GET |  |
-| [Update Chat Thread Title](actions/update-chat-thread-title.md) | PUT |  |
+| [Get Chat Thread](actions/get-chat-thread.md) | read |  |
+| [Update Chat Thread Title](actions/update-chat-thread-title.md) | update |  |
 
 ### Expert
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Expert](actions/get-expert.md) | GET |  |
-| [List Experts](actions/list-experts.md) | GET |  |
+| [Get Expert](actions/get-expert.md) | read |  |
+| [List Experts](actions/list-experts.md) | read |  |
 
 ### Expert File Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Expert File Content](actions/get-expert-file-content.md) | GET |  |
+| [Get Expert File Content](actions/get-expert-file-content.md) | read |  |
 
 ### Expert Prompt Context
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Expert Context For Prompt](actions/get-expert-context-for-prompt.md) | GET |  |
+| [Get Expert Context For Prompt](actions/get-expert-context-for-prompt.md) | read |  |
 
 ### Greeting
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Greeting](actions/get-greeting.md) | GET |  |
+| [Get Greeting](actions/get-greeting.md) | read |  |
 
 ### Messages
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Chat Completion Stream](actions/create-chat-completion-stream.md) | POST |  |
+| [Create Chat Completion Stream](actions/create-chat-completion-stream.md) | create |  |
 
 ### Model
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Active Models From List](actions/get-active-models-from-list.md) | GET |  |
-| [Get All Active Models From List](actions/get-all-active-models-from-list.md) | GET |  |
-| [Get Model](actions/get-model.md) | GET |  |
-| [List All Models](actions/list-all-models.md) | GET |  |
-| [List Models](actions/list-models.md) | GET |  |
+| [Get Active Models From List](actions/get-active-models-from-list.md) | read |  |
+| [Get All Active Models From List](actions/get-all-active-models-from-list.md) | read |  |
+| [Get Model](actions/get-model.md) | read |  |
+| [List All Models](actions/list-all-models.md) | read |  |
+| [List Models](actions/list-models.md) | read |  |
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add Model To Team](actions/add-model-to-team.md) | PUT |  |
-| [Create Model](actions/create-model.md) | POST |  |
-| [Remove Model From Team](actions/remove-model-from-team.md) | PUT |  |
-| [Update Model](actions/update-model.md) | PUT |  |
+| [Add Model To Team](actions/add-model-to-team.md) | update |  |
+| [Create Model](actions/create-model.md) | create |  |
+| [Remove Model From Team](actions/remove-model-from-team.md) | update |  |
+| [Update Model](actions/update-model.md) | update |  |
 
 ### Prompt Log
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Paged Prompt Logs](actions/get-paged-prompt-logs.md) | GET |  |
-| [Search Prompt Logs](actions/search-prompt-logs.md) | GET |  |
+| [Get Paged Prompt Logs](actions/get-paged-prompt-logs.md) | read |  |
+| [Search Prompt Logs](actions/search-prompt-logs.md) | read |  |
 
 ### Sample Prompt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Sample Prompts](actions/get-sample-prompts.md) | GET |  |
+| [Get Sample Prompts](actions/get-sample-prompts.md) | read |  |
 
 ### Workspace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Workspace](actions/create-workspace.md) | POST |  |
-| [List Workspaces](actions/list-workspaces.md) | GET |  |
-| [Update Workspace](actions/update-workspace.md) | PUT |  |
+| [Create Workspace](actions/create-workspace.md) | create |  |
+| [List Workspaces](actions/list-workspaces.md) | read |  |
+| [Update Workspace](actions/update-workspace.md) | update |  |
 

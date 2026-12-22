@@ -7,19 +7,26 @@ These examples use the MindCloud API key and SingleStore connection described in
 Retrieves schedule settings from SingleStore.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/singleStore/latest/actions/get-schedule-settings?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/singleStore/actions/get-schedule-settings/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/singleStore/latest/actions/get-schedule-settings?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/singleStore/actions/get-schedule-settings/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -50,17 +57,19 @@ See the full [Get Schedule Settings action reference](actions/get-schedule-setti
 Executes an ingest operation in SingleStore.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/singleStore/latest/actions/execute-an-operation-in-ingest" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/singleStore/actions/execute-an-operation-in-ingest/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "operation": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "operation": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/singleStore/latest/actions/execute-an-operation-in-ingest', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/singleStore/actions/execute-an-operation-in-ingest/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -68,7 +77,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/singleSt
   },
   body: JSON.stringify({
     connectionId,
-    "operation": "string"
+    arguments: {
+      "operation": "string"
+    }
   })
 });
 

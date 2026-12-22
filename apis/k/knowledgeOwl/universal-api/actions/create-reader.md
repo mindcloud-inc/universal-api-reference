@@ -3,31 +3,33 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/knowledgeOwl/latest/actions/create-reader
+POST https://connect.mindcloud.co/v2/universal/apps/knowledgeOwl/actions/create-reader/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a KnowledgeOwl `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a KnowledgeOwl `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/knowledgeOwl/latest/actions/create-reader" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/knowledgeOwl/actions/create-reader/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tempPass": "string",
-  "pwType": "temp",
-  "username": "Ava Chen",
-  "status": "active",
-  "projects[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tempPass": "string",
+    "pwType": "temp",
+    "username": "Ava Chen",
+    "status": "active",
+    "projects[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/knowledgeOwl/latest/actions/create-reader', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/knowledgeOwl/actions/create-reader/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,11 +37,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/knowledg
   },
   body: JSON.stringify({
     connectionId,
-    "tempPass": "string",
-    "pwType": "temp",
-    "username": "Ava Chen",
-    "status": "active",
-    "projects[]": ["string"]
+    arguments: {
+      "tempPass": "string",
+      "pwType": "temp",
+      "username": "Ava Chen",
+      "status": "active",
+      "projects[]": ["string"]
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

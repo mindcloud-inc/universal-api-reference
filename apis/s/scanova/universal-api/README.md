@@ -11,101 +11,106 @@ Generate, manage, and analyze QR codes programmatically with Scanova, including 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Account Statistics](actions/account-statistics.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/scanova/latest/actions/account-statistics?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/scanova/actions/account-statistics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (30)
 
 ### Accountstatistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Account Statistics](actions/account-statistics.md) | GET |  |
+| [Account Statistics](actions/account-statistics.md) | read |  |
 
 ### Leadlist
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Lead List](actions/delete-lead-list.md) | DELETE |  |
-| [List Lead Lists](actions/list-lead-lists.md) | GET |  |
-| [Retrieve Lead List](actions/retrieve-lead-list.md) | GET |  |
-| [Update Lead List](actions/update-lead-list.md) | PUT |  |
+| [Delete Lead List](actions/delete-lead-list.md) | delete |  |
+| [List Lead Lists](actions/list-lead-lists.md) | read |  |
+| [Retrieve Lead List](actions/retrieve-lead-list.md) | read |  |
+| [Update Lead List](actions/update-lead-list.md) | update |  |
 
 ### Qranalytics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get QR Code Analytics](actions/get-qr-code-analytics.md) | GET |  |
+| [Get QR Code Analytics](actions/get-qr-code-analytics.md) | read |  |
 
 ### Qranalyticsexport
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Analytics Data](actions/export-analytics-data.md) | GET |  |
+| [Export Analytics Data](actions/export-analytics-data.md) | read |  |
 
 ### Qrcategory
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get QR Code Categories](actions/get-qr-code-categories.md) | GET |  |
+| [Get QR Code Categories](actions/get-qr-code-categories.md) | read |  |
 
 ### Qrcode
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Attach Or Detach Lead List](actions/attach-or-detach-lead-list.md) | PUT |  |
-| [Create QR Code](actions/create-qr-code.md) | POST |  |
-| [Delete QR Code](actions/delete-qr-code.md) | DELETE |  |
-| [Download QR Code](actions/download-qr-code.md) | GET |  |
-| [Download QR Code (Printable)](actions/download-qr-code-printable.md) | GET |  |
-| [Get QR Code List](actions/get-qr-code-list.md) | GET |  |
-| [Update QR Code](actions/update-qr-code.md) | PUT |  |
-| [Validate QR Code Info Data](actions/validate-qr-code-info-data.md) | GET |  |
+| [Attach Or Detach Lead List](actions/attach-or-detach-lead-list.md) | update |  |
+| [Create QR Code](actions/create-qr-code.md) | create |  |
+| [Delete QR Code](actions/delete-qr-code.md) | delete |  |
+| [Download QR Code](actions/download-qr-code.md) | read |  |
+| [Download QR Code (Printable)](actions/download-qr-code-printable.md) | read |  |
+| [Get QR Code List](actions/get-qr-code-list.md) | read |  |
+| [Update QR Code](actions/update-qr-code.md) | update |  |
+| [Validate QR Code Info Data](actions/validate-qr-code-info-data.md) | read |  |
 
 ### Qrrawscanexport
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Export Raw Scan Data](actions/export-raw-scan-data.md) | GET |  |
+| [Export Raw Scan Data](actions/export-raw-scan-data.md) | read |  |
 
 ### Shareduser
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add New User](actions/add-new-user.md) | POST |  |
-| [Get User Details](actions/get-user-details.md) | GET |  |
-| [Get User List](actions/get-user-list.md) | GET |  |
-| [Remove User](actions/remove-user.md) | DELETE |  |
-| [Update User Role](actions/update-user-role.md) | PUT |  |
+| [Add New User](actions/add-new-user.md) | create |  |
+| [Get User Details](actions/get-user-details.md) | read |  |
+| [Get User List](actions/get-user-list.md) | read |  |
+| [Remove User](actions/remove-user.md) | delete |  |
+| [Update User Role](actions/update-user-role.md) | update |  |
 
 ### Tag
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tag](actions/create-tag.md) | POST |  |
-| [Delete Tag](actions/delete-tag.md) | DELETE |  |
-| [Get Tags](actions/get-tags.md) | GET |  |
-| [Update Tag](actions/update-tag.md) | PUT |  |
+| [Create Tag](actions/create-tag.md) | create |  |
+| [Delete Tag](actions/delete-tag.md) | delete |  |
+| [Get Tags](actions/get-tags.md) | read |  |
+| [Update Tag](actions/update-tag.md) | update |  |
 
 ### Trashqrcode
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Trash QR Codes](actions/get-trash-qr-codes.md) | GET |  |
-| [Permanently Delete QR Code](actions/permanently-delete-qr-code.md) | DELETE |  |
-| [Restore QR Code From Trash](actions/restore-qr-code-from-trash.md) | PUT |  |
+| [Get Trash QR Codes](actions/get-trash-qr-codes.md) | read |  |
+| [Permanently Delete QR Code](actions/permanently-delete-qr-code.md) | delete |  |
+| [Restore QR Code From Trash](actions/restore-qr-code-from-trash.md) | update |  |
 
 ### Userrole
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Roles List](actions/get-user-roles-list.md) | GET |  |
+| [Get User Roles List](actions/get-user-roles-list.md) | read |  |
 

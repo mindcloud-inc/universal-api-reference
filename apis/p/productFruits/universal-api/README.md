@@ -11,60 +11,65 @@ Track events, manage knowledge bases, and capture user feedback
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Knowledge Base Categories](actions/list-knowledge-base-categories.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/productFruits/latest/actions/list-knowledge-base-categories?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/productFruits/actions/list-knowledge-base-categories/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Event
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Track Event](actions/track-event.md) | POST |  |
+| [Track Event](actions/track-event.md) | create |  |
 
 ### Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Feedback](actions/create-feedback.md) | POST |  |
+| [Create Feedback](actions/create-feedback.md) | create |  |
 
 ### Knowledge Base Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Article Content by Language](actions/delete-article-content-by-language.md) | DELETE |  |
-| [Delete Knowledge Base Article](actions/delete-knowledge-base-article.md) | DELETE |  |
-| [Import Knowledge Base Articles](actions/import-knowledge-base-articles.md) | PUT |  |
-| [List Knowledge Base Articles](actions/list-knowledge-base-articles.md) | GET |  |
+| [Delete Article Content by Language](actions/delete-article-content-by-language.md) | delete |  |
+| [Delete Knowledge Base Article](actions/delete-knowledge-base-article.md) | delete |  |
+| [Import Knowledge Base Articles](actions/import-knowledge-base-articles.md) | update |  |
+| [List Knowledge Base Articles](actions/list-knowledge-base-articles.md) | read |  |
 
 ### Knowledge Base Article Content
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Article Content Version](actions/delete-article-content-version.md) | DELETE |  |
+| [Delete Article Content Version](actions/delete-article-content-version.md) | delete |  |
 
 ### Knowledge Base Category
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Knowledge Base Category](actions/delete-knowledge-base-category.md) | DELETE |  |
-| [Get Knowledge Base Category](actions/get-knowledge-base-category.md) | GET |  |
-| [Import Knowledge Base Categories](actions/import-knowledge-base-categories.md) | PUT |  |
-| [List Knowledge Base Categories](actions/list-knowledge-base-categories.md) | GET |  |
-| [Update Knowledge Base Category](actions/update-knowledge-base-category.md) | PUT |  |
+| [Delete Knowledge Base Category](actions/delete-knowledge-base-category.md) | delete |  |
+| [Get Knowledge Base Category](actions/get-knowledge-base-category.md) | read |  |
+| [Import Knowledge Base Categories](actions/import-knowledge-base-categories.md) | update |  |
+| [List Knowledge Base Categories](actions/list-knowledge-base-categories.md) | read |  |
+| [Update Knowledge Base Category](actions/update-knowledge-base-category.md) | update |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete User](actions/delete-user.md) | DELETE |  |
-| [Identify User](actions/identify-user.md) | PUT |  |
+| [Delete User](actions/delete-user.md) | delete |  |
+| [Identify User](actions/identify-user.md) | update |  |
 

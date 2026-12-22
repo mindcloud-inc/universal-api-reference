@@ -3,37 +3,41 @@
 
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/runSignup/latest/actions/assign-bib-and-chip-numbers
+POST https://connect.mindcloud.co/v2/universal/apps/runSignup/actions/assign-bib-and-chip-numbers/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a RunSignup `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a RunSignup `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/runSignup/latest/actions/assign-bib-and-chip-numbers" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/runSignup/actions/assign-bib-and-chip-numbers/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "raceId": "string",
-  "eventId": 1,
-  "request": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "raceId": "string",
+    "eventId": 1,
+    "request": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/runSignup/latest/actions/assign-bib-and-chip-numbers', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/runSignup/actions/assign-bib-and-chip-numbers/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "raceId": "string",
-    "eventId": 1,
-    "request": "string"
+    arguments: {
+      "raceId": "string",
+      "eventId": 1,
+      "request": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

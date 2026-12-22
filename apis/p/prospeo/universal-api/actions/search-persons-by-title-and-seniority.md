@@ -3,28 +3,61 @@
 Finds persons in Prospeo by title and seniority.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/prospeo/latest/actions/search-persons-by-title-and-seniority
+POST https://connect.mindcloud.co/v2/universal/apps/prospeo/actions/search-persons-by-title-and-seniority/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Prospeo `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Prospeo `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/prospeo/latest/actions/search-persons-by-title-and-seniority?connectionId=$CONNECTION_ID&filters=%5Bobject%20Object%5D" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/prospeo/actions/search-persons-by-title-and-seniority/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "filters": {
+      "company": {
+        "names": {
+          "include": [
+            "Microsoft",
+            "Google",
+            "Apple"
+          ]
+        }
+      },
+      "person_job_title": {
+        "include": [
+          "CEO",
+          "CTO"
+        ],
+        "match_only_exact_job_titles": false
+      },
+      "person_seniority": {
+        "include": [
+          "C-Suite",
+          "Vice President"
+        ]
+      }
+    }
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "filters": "[object Object]"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/prospeo/latest/actions/search-persons-by-title-and-seniority?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/prospeo/actions/search-persons-by-title-and-seniority/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "filters": {"company":{"names":{"include":["Microsoft","Google","Apple"]}},"person_job_title":{"include":["CEO","CTO"],"match_only_exact_job_titles":false},"person_seniority":{"include":["C-Suite","Vice President"]}}
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +65,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

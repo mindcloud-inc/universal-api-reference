@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Zillow Econ connection described in
 Retrieves region metadata from Zillow Econ.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/zillowEcon/latest/actions/get-region-metadata?connectionId=$CONNECTION_ID&stateCodeFIPS=48" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zillowEcon/actions/get-region-metadata/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "stateCodeFIPS": "48"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "stateCodeFIPS": "48"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zillowEcon/latest/actions/get-region-metadata?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zillowEcon/actions/get-region-metadata/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "stateCodeFIPS": "48"
+    }
+  })
 });
 
 const { success, data } = await response.json();

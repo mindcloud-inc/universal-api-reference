@@ -3,31 +3,33 @@
 Duplicates a table in a SeaTable base.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/duplicate-table
+POST https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/duplicate-table/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SeaTable `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SeaTable `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/duplicate-table" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/duplicate-table/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/seaTable/latest/actions/duplicate-table', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/seaTable/actions/duplicate-table/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
-    connectionId
+    connectionId,
+    arguments: {}
   })
 });
 

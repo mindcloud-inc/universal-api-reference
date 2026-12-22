@@ -3,28 +3,40 @@
 Retrieves verification results for up to 50 emails in Easy Email Verification.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/easyEmailVerification/latest/actions/verify-email-list
+POST https://connect.mindcloud.co/v2/universal/apps/easyEmailVerification/actions/verify-email-list/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Easy Email Verification `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Easy Email Verification `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/easyEmailVerification/latest/actions/verify-email-list?connectionId=$CONNECTION_ID&emails%5B%5D=ava%40example.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/easyEmailVerification/actions/verify-email-list/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "emails[]": [
+      "ava@example.com"
+    ]
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "emails[]": "ava@example.com"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/easyEmailVerification/latest/actions/verify-email-list?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/easyEmailVerification/actions/verify-email-list/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "emails[]": ["ava@example.com"]
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

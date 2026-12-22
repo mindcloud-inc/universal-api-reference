@@ -3,26 +3,28 @@
 
 
 ```
-POST https://connect.mindcloud.co/v1/universal/placker/latest/actions/add-card-label
+POST https://connect.mindcloud.co/v2/universal/apps/placker/actions/add-card-label/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Placker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Placker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/placker/latest/actions/add-card-label" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/placker/actions/add-card-label/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "card": "12345",
-  "label.id": "bug"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "card": "12345",
+    "label.id": "bug"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/placker/latest/actions/add-card-label', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/placker/actions/add-card-label/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/placker/
   },
   body: JSON.stringify({
     connectionId,
-    "card": "12345",
-    "label.id": "bug"
+    arguments: {
+      "card": "12345",
+      "label.id": "bug"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,25 +3,27 @@
 Creates a new referral link in Raven Tools.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/create-referral-link
+POST https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/create-referral-link/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Raven Tools `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Raven Tools `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/create-referral-link" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/create-referral-link/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "link": "JSON array with one referral Raven link record to create."
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "link": "JSON array with one referral Raven link record to create."
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/ravenTools/latest/actions/create-referral-link', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/ravenTools/actions/create-referral-link/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/ravenToo
   },
   body: JSON.stringify({
     connectionId,
-    "link": "JSON array with one referral Raven link record to create."
+    arguments: {
+      "link": "JSON array with one referral Raven link record to create."
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

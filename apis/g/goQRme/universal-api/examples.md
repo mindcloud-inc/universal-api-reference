@@ -7,19 +7,26 @@ These examples use the MindCloud API key and goQR.me connection described in [au
 Reads a QR code with goQR.me.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/goQRme/latest/actions/read-qr-code?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goQRme/actions/read-qr-code/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/goQRme/latest/actions/read-qr-code?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goQRme/actions/read-qr-code/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -53,17 +60,19 @@ See the full [Read QR Code action reference](actions/read-qr-code.md), or [try i
 Creates a QR code with goQR.me.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/goQRme/latest/actions/create-qr-code" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/goQRme/actions/create-qr-code/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "data": "Hello World"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "data": "Hello World"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/goQRme/latest/actions/create-qr-code', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/goQRme/actions/create-qr-code/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,7 +80,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/goQRme/l
   },
   body: JSON.stringify({
     connectionId,
-    "data": "Hello World"
+    arguments: {
+      "data": "Hello World"
+    }
   })
 });
 

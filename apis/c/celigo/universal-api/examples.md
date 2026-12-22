@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Celigo connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/celigo/latest/actions/get-token-info?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/celigo/actions/get-token-info/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/celigo/latest/actions/get-token-info?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/celigo/actions/get-token-info/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -70,25 +77,29 @@ See the full [Get Token Info action reference](actions/get-token-info.md), or [t
 
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/celigo/latest/actions/cancel-job" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/celigo/actions/cancel-job/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "jobId": "6798e7a330f8f5fb4c2ee2fb"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "6798e7a330f8f5fb4c2ee2fb"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/celigo/latest/actions/cancel-job', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/celigo/actions/cancel-job/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "jobId": "6798e7a330f8f5fb4c2ee2fb"
+    arguments: {
+      "jobId": "6798e7a330f8f5fb4c2ee2fb"
+    }
   })
 });
 

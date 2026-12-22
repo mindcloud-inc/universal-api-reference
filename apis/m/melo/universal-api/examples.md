@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Melo connection described in [authe
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/melo/latest/actions/list-departments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/melo/actions/list-departments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/melo/latest/actions/list-departments?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/melo/actions/list-departments/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,21 +56,23 @@ See the full [List Departments action reference](actions/list-departments.md), o
 Creates a new search in Melo.
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/melo/latest/actions/create-search" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/melo/actions/create-search/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "title": "string",
-  "transactionType": "1",
-  "propertyTypes[]": "0,1",
-  "includedDepartments[]": "[/departments/77]",
-  "budgetMax": "350000"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "title": "string",
+    "transactionType": "1",
+    "propertyTypes[]": "0,1",
+    "includedDepartments[]": "[/departments/77]",
+    "budgetMax": "350000"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/melo/latest/actions/create-search', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/melo/actions/create-search/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -71,11 +80,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/melo/lat
   },
   body: JSON.stringify({
     connectionId,
-    "title": "string",
-    "transactionType": "1",
-    "propertyTypes[]": "0,1",
-    "includedDepartments[]": "[/departments/77]",
-    "budgetMax": "350000"
+    arguments: {
+      "title": "string",
+      "transactionType": "1",
+      "propertyTypes[]": "0,1",
+      "includedDepartments[]": "[/departments/77]",
+      "budgetMax": "350000"
+    }
   })
 });
 

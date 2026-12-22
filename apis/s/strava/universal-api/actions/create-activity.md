@@ -3,28 +3,30 @@
 Creates a new activity in Strava.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/strava/latest/actions/create-activity
+POST https://connect.mindcloud.co/v2/universal/apps/strava/actions/create-activity/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Strava `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Strava `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/strava/latest/actions/create-activity" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/strava/actions/create-activity/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "sportType": "string",
-  "startDateLocal": "2026-05-07T12:00:00.000Z",
-  "elapsedTime": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "sportType": "string",
+    "startDateLocal": "2026-05-07T12:00:00.000Z",
+    "elapsedTime": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/strava/latest/actions/create-activity', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/strava/actions/create-activity/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/strava/l
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "sportType": "string",
-    "startDateLocal": "2026-05-07T12:00:00.000Z",
-    "elapsedTime": 1
+    arguments: {
+      "name": "Ava Chen",
+      "sportType": "string",
+      "startDateLocal": "2026-05-07T12:00:00.000Z",
+      "elapsedTime": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

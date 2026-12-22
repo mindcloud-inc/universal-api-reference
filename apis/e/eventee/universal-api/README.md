@@ -11,95 +11,100 @@ Manage Eventee event content, attendees, registrations, reviews, halls, lectures
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Event Content](actions/get-event-content.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/eventee/latest/actions/get-event-content?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventee/actions/get-event-content/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (29)
 
 ### Attendees
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Attendee](actions/delete-attendee.md) | DELETE | Deletes an attendee from Eventee. |
-| [Invite Attendees](actions/invite-attendees.md) | POST | Creates attendee invitations in Eventee. |
-| [List Participants](actions/list-participants.md) | GET | Retrieves participants from Eventee. |
-| [Update Attendee Check-In](actions/update-attendee-check-in.md) | PUT | Updates attendee check-in status in Eventee. |
+| [Delete Attendee](actions/delete-attendee.md) | delete | Deletes an attendee from Eventee. |
+| [Invite Attendees](actions/invite-attendees.md) | create | Creates attendee invitations in Eventee. |
+| [List Participants](actions/list-participants.md) | read | Retrieves participants from Eventee. |
+| [Update Attendee Check-In](actions/update-attendee-check-in.md) | update | Updates attendee check-in status in Eventee. |
 
 ### Companies
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Partner](actions/create-partner.md) | POST | Creates a partner in Eventee. |
-| [Delete Partner](actions/delete-partner.md) | DELETE | Deletes an existing partner from Eventee. |
-| [List Partners](actions/list-partners.md) | GET | Retrieves partners from Eventee. |
-| [Update Partner](actions/update-partner.md) | PUT | Updates an existing partner in Eventee. |
+| [Create Partner](actions/create-partner.md) | create | Creates a partner in Eventee. |
+| [Delete Partner](actions/delete-partner.md) | delete | Deletes an existing partner from Eventee. |
+| [List Partners](actions/list-partners.md) | read | Retrieves partners from Eventee. |
+| [Update Partner](actions/update-partner.md) | update | Updates an existing partner in Eventee. |
 
 ### Contacts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Speaker](actions/create-speaker.md) | POST | Creates a speaker in Eventee. |
-| [Delete Speaker](actions/delete-speaker.md) | DELETE | Deletes an existing speaker from Eventee. |
-| [Update Speaker](actions/update-speaker.md) | PUT | Updates an existing speaker in Eventee. |
+| [Create Speaker](actions/create-speaker.md) | create | Creates a speaker in Eventee. |
+| [Delete Speaker](actions/delete-speaker.md) | delete | Deletes an existing speaker from Eventee. |
+| [Update Speaker](actions/update-speaker.md) | update | Updates an existing speaker in Eventee. |
 
 ### Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Event Content](actions/get-event-content.md) | GET | Retrieves event content from Eventee. |
+| [Get Event Content](actions/get-event-content.md) | read | Retrieves event content from Eventee. |
 
 ### Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Groups](actions/list-groups.md) | GET | Retrieves groups from Eventee. |
+| [List Groups](actions/list-groups.md) | read | Retrieves groups from Eventee. |
 
 ### Invitations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Registration](actions/delete-registration.md) | DELETE | Deletes a registration from Eventee. |
-| [Invite Registrations](actions/invite-registrations.md) | POST | Creates registration invitations in Eventee. |
-| [List Registrations](actions/list-registrations.md) | GET | Retrieves registrations from Eventee. |
+| [Delete Registration](actions/delete-registration.md) | delete | Deletes a registration from Eventee. |
+| [Invite Registrations](actions/invite-registrations.md) | create | Creates registration invitations in Eventee. |
+| [List Registrations](actions/list-registrations.md) | read | Retrieves registrations from Eventee. |
 
 ### Labels
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Track](actions/create-track.md) | POST | Creates a track in Eventee. |
-| [Delete Track](actions/delete-track.md) | DELETE | Deletes an existing track from Eventee. |
-| [Update Track](actions/update-track.md) | PUT | Updates an existing track in Eventee. |
+| [Create Track](actions/create-track.md) | create | Creates a track in Eventee. |
+| [Delete Track](actions/delete-track.md) | delete | Deletes an existing track from Eventee. |
+| [Update Track](actions/update-track.md) | update | Updates an existing track in Eventee. |
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Hall](actions/create-hall.md) | POST | Creates a hall in Eventee. |
-| [Delete Hall](actions/delete-hall.md) | DELETE | Deletes an existing hall from Eventee. |
-| [Update Hall](actions/update-hall.md) | PUT | Updates an existing hall in Eventee. |
+| [Create Hall](actions/create-hall.md) | create | Creates a hall in Eventee. |
+| [Delete Hall](actions/delete-hall.md) | delete | Deletes an existing hall from Eventee. |
+| [Update Hall](actions/update-hall.md) | update | Updates an existing hall in Eventee. |
 
 ### Satisfaction Responses
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Reviews](actions/list-reviews.md) | GET | Retrieves reviews from Eventee. |
+| [List Reviews](actions/list-reviews.md) | read | Retrieves reviews from Eventee. |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Lecture](actions/create-lecture.md) | POST | Creates a lecture in Eventee. |
-| [Create Pause](actions/create-pause.md) | POST | Creates a pause in Eventee. |
-| [Delete Lecture](actions/delete-lecture.md) | DELETE | Deletes an existing lecture from Eventee. |
-| [Delete Pause](actions/delete-pause.md) | DELETE | Deletes an existing pause from Eventee. |
-| [Update Lecture](actions/update-lecture.md) | PUT | Updates an existing lecture in Eventee. |
-| [Update Pause](actions/update-pause.md) | PUT | Updates an existing pause in Eventee. |
+| [Create Lecture](actions/create-lecture.md) | create | Creates a lecture in Eventee. |
+| [Create Pause](actions/create-pause.md) | create | Creates a pause in Eventee. |
+| [Delete Lecture](actions/delete-lecture.md) | delete | Deletes an existing lecture from Eventee. |
+| [Delete Pause](actions/delete-pause.md) | delete | Deletes an existing pause from Eventee. |
+| [Update Lecture](actions/update-lecture.md) | update | Updates an existing lecture in Eventee. |
+| [Update Pause](actions/update-pause.md) | update | Updates an existing pause in Eventee. |
 

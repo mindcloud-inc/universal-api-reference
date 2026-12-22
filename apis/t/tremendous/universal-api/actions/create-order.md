@@ -3,38 +3,20 @@
 Creates a new order in Tremendous.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/tremendous/latest/actions/create-order
+POST https://connect.mindcloud.co/v2/universal/apps/tremendous/actions/create-order/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Tremendous `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Tremendous `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/tremendous/latest/actions/create-order" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/tremendous/actions/create-order/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "payment": {},
-  "payment.funding_source_id": "string",
-  "reward": {},
-  "reward.delivery.method": "string",
-  "reward.recipient.email": "ava@example.com",
-  "reward.recipient.name": "Ava Chen",
-  "reward.value.denomination": 1
-}'
-```
-
-```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/tremendous/latest/actions/create-order', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    connectionId,
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
     "payment": {},
     "payment.funding_source_id": "string",
     "reward": {},
@@ -42,6 +24,28 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/tremendo
     "reward.recipient.email": "ava@example.com",
     "reward.recipient.name": "Ava Chen",
     "reward.value.denomination": 1
+  }
+}'
+```
+
+```js
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/tremendous/actions/create-order/run', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "payment": {},
+      "payment.funding_source_id": "string",
+      "reward": {},
+      "reward.delivery.method": "string",
+      "reward.recipient.email": "ava@example.com",
+      "reward.recipient.name": "Ava Chen",
+      "reward.value.denomination": 1
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

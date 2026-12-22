@@ -3,26 +3,28 @@
 Creates a spam notification event in Sendcrux.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/sendcrux/latest/actions/send-spam-notification
+POST https://connect.mindcloud.co/v2/universal/apps/sendcrux/actions/send-spam-notification/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Sendcrux `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Sendcrux `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/sendcrux/latest/actions/send-spam-notification" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendcrux/actions/send-spam-notification/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "message_id": "string",
-  "report_type": "hard"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "message_id": "string",
+    "report_type": "hard"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/sendcrux/latest/actions/send-spam-notification', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendcrux/actions/send-spam-notification/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/sendcrux
   },
   body: JSON.stringify({
     connectionId,
-    "message_id": "string",
-    "report_type": "hard"
+    arguments: {
+      "message_id": "string",
+      "report_type": "hard"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

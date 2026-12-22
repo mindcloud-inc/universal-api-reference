@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Amazing Marvin connection described
 Tests API credentials in Amazing Marvin.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/amazingMarvin/latest/actions/test-credentials?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amazingMarvin/actions/test-credentials/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/amazingMarvin/latest/actions/test-credentials?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amazingMarvin/actions/test-credentials/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,29 +53,33 @@ See the full [Test Credentials action reference](actions/test-credentials.md), o
 Claims reward points in Amazing Marvin.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/amazingMarvin/latest/actions/claim-reward-points" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/amazingMarvin/actions/claim-reward-points/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "points": 1,
-  "itemId": "MANUAL",
-  "date": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "points": 1,
+    "itemId": "MANUAL",
+    "date": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/amazingMarvin/latest/actions/claim-reward-points', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/amazingMarvin/actions/claim-reward-points/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "points": 1,
-    "itemId": "MANUAL",
-    "date": "string"
+    arguments: {
+      "points": 1,
+      "itemId": "MANUAL",
+      "date": "string"
+    }
   })
 });
 

@@ -7,19 +7,26 @@ These examples use the MindCloud API key and Parsio connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/parsio/latest/actions/list-mailboxes?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/parsio/actions/list-mailboxes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/parsio/latest/actions/list-mailboxes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/parsio/actions/list-mailboxes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -58,18 +65,20 @@ See the full [List Mailboxes action reference](actions/list-mailboxes.md), or [t
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/parsio/latest/actions/create-html-or-text-document" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/parsio/actions/create-html-or-text-document/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "mailboxId": "string",
-  "name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "mailboxId": "string",
+    "name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/parsio/latest/actions/create-html-or-text-document', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/parsio/actions/create-html-or-text-document/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -77,8 +86,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/parsio/l
   },
   body: JSON.stringify({
     connectionId,
-    "mailboxId": "string",
-    "name": "Ava Chen"
+    arguments: {
+      "mailboxId": "string",
+      "name": "Ava Chen"
+    }
   })
 });
 

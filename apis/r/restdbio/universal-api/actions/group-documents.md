@@ -3,31 +3,42 @@
 Retrieves documents grouped by a Restdb.io field.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/group-documents
+POST https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/group-documents/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Restdb.io `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Restdb.io `connectionId` in the JSON body ([setup](../authentication.md)).
 
 This action also supports [filtering](../filtering.md) (`where`).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/group-documents?connectionId=$CONNECTION_ID&collection=string&groupby=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/group-documents/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "collection": "string",
+    "groupby": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "collection": "string",
-  "groupby": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/restdbio/latest/actions/group-documents?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/restdbio/actions/group-documents/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "collection": "string",
+      "groupby": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -35,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

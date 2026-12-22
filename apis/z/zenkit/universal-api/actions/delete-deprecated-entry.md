@@ -3,29 +3,40 @@
 Deletes a deprecated item from Zenkit.
 
 ```
-DELETE https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/delete-deprecated-entry
+POST https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/delete-deprecated-entry/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Zenkit `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Zenkit `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X DELETE "https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/delete-deprecated-entry?connectionId=$CONNECTION_ID&entryAllId=string&listAllId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/delete-deprecated-entry/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "entryAllId": "string",
+    "listAllId": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "entryAllId": "string",
-  "listAllId": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/zenkit/latest/actions/delete-deprecated-entry?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/zenkit/actions/delete-deprecated-entry/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "entryAllId": "string",
+      "listAllId": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

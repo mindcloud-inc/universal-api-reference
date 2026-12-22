@@ -11,129 +11,134 @@ WeSupply helps ecommerce teams power order tracking, shipping updates, returns, 
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get Customer Data](actions/get-customer-data.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/weSupply/latest/actions/get-customer-data?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/weSupply/actions/get-customer-data/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (28)
 
 ### Allowed Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Shipping Allowed Countries](actions/list-shipping-allowed-countries.md) | GET | Retrieves shipping allowed countries from WeSupply. |
+| [List Shipping Allowed Countries](actions/list-shipping-allowed-countries.md) | read | Retrieves shipping allowed countries from WeSupply. |
 
 ### Customer Data
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Customer Data](actions/delete-customer-data.md) | DELETE | Deletes customer data from WeSupply. |
-| [Get Customer Data](actions/get-customer-data.md) | GET | Retrieves customer data from WeSupply. |
+| [Delete Customer Data](actions/delete-customer-data.md) | delete | Deletes customer data from WeSupply. |
+| [Get Customer Data](actions/get-customer-data.md) | read | Retrieves customer data from WeSupply. |
 
 ### Delivery Quote
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Delivery Date Quotes](actions/get-delivery-date-quotes.md) | GET | Retrieves delivery date quotes from WeSupply. |
+| [Get Delivery Date Quotes](actions/get-delivery-date-quotes.md) | read | Retrieves delivery date quotes from WeSupply. |
 
 ### Estimated Delivery
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Estimated Delivery By Order ID](actions/get-estimated-delivery-by-order-id.md) | GET | Retrieves estimated delivery details from WeSupply by order ID. |
+| [Get Estimated Delivery By Order ID](actions/get-estimated-delivery-by-order-id.md) | read | Retrieves estimated delivery details from WeSupply by order ID. |
 
 ### Item
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Item Details](actions/update-item-details.md) | PUT | Updates item details in WeSupply. |
+| [Update Item Details](actions/update-item-details.md) | update | Updates item details in WeSupply. |
 
 ### Item Update
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Updated Item Details](actions/list-updated-item-details.md) | GET | Retrieves updated item details from WeSupply. |
+| [List Updated Item Details](actions/list-updated-item-details.md) | read | Retrieves updated item details from WeSupply. |
 
 ### Order
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lookup Order By External Order ID](actions/lookup-order-by-external-order-id.md) | GET | Retrieves an order from WeSupply by external order ID. |
-| [Lookup Order By Order ID](actions/lookup-order-by-order-id.md) | GET | Retrieves an order from WeSupply by order ID. |
-| [Lookup Orders By Customer Email](actions/lookup-orders-by-customer-email.md) | GET | Finds orders in WeSupply by customer email. |
+| [Lookup Order By External Order ID](actions/lookup-order-by-external-order-id.md) | read | Retrieves an order from WeSupply by external order ID. |
+| [Lookup Order By Order ID](actions/lookup-order-by-order-id.md) | read | Retrieves an order from WeSupply by order ID. |
+| [Lookup Orders By Customer Email](actions/lookup-orders-by-customer-email.md) | read | Finds orders in WeSupply by customer email. |
 
 ### Order Import
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Import Orders](actions/import-orders.md) | POST | Creates orders in WeSupply from an order JSON payload. |
+| [Import Orders](actions/import-orders.md) | create | Creates orders in WeSupply from an order JSON payload. |
 
 ### Order Link
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Order Links](actions/get-order-links.md) | GET | Retrieves WeSupply order links for external order IDs. |
+| [Get Order Links](actions/get-order-links.md) | read | Retrieves WeSupply order links for external order IDs. |
 
 ### Recent Return
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Recent Returns](actions/list-recent-returns.md) | GET | Retrieves recent returns from WeSupply. |
+| [List Recent Returns](actions/list-recent-returns.md) | read | Retrieves recent returns from WeSupply. |
 
 ### Return
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Approve Return](actions/approve-return.md) | PUT | Approves an existing return in WeSupply. |
-| [Cancel Return](actions/cancel-return.md) | PUT | Cancels an existing return in WeSupply. |
-| [Get Return By Customer Email](actions/get-return-by-customer-email.md) | GET | Retrieves a return from WeSupply by customer email. |
-| [Get Return By External Order ID](actions/get-return-by-external-order-id.md) | GET | Retrieves a return from WeSupply by external order ID. |
-| [Get Return By Order ID](actions/get-return-by-order-id.md) | GET | Retrieves a return from WeSupply by order ID. |
-| [Get Return By Reference](actions/get-return-by-reference.md) | GET | Retrieves a return from WeSupply by reference. |
-| [List Returns By Page](actions/list-returns-by-page.md) | GET | Retrieves a page of returns from WeSupply. |
+| [Approve Return](actions/approve-return.md) | update | Approves an existing return in WeSupply. |
+| [Cancel Return](actions/cancel-return.md) | update | Cancels an existing return in WeSupply. |
+| [Get Return By Customer Email](actions/get-return-by-customer-email.md) | read | Retrieves a return from WeSupply by customer email. |
+| [Get Return By External Order ID](actions/get-return-by-external-order-id.md) | read | Retrieves a return from WeSupply by external order ID. |
+| [Get Return By Order ID](actions/get-return-by-order-id.md) | read | Retrieves a return from WeSupply by order ID. |
+| [Get Return By Reference](actions/get-return-by-reference.md) | read | Retrieves a return from WeSupply by reference. |
+| [List Returns By Page](actions/list-returns-by-page.md) | read | Retrieves a page of returns from WeSupply. |
 
 ### Return Quality Review
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Quality Review Return](actions/quality-review-return.md) | PUT | Updates return quality review in WeSupply. |
+| [Quality Review Return](actions/quality-review-return.md) | update | Updates return quality review in WeSupply. |
 
 ### Return Refund
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Refund Return](actions/refund-return.md) | PUT | Issues a refund for a return in WeSupply. |
+| [Refund Return](actions/refund-return.md) | update | Issues a refund for a return in WeSupply. |
 
 ### Shipment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update Shipment](actions/update-shipment.md) | PUT | Updates a shipment in WeSupply. |
+| [Update Shipment](actions/update-shipment.md) | update | Updates a shipment in WeSupply. |
 
 ### Shipping Estimate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Shipping Estimate For One Product](actions/get-shipping-estimate-for-one-product.md) | GET | Retrieves a shipping estimate from WeSupply for one product. |
-| [Get Shipping Estimates For Multiple Products](actions/get-shipping-estimates-for-multiple-products.md) | GET | Retrieves shipping estimates from WeSupply for multiple products. |
+| [Get Shipping Estimate For One Product](actions/get-shipping-estimate-for-one-product.md) | read | Retrieves a shipping estimate from WeSupply for one product. |
+| [Get Shipping Estimates For Multiple Products](actions/get-shipping-estimates-for-multiple-products.md) | read | Retrieves shipping estimates from WeSupply for multiple products. |
 
 ### Sms Subscription
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Subscribe To SMS Notifications](actions/subscribe-to-sms-notifications.md) | POST | Subscribes a customer to WeSupply SMS notifications. |
-| [Unsubscribe From SMS Notifications](actions/unsubscribe-from-sms-notifications.md) | DELETE | Unsubscribes a customer from WeSupply SMS notifications. |
+| [Subscribe To SMS Notifications](actions/subscribe-to-sms-notifications.md) | create | Subscribes a customer to WeSupply SMS notifications. |
+| [Unsubscribe From SMS Notifications](actions/unsubscribe-from-sms-notifications.md) | delete | Unsubscribes a customer from WeSupply SMS notifications. |
 
 ### Tracker
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Tracker](actions/create-tracker.md) | POST | Creates a shipment tracker in WeSupply. |
+| [Create Tracker](actions/create-tracker.md) | create | Creates a shipment tracker in WeSupply. |
 

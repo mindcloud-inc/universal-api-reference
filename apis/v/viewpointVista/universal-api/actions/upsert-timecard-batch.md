@@ -3,28 +3,30 @@
 Upsert TimeCard Batch
 
 ```
-POST https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/upsert-timecard-batch
+POST https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/upsert-timecard-batch/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Viewpoint Vista `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Viewpoint Vista `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/upsert-timecard-batch" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/upsert-timecard-batch/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "co": 1,
-  "mth": "2026-05-01",
-  "prGroup": 1,
-  "prEndDate": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "co": 1,
+    "mth": "2026-05-01",
+    "prGroup": 1,
+    "prEndDate": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpointVista/latest/actions/upsert-timecard-batch', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/viewpointVista/actions/upsert-timecard-batch/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/viewpoin
   },
   body: JSON.stringify({
     connectionId,
-    "co": 1,
-    "mth": "2026-05-01",
-    "prGroup": 1,
-    "prEndDate": "string"
+    arguments: {
+      "co": 1,
+      "mth": "2026-05-01",
+      "prGroup": 1,
+      "prEndDate": "string"
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

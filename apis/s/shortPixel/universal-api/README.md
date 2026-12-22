@@ -11,26 +11,35 @@ ShortPixel image optimization API wrapper for reducer, synchronized reducer, and
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Check Remote Optimization Status](actions/check-remote-optimization-status.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/shortPixel/latest/actions/check-remote-optimization-status?connectionId=$CONNECTION_ID&optimizationUrls%5B%5D=https%3A%2F%2Fexample.com" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/shortPixel/actions/check-remote-optimization-status/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "optimizationUrls[]": [
+      "https://example.com"
+    ]
+  }
+}'
 ```
 
 ## Actions (5)
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check Remote Optimization Status](actions/check-remote-optimization-status.md) | GET | Retrieves remote image optimization status from ShortPixel. |
-| [Check Uploaded Optimization Status](actions/check-uploaded-optimization-status.md) | GET | Retrieves uploaded image optimization status from ShortPixel. |
-| [Optimize Remote Image Direct](actions/optimize-remote-image-direct.md) | POST | Creates an optimized image directly from a remote URL in ShortPixel. |
-| [Optimize Remote Images](actions/optimize-remote-images.md) | POST | Creates optimized image results from remote URLs in ShortPixel. |
-| [Optimize Uploaded Images](actions/optimize-uploaded-images.md) | POST | Creates optimized image results from uploaded files in ShortPixel. |
+| [Check Remote Optimization Status](actions/check-remote-optimization-status.md) | read | Retrieves remote image optimization status from ShortPixel. |
+| [Check Uploaded Optimization Status](actions/check-uploaded-optimization-status.md) | read | Retrieves uploaded image optimization status from ShortPixel. |
+| [Optimize Remote Image Direct](actions/optimize-remote-image-direct.md) | create | Creates an optimized image directly from a remote URL in ShortPixel. |
+| [Optimize Remote Images](actions/optimize-remote-images.md) | create | Creates optimized image results from remote URLs in ShortPixel. |
+| [Optimize Uploaded Images](actions/optimize-uploaded-images.md) | create | Creates optimized image results from uploaded files in ShortPixel. |
 

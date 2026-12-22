@@ -3,28 +3,30 @@
 Creates a new agent in Usedesk.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/usedesk/latest/actions/create-agent
+POST https://connect.mindcloud.co/v2/universal/apps/usedesk/actions/create-agent/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Usedesk `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Usedesk `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/usedesk/latest/actions/create-agent" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/usedesk/actions/create-agent/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "Ava Chen",
-  "email": "ava@example.com",
-  "password": "string",
-  "group": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "Ava Chen",
+    "email": "ava@example.com",
+    "password": "string",
+    "group": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/usedesk/latest/actions/create-agent', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/usedesk/actions/create-agent/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,10 +34,12 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/usedesk/
   },
   body: JSON.stringify({
     connectionId,
-    "name": "Ava Chen",
-    "email": "ava@example.com",
-    "password": "string",
-    "group": 1
+    arguments: {
+      "name": "Ava Chen",
+      "email": "ava@example.com",
+      "password": "string",
+      "group": 1
+    }
   })
 });
 
@@ -44,7 +48,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,23 +11,30 @@ Search news articles and track top headlines
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Top Headlines](actions/list-top-headlines.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/gNews/latest/actions/list-top-headlines?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/gNews/actions/list-top-headlines/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (2)
 
 ### Article
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Top Headlines](actions/list-top-headlines.md) | GET | Retrieves current top news headlines from GNews. |
-| [Search Articles](actions/search-articles.md) | GET | Searches GNews for news articles by keyword. |
+| [List Top Headlines](actions/list-top-headlines.md) | read | Retrieves current top news headlines from GNews. |
+| [Search Articles](actions/search-articles.md) | read | Searches GNews for news articles by keyword. |
 

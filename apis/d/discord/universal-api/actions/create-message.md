@@ -3,25 +3,27 @@
 Creates a message in a Discord channel.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/discord/latest/actions/create-message
+POST https://connect.mindcloud.co/v2/universal/apps/discord/actions/create-message/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Discord `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Discord `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/discord/latest/actions/create-message" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/discord/actions/create-message/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "channelId": "123456789012345678"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channelId": "123456789012345678"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/discord/latest/actions/create-message', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/discord/actions/create-message/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -29,7 +31,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/discord/
   },
   body: JSON.stringify({
     connectionId,
-    "channelId": "123456789012345678"
+    arguments: {
+      "channelId": "123456789012345678"
+    }
   })
 });
 
@@ -38,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

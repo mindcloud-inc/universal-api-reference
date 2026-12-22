@@ -3,29 +3,40 @@
 Retrieves file hashes from HiDrive.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/hidrive/latest/actions/get-file-hashes
+POST https://connect.mindcloud.co/v2/universal/apps/hidrive/actions/get-file-hashes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a HiDrive `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a HiDrive `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/hidrive/latest/actions/get-file-hashes?connectionId=$CONNECTION_ID&level=1&ranges=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/hidrive/actions/get-file-hashes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "level": 1,
+    "ranges": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "level": "1",
-  "ranges": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/hidrive/latest/actions/get-file-hashes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/hidrive/actions/get-file-hashes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "level": 1,
+      "ranges": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

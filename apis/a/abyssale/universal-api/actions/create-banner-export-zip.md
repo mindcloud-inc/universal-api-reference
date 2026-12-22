@@ -3,28 +3,30 @@
 Exports Abyssale banners as a ZIP archive.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/create-banner-export-zip
+POST https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/create-banner-export-zip/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Abyssale `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Abyssale `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/create-banner-export-zip" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/create-banner-export-zip/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "ids[]": [
-    "string"
-  ],
-  "callback_url": "https://example.com"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "ids[]": [
+      "string"
+    ],
+    "callback_url": "https://example.com"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/abyssale/latest/actions/create-banner-export-zip', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/abyssale/actions/create-banner-export-zip/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -32,8 +34,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/abyssale
   },
   body: JSON.stringify({
     connectionId,
-    "ids[]": ["string"],
-    "callback_url": "https://example.com"
+    arguments: {
+      "ids[]": ["string"],
+      "callback_url": "https://example.com"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

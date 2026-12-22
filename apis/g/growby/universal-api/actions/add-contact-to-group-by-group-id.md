@@ -3,26 +3,28 @@
 Adds a contact to a Growby group by group ID.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/growby/latest/actions/add-contact-to-group-by-group-id
+POST https://connect.mindcloud.co/v2/universal/apps/growby/actions/add-contact-to-group-by-group-id/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Growby `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Growby `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/growby/latest/actions/add-contact-to-group-by-group-id" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/growby/actions/add-contact-to-group-by-group-id/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "groupId": 1,
-  "contactId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "groupId": 1,
+    "contactId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/growby/latest/actions/add-contact-to-group-by-group-id', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/growby/actions/add-contact-to-group-by-group-id/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/growby/l
   },
   body: JSON.stringify({
     connectionId,
-    "groupId": 1,
-    "contactId": 1
+    arguments: {
+      "groupId": 1,
+      "contactId": 1
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -21,4 +21,5 @@
 | `Direct_Unit_Cost` | body | `string` | no | — |
 | `Shortcut_Dimension_1_Code` | body | `string` | no | — |
 | `Shortcut_Dimension_2_Code` | body | `string` | no | — |
+| `ShortcutDimCode3` | body | `string` | no | — |
 | `Location_Code` | body | `string` | no | — |

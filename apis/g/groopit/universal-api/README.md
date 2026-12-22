@@ -11,30 +11,35 @@ Groopit OData wrapper for assignment and post feeds.
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Assignments](actions/list-assignments.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/groopit/latest/actions/list-assignments?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/groopit/actions/list-assignments/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (4)
 
 ### Assignment
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Assignment](actions/get-assignment.md) | GET |  |
-| [List Assignments](actions/list-assignments.md) | GET |  |
+| [Get Assignment](actions/get-assignment.md) | read |  |
+| [List Assignments](actions/list-assignments.md) | read |  |
 
 ### Post
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Assignment Post](actions/get-assignment-post.md) | GET |  |
-| [List Assignment Posts](actions/list-assignment-posts.md) | GET |  |
+| [Get Assignment Post](actions/get-assignment-post.md) | read |  |
+| [List Assignment Posts](actions/list-assignment-posts.md) | read |  |
 

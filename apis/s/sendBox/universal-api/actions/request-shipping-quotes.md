@@ -3,42 +3,66 @@
 
 
 ```
-GET https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/request-shipping-quotes
+POST https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/request-shipping-quotes/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SendBox `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SendBox `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/request-shipping-quotes?connectionId=$CONNECTION_ID&channel_code=api&currency=string&customs_option=string&destination=%5Bobject%20Object%5D&dimension=%5Bobject%20Object%5D&incoming_option=string&items=%5Bobject%20Object%5D&origin=%5Bobject%20Object%5D&package_type=string&pickup_date=2026-05-07T12%3A00%3A00.000Z&region=string&service_code=string&service_type=string&total_value=1&weight=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/request-shipping-quotes/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "channel_code": "api",
+    "currency": "string",
+    "customs_option": "string",
+    "destination": {},
+    "dimension": {},
+    "incoming_option": "string",
+    "items": {},
+    "origin": {},
+    "package_type": "string",
+    "pickup_date": "2026-05-07T12:00:00.000Z",
+    "region": "string",
+    "service_code": "string",
+    "service_type": "string",
+    "total_value": 1,
+    "weight": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "channel_code": "api",
-  "currency": "string",
-  "customs_option": "string",
-  "destination": "[object Object]",
-  "dimension": "[object Object]",
-  "incoming_option": "string",
-  "items": "[object Object]",
-  "origin": "[object Object]",
-  "package_type": "string",
-  "pickup_date": "2026-05-07T12:00:00.000Z",
-  "region": "string",
-  "service_code": "string",
-  "service_type": "string",
-  "total_value": "1",
-  "weight": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/sendBox/latest/actions/request-shipping-quotes?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/sendBox/actions/request-shipping-quotes/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "channel_code": "api",
+      "currency": "string",
+      "customs_option": "string",
+      "destination": {},
+      "dimension": {},
+      "incoming_option": "string",
+      "items": {},
+      "origin": {},
+      "package_type": "string",
+      "pickup_date": "2026-05-07T12:00:00.000Z",
+      "region": "string",
+      "service_code": "string",
+      "service_type": "string",
+      "total_value": 1,
+      "weight": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -46,7 +70,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

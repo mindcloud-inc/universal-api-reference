@@ -3,26 +3,28 @@
 Standardizes documents in DocuPipe using V3.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/docuPipe/latest/actions/standardize-v3-beta
+POST https://connect.mindcloud.co/v2/universal/apps/docuPipe/actions/standardize-v3-beta/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DocuPipe `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DocuPipe `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/docuPipe/latest/actions/standardize-v3-beta" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docuPipe/actions/standardize-v3-beta/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "documentId": "string",
-  "schemaId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "documentId": "string",
+    "schemaId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/docuPipe/latest/actions/standardize-v3-beta', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docuPipe/actions/standardize-v3-beta/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/docuPipe
   },
   body: JSON.stringify({
     connectionId,
-    "documentId": "string",
-    "schemaId": "string"
+    arguments: {
+      "documentId": "string",
+      "schemaId": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

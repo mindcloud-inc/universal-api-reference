@@ -20,8 +20,8 @@
     }
   ],
   "paths": {
-    "/v1/universal/festivo/latest/actions/list-available-countries": {
-      "get": {
+    "/v2/universal/apps/festivo/actions/list-available-countries/run": {
+      "post": {
         "operationId": "festivo.list-available-countries",
         "summary": "List Available Countries",
         "description": "Retrieves available country codes from Festivo.",
@@ -33,37 +33,38 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "code",
-            "in": "query",
-            "required": false,
-            "description": "Optional ISO 3166-1 alpha-2 country code filter, for example US.",
-            "schema": {
-              "type": "string",
-              "description": "Optional ISO 3166-1 alpha-2 country code filter, for example US.",
-              "example": "US"
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "description": "Optional ISO 3166-1 alpha-2 country code filter, for example US.",
+                        "example": "US"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -73,8 +74,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -105,122 +105,34 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     },
-    "/v1/universal/festivo/latest/actions/list-public-holidays": {
-      "get": {
+    "/v2/universal/apps/festivo/actions/list-public-holidays/run": {
+      "post": {
         "operationId": "festivo.list-public-holidays",
         "summary": "List Public Holidays",
         "description": "Retrieves public holidays for a country and year from Festivo.",
@@ -232,154 +144,102 @@
             "bearerAuth": []
           }
         ],
-        "parameters": [
-          {
-            "name": "connectionId",
-            "in": "query",
-            "required": true,
-            "description": "The MindCloud connection ID for this app.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "country",
-            "in": "query",
-            "required": true,
-            "description": "ISO 3166-1 alpha-2 country code, for example US.",
-            "schema": {
-              "type": "string",
-              "description": "ISO 3166-1 alpha-2 country code, for example US.",
-              "example": "US"
-            }
-          },
-          {
-            "name": "year",
-            "in": "query",
-            "required": true,
-            "description": "Four-digit year to retrieve holidays for.",
-            "schema": {
-              "type": "number",
-              "description": "Four-digit year to retrieve holidays for.",
-              "example": 2026
-            }
-          },
-          {
-            "name": "month",
-            "in": "query",
-            "required": false,
-            "description": "Optional month number from 1 to 12.",
-            "schema": {
-              "type": "number",
-              "description": "Optional month number from 1 to 12.",
-              "example": 1
-            }
-          },
-          {
-            "name": "day",
-            "in": "query",
-            "required": false,
-            "description": "Optional day of month from 1 to 31.",
-            "schema": {
-              "type": "number",
-              "description": "Optional day of month from 1 to 31.",
-              "example": 1
-            }
-          },
-          {
-            "name": "public",
-            "in": "query",
-            "required": false,
-            "description": "Return only public holidays when true.",
-            "schema": {
-              "type": "boolean",
-              "description": "Return only public holidays when true."
-            }
-          },
-          {
-            "name": "before",
-            "in": "query",
-            "required": false,
-            "description": "Premium filter: return only holidays before the specified date when true.",
-            "schema": {
-              "type": "boolean",
-              "description": "Premium filter: return only holidays before the specified date when true.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "after",
-            "in": "query",
-            "required": false,
-            "description": "Premium filter: return only holidays after the specified date when true.",
-            "schema": {
-              "type": "boolean",
-              "description": "Premium filter: return only holidays after the specified date when true.",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "format",
-            "in": "query",
-            "required": false,
-            "description": "Response format. JSON is recommended.",
-            "schema": {
-              "type": "string",
-              "description": "Response format. JSON is recommended.",
-              "enum": [
-                "0",
-                "1"
-              ],
-              "default": "json",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "timezone",
-            "in": "query",
-            "required": false,
-            "description": "Premium filter: TZ database timezone such as Europe/London.",
-            "schema": {
-              "type": "string",
-              "description": "Premium filter: TZ database timezone such as Europe/London.",
-              "example": "Europe/London",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "language",
-            "in": "query",
-            "required": false,
-            "description": "Premium filter: ISO 639-1 language code such as en.",
-            "schema": {
-              "type": "string",
-              "description": "Premium filter: ISO 639-1 language code such as en.",
-              "example": "en",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "regions",
-            "in": "query",
-            "required": false,
-            "description": "Premium filter: comma-separated ISO 3166-2 subdivision or city region codes.",
-            "schema": {
-              "type": "string",
-              "description": "Premium filter: comma-separated ISO 3166-2 subdivision or city region codes. Pass multiple values separated by `,`.",
-              "example": "GB-ENG",
-              "x-mindcloud-advanced": true
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "description": "Comma-separated response fields to include.",
-            "schema": {
-              "type": "string"
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "arguments"
+                ],
+                "properties": {
+                  "connectionId": {
+                    "type": "string",
+                    "description": "The MindCloud connection ID for this app. Defaults to the default connection, or the only valid one."
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "required": [
+                      "country",
+                      "year"
+                    ],
+                    "properties": {
+                      "country": {
+                        "type": "string",
+                        "description": "ISO 3166-1 alpha-2 country code, for example US.",
+                        "example": "US"
+                      },
+                      "year": {
+                        "type": "number",
+                        "description": "Four-digit year to retrieve holidays for.",
+                        "example": 2026
+                      },
+                      "month": {
+                        "type": "number",
+                        "description": "Optional month number from 1 to 12.",
+                        "example": 1
+                      },
+                      "day": {
+                        "type": "number",
+                        "description": "Optional day of month from 1 to 31.",
+                        "example": 1
+                      },
+                      "public": {
+                        "type": "boolean",
+                        "description": "Return only public holidays when true."
+                      },
+                      "before": {
+                        "type": "boolean",
+                        "description": "Premium filter: return only holidays before the specified date when true.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "after": {
+                        "type": "boolean",
+                        "description": "Premium filter: return only holidays after the specified date when true.",
+                        "x-mindcloud-advanced": true
+                      },
+                      "format": {
+                        "type": "string",
+                        "description": "Response format. JSON is recommended.",
+                        "enum": [
+                          "0",
+                          "1"
+                        ],
+                        "default": "json",
+                        "x-mindcloud-advanced": true
+                      },
+                      "timezone": {
+                        "type": "string",
+                        "description": "Premium filter: TZ database timezone such as Europe/London.",
+                        "example": "Europe/London",
+                        "x-mindcloud-advanced": true
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "Premium filter: ISO 639-1 language code such as en.",
+                        "example": "en",
+                        "x-mindcloud-advanced": true
+                      },
+                      "regions": {
+                        "type": "string",
+                        "description": "Premium filter: comma-separated ISO 3166-2 subdivision or city region codes. Pass multiple values separated by `,`.",
+                        "example": "GB-ENG",
+                        "x-mindcloud-advanced": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "string",
+                    "description": "Comma-separated response fields to include."
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "Successful response.",
@@ -389,8 +249,7 @@
                   "type": "object",
                   "required": [
                     "success",
-                    "data",
-                    "meta"
+                    "data"
                   ],
                   "properties": {
                     "success": {
@@ -493,122 +352,158 @@
             }
           },
           "400": {
-            "description": "The request is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error400"
           },
           "401": {
-            "description": "The MindCloud API key is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error401"
           },
           "403": {
-            "description": "The API key or connection cannot access this action.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
           },
           "500": {
-            "description": "The action failed unexpectedly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "code",
-                    "message"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": false
-                    },
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
           }
         }
       }
     }
   },
   "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "The specific cause."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "The request is invalid, or MindCloud cannot pick a connection.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The MindCloud API key is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The API key or connection cannot access this action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The action or connection was not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "The rate limit was exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "MindCloud could not run the action.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "The app answered with an error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "MindCloud is temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",

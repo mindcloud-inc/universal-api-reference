@@ -3,37 +3,41 @@
 Uploads a table attachment to Caspio.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/caspio/latest/actions/upload-table-attachment
+POST https://connect.mindcloud.co/v2/universal/apps/caspio/actions/upload-table-attachment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Caspio `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Caspio `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/caspio/latest/actions/upload-table-attachment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/caspio/actions/upload-table-attachment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "tableName": "Ava Chen",
-  "attachmentFieldName": "Ava Chen",
-  "recordPkId": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "tableName": "Ava Chen",
+    "attachmentFieldName": "Ava Chen",
+    "recordPkId": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/caspio/latest/actions/upload-table-attachment', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/caspio/actions/upload-table-attachment/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "tableName": "Ava Chen",
-    "attachmentFieldName": "Ava Chen",
-    "recordPkId": "string"
+    arguments: {
+      "tableName": "Ava Chen",
+      "attachmentFieldName": "Ava Chen",
+      "recordPkId": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

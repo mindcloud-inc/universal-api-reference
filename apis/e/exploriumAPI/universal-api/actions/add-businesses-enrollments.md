@@ -3,31 +3,33 @@
 Adds business event enrollments in Explorium API.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/exploriumAPI/latest/actions/add-businesses-enrollments
+POST https://connect.mindcloud.co/v2/universal/apps/exploriumAPI/actions/add-businesses-enrollments/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Explorium `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Explorium `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/exploriumAPI/latest/actions/add-businesses-enrollments" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/exploriumAPI/actions/add-businesses-enrollments/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "business_ids[]": [
-    "string"
-  ],
-  "enrollment_key": "string",
-  "event_types[]": [
-    "string"
-  ]
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "business_ids[]": [
+      "string"
+    ],
+    "enrollment_key": "string",
+    "event_types[]": [
+      "string"
+    ]
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/exploriumAPI/latest/actions/add-businesses-enrollments', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/exploriumAPI/actions/add-businesses-enrollments/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -35,9 +37,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/exploriu
   },
   body: JSON.stringify({
     connectionId,
-    "business_ids[]": ["string"],
-    "enrollment_key": "string",
-    "event_types[]": ["string"]
+    arguments: {
+      "business_ids[]": ["string"],
+      "enrollment_key": "string",
+      "event_types[]": ["string"]
+    }
   })
 });
 
@@ -46,7 +50,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

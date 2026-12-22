@@ -3,26 +3,28 @@
 Submits a review decision in Filestage.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/filestage/latest/actions/submit-a-review-decision
+POST https://connect.mindcloud.co/v2/universal/apps/filestage/actions/submit-a-review-decision/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Filestage `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Filestage `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/filestage/latest/actions/submit-a-review-decision" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/filestage/actions/submit-a-review-decision/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "reviewId": "string",
-  "decision": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "reviewId": "string",
+    "decision": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/filestage/latest/actions/submit-a-review-decision', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/filestage/actions/submit-a-review-decision/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -30,8 +32,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/filestag
   },
   body: JSON.stringify({
     connectionId,
-    "reviewId": "string",
-    "decision": "string"
+    arguments: {
+      "reviewId": "string",
+      "decision": "string"
+    }
   })
 });
 
@@ -40,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

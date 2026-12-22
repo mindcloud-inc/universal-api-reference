@@ -11,50 +11,55 @@ Access DataScope form answers, metadata, locations, lists, task assignments, not
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Answers](actions/list-answers.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/dataScopeForms/latest/actions/list-answers?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/dataScopeForms/actions/list-answers/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (14)
 
 ### Locations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Location](actions/create-location.md) | POST | Creates a new location in DataScope Forms. |
-| [List Locations](actions/list-locations.md) | GET | Retrieves locations from DataScope Forms. |
-| [Update Location](actions/update-location.md) | PUT | Updates an existing location in DataScope Forms. |
+| [Create Location](actions/create-location.md) | create | Creates a new location in DataScope Forms. |
+| [List Locations](actions/list-locations.md) | read | Retrieves locations from DataScope Forms. |
+| [Update Location](actions/update-location.md) | update | Updates an existing location in DataScope Forms. |
 
 ### Notifications
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Notifications](actions/list-notifications.md) | GET | Retrieves notifications from DataScope Forms. |
+| [List Notifications](actions/list-notifications.md) | read | Retrieves notifications from DataScope Forms. |
 
 ### Tasks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Task Assignment](actions/create-task-assignment.md) | POST | Creates a task assignment in DataScope Forms. |
+| [Create Task Assignment](actions/create-task-assignment.md) | create | Creates a task assignment in DataScope Forms. |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Update List Elements](actions/bulk-update-list-elements.md) | PUT | Updates list elements in DataScope Forms by replacing the full list. |
-| [Create List](actions/create-list.md) | POST | Creates a new list in DataScope Forms. |
-| [Create List Element](actions/create-list-element.md) | POST | Creates a new list element in DataScope Forms. |
-| [Get List Element](actions/get-list-element.md) | GET | Retrieves a list element from DataScope Forms. |
-| [List Answers](actions/list-answers.md) | GET | Retrieves submitted answers from DataScope Forms. |
-| [List Answers with Metadata](actions/list-answers-with-metadata.md) | GET | Retrieves submitted answers with metadata from DataScope Forms. |
-| [List Generated Files](actions/list-generated-files.md) | GET | Retrieves generated files from DataScope Forms. |
-| [List List Elements](actions/list-list-elements.md) | GET | Retrieves list elements from DataScope Forms. |
-| [Update List Element](actions/update-list-element.md) | PUT | Updates an existing list element in DataScope Forms. |
+| [Bulk Update List Elements](actions/bulk-update-list-elements.md) | update | Updates list elements in DataScope Forms by replacing the full list. |
+| [Create List](actions/create-list.md) | create | Creates a new list in DataScope Forms. |
+| [Create List Element](actions/create-list-element.md) | create | Creates a new list element in DataScope Forms. |
+| [Get List Element](actions/get-list-element.md) | read | Retrieves a list element from DataScope Forms. |
+| [List Answers](actions/list-answers.md) | read | Retrieves submitted answers from DataScope Forms. |
+| [List Answers with Metadata](actions/list-answers-with-metadata.md) | read | Retrieves submitted answers with metadata from DataScope Forms. |
+| [List Generated Files](actions/list-generated-files.md) | read | Retrieves generated files from DataScope Forms. |
+| [List List Elements](actions/list-list-elements.md) | read | Retrieves list elements from DataScope Forms. |
+| [Update List Element](actions/update-list-element.md) | update | Updates an existing list element in DataScope Forms. |
 

@@ -7,21 +7,30 @@ These examples use the MindCloud API key and Jaicob connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/list-candidates?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/list-candidates/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  limit: '25',
-  offset: '0'
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/list-candidates?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/list-candidates/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {},
+    limit: 25,
+    offset: 0
+  })
 });
 
 const { success, data } = await response.json();
@@ -70,18 +79,20 @@ See the full [List Candidates action reference](actions/list-candidates.md), or 
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/create-application" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/create-application/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "vacancyId": "string",
-  "applicantDetails": {}
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "vacancyId": "string",
+    "applicantDetails": {}
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jaicob/latest/actions/create-application', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jaicob/actions/create-application/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -89,8 +100,10 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jaicob/l
   },
   body: JSON.stringify({
     connectionId,
-    "vacancyId": "string",
-    "applicantDetails": {}
+    arguments: {
+      "vacancyId": "string",
+      "applicantDetails": {}
+    }
   })
 });
 

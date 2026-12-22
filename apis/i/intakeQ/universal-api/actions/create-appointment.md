@@ -3,30 +3,32 @@
 Creates a new appointment in IntakeQ.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/intakeQ/latest/actions/create-appointment
+POST https://connect.mindcloud.co/v2/universal/apps/intakeQ/actions/create-appointment/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a IntakeQ `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a IntakeQ `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/intakeQ/latest/actions/create-appointment" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/intakeQ/actions/create-appointment/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "practitionerId": "string",
-  "clientId": "string",
-  "serviceId": "string",
-  "locationId": "string",
-  "status": "string",
-  "utcDateTime": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "practitionerId": "string",
+    "clientId": "string",
+    "serviceId": "string",
+    "locationId": "string",
+    "status": "string",
+    "utcDateTime": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/intakeQ/latest/actions/create-appointment', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/intakeQ/actions/create-appointment/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -34,12 +36,14 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/intakeQ/
   },
   body: JSON.stringify({
     connectionId,
-    "practitionerId": "string",
-    "clientId": "string",
-    "serviceId": "string",
-    "locationId": "string",
-    "status": "string",
-    "utcDateTime": "string"
+    arguments: {
+      "practitionerId": "string",
+      "clientId": "string",
+      "serviceId": "string",
+      "locationId": "string",
+      "status": "string",
+      "utcDateTime": "string"
+    }
   })
 });
 
@@ -48,7 +52,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

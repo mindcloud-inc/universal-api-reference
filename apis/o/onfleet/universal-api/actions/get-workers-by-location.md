@@ -3,30 +3,42 @@
 Finds workers in Onfleet near a location.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/onfleet/latest/actions/get-workers-by-location
+POST https://connect.mindcloud.co/v2/universal/apps/onfleet/actions/get-workers-by-location/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Onfleet `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Onfleet `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/onfleet/latest/actions/get-workers-by-location?connectionId=$CONNECTION_ID&longitude=1&latitude=1&radius=1" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/onfleet/actions/get-workers-by-location/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "longitude": 1,
+    "latitude": 1,
+    "radius": 1
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "longitude": "1",
-  "latitude": "1",
-  "radius": "1"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/onfleet/latest/actions/get-workers-by-location?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/onfleet/actions/get-workers-by-location/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "longitude": 1,
+      "latitude": 1,
+      "radius": 1
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -34,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

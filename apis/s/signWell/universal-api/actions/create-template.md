@@ -3,33 +3,35 @@
 Creates a new template in SignWell.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/signWell/latest/actions/create-template
+POST https://connect.mindcloud.co/v2/universal/apps/signWell/actions/create-template/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a SignWell `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a SignWell `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/signWell/latest/actions/create-template" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/signWell/actions/create-template/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "files[]": [
-    {}
-  ],
-  "files[].name": "Ava Chen",
-  "placeholders[]": [
-    {}
-  ],
-  "placeholders[].id": "string",
-  "placeholders[].name": "Ava Chen"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "files[]": [
+      {}
+    ],
+    "files[].name": "Ava Chen",
+    "placeholders[]": [
+      {}
+    ],
+    "placeholders[].id": "string",
+    "placeholders[].name": "Ava Chen"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/signWell/latest/actions/create-template', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/signWell/actions/create-template/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -37,11 +39,13 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/signWell
   },
   body: JSON.stringify({
     connectionId,
-    "files[]": [{}],
-    "files[].name": "Ava Chen",
-    "placeholders[]": [{}],
-    "placeholders[].id": "string",
-    "placeholders[].name": "Ava Chen"
+    arguments: {
+      "files[]": [{}],
+      "files[].name": "Ava Chen",
+      "placeholders[]": [{}],
+      "placeholders[].id": "string",
+      "placeholders[].name": "Ava Chen"
+    }
   })
 });
 
@@ -50,7 +54,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

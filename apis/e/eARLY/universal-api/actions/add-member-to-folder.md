@@ -3,27 +3,29 @@
 Adds a member to an EARLY folder.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eARLY/latest/actions/add-member-to-folder
+POST https://connect.mindcloud.co/v2/universal/apps/eARLY/actions/add-member-to-folder/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EARLY `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EARLY `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eARLY/latest/actions/add-member-to-folder" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eARLY/actions/add-member-to-folder/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "folderId": "340665",
-  "email": "apps@mindcloud.co",
-  "accessLevel": "full"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "folderId": "340665",
+    "email": "apps@mindcloud.co",
+    "accessLevel": "full"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eARLY/latest/actions/add-member-to-folder', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eARLY/actions/add-member-to-folder/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eARLY/la
   },
   body: JSON.stringify({
     connectionId,
-    "folderId": "340665",
-    "email": "apps@mindcloud.co",
-    "accessLevel": "full"
+    arguments: {
+      "folderId": "340665",
+      "email": "apps@mindcloud.co",
+      "accessLevel": "full"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,647 +11,652 @@
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get vendor info](actions/get-vendor-profile.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/smartCloud/latest/actions/get-vendor-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/smartCloud/actions/get-vendor-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (236)
 
 ### Aggregated Value
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Aggregated value for topic](actions/get-admin-aggregated-value.md) | GET |  |
-| [Aggregated value for topic](actions/get-share-v1-aggregated-value.md) | GET |  |
-| [List timelines](actions/get-timelines-aggregated-value.md) | GET |  |
+| [Aggregated value for topic](actions/get-admin-aggregated-value.md) | read |  |
+| [Aggregated value for topic](actions/get-share-v1-aggregated-value.md) | read |  |
+| [List timelines](actions/get-timelines-aggregated-value.md) | read |  |
 
 ### Api Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create api token](actions/create-vendor-api-tokens.md) | POST |  |
-| [Delete api token](actions/delete-vendor-api-tokens-by-id-delete.md) | DELETE |  |
-| [Show api token](actions/get-vendor-api-tokens-by-id.md) | GET |  |
-| [List api tokens](actions/list-vendor-api-tokens.md) | GET |  |
-| [Update api token](actions/update-vendor-api-tokens-by-id-update.md) | PUT |  |
+| [Create api token](actions/create-vendor-api-tokens.md) | create |  |
+| [Delete api token](actions/delete-vendor-api-tokens-by-id-delete.md) | delete |  |
+| [Show api token](actions/get-vendor-api-tokens-by-id.md) | read |  |
+| [List api tokens](actions/list-vendor-api-tokens.md) | read |  |
+| [Update api token](actions/update-vendor-api-tokens-by-id-update.md) | update |  |
 
 ### Apple
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Login mobile user with Apple](actions/create-sessions-apple.md) | POST |  |
-| [Login vendor with Apple](actions/create-vendor-login-apple.md) | POST |  |
+| [Login mobile user with Apple](actions/create-sessions-apple.md) | create |  |
+| [Login vendor with Apple](actions/create-vendor-login-apple.md) | create |  |
 
 ### Binaries
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Binary upload](actions/create-vendor-binaries.md) | POST |  |
+| [Binary upload](actions/create-vendor-binaries.md) | create |  |
 
 ### Binaries Mock
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Binary mock upload](actions/create-vendor-binaries-mock.md) | POST |  |
+| [Binary mock upload](actions/create-vendor-binaries-mock.md) | create |  |
 
 ### Biometric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Login mobile user with biometric key](actions/create-sessions-biometric.md) | POST |  |
-| [Delete biometric key for device](actions/create-users-delete-biometric.md) | POST |  |
-| [Update mobile user with biometric](actions/create-users-update-biometric.md) | POST |  |
-| [Check if user has biometric key](actions/list-users-check-biometric.md) | GET |  |
+| [Login mobile user with biometric key](actions/create-sessions-biometric.md) | create |  |
+| [Delete biometric key for device](actions/create-users-delete-biometric.md) | create |  |
+| [Update mobile user with biometric](actions/create-users-update-biometric.md) | create |  |
+| [Check if user has biometric key](actions/list-users-check-biometric.md) | read |  |
 
 ### Build Parts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create build part](actions/create-vendor-build-parts.md) | POST |  |
-| [Delete build part](actions/delete-vendor-build-parts-by-id-delete.md) | DELETE |  |
-| [Update build part](actions/factory-vendor-build-parts-by-id-factory.md) | PUT |  |
-| [Update build part](actions/update-vendor-build-parts-by-id.md) | PUT |  |
+| [Create build part](actions/create-vendor-build-parts.md) | create |  |
+| [Delete build part](actions/delete-vendor-build-parts-by-id-delete.md) | delete |  |
+| [Update build part](actions/factory-vendor-build-parts-by-id-factory.md) | update |  |
+| [Update build part](actions/update-vendor-build-parts-by-id.md) | update |  |
 
 ### Builds
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Build upload](actions/create-vendor-builds.md) | POST |  |
+| [Build upload](actions/create-vendor-builds.md) | create |  |
 
 ### Bulk
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create phone number](actions/create-phone-numbers-bulk.md) | POST |  |
+| [Create phone number](actions/create-phone-numbers-bulk.md) | create |  |
 
 ### Bulk Add
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk add favorite widgets to groups](actions/create-favorite-widget-groups-bulk-add.md) | POST |  |
+| [Bulk add favorite widgets to groups](actions/create-favorite-widget-groups-bulk-add.md) | create |  |
 
 ### Bulk Delete
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk delete favorite widgets](actions/create-favorite-widgets-bulk-delete.md) | POST |  |
-| [Bulk Delete shared device](actions/create-share-link-devices-bulk-delete.md) | POST |  |
-| [Bulk Delete shared device](actions/create-shared-devices-bulk-delete.md) | POST |  |
+| [Bulk delete favorite widgets](actions/create-favorite-widgets-bulk-delete.md) | create |  |
+| [Bulk Delete shared device](actions/create-share-link-devices-bulk-delete.md) | create |  |
+| [Bulk Delete shared device](actions/create-shared-devices-bulk-delete.md) | create |  |
 
 ### Change Password
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Change password mobile user](actions/create-users-change-password.md) | POST |  |
-| [Update vendor](actions/create-vendor-change-password.md) | POST |  |
+| [Change password mobile user](actions/create-users-change-password.md) | create |  |
+| [Update vendor](actions/create-vendor-change-password.md) | create |  |
 
 ### Check Biometric
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check if there is biometric keys for this device](actions/create-devices-by-device-id-check-biometric.md) | POST |  |
+| [Check if there is biometric keys for this device](actions/create-devices-by-device-id-check-biometric.md) | create |  |
 
 ### Check Exists
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Register mobile user](actions/get-users-check-exists.md) | GET |  |
+| [Register mobile user](actions/get-users-check-exists.md) | read |  |
 
 ### Check Reset Password Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check reset vendor password token](actions/create-vendor-check-reset-password-token.md) | POST |  |
+| [Check reset vendor password token](actions/create-vendor-check-reset-password-token.md) | create |  |
 
 ### Clear Abbreviations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clear products abbreviations](actions/get-admin-products-clear-abbreviations.md) | GET |  |
+| [Clear products abbreviations](actions/get-admin-products-clear-abbreviations.md) | read |  |
 
 ### Clear Phone Number
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Clear phone number of mobile user](actions/create-users-clear-phone-number.md) | POST |  |
+| [Clear phone number of mobile user](actions/create-users-clear-phone-number.md) | create |  |
 
 ### Contact Us
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Send `contact us` email](actions/create-landing-emails-contact-us.md) | POST |  |
+| [Send `contact us` email](actions/create-landing-emails-contact-us.md) | create |  |
 
 ### Credentials
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create favorite widget group](actions/create-devices-by-device-id-credentials.md) | POST |  |
+| [Create favorite widget group](actions/create-devices-by-device-id-credentials.md) | create |  |
 
 ### Csrf Token
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get CSRF Token](actions/list-csrf-token.md) | GET |  |
+| [Get CSRF Token](actions/list-csrf-token.md) | read |  |
 
 ### Dashboards
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive/Unarchive layout](actions/archive-vendor-dashboards-by-id-archive.md) | DELETE |  |
-| [Create dashboard](actions/create-vendor-dashboards.md) | POST |  |
-| [Delete dashboard](actions/delete-vendor-dashboards-by-id-delete.md) | DELETE |  |
-| [Show dashboard](actions/get-vendor-dashboards-by-id.md) | GET |  |
-| [List dashboards](actions/list-vendor-dashboards.md) | GET |  |
-| [Update dashboard](actions/update-vendor-dashboards-by-id-update.md) | PUT |  |
+| [Archive/Unarchive layout](actions/archive-vendor-dashboards-by-id-archive.md) | delete |  |
+| [Create dashboard](actions/create-vendor-dashboards.md) | create |  |
+| [Delete dashboard](actions/delete-vendor-dashboards-by-id-delete.md) | delete |  |
+| [Show dashboard](actions/get-vendor-dashboards-by-id.md) | read |  |
+| [List dashboards](actions/list-vendor-dashboards.md) | read |  |
+| [Update dashboard](actions/update-vendor-dashboards-by-id-update.md) | update |  |
 
 ### Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List devices](actions/list-admin-devices.md) | GET |  |
+| [List devices](actions/list-admin-devices.md) | read |  |
 
 ### Facebook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Login mobile user with Facebook](actions/create-sessions-facebook.md) | POST |  |
-| [Login vendor with Facebook](actions/create-vendor-login-facebook.md) | POST |  |
+| [Login mobile user with Facebook](actions/create-sessions-facebook.md) | create |  |
+| [Login vendor with Facebook](actions/create-vendor-login-facebook.md) | create |  |
 
 ### Favorite Widget Groups
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk update favorite widgets groups positions](actions/bulk-update-favorite-widget-groups-bulk-update.md) | PUT |  |
-| [Create favorite widget group](actions/create-favorite-widget-groups.md) | POST |  |
-| [Delete favorite widget group](actions/delete-favorite-widget-groups-by-id-delete.md) | DELETE |  |
-| [Get favorite widgets groups list](actions/list-favorite-widget-groups.md) | GET |  |
-| [Update favorite widget's group](actions/update-favorite-widget-groups-by-id-update.md) | PUT |  |
+| [Bulk update favorite widgets groups positions](actions/bulk-update-favorite-widget-groups-bulk-update.md) | update |  |
+| [Create favorite widget group](actions/create-favorite-widget-groups.md) | create |  |
+| [Delete favorite widget group](actions/delete-favorite-widget-groups-by-id-delete.md) | delete |  |
+| [Get favorite widgets groups list](actions/list-favorite-widget-groups.md) | read |  |
+| [Update favorite widget's group](actions/update-favorite-widget-groups-by-id-update.md) | update |  |
 
 ### Favorite Widgets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add favorite widget](actions/create-favorite-widgets.md) | POST |  |
-| [Get favorite widgets list](actions/list-favorite-widgets.md) | GET |  |
-| [Rename favorite widget's title](actions/rename-favorite-widgets-by-id-rename.md) | PUT |  |
-| [Delete favorite widget](actions/update-favorite-widgets-by-id.md) | PUT |  |
+| [Add favorite widget](actions/create-favorite-widgets.md) | create |  |
+| [Get favorite widgets list](actions/list-favorite-widgets.md) | read |  |
+| [Rename favorite widget's title](actions/rename-favorite-widgets-by-id-rename.md) | update |  |
+| [Delete favorite widget](actions/update-favorite-widgets-by-id.md) | update |  |
 
 ### Files
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [File upload](actions/create-vendor-files.md) | POST |  |
-| [File upload](actions/create-vendors-files.md) | POST |  |
+| [File upload](actions/create-vendor-files.md) | create |  |
+| [File upload](actions/create-vendors-files.md) | create |  |
 
 ### Firmware Builds
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request firmware build link user](actions/create-firmware-builds.md) | POST |  |
-| [Create firmware build](actions/create-vendor-firmware-builds.md) | POST |  |
-| [Delete firmware build](actions/delete-vendor-firmware-builds-by-id-delete.md) | DELETE |  |
-| [Show firmware build](actions/get-vendor-firmware-builds-by-id.md) | GET |  |
-| [List firware builds](actions/list-vendor-firmware-builds.md) | GET |  |
+| [Request firmware build link user](actions/create-firmware-builds.md) | create |  |
+| [Create firmware build](actions/create-vendor-firmware-builds.md) | create |  |
+| [Delete firmware build](actions/delete-vendor-firmware-builds-by-id-delete.md) | delete |  |
+| [Show firmware build](actions/get-vendor-firmware-builds-by-id.md) | read |  |
+| [List firware builds](actions/list-vendor-firmware-builds.md) | read |  |
 
 ### Firmware Changelogs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create firmware changelog](actions/create-vendor-firmware-changelogs.md) | POST |  |
-| [Delete firmware changelog](actions/delete-vendor-firmware-changelogs-by-id-delete.md) | DELETE |  |
-| [List firware changelogs](actions/list-vendor-firmware-changelogs.md) | GET |  |
-| [Update firmware changelog](actions/update-vendor-firmware-changelogs-by-id-update.md) | PUT |  |
+| [Create firmware changelog](actions/create-vendor-firmware-changelogs.md) | create |  |
+| [Delete firmware changelog](actions/delete-vendor-firmware-changelogs-by-id-delete.md) | delete |  |
+| [List firware changelogs](actions/list-vendor-firmware-changelogs.md) | read |  |
+| [Update firmware changelog](actions/update-vendor-firmware-changelogs-by-id-update.md) | update |  |
 
 ### Firmwares
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive firmware](actions/archive-vendor-firmwares-by-id-archive.md) | DELETE |  |
-| [Create firmware](actions/create-vendor-firmwares.md) | POST |  |
-| [Delete firmware](actions/delete-vendor-firmwares-by-id-delete.md) | DELETE |  |
-| [Show firmware](actions/get-vendor-firmwares-by-id.md) | GET |  |
-| [Show firmware](actions/get-vendor-firmwares-by-id-ap.md) | GET |  |
-| [List firwares](actions/list-vendor-firmwares.md) | GET |  |
-| [Update firmware](actions/update-vendor-firmwares-by-id-ap-update.md) | PUT |  |
-| [Update firmware](actions/update-vendor-firmwares-by-id-update.md) | PUT |  |
+| [Archive firmware](actions/archive-vendor-firmwares-by-id-archive.md) | delete |  |
+| [Create firmware](actions/create-vendor-firmwares.md) | create |  |
+| [Delete firmware](actions/delete-vendor-firmwares-by-id-delete.md) | delete |  |
+| [Show firmware](actions/get-vendor-firmwares-by-id.md) | read |  |
+| [Show firmware](actions/get-vendor-firmwares-by-id-ap.md) | read |  |
+| [List firwares](actions/list-vendor-firmwares.md) | read |  |
+| [Update firmware](actions/update-vendor-firmwares-by-id-ap-update.md) | update |  |
+| [Update firmware](actions/update-vendor-firmwares-by-id-update.md) | update |  |
 
 ### Google
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Login mobile user with Google](actions/create-sessions-google.md) | POST |  |
-| [Login vendor with Google](actions/create-vendor-login-google.md) | POST |  |
+| [Login mobile user with Google](actions/create-sessions-google.md) | create |  |
+| [Login vendor with Google](actions/create-vendor-login-google.md) | create |  |
 
 ### Invite
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create invite share](actions/create-shares-invite.md) | POST |  |
+| [Create invite share](actions/create-shares-invite.md) | create |  |
 
 ### Layouts
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive/Unarchive dashboard](actions/archive-vendor-layouts-by-id-archive.md) | DELETE |  |
-| [Create layout](actions/create-vendor-layouts.md) | POST |  |
-| [Delete layout](actions/delete-vendor-layouts-by-id-delete.md) | DELETE |  |
-| [Show layout](actions/get-vendor-layouts-by-id.md) | GET |  |
-| [List layouts](actions/list-layouts.md) | GET |  |
-| [List layouts](actions/list-vendor-layouts.md) | GET |  |
-| [Update layout](actions/update-layouts-by-id-update.md) | PUT |  |
-| [Update layout](actions/update-vendor-layouts-by-id-update.md) | PUT |  |
+| [Archive/Unarchive dashboard](actions/archive-vendor-layouts-by-id-archive.md) | delete |  |
+| [Create layout](actions/create-vendor-layouts.md) | create |  |
+| [Delete layout](actions/delete-vendor-layouts-by-id-delete.md) | delete |  |
+| [Show layout](actions/get-vendor-layouts-by-id.md) | read |  |
+| [List layouts](actions/list-layouts.md) | read |  |
+| [List layouts](actions/list-vendor-layouts.md) | read |  |
+| [Update layout](actions/update-layouts-by-id-update.md) | update |  |
+| [Update layout](actions/update-vendor-layouts-by-id-update.md) | update |  |
 
 ### Link Mobile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Link vendor account to mobile](actions/create-vendor-link-mobile.md) | POST |  |
+| [Link vendor account to mobile](actions/create-vendor-link-mobile.md) | create |  |
 
 ### Locales
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bulk Update locales](actions/bulk-update-vendor-locales-bulk-update.md) | PUT |  |
-| [List locales](actions/list-vendor-locales.md) | GET |  |
+| [Bulk Update locales](actions/bulk-update-vendor-locales-bulk-update.md) | update |  |
+| [List locales](actions/list-vendor-locales.md) | read |  |
 
 ### Login
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Login vendor](actions/create-vendor-login.md) | POST |  |
+| [Login vendor](actions/create-vendor-login.md) | create |  |
 
 ### Logout
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Lougout vendor](actions/create-vendor-logout.md) | POST |  |
+| [Lougout vendor](actions/create-vendor-logout.md) | create |  |
 
 ### Market
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get market products list](actions/list-market.md) | GET |  |
+| [Get market products list](actions/list-market.md) | read |  |
 
 ### Market Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get products list for devices](actions/list-market-devices.md) | GET |  |
+| [Get products list for devices](actions/list-market-devices.md) | read |  |
 
 ### Market Events
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create market event](actions/create-market-events.md) | POST |  |
-| [Create market event](actions/create-vendor-market-events.md) | POST |  |
+| [Create market event](actions/create-market-events.md) | create |  |
+| [Create market event](actions/create-vendor-market-events.md) | create |  |
 
 ### Mqtt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get mqtt credentials for user](actions/get-users-mqtt.md) | GET |  |
+| [Get mqtt credentials for user](actions/get-users-mqtt.md) | read |  |
 
 ### Mqtt Tokens
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get mqtt credentials for user](actions/create-mqtt-tokens.md) | POST |  |
+| [Get mqtt credentials for user](actions/create-mqtt-tokens.md) | create |  |
 
 ### Notification Configs
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update notification config](actions/update-notification-configs-by-id-update.md) | PUT |  |
+| [Update notification config](actions/update-notification-configs-by-id-update.md) | update |  |
 
 ### Notification Records
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete notification record](actions/delete-notification-records-by-id-delete.md) | DELETE |  |
-| [Delete notification record](actions/delete-vendor-notification-records-by-id-delete.md) | DELETE |  |
-| [Show notification record](actions/get-notification-records-by-id.md) | GET |  |
-| [Show notification record](actions/get-vendor-notification-records-by-id.md) | GET |  |
-| [List notification record](actions/list-notification-records.md) | GET |  |
-| [List notification record](actions/list-vendor-notification-records.md) | GET |  |
-| [Mark notification records as read](actions/mark-read-notification-records-mark-read.md) | PUT |  |
-| [Mark notification records as read](actions/mark-read-vendor-notification-records-mark-read.md) | PUT |  |
-| [Update notification record](actions/update-notification-records-by-id-update.md) | PUT |  |
+| [Delete notification record](actions/delete-notification-records-by-id-delete.md) | delete |  |
+| [Delete notification record](actions/delete-vendor-notification-records-by-id-delete.md) | delete |  |
+| [Show notification record](actions/get-notification-records-by-id.md) | read |  |
+| [Show notification record](actions/get-vendor-notification-records-by-id.md) | read |  |
+| [List notification record](actions/list-notification-records.md) | read |  |
+| [List notification record](actions/list-vendor-notification-records.md) | read |  |
+| [Mark notification records as read](actions/mark-read-notification-records-mark-read.md) | update |  |
+| [Mark notification records as read](actions/mark-read-vendor-notification-records-mark-read.md) | update |  |
+| [Update notification record](actions/update-notification-records-by-id-update.md) | update |  |
 
 ### Pairing Config
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create pairing config](actions/create-vendor-pairing-config.md) | POST |  |
-| [Show layout](actions/create-vendor-product-by-id-pairing-config.md) | POST |  |
-| [Delete pairing config](actions/delete-vendor-pairing-config-by-id-delete.md) | DELETE |  |
-| [Update pairing config](actions/update-vendor-pairing-config-by-id.md) | PUT |  |
+| [Create pairing config](actions/create-vendor-pairing-config.md) | create |  |
+| [Show layout](actions/create-vendor-product-by-id-pairing-config.md) | create |  |
+| [Delete pairing config](actions/delete-vendor-pairing-config-by-id-delete.md) | delete |  |
+| [Update pairing config](actions/update-vendor-pairing-config-by-id.md) | update |  |
 
 ### Phone Numbers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create phone number](actions/create-phone-numbers.md) | POST |  |
-| [Delete phone number](actions/delete-phone-numbers-by-id-delete.md) | DELETE |  |
-| [List phone trigger](actions/list-phone-numbers.md) | GET |  |
-| [Update phone trigger](actions/update-phone-numbers-by-id-update.md) | PUT |  |
+| [Create phone number](actions/create-phone-numbers.md) | create |  |
+| [Delete phone number](actions/delete-phone-numbers-by-id-delete.md) | delete |  |
+| [List phone trigger](actions/list-phone-numbers.md) | read |  |
+| [Update phone trigger](actions/update-phone-numbers-by-id-update.md) | update |  |
 
 ### Phone Triggers
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Check phone trigger](actions/check-phone-triggers-by-id-check.md) | PUT |  |
-| [Create phone trigger](actions/create-phone-triggers.md) | POST |  |
-| [Delete phone trigger](actions/delete-phone-triggers-by-id-delete.md) | DELETE |  |
-| [List phone trigger](actions/list-phone-triggers.md) | GET |  |
-| [Update phone trigger](actions/update-phone-triggers-by-id-update.md) | PUT |  |
+| [Check phone trigger](actions/check-phone-triggers-by-id-check.md) | update |  |
+| [Create phone trigger](actions/create-phone-triggers.md) | create |  |
+| [Delete phone trigger](actions/delete-phone-triggers-by-id-delete.md) | delete |  |
+| [List phone trigger](actions/list-phone-triggers.md) | read |  |
+| [Update phone trigger](actions/update-phone-triggers-by-id-update.md) | update |  |
 
 ### Product Versions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Duplicate product version](actions/duplicate-vendor-product-versions-by-id-duplicate.md) | PUT |  |
-| [List products versions major](actions/get-vendor-product-versions-major.md) | GET |  |
-| [List of product versions](actions/list-product-versions.md) | GET |  |
-| [List products](actions/list-vendor-product-versions.md) | GET |  |
-| [Update changelogs](actions/update-changelog-vendor-product-versions-by-id-update-changelog.md) | POST |  |
+| [Duplicate product version](actions/duplicate-vendor-product-versions-by-id-duplicate.md) | update |  |
+| [List products versions major](actions/get-vendor-product-versions-major.md) | read |  |
+| [List of product versions](actions/list-product-versions.md) | read |  |
+| [List products](actions/list-vendor-product-versions.md) | read |  |
+| [Update changelogs](actions/update-changelog-vendor-product-versions-by-id-update-changelog.md) | create |  |
 
 ### Products
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive product](actions/archive-vendor-products-by-id-archive.md) | DELETE |  |
-| [Create Product](actions/create-products.md) | POST |  |
-| [Create Product](actions/create-vendor-products.md) | POST |  |
-| [Delete product](actions/delete-vendor-products-by-id-delete.md) | DELETE |  |
-| [Discard product draft](actions/discard-draft-vendor-products-by-id-discard-draft.md) | PUT |  |
-| [Approve products](actions/get-admin-products-approve.md) | GET |  |
-| [Delete products](actions/get-admin-products-delete.md) | GET |  |
-| [Hide products](actions/get-admin-products-hide.md) | GET |  |
-| [Unhide products](actions/get-admin-products-unhide.md) | GET |  |
-| [Show product](actions/get-products-by-id.md) | GET |  |
-| [Show product firmware version](actions/get-products-by-id-firmware-version.md) | GET |  |
-| [Show product firmware version](actions/get-public-products-by-id-firmware-version.md) | GET |  |
-| [List of product abbreviations](actions/get-vendor-products-abbreviations.md) | GET |  |
-| [Approve products](actions/get-vendor-products-approve.md) | GET |  |
-| [Show product](actions/get-vendor-products-by-id.md) | GET |  |
-| [List products](actions/get-vendor-products-lite.md) | GET |  |
-| [List products](actions/list-admin-products.md) | GET |  |
-| [List products](actions/list-products.md) | GET |  |
-| [List products](actions/list-vendor-products.md) | GET |  |
-| [Publish product](actions/publish-vendor-products-by-id-publish.md) | PUT |  |
-| [Stage product](actions/stage-vendor-products-by-id-stage.md) | PUT |  |
-| [Unstage product](actions/unstage-vendor-products-by-id-unstage.md) | PUT |  |
-| [Update product](actions/update-vendor-products-by-id-update.md) | PUT |  |
+| [Archive product](actions/archive-vendor-products-by-id-archive.md) | delete |  |
+| [Create Product](actions/create-products.md) | create |  |
+| [Create Product](actions/create-vendor-products.md) | create |  |
+| [Delete product](actions/delete-vendor-products-by-id-delete.md) | delete |  |
+| [Discard product draft](actions/discard-draft-vendor-products-by-id-discard-draft.md) | update |  |
+| [Approve products](actions/get-admin-products-approve.md) | read |  |
+| [Delete products](actions/get-admin-products-delete.md) | read |  |
+| [Hide products](actions/get-admin-products-hide.md) | read |  |
+| [Unhide products](actions/get-admin-products-unhide.md) | read |  |
+| [Show product](actions/get-products-by-id.md) | read |  |
+| [Show product firmware version](actions/get-products-by-id-firmware-version.md) | read |  |
+| [Show product firmware version](actions/get-public-products-by-id-firmware-version.md) | read |  |
+| [List of product abbreviations](actions/get-vendor-products-abbreviations.md) | read |  |
+| [Approve products](actions/get-vendor-products-approve.md) | read |  |
+| [Show product](actions/get-vendor-products-by-id.md) | read |  |
+| [List products](actions/get-vendor-products-lite.md) | read |  |
+| [List products](actions/list-admin-products.md) | read |  |
+| [List products](actions/list-products.md) | read |  |
+| [List products](actions/list-vendor-products.md) | read |  |
+| [Publish product](actions/publish-vendor-products-by-id-publish.md) | update |  |
+| [Stage product](actions/stage-vendor-products-by-id-stage.md) | update |  |
+| [Unstage product](actions/unstage-vendor-products-by-id-unstage.md) | update |  |
+| [Update product](actions/update-vendor-products-by-id-update.md) | update |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get vendor info](actions/create-vendors-profile.md) | POST |  |
-| [Profile mobile user](actions/get-users-profile.md) | GET |  |
-| [Get vendor info](actions/get-vendor-profile.md) | GET |  |
+| [Get vendor info](actions/create-vendors-profile.md) | create |  |
+| [Profile mobile user](actions/get-users-profile.md) | read |  |
+| [Get vendor info](actions/get-vendor-profile.md) | read |  |
 
 ### References
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Reference be name](actions/get-public-references-by-name.md) | GET |  |
-| [Reference be name](actions/get-references-by-name.md) | GET |  |
-| [Reference be name](actions/get-share-v1-references-by-name.md) | GET |  |
-| [All references](actions/list-public-references.md) | GET |  |
-| [All references](actions/list-references.md) | GET |  |
-| [All references](actions/list-share-v1-references.md) | GET |  |
+| [Reference be name](actions/get-public-references-by-name.md) | read |  |
+| [Reference be name](actions/get-references-by-name.md) | read |  |
+| [Reference be name](actions/get-share-v1-references-by-name.md) | read |  |
+| [All references](actions/list-public-references.md) | read |  |
+| [All references](actions/list-references.md) | read |  |
+| [All references](actions/list-share-v1-references.md) | read |  |
 
 ### Refuse
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Refuse products](actions/get-admin-products-refuse.md) | GET |  |
+| [Refuse products](actions/get-admin-products-refuse.md) | read |  |
 
 ### Register
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Register vendor](actions/create-vendor-register.md) | POST |  |
+| [Register vendor](actions/create-vendor-register.md) | create |  |
 
 ### Reported Issues
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Report user issue](actions/create-reported-issues.md) | POST |  |
-| [Report vendor issue](actions/create-vendor-reported-issues.md) | POST |  |
-| [Set report as solved](actions/solve-admin-reported-issues-solve-by-id.md) | PUT |  |
-| [Set report as unsolved](actions/unsolve-admin-reported-issues-unsolve-by-id.md) | PUT |  |
+| [Report user issue](actions/create-reported-issues.md) | create |  |
+| [Report vendor issue](actions/create-vendor-reported-issues.md) | create |  |
+| [Set report as solved](actions/solve-admin-reported-issues-solve-by-id.md) | update |  |
+| [Set report as unsolved](actions/unsolve-admin-reported-issues-unsolve-by-id.md) | update |  |
 
 ### Request Platform Demo
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request platform demo](actions/create-vendor-request-platform-demo.md) | POST |  |
+| [Request platform demo](actions/create-vendor-request-platform-demo.md) | create |  |
 
 ### Request Reset Password
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Request vendor reset password](actions/create-users-request-reset-password.md) | POST |  |
-| [Request vendor reset password](actions/create-vendor-request-reset-password.md) | POST |  |
+| [Request vendor reset password](actions/create-users-request-reset-password.md) | create |  |
+| [Request vendor reset password](actions/create-vendor-request-reset-password.md) | create |  |
 
 ### Reset Password
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Reset mobile password](actions/create-users-reset-password.md) | POST |  |
-| [Reset vendor password](actions/create-vendor-reset-password.md) | POST |  |
+| [Reset mobile password](actions/create-users-reset-password.md) | create |  |
+| [Reset vendor password](actions/create-vendor-reset-password.md) | create |  |
 
 ### Schema Versions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [All products (in production status) schemas](actions/create-share-v1-schema-versions.md) | POST |  |
+| [All products (in production status) schemas](actions/create-share-v1-schema-versions.md) | create |  |
 
 ### Schemas
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [All products (in production status) schemas](actions/list-public-schemas.md) | GET |  |
-| [All products (in production status) schemas](actions/list-schemas.md) | GET |  |
+| [All products (in production status) schemas](actions/list-public-schemas.md) | read |  |
+| [All products (in production status) schemas](actions/list-schemas.md) | read |  |
 
 ### Schemas Versions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [All products (in production status) schemas with each major latest versions](actions/create-public-schemas-versions.md) | POST |  |
-| [All products (in production status) schemas](actions/create-schemas-versions.md) | POST |  |
-| [All products (in production status) schemas with each major latest versions](actions/list-public-schemas-versions.md) | GET |  |
-| [All products (in production status) schemas](actions/list-schemas-versions.md) | GET |  |
+| [All products (in production status) schemas with each major latest versions](actions/create-public-schemas-versions.md) | create |  |
+| [All products (in production status) schemas](actions/create-schemas-versions.md) | create |  |
+| [All products (in production status) schemas with each major latest versions](actions/list-public-schemas-versions.md) | read |  |
+| [All products (in production status) schemas](actions/list-schemas-versions.md) | read |  |
 
 ### Selected Widgets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add selected widget](actions/create-selected-widgets.md) | POST |  |
-| [Show selected widget](actions/get-selected-widgets-by-id.md) | GET |  |
-| [Get selected widgets list](actions/list-selected-widgets.md) | GET |  |
+| [Add selected widget](actions/create-selected-widgets.md) | create |  |
+| [Show selected widget](actions/get-selected-widgets-by-id.md) | read |  |
+| [Get selected widgets list](actions/list-selected-widgets.md) | read |  |
 
 ### Sensors Info
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Sensor info create](actions/create-vendor-sensors-info.md) | POST |  |
-| [Delete sensor info](actions/delete-vendor-sensors-info-delete.md) | DELETE |  |
-| [List sensors info](actions/list-vendor-sensors-info.md) | GET |  |
-| [Sensor info update](actions/update-vendor-sensors-info-update.md) | PUT |  |
+| [Sensor info create](actions/create-vendor-sensors-info.md) | create |  |
+| [Delete sensor info](actions/delete-vendor-sensors-info-delete.md) | delete |  |
+| [List sensors info](actions/list-vendor-sensors-info.md) | read |  |
+| [Sensor info update](actions/update-vendor-sensors-info-update.md) | update |  |
 
 ### Sessions
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Login mobile user](actions/create-sessions.md) | POST |  |
+| [Login mobile user](actions/create-sessions.md) | create |  |
 
 ### Share Link Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete shared device](actions/delete-share-link-devices-by-id-delete.md) | DELETE |  |
-| [List shared devices](actions/list-share-link-devices.md) | GET |  |
-| [Update shared device](actions/update-share-link-devices-by-id-update.md) | PUT |  |
+| [Delete shared device](actions/delete-share-link-devices-by-id-delete.md) | delete |  |
+| [List shared devices](actions/list-share-link-devices.md) | read |  |
+| [Update shared device](actions/update-share-link-devices-by-id-update.md) | update |  |
 
 ### Share Links
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create share link](actions/create-share-links.md) | POST |  |
-| [Delete share link](actions/delete-share-links-by-id-delete.md) | DELETE |  |
-| [Show share link](actions/get-share-links-by-id.md) | GET |  |
-| [Show share-link](actions/get-share-v1-link.md) | GET |  |
-| [Show share-link](actions/get-share-v1-short-link-by-id.md) | GET |  |
-| [List share links](actions/list-share-links.md) | GET |  |
-| [Update share link](actions/update-share-links-by-id-update.md) | PUT |  |
+| [Create share link](actions/create-share-links.md) | create |  |
+| [Delete share link](actions/delete-share-links-by-id-delete.md) | delete |  |
+| [Show share link](actions/get-share-links-by-id.md) | read |  |
+| [Show share-link](actions/get-share-v1-link.md) | read |  |
+| [Show share-link](actions/get-share-v1-short-link-by-id.md) | read |  |
+| [List share links](actions/list-share-links.md) | read |  |
+| [Update share link](actions/update-share-links-by-id-update.md) | update |  |
 
 ### Shared Devices
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete shared device](actions/delete-shared-devices-by-id-delete.md) | DELETE |  |
-| [List shared devices](actions/list-shared-devices.md) | GET |  |
-| [Update shared device](actions/update-shared-devices-by-id-update.md) | PUT |  |
+| [Delete shared device](actions/delete-shared-devices-by-id-delete.md) | delete |  |
+| [List shared devices](actions/list-shared-devices.md) | read |  |
+| [Update shared device](actions/update-shared-devices-by-id-update.md) | update |  |
 
 ### Shares
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create share](actions/create-shares.md) | POST |  |
-| [Delete share](actions/delete-shares-by-id-delete.md) | DELETE |  |
-| [List shares](actions/list-shares.md) | GET |  |
-| [Unhide share](actions/unhide-shares-by-id-unhide.md) | PUT |  |
-| [Update share](actions/update-shares-by-id-update.md) | PUT |  |
+| [Create share](actions/create-shares.md) | create |  |
+| [Delete share](actions/delete-shares-by-id-delete.md) | delete |  |
+| [List shares](actions/list-shares.md) | read |  |
+| [Unhide share](actions/unhide-shares-by-id-unhide.md) | update |  |
+| [Update share](actions/update-shares-by-id-update.md) | update |  |
 
 ### Slack Webhooks
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add slack webhook](actions/create-slack-webhooks.md) | POST |  |
-| [Delete slack webhook](actions/delete-slack-webhooks-by-id-delete.md) | DELETE |  |
-| [Get slack webhooks list](actions/list-slack-webhooks.md) | GET |  |
-| [Update slack webhook](actions/update-slack-webhooks-by-id-update.md) | PUT |  |
+| [Add slack webhook](actions/create-slack-webhooks.md) | create |  |
+| [Delete slack webhook](actions/delete-slack-webhooks-by-id-delete.md) | delete |  |
+| [Get slack webhooks list](actions/list-slack-webhooks.md) | read |  |
+| [Update slack webhook](actions/update-slack-webhooks-by-id-update.md) | update |  |
 
 ### Statistics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Bar statistics](actions/get-vendor-statistics-bar.md) | GET |  |
-| [List statistics intervals](actions/get-vendor-statistics-intervals.md) | GET |  |
-| [Pie statistics](actions/get-vendor-statistics-pie.md) | GET |  |
-| [Pie statistics](actions/get-vendor-statistics-version-progress.md) | GET |  |
-| [List statistics versions](actions/get-vendor-statistics-versions.md) | GET |  |
-| [List statistics](actions/list-vendor-statistics.md) | GET |  |
+| [Bar statistics](actions/get-vendor-statistics-bar.md) | read |  |
+| [List statistics intervals](actions/get-vendor-statistics-intervals.md) | read |  |
+| [Pie statistics](actions/get-vendor-statistics-pie.md) | read |  |
+| [Pie statistics](actions/get-vendor-statistics-version-progress.md) | read |  |
+| [List statistics versions](actions/get-vendor-statistics-versions.md) | read |  |
+| [List statistics](actions/list-vendor-statistics.md) | read |  |
 
 ### Survey
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [User survey](actions/create-vendor-survey.md) | POST |  |
+| [User survey](actions/create-vendor-survey.md) | create |  |
 
 ### Telegram Chat Ids
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add telegram chat_id](actions/create-telegram-chat-ids.md) | POST |  |
-| [Delete telegram chat id](actions/delete-telegram-chat-ids-by-id-delete.md) | DELETE |  |
-| [Get telegram chat ids list](actions/list-telegram-chat-ids.md) | GET |  |
-| [Update telegram chats's info](actions/update-telegram-chat-ids-by-id-update.md) | PUT |  |
+| [Add telegram chat_id](actions/create-telegram-chat-ids.md) | create |  |
+| [Delete telegram chat id](actions/delete-telegram-chat-ids-by-id-delete.md) | delete |  |
+| [Get telegram chat ids list](actions/list-telegram-chat-ids.md) | read |  |
+| [Update telegram chats's info](actions/update-telegram-chat-ids-by-id-update.md) | update |  |
 
 ### Timelines
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List share timelines number](actions/get-share-v1-timelines-number.md) | GET |  |
-| [List share timelines string](actions/get-share-v1-timelines-string.md) | GET |  |
-| [List timelines number](actions/get-timelines-number.md) | GET |  |
-| [List timelines string](actions/get-timelines-string.md) | GET |  |
-| [List timelines number](actions/get-vendor-timelines-number.md) | GET |  |
-| [List timelines string](actions/get-vendor-timelines-string.md) | GET |  |
-| [List timelines](actions/list-share-v1-timelines.md) | GET |  |
-| [List timelines](actions/list-timelines.md) | GET |  |
-| [List timelines](actions/list-vendor-timelines.md) | GET |  |
+| [List share timelines number](actions/get-share-v1-timelines-number.md) | read |  |
+| [List share timelines string](actions/get-share-v1-timelines-string.md) | read |  |
+| [List timelines number](actions/get-timelines-number.md) | read |  |
+| [List timelines string](actions/get-timelines-string.md) | read |  |
+| [List timelines number](actions/get-vendor-timelines-number.md) | read |  |
+| [List timelines string](actions/get-vendor-timelines-string.md) | read |  |
+| [List timelines](actions/list-share-v1-timelines.md) | read |  |
+| [List timelines](actions/list-timelines.md) | read |  |
+| [List timelines](actions/list-vendor-timelines.md) | read |  |
 
 ### Topics
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List share](actions/list-shares-topics.md) | GET |  |
+| [List share](actions/list-shares-topics.md) | read |  |
 
 ### Translate
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Translate widget values](actions/translate-vendor-translate.md) | PUT |  |
+| [Translate widget values](actions/translate-vendor-translate.md) | update |  |
 
 ### Update
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Update vendor](actions/update-vendor-update.md) | PUT |  |
+| [Update vendor](actions/update-vendor-update.md) | update |  |
 
 ### Users
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Register mobile user](actions/create-users.md) | POST |  |
-| [Delete mobile user](actions/delete-mobile-user.md) | POST |  |
-| [Update mobile user](actions/update-users-update.md) | PUT |  |
+| [Register mobile user](actions/create-users.md) | create |  |
+| [Delete mobile user](actions/delete-mobile-user.md) | create |  |
+| [Update mobile user](actions/update-users-update.md) | update |  |
 
 ### Validate Reset Password Code
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Validate reset password code](actions/create-users-validate-reset-password-code.md) | POST |  |
+| [Validate reset password code](actions/create-users-validate-reset-password-code.md) | create |  |
 
 ### Verify
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Verify share emails](actions/create-shares-verify.md) | POST |  |
+| [Verify share emails](actions/create-shares-verify.md) | create |  |
 
 ### Version Intervals
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List statistics intervals](actions/list-vendor-statistics-version-intervals.md) | GET |  |
+| [List statistics intervals](actions/list-vendor-statistics-version-intervals.md) | read |  |
 
 ### Whatsapp Chat Ids
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Add WhatsApp chat_id](actions/create-whatsapp-chat-ids.md) | POST |  |
-| [Delete WhatsApp chat id](actions/delete-whatsapp-chat-ids-by-id-delete.md) | DELETE |  |
-| [Get WhatsApp chat ids list](actions/list-whatsapp-chat-ids.md) | GET |  |
-| [Update WhatsApp chats's info](actions/update-whatsapp-chat-ids-by-id-update.md) | PUT |  |
+| [Add WhatsApp chat_id](actions/create-whatsapp-chat-ids.md) | create |  |
+| [Delete WhatsApp chat id](actions/delete-whatsapp-chat-ids-by-id-delete.md) | delete |  |
+| [Get WhatsApp chat ids list](actions/list-whatsapp-chat-ids.md) | read |  |
+| [Update WhatsApp chats's info](actions/update-whatsapp-chat-ids-by-id-update.md) | update |  |
 

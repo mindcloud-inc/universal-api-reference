@@ -7,19 +7,26 @@ These examples use the MindCloud API key and CoachAccountable connection describ
 Retrieves an account profile from CoachAccountable.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/get-account-profile?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/get-account-profile/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/get-account-profile?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/get-account-profile/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -49,25 +56,29 @@ See the full [Get Account Profile action reference](actions/get-account-profile.
 Activates a client in CoachAccountable.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/activate-client" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/activate-client/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "clientId": 1
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "clientId": 1
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/coachAccountable/latest/actions/activate-client', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/coachAccountable/actions/activate-client/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "clientId": 1
+    arguments: {
+      "clientId": 1
+    }
   })
 });
 

@@ -3,29 +3,40 @@
 Retrieves rules for a framework section in Openlayer.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/list-framework-section-rules
+POST https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/list-framework-section-rules/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Openlayer `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Openlayer `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/list-framework-section-rules?connectionId=$CONNECTION_ID&frameworkId=29e72db4-dd2f-4331-b1c4-d13b5160a404&sectionId=9e895d9f-74bb-4507-b1c5-5dd29422102f" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/list-framework-section-rules/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "frameworkId": "29e72db4-dd2f-4331-b1c4-d13b5160a404",
+    "sectionId": "9e895d9f-74bb-4507-b1c5-5dd29422102f"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "frameworkId": "29e72db4-dd2f-4331-b1c4-d13b5160a404",
-  "sectionId": "9e895d9f-74bb-4507-b1c5-5dd29422102f"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/openlayer/latest/actions/list-framework-section-rules?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/openlayer/actions/list-framework-section-rules/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "frameworkId": "29e72db4-dd2f-4331-b1c4-d13b5160a404",
+      "sectionId": "9e895d9f-74bb-4507-b1c5-5dd29422102f"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -3,37 +3,41 @@
 Updates a student custom field in Xperiencify.
 
 ```
-PUT https://connect.mindcloud.co/v1/universal/xperiencify/latest/actions/update-student-custom-field
+POST https://connect.mindcloud.co/v2/universal/apps/xperiencify/actions/update-student-custom-field/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Xperiencify `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Xperiencify `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/xperiencify/latest/actions/update-student-custom-field" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/xperiencify/actions/update-student-custom-field/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "student": "string",
-  "field": "string",
-  "value": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "student": "string",
+    "field": "string",
+    "value": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/xperiencify/latest/actions/update-student-custom-field', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/xperiencify/actions/update-student-custom-field/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "student": "string",
-    "field": "string",
-    "value": "string"
+    arguments: {
+      "student": "string",
+      "field": "string",
+      "value": "string"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

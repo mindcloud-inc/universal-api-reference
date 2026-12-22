@@ -3,27 +3,29 @@
 Creates a new event in EventGeek.
 
 ```
-POST https://connect.mindcloud.co/v1/universal/eventGeek/latest/actions/create-event
+POST https://connect.mindcloud.co/v2/universal/apps/eventGeek/actions/create-event/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a EventGeek `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a EventGeek `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/eventGeek/latest/actions/create-event" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/eventGeek/actions/create-event/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "name": "MindCloud delete event disposable 2026-04-21 16:20",
-  "status": "COMMITTED",
-  "team_id": "VGVhbS0xMDcwMQ"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "name": "MindCloud delete event disposable 2026-04-21 16:20",
+    "status": "COMMITTED",
+    "team_id": "VGVhbS0xMDcwMQ"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/eventGeek/latest/actions/create-event', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/eventGeek/actions/create-event/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -31,9 +33,11 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/eventGee
   },
   body: JSON.stringify({
     connectionId,
-    "name": "MindCloud delete event disposable 2026-04-21 16:20",
-    "status": "COMMITTED",
-    "team_id": "VGVhbS0xMDcwMQ"
+    arguments: {
+      "name": "MindCloud delete event disposable 2026-04-21 16:20",
+      "status": "COMMITTED",
+      "team_id": "VGVhbS0xMDcwMQ"
+    }
   })
 });
 
@@ -42,7 +46,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as JSON body fields ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

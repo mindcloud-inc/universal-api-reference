@@ -11,73 +11,80 @@ Promptmate.io API for templates, apps, app jobs, projects, webhooks, reference d
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Get App Result Rows](actions/get-app-result-rows.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/promptmateio/latest/actions/get-app-result-rows?connectionId=$CONNECTION_ID&appId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/promptmateio/actions/get-app-result-rows/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "appId": "string"
+  }
+}'
 ```
 
 ## Actions (12)
 
 ### App
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Apps](actions/list-apps.md) | GET |  |
-| [Use Template](actions/use-template.md) | POST |  |
+| [List Apps](actions/list-apps.md) | read |  |
+| [Use Template](actions/use-template.md) | create |  |
 
 ### App Job
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create App Job](actions/create-app-job.md) | POST |  |
+| [Create App Job](actions/create-app-job.md) | create |  |
 
 ### App Result
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get App Result Rows](actions/get-app-result-rows.md) | GET |  |
+| [Get App Result Rows](actions/get-app-result-rows.md) | read |  |
 
 ### Country
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Countries](actions/list-countries.md) | GET |  |
+| [List Countries](actions/list-countries.md) | read |  |
 
 ### Language
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Languages](actions/list-languages.md) | GET |  |
+| [List Languages](actions/list-languages.md) | read |  |
 
 ### Project
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Projects](actions/list-projects.md) | GET |  |
+| [List Projects](actions/list-projects.md) | read |  |
 
 ### Template
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Templates](actions/list-templates.md) | GET |  |
+| [List Templates](actions/list-templates.md) | read |  |
 
 ### User
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get User Information](actions/get-user-information.md) | GET |  |
+| [Get User Information](actions/get-user-information.md) | read |  |
 
 ### Webhook
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Webhook](actions/create-webhook.md) | POST |  |
-| [Delete Webhook](actions/delete-webhook.md) | DELETE |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Create Webhook](actions/create-webhook.md) | create |  |
+| [Delete Webhook](actions/delete-webhook.md) | delete |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 

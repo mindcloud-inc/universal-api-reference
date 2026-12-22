@@ -11,127 +11,134 @@ Manage audiences, experiments, and personalized experiences in Contentful
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Organization Spaces](actions/list-organization-spaces.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/ninetailed/latest/actions/list-organization-spaces?connectionId=$CONNECTION_ID&organizationId=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/ninetailed/actions/list-organization-spaces/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "organizationId": "string"
+  }
+}'
 ```
 
 ## Actions (41)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Asset](actions/archive-asset.md) | PUT |  |
-| [Create Asset](actions/create-asset.md) | POST |  |
-| [Create Or Update Asset By ID](actions/create-or-update-asset-by-id.md) | POST |  |
-| [Get Asset](actions/get-asset.md) | GET |  |
-| [List Assets](actions/list-assets.md) | GET |  |
-| [Process Asset](actions/process-asset.md) | PUT |  |
-| [Publish Asset](actions/publish-asset.md) | PUT |  |
-| [Unpublish Asset](actions/unpublish-asset.md) | PUT |  |
+| [Archive Asset](actions/archive-asset.md) | update |  |
+| [Create Asset](actions/create-asset.md) | create |  |
+| [Create Or Update Asset By ID](actions/create-or-update-asset-by-id.md) | create |  |
+| [Get Asset](actions/get-asset.md) | read |  |
+| [List Assets](actions/list-assets.md) | read |  |
+| [Process Asset](actions/process-asset.md) | update |  |
+| [Publish Asset](actions/publish-asset.md) | update |  |
+| [Unpublish Asset](actions/unpublish-asset.md) | update |  |
 
 ### Content Type
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Activate Content Type](actions/activate-content-type.md) | PUT |  |
-| [Create Or Update Content Type](actions/create-or-update-content-type.md) | PUT |  |
-| [Get Content Type](actions/get-content-type.md) | GET |  |
-| [List Content Types](actions/list-content-types.md) | GET |  |
+| [Activate Content Type](actions/activate-content-type.md) | update |  |
+| [Create Or Update Content Type](actions/create-or-update-content-type.md) | update |  |
+| [Get Content Type](actions/get-content-type.md) | read |  |
+| [List Content Types](actions/list-content-types.md) | read |  |
 
 ### Documents
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Archive Entry](actions/archive-entry.md) | PUT |  |
-| [Delete Entry](actions/delete-entry.md) | DELETE |  |
-| [Patch Entry](actions/patch-entry.md) | PUT |  |
-| [Publish Entry](actions/publish-entry.md) | PUT |  |
-| [Unarchive Entry](actions/unarchive-entry.md) | PUT |  |
-| [Unpublish Entry](actions/unpublish-entry.md) | PUT |  |
+| [Archive Entry](actions/archive-entry.md) | update |  |
+| [Delete Entry](actions/delete-entry.md) | delete |  |
+| [Patch Entry](actions/patch-entry.md) | update |  |
+| [Publish Entry](actions/publish-entry.md) | update |  |
+| [Unarchive Entry](actions/unarchive-entry.md) | update |  |
+| [Unpublish Entry](actions/unpublish-entry.md) | update |  |
 
 ### Entry
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Entry](actions/create-entry.md) | POST |  |
-| [Create Or Update Entry By ID](actions/create-or-update-entry-by-id.md) | PUT |  |
-| [Get Entry](actions/get-entry.md) | GET |  |
-| [List Entries](actions/list-entries.md) | GET |  |
-| [List Published Entries](actions/list-published-entries.md) | GET |  |
+| [Create Entry](actions/create-entry.md) | create |  |
+| [Create Or Update Entry By ID](actions/create-or-update-entry-by-id.md) | update |  |
+| [Get Entry](actions/get-entry.md) | read |  |
+| [List Entries](actions/list-entries.md) | read |  |
+| [List Published Entries](actions/list-published-entries.md) | read |  |
 
 ### Environments
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Environment](actions/create-environment.md) | POST |  |
-| [Delete Environment](actions/delete-environment.md) | DELETE |  |
-| [Get Environment](actions/get-environment.md) | GET |  |
-| [List Environments](actions/list-environments.md) | GET |  |
+| [Create Environment](actions/create-environment.md) | create |  |
+| [Delete Environment](actions/delete-environment.md) | delete |  |
+| [Get Environment](actions/get-environment.md) | read |  |
+| [List Environments](actions/list-environments.md) | read |  |
 
 ### Organizations
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Organization](actions/get-organization.md) | GET |  |
-| [List Organizations](actions/list-organizations.md) | GET |  |
+| [Get Organization](actions/get-organization.md) | read |  |
+| [List Organizations](actions/list-organizations.md) | read |  |
 
 ### Profile
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Evaluate Profile](actions/evaluate-profile.md) | GET |  |
+| [Evaluate Profile](actions/evaluate-profile.md) | read |  |
 
 ### Roles
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Roles](actions/list-roles.md) | GET |  |
+| [List Roles](actions/list-roles.md) | read |  |
 
 ### Space
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Organization Spaces](actions/list-organization-spaces.md) | GET |  |
+| [List Organization Spaces](actions/list-organization-spaces.md) | read |  |
 
 ### Tags
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Or Update Tag](actions/create-or-update-tag.md) | POST |  |
-| [List Tags](actions/list-tags.md) | GET |  |
+| [Create Or Update Tag](actions/create-or-update-tag.md) | create |  |
+| [List Tags](actions/list-tags.md) | read |  |
 
 ### Timezone Settings
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Locale](actions/create-locale.md) | POST |  |
-| [List Locales](actions/list-locales.md) | GET |  |
+| [Create Locale](actions/create-locale.md) | create |  |
+| [List Locales](actions/list-locales.md) | read |  |
 
 ### Unknown Objects
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Delete Content Type](actions/delete-content-type.md) | DELETE |  |
-| [Update Locale](actions/update-locale.md) | PUT |  |
+| [Delete Content Type](actions/delete-content-type.md) | delete |  |
+| [Update Locale](actions/update-locale.md) | update |  |
 
 ### Webhook Endpoints
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Or Update Webhook](actions/create-or-update-webhook.md) | POST |  |
-| [List Webhooks](actions/list-webhooks.md) | GET |  |
+| [Create Or Update Webhook](actions/create-or-update-webhook.md) | create |  |
+| [List Webhooks](actions/list-webhooks.md) | read |  |
 
 ### Workspaces
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Space](actions/get-space.md) | GET |  |
+| [Get Space](actions/get-space.md) | read |  |
 

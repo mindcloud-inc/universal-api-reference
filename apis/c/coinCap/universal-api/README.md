@@ -11,46 +11,53 @@ Real-time cryptocurrency market data from CoinCap API 3.0, including assets, exc
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Assets](actions/list-assets.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/coinCap/latest/actions/list-assets?connectionId=$CONNECTION_ID&limit=25&offset=0" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/coinCap/actions/list-assets/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {},
+  "limit": 25,
+  "offset": 0
+}'
 ```
 
 ## Actions (10)
 
 ### Assets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Asset](actions/get-asset.md) | GET | Retrieves an asset from CoinCap. |
-| [List Assets](actions/list-assets.md) | GET | Retrieves assets from CoinCap. |
+| [Get Asset](actions/get-asset.md) | read | Retrieves an asset from CoinCap. |
+| [List Assets](actions/list-assets.md) | read | Retrieves assets from CoinCap. |
 
 ### Exchange Rates
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Rate](actions/get-rate.md) | GET | Retrieves a conversion rate from CoinCap. |
-| [List Rates](actions/list-rates.md) | GET | Retrieves conversion rates from CoinCap. |
+| [Get Rate](actions/get-rate.md) | read | Retrieves a conversion rate from CoinCap. |
+| [List Rates](actions/list-rates.md) | read | Retrieves conversion rates from CoinCap. |
 
 ### Items
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Exchange](actions/get-exchange.md) | GET | Retrieves an exchange from CoinCap. |
-| [List Exchanges](actions/list-exchanges.md) | GET | Retrieves exchanges from CoinCap. |
+| [Get Exchange](actions/get-exchange.md) | read | Retrieves an exchange from CoinCap. |
+| [List Exchanges](actions/list-exchanges.md) | read | Retrieves exchanges from CoinCap. |
 
 ### Reports
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Get Asset History](actions/get-asset-history.md) | GET | Retrieves historical data for an asset from CoinCap. |
-| [Get Asset Market Cap History](actions/get-asset-market-cap-history.md) | GET | Retrieves market cap history for an asset from CoinCap. |
-| [Get Asset Markets](actions/get-asset-markets.md) | GET | Retrieves markets for an asset from CoinCap. |
-| [List Markets](actions/list-markets.md) | GET | Retrieves markets from CoinCap. |
+| [Get Asset History](actions/get-asset-history.md) | read | Retrieves historical data for an asset from CoinCap. |
+| [Get Asset Market Cap History](actions/get-asset-market-cap-history.md) | read | Retrieves market cap history for an asset from CoinCap. |
+| [Get Asset Markets](actions/get-asset-markets.md) | read | Retrieves markets for an asset from CoinCap. |
+| [List Markets](actions/list-markets.md) | read | Retrieves markets from CoinCap. |
 

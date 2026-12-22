@@ -11,78 +11,83 @@ Respan provides an AI gateway plus prompts, datasets, evaluations, traces, and m
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [Health Check](actions/health-check.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/keywordsAI/latest/actions/health-check?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/keywordsAI/actions/health-check/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (17)
 
 ### Dataset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dataset](actions/create-dataset.md) | POST | Creates a dataset in Keywords AI. |
+| [Create Dataset](actions/create-dataset.md) | create | Creates a dataset in Keywords AI. |
 
 ### Datasets
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Datasets](actions/list-datasets.md) | GET | Retrieves dataset records from Keywords AI. |
+| [List Datasets](actions/list-datasets.md) | read | Retrieves dataset records from Keywords AI. |
 
 ### Gateway
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Chat Completion](actions/create-chat-completion.md) | POST | Creates a chat completion in Keywords AI. |
-| [Create Response](actions/create-response.md) | POST | Creates a response in Keywords AI. |
+| [Create Chat Completion](actions/create-chat-completion.md) | create | Creates a chat completion in Keywords AI. |
+| [Create Response](actions/create-response.md) | create | Creates a response in Keywords AI. |
 
 ### Health
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Health Check](actions/health-check.md) | GET | Retrieves the current API health status from Keywords AI. |
+| [Health Check](actions/health-check.md) | read | Retrieves the current API health status from Keywords AI. |
 
 ### Models
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Model](actions/create-custom-model.md) | POST | Creates or updates a custom model in Keywords AI. |
-| [List Custom Models](actions/list-custom-models.md) | GET | Retrieves custom models from Keywords AI. |
-| [List Models](actions/list-models.md) | GET | Retrieves public model catalog entries from Keywords AI. |
+| [Create Custom Model](actions/create-custom-model.md) | create | Creates or updates a custom model in Keywords AI. |
+| [List Custom Models](actions/list-custom-models.md) | read | Retrieves custom models from Keywords AI. |
+| [List Models](actions/list-models.md) | read | Retrieves public model catalog entries from Keywords AI. |
 
 ### Prompt
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Prompt](actions/create-prompt.md) | POST | Creates a prompt in Keywords AI. |
-| [Get Prompts Summary](actions/get-prompts-summary.md) | GET | Retrieves prompt summary statistics from Keywords AI. |
-| [Get Prompts Summary With Filters](actions/get-prompts-summary-with-filters.md) | GET | Retrieves filtered prompt summary statistics from Keywords AI. |
-| [List Prompts](actions/list-prompts.md) | GET | Retrieves prompt records from Keywords AI. |
+| [Create Prompt](actions/create-prompt.md) | create | Creates a prompt in Keywords AI. |
+| [Get Prompts Summary](actions/get-prompts-summary.md) | read | Retrieves prompt summary statistics from Keywords AI. |
+| [Get Prompts Summary With Filters](actions/get-prompts-summary-with-filters.md) | read | Retrieves filtered prompt summary statistics from Keywords AI. |
+| [List Prompts](actions/list-prompts.md) | read | Retrieves prompt records from Keywords AI. |
 
 ### Provider
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Custom Provider](actions/create-custom-provider.md) | POST | Creates a custom provider in Keywords AI. |
-| [List Custom Providers](actions/list-custom-providers.md) | GET | Retrieves custom providers from Keywords AI. |
+| [Create Custom Provider](actions/create-custom-provider.md) | create | Creates a custom provider in Keywords AI. |
+| [List Custom Providers](actions/list-custom-providers.md) | read | Retrieves custom providers from Keywords AI. |
 
 ### Testset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Testset](actions/create-testset.md) | POST | Creates a testset in Keywords AI. |
-| [List Testsets](actions/list-testsets.md) | GET | Retrieves testset records from Keywords AI. |
+| [Create Testset](actions/create-testset.md) | create | Creates a testset in Keywords AI. |
+| [List Testsets](actions/list-testsets.md) | read | Retrieves testset records from Keywords AI. |
 
 ### Trace
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [List Traces](actions/list-traces.md) | GET | Retrieves trace records from Keywords AI. |
+| [List Traces](actions/list-traces.md) | read | Retrieves trace records from Keywords AI. |
 

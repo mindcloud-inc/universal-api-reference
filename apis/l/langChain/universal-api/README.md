@@ -11,65 +11,70 @@ LangSmith API by LangChain for traces, runs, datasets, experiments, feedback, an
 
 ## Quickstart
 
-Every action below is called through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
+Every action below is called with `POST` through one REST interface, authenticated with a MindCloud API key and a `connectionId`.
 
 Read more in [authentication.md](authentication.md).
 
 For example, to [List Sessions](actions/list-sessions.md):
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/langChain/latest/actions/list-sessions?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/langChain/actions/list-sessions/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ## Actions (24)
 
 ### Dataset
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Dataset](actions/create-dataset.md) | POST |  |
-| [Get Dataset](actions/get-dataset.md) | GET |  |
-| [List Datasets](actions/list-datasets.md) | GET |  |
-| [Update Dataset](actions/update-dataset.md) | PUT |  |
+| [Create Dataset](actions/create-dataset.md) | create |  |
+| [Get Dataset](actions/get-dataset.md) | read |  |
+| [List Datasets](actions/list-datasets.md) | read |  |
+| [Update Dataset](actions/update-dataset.md) | update |  |
 
 ### Example
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Count Examples](actions/count-examples.md) | GET |  |
-| [Create Example](actions/create-example.md) | POST |  |
-| [Get Example](actions/get-example.md) | GET |  |
-| [List Examples](actions/list-examples.md) | GET |  |
-| [Update Example](actions/update-example.md) | PUT |  |
+| [Count Examples](actions/count-examples.md) | read |  |
+| [Create Example](actions/create-example.md) | create |  |
+| [Get Example](actions/get-example.md) | read |  |
+| [List Examples](actions/list-examples.md) | read |  |
+| [Update Example](actions/update-example.md) | update |  |
 
 ### Feedback
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Feedback](actions/create-feedback.md) | POST |  |
-| [Get Feedback](actions/get-feedback.md) | GET |  |
-| [List Feedback](actions/list-feedback.md) | GET |  |
-| [Update Feedback](actions/update-feedback.md) | PUT |  |
+| [Create Feedback](actions/create-feedback.md) | create |  |
+| [Get Feedback](actions/get-feedback.md) | read |  |
+| [List Feedback](actions/list-feedback.md) | read |  |
+| [Update Feedback](actions/update-feedback.md) | update |  |
 
 ### Run
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Run](actions/create-run.md) | POST |  |
-| [Get Run](actions/get-run.md) | GET |  |
-| [Get Run Stats](actions/get-run-stats.md) | GET |  |
-| [Ingest Runs Batch](actions/ingest-runs-batch.md) | POST |  |
-| [Query Runs](actions/query-runs.md) | GET |  |
-| [Update Run](actions/update-run.md) | PUT |  |
+| [Create Run](actions/create-run.md) | create |  |
+| [Get Run](actions/get-run.md) | read |  |
+| [Get Run Stats](actions/get-run-stats.md) | read |  |
+| [Ingest Runs Batch](actions/ingest-runs-batch.md) | create |  |
+| [Query Runs](actions/query-runs.md) | read |  |
+| [Update Run](actions/update-run.md) | update |  |
 
 ### Session
 
-| Action | Method | Description |
+| Action | Operation | Description |
 | --- | --- | --- |
-| [Create Session](actions/create-session.md) | POST |  |
-| [Get Session](actions/get-session.md) | GET |  |
-| [Get Session Dashboard](actions/get-session-dashboard.md) | GET |  |
-| [List Sessions](actions/list-sessions.md) | GET |  |
-| [Update Session](actions/update-session.md) | PUT |  |
+| [Create Session](actions/create-session.md) | create |  |
+| [Get Session](actions/get-session.md) | read |  |
+| [Get Session Dashboard](actions/get-session-dashboard.md) | read |  |
+| [List Sessions](actions/list-sessions.md) | read |  |
+| [Update Session](actions/update-session.md) | update |  |
 

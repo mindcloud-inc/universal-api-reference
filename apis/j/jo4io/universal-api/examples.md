@@ -7,19 +7,26 @@ These examples use the MindCloud API key and jo4.io connection described in [aut
 
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/jo4io/latest/actions/list-api-keys?connectionId=$CONNECTION_ID" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jo4io/actions/list-api-keys/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {}
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/jo4io/latest/actions/list-api-keys?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jo4io/actions/list-api-keys/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {}
+  })
 });
 
 const { success, data } = await response.json();
@@ -61,17 +68,19 @@ See the full [List API Keys action reference](actions/list-api-keys.md), or [try
 
 
 ```bash
-curl -X POST "https://connect.mindcloud.co/v1/universal/jo4io/latest/actions/add-domain" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/jo4io/actions/add-domain/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "domain": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "domain": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/jo4io/latest/actions/add-domain', {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/jo4io/actions/add-domain/run', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
@@ -79,7 +88,9 @@ const response = await fetch('https://connect.mindcloud.co/v1/universal/jo4io/la
   },
   body: JSON.stringify({
     connectionId,
-    "domain": "string"
+    arguments: {
+      "domain": "string"
+    }
   })
 });
 

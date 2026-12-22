@@ -7,20 +7,30 @@ These examples use the MindCloud API key and Cutt.ly connection described in [au
 Retrieves click statistics for a shortened link in Cutt.ly.
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/cuttly/latest/actions/get-link-statistics?connectionId=$CONNECTION_ID&stats=string" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cuttly/actions/get-link-statistics/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "stats": "string"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "stats": "string"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/cuttly/latest/actions/get-link-statistics?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cuttly/actions/get-link-statistics/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "stats": "string"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -62,27 +72,31 @@ See the full [Get Link Statistics action reference](actions/get-link-statistics.
 Adds a tag to a shortened link in Cutt.ly.
 
 ```bash
-curl -X PUT "https://connect.mindcloud.co/v1/universal/cuttly/latest/actions/add-link-tag" \
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/cuttly/actions/add-link-tag/run" \
   -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "connectionId": "$CONNECTION_ID",
-  "edit": "string",
-  "tag": "string"
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "edit": "string",
+    "tag": "string"
+  }
 }'
 ```
 
 ```js
-const response = await fetch('https://connect.mindcloud.co/v1/universal/cuttly/latest/actions/add-link-tag', {
-  method: 'PUT',
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/cuttly/actions/add-link-tag/run', {
+  method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
     connectionId,
-    "edit": "string",
-    "tag": "string"
+    arguments: {
+      "edit": "string",
+      "tag": "string"
+    }
   })
 });
 

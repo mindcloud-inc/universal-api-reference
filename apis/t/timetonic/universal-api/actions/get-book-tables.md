@@ -3,29 +3,40 @@
 Retrieves tables for a book from Timetonic.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/get-book-tables
+POST https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/get-book-tables/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a Timetonic `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a Timetonic `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/get-book-tables?connectionId=$CONNECTION_ID&bookCode=table&bookOwner=mindcloud" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/get-book-tables/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "bookCode": "table",
+    "bookOwner": "mindcloud"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "bookCode": "table",
-  "bookOwner": "mindcloud"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/timetonic/latest/actions/get-book-tables?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/timetonic/actions/get-book-tables/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "bookCode": "table",
+      "bookOwner": "mindcloud"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -33,7 +44,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |

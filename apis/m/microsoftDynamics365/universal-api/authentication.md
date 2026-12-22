@@ -1,6 +1,6 @@
 # Microsoft Dynamics 365 Universal API Authentication
 
-Every Microsoft Dynamics 365 API request through MindCloud uses a MindCloud API key and the `connectionId` of a Microsoft Dynamics 365 connection.
+Every Microsoft Dynamics 365 API request through MindCloud uses a MindCloud API key. The `connectionId` chooses which Microsoft Dynamics 365 connection runs it.
 
 ## How it works
 
@@ -10,4 +10,4 @@ Every Microsoft Dynamics 365 API request through MindCloud uses a MindCloud API 
 4. Close the connection modal, open the connection’s `•••` menu, and select **Copy Connection ID**.
 5. Call any [Microsoft Dynamics 365 action](README.md#actions-36) with your API key and `connectionId`.
 
-Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Pass `connectionId` in the query string for GET and DELETE requests, and in the JSON body for POST, PUT, and PATCH requests.
+Send the API key as `Authorization: Bearer $MINDCLOUD_API_KEY`. Send every action with `POST` and put `connectionId` in the JSON body. You can omit it when Microsoft Dynamics 365 has a default connection or only one valid connection.

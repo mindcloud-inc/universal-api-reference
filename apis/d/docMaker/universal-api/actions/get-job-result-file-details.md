@@ -3,28 +3,38 @@
 Retrieves result file details from a DocMaker job.
 
 ```
-GET https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/get-job-result-file-details
+POST https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/get-job-result-file-details/run
 ```
 
-Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and pass a DocMaker `connectionId` ([setup](../authentication.md)).
+Authenticate with `Authorization: Bearer $MINDCLOUD_API_KEY` and send a DocMaker `connectionId` in the JSON body ([setup](../authentication.md)).
 
 ## Example request
 
 ```bash
-curl -X GET "https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/get-job-result-file-details?connectionId=$CONNECTION_ID&jobId=7f901fa7-4cb5-46d3-9a83-c9f5a0c860a2" \
-  -H "Authorization: Bearer $MINDCLOUD_API_KEY"
+curl -X POST "https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/get-job-result-file-details/run" \
+  -H "Authorization: Bearer $MINDCLOUD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "connectionId": "'"$CONNECTION_ID"'",
+  "arguments": {
+    "jobId": "7f901fa7-4cb5-46d3-9a83-c9f5a0c860a2"
+  }
+}'
 ```
 
 ```js
-const params = new URLSearchParams({
-  connectionId,
-  "jobId": "7f901fa7-4cb5-46d3-9a83-c9f5a0c860a2"
-});
-
-const response = await fetch(`https://connect.mindcloud.co/v1/universal/docMaker/latest/actions/get-job-result-file-details?${params}`, {
+const response = await fetch('https://connect.mindcloud.co/v2/universal/apps/docMaker/actions/get-job-result-file-details/run', {
+  method: 'POST',
   headers: {
-    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`
-  }
+    Authorization: `Bearer ${process.env.MINDCLOUD_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    connectionId,
+    arguments: {
+      "jobId": "7f901fa7-4cb5-46d3-9a83-c9f5a0c860a2"
+    }
+  })
 });
 
 const { success, data } = await response.json();
@@ -32,7 +42,7 @@ const { success, data } = await response.json();
 
 ## Inputs
 
-Arguments are sent as query string parameters ([conventions](../arguments.md)).
+Arguments go in the `arguments` object of the JSON body ([conventions](../arguments.md)).
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
